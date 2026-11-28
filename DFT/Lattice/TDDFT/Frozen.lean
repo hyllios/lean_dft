@@ -17,6 +17,8 @@ undetermined by the density, not just up to a constant.
 
 * `hamN_mulVec_frozen`, `frozenPath_hasDerivAt`, `tdens_frozenPath`: the explicit trajectory
   `ψ(t) = (cos θ(t) x, -sin θ(t) x)`, `θ̇ = E + Σ_i v_i(t) ν_i`, for every continuous `v(t)`.
+  It is the case `y = 0` (`frozenPath₂_zero_right`) of the trajectory `frozenPath₂` of a complex
+  eigenstate `x + i y` (`frozenPath₂_hasDerivAt`, `tdens_frozenPath₂`).
 * `not_mem_omega_of_frozen`: such a state lies outside `Ω` (proved from `td_uniqueness`: two
   different gauge-fixed potentials give the same density).
 * `hubbard_triplet_frozen`, `hubbard_triplet_not_mem_omega`: the Hubbard dimer at half filling.
@@ -37,7 +39,7 @@ open Matrix Set Filter Topology
 section frozen
 
 variable {C V : Type*} [Fintype C] [DecidableEq C] [Fintype V] [DecidableEq V]
-  {H0 : Matrix C C ℝ} {n : V → C → ℝ} {x : C → ℝ} {E : ℝ} {ν : V → ℝ}
+  {H0 : Matrix C C ℝ} {n : V → C → ℝ} {x y : C → ℝ} {E : ℝ} {ν : V → ℝ}
 
 omit [DecidableEq V] in
 /-- A frozen eigenvector is an eigenvector of `H0 + v·n` for every `v`. -/
@@ -57,12 +59,31 @@ noncomputable def frozenPhase (E : ℝ) (ν : V → ℝ) (v : ℝ → V → ℝ)
 noncomputable def frozenPath (x : C → ℝ) (θ : ℝ → ℝ) (t : ℝ) : (C → ℝ) × (C → ℝ) :=
   (Real.cos (θ t) • x, -(Real.sin (θ t) • x))
 
+/-- The frozen trajectory of `x + i y`: `e^{-iθ} (x + i y)` in real coordinates,
+`(cos θ · x + sin θ · y, cos θ · y - sin θ · x)`. -/
+noncomputable def frozenPath₂ (x y : C → ℝ) (θ : ℝ → ℝ) (t : ℝ) : (C → ℝ) × (C → ℝ) :=
+  (Real.cos (θ t) • x + Real.sin (θ t) • y, Real.cos (θ t) • y - Real.sin (θ t) • x)
+
+omit [Fintype C] [DecidableEq C] in
+/-- For a real state (`y = 0`) the trajectory is `frozenPath`. -/
+lemma frozenPath₂_zero_right (x : C → ℝ) (θ : ℝ → ℝ) : frozenPath₂ x 0 θ = frozenPath x θ := by
+  funext t
+  simp only [frozenPath₂, smul_zero, add_zero, zero_sub, frozenPath]
+
+omit [Fintype C] [DecidableEq C] in
+/-- At a time where the phase vanishes, the trajectory is at `(x, y)`. -/
+lemma frozenPath₂_zero {θ : ℝ → ℝ} {t0 : ℝ} (h : θ t0 = 0) : frozenPath₂ x y θ t0 = (x, y) := by
+  simp only [frozenPath₂, h, Real.cos_zero, one_smul, Real.sin_zero, zero_smul, add_zero,
+    sub_zero]
+
 omit [DecidableEq V] in
-/-- **The frozen trajectory solves the Schrödinger equation for every continuous potential.** -/
-theorem frozenPath_hasDerivAt (hx : H0 *ᵥ x = E • x) (hν : ∀ c, x c ≠ 0 → ∀ i, n i c = ν i)
+/-- **The frozen trajectory of a complex eigenstate solves the Schrödinger equation for every
+continuous potential.** -/
+theorem frozenPath₂_hasDerivAt (hx : H0 *ᵥ x = E • x) (hy : H0 *ᵥ y = E • y)
+    (hν : ∀ c, (x c ≠ 0 ∨ y c ≠ 0) → ∀ i, n i c = ν i)
     {v : ℝ → V → ℝ} (hv : Continuous v) (t0 t : ℝ) :
-    HasDerivAt (frozenPath x (frozenPhase E ν v t0))
-      (schr H0 n (v t) (frozenPath x (frozenPhase E ν v t0) t)) t := by
+    HasDerivAt (frozenPath₂ x y (frozenPhase E ν v t0))
+      (schr H0 n (v t) (frozenPath₂ x y (frozenPhase E ν v t0) t)) t := by
   set θ := frozenPhase E ν v t0
   set lam := E + ∑ i, v t i * ν i
   have hf : Continuous fun s => E + ∑ i, v s i * ν i :=
@@ -71,24 +92,40 @@ theorem frozenPath_hasDerivAt (hx : H0 *ᵥ x = E • x) (hν : ∀ c, x c ≠ 0
   have hθ : HasDerivAt θ lam t := (hf.integral_hasStrictDerivAt t0 t).hasDerivAt
   have hc := (Real.hasDerivAt_cos (θ t)).comp t hθ
   have hs := (Real.hasDerivAt_sin (θ t)).comp t hθ
-  have h1 := hc.smul_const x
-  have h2 := (hs.smul_const x).neg
-  have h : HasDerivAt (frozenPath x θ) _ t := h1.prodMk h2
+  have h1 := (hc.smul_const x).add (hs.smul_const y)
+  have h2 := (hc.smul_const y).sub (hs.smul_const x)
+  have h : HasDerivAt (frozenPath₂ x y θ) _ t := h1.prodMk h2
   convert h using 1
-  simp only [schr, frozenPath, mulVec_neg, mulVec_smul, hamN_mulVec_frozen hx hν, smul_smul,
-    Prod.mk.injEq, lam]
-  refine ⟨?_, ?_⟩ <;>
-    first | trivial | (funext c; simp only [Pi.neg_apply, Pi.smul_apply, smul_eq_mul]; ring)
+  simp only [schr, frozenPath₂, mulVec_add, mulVec_sub, mulVec_smul,
+    hamN_mulVec_frozen hx (fun c hc => hν c (Or.inl hc)),
+    hamN_mulVec_frozen hy (fun c hc => hν c (Or.inr hc)), smul_smul, Prod.mk.injEq, lam]
+  refine ⟨?_, ?_⟩ <;> (funext c; simp only [Pi.add_apply, Pi.sub_apply, Pi.neg_apply,
+    Pi.smul_apply, smul_eq_mul]; ring)
+
+omit [Fintype V] [DecidableEq V] in
+/-- The density along the frozen trajectory never changes. -/
+lemma tdens_frozenPath₂ (θ : ℝ → ℝ) (t : ℝ) (i : V) :
+    tdens n (frozenPath₂ x y θ t) i = tdens n (x, y) i := by
+  simp only [tdens, Qf, dotProduct, frozenPath₂, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Nmat,
+    mulVec_diagonal, Pi.sub_apply, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  linear_combination (n i c * (x c ^ 2 + y c ^ 2)) * Real.cos_sq_add_sin_sq (θ t)
+
+omit [DecidableEq V] in
+/-- **The frozen trajectory solves the Schrödinger equation for every continuous potential.** -/
+theorem frozenPath_hasDerivAt (hx : H0 *ᵥ x = E • x) (hν : ∀ c, x c ≠ 0 → ∀ i, n i c = ν i)
+    {v : ℝ → V → ℝ} (hv : Continuous v) (t0 t : ℝ) :
+    HasDerivAt (frozenPath x (frozenPhase E ν v t0))
+      (schr H0 n (v t) (frozenPath x (frozenPhase E ν v t0) t)) t := by
+  simpa [frozenPath₂_zero_right] using
+    frozenPath₂_hasDerivAt (y := 0) hx (by simp) (fun c h => hν c (by simpa using h)) hv t0 t
 
 omit [Fintype V] [DecidableEq V] in
 /-- The density along the frozen trajectory never changes. -/
 lemma tdens_frozenPath (θ : ℝ → ℝ) (t : ℝ) (i : V) :
     tdens n (frozenPath x θ t) i = tdens n (x, 0) i := by
-  simp only [tdens, Qf, frozenPath, mulVec_neg, mulVec_smul, dotProduct_neg, neg_dotProduct,
-    dotProduct_smul, smul_dotProduct, smul_eq_mul, mulVec_zero, dotProduct_zero,
-    add_zero]
-  have := Real.cos_sq_add_sin_sq (θ t)
-  linear_combination (x ⬝ᵥ (Nmat n i *ᵥ x)) * this
+  rw [← frozenPath₂_zero_right]
+  exact tdens_frozenPath₂ θ t i
 
 omit [Fintype C] [DecidableEq C] in
 lemma frozenPath_zero {θ : ℝ → ℝ} {t0 : ℝ} (h : θ t0 = 0) : frozenPath x θ t0 = (x, 0) := by

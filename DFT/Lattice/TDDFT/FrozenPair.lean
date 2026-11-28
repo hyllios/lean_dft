@@ -15,10 +15,9 @@ whose configurations (those where `x` or `y` is nonzero) have the same occupatio
 evolution is the rotation `e^{-iθ(t)} (x + i y)`, `θ̇ = E + Σ_i v_i(t) ν_i`, and the density never
 changes.
 
-* `frozenPath₂`, `frozenPath₂_zero_right`, `frozenPath₂_zero`: the trajectory
-  `(cos θ x + sin θ y, cos θ y - sin θ x)`; for `y = 0` it is `frozenPath x θ`.
-* `frozenPath₂_hasDerivAt`, `tdens_frozenPath₂`: it solves the Schrödinger equation for every
-  continuous `v(t)`, with constant density.
+The trajectory `frozenPath₂` (`(cos θ x + sin θ y, cos θ y - sin θ x)`) solves the Schrödinger
+equation with constant density (`frozenPath₂_hasDerivAt`, `tdens_frozenPath₂`, in `Frozen.lean`).
+
 * `frozenPath₂_unique`, `tdens_of_frozen₂`: for a symmetric `H0` and a continuous potential, every
   solution on `ℝ` through `(x, y)` is the frozen path, and its density is constant.
 * `kfb_eq_zero_of_occ_const`, `not_mem_omega_of_occ_const`: such a state lies outside `Ω` as soon
@@ -30,65 +29,6 @@ changes.
 namespace DFT
 
 open Matrix Set Filter Topology
-
-section frozen
-
-variable {C V : Type*} [Fintype C] [DecidableEq C] [Fintype V] [DecidableEq V]
-  {H0 : Matrix C C ℝ} {n : V → C → ℝ} {x y : C → ℝ} {E : ℝ} {ν : V → ℝ}
-
-/-- The frozen trajectory of `x + i y`: `e^{-iθ} (x + i y)` in real coordinates,
-`(cos θ · x + sin θ · y, cos θ · y - sin θ · x)`. -/
-noncomputable def frozenPath₂ (x y : C → ℝ) (θ : ℝ → ℝ) (t : ℝ) : (C → ℝ) × (C → ℝ) :=
-  (Real.cos (θ t) • x + Real.sin (θ t) • y, Real.cos (θ t) • y - Real.sin (θ t) • x)
-
-omit [Fintype C] [DecidableEq C] in
-/-- For a real state (`y = 0`) the trajectory is `frozenPath`. -/
-lemma frozenPath₂_zero_right (x : C → ℝ) (θ : ℝ → ℝ) : frozenPath₂ x 0 θ = frozenPath x θ := by
-  funext t
-  simp only [frozenPath₂, smul_zero, add_zero, zero_sub, frozenPath]
-
-omit [Fintype C] [DecidableEq C] in
-/-- At a time where the phase vanishes, the trajectory is at `(x, y)`. -/
-lemma frozenPath₂_zero {θ : ℝ → ℝ} {t0 : ℝ} (h : θ t0 = 0) : frozenPath₂ x y θ t0 = (x, y) := by
-  simp only [frozenPath₂, h, Real.cos_zero, one_smul, Real.sin_zero, zero_smul, add_zero,
-    sub_zero]
-
-omit [DecidableEq V] in
-/-- **The frozen trajectory of a complex eigenstate solves the Schrödinger equation for every
-continuous potential.** -/
-theorem frozenPath₂_hasDerivAt (hx : H0 *ᵥ x = E • x) (hy : H0 *ᵥ y = E • y)
-    (hν : ∀ c, (x c ≠ 0 ∨ y c ≠ 0) → ∀ i, n i c = ν i)
-    {v : ℝ → V → ℝ} (hv : Continuous v) (t0 t : ℝ) :
-    HasDerivAt (frozenPath₂ x y (frozenPhase E ν v t0))
-      (schr H0 n (v t) (frozenPath₂ x y (frozenPhase E ν v t0) t)) t := by
-  set θ := frozenPhase E ν v t0
-  set lam := E + ∑ i, v t i * ν i
-  have hf : Continuous fun s => E + ∑ i, v s i * ν i :=
-    continuous_const.add (continuous_finsetSum _ fun i _ =>
-      ((continuous_apply i).comp hv).mul continuous_const)
-  have hθ : HasDerivAt θ lam t := (hf.integral_hasStrictDerivAt t0 t).hasDerivAt
-  have hc := (Real.hasDerivAt_cos (θ t)).comp t hθ
-  have hs := (Real.hasDerivAt_sin (θ t)).comp t hθ
-  have h1 := (hc.smul_const x).add (hs.smul_const y)
-  have h2 := (hc.smul_const y).sub (hs.smul_const x)
-  have h : HasDerivAt (frozenPath₂ x y θ) _ t := h1.prodMk h2
-  convert h using 1
-  simp only [schr, frozenPath₂, mulVec_add, mulVec_sub, mulVec_smul,
-    hamN_mulVec_frozen hx (fun c hc => hν c (Or.inl hc)),
-    hamN_mulVec_frozen hy (fun c hc => hν c (Or.inr hc)), smul_smul, Prod.mk.injEq, lam]
-  refine ⟨?_, ?_⟩ <;> (funext c; simp only [Pi.add_apply, Pi.sub_apply, Pi.neg_apply,
-    Pi.smul_apply, smul_eq_mul]; ring)
-
-omit [Fintype V] [DecidableEq V] in
-/-- The density along the frozen trajectory never changes. -/
-lemma tdens_frozenPath₂ (θ : ℝ → ℝ) (t : ℝ) (i : V) :
-    tdens n (frozenPath₂ x y θ t) i = tdens n (x, y) i := by
-  simp only [tdens, Qf, dotProduct, frozenPath₂, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Nmat,
-    mulVec_diagonal, Pi.sub_apply, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  linear_combination (n i c * (x c ^ 2 + y c ^ 2)) * Real.cos_sq_add_sin_sq (θ t)
-
-end frozen
 
 section unique
 
