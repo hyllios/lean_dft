@@ -69,76 +69,36 @@ theorem rhoHat_pos_of_ucp (hw : Continuous w) {τ : Stat} {ν : PotM}
   have hKi : Integrable K vol01 :=
     (continuous_iccExt _).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   obtain ⟨hUD, hUV, hcross_h0⟩ := cut_state hw hΨ.1 hρ hKi ht0 hη hL hKle
-  set U := Uset (Finset.univ : Finset (Fin (n + 1))) t0
-  have hmemU : ∀ x, x ∈ U ↔ ∀ i, x i < t0 := fun x => by
-    simp [U, Uset, HalfT]
-  set ΨU := U.indicator Ψ
-  set ΨV := Ψ - ΨU
-  have hVD : ΨV ∈ DomW τ n := (DomW τ n).sub_mem hΨ.1 hUD
-  have hsplit : Ψ = ΨU + (1 : ℝ) • ΨV := by simp [ΨV]
-  have hQ : QMN τ w ν Ψ = QMN τ w ν ΨU + QMN τ w ν ΨV := by
-    rw [congrArg (QMN τ w ν) hsplit, QMN_expand hw ν hUD hVD, hcross_h0,
-      rhoHat2_eq_zero hw hUD hVD hUV, map_zero]
+  set ΨU := (Uset Finset.univ t0).indicator Ψ
+  have hVD : Ψ - ΨU ∈ DomW τ n := (DomW τ n).sub_mem hΨ.1 hUD
+  have hQ : QMN τ w ν Ψ = QMN τ w ν ΨU + QMN τ w ν (Ψ - ΨU) := by
+    rw [congrArg (QMN τ w ν) (show Ψ = ΨU + (1 : ℝ) • (Ψ - ΨU) by simp),
+      QMN_expand hw ν hUD hVD, hcross_h0, rhoHat2_eq_zero hw hUD hVD hUV, map_zero]
     ring
-  have hsq : ∀ (F : Cfg n → ℝ), ∫ x, F x ^ 2 ∂μN n = ip (μ := μN n) F F := fun F => by
-    simp only [ip, sq]
-  have hip : ip (μ := μN n) Ψ Ψ = ip (μ := μN n) ΨU ΨU + ip (μ := μN n) ΨV ΨV := by
-    have hcross_ip : ip (μ := μN n) ΨU ΨV = 0 :=
-      integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])
-    rw [congrArg (fun φ => ip (μ := μN n) φ φ) hsplit]
-    rw [ip_expand (S := settingW τ n w hw) hUD hVD, hcross_ip]; ring
   set E := QMN τ w ν Ψ
-  have hge : ∀ φ ∈ DomW τ n, E * ip (μ := μN n) φ φ ≤ QMN τ w ν φ := fun φ hφ => by
-    rw [← hsq]; exact EN_mul_le hw hΨ hφ
-  have hp1 : ip (μ := μN n) Ψ Ψ = 1 := by rw [← hsq]; exact hΨ.2.1
-  have h1 := hge ΨU hUD
-  have h2 := hge ΨV hVD
-  have hQU : QMN τ w ν ΨU = E * ip (μ := μN n) ΨU ΨU := by
-    have : E = E * ip (μ := μN n) Ψ Ψ := by rw [hp1, mul_one]
-    rw [hip] at this; linarith
-  have hipU0 : 0 ≤ ip (μ := μN n) ΨU ΨU := integral_nonneg fun x => mul_self_nonneg _
-  have hPV : 0 < μN n (Set.pi univ fun j : Fin (n + 1) =>
-      Ioo (if j = 0 then t0 else 0) 1) :=
-    pos_measure_pi (fun j => by split_ifs <;> linarith [ht0.1])
-      (fun j => by split_ifs <;> linarith [ht0.2]) (fun _ => le_rfl)
-  have hPU : 0 < μN n (Set.pi univ fun _ : Fin (n + 1) => Ioo 0 t0) :=
-    pos_measure_pi (fun _ => le_rfl) (fun _ => ht0.1) (fun _ => ht0.2.le)
-  rcases hipU0.lt_or_eq with hpos | hzero
-  · -- the normalised `Ψ_U` is a ground state vanishing on `{x₀ > t₀}`
-    set c := 1 / √(ip (μ := μN n) ΨU ΨU)
-    have hc2 : c ^ 2 = 1 / ip (μ := μN n) ΨU ΨU := by
-      rw [div_pow, Real.sq_sqrt hpos.le, one_pow]
-    have hcD : c • ΨU ∈ DomW τ n := Submodule.smul_mem _ c hUD
-    have hcn : ∫ x, (c • ΨU) x ^ 2 ∂μN n = 1 := by
-      rw [hsq]; simp only [ip, Pi.smul_apply, smul_eq_mul]
-      rw [show (fun x => c * ΨU x * (c * ΨU x)) = fun x => c ^ 2 * (ΨU x * ΨU x) from
-        funext fun x => by ring, integral_const_mul, hc2]
-      exact one_div_mul_cancel hpos.ne'
-    have hGS : IsGSN τ w ν (c • ΨU) := ⟨hcD, hcn, fun φ hφ hφn => by
-      rw [QMN_smul hw ν hUD, hQU, hc2]
-      have := hge φ hφ
-      rw [← hsq, hφn, mul_one] at this
-      field_simp; linarith⟩
-    refine not_ae_ne_of_zero_on hPV (fun x hx => ?_) (hucp _ hGS)
-    have hx0 : ¬ x 0 < t0 := by
-      have := hx 0 trivial; simp only [↓reduceIte] at this; exact not_lt.2 this.1.le
-    have hxU : x ∉ U := fun h => hx0 ((hmemU x).1 h 0)
-    simp [ΨU, hxU]
-  · -- `Ψ_U = 0`, so `Ψ = 0` on `U`
-    have hz : ΨU =ᵐ[μN n] 0 := by
-      have := (integral_eq_zero_iff_of_nonneg (fun x => mul_self_nonneg (ΨU x))
-        (int_mul_L2 hUD.1 hUD.1)).1 hzero.symm
-      filter_upwards [this] with x hx
-      exact mul_self_eq_zero.1 hx
-    have hucp' := hucp _ hΨ
-    have hP : μN n (Set.pi univ fun _ : Fin (n + 1) => Ioo 0 t0) = 0 := by
-      have : μN n {x | ¬ (Ψ x ≠ 0 ∧ ΨU x = 0)} = 0 := ae_iff.1 (hucp'.and hz)
-      refine measure_mono_null (fun x hx => ?_) this
-      intro ⟨h1, h2⟩
-      have hxU : x ∈ U := (hmemU x).2 fun i => (hx i trivial).2
-      simp only [ΨU, indicator_of_mem hxU] at h2
-      exact h1 h2
-    exact hPU.ne' hP
+  have hge : ∀ φ ∈ DomW τ n, E * ∫ x, φ x ^ 2 ∂μN n ≤ QMN τ w ν φ := fun φ hφ =>
+    EN_mul_le hw hΨ hφ
+  refine false_of_split ht0 hΨ.1 (by rw [hΨ.2.1]; exact one_pos) hUD rfl hQ
+    (by rw [hΨ.2.1, mul_one]) hge fun φ hφ hφ0 _ hQφ => ?_
+  -- the normalised `φ` is a ground state
+  have hpos : 0 < ∫ x, φ x ^ 2 ∂μN n := by
+    refine (integral_nonneg fun x => sq_nonneg (φ x)).lt_of_ne fun h => hφ0 ?_
+    have := (integral_eq_zero_iff_of_nonneg (fun x => sq_nonneg (φ x))
+      (by simpa [sq] using int_mul_L2 hφ.1 hφ.1)).1 h.symm
+    filter_upwards [this] with x hx
+    exact pow_eq_zero_iff two_ne_zero |>.1 hx
+  set c := 1 / √(∫ x, φ x ^ 2 ∂μN n)
+  have hc2 : c ^ 2 = 1 / ∫ x, φ x ^ 2 ∂μN n := by
+    rw [div_pow, Real.sq_sqrt hpos.le, one_pow]
+  have hGS : IsGSN τ w ν (c • φ) := by
+    refine ⟨Submodule.smul_mem _ c hφ, ?_, fun χ hχ hχn => ?_⟩
+    · simp only [Pi.smul_apply, smul_eq_mul, mul_pow]
+      rw [integral_const_mul, hc2, one_div_mul_cancel hpos.ne']
+    · rw [QMN_smul hw ν hφ, hQφ, hc2]
+      have := hge χ hχ
+      rw [hχn, mul_one] at this
+      field_simp; linarith
+  exact (hucp _ hGS).mono fun x hx h => hx (by simp [h])
 
 /-- **The density of a bosonic ground state of a measure potential is positive on `(0, 1)`.** -/
 theorem rhoHat_pos_bos (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ} (hΨ : IsGSN .bos w ν Ψ)

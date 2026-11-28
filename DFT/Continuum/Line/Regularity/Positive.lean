@@ -22,7 +22,8 @@ positive measure, contradicting unique continuation.
 
 * `bumpF`, `bumpP`; `integral_xi_eq_x0`; **`slab_small`**.
 * `Uset`, **`isWD_cutAll`**; **`cut_state`**: `Ψ_U` and `Ψ - Ψ_U` are `H¹₀` states with disjoint
-  supports and vanishing kinetic/interaction cross term.
+  supports and vanishing kinetic/interaction cross term; **`false_of_split`**: an energy that splits
+  over the two pieces contradicts unique continuation.
 * **`gs_profile_pos`**: `K > 0` on `(0, 1)`.
 * **`not_vrep_of_zero`**, **`sin_nrep_not_vrep`**: `2N sin²(2πt)/…` with its zero at `½` is
   `N`-representable but not `v`-representable, for any `N`.
@@ -337,6 +338,64 @@ theorem cut_state {τ : Stat} {w : Cfg n → ℝ} (hw : Continuous w) {Ψ : Cfg 
   simp only [hk, Finset.sum_const_zero, zero_add]
   exact integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])
 
+/-- **The split contradicts unique continuation**: if the energy `Q` splits over `Ψ_U = 1_U Ψ` and
+`Ψ - Ψ_U` and `Ψ ≠ 0` minimises `Q φ / ∫ φ²` with value `E`, then one of the two pieces is a
+minimiser vanishing on a set of positive measure. -/
+theorem false_of_split {τ : Stat} {Q : (Cfg n → ℝ) → ℝ} {E : ℝ} {Ψ ΨU : Cfg n → ℝ} {t0 : ℝ}
+    (ht0 : t0 ∈ Ioo (0 : ℝ) 1) (hΨ : Ψ ∈ DomW τ n) (hΨ0 : 0 < ∫ x, Ψ x ^ 2 ∂μN n)
+    (hUD : ΨU ∈ DomW τ n) (hU : ΨU = (Uset Finset.univ t0).indicator Ψ)
+    (hQ : Q Ψ = Q ΨU + Q (Ψ - ΨU)) (hE : Q Ψ = E * ∫ x, Ψ x ^ 2 ∂μN n)
+    (hge : ∀ φ ∈ DomW τ n, E * ∫ x, φ x ^ 2 ∂μN n ≤ Q φ)
+    (hucp : ∀ φ ∈ DomW τ n, ¬ φ =ᵐ[μN n] 0 →
+      (∀ χ ∈ DomW τ n, E * ∫ x, χ x ^ 2 ∂μN n ≤ Q χ) →
+      Q φ = E * ∫ x, φ x ^ 2 ∂μN n → ∀ᵐ x ∂μN n, φ x ≠ 0) : False := by
+  set U := Uset (Finset.univ : Finset (Fin (n + 1))) t0
+  have hmemU : ∀ x, x ∈ U ↔ ∀ i, x i < t0 := fun x => by
+    simp [U, Uset, HalfT]
+  set ΨV := Ψ - ΨU
+  have hVD : ΨV ∈ DomW τ n := (DomW τ n).sub_mem hΨ hUD
+  have hUV : ∀ x, ΨU x * ΨV x = 0 := fun x => by
+    by_cases hxU : x ∈ U <;> simp [ΨV, hU, U, hxU]
+  have hsq : ∫ x, Ψ x ^ 2 ∂μN n = ∫ x, ΨU x ^ 2 ∂μN n + ∫ x, ΨV x ^ 2 ∂μN n := by
+    have hi : ∀ {F : Cfg n → ℝ}, F ∈ DomW τ n → Integrable (fun x => F x ^ 2) (μN n) :=
+      fun hF => by simpa [sq] using int_mul_L2 hF.1 hF.1
+    rw [← integral_add (hi hUD) (hi hVD)]
+    refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+    have h := hUV x
+    have e : Ψ x = ΨU x + ΨV x := by simp [ΨV]
+    simp only [e]
+    nlinarith [h]
+  have h1 := hge ΨU hUD
+  have h2 := hge ΨV hVD
+  have hQU : Q ΨU = E * ∫ x, ΨU x ^ 2 ∂μN n := by
+    rw [hsq] at hE; linarith
+  have hQV : Q ΨV = E * ∫ x, ΨV x ^ 2 ∂μN n := by
+    rw [hsq] at hE; linarith
+  by_cases hz : ΨU =ᵐ[μN n] 0
+  · -- `Ψ_U = 0`, so `Ψ - Ψ_U` is a minimiser vanishing on `U`
+    have hV0 : ¬ ΨV =ᵐ[μN n] 0 := fun hV => by
+      have hΨz : (fun x => Ψ x ^ 2) =ᵐ[μN n] 0 := by
+        filter_upwards [hz, hV] with x h1 h2
+        have e : Ψ x = ΨU x + ΨV x := by simp [ΨV]
+        simp [e, h1, h2]
+      rw [integral_congr_ae hΨz] at hΨ0
+      simp at hΨ0
+    have hPU : 0 < μN n (Set.pi univ fun _ : Fin (n + 1) => Ioo 0 t0) :=
+      pos_measure_pi (fun _ => le_rfl) (fun _ => ht0.1) (fun _ => ht0.2.le)
+    refine not_ae_ne_of_zero_on hPU (fun x hx => ?_) (hucp ΨV hVD hV0 hge hQV)
+    have hxU : x ∈ U := (hmemU x).2 fun i => (hx i trivial).2
+    simp [ΨV, hU, U, hxU]
+  · -- `Ψ_U` is a minimiser vanishing on `{x₀ > t₀}`
+    have hPV : 0 < μN n (Set.pi univ fun j : Fin (n + 1) =>
+        Ioo (if j = 0 then t0 else 0) 1) :=
+      pos_measure_pi (fun j => by split_ifs <;> linarith [ht0.1])
+        (fun j => by split_ifs <;> linarith [ht0.2]) (fun _ => le_rfl)
+    refine not_ae_ne_of_zero_on hPV (fun x hx => ?_) (hucp ΨU hUD hz hge hQU)
+    have hx0 : ¬ x 0 < t0 := by
+      have := hx 0 trivial; simp only [↓reduceIte] at this; exact not_lt.2 this.1.le
+    have hxU : x ∉ U := fun h => hx0 ((hmemU x).1 h 0)
+    simp [hU, U, hxU]
+
 /-- **The density profile of an interacting ground state is positive on `(0, 1)`.** -/
 theorem gs_profile_pos (hws : ∀ σ x, w (pm σ x) = w x) {v : C01} {Ψ : Cfg n → ℝ}
     (hΨ : IsGS (settingW τ n w hw) v Ψ) :
@@ -367,75 +426,40 @@ theorem gs_profile_pos (hws : ∀ σ x, w (pm σ x) = w x) {v : C01} {Ψ : Cfg n
   have hKi : Integrable K vol01 := SturmLiouville.integrable_of_continuous (continuous_KS hcl)
   obtain ⟨hUD, hUV, hcross⟩ := cut_state hw hΨ.1 (fun v' => congrFun hρ v') hKi ht0
     (by positivity : (0 : ℝ) < η / 2) zero_le_one hKle
-  set U := Uset (Finset.univ : Finset (Fin (n + 1))) t0
-  have hmemU : ∀ x, x ∈ U ↔ ∀ i, x i < t0 := fun x => by
-    simp [U, Uset, HalfT]
-  set ΨU := U.indicator Ψ
-  set ΨV := Ψ - ΨU
-  have hVD : ΨV ∈ DomW τ n := (DomW τ n).sub_mem hΨ.1 hUD
-  have hsplit : Ψ = ΨU + (1 : ℝ) • ΨV := by simp [ΨV]
-  have hcross_h0 : (settingW τ n w hw).h0 ΨU ΨV = 0 := hcross
-  have hcross_pf : pf (settingW τ n w hw) v ΨU ΨV = 0 := by
-    change ∫ x, LN n v x * (ΨU x * ΨV x) ∂μN n = 0
-    exact integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])
-  have hcross_ip : ip (μ := μN n) ΨU ΨV = 0 :=
-    integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])
-  have hQ : Q (settingW τ n w hw) v Ψ =
-      Q (settingW τ n w hw) v ΨU + Q (settingW τ n w hw) v ΨV := by
-    rw [congrArg (Q (settingW τ n w hw) v) hsplit]
+  set ΨU := (Uset Finset.univ t0).indicator Ψ
+  set S := settingW τ n w hw
+  have hVD : Ψ - ΨU ∈ DomW τ n := (DomW τ n).sub_mem hΨ.1 hUD
+  have hsq : ∀ F : Cfg n → ℝ, ip (μ := μN n) F F = ∫ x, F x ^ 2 ∂μN n := fun F => by
+    simp only [ip, sq]
+  have hQ : Q S v Ψ = Q S v ΨU + Q S v (Ψ - ΨU) := by
+    have hcross_pf : pf S v ΨU (Ψ - ΨU) = 0 :=
+      integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp only [hUV x, mul_zero]; rfl)
+    rw [congrArg (Q S v) (show Ψ = ΨU + (1 : ℝ) • (Ψ - ΨU) by simp)]
     simp only [Q]
-    rw [h0_expand hUD hVD, pf_expand v hUD hVD, hcross_h0, hcross_pf]
+    rw [h0_expand hUD hVD, pf_expand v hUD hVD, show S.h0 ΨU (Ψ - ΨU) = 0 from hcross, hcross_pf]
     ring
-  have hip : ip (μ := μN n) Ψ Ψ = ip (μ := μN n) ΨU ΨU + ip (μ := μN n) ΨV ΨV := by
-    rw [congrArg (fun φ => ip (μ := μN n) φ φ) hsplit]
-    rw [ip_expand (S := settingW τ n w hw) hUD hVD, hcross_ip]; ring
-  -- Rayleigh quotients
+  -- the Rayleigh quotient `E`
   set p := ip (μ := μN n) Ψ Ψ
   have hp : 0 < p := hΨ.2.1
-  set E := Q (settingW τ n w hw) v Ψ / p
-  have hge : ∀ φ ∈ DomW τ n, E * ip (μ := μN n) φ φ ≤ Q (settingW τ n w hw) v φ := fun φ hφ => by
+  set E := Q S v Ψ / p
+  have hge : ∀ φ ∈ DomW τ n, E * ∫ x, φ x ^ 2 ∂μN n ≤ Q S v φ := fun φ hφ => by
     have := hΨ.2.2 φ hφ
-    rw [div_mul_eq_mul_div, div_le_iff₀ hp]
+    rw [← hsq, div_mul_eq_mul_div, div_le_iff₀ hp]
     linarith
-  have hEp : Q (settingW τ n w hw) v Ψ = E * p := by simp only [E]; field_simp
-  have h1 := hge ΨU hUD
-  have h2 := hge ΨV hVD
-  have hQU : Q (settingW τ n w hw) v ΨU = E * ip (μ := μN n) ΨU ΨU := by
-    rw [hQ, hip] at hEp; linarith
-  have hipU0 : 0 ≤ ip (μ := μN n) ΨU ΨU := integral_nonneg fun x => mul_self_nonneg _
-  -- sets of positive measure
-  have hPV : 0 < μN n (Set.pi univ fun j : Fin (n + 1) =>
-      Ioo (if j = 0 then t0 else 0) 1) :=
-    pos_measure_pi (fun j => by split_ifs <;> linarith [ht0.1])
-      (fun j => by split_ifs <;> linarith [ht0.2]) (fun _ => le_rfl)
-  have hPU : 0 < μN n (Set.pi univ fun _ : Fin (n + 1) => Ioo 0 t0) :=
-    pos_measure_pi (fun _ => le_rfl) (fun _ => ht0.1) (fun _ => ht0.2.le)
-  rcases hipU0.lt_or_eq with hpos | hzero
-  · -- `Ψ_U` is a ground state vanishing on `{x₀ > t₀}`
-    have hGS : IsGS (settingW τ n w hw) v ΨU := ⟨hUD, hpos, fun φ hφ => by
-      rw [hQU]
-      have := hge φ hφ
-      nlinarith⟩
-    refine not_ae_ne_of_zero_on hPV (fun x hx => ?_) (ucpW_cont (τ := τ) w hw v ΨU hGS)
-    have hx0 : ¬ x 0 < t0 := by
-      have := hx 0 trivial; simp only [↓reduceIte] at this; exact not_lt.2 this.1.le
-    have hxU : x ∉ U := fun h => hx0 ((hmemU x).1 h 0)
-    simp [ΨU, hxU]
-  · -- `Ψ_U = 0`, so `Ψ = 0` on `U`
-    have hz : ΨU =ᵐ[μN n] 0 := by
-      have := (integral_eq_zero_iff_of_nonneg (fun x => mul_self_nonneg (ΨU x))
-        (int_mul_L2 hUD.1 hUD.1)).1 hzero.symm
-      filter_upwards [this] with x hx
-      exact mul_self_eq_zero.1 hx
-    have hucp := ucpW_cont (τ := τ) w hw v Ψ hΨ
-    have hP : μN n (Set.pi univ fun _ : Fin (n + 1) => Ioo 0 t0) = 0 := by
-      have : μN n {x | ¬ (Ψ x ≠ 0 ∧ ΨU x = 0)} = 0 := ae_iff.1 (hucp.and hz)
-      refine measure_mono_null (fun x hx => ?_) this
-      intro ⟨h1, h2⟩
-      have hxU : x ∈ U := (hmemU x).2 fun i => (hx i trivial).2
-      simp only [ΨU, indicator_of_mem hxU] at h2
-      exact h1 h2
-    exact hPU.ne' hP
+  have hE : Q S v Ψ = E * ∫ x, Ψ x ^ 2 ∂μN n := by
+    rw [← hsq]; exact (div_mul_cancel₀ _ hp.ne').symm
+  refine false_of_split ht0 hΨ.1 (by rw [← hsq]; exact hp) hUD rfl hQ hE hge
+    fun φ hφ hφ0 _ hQφ => ucpW_cont (τ := τ) w hw v φ ⟨hφ, ?_, fun χ hχ => ?_⟩
+  · rw [hsq]
+    refine (integral_nonneg fun x => sq_nonneg (φ x)).lt_of_ne fun h => hφ0 ?_
+    have := (integral_eq_zero_iff_of_nonneg (fun x => sq_nonneg (φ x))
+      (by simpa [sq] using int_mul_L2 hφ.1 hφ.1)).1 h.symm
+    filter_upwards [this] with x hx
+    exact pow_eq_zero_iff two_ne_zero |>.1 hx
+  · rw [hsq, hsq, hQφ]
+    have h1 := hge χ hχ
+    have h0 : 0 ≤ ∫ x, φ x ^ 2 ∂μN n := integral_nonneg fun x => sq_nonneg _
+    nlinarith
 
 /-! ### Densities with an interior zero -/
 
