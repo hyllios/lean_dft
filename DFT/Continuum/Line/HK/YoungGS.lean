@@ -17,7 +17,7 @@ The chamber construction for the Young symmetry. For `Ψ ∈ DomWS (ymix a)` let
 * `sumY`: sums over the Young group, `isWDT_sumY` (any test class), `isWD_sumY`, `sumY_sort`
   (at an injective point of the cube only the sorting relabelling contributes);
 * `abs_PhiY`, `PhiBY_ae_eq_abs` (any test class `𝒯`, `Ψ ∈ DomTS 𝒯 (ymix a)`), `abs_DPhiYT_le`,
-  `PhiY_memT`, `h1T_PhiBY`, `isWDT_PhiBY`, `kinT_PhiY_le` (derivatives `DuYT`, `DPhiYT`,
+  `PhiY_memT`, `isWDT_PhiY`, `h1T_PhiBY`, `isWDT_PhiBY`, `kinT_PhiY_le` (derivatives `DuYT`, `DPhiYT`,
   `DPhiBYT`, given the chamber restriction of `Ψ` and the chain rule for `𝒯`); the Dirichlet
   names (`DuY`, `abs_DPhiY_le`, `PhiY_mem`, `kinW_PhiY_le`, ...) are their instances for
   `TestFam.all`;
@@ -265,6 +265,10 @@ private lemma sum_PhiYT (k : Fin (n + 1)) :
   isWDT_sumY sgn (fun _ _ => memLp_uYT hΨ) (fun σ _ => isWDT_uY hΨ hR h𝒯 (σ⁻¹ k))
 
 include hΨ hR h𝒯 in
+lemma isWDT_PhiY (k : Fin (n + 1)) : IsWDT 𝒯 k (PhiY a Ψ) (DPhiYT 𝒯 a Ψ k) :=
+  (sum_PhiYT hΨ hR h𝒯 k).2
+
+include hΨ hR h𝒯 in
 private lemma sum_PhiBYT (k : Fin (n + 1)) :
     MemLp (PhiBY a Ψ) 2 (μN n) ∧ IsWDT 𝒯 k (PhiBY a Ψ) (DPhiBYT 𝒯 a Ψ k) :=
   isWDT_sumY _ (fun _ _ => memLp_uYT hΨ) (fun σ _ => isWDT_uY hΨ hR h𝒯 (σ⁻¹ k))
@@ -303,21 +307,16 @@ section state
 variable {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomWS (ymix a))
 include hΨ
 
-lemma h1W_RY : H1W ((RY a n).indicator Ψ) :=
-  ⟨hΨ.1.indicator measurableSet_RY.nullMeasurableSet, fun k => ⟨_, isWD_RY hΨ k⟩⟩
-
-lemma memLp_uY : MemLp (uY a Ψ) 2 (μN n) := (h1W_RY hΨ).1.abs
+/-- **`Φ` is a state of mixed symmetry.** -/
+theorem PhiY_mem : PhiY a Ψ ∈ DomWS (ymix a) := PhiY_memT hΨ (isWD_RY hΨ) TestFam.hasChain_all
 
 lemma sum_PhiY (k : Fin (n + 1)) :
     MemLp (PhiY a Ψ) 2 (μN n) ∧ IsWD k (PhiY a Ψ) (DPhiY a Ψ k) :=
-  sum_PhiYT hΨ (isWD_RY hΨ) TestFam.hasChain_all k
+  ⟨(PhiY_mem hΨ).1, isWDT_PhiY hΨ (isWD_RY hΨ) TestFam.hasChain_all k⟩
 
 lemma sum_PhiBY (k : Fin (n + 1)) :
     MemLp (PhiBY a Ψ) 2 (μN n) ∧ IsWD k (PhiBY a Ψ) (DPhiBY a Ψ k) :=
   sum_PhiBYT hΨ (isWD_RY hΨ) TestFam.hasChain_all k
-
-/-- **`Φ` is a state of mixed symmetry.** -/
-theorem PhiY_mem : PhiY a Ψ ∈ DomWS (ymix a) := PhiY_memT hΨ (isWD_RY hΨ) TestFam.hasChain_all
 
 lemma h1W_PhiBY : H1W (PhiBY a Ψ) := h1T_PhiBY hΨ (isWD_RY hΨ) TestFam.hasChain_all
 
@@ -371,9 +370,6 @@ noncomputable def phiY (a : ℕ) (φ : Cfg n → ℝ) : Cfg n → ℝ := altY a 
 noncomputable def DphiYT (𝒯 : TestFam n) (a : ℕ) (φ : Cfg n → ℝ) (k : Fin (n + 1)) :
     Cfg n → ℝ :=
   sumY a sgn fun σ => (RY a n).indicator (dWT 𝒯 (σ⁻¹ k) φ)
-
-noncomputable def DphiY (a : ℕ) (φ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ :=
-  DphiYT (TestFam.all n) a φ k
 
 section testT
 

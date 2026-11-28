@@ -12,8 +12,8 @@ import DFT.Continuum.Line.Neumann.Half
 The chamber construction of `Line/YoungGS` for fermions (`a = N`, the whole symmetric group) with
 Neumann walls. For a fermionic Neumann state `Ψ` let `u = 1_R |Ψ|`, `Φ = Σ_σ sgn σ · u ∘ σ`
 (`PhiY`) and `B = Σ_σ u ∘ σ` (`PhiBY`, `= |Ψ|` a.e.). The pointwise definitions are those of
-`Line/YoungGS`; the derivatives are now Neumann weak derivatives (`DuYN`, `DPhiYN`, `DPhiBYN`,
-`DphiYN`: the instances of `DuYT`, ... for `TestFam.face`), and the statements about the
+`Line/YoungGS`; the derivatives are now Neumann weak derivatives (`DuYN`, `DPhiYN`, `DPhiBYN`:
+the instances of `DuYT`, ... for `TestFam.face`), and the statements about the
 pointwise bounds and the test functions are instances of the generic ones of `Line/YoungGS`.
 
 * `isWDN_sumY`;
@@ -61,26 +61,18 @@ section state
 variable {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomN .fer n)
 include hΨ
 
-lemma h1NW_RY : H1NW ((RY (n + 1) n).indicator Ψ) :=
-  ⟨hΨ.1.indicator measurableSet_RY.nullMeasurableSet, fun k => ⟨_, isWDN_RY hΨ k⟩⟩
-
-lemma memLp_uYN : MemLp (uY (n + 1) Ψ) 2 (μN n) := (h1NW_RY hΨ).1.abs
-
-lemma isWDN_uY (l : Fin (n + 1)) : IsWDN l (uY (n + 1) Ψ) (DuYN Ψ l) :=
-  TestFam.hasChain_face.abs (h1NW_RY hΨ) l
+/-- **`Φ` is a fermionic Neumann state.** -/
+theorem PhiY_memN : PhiY (n + 1) Ψ ∈ DomN .fer n :=
+  of_mem_ymix (PhiY_memT (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face)
 
 lemma sum_PhiYN (k : Fin (n + 1)) :
     MemLp (PhiY (n + 1) Ψ) 2 (μN n) ∧ IsWDN k (PhiY (n + 1) Ψ) (DPhiYN Ψ k) :=
-  isWDN_sumY sgn (fun _ _ => memLp_uYN hΨ) (fun σ _ => isWDN_uY hΨ (σ⁻¹ k))
+  ⟨(PhiY_memN hΨ).1, isWDT_PhiY (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face k⟩
 
 lemma sum_PhiBYN (k : Fin (n + 1)) :
     MemLp (PhiBY (n + 1) Ψ) 2 (μN n) ∧ IsWDN k (PhiBY (n + 1) Ψ) (DPhiBYN Ψ k) :=
   ⟨(h1T_PhiBY (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face).1,
     isWDT_PhiBY (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face k⟩
-
-/-- **`Φ` is a fermionic Neumann state.** -/
-theorem PhiY_memN : PhiY (n + 1) Ψ ∈ DomN .fer n :=
-  of_mem_ymix (PhiY_memT (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face)
 
 /-- **`B` is a bosonic Neumann state.** -/
 theorem PhiBY_memN : PhiBY (n + 1) Ψ ∈ DomN .bos n :=
@@ -124,9 +116,6 @@ theorem isGSNH_PhiY {w : Cfg n → ℝ} {v : PotH} {Ψ : Cfg n → ℝ} (hΨ : I
   exact ⟨hD, hn, fun Φ hΦ hΦn => hQ.trans (hΨ.2.2 Φ hΦ hΦn)⟩
 
 /-! ### Test functions of fermionic symmetry -/
-
-noncomputable def DphiYN (φ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ :=
-  DphiYT (TestFam.face n) (n + 1) φ k
 
 section test
 
