@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59758 lines.
+235 modules, 59689 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -328,7 +328,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Line.Neumann.Basis` | 356 | The cosine basis: Neumann walls |
-| `DFT.Continuum.Line.Neumann.Chain` | 340 | The chain rule with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Chain` | 243 | The chain rule with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Cpt` | 304 | Compactness, the ground-state energy, and the converse of Hellmann–Feynman |
 | `DFT.Continuum.Line.Neumann.Dens` | 360 | `√ρ ∈ H¹` for Neumann states |
 | `DFT.Continuum.Line.Neumann.DensD` | 270 | The derivative of a marginal |
@@ -395,7 +395,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Line.UCP.AbsW` | 190 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
-| `DFT.Continuum.Line.UCP.Chain` | 187 | The chain rule in `H¹₀` |
+| `DFT.Continuum.Line.UCP.Chain` | 215 | The chain rule in `H¹₀` |
 | `DFT.Continuum.Line.UCP.CollisionTrace` | 192 | Coordinate collision traces for weak Dirichlet states |
 | `DFT.Continuum.Line.UCP.Cut` | 201 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
 | `DFT.Continuum.Line.UCP.H1Approx` | 149 | Approximation of `H¹₀` states by `C²` states |
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78550 lines of Lean.
+Total: 78481 lines of Lean.
