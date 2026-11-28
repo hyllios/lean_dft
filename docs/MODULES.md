@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59403 lines.
+235 modules, 59282 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -314,7 +314,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.NGS` | 302 | `N`-particle ground states in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NHK` | 79 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
 | `DFT.Continuum.Line.MeasurePotential.NPos` | 202 | Bosonic ground-state densities of measure potentials are positive |
-| `DFT.Continuum.Line.MeasurePotential.NUcp` | 333 | Unique continuation for bosonic ground states of measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.NUcp` | 271 | Unique continuation for bosonic ground states of measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.Pair` | 426 | The pair-density operator for smooth states |
 | `DFT.Continuum.Line.MeasurePotential.PairLimit` | 596 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
 | `DFT.Continuum.Line.MeasurePotential.Pos` | 150 | Positive solutions are ground states (measure potentials, one particle) |
@@ -350,7 +350,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Slices` | 302 | Slices of smooth states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Spec` | 225 | Neumann orbitals for `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
-| `DFT.Continuum.Line.Neumann.Ucp` | 519 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.Neumann.Ucp` | 440 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Weak` | 182 | The `N`-particle state space with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Young` | 289 | The fermionic chamber state with Neumann walls |
 
@@ -401,7 +401,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.UCP.H1Approx` | 149 | Approximation of `H¹₀` states by `C²` states |
 | `DFT.Continuum.Line.UCP.HalfSpace` | 419 | Restricting `H¹₀` functions to a half-space |
 | `DFT.Continuum.Line.UCP.Invariant` | 416 | Translation-invariant sets are null or conull |
-| `DFT.Continuum.Line.UCP.LogEst` | 330 | The logarithmic estimate for nonnegative ground states |
+| `DFT.Continuum.Line.UCP.LogEst` | 350 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.UCP.Translate` | 165 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.UCP.ZeroSet` | 493 | The zero set of a nonnegative ground state is translation invariant |
 
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78195 lines of Lean.
+Total: 78074 lines of Lean.

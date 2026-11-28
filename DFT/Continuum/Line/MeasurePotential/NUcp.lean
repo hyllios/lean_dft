@@ -36,77 +36,15 @@ theorem log_estimate_core {u : Cfg n → ℝ} (hD : H1W u) (hu0 : ∀ᵐ x ∂μ
     (hlow : -K ≤ ∑ k, ∫ x, dW k u x * dW k (logTest η u ε) x ∂μN n) :
     ∑ k, ∫ x, (η x * (dW k u x / (u x + ε))) ^ 2 ∂μN n ≤
       4 * ∑ k, ∫ x, dk k η x ^ 2 ∂μN n + 2 * K := by
-  have hum := hD.1
-  set ζ : Cfg n → ℝ := fun x => η x * η x with hζdef
-  have hζ : ContDiff ℝ 1 ζ := hη.mul hη
-  have hζw : ∀ x k, (x k = 0 ∨ x k = 1) → ζ x = 0 := fun x k h => by simp [ζ, hηw x k h]
-  have hdζ : ∀ k x, dk k ζ x = 2 * η x * dk k η x := fun k x => by
-    rw [dk_mul (hη.differentiable one_ne_zero) (hη.differentiable one_ne_zero)]; ring
-  have hGc : Continuous (Gr ε) :=
-    continuous_iff_continuousAt.2 fun t => (hasDerivAt_Gr hε t).continuousAt
-  set g : Cfg n → ℝ := fun x => Gr ε (u x)
-  have hgL : MemLp g 2 (μN n) := MemLp.of_bound (hGc.comp_aestronglyMeasurable
-    hum.aestronglyMeasurable) (1 / ε) (ae_of_all _ fun x => by
-      rw [Real.norm_eq_abs]; exact abs_Gr_le hε _)
-  have hg : ∀ k, IsWD k g (fun x => 1 / (|u x| + ε) ^ 2 * dW k u x) := fun k =>
-    isWD_comp hD (hasDerivAt_Gr hε) (continuous_Gr' hε) (Gr'_le hε) Gr_zero k
-  set φ : Cfg n → ℝ := fun x => ε⁻¹ * ζ x + (-1) * (ζ x * g x)
-  have hφe : logTest η u ε = φ := rfl
-  rw [hφe] at hlow
-  have hL1 : MemLp (fun x => ε⁻¹ * ζ x) 2 (μN n) := memLp_cont (continuous_const.mul hζ.continuous)
-  have hL2 : MemLp (fun x => -1 * (ζ x * g x)) 2 (μN n) :=
-    (memLp_mul_cont hζ.continuous hgL).const_mul (-1)
-  have hφWD : ∀ k, IsWD k φ (fun x => ε⁻¹ * dk k ζ x +
-      (-1) * (ζ x * (1 / (|u x| + ε) ^ 2 * dW k u x) + dk k ζ x * g x)) := fun k =>
-    IsWD.add hL1 hL2 ((isWD_of_C1 hζ hζw k).const_mul ε⁻¹)
-      (((hg k).mul_C1 hgL hζ).const_mul (-1))
-  obtain ⟨Bη, hBη⟩ := ae_bound_cont hη.continuous
-  set A : Fin (n + 1) → Cfg n → ℝ := fun k x => η x * (dW k u x / (u x + ε))
-  have hAL : ∀ k, MemLp (A k) 2 (μN n) := fun k => by
-    refine (dW_spec (hD.2 k)).1.of_le_mul (c := Bη / ε) (hη.continuous.aemeasurable.mul
-      ((dW_spec (hD.2 k)).1.aestronglyMeasurable.aemeasurable.div
-        (hum.aestronglyMeasurable.aemeasurable.add_const ε))).aestronglyMeasurable ?_
-    filter_upwards [hBη, hu0] with x hx h0
-    have hp : 0 < u x + ε := by linarith
-    rw [Real.norm_eq_abs, Real.norm_eq_abs] at *
-    simp only [A, abs_mul, abs_div, abs_of_pos hp]
-    rw [mul_div_assoc', div_le_iff₀ hp]
-    have h1 : |η x| * |dW k u x| ≤ Bη * |dW k u x| :=
-      mul_le_mul_of_nonneg_right hx (abs_nonneg _)
-    have h2 : Bη / ε * |dW k u x| * ε ≤ Bη / ε * |dW k u x| * (u x + ε) :=
-      mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (div_nonneg ((abs_nonneg _).trans hx)
-        hε.le) (abs_nonneg _))
-    have h3 : Bη / ε * |dW k u x| * ε = Bη * |dW k u x| := by field_simp
-    linarith
-  have hdη : ∀ k, Continuous (dk k η) := fun k => continuous_dk_of_C1 hη k
-  have hpt : ∀ k, ∀ᵐ x ∂μN n, dW k u x * dW k φ x = 2 * (A k x * dk k η x) - A k x ^ 2 := by
-    intro k
-    filter_upwards [dW_ae_eq (hφWD k), hu0] with x hx h0
-    have hp : 0 < u x + ε := by linarith
-    rw [hx]
-    simp only [A, hdζ, g, ζ, Gr_of_nonneg h0, abs_of_nonneg h0]
-    field_simp
-    ring
-  have hk : ∀ k, ∫ x, dW k u x * dW k φ x ∂μN n =
-      2 * ∫ x, A k x * dk k η x ∂μN n - ∫ x, A k x ^ 2 ∂μN n := fun k => by
-    rw [integral_congr_ae (hpt k), integral_sub ((int_mul_cont (hAL k) (hdη k)).const_mul 2)
-      (hAL k).integrable_sq, integral_const_mul]
-  have hAB : ∀ k, ∫ x, A k x * dk k η x ∂μN n ≤
-      (1 / 4) * ∫ x, A k x ^ 2 ∂μN n + ∫ x, dk k η x ^ 2 ∂μN n := fun k => by
-    rw [← integral_const_mul, ← integral_add (f := fun x => 1 / 4 * A k x ^ 2)
-      (g := fun x => dk k η x ^ 2) ((hAL k).integrable_sq.const_mul _)
-      (integrableN ((hdη k).pow 2))]
-    refine integral_mono (int_mul_cont (hAL k) (hdη k))
-      (((hAL k).integrable_sq.const_mul _).add (integrableN ((hdη k).pow 2))) fun x => ?_
-    nlinarith [sq_nonneg (A k x - 2 * dk k η x)]
-  have hsum := Finset.sum_le_sum fun k (_ : k ∈ Finset.univ) => hAB k
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
-  have hid : ∑ k, ∫ x, dW k u x * dW k φ x ∂μN n =
-      2 * ∑ k, ∫ x, A k x * dk k η x ∂μN n - ∑ k, ∫ x, A k x ^ 2 ∂μN n := by
-    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun k _ => hk k
-  change ∑ k, ∫ x, A k x ^ 2 ∂μN n ≤ _
-  linarith
+  have hζw : ∀ x k, (x k = 0 ∨ x k = 1) → η x * η x = 0 := fun x k h => by simp [hηw x k h]
+  refine log_estimate_alg hD.1 hu0 (fun k => memLp_dW_H hD k) hη hε (hlow.trans_eq
+    (Finset.sum_congr rfl fun k _ => integral_congr_ae ?_))
+  have hφ : IsWD k (logTest η u ε) (logTestD η u (fun k => dW k u) ε k) :=
+    isWD_iff_isWDT.2 <| IsWDT.logTest hη hε hD.1 k
+      (isWD_iff_isWDT.1 (isWD_of_C1 (hη.mul hη) hζw k)) (isWD_iff_isWDT.1
+        (isWD_comp hD (hasDerivAt_Gr hε) (continuous_Gr' hε) (Gr'_le hε) Gr_zero k))
+  filter_upwards [dW_ae_eq hφ] with x hx
+  rw [hx]
 
 /-! ### Bounds on continuous functions from their integrals -/
 

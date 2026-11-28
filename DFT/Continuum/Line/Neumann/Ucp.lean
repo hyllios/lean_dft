@@ -140,24 +140,8 @@ end cutoffs
 /-- The logarithmic gradients are in `L²`. -/
 lemma memLp_logA {u : Cfg n → ℝ} (hD : u ∈ DomN .bos n) (hu0 : ∀ᵐ x ∂μN n, 0 ≤ u x)
     {η : Cfg n → ℝ} (hη : ContDiff ℝ 1 η) {ε : ℝ} (hε : 0 < ε) (k : Fin (n + 1)) :
-    MemLp (fun x => η x * (dWN k u x / (u x + ε))) 2 (μN n) := by
-  have hum := hD.1
-  obtain ⟨Bη, hBη⟩ := ae_bound_cont hη.continuous
-  refine (dWN_spec (hD.2.1 k)).1.of_le_mul (c := Bη / ε) (hη.continuous.aemeasurable.mul
-    ((dWN_spec (hD.2.1 k)).1.aestronglyMeasurable.aemeasurable.div
-      (hum.aestronglyMeasurable.aemeasurable.add_const ε))).aestronglyMeasurable ?_
-  filter_upwards [hBη, hu0] with x hx h0
-  have hp : 0 < u x + ε := by linarith
-  rw [Real.norm_eq_abs, Real.norm_eq_abs] at *
-  simp only [abs_mul, abs_div, abs_of_pos hp]
-  rw [mul_div_assoc', div_le_iff₀ hp]
-  have h1 : |η x| * |dWN k u x| ≤ Bη * |dWN k u x| :=
-    mul_le_mul_of_nonneg_right hx (abs_nonneg _)
-  have h2 : Bη / ε * |dWN k u x| * ε ≤ Bη / ε * |dWN k u x| * (u x + ε) :=
-    mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (div_nonneg ((abs_nonneg _).trans hx)
-      hε.le) (abs_nonneg _))
-  have h3 : Bη / ε * |dWN k u x| * ε = Bη * |dWN k u x| := by field_simp
-  linarith
+    MemLp (fun x => η x * (dWN k u x / (u x + ε))) 2 (μN n) :=
+  memLp_logGrad hD.1.aestronglyMeasurable (memLp_dWN (h1NW_of_mem hD) k) hu0 hη.continuous hε
 
 /-- **The logarithmic estimate from a lower bound** `-K ≤ Σ_k ∫ ∂ₖu ∂ₖφ`, `φ = logTest η u ε`. -/
 theorem log_estimate_coreN {u : Cfg n → ℝ} (hD : u ∈ DomN .bos n) (hu0 : ∀ᵐ x ∂μN n, 0 ≤ u x)
@@ -166,76 +150,14 @@ theorem log_estimate_coreN {u : Cfg n → ℝ} (hD : u ∈ DomN .bos n) (hu0 : �
     (hlow : -K ≤ ∑ k, ∫ x, dWN k u x * dWN k (logTest η u ε) x ∂μN n) :
     ∑ k, ∫ x, (η x * (dWN k u x / (u x + ε))) ^ 2 ∂μN n ≤
       4 * ∑ k, ∫ x, dk k η x ^ 2 ∂μN n + 2 * K := by
-  have hum := hD.1
-  set ζ : Cfg n → ℝ := fun x => η x * η x with hζdef
-  have hζ : ContDiff ℝ 1 ζ := hη.mul hη
-  have hdζ : ∀ k x, dk k ζ x = 2 * η x * dk k η x := fun k x => by
-    rw [dk_mul (hη.differentiable one_ne_zero) (hη.differentiable one_ne_zero)]; ring
-  have hGc : Continuous (Gr ε) :=
-    continuous_iff_continuousAt.2 fun t => (hasDerivAt_Gr hε t).continuousAt
-  set g : Cfg n → ℝ := fun x => Gr ε (u x)
-  have hgL : MemLp g 2 (μN n) := MemLp.of_bound (hGc.comp_aestronglyMeasurable
-    hum.aestronglyMeasurable) (1 / ε) (ae_of_all _ fun x => by
-      rw [Real.norm_eq_abs]; exact abs_Gr_le hε _)
-  have hg : ∀ k, IsWDN k g (fun x => 1 / (|u x| + ε) ^ 2 * dWN k u x) := fun k =>
-    isWDN_comp hD (hasDerivAt_Gr hε) (continuous_Gr' hε) (Gr'_le hε) Gr_zero k
-  set φ : Cfg n → ℝ := fun x => ε⁻¹ * ζ x + (-1) * (ζ x * g x)
-  have hφe : logTest η u ε = φ := rfl
-  rw [hφe] at hlow
-  have hL1 : MemLp (fun x => ε⁻¹ * ζ x) 2 (μN n) := memLp_cont (continuous_const.mul hζ.continuous)
-  have hL2 : MemLp (fun x => -1 * (ζ x * g x)) 2 (μN n) :=
-    (memLp_mul_cont hζ.continuous hgL).const_mul (-1)
-  have hφWD : ∀ k, IsWDN k φ (fun x => ε⁻¹ * dk k ζ x +
-      (-1) * (ζ x * (1 / (|u x| + ε) ^ 2 * dWN k u x) + dk k ζ x * g x)) := fun k =>
-    IsWDN.add hL1 hL2 ((isWDN_of_C1 hζ k).const_mul ε⁻¹)
-      (((hg k).mul_C1 hgL hζ).const_mul (-1))
-  obtain ⟨Bη, hBη⟩ := ae_bound_cont hη.continuous
-  set A : Fin (n + 1) → Cfg n → ℝ := fun k x => η x * (dWN k u x / (u x + ε))
-  have hAL : ∀ k, MemLp (A k) 2 (μN n) := fun k => by
-    refine (dWN_spec (hD.2.1 k)).1.of_le_mul (c := Bη / ε) (hη.continuous.aemeasurable.mul
-      ((dWN_spec (hD.2.1 k)).1.aestronglyMeasurable.aemeasurable.div
-        (hum.aestronglyMeasurable.aemeasurable.add_const ε))).aestronglyMeasurable ?_
-    filter_upwards [hBη, hu0] with x hx h0
-    have hp : 0 < u x + ε := by linarith
-    rw [Real.norm_eq_abs, Real.norm_eq_abs] at *
-    simp only [A, abs_mul, abs_div, abs_of_pos hp]
-    rw [mul_div_assoc', div_le_iff₀ hp]
-    have h1 : |η x| * |dWN k u x| ≤ Bη * |dWN k u x| :=
-      mul_le_mul_of_nonneg_right hx (abs_nonneg _)
-    have h2 : Bη / ε * |dWN k u x| * ε ≤ Bη / ε * |dWN k u x| * (u x + ε) :=
-      mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (div_nonneg ((abs_nonneg _).trans hx)
-        hε.le) (abs_nonneg _))
-    have h3 : Bη / ε * |dWN k u x| * ε = Bη * |dWN k u x| := by field_simp
-    linarith
-  have hdη : ∀ k, Continuous (dk k η) := fun k => continuous_dk_of_C1 hη k
-  have hpt : ∀ k, ∀ᵐ x ∂μN n, dWN k u x * dWN k φ x = 2 * (A k x * dk k η x) - A k x ^ 2 := by
-    intro k
-    filter_upwards [dWN_ae_eq (hφWD k), hu0] with x hx h0
-    have hp : 0 < u x + ε := by linarith
-    rw [hx]
-    simp only [A, hdζ, g, ζ, Gr_of_nonneg h0, abs_of_nonneg h0]
-    field_simp
-    ring
-  have hk : ∀ k, ∫ x, dWN k u x * dWN k φ x ∂μN n =
-      2 * ∫ x, A k x * dk k η x ∂μN n - ∫ x, A k x ^ 2 ∂μN n := fun k => by
-    rw [integral_congr_ae (hpt k), integral_sub ((int_mul_cont (hAL k) (hdη k)).const_mul 2)
-      (hAL k).integrable_sq, integral_const_mul]
-  have hAB : ∀ k, ∫ x, A k x * dk k η x ∂μN n ≤
-      (1 / 4) * ∫ x, A k x ^ 2 ∂μN n + ∫ x, dk k η x ^ 2 ∂μN n := fun k => by
-    rw [← integral_const_mul, ← integral_add (f := fun x => 1 / 4 * A k x ^ 2)
-      (g := fun x => dk k η x ^ 2) ((hAL k).integrable_sq.const_mul _)
-      (integrableN ((hdη k).pow 2))]
-    refine integral_mono (int_mul_cont (hAL k) (hdη k))
-      (((hAL k).integrable_sq.const_mul _).add (integrableN ((hdη k).pow 2))) fun x => ?_
-    nlinarith [sq_nonneg (A k x - 2 * dk k η x)]
-  have hsum := Finset.sum_le_sum fun k (_ : k ∈ Finset.univ) => hAB k
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
-  have hid : ∑ k, ∫ x, dWN k u x * dWN k φ x ∂μN n =
-      2 * ∑ k, ∫ x, A k x * dk k η x ∂μN n - ∑ k, ∫ x, A k x ^ 2 ∂μN n := by
-    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun k _ => hk k
-  change ∑ k, ∫ x, A k x ^ 2 ∂μN n ≤ _
-  linarith
+  refine log_estimate_alg hD.1 hu0 (fun k => memLp_dWN (h1NW_of_mem hD) k) hη hε (hlow.trans_eq
+    (Finset.sum_congr rfl fun k _ => integral_congr_ae ?_))
+  have hφ : IsWDN k (logTest η u ε) (logTestD η u (fun k => dWN k u) ε k) :=
+    isWDN_iff_isWDT.2 <| IsWDT.logTest hη hε hD.1 k
+      (isWDN_iff_isWDT.1 (isWDN_of_C1 (hη.mul hη) k)) (isWDN_iff_isWDT.1
+        (isWDN_comp hD (hasDerivAt_Gr hε) (continuous_Gr' hε) (Gr'_le hε) Gr_zero k))
+  filter_upwards [dWN_ae_eq hφ] with x hx
+  rw [hx]
 
 /-- The test function `logTest η u ε` is a bosonic Neumann state. -/
 lemma logTest_memN {u : Cfg n → ℝ} (hu : u ∈ DomN .bos n) {η : Cfg n → ℝ}
@@ -247,13 +169,12 @@ lemma logTest_memN {u : Cfg n → ℝ} (hu : u ∈ DomN .bos n) {η : Cfg n → 
   have hgL : MemLp (fun x => Gr ε (u x)) 2 (μN n) := MemLp.of_bound
     (hGc.comp_aestronglyMeasurable hu.1.aestronglyMeasurable) (1 / ε)
     (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact abs_Gr_le hε _)
-  have hL1 : MemLp (fun x => ε⁻¹ * (η x * η x)) 2 (μN n) :=
-    memLp_cont (continuous_const.mul hζ.continuous)
-  have hL2 : MemLp (fun x => -1 * (η x * η x * Gr ε (u x))) 2 (μN n) :=
-    (memLp_mul_cont hζ.continuous hgL).const_mul (-1)
-  refine ⟨hL1.add hL2, fun k => ⟨_, IsWDN.add hL1 hL2 ((isWDN_of_C1 hζ k).const_mul ε⁻¹)
-    (((isWDN_comp hu (hasDerivAt_Gr hε) (continuous_Gr' hε) (Gr'_le hε) Gr_zero
-      k).mul_C1 hgL hζ).const_mul (-1))⟩, fun σ _ => ?_⟩
+  refine ⟨(memLp_cont (continuous_const.mul hζ.continuous)).add
+    ((memLp_mul_cont hζ.continuous hgL).const_mul (-1)),
+    fun k => ⟨_, isWDN_iff_isWDT.2 <| IsWDT.logTest (D := fun k => dWN k u) hη hε hu.1 k
+      (isWDN_iff_isWDT.1 (isWDN_of_C1 hζ k)) (isWDN_iff_isWDT.1
+        (isWDN_comp hu (hasDerivAt_Gr hε) (continuous_Gr' hε) (Gr'_le hε) Gr_zero k))⟩,
+    fun σ _ => ?_⟩
   filter_upwards [hu.2.2 σ trivial] with x hx
   simp only [ch_bos, one_mul] at hx ⊢
   simp only [logTest, hηs, hx]
