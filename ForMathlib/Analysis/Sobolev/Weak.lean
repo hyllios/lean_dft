@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import ForMathlib.Basic.Real.Sign
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -20,7 +21,7 @@ A first layer of Sobolev theory on open subsets `U` of `ℝ × ℝ`, real-valued
 * `hasWeakDeriv_of_contDiff`: classical derivatives of `C¹` functions are weak derivatives.
 * `HasWeakDeriv.add`, `HasWeakDeriv.const_mul`, `hasWeakDeriv_of_tendsto`.
 * `hasWeakDeriv_abs`: **the chain rule for `|f|`**: for `C¹` `f`, `|f|` has weak derivative
-  `sgn(f) ∂_m f` (smoothing `|f|` by `√(f² + ε²)` and dominated convergence).
+  `sign(f) ∂_m f` (smoothing `|f|` by `√(f² + ε²)` and dominated convergence).
 * `sq_weak_abs_le`, `kato_energy`: **Kato's inequality** `|∂_m |f|| ≤ |∂_m f|`, so the kinetic
   energy of `|f|` is at most that of `f`: the first step of the Perron–Frobenius argument for
   bosons.
@@ -46,23 +47,10 @@ def HasWeakDeriv (U : Set (ℝ × ℝ)) (m : ℝ × ℝ) (f g : ℝ × ℝ → �
   LocallyIntegrableOn f U ∧ LocallyIntegrableOn g U ∧
     ∀ φ, IsTest U φ → ∫ p, f p * fderiv ℝ φ p m = -∫ p, g p * φ p
 
-/-- The sign function. -/
-noncomputable def sgn (x : ℝ) : ℝ := if 0 < x then 1 else if x < 0 then -1 else 0
-
-lemma sgn_mul_self (x : ℝ) : sgn x * x = |x| := by
-  unfold sgn
-  split_ifs with h1 h2
-  · rw [one_mul, abs_of_pos h1]
-  · rw [abs_of_neg h2]; ring
-  · have : x = 0 := le_antisymm (not_lt.mp h1) (not_lt.mp h2); simp [this]
-
-lemma abs_sgn_le (x : ℝ) : |sgn x| ≤ 1 := by
-  unfold sgn; split_ifs <;> simp
-
-lemma measurable_sgn : Measurable sgn := by
-  unfold sgn
-  exact Measurable.ite (measurableSet_lt measurable_const measurable_id) measurable_const
-    (Measurable.ite (measurableSet_lt measurable_id measurable_const) measurable_const
+lemma _root_.Real.measurable_sign : Measurable Real.sign := by
+  unfold Real.sign
+  exact Measurable.ite (measurableSet_lt measurable_id measurable_const) measurable_const
+    (Measurable.ite (measurableSet_lt measurable_const measurable_id) measurable_const
       measurable_const)
 
 section integrability
@@ -191,21 +179,15 @@ lemma tendsto_sqrt_eps (x : ℝ) :
   have h2 := ((h.pow 2).const_add (x ^ 2)).sqrt
   simpa [Real.sqrt_sq_eq_abs] using h2
 
-lemma sgn_eq_div {x : ℝ} (hx : x ≠ 0) : sgn x = x / |x| := by
-  rcases lt_or_gt_of_ne hx with h | h
-  · have h1 : ¬ 0 < x := not_lt.mpr h.le
-    simp only [abs_of_neg h, sgn, h1, h, ↓reduceIte, div_neg, div_self hx]
-  · simp only [abs_of_pos h, sgn, h, ↓reduceIte, div_self hx]
-
 lemma tendsto_ratio_eps (x : ℝ) :
-    Tendsto (fun n : ℕ => x / √(x ^ 2 + (1 / ((n : ℝ) + 1)) ^ 2)) atTop (𝓝 (sgn x)) := by
+    Tendsto (fun n : ℕ => x / √(x ^ 2 + (1 / ((n : ℝ) + 1)) ^ 2)) atTop (𝓝 (Real.sign x)) := by
   rcases eq_or_ne x 0 with hx | hx
   · subst hx
-    have : sgn 0 = 0 := by simp [sgn]
+    have : Real.sign 0 = 0 := Real.sign_zero
     rw [this]
     simp only [zero_div]
     exact tendsto_const_nhds
-  · rw [sgn_eq_div hx]
+  · rw [Real.sign_eq_div_abs hx]
     exact tendsto_const_nhds.div (tendsto_sqrt_eps x) (abs_ne_zero.mpr hx)
 
 lemma abs_ratio_le (x ε : ℝ) (hε : 0 < ε) : |x / √(x ^ 2 + ε ^ 2)| ≤ 1 := by
@@ -217,9 +199,9 @@ lemma sqrt_le_abs_add (x ε : ℝ) (hε : 0 < ε) : √(x ^ 2 + ε ^ 2) ≤ |x| 
   rw [Real.sqrt_le_left (by positivity)]
   nlinarith [abs_nonneg x, sq_abs x]
 
-/-- **Chain rule for `|f|`.** For `C¹` `f`, `|f|` has weak derivative `sgn(f) ∂_m f`. -/
+/-- **Chain rule for `|f|`.** For `C¹` `f`, `|f|` has weak derivative `sign(f) ∂_m f`. -/
 theorem hasWeakDeriv_abs {f : ℝ × ℝ → ℝ} (hf : ContDiff ℝ 1 f) (m : ℝ × ℝ) :
-    HasWeakDeriv U m (fun p => |f p|) (fun p => sgn (f p) * fderiv ℝ f p m) := by
+    HasWeakDeriv U m (fun p => |f p|) (fun p => Real.sign (f p) * fderiv ℝ f p m) := by
   set ε : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
   have hε : ∀ n, 0 < ε n := fun n => by simp only [ε]; positivity
   have hfd : Continuous fun p => fderiv ℝ f p m :=
@@ -230,12 +212,12 @@ theorem hasWeakDeriv_abs {f : ℝ × ℝ → ℝ} (hf : ContDiff ℝ 1 f) (m : �
     ?_ (fun φ hφ => ?_) (fun φ hφ => ?_)
   · have := hasWeakDeriv_of_contDiff (U := U) (contDiff_smooth_abs hf (hε n)) m
     simpa only [fderiv_smooth_abs hf (hε n)] using this
-  · -- `sgn(f) ∂f` is locally integrable on `U`: bounded by `|∂f|` and measurable
+  · -- `sign(f) ∂f` is locally integrable on `U`: bounded by `|∂f|` and measurable
     refine (hfd.locallyIntegrable.locallyIntegrableOn U).mono
-      (((measurable_sgn.comp hf.continuous.measurable).mul hfd.measurable).aestronglyMeasurable)
+      (((Real.measurable_sign.comp hf.continuous.measurable).mul hfd.measurable).aestronglyMeasurable)
       (ae_of_all _ fun p => ?_)
     simp only [Real.norm_eq_abs, abs_mul]
-    exact mul_le_of_le_one_left (abs_nonneg _) (abs_sgn_le _)
+    exact mul_le_of_le_one_left (abs_nonneg _) (Real.abs_sign_le_one _)
   · -- dominated convergence for `∫ F_n ∂φ`
     have hloc : LocallyIntegrableOn (fun p => |f p| + 1) U :=
       ((continuous_abs.comp hf.continuous).add continuous_const).locallyIntegrable
@@ -271,18 +253,18 @@ theorem hasWeakDeriv_abs {f : ℝ × ℝ → ℝ} (hf : ContDiff ℝ 1 f) (m : �
 
 /-- **Kato's inequality**: the weak derivative of `|f|` is pointwise bounded by `|∂f|`. -/
 theorem sq_weak_abs_le (f : ℝ × ℝ → ℝ) (m : ℝ × ℝ) (p : ℝ × ℝ) :
-    (sgn (f p) * fderiv ℝ f p m) ^ 2 ≤ (fderiv ℝ f p m) ^ 2 := by
+    (Real.sign (f p) * fderiv ℝ f p m) ^ 2 ≤ (fderiv ℝ f p m) ^ 2 := by
   rw [mul_pow]
-  have h := abs_sgn_le (f p)
-  have h2 : sgn (f p) ^ 2 ≤ 1 := by
-    rw [← sq_abs]; nlinarith [abs_nonneg (sgn (f p))]
+  have h := Real.abs_sign_le_one (f p)
+  have h2 : Real.sign (f p) ^ 2 ≤ 1 := by
+    rw [← sq_abs]; nlinarith [abs_nonneg (Real.sign (f p))]
   nlinarith [sq_nonneg (fderiv ℝ f p m)]
 
 /-- **Kato's inequality, integrated**: on any compact set, the kinetic energy of `|f|` (through its
 weak derivative) is at most that of `f`. -/
 theorem kato_energy {f : ℝ × ℝ → ℝ} (hf : ContDiff ℝ 1 f) (m : ℝ × ℝ) {K : Set (ℝ × ℝ)}
     (hK : IsCompact K) :
-    ∫ p in K, (sgn (f p) * fderiv ℝ f p m) ^ 2 ≤ ∫ p in K, (fderiv ℝ f p m) ^ 2 := by
+    ∫ p in K, (Real.sign (f p) * fderiv ℝ f p m) ^ 2 ≤ ∫ p in K, (fderiv ℝ f p m) ^ 2 := by
   have hfd : Continuous fun p => fderiv ℝ f p m :=
     (hf.continuous_fderiv one_ne_zero).clm_apply continuous_const
   exact integral_mono_of_nonneg (ae_of_all _ fun p => sq_nonneg _)

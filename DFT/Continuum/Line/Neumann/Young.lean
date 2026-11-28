@@ -52,7 +52,7 @@ lemma isWDN_sumY {a : ℕ} (c : Equiv.Perm (Fin (n + 1)) → ℝ)
 
 /-- The Neumann weak derivatives of `u = 1_R |Ψ|`. -/
 noncomputable def DuYN (Ψ : Cfg n → ℝ) (l : Fin (n + 1)) (x : Cfg n) : ℝ :=
-  rsgn ((RY (n + 1) n).indicator Ψ x) * dWN l ((RY (n + 1) n).indicator Ψ) x
+  Real.sign ((RY (n + 1) n).indicator Ψ x) * dWN l ((RY (n + 1) n).indicator Ψ) x
 
 noncomputable def DPhiYN (Ψ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ :=
   sumY (n + 1) sgn fun σ => DuYN Ψ (σ⁻¹ k)
@@ -62,7 +62,7 @@ noncomputable def DPhiBYN (Ψ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ
 
 lemma DuYN_of_notMem {Ψ : Cfg n → ℝ} {y : Cfg n} (hy : y ∉ RY (n + 1) n) (l : Fin (n + 1)) :
     DuYN Ψ l y = 0 := by
-  simp [DuYN, indicator_of_notMem hy, rsgn]
+  simp [DuYN, indicator_of_notMem hy, Real.sign]
 
 lemma sorted_YN {Ψ : Cfg n → ℝ} {x : Cfg n} (hx : x ∈ Cube n) (hinj : Function.Injective x)
     {σ : Equiv.Perm (Fin (n + 1))} (hσ : YG (n + 1) σ) (hσR : pm σ x ∈ RY (n + 1) n)
@@ -134,12 +134,12 @@ lemma ae_abs_DuYN_pm : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), ∀
   filter_upwards [ae_pm hd σ] with x hx
   simp only [DuYN]
   rw [hx, abs_mul]
-  have hs : |rsgn ((RY (n + 1) n).indicator Ψ (pm σ x))| ≤ 1 := abs_rsgn_le _
+  have hs : |Real.sign ((RY (n + 1) n).indicator Ψ (pm σ x))| ≤ 1 := Real.abs_sign_le_one _
   have hi : |(RY (n + 1) n).indicator (dWN l Ψ) (pm σ x)| ≤ |dWN l Ψ (pm σ x)| := by
     by_cases h : pm σ x ∈ RY (n + 1) n
     · rw [indicator_of_mem h]
     · rw [indicator_of_notMem h, abs_zero]; exact abs_nonneg _
-  calc |rsgn ((RY (n + 1) n).indicator Ψ (pm σ x))| *
+  calc |Real.sign ((RY (n + 1) n).indicator Ψ (pm σ x))| *
         |(RY (n + 1) n).indicator (dWN l Ψ) (pm σ x)|
       ≤ 1 * |dWN l Ψ (pm σ x)| := mul_le_mul hs hi (abs_nonneg _) zero_le_one
     _ = _ := one_mul _

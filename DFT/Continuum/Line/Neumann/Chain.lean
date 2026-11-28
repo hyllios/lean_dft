@@ -214,9 +214,9 @@ theorem isWDN_comp {G G' : ℝ → ℝ}
   congr 1
   exact integral_congr_ae (ae_of_all _ fun x => by simp only [g2]; ring)
 
-/-- **`|Φ|` has Neumann weak derivatives `rsgn(Φ) ∂ₖΦ`.** -/
+/-- **`|Φ|` has Neumann weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
 theorem isWDN_abs (k : Fin (n + 1)) :
-    IsWDN k (fun x => |Φ x|) (fun x => rsgn (Φ x) * dWN k Φ x) := by
+    IsWDN k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dWN k Φ x) := by
   set ε : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
   have hε : ∀ j, 0 < ε j := fun j => by positivity
   have hW := dWN_spec (hΦ.2.1 k)
@@ -225,13 +225,13 @@ theorem isWDN_abs (k : Fin (n + 1)) :
     fun j => isWDN_comp hΦ (hasDerivAt_Geps (hε j)) (continuous_Geps' (hε j))
       (abs_Geps'_le (hε j)) (Geps_zero (hε j)) k
   have hlimD : ∀ x, Tendsto (fun j => Geps' (ε j) (Φ x) * dWN k Φ x) atTop
-      (𝓝 (rsgn (Φ x) * dWN k Φ x)) := fun x => (tendsto_Geps' (Φ x)).mul_const _
-  have hmeas : AEStronglyMeasurable (fun x => rsgn (Φ x) * dWN k Φ x) (μN n) :=
+      (𝓝 (Real.sign (Φ x) * dWN k Φ x)) := fun x => (tendsto_Geps' (Φ x)).mul_const _
+  have hmeas : AEStronglyMeasurable (fun x => Real.sign (Φ x) * dWN k Φ x) (μN n) :=
     aestronglyMeasurable_of_tendsto_ae atTop (fun j => (hcomp j).1.aestronglyMeasurable)
       (ae_of_all _ hlimD)
   refine ⟨hW.1.of_le_mul (c := 1) hmeas (ae_of_all _ fun x => by
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul]
-    exact mul_le_mul_of_nonneg_right (abs_rsgn_le _) (abs_nonneg _)), fun φ hφ => ?_⟩
+    exact mul_le_mul_of_nonneg_right (Real.abs_sign_le_one _) (abs_nonneg _)), fun φ hφ => ?_⟩
   have hdφ := continuous_dk_of_C1 hφ.1 k
   have hlhs : Tendsto (fun j => ∫ x, Geps (ε j) (Φ x) * dk k φ x ∂μN n) atTop
       (𝓝 (∫ x, |Φ x| * dk k φ x ∂μN n)) := by
@@ -245,7 +245,7 @@ theorem isWDN_abs (k : Fin (n + 1)) :
     · rw [Real.norm_eq_abs, abs_mul]
       exact mul_le_mul_of_nonneg_right (abs_Geps_le (hε j) _) (abs_nonneg _)
   have hrhs : Tendsto (fun j => ∫ x, Geps' (ε j) (Φ x) * dWN k Φ x * φ x ∂μN n) atTop
-      (𝓝 (∫ x, rsgn (Φ x) * dWN k Φ x * φ x ∂μN n)) := by
+      (𝓝 (∫ x, Real.sign (Φ x) * dWN k Φ x * φ x ∂μN n)) := by
     refine tendsto_integral_of_dominated_convergence (fun x => |dWN k Φ x| * |φ x|)
       (fun j => ((hcomp j).1.aestronglyMeasurable.mul hφ.1.continuous.aestronglyMeasurable)) ?_
       (fun j => ae_of_all _ fun x => ?_) (ae_of_all _ fun x => (hlimD x).mul_const _)
@@ -274,20 +274,19 @@ theorem kinN_abs_le {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) : kinN (fun x 
   have hd := dWN_ae_eq (isWDN_abs hΦ k)
   have hm := memLp_dWN (h1NW_of_mem hΦ) k
   have e : ∫ x, dWN k (fun x => |Φ x|) x * dWN k (fun x => |Φ x|) x ∂μN n =
-      ∫ x, (rsgn (Φ x) * dWN k Φ x) * (rsgn (Φ x) * dWN k Φ x) ∂μN n :=
+      ∫ x, (Real.sign (Φ x) * dWN k Φ x) * (Real.sign (Φ x) * dWN k Φ x) ∂μN n :=
     integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx])
   rw [e]
   refine integral_mono_of_nonneg (ae_of_all _ fun x => mul_self_nonneg _) (int_mul_L2 hm hm)
     (ae_of_all _ fun x => ?_)
-  have h1 : rsgn (Φ x) * rsgn (Φ x) ≤ 1 := by
-    have := abs_rsgn_le (Φ x)
-    nlinarith [abs_mul_abs_self (rsgn (Φ x)), abs_nonneg (rsgn (Φ x))]
+  have h1 : Real.sign (Φ x) * Real.sign (Φ x) ≤ 1 := by
+    have := Real.abs_sign_le_one (Φ x)
+    nlinarith [abs_mul_abs_self (Real.sign (Φ x)), abs_nonneg (Real.sign (Φ x))]
   have h2 := mul_self_nonneg (dWN k Φ x)
-  calc rsgn (Φ x) * dWN k Φ x * (rsgn (Φ x) * dWN k Φ x) =
-      (rsgn (Φ x) * rsgn (Φ x)) * (dWN k Φ x * dWN k Φ x) := by ring
+  calc Real.sign (Φ x) * dWN k Φ x * (Real.sign (Φ x) * dWN k Φ x) =
+      (Real.sign (Φ x) * Real.sign (Φ x)) * (dWN k Φ x * dWN k Φ x) := by ring
     _ ≤ 1 * (dWN k Φ x * dWN k Φ x) := mul_le_mul_of_nonneg_right h1 h2
     _ = _ := one_mul _
-
 
 /-- The trivial symmetry type: no constraint. -/
 def symT1 (n : ℕ) : Sine.SymT n := ⟨fun σ => σ = 1, fun _ => 1⟩

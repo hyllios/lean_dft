@@ -91,7 +91,7 @@ noncomputable def uY (a : ℕ) (Ψ : Cfg n → ℝ) (x : Cfg n) : ℝ := |(RY a 
 
 /-- Its weak derivatives. -/
 noncomputable def DuY (a : ℕ) (Ψ : Cfg n → ℝ) (l : Fin (n + 1)) (x : Cfg n) : ℝ :=
-  rsgn ((RY a n).indicator Ψ x) * dW l ((RY a n).indicator Ψ) x
+  Real.sign ((RY a n).indicator Ψ x) * dW l ((RY a n).indicator Ψ) x
 
 /-- `Φ = Σ_{σ ∈ YG a} sgn σ · u ∘ σ`. -/
 noncomputable def PhiY (a : ℕ) (Ψ : Cfg n → ℝ) : Cfg n → ℝ := altY a (uY a Ψ)
@@ -110,7 +110,7 @@ noncomputable def sgnY (a : ℕ) : Cfg n → ℝ := sumY a sgn fun _ => (RY a n)
 
 lemma uY_of_notMem {Ψ : Cfg n → ℝ} {y : Cfg n} (hy : y ∉ RY a n) :
     uY a Ψ y = 0 ∧ ∀ l, DuY a Ψ l y = 0 := by
-  simp [uY, DuY, indicator_of_notMem hy, rsgn]
+  simp [uY, DuY, indicator_of_notMem hy, Real.sign]
 
 /-- The sorted forms. -/
 lemma sorted_Y {Ψ : Cfg n → ℝ} {x : Cfg n} (hx : x ∈ Cube n) (hinj : Function.Injective x)
@@ -189,12 +189,12 @@ lemma ae_abs_DuY_pm : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), ∀ 
   filter_upwards [ae_pm hd σ] with x hx
   simp only [DuY]
   rw [hx, abs_mul]
-  have hs : |rsgn ((RY a n).indicator Ψ (pm σ x))| ≤ 1 := abs_rsgn_le _
+  have hs : |Real.sign ((RY a n).indicator Ψ (pm σ x))| ≤ 1 := Real.abs_sign_le_one _
   have hi : |(RY a n).indicator (dW l Ψ) (pm σ x)| ≤ |dW l Ψ (pm σ x)| := by
     by_cases h : pm σ x ∈ RY a n
     · rw [indicator_of_mem h]
     · rw [indicator_of_notMem h, abs_zero]; exact abs_nonneg _
-  calc |rsgn ((RY a n).indicator Ψ (pm σ x))| * |(RY a n).indicator (dW l Ψ) (pm σ x)|
+  calc |Real.sign ((RY a n).indicator Ψ (pm σ x))| * |(RY a n).indicator (dW l Ψ) (pm σ x)|
       ≤ 1 * |dW l Ψ (pm σ x)| := mul_le_mul hs hi (abs_nonneg _) zero_le_one
     _ = _ := one_mul _
 

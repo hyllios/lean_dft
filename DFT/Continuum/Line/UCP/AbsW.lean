@@ -4,16 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.UCP.Chain
+import ForMathlib.Basic.Real.Sign
 
 /-!
 # `|Φ|` in `H¹₀` and the first Perron–Frobenius step
 
-For `Φ ∈ H¹₀`, `|Φ| ∈ H¹₀` with weak derivatives `rsgn(Φ) ∂ₖΦ` (`isWD_abs`): apply the chain rule
+For `Φ ∈ H¹₀`, `|Φ| ∈ H¹₀` with weak derivatives `Real.sign(Φ) ∂ₖΦ` (`isWD_abs`): apply the chain rule
 (`isWD_comp`) to `G_ε(t) = √(t² + ε²) - ε` and let `ε → 0` by dominated convergence. Hence the
 kinetic energy of `|Φ|` is at most that of `Φ` (`kinW_abs_le`), and for bosons `|Ψ|` is a ground
 state whenever `Ψ` is (`isGS_abs`).
 
-* `rsgn`, `Geps`, `Geps'`: the sign function and the smoothings of `|t|`.
+* `Geps`, `Geps'`: the smoothings of `|t|` (the sign is Mathlib's `Real.sign`).
 * **`isWD_abs`**, `abs_mem_DomW` (`|Φ|` is a bosonic `H¹₀` state for either statistics),
   `kinW_abs_le`, **`isGS_abs`**.
 -/
@@ -23,19 +24,6 @@ namespace DFT.Continuum.Line
 open MeasureTheory Set SturmLiouville Real Filter Topology
 
 variable {n : ℕ} {τ : Stat}
-
-/-- The sign function. -/
-noncomputable def rsgn (t : ℝ) : ℝ := if 0 < t then 1 else if t < 0 then -1 else 0
-
-lemma abs_rsgn_le (t : ℝ) : |rsgn t| ≤ 1 := by
-  unfold rsgn; split_ifs <;> norm_num
-
-lemma rsgn_mul_self (t : ℝ) : rsgn t * t = |t| := by
-  unfold rsgn; split_ifs with h1 h2
-  · rw [abs_of_pos h1, one_mul]
-  · rw [abs_of_neg h2]; ring
-  · have : t = 0 := le_antisymm (not_lt.1 h1) (not_lt.1 h2)
-    simp [this]
 
 /-- `G_ε(t) = √(t² + ε²) - ε`. -/
 noncomputable def Geps (ε t : ℝ) : ℝ := √(t ^ 2 + ε ^ 2) - ε
@@ -92,27 +80,24 @@ lemma tendsto_Geps (t : ℝ) :
   exact h
 
 lemma tendsto_Geps' (t : ℝ) :
-    Tendsto (fun j : ℕ => Geps' (1 / ((j : ℝ) + 1)) t) atTop (𝓝 (rsgn t)) := by
+    Tendsto (fun j : ℕ => Geps' (1 / ((j : ℝ) + 1)) t) atTop (𝓝 (Real.sign t)) := by
   have h0 : Tendsto (fun j : ℕ => 1 / ((j : ℝ) + 1)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
   rcases eq_or_ne t 0 with ht | ht
-  · subst ht; simp [Geps', rsgn]
+  · subst ht; simp [Geps', Real.sign]
   have hs : Tendsto (fun j : ℕ => √(t ^ 2 + (1 / ((j : ℝ) + 1)) ^ 2)) atTop (𝓝 |t|) := by
     have h := ((h0.pow 2).const_add (t ^ 2)).sqrt
     have e : √(t ^ 2 + (0 : ℝ) ^ 2) = |t| := by simp [Real.sqrt_sq_eq_abs]
     rw [e] at h
     exact h
   have h := (tendsto_const_nhds (x := t)).div hs (abs_ne_zero.2 ht)
-  have e : t / |t| = rsgn t := by
-    rcases lt_or_gt_of_ne ht with h1 | h1
-    · rw [abs_of_neg h1, div_neg, div_self ht]; simp [rsgn, h1, not_lt.2 h1.le]
-    · rw [abs_of_pos h1, div_self ht]; simp [rsgn, h1]
+  have e : t / |t| = Real.sign t := (Real.sign_eq_div_abs ht).symm
   rw [e] at h
   exact h
 
-/-- **`|Φ|` has weak derivatives `rsgn(Φ) ∂ₖΦ`.** -/
+/-- **`|Φ|` has weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
 theorem isWD_abs {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (k : Fin (n + 1)) :
-    IsWD k (fun x => |Φ x|) (fun x => rsgn (Φ x) * dW k Φ x) := by
+    IsWD k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dW k Φ x) := by
   set ε : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
   have hε : ∀ j, 0 < ε j := fun j => by positivity
   have hW := dW_spec (hΦ.2 k)
@@ -120,13 +105,13 @@ theorem isWD_abs {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (k : Fin (n + 1)) :
     fun j => isWD_comp hΦ (hasDerivAt_Geps (hε j)) (continuous_Geps' (hε j))
       (abs_Geps'_le (hε j)) (Geps_zero (hε j)) k
   have hlimD : ∀ x, Tendsto (fun j => Geps' (ε j) (Φ x) * dW k Φ x) atTop
-      (𝓝 (rsgn (Φ x) * dW k Φ x)) := fun x => (tendsto_Geps' (Φ x)).mul_const _
-  have hmeas : AEStronglyMeasurable (fun x => rsgn (Φ x) * dW k Φ x) (μN n) :=
+      (𝓝 (Real.sign (Φ x) * dW k Φ x)) := fun x => (tendsto_Geps' (Φ x)).mul_const _
+  have hmeas : AEStronglyMeasurable (fun x => Real.sign (Φ x) * dW k Φ x) (μN n) :=
     aestronglyMeasurable_of_tendsto_ae atTop (fun j => (hcomp j).1.aestronglyMeasurable)
       (ae_of_all _ hlimD)
   refine ⟨hW.1.of_le_mul (c := 1) hmeas (ae_of_all _ fun x => by
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul]
-    exact mul_le_mul_of_nonneg_right (abs_rsgn_le _) (abs_nonneg _)), fun φ hφ => ?_⟩
+    exact mul_le_mul_of_nonneg_right (Real.abs_sign_le_one _) (abs_nonneg _)), fun φ hφ => ?_⟩
   have hdφ := continuous_dk_of_C1 hφ k
   have hlhs : Tendsto (fun j => ∫ x, Geps (ε j) (Φ x) * dk k φ x ∂μN n) atTop
       (𝓝 (∫ x, |Φ x| * dk k φ x ∂μN n)) := by
@@ -140,7 +125,7 @@ theorem isWD_abs {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (k : Fin (n + 1)) :
     · rw [Real.norm_eq_abs, abs_mul]
       exact mul_le_mul_of_nonneg_right (abs_Geps_le (hε j) _) (abs_nonneg _)
   have hrhs : Tendsto (fun j => ∫ x, Geps' (ε j) (Φ x) * dW k Φ x * φ x ∂μN n) atTop
-      (𝓝 (∫ x, rsgn (Φ x) * dW k Φ x * φ x ∂μN n)) := by
+      (𝓝 (∫ x, Real.sign (Φ x) * dW k Φ x * φ x ∂μN n)) := by
     refine tendsto_integral_of_dominated_convergence (fun x => |dW k Φ x| * |φ x|)
       (fun j => ((hcomp j).1.aestronglyMeasurable.mul hφ.continuous.aestronglyMeasurable)) ?_
       (fun j => ae_of_all _ fun x => ?_) (ae_of_all _ fun x => (hlimD x).mul_const _)
@@ -173,17 +158,17 @@ theorem kinW_abs_le {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) : kinW (fun x 
   have hd := dW_ae_eq (isWD_abs (h1W_of_mem hΦ) k)
   have hm := memLp_dW hΦ k
   have e : ∫ x, dW k (fun x => |Φ x|) x * dW k (fun x => |Φ x|) x ∂μN n =
-      ∫ x, (rsgn (Φ x) * dW k Φ x) * (rsgn (Φ x) * dW k Φ x) ∂μN n :=
+      ∫ x, (Real.sign (Φ x) * dW k Φ x) * (Real.sign (Φ x) * dW k Φ x) ∂μN n :=
     integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx])
   rw [e]
   refine integral_mono_of_nonneg (ae_of_all _ fun x => mul_self_nonneg _) (int_mul_L2 hm hm)
     (ae_of_all _ fun x => ?_)
-  have h1 : rsgn (Φ x) * rsgn (Φ x) ≤ 1 := by
-    have := abs_rsgn_le (Φ x)
-    nlinarith [abs_mul_abs_self (rsgn (Φ x)), abs_nonneg (rsgn (Φ x))]
+  have h1 : Real.sign (Φ x) * Real.sign (Φ x) ≤ 1 := by
+    have := Real.abs_sign_le_one (Φ x)
+    nlinarith [abs_mul_abs_self (Real.sign (Φ x)), abs_nonneg (Real.sign (Φ x))]
   have h2 := mul_self_nonneg (dW k Φ x)
-  calc rsgn (Φ x) * dW k Φ x * (rsgn (Φ x) * dW k Φ x) =
-      (rsgn (Φ x) * rsgn (Φ x)) * (dW k Φ x * dW k Φ x) := by ring
+  calc Real.sign (Φ x) * dW k Φ x * (Real.sign (Φ x) * dW k Φ x) =
+      (Real.sign (Φ x) * Real.sign (Φ x)) * (dW k Φ x * dW k Φ x) := by ring
     _ ≤ 1 * (dW k Φ x * dW k Φ x) := mul_le_mul_of_nonneg_right h1 h2
     _ = _ := one_mul _
 

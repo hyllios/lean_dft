@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-34 modules, 5591 lines.
+34 modules, 5573 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -62,7 +62,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
 | `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
-| `ForMathlib.Analysis.Sobolev.Weak` | 296 | Weak derivatives in the plane |
+| `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
 
 ### `ForMathlib/Analysis/SturmLiouville/`
 
@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-234 modules, 59734 lines.
+234 modules, 59718 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -327,7 +327,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Line.Neumann.Basis` | 356 | The cosine basis: Neumann walls |
-| `DFT.Continuum.Line.Neumann.Chain` | 366 | The chain rule with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Chain` | 365 | The chain rule with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Cpt` | 304 | Compactness, the ground-state energy, and the converse of Hellmann–Feynman |
 | `DFT.Continuum.Line.Neumann.Dens` | 360 | `√ρ ∈ H¹` for Neumann states |
 | `DFT.Continuum.Line.Neumann.DensD` | 270 | The derivative of a marginal |
@@ -393,7 +393,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.UCP.AbsW` | 205 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
+| `DFT.Continuum.Line.UCP.AbsW` | 190 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
 | `DFT.Continuum.Line.UCP.Chain` | 187 | The chain rule in `H¹₀` |
 | `DFT.Continuum.Line.UCP.CollisionTrace` | 192 | Coordinate collision traces for weak Dirichlet states |
 | `DFT.Continuum.Line.UCP.Cut` | 201 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
@@ -595,4 +595,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78544 lines of Lean.
+Total: 78510 lines of Lean.

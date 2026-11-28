@@ -25,6 +25,7 @@ import ForMathlib.Analysis.SturmLiouville.Kernel
 import ForMathlib.Analysis.SturmLiouville.Operator
 import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
+import ForMathlib.Basic.Real.Sign
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
 import ForMathlib.MeasureTheory.UnitCube
 import ForMathlib.MeasureTheory.ZeroSetDim
