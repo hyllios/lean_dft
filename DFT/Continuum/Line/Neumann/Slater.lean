@@ -109,7 +109,7 @@ noncomputable def dSl (k : Fin (n + 1)) (σ : Equiv.Perm (Fin (n + 1))) : Fin (n
 omit hon in
 lemma memLp_tens_dSl (k : Fin (n + 1)) (σ : Equiv.Perm (Fin (n + 1))) :
     MemLp (tens (dSl (e := e) k σ)) 2 (μN n) :=
-  (isWDN_tens (fun i => h1N_orbF (e (σ i))) (fun i => continuous_orbF (e (σ i))) k).1
+  (isWDN_tens (fun i => h1N_orbF (e (σ i))) k).1
 
 /-- `∫ (∂ₖ det)² = Σ_σ ∫ e_{σ k}'²`: only the diagonal survives. -/
 lemma integral_dSl_sq (k : Fin (n + 1)) :

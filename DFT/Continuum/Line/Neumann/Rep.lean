@@ -30,10 +30,8 @@ variable {n : ℕ}
 
 /-! ### Products of `H¹(0, 1)` functions -/
 
-/-- **Weak derivatives of products** with Neumann walls. (The continuity hypothesis is no longer
-needed.) -/
-theorem isWDN_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H1N (f j))
-    (_hfc : ∀ j, Continuous (f j)) (k : Fin (n + 1)) :
+/-- **Weak derivatives of products** with Neumann walls. -/
+theorem isWDN_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H1N (f j)) (k : Fin (n + 1)) :
     IsWDN k (tens f) (tens (Function.update f k (deriv (f k)))) :=
   isWDT_tens hf k fun _ hφ _ =>
     ⟨by rw [hφ.2 _ (Or.inr (by simp)), mul_zero], by rw [hφ.2 _ (Or.inl (by simp)), mul_zero]⟩
@@ -51,7 +49,7 @@ variable {g : ℝ → ℝ}
 
 lemma prodS_memN (hg : H1N g) (hgc : Continuous g) : prodS (n := n) g ∈ DomN .bos n := by
   refine ⟨memLp_cont (continuous_finsetProd _ fun k _ => hgc.comp (continuous_apply k)),
-    fun k => ⟨_, isWDN_tens (fun _ => hg) (fun _ => hgc) k⟩, fun σ _ => ae_of_all _ fun x => ?_⟩
+    fun k => ⟨_, isWDN_tens (fun _ => hg) k⟩, fun σ _ => ae_of_all _ fun x => ?_⟩
   simp only [prodS, pm]
   change ∏ i, g (x (σ i)) = 1 * ∏ i, g (x i)
   rw [one_mul]
@@ -61,7 +59,7 @@ lemma kinN_prodS (hg : H1N g) (hgc : Continuous g) (hnorm : ∫ t, g t ^ 2 ∂vo
     kinN (prodS (n := n) g) = (n + 1) * kinM g := by
   have hk : ∀ k : Fin (n + 1), ∫ x, dWN k (prodS (n := n) g) x * dWN k (prodS g) x ∂μN n =
       kinM g := fun k => by
-    have hd := dWN_ae_eq (isWDN_tens (n := n) (fun _ => hg) (fun _ => hgc) k)
+    have hd := dWN_ae_eq (isWDN_tens (n := n) (fun _ => hg) k)
     rw [prodS_eq_tens, integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx, ← sq]),
       integral_tens_sq]
     rw [Finset.prod_eq_single k (fun i _ hi => by simp [Function.update_of_ne hi, hnorm])
@@ -193,7 +191,7 @@ lemma isWDN_slater (hφ : ∀ j, H1N (φ j)) (hφc : ∀ j, Continuous (φ j)) (
       tens (Function.update (fun i => φ (σ i)) k (deriv (φ (σ k)))) x)
     (fun σ _ => memLp_cont (continuous_const.mul (continuous_tens fun i => hφc (σ i))))
     (fun σ _ => IsWDN.const_mul (sgn σ)
-      (isWDN_tens (fun i => hφ (σ i)) (fun i => hφc (σ i)) k))
+      (isWDN_tens (fun i => hφ (σ i)) k))
   rw [slater_tens_sum]
   exact h.2
 
