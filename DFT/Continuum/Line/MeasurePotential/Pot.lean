@@ -18,7 +18,8 @@ For one particle with walls at `0` and `1`:
 
 * `PotM`, `sqP`, `kinM`, `QM`, `IsGSM`, `VRepM`: potentials, energy, ground states and
   `v`-representability.
-* `sq_le_interval`: Cauchy–Schwarz `(∫_a^b f)² ≤ (b - a) ∫_a^b f²`.
+* `sq_le_interval`: Cauchy–Schwarz `(∫_a^b f)² ≤ (b - a) ∫_a^b f²`; `sq_sub_le_kinM`:
+  `(g(b) - g(a))² ≤ |b - a| ∫ g'²`.
 * **`four_sq_half_le`**: `4 φ(½)² ≤ ∫ φ'²` for `φ ∈ H¹₀(0, 1)` (sharp, equality for the tent).
 * **`tent_isGSM`**: the tent `1 - 2|t - ½|` is the ground state of `-d²/dt² - 4δ_{½}`, with energy
   `0`.
@@ -86,6 +87,30 @@ lemma sq_le_interval {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : Interva
     have h3 : I ^ 2 / (b - a) ≤ J := by linarith
     rw [div_le_iff₀ hpos] at h3
     linarith
+
+/-- `(g(b) - g(a))² ≤ |b - a| ∫ g'²` for `g` absolutely continuous on `[0, 1]` with `g' ∈ L²`. -/
+lemma sq_sub_le_kinM {g : ℝ → ℝ} (hac : AbsolutelyContinuousOnInterval g 0 1)
+    (hd : IntegrableOn (fun t => deriv g t ^ 2) (Ioo (0 : ℝ) 1)) {a b : ℝ}
+    (ha : a ∈ Icc (0 : ℝ) 1) (hb : b ∈ Icc (0 : ℝ) 1) : (g b - g a) ^ 2 ≤ |b - a| * kinM g := by
+  have hk : 0 ≤ kinM g := integral_nonneg fun _ => sq_nonneg _
+  have key : ∀ {a b : ℝ}, a ∈ Icc (0 : ℝ) 1 → b ∈ Icc (0 : ℝ) 1 → a ≤ b →
+      (g b - g a) ^ 2 ≤ (b - a) * kinM g := fun {a b} ha hb hab => by
+    have hac' : AbsolutelyContinuousOnInterval g a b := hac.mono (by
+      rw [uIcc01, uIcc_of_le hab]; exact Icc_subset_Icc ha.1 hb.2)
+    have hii : IntervalIntegrable (fun t => deriv g t ^ 2) volume a b :=
+      (intervalIntegrable_iff_integrableOn_Ioo_of_le hab).2
+        (hd.mono_set (Ioo_subset_Ioo ha.1 hb.2))
+    have h1 := sq_le_interval hab hac'.intervalIntegrable_deriv hii
+    rw [hac'.integral_deriv_eq_sub] at h1
+    have h2 : ∫ t in a..b, deriv g t ^ 2 ≤ kinM g := by
+      rw [kinM, integral_vol01]
+      exact intervalIntegral.integral_mono_interval ha.1 hab hb.2
+        (ae_of_all _ fun s => by simp only [Pi.zero_apply]; positivity)
+        ((intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).2 hd)
+    exact h1.trans (mul_le_mul_of_nonneg_left h2 (sub_nonneg.2 hab))
+  rcases le_total a b with h | h
+  · rw [abs_of_nonneg (sub_nonneg.2 h)]; exact key ha hb h
+  · rw [abs_of_nonpos (sub_nonpos.2 h), neg_sub, ← neg_sub, neg_sq]; exact key hb ha h
 
 /-- **`4 φ(½)² ≤ ∫ φ'²`** for `φ ∈ H¹₀(0, 1)`. -/
 theorem four_sq_half_le {φ : ℝ → ℝ} (hφ : H10 φ) : 4 * φ (1 / 2) ^ 2 ≤ kinM φ := by

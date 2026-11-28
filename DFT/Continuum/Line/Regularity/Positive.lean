@@ -21,7 +21,8 @@ pieces have Rayleigh quotient `≥ E`, so the nonzero one is a ground state vani
 positive measure, contradicting unique continuation.
 
 * `bumpF`, `bumpP`; `integral_xi_eq_x0`; **`slab_small`**.
-* `Uset`, **`isWD_cutAll`**.
+* `Uset`, **`isWD_cutAll`**; **`cut_state`**: `Ψ_U` and `Ψ - Ψ_U` are `H¹₀` states with disjoint
+  supports and vanishing kinetic/interaction cross term.
 * **`gs_profile_pos`**: `K > 0` on `(0, 1)`.
 * **`not_vrep_of_zero`**, **`sin_nrep_not_vrep`**: `2N sin²(2πt)/…` with its zero at `½` is
   `N`-representable but not `v`-representable, for any `N`.
@@ -284,6 +285,58 @@ lemma not_ae_ne_of_zero_on {f : Cfg n → ℝ} {P : Set (Cfg n)} (hP : 0 < μN n
   have : μN n {x | ¬ f x ≠ 0} = 0 := ae_iff.1 h
   exact hP.ne' (measure_mono_null (fun x hx => by simpa using hz x hx) this)
 
+/-- **Cutting a state at `t₀`**: if its density has a profile `K ≤ L|t - t₀|` near `t₀`, then
+`Ψ_U = 1_U Ψ` (`U = {xᵢ < t₀ ∀ i}`) and `Ψ - Ψ_U` are `H¹₀` states with disjoint supports and
+vanishing kinetic/interaction cross term. -/
+theorem cut_state {τ : Stat} {w : Cfg n → ℝ} (hw : Continuous w) {Ψ : Cfg n → ℝ}
+    (hΨ : Ψ ∈ DomW τ n) {K : ℝ → ℝ}
+    (hρ : ∀ v : C01, dens (settingW τ n w hw) Ψ v = ∫ t, iccExt v t * K t ∂vol01)
+    (hKi : Integrable K vol01) {t0 η L : ℝ} (_ht0 : t0 ∈ Ioo (0 : ℝ) 1) (hη : 0 < η)
+    (hL : 0 ≤ L) (hKle : ∀ t, |t - t0| ≤ η → K t ≤ L * |t - t0|) :
+    (Uset Finset.univ t0).indicator Ψ ∈ DomW τ n ∧
+      (∀ x, (Uset Finset.univ t0).indicator Ψ x * (Ψ - (Uset Finset.univ t0).indicator Ψ) x = 0) ∧
+      h0W n w ((Uset Finset.univ t0).indicator Ψ) (Ψ - (Uset Finset.univ t0).indicator Ψ) = 0 := by
+  have hslab := fun (F : Cfg n → ℝ) (_ : AEStronglyMeasurable F (μN n)) hF i =>
+    slab_small (w := w) (hw := hw) hΨ (K := K) hρ hKi hη hL hKle (F := F) hF i
+  set U := Uset (Finset.univ : Finset (Fin (n + 1))) t0
+  have hU : MeasurableSet U := measurableSet_Uset _ t0
+  have hmemU : ∀ x, x ∈ U ↔ ∀ i, x i < t0 := fun x => by
+    simp [U, Uset, HalfT]
+  set ΨU := U.indicator Ψ
+  have hWD : ∀ k, IsWD k ΨU (U.indicator (dW k Ψ)) :=
+    isWD_cutAll (h1W_of_mem hΨ) t0 hslab Finset.univ
+  have hUD : ΨU ∈ DomW τ n := by
+    refine ⟨hΨ.1.indicator hU.nullMeasurableSet, fun k => ⟨_, hWD k⟩, fun σ _ => ?_⟩
+    filter_upwards [hΨ.2.2 σ trivial] with x hx
+    have hσ : pm σ x ∈ U ↔ x ∈ U := by
+      rw [hmemU, hmemU]
+      exact ⟨fun h i => by simpa using h (σ.symm i), fun h i => h (σ i)⟩
+    by_cases hxU : x ∈ U
+    · simp only [ΨU, indicator_of_mem hxU, indicator_of_mem (hσ.2 hxU), hx]
+    · simp only [ΨU, indicator_of_notMem hxU, indicator_of_notMem (fun h => hxU (hσ.1 h)),
+        mul_zero]
+  set ΨV := Ψ - ΨU
+  have hUV : ∀ x, ΨU x * ΨV x = 0 := fun x => by
+    by_cases hxU : x ∈ U <;> simp [ΨV, ΨU, hxU]
+  have hdU : ∀ k, dW k ΨU =ᵐ[μN n] U.indicator (dW k Ψ) := fun k => dW_ae_eq (hWD k)
+  have hdV : ∀ k, dW k ΨV =ᵐ[μN n] fun x => dW k Ψ x - U.indicator (dW k Ψ) x := fun k => by
+    have h := IsWD.add hΨ.1 (hΨ.1.indicator hU.nullMeasurableSet |>.const_mul (-1))
+      (dW_spec (hΨ.2.1 k)) (IsWD.const_mul (-1) (hWD k))
+    have e1 : (fun x => Ψ x + -1 * ΨU x) = ΨV := funext fun x => by simp [ΨV]; ring
+    have e2 : (fun x => dW k Ψ x + -1 * U.indicator (dW k Ψ) x) =
+        fun x => dW k Ψ x - U.indicator (dW k Ψ) x := funext fun x => by ring
+    rw [e1, e2] at h
+    exact dW_ae_eq h
+  refine ⟨hUD, hUV, ?_⟩
+  simp only [h0W]
+  have hk : ∀ k, ∫ x, dW k ΨU x * dW k ΨV x ∂μN n = 0 := fun k =>
+    integral_eq_zero_of_ae (by
+      filter_upwards [hdU k, hdV k] with x h1 h2
+      rw [h1, h2]
+      by_cases hxU : x ∈ U <;> simp [hxU])
+  simp only [hk, Finset.sum_const_zero, zero_add]
+  exact integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])
+
 /-- **The density profile of an interacting ground state is positive on `(0, 1)`.** -/
 theorem gs_profile_pos (hws : ∀ σ x, w (pm σ x) = w x) {v : C01} {Ψ : Cfg n → ℝ}
     (hΨ : IsGS (settingW τ n w hw) v Ψ) :
@@ -312,52 +365,16 @@ theorem gs_profile_pos (hws : ∀ σ x, w (pm σ x) = w x) {v : C01} {Ψ : Cfg n
   -- the density is `∫ v K`
   have hρ := dens_eq_KS (w := w) (hw := hw) hΨ.1 hcl
   have hKi : Integrable K vol01 := SturmLiouville.integrable_of_continuous (continuous_KS hcl)
-  have hslab := fun (F : Cfg n → ℝ) (_ : AEStronglyMeasurable F (μN n)) hF i =>
-    slab_small (w := w) (hw := hw) hΨ.1 (K := K) (fun v' => congrFun hρ v') hKi
-      (by positivity : (0 : ℝ) < η / 2) zero_le_one hKle (F := F) hF i
-  -- the cut state
+  obtain ⟨hUD, hUV, hcross⟩ := cut_state hw hΨ.1 (fun v' => congrFun hρ v') hKi ht0
+    (by positivity : (0 : ℝ) < η / 2) zero_le_one hKle
   set U := Uset (Finset.univ : Finset (Fin (n + 1))) t0
-  have hU : MeasurableSet U := measurableSet_Uset _ t0
   have hmemU : ∀ x, x ∈ U ↔ ∀ i, x i < t0 := fun x => by
     simp [U, Uset, HalfT]
   set ΨU := U.indicator Ψ
-  have hWD : ∀ k, IsWD k ΨU (U.indicator (dW k Ψ)) :=
-    isWD_cutAll (h1W_of_mem hΨ.1) t0 hslab Finset.univ
-  have hUD : ΨU ∈ DomW τ n := by
-    refine ⟨hΨ.1.1.indicator hU.nullMeasurableSet, fun k => ⟨_, hWD k⟩, fun σ _ => ?_⟩
-    filter_upwards [hΨ.1.2.2 σ trivial] with x hx
-    have hσ : pm σ x ∈ U ↔ x ∈ U := by
-      rw [hmemU, hmemU]
-      exact ⟨fun h i => by simpa using h (σ.symm i), fun h i => h (σ i)⟩
-    by_cases hxU : x ∈ U
-    · simp only [ΨU, indicator_of_mem hxU, indicator_of_mem (hσ.2 hxU), hx]
-    · simp only [ΨU, indicator_of_notMem hxU, indicator_of_notMem (fun h => hxU (hσ.1 h)),
-        mul_zero]
   set ΨV := Ψ - ΨU
   have hVD : ΨV ∈ DomW τ n := (DomW τ n).sub_mem hΨ.1 hUD
   have hsplit : Ψ = ΨU + (1 : ℝ) • ΨV := by simp [ΨV]
-  have hUV : ∀ x, ΨU x * ΨV x = 0 := fun x => by
-    by_cases hxU : x ∈ U <;> simp [ΨV, ΨU, hxU]
-  -- the cross terms vanish
-  have hdU : ∀ k, dW k ΨU =ᵐ[μN n] U.indicator (dW k Ψ) := fun k => dW_ae_eq (hWD k)
-  have hdV : ∀ k, dW k ΨV =ᵐ[μN n] fun x => dW k Ψ x - U.indicator (dW k Ψ) x := fun k => by
-    have h := IsWD.add hΨ.1.1 (hΨ.1.1.indicator hU.nullMeasurableSet |>.const_mul (-1))
-      (dW_spec (hΨ.1.2.1 k)) (IsWD.const_mul (-1) (hWD k))
-    have e1 : (fun x => Ψ x + -1 * ΨU x) = ΨV := funext fun x => by simp [ΨV]; ring
-    have e2 : (fun x => dW k Ψ x + -1 * U.indicator (dW k Ψ) x) =
-        fun x => dW k Ψ x - U.indicator (dW k Ψ) x := funext fun x => by ring
-    rw [e1, e2] at h
-    exact dW_ae_eq h
-  have hcross_h0 : (settingW τ n w hw).h0 ΨU ΨV = 0 := by
-    change h0W n w ΨU ΨV = 0
-    simp only [h0W]
-    have hk : ∀ k, ∫ x, dW k ΨU x * dW k ΨV x ∂μN n = 0 := fun k =>
-      integral_eq_zero_of_ae (by
-        filter_upwards [hdU k, hdV k] with x h1 h2
-        rw [h1, h2]
-        by_cases hxU : x ∈ U <;> simp [hxU])
-    simp only [hk, Finset.sum_const_zero, zero_add]
-    exact integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])
+  have hcross_h0 : (settingW τ n w hw).h0 ΨU ΨV = 0 := hcross
   have hcross_pf : pf (settingW τ n w hw) v ΨU ΨV = 0 := by
     change ∫ x, LN n v x * (ΨU x * ΨV x) ∂μN n = 0
     exact integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])

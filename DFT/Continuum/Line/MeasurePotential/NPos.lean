@@ -27,27 +27,8 @@ variable {n : ℕ} {w : Cfg n → ℝ}
 
 /-- `(g(b) - g(a))² ≤ |b - a| ∫ g'²` for `g ∈ H¹₀`. -/
 lemma sq_sub_le_H10 {g : ℝ → ℝ} (hg : H10 g) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1)
-    (hb : b ∈ Icc (0 : ℝ) 1) : (g b - g a) ^ 2 ≤ |b - a| * kinM g := by
-  have hk : 0 ≤ kinM g := integral_nonneg fun _ => sq_nonneg _
-  have key : ∀ {a b : ℝ}, a ∈ Icc (0 : ℝ) 1 → b ∈ Icc (0 : ℝ) 1 → a ≤ b →
-      (g b - g a) ^ 2 ≤ (b - a) * kinM g := fun {a b} ha hb hab => by
-    have hac : AbsolutelyContinuousOnInterval g a b := hg.1.mono (by
-      rw [uIcc01, uIcc_of_le hab]; exact Icc_subset_Icc ha.1 hb.2)
-    have hd2 : IntegrableOn (fun t => deriv g t ^ 2) (Ioo (0 : ℝ) 1) := hg.2.2.2
-    have hii : IntervalIntegrable (fun t => deriv g t ^ 2) volume a b :=
-      (intervalIntegrable_iff_integrableOn_Ioo_of_le hab).2
-        (hd2.mono_set (Ioo_subset_Ioo ha.1 hb.2))
-    have h1 := sq_le_interval hab hac.intervalIntegrable_deriv hii
-    rw [hac.integral_deriv_eq_sub] at h1
-    have h2 : ∫ t in a..b, deriv g t ^ 2 ≤ kinM g := by
-      rw [kinM, integral_vol01]
-      exact intervalIntegral.integral_mono_interval ha.1 hab hb.2
-        (ae_of_all _ fun s => by simp only [Pi.zero_apply]; positivity)
-        ((intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).2 hd2)
-    exact h1.trans (mul_le_mul_of_nonneg_left h2 (sub_nonneg.2 hab))
-  rcases le_total a b with h | h
-  · rw [abs_of_nonneg (sub_nonneg.2 h)]; exact key ha hb h
-  · rw [abs_of_nonpos (sub_nonpos.2 h), neg_sub, ← neg_sub, neg_sq]; exact key hb ha h
+    (hb : b ∈ Icc (0 : ℝ) 1) : (g b - g a) ^ 2 ≤ |b - a| * kinM g :=
+  sq_sub_le_kinM hg.1 hg.2.2.2 ha hb
 
 /-- The mixed density of states with disjoint supports vanishes. -/
 lemma rhoHat2_eq_zero (hw : Continuous w) {τ : Stat} {Φ Ψ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n)
@@ -87,49 +68,14 @@ theorem rhoHat_pos_of_ucp (hw : Continuous w) {τ : Stat} {ν : PotM}
     (int_rhoHat hw hΨ.1 v).symm
   have hKi : Integrable K vol01 :=
     (continuous_iccExt _).integrableOn_Icc.mono_set Ioo_subset_Icc_self
-  have hslab := fun (F : Cfg n → ℝ) (_ : AEStronglyMeasurable F (μN n)) hF i =>
-    slab_small (w := w) (hw := hw) hΨ.1 (K := K) hρ hKi hη hL hKle (F := F) hF i
-  -- the cut state
+  obtain ⟨hUD, hUV, hcross_h0⟩ := cut_state hw hΨ.1 hρ hKi ht0 hη hL hKle
   set U := Uset (Finset.univ : Finset (Fin (n + 1))) t0
-  have hU : MeasurableSet U := measurableSet_Uset _ t0
   have hmemU : ∀ x, x ∈ U ↔ ∀ i, x i < t0 := fun x => by
     simp [U, Uset, HalfT]
   set ΨU := U.indicator Ψ
-  have hWD : ∀ k, IsWD k ΨU (U.indicator (dW k Ψ)) :=
-    isWD_cutAll (h1W_of_mem hΨ.1) t0 hslab Finset.univ
-  have hUD : ΨU ∈ DomW τ n := by
-    refine ⟨hΨ.1.1.indicator hU.nullMeasurableSet, fun k => ⟨_, hWD k⟩, fun σ _ => ?_⟩
-    filter_upwards [hΨ.1.2.2 σ trivial] with x hx
-    have hσ : pm σ x ∈ U ↔ x ∈ U := by
-      rw [hmemU, hmemU]
-      exact ⟨fun h i => by simpa using h (σ.symm i), fun h i => h (σ i)⟩
-    by_cases hxU : x ∈ U
-    · simp only [ΨU, indicator_of_mem hxU, indicator_of_mem (hσ.2 hxU), hx]
-    · simp only [ΨU, indicator_of_notMem hxU, indicator_of_notMem (fun h => hxU (hσ.1 h)),
-        mul_zero]
   set ΨV := Ψ - ΨU
   have hVD : ΨV ∈ DomW τ n := (DomW τ n).sub_mem hΨ.1 hUD
   have hsplit : Ψ = ΨU + (1 : ℝ) • ΨV := by simp [ΨV]
-  have hUV : ∀ x, ΨU x * ΨV x = 0 := fun x => by
-    by_cases hxU : x ∈ U <;> simp [ΨV, ΨU, hxU]
-  have hdU : ∀ k, dW k ΨU =ᵐ[μN n] U.indicator (dW k Ψ) := fun k => dW_ae_eq (hWD k)
-  have hdV : ∀ k, dW k ΨV =ᵐ[μN n] fun x => dW k Ψ x - U.indicator (dW k Ψ) x := fun k => by
-    have h := IsWD.add hΨ.1.1 (hΨ.1.1.indicator hU.nullMeasurableSet |>.const_mul (-1))
-      (dW_spec (hΨ.1.2.1 k)) (IsWD.const_mul (-1) (hWD k))
-    have e1 : (fun x => Ψ x + -1 * ΨU x) = ΨV := funext fun x => by simp [ΨV]; ring
-    have e2 : (fun x => dW k Ψ x + -1 * U.indicator (dW k Ψ) x) =
-        fun x => dW k Ψ x - U.indicator (dW k Ψ) x := funext fun x => by ring
-    rw [e1, e2] at h
-    exact dW_ae_eq h
-  have hcross_h0 : h0W n w ΨU ΨV = 0 := by
-    simp only [h0W]
-    have hk : ∀ k, ∫ x, dW k ΨU x * dW k ΨV x ∂μN n = 0 := fun k =>
-      integral_eq_zero_of_ae (by
-        filter_upwards [hdU k, hdV k] with x h1 h2
-        rw [h1, h2]
-        by_cases hxU : x ∈ U <;> simp [hxU])
-    simp only [hk, Finset.sum_const_zero, zero_add]
-    exact integral_eq_zero_of_ae (Eventually.of_forall fun x => by simp [hUV x])
   have hQ : QMN τ w ν Ψ = QMN τ w ν ΨU + QMN τ w ν ΨV := by
     rw [congrArg (QMN τ w ν) hsplit, QMN_expand hw ν hUD hVD, hcross_h0,
       rhoHat2_eq_zero hw hUD hVD hUV, map_zero]
