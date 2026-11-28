@@ -23,7 +23,7 @@ The proof is that of `Line/MeasurePotential/NUcp`, with two changes.
   support of `η` and vanishing on the walls moves `u` into `H¹₀` without changing it on
   `[a, 1 - a]ᴺ` or near the support of `η` (`logData_H`).
 
-* `prodB`, `bmp`, `etaA`, `zetaA`: product cutoffs.
+* `prodS`, `bmp`, `etaA`, `zetaA`: product cutoffs.
 * `log_estimate_coreN`, `logTest_memN`, `memLp_logA`, **`log_estimate_H`**, **`logData_H`**,
   **`gsNH_ne_zero_bos`**.
 -/
@@ -36,23 +36,20 @@ variable {n : ℕ}
 
 /-! ### Product cutoffs -/
 
-/-- `x ↦ Π_j f(x_j)`. -/
-noncomputable def prodB (f : ℝ → ℝ) (x : Cfg n) : ℝ := ∏ j, f (x j)
-
-lemma contDiff_prodB {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) : ContDiff ℝ 1 (prodB (n := n) f) :=
+lemma contDiff_prodS {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) : ContDiff ℝ 1 (prodS (n := n) f) :=
   contDiff_prod fun j _ => hf.comp
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) j).contDiff
 
-lemma prodB_pm (f : ℝ → ℝ) (σ : Equiv.Perm (Fin (n + 1))) (x : Cfg n) :
-    prodB f (pm σ x) = prodB f x := by
-  simp only [prodB, pm_apply]
+lemma prodS_pm (f : ℝ → ℝ) (σ : Equiv.Perm (Fin (n + 1))) (x : Cfg n) :
+    prodS f (pm σ x) = prodS f x := by
+  simp only [prodS, pm_apply]
   exact Equiv.prod_comp σ (fun j => f (x j))
 
-lemma prodB_nonneg {f : ℝ → ℝ} (h0 : ∀ t, 0 ≤ f t) (x : Cfg n) : 0 ≤ prodB f x :=
+lemma prodS_nonneg {f : ℝ → ℝ} (h0 : ∀ t, 0 ≤ f t) (x : Cfg n) : 0 ≤ prodS f x :=
   Finset.prod_nonneg fun _ _ => h0 _
 
-lemma prodB_le_one {f : ℝ → ℝ} (h0 : ∀ t, 0 ≤ f t) (h1 : ∀ t, f t ≤ 1) (x : Cfg n) :
-    prodB f x ≤ 1 :=
+lemma prodS_le_one {f : ℝ → ℝ} (h0 : ∀ t, 0 ≤ f t) (h1 : ∀ t, f t ≤ 1) (x : Cfg n) :
+    prodS f x ≤ 1 :=
   Finset.prod_le_one₀ (fun _ _ => h0 _) fun _ _ => h1 _
 
 /-- A bump centred at `1/2`. -/
@@ -65,31 +62,31 @@ variable {a : ℝ} (ha : 0 < a) (ha2 : a ≤ 1 / 2)
 
 /-- `η_a = Π_j b(x_j)`, `b = 1` on `[a/2, 1 - a/2]`, supported in `(a/4, 1 - a/4)`. -/
 noncomputable def etaA : Cfg n → ℝ :=
-  prodB (bmp (1 / 2 - a / 2) (1 / 2 - a / 4) (by linarith) (by linarith))
+  prodS (bmp (1 / 2 - a / 2) (1 / 2 - a / 4) (by linarith) (by linarith))
 
 /-- `ζ_a = Π_j z(x_j)`, `z = 1` on `[a/8, 1 - a/8]`, supported in `(a/16, 1 - a/16)`. -/
 noncomputable def zetaA : Cfg n → ℝ :=
-  prodB (bmp (1 / 2 - a / 8) (1 / 2 - a / 16) (by linarith) (by linarith))
+  prodS (bmp (1 / 2 - a / 8) (1 / 2 - a / 16) (by linarith) (by linarith))
 
 include ha ha2
 
-lemma contDiff_etaA : ContDiff ℝ 1 (etaA (n := n) ha ha2) := contDiff_prodB (ContDiffBump.contDiff _)
+lemma contDiff_etaA : ContDiff ℝ 1 (etaA (n := n) ha ha2) := contDiff_prodS (ContDiffBump.contDiff _)
 
 lemma contDiff_zetaA : ContDiff ℝ 1 (zetaA (n := n) ha ha2) :=
-  contDiff_prodB (ContDiffBump.contDiff _)
+  contDiff_prodS (ContDiffBump.contDiff _)
 
 lemma etaA_pm (σ : Equiv.Perm (Fin (n + 1))) (x : Cfg n) :
-    etaA ha ha2 (pm σ x) = etaA ha ha2 x := prodB_pm _ σ x
+    etaA ha ha2 (pm σ x) = etaA ha ha2 x := prodS_pm _ σ x
 
 lemma abs_etaA_le (x : Cfg n) : |etaA ha ha2 x| ≤ 1 := by
   unfold etaA
-  rw [abs_of_nonneg (prodB_nonneg (fun t => ContDiffBump.nonneg _) x)]
-  exact prodB_le_one (fun t => ContDiffBump.nonneg _) (fun _ => ContDiffBump.le_one _) x
+  rw [abs_of_nonneg (prodS_nonneg (fun t => ContDiffBump.nonneg _) x)]
+  exact prodS_le_one (fun t => ContDiffBump.nonneg _) (fun _ => ContDiffBump.le_one _) x
 
-lemma zetaA_nonneg (x : Cfg n) : 0 ≤ zetaA ha ha2 x := prodB_nonneg (fun _ => ContDiffBump.nonneg _) x
+lemma zetaA_nonneg (x : Cfg n) : 0 ≤ zetaA ha ha2 x := prodS_nonneg (fun _ => ContDiffBump.nonneg _) x
 
 lemma etaA_eq_one {x : Cfg n} (hx : x ∈ Qa n a) : etaA ha ha2 x = 1 := by
-  unfold etaA prodB
+  unfold etaA prodS
   refine Finset.prod_eq_one fun j _ => ContDiffBump.one_of_mem_closedBall _ ?_
   have := Set.mem_univ_pi.1 hx j
   rw [Metric.mem_closedBall, Real.dist_eq, abs_le]
@@ -97,7 +94,7 @@ lemma etaA_eq_one {x : Cfg n} (hx : x ∈ Qa n a) : etaA ha ha2 x = 1 := by
   constructor <;> linarith [this.1, this.2]
 
 lemma zetaA_wall (x : Cfg n) (j : Fin (n + 1)) (h : x j = 0 ∨ x j = 1) : zetaA ha ha2 x = 0 := by
-  unfold zetaA prodB
+  unfold zetaA prodS
   refine Finset.prod_eq_zero (Finset.mem_univ j) (ContDiffBump.zero_of_le_dist _ ?_)
   change 1 / 2 - a / 16 ≤ dist (x j) (1 / 2)
   rcases h with h | h <;> rw [h, Real.dist_eq] <;> norm_num <;> linarith
@@ -112,7 +109,7 @@ lemma isOpen_Va : IsOpen (Va n a) := by
     isOpen_lt ((continuous_apply j).dist continuous_const) continuous_const
 
 lemma zetaA_eq_one {x : Cfg n} (hx : x ∈ Va n a) : zetaA ha ha2 x = 1 := by
-  unfold zetaA prodB
+  unfold zetaA prodS
   exact Finset.prod_eq_one fun j _ => ContDiffBump.one_of_mem_closedBall _
     (Metric.mem_closedBall.2 (hx j).le)
 
@@ -122,7 +119,7 @@ lemma dk_zetaA {x : Cfg n} (hx : x ∈ Va n a) (k : Fin (n + 1)) : dk k (zetaA h
   simp [dk, he.fderiv_eq]
 
 lemma mem_Va_of_etaA {x : Cfg n} (hx : etaA ha ha2 x ≠ 0) : x ∈ Va n a := fun j => by
-  unfold etaA prodB at hx
+  unfold etaA prodS at hx
   have hj : bmp (1 / 2 - a / 2) (1 / 2 - a / 4) (by linarith) (by linarith) (x j) ≠ 0 :=
     (Finset.prod_ne_zero_iff.1 hx) j (Finset.mem_univ j)
   have := (ContDiffBump.support_eq _).le (Function.mem_support.2 hj)

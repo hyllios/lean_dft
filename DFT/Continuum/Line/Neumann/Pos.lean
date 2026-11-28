@@ -23,7 +23,7 @@ cutoff `η = Π_{i≠j}(xᵢ - xⱼ)` of Moser's estimate is bounded below, so
 `∫ L_ε α Z ≤ ∫ (u/ε) β + C ≤ C'` uniformly in `ε`. But `L_ε → ∞` where `u > 0`, which is almost
 everywhere by unique continuation.
 
-* `tentR`, `nbump`, `chiAB`: one-dimensional test functions; `exists_grid`: windows for the
+* `tentF`, `nbump`, `chiAB`: one-dimensional test functions; `exists_grid`: windows for the
   other particles.
 * `sq_sub_le_H1N`, `log_wall_ineq`, `rho_pos_core`, **`rhoE_pos`**, `integral_fnE_rhoE`,
   `VRepNH`, **`vrepNH_nec`**.
@@ -37,39 +37,28 @@ variable {n : ℕ}
 
 /-! ### One-dimensional test functions -/
 
-/-- The tent `max 0 (1 - |t - m|/h)`. -/
-noncomputable def tentR (m h t : ℝ) : ℝ := max 0 (1 - |t - m| / h)
-
 section tent
 
 variable {m h : ℝ}
 
-lemma continuous_tentR (m h : ℝ) : Continuous (tentR m h) := by unfold tentR; fun_prop
+lemma continuous_tentF (m h : ℝ) : Continuous (tentF m h) := by unfold tentF; fun_prop
 
-lemma tentR_nonneg (t : ℝ) : 0 ≤ tentR m h t := le_max_left _ _
-
-lemma tentR_le_one (hh : 0 < h) (t : ℝ) : tentR m h t ≤ 1 :=
-  max_le zero_le_one (by have := div_nonneg (abs_nonneg (t - m)) hh.le; linarith)
-
-lemma tentR_eq_zero (hh : 0 < h) {t : ℝ} (ht : h ≤ |t - m|) : tentR m h t = 0 :=
-  max_eq_left (by rw [sub_nonpos, le_div_iff₀ hh, one_mul]; exact ht)
-
-lemma tentR_ge_half (hh : 0 < h) {t : ℝ} (ht : |t - m| ≤ h / 2) : 1 / 2 ≤ tentR m h t := by
+lemma tentF_ge_half (hh : 0 < h) {t : ℝ} (ht : |t - m| ≤ h / 2) : 1 / 2 ≤ tentF m h t := by
   refine le_max_of_le_right ?_
   have : |t - m| / h ≤ 1 / 2 := by rw [div_le_iff₀ hh]; linarith
   linarith
 
-lemma integral_tentR_pos (hh : 0 < h) (h0 : 0 ≤ m - h) (h1 : m + h ≤ 1) :
-    0 < ∫ t, tentR m h t ∂vol01 := by
+lemma integral_tentF_pos (hh : 0 < h) (h0 : 0 ≤ m - h) (h1 : m + h ≤ 1) :
+    0 < ∫ t, tentF m h t ∂vol01 := by
   set J := Ioo (m - h / 2) (m + h / 2)
   have hJ : J ⊆ Ioo 0 1 := fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have hle : ∫ t, J.indicator (fun _ => (1 / 2 : ℝ)) t ∂vol01 ≤ ∫ t, tentR m h t ∂vol01 := by
+  have hle : ∫ t, J.indicator (fun _ => (1 / 2 : ℝ)) t ∂vol01 ≤ ∫ t, tentF m h t ∂vol01 := by
     refine integral_mono ((integrable_const _).indicator measurableSet_Ioo)
-      (SturmLiouville.integrable_of_continuous (continuous_tentR m h)) fun t => ?_
+      (SturmLiouville.integrable_of_continuous (continuous_tentF m h)) fun t => ?_
     by_cases ht : t ∈ J
     · rw [indicator_of_mem ht]
-      exact tentR_ge_half hh (abs_le.2 ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-    · rw [indicator_of_notMem ht]; exact tentR_nonneg t
+      exact tentF_ge_half hh (abs_le.2 ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+    · rw [indicator_of_notMem ht]; exact tentF_nonneg _ _ t
   have hval : ∫ t, J.indicator (fun _ => (1 / 2 : ℝ)) t ∂vol01 = h * (1 / 2) := by
     rw [integral_indicator_const _ measurableSet_Ioo, smul_eq_mul, measureReal_def,
       Measure.restrict_apply measurableSet_Ioo, inter_eq_left.2 hJ, Real.volume_Ioo]
@@ -80,32 +69,32 @@ lemma integral_tentR_pos (hh : 0 < h) (h0 : 0 ≤ m - h) (h1 : m + h ≤ 1) :
 end tent
 
 /-- The normalised tent. -/
-noncomputable def nbump (m h t : ℝ) : ℝ := tentR m h t / ∫ s, tentR m h s ∂vol01
+noncomputable def nbump (m h t : ℝ) : ℝ := tentF m h t / ∫ s, tentF m h s ∂vol01
 
 section nbump
 
 variable {m h : ℝ} (hh : 0 < h) (h0 : 0 ≤ m - h) (h1 : m + h ≤ 1)
 
 lemma continuous_nbump (m h : ℝ) : Continuous (nbump m h) :=
-  (continuous_tentR m h).div_const _
+  (continuous_tentF m h).div_const _
 
 include hh h0 h1
 
 lemma nbump_nonneg (t : ℝ) : 0 ≤ nbump m h t :=
-  div_nonneg (tentR_nonneg t) (integral_tentR_pos hh h0 h1).le
+  div_nonneg (tentF_nonneg _ _ t) (integral_tentF_pos hh h0 h1).le
 
 lemma integral_nbump : ∫ t, nbump m h t ∂vol01 = 1 := by
   unfold nbump
   rw [integral_div]
-  exact div_self (integral_tentR_pos hh h0 h1).ne'
+  exact div_self (integral_tentF_pos hh h0 h1).ne'
 
 omit h0 h1 in
 lemma nbump_eq_zero {t : ℝ} (ht : h ≤ |t - m|) : nbump m h t = 0 := by
-  rw [nbump, tentR_eq_zero hh ht, zero_div]
+  rw [nbump, tent_far hh ht, zero_div]
 
 lemma nbump_ge {t : ℝ} (ht : |t - m| ≤ h / 2) :
-    1 / 2 / (∫ s, tentR m h s ∂vol01) ≤ nbump m h t :=
-  div_le_div_of_nonneg_right (tentR_ge_half hh ht) (integral_tentR_pos hh h0 h1).le
+    1 / 2 / (∫ s, tentF m h s ∂vol01) ≤ nbump m h t :=
+  div_le_div_of_nonneg_right (tentF_ge_half hh ht) (integral_tentF_pos hh h0 h1).le
 
 end nbump
 
@@ -468,8 +457,8 @@ theorem rho_pos_core {u : Cfg n → ℝ} (hu : u ∈ DomN .bos n) (hu0 : ∀ᵐ 
   have hαc : Continuous α := continuous_nbump _ _
   have hα0 : ∀ t, 0 ≤ α t := nbump_nonneg ha2 hm'.1 hm'.2.1
   have hα1 : ∫ t, α t ∂vol01 = 1 := integral_nbump ha2 hm'.1 hm'.2.1
-  set κ := 1 / 2 / (∫ s, tentR m' (a / 2) s ∂vol01)
-  have hκ : 0 < κ := div_pos (by norm_num) (integral_tentR_pos ha2 hm'.1 hm'.2.1)
+  set κ := 1 / 2 / (∫ s, tentF m' (a / 2) s ∂vol01)
+  have hκ : 0 < κ := div_pos (by norm_num) (integral_tentF_pos ha2 hm'.1 hm'.2.1)
   -- the windows `Z`
   set Z : Cfg n → ℝ := fun x => ∏ j : Fin n,
     (⟨r / 2, r, by positivity, by linarith⟩ : ContDiffBump (c j)) (x j.succ) with hZdef
@@ -655,11 +644,11 @@ theorem rho_pos_core {u : Cfg n → ℝ} (hu : u ∈ DomN .bos n) (hu0 : ∀ᵐ 
         (hβc.comp (continuous_apply 0)).aestronglyMeasurable
       refine ((int_sq hu.1).bdd_mul hm hCβ).congr (ae_of_all _ fun x => ?_)
       simp only [mul_comm]
-    have hI := integral_tentR_pos hδ2 hm1 hm2
+    have hI := integral_tentF_pos hδ2 hm1 hm2
     have hρi : Integrable (fun t => β t * rhoN u t) vol01 := by
-      have hb : ∀ᵐ t ∂vol01, ‖β t‖ ≤ 1 / ∫ s, tentR m (δ / 2) s ∂vol01 := ae_of_all _ fun t => by
+      have hb : ∀ᵐ t ∂vol01, ‖β t‖ ≤ 1 / ∫ s, tentF m (δ / 2) s ∂vol01 := ae_of_all _ fun t => by
         rw [Real.norm_eq_abs, abs_of_nonneg (hβ0 t)]
-        exact div_le_div_of_nonneg_right (tentR_le_one hδ2 t) hI.le
+        exact div_le_div_of_nonneg_right (tentF_le_one (t := t) hδ2) hI.le
       exact ((integrable_marg hu.1).const_mul ((n : ℝ) + 1)).bdd_mul hβc.aestronglyMeasurable hb
     have he : ∫ x, u x ^ 2 * β (x 0) ∂μN n = (∫ t, β t * rhoN u t ∂vol01) / ((n : ℝ) + 1) := by
       rw [integral_cube_cons' hβi, ← integral_div]

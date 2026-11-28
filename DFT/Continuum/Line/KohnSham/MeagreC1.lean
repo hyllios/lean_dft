@@ -127,12 +127,6 @@ theorem D2_perturb {x q : L2I} {t0 w δ lam h E0 : ℝ} (hw : 0 < w) (hh0 : 0 < 
 
 /-! ### Quantitative facts about the tent -/
 
-lemma tentF_nonneg (t0 w t : ℝ) : 0 ≤ tentF t0 w t := le_max_left _ _
-
-lemma tentF_le_one {t0 w t : ℝ} (hw : 0 < w) : tentF t0 w t ≤ 1 :=
-  max_le zero_le_one (by have : 0 ≤ |t - t0| / w := by positivity
-                         linarith)
-
 lemma tent_le_indicator {t0 w : ℝ} (hw : 0 < w) (t : ℝ) :
     tentF t0 w t ≤ (Icc (t0 - w) (t0 + w)).indicator 1 t := by
   by_cases ht : t ∈ Icc (t0 - w) (t0 + w)

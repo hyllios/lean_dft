@@ -155,6 +155,12 @@ lemma sq_prim_sub_le (f : L2I) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : 
 /-- The tentF of height `1` and half-width `w` centred at `t₀`. -/
 noncomputable def tentF (t0 w t : ℝ) : ℝ := max 0 (1 - |t - t0| / w)
 
+lemma tentF_nonneg (t0 w t : ℝ) : 0 ≤ tentF t0 w t := le_max_left _ _
+
+lemma tentF_le_one {t0 w t : ℝ} (hw : 0 < w) : tentF t0 w t ≤ 1 :=
+  max_le zero_le_one (by have : 0 ≤ |t - t0| / w := by positivity
+                         linarith)
+
 lemma lipschitz_tent {t0 w : ℝ} (hw : 0 < w) :
     LipschitzWith ⟨1 / w, by positivity⟩ (tentF t0 w) :=
   LipschitzWith.of_dist_le_mul fun x y => by
