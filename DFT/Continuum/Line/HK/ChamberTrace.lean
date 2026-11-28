@@ -65,7 +65,7 @@ theorem chamber_derivative {Φ : Cfg n → ℝ} (h : H1W Φ)
     IsWD k ((PairS s).indicator Φ) ((PairS s).indicator (dW k Φ)) := by
   have hs := measurableSet_PairS s
   have hd := memLp_dW_H h k
-  refine ⟨hd.indicator hs.nullMeasurableSet, fun φ hφ => ?_⟩
+  refine ⟨hd.indicator hs.nullMeasurableSet, fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
   let W := fun x => Φ x * dk k φ x + dW k Φ x * φ x
   have h₁ := int_mul_cont h.1 (continuous_dk_of_C1 hφ k)
   have h₂ := int_mul_cont hd hφ.continuous

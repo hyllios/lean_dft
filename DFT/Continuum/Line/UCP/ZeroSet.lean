@@ -60,7 +60,7 @@ theorem translate_lintegral_le {f G : Cfg n → ℝ} {k : Fin (n + 1)} (hf : Mem
               by_cases hx : x ∈ Cube n <;> simp [H0, hx])
         _ = _ := integral_indicator hcube
     rw [h1, h2]
-    exact hG.2 g (hg.of_le (by simp))
+    exact hG.2 g (hg.of_le (by simp) : ContDiff ℝ 1 g)
   have hid := translate_identity hFm hHm hF hH hw hh
   have hFt : ∀ᵐ x, F0 (x + h • e) = F (x + h • e) :=
     (measurePreserving_add_right volume (h • e)).quasiMeasurePreserving.ae_eq_comp hFe

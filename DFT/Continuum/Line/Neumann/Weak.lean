@@ -55,12 +55,11 @@ def TestFam.face (n : ℕ) : TestFam n where
     simpa only [pm_apply] using hy)⟩
   cc h hs := IsWDN.testN_of_tsupport h hs _
 
-/-- `G` is the weak `k`-th partial derivative of `Φ` on the cube (no boundary condition). -/
-def IsWDN (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop :=
-  MemLp G 2 (μN n) ∧ ∀ φ : Cfg n → ℝ, TestN k φ →
-    ∫ x, Φ x * dk k φ x ∂μN n = -∫ x, G x * φ x ∂μN n
+/-- `G` is the weak `k`-th partial derivative of `Φ` on the cube (no boundary condition): the test
+functions are `TestFam.face`. -/
+def IsWDN (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop := IsWDT (TestFam.face n) k Φ G
 
-/-- `IsWDN` is `IsWDT` for the test class `TestFam.face`. -/
+/-- `IsWDN` is `IsWDT` for the test class `TestFam.face` (by definition). -/
 lemma isWDN_iff_isWDT {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} :
     IsWDN k Φ G ↔ IsWDT (TestFam.face n) k Φ G := Iff.rfl
 
@@ -120,14 +119,14 @@ lemma isWDN_of_C1 {Φ : Cfg n → ℝ} (hC1 : ContDiff ℝ 1 Φ) (k : Fin (n + 1
   rw [w0, w1]; ring
 
 /-- The Neumann weak derivative (a chosen representative; `0` if there is none). -/
-noncomputable def dWN (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ :=
-  open Classical in if h : ∃ G, IsWDN k Φ G then h.choose else 0
+noncomputable def dWN (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ := dWT (TestFam.face n) k Φ
 
 lemma dWN_spec {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : ∃ G, IsWDN k Φ G) :
     IsWDN k Φ (dWN k Φ) := by
-  unfold dWN
-  split_ifs
-  exact h.choose_spec
+  unfold dWN dWT
+  split_ifs with h'
+  · exact h'.choose_spec
+  · exact absurd h h'
 
 lemma dWN_ae_eq {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWDN k Φ G) : dWN k Φ =ᵐ[μN n] G :=
   (dWN_spec ⟨G, h⟩).unique h

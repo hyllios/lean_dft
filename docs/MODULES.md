@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59067 lines.
+235 modules, 59070 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -262,7 +262,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.H1.Complete` | 379 | Sine truncations of `H¹₀` states |
 | `DFT.Continuum.Line.H1.Density` | 304 | Densities of states on a line have `√ρ ∈ H¹` |
 | `DFT.Continuum.Line.H1.Represent` | 428 | Which densities come from states on a line (`N`-representability) |
-| `DFT.Continuum.Line.H1.Test` | 201 | Weak derivatives against a class of test functions |
+| `DFT.Continuum.Line.H1.Test` | 205 | Weak derivatives against a class of test functions |
 | `DFT.Continuum.Line.H1.Weak` | 300 | The finite-kinetic-energy state space `H¹₀` on a line |
 | `DFT.Continuum.Line.H1.WeakNec` | 363 | Lieb's characterisation of `N`-representable densities on a line |
 | `DFT.Continuum.Line.H1.WeakRep` | 408 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
@@ -351,7 +351,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Spec` | 225 | Neumann orbitals for `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
 | `DFT.Continuum.Line.Neumann.Ucp` | 417 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
-| `DFT.Continuum.Line.Neumann.Weak` | 182 | The `N`-particle state space with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Weak` | 181 | The `N`-particle state space with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Young` | 289 | The fermionic chamber state with Neumann walls |
 
 ### `DFT/Continuum/Line/NeumannKS/`
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 77859 lines of Lean.
+Total: 77862 lines of Lean.

@@ -158,7 +158,7 @@ lemma dW_smul0 (hΦ : Φ ∈ W0 n) (c : ℝ) (k : Fin (n + 1)) :
 
 lemma IsWD.congr {k : Fin (n + 1)} {G : Cfg n → ℝ} (h : IsWD k Φ G) (hΦΨ : Φ =ᵐ[μN n] Ψ) :
     IsWD k Ψ G := by
-  refine ⟨h.1, fun φ hφ => ?_⟩
+  refine ⟨h.1, fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
   rw [← h.2 φ hφ]
   refine integral_congr_ae ?_
   filter_upwards [hΦΨ] with x hx

@@ -23,11 +23,12 @@ the boundary term of the integration by parts is `∫_{walls} Φ φ`. Equivalent
 `Φ` by zero has weak derivative `G` (extended by zero) on all of `ℝᴺ`.
 
 * `IsWD`, `IsWD.add`, `IsWD.smul`, `IsWD.sum`, `IsWD.unique`: weak derivatives, their linearity
-  and their uniqueness a.e. (fundamental lemma of the calculus of variations); `isWD_iff_isWDT`:
-  `IsWD` is `IsWDT` (`Line/H1/Test`) for the class of all `C¹` test functions.
+  and their uniqueness a.e. (fundamental lemma of the calculus of variations): `IsWD` is
+  `IsWDT` (`Line/H1/Test`) for the class `TestFam.all` of all `C¹` test functions
+  (`isWD_iff_isWDT`), and the lemmas are instances of the `IsWDT` ones.
 * `DomWS s`: `L²` functions with all `N` weak derivatives and symmetry type `s` (a.e.);
   `DomW τ n = DomWS τ.toSym` for bosons and fermions.
-* `dW k Φ`: the weak derivative (a chosen representative).
+* `dW k Φ = dWT (TestFam.all n) k Φ`: the weak derivative (a chosen representative).
 * `settingWS s w hw`, `settingW τ n w hw = settingWS τ.toSym w hw`: the Hohenberg–Kohn setting,
   with kinetic energy
   `Σ_k ∫ |∂_k Φ|²` in the weak sense.
@@ -45,12 +46,11 @@ variable {n : ℕ} {τ : Stat}
 
 /-! ### Weak derivatives -/
 
-/-- `G` is the weak `k`-th partial derivative of `Φ`, with zero boundary values. -/
-def IsWD (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop :=
-  MemLp G 2 (μN n) ∧ ∀ φ : Cfg n → ℝ, ContDiff ℝ 1 φ →
-    ∫ x, Φ x * dk k φ x ∂μN n = -∫ x, G x * φ x ∂μN n
+/-- `G` is the weak `k`-th partial derivative of `Φ`, with zero boundary values: the test
+functions are all `C¹` functions (`TestFam.all`). -/
+def IsWD (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop := IsWDT (TestFam.all n) k Φ G
 
-/-- `IsWD` is `IsWDT` for the test class of all `C¹` functions. -/
+/-- `IsWD` is `IsWDT` for the test class of all `C¹` functions (by definition). -/
 lemma isWD_iff_isWDT {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} :
     IsWD k Φ G ↔ IsWDT (TestFam.all n) k Φ G := Iff.rfl
 
@@ -81,13 +81,13 @@ lemma unique (hG : IsWD k Φ G) (hH : IsWD k Φ H) : G =ᵐ[μN n] H :=
 end IsWD
 
 /-- The weak derivative (a chosen representative; `0` if there is none). -/
-noncomputable def dW (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ :=
-  open Classical in if h : ∃ G, IsWD k Φ G then h.choose else 0
+noncomputable def dW (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ := dWT (TestFam.all n) k Φ
 
 lemma dW_spec {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : ∃ G, IsWD k Φ G) : IsWD k Φ (dW k Φ) := by
-  unfold dW
-  split_ifs
-  exact h.choose_spec
+  unfold dW dWT
+  split_ifs with h'
+  · exact h'.choose_spec
+  · exact absurd h h'
 
 lemma dW_ae_eq {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWD k Φ G) : dW k Φ =ᵐ[μN n] G :=
   (dW_spec ⟨G, h⟩).unique h
@@ -246,7 +246,7 @@ lemma integral_Ioo_eq_interval {f : ℝ → ℝ} :
 
 /-- Integration by parts in particle `k` for a `C²` state vanishing on the walls. -/
 lemma isWD_dk {Φ : Cfg n → ℝ} (hΦ : Φ ∈ Dom τ n) (k : Fin (n + 1)) : IsWD k Φ (dk k Φ) := by
-  refine ⟨memLp_cont (cont_dk hΦ k), fun φ hφ => ?_⟩
+  refine ⟨memLp_cont (cont_dk hΦ k), fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
   have hd := continuous_dk_of_C1 hφ k
   have hφd : Differentiable ℝ φ := hφ.differentiable one_ne_zero
   rw [integral_cube_ins (F := fun x => Φ x * dk k φ x) k (integrableN (hΦ.1.continuous.mul hd)),

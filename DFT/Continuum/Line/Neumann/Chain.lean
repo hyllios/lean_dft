@@ -174,7 +174,7 @@ lemma IsWDN.mul_cutoff {k : Fin (n + 1)} {f G : Cfg n → ℝ} (h : IsWDN k f G)
     (hζw : ∀ x j, (x j = 0 ∨ x j = 1) → ζ x = 0) :
     IsWD k (fun x => ζ x * f x) (fun x => ζ x * G x + dk k ζ x * f x) := by
   have hdζ := continuous_dk_of_C1 hζ k
-  refine ⟨(memLp_mul_cont hζ.continuous h.1).add (memLp_mul_cont hdζ hf), fun φ hφ => ?_⟩
+  refine ⟨(memLp_mul_cont hζ.continuous h.1).add (memLp_mul_cont hdζ hf), fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
   have hd := continuous_dk_of_C1 hφ k
   have hζφ : TestN k (fun x => ζ x * φ x) :=
     ⟨hζ.mul hφ, fun x hx => by simp [hζw x k hx]⟩

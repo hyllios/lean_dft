@@ -91,7 +91,7 @@ lemma tendsto_integral_mul_of_L2 {f : ℕ → Cfg n → ℝ} {f0 g : Cfg n → �
 lemma integral_smd_dk (k : Fin (n + 1)) (m : Fin (n + 1) → ℕ) {Ψ G : Cfg n → ℝ}
     (hG : IsWD k Ψ G) :
     ∫ x, smd m x * G x ∂μN n = -(π * (m k + 1)) * ∫ x, Ψ x * cmd k m x ∂μN n := by
-  have h := hG.2 (smd m) ((contDiff_smd m).of_le (by norm_num))
+  have h := hG.2 (smd m) ((contDiff_smd m).of_le (by norm_num) : ContDiff ℝ 1 (smd m))
   have e1 : ∫ x, Ψ x * dk k (smd m) x ∂μN n = π * (m k + 1) * ∫ x, Ψ x * cmd k m x ∂μN n := by
     rw [← integral_const_mul]
     exact integral_congr_ae (ae_of_all _ fun x => by simp only [dk_smd]; ring)

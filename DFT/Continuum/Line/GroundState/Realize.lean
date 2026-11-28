@@ -67,7 +67,7 @@ weak derivatives. -/
 lemma isWD_of_C1 {Φ : Cfg n → ℝ} (hC1 : ContDiff ℝ 1 Φ)
     (hface : ∀ x k, (x k = 0 ∨ x k = 1) → Φ x = 0) (k : Fin (n + 1)) : IsWD k Φ (dk k Φ) := by
   have hdc : Continuous (dk k Φ) := continuous_dk_of_C1 hC1 k
-  refine ⟨memLp_cont hdc, fun φ hφ => ?_⟩
+  refine ⟨memLp_cont hdc, fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
   have hd := continuous_dk_of_C1 hφ k
   have hφd : Differentiable ℝ φ := hφ.differentiable one_ne_zero
   rw [integral_cube_ins (F := fun x => Φ x * dk k φ x) k (integrableN (hC1.continuous.mul hd)),
@@ -166,7 +166,7 @@ lemma integral_mul_cont_eq_inner (F : HN n) {ψ : Cfg n → ℝ} (hψ : Continuo
 /-- **The weak derivative of the series.** -/
 theorem isWD_serW (hs : Summable fun m => a m ^ 2) (hk : Summable fun m => lam m * a m ^ 2)
     (k : Fin (n + 1)) : IsWD k (serW a) (dserW k a) := by
-  refine ⟨Lp.memLp _, fun φ hφ => ?_⟩
+  refine ⟨Lp.memLp _, fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
   have hψ := continuous_dk_of_C1 hφ k
   have h1 := ((orth_series eN_orthonormal hs).1).mapL (innerSL ℝ ((memLp_cont hψ).toLp (dk k φ)))
   have h2 := ((orth_series (cL_orthonormal k) (summable_dcoef hk k)).1).mapL

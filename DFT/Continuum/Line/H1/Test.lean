@@ -17,7 +17,7 @@ the particles, and it contains the `C¹` functions with compact support in the o
 * `TestFam`, `TestFam.all` (all `C¹` functions: Dirichlet walls).
 * `IsWDT 𝒯 k Φ G`: `G` is the weak `k`-th derivative of `Φ` against the test class `𝒯`;
   `IsWDT.add`, `IsWDT.const_mul`, `IsWDT.sum`, `IsWDT.unique`, `IsWDT.congr_right`,
-  `IsWDT.mul_C1` (the product rule with a `C¹` function).
+  `IsWDT.mul_C1` (the product rule with a `C¹` function); `dWT`: a chosen representative.
 * Helpers: `ae_bound_cont`, `memLp_cont`, `int_mul_cont`, `int_mul_L2`, `memLp_mul_cont`,
   `continuous_dk_of_C1`, `dk_mul`.
 -/
@@ -197,5 +197,9 @@ lemma mul_C1 (h : IsWDT 𝒯 k Φ G) (hf : MemLp Φ 2 (μN n)) {ζ : Cfg n → �
   linarith
 
 end IsWDT
+
+/-- The `𝒯`-weak derivative (a chosen representative; `0` if there is none). -/
+noncomputable def dWT (𝒯 : TestFam n) (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ :=
+  open Classical in if h : ∃ G, IsWDT 𝒯 k Φ G then h.choose else 0
 
 end DFT.Continuum.Line

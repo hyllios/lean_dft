@@ -167,7 +167,7 @@ theorem isWD_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H10 (f j)) (k :
     · rcases eq_or_ne j k with rfl | hj
       · simp only [Function.update_self]; exact (hf j).2.2.2
       · simpa [Function.update_of_ne hj] using H10.int_sq_of_contOn (hf j).continuousOn
-  refine ⟨hG, fun φ hφ => ?_⟩
+  refine ⟨hG, fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
   have hd := continuous_dk_of_C1 hφ k
   have hφd : Differentiable ℝ φ := hφ.differentiable one_ne_zero
   rw [integral_cube_ins (F := fun x => tens f x * dk k φ x) k (int_mul_cont hT hd),
