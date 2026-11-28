@@ -10,6 +10,7 @@ import DFT.Lattice.StrongPotential.LeadingCoefficient
 
 * `T_succ`: recursion of the leading coefficients `T_k(y)`.
 * `power_sum`: for distinct energies, `T_k(y) = Σ_z α_y(z) w_z^k` (divided differences).
+* `top_coeff_eq_det`: leading coefficient of the Krylov determinant = `det` of the top coefficients.
 * `top_coeff_factor`: leading coefficient of the Krylov determinant = `(Π_y α_y(y)) · Vandermonde`.
 * `hstar_of_alpha`: all `α_y(y) ≠ 0` ⇒ (H*) for every interaction.
 * `ps_unique`: uniqueness of power-sum coefficients (Lagrange basis; nodes may repeat).
@@ -196,6 +197,32 @@ lemma prod_coeff_top {ι : Type*} (s : Finset ι) (f : ι → ℝ[X]) (e : ι �
     rw [Finset.prod_insert ha, Finset.prod_insert ha, Finset.sum_insert ha,
       coeff_mul_add_eq_of_natDegree_le (hf a (Finset.mem_insert_self a s)) hdeg, ih hs]
 
+/-- **The leading coefficient as a determinant of top coefficients.** The coefficient of degree
+`Σ ord − Σ d` of the free Krylov determinant along `w` is `det [T A w d c (ord j) y]`. -/
+theorem top_coeff_eq_det {A : Matrix C C ℝ} {d : C → ℕ} (hL : Lip A d) {c : C} (hc : d c = 0)
+    (w : C → ℝ) (ord : C → ℕ) :
+    (kry (Hl A 0 w) c ord).det.coeff (∑ j, ord j - ∑ y, d y) =
+      (Matrix.of fun y j => T A w d c (ord j) y).det := by
+  simp only [Matrix.det_apply, finsetSum_coeff, kry]
+  apply Finset.sum_congr rfl
+  intro σ _
+  rw [Units.smul_def, Units.smul_def, zsmul_eq_mul, zsmul_eq_mul, ← Polynomial.C_eq_intCast,
+    coeff_C_mul]
+  congr 1
+  by_cases hall : ∀ i, d (σ i) ≤ ord i
+  · have hsum : ∑ j, ord j - ∑ y, d y = ∑ i, (ord i - d (σ i)) := by
+      rw [Finset.sum_tsub_distrib _ (fun i _ => hall i), Equiv.sum_comp σ d]
+    rw [hsum, prod_coeff_top _ _ _ (fun i _ => entry_natDegree hL hc 0 w _ _)]
+    apply Finset.prod_congr rfl
+    intro i _
+    simp [T, hall i]
+  · push Not at hall
+    obtain ⟨i, hi⟩ := hall
+    rw [Finset.prod_eq_zero (Finset.mem_univ i) (entry_zero hL hc 0 w hi)]
+    symm
+    apply Finset.prod_eq_zero (Finset.mem_univ i)
+    simp [T, Nat.not_le.mpr hi]
+
 /-- **Leading coefficient = (triangular) × (Vandermonde).** With `ord` an enumeration of `C`,
 the top coefficient of the free Krylov determinant equals `(Π_y α_y(y)) · det[w_z ^ ord j]`. -/
 theorem top_coeff_factor {A : Matrix C C ℝ} {w : C → ℝ} (hw : Function.Injective w) {d : C → ℕ}
@@ -203,27 +230,7 @@ theorem top_coeff_factor {A : Matrix C C ℝ} {w : C → ℝ} (hw : Function.Inj
     (kry (Hl A 0 w) c ord).det.coeff (∑ j, ord j - ∑ y, d y) =
       (∏ y, alphaRep A w hw d hL c hc y y) * (Matrix.of fun z j => w z ^ ord j).det := by
   set α := fun y z => alphaRep A w hw d hL c hc y z
-  have hN : (kry (Hl A 0 w) c ord).det.coeff (∑ j, ord j - ∑ y, d y) =
-      (Matrix.of fun y j => T A w d c (ord j) y).det := by
-    simp only [Matrix.det_apply, finsetSum_coeff, kry]
-    apply Finset.sum_congr rfl
-    intro σ _
-    rw [Units.smul_def, Units.smul_def, zsmul_eq_mul, zsmul_eq_mul, ← Polynomial.C_eq_intCast,
-      coeff_C_mul]
-    congr 1
-    by_cases hall : ∀ i, d (σ i) ≤ ord i
-    · have hsum : ∑ j, ord j - ∑ y, d y = ∑ i, (ord i - d (σ i)) := by
-        rw [Finset.sum_tsub_distrib _ (fun i _ => hall i), Equiv.sum_comp σ d]
-      rw [hsum, prod_coeff_top _ _ _ (fun i _ => entry_natDegree hL hc 0 w _ _)]
-      apply Finset.prod_congr rfl
-      intro i _
-      simp [T, hall i]
-    · push Not at hall
-      obtain ⟨i, hi⟩ := hall
-      rw [Finset.prod_eq_zero (Finset.mem_univ i) (entry_zero hL hc 0 w hi)]
-      symm
-      apply Finset.prod_eq_zero (Finset.mem_univ i)
-      simp [T, Nat.not_le.mpr hi]
+  have hN := top_coeff_eq_det hL hc w ord
   have hfac : (Matrix.of fun y j => T A w d c (ord j) y) =
       (Matrix.of fun y z => α y z) * (Matrix.of fun z j => w z ^ ord j) := by
     ext y j

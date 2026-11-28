@@ -9,7 +9,8 @@ import DFT.Lattice.StrongPotential.PowerSums
 # Leading coefficients from a finite table
 
 The leading strong-potential coefficient of the free Krylov determinant is `det T`, where
-`T y j = T A w d c (ord j) y` are the top coefficients of the matrix powers (`top_coeff_eq_det`).
+`T y j = T A w d c (ord j) y` are the top coefficients of the matrix powers (`top_coeff_eq_det`, in
+`DFT.Lattice.StrongPotential.PowerSums`).
 These satisfy the linear recursion `T_succ`, so in a concrete basis `e : Fin n ≃ C` they are fixed
 by a finite table; the columns can be put in the order `0, 1, …, n − 1`, which changes `det T` only
 by a sign (`det_equivFin_ne_zero`).
@@ -27,32 +28,6 @@ section
 open Polynomial Matrix
 
 variable {C : Type*} [Fintype C] [DecidableEq C]
-
-/-- **The leading coefficient as a determinant of top coefficients.** The coefficient of degree
-`Σ ord − Σ d` of the free Krylov determinant along `w` is `det [T A w d c (ord j) y]`. -/
-theorem top_coeff_eq_det {A : Matrix C C ℝ} {d : C → ℕ} (hL : Lip A d) {c : C} (hc : d c = 0)
-    (w : C → ℝ) (ord : C → ℕ) :
-    (kry (Hl A 0 w) c ord).det.coeff (∑ j, ord j - ∑ y, d y) =
-      (Matrix.of fun y j => T A w d c (ord j) y).det := by
-  simp only [Matrix.det_apply, finsetSum_coeff, kry]
-  apply Finset.sum_congr rfl
-  intro σ _
-  rw [Units.smul_def, Units.smul_def, zsmul_eq_mul, zsmul_eq_mul, ← Polynomial.C_eq_intCast,
-    coeff_C_mul]
-  congr 1
-  by_cases hall : ∀ i, d (σ i) ≤ ord i
-  · have hsum : ∑ j, ord j - ∑ y, d y = ∑ i, (ord i - d (σ i)) := by
-      rw [Finset.sum_tsub_distrib _ (fun i _ => hall i), Equiv.sum_comp σ d]
-    rw [hsum, prod_coeff_top _ _ _ (fun i _ => entry_natDegree hL hc 0 w _ _)]
-    apply Finset.prod_congr rfl
-    intro i _
-    simp [T, hall i]
-  · push Not at hall
-    obtain ⟨i, hi⟩ := hall
-    rw [Finset.prod_eq_zero (Finset.mem_univ i) (entry_zero hL hc 0 w hi)]
-    symm
-    apply Finset.prod_eq_zero (Finset.mem_univ i)
-    simp [T, Nat.not_le.mpr hi]
 
 /-- **Column order.** With `ord` the enumeration `Fintype.equivFin C`, the matrix
 `[τ (ord j) y]` has nonzero determinant as soon as `[τ k (e i)]` (columns `k = 0, …, n − 1`, rows
