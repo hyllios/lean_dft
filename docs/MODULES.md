@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59658 lines.
+235 modules, 59423 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -337,7 +337,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Free` | 436 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.GS` | 532 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
 | `DFT.Continuum.Line.Neumann.HK` | 874 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
-| `DFT.Continuum.Line.Neumann.Half` | 227 | Fermionic Neumann states restricted to the chamber |
+| `DFT.Continuum.Line.Neumann.Half` | 127 | Fermionic Neumann states restricted to the chamber |
 | `DFT.Continuum.Line.Neumann.ND` | 287 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.NGS` | 406 | `N` particles with Neumann walls in an `H⁻¹` potential |
 | `DFT.Continuum.Line.Neumann.PairSmooth` | 831 | The pair-density term for smooth states |
@@ -397,9 +397,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.UCP.AbsW` | 198 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
 | `DFT.Continuum.Line.UCP.Chain` | 216 | The chain rule in `H¹₀` |
 | `DFT.Continuum.Line.UCP.CollisionTrace` | 192 | Coordinate collision traces for weak Dirichlet states |
-| `DFT.Continuum.Line.UCP.Cut` | 201 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
+| `DFT.Continuum.Line.UCP.Cut` | 64 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
 | `DFT.Continuum.Line.UCP.H1Approx` | 149 | Approximation of `H¹₀` states by `C²` states |
-| `DFT.Continuum.Line.UCP.HalfSpace` | 417 | Restricting `H¹₀` functions to a half-space |
+| `DFT.Continuum.Line.UCP.HalfSpace` | 419 | Restricting `H¹₀` functions to a half-space |
 | `DFT.Continuum.Line.UCP.Invariant` | 416 | Translation-invariant sets are null or conull |
 | `DFT.Continuum.Line.UCP.LogEst` | 330 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.UCP.Translate` | 165 | Translations of weakly differentiable functions |
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78450 lines of Lean.
+Total: 78215 lines of Lean.

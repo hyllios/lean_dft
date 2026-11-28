@@ -27,111 +27,11 @@ theorem isWDN_half_of_bound {F G : Cfg n → ℝ} {k : Fin (n + 1)} (hF : MemLp 
     (hG : IsWDN k F G) {i j : Fin (n + 1)} (hij : i ≠ j) {L : ℝ} (hL0 : 0 ≤ L)
     (hL : ∀ᵐ x ∂μN n, |F x| ≤ L * |x j - x i|) :
     IsWDN k ((Hij i j).indicator F) ((Hij i j).indicator G) := by
-  set H := Hij (n := n) i j
-  refine ⟨hG.1.indicator (measurableSet_Hij i j).nullMeasurableSet, fun φ hφ => ?_⟩
-  have hdφ := continuous_dk_of_C1 hφ.1 k
-  set δ : ℕ → ℝ := fun m => 1 / ((m : ℝ) + 1)
-  have hδ : ∀ m, 0 < δ m := fun m => by positivity
-  set θ : ℕ → Cfg n → ℝ := fun m => cutH i j (δ m)
-  have hθc : ∀ m, ContDiff ℝ 1 (θ m) := fun m => contDiff_cutH i j _
-  have hdθc : ∀ m, Continuous (dk k (θ m)) := fun m => continuous_dk_of_C1 (hθc m) k
-  have hθ01 : ∀ m x, 0 ≤ θ m x ∧ θ m x ≤ 1 := fun m x =>
-    ⟨smoothTransition.nonneg _, smoothTransition.le_one _⟩
-  have hm : ∀ m, ∫ x, F x * (θ m x * dk k φ x) ∂μN n + ∫ x, F x * (dk k (θ m) x * φ x) ∂μN n =
-      -∫ x, G x * (θ m x * φ x) ∂μN n := fun m => by
-    have h := hG.2 (fun x => θ m x * φ x) ⟨(hθc m).mul hφ.1, fun x hx => by simp [hφ.2 x hx]⟩
-    simp only [dk_mul ((hθc m).differentiable one_ne_zero) (hφ.1.differentiable one_ne_zero)] at h
-    rw [← integral_add (f := fun x => F x * (θ m x * dk k φ x))
-      (g := fun x => F x * (dk k (θ m) x * φ x))
-      (int_mul_cont hF ((hθc m).continuous.mul hdφ))
-      (int_mul_cont hF ((hdθc m).mul hφ.1.continuous))]
-    refine Eq.trans (integral_congr_ae (ae_of_all _ fun x => ?_)) h
-    ring
-  have L1 : Tendsto (fun m => ∫ x, F x * (θ m x * dk k φ x) ∂μN n) atTop
-      (𝓝 (∫ x, H.indicator F x * dk k φ x ∂μN n)) := by
-    refine tendsto_integral_of_dominated_convergence (fun x => |F x * dk k φ x|)
-      (fun m => hF.aestronglyMeasurable.mul ((hθc m).continuous.mul hdφ).aestronglyMeasurable)
-      (int_mul_cont hF hdφ).abs (fun m => ae_of_all _ fun x => ?_) (ae_of_all _ fun x => ?_)
-    · rw [Real.norm_eq_abs, show F x * (θ m x * dk k φ x) = θ m x * (F x * dk k φ x) by ring,
-        abs_mul, abs_of_nonneg (hθ01 m x).1]
-      exact mul_le_of_le_one_left (abs_nonneg _) (hθ01 m x).2
-    · have h := ((tendsto_cutH i j x).mul_const (dk k φ x)).const_mul (F x)
-      convert h using 2
-      by_cases hx : x ∈ H <;> simp [H, hx]
-  have L3 : Tendsto (fun m => ∫ x, G x * (θ m x * φ x) ∂μN n) atTop
-      (𝓝 (∫ x, H.indicator G x * φ x ∂μN n)) := by
-    refine tendsto_integral_of_dominated_convergence (fun x => |G x * φ x|)
-      (fun m => hG.1.aestronglyMeasurable.mul
-        ((hθc m).continuous.mul hφ.1.continuous).aestronglyMeasurable)
-      (int_mul_cont hG.1 hφ.1.continuous).abs (fun m => ae_of_all _ fun x => ?_)
-      (ae_of_all _ fun x => ?_)
-    · rw [Real.norm_eq_abs, show G x * (θ m x * φ x) = θ m x * (G x * φ x) by ring,
-        abs_mul, abs_of_nonneg (hθ01 m x).1]
-      exact mul_le_of_le_one_left (abs_nonneg _) (hθ01 m x).2
-    · have h := ((tendsto_cutH i j x).mul_const (φ x)).const_mul (G x)
-      convert h using 2
-      by_cases hx : x ∈ H <;> simp [H, hx]
-  obtain ⟨Mθ, hMθ⟩ := deriv_smoothTransition_bound
-  obtain ⟨Bφ, hBφ⟩ := ae_bound_cont hφ.1.continuous
-  have L2 : Tendsto (fun m => ∫ x, F x * (dk k (θ m) x * φ x) ∂μN n) atTop (𝓝 0) := by
-    have h0 : (0 : ℝ) = ∫ x, (0 : ℝ) ∂μN n := by simp
-    rw [h0]
-    refine tendsto_integral_of_dominated_convergence (fun _ => L * Mθ * Bφ)
-      (fun m => hF.aestronglyMeasurable.mul ((hdθc m).mul hφ.1.continuous).aestronglyMeasurable)
-      (integrable_const _) (fun m => ?_) (ae_of_all _ fun x => ?_)
-    · filter_upwards [hBφ, hL] with x hx hLx
-      rw [Real.norm_eq_abs] at hx ⊢
-      have hMθ0 : 0 ≤ Mθ := (abs_nonneg _).trans (hMθ 0)
-      have hB0 : 0 ≤ Bφ := (abs_nonneg _).trans hx
-      simp only [θ, dk_cutH]
-      set d := x j - x i
-      by_cases hd : 0 < d / δ m ∧ d / δ m < 1
-      · have hdpos : 0 < d := by
-          have := hd.1; rwa [div_pos_iff_of_pos_right (hδ m)] at this
-        have hdlt : d < δ m := by
-          have := hd.2; rwa [div_lt_one (hδ m)] at this
-        rw [abs_of_pos hdpos] at hLx
-        rw [abs_mul, abs_mul, abs_mul, abs_div, abs_of_pos (hδ m)]
-        have h1 : |(Pi.single k (1 : ℝ) : Cfg n) j - (Pi.single k (1 : ℝ) : Cfg n) i| / δ m ≤
-            1 / δ m := div_le_div_of_nonneg_right (abs_single_sub_le k i j hij) (hδ m).le
-        calc |F x| * (|deriv smoothTransition (d / δ m)| *
-              (|(Pi.single k (1 : ℝ) : Cfg n) j - (Pi.single k (1 : ℝ) : Cfg n) i| / δ m) * |φ x|)
-            ≤ (L * δ m) * (Mθ * (1 / δ m) * Bφ) := by
-              gcongr
-              · exact hLx.trans (mul_le_mul_of_nonneg_left hdlt.le hL0)
-              · exact hMθ _
-          _ = L * Mθ * Bφ := by have := (hδ m).ne'; field_simp
-      · have hz : deriv smoothTransition (d / δ m) = 0 := by
-          rw [not_and_or, not_lt, not_lt] at hd
-          rcases hd with h | h
-          · exact deriv_smoothTransition_of_nonpos h
-          · exact deriv_smoothTransition_of_one_le h
-        rw [hz]; simp only [zero_mul, mul_zero, abs_zero]
-        positivity
-    · refine tendsto_const_nhds.congr' ?_
-      simp only [θ, dk_cutH]
-      by_cases hx : 0 < x j - x i
-      · obtain ⟨m0, hm0⟩ := exists_nat_gt (1 / (x j - x i))
-        filter_upwards [eventually_ge_atTop m0] with m hmm
-        have h1 : (1 : ℝ) / (x j - x i) < m + 1 := by
-          have := (Nat.cast_le (α := ℝ)).2 hmm; linarith
-        rw [div_lt_iff₀ hx] at h1
-        rw [deriv_smoothTransition_of_one_le (by
-          simp only [δ]; rw [div_div_eq_mul_div, div_one]; linarith)]
-        ring
-      · refine Eventually.of_forall fun m => ?_
-        beta_reduce
-        rw [deriv_smoothTransition_of_nonpos (div_nonpos_of_nonpos_of_nonneg
-          (show x j - x i ≤ 0 by linarith) (hδ m).le)]
-        ring
-  have hlim := L1.add L2
-  rw [add_zero] at hlim
-  have heq : (fun m => ∫ x, F x * (θ m x * dk k φ x) ∂μN n +
-      ∫ x, F x * (dk k (θ m) x * φ x) ∂μN n) =
-      fun m => -∫ x, G x * (θ m x * φ x) ∂μN n := funext hm
-  rw [heq] at hlim
-  exact tendsto_nhds_unique hlim L3.neg
-
+  rw [Hij_eq_HalfL]
+  refine isWDN_iff_isWDT.2 (isWDT_halfL hF (isWDN_iff_isWDT.1 hG) _ 0 (slab_of_bound (L := L) _ 0 ?_))
+  filter_upwards [hL] with x hx
+  rwa [sub_dotProduct, single_dotProduct, single_dotProduct, one_mul, one_mul, sub_zero,
+    abs_sub_comm]
 
 lemma IsWDN.congr_right {k : Fin (n + 1)} {F G G' : Cfg n → ℝ} (h : IsWDN k F G)
     (hG : G =ᵐ[μN n] G') : IsWDN k F G' :=
