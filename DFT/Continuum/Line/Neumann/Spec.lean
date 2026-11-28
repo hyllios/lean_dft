@@ -5,7 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import ForMathlib.Analysis.InnerProductSpace.FormEigenbasis
-import DFT.Continuum.Line.Neumann.HKc
+import DFT.Continuum.Line.Neumann.HK
 import DFT.Continuum.Line.Neumann.Series
 
 /-!

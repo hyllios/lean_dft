@@ -5,7 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import DFT.Continuum.Line.MeasurePotential.HKgen
+import DFT.Continuum.Line.MeasurePotential.PairLimit
 
 /-!
 # Hohenberg–Kohn for interacting particles in measure potentials

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.MeasurePotential.NGS
-import DFT.Continuum.Line.MeasurePotential.NHKc
+import DFT.Continuum.Line.MeasurePotential.ContinuousHK
 import DFT.Continuum.Line.MeasurePotential.Pair
 
 /-!

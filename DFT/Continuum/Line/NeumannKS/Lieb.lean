@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.Neumann.Cpt
-import DFT.Continuum.Line.Neumann.HKa
+import DFT.Continuum.Line.Neumann.SizeBounds
 
 /-!
 # The Lieb and Levy–Lieb functionals with Neumann walls
