@@ -184,21 +184,6 @@ lemma integrable_RfD (D : PotH) {X : Cfg (m + 1) → ℝ} (hX1 : ContDiff ℝ 1 
       (Continuous.prodMk continuous_const continuous_id))) _).add ?_
   exact integrable_hQ_beta (integrable_L2I _) (continuous_dk_of_C1 (hX1.mul hX1) 0) j
 
-lemma cauchySeq_of_dist_le_add {α : Type*} [PseudoMetricSpace α] {s : ℕ → α} {f : ℕ → ℝ}
-    (hf : Tendsto f atTop (𝓝 0)) (h : ∀ M K, dist (s M) (s K) ≤ f M + f K) : CauchySeq s := by
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.1 hf) (ε / 2) (half_pos hε)
-  refine ⟨N, fun M hM K hK => (h M K).trans_lt ?_⟩
-  have h1 := hN M hM
-  have h2 := hN K hK
-  rw [Real.dist_eq, sub_zero] at h1 h2
-  linarith [le_abs_self (f M), le_abs_self (f K)]
-
-lemma sqrt_add_le' {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : √(x + y) ≤ √x + √y := by
-  rw [Real.sqrt_le_left (by positivity)]
-  nlinarith [Real.sq_sqrt hx, Real.sq_sqrt hy, mul_nonneg (Real.sqrt_nonneg x) (Real.sqrt_nonneg y)]
-
 lemma tendsto_sqrt_mul {a : ℕ → ℝ} (ha : Tendsto a atTop (𝓝 0)) (c : ℝ) :
     Tendsto (fun M => √(a M * c)) atTop (𝓝 0) := by
   have h1 : Tendsto (fun M => a M * c) atTop (𝓝 0) := by simpa using ha.mul_const c
@@ -257,7 +242,7 @@ theorem exists_R_succ (D : PotH) {Φ : Cfg (m + 1) → ℝ} (hΦ : Φ ∈ DomN �
       have := SHN_sub_le (sub_mem hΦ (hXD K)) (sub_mem hΦ (hXD M))
       linarith
     have hsq1 : √(SHN (X M - X K)) ≤ √(2 * a M) + √(2 * a K) :=
-      (Real.sqrt_le_sqrt hmk).trans (sqrt_add_le' (by linarith [ha0 M]) (by linarith [ha0 K]))
+      (Real.sqrt_le_sqrt hmk).trans (Real.sqrt_add_le_sqrt_add_sqrt (by linarith [ha0 M]) (by linarith [ha0 K]))
     have hpk : SHN (X M + X K) ≤ 4 * S0 := by
       have := SHN_add_le (h1NW_of_mem (hXD M)) (h1NW_of_mem (hXD K))
       linarith [hXb M, hXb K]
@@ -278,42 +263,14 @@ theorem exists_R_succ (D : PotH) {Φ : Cfg (m + 1) → ℝ} (hΦ : Φ ∈ DomN �
       _ ≤ ((↑(m + 1) : ℝ) + 1) * (m + 1) * ((2 * |α| + 3 * nb) *
           ((√(2 * a M) + √(2 * a K)) * (4 * √S0))) := by gcongr
       _ = f M + f K := by simp only [f, CR]; ring
-  set r : ℕ → Lp ℝ 1 vol01 := fun M => (hRi M).toL1 (R M)
-  have hrd : ∀ M K, dist (r M) (r K) ≤ f M + f K := fun M K => by
-    rw [dist_eq_norm, ← Integrable.toL1_sub, L1.norm_eq_integral_norm]
-    refine le_trans (le_of_eq ?_) (hdist M K)
-    refine integral_congr_ae ?_
-    filter_upwards [Integrable.coeFn_toL1 ((hRi M).sub (hRi K))] with u hu
-    rw [hu, Real.norm_eq_abs, Pi.sub_apply]
-  obtain ⟨Rt, hRt⟩ := cauchySeq_tendsto_of_complete (cauchySeq_of_dist_le_add hf hrd)
-  refine ⟨Rt, L1.integrable_coeFn Rt, fun g hg hgc => ?_⟩
+  obtain ⟨Rt, hRti, hRt⟩ := exists_integrable_tendsto_of_integral_abs_sub_le hRi hf hdist
+  refine ⟨Rt, hRti, fun g hg hgc => ?_⟩
   obtain ⟨Cg, hCg⟩ := hg.continuous.bounded_above_of_compact_support hgc
   obtain ⟨Cg', hCg'⟩ := (hg.continuous_deriv le_rfl).bounded_above_of_compact_support hgc.deriv
-  have hCg0 : 0 ≤ Cg := (norm_nonneg _).trans (hCg 0)
   -- `∫ g R_M → ∫ g R`
-  have hgR : Tendsto (fun M => ∫ t, g t * R M t ∂vol01) atTop (𝓝 (∫ t, g t * Rt t ∂vol01)) := by
-    have hn : Tendsto (fun M => ‖r M - Rt‖) atTop (𝓝 0) :=
-      tendsto_iff_norm_sub_tendsto_zero.1 hRt
-    have hgi : ∀ {F : ℝ → ℝ}, Integrable F vol01 → Integrable (fun t => g t * F t) vol01 :=
-      fun hF => hF.bdd_mul hg.continuous.aestronglyMeasurable (ae_of_all _ fun t => hCg t)
-    have hb : ∀ M, ‖∫ t, g t * R M t ∂vol01 - ∫ t, g t * Rt t ∂vol01‖ ≤ Cg * ‖r M - Rt‖ := fun M => by
-      rw [← integral_sub (hgi (hRi M)) (hgi (L1.integrable_coeFn Rt))]
-      calc ‖∫ t, (g t * R M t - g t * Rt t) ∂vol01‖ ≤ ∫ t, Cg * |R M t - Rt t| ∂vol01 :=
-            norm_integral_le_of_norm_le
-              ((((hRi M).sub (L1.integrable_coeFn Rt)).abs).const_mul Cg)
-              (ae_of_all _ fun t => by
-                rw [← mul_sub, Real.norm_eq_abs, abs_mul]
-                exact mul_le_mul_of_nonneg_right ((Real.norm_eq_abs _).symm ▸ hCg t)
-                  (abs_nonneg _))
-        _ = Cg * ‖r M - Rt‖ := by
-            rw [integral_const_mul, L1.norm_eq_integral_norm]
-            congr 1
-            refine integral_congr_ae ?_
-            filter_upwards [Lp.coeFn_sub (r M) Rt, (hRi M).coeFn_toL1] with t h1 h2
-            rw [h1, Pi.sub_apply, h2, Real.norm_eq_abs]
-    rw [tendsto_iff_norm_sub_tendsto_zero]
-    refine squeeze_zero (fun M => norm_nonneg _) hb ?_
-    simpa using hn.const_mul Cg
+  have hgR : Tendsto (fun M => ∫ t, g t * R M t ∂vol01) atTop (𝓝 (∫ t, g t * Rt t ∂vol01)) :=
+    tendsto_integral_mul_of_integral_abs_sub hg.continuous.aestronglyMeasurable
+      (fun t => by rw [← Real.norm_eq_abs]; exact hCg t) hRi hRti hRt
   -- `D(g ρ_M) → D(g ρ)`
   set hE := toE (h1N_of_C1 hg)
   set S1 := 2 * SHN Φ + 2 * S0

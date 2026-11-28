@@ -3,6 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
+import ForMathlib.MeasureTheory.Function.L1Space
 import DFT.Continuum.Line.MeasurePotential.NGS
 import DFT.Continuum.Line.MeasurePotential.ContinuousHK
 import DFT.Continuum.Line.MeasurePotential.Pair
@@ -375,15 +376,6 @@ lemma abs_FF_le {f : ℝ → ℝ} {Cf : ℝ} (hCf : ∀ t, |f t| ≤ Cf) (x : Cf
   calc ∑ k, |f (x k)| ≤ ∑ _k : Fin (m + 1 + 1), Cf := Finset.sum_le_sum fun k _ => hCf _
     _ = _ := by simp
 
-/-- The `L¹` distance between `L¹` classes of integrable functions. -/
-lemma dist_toL1 {F G : ℝ → ℝ} (hF : Integrable F vol01) (hG : Integrable G vol01) :
-    dist (hF.toL1 F) (hG.toL1 G) = ∫ u, |F u - G u| ∂vol01 := by
-  rw [dist_eq_norm, L1.norm_eq_integral_norm]
-  refine integral_congr_ae ?_
-  filter_upwards [Lp.coeFn_sub (hF.toL1 F) (hG.toL1 G), hF.coeFn_toL1, hG.coeFn_toL1]
-    with u h1 h2 h3
-  rw [h1, Pi.sub_apply, h2, h3, Real.norm_eq_abs]
-
 /-- **The pair density of an `H¹₀` state against a finite measure is absolutely continuous**:
 there is `R ∈ L¹` with `∫ T_Φ f dρ = ∫ f R` for every bounded `C¹` function `f` with bounded
 derivative. -/
@@ -425,7 +417,6 @@ theorem exists_pair_density (hw : Continuous w) {Φ : Cfg (m + 1) → ℝ}
     have := SH_add_le (hH (hPW M)) (hH (hPW M'))
     have := hSP M; have := hSP M'; have := hSb M; have := hSb M'
     simp only [B2]; linarith
-  have hB2 : 0 ≤ B2 := (SH_nonneg _).trans (hSsum 0 0)
   -- the densities of the truncations
   choose CP hCP using fun M => abs_trunc_le (n := m + 1) M Φ
   have hPc : ∀ M, Continuous (P M) := fun M => continuous_trunc M Φ
@@ -442,45 +433,21 @@ theorem exists_pair_density (hw : Continuous w) {Φ : Cfg (m + 1) → ℝ}
         (fun t ht => integral_abs_sq_sub_le_SH hw (hPD M) (hPD M') ht)
       refine this.trans (le_of_eq ?_)
       simp only [C0, N]; ring
-  -- the `L¹` classes form a Cauchy sequence
-  set R1 : ℕ → (ℝ →₁[vol01] ℝ) := fun M => (hr M).toL1 (r M)
-  have hcauchy : CauchySeq R1 := by
-    rw [Metric.cauchySeq_iff']
-    intro ε hε
-    set η := (ε / (C0 + 1)) ^ 2 / (4 * (B2 + 1))
-    have hη : 0 < η := by positivity
-    have hηε : C0 * √(4 * η * B2) < ε := by
-      have h1 : 4 * η * B2 ≤ (ε / (C0 + 1)) ^ 2 := by
-        have : 4 * η * (B2 + 1) = (ε / (C0 + 1)) ^ 2 := by simp only [η]; field_simp
-        nlinarith
-      have h2 : √(4 * η * B2) ≤ ε / (C0 + 1) := by
-        calc √(4 * η * B2) ≤ √((ε / (C0 + 1)) ^ 2) := Real.sqrt_le_sqrt h1
-          _ = ε / (C0 + 1) := Real.sqrt_sq (by positivity)
-      calc C0 * √(4 * η * B2) ≤ C0 * (ε / (C0 + 1)) := mul_le_mul_of_nonneg_left h2 hC0
-        _ < ε := by rw [mul_div_assoc', div_lt_iff₀ (by positivity)]; nlinarith
-    obtain ⟨M0, hM0⟩ := Metric.tendsto_atTop.1 hs η hη
-    refine ⟨M0, fun M hM => ?_⟩
-    rw [dist_toL1]
-    have h1 : sM M < η := by
-      have := hM0 M hM; rw [Real.dist_eq, sub_zero, abs_of_nonneg (hs0 M)] at this; exact this
-    have h2 : sM M0 < η := by
-      have := hM0 M0 le_rfl; rw [Real.dist_eq, sub_zero, abs_of_nonneg (hs0 M0)] at this
-      exact this
-    refine (hdist M M0).trans_lt (lt_of_le_of_lt ?_ hηε)
-    refine mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ?_) hC0
-    have := hSdiff M M0
-    calc SH (P M - P M0) * SH (P M + P M0) ≤ (4 * η) * B2 :=
-          mul_le_mul (by linarith) (hSsum M M0) (SH_nonneg _) (by positivity)
-      _ = 4 * η * B2 := by ring
-  obtain ⟨R', hR'⟩ := cauchySeq_tendsto_of_complete hcauchy
-  have hRi : Integrable (R' : ℝ → ℝ) vol01 := L1.integrable_coeFn R'
-  have hconv : Tendsto (fun M => ∫ u, |r M u - R' u| ∂vol01) atTop (𝓝 0) := by
-    have := (tendsto_iff_dist_tendsto_zero.1 hR')
-    refine this.congr fun M => ?_
-    rw [dist_eq_norm, L1.norm_eq_integral_norm]
-    refine integral_congr_ae ?_
-    filter_upwards [Lp.coeFn_sub (R1 M) R', (hr M).coeFn_toL1] with u h1 h2
-    rw [h1, Pi.sub_apply, h2, Real.norm_eq_abs]
+  -- the densities converge in `L¹`
+  set bM : ℕ → ℝ := fun M => C0 * √B2 * √(2 * sM M)
+  have hbM : Tendsto bM atTop (𝓝 0) := by
+    simpa [bM] using ((hs.const_mul 2).sqrt).const_mul (C0 * √B2)
+  have hd : ∀ M K, ∫ u, |r M u - r K u| ∂vol01 ≤ bM M + bM K := fun M K => by
+    refine (hdist M K).trans ?_
+    have h1 : √(SH (P M - P K)) ≤ √(2 * sM M) + √(2 * sM K) :=
+      (Real.sqrt_le_sqrt (by linarith [hSdiff M K])).trans
+        (Real.sqrt_add_le_sqrt_add_sqrt (by linarith [hs0 M]) (by linarith [hs0 K]))
+    have h2 : √(SH (P M + P K)) ≤ √B2 := Real.sqrt_le_sqrt (hSsum M K)
+    rw [Real.sqrt_mul (SH_nonneg _)]
+    calc C0 * (√(SH (P M - P K)) * √(SH (P M + P K)))
+        ≤ C0 * ((√(2 * sM M) + √(2 * sM K)) * √B2) := by gcongr
+      _ = bM M + bM K := by simp only [bM]; ring
+  obtain ⟨R', hRi, hconv⟩ := exists_integrable_tendsto_of_integral_abs_sub_le hr hbM hd
   refine ⟨R', hRi, fun f hf Cf Cd hCf hCd => ?_⟩
   have hCf0 : 0 ≤ Cf := (abs_nonneg _).trans (hCf 0)
   have hfc := hf.continuous
@@ -525,20 +492,7 @@ theorem exists_pair_density (hw : Continuous w) {Φ : Cfg (m + 1) → ℝ}
     · exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left e3 (hs0 M)))
         hCf0
   -- the right side converges
-  have hR : Tendsto (fun M => ∫ u, f u * r M u ∂vol01) atTop (𝓝 (∫ u, f u * R' u ∂vol01)) := by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
-    refine squeeze_zero (fun _ => norm_nonneg _) (fun M => ?_) (by simpa using hconv.const_mul Cf)
-    have i1 : Integrable (fun u => f u * r M u) vol01 :=
-      (hr M).bdd_mul hfc.aestronglyMeasurable (ae_of_all _ fun u => by
-        rw [Real.norm_eq_abs]; exact hCf u)
-    have i2 : Integrable (fun u => f u * R' u) vol01 :=
-      hRi.bdd_mul hfc.aestronglyMeasurable (ae_of_all _ fun u => by
-        rw [Real.norm_eq_abs]; exact hCf u)
-    rw [← integral_sub i1 i2, ← integral_const_mul]
-    refine (norm_integral_le_integral_norm _).trans (integral_mono (i1.sub i2).norm
-      (((hr M).sub hRi).abs.const_mul Cf) fun u => ?_)
-    rw [Real.norm_eq_abs, ← mul_sub, abs_mul]
-    exact mul_le_mul_of_nonneg_right (hCf u) (abs_nonneg _)
+  have hR := tendsto_integral_mul_of_integral_abs_sub hfc.aestronglyMeasurable hCf hr hRi hconv
   exact tendsto_nhds_unique (hL.congr hTM) hR
 
 end absc
