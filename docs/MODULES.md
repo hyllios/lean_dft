@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-37 modules, 5860 lines.
+39 modules, 5970 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -103,6 +103,18 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.MeasureTheory.UnitCube` | 186 | Measures on the unit cube |
 | `ForMathlib.MeasureTheory.ZeroSetDim` | 259 | Hausdorff dimension of zero sets of polynomials |
+
+### `ForMathlib/MeasureTheory/Function/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.MeasureTheory.Function.L1Space` | 76 | Limits of `L¹`-Cauchy sequences of functions |
+
+### `ForMathlib/MeasureTheory/Integral/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.MeasureTheory.Integral.MeanInequalities` | 34 | Cauchy–Schwarz for real integrals |
 
 ### `ForMathlib/Order/`
 
@@ -212,7 +224,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-237 modules, 57805 lines.
+237 modules, 57637 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -277,13 +289,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Line.H1.Closure` | 225 | A closure property of `H¹₀(0, 1)` |
-| `DFT.Continuum.Line.H1.Complete` | 387 | Sine truncations of `H¹₀` states |
+| `DFT.Continuum.Line.H1.Complete` | 411 | Sine truncations of `H¹₀` states |
 | `DFT.Continuum.Line.H1.Density` | 304 | Densities of states on a line have `√ρ ∈ H¹` |
-| `DFT.Continuum.Line.H1.Marginal` | 470 | Marginals on the cube |
+| `DFT.Continuum.Line.H1.Marginal` | 464 | Marginals on the cube |
 | `DFT.Continuum.Line.H1.Represent` | 456 | Which densities come from states on a line (`N`-representability) |
 | `DFT.Continuum.Line.H1.Test` | 283 | Weak derivatives against a class of test functions |
-| `DFT.Continuum.Line.H1.Weak` | 293 | The finite-kinetic-energy state space `H¹₀` on a line |
-| `DFT.Continuum.Line.H1.WeakNec` | 430 | Lieb's characterisation of `N`-representable densities on a line |
+| `DFT.Continuum.Line.H1.Weak` | 340 | The finite-kinetic-energy state space `H¹₀` on a line |
+| `DFT.Continuum.Line.H1.WeakNec` | 426 | Lieb's characterisation of `N`-representable densities on a line |
 | `DFT.Continuum.Line.H1.WeakRep` | 438 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
 
 ### `DFT/Continuum/Line/HK/`
@@ -324,7 +336,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.GS` | 491 | Ground states for measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.HK` | 306 | Hohenberg–Kohn for measure potentials (one particle) |
 | `DFT.Continuum.Line.MeasurePotential.Holder` | 274 | Ground-state densities in measure potentials are Hölder continuous of order `5/8` |
-| `DFT.Continuum.Line.MeasurePotential.InteractingHK` | 848 | Hohenberg–Kohn for interacting particles in measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.InteractingHK` | 853 | Hohenberg–Kohn for interacting particles in measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.Meagre` | 143 | Measure potentials do not help much: measure-`v`-representable densities are meagre |
 | `DFT.Continuum.Line.MeasurePotential.MeagreN` | 88 | Interacting `v`-representable densities in measure potentials are meagre |
 | `DFT.Continuum.Line.MeasurePotential.NBos` | 203 | Non-interacting bosons in a measure potential |
@@ -335,8 +347,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.NHK` | 79 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
 | `DFT.Continuum.Line.MeasurePotential.NPos` | 108 | Bosonic ground-state densities of measure potentials are positive |
 | `DFT.Continuum.Line.MeasurePotential.NUcp` | 252 | Unique continuation for bosonic ground states of measure potentials |
-| `DFT.Continuum.Line.MeasurePotential.Pair` | 332 | The pair-density operator for smooth states |
-| `DFT.Continuum.Line.MeasurePotential.PairLimit` | 546 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
+| `DFT.Continuum.Line.MeasurePotential.Pair` | 331 | The pair-density operator for smooth states |
+| `DFT.Continuum.Line.MeasurePotential.PairLimit` | 461 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
 | `DFT.Continuum.Line.MeasurePotential.Pos` | 150 | Positive solutions are ground states (measure potentials, one particle) |
 | `DFT.Continuum.Line.MeasurePotential.Pot` | 224 | One particle with measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.Reg` | 387 | Regularity of interacting ground states in measure potentials: finite sine sums |
@@ -350,22 +362,22 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Basis` | 238 | The cosine basis: Neumann walls |
 | `DFT.Continuum.Line.Neumann.Chain` | 176 | The chain rule with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Cpt` | 158 | The ground-state energy and the converse of Hellmann–Feynman |
-| `DFT.Continuum.Line.Neumann.Dens` | 361 | `√ρ ∈ H¹` for Neumann states |
+| `DFT.Continuum.Line.Neumann.Dens` | 356 | `√ρ ∈ H¹` for Neumann states |
 | `DFT.Continuum.Line.Neumann.DensD` | 257 | The derivative of a marginal |
-| `DFT.Continuum.Line.Neumann.EL` | 248 | The Euler–Lagrange equation with Neumann walls and `H⁻¹` potentials |
+| `DFT.Continuum.Line.Neumann.EL` | 258 | The Euler–Lagrange equation with Neumann walls and `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Fer` | 200 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Free` | 436 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.GS` | 524 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
-| `DFT.Continuum.Line.Neumann.HK` | 775 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
+| `DFT.Continuum.Line.Neumann.HK` | 684 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
 | `DFT.Continuum.Line.Neumann.Half` | 78 | Fermionic Neumann states restricted to the chamber |
 | `DFT.Continuum.Line.Neumann.ND` | 287 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.NGS` | 341 | `N` particles with Neumann walls in an `H⁻¹` potential |
-| `DFT.Continuum.Line.Neumann.PairSmooth` | 674 | The pair-density term for smooth states |
+| `DFT.Continuum.Line.Neumann.PairSmooth` | 652 | The pair-density term for smooth states |
 | `DFT.Continuum.Line.Neumann.Pos` | 818 | Ground-state densities with Neumann walls are positive on `[0, 1]` |
 | `DFT.Continuum.Line.Neumann.Pot` | 274 | Neumann walls and `H⁻¹` potentials: one particle, the form bound |
 | `DFT.Continuum.Line.Neumann.Rep` | 503 | Local `N`-representability with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Series` | 417 | Cosine series and the kinetic energy with Neumann walls |
-| `DFT.Continuum.Line.Neumann.SizeBounds` | 252 | Estimates for the Hohenberg–Kohn theorem with Neumann walls |
+| `DFT.Continuum.Line.Neumann.SizeBounds` | 212 | Estimates for the Hohenberg–Kohn theorem with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Slater` | 249 | Slater determinants and product states of `H¹` orbitals (Neumann walls) |
 | `DFT.Continuum.Line.Neumann.Slices` | 302 | Slices of smooth states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Spec` | 225 | Neumann orbitals for `H⁻¹` potentials |
@@ -616,4 +628,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 76884 lines of Lean.
+Total: 76826 lines of Lean.
