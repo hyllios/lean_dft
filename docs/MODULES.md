@@ -212,7 +212,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-236 modules, 57951 lines.
+237 modules, 57805 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -252,7 +252,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.Core.Basic` | 490 | `N` particles on a line |
+| `DFT.Continuum.Line.Core.Basic` | 492 | `N` particles on a line |
 | `DFT.Continuum.Line.Core.Chamber` | 152 | Orderings and collisions |
 | `DFT.Continuum.Line.Core.Pauli` | 228 | The Pauli principle for one orbital |
 | `DFT.Continuum.Line.Core.Strong` | 142 | Calculus for `C²` states on the cube |
@@ -279,6 +279,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.H1.Closure` | 225 | A closure property of `H¹₀(0, 1)` |
 | `DFT.Continuum.Line.H1.Complete` | 387 | Sine truncations of `H¹₀` states |
 | `DFT.Continuum.Line.H1.Density` | 304 | Densities of states on a line have `√ρ ∈ H¹` |
+| `DFT.Continuum.Line.H1.Marginal` | 470 | Marginals on the cube |
 | `DFT.Continuum.Line.H1.Represent` | 456 | Which densities come from states on a line (`N`-representability) |
 | `DFT.Continuum.Line.H1.Test` | 283 | Weak derivatives against a class of test functions |
 | `DFT.Continuum.Line.H1.Weak` | 293 | The finite-kinetic-energy state space `H¹₀` on a line |
@@ -297,7 +298,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.HK.UcpBos` | 48 | Unique continuation for bosonic `H¹₀` ground states |
 | `DFT.Continuum.Line.HK.UcpY` | 258 | Unique continuation for `H¹₀` ground states of mixed symmetry |
 | `DFT.Continuum.Line.HK.YoungChamber` | 271 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
-| `DFT.Continuum.Line.HK.YoungGS` | 538 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
+| `DFT.Continuum.Line.HK.YoungGS` | 534 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
 | `DFT.Continuum.Line.HK.YoungInj` | 287 | Lowering is injective |
 | `DFT.Continuum.Line.HK.YoungL2` | 308 | The Young antisymmetrisation on `L²` and `H¹₀` |
 
@@ -323,7 +324,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.GS` | 491 | Ground states for measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.HK` | 306 | Hohenberg–Kohn for measure potentials (one particle) |
 | `DFT.Continuum.Line.MeasurePotential.Holder` | 274 | Ground-state densities in measure potentials are Hölder continuous of order `5/8` |
-| `DFT.Continuum.Line.MeasurePotential.InteractingHK` | 1033 | Hohenberg–Kohn for interacting particles in measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.InteractingHK` | 848 | Hohenberg–Kohn for interacting particles in measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.Meagre` | 143 | Measure potentials do not help much: measure-`v`-representable densities are meagre |
 | `DFT.Continuum.Line.MeasurePotential.MeagreN` | 88 | Interacting `v`-representable densities in measure potentials are meagre |
 | `DFT.Continuum.Line.MeasurePotential.NBos` | 203 | Non-interacting bosons in a measure potential |
@@ -334,8 +335,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.NHK` | 79 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
 | `DFT.Continuum.Line.MeasurePotential.NPos` | 108 | Bosonic ground-state densities of measure potentials are positive |
 | `DFT.Continuum.Line.MeasurePotential.NUcp` | 252 | Unique continuation for bosonic ground states of measure potentials |
-| `DFT.Continuum.Line.MeasurePotential.Pair` | 426 | The pair-density operator for smooth states |
-| `DFT.Continuum.Line.MeasurePotential.PairLimit` | 599 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
+| `DFT.Continuum.Line.MeasurePotential.Pair` | 332 | The pair-density operator for smooth states |
+| `DFT.Continuum.Line.MeasurePotential.PairLimit` | 546 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
 | `DFT.Continuum.Line.MeasurePotential.Pos` | 150 | Positive solutions are ground states (measure potentials, one particle) |
 | `DFT.Continuum.Line.MeasurePotential.Pot` | 224 | One particle with measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.Reg` | 387 | Regularity of interacting ground states in measure potentials: finite sine sums |
@@ -350,16 +351,16 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Chain` | 176 | The chain rule with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Cpt` | 158 | The ground-state energy and the converse of Hellmann–Feynman |
 | `DFT.Continuum.Line.Neumann.Dens` | 361 | `√ρ ∈ H¹` for Neumann states |
-| `DFT.Continuum.Line.Neumann.DensD` | 270 | The derivative of a marginal |
+| `DFT.Continuum.Line.Neumann.DensD` | 257 | The derivative of a marginal |
 | `DFT.Continuum.Line.Neumann.EL` | 248 | The Euler–Lagrange equation with Neumann walls and `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Fer` | 200 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Free` | 436 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.GS` | 524 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
-| `DFT.Continuum.Line.Neumann.HK` | 874 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
+| `DFT.Continuum.Line.Neumann.HK` | 775 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
 | `DFT.Continuum.Line.Neumann.Half` | 78 | Fermionic Neumann states restricted to the chamber |
 | `DFT.Continuum.Line.Neumann.ND` | 287 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.NGS` | 341 | `N` particles with Neumann walls in an `H⁻¹` potential |
-| `DFT.Continuum.Line.Neumann.PairSmooth` | 831 | The pair-density term for smooth states |
+| `DFT.Continuum.Line.Neumann.PairSmooth` | 674 | The pair-density term for smooth states |
 | `DFT.Continuum.Line.Neumann.Pos` | 818 | Ground-state densities with Neumann walls are positive on `[0, 1]` |
 | `DFT.Continuum.Line.Neumann.Pot` | 274 | Neumann walls and `H⁻¹` potentials: one particle, the form bound |
 | `DFT.Continuum.Line.Neumann.Rep` | 503 | Local `N`-representability with Neumann walls |
@@ -371,7 +372,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
 | `DFT.Continuum.Line.Neumann.Ucp` | 355 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Weak` | 164 | The `N`-particle state space with Neumann walls |
-| `DFT.Continuum.Line.Neumann.Young` | 196 | The fermionic chamber state with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Young` | 185 | The fermionic chamber state with Neumann walls |
 
 ### `DFT/Continuum/Line/NeumannKS/`
 
@@ -405,7 +406,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Symmetry.HardCore` | 138 | Girardeau's map |
 | `DFT.Continuum.Line.Symmetry.SpinBridge` | 126 | Spin operators and linear maps |
 | `DFT.Continuum.Line.Symmetry.SpinStates` | 73 | Spin sectors of `N` spin-½ particles |
-| `DFT.Continuum.Line.Symmetry.SpinWeak` | 515 | Spin-orbital states of finite kinetic energy |
+| `DFT.Continuum.Line.Symmetry.SpinWeak` | 513 | Spin-orbital states of finite kinetic energy |
 | `DFT.Continuum.Line.Symmetry.Young` | 162 | States of mixed exchange symmetry |
 | `DFT.Continuum.Line.Symmetry.YoungStrong` | 283 | Mixed symmetry: the ordered region and collisions |
 
@@ -615,4 +616,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 77030 lines of Lean.
+Total: 76884 lines of Lean.
