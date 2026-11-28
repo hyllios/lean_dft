@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-34 modules, 5573 lines.
+35 modules, 5603 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -104,6 +104,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Order.FiniteSublevel` | 99 | Enumerating a function with finite sublevel sets |
 
+### `ForMathlib/Topology/Baire/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Topology.Baire.NowhereDense` | 30 | A criterion for closed sets to be nowhere dense |
+
 ### `ForMathlib/Topology/Instances/`
 
 | Module | Lines | Content |
@@ -194,7 +200,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59070 lines.
+235 modules, 59175 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -262,8 +268,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.H1.Complete` | 379 | Sine truncations of `H¹₀` states |
 | `DFT.Continuum.Line.H1.Density` | 304 | Densities of states on a line have `√ρ ∈ H¹` |
 | `DFT.Continuum.Line.H1.Represent` | 428 | Which densities come from states on a line (`N`-representability) |
-| `DFT.Continuum.Line.H1.Test` | 205 | Weak derivatives against a class of test functions |
-| `DFT.Continuum.Line.H1.Weak` | 300 | The finite-kinetic-energy state space `H¹₀` on a line |
+| `DFT.Continuum.Line.H1.Test` | 239 | Weak derivatives against a class of test functions |
+| `DFT.Continuum.Line.H1.Weak` | 297 | The finite-kinetic-energy state space `H¹₀` on a line |
 | `DFT.Continuum.Line.H1.WeakNec` | 363 | Lieb's characterisation of `N`-representable densities on a line |
 | `DFT.Continuum.Line.H1.WeakRep` | 408 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
 
@@ -277,7 +283,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.HK.Nondeg` | 257 | Nondegeneracy of `H¹₀` ground states for continuous potentials |
 | `DFT.Continuum.Line.HK.RefState` | 261 | A highest-weight reference state of mixed symmetry |
 | `DFT.Continuum.Line.HK.UcpBos` | 48 | Unique continuation for bosonic `H¹₀` ground states |
-| `DFT.Continuum.Line.HK.UcpY` | 257 | Unique continuation for `H¹₀` ground states of mixed symmetry |
+| `DFT.Continuum.Line.HK.UcpY` | 258 | Unique continuation for `H¹₀` ground states of mixed symmetry |
 | `DFT.Continuum.Line.HK.YoungChamber` | 271 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
 | `DFT.Continuum.Line.HK.YoungGS` | 428 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
 | `DFT.Continuum.Line.HK.YoungInj` | 287 | Lowering is injective |
@@ -314,7 +320,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.NGS` | 302 | `N`-particle ground states in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NHK` | 79 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
 | `DFT.Continuum.Line.MeasurePotential.NPos` | 202 | Bosonic ground-state densities of measure potentials are positive |
-| `DFT.Continuum.Line.MeasurePotential.NUcp` | 251 | Unique continuation for bosonic ground states of measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.NUcp` | 252 | Unique continuation for bosonic ground states of measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.Pair` | 426 | The pair-density operator for smooth states |
 | `DFT.Continuum.Line.MeasurePotential.PairLimit` | 596 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
 | `DFT.Continuum.Line.MeasurePotential.Pos` | 150 | Positive solutions are ground states (measure potentials, one particle) |
@@ -333,7 +339,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Dens` | 360 | `√ρ ∈ H¹` for Neumann states |
 | `DFT.Continuum.Line.Neumann.DensD` | 270 | The derivative of a marginal |
 | `DFT.Continuum.Line.Neumann.EL` | 290 | The Euler–Lagrange equation with Neumann walls and `H⁻¹` potentials |
-| `DFT.Continuum.Line.Neumann.Fer` | 212 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.Neumann.Fer` | 213 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Free` | 436 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.GS` | 532 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
 | `DFT.Continuum.Line.Neumann.HK` | 874 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
@@ -350,8 +356,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Slices` | 302 | Slices of smooth states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Spec` | 225 | Neumann orbitals for `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
-| `DFT.Continuum.Line.Neumann.Ucp` | 417 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
-| `DFT.Continuum.Line.Neumann.Weak` | 181 | The `N`-particle state space with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Ucp` | 418 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.Neumann.Weak` | 178 | The `N`-particle state space with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Young` | 289 | The fermionic chamber state with Neumann walls |
 
 ### `DFT/Continuum/Line/NeumannKS/`
@@ -403,7 +409,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.UCP.Invariant` | 451 | Translation-invariant sets are null or conull |
 | `DFT.Continuum.Line.UCP.LogEst` | 350 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.UCP.Translate` | 165 | Translations of weakly differentiable functions |
-| `DFT.Continuum.Line.UCP.ZeroSet` | 493 | The zero set of a nonnegative ground state is translation invariant |
+| `DFT.Continuum.Line.UCP.ZeroSet` | 566 | The zero set of a nonnegative ground state is translation invariant |
 
 ### `DFT/Continuum/Sine/`
 
@@ -596,4 +602,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 77862 lines of Lean.
+Total: 77997 lines of Lean.
