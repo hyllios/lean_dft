@@ -28,7 +28,8 @@ theorem isWDN_half_of_bound {F G : Cfg n → ℝ} {k : Fin (n + 1)} (hF : MemLp 
     (hL : ∀ᵐ x ∂μN n, |F x| ≤ L * |x j - x i|) :
     IsWDN k ((Hij i j).indicator F) ((Hij i j).indicator G) := by
   rw [Hij_eq_HalfL]
-  refine isWDN_iff_isWDT.2 (isWDT_halfL hF (isWDN_iff_isWDT.1 hG) _ 0 (slab_of_bound (L := L) _ 0 ?_))
+  refine isWDN_iff_isWDT.2
+    (isWDT_halfL hF (isWDN_iff_isWDT.1 hG) _ 0 (slab_of_bound (L := L) _ 0 ?_))
   filter_upwards [hL] with x hx
   rwa [sub_dotProduct, single_dotProduct, single_dotProduct, one_mul, one_mul, sub_zero,
     abs_sub_comm]

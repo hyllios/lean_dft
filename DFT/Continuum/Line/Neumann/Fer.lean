@@ -107,32 +107,9 @@ theorem log_estimate_ferη {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {�
   have hφ : H1NW φ := h1NW_of_mem (logTest_memN hu hη hηs hε)
   have hφs : ∀ σ x, φ (pm σ x) = φ x := fun σ x => by
     simp only [φ, logTest, hηs, u, PhiBY_pm Ψ (YG_all σ)]
-  obtain ⟨Bη, hBη⟩ := ae_bound_cont hη.continuous
-  have hφη : ∀ᵐ x ∂μN n, |φ x| ≤ max Bη 0 / ε * |η x| := by
-    filter_upwards [hBη] with x hx
-    rw [Real.norm_eq_abs] at hx
-    have hu0 : 0 ≤ u x := PhiBY_nonneg Ψ x
-    have hp : 0 < u x + ε := by linarith
-    have e : φ x = η x * η x / (u x + ε) := by
-      simp only [φ, logTest, Gr_of_nonneg hu0]; field_simp; ring
-    rw [e, abs_div, abs_of_pos hp, abs_mul, div_le_iff₀ hp]
-    have h1 : |η x| ≤ max Bη 0 := hx.trans (le_max_left _ _)
-    have h2 : max Bη 0 / ε * |η x| * ε ≤ max Bη 0 / ε * |η x| * (u x + ε) :=
-      mul_le_mul_of_nonneg_left (by linarith)
-        (mul_nonneg (div_nonneg (le_max_right _ _) hε.le) (abs_nonneg _))
-    have h3 : max Bη 0 / ε * |η x| * ε = max Bη 0 * |η x| := by field_simp
-    nlinarith [abs_nonneg (η x)]
-  have hL : ∀ p ∈ pY (n + 1) n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1| := by
-    intro p hp
-    have hp' := (Finset.mem_filter.1 hp).2
-    obtain ⟨Lp, hLp0, hLp⟩ := abs_le_of_plane' hη hp'.1.ne
-      fun x hx => hplane x _ _ hp'.1.ne hx
-    refine ⟨max Bη 0 / ε * Lp, mul_nonneg (div_nonneg (le_max_right _ _) hε.le) hLp0, ?_⟩
-    filter_upwards [hφη, hLp] with x h1 h2
-    calc |φ x| ≤ max Bη 0 / ε * |η x| := h1
-      _ ≤ max Bη 0 / ε * (Lp * |x p.2 - x p.1|) :=
-          mul_le_mul_of_nonneg_left h2 (div_nonneg (le_max_right _ _) hε.le)
-      _ = _ := by ring
+  have hL : ∀ p ∈ pY (n + 1) n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1| :=
+    fun p hp => logTest_le_plane hη (ae_of_all _ (PhiBY_nonneg Ψ)) hε (Finset.mem_filter.1 hp).2.1.ne
+      fun x hx => hplane x _ _ (Finset.mem_filter.1 hp).2.1.ne hx
   exact eq_PhiBY_H hw hΨ hφ hφs hL
 
 /-- The estimate with the cutoff `etaF`. -/

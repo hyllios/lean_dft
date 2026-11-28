@@ -14,7 +14,8 @@ For the Young symmetry `ymix a` (antisymmetric within particles `0, …, a-1` an
 `a, …, N-1`), the chamber is `RY a n`, the points of the cube where each group is strictly
 ordered.
 
-* `PairS s`, `isWDT_pairs_of_bound` (any test class), **`isWD_pairs_of_bound`**: restriction to `{x | xᵢ < xⱼ for (i, j) ∈ s}` commutes
+* `PairS s`, `isWDT_pairs_of_bound` (any test class), **`isWD_pairs_of_bound`**: restriction
+  to `{x | xᵢ < xⱼ for (i, j) ∈ s}` commutes
   with weak derivatives for functions vanishing linearly on each plane `xᵢ = xⱼ`;
 * `trunc_pmY`, `trunc_planeY`: the sine truncations of a state of `DomWS (ymix a)` have the same
   symmetry and vanish on the planes of same-group pairs;

@@ -14,8 +14,8 @@ The chamber construction for the Young symmetry. For `Ψ ∈ DomWS (ymix a)` let
 `u = 1_{RY} |Ψ|`, `Φ = Σ_{σ ∈ YG a} sgn σ · u ∘ σ` (`PhiY`) and `B = Σ_{σ ∈ YG a} u ∘ σ`
 (`PhiBY`, `= |Ψ|` a.e.).
 
-* `sumY`: sums over the Young group, `isWDT_sumY` (any test class), `isWD_sumY`, `sumY_sort` (at an injective point of the cube
-  only the sorting relabelling contributes);
+* `sumY`: sums over the Young group, `isWDT_sumY` (any test class), `isWD_sumY`, `sumY_sort`
+  (at an injective point of the cube only the sorting relabelling contributes);
 * `PhiY_mem`, `abs_PhiY`, `kinW_PhiY_le`, **`isGS_PhiY`**: `Φ` is again a ground state;
 * `phiY φ = Σ sgn σ · (1_{RY} φ) ∘ σ` is a test function of mixed symmetry for `YG a`-symmetric
   `φ` vanishing linearly on same-group planes, with derivatives `S · ∂φ`;
@@ -405,34 +405,12 @@ theorem log_estimate_Y (hΨ : IsGS (settingWS (ymix a) w hw) v Ψ)
       4 * ∑ k, ∫ x, dk k η x ^ 2 ∂μN n + 2 * C * ∫ x, η x ^ 2 ∂μN n := by
   set u := PhiBY a Ψ
   have hu0 : ∀ x, 0 ≤ u x := PhiBY_nonneg Ψ
-  obtain ⟨Bη, hBη⟩ := ae_bound_cont hη.continuous
   set φ := logTest η u ε
   have hφs : ∀ σ, YG a σ → ∀ x, φ (pm σ x) = φ x := fun σ hσ x => by
     simp only [φ, logTest, hηs σ hσ, u, PhiBY_pm Ψ hσ]
-  have hφη : ∀ᵐ x ∂μN n, |φ x| ≤ max Bη 0 / ε * |η x| := by
-    filter_upwards [hBη] with x hx
-    rw [Real.norm_eq_abs] at hx
-    have hp : 0 < u x + ε := by linarith [hu0 x]
-    have e : φ x = η x * η x / (u x + ε) := by
-      simp only [φ, logTest, Gr_of_nonneg (hu0 x)]; field_simp; ring
-    rw [e, abs_div, abs_of_pos hp, abs_mul, div_le_iff₀ hp]
-    have h1 : |η x| ≤ max Bη 0 := hx.trans (le_max_left _ _)
-    have h2 : max Bη 0 / ε * |η x| * ε ≤ max Bη 0 / ε * |η x| * (u x + ε) :=
-      mul_le_mul_of_nonneg_left (by linarith [hu0 x])
-        (mul_nonneg (div_nonneg (le_max_right _ _) hε.le) (abs_nonneg _))
-    have h3 : max Bη 0 / ε * |η x| * ε = max Bη 0 * |η x| := by field_simp
-    nlinarith [abs_nonneg (η x)]
-  have hL : ∀ p ∈ pY a n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1| := by
-    intro p hp
-    have hp' := (Finset.mem_filter.1 hp).2
-    obtain ⟨Lp, hLp0, hLp⟩ := abs_le_of_plane' hη hp'.1.ne
-      fun x hx => hηd x _ _ hp'.1.ne hp'.2 hx
-    refine ⟨max Bη 0 / ε * Lp, mul_nonneg (div_nonneg (le_max_right _ _) hε.le) hLp0, ?_⟩
-    filter_upwards [hφη, hLp] with x h1 h2
-    calc |φ x| ≤ max Bη 0 / ε * |η x| := h1
-      _ ≤ max Bη 0 / ε * (Lp * |x p.2 - x p.1|) :=
-          mul_le_mul_of_nonneg_left h2 (div_nonneg (le_max_right _ _) hε.le)
-      _ = _ := by ring
+  have hL : ∀ p ∈ pY a n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1| :=
+    fun p hp => logTest_le_plane hη (ae_of_all _ hu0) hε (Finset.mem_filter.1 hp).2.1.ne
+      fun x hx => hηd x _ _ (Finset.mem_filter.1 hp).2.1.ne (Finset.mem_filter.1 hp).2.2 hx
   exact log_estimate_of_eq hw (h1W_PhiBY hΨ.1) (ae_of_all _ hu0) hη hηw hε hC0 hC
     (eq_PhiBY hΨ (h1W_logTest (h1W_PhiBY hΨ.1) hη hηw hε) hφs hL)
 

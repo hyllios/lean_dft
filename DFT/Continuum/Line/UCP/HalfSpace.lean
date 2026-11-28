@@ -9,12 +9,13 @@ import DFT.Continuum.Line.UCP.LogEst
 # Restricting `H¹₀` functions to a half-space
 
 * `HalfL`, `cutL`, `dk_cutL`, `tendsto_cutL`, **`isWDT_halfL`**: for any test class, the
-  restriction of `F` to a half-space `{c ⬝ᵥ x < t₀}` has weak derivatives `1_{c ⬝ᵥ x < t₀} ∂ₖF`, provided
-  `(1/δ) ∫_{t₀ - δ < c ⬝ᵥ x < t₀} |F| → 0`; proof with the cutoffs `θ((t₀ - c ⬝ᵥ x)/δ)` (`θ` the
-  smooth step). `slab_of_bound`: a linear bound `|F| ≤ L |c ⬝ᵥ x - t₀|` gives this condition.
+  restriction of `F` to a half-space `{c ⬝ᵥ x < t₀}` has weak derivatives `1_{c ⬝ᵥ x < t₀} ∂ₖF`,
+  provided `(1/δ) ∫_{t₀ - δ < c ⬝ᵥ x < t₀} |F| → 0`; proof with the cutoffs `θ((t₀ - c ⬝ᵥ x)/δ)`
+  (`θ` the smooth step). `slab_of_bound`: a linear bound `|F| ≤ L |c ⬝ᵥ x - t₀|` gives this condition.
 * `Hij`, `Hij_eq_HalfL`, `cutH`, `dk_cutH`: the half-spaces `xᵢ < xⱼ`.
 * `abs_le_of_plane`, `abs_le_of_plane'`: a `C¹` function vanishing on the plane `xᵢ = xⱼ` is
   `O(|xⱼ - xᵢ|)` on the cube (mean value theorem).
+* `logTest_le_plane`: Moser's test function vanishes linearly where the cutoff does.
 * `isWD_half_of_bound`: the restriction to `xᵢ < xⱼ` for a weakly differentiable `F` with
   `|F| ≤ L |xⱼ - xᵢ|`; `isWD_half_C1`: the same for a `C¹` function vanishing on the walls and on
   the plane.
@@ -396,6 +397,23 @@ lemma abs_le_of_plane' {P : Cfg n → ℝ} (hP : ContDiff ℝ 1 P) {i j : Fin (n
   · rw [abs_of_nonpos (sub_nonpos.2 h), neg_sub]
     exact (h2 x (cube_subset hx) h).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (sub_nonneg.2 h))
+
+/-- `logTest η u ε` vanishes linearly on a plane `xᵢ = xⱼ` where `η` vanishes. -/
+lemma logTest_le_plane {η u : Cfg n → ℝ} (hη : ContDiff ℝ 1 η) (hu0 : ∀ᵐ x ∂μN n, 0 ≤ u x)
+    {ε : ℝ} (hε : 0 < ε) {i j : Fin (n + 1)} (hij : i ≠ j)
+    (hplane : ∀ x, x i = x j → η x = 0) :
+    ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |logTest η u ε x| ≤ L * |x j - x i| := by
+  obtain ⟨C, hC0, hC⟩ := abs_le_of_plane' hη hij hplane
+  obtain ⟨B, hB⟩ := ae_bound_cont hη.continuous
+  refine ⟨max B 0 / ε * C, by positivity, ?_⟩
+  filter_upwards [hB, hC, hu0] with x hx hcx h0
+  rw [Real.norm_eq_abs] at hx
+  have h2 : η x ^ 2 ≤ max B 0 * (C * |x j - x i|) := by
+    rw [sq, ← abs_mul_abs_self]
+    exact mul_le_mul (hx.trans (le_max_left _ _)) hcx (abs_nonneg _) (le_max_right _ _)
+  calc |logTest η u ε x| ≤ η x ^ 2 / ε := (logTest_bounds hε h0).2.2
+    _ ≤ max B 0 * (C * |x j - x i|) / ε := div_le_div_of_nonneg_right h2 hε.le
+    _ = max B 0 / ε * C * |x j - x i| := by ring
 
 /-- **Half-space restriction for functions vanishing linearly on the plane.** -/
 theorem isWD_half_of_bound {F G : Cfg n → ℝ} {k : Fin (n + 1)} (hF : MemLp F 2 (μN n))

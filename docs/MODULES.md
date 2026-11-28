@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59282 lines.
+235 modules, 59235 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -278,8 +278,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.HK.RefState` | 261 | A highest-weight reference state of mixed symmetry |
 | `DFT.Continuum.Line.HK.UcpBos` | 70 | Unique continuation for bosonic `H¹₀` ground states |
 | `DFT.Continuum.Line.HK.UcpY` | 237 | Unique continuation for `H¹₀` ground states of mixed symmetry |
-| `DFT.Continuum.Line.HK.YoungChamber` | 270 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
-| `DFT.Continuum.Line.HK.YoungGS` | 441 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
+| `DFT.Continuum.Line.HK.YoungChamber` | 271 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
+| `DFT.Continuum.Line.HK.YoungGS` | 419 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
 | `DFT.Continuum.Line.HK.YoungInj` | 287 | Lowering is injective |
 | `DFT.Continuum.Line.HK.YoungL2` | 308 | The Young antisymmetrisation on `L²` and `H¹₀` |
 
@@ -310,7 +310,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.NBos` | 208 | Non-interacting bosons in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NEL` | 181 | The Euler–Lagrange equation for `N` particles in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NEnergy` | 158 | `N` particles in a measure potential: the energy |
-| `DFT.Continuum.Line.MeasurePotential.NFer` | 298 | Unique continuation for fermionic ground states of measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.NFer` | 276 | Unique continuation for fermionic ground states of measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.NGS` | 302 | `N`-particle ground states in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NHK` | 79 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
 | `DFT.Continuum.Line.MeasurePotential.NPos` | 202 | Bosonic ground-state densities of measure potentials are positive |
@@ -333,11 +333,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Dens` | 360 | `√ρ ∈ H¹` for Neumann states |
 | `DFT.Continuum.Line.Neumann.DensD` | 270 | The derivative of a marginal |
 | `DFT.Continuum.Line.Neumann.EL` | 290 | The Euler–Lagrange equation with Neumann walls and `H⁻¹` potentials |
-| `DFT.Continuum.Line.Neumann.Fer` | 291 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.Neumann.Fer` | 268 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Free` | 436 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.GS` | 532 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
 | `DFT.Continuum.Line.Neumann.HK` | 874 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
-| `DFT.Continuum.Line.Neumann.Half` | 77 | Fermionic Neumann states restricted to the chamber |
+| `DFT.Continuum.Line.Neumann.Half` | 78 | Fermionic Neumann states restricted to the chamber |
 | `DFT.Continuum.Line.Neumann.ND` | 287 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.NGS` | 406 | `N` particles with Neumann walls in an `H⁻¹` potential |
 | `DFT.Continuum.Line.Neumann.PairSmooth` | 831 | The pair-density term for smooth states |
@@ -399,7 +399,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.UCP.CollisionTrace` | 192 | Coordinate collision traces for weak Dirichlet states |
 | `DFT.Continuum.Line.UCP.Cut` | 64 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
 | `DFT.Continuum.Line.UCP.H1Approx` | 149 | Approximation of `H¹₀` states by `C²` states |
-| `DFT.Continuum.Line.UCP.HalfSpace` | 419 | Restricting `H¹₀` functions to a half-space |
+| `DFT.Continuum.Line.UCP.HalfSpace` | 437 | Restricting `H¹₀` functions to a half-space |
 | `DFT.Continuum.Line.UCP.Invariant` | 416 | Translation-invariant sets are null or conull |
 | `DFT.Continuum.Line.UCP.LogEst` | 350 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.UCP.Translate` | 165 | Translations of weakly differentiable functions |
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78074 lines of Lean.
+Total: 78027 lines of Lean.

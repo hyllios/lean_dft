@@ -100,7 +100,6 @@ theorem logData_ballY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
   have hK0 : 0 ≤ K := by positivity
   set η := etaY (n := n) (n + 1)
   have hη : ContDiff ℝ 1 η := contDiff_etaY
-  obtain ⟨Bη, hBη⟩ := ae_bound_cont hη.continuous
   obtain ⟨xm, hxm, hmin⟩ := (isCompact_closedBall x0 R).exists_isMinOn
     ⟨x0, mem_closedBall_self hR⟩ (continuous_abs.comp hη.continuous).continuousOn
   set u := PhiBY (n + 1) Ψ
@@ -123,30 +122,9 @@ theorem logData_ballY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
   set φ := logTest η u ε
   have hφs : ∀ σ, YG (n + 1) σ → ∀ x, φ (pm σ x) = φ x := fun σ hσ x => by
     simp only [φ, logTest, η, etaY_pm hσ, u, PhiBY_pm Ψ hσ]
-  have hφη : ∀ᵐ x ∂μN n, |φ x| ≤ max Bη 0 / ε * |η x| := by
-    filter_upwards [hBη] with x hx
-    rw [Real.norm_eq_abs] at hx
-    have hp : 0 < u x + ε := by linarith [hu0 x]
-    have e : φ x = η x * η x / (u x + ε) := by
-      simp only [φ, logTest, Gr_of_nonneg (hu0 x)]; field_simp; ring
-    rw [e, abs_div, abs_of_pos hp, abs_mul, div_le_iff₀ hp]
-    have h1 : |η x| ≤ max Bη 0 := hx.trans (le_max_left _ _)
-    have h2 : max Bη 0 / ε * |η x| * ε ≤ max Bη 0 / ε * |η x| * (u x + ε) :=
-      mul_le_mul_of_nonneg_left (by linarith [hu0 x])
-        (mul_nonneg (div_nonneg (le_max_right _ _) hε.le) (abs_nonneg _))
-    have h3 : max Bη 0 / ε * |η x| * ε = max Bη 0 * |η x| := by field_simp
-    nlinarith [abs_nonneg (η x)]
-  have hL : ∀ p ∈ pY (n + 1) n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1| := by
-    intro p hp
-    have hp' := (Finset.mem_filter.1 hp).2
-    obtain ⟨Lp, hLp0, hLp⟩ := abs_le_of_plane' hη hp'.1.ne
-      fun x hx => etaY_diag x _ _ hp'.1.ne hp'.2 hx
-    refine ⟨max Bη 0 / ε * Lp, mul_nonneg (div_nonneg (le_max_right _ _) hε.le) hLp0, ?_⟩
-    filter_upwards [hφη, hLp] with x h1 h2
-    calc |φ x| ≤ max Bη 0 / ε * |η x| := h1
-      _ ≤ max Bη 0 / ε * (Lp * |x p.2 - x p.1|) :=
-          mul_le_mul_of_nonneg_left h2 (div_nonneg (le_max_right _ _) hε.le)
-      _ = _ := by ring
+  have hL : ∀ p ∈ pY (n + 1) n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1| :=
+    fun p hp => logTest_le_plane hη (ae_of_all _ hu0) hε (Finset.mem_filter.1 hp).2.1.ne
+      fun x hx => etaY_diag x _ _ (Finset.mem_filter.1 hp).2.1.ne (Finset.mem_filter.1 hp).2.2 hx
   have hφH := h1W_logTest (h1W_PhiBY hY) hη etaY_wall hε
   obtain ⟨p, hpint, hel⟩ := eq_PhiBY_meas hw hΨ hφH hφs hL
   rw [h0W] at hel
