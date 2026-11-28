@@ -83,11 +83,8 @@ end IsWD
 /-- The weak derivative (a chosen representative; `0` if there is none). -/
 noncomputable def dW (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ := dWT (TestFam.all n) k Φ
 
-lemma dW_spec {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : ∃ G, IsWD k Φ G) : IsWD k Φ (dW k Φ) := by
-  unfold dW dWT
-  split_ifs with h'
-  · exact h'.choose_spec
-  · exact absurd h h'
+lemma dW_spec {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : ∃ G, IsWD k Φ G) : IsWD k Φ (dW k Φ) :=
+  dWT_spec h
 
 lemma dW_ae_eq {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWD k Φ G) : dW k Φ =ᵐ[μN n] G :=
   (dW_spec ⟨G, h⟩).unique h

@@ -138,10 +138,11 @@ theorem logData_fer {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Ψ : Cfg
   have hηc := (contDiff_etaF (n := n) ha ha2).continuous
   obtain ⟨xm, hxm, hmin⟩ := (isCompact_closedBall x0 R).exists_isMinOn
     ⟨x0, mem_closedBall_self hR⟩ (continuous_abs.comp hηc).continuousOn
-  refine ⟨⟨memLp_mul_cont hζ.continuous hu.1, fun k => ⟨_, hWD k⟩⟩, ?_,
-    isClosed_closedBall.measurableSet, fun x hx => (hsub hx).1, convex_closedBall x0 R,
-    etaF ha ha2, hηc, |etaF ha ha2 xm|, abs_pos.2 (etaF_ne_zero ha ha2 (hsub hxm) (hsubQ hxm)),
-    fun x hx => hmin hx, K, hK0, fun ε hε => ?_⟩
+  refine LogData.of_H1W ⟨memLp_mul_cont hζ.continuous hu.1, fun k => ⟨_, hWD k⟩⟩ ?_
+    isClosed_closedBall.measurableSet (fun x hx => (hsub hx).1) (convex_closedBall x0 R)
+    (isCompact_closedBall x0 R) ⟨etaF ha ha2, hηc, |etaF ha ha2 xm|,
+      abs_pos.2 (etaF_ne_zero ha ha2 (hsub hxm) (hsubQ hxm)), fun x hx => hmin hx, K, hK0,
+      fun ε hε => ?_⟩
   · exact ae_of_all _ fun x => mul_nonneg (zetaA_nonneg ha ha2 x) (PhiBY_nonneg Ψ x)
   refine le_trans (le_of_eq ?_) (hK ε hε)
   refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_

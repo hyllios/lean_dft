@@ -19,9 +19,9 @@ The proof is that of `Line/MeasurePotential/NUcp`, with two changes.
   bound `‖ρ(u, φ)‖² ≤ 2N² (∫ p² + ∫ (∂₀p)²)` (`Line/Neumann/DensD`) and Young's inequality bound
   `|v(ρ(u, φ))|` by a quarter of the logarithmic gradient plus a constant, which is absorbed
   (`log_estimate_H`).
-* The zero-set machinery (`LogData`) is stated in `H¹₀`. A cutoff `ζ` equal to `1` near the
-  support of `η` and vanishing on the walls moves `u` into `H¹₀` without changing it on
-  `[a, 1 - a]ᴺ` or near the support of `η` (`logData_H`).
+* The zero-set machinery (`LogData`) needs only interior weak derivatives. `logData_H` states it
+  for `ζ u`, with a cutoff `ζ` equal to `1` near the support of `η` and vanishing on the walls,
+  which does not change `u` on `[a, 1 - a]ᴺ` or near the support of `η`.
 
 * `prodS`, `bmp`, `etaA`, `zetaA`: product cutoffs.
 * `log_estimate_coreN`, `logTest_memN`, `memLp_logA`, **`log_estimate_H`**, **`logData_H`**,
@@ -385,9 +385,10 @@ theorem logData_H {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {u : Cfg n 
     (dWN_spec (hu.1.2.1 k)).mul_cutoff hu.1.1 hζ hζw
   obtain ⟨K, hK0, hK⟩ := log_estimate_H hw hu hu0 (contDiff_etaA ha ha2) (etaA_pm ha ha2)
     (abs_etaA_le ha ha2)
-  refine ⟨⟨memLp_mul_cont hζ.continuous hu.1.1, fun k => ⟨_, hWD k⟩⟩, ?_, measurableSet_Qa a,
-    Qa_sub_cube ha, convex_Qa a, etaA ha ha2, (contDiff_etaA ha ha2).continuous, 1, one_pos,
-    fun x hx => by rw [etaA_eq_one ha ha2 hx, abs_one], K, hK0, fun ε hε => ?_⟩
+  refine LogData.of_H1W ⟨memLp_mul_cont hζ.continuous hu.1.1, fun k => ⟨_, hWD k⟩⟩ ?_
+    (measurableSet_Qa a) (Qa_sub_cube ha) (convex_Qa a) (isCompact_univ_pi fun _ => isCompact_Icc)
+    ⟨etaA ha ha2, (contDiff_etaA ha ha2).continuous, 1, one_pos,
+      fun x hx => by rw [etaA_eq_one ha ha2 hx, abs_one], K, hK0, fun ε hε => ?_⟩
   · filter_upwards [hu0] with x h0
     exact mul_nonneg (zetaA_nonneg ha ha2 x) h0
   refine le_trans (le_of_eq ?_) (hK ε hε)

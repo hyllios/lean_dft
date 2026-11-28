@@ -14,10 +14,13 @@ functions. The proofs about them use only four properties of that class, collect
 its members are `C¹`, it is closed under multiplication by `C¹` functions and under relabelling of
 the particles, and it contains the `C¹` functions with compact support in the open cube.
 
-* `TestFam`, `TestFam.all` (all `C¹` functions: Dirichlet walls).
+* `TestFam`, `TestFam.all` (all `C¹` functions: Dirichlet walls), `TestFam.loc` (`C¹` functions
+  supported in the open cube: interior weak derivatives).
 * `IsWDT 𝒯 k Φ G`: `G` is the weak `k`-th derivative of `Φ` against the test class `𝒯`;
   `IsWDT.add`, `IsWDT.const_mul`, `IsWDT.sum`, `IsWDT.unique`, `IsWDT.congr_right`,
-  `IsWDT.mul_C1` (the product rule with a `C¹` function); `dWT`: a chosen representative.
+  `IsWDT.mul_C1` (the product rule with a `C¹` function), `IsWDT.mul_cutoff` (a cutoff supported
+  in the open cube turns interior derivatives into Dirichlet ones); `dWT`: a chosen
+  representative (`dWT_spec`, `dWT_ae_eq`).
 * Helpers: `ae_bound_cont`, `memLp_cont`, `int_mul_cont`, `int_mul_L2`, `memLp_mul_cont`,
   `continuous_dk_of_C1`, `dk_mul`.
 -/
@@ -87,6 +90,15 @@ def TestFam.all (n : ℕ) : TestFam n where
   mul hθ hφ := hθ.mul hφ
   pm σ _ _ hφ := hφ.comp (contDiff_pm σ⁻¹)
   cc h _ := h
+
+/-- The `C¹` functions with support in the open cube: interior weak derivatives. -/
+def TestFam.loc (n : ℕ) : TestFam n where
+  T _ φ := ContDiff ℝ 1 φ ∧ tsupport φ ⊆ Cube n
+  c1 h := h.1
+  mul hθ hφ := ⟨hθ.mul hφ.1, (tsupport_mul_subset_right).trans hφ.2⟩
+  pm σ _ φ hφ := ⟨hφ.1.comp (contDiff_pm σ⁻¹), fun _ hy =>
+    pm_mem_cube.1 (hφ.2 (tsupport_comp_subset_preimage φ (contDiff_pm (m := 0) σ⁻¹).continuous hy))⟩
+  cc h hs := ⟨h, hs⟩
 
 /-- `G` is the weak `k`-th derivative of `Φ` against the test class `𝒯`. -/
 def IsWDT (𝒯 : TestFam n) (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop :=
@@ -165,16 +177,15 @@ lemma congr_right {G' : Cfg n → ℝ} (h : IsWDT 𝒯 k Φ G) (hG : G =ᵐ[μN 
   congr 1
   exact integral_congr_ae (by filter_upwards [hG] with x hx; rw [hx])
 
-/-- **The product rule** with a `C¹` function. -/
-lemma mul_C1 (h : IsWDT 𝒯 k Φ G) (hf : MemLp Φ 2 (μN n)) {ζ : Cfg n → ℝ}
-    (hζ : ContDiff ℝ 1 ζ) :
+/-- The product rule, for a cutoff `ζ` that maps the test class `𝒯` into `𝒯'`. -/
+private lemma mul_of_test {𝒯' : TestFam n} (h : IsWDT 𝒯' k Φ G) (hf : MemLp Φ 2 (μN n))
+    {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ) (hT : ∀ φ, 𝒯.T k φ → 𝒯'.T k (fun x => ζ x * φ x)) :
     IsWDT 𝒯 k (fun x => ζ x * Φ x) (fun x => ζ x * G x + dk k ζ x * Φ x) := by
   have hdζ := continuous_dk_of_C1 hζ k
   refine ⟨(memLp_mul_cont hζ.continuous h.1).add (memLp_mul_cont hdζ hf), fun φ hφ => ?_⟩
   have hφ1 := 𝒯.c1 hφ
   have hd := continuous_dk_of_C1 hφ1 k
-  have hζφ : 𝒯.T k (fun x => ζ x * φ x) := 𝒯.mul hζ hφ
-  have h1 := h.2 _ hζφ
+  have h1 := h.2 _ (hT φ hφ)
   have hprod : ∀ x, dk k (fun y => ζ y * φ y) x = ζ x * dk k φ x + dk k ζ x * φ x :=
     dk_mul (hζ.differentiable one_ne_zero) (hφ1.differentiable one_ne_zero) k
   simp only [hprod] at h1
@@ -196,10 +207,33 @@ lemma mul_C1 (h : IsWDT 𝒯 k Φ G) (hf : MemLp Φ 2 (μN n)) {ζ : Cfg n → �
   rw [e2, e3]
   linarith
 
+/-- **The product rule** with a `C¹` function. -/
+lemma mul_C1 (h : IsWDT 𝒯 k Φ G) (hf : MemLp Φ 2 (μN n)) {ζ : Cfg n → ℝ}
+    (hζ : ContDiff ℝ 1 ζ) :
+    IsWDT 𝒯 k (fun x => ζ x * Φ x) (fun x => ζ x * G x + dk k ζ x * Φ x) :=
+  mul_of_test h hf hζ fun _ hφ => 𝒯.mul hζ hφ
+
+/-- **A cutoff supported in the open cube** turns interior weak derivatives (tests in
+`C¹_c((0,1)ᴺ)`) into weak derivatives with Dirichlet walls (all `C¹` tests). -/
+lemma mul_cutoff (h : IsWDT (TestFam.loc n) k Φ G) (hf : MemLp Φ 2 (μN n)) {ζ : Cfg n → ℝ}
+    (hζ : ContDiff ℝ 1 ζ) (hζc : tsupport ζ ⊆ Cube n) :
+    IsWDT (TestFam.all n) k (fun x => ζ x * Φ x) (fun x => ζ x * G x + dk k ζ x * Φ x) :=
+  mul_of_test h hf hζ fun φ hφ => show ContDiff ℝ 1 (fun x => ζ x * φ x) ∧
+    tsupport (fun x => ζ x * φ x) ⊆ Cube n from ⟨hζ.mul hφ, tsupport_mul_subset_left.trans hζc⟩
+
 end IsWDT
 
 /-- The `𝒯`-weak derivative (a chosen representative; `0` if there is none). -/
 noncomputable def dWT (𝒯 : TestFam n) (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ :=
   open Classical in if h : ∃ G, IsWDT 𝒯 k Φ G then h.choose else 0
+
+lemma dWT_spec {𝒯 : TestFam n} {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : ∃ G, IsWDT 𝒯 k Φ G) :
+    IsWDT 𝒯 k Φ (dWT 𝒯 k Φ) := by
+  rw [dWT, dite_eq_left_of_eq_true (eq_true h)]
+  exact h.choose_spec
+
+lemma dWT_ae_eq {𝒯 : TestFam n} {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWDT 𝒯 k Φ G) :
+    dWT 𝒯 k Φ =ᵐ[μN n] G :=
+  (dWT_spec ⟨G, h⟩).unique h
 
 end DFT.Continuum.Line

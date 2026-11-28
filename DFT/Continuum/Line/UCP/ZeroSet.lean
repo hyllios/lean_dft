@@ -13,6 +13,11 @@ import DFT.Continuum.Line.UCP.Translate
   sets `S`, `T ⊆ (0,1)ᴺ` such that every segment `[x, x + h eₖ]` with `x ∈ S` lies in `T`,
   `∫_S |f(x + h eₖ) - f(x)| ≤ h ∫_T |G|` (from `translate_identity`, Fubini and translation
   invariance; stated with lower integrals).
+* `LogData u P`: the logarithmic data on a compact convex `P` in the open cube, with interior weak
+  derivatives only (`TestFam.loc`); `LogData.of_H1W` builds it from `H¹₀` data. A `C¹` cutoff equal
+  to `1` near `P` and supported in the open cube moves `u` into `H¹₀`, where
+  `translate_lintegral_le` applies: `LogData.grad_L1_bound`, `LogData.bad_null`,
+  `LogData.zero_set_translate`.
 -/
 
 namespace DFT.Continuum.Line
@@ -239,36 +244,84 @@ lemma Sa_eq_SP (a h : ℝ) (k : Fin (n + 1)) : Sa n a h k = SP (Qa n a) h k := r
 
 lemma convex_Qa (a : ℝ) : Convex ℝ (Qa n a) := convex_pi fun _ _ => convex_Icc _ _
 
-/-- The data of a uniform logarithmic estimate on a convex set `P` of the cube, with a cutoff
-bounded below on `P`. -/
+/-- The data of a uniform logarithmic estimate on a compact convex set `P` of the open cube, with
+a cutoff bounded below on `P`. Only interior weak derivatives (tests in `C¹_c((0,1)ᴺ)`) are
+required, so that no boundary condition enters. -/
 structure LogData (u : Cfg n → ℝ) (P : Set (Cfg n)) : Prop where
-  mem : H1W u
+  mem : MemLp u 2 (μN n) ∧ ∀ k, ∃ G, IsWDT (TestFam.loc n) k u G
   nonneg : ∀ᵐ x ∂μN n, 0 ≤ u x
   meas : MeasurableSet P
   sub : P ⊆ Cube n
   conv : Convex ℝ P
+  cpt : IsCompact P
   bound : ∃ η : Cfg n → ℝ, Continuous η ∧ ∃ c > 0, (∀ x ∈ P, c ≤ |η x|) ∧ ∃ K, 0 ≤ K ∧
-    ∀ ε > 0, ∑ k, ∫ x, (η x * (dW k u x / (u x + ε))) ^ 2 ∂μN n ≤ K
+    ∀ ε > 0, ∑ k, ∫ x, (η x * (dWT (TestFam.loc n) k u x / (u x + ε))) ^ 2 ∂μN n ≤ K
+
+/-- For `u ∈ H¹₀` the interior weak derivative is the weak derivative. -/
+private lemma dWT_loc_ae_eq (hu : H1W u) (k : Fin (n + 1)) :
+    dWT (TestFam.loc n) k u =ᵐ[μN n] dW k u :=
+  dWT_ae_eq ⟨(dW_spec (hu.2 k)).1, fun φ hφ => (dW_spec (hu.2 k)).2 φ hφ.1⟩
+
+/-- The logarithmic data for an `H¹₀` function, with the bound stated for `dW`. -/
+lemma LogData.of_H1W {P : Set (Cfg n)} (hu : H1W u) (hu0 : ∀ᵐ x ∂μN n, 0 ≤ u x)
+    (hP : MeasurableSet P) (hsub : P ⊆ Cube n) (hconv : Convex ℝ P) (hcpt : IsCompact P)
+    (hb : ∃ η : Cfg n → ℝ, Continuous η ∧ ∃ c > 0, (∀ x ∈ P, c ≤ |η x|) ∧ ∃ K, 0 ≤ K ∧
+      ∀ ε > 0, ∑ k, ∫ x, (η x * (dW k u x / (u x + ε))) ^ 2 ∂μN n ≤ K) : LogData u P := by
+  obtain ⟨η, hη, c, hc, hηP, K, hK, hlog⟩ := hb
+  refine ⟨⟨hu.1, fun k => ⟨_, ⟨(dW_spec (hu.2 k)).1, fun φ hφ => (dW_spec (hu.2 k)).2 φ hφ.1⟩⟩⟩,
+    hu0, hP, hsub, hconv, hcpt, η, hη, c, hc, hηP, K, hK, fun ε hε => ?_⟩
+  refine le_of_eq_of_le (Finset.sum_congr rfl fun k _ => integral_congr_ae ?_) (hlog ε hε)
+  filter_upwards [dWT_loc_ae_eq hu k] with x hx
+  rw [hx]
+
+/-- A cutoff equal to `1` near the compact set `P` and supported in the open cube moves `u` into
+`H¹₀` without changing `u` or its derivatives on `P`. -/
+private lemma LogData.cut {P : Set (Cfg n)} (hL : LogData u P) :
+    ∃ ζ : Cfg n → ℝ, H1W (fun x => ζ x * u x) ∧ (∀ x ∈ P, ζ x = 1) ∧
+      ∀ k, ∀ᵐ x ∂μN n, x ∈ P →
+        dW k (fun x => ζ x * u x) x = dWT (TestFam.loc n) k u x := by
+  obtain ⟨δ, hδ, hδc⟩ := hL.cpt.exists_cthickening_subset_open isOpen_cube hL.sub
+  obtain ⟨ζ, hζ, -, hsupp, h1⟩ := exists_contDiff_support_eq_eq_one_iff (n := 1)
+    (Metric.isOpen_thickening (δ := δ) (E := P)) (Metric.isClosed_cthickening (δ := δ / 2) (E := P))
+    (Metric.cthickening_subset_thickening' hδ (half_lt_self hδ) P)
+  have hζc : tsupport ζ ⊆ Cube n := by
+    rw [tsupport, hsupp]
+    exact (Metric.closure_thickening_subset_cthickening δ P).trans hδc
+  have hone : ∀ y ∈ Metric.thickening (δ / 2) P, ζ y = 1 := fun y hy =>
+    (h1 y).1 (Metric.thickening_subset_cthickening _ _ hy)
+  have hP1 : ∀ x ∈ P, ζ x = 1 := fun x hx =>
+    hone x (Metric.self_subset_thickening (half_pos hδ) P hx)
+  have hdk : ∀ x ∈ P, ∀ k, dk k ζ x = 0 := fun x hx k => by
+    have he : ζ =ᶠ[𝓝 x] fun _ => (1 : ℝ) := Filter.eventually_of_mem
+      (Metric.isOpen_thickening.mem_nhds (Metric.self_subset_thickening (half_pos hδ) P hx)) hone
+    simp [dk, he.fderiv_eq]
+  have hW : ∀ k, IsWD k (fun x => ζ x * u x)
+      (fun x => ζ x * dWT (TestFam.loc n) k u x + dk k ζ x * u x) := fun k =>
+    (dWT_spec (hL.mem.2 k)).mul_cutoff hL.mem.1 hζ hζc
+  refine ⟨ζ, ⟨memLp_mul_cont hζ.continuous hL.mem.1, fun k => ⟨_, hW k⟩⟩, hP1, fun k => ?_⟩
+  filter_upwards [dW_ae_eq (hW k)] with x hx hxP
+  rw [hx, hP1 x hxP, hdk x hxP k, one_mul, zero_mul, add_zero]
 
 /-- **The gradient of `log(u + ε)` is bounded in `L¹(P)`, uniformly in `ε`.** -/
 theorem LogData.grad_L1_bound {P : Set (Cfg n)} (hL : LogData u P) (k : Fin (n + 1)) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ ε > 0,
-      ∫⁻ y in P, ‖1 / (|u y| + ε) * dW k u y‖ₑ ≤ ENNReal.ofReal B := by
+      ∫⁻ y in P, ‖1 / (|u y| + ε) * dWT (TestFam.loc n) k u y‖ₑ ≤ ENNReal.ofReal B := by
   obtain ⟨η, hηc, c, hc, hηP, K, hK, hlog⟩ := hL.bound
   have hD := hL.mem
   have hu0 := hL.nonneg
   refine ⟨(1 + K / c ^ 2) / 2, by positivity, fun ε hε => ?_⟩
-  set q : Cfg n → ℝ := fun y => dW k u y / (u y + ε)
+  set q : Cfg n → ℝ := fun y => dWT (TestFam.loc n) k u y / (u y + ε)
   have hq : MemLp q 2 (μN n) := by
-    refine (dW_spec (hD.2 k)).1.of_le_mul (c := 1 / ε)
-      ((dW_spec (hD.2 k)).1.aestronglyMeasurable.aemeasurable.div
+    refine (dWT_spec (hD.2 k)).1.of_le_mul (c := 1 / ε)
+      ((dWT_spec (hD.2 k)).1.aestronglyMeasurable.aemeasurable.div
         (hD.1.aestronglyMeasurable.aemeasurable.add_const ε)).aestronglyMeasurable ?_
     filter_upwards [hu0] with x h0
     have hp : 0 < u x + ε := by linarith
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_of_pos hp, div_le_iff₀ hp]
-    have : 1 / ε * |dW k u x| * ε ≤ 1 / ε * |dW k u x| * (u x + ε) :=
+    have : 1 / ε * |dWT (TestFam.loc n) k u x| * ε ≤
+        1 / ε * |dWT (TestFam.loc n) k u x| * (u x + ε) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    have e : 1 / ε * |dW k u x| * ε = |dW k u x| := by field_simp
+    have e : 1 / ε * |dWT (TestFam.loc n) k u x| * ε = |dWT (TestFam.loc n) k u x| := by field_simp
     linarith
   -- `∫_P q² ≤ K / c²`
   have hq2 : ∫ x, P.indicator (fun y => q y ^ 2) x ∂μN n ≤ K / c ^ 2 := by
@@ -289,7 +342,7 @@ theorem LogData.grad_L1_bound {P : Set (Cfg n)} (hL : LogData u P) (k : Fin (n +
           refine div_le_div_of_nonneg_right ?_ (by positivity)
           refine le_trans ?_ (hlog ε hε)
           exact Finset.single_le_sum
-            (f := fun k => ∫ x, (η x * (dW k u x / (u x + ε))) ^ 2 ∂μN n)
+            (f := fun k => ∫ x, (η x * (dWT (TestFam.loc n) k u x / (u x + ε))) ^ 2 ∂μN n)
             (fun k _ => integral_nonneg fun x => sq_nonneg _) (Finset.mem_univ k)
   -- the lower integral
   have hQc := hL.sub
@@ -298,13 +351,13 @@ theorem LogData.grad_L1_bound {P : Set (Cfg n)} (hL : LogData u P) (k : Fin (n +
   have hint : Integrable (fun y => (1 + q y ^ 2) / 2) ((μN n).restrict P) :=
     (((integrable_const 1).add hq.integrable_sq).div_const 2).restrict
   rw [hres]
-  calc ∫⁻ y in P, ‖1 / (|u y| + ε) * dW k u y‖ₑ ∂μN n
+  calc ∫⁻ y in P, ‖1 / (|u y| + ε) * dWT (TestFam.loc n) k u y‖ₑ ∂μN n
       ≤ ∫⁻ y in P, ENNReal.ofReal ((1 + q y ^ 2) / 2) ∂μN n := by
         refine lintegral_mono_ae ?_
         filter_upwards [ae_restrict_of_ae hu0] with y h0
         rw [abs_of_nonneg h0, ← ofReal_norm, Real.norm_eq_abs]
         refine ENNReal.ofReal_le_ofReal ?_
-        have e : 1 / (u y + ε) * dW k u y = q y := by simp only [q]; ring
+        have e : 1 / (u y + ε) * dWT (TestFam.loc n) k u y = q y := by simp only [q]; ring
         rw [e]
         nlinarith [sq_nonneg (|q y| - 1), sq_abs (q y)]
     _ = ENNReal.ofReal (∫ y in P, (1 + q y ^ 2) / 2 ∂μN n) :=
@@ -333,26 +386,37 @@ theorem LogData.bad_null {P : Set (Cfg n)} (hL : LogData u P) (k : Fin (n + 1)) 
   obtain ⟨B, hB0, hB⟩ := hL.grad_L1_bound k
   have hQc := hL.sub
   have hSc : S ⊆ Cube n := fun x hx => hQc hx.1
-  have hD := hL.mem
+  -- `v = ζ u ∈ H¹₀` agrees with `u` on `P`
+  obtain ⟨ζ, hv, hζ1, hdv⟩ := hL.cut
+  set v : Cfg n → ℝ := fun x => ζ x * u x
+  have hvP : ∀ x ∈ P, v x = u x := fun x hx => by simp only [v, hζ1 x hx, one_mul]
   -- the Chebyshev bound, for every `ε`
   have key : ∀ ε > 0, ENNReal.ofReal (Real.log (1 + δ / ε)) * volume A ≤
       ENNReal.ofReal (h * B) := by
     intro ε hε
-    set wε : Cfg n → ℝ := fun x => Lg ε (u x)
+    set wε : Cfg n → ℝ := fun x => Lg ε (v x)
     have hwL : MemLp wε 2 (μN n) :=
-      hD.1.of_le_mul (c := 1 / ε) ((continuous_Lg hε).comp_aestronglyMeasurable
-        hD.1.aestronglyMeasurable) (ae_of_all _ fun x => by
+      hv.1.of_le_mul (c := 1 / ε) ((continuous_Lg hε).comp_aestronglyMeasurable
+        hv.1.aestronglyMeasurable) (ae_of_all _ fun x => by
           rw [Real.norm_eq_abs, Real.norm_eq_abs]
-          have := abs_Lg_le hε (u x)
+          have := abs_Lg_le hε (v x)
           rw [div_eq_inv_mul, ← one_div] at this
           exact this)
     have hwD :=
-      isWD_comp hD (hasDerivAt_Lg hε) (continuous_Lg' hε) (Lg'_le hε) Lg_zero k
+      isWD_comp hv (hasDerivAt_Lg hε) (continuous_Lg' hε) (Lg'_le hε) Lg_zero k
     have htr := translate_lintegral_le hwL hwD hh (measurableSet_SP hL.meas h k) hL.meas
       hQc (SP_segment hL.conv hh k)
     have hint : ∫⁻ x in S, ‖wε (x + h • e) - wε x‖ₑ ≤ ENNReal.ofReal (h * B) := by
+      have hvu : ∫⁻ y in P, ‖1 / (|v y| + ε) * dW k v y‖ₑ =
+          ∫⁻ y in P, ‖1 / (|u y| + ε) * dWT (TestFam.loc n) k u y‖ₑ := by
+        refine setLIntegral_congr_fun_ae hL.meas ?_
+        filter_upwards [(ae_restrict_iff' measurableSet_cube).1 (hdv k)] with y hy hyP
+        rw [hy (hQc hyP) hyP, hvP y hyP]
       rw [ENNReal.ofReal_mul hh]
-      exact htr.trans (by gcongr; exact hB ε hε)
+      refine htr.trans ?_
+      rw [hvu]
+      gcongr
+      exact hB ε hε
     -- measurability through a strongly measurable representative
     set wm := hwL.aestronglyMeasurable.mk wε
     have hwe : wε =ᵐ[μN n] wm := hwL.aestronglyMeasurable.ae_eq_mk
@@ -379,10 +443,13 @@ theorem LogData.bad_null {P : Set (Cfg n)} (hL : LogData u P) (k : Fin (n + 1)) 
         rw [Lg_of_nonneg (hδ.le.trans ht)]
         exact Real.log_le_log (by positivity) (by
           have := div_le_div_of_nonneg_right ht hε.le; linarith)
+      have e0 : wε x = Lg ε (u x) := by rw [← hvP x hxS.1]
+      have e1 : wε (x + h • e) = Lg ε (u (x + h • e)) := by rw [← hvP _ hxS.2]
+      rw [e0, e1]
       rcases hx with ⟨h0, h1⟩ | ⟨h0, h1⟩
-      · simp only [wε, h0, Lg_zero, sub_zero]
+      · simp only [h0, Lg_zero, sub_zero]
         exact (hmono _ h1).trans (le_abs_self _)
-      · simp only [wε, h1, Lg_zero, zero_sub, abs_neg]
+      · simp only [h1, Lg_zero, zero_sub, abs_neg]
         exact (hmono _ h0).trans (le_abs_self _)
     calc ENNReal.ofReal (Real.log (1 + δ / ε)) * volume A
         ≤ ENNReal.ofReal (Real.log (1 + δ / ε)) *
@@ -461,16 +528,22 @@ theorem logData_Qa (hu : IsGS (settingW .bos n w hw) v u) (hu0 : ∀ᵐ x ∂μN
     have h2 : 0 ≤ ∫ x, etaS (n := n) x ^ 2 ∂μN n := integral_nonneg fun x => sq_nonneg _
     have h3 : 0 ≤ C' := le_max_right _ _
     positivity
-  exact ⟨h1W_of_mem hu.1, hu0, measurableSet_Qa a, Qa_sub_cube ha, convex_Qa a, etaS,
-    contDiff_etaS.continuous, _, hc, fun x hx => (etaS_ge ha ha2 hx).trans (le_abs_self _), K, hK,
-    fun ε hε => log_estimate hu hu0 contDiff_etaS etaS_pm etaS_wall hε (le_max_right C 0) hC'⟩
+  exact LogData.of_H1W (h1W_of_mem hu.1) hu0 (measurableSet_Qa a) (Qa_sub_cube ha) (convex_Qa a)
+    (isCompact_univ_pi fun _ => isCompact_Icc) ⟨etaS, contDiff_etaS.continuous, _, hc,
+      fun x hx => (etaS_ge ha ha2 hx).trans (le_abs_self _), K, hK,
+      fun ε hε => log_estimate hu hu0 contDiff_etaS etaS_pm etaS_wall hε (le_max_right C 0) hC'⟩
 
 /-- **The gradient of `log(u + ε)` is bounded in `L¹([a, 1 - a]ᴺ)`, uniformly in `ε`.** -/
 theorem grad_L1_bound (hu : IsGS (settingW .bos n w hw) v u) (hu0 : ∀ᵐ x ∂μN n, 0 ≤ u x)
     {a : ℝ} (ha : 0 < a) (ha2 : a ≤ 1 / 2) (k : Fin (n + 1)) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ ε > 0,
-      ∫⁻ y in Qa n a, ‖1 / (|u y| + ε) * dW k u y‖ₑ ≤ ENNReal.ofReal B :=
-  (logData_Qa hu hu0 ha ha2).grad_L1_bound k
+      ∫⁻ y in Qa n a, ‖1 / (|u y| + ε) * dW k u y‖ₑ ≤ ENNReal.ofReal B := by
+  obtain ⟨B, hB, hb⟩ := (logData_Qa hu hu0 ha ha2).grad_L1_bound k
+  refine ⟨B, hB, fun ε hε => le_of_eq_of_le ?_ (hb ε hε)⟩
+  refine setLIntegral_congr_fun_ae (measurableSet_Qa a) ?_
+  filter_upwards [(ae_restrict_iff' measurableSet_cube).1
+    (dWT_loc_ae_eq (h1W_of_mem hu.1) k)] with y hy hyQ
+  rw [hy (Qa_sub_cube ha hyQ)]
 
 /-- For each `δ > 0`, the points of `Sa` where `u` vanishes at one end of the segment and is
 `≥ δ` at the other form a null set. -/

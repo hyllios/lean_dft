@@ -200,10 +200,11 @@ theorem logData_ballY (hΨ : IsGS (settingWS (ymix a) w hw) v Ψ) {x0 : Cfg n} {
     positivity
   obtain ⟨xm, hxm, hmin⟩ := (isCompact_closedBall x0 R).exists_isMinOn
     ⟨x0, mem_closedBall_self hR⟩ (continuous_abs.comp contDiff_etaY.continuous).continuousOn
-  refine ⟨h1W_PhiBY hΨ.1, ae_of_all _ (PhiBY_nonneg Ψ), isClosed_closedBall.measurableSet,
-    fun x hx => (hsub hx).1, convex_closedBall x0 R, etaY a, contDiff_etaY.continuous,
-    |etaY a xm|, abs_pos.2 (etaY_ne_zero (hsub hxm)), fun x hx => hmin hx, K, hK,
-    fun ε hε => ?_⟩
+  refine LogData.of_H1W (h1W_PhiBY hΨ.1) (ae_of_all _ (PhiBY_nonneg Ψ))
+    isClosed_closedBall.measurableSet (fun x hx => (hsub hx).1) (convex_closedBall x0 R)
+    (isCompact_closedBall x0 R) ⟨etaY a, contDiff_etaY.continuous,
+      |etaY a xm|, abs_pos.2 (etaY_ne_zero (hsub hxm)), fun x hx => hmin hx, K, hK,
+      fun ε hε => ?_⟩
   exact log_estimate_Y hΨ contDiff_etaY (fun σ hσ x => etaY_pm hσ x) etaY_wall etaY_diag hε
     (le_max_right C 0) hC'
 

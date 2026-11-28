@@ -207,9 +207,10 @@ theorem logData_meas (hw : Continuous w) {ν : PotM} {u : Cfg n → ℝ} (hu : I
   have hc : 0 < Real.sin (π * a) ^ (n + 1) := pow_pos (Real.sin_pos_of_pos_of_lt_pi
     (by positivity) (by nlinarith [Real.pi_pos])) _
   have hK0 : 0 ≤ K := by positivity
-  refine ⟨h1W_of_mem hu.1, hu0, measurableSet_Qa a, Qa_sub_cube ha, convex_Qa a, etaS,
-    contDiff_etaS.continuous, _, hc, fun x hx => (etaS_ge ha ha2 hx).trans (le_abs_self _),
-    4 * ∑ k, ∫ x, dk k etaS x ^ 2 ∂μN n + 2 * K, ?_, fun ε hε => ?_⟩
+  refine LogData.of_H1W (h1W_of_mem hu.1) hu0 (measurableSet_Qa a) (Qa_sub_cube ha) (convex_Qa a)
+    (isCompact_univ_pi fun _ => isCompact_Icc) ⟨etaS, contDiff_etaS.continuous, _, hc,
+      fun x hx => (etaS_ge ha ha2 hx).trans (le_abs_self _),
+      4 * ∑ k, ∫ x, dk k etaS x ^ 2 ∂μN n + 2 * K, ?_, fun ε hε => ?_⟩
   · have : 0 ≤ ∑ k, ∫ x, dk k (etaS (n := n)) x ^ 2 ∂μN n :=
       Finset.sum_nonneg fun k _ => integral_nonneg fun x => sq_nonneg _
     positivity

@@ -122,11 +122,8 @@ lemma isWDN_of_C1 {Φ : Cfg n → ℝ} (hC1 : ContDiff ℝ 1 Φ) (k : Fin (n + 1
 noncomputable def dWN (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ := dWT (TestFam.face n) k Φ
 
 lemma dWN_spec {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : ∃ G, IsWDN k Φ G) :
-    IsWDN k Φ (dWN k Φ) := by
-  unfold dWN dWT
-  split_ifs with h'
-  · exact h'.choose_spec
-  · exact absurd h h'
+    IsWDN k Φ (dWN k Φ) :=
+  dWT_spec h
 
 lemma dWN_ae_eq {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWDN k Φ G) : dWN k Φ =ᵐ[μN n] G :=
   (dWN_spec ⟨G, h⟩).unique h

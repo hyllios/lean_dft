@@ -96,10 +96,10 @@ theorem logData_ballY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
       IsCompact (CubeC n)).exists_bound_of_continuousOn hη.continuous.continuousOn
     exact ⟨M, fun x hx => by simpa using hM x fun j _ => Ioo_subset_Icc_self (hx j trivial)⟩
   set M2 := max Mη 0 ^ 2
-  refine ⟨h1W_PhiBY hY, ae_of_all _ hu0, isClosed_closedBall.measurableSet,
-    fun x hx => (hsub hx).1, convex_closedBall x0 R, η, hη.continuous,
-    |η xm|, abs_pos.2 (etaY_ne_zero (hsub hxm)), fun x hx => hmin hx,
-    4 * ∑ k, ∫ x, dk k η x ^ 2 ∂μN n + 2 * (K * max M2 1), ?_, fun ε hε => ?_⟩
+  refine LogData.of_H1W (h1W_PhiBY hY) (ae_of_all _ hu0) isClosed_closedBall.measurableSet
+    (fun x hx => (hsub hx).1) (convex_closedBall x0 R) (isCompact_closedBall x0 R)
+    ⟨η, hη.continuous, |η xm|, abs_pos.2 (etaY_ne_zero (hsub hxm)), fun x hx => hmin hx,
+      4 * ∑ k, ∫ x, dk k η x ^ 2 ∂μN n + 2 * (K * max M2 1), ?_, fun ε hε => ?_⟩
   · have : 0 ≤ ∑ k, ∫ x, dk k η x ^ 2 ∂μN n :=
       Finset.sum_nonneg fun k _ => integral_nonneg fun x => sq_nonneg _
     have : 0 ≤ max M2 1 := le_max_of_le_right zero_le_one

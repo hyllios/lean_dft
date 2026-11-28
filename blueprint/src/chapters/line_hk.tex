@@ -80,9 +80,12 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
   $\int_S|w_\varepsilon(x+he_k)-w_\varepsilon(x)|\le h\int_{[a,1-a]^N}|\partial_kw_\varepsilon|$, and the logarithmic estimate with
   $\eta=\prod_j\sin(\pi x_j)\ge\sin(\pi a)^N$ on $[a,1-a]^N$ bounds the right side by $hB$ uniformly in $\varepsilon$. Where $u$
   vanishes at one end and is $\ge\delta$ at the other, $|w_\varepsilon(x+he_k)-w_\varepsilon(x)|\ge\log(1+\delta/\varepsilon)$; by
-  Chebyshev this set has measure at most $hB/\log(1+\delta/\varepsilon)\to0$. The argument only uses a convex set
-  $P$ in the cube, a continuous $\eta$ with $|\eta|$ bounded below on $P$, and a bound on
-  $\sum_k\int\eta^2(\partial_ku/(u+\varepsilon))^2$ uniform in $\varepsilon$, and is formalised in that generality.
+  Chebyshev this set has measure at most $hB/\log(1+\delta/\varepsilon)\to0$. The argument only uses a compact convex
+  set $P$ in the open cube, interior weak derivatives of $u$ (tests in $C^1_c((0,1)^N)$), a continuous $\eta$ with
+  $|\eta|$ bounded below on $P$, and a bound on $\sum_k\int\eta^2(\partial_ku/(u+\varepsilon))^2$ uniform in
+  $\varepsilon$, and is formalised in that generality: a $C^1$ cutoff $\zeta$ equal to $1$ near $P$ and supported in the
+  open cube makes $\zeta u\in H^1_0$ with $\partial_k(\zeta u)=\partial_ku$ on $P$, and the translation estimate is applied to
+  $\zeta u$.
 \end{proof}
 
 \begin{lemma}[Translation-invariant sets are null or conull]
