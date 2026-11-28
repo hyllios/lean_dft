@@ -15,7 +15,7 @@ The tools for the Baire-category arguments of `Line/KohnSham/Meagre`, `Line/Kohn
 
 * `D2`: the second difference `F(t + h) - 2 F(t) + F(t - h)`; `continuous_prim_at`.
 * `sq_prim_sub_le`, `integral_sq_le_mu1`: Cauchy–Schwarz for the primitive.
-* `tentF` and its lemmas; `exists_tent_L2`, `exists_tent_L2'`: the tent as a primitive.
+* `tentF` and its lemmas; `exists_tent_L2'`: the tent as a primitive.
 * `D2_perturb`: the second difference at the apex of a tent added to a density.
 * `D2Set ω h₀`: densities with second differences at most `ω h` for `h ≤ h₀`, closed
   (`isClosed_D2Set`); **`exists_not_D2Set`**, `isNowhereDense_D2Set`: empty interior in `SN n` as
@@ -121,26 +121,6 @@ lemma tent_far {t0 w t : ℝ} (hw : 0 < w) (ht : w ≤ |t - t0|) : tentF t0 w t 
   have : 1 ≤ |t - t0| / w := by rw [le_div_iff₀ hw, one_mul]; exact ht
   linarith
 
-/-- The tent as the primitive of an `L²` function. -/
-lemma exists_tent_L2 {t0 w : ℝ} (hw : 0 < w) (hw0 : w ≤ t0) (hw1 : w ≤ 1 - t0) :
-    ∃ q : L2I, prim q 1 = 0 ∧ ∀ t ∈ Icc (0 : ℝ) 1, prim q t = tentF t0 w t := by
-  have hl := lipschitz_tent (t0 := t0) hw
-  have hb : ∀ t, ‖deriv (tentF t0 w) t‖ ≤ 1 / w := fun t => norm_deriv_le_of_lipschitz hl
-  have hm : MemLp (deriv (tentF t0 w)) 2 vol01 :=
-    MemLp.of_bound (measurable_deriv _).aestronglyMeasurable (1 / w) (ae_of_all _ hb)
-  set q : L2I := hm.toLp _
-  have h0 : tentF t0 w 0 = 0 := by
-    refine tent_far hw ?_
-    rw [zero_sub, abs_neg, abs_of_pos (by linarith : (0 : ℝ) < t0)]
-    exact hw0
-  have hp : ∀ t ∈ Icc (0 : ℝ) 1, prim q t = tentF t0 w t := fun t ht => by
-    rw [prim, integral_congr_mu1 (MemLp.coeFn_toLp hm) ht,
-      (hl.lipschitzOnWith (s := uIcc 0 t)).absolutelyContinuousOnInterval.integral_deriv_eq_sub,
-      h0, sub_zero]
-  refine ⟨q, ?_, hp⟩
-  rw [hp 1 ⟨zero_le_one, le_rfl⟩]
-  exact tent_far hw (by rw [abs_of_pos (by linarith)]; exact hw1)
-
 /-! ### The perturbation estimate -/
 
 /-- **The second difference at the apex of a tent.** For `y = λ (x + δ q)`, `q` the derivative of a
@@ -244,16 +224,6 @@ theorem D2_perturb {x q : L2I} {t0 w δ lam h E0 : ℝ} (hw : 0 < w) (hh0 : 0 < 
 
 /-! ### Quantitative facts about the tent -/
 
-lemma tent_le_indicator {t0 w : ℝ} (hw : 0 < w) (t : ℝ) :
-    tentF t0 w t ≤ (Icc (t0 - w) (t0 + w)).indicator 1 t := by
-  by_cases ht : t ∈ Icc (t0 - w) (t0 + w)
-  · rw [indicator_of_mem ht]; exact tentF_le_one hw
-  · rw [indicator_of_notMem ht, tent_far hw]
-    simp only [mem_Icc, not_and_or, not_le] at ht
-    rcases ht with ht | ht
-    · rw [abs_of_neg (by linarith)]; linarith
-    · rw [abs_of_pos (by linarith)]; linarith
-
 lemma integral_indicator_Icc_le {a b : ℝ} (hab : a ≤ b) :
     ∫ t, (Icc a b).indicator (1 : ℝ → ℝ) t ∂vol01 ≤ b - a := by
   rw [integral_indicator_one measurableSet_Icc]
@@ -261,16 +231,6 @@ lemma integral_indicator_Icc_le {a b : ℝ} (hab : a ≤ b) :
   rw [Real.volume_Icc] at h1
   have := ENNReal.toReal_mono ENNReal.ofReal_ne_top h1
   rwa [ENNReal.toReal_ofReal (by linarith)] at this
-
-lemma integral_tent_le {t0 w : ℝ} (hw : 0 < w) : ∫ t, tentF t0 w t ∂vol01 ≤ 2 * w := by
-  have hc : Continuous (tentF t0 w) := (lipschitz_tent (t0 := t0) hw).continuous
-  have hi : Integrable ((Icc (t0 - w) (t0 + w)).indicator (1 : ℝ → ℝ)) vol01 :=
-    (integrable_const (1 : ℝ)).indicator measurableSet_Icc
-  calc ∫ t, tentF t0 w t ∂vol01 ≤ ∫ t, (Icc (t0 - w) (t0 + w)).indicator 1 t ∂vol01 :=
-        integral_mono_of_nonneg (ae_of_all _ fun t => tentF_nonneg _ _ _) hi
-          (ae_of_all _ fun t => tent_le_indicator hw t)
-    _ ≤ t0 + w - (t0 - w) := integral_indicator_Icc_le (by linarith)
-    _ = 2 * w := by ring
 
 lemma deriv_tent_eq_zero {t0 w t : ℝ} (hw : 0 < w) (ht : w < |t - t0|) :
     deriv (tentF t0 w) t = 0 := by
