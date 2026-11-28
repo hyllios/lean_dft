@@ -17,6 +17,7 @@ import DFT.Continuum.Line.Neumann.NGS
 * `kinN2`, `kinN_expand`; `QNH_expand`, `QNH_smul`, `QNH_null`, `EN_mul_leH`.
 * **`euler_lagrangeNH`**: `Σ_k ∫ ∂ₖΦ ∂ₖΨ + ∫ w Φ Ψ + v(ρ(Φ, Ψ)) = E ∫ Φ Ψ` for all Neumann `Ψ`.
 * `rhoE_abs`, **`isGSNH_abs`**: for bosons `|Φ|` is a ground state whenever `Φ` is.
+* `mul_memN`: `ζ X` is a Neumann state for symmetric `C¹` `ζ`.
 -/
 
 namespace DFT.Continuum.Line
@@ -244,5 +245,14 @@ theorem isGSNH_abs {v : PotH} {Φ : Cfg n → ℝ} (h : IsGSNH .bos w v Φ) :
     simp only [QNH, rhoE_abs h.1, abs_mul_abs_self]
     linarith [kinN_abs_le h.1]
   exact ⟨hD, hn, fun Ψ hΨ hΨn => hQ.trans (h.2.2 Ψ hΨ hΨn)⟩
+
+/-! ### States multiplied by symmetric functions -/
+
+lemma mul_memN {X : Cfg n → ℝ} (hX : X ∈ DomN τ n) {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ)
+    (hζs : ∀ σ x, ζ (pm σ x) = ζ x) : (fun x => ζ x * X x) ∈ DomN τ n :=
+  ⟨memLp_mul_cont hζ.continuous hX.1, fun k => ⟨_, (dWN_spec (hX.2.1 k)).mul_C1 hX.1 hζ⟩,
+    fun σ _ => by
+      filter_upwards [hX.2.2 σ trivial] with x hx
+      simp only [hζs, hx]; ring⟩
 
 end DFT.Continuum.Line

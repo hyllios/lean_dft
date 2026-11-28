@@ -16,7 +16,7 @@ Let `D ∈ H⁻¹` annihilate every mixed density `ρ(Φ, χ)` of a state `Φ`. 
 whose pair densities `R_X` form an `L¹` Cauchy sequence. For `N = 1` it holds with `R = 0`.
 
 * `dE2` (products in `H1E`): `fnE_dE2`, `norm_dE2_le`, bilinearity; `LgD_eq`.
-* `mul_memN`, `SHN_mul_le`, `rhoE2_sub_left`, `rhoE_sub_eq`, `integrable_RfD`.
+* `SHN_mul_le`, `rhoE2_sub_left`, `rhoE_sub_eq`, `integrable_RfD`.
 -/
 
 namespace DFT.Continuum.Line
@@ -108,13 +108,6 @@ lemma LgD_eq (D : PotH) {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) (e : H1E) :
 
 /-! ### States multiplied by symmetric functions -/
 
-lemma mul_memN {X : Cfg n → ℝ} (hX : X ∈ DomN τ n) {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ)
-    (hζs : ∀ σ x, ζ (pm σ x) = ζ x) : (fun x => ζ x * X x) ∈ DomN τ n :=
-  ⟨memLp_mul_cont hζ.continuous hX.1, fun k => ⟨_, (dWN_spec (hX.2.1 k)).mul_C1 hX.1 hζ⟩,
-    fun σ _ => by
-      filter_upwards [hX.2.2 σ trivial] with x hx
-      simp only [hζs, hx]; ring⟩
-
 lemma SHN_mul_le {Y : Cfg n → ℝ} (hY : H1NW Y) {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ)
     {Z Z' : ℝ} (hZ : ∀ x, |ζ x| ≤ Z) (hZ' : ∀ k x, |dk k ζ x| ≤ Z') :
     SHN (fun x => ζ x * Y x) ≤ 2 * (Z ^ 2 + Z' ^ 2) * SHN Y := by
@@ -157,22 +150,6 @@ lemma rhoE_sub_eq {A B : Cfg n → ℝ} (hA : A ∈ DomN τ n) (hB : B ∈ DomN 
   abel
 
 /-! ### The pair densities converge in `L¹` -/
-
-lemma integrable_hQ_beta {β : ℝ → ℝ} (hβ : Integrable β vol01) {F : Cfg (m + 1) → ℝ}
-    (hF : Continuous F) (j : Fin (m + 1)) :
-    Integrable (fun u => ∫ t, β t * hQ F j t u ∂vol01) vol01 := by
-  obtain ⟨CF, -, hCF⟩ := exists_bound_cubeC hF
-  have hb : ∀ᵐ z ∂(vol01.prod vol01), ‖hQ F j z.1 z.2‖ ≤ CF := by
-    rw [Measure.prod_restrict]
-    filter_upwards [ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioo)] with z hz
-    rw [Real.norm_eq_abs]
-    exact abs_hQ_le hCF j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2)
-  have hint : Integrable (fun z : ℝ × ℝ => β z.1 * hQ F j z.1 z.2) (vol01.prod vol01) := by
-    have h1 := (hβ.mul_prod (integrable_const (1 : ℝ) (μ := vol01))).bdd_mul
-      (continuous_hQ hF j).aestronglyMeasurable hb
-    refine h1.congr (ae_of_all _ fun z => ?_)
-    simp only [mul_one]; ring
-  exact hint.integral_prod_right
 
 lemma integrable_RfD (D : PotH) {X : Cfg (m + 1) → ℝ} (hX1 : ContDiff ℝ 1 X) :
     Integrable (RfD D X) vol01 := by

@@ -309,13 +309,6 @@ theorem integrable_x0_sq {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {u : ℝ 
       ∫ x, |u (x 0)| * Φ x ^ 2 ∂μN n ≤ ‖rhoHat τ Φ‖ / (n + 1) * ∫ t, |u t| ∂vol01 :=
   integrable_x0_sq_of hΦ.1 (marg_sq_le_rhoHat hΦ) hu
 
-lemma mem_mul_sym {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {χ : Cfg n → ℝ} (hχ : ContDiff ℝ 1 χ)
-    (hχs : ∀ σ x, χ (pm σ x) = χ x) : (fun x => χ x * Φ x) ∈ DomW τ n := by
-  refine ⟨memLp_mul_cont hχ.continuous hΦ.1, fun k => ⟨_, (dW_spec (hΦ.2.1 k)).mul_C1 hΦ.1 hχ⟩,
-    fun σ _ => ?_⟩
-  filter_upwards [hΦ.2.2 σ trivial] with x hx
-  simp only [hχs, hx]; ring
-
 lemma sq_sym_ae {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {χ : Cfg n → ℝ}
     (hχs : ∀ σ x, χ (pm σ x) = χ x) (σ : Equiv.Perm (Fin (n + 1))) :
     ∀ᵐ x ∂μN n, χ (pm σ x) * Φ (pm σ x) ^ 2 = χ x * Φ x ^ 2 :=

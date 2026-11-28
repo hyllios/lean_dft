@@ -18,8 +18,8 @@ where `T_X f(t) = N ∫ X(t, y)² Σ_j f(y_j) dy` is the pair-density operator (
 continuous symmetric `X`). This is step (C) of the general interacting Hohenberg–Kohn argument
 (see the formalization log).
 
-* `FF`, `mem_FF_mul`: `F_f Φ` is again an `H¹₀` state.
-* `integral_sym_xk`: for symmetric `G`, `∫ g(x_k) G = ∫ g(x₀) G`.
+* `FF`, `mem_mul_sym`, `mem_FF_mul`: `χ Φ` (for symmetric `C¹` `χ`), and so `F_f Φ`, is again an
+  `H¹₀` state.
 * `TX`, `TXP`; **`rhoHat2_FF`**.
 -/
 
@@ -43,21 +43,17 @@ lemma FF_cons (f : ℝ → ℝ) (t : ℝ) (y : Fin n → ℝ) :
     FF f (Fin.cons t y : Cfg n) = f t + ∑ j, f (y j) := by
   simp [FF, Fin.sum_univ_succ]
 
-/-- `F_f Φ` is an `H¹₀` state of the same symmetry. -/
-lemma mem_FF_mul {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) :
-    (fun x => FF f x * Φ x) ∈ DomW τ n := by
-  have hF := contDiff_FF (n := n) hf
-  refine ⟨memLp_mul_cont hF.continuous hΦ.1, fun k => ⟨_, (dW_spec (hΦ.2.1 k)).mul_C1 hΦ.1 hF⟩,
+lemma mem_mul_sym {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {χ : Cfg n → ℝ} (hχ : ContDiff ℝ 1 χ)
+    (hχs : ∀ σ x, χ (pm σ x) = χ x) : (fun x => χ x * Φ x) ∈ DomW τ n := by
+  refine ⟨memLp_mul_cont hχ.continuous hΦ.1, fun k => ⟨_, (dW_spec (hΦ.2.1 k)).mul_C1 hΦ.1 hχ⟩,
     fun σ _ => ?_⟩
   filter_upwards [hΦ.2.2 σ trivial] with x hx
-  simp only [FF_pm, hx]; ring
+  simp only [hχs, hx]; ring
 
-/-- For a symmetric `G`, `∫ g(x_k) G = ∫ g(x₀) G`. -/
-lemma integral_sym_xk {G : Cfg n → ℝ} (hG : ∀ σ x, G (pm σ x) = G x) (g : ℝ → ℝ)
-    (k : Fin (n + 1)) : ∫ x, g (x k) * G x ∂μN n = ∫ x, g (x 0) * G x ∂μN n := by
-  rw [← integral_pm (Equiv.swap 0 k) (fun x => g (x 0) * G x)]
-  refine integral_congr_ae (ae_of_all _ fun x => ?_)
-  simp only [pm_apply, Equiv.swap_apply_left, hG]
+/-- `F_f Φ` is an `H¹₀` state of the same symmetry. -/
+lemma mem_FF_mul {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) :
+    (fun x => FF f x * Φ x) ∈ DomW τ n :=
+  mem_mul_sym hΦ (contDiff_FF hf) (FF_pm f)
 
 /-- The pair-density operator `T_X f(t) = N ∫ X(t, y)² Σ_j f(y_j) dy`. -/
 noncomputable def TX (X : Cfg n → ℝ) (f : ℝ → ℝ) (t : ℝ) : ℝ :=
@@ -96,7 +92,8 @@ theorem rhoHat2_FF (hw : Continuous w) {X : Cfg n → ℝ} (hX : X ∈ DomW τ n
       (n + 1) * ∫ x, iccExt v (x 0) * (X x * (FF f x * X x)) ∂μN n := by
     change ∫ x, LN n v x * (X x * (FF f x * X x)) ∂μN n = _
     rw [integral_LN_mul v hcont]
-    simp only [integral_sym_xk (G := fun x => X x * (FF f x * X x)) hG (iccExt v), Finset.sum_const,
+    simp only [integral_xk_ae (G := fun x => X x * (FF f x * X x)) (fun σ => ae_of_all _ (hG σ))
+      (iccExt v), Finset.sum_const,
       Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul]
     push_cast; ring
@@ -113,7 +110,8 @@ theorem rhoHat2_FF (hw : Continuous w) {X : Cfg n → ℝ} (hX : X ∈ DomW τ n
     rw [integral_LN_mul _ hc2]
     have hG2 : ∀ σ x, X (pm σ x) * X (pm σ x) = X x * X x := fun σ x => by
       linear_combination hXs σ x
-    simp only [integral_sym_xk (G := fun x => X x * X x) hG2 (iccExt (v * fP hfc)), Finset.sum_const,
+    simp only [integral_xk_ae (G := fun x => X x * X x) (fun σ => ae_of_all _ (hG2 σ))
+      (iccExt (v * fP hfc)), Finset.sum_const,
       Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul]
     push_cast
@@ -172,7 +170,8 @@ theorem rhoHat_eq_marg (hw : Continuous w) {X : Cfg n → ℝ} (hX : X ∈ DomW 
     have hG2 : ∀ σ x, X (pm σ x) * X (pm σ x) = X x * X x := fun σ x => by
       linear_combination hXs σ x
     rw [integral_LN_mul v hc2]
-    simp only [integral_sym_xk (G := fun x => X x * X x) hG2 (iccExt v), Finset.sum_const,
+    simp only [integral_xk_ae (G := fun x => X x * X x) (fun σ => ae_of_all _ (hG2 σ))
+      (iccExt v), Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     have hc3 : Continuous fun x : Cfg n => iccExt v (x 0) * (X x * X x) :=
       (hv.comp (continuous_apply 0)).mul hc2

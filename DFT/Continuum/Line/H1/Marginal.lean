@@ -23,7 +23,8 @@ measure-potential and the Neumann developments.
 * `integral_abs_hQ_sub_le`: `∫ |hQ F j t · - hQ F' j t ·| ≤ ∫ |F - F'|(t, y) dy`;
 * `integral_abs_mul_le` (Cauchy–Schwarz on the cube), `mF_abs_sq_sub_le`;
 * `fP`: a continuous function as an element of `C([0, 1])`;
-* `integrable_x0_sq_of` (Tonelli in `x₀`), `integral_xk_ae`, `integral_sum_mul_sq_sym`
+* `integrable_x0_sq_of` (Tonelli in `x₀`), `integral_xk_ae`, `sq_sym_ae_of`, `mul_self_sym_ae_of`,
+  `integral_sum_mul_sq_sym`
   (symmetrisation);
 * **`integral_mul_eq_of_forall_C01`**: an identity `∫ u p = N ∫ u(x₀) χ Φ²` for all `u ∈ C([0, 1])`
   extends to `L¹` weights.
@@ -338,6 +339,11 @@ lemma sq_sym_ae_of {Φ : Cfg n → ℝ} (hs : ∀ σ, ∀ᵐ x ∂μN n, Φ (pm 
     ∀ᵐ x ∂μN n, χ (pm σ x) * Φ (pm σ x) ^ 2 = χ x * Φ x ^ 2 := by
   filter_upwards [hs σ] with x hx
   rw [hχs, hx, mul_pow, sq (ch τ σ), ch_mul_self, one_mul]
+
+lemma mul_self_sym_ae_of {Φ : Cfg n → ℝ} (hs : ∀ σ, ∀ᵐ x ∂μN n, Φ (pm σ x) = ch τ σ * Φ x)
+    (σ : Equiv.Perm (Fin (n + 1))) : ∀ᵐ x ∂μN n, Φ (pm σ x) * Φ (pm σ x) = Φ x * Φ x := by
+  filter_upwards [hs σ] with x hx
+  rw [hx]; linear_combination (Φ x * Φ x) * ch_mul_self τ σ
 
 /-- `∫ (Σₖ u(xₖ)) Φ (χ Φ) = N ∫ u(x₀) χ Φ²` for a.e.-symmetric `χ Φ²`. -/
 lemma integral_sum_mul_sq_sym {Φ χ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (hχ : Continuous χ)

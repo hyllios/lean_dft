@@ -17,6 +17,7 @@ density of `X` and `X Σ_k g(x_k)` is `g ρ_X` plus a pair-density term. Against
 The marginals `mF`, `hQ` and their calculus are in `Line/H1/Marginal`.
 
 * `D_apply`: the Riesz form of `D`; `LgD`: the functional `e ↦ D(g e)`.
+* `integrable_hQ_beta`, `integrable_abs_mul_abs_hQ_sub`: Fubini helpers for the `β` part.
 -/
 
 namespace DFT.Continuum.Line
@@ -69,21 +70,13 @@ lemma int_rhoE2_FF {X : Cfg (m + 1) → ℝ} (hX : X ∈ DomN τ (m + 1)) (hX1 :
     {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) (u : C01) :
     ∫ t, iccExt u t * iccExt (evE (rhoE2 τ X (fun x => FF g x * X x))) t ∂vol01 =
       ∫ t, iccExt u t * (((↑(m + 1) : ℝ) + 1) * mF (fun x => X x * X x * FF g x) t) ∂vol01 := by
-  have hχ : (fun x => FF g x * X x) ∈ DomN τ (m + 1) :=
-    ⟨memLp_mul_cont (contDiff_FF hg).continuous hX.1,
-      fun k => ⟨_, (dWN_spec (hX.2.1 k)).mul_C1 hX.1 (contDiff_FF hg)⟩,
-      fun σ _ => by
-        filter_upwards [hX.2.2 σ trivial] with x hx
-        simp only [FF_pm, hx]; ring⟩
+  have hχ := mul_memN hX (contDiff_FF hg) (FF_pm g)
   have hp : Continuous fun x => X x * X x * FF g x :=
     (hX1.continuous.mul hX1.continuous).mul (contDiff_FF hg).continuous
   have hsym : ∀ σ : Equiv.Perm (Fin (m + 1 + 1)), ∀ᵐ x ∂μN (m + 1),
       X (pm σ x) * X (pm σ x) * FF g (pm σ x) = X x * X x * FF g x := fun σ => by
-    filter_upwards [hX.2.2 σ trivial] with x hx
-    have hc := ch_mul_self τ σ
-    simp only [hx, FF_pm]
-    change ch τ σ * X x * (ch τ σ * X x) * FF g x = _
-    linear_combination (X x * X x * FF g x) * hc
+    filter_upwards [mul_self_sym_ae_of (fun σ => hX.2.2 σ trivial) σ] with x hx
+    rw [FF_pm, hx]
   rw [int_rhoE2 hX hχ, int_mF (integrableN hp) hsym, pfN]
   congr 1; funext x; ring
 
@@ -113,26 +106,58 @@ lemma continuous_int_hQ {F : Cfg (m + 1) → ℝ} (hF : Continuous F) {g : ℝ �
     (f := fun (t u : ℝ) => g u * hQ F j t u)
     ((hg.comp continuous_snd).mul (continuous_hQ hF j)) isCompact_Icc
 
+private lemma integrable_beta_mul_hQ {β : ℝ → ℝ} (hβ : Integrable β vol01)
+    {F : Cfg (m + 1) → ℝ} (hF : Continuous F) (j : Fin (m + 1)) :
+    Integrable (fun z : ℝ × ℝ => β z.1 * hQ F j z.1 z.2) (vol01.prod vol01) := by
+  obtain ⟨CF, -, hCF⟩ := exists_bound_cubeC hF
+  have hb : ∀ᵐ z ∂(vol01.prod vol01), ‖hQ F j z.1 z.2‖ ≤ CF := by
+    rw [Measure.prod_restrict]
+    filter_upwards [ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioo)] with z hz
+    rw [Real.norm_eq_abs]
+    exact abs_hQ_le hCF j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2)
+  have h1 := (hβ.mul_prod (integrable_const (1 : ℝ) (μ := vol01))).bdd_mul
+    (continuous_hQ hF j).aestronglyMeasurable hb
+  refine h1.congr (ae_of_all _ fun z => ?_)
+  simp only [mul_one]; ring
+
+lemma integrable_hQ_beta {β : ℝ → ℝ} (hβ : Integrable β vol01) {F : Cfg (m + 1) → ℝ}
+    (hF : Continuous F) (j : Fin (m + 1)) :
+    Integrable (fun u => ∫ t, β t * hQ F j t u ∂vol01) vol01 :=
+  (integrable_beta_mul_hQ hβ hF j).integral_prod_right
+
+lemma integrable_abs_mul_abs_hQ_sub {β : ℝ → ℝ} (hβ : Integrable β vol01)
+    {F F' : Cfg (m + 1) → ℝ} (hF : Continuous F) (hF' : Continuous F') (j : Fin (m + 1)) :
+    Integrable (fun z : ℝ × ℝ => |β z.1| * |hQ F j z.1 z.2 - hQ F' j z.1 z.2|)
+      (vol01.prod vol01) := by
+  obtain ⟨CF, -, hCF⟩ := exists_bound_cubeC hF
+  obtain ⟨CF', -, hCF'⟩ := exists_bound_cubeC hF'
+  have hc : Continuous fun z : ℝ × ℝ => |hQ F j z.1 z.2 - hQ F' j z.1 z.2| :=
+    ((continuous_hQ hF j).sub (continuous_hQ hF' j)).abs
+  have hb : ∀ᵐ z ∂(vol01.prod vol01), ‖|hQ F j z.1 z.2 - hQ F' j z.1 z.2|‖ ≤ CF + CF' := by
+    rw [Measure.prod_restrict]
+    filter_upwards [ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioo)] with z hz
+    rw [Real.norm_eq_abs, abs_abs]
+    have h1 := abs_hQ_le hCF j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2)
+    have h2 := abs_hQ_le hCF' j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2)
+    exact (abs_sub _ _).trans (add_le_add h1 h2)
+  have h1 := (hβ.abs.mul_prod (integrable_const (1 : ℝ) (μ := vol01))).bdd_mul
+    hc.aestronglyMeasurable hb
+  refine h1.congr (ae_of_all _ fun z => ?_)
+  simp only [mul_one]; ring
+
 /-- Fubini for `∫ β(t) ∫ g(u) hQ(t, u)`. -/
 lemma swap_beta {β : ℝ → ℝ} (hβ : Integrable β vol01) {F : Cfg (m + 1) → ℝ} (hF : Continuous F)
     {g : ℝ → ℝ} (hg : Continuous g) (j : Fin (m + 1)) :
     ∫ t, β t * ∫ u, g u * hQ F j t u ∂vol01 ∂vol01 = ∫ u, g u * ∫ t, β t * hQ F j t u ∂vol01 ∂vol01 := by
-  obtain ⟨CF, -, hCF⟩ := exists_bound_cubeC hF
   obtain ⟨Cg, hCg⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (hg.continuousOn (s := Icc (0 : ℝ) 1))
-  have hb : ∀ᵐ z ∂(vol01.prod vol01), ‖g z.2 * hQ F j z.1 z.2‖ ≤ Cg * CF := by
+  have hb : ∀ᵐ z ∂(vol01.prod vol01), ‖g z.2‖ ≤ Cg := by
     rw [Measure.prod_restrict]
     filter_upwards [ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioo)] with z hz
-    rw [norm_mul, Real.norm_eq_abs (hQ F j z.1 z.2)]
-    exact mul_le_mul (hCg _ (Ioo_subset_Icc_self hz.2))
-      (abs_hQ_le hCF j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2))
-      (abs_nonneg _) ((norm_nonneg _).trans (hCg _ (Ioo_subset_Icc_self hz.2)))
-  have hm : AEStronglyMeasurable (fun z : ℝ × ℝ => g z.2 * hQ F j z.1 z.2) (vol01.prod vol01) :=
-    ((hg.comp continuous_snd).mul (continuous_hQ hF j)).aestronglyMeasurable
-  have hint : Integrable (fun z : ℝ × ℝ => β z.1 * (g z.2 * hQ F j z.1 z.2)) (vol01.prod vol01) := by
-    have h1 := (hβ.mul_prod (integrable_const (1 : ℝ) (μ := vol01))).bdd_mul hm hb
-    refine h1.congr (ae_of_all _ fun z => ?_)
-    simp only [mul_one]; ring
+    exact hCg _ (Ioo_subset_Icc_self hz.2)
+  have hint : Integrable (fun z : ℝ × ℝ => β z.1 * (g z.2 * hQ F j z.1 z.2)) (vol01.prod vol01) :=
+    ((integrable_beta_mul_hQ hβ hF j).bdd_mul (hg.comp continuous_snd).aestronglyMeasurable
+      hb).congr (ae_of_all _ fun z => by simp only [Function.comp_apply]; ring)
   have e1 : ∫ t, β t * ∫ u, g u * hQ F j t u ∂vol01 ∂vol01 =
       ∫ t, ∫ u, β t * (g u * hQ F j t u) ∂vol01 ∂vol01 :=
     integral_congr_ae (ae_of_all _ fun t => (integral_const_mul _ _).symm)
@@ -165,11 +190,7 @@ theorem D_smooth (D : PotH) {τ : Stat} {X : Cfg (m + 1) → ℝ} (hX : X ∈ Do
   obtain ⟨hf, hs⟩ := snd_marg (memLp_cont hp.continuous) (isWDN_of_C1 hp 0)
     (int_rhoE2_FF hX hX1 hg)
   have hsym0 : ∀ σ : Equiv.Perm (Fin (m + 1 + 1)), ∀ᵐ x ∂μN (m + 1), p0 (pm σ x) = p0 x :=
-    fun σ => by
-      filter_upwards [hX.2.2 σ trivial] with x hx
-      have hc := ch_mul_self τ σ
-      simp only [p0, hx]
-      linear_combination (X x * X x) * hc
+    mul_self_sym_ae_of fun σ => hX.2.2 σ trivial
   have he0 : ∀ u : C01, ∫ t, iccExt u t * iccExt (evE (rhoE τ X)) t ∂vol01 =
       ∫ t, iccExt u t * (N * mF p0 t) ∂vol01 := fun u => by
     rw [int_rhoE hX, int_mF (integrableN hp0.continuous) hsym0]; rfl
@@ -239,18 +260,8 @@ theorem D_smooth (D : PotH) {τ : Stat} {X : Cfg (m + 1) → ℝ} (hX : X ∈ Do
       obtain ⟨CF, -, hCF⟩ := exists_bound_cubeC hdp0
       obtain ⟨Cg, hCg⟩ := isCompact_Icc.exists_bound_of_continuousOn
         (hgc.continuousOn (s := Icc (0 : ℝ) 1))
-      have hmeas : AEStronglyMeasurable (fun u => ∫ t, β t * hQ (dk 0 p0) j t u ∂vol01) vol01 := by
-        have hint : Integrable (fun z : ℝ × ℝ => β z.1 * hQ (dk 0 p0) j z.1 z.2) (vol01.prod vol01) := by
-          have hb : ∀ᵐ z ∂(vol01.prod vol01), ‖hQ (dk 0 p0) j z.1 z.2‖ ≤ CF := by
-            rw [Measure.prod_restrict]
-            filter_upwards [ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioo)] with z hz
-            rw [Real.norm_eq_abs]
-            exact abs_hQ_le hCF j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2)
-          have h1 := (hβi.mul_prod (integrable_const (1 : ℝ) (μ := vol01))).bdd_mul
-            (continuous_hQ hdp0 j).aestronglyMeasurable hb
-          refine h1.congr (ae_of_all _ fun z => ?_)
-          simp only [mul_one]; ring
-        exact hint.integral_prod_right.aestronglyMeasurable
+      have hmeas : AEStronglyMeasurable (fun u => ∫ t, β t * hQ (dk 0 p0) j t u ∂vol01) vol01 :=
+        (integrable_hQ_beta hβi hdp0 j).aestronglyMeasurable
       refine Integrable.of_bound (hgc.aestronglyMeasurable.mul hmeas) (Cg * (CF * ∫ t, |β t| ∂vol01))
         ?_
       filter_upwards [ae_restrict_mem measurableSet_Ioo] with u hu
@@ -308,10 +319,8 @@ lemma mF_sq_eq {X : Cfg (m + 1) → ℝ} (hX : X ∈ DomN τ (m + 1)) (hX1 : Con
     ∀ t ∈ Icc (0 : ℝ) 1, fnE (rhoE τ X) t = ((↑(m + 1) : ℝ) + 1) * mF (fun x => X x * X x) t := by
   have hp0 : ContDiff ℝ 1 fun x => X x * X x := hX1.mul hX1
   have hsym0 : ∀ σ : Equiv.Perm (Fin (m + 1 + 1)), ∀ᵐ x ∂μN (m + 1),
-      X (pm σ x) * X (pm σ x) = X x * X x := fun σ => by
-    filter_upwards [hX.2.2 σ trivial] with x hx
-    have hc := ch_mul_self τ σ
-    rw [hx]; linear_combination (X x * X x) * hc
+      X (pm σ x) * X (pm σ x) = X x * X x :=
+    mul_self_sym_ae_of fun σ => hX.2.2 σ trivial
   have he0 : ∀ u : C01, ∫ t, iccExt u t * iccExt (evE (rhoE τ X)) t ∂vol01 =
       ∫ t, iccExt u t * (((↑(m + 1) : ℝ) + 1) * mF (fun x => X x * X x) t) ∂vol01 := fun u => by
     rw [int_rhoE hX, int_mF (integrableN hp0.continuous) hsym0]; rfl
@@ -361,23 +370,7 @@ lemma int_beta_abs_le {β : ℝ → ℝ} (hβ : Integrable β vol01) {F F' : Cfg
     Integrable (fun u => ∫ t, |β t| * |hQ F j t u - hQ F' j t u| ∂vol01) vol01 ∧
     ∫ u, ∫ t, |β t| * |hQ F j t u - hQ F' j t u| ∂vol01 ∂vol01 ≤
       ∫ t, |β t| * mF (fun x => |F x - F' x|) t ∂vol01 := by
-  obtain ⟨CF, -, hCF⟩ := exists_bound_cubeC hF
-  obtain ⟨CF', -, hCF'⟩ := exists_bound_cubeC hF'
-  have hc : Continuous fun z : ℝ × ℝ => |hQ F j z.1 z.2 - hQ F' j z.1 z.2| :=
-    ((continuous_hQ hF j).sub (continuous_hQ hF' j)).abs
-  have hb : ∀ᵐ z ∂(vol01.prod vol01), ‖|hQ F j z.1 z.2 - hQ F' j z.1 z.2|‖ ≤ CF + CF' := by
-    rw [Measure.prod_restrict]
-    filter_upwards [ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioo)] with z hz
-    rw [Real.norm_eq_abs, abs_abs]
-    have h1 := abs_hQ_le hCF j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2)
-    have h2 := abs_hQ_le hCF' j (Ioo_subset_Icc_self hz.1) (Ioo_subset_Icc_self hz.2)
-    exact (abs_sub _ _).trans (add_le_add h1 h2)
-  have hint : Integrable (fun z : ℝ × ℝ => |β z.1| * |hQ F j z.1 z.2 - hQ F' j z.1 z.2|)
-      (vol01.prod vol01) := by
-    have h1 := (hβ.abs.mul_prod (integrable_const (1 : ℝ) (μ := vol01))).bdd_mul
-      hc.aestronglyMeasurable hb
-    refine h1.congr (ae_of_all _ fun z => ?_)
-    simp only [mul_one]; ring
+  have hint := integrable_abs_mul_abs_hQ_sub hβ hF hF' j
   refine ⟨hint.integral_prod_right, ?_⟩
   rw [← integral_integral_swap (f := fun t u => |β t| * |hQ F j t u - hQ F' j t u|) hint]
   have hmc : Continuous (mF fun x => |F x - F' x|) := continuous_mF (hF.sub hF').abs
