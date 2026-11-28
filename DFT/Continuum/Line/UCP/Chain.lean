@@ -22,7 +22,7 @@ the walls because `G(0) = 0`). Along a subsequence `P_M → Φ` a.e. (`exists_ae
 * `exists_ae_subseq`: `L²` convergence has an a.e. convergent subsequence.
 * `WApprox`, **`WApprox.isWDT_comp`**: the chain rule for any test class, given an approximating
   sequence of `C²` functions; `wApprox_trunc`: the sine truncations are one.
-* **`isWD_comp`**: the chain rule.
+* **`isWD_comp`**: the chain rule; `TestFam.hasChain_all`: the same as a property of the test class.
 -/
 
 namespace DFT.Continuum.Line
@@ -212,5 +212,9 @@ theorem isWD_comp {Φ : Cfg n → ℝ} (hΦ : H1W Φ) {G G' : ℝ → ℝ}
   simp only [dk]
   rw [h2]
   simp
+
+/-- The chain rule holds for the Dirichlet test class. -/
+theorem TestFam.hasChain_all : (TestFam.all n).HasChain :=
+  fun _ hΦ _ _ hG hG'c _ hL hG0 k => isWD_comp hΦ hG hG'c hL hG0 k
 
 end DFT.Continuum.Line

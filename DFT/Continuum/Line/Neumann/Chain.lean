@@ -11,7 +11,8 @@ import DFT.Continuum.Line.Neumann.Dens
 For `Φ ∈ H¹` of the cube (no boundary condition) the cosine truncations `P_M = truncC M Φ` are `C²`
 with `∂ₖ P_M ⇀ ∂ₖ Φ` weakly in `L²` (**`tendsto_truncC_dk`**). As in `Line/Chain` this gives the
 chain rule `∂ₖ (G ∘ Φ) = G'(Φ) ∂ₖ Φ` for `G ∈ C¹` with bounded derivative (**`isWDN_comp`**, from
-`WApprox.isWDT_comp` and `wApprox_truncC`). The
+`WApprox.isWDT_comp` and `wApprox_truncC`; as a property of the test class:
+`TestFam.hasChain_face`). The
 weak convergence is tested on the sine basis: sines vanish on all faces, so they are admissible
 Neumann test functions.
 
@@ -42,6 +43,17 @@ lemma integral_smd_dkN (k : Fin (n + 1)) (m : Fin (n + 1) → ℕ) {Ψ G : Cfg n
     integral_congr_ae (ae_of_all _ fun x => mul_comm _ _)
   rw [e2]
   linarith
+
+/-- The trivial symmetry type: no constraint. -/
+def symT1 (n : ℕ) : Sine.SymT n := ⟨fun σ => σ = 1, fun _ => 1⟩
+
+/-- Every Neumann `H¹` function is a state of the trivial symmetry type. -/
+lemma mem_symT1 {Φ : Cfg n → ℝ} (h : H1NW Φ) : Φ ∈ DomNS (symT1 n) :=
+  ⟨h.1, h.2, fun σ hσ => by
+    subst hσ
+    exact ae_of_all _ fun x => by
+      change Φ (pm 1 x) = 1 * Φ x
+      rw [one_mul]; rfl⟩
 
 section truncC
 
@@ -117,13 +129,16 @@ theorem isWDN_comp {G G' : ℝ → ℝ}
   rw [h2]
   simp
 
-/-- **`|Φ|` has Neumann weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
-theorem isWDN_abs (k : Fin (n + 1)) :
-    IsWDN k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dWN k Φ x) :=
-  isWDN_iff_isWDT.2 <| IsWDT.abs hΦ.1 (dWN_spec (hΦ.2.1 k)).1 fun _ hε => isWDN_iff_isWDT.1 <|
-    isWDN_comp hΦ (hasDerivAt_Geps hε) (continuous_Geps' hε) (abs_Geps'_le hε) (Geps_zero hε) k
-
 end truncC
+
+/-- The chain rule holds for the Neumann test class. -/
+theorem TestFam.hasChain_face : (TestFam.face n).HasChain :=
+  fun _ hΦ _ _ hG hG'c _ hL hG0 k => isWDN_comp (mem_symT1 hΦ) hG hG'c hL hG0 k
+
+/-- **`|Φ|` has Neumann weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
+theorem isWDN_abs {s : Sine.SymT n} {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomNS s) (k : Fin (n + 1)) :
+    IsWDN k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dWN k Φ x) :=
+  TestFam.hasChain_face.abs (h1T_of_mem hΦ) k
 
 /-- `|Φ|` is a bosonic Neumann state, for either statistics of `Φ`. -/
 theorem abs_mem_DomN {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) : (fun x => |Φ x|) ∈ DomN .bos n :=
@@ -151,17 +166,6 @@ theorem kinN_abs_le {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) : kinN (fun x 
       (Real.sign (Φ x) * Real.sign (Φ x)) * (dWN k Φ x * dWN k Φ x) := by ring
     _ ≤ 1 * (dWN k Φ x * dWN k Φ x) := mul_le_mul_of_nonneg_right h1 h2
     _ = _ := one_mul _
-
-/-- The trivial symmetry type: no constraint. -/
-def symT1 (n : ℕ) : Sine.SymT n := ⟨fun σ => σ = 1, fun _ => 1⟩
-
-/-- Every Neumann `H¹` function is a state of the trivial symmetry type. -/
-lemma mem_symT1 {Φ : Cfg n → ℝ} (h : H1NW Φ) : Φ ∈ DomNS (symT1 n) :=
-  ⟨h.1, h.2, fun σ hσ => by
-    subst hσ
-    exact ae_of_all _ fun x => by
-      change Φ (pm 1 x) = 1 * Φ x
-      rw [one_mul]; rfl⟩
 
 /-- **The product rule** with a `C¹` function, Neumann walls. -/
 lemma IsWDN.mul_C1 {k : Fin (n + 1)} {f G : Cfg n → ℝ} (h : IsWDN k f G)

@@ -24,6 +24,8 @@ the particles, and it contains the `C¹` functions with compact support in the o
 * `H1T 𝒯`, `DomTS 𝒯 s` (the states of symmetry type `s`), `kinT 𝒯`: the state space and the
   kinetic energy for the test class `𝒯`; `H1W`, `DomWS`, `kinW` (Dirichlet) and `H1NW`, `DomNS`,
   `kinN` (Neumann) are their instances.
+* `TestFam.HasChain`: the chain rule holds for the test class (`TestFam.hasChain_all`,
+  `Line/UCP/Chain`; `TestFam.hasChain_face`, `Line/Neumann/Chain`).
 * Helpers: `ae_bound_cont`, `memLp_cont`, `int_mul_cont`, `int_mul_L2`, `memLp_mul_cont`,
   `continuous_dk_of_C1`, `dk_mul`.
 -/
@@ -270,5 +272,12 @@ lemma h1T_of_mem {𝒯 : TestFam n} {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h : 
 /-- The kinetic energy `Σ_k ∫ |∂ₖΦ|²` with `𝒯`-weak derivatives. -/
 noncomputable def kinT (𝒯 : TestFam n) (Φ : Cfg n → ℝ) : ℝ :=
   ∑ k, ∫ x, dWT 𝒯 k Φ x * dWT 𝒯 k Φ x ∂μN n
+
+/-- The chain rule holds for `𝒯`-weak derivatives: `∂ₖ (G ∘ Φ) = G'(Φ) ∂ₖ Φ` for `Φ ∈ H1T 𝒯` and
+`G ∈ C¹` with `|G'| ≤ L`, `G 0 = 0`. -/
+def TestFam.HasChain (𝒯 : TestFam n) : Prop :=
+  ∀ ⦃Φ : Cfg n → ℝ⦄, H1T 𝒯 Φ → ∀ ⦃G G' : ℝ → ℝ⦄, (∀ t, HasDerivAt G (G' t) t) → Continuous G' →
+    ∀ ⦃L : ℝ⦄, (∀ t, |G' t| ≤ L) → G 0 = 0 → ∀ k,
+      IsWDT 𝒯 k (fun x => G (Φ x)) (fun x => G' (Φ x) * dWT 𝒯 k Φ x)
 
 end DFT.Continuum.Line

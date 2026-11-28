@@ -15,7 +15,8 @@ kinetic energy of `|Φ|` is at most that of `Φ` (`kinW_abs_le`), and for bosons
 state whenever `Ψ` is (`isGS_abs`).
 
 * `Geps`, `Geps'`: the smoothings of `|t|` (the sign is Mathlib's `Real.sign`).
-* `IsWDT.abs`: the same for any test class, given the chain rule for the smoothings.
+* `IsWDT.abs`: the same for any test class, given the chain rule for the smoothings;
+  `TestFam.HasChain.abs`: given the chain rule for the test class.
 * **`isWD_abs`**, `abs_mem_DomW` (`|Φ|` is a bosonic `H¹₀` state for either statistics),
   `kinW_abs_le`, **`isGS_abs`**.
 -/
@@ -142,11 +143,16 @@ theorem IsWDT.abs {𝒯 : TestFam n} {k : Fin (n + 1)} {Φ D : Cfg n → ℝ} (h
   rw [heq] at hlhs
   exact tendsto_nhds_unique hlhs hrhs.neg
 
+/-- **`|Φ|` has weak derivatives `Real.sign(Φ) ∂ₖΦ`**, for any test class with the chain rule. -/
+theorem TestFam.HasChain.abs {𝒯 : TestFam n} (h𝒯 : 𝒯.HasChain) {Φ : Cfg n → ℝ} (hΦ : H1T 𝒯 Φ)
+    (k : Fin (n + 1)) : IsWDT 𝒯 k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dWT 𝒯 k Φ x) :=
+  IsWDT.abs hΦ.1 (dWT_spec (hΦ.2 k)).1 fun _ hε =>
+    h𝒯 hΦ (hasDerivAt_Geps hε) (continuous_Geps' hε) (abs_Geps'_le hε) (Geps_zero hε) k
+
 /-- **`|Φ|` has weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
 theorem isWD_abs {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (k : Fin (n + 1)) :
     IsWD k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dW k Φ x) :=
-  isWD_iff_isWDT.2 <| IsWDT.abs hΦ.1 (dW_spec (hΦ.2 k)).1 fun _ hε => isWD_iff_isWDT.1 <|
-    isWD_comp hΦ (hasDerivAt_Geps hε) (continuous_Geps' hε) (abs_Geps'_le hε) (Geps_zero hε) k
+  TestFam.hasChain_all.abs hΦ k
 
 lemma abs_ch (τ : Stat) (σ : Equiv.Perm (Fin (n + 1))) : |ch τ σ| = 1 := by
   have h := ch_mul_self τ σ
