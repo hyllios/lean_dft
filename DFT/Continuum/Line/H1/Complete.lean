@@ -19,6 +19,9 @@ The last point is Bessel's inequality for the orthonormal functions
 `c^k_m = √2 cos(π(m_k+1)x_k) Π_{j≠k} s_{m_j}(x_j)`: since `∂ₖ c^k_m = -π(m_k+1) s_m`, the weak
 derivative gives `⟨c^k_m, ∂ₖΦ⟩ = π(m_k+1) ⟨s_m, Φ⟩`. Testing against `c^k_m`, which does not
 vanish on the walls `x_k ∈ {0, 1}`, is where the zero boundary values of `Φ` enter.
+
+`tsum_mul_sq_ite_box`, `tendsto_tsum_sub_sum_box`: the tails of a coefficient sum outside the
+boxes, shared by the sine and cosine truncations.
 -/
 
 namespace DFT.Continuum.Line
@@ -168,6 +171,27 @@ lemma tendsto_box : Tendsto (Sine.box (n := n)) atTop atTop :=
     (fun a b hab m hm => Sine.mem_box.2 fun j => (Sine.mem_box.1 hm j).trans_le hab)
     (fun m => ⟨Finset.univ.sup m + 1, Sine.mem_box.2 fun j => by
       have := Finset.le_sup (f := m) (Finset.mem_univ j); omega⟩)
+
+/-- Removing the box `M` from a summable weighted sum of squares. -/
+lemma tsum_mul_sq_ite_box {l c : (Fin (n + 1) → ℕ) → ℝ} (h : Summable fun m => l m * c m ^ 2)
+    (M : ℕ) : ∑' m, l m * (if m ∈ Sine.box M then 0 else c m) ^ 2 =
+      ∑' m, l m * c m ^ 2 - ∑ m ∈ Sine.box M, l m * c m ^ 2 := by
+  have hfin : Summable fun m => if m ∈ Sine.box (n := n) M then l m * c m ^ 2 else 0 :=
+    summable_of_ne_finset_zero (s := Sine.box (n := n) M) fun m hm => by simp [hm]
+  have htsum : ∑' m, (if m ∈ Sine.box (n := n) M then l m * c m ^ 2 else 0) =
+      ∑ m ∈ Sine.box (n := n) M, l m * c m ^ 2 := by
+    rw [tsum_eq_sum (s := Sine.box (n := n) M) fun m hm => by simp [hm]]
+    exact Finset.sum_congr rfl fun m hm => by simp [hm]
+  have h1 : (fun m => l m * (if m ∈ Sine.box (n := n) M then 0 else c m) ^ 2) =
+      fun m => l m * c m ^ 2 - if m ∈ Sine.box (n := n) M then l m * c m ^ 2 else 0 := by
+    funext m; split_ifs <;> simp
+  rw [h1, h.tsum_sub hfin, htsum]
+
+/-- The tails outside the boxes of a summable family tend to `0`. -/
+lemma tendsto_tsum_sub_sum_box {a : (Fin (n + 1) → ℕ) → ℝ} (ha : Summable a) :
+    Tendsto (fun M => ∑' m, a m - ∑ m ∈ Sine.box M, a m) atTop (𝓝 0) := by
+  have := (tendsto_const_nhds (x := ∑' m, a m)).sub (ha.hasSum.comp tendsto_box)
+  rwa [sub_self] at this
 
 /-- The truncated sine series. -/
 noncomputable def trunc (M : ℕ) (Φ : Cfg n → ℝ) (x : Cfg n) : ℝ :=

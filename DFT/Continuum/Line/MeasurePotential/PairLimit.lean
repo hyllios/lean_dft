@@ -60,20 +60,9 @@ theorem tendsto_kinW_sub_trunc {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) :
       ∑' m, lam m * cN m Φ ^ 2 - ∑ m ∈ Sine.box (n := n) M, lam m * cN m Φ ^ 2 := fun M => by
     rw [kinW_eq_tsum (hD M)]
     simp only [hc]
-    have hfin : Summable fun m => if m ∈ Sine.box (n := n) M then lam m * cN m Φ ^ 2 else 0 :=
-      summable_of_ne_finset_zero (s := Sine.box (n := n) M) fun m hm => by simp [hm]
-    have htsum : ∑' m, (if m ∈ Sine.box (n := n) M then lam m * cN m Φ ^ 2 else 0) =
-        ∑ m ∈ Sine.box (n := n) M, lam m * cN m Φ ^ 2 := by
-      rw [tsum_eq_sum (s := Sine.box (n := n) M) fun m hm => by simp [hm]]
-      exact Finset.sum_congr rfl fun m hm => by simp [hm]
-    have h1 : (fun m => lam m * (if m ∈ Sine.box (n := n) M then 0 else cN m Φ) ^ 2) =
-        fun m => lam m * cN m Φ ^ 2 - if m ∈ Sine.box (n := n) M then lam m * cN m Φ ^ 2 else 0 := by
-      funext m; split_ifs <;> simp
-    rw [h1, hk.tsum_sub hfin, htsum]
+    exact tsum_mul_sq_ite_box hk M
   simp only [e]
-  have h := hk.hasSum.comp tendsto_box
-  have := (tendsto_const_nhds (x := ∑' m, lam m * cN m Φ ^ 2)).sub h
-  rwa [sub_self] at this
+  exact tendsto_tsum_sub_sum_box hk
 
 /-- `∫ (Φ - P_M Φ)² → 0`. -/
 theorem tendsto_sq_sub_trunc {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) :
@@ -84,34 +73,11 @@ theorem tendsto_sq_sub_trunc {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) :
 theorem kinW_mul_le {Y : Cfg n → ℝ} (hY : H1W Y) {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ) {Z Z' : ℝ}
     (hZ : ∀ x, |ζ x| ≤ Z) (hZ' : ∀ k x, |dk k ζ x| ≤ Z') :
     kinW (fun x => ζ x * Y x) ≤ 2 * Z ^ 2 * kinW Y + 2 * (n + 1) * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n := by
-  have hZ0 : 0 ≤ Z := (abs_nonneg _).trans (hZ 0)
-  have hk : ∀ k, ∫ x, dW k (fun x => ζ x * Y x) x * dW k (fun x => ζ x * Y x) x ∂μN n ≤
-      2 * Z ^ 2 * ∫ x, dW k Y x * dW k Y x ∂μN n + 2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n := fun k => by
-    have hW := (dW_spec (hY.2 k)).mul_C1 hY.1 hζ
-    have hd := dW_ae_eq hW
-    have hmG := (dW_spec (hY.2 k)).1
-    have i1 : Integrable (fun x => dW k Y x * dW k Y x) (μN n) := int_mul_L2 hmG hmG
-    have i2 : Integrable (fun x => Y x ^ 2) (μN n) := int_sq hY.1
-    have hdk := continuous_dk_of_C1 hζ k
-    have i0 : Integrable (fun x => (ζ x * dW k Y x + dk k ζ x * Y x) *
-        (ζ x * dW k Y x + dk k ζ x * Y x)) (μN n) := int_mul_L2 hW.1 hW.1
-    rw [integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx]),
-      ← integral_const_mul, ← integral_const_mul, ← integral_add (i1.const_mul _) (i2.const_mul _)]
-    refine integral_mono i0 ((i1.const_mul _).add (i2.const_mul _)) fun x => ?_
-    have h1 : (ζ x) ^ 2 ≤ Z ^ 2 := by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hZ x) 2
-    have h2 : (dk k ζ x) ^ 2 ≤ Z' ^ 2 := by
-      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hZ' k x) 2
-    nlinarith [sq_nonneg (ζ x * dW k Y x - dk k ζ x * Y x), mul_le_mul_of_nonneg_right h1
-      (mul_self_nonneg (dW k Y x)), mul_le_mul_of_nonneg_right h2 (sq_nonneg (Y x))]
-  calc kinW (fun x => ζ x * Y x)
-      ≤ ∑ k : Fin (n + 1), (2 * Z ^ 2 * ∫ x, dW k Y x * dW k Y x ∂μN n +
-          2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n) := by
-        simp only [kinW, kinT, ← dW.eq_1]; exact Finset.sum_le_sum fun k _ => hk k
-    _ = _ := by
-        rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, nsmul_eq_mul]
-        simp only [kinW, kinT, ← dW.eq_1]
-        push_cast; ring
+  have h := sum_integral_sq_mul_le hY.1 (G := fun k => dW k Y)
+    (G' := fun k => dW k (fun x => ζ x * Y x)) (memLp_dW_H hY) hζ hZ hZ'
+    fun k => dW_ae_eq ((dW_spec (hY.2 k)).mul_C1 hY.1 hζ)
+  simp only [kinW, kinT, ← dW.eq_1]
+  exact h
 
 /-! ### Bilinearity of the mixed density -/
 
@@ -197,12 +163,7 @@ lemma kinW_add_le {X Y : Cfg n → ℝ} (hX : H1W X) (hY : H1W Y) :
 lemma SH_add_le {X Y : Cfg n → ℝ} (hX : H1W X) (hY : H1W Y) :
     SH (X + Y) ≤ 2 * SH X + 2 * SH Y := by
   have hk := kinW_add_le hX hY
-  have h2 : ∫ x, (X + Y) x ^ 2 ∂μN n ≤ 2 * ∫ x, X x ^ 2 ∂μN n + 2 * ∫ x, Y x ^ 2 ∂μN n := by
-    rw [← integral_const_mul, ← integral_const_mul,
-      ← integral_add ((int_sq hX.1).const_mul 2) ((int_sq hY.1).const_mul 2)]
-    refine integral_mono (int_sq (hX.1.add hY.1)) (((int_sq hX.1).const_mul 2).add
-      ((int_sq hY.1).const_mul 2)) fun x => ?_
-    simp only [Pi.add_apply]; nlinarith [sq_nonneg (X x - Y x)]
+  have h2 := sq_int_add_le hX.1 hY.1
   unfold SH
   nlinarith [show (0 : ℝ) ≤ n + 1 by positivity]
 

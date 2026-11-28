@@ -55,20 +55,9 @@ theorem tendsto_kinN_sub_truncC {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) :
       ∑' m, lamC m * cC m Φ ^ 2 - ∑ m ∈ Sine.box (n := n) M, lamC m * cC m Φ ^ 2 := fun M => by
     rw [kinN_eq_tsum (hD M)]
     simp only [hc]
-    have hfin : Summable fun m => if m ∈ Sine.box (n := n) M then lamC m * cC m Φ ^ 2 else 0 :=
-      summable_of_ne_finset_zero (s := Sine.box (n := n) M) fun m hm => by simp [hm]
-    have htsum : ∑' m, (if m ∈ Sine.box (n := n) M then lamC m * cC m Φ ^ 2 else 0) =
-        ∑ m ∈ Sine.box (n := n) M, lamC m * cC m Φ ^ 2 := by
-      rw [tsum_eq_sum (s := Sine.box (n := n) M) fun m hm => by simp [hm]]
-      exact Finset.sum_congr rfl fun m hm => by simp [hm]
-    have h1 : (fun m => lamC m * (if m ∈ Sine.box (n := n) M then 0 else cC m Φ) ^ 2) =
-        fun m => lamC m * cC m Φ ^ 2 - if m ∈ Sine.box (n := n) M then lamC m * cC m Φ ^ 2 else 0 := by
-      funext m; split_ifs <;> simp
-    rw [h1, hk.tsum_sub hfin, htsum]
+    exact tsum_mul_sq_ite_box hk M
   simp only [e]
-  have h := hk.hasSum.comp tendsto_box
-  have := (tendsto_const_nhds (x := ∑' m, lamC m * cC m Φ ^ 2)).sub h
-  rwa [sub_self] at this
+  exact tendsto_tsum_sub_sum_box hk
 
 theorem tendsto_sq_sub_truncC {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) :
     Tendsto (fun M => ∫ x, (Φ - truncC M Φ) x ^ 2 ∂μN n) atTop (𝓝 0) :=
@@ -80,33 +69,11 @@ theorem tendsto_sq_sub_truncC {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) :
 theorem kinN_mul_le {Y : Cfg n → ℝ} (hY : H1NW Y) {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ)
     {Z Z' : ℝ} (hZ : ∀ x, |ζ x| ≤ Z) (hZ' : ∀ k x, |dk k ζ x| ≤ Z') :
     kinN (fun x => ζ x * Y x) ≤ 2 * Z ^ 2 * kinN Y + 2 * (n + 1) * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n := by
-  have hk : ∀ k, ∫ x, dWN k (fun x => ζ x * Y x) x * dWN k (fun x => ζ x * Y x) x ∂μN n ≤
-      2 * Z ^ 2 * ∫ x, dWN k Y x * dWN k Y x ∂μN n + 2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n :=
-    fun k => by
-    have hW := (dWN_spec (hY.2 k)).mul_C1 hY.1 hζ
-    have hd := dWN_ae_eq hW
-    have hmG := (dWN_spec (hY.2 k)).1
-    have i1 : Integrable (fun x => dWN k Y x * dWN k Y x) (μN n) := int_mul_L2 hmG hmG
-    have i2 : Integrable (fun x => Y x ^ 2) (μN n) := int_sq hY.1
-    have i0 : Integrable (fun x => (ζ x * dWN k Y x + dk k ζ x * Y x) *
-        (ζ x * dWN k Y x + dk k ζ x * Y x)) (μN n) := int_mul_L2 hW.1 hW.1
-    rw [integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx]),
-      ← integral_const_mul, ← integral_const_mul, ← integral_add (i1.const_mul _) (i2.const_mul _)]
-    refine integral_mono i0 ((i1.const_mul _).add (i2.const_mul _)) fun x => ?_
-    have h1 : (ζ x) ^ 2 ≤ Z ^ 2 := by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hZ x) 2
-    have h2 : (dk k ζ x) ^ 2 ≤ Z' ^ 2 := by
-      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hZ' k x) 2
-    nlinarith [sq_nonneg (ζ x * dWN k Y x - dk k ζ x * Y x), mul_le_mul_of_nonneg_right h1
-      (mul_self_nonneg (dWN k Y x)), mul_le_mul_of_nonneg_right h2 (sq_nonneg (Y x))]
-  calc kinN (fun x => ζ x * Y x)
-      ≤ ∑ k : Fin (n + 1), (2 * Z ^ 2 * ∫ x, dWN k Y x * dWN k Y x ∂μN n +
-          2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n) := by
-        simp only [kinN, kinT, ← dWN.eq_1]; exact Finset.sum_le_sum fun k _ => hk k
-    _ = _ := by
-        rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, nsmul_eq_mul]
-        simp only [kinN, kinT, ← dWN.eq_1]
-        push_cast; ring
+  have h := sum_integral_sq_mul_le hY.1 (G := fun k => dWN k Y)
+    (G' := fun k => dWN k (fun x => ζ x * Y x)) (fun k => (dWN_spec (hY.2 k)).1) hζ hZ hZ'
+    fun k => dWN_ae_eq ((dWN_spec (hY.2 k)).mul_C1 hY.1 hζ)
+  simp only [kinN, kinT, ← dWN.eq_1]
+  exact h
 
 /-! ### The `H¹` size of states and the size of densities -/
 
@@ -131,13 +98,6 @@ lemma kinN_add_le {X Y : Cfg n → ℝ} (hX : H1NW X) (hY : H1NW Y) :
   rw [one_smul] at h1
   rw [h1]
   nlinarith
-
-lemma sq_int_add_le {X Y : Cfg n → ℝ} (hX : MemLp X 2 (μN n)) (hY : MemLp Y 2 (μN n)) :
-    ∫ x, (X + Y) x ^ 2 ∂μN n ≤ 2 * ∫ x, X x ^ 2 ∂μN n + 2 * ∫ x, Y x ^ 2 ∂μN n := by
-  rw [← integral_const_mul, ← integral_const_mul, ← integral_add ((int_sq hX).const_mul _)
-    ((int_sq hY).const_mul _)]
-  exact integral_mono (int_sq (hX.add hY)) (((int_sq hX).const_mul _).add ((int_sq hY).const_mul _))
-    fun x => by simp only [Pi.add_apply]; nlinarith [sq_nonneg (X x - Y x)]
 
 lemma SHN_add_le {X Y : Cfg n → ℝ} (hX : H1NW X) (hY : H1NW Y) :
     SHN (X + Y) ≤ 2 * SHN X + 2 * SHN Y := by

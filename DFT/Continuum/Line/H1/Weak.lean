@@ -36,6 +36,8 @@ the boundary term of the integration by parts is `∫_{walls} Φ φ`. Equivalent
 * `Dom_le_DomW`, `dW_ae_eq_dk`, `h0W_eq`: the `C²` states are `H¹₀` states, with the same
   derivatives and energies; `liebF_W_le`: so the Lieb functional on `H¹₀` is at most the one on
   `C²` states.
+* `sq_int_add_le`, `sum_integral_sq_mul_le`: `L²` estimates for sums and for the product rule
+  `∂ₖ(ζ Y) = ζ ∂ₖY + ∂ₖζ Y`, independent of the boundary condition.
 -/
 
 namespace DFT.Continuum.Line
@@ -289,5 +291,50 @@ lemma integral_add_smul_sq {Φ Ψ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (h
   simp only [one_mul] at this
   simp only [sq] at this ⊢
   rw [this]
+
+
+/-- `∫ (X + Y)² ≤ 2 ∫ X² + 2 ∫ Y²`. -/
+lemma sq_int_add_le {X Y : Cfg n → ℝ} (hX : MemLp X 2 (μN n)) (hY : MemLp Y 2 (μN n)) :
+    ∫ x, (X + Y) x ^ 2 ∂μN n ≤ 2 * ∫ x, X x ^ 2 ∂μN n + 2 * ∫ x, Y x ^ 2 ∂μN n := by
+  have hsq : ∀ {F : Cfg n → ℝ}, MemLp F 2 (μN n) → Integrable (fun x => F x ^ 2) (μN n) :=
+    fun hF => (int_mul_L2 hF hF).congr (ae_of_all _ fun x => (sq _).symm)
+  rw [← integral_const_mul, ← integral_const_mul, ← integral_add ((hsq hX).const_mul _)
+    ((hsq hY).const_mul _)]
+  exact integral_mono (hsq (hX.add hY)) (((hsq hX).const_mul _).add ((hsq hY).const_mul _))
+    fun x => by simp only [Pi.add_apply]; nlinarith [sq_nonneg (X x - Y x)]
+
+/-- **The product rule estimate**: if `G'ₖ = ζ Gₖ + ∂ₖζ Y` a.e., then
+`Σₖ ∫ G'ₖ² ≤ 2 Z² Σₖ ∫ Gₖ² + 2 N Z'² ∫ Y²`, for `|ζ| ≤ Z`, `|∂ₖζ| ≤ Z'`. -/
+lemma sum_integral_sq_mul_le {Y : Cfg n → ℝ} (hY : MemLp Y 2 (μN n))
+    {G G' : Fin (n + 1) → Cfg n → ℝ} (hG : ∀ k, MemLp (G k) 2 (μN n))
+    {ζ : Cfg n → ℝ} (_hζ : ContDiff ℝ 1 ζ) {Z Z' : ℝ} (hZ : ∀ x, |ζ x| ≤ Z)
+    (hZ' : ∀ k x, |dk k ζ x| ≤ Z')
+    (hG' : ∀ k, G' k =ᵐ[μN n] fun x => ζ x * G k x + dk k ζ x * Y x) :
+    ∑ k, ∫ x, G' k x * G' k x ∂μN n ≤
+      2 * Z ^ 2 * ∑ k, ∫ x, G k x * G k x ∂μN n + 2 * (n + 1) * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n := by
+  have i1 : ∀ k, Integrable (fun x => G k x * G k x) (μN n) := fun k => int_mul_L2 (hG k) (hG k)
+  have i2 : Integrable (fun x => Y x ^ 2) (μN n) :=
+    (int_mul_L2 hY hY).congr (ae_of_all _ fun x => (sq (Y x)).symm)
+  have hk : ∀ k, ∫ x, G' k x * G' k x ∂μN n ≤
+      2 * Z ^ 2 * ∫ x, G k x * G k x ∂μN n + 2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n := fun k => by
+    rw [← integral_const_mul, ← integral_const_mul,
+      ← integral_add ((i1 k).const_mul _) (i2.const_mul _)]
+    refine integral_mono_of_nonneg (ae_of_all _ fun x => mul_self_nonneg _)
+      (((i1 k).const_mul _).add (i2.const_mul _)) ?_
+    filter_upwards [hG' k] with x hx
+    rw [hx]
+    have h1 : ζ x ^ 2 ≤ Z ^ 2 := by
+      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hZ x) 2
+    have h2 : dk k ζ x ^ 2 ≤ Z' ^ 2 := by
+      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hZ' k x) 2
+    nlinarith [sq_nonneg (ζ x * G k x - dk k ζ x * Y x), mul_le_mul_of_nonneg_right h1
+      (mul_self_nonneg (G k x)), mul_le_mul_of_nonneg_right h2 (sq_nonneg (Y x))]
+  calc ∑ k, ∫ x, G' k x * G' k x ∂μN n
+      ≤ ∑ k : Fin (n + 1), (2 * Z ^ 2 * ∫ x, G k x * G k x ∂μN n +
+          2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n) := Finset.sum_le_sum fun k _ => hk k
+    _ = _ := by
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
+          Fintype.card_fin, nsmul_eq_mul]
+        push_cast; ring
 
 end DFT.Continuum.Line
