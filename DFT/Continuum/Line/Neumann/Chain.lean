@@ -119,49 +119,9 @@ theorem isWDN_comp {G G' : ℝ → ℝ}
 
 /-- **`|Φ|` has Neumann weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
 theorem isWDN_abs (k : Fin (n + 1)) :
-    IsWDN k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dWN k Φ x) := by
-  set ε : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
-  have hε : ∀ j, 0 < ε j := fun j => by positivity
-  have hW := dWN_spec (hΦ.2.1 k)
-  have hcomp : ∀ j, IsWDN k (fun x => Geps (ε j) (Φ x))
-      (fun x => Geps' (ε j) (Φ x) * dWN k Φ x) :=
-    fun j => isWDN_comp hΦ (hasDerivAt_Geps (hε j)) (continuous_Geps' (hε j))
-      (abs_Geps'_le (hε j)) (Geps_zero (hε j)) k
-  have hlimD : ∀ x, Tendsto (fun j => Geps' (ε j) (Φ x) * dWN k Φ x) atTop
-      (𝓝 (Real.sign (Φ x) * dWN k Φ x)) := fun x => (tendsto_Geps' (Φ x)).mul_const _
-  have hmeas : AEStronglyMeasurable (fun x => Real.sign (Φ x) * dWN k Φ x) (μN n) :=
-    aestronglyMeasurable_of_tendsto_ae atTop (fun j => (hcomp j).1.aestronglyMeasurable)
-      (ae_of_all _ hlimD)
-  refine ⟨hW.1.of_le_mul (c := 1) hmeas (ae_of_all _ fun x => by
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul]
-    exact mul_le_mul_of_nonneg_right (Real.abs_sign_le_one _) (abs_nonneg _)), fun φ hφ => ?_⟩
-  have hdφ := continuous_dk_of_C1 hφ.1 k
-  have hlhs : Tendsto (fun j => ∫ x, Geps (ε j) (Φ x) * dk k φ x ∂μN n) atTop
-      (𝓝 (∫ x, |Φ x| * dk k φ x ∂μN n)) := by
-    refine tendsto_integral_of_dominated_convergence (fun x => |Φ x| * |dk k φ x|)
-      (fun j => (((continuous_iff_continuousAt.2 fun t =>
-        (hasDerivAt_Geps (hε j) t).continuousAt).comp_aestronglyMeasurable
-        hΦ.1.aestronglyMeasurable).mul hdφ.aestronglyMeasurable)) ?_
-      (fun j => ae_of_all _ fun x => ?_) (ae_of_all _ fun x => (tendsto_Geps (Φ x)).mul_const _)
-    · have := (int_mul_cont hΦ.1 hdφ).norm
-      simpa [Real.norm_eq_abs, abs_mul] using this
-    · rw [Real.norm_eq_abs, abs_mul]
-      exact mul_le_mul_of_nonneg_right (abs_Geps_le (hε j) _) (abs_nonneg _)
-  have hrhs : Tendsto (fun j => ∫ x, Geps' (ε j) (Φ x) * dWN k Φ x * φ x ∂μN n) atTop
-      (𝓝 (∫ x, Real.sign (Φ x) * dWN k Φ x * φ x ∂μN n)) := by
-    refine tendsto_integral_of_dominated_convergence (fun x => |dWN k Φ x| * |φ x|)
-      (fun j => ((hcomp j).1.aestronglyMeasurable.mul hφ.1.continuous.aestronglyMeasurable)) ?_
-      (fun j => ae_of_all _ fun x => ?_) (ae_of_all _ fun x => (hlimD x).mul_const _)
-    · have := (int_mul_cont hW.1 hφ.1.continuous).norm
-      simpa [Real.norm_eq_abs, abs_mul] using this
-    · rw [Real.norm_eq_abs, abs_mul, abs_mul]
-      exact mul_le_mul_of_nonneg_right
-        (mul_le_of_le_one_left (abs_nonneg _) (abs_Geps'_le (hε j) _)) (abs_nonneg _)
-  have heq : (fun j => ∫ x, Geps (ε j) (Φ x) * dk k φ x ∂μN n) =
-      fun j => -∫ x, Geps' (ε j) (Φ x) * dWN k Φ x * φ x ∂μN n :=
-    funext fun j => (hcomp j).2 φ hφ
-  rw [heq] at hlhs
-  exact tendsto_nhds_unique hlhs hrhs.neg
+    IsWDN k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dWN k Φ x) :=
+  isWDN_iff_isWDT.2 <| IsWDT.abs hΦ.1 (dWN_spec (hΦ.2.1 k)).1 fun _ hε => isWDN_iff_isWDT.1 <|
+    isWDN_comp hΦ (hasDerivAt_Geps hε) (continuous_Geps' hε) (abs_Geps'_le hε) (Geps_zero hε) k
 
 end truncC
 

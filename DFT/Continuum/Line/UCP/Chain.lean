@@ -204,7 +204,8 @@ theorem isWD_comp {Φ : Cfg n → ℝ} (hΦ : H1W Φ) {G G' : ℝ → ℝ}
   refine (wApprox_trunc hΦ k).isWDT_comp hΦ.1 (dW_spec (hΦ.2 k)).1 hG hG'c hL hG0 fun M => ?_
   have hP1 : ContDiff ℝ 1 (trunc M Φ) := (contDiff_trunc M Φ).of_le (by norm_num)
   refine (isWD_iff_isWDT.1 (isWD_of_C1 (hGC1.comp hP1)
-    (fun x j hj => by rw [Function.comp_apply, trunc_wall M Φ x j hj, hG0]) k)).congr_right (ae_of_all _ fun x => ?_)
+    (fun x j hj => by rw [Function.comp_apply, trunc_wall M Φ x j hj, hG0]) k)).congr_right
+    (ae_of_all _ fun x => ?_)
   have h2 := ((hG (trunc M Φ x)).comp_hasFDerivAt x
     ((hP1.differentiable one_ne_zero) x).hasFDerivAt).fderiv
   change dk k (G ∘ trunc M Φ) x = _

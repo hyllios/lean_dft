@@ -15,6 +15,7 @@ kinetic energy of `|Φ|` is at most that of `Φ` (`kinW_abs_le`), and for bosons
 state whenever `Ψ` is (`isGS_abs`).
 
 * `Geps`, `Geps'`: the smoothings of `|t|` (the sign is Mathlib's `Real.sign`).
+* `IsWDT.abs`: the same for any test class, given the chain rule for the smoothings.
 * **`isWD_abs`**, `abs_mem_DomW` (`|Φ|` is a bosonic `H¹₀` state for either statistics),
   `kinW_abs_le`, **`isGS_abs`**.
 -/
@@ -95,50 +96,57 @@ lemma tendsto_Geps' (t : ℝ) :
   rw [e] at h
   exact h
 
-/-- **`|Φ|` has weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
-theorem isWD_abs {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (k : Fin (n + 1)) :
-    IsWD k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dW k Φ x) := by
+/-- **`|Φ|` has weak derivatives `Real.sign(Φ) D`**, for any test class, if the smoothings
+`G_ε ∘ Φ` have derivatives `G_ε'(Φ) D`. -/
+theorem IsWDT.abs {𝒯 : TestFam n} {k : Fin (n + 1)} {Φ D : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n))
+    (hD : MemLp D 2 (μN n))
+    (hcomp : ∀ ε > 0, IsWDT 𝒯 k (fun x => Geps ε (Φ x)) (fun x => Geps' ε (Φ x) * D x)) :
+    IsWDT 𝒯 k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * D x) := by
   set ε : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
   have hε : ∀ j, 0 < ε j := fun j => by positivity
-  have hW := dW_spec (hΦ.2 k)
-  have hcomp : ∀ j, IsWD k (fun x => Geps (ε j) (Φ x)) (fun x => Geps' (ε j) (Φ x) * dW k Φ x) :=
-    fun j => isWD_comp hΦ (hasDerivAt_Geps (hε j)) (continuous_Geps' (hε j))
-      (abs_Geps'_le (hε j)) (Geps_zero (hε j)) k
-  have hlimD : ∀ x, Tendsto (fun j => Geps' (ε j) (Φ x) * dW k Φ x) atTop
-      (𝓝 (Real.sign (Φ x) * dW k Φ x)) := fun x => (tendsto_Geps' (Φ x)).mul_const _
-  have hmeas : AEStronglyMeasurable (fun x => Real.sign (Φ x) * dW k Φ x) (μN n) :=
-    aestronglyMeasurable_of_tendsto_ae atTop (fun j => (hcomp j).1.aestronglyMeasurable)
+  have hlimD : ∀ x, Tendsto (fun j => Geps' (ε j) (Φ x) * D x) atTop
+      (𝓝 (Real.sign (Φ x) * D x)) := fun x => (tendsto_Geps' (Φ x)).mul_const _
+  have hmeas : AEStronglyMeasurable (fun x => Real.sign (Φ x) * D x) (μN n) :=
+    aestronglyMeasurable_of_tendsto_ae atTop (fun j => (hcomp _ (hε j)).1.aestronglyMeasurable)
       (ae_of_all _ hlimD)
-  refine ⟨hW.1.of_le_mul (c := 1) hmeas (ae_of_all _ fun x => by
+  refine ⟨hD.of_le_mul (c := 1) hmeas (ae_of_all _ fun x => by
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul]
     exact mul_le_mul_of_nonneg_right (Real.abs_sign_le_one _) (abs_nonneg _)), fun φ hφ => ?_⟩
-  have hdφ := continuous_dk_of_C1 hφ k
+  have hφ1 := 𝒯.c1 hφ
+  have hdφ := continuous_dk_of_C1 hφ1 k
   have hlhs : Tendsto (fun j => ∫ x, Geps (ε j) (Φ x) * dk k φ x ∂μN n) atTop
       (𝓝 (∫ x, |Φ x| * dk k φ x ∂μN n)) := by
     refine tendsto_integral_of_dominated_convergence (fun x => |Φ x| * |dk k φ x|)
       (fun j => (((continuous_iff_continuousAt.2 fun t =>
         (hasDerivAt_Geps (hε j) t).continuousAt).comp_aestronglyMeasurable
-        hΦ.1.aestronglyMeasurable).mul hdφ.aestronglyMeasurable)) ?_
+        hΦ.aestronglyMeasurable).mul hdφ.aestronglyMeasurable)) ?_
       (fun j => ae_of_all _ fun x => ?_) (ae_of_all _ fun x => (tendsto_Geps (Φ x)).mul_const _)
-    · have := (int_mul_cont hΦ.1 hdφ).norm
+    · have := (int_mul_cont hΦ hdφ).norm
       simpa [Real.norm_eq_abs, abs_mul] using this
     · rw [Real.norm_eq_abs, abs_mul]
       exact mul_le_mul_of_nonneg_right (abs_Geps_le (hε j) _) (abs_nonneg _)
-  have hrhs : Tendsto (fun j => ∫ x, Geps' (ε j) (Φ x) * dW k Φ x * φ x ∂μN n) atTop
-      (𝓝 (∫ x, Real.sign (Φ x) * dW k Φ x * φ x ∂μN n)) := by
-    refine tendsto_integral_of_dominated_convergence (fun x => |dW k Φ x| * |φ x|)
-      (fun j => ((hcomp j).1.aestronglyMeasurable.mul hφ.continuous.aestronglyMeasurable)) ?_
+  have hrhs : Tendsto (fun j => ∫ x, Geps' (ε j) (Φ x) * D x * φ x ∂μN n) atTop
+      (𝓝 (∫ x, Real.sign (Φ x) * D x * φ x ∂μN n)) := by
+    refine tendsto_integral_of_dominated_convergence (fun x => |D x| * |φ x|)
+      (fun j => ((hcomp _ (hε j)).1.aestronglyMeasurable.mul
+        hφ1.continuous.aestronglyMeasurable)) ?_
       (fun j => ae_of_all _ fun x => ?_) (ae_of_all _ fun x => (hlimD x).mul_const _)
-    · have := (int_mul_cont hW.1 hφ.continuous).norm
+    · have := (int_mul_cont hD hφ1.continuous).norm
       simpa [Real.norm_eq_abs, abs_mul] using this
     · rw [Real.norm_eq_abs, abs_mul, abs_mul]
       exact mul_le_mul_of_nonneg_right
         (mul_le_of_le_one_left (abs_nonneg _) (abs_Geps'_le (hε j) _)) (abs_nonneg _)
   have heq : (fun j => ∫ x, Geps (ε j) (Φ x) * dk k φ x ∂μN n) =
-      fun j => -∫ x, Geps' (ε j) (Φ x) * dW k Φ x * φ x ∂μN n :=
-    funext fun j => (hcomp j).2 φ hφ
+      fun j => -∫ x, Geps' (ε j) (Φ x) * D x * φ x ∂μN n :=
+    funext fun j => (hcomp _ (hε j)).2 φ hφ
   rw [heq] at hlhs
   exact tendsto_nhds_unique hlhs hrhs.neg
+
+/-- **`|Φ|` has weak derivatives `Real.sign(Φ) ∂ₖΦ`.** -/
+theorem isWD_abs {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (k : Fin (n + 1)) :
+    IsWD k (fun x => |Φ x|) (fun x => Real.sign (Φ x) * dW k Φ x) :=
+  isWD_iff_isWDT.2 <| IsWDT.abs hΦ.1 (dW_spec (hΦ.2 k)).1 fun _ hε => isWD_iff_isWDT.1 <|
+    isWD_comp hΦ (hasDerivAt_Geps hε) (continuous_Geps' hε) (abs_Geps'_le hε) (Geps_zero hε) k
 
 lemma abs_ch (τ : Stat) (σ : Equiv.Perm (Fin (n + 1))) : |ch τ σ| = 1 := by
   have h := ch_mul_self τ σ
