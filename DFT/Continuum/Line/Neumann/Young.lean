@@ -12,7 +12,9 @@ import DFT.Continuum.Line.Neumann.Half
 The chamber construction of `Line/YoungGS` for fermions (`a = N`, the whole symmetric group) with
 Neumann walls. For a fermionic Neumann state `Ψ` let `u = 1_R |Ψ|`, `Φ = Σ_σ sgn σ · u ∘ σ`
 (`PhiY`) and `B = Σ_σ u ∘ σ` (`PhiBY`, `= |Ψ|` a.e.). The pointwise definitions are those of
-`Line/YoungGS`; the derivatives are now Neumann weak derivatives (`DuYN`, `DPhiYN`, `DPhiBYN`).
+`Line/YoungGS`; the derivatives are now Neumann weak derivatives (`DuYN`, `DPhiYN`, `DPhiBYN`,
+`DphiYN`: the instances of `DuYT`, ... for `TestFam.face`), and the statements about the
+pointwise bounds and the test functions are instances of the generic ones of `Line/YoungGS`.
 
 * `isWDN_sumY`, `sorted_YN`;
 * `PhiY_memN`, `abs_DPhiYN_le`, `kinN_PhiY_le`, **`isGSNH_PhiY`**: `Φ` is again a ground state;
@@ -40,17 +42,17 @@ lemma isWDN_sumY {a : ℕ} (c : Equiv.Perm (Fin (n + 1)) → ℝ)
 
 /-- The Neumann weak derivatives of `u = 1_R |Ψ|`. -/
 noncomputable def DuYN (Ψ : Cfg n → ℝ) (l : Fin (n + 1)) (x : Cfg n) : ℝ :=
-  Real.sign ((RY (n + 1) n).indicator Ψ x) * dWN l ((RY (n + 1) n).indicator Ψ) x
+  DuYT (TestFam.face n) (n + 1) Ψ l x
 
 noncomputable def DPhiYN (Ψ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ :=
-  sumY (n + 1) sgn fun σ => DuYN Ψ (σ⁻¹ k)
+  DPhiYT (TestFam.face n) (n + 1) Ψ k
 
 noncomputable def DPhiBYN (Ψ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ :=
-  sumY (n + 1) (fun _ => 1) fun σ => DuYN Ψ (σ⁻¹ k)
+  DPhiBYT (TestFam.face n) (n + 1) Ψ k
 
 lemma DuYN_of_notMem {Ψ : Cfg n → ℝ} {y : Cfg n} (hy : y ∉ RY (n + 1) n) (l : Fin (n + 1)) :
     DuYN Ψ l y = 0 := by
-  simp [DuYN, indicator_of_notMem hy, Real.sign]
+  simp [DuYN, DuYT, indicator_of_notMem hy, Real.sign]
 
 lemma sorted_YN {Ψ : Cfg n → ℝ} {x : Cfg n} (hx : x ∈ Cube n) (hinj : Function.Injective x)
     {σ : Equiv.Perm (Fin (n + 1))} (hσ : YG (n + 1) σ) (hσR : pm σ x ∈ RY (n + 1) n)
@@ -59,7 +61,13 @@ lemma sorted_YN {Ψ : Cfg n → ℝ} {x : Cfg n} (hx : x ∈ Cube n) (hinj : Fun
       DPhiBYN Ψ k x = DuYN Ψ (σ⁻¹ k) (pm σ x) := by
   have hd : ∀ (ρ : Equiv.Perm (Fin (n + 1))) y, y ∉ RY (n + 1) n → DuYN Ψ (ρ⁻¹ k) y = 0 :=
     fun _ _ hy => DuYN_of_notMem hy _
-  exact ⟨sumY_sort hd hx hinj hσ hσR, by rw [DPhiBYN, sumY_sort hd hx hinj hσ hσR, one_mul]⟩
+  exact ⟨sumY_sort hd hx hinj hσ hσR, (sumY_sort hd hx hinj hσ hσR).trans (one_mul _)⟩
+
+private lemma mem_ymix {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomN .fer n) : Ψ ∈ DomNS (ymix (n + 1)) :=
+  ⟨hΨ.1, hΨ.2.1, fun σ _ => hΨ.2.2 σ trivial⟩
+
+private lemma of_mem_ymix {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomNS (ymix (n + 1))) : Ψ ∈ DomN .fer n :=
+  ⟨hΨ.1, hΨ.2.1, fun σ _ => hΨ.2.2 σ (YG_all σ)⟩
 
 section state
 
@@ -94,67 +102,13 @@ theorem PhiBY_memN : PhiBY (n + 1) Ψ ∈ DomN .bos n :=
       change _ = 1 * _
       rw [one_mul]; exact sumY_one_pm _ (YG_all σ) x⟩
 
-lemma ae_abs_pmYN : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), YG (n + 1) σ →
-    |Ψ (pm σ x)| = |Ψ x| := by
-  rw [ae_all_iff]
-  intro σ
-  filter_upwards [hΨ.2.2 σ trivial] with x hx _
-  change Ψ (pm σ x) = sgn σ * Ψ x at hx
-  rw [hx, abs_mul, abs_sgn, one_mul]
-
-lemma ae_abs_dWN_pmY : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), YG (n + 1) σ →
-    ∀ k : Fin (n + 1), |dWN (σ⁻¹ k) Ψ (pm σ x)| = |dWN k Ψ x| := by
-  rw [ae_all_iff]; intro σ
-  have H : ∀ k : Fin (n + 1), ∀ᵐ x ∂μN n, |dWN (σ⁻¹ k) Ψ (pm σ x)| = |dWN k Ψ x| := fun k => by
-    have h1 := (dWN_spec (hΨ.2.1 (σ⁻¹ k))).comp_pm σ
-    have h2 : IsWDN k (fun x => sgn σ * Ψ x) (fun x => sgn σ * dWN k Ψ x) :=
-      (dWN_spec (hΨ.2.1 k)).const_mul _
-    have h3 := h1.congr_ae (hΨ.2.2 σ trivial)
-    filter_upwards [IsWDN.unique h3 h2] with x hx
-    rw [hx, abs_mul, abs_sgn, one_mul]
-  filter_upwards [ae_all_iff.2 H] with x hx _ k using hx k
-
-lemma ae_abs_DuYN_pm : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), ∀ l : Fin (n + 1),
-    |DuYN Ψ l (pm σ x)| ≤ |dWN l Ψ (pm σ x)| := by
-  rw [ae_all_iff]; intro σ
-  rw [ae_all_iff]; intro l
-  have hd := dWN_ae_eq (isWDN_RY hΨ l)
-  filter_upwards [ae_pm hd σ] with x hx
-  simp only [DuYN]
-  rw [hx, abs_mul]
-  have hs : |Real.sign ((RY (n + 1) n).indicator Ψ (pm σ x))| ≤ 1 := Real.abs_sign_le_one _
-  have hi : |(RY (n + 1) n).indicator (dWN l Ψ) (pm σ x)| ≤ |dWN l Ψ (pm σ x)| := by
-    by_cases h : pm σ x ∈ RY (n + 1) n
-    · rw [indicator_of_mem h]
-    · rw [indicator_of_notMem h, abs_zero]; exact abs_nonneg _
-  calc |Real.sign ((RY (n + 1) n).indicator Ψ (pm σ x))| *
-        |(RY (n + 1) n).indicator (dWN l Ψ) (pm σ x)|
-      ≤ 1 * |dWN l Ψ (pm σ x)| := mul_le_mul hs hi (abs_nonneg _) zero_le_one
-    _ = _ := one_mul _
-
-/-- **`|Φ| = |Ψ|` a.e.** -/
-theorem abs_PhiYN : ∀ᵐ x ∂μN n, |PhiY (n + 1) Ψ x| = |Ψ x| := by
-  filter_upwards [ae_cube, ae_injective, ae_abs_pmYN hΨ] with x hx hinj habs
-  obtain ⟨σ, hσ, hσR⟩ := exists_YG_sort (a := n + 1) hx hinj
-  rw [(sorted_Y hx hinj hσ hσR 0).1, abs_mul, abs_sgn, one_mul]
-  simp only [uY, indicator_of_mem hσR, abs_abs]
-  exact habs σ hσ
-
 /-- **`B = |Ψ|` a.e.** -/
-theorem PhiBY_ae_eq_absN : ∀ᵐ x ∂μN n, PhiBY (n + 1) Ψ x = |Ψ x| := by
-  filter_upwards [ae_cube, ae_injective, ae_abs_pmYN hΨ] with x hx hinj habs
-  obtain ⟨σ, hσ, hσR⟩ := exists_YG_sort (a := n + 1) hx hinj
-  rw [(sorted_Y hx hinj hσ hσR 0).2.2.1]
-  simp only [uY, indicator_of_mem hσR]
-  exact habs σ hσ
+theorem PhiBY_ae_eq_absN : ∀ᵐ x ∂μN n, PhiBY (n + 1) Ψ x = |Ψ x| :=
+  PhiBY_ae_eq_abs (mem_ymix hΨ)
 
 /-- **`|∂ₖΦ| ≤ |∂ₖΨ|` a.e.** -/
-theorem abs_DPhiYN_le (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, |DPhiYN Ψ k x| ≤ |dWN k Ψ x| := by
-  filter_upwards [ae_cube, ae_injective, ae_abs_dWN_pmY hΨ, ae_abs_DuYN_pm hΨ]
-    with x hx hinj hdW hDu
-  obtain ⟨σ, hσ, hσR⟩ := exists_YG_sort (a := n + 1) hx hinj
-  rw [(sorted_YN hx hinj hσ hσR k).1, abs_mul, abs_sgn, one_mul]
-  exact (hDu σ (σ⁻¹ k)).trans (hdW σ hσ k).le
+theorem abs_DPhiYN_le (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, |DPhiYN Ψ k x| ≤ |dWN k Ψ x| :=
+  abs_DPhiYT_le (mem_ymix hΨ) (isWDN_RY hΨ) k
 
 /-- **`T(Φ) ≤ T(Ψ)`.** -/
 theorem kinN_PhiY_le : kinN (PhiY (n + 1) Ψ) ≤ kinN Ψ := by
@@ -175,7 +129,7 @@ theorem isGSNH_PhiY {w : Cfg n → ℝ} {v : PotH} {Ψ : Cfg n → ℝ} (hΨ : I
     IsGSNH .fer w v (PhiY (n + 1) Ψ) := by
   have hD := PhiY_memN hΨ.1
   have hsq : ∀ᵐ x ∂μN n, PhiY (n + 1) Ψ x * PhiY (n + 1) Ψ x = Ψ x * Ψ x := by
-    filter_upwards [abs_PhiYN hΨ.1] with x hx
+    filter_upwards [abs_PhiY (mem_ymix hΨ.1)] with x hx
     rw [← abs_mul_abs_self, hx, abs_mul_abs_self]
   have hn : ∫ x, PhiY (n + 1) Ψ x ^ 2 ∂μN n = 1 := by
     rw [← hΨ.2.1]; exact integral_congr_ae (by filter_upwards [hsq] with x hx; rw [sq, sq, hx])
@@ -193,7 +147,7 @@ theorem isGSNH_PhiY {w : Cfg n → ℝ} {v : PotH} {Ψ : Cfg n → ℝ} (hΨ : I
 /-! ### Test functions of fermionic symmetry -/
 
 noncomputable def DphiYN (φ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ :=
-  sumY (n + 1) sgn fun σ => (RY (n + 1) n).indicator (dWN (σ⁻¹ k) φ)
+  DphiYT (TestFam.face n) (n + 1) φ k
 
 section test
 
@@ -201,44 +155,13 @@ variable {φ : Cfg n → ℝ} (hφ : H1NW φ) (hφs : ∀ σ x, φ (pm σ x) = �
   (hL : ∀ p ∈ pY (n + 1) n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1|)
 
 include hφ hL in
-lemma isWDN_RY_of_bound (k : Fin (n + 1)) :
-    IsWDN k ((RY (n + 1) n).indicator φ) ((RY (n + 1) n).indicator (dWN k φ)) :=
-  ((isWDN_pairs_of_bound hφ.1 (dWN_spec (hφ.2 k)) (pY (n + 1) n)
-    (fun _ hp => (Finset.mem_filter.1 hp).2.1.ne) hL).congr_ae (indicator_RY_ae φ)).congr_right
-    (indicator_RY_ae _)
-
-include hφ hL in
-lemma sum_phiYN (k : Fin (n + 1)) :
-    MemLp (phiY (n + 1) φ) 2 (μN n) ∧ IsWDN k (phiY (n + 1) φ) (DphiYN φ k) :=
-  isWDN_sumY sgn (fun _ _ => hφ.1.indicator measurableSet_RY.nullMeasurableSet)
-    (fun σ _ => isWDN_RY_of_bound hφ hL (σ⁻¹ k))
-
-include hφ hL in
 /-- **`phiY φ` is a fermionic Neumann state.** -/
-theorem phiY_memN : phiY (n + 1) φ ∈ DomN .fer n :=
-  ⟨(sum_phiYN hφ hL 0).1, fun k => ⟨_, (sum_phiYN hφ hL k).2⟩,
-    fun σ _ => ae_of_all _ fun x => altY_pm _ (YG_all σ) x⟩
-
-include hφ hφs in
-lemma ae_dWN_pm_symY : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), YG (n + 1) σ →
-    ∀ k : Fin (n + 1), dWN (σ⁻¹ k) φ (pm σ x) = dWN k φ x := by
-  rw [ae_all_iff]; intro σ
-  have H : ∀ k : Fin (n + 1), ∀ᵐ x ∂μN n, dWN (σ⁻¹ k) φ (pm σ x) = dWN k φ x := fun k => by
-    have h1 := (dWN_spec (hφ.2 (σ⁻¹ k))).comp_pm σ
-    have he : (fun x => φ (pm σ x)) = φ := funext fun x => hφs σ x
-    rw [he] at h1
-    exact IsWDN.unique h1 (dWN_spec (hφ.2 k))
-  filter_upwards [ae_all_iff.2 H] with x hx _ k using hx k
+theorem phiY_memN : phiY (n + 1) φ ∈ DomN .fer n := of_mem_ymix (phiY_memT hφ hL)
 
 include hφ hφs hL in
 lemma dWN_phiY_ae (k : Fin (n + 1)) :
-    ∀ᵐ x ∂μN n, dWN k (phiY (n + 1) φ) x = sgnY (n + 1) x * dWN k φ x := by
-  filter_upwards [dWN_ae_eq (sum_phiYN hφ hL k).2, ae_cube, ae_injective, ae_dWN_pm_symY hφ hφs]
-    with x hd hx hinj hsym
-  obtain ⟨σ, hσ, hσR⟩ := exists_YG_sort (a := n + 1) hx hinj
-  rw [hd, DphiYN, sumY_sort (F := fun ρ => (RY (n + 1) n).indicator (dWN (ρ⁻¹ k) φ))
-    (fun _ y hy => indicator_of_notMem hy _) hx hinj hσ hσR, indicator_of_mem hσR, hsym σ hσ,
-    (sorted_Y (Ψ := φ) hx hinj hσ hσR 0).2.2.2.2]
+    ∀ᵐ x ∂μN n, dWN k (phiY (n + 1) φ) x = sgnY (n + 1) x * dWN k φ x :=
+  dWT_phiY_ae hφ (fun σ _ => hφs σ) hL k
 
 end test
 
