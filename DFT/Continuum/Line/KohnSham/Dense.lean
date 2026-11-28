@@ -23,7 +23,8 @@ ground state of `v`, which is unique, so the densities converge.
   as a functional of norm `≤ N`.
 * `supergrad_of_isNGSW` (Hellmann–Feynman), `gsErW_lipschitz`, `gsErW_concave`,
   `liebF_of_supergradW`, `dense_supergradW` (Brøndsted–Rockafellar).
-* `exists_subseq_adm`: compactness of admissible coefficient sequences with bounded kinetic energy.
+* `exists_subseq_adm`: compactness of admissible coefficient sequences with bounded kinetic energy
+  (`Sine.exists_subseq_l2`).
 * `tendsto_dens_line`: ground-state densities are continuous along lines, up to a subsequence.
 * **`supergrad_eqW`**: every supergradient of `E` at `v` is the density of the ground state of `v`.
 * **`dense_pureVRepW`**, **`dense_pureVRepW_of_nst`**: `v`-representable densities are dense.
@@ -44,38 +45,9 @@ theorem exists_subseq_adm {s : SymT n} {c : ℕ → (Fin (n + 1) → ℕ) → �
     {M : ℝ} (hM : ∀ j, ∑' m, lam m * c j m ^ 2 ≤ M) :
     ∃ (a : (Fin (n + 1) → ℕ) → ℝ) (φ : ℕ → ℕ), StrictMono φ ∧ Adm s a ∧
       (∀ m, Tendsto (fun j => c (φ j) m) atTop (𝓝 (a m))) ∧
-      Tendsto (fun j => ∑' m, (c (φ j) m - a m) ^ 2) atTop (𝓝 0) := by
-  have hbox : ∀ j, c j ∈ Set.univ.pi fun _ : Fin (n + 1) → ℕ => Set.Icc (-1 : ℝ) 1 := fun j =>
-    Set.mem_univ_pi.2 fun m => by
-      have h : c j m ^ 2 ≤ 1 :=
-        (hc j).norm ▸ (hc j).sq.le_tsum m (fun m' _ => sq_nonneg (c j m'))
-      exact abs_le.1 ((sq_le_one_iff_abs_le_one _).1 h)
-  obtain ⟨a, -, φ, hφ, hlim⟩ :=
-    (isCompact_univ_pi fun _ : Fin (n + 1) → ℕ => isCompact_Icc).tendsto_subseq hbox
-  rw [tendsto_pi_nhds] at hlim
-  set d := fun j => c (φ j) with hd_def
-  have hd : ∀ j, Adm s (d j) := fun j => hc (φ j)
-  have hdM : ∀ j, ∑' m, lam m * d j m ^ 2 ≤ M := fun j => hM (φ j)
-  have hlim' : ∀ m, Tendsto (fun j => d j m) atTop (𝓝 (a m)) := hlim
-  have hak := lim_sum_le hlim' (fun m => lam_nonneg m) (fun j => (hd j).kin) hdM
-  have has := lim_sum_le hlim' (w := fun _ => 1) (B := 1) (fun _ => zero_le_one)
-    (fun j => by simpa using (hd j).sq) (fun j => by simpa using (hd j).norm.le)
-  simp only [one_mul] at has
-  have hsym : InS s a := fun σ hσ m =>
-    tendsto_nhds_unique (hlim' (pmI σ m))
-      (by simpa only [(hd _).sym σ hσ m] using (hlim' m).const_mul (s.χ σ))
-  have hnorm : ∑' m, a m ^ 2 = 1 := by
-    refine le_antisymm has.2 (le_of_forall_pos_lt_add fun ε hε => ?_)
-    obtain ⟨K, hK⟩ := exists_div_lt (M := M) hε
-    have hT : 1 - M / ((K : ℝ) + 1) ≤ ∑ m ∈ box K, a m ^ 2 := by
-      refine ge_of_tendsto' (tendsto_finsetSum (box (n := n) K) fun m _ => (hlim' m).pow 2)
-        fun j => ?_
-      have := sum_box_ge (hd j).sq (hd j).kin (hdM j) K
-      rwa [(hd j).norm] at this
-    have := has.1.sum_le_tsum (box K) fun m _ => sq_nonneg (a m)
-    linarith
-  exact ⟨a, φ, hφ, ⟨⟨has.1, hak.1, hsym⟩, hnorm⟩, hlim',
-    tendsto_l2 hlim' (fun j => (hd j).sq) (fun j => (hd j).kin) hdM has.1 hak.1 hak.2⟩
+      Tendsto (fun j => ∑' m, (c (φ j) m - a m) ^ 2) atTop (𝓝 0) :=
+  exists_subseq_l2 (fun j => (hc j).sq) (fun j => (hc j).norm) (fun j => (hc j).sym)
+    (fun j => (hc j).kin) hM
 
 lemma tendsto_Bf {V : Cfg n → ℝ} {C : ℝ} (hK : KBd V C) {d : ℕ → (Fin (n + 1) → ℕ) → ℝ}
     {a : (Fin (n + 1) → ℕ) → ℝ} (hds : ∀ j, Summable fun m => d j m ^ 2)

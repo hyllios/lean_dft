@@ -57,51 +57,24 @@ theorem compact_states {τ : Stat} {w : Cfg n → ℝ} (hw : Continuous w) {Φ :
           tsum_mul_left]
       refine ⟨hsl, (Summable.tsum_le_tsum hb hsl hs).trans ?_⟩
       rw [e, hcn j]; linarith [hckinC j]
-  have hbox : ∀ j, c j ∈ Set.univ.pi fun _ : Fin (n + 1) → ℕ => Set.Icc (-1 : ℝ) 1 := fun j =>
-    Set.mem_univ_pi.2 fun m => by
-      have h : c j m ^ 2 ≤ 1 :=
-        hcn j ▸ (hc j).sq.le_tsum m (fun m' _ => sq_nonneg (c j m'))
-      exact abs_le.1 ((sq_le_one_iff_abs_le_one _).1 h)
-  obtain ⟨a, -, φ, hφ, hlim⟩ :=
-    (isCompact_univ_pi fun _ : Fin (n + 1) → ℕ => isCompact_Icc).tendsto_subseq hbox
-  rw [tendsto_pi_nhds] at hlim
-  -- the limit coefficients
+  obtain ⟨a, φ, hφ, haA, hlim, hl2⟩ := exists_subseq_l2 (fun j => (hc j).sq) hcn
+    (fun j => (hc j).sym) (fun j => (hclam j).1) (fun j => (hclam j).2)
   have hakC := lim_sum_le hlim (fun m => lamC_nonneg m) (fun j => (hc (φ j)).kin)
     (fun j => hckinC (φ j))
-  have hak := lim_sum_le hlim (fun m => lam_nonneg m) (fun j => (hclam (φ j)).1)
-    (fun j => (hclam (φ j)).2)
-  have has := lim_sum_le hlim (w := fun _ => 1) (B := 1) (fun _ => zero_le_one)
-    (fun j => by simpa using (hc (φ j)).sq) (fun j => by simpa using (hcn (φ j)).le)
-  simp only [one_mul] at has
-  have hsym : InS τ.toSym a := fun σ hσ m =>
-    tendsto_nhds_unique (hlim (pmI σ m))
-      (by simpa only [Function.comp_apply, (hc _).sym σ hσ m] using
-        (hlim m).const_mul (τ.toSym.χ σ))
-  have hnorm : ∑' m, a m ^ 2 = 1 := by
-    refine le_antisymm has.2 (le_of_forall_pos_lt_add fun ε hε => ?_)
-    obtain ⟨L, hL⟩ := exists_div_lt (M := K) hε
-    have hT : 1 - K / ((L : ℝ) + 1) ≤ ∑ m ∈ box L, a m ^ 2 := by
-      refine ge_of_tendsto' (tendsto_finsetSum (box (n := n) L) fun m _ => (hlim m).pow 2)
-        fun j => ?_
-      have := sum_box_ge (hc (φ j)).sq (hclam (φ j)).1 (hclam (φ j)).2 L
-      rwa [hcn (φ j)] at this
-    have := has.1.sum_le_tsum (box L) fun m _ => sq_nonneg (a m)
-    linarith
-  have ha : DirN τ.toSym a := ⟨has.1, hakC.1, hsym⟩
+  have ha : DirN τ.toSym a := ⟨haA.sq, hakC.1, haA.sym⟩
+  have hnorm : ∑' m, a m ^ 2 = 1 := haA.norm
   set Ψ := serN a
   have hΨ : Ψ ∈ DomN τ n := serN_mem ha
   have hΨn : ∫ x, Ψ x ^ 2 ∂μN n = 1 := by
     rw [← (parsevalCW (memLp_serN (a := a))).tsum_eq]
     simp only [cC_serN ha.sq]; exact hnorm
   -- `L²` convergence along `φ`
-  have hl2 := tendsto_l2 hlim (fun j => (hc (φ j)).sq) (fun j => (hclam (φ j)).1)
-    (fun j => (hclam (φ j)).2) has.1 hak.1 hak.2
   have hD : Tendsto (fun j => ∫ x, (Φ (φ j) x - Ψ x) ^ 2 ∂μN n) atTop (𝓝 0) := by
     refine hl2.congr fun j => ?_
     change _ = ∫ x, (Φ (φ j) - Ψ) x ^ 2 ∂μN n
     rw [← (parsevalCW ((hΦ (φ j)).1.sub hΨ.1)).tsum_eq]
     refine tsum_congr fun m => ?_
-    rw [cC_sub (hΦ (φ j)).1 hΨ.1, cC_serN ha.sq]; rfl
+    rw [cC_sub (hΦ (φ j)).1 hΨ.1, cC_serN ha.sq]
   have hL1 := tendsto_int_abs_sq_sub (fun j => (hΦ (φ j)).1) hΨ.1 (fun j => hΦn (φ j)) hΨn hD
   -- the `H¹` square roots of the densities: bounded in `H1E`
   set g := fun j => gNH τ (Φ (φ j))
