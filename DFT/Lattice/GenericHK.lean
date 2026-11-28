@@ -127,11 +127,11 @@ lemma formZ_ne_zero {y : Conf M N} {z : Fin N → Fin M}
       linarith
   exact exists_perm_of_injective y hinj hmem
 
-/-- **Generic single-species potentials.** For hopping of a common sign there is a potential `u`
-with injective configuration energies, all diagonal strong-potential coefficients nonzero, and any
-given finite family of nonzero polynomials nonzero at `u`. -/
-theorem exists_good_u {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connected)
-    {t : Fin M → Fin M → ℝ} {s : ℝ} (hts : ∀ a b, G.Adj a b → 0 < s * t a b) (c : Conf M N)
+/-- `exists_good_u` with the conclusion of `Lval_ne_zero` as a hypothesis `hL`. -/
+theorem exists_good_u_of_Lval {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connected)
+    {t : Fin M → Fin M → ℝ}
+    (hL : ∀ (us : Fin M → ℝ) (π a : Fin M), π ≠ a → (∀ q, q ≠ a → q ≠ π → us q < us a) →
+      Lval G t us π a π ≠ 0) (c : Conf M N)
     {κ : Type*} [Finite κ] (R : κ → MvPolynomial (Fin M) ℝ) (hR0 : ∀ k, R k ≠ 0) :
     ∃ u : Fin M → ℝ, ∃ hw : Function.Injective (wC u : Conf M N → ℝ),
       (∀ y, alphaRep (Γ (-hopM G t)) (wC u) hw (mopt G c) (lip_mopt hG t c) c
@@ -144,7 +144,7 @@ theorem exists_good_u {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Con
       τs p.1 (ρ l)}
   obtain ⟨u, hu, hD, hR⟩ := exists_common_ne (κ := (κ1 ⊕ κ2) ⊕ κ)
     (fun y : Conf M N => fun u => DExp G t u c y) (fun y => ratOn_DExp G t c y)
-    (fun y => exists_DExp_ne hG hts c y)
+    (fun y => exists_DExp_ne_of_Lval hG hL c y)
     (Sum.elim (Sum.elim (fun p : κ1 => formW p.1.1 p.1.2) (fun p : κ2 => formZ p.1.1 p.1.2)) R)
     (fun k => by
       rcases k with (p | p) | k
@@ -167,6 +167,17 @@ theorem exists_good_u {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Con
   refine ⟨u, hw, fun y => ?_, fun k => by simpa using hR (Sum.inr k)⟩
   rw [alpha_eq_D hG t u hu hw c y (hgen y), D_eq_DExp hG t hu c y]
   exact hD y
+
+/-- **Generic single-species potentials.** For hopping of a common sign there is a potential `u`
+with injective configuration energies, all diagonal strong-potential coefficients nonzero, and any
+given finite family of nonzero polynomials nonzero at `u`. -/
+theorem exists_good_u {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connected)
+    {t : Fin M → Fin M → ℝ} {s : ℝ} (hts : ∀ a b, G.Adj a b → 0 < s * t a b) (c : Conf M N)
+    {κ : Type*} [Finite κ] (R : κ → MvPolynomial (Fin M) ℝ) (hR0 : ∀ k, R k ≠ 0) :
+    ∃ u : Fin M → ℝ, ∃ hw : Function.Injective (wC u : Conf M N → ℝ),
+      (∀ y, alphaRep (Γ (-hopM G t)) (wC u) hw (mopt G c) (lip_mopt hG t c) c
+        (mopt_self G c) y y ≠ 0) ∧ ∀ k, eval u (R k) ≠ 0 :=
+  exists_good_u_of_Lval hG (fun us π a h hh => Lval_ne_zero hG hts us π a h hh) c R hR0
 
 /-- **(H*) for spinless lattice fermions** with edge-dependent hopping amplitudes of a common sign.
 -/
