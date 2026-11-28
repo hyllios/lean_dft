@@ -1,0 +1,344 @@
+\chapter{Measure potentials on a line}
+\label{chap:line_measure}
+
+Dirichlet walls and one-body potentials that are finite signed measures on $[0,1]$, such as $\delta$-functions. They make more densities $v$-representable, but not many more.
+
+\section{One particle}
+
+\begin{theorem}[One particle with measure potentials: the kink is $v$-representable]
+  \label{thm:line_measure_kink}
+  \lean{DFT.Continuum.Line.PotM, DFT.Continuum.Line.deltaM, DFT.Continuum.Line.sqP, DFT.Continuum.Line.QM, DFT.Continuum.Line.IsGSM, DFT.Continuum.Line.VRepM, DFT.Continuum.Line.sq_le_interval, DFT.Continuum.Line.four_sq_half_le, DFT.Continuum.Line.kinM_tentG, DFT.Continuum.Line.tent_isGSM, DFT.Continuum.Line.kink_vrepM_not_vrep}
+  \leanok
+  \uses{thm:line_kink}
+  Take as potentials the continuous linear functionals on $C([0,1])$ (finite signed measures), acting by $\nu(\psi^2)$.
+  For one particle with walls at $0,1$, $4\varphi(\tfrac12)^2\le\int\varphi'^2$ on $H^1_0$, so the tent $1-2|x-\tfrac12|$
+  is a ground state of $-d^2/dx^2-4\delta_{1/2}$. Hence the kinked density is $v$-representable with a measure
+  potential, but not with any continuous one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\varphi(\tfrac12)=\int_0^{1/2}\varphi'=-\int_{1/2}^1\varphi'$ and Cauchy--Schwarz on each half. The tent has
+  $\int g'^2=4=4g(\tfrac12)^2$, energy $0$.
+\end{proof}
+
+\begin{theorem}[One particle with measure potentials: ground states and Euler--Lagrange]
+  \label{thm:line_measure_gs}
+  \lean{DFT.Continuum.Line.sq_le_H10, DFT.Continuum.Line.abs_nu_sq_le, DFT.Continuum.Line.QM_ge, DFT.Continuum.Line.dL, DFT.Continuum.Line.prim_dL, DFT.Continuum.Line.kinM_prim, DFT.Continuum.Line.abs_prim_sub_le_sqrt, DFT.Continuum.Line.exists_weak_subseq, DFT.Continuum.Line.tendsto_primP, DFT.Continuum.Line.EM, DFT.Continuum.Line.exists_min, DFT.Continuum.Line.EM_mul_le, DFT.Continuum.Line.isGSM_of_min, DFT.Continuum.Line.exists_isGSM, DFT.Continuum.Line.H10.add_const_mul, DFT.Continuum.Line.mulP, DFT.Continuum.Line.QM_add, DFT.Continuum.Line.euler_lagrange}
+  \leanok
+  \uses{thm:line_measure_kink}
+  For every finite signed measure $\nu$ on $[0,1]$ (a continuous linear functional on $C([0,1])$), the energy
+  $\int\psi'^2+\nu(\psi^2)$ has a normalised minimiser $\psi$ on $H^1_0(0,1)$, with energy $E_0$, and $\psi$ satisfies
+  $-\psi''+\nu\psi=E_0\psi$ weakly: $\int\psi'\varphi'+\nu(\psi\varphi)=E_0\int\psi\varphi$ for all $\varphi\in H^1_0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\psi(t)^2=\int_0^t2\psi\psi'\le a\int\psi^2+a^{-1}\int\psi'^2$, so $|\nu(\psi^2)|\le\frac12\int\psi'^2+C_\nu\int\psi^2$ and the energy is
+  bounded below on the unit sphere. Write $\psi=\int_0^tf$ with $f\in L^2$. A minimising sequence has bounded $\|f_k\|$;
+  $L^2$ is separable, so (sequential Banach--Alaoglu) a subsequence converges weakly to $f$. The primitives converge
+  pointwise ($f\mapsto\int_0^tf$ is continuous) and are uniformly $\frac12$-H\"older, hence converge uniformly
+  (Arzel\`a--Ascoli), so $\nu(\psi_k^2)\to\nu(\psi^2)$ and $\int\psi_k^2\to\int\psi^2=1$; $\|f\|^2\le\lim\|f_k\|^2$ by weak lower
+  semicontinuity. The Euler--Lagrange equation is the vanishing of the linear term of
+  $s\mapsto Q(\psi+s\varphi)-E_0\int(\psi+s\varphi)^2\ge0$.
+\end{proof}
+
+\begin{theorem}[Positive weak solutions are ground states]
+  \label{thm:line_measure_pos}
+  \lean{DFT.Continuum.Line.deriv_abs_sq_le, DFT.Continuum.Line.H10.abs, DFT.Continuum.Line.kinM_abs_le, DFT.Continuum.Line.QM_abs_le, DFT.Continuum.Line.exists_min_nonneg, DFT.Continuum.Line.integral_mul_pos, DFT.Continuum.Line.isGSM_of_pos_weak, DFT.Continuum.Line.vrepM_of_pos_weak}
+  \leanok
+  \uses{thm:line_measure_gs}
+  Let $\nu$ be a measure potential. If $g\in H^1_0(0,1)$ is positive on $(0,1)$ and $-g''+\nu g=Eg$ weakly, then
+  $E=E_0(\nu)$ and $g$ is a ground state of $\nu$; in particular $g^2/\int g^2$ is $v$-representable with a measure potential.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $|\psi|\in H^1_0$ with $\int|\psi|'^2\le\int\psi'^2$ (at a zero of $\psi$, $|\psi|$ has a local minimum), so there is a nonnegative
+  ground state $\psi_0$. Testing the equation of $g$ with $\psi_0$ and the Euler--Lagrange equation of $\psi_0$ with $g$ gives
+  $(E-E_0)\int g\psi_0=0$, and $\int g\psi_0>0$. Then $Q(g)=E_0\int g^2$.
+\end{proof}
+
+\begin{theorem}[A plateau density needs two $\delta$-functions]
+  \label{thm:line_measure_trap}
+  \lean{DFT.Continuum.Line.trapG, DFT.Continuum.Line.h10_trapG, DFT.Continuum.Line.integral_dtrap, DFT.Continuum.Line.nuTrap, DFT.Continuum.Line.trap_isGSM, DFT.Continuum.Line.IsGSM.const_mul, DFT.Continuum.Line.trap_vrepM, DFT.Continuum.Line.trap_nrep_not_vrep}
+  \leanok
+  \uses{thm:line_measure_pos, thm:line_kink}
+  The trapezoid $g=\min(3x,1,3(1-x))$ is the ground state of $-d^2/dx^2-3\delta_{1/3}-3\delta_{2/3}$, with energy $0$. So the
+  plateau density $\propto g^2$ is $v$-representable with a measure potential, but for any $N$ it is not $v$-representable
+  with continuous potentials (it has kinks at $\tfrac13$, $\tfrac23$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\int g'\varphi'=3\varphi(\tfrac13)+3\varphi(\tfrac23)=-\nu(g\varphi)$ by integrating on the three pieces; $g>0$ on $(0,1)$, so
+  Theorem~\ref{thm:line_measure_pos} applies. The kink rules out a $C^1$ profile.
+\end{proof}
+
+\begin{theorem}[Measure potentials: no interior zeros, and the $N=1$ characterisation]
+  \label{thm:line_measure_ucp}
+  \lean{DFT.Continuum.Line.IsMeas01, DFT.Continuum.Line.intCLM, DFT.Continuum.Line.nuOf, DFT.Continuum.Line.Gρ, DFT.Continuum.Line.integral_mul_eq_neg, DFT.Continuum.Line.ae_eq_const_of_orth, DFT.Continuum.Line.Rψ, DFT.Continuum.Line.deriv_ae_eq_R, DFT.Continuum.Line.LamM, DFT.Continuum.Line.R_sub_le, DFT.Continuum.Line.psi_sub, DFT.Continuum.Line.step_zero, DFT.Continuum.Line.eq_zero_of_R_zero, DFT.Continuum.Line.R_zero_of_min, DFT.Continuum.Line.QM_eq_EM_of_isGSM, DFT.Continuum.Line.gs_ne_zero, DFT.Continuum.Line.gs_pos_or_neg, DFT.Continuum.Line.VRepMeas, DFT.Continuum.Line.vrepMeas_iff}
+  \leanok
+  \uses{thm:line_measure_pos}
+  Let $\nu=\mu_+-\mu_-$ with $\mu_\pm$ finite measures on $[0,1]$. Every ground state of $-d^2/dx^2+\nu$ on $H^1_0(0,1)$ has no zero
+  in $(0,1)$, hence a strict sign there. Consequently a density $\rho$ is the ground-state density of such a potential iff
+  $\rho=g^2$ with $g\in H^1_0$, $\int g^2=1$, $g>0$ on $(0,1)$, and $-g''+\nu g=Eg$ weakly for some measure $\nu$ and some $E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fubini gives $\int\psi\varphi\,d\rho=-\int\varphi'(t)G_\rho(t)\,dt$ with $G_\rho(t)=\int_{x<t}\psi\,d\rho$, so the weak equation says
+  $\int\varphi'(\psi'-G_++G_-+EG_L)=0$ for all $\varphi\in H^1_0$, and by du Bois-Reymond $\psi'=R=c+G_+-G_--EG_L$ a.e.
+  Take a nonnegative ground state $\chi=|\psi|/\|\psi\|$. At an interior zero $t_0$, $R(t_0)=0$: $R$ is continuous at $t_0$ up to
+  $\Lambda\sup|\chi|$ near $t_0$, and $R(t_0)\ne0$ would make $\chi$ negative on one side. If $\chi(a)=R(a)=0$, then on an interval of
+  length $\delta=1/(2\Lambda+2)$ around $a$, $\sup|\chi|\le\delta\Lambda\sup|\chi|\le\frac12\sup|\chi|$, so $\chi=0$ and $R=0$ at its
+  end; repeating, $\chi\equiv0$, a contradiction. The sign follows from the intermediate value theorem; the characterisation
+  combines this with the Euler--Lagrange equation and Theorem~\ref{thm:line_measure_pos}.
+\end{proof}
+
+\begin{theorem}[Hohenberg--Kohn for measure potentials]
+  \label{thm:line_measure_hk}
+  \lean{DFT.Continuum.Line.h10_of_lipschitz, DFT.Continuum.Line.cutF, DFT.Continuum.Line.dense_mulP, DFT.Continuum.Line.eq_zero_of_dense, DFT.Continuum.Line.hk_of_pos, DFT.Continuum.Line.isGSM_gauge, DFT.Continuum.Line.exists_pos_gs, DFT.Continuum.Line.hk_meas, DFT.Continuum.Line.isGSM_iff_gauge}
+  \leanok
+  \uses{thm:line_measure_ucp}
+  If $g\in H^1_0(0,1)$ is positive on $(0,1)$ and solves $-g''+\nu g=Eg$ and $-g''+\nu'g=E'g$ weakly ($\nu,\nu'\in C([0,1])^*$), then
+  $\nu-\nu'=(E-E')\,dx+a\delta_0+b\delta_1$. Conversely adding $C\,dx+a\delta_0+b\delta_1$ does not change the ground states. Hence,
+  for measure potentials, $\psi$ is a ground state of both $\nu$ and $\nu'$ iff $\nu'-\nu=C\,dx+a\delta_0+b\delta_1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $D=\nu-\nu'-(E-E')\,dx$ vanishes on $gH^1_0$. This set is uniformly dense in $\{h\in C([0,1]):h(0)=h(1)=0\}$: with $|h|<\varepsilon$ on
+  $[0,2a]\cup[1-2a,1]$, take $\varphi=\chi p$ with $\chi$ a Lipschitz cutoff ($0$ outside $(a,1-a)$, $1$ on $[2a,1-2a]$) and $p$ a
+  Weierstrass polynomial for $h/g$ on $[a,1-a]$. So $D$ vanishes there, and $h-h(0)(1-x)-h(1)x$ gives
+  $D=D(1-x)\,\delta_0+D(x)\,\delta_1$. For measure potentials the common ground state can be taken positive
+  (Theorem~\ref{thm:line_measure_ucp}).
+\end{proof}
+
+\begin{theorem}[Measure-$v$-representable densities, explicitly]
+  \label{thm:line_measure_char}
+  \lean{DFT.Continuum.Line.Gρ_add, DFT.Continuum.Line.Gρ_smul, DFT.Continuum.Line.weak_of_deriv, DFT.Continuum.Line.vrepMeas_iff_explicit}
+  \leanok
+  \uses{thm:line_measure_ucp}
+  $\rho$ is the ground-state density of a measure potential iff $\rho=g^2$ with $g\in H^1_0$ continuous, $\int g^2=1$, $g>0$ on
+  $(0,1)$, and $g'(t)=c+\int_{[0,t)}g\,d\mu_+-\int_{[0,t)}g\,d\mu_-$ a.e.\ for finite measures $\mu_\pm$ on $[0,1]$; that is,
+  $g''=g\,(\mu_+-\mu_-)$, so $g''/g$ is a finite signed measure ($\int d|g''|/g<\infty$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  ($\Rightarrow$) $\psi'=c+G_+-G_--E\,G_L$ (Theorem~\ref{thm:line_measure_ucp}); absorb $E\,dx$ into $\mu_\pm$.
+  ($\Leftarrow$) By Fubini, $\int g'\varphi'=c\int\varphi'-\int g\varphi\,d\mu_++\int g\varphi\,d\mu_-$ and $\int\varphi'=0$, so
+  $-g''+(\mu_+-\mu_-)g=0$ weakly; apply Theorem~\ref{thm:line_measure_ucp}.
+\end{proof}
+
+\begin{theorem}[Measure-$v$-representable densities are meagre]
+  \label{thm:line_measure_meagre}
+  \lean{DFT.Continuum.Line.BsetL, DFT.Continuum.Line.Bset_eq, DFT.Continuum.Line.isClosed_BsetL, DFT.Continuum.Line.exists_not_BsetL, DFT.Continuum.Line.lipschitz_of_vrepMeas, DFT.Continuum.Line.MeasDensN, DFT.Continuum.Line.mem_BsetL_of_MeasDensN, DFT.Continuum.Line.BsetLS, DFT.Continuum.Line.isNowhereDense_BsetLS, DFT.Continuum.Line.vrepMeas_meagre, DFT.Continuum.Line.vrepMeas_nonrep_dense, DFT.Continuum.Line.vrepMeasN_bos_meagre}
+  \leanok
+  \uses{thm:line_fer_meagre, thm:line_measure_char, thm:line_measureN_bos}
+  In $S_N$, the densities $N\rho_1$ with $\rho_1$ the ground-state density of one particle in a measure potential
+  (one particle, or $N$ non-interacting bosons) form a meagre set; the non-representable densities are residual,
+  in particular dense.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the explicit characterisation, $\rho_1=g^2$ with $g'=c+\int_{[0,t)}g\,d\mu_+-\int_{[0,t)}g\,d\mu_-$ bounded, so $g$
+  is Lipschitz and $|K(t+h)-2K(t)+K(t-h)|\le Lh$ for $K=N g^2$. For every $L$ the set of $f\in S_N$ with
+  $|D^2_h(\mathrm{prim}f)^2(t)|\le Lh$ for $h\le1$ is closed with empty interior: the tent perturbation of
+  Theorem~\ref{thm:line_fer_meagre} adds $\approx4|g(t_0)|h/r$ at its apex, which beats $Lh$ for small $r$.
+\end{proof}
+
+\section{$N$ particles}
+
+\begin{theorem}[$N$ particles in a measure potential: energy and form bound]
+  \label{thm:line_measureN}
+  \lean{DFT.Continuum.Line.pot_eq_of_integral, DFT.Continuum.Line.gN, DFT.Continuum.Line.rhoHat, DFT.Continuum.Line.rhoHat_spec, DFT.Continuum.Line.rhoHat_unique, DFT.Continuum.Line.integral_gN_sq, DFT.Continuum.Line.kinM_gN_le, DFT.Continuum.Line.QMN, DFT.Continuum.Line.IsGSN, DFT.Continuum.Line.VRepMeasN, DFT.Continuum.Line.abs_nu_rhoHat_le, DFT.Continuum.Line.QMN_ge}
+  \leanok
+  \uses{thm:line_measure_gs}
+  For $\Phi\in H^1_0$, the density has a unique continuous version $\hat\rho_\Phi=g^2$ with $g\in H^1_0$, $\int g'^2\le T(\Phi)$. A measure
+  potential $\nu\in C([0,1])^*$ acts by $\nu(\hat\rho_\Phi)$, and $|\nu(\hat\rho_\Phi)|\le\frac12T(\Phi)+C_\nu N\int\Phi^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\sqrt\rho\in H^1_0$ with the Hoffmann-Ostenhof bound; two continuous functions with the same integrals against $C([0,1])$
+  agree; then the one-particle sup bound for $g$.
+\end{proof}
+
+\begin{theorem}[$N$-particle ground states for measure potentials]
+  \label{thm:line_measureN_gs}
+  \lean{DFT.Continuum.Line.cN_sub, DFT.Continuum.Line.int_abs_sq_sub_le, DFT.Continuum.Line.tendsto_int_abs_sq_sub, DFT.Continuum.Line.tendsto_int_pot, DFT.Continuum.Line.exists_isGSN}
+  \leanok
+  \uses{thm:line_measureN}
+  For every measure potential, every continuous interaction $w$, bosons or fermions, $T+w+\nu$ has a normalised ground
+  state in $H^1_0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Direct method. A minimising sequence has bounded kinetic energy; its sine coefficients converge coordinatewise and in
+  $\ell^2$ along a subsequence, so $\Phi_j\to\Phi$ in $L^2$, the interaction energy converges and $T$ is lower semicontinuous.
+  The square roots $g_j=\sqrt{\hat\rho_j}$ are bounded in $H^1_0$, so (weak compactness and Arzel\`a--Ascoli) a further
+  subsequence converges uniformly; its limit has the integrals of $\rho_\Phi$, hence is $\hat\rho_\Phi$, and
+  $\nu(\hat\rho_j)\to\nu(\hat\rho_\Phi)$.
+\end{proof}
+
+\begin{theorem}[Non-interacting bosons in a measure potential]
+  \label{thm:line_measureN_bos}
+  \lean{DFT.Continuum.Line.QMN_ge_EM, DFT.Continuum.Line.kinW_prodS, DFT.Continuum.Line.rhoHat_prodS, DFT.Continuum.Line.QMN_prodS, DFT.Continuum.Line.isGSN_prodS, DFT.Continuum.Line.exists_isGSN_bos, DFT.Continuum.Line.gs1_of_isGSN, DFT.Continuum.Line.vrepMeasN_bos_iff, DFT.Continuum.Line.trap_vrepMeasN}
+  \leanok
+  \uses{thm:line_measureN, thm:line_measure_char, thm:line_measure_trap}
+  For $w=0$, $T(\Psi)+\nu(\hat\rho_\Psi)\ge N E_0(\nu)$ for all normalised states (bosons or fermions), with equality for the
+  product of a one-particle ground state. Hence $\rho$ is the ground-state density of $N$ non-interacting bosons in a
+  measure potential iff $\rho/N$ is a one-particle one (Theorem~\ref{thm:line_measure_char}); e.g.\ the plateau density
+  $N(c\,g_{\rm trap})^2$ (potential $-3\delta_{1/3}-3\delta_{2/3}$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  $T(\Psi)+\nu(g^2)\ge\int g'^2+\nu(g^2)\ge E_0\int g^2=NE_0$ for $g=\sqrt{\hat\rho_\Psi}$. Products: $T=N\int g'^2$, $\hat\rho=Ng^2$.
+  Conversely, equality forces $g/\sqrt N$ to be a one-particle minimiser.
+\end{proof}
+
+\begin{theorem}[Hohenberg--Kohn for $N$ particles in measure potentials: partial results]
+  \label{thm:line_measureN_hk}
+  \lean{DFT.Continuum.Line.QMN_sub, DFT.Continuum.Line.isGSN_of_same_dens, DFT.Continuum.Line.gs1_of_isGSN', DFT.Continuum.Line.hk_bos0}
+  \leanok
+  \uses{thm:line_measureN_bos, thm:line_measure_hk}
+  (i) For any statistics and continuous $w$: ground states of $\nu$ and $\nu'$ with the same density are ground states of
+  both. (ii) For non-interacting bosons: two measure potentials with ground states of the same density differ by
+  $C\,dx+a\delta_0+b\delta_1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  (i) The usual variational argument. (ii) A common ground state $\Phi$ makes $\sqrt{\hat\rho_\Phi/N}$ a one-particle ground
+  state of both potentials; apply Theorem~\ref{thm:line_measure_hk}.
+\end{proof}
+
+\begin{theorem}[Euler--Lagrange, unique continuation and positivity for bosons in measure potentials]
+  \label{thm:line_measureN_ucp}
+  \lean{DFT.Continuum.Line.int_rhoHat, DFT.Continuum.Line.rhoHat2, DFT.Continuum.Line.int_rhoHat2, DFT.Continuum.Line.rhoHat_expand, DFT.Continuum.Line.QMN_expand, DFT.Continuum.Line.rhoHat_smul, DFT.Continuum.Line.QMN_smul, DFT.Continuum.Line.QMN_null, DFT.Continuum.Line.EN_mul_le, DFT.Continuum.Line.euler_lagrangeN, DFT.Continuum.Line.rhoHat_abs, DFT.Continuum.Line.isGSN_abs, DFT.Continuum.Line.log_estimate_core, DFT.Continuum.Line.pot_le_of_int, DFT.Continuum.Line.pot_nonneg_of_int, DFT.Continuum.Line.norm_rhoHat2_le, DFT.Continuum.Line.logData_meas, DFT.Continuum.Line.gsN_ne_zero_bos, DFT.Continuum.Line.norm_pot_le_of_int, DFT.Continuum.Line.sq_sub_le_H10, DFT.Continuum.Line.rhoHat2_eq_zero, DFT.Continuum.Line.rhoHat_pos_of_ucp, DFT.Continuum.Line.rhoHat_pos_bos}
+  \leanok
+  \uses{thm:line_measureN_gs}
+  For $N$ bosons with a measure potential and a continuous interaction, a ground state $\Phi$ satisfies
+  $h_0(\Phi,\Psi)+\nu(\hat\rho(\Phi,\Psi))=E\int\Phi\Psi$ for all $\Psi\in H^1_0$; it is nonzero almost everywhere; and its density
+  $\hat\rho$ is positive on $(0,1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The mixed density is defined by polarisation and characterised by its integrals. Unique continuation follows the
+  proof for continuous potentials: Moser's estimate needs only a lower bound on
+  $\sum_k\int\partial_ku\,\partial_k\varphi$ for $\varphi=\eta^2/(u+\varepsilon)$, and here $0\le u\varphi\le\eta^2\le1$ gives
+  $0\le\hat\rho(u,\varphi)\le N$, so $|\nu(\hat\rho(u,\varphi))|\le N\|\nu\|$. Positivity: if $\hat\rho(t_0)=0$, $\hat\rho=g^2$ with
+  $g\in H^1_0$, $g(t_0)=0$, so $\hat\rho(t)\le|t-t_0|\int g'^2$; the cut along the planes $x_i=t_0$ splits the energy, and one piece
+  is a ground state vanishing on a set of positive measure.
+\end{proof}
+
+\begin{theorem}[Fermions in measure potentials: unique continuation and positive densities]
+  \label{thm:line_measureN_fer}
+  \lean{DFT.Continuum.Line.mem_fer_iff, DFT.Continuum.Line.isGSN_PhiY, DFT.Continuum.Line.eq_PhiBY_meas, DFT.Continuum.Line.logData_ballY_meas, DFT.Continuum.Line.gsN_ne_zero_fer, DFT.Continuum.Line.rhoHat_pos_fer, DFT.Continuum.Line.vrepMeasN_pos}
+  \leanok
+  \uses{thm:line_measureN_ucp}
+  For $N$ fermions with a measure potential and a continuous interaction, every ground state is nonzero almost everywhere
+  and its density is positive on $(0,1)$. Hence, for bosons and fermions alike, a density with an interior zero is not the
+  ground-state density of any measure potential.
+\end{theorem}
+\begin{proof}
+  \leanok
+  As for continuous potentials, via the chamber state $\Phi=\sum_\sigma\operatorname{sgn}\sigma\,(1_R|\Psi|)\circ\sigma$ and its
+  companion $B=|\Psi|$, which satisfies the weak equation against symmetric test functions vanishing on the diagonals. The
+  potential term is $\nu(p)$ with $p$ continuous with the integrals of $B\varphi$, and $0\le B\varphi\le\sup\eta^2$ bounds
+  $\|p\|$. Positivity is the cutting argument of Theorem~\ref{thm:line_measureN_ucp}.
+\end{proof}
+
+\section{Hohenberg--Kohn for interacting particles}
+
+\begin{theorem}[Hohenberg--Kohn for interacting particles along continuous directions]
+  \label{thm:line_measureN_hkc}
+  \lean{DFT.Continuum.Line.vCLM, DFT.Continuum.Line.gsN_ne_zero, DFT.Continuum.Line.hk_cont_dir, DFT.Continuum.Line.hk_cont_pert, DFT.Continuum.Line.rhoHat_nonneg, DFT.Continuum.Line.rhoHat2_sq_le, DFT.Continuum.Line.abs_rhoHat2_le, DFT.Continuum.Line.rhoHat_le, DFT.Continuum.Line.abs_rhoHat2_le_H1}
+  \leanok
+  \uses{thm:line_measureN_fer, thm:line_measureN_hk}
+  For $N$ interacting bosons or fermions (continuous $w$) and a measure potential $\nu$: if $\nu$ and $\nu+v\,dx$, $v$ continuous,
+  have ground states with the same density, then $v$ is constant. So a measure potential is determined by its ground-state
+  density within $\nu+C([0,1])$. Moreover $\hat\rho(A,B)^2\le\hat\rho(A)\hat\rho(B)$ pointwise and
+  $\hat\rho(X)\le aN\int X^2+T(X)/a$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both Euler--Lagrange equations hold for the common ground state $\Phi$; subtracting, $\int(\sum_kv(x_k)-c)\Phi\Psi=0$ for all
+  $\Psi\in H^1_0$, so $(\sum_kv(x_k)-c)\Phi=0$ a.e., and unique continuation gives $\sum_kv(x_k)=c$. Cauchy--Schwarz: $\hat\rho(A+sB)\ge0$
+  for all $s$. The sup bound is the one-particle bound for $\sqrt{\hat\rho}$.
+\end{proof}
+
+\begin{theorem}[The pair density against a measure is absolutely continuous]
+  \label{thm:line_pair_density}
+  \lean{DFT.Continuum.Line.FF, DFT.Continuum.Line.mem_FF_mul, DFT.Continuum.Line.TX, DFT.Continuum.Line.rhoHat2_FF, DFT.Continuum.Line.rhoHat_eq_marg, DFT.Continuum.Line.rX, DFT.Continuum.Line.intCLM_TXP, DFT.Continuum.Line.integral_abs_rX_sub_le, DFT.Continuum.Line.kinW_eq_tsum, DFT.Continuum.Line.tendsto_kinW_sub_trunc, DFT.Continuum.Line.kinW_mul_le, DFT.Continuum.Line.SH, DFT.Continuum.Line.TG, DFT.Continuum.Line.norm_TG_sub_le, DFT.Continuum.Line.integral_abs_mul_le, DFT.Continuum.Line.exists_pair_density}
+  \leanok
+  \uses{thm:line_measureN_hkc}
+  Let $\Phi\in H^1_0$ ($N\ge2$) and $T_\Phi f=\hat\rho(\Phi,F_f\Phi)-f\hat\rho_\Phi$, $F_f(x)=\sum_kf(x_k)$ (the pair-density operator). For
+  every finite measure $\rho$ on $[0,1]$ there is $R\in L^1(0,1)$ with $\int T_\Phi f\,d\rho=\int fR$ for all bounded $C^1$ functions
+  $f$ with bounded derivative.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the sine truncations $\Phi_M$ (smooth) $T_{\Phi_M}f(t)=N\int\Phi_M(t,y)^2\sum_jf(y_j)\,dy$ pointwise, so by Fubini
+  $\int T_{\Phi_M}f\,d\rho=\int fr_M$. $\Phi_M\to\Phi$ in $H^1$, $T$ is continuous in $H^1$ (pointwise Cauchy--Schwarz and the sup bound for
+  mixed densities), and $\int|r_M-r_{M'}|\le C\sqrt{S(\Phi_M-\Phi_{M'})S(\Phi_M+\Phi_{M'})}$, so $r_M\to R$ in $L^1$.
+\end{proof}
+
+\begin{theorem}[Hohenberg--Kohn for interacting particles in measure potentials]
+  \label{thm:line_measureN_hk_full}
+  \lean{DFT.Continuum.Line.intCLM_add, DFT.Continuum.Line.exists_pair_density', DFT.Continuum.Line.D_rhoHat2, DFT.Continuum.Line.bump01, DFT.Continuum.Line.D_rhoHat_ac, DFT.Continuum.Line.rhoHat_pos_gs, DFT.Continuum.Line.D_eq_integral, DFT.Continuum.Line.integrable_x0_sq, DFT.Continuum.Line.int_rhoHat2_L1, DFT.Continuum.Line.int_rhoHat2_sym, DFT.Continuum.Line.rhoHat2_vanish, DFT.Continuum.Line.sum_ae_zero, DFT.Continuum.Line.product_identity, DFT.Continuum.Line.D_vanish, DFT.Continuum.Line.D_vanish_walls, DFT.Continuum.Line.hk_meas_N, DFT.Continuum.Line.hk_meas_N_dens}
+  \leanok
+  \uses{thm:line_pair_density, thm:line_measureN_fer, thm:line_measureN_hk}
+  For $N$ interacting bosons or fermions (continuous interaction) on $[0,1]$ with walls: if two measure potentials $\nu,\nu'$ have
+  ground states with the same density, then $\nu-\nu'=C\,dx+a\delta_0+b\delta_1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A common ground state $\Phi$ exists (first half). With $D=\nu-\nu'-c\,dx$, the Euler--Lagrange equations give
+  $D(\hat\rho(\Phi,\Psi))=0$ for all $\Psi$. For $\Psi=F_f\Phi$: $D(f\hat\rho)=-D(T_\Phi f)=-\int fR$, so (as $\hat\rho>0$ inside)
+  $D(h)=\int he$ on functions supported in $[a,1-a]$, $e=-R/\hat\rho$. For $\Psi=\chi\Phi$ with $\chi$ symmetric and supported in
+  $[a,1-a]^N$: $\int e(x_0)\chi\Phi^2=0$; symmetrising arbitrary tests and the fundamental lemma give $\sum_ke(x_k)\Phi^2=0$, so
+  $\sum_ke(x_k)=0$ a.e.\ (unique continuation). Testing with $\phi(x_0)\prod_{j\ge1}\eta(x_j)$, $\int\eta=1$, gives
+  $\int\phi e+n\int\phi\int\eta e=0$, hence $\int\eta e=0$ and $\int\phi e=0$. So $D$ vanishes on functions vanishing at the
+  walls, and $D=a\delta_0+b\delta_1$.
+\end{proof}
+
+\section{Regularity and meagreness}
+
+\begin{theorem}[Ground states in measure potentials are $H^{1+1/4}$ in each variable]
+  \label{thm:line_measure_reg}
+  \lean{DFT.Continuum.Line.boxT, DFT.Continuum.Line.sum_boxI_cons, DFT.Continuum.Line.integral_sum_smd_sq, DFT.Continuum.Line.trace_le, DFT.Continuum.Line.sumS, DFT.Continuum.Line.sumS_cons, DFT.Continuum.Line.sumS_mem, DFT.Continuum.Line.integral_mul_sumS, DFT.Continuum.Line.h0W_sumS, DFT.Continuum.Line.rpow_le_lam, DFT.Continuum.Line.fW, DFT.Continuum.Line.rhoHat_sumS_le, DFT.Continuum.Line.summable_lam54}
+  \leanok
+  \uses{thm:line_measureN_hk_full}
+  For $N$ interacting bosons or fermions (continuous $w$) in a measure potential $\nu$, the sine coefficients of a ground
+  state satisfy $\sum_m\lambda_m^{5/4}c_m^2<\infty$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Trace inequality: for a finite sine sum, $\int(\sum_me_m\beta_{m_0}s_{m'}(y))^2dy\le(\sum_mW_{m_0}e_m^2)(\sum_k\beta_k^2/W_k)$;
+  with $\beta_k=s_k(t)$ and $W_k=(k+1)^{3/2}$ this gives $\sup\hat\rho_F\le NZ\sum\lambda^{3/4}e^2$. Test the Euler--Lagrange
+  equation with $\Psi=\sum_{m\le M}\lambda_m^{-3/4}(\lambda_m-E)c_ms_m$: with $X_M=\sum_{m\le M}\lambda^{-3/4}(\lambda-E)^2c^2$,
+  $X_M=-\sum a_m\langle s_m,w\Phi\rangle-\nu(\hat\rho(\Phi,\Psi))\le\sqrt{X_M}\,\|w\Phi\|+\|\nu\|\sqrt{\|\hat\rho_\Phi\|NZX_M}$,
+  so $X_M$ is bounded.
+\end{proof}
+
+\begin{theorem}[Ground-state densities in measure potentials are $5/8$-H\"older]
+  \label{thm:line_measure_holder}
+  \lean{DFT.Continuum.Line.sn_diff_sq_le, DFT.Continuum.Line.sum_sn_diff_le, DFT.Continuum.Line.rhoHat_sumS_holder, DFT.Continuum.Line.tendsto_rhoHat_trunc, DFT.Continuum.Line.rhoHat_holder}
+  \leanok
+  \uses{thm:line_measure_reg}
+  $|\hat\rho_\Phi(t')-\hat\rho_\Phi(t)|\le C|t'-t|^{5/8}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a finite sine sum, $\hat\rho_F(t')-\hat\rho_F(t)=N\int(F(t')-F(t))(F(t')+F(t))\,dy$; the trace inequality with
+  $\beta_k=s_k(t')-s_k(t)$, $\beta_k^2\le3(5(k+1)|t'-t|)^{5/4}$ and $W_k=(k+1)^{5/2}$ gives the bound for the truncations,
+  whose densities converge pointwise.
+\end{proof}
+
+\begin{theorem}[Interacting measure-$v$-representable densities are meagre]
+  \label{thm:line_measureN_meagre}
+  \lean{DFT.Continuum.Line.BsetH, DFT.Continuum.Line.isClosed_BsetH, DFT.Continuum.Line.exists_not_BsetH, DFT.Continuum.Line.BsetHS, DFT.Continuum.Line.isNowhereDense_BsetHS, DFT.Continuum.Line.mem_BsetH_of_holder, DFT.Continuum.Line.vrepMeasN_meagre, DFT.Continuum.Line.vrepMeasN_nonrep_dense}
+  \leanok
+  \uses{thm:line_measure_holder, thm:line_measure_meagre}
+  For $N$ interacting bosons or fermions (continuous $w$), the ground-state densities of measure potentials form a meagre
+  subset of $S_N$; the non-representable densities are residual.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The densities have second differences at most $Lh^{5/8}$. A tent of width $r^{16}$ and height $r^9$ costs $O(r)$ in $L^2$
+  and adds $\approx4|g(t_0)|r^9$ to the second difference at $h=r^{16}$, beating $Lh^{5/8}=Lr^{10}$.
+\end{proof}

@@ -1,0 +1,258 @@
+\chapter{Unique continuation and Hohenberg--Kohn on a line}
+\label{chap:line_hk}
+
+Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under relabelling, continuous one-body potentials, states in $H^1_0$.
+
+\section{Hohenberg--Kohn modulo unique continuation}
+
+\begin{theorem}[HK on $H^1_0$ for continuous potentials, modulo unique continuation]
+  \label{thm:line_hk_cont_ucp}
+  \lean{DFT.Continuum.Line.UcpW, DFT.Continuum.Line.h0W_null, DFT.Continuum.Line.isGS_W_of_isNGS_W, DFT.Continuum.Line.exists_isGS_W_cont, DFT.Continuum.Line.hk_line_W_cont}
+  \leanok
+  \uses{thm:line_gs_cont}
+  Ground states exist on $H^1_0$ for every continuous $v$ and $w$. If every $H^1_0$ ground state of a continuous
+  potential is nonzero almost everywhere, then ground states of $v$ and $v'$ with the same density force $v-v'$ to be
+  constant.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The weak HK argument, separation and rigidity hold on $H^1_0$ for continuous potentials; unique continuation is the
+  only missing input.
+\end{proof}
+
+\section{Unique continuation}
+
+\begin{lemma}[$|\Phi|$ in $H^1_0$; Perron--Frobenius, first step]
+  \label{lem:line_absW}
+  \lean{DFT.Continuum.Line.rsgn, DFT.Continuum.Line.Geps, DFT.Continuum.Line.isWD_abs, DFT.Continuum.Line.abs_mem_DomW, DFT.Continuum.Line.kinW_abs_le, DFT.Continuum.Line.isGS_abs}
+  \leanok
+  \uses{lem:line_chain}
+  For $\Phi\in H^1_0$, $|\Phi|$ is a bosonic $H^1_0$ state with weak derivatives $\operatorname{sgn}(\Phi)\,\partial_k\Phi$,
+  so $T(|\Phi|)\le T(\Phi)$. For bosons, $|\Psi|$ is a ground state whenever $\Psi$ is.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the chain rule to $G_\varepsilon(t)=\sqrt{t^2+\varepsilon^2}-\varepsilon$ and let $\varepsilon\to0$ by dominated
+  convergence. The potential energy and the norm only see $\Psi^2=|\Psi|^2$.
+\end{proof}
+
+\begin{lemma}[Logarithmic estimate]
+  \label{lem:line_logest}
+  \lean{DFT.Continuum.Line.dk_mul, DFT.Continuum.Line.IsWD.mul_C1, DFT.Continuum.Line.oddExt, DFT.Continuum.Line.hasDerivAt_oddExt, DFT.Continuum.Line.Gr, DFT.Continuum.Line.logTest, DFT.Continuum.Line.log_estimate_of_eq, DFT.Continuum.Line.h1W_logTest, DFT.Continuum.Line.log_estimate}
+  \leanok
+  \uses{lem:line_absW}
+  Let $u\ge0$ be a bosonic $H^1_0$ ground state with energy $E$ and $|V-E|\le C$. For every symmetric $C^1$ cutoff
+  $\eta$ vanishing on the walls and every $\varepsilon>0$,
+  $\sum_k\int\eta^2\big(\partial_ku/(u+\varepsilon)\big)^2\le4\sum_k\int(\partial_k\eta)^2+2C\int\eta^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the weak Schr\"odinger equation with $\eta^2/(u+\varepsilon)=\eta^2/\varepsilon-\eta^2G(u)$, $G$ the odd extension of
+  $1/\varepsilon-1/(t+\varepsilon)$ (chain rule and product rule). With $A_k=\eta\,\partial_ku/(u+\varepsilon)$ this gives
+  $\sum\int(2A_k\partial_k\eta-A_k^2)=\int(E-V)u\eta^2/(u+\varepsilon)\ge-C\int\eta^2$; conclude with
+  $2ab\le a^2/2+2b^2$.
+\end{proof}
+
+\begin{lemma}[Translations of weakly differentiable functions]
+  \label{lem:line_translate}
+  \lean{DFT.Continuum.Line.ek, DFT.Continuum.Line.hasDerivAt_translate, DFT.Continuum.Line.dk_translate, DFT.Continuum.Line.translate_identity}
+  \leanok
+  If $H$ is the weak $k$-th derivative of $F$ on $\mathbb R^N$ (both integrable), then for $t\ge0$,
+  $F(x+te_k)-F(x)=\int_0^tH(x+se_k)\,ds$ for almost every $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pair with a test function $g$, move the translation onto $g$, write $g(y-te_k)-g(y)=-\int_0^t\partial_kg(y-se_k)\,ds$,
+  swap the integrals and use the weak derivative against $g(\cdot-se_k)$; conclude with the fundamental lemma.
+\end{proof}
+
+\begin{lemma}[The zero set of a nonnegative ground state is translation invariant]
+  \label{lem:line_zeroset}
+  \lean{DFT.Continuum.Line.translate_lintegral_le, DFT.Continuum.Line.Lg, DFT.Continuum.Line.etaS, DFT.Continuum.Line.Qa, DFT.Continuum.Line.etaS_ge, DFT.Continuum.Line.Sa, DFT.Continuum.Line.SP, DFT.Continuum.Line.SP_segment, DFT.Continuum.Line.LogData, DFT.Continuum.Line.LogData.grad_L1_bound, DFT.Continuum.Line.LogData.bad_null, DFT.Continuum.Line.LogData.zero_set_translate, DFT.Continuum.Line.logData_Qa, DFT.Continuum.Line.grad_L1_bound, DFT.Continuum.Line.bad_null, DFT.Continuum.Line.zero_set_translate}
+  \leanok
+  \uses{lem:line_logest, lem:line_translate}
+  Let $u\ge0$ be a bosonic $H^1_0$ ground state, $0<a\le1/2$ and $h\ge0$. For almost every $x$ with $x$ and $x+he_k$
+  in $[a,1-a]^N$, $u(x)=0$ if and only if $u(x+he_k)=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $w_\varepsilon=\log(1+u/\varepsilon)$. The translation identity gives
+  $\int_S|w_\varepsilon(x+he_k)-w_\varepsilon(x)|\le h\int_{[a,1-a]^N}|\partial_kw_\varepsilon|$, and the logarithmic estimate with
+  $\eta=\prod_j\sin(\pi x_j)\ge\sin(\pi a)^N$ on $[a,1-a]^N$ bounds the right side by $hB$ uniformly in $\varepsilon$. Where $u$
+  vanishes at one end and is $\ge\delta$ at the other, $|w_\varepsilon(x+he_k)-w_\varepsilon(x)|\ge\log(1+\delta/\varepsilon)$; by
+  Chebyshev this set has measure at most $hB/\log(1+\delta/\varepsilon)\to0$. The argument only uses a convex set
+  $P$ in the cube, a continuous $\eta$ with $|\eta|$ bounded below on $P$, and a bound on
+  $\sum_k\int\eta^2(\partial_ku/(u+\varepsilon))^2$ uniform in $\varepsilon$, and is formalised in that generality.
+\end{proof}
+
+\begin{lemma}[Translation-invariant sets are null or conull]
+  \label{lem:line_invariant}
+  \lean{DFT.Continuum.Line.invariant_all_gen, DFT.Continuum.Line.invariant_all, DFT.Continuum.Line.invariant_vec_gen, DFT.Continuum.Line.invariant_vec, DFT.Continuum.Line.tent, DFT.Continuum.Line.const_on_set, DFT.Continuum.Line.const_on_box, DFT.Continuum.Line.cube_sub_iUnion, DFT.Continuum.Line.null_or_conull}
+  \leanok
+  A measurable set that is, up to null sets, invariant under small coordinate translations inside every
+  $[a,1-a]^N$ is null or conull in the cube.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose coordinate moves to get invariance under vector translations. By Fubini, $F=\varphi\star\chi_Z$ with a
+  continuous tent kernel $\varphi$ of mass $c$ equals $c\,\chi_Z$ a.e. on a box; $F$ is continuous and $\{0,c\}$-valued
+  there, hence constant (intermediate values). Exhaust the cube by boxes.
+\end{proof}
+
+\begin{theorem}[Unique continuation on $H^1_0$ for bosons, continuous potentials]
+  \label{thm:line_ucp_bos}
+  \lean{DFT.Continuum.Line.gs_ne_zero_W_bos, DFT.Continuum.Line.ucpW_bos}
+  \leanok
+  \uses{lem:line_invariant, lem:line_zeroset, lem:line_absW, thm:line_hk_cont_ucp}
+  For bosons on $[0,1]$ with continuous $v$ and $w$, every $H^1_0$ ground state is nonzero almost everywhere.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $|\Psi|$ is a nonnegative nonzero ground state; its zero set is translation invariant, hence null or conull, and
+  conull would give $|\Psi|=0$.
+\end{proof}
+
+\begin{lemma}[Restriction to a half-space]
+  \label{lem:line_halfspace}
+  \lean{DFT.Continuum.Line.deriv_smoothTransition_bound, DFT.Continuum.Line.Hij, DFT.Continuum.Line.cutH, DFT.Continuum.Line.dk_cutH, DFT.Continuum.Line.abs_le_of_plane, DFT.Continuum.Line.abs_le_of_plane', DFT.Continuum.Line.isWD_half_C1, DFT.Continuum.Line.isWD_half_of_bound}
+  \leanok
+  \uses{lem:line_h1_approx}
+  Let $F\in L^2$ have weak derivative $G=\partial_kF$, with $|F|\le L|x_j-x_i|$ a.e. Then $\mathbf 1_{x_i<x_j}F$ has weak
+  derivative $\mathbf 1_{x_i<x_j}G$. This applies to $C^1$ functions vanishing on the plane $x_i=x_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a $C^1$ function vanishing on the walls and on $x_i=x_j$, test against $\theta((x_j-x_i)/\delta)\varphi$ with $\theta$ a
+  smooth step; the boundary term is $O(1)$ on a strip of width $\delta$ because $|P|\le L(x_j-x_i)$ (mean value theorem),
+  so it vanishes as $\delta\to0$. The same cutoffs work for weakly differentiable $F$ under the bound.
+\end{proof}
+
+\begin{theorem}[Unique continuation on $H^1_0$ for fermions, continuous potentials]
+  \label{thm:line_ucp_fer}
+  \lean{DFT.Continuum.Line.DomW_fer_eq, DFT.Continuum.Line.isGS_fer_Y, DFT.Continuum.Line.gs_ne_zero_W_fer, DFT.Continuum.Line.ucpW_fer}
+  \leanok
+  \uses{thm:line_ucp_young}
+  For fermions on $[0,1]$ with continuous $v$ and $w$, every $H^1_0$ ground state is nonzero almost everywhere.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fermionic states are the states of Young symmetry $(N,0)$, with the same energy form and coupling, so this is the
+  case $a=N$ of Theorem~\ref{thm:line_ucp_young}.
+\end{proof}
+
+\section{Hohenberg--Kohn, the Lieb functional and nondegeneracy}
+
+\begin{theorem}[HK and the Lieb functional on $H^1_0$, continuous potentials]
+  \label{thm:line_lieb_cont}
+  \lean{DFT.Continuum.Line.ucpW_cont, DFT.Continuum.Line.hk_line_W_cont_stat, DFT.Continuum.Line.lieb_line_W_cont_of, DFT.Continuum.Line.lieb_line_W_cont}
+  \leanok
+  \uses{thm:line_ucp_bos, thm:line_ucp_fer}
+  For $N$ bosons or fermions on $[0,1]$ with continuous $v$ and continuous $w$, a normalised $H^1_0$ ground state $\psi$
+  exists. At its density the Lieb functional equals $\langle\psi,(T+W)\psi\rangle$, $-v$ is a subgradient, and every
+  other subgradient $-v'$ has $v-v'$ constant.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Existence is Theorem~\ref{thm:line_sine_exists} in its continuous form. The value and the subgradient hold for any
+  normalised ground state. Uniqueness of the subgradient is Hohenberg--Kohn in Lieb's form, from unique continuation
+  (Theorems~\ref{thm:line_ucp_bos} and~\ref{thm:line_ucp_fer}).
+\end{proof}
+
+\begin{theorem}[Nondegeneracy on $H^1_0$, continuous potentials]
+  \label{thm:line_nondeg_cont}
+  \lean{DFT.Continuum.PureDens, DFT.Continuum.EnsDens, DFT.Continuum.PureVRep, DFT.Continuum.EnsVRep, DFT.Continuum.pureDens_of_ensDens, DFT.Continuum.dens_eq_of_ae_smul, DFT.Continuum.isGS_add_smul, DFT.Continuum.gs_eq_or_neg, DFT.Continuum.gs_unique_of_sign, DFT.Continuum.Line.gs_sign_W_bos, DFT.Continuum.Line.gs_unique_W_bos, DFT.Continuum.Line.gs_sign_WY, DFT.Continuum.Line.gs_unique_WY, DFT.Continuum.Line.gs_unique_W_fer, DFT.Continuum.Line.gs_unique_W, DFT.Continuum.Line.exists_unique_gs_W_cont, DFT.Continuum.Line.exists_unique_gs_WY, DFT.Continuum.Line.ensDens_iff_W_cont, DFT.Continuum.Line.ensVRep_iff_W_cont, DFT.Continuum.Line.ensDens_iff_WY}
+  \leanok
+  \uses{thm:line_ucp_bos, thm:line_ucp_young, thm:line_ucp_fer}
+  For bosons, fermions and every spin sector on $[0,1]$, with continuous $v$ and $w$, the $H^1_0$ ground state is
+  unique up to a constant factor. Hence every ground-state ensemble has the density of the ground state, and
+  ensemble and pure-state $v$-representability coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Ground states and null states form a linear space. $|\Psi|$ (bosons), resp.\ the chamber state $\Phi$ (spin sectors),
+  is a ground state with $\Phi^2=\Psi^2$, so $(\Phi+\Psi)(\Phi-\Psi)=0$; each factor is a ground state, hence nonzero a.e.,
+  or zero. So $\Psi=\pm\Phi$ has a fixed sign on the cube, resp.\ the Young chamber. If $\Psi_1,\Psi_2$ are ground
+  states, $\Psi_1-c\Psi_2$ with zero integral over that region cannot be a ground state, so it vanishes.
+\end{proof}
+
+\section{Hard-core bosons and the Tonks--Girardeau gas}
+
+\begin{theorem}[Girardeau's map]
+  \label{thm:line_hardcore}
+  \lean{DFT.Continuum.Line.vdm, DFT.Continuum.Line.gA, DFT.Continuum.Line.gA_pm, DFT.Continuum.Line.gA_mul_self, DFT.Continuum.Line.gA_eventually, DFT.Continuum.Line.mu_collision, DFT.Continuum.Line.ae_injective, DFT.Continuum.Line.mulA, DFT.Continuum.Line.sq_mulA}
+  \leanok
+  \uses{lem:line_chamber}
+  Let $A(x)$ be the sign of the Vandermonde product $\prod_{i<j}(x_j-x_i)$. It is $\pm1$ off the collision set, a
+  null set, locally constant there, and changes sign under relabelling as a fermionic state does. Hence $\psi\mapsto
+  A\psi$ sends fermionic states to symmetric states vanishing at contact and preserves $\psi^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The Vandermonde determinant is continuous, nonzero exactly off collisions, and picks up $\operatorname{sgn}\sigma$
+  under relabelling. The collision set is a finite union of hyperplanes.
+\end{proof}
+
+\begin{theorem}[Hard-core bosons on $H^1_0$, continuous potentials]
+  \label{thm:line_hardcore_W}
+  \lean{DFT.Continuum.Line.gA_sort, DFT.Continuum.Line.isWD_mulA, DFT.Continuum.Line.mulA_memW, DFT.Continuum.Line.DomHCW, DFT.Continuum.Line.settingHCW, DFT.Continuum.Line.h0W_mulA, DFT.Continuum.Line.isGS_mulA_W_iff, DFT.Continuum.Line.gsE_hcW, DFT.Continuum.Line.liebF_hcW, DFT.Continuum.Line.gs_ne_zero_hcW, DFT.Continuum.Line.exists_unique_gs_hcW, DFT.Continuum.Line.hk_hardcore_W, DFT.Continuum.Line.lieb_hardcore_W_of}
+  \leanok
+  \uses{thm:line_hardcore, thm:line_ucp_young, thm:line_nondeg_cont, thm:line_lieb_cont}
+  For a fermionic $H^1_0$ state $\Psi$, $A\Psi$ is a bosonic $H^1_0$ state with $\partial_k(A\Psi)=A\,\partial_k\Psi$. Hard-core
+  bosons on $H^1_0$ (the image of the fermionic states) with continuous $v$ and $w$ have a unique ground state, nonzero
+  almost everywhere; Hohenberg--Kohn holds, and the Lieb functional equals that of fermions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $A\Psi$ is a.e.\ the symmetrisation of $\mathbf 1_C\Psi$, $C$ the ordered chamber, so its weak derivatives follow from
+  the restriction to the chamber (Theorem~\ref{thm:line_ucp_young} with one group). $A^2=1$ off collisions, so energies,
+  norms and densities are preserved and the fermionic results transfer.
+\end{proof}
+
+\begin{theorem}[Pairwise collision traces and the Girardeau image (statement pending approval)]
+  \label{thm:line_girardeau_trace}
+  \lean{DFT.Continuum.Line.CollisionTrace.collisionTrace_iff, DFT.Continuum.Line.CollisionTrace.trace_smooth, DFT.Continuum.Line.CollisionTrace.trace_stability, DFT.Continuum.Line.CollisionTrace.restrictions_converge}
+  \leanok
+  \uses{thm:line_hardcore_W}
+  Let $I=(0,1)$, $N\geq1$ and let $\Phi\in H^1_0(I^N;\mathbb R)$ be symmetric.
+  For each pair $i\ne j$, let $T_{ij}$ be restriction to $x_i=x_j$ on smooth
+  zero-wall states, extended continuously into $L^2(I^{N-1})$ with Lebesgue
+  measure in the remaining coordinates. Then $T_{ij}\Phi=0$ for all pairs
+  if and only if there is an antisymmetric $\Psi\in H^1_0(I^N;\mathbb R)$
+  with $\Phi=A\Psi$ almost everywhere. This gives the real Dirichlet case of
+  \href{https://doi.org/10.1007/s00023-026-01693-0}{Corso, Remark~4.9}.
+\end{theorem}
+\noindent
+In \href{https://doi.org/10.1063/1.1703687}{Girardeau (1960), pp.~516--517},
+Eqs.~(3)--(4) give the pair-sign product $A$ and the map $\Phi=A\Psi$.
+Eq.~(6) imposes vanishing at coincidence for a core of diameter zero.
+The theorem above expresses this condition as a Sobolev trace for states with Dirichlet walls.
+Girardeau's footnote~1 allows every particle count for box walls and requires odd $N$
+when both states satisfy periodic boundary conditions.
+\begin{proof}
+  \leanok
+  On almost every coordinate line, integrating the weak derivative from the
+  wall recovers a continuous representative. Evaluation at a collision gives
+  the trace and an $L^2$ bound by the corresponding derivative. Antisymmetric
+  smooth approximants vanish at collisions, and the squared modulus is preserved
+  by $A$. Conversely, a coordinate line meets the ordered chamber in an interval
+  bounded by walls or collisions. The zero traces remove its boundary terms in
+  integration by parts, so the chamber restriction has weak derivatives. Its
+  alternating extension is the required fermionic preimage.
+\end{proof}
+
+\begin{theorem}[The Tonks--Girardeau gas on $H^1_0$]
+  \label{thm:tonks_W}
+  \lean{DFT.Continuum.Line.isGS_W_of_isGS, DFT.Continuum.Line.tonks_girardeau_W}
+  \leanok
+  \uses{thm:line_hardcore_W, thm:free_fermions_line, thm:line_weak_hk}
+  For every continuous $v$, $A\cdot\det\varphi_j(x_i)$, with $\varphi_j$ the $N$ lowest orbitals of $-d^2/dx^2+v$, is
+  the ground state of $N$ hard-core bosons on $H^1_0$ with no further interaction. Its modulus is that of the
+  determinant, its squared norm is $N!$, its density is $N!\sum_j\varphi_j^2$, and every other ground state is a multiple of
+  it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A $C^2$ ground state is an $H^1_0$ ground state, because the two settings have the same ground-state energy. The
+  Slater determinant is a $C^2$ fermionic ground state, and Girardeau's map carries it to the hard-core ground state.
+  Uniqueness is Theorem~\ref{thm:line_hardcore_W}.
+\end{proof}

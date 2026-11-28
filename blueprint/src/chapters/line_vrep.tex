@@ -1,0 +1,196 @@
+\chapter{$v$-representability and Kohn--Sham theory on a line}
+\label{chap:line_vrep}
+
+Which densities on $[0,1]$ are ground-state densities of continuous potentials, with and without interaction, and how large (dense, meagre) the sets of representable and non-representable densities are.
+
+\section{Densities that are not $v$-representable}
+
+\begin{theorem}[$N$-representable densities that are not $v$-representable]
+  \label{thm:line_not_vrep}
+  \lean{DFT.Continuum.Line.dens_pos_of_isGS, DFT.Continuum.Line.not_pureVRep_of_dens_zero, DFT.Continuum.Line.not_ensVRep_of_dens_zero, DFT.Continuum.Line.gHalf, DFT.Continuum.Line.h10_gHalf, DFT.Continuum.Line.rhoHalf, DFT.Continuum.Line.nrep_not_vrep}
+  \leanok
+  \uses{thm:line_ucp_bos, thm:line_ucp_fer, thm:line_nondeg_cont, thm:line_nrep}
+  For bosons or fermions on $H^1_0$ with continuous $v$ and $w$, the density $\rho$ of a ground state has
+  $\int_0^1 u\rho>0$ for every continuous $u\ge0$ positive at an interior point. Hence a density vanishing on an
+  interval is neither pure- nor ensemble-$v$-representable. In particular $\rho=c^2\max(\sin2\pi x,0)^2$ with
+  $\int\rho=N$ is $N$-representable but not $v$-representable, for every continuous interaction $w$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $\int u\rho=0$, then $\big(\sum_k u(x_k)\big)\Psi^2=0$ a.e.; by unique continuation $\Psi\ne0$ a.e., so the
+  continuous function $\sum_k u(x_k)$ vanishes on the open cube, which fails at $x=(c,\dots,c)$. The example has
+  $\sqrt\rho\in H^1_0$ (it is Lipschitz), so it is $N$-representable by Theorem~\ref{thm:line_nrep}; take
+  $u=\max(x-\tfrac12,0)$.
+\end{proof}
+
+\begin{theorem}[One particle on $H^1_0$: smooth densities that are not $v$-representable]
+  \label{thm:one_W_vrep}
+  \lean{DFT.Continuum.Line.lift, DFT.Continuum.Line.integral_one, DFT.Continuum.Line.isGS_lift, DFT.Continuum.Line.wPot, DFT.Continuum.Line.isGS_shift, DFT.Continuum.Line.pureDens_one_iff, DFT.Continuum.Line.pureVRep_one_iff, DFT.Continuum.Line.pureVRep_one_iff_boxRep, DFT.Continuum.Line.ensVRep_one_iff_boxRep, DFT.Continuum.Line.not_vrep_one_of_zero, DFT.Continuum.Line.sinDens, DFT.Continuum.Line.sinDens_nrep_not_vrep, DFT.Continuum.Line.quartDens_nrep_not_vrep}
+  \leanok
+  \uses{thm:box_vrep, thm:line_nondeg_cont, thm:tonks_W}
+  For one particle on $H^1_0$ with continuous $v$ and $w$ ($w$ acts as a potential), the pure and the ensemble
+  $v$-representable densities are exactly those of Theorem~\ref{thm:box_vrep}. Hence a density with an interior
+  zero is not $v$-representable, and the smooth densities $2\sin^2(2\pi x)$ and $30x^2(1-x)^2$ are $N$-representable
+  but not $v$-representable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The lift $\varphi(x_0)$ of a $C^2$ box ground state is a $C^2$ ground state on the line, hence an $H^1_0$ one; the
+  $H^1_0$ ground state is unique up to a factor, so it has the density of the box ground state. If $g^2=\rho$ with
+  $g>0$ on $(0,1)$, then $\rho$ has no interior zero.
+\end{proof}
+
+\begin{theorem}[A kinked density is not $v$-representable, for any $N$]
+  \label{thm:line_kink}
+  \lean{DFT.Continuum.Line.not_C1Dens_of_kink, DFT.Continuum.Line.tentG, DFT.Continuum.Line.h10_tentG, DFT.Continuum.Line.rhoKink, DFT.Continuum.Line.kink_nrep_not_vrep}
+  \leanok
+  \uses{thm:line_vrep_meagre, thm:line_nrep}
+  $\rho\propto(1-2|x-\tfrac12|)^2$, normalised to $N$, is $N$-representable but not (ensemble) $v$-representable, for
+  $N$ bosons or fermions with continuous $v$ and continuous relabelling-invariant $w$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Its second difference at $\tfrac12$ is $\approx 8c^2h$, larger than $h$, so its profile is not $C^1$; but every
+  interacting ground-state density has a $C^1$ profile.
+\end{proof}
+
+\section{Kohn--Sham theory}
+
+\begin{theorem}[Kohn--Sham theory on $H^1_0$, continuous potentials]
+  \label{thm:line_ks}
+  \lean{DFT.Continuum.Line.ksS, DFT.Continuum.Line.KSRep, DFT.Continuum.Line.pureDens_hk, DFT.Continuum.Line.ks_unique, DFT.Continuum.Line.hxc_unique, DFT.Continuum.Line.ksDens_fer, DFT.Continuum.Line.prodS_isGS_of, DFT.Continuum.Line.ksDens_bos, DFT.Continuum.Line.ksRep_bos_iff, DFT.Continuum.Line.Ts, DFT.Continuum.Line.EHxc, DFT.Continuum.Line.ks_decomposition, DFT.Continuum.Line.ks_exists_one, DFT.Continuum.Line.ksRep_of_vrep_one}
+  \leanok
+  \uses{thm:line_lieb_cont, thm:line_nondeg_cont, thm:tonks_W, thm:box_vrep, thm:one_W_vrep}
+  Let the Kohn--Sham system be the same particles on $H^1_0$ with no interaction.
+  \begin{enumerate}
+    \item The Kohn--Sham potential of a density, and the Hxc potential $v_s-v$, are unique up to a constant.
+    \item (Kohn--Sham equations.) For every continuous $v_s$ there are orthonormal $C^2$ orbitals with
+      $\varphi_j''=(v_s-\lambda_j)\varphi_j$, vanishing at the walls, and the fermionic Kohn--Sham density of $v_s$ is
+      $\sum_j\varphi_j^2$. For bosons it is $N\varphi_0^2$, $\varphi_0$ the one-particle ground state.
+    \item $\rho$ is bosonic Kohn--Sham $v$-representable iff $\rho=Ng^2$ with $g$ as in Theorem~\ref{thm:box_vrep}.
+    \item If $\rho$ is the density of an interacting ground state $\Psi$ of $v$ and of a Kohn--Sham ground state $\Phi$,
+      then $T_s(\rho)$ is the kinetic energy of $\Phi$, $E_{\mathrm{Hxc}}=F-T_s$ is finite at $\rho$, and
+      $E(v)=T_s(\rho)+\int v\rho+E_{\mathrm{Hxc}}(\rho)$.
+    \item For one particle every interacting ground-state density is Kohn--Sham $v$-representable, with $v_s=v+w$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \leanok
+  (1) is Hohenberg--Kohn with $w=0$. (2): the Slater determinant of the lowest orbitals, resp.\ the product of the box
+  ground state, is a $C^2$ ground state, hence an $H^1_0$ one, and the ground state is unique up to a factor. (3)
+  follows from (2) and Theorem~\ref{thm:box_vrep}. (4): at a ground-state density the Lieb functional is the
+  intrinsic energy of the ground state. (5) is Theorem~\ref{thm:one_W_vrep}.
+\end{proof}
+
+\section{Dense and meagre}
+
+\begin{theorem}[$v$-representable and Kohn--Sham densities are dense on $H^1_0$]
+  \label{thm:line_dense}
+  \lean{DFT.Continuum.Line.exists_subseq_adm, DFT.Continuum.Line.gsErW, DFT.Continuum.Line.densLW, DFT.Continuum.Line.supergrad_of_isNGSW, DFT.Continuum.Line.gsErW_lipschitz, DFT.Continuum.Line.gsErW_concave, DFT.Continuum.Line.liebF_of_supergradW, DFT.Continuum.Line.dense_supergradW, DFT.Continuum.Line.tendsto_dens_line, DFT.Continuum.Line.supergrad_eqW, DFT.Continuum.Line.dense_pureVRepW, DFT.Continuum.Line.dense_pureVRepW_of_nst, DFT.Continuum.Line.ks_dense}
+  \leanok
+  \uses{thm:box_dense, thm:line_nondeg_cont, thm:line_ks}
+  For $N$ bosons or fermions on $H^1_0$ with continuous $v$ and $w$, every supergradient of the ground-state energy
+  $E$ at $v$ is the density of the ground state of $v$. Hence every density of finite Lieb functional, in particular
+  every $N$-representable density, is a limit in the dual norm of $C([0,1])$ of pure $v$-representable densities.
+  With $w=0$: Kohn--Sham $v$-representable densities are dense among $N$-representable ones.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $E$ is concave and $N$-Lipschitz, so Theorem~\ref{thm:box_dense} (Brøndsted--Rockafellar) gives supergradients near
+  $\rho$. If $\rho'$ is a supergradient at $v$ and $\Psi_t$ is the ground state of $v+tu$, then
+  $\rho_{\Psi_t}(u)\le\rho'(u)$ for $t>0$. The sine coefficients of $\Psi_t$ have bounded kinetic energy, so along a
+  sequence $t_k\to0$ they converge in $\ell^2$; the limit is a ground state of $v$, unique, so $\rho_\Psi(u)\le\rho'(u)$
+  for all $u$, and $\rho'=\rho_\Psi$.
+\end{proof}
+
+\begin{theorem}[Non-$v$-representable densities are dense too]
+  \label{thm:line_nonvrep_dense}
+  \lean{DFT.Continuum.Line.cutoff, DFT.Continuum.Line.exists_nonvrep_near, DFT.Continuum.Line.nonvrep_dense, DFT.Continuum.Line.vrep_nonvrep_dense, DFT.Continuum.Line.ks_vrep_nonvrep_dense}
+  \leanok
+  \uses{thm:line_not_vrep, thm:line_dense, thm:line_nrep}
+  For $N$ bosons or fermions on $H^1_0$ with continuous $v$ and $w$, both the $v$-representable and the
+  non-$v$-representable densities are dense among the $N$-representable ones, in the dual norm of $C([0,1])$; with
+  $w=0$ the same for Kohn--Sham.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Multiply $\sqrt\rho$ by a smooth cutoff that vanishes on $[1-\varepsilon,1]$ and renormalise. The result vanishes on an
+  interval, so it is not $v$-representable (Theorem~\ref{thm:line_not_vrep}), and it converges to $\rho$ in $L^1$ by
+  dominated convergence.
+\end{proof}
+
+\begin{theorem}[Kohn--Sham $v$-representable densities are meagre]
+  \label{thm:line_meagre}
+  \lean{DFT.Continuum.Line.L2I, DFT.Continuum.Line.prim, DFT.Continuum.Line.h10_prim, DFT.Continuum.Line.SN, DFT.Continuum.Line.isClosed_SN, DFT.Continuum.Line.rhoF, DFT.Continuum.Line.nrep_iff_SN, DFT.Continuum.Line.D2, DFT.Continuum.Line.D2_bound_of_C2, DFT.Continuum.Line.Cond, DFT.Continuum.Line.isClosed_Cond, DFT.Continuum.Line.sq_prim_sub_le, DFT.Continuum.Line.exists_not_Cond, DFT.Continuum.Line.isNowhereDense_CondS, DFT.Continuum.Line.C2Dens, DFT.Continuum.Line.meagre_C2Dens, DFT.Continuum.Line.ks_meagre, DFT.Continuum.Line.ks_nonrep_dense, DFT.Continuum.Line.one_vrep_meagre}
+  \leanok
+  \uses{thm:line_ks, thm:one_W_vrep, thm:line_nrep}
+  Parametrise the $N$-representable densities by $f=(\sqrt\rho)'$ in the complete metric space
+  $S_N=\{f\in L^2(0,1):\int_0^1f=0,\ \int(\int_0^tf)^2=N\}$. The densities with a $C^2$ profile form a meagre subset.
+  Hence the Kohn--Sham $v$-representable densities (bosons or fermions), and the $v$-representable densities of one
+  particle, are meagre: dense, but of first Baire category; the non-$v$-representable densities are residual.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A $C^2$ profile $K$ has $|K(t+h)-2K(t)+K(t-h)|\le Lh^2$ for some $L$; for fixed $L$ this is a closed condition. It has
+  empty interior: add a tent of small height $\delta$ and width $w$ to $g=\sqrt\rho$ at a point $t_0$ where $g\ne0$,
+  with $\delta g(t_0)>0$, and renormalise. At the apex the second difference of $(g+\delta p)^2$ is
+  $-4\delta g(t_0)h/w+o(h)$: the second difference of $g^2$ is $O(h^2)$, and
+  $2g(t_0)\,(g(t_0+h)+g(t_0-h)-2g(t_0))$ differs from it by $(g(t_0\pm h)-g(t_0))^2\le h\int_{t_0-h}^{t_0+h}g'^2=o(h)$.
+  The Kohn--Sham density $\sum_j\varphi_j^2$, resp.\ $N\varphi_0^2$, is $C^2$ and vanishes at the walls.
+\end{proof}
+
+\begin{theorem}[Interacting $v$-representable densities of $N$ fermions are meagre]
+  \label{thm:line_fer_meagre}
+  \lean{DFT.Continuum.Line.D2_perturb, DFT.Continuum.Line.exists_tent_L2', DFT.Continuum.Line.Bset, DFT.Continuum.Line.isClosed_Bset, DFT.Continuum.Line.exists_not_Bset, DFT.Continuum.Line.C1Dens, DFT.Continuum.Line.D2_le_of_C1, DFT.Continuum.Line.meagre_C1Dens, DFT.Continuum.Line.int_dW_smd, DFT.Continuum.Line.coef_EL, DFT.Continuum.Line.summable_lam_sq, DFT.Continuum.Line.uS, DFT.Continuum.Line.KS, DFT.Continuum.Line.KD, DFT.Continuum.Line.hasDerivAt_KS, DFT.Continuum.Line.continuous_KD, DFT.Continuum.Line.integral_KS, DFT.Continuum.Line.Ker_x0, DFT.Continuum.Line.Bf_x0, DFT.Continuum.Line.dens_eq_KS, DFT.Continuum.Line.gs_dens_C1, DFT.Continuum.Line.fer_vrep_meagre, DFT.Continuum.Line.fer_ensvrep_meagre, DFT.Continuum.Line.fer_nonvrep_dense}
+  \leanok
+  \uses{thm:line_meagre, thm:line_nondeg_cont}
+  Densities with a $C^1$ profile form a meagre subset of $S_N$. For $N$ fermions on $H^1_0$ with continuous $v$ and a
+  continuous relabelling-invariant $w$, the sine coefficients of the ground state satisfy
+  $\lambda_mc_m+\langle s_m,V\Psi\rangle=Ec_m$, hence $\sum_m\lambda_m^2c_m^2<\infty$, and the density is
+  $N\sum_\mu u_\mu^2$ with $u_\mu(t)=\sum_kc_{(k,\mu)}s_{k+1}(t)$, a $C^1$ profile. Hence the interacting
+  $v$-representable densities (pure or ensemble) are meagre and the non-$v$-representable ones are residual.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $C^1$: $|K(t+h)-2K(t)+K(t-h)|\le h$ for small $h$ is closed; a tent of width $r^4$ and height $r^3$ costs $O(r)$ in
+  $L^2$ and adds $\approx4|g(t_0)|h/r$ at its apex. $H^2$: test the weak equation with one sine mode. Density: the
+  kernel of $v(x_0)$ in the sine basis is diagonal in the other indices; Cauchy--Schwarz gives
+  $(\sum_k(k+1)|c_{(k,\mu)}|)^2\le\zeta(2)\sum_k(k+1)^4c_{(k,\mu)}^2$, summable in $\mu$, so the series for $K$ and $K'$
+  converge uniformly.
+\end{proof}
+
+\begin{theorem}[Bosons, and both statistics]
+  \label{thm:line_vrep_meagre}
+  \lean{DFT.Continuum.Line.smdSym, DFT.Continuum.Line.smdSym_mem, DFT.Continuum.Line.int_dW_smdSym, DFT.Continuum.Line.h0W_smdSym, DFT.Continuum.Line.cN_pmI_of_symm, DFT.Continuum.Line.coef_EL_bos, DFT.Continuum.Line.summable_lam_sq_bos, DFT.Continuum.Line.gs_dens_C1_stat, DFT.Continuum.Line.vrep_meagre, DFT.Continuum.Line.ensvrep_meagre, DFT.Continuum.Line.nonvrep_residual}
+  \leanok
+  \uses{thm:line_fer_meagre}
+  The coefficient equation, $H^2$ regularity and the $C^1$ density profile hold for bosons as well. Hence, for $N$
+  bosons or fermions on $H^1_0$ with continuous $v$ and a continuous relabelling-invariant $w$, the interacting
+  $v$-representable densities (pure or ensemble) are meagre among the $N$-representable ones, and the
+  non-$v$-representable densities are residual.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Test the weak equation with the symmetrised mode $\sum_\sigma s_{m\circ\sigma}$, a bosonic $H^1_0$ state; for a
+  symmetric ground state and a symmetric potential all $N!$ terms agree.
+\end{proof}
+
+\section{Positivity of ground-state densities}
+
+\begin{theorem}[Interacting ground-state densities are positive]
+  \label{thm:line_positive}
+  \lean{DFT.Continuum.Line.HalfT, DFT.Continuum.Line.cutT, DFT.Continuum.Line.slab, DFT.Continuum.Line.isWD_cut, DFT.Continuum.Line.bumpF, DFT.Continuum.Line.slab_small, DFT.Continuum.Line.Uset, DFT.Continuum.Line.isWD_cutAll, DFT.Continuum.Line.gs_profile_pos, DFT.Continuum.Line.not_vrep_of_zero, DFT.Continuum.Line.sin_nrep_not_vrep}
+  \leanok
+  \uses{thm:line_vrep_meagre, thm:line_ucp_bos, thm:line_ucp_fer}
+  For $N$ bosons or fermions on $H^1_0$ with continuous $v$ and continuous relabelling-invariant $w$, the density
+  profile of the ground state is positive on $(0,1)$. Hence a density with an interior zero, e.g.\ $2N\sin^2(2\pi x)$,
+  is $N$-representable but not $v$-representable, for any $N$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  (After Corso.) If $K(t_0)=0$ then $K'(t_0)=0$, so $K(t)\le|t-t_0|$ near $t_0$ and
+  $\delta^{-1}\int_{t_0-\delta<x_i<t_0}|\Psi|=O(\sqrt\delta)$. Smooth cutoffs then show that $\mathbf 1_U\Psi$,
+  $U=\{x_i<t_0\ \forall i\}$, is an $H^1_0$ state of the same symmetry. The energy splits between $\mathbf 1_U\Psi$ and
+  $\mathbf 1_{U^c}\Psi$, so the nonzero one is a ground state vanishing on a set of positive measure, contradicting
+  unique continuation.
+\end{proof}

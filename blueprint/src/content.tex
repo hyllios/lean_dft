@@ -1,7 +1,15 @@
 % Blueprint of the lean_dft project. Libraries and folder order: docs/ARCHITECTURE.md.
 % New statements are marked "(statement pending approval)" until Miguel approves them (docs/AGENTS.md §4).
+% The parts follow the layering of the Lean libraries: QM (Part I) <- DFT/Lattice and DFT/Scope (Part II) <- DFT/Continuum (Part III).
 \input{chapters/introduction}
-% Part I: lattice DFT
+
+\part{Quantum mechanics and many-body theory}
+\input{chapters/qm_basic}
+\input{chapters/angular_momentum}
+\input{chapters/qm_many_body}
+\input{chapters/qm_green}
+
+\part{Density-functional theory on lattices}
 \input{chapters/ground_states}
 \input{chapters/hohenberg_kohn}
 \input{chapters/generic}
@@ -9,14 +17,19 @@
 \input{chapters/strong_potential}
 \input{chapters/path_sum}
 \input{chapters/main_theorem}
-\input{chapters/kohn_sham}
 \input{chapters/spin}
+\input{chapters/kohn_sham}
 \input{chapters/tddft}
 \input{chapters/unified}
-% Part II: continuum DFT
+
+\part{Density-functional theory in the continuum}
 \input{chapters/continuum}
+\input{chapters/box}
 \input{chapters/sturm}
-% Part III: quantum mechanics and many-body theory (library QM; basic QM from Physlib)
-\input{chapters/qm_basic}
-\input{chapters/qm_many_body}
-\input{chapters/qm_green}
+\input{chapters/line}
+\input{chapters/line_hk}
+\input{chapters/line_spin}
+\input{chapters/line_vrep}
+\input{chapters/line_measure}
+\input{chapters/neumann}
+\input{chapters/neumann_ks}

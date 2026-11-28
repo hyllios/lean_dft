@@ -1,9 +1,42 @@
 \chapter{Many-body theory with finitely many modes}
+\label{chap:qm_many_body}
+
+\section{Identical particles}
+
+\begin{definition}[Symmetrizer and antisymmetrizer]\label{def:symmetrizer}
+  \lean{QM.ManyBody.permL, QM.ManyBody.symm, QM.ManyBody.anti, QM.ManyBody.IsSymmFun,
+    QM.ManyBody.IsAntiFun}\leanok
+  Permutations $\sigma\in S_N$ act on functions of $N$ variables by $(\sigma f)(x_1,\dots,x_N)=f(x_{\sigma(1)},\dots,x_{\sigma(N)})$.
+  The symmetrizer and the antisymmetrizer are $\mathcal S=\frac1{N!}\sum_\sigma\sigma$ and
+  $\mathcal A=\frac1{N!}\sum_\sigma\operatorname{sign}(\sigma)\,\sigma$.
+\end{definition}
+
+\begin{theorem}[Symmetrizer and antisymmetrizer are projections]\label{thm:symmetrizer}
+  \lean{QM.ManyBody.permL_comp_symm, QM.ManyBody.permL_comp_anti, QM.ManyBody.symm_comp_symm,
+    QM.ManyBody.anti_comp_anti, QM.ManyBody.symm_comp_anti, QM.ManyBody.anti_comp_symm,
+    QM.ManyBody.mem_range_symm_iff, QM.ManyBody.mem_range_anti_iff, QM.ManyBody.ip_symm_left,
+    QM.ManyBody.ip_anti_left, QM.ManyBody.anti_prod, QM.ManyBody.anti_prod_eq_slater}\leanok
+  \uses{def:symmetrizer}
+  $\mathcal S^2=\mathcal S$, $\mathcal A^2=\mathcal A$, $\sigma\mathcal S=\mathcal S$ and $\sigma\mathcal A=\operatorname{sign}(\sigma)\mathcal A$. The range of
+  $\mathcal S$ is the space of symmetric functions and the range of $\mathcal A$ is the space of antisymmetric functions, and
+  $\mathcal S\mathcal A=\mathcal A\mathcal S=0$ for $N\ge2$. For a finite set of positions both are self-adjoint for
+  $\langle f,g\rangle=\sum_x\overline{f(x)}g(x)$, hence orthogonal projections. The antisymmetrized product
+  $\mathcal A(\varphi_1\otimes\dots\otimes\varphi_N)$ is the Slater determinant $\det[\varphi_j(x_k)]/N!$.
+\end{theorem}
+\begin{proof}\leanok
+  Permutations act on the left, $\sigma(\tau f)=(\sigma\tau)f$. Reindexing the sum by $\tau\mapsto\sigma\tau$ gives
+  $\sigma\mathcal S=\mathcal S$ and $\sigma\mathcal A=\operatorname{sign}(\sigma)\mathcal A$. Averaging these over $\sigma$ gives the idempotence
+  and, since $\sum_\sigma\operatorname{sign}\sigma=0$ for $N\ge2$ (multiply by a transposition), $\mathcal S\mathcal A=\mathcal A\mathcal S=0$. A
+  symmetric function is its own average, which identifies the ranges. For self-adjointness, $x\mapsto x\circ\sigma$ is a
+  bijection, so the adjoint of $\sigma$ is $\sigma^{-1}$, and $\operatorname{sign}\sigma^{-1}=\operatorname{sign}\sigma$. The formula for
+  $\mathcal A$ of a product is the Leibniz expansion of the determinant.
+\end{proof}
+
+\section{Fock space}
 
 % B1 proposal (2026-11-26): concrete Fock space on configurations, bridged to the lattice code.
 % Alternative considered: Physlib's WickAlgebra (abstract, QFT-oriented, no finite-mode Hilbert space);
 % to be used later for Wick's theorem via its universality property, if our operators fit its hypotheses.
-
 \begin{definition}[Fermionic Fock space of $M$ modes]\label{def:fock}
   \lean{QM.ManyBody.Fock, QM.ManyBody.FockOp, QM.ManyBody.finrank_fock}\leanok
   $\mathcal F_M$ is the Hilbert space of functions $\Psi\colon \mathcal P(\{0,\dots,M-1\})\to\mathbb C$ on all configurations
@@ -106,7 +139,6 @@
   where Theorem~\ref{thm:fock-bridge} identifies the matrix elements of $c_i^\dagger c_j$ with those of $\Gamma(E_{ij})$.
 \end{proof}
 
-% Spin bridge (B2 follow-up), statement written and approved by Miguel 2026-11-26 (ups-first ordering).
 \begin{theorem}[Spin bridge]\label{thm:spin-bridge}
   \lean{QM.ManyBody.upM, QM.ManyBody.dnM, QM.ManyBody.spinConf, QM.ManyBody.upPart, QM.ManyBody.dnPart,
     QM.ManyBody.tens, QM.ManyBody.jwSign_upM, QM.ManyBody.jwSign_dnM, QM.ManyBody.hop_upM_mulVec_tens,
@@ -141,9 +173,11 @@
   $\hat n_{i\uparrow}\hat n_{i\downarrow}$ multiplies $|w\rangle$ by $[i\in u][i\in v]$.
 \end{proof}
 
+\section{Reduced density matrices}
+
+% Spin bridge (B2 follow-up), statement written and approved by Miguel 2026-11-26 (ups-first ordering).
 % B2 statements written and approved by Miguel 2026-11-26. Convention chosen by Miguel:
 % gamma_ij = <c_i^dag c_j>, as in the lattice code (Corollary cor:fock-rdm). Coleman's theorem belongs to B2.
-
 \begin{definition}[Reduced density matrices]\label{def:rdm12}
   \lean{QM.ManyBody.rdm1, QM.ManyBody.rdm2, QM.ManyBody.IsNState, QM.ManyBody.IsNEnsemble,
     QM.ManyBody.rdm1Ens, QM.ManyBody.rdm2Ens}\leanok
@@ -264,6 +298,8 @@
   $\gamma=\operatorname{diag}(\lambda)$. Applying $U(u)$ to each state gives $\gamma$.
 \end{proof}
 
+\section{Slater states and Wick's theorem}
+
 \begin{definition}[Slater states]\label{def:slater-state}
   % Statements approved by Miguel 2026-11-26 (B3 step 1).
   \lean{QM.ManyBody.slaterState, QM.ManyBody.creStr, QM.ManyBody.annStr}\leanok
@@ -325,6 +361,8 @@
   (the weights are a product measure). The weights are nonnegative for $0\le n\le1$ and sum to $\prod_k(n_k+1-n_k)=1$.
 \end{proof}
 
+\section{Hartree--Fock theory}
+
 \begin{definition}[Hamiltonian and Hartree--Fock functional]\label{def:hf}
   % Statements approved by Miguel 2026-11-26 (B3 step 3).
   \lean{QM.ManyBody.twoBody, QM.ManyBody.ham, QM.ManyBody.pairForm, QM.ManyBody.hfEnergy}\leanok
@@ -373,6 +411,8 @@
   $s\,\|x\|^2\operatorname{Re}(e\langle x,Fy\rangle+\bar e\langle y,Fx\rangle)+O(s^2)\ge0$ for all $s$, so the first-order term
   vanishes; $e=1,i$ and $F=F^\dagger$ give $\langle y,Fx\rangle=0$, hence $(1-P^T)FP^T=0$ and its adjoint $P^TF(1-P^T)=0$.
 \end{proof}
+
+\section{Thermal states}
 
 \begin{definition}[Gibbs state]\label{def:gibbs}
   $\rho_\beta = e^{-\beta(H-\mu N)}/Z$ on $\mathcal F_M$.
