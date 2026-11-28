@@ -22,21 +22,6 @@ namespace SturmLiouville
 
 open MeasureTheory Set Filter Topology
 
-/-- `field` is Lipschitz in the state with constant `1 + B` whenever `|V t| ≤ B`. -/
-lemma lipschitz_field' {V : ℝ → ℝ} {B t : ℝ} (hB : |V t| ≤ B) :
-    LipschitzOnWith (Real.toNNReal (1 + B)) (field V t) univ := by
-  have hB0 : 0 ≤ B := (abs_nonneg _).trans hB
-  refine (LipschitzWith.of_dist_le_mul fun y z => ?_).lipschitzOnWith
-  rw [Real.coe_toNNReal _ (by linarith)]
-  simp only [field, Prod.dist_eq, Real.dist_eq]
-  have hy1 : |y.1 - z.1| ≤ max |y.1 - z.1| |y.2 - z.2| := le_max_left _ _
-  have hy2 : |y.2 - z.2| ≤ max |y.1 - z.1| |y.2 - z.2| := le_max_right _ _
-  have hm : 0 ≤ max |y.1 - z.1| |y.2 - z.2| := le_max_of_le_left (abs_nonneg _)
-  have hV : |V t * y.1 - V t * z.1| ≤ B * max |y.1 - z.1| |y.2 - z.2| := by
-    rw [← mul_sub, abs_mul]
-    exact mul_le_mul hB hy1 (abs_nonneg _) hB0
-  apply max_le <;> nlinarith
-
 /-- A bound for a continuous function on `[-1, 2]`. -/
 lemma exists_bound_W {W : ℝ → ℝ} (hW : Continuous W) :
     ∃ B, 0 ≤ B ∧ ∀ t ∈ Icc (-1 : ℝ) 2, |W t| ≤ B := by

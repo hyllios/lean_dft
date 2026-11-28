@@ -20,7 +20,8 @@ Shared setting for the second-order linear ODE `y'' = W y` on `[0, 1]` with Diri
   (`Set.IccExtend` for a `C01`); `iccExt_add`, `iccExt_smul`.
 * `eq_zero_of_integral`: the fundamental lemma of the calculus of variations on `(0, 1)`.
 * `deriv_eq_zero_of_accPt`: the derivative vanishes at an accumulation point of zeros.
-* `field`, `lipschitz_field`: the vector field `(y, y') ↦ (y', W y)` and its Lipschitz bound.
+* `field`, `lipschitz_field'`, `lipschitz_field`: the vector field `(y, y') ↦ (y', W y)` and its
+  Lipschitz bound (pointwise, and uniformly on `[0, 1]`).
 -/
 
 namespace SturmLiouville
@@ -99,10 +100,10 @@ lemma deriv_eq_zero_of_accPt {f : ℝ → ℝ} {f' x0 : ℝ} (hf : HasDerivAt f 
 /-- The ODE vector field `(ψ, ψ') ↦ (ψ', V ψ)`. -/
 def field (V : ℝ → ℝ) (t : ℝ) (y : ℝ × ℝ) : ℝ × ℝ := (y.2, V t * y.1)
 
-lemma lipschitz_field {V : ℝ → ℝ} {B : ℝ} (hB : ∀ t ∈ Icc (0 : ℝ) 1, |V t| ≤ B) {t : ℝ}
-    (ht : t ∈ Icc (0 : ℝ) 1) :
+/-- `field` is Lipschitz in the state with constant `1 + B` whenever `|V t| ≤ B`. -/
+lemma lipschitz_field' {V : ℝ → ℝ} {B t : ℝ} (hB : |V t| ≤ B) :
     LipschitzOnWith (Real.toNNReal (1 + B)) (field V t) univ := by
-  have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB t ht)
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans hB
   refine (LipschitzWith.of_dist_le_mul fun y z => ?_).lipschitzOnWith
   rw [Real.coe_toNNReal _ (by linarith)]
   simp only [field, Prod.dist_eq, Real.dist_eq]
@@ -111,7 +112,12 @@ lemma lipschitz_field {V : ℝ → ℝ} {B : ℝ} (hB : ∀ t ∈ Icc (0 : ℝ) 
   have hm : 0 ≤ max |y.1 - z.1| |y.2 - z.2| := le_max_of_le_left (abs_nonneg _)
   have hV : |V t * y.1 - V t * z.1| ≤ B * max |y.1 - z.1| |y.2 - z.2| := by
     rw [← mul_sub, abs_mul]
-    exact mul_le_mul (hB t ht) hy1 (abs_nonneg _) hB0
+    exact mul_le_mul hB hy1 (abs_nonneg _) hB0
   apply max_le <;> nlinarith
+
+lemma lipschitz_field {V : ℝ → ℝ} {B : ℝ} (hB : ∀ t ∈ Icc (0 : ℝ) 1, |V t| ≤ B) {t : ℝ}
+    (ht : t ∈ Icc (0 : ℝ) 1) :
+    LipschitzOnWith (Real.toNNReal (1 + B)) (field V t) univ :=
+  lipschitz_field' (hB t ht)
 
 end SturmLiouville
