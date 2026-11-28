@@ -12,6 +12,8 @@ import DFT.Lattice.HK.Gap
 `square_wall`: for every potential with `v₀ + v₂ = v₁ + v₃` and a gapped ground state, a
 non-constant potential direction leaves the ground state unchanged. Mechanism: a hidden
 (non-lattice) involution `Qsq` commutes with the Hamiltonian exactly on this plane.
+`square_wall_unit` gives the direction explicitly: `(1, 1, −1, −1)` or `(1, −1, −1, 1)`, with the
+bound `|ε| ≤ g/2`.
 -/
 
 namespace DFT
@@ -35,10 +37,14 @@ lemma qf_Qsq {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) (φ : Fin 6 → �
 lemma dot_Qsq (φ : Fin 6 → ℝ) : Qsq φ ⬝ᵥ Qsq φ = φ ⬝ᵥ φ := by
   simp [Qsq, dotProduct, Fin.sum_univ_succ]; ring
 
-theorem square_wall {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) {ψ : Fin 6 → ℝ}
+/-- **`square_wall` with the direction fixed.** The direction `w` of `square_wall` is
+existential, so its bound `|ε| ≤ g/2` carries no information as stated (rescaling `w` rescales the
+bound). The proof's witness is one of the two directions with entries ±1, `(1, 1, −1, −1)` (sector
+`Q = +1`) and `(1, −1, −1, 1)` (sector `Q = −1`), for which `|ε| ≤ g/2` is the bound proved. -/
+theorem square_wall_unit {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) {ψ : Fin 6 → ℝ}
     (hψ : IsGroundState (hamN H0sq occ4 v) ψ) (hN : ψ ⬝ᵥ ψ = 1) {g : ℝ} (hg : 0 < g)
     (hgap : ∀ χ, ψ ⬝ᵥ χ = 0 → (qf (hamN H0sq occ4 v) ψ + g) * (χ ⬝ᵥ χ) ≤ qf (hamN H0sq occ4 v) χ) :
-    ∃ w : Fin 4 → ℝ, w 0 ≠ w 2 ∧
+    ∃ w : Fin 4 → ℝ, (w = ![1, 1, -1, -1] ∨ w = ![1, -1, -1, 1]) ∧
       ∀ ε : ℝ, |ε| * 2 ≤ g → IsGroundState (hamN H0sq occ4 (v + ε • w)) ψ := by
   set H := hamN H0sq occ4 v
   have hS : H.IsSymm := hamN_isSymm H0sq_isSymm occ4 v
@@ -53,7 +59,7 @@ theorem square_wall {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) {ψ : Fin 6
   have e : ∀ i, Qsq ψ i = c * ψ i := fun i => by
     have := congrFun hc i; simpa using this
   have e0 := e 0; have e1 := e 1; have e2 := e 2; have e3 := e 3; have e4 := e 4; have e5 := e 5
-  simp [Qsq] at e0 e1 e2 e3 e4 e5
+  simp only [Qsq, Fin.isValue, cons_val_zero, cons_val_one, cons_val] at e0 e1 e2 e3 e4 e5
   -- c² = 1
   have p0 : (c ^ 2 - 1) * ψ 0 = 0 := by linear_combination (-c + 1) * e0
   have p1 : (c ^ 2 - 1) * ψ 1 = 0 := by linear_combination -e4 - c * e1
@@ -79,7 +85,7 @@ theorem square_wall {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) {ψ : Fin 6
   · -- sector Q = +1: ψ(01) = ψ(23) = 0; invisible w = (1, 1, -1, -1)
     have z0 : ψ 0 = 0 := by rw [h1] at e0; linarith
     have z5 : ψ 5 = 0 := by rw [h1] at e5; linarith
-    refine ⟨![1, 1, -1, -1], by norm_num, fun ε hε => ?_⟩
+    refine ⟨![1, 1, -1, -1], Or.inl rfl, fun ε hε => ?_⟩
     refine persist_of_gap H0sq_isSymm hψ hN hgap (κ := 0) (m := 2) ?_ ?_ hε
     · intro c hc; fin_cases c
       · exact absurd z0 hc
@@ -88,11 +94,19 @@ theorem square_wall {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) {ψ : Fin 6
   · -- sector Q = -1: ψ(03) = ψ(12) = 0; invisible w = (1, -1, -1, 1)
     have z2 : ψ 2 = 0 := by rw [h1] at e2; linarith
     have z3 : ψ 3 = 0 := by rw [h1] at e3; linarith
-    refine ⟨![1, -1, -1, 1], by norm_num, fun ε hε => ?_⟩
+    refine ⟨![1, -1, -1, 1], Or.inr rfl, fun ε hε => ?_⟩
     refine persist_of_gap H0sq_isSymm hψ hN hgap (κ := 0) (m := 2) ?_ ?_ hε
     · intro c hc; fin_cases c
       all_goals first | exact absurd z2 hc | exact absurd z3 hc | simp [occ4, Fin.sum_univ_succ]
     · intro c; fin_cases c <;> norm_num [occ4, Fin.sum_univ_succ]
+
+theorem square_wall {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) {ψ : Fin 6 → ℝ}
+    (hψ : IsGroundState (hamN H0sq occ4 v) ψ) (hN : ψ ⬝ᵥ ψ = 1) {g : ℝ} (hg : 0 < g)
+    (hgap : ∀ χ, ψ ⬝ᵥ χ = 0 → (qf (hamN H0sq occ4 v) ψ + g) * (χ ⬝ᵥ χ) ≤ qf (hamN H0sq occ4 v) χ) :
+    ∃ w : Fin 4 → ℝ, w 0 ≠ w 2 ∧
+      ∀ ε : ℝ, |ε| * 2 ≤ g → IsGroundState (hamN H0sq occ4 (v + ε • w)) ψ := by
+  obtain ⟨w, hw, h⟩ := square_wall_unit hv hψ hN hg hgap
+  exact ⟨w, by rcases hw with rfl | rfl <;> norm_num, h⟩
 
 end
 
