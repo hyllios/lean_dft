@@ -22,6 +22,9 @@ vanishes at `0` and `1`, and has `∫ u_M'² ≤ ∫ ρ_M'² / (4ρ_M) ≤ T(P_M
 normalised `H¹₀` state of `N` bosons or fermions iff `ρ(v) = ∫₀¹ v g²` for some `g ∈ H10` with
 `∫₀¹ g² = N`.
 
+The density as integrals: `int_rhoN_of_sym` (`∫ v ρ_Φ = ∫ (Σ_k v(x_k)) Φ²` for any symmetry type
+containing all relabellings), `dens_eq_rhoNW`.
+
 The interaction term: `abs_int_w_le` (a bound on `∫ w Φ²` for normalised `Φ`), `tendsto_int_w`
 (`L¹` convergence of `Φ_k²` gives convergence of `∫ w Φ_k²`).
 -/
@@ -72,37 +75,59 @@ lemma integral_rhoN {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) :
   rw [integral_cube_cons' (int_sq hΦ), ← integral_const_mul]
   rfl
 
-/-- `rhoN` is the density of an `H¹₀` state. -/
-theorem dens_eq_rhoNW {w : Cfg n → ℝ} {hw : Continuous w} {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n)
-    (v : C01) : dens (settingW τ n w hw) Φ v = ∫ t, iccExt v t * rhoN Φ t ∂vol01 := by
+/-- **The density as integrals**: `∫ v ρ_Φ = ∫ (Σ_k v(x_k)) Φ²` for an `L²` function with a
+symmetry under all relabellings. -/
+theorem int_rhoN_of_sym {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h2 : MemLp Φ 2 (μN n))
+    (hsym : ∀ σ, s.G σ → ∀ᵐ x ∂μN n, Φ (pm σ x) = s.χ σ * Φ x) (htr : ∀ σ, s.G σ) (v : C01) :
+    ∫ t, iccExt v t * rhoN Φ t ∂vol01 = ∫ x, (∑ k, iccExt v (x k)) * (Φ x * Φ x) ∂μN n := by
   have hv := continuous_iccExt v
-  have hsq : Integrable (fun x => Φ x * Φ x) (μN n) := int_mul_L2 hΦ.1 hΦ.1
+  have hsq : Integrable (fun x => Φ x * Φ x) (μN n) := int_mul_L2 h2 h2
   have hint : ∀ k : Fin (n + 1), Integrable (fun x => iccExt v (x k) * (Φ x * Φ x)) (μN n) := by
     intro k
     obtain ⟨C, hC⟩ := ae_bound_cont (n := n) (hv.comp (continuous_apply k))
     exact hsq.bdd_mul (hv.comp (continuous_apply k)).aestronglyMeasurable hC
+  have hmp : ∀ σ : Equiv.Perm (Fin (n + 1)), MeasurePreserving (pm σ) (μN n) (μN n) :=
+    fun σ => by
+      have h := (mp_pm σ).restrict_preimage_emb
+        (by rw [← coe_pmE]; exact (pmE σ).measurableEmbedding) (Cube n)
+      have hpre : pm σ ⁻¹' Cube n = Cube n := by ext x; exact pm_mem_cube
+      rwa [hpre] at h
   have swapsq : ∀ k : Fin (n + 1), ∫ x, iccExt v (x k) * (Φ x * Φ x) ∂μN n =
       ∫ x, iccExt v (x 0) * (Φ x * Φ x) ∂μN n := by
     intro k
-    rw [← integral_pm (Equiv.swap 0 k) (fun x => iccExt v (x 0) * (Φ x * Φ x))]
+    set σ := Equiv.swap 0 k
+    rw [← integral_pm σ (fun x => iccExt v (x 0) * (Φ x * Φ x))]
     refine integral_congr_ae ?_
-    filter_upwards [hΦ.2.2 (Equiv.swap 0 k) trivial] with x hx
-    simp only [pm, Equiv.swap_apply_left] at hx ⊢
-    rw [hx]
-    have := ch_mul_self τ (Equiv.swap 0 k)
-    linear_combination (-(iccExt v (x k) * (Φ x * Φ x))) * this
-  simp only [dens, pf]
-  change ∫ x, (∑ k, iccExt v (x k)) * (Φ x * Φ x) ∂μN n = _
+    have h1 := hsym σ (htr σ)
+    filter_upwards [h1, (hmp σ).quasiMeasurePreserving.ae h1] with x hx hx'
+    have hσσ : pm σ (pm σ x) = x := by
+      funext i; simp [pm_apply, σ, Equiv.swap_apply_self]
+    rw [hσσ, hx] at hx'
+    have hsq' : Φ (pm σ x) * Φ (pm σ x) = Φ x * Φ x := by
+      rcases eq_or_ne (Φ x) 0 with h0 | h0
+      · rw [hx, h0]; ring
+      · have hχ : s.χ σ * s.χ σ = 1 :=
+          mul_right_cancel₀ h0 (by rw [one_mul]; linear_combination -hx')
+        rw [hx]; linear_combination (Φ x * Φ x) * hχ
+    have e0 : pm σ x 0 = x k := by simp [pm_apply, σ]
+    simp only [e0, hsq']
   have hpt : (fun x : Cfg n => (∑ k, iccExt v (x k)) * (Φ x * Φ x)) =
       fun x => ∑ k, iccExt v (x k) * (Φ x * Φ x) := by
     funext x; rw [Finset.sum_mul]
   rw [hpt, integral_finsetSum (f := fun k x => iccExt v (x k) * (Φ x * Φ x)) _ fun k _ => hint k]
   simp only [swapsq, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [integral_cube_cons' (hint 0), ← integral_const_mul]
-  refine setIntegral_congr_fun measurableSet_Ioo fun t _ => ?_
+  refine (setIntegral_congr_fun measurableSet_Ioo fun t _ => ?_).symm
   simp only [Fin.cons_zero, rhoN, marg, ← integral_const_mul]
   push_cast
   congr 1; funext y; ring
+
+/-- `rhoN` is the density of an `H¹₀` state. -/
+theorem dens_eq_rhoNW {w : Cfg n → ℝ} {hw : Continuous w} {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n)
+    (v : C01) : dens (settingW τ n w hw) Φ v = ∫ t, iccExt v t * rhoN Φ t ∂vol01 := by
+  simp only [dens, pf]
+  change ∫ x, (∑ k, iccExt v (x k)) * (Φ x * Φ x) ∂μN n = _
+  exact (int_rhoN_of_sym hΦ.1 hΦ.2.2 (fun _ => trivial) v).symm
 
 /-! ### `L¹` convergence of the densities of the truncations -/
 

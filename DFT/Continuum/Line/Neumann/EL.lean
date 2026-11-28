@@ -47,33 +47,8 @@ lemma int_ext_evE_add_smul (u : C01) (e e' : H1E) (a b : ℝ) :
 
 /-- `rhoN` has the integrals `∫ Σ_k u(x_k) Φ²` for Neumann states. -/
 theorem int_rhoN_N {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) (v : C01) :
-    ∫ t, iccExt v t * rhoN Φ t ∂vol01 = ∫ x, (∑ k, iccExt v (x k)) * (Φ x * Φ x) ∂μN n := by
-  have hv := continuous_iccExt v
-  have hsq : Integrable (fun x => Φ x * Φ x) (μN n) := int_mul_L2 hΦ.1 hΦ.1
-  have hint : ∀ k : Fin (n + 1), Integrable (fun x => iccExt v (x k) * (Φ x * Φ x)) (μN n) := by
-    intro k
-    obtain ⟨C, hC⟩ := ae_bound_cont (n := n) (hv.comp (continuous_apply k))
-    exact hsq.bdd_mul (hv.comp (continuous_apply k)).aestronglyMeasurable hC
-  have swapsq : ∀ k : Fin (n + 1), ∫ x, iccExt v (x k) * (Φ x * Φ x) ∂μN n =
-      ∫ x, iccExt v (x 0) * (Φ x * Φ x) ∂μN n := by
-    intro k
-    rw [← integral_pm (Equiv.swap 0 k) (fun x => iccExt v (x 0) * (Φ x * Φ x))]
-    refine integral_congr_ae ?_
-    filter_upwards [hΦ.2.2 (Equiv.swap 0 k) trivial] with x hx
-    simp only [pm, Equiv.swap_apply_left] at hx ⊢
-    rw [hx]
-    have := ch_mul_self τ (Equiv.swap 0 k)
-    linear_combination (-(iccExt v (x k) * (Φ x * Φ x))) * this
-  have hpt : (fun x : Cfg n => (∑ k, iccExt v (x k)) * (Φ x * Φ x)) =
-      fun x => ∑ k, iccExt v (x k) * (Φ x * Φ x) := by
-    funext x; rw [Finset.sum_mul]
-  rw [hpt, integral_finsetSum (f := fun k x => iccExt v (x k) * (Φ x * Φ x)) _ fun k _ => hint k]
-  simp only [swapsq, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  rw [integral_cube_cons' (hint 0), ← integral_const_mul]
-  refine (setIntegral_congr_fun measurableSet_Ioo fun t _ => ?_).symm
-  simp only [Fin.cons_zero, rhoN, marg, ← integral_const_mul]
-  push_cast
-  congr 1; funext y; ring
+    ∫ t, iccExt v t * rhoN Φ t ∂vol01 = ∫ x, (∑ k, iccExt v (x k)) * (Φ x * Φ x) ∂μN n :=
+  int_rhoN_of_sym hΦ.1 hΦ.2.2 (fun _ => trivial) v
 
 /-- The one-body form `∫ Σ_k u(x_k) Φ Ψ`. -/
 noncomputable def pfN (u : C01) (Φ Ψ : Cfg n → ℝ) : ℝ :=
