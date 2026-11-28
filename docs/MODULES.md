@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59072 lines.
+235 modules, 59067 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -279,7 +279,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.HK.UcpBos` | 48 | Unique continuation for bosonic `H¹₀` ground states |
 | `DFT.Continuum.Line.HK.UcpY` | 257 | Unique continuation for `H¹₀` ground states of mixed symmetry |
 | `DFT.Continuum.Line.HK.YoungChamber` | 271 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
-| `DFT.Continuum.Line.HK.YoungGS` | 419 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
+| `DFT.Continuum.Line.HK.YoungGS` | 428 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
 | `DFT.Continuum.Line.HK.YoungInj` | 287 | Lowering is injective |
 | `DFT.Continuum.Line.HK.YoungL2` | 308 | The Young antisymmetrisation on `L²` and `H¹₀` |
 
@@ -310,7 +310,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.NBos` | 208 | Non-interacting bosons in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NEL` | 181 | The Euler–Lagrange equation for `N` particles in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NEnergy` | 158 | `N` particles in a measure potential: the energy |
-| `DFT.Continuum.Line.MeasurePotential.NFer` | 179 | Unique continuation for fermionic ground states of measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.NFer` | 165 | Unique continuation for fermionic ground states of measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.NGS` | 302 | `N`-particle ground states in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NHK` | 79 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
 | `DFT.Continuum.Line.MeasurePotential.NPos` | 202 | Bosonic ground-state densities of measure potentials are positive |
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 77864 lines of Lean.
+Total: 77859 lines of Lean.

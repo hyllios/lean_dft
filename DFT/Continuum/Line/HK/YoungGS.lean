@@ -19,7 +19,7 @@ The chamber construction for the Young symmetry. For `Ψ ∈ DomWS (ymix a)` let
 * `PhiY_mem`, `abs_PhiY`, `kinW_PhiY_le`, **`isGS_PhiY`**: `Φ` is again a ground state;
 * `phiY φ = Σ sgn σ · (1_{RY} φ) ∘ σ` is a test function of mixed symmetry for `YG a`-symmetric
   `φ` vanishing linearly on same-group planes, with derivatives `S · ∂φ`;
-* `eq_PhiBY`: `B` satisfies the weak equation (with the energy of `Φ`) against such `φ`;
+* `PhiY_phiY_transfer`, `eq_PhiBY`: `B` satisfies the weak equation (with the energy of `Φ`) against such `φ`;
 * **`log_estimate_Y`**: Moser's logarithmic estimate for `B`, for `YG a`-symmetric cutoffs
   vanishing on the walls and on the same-group diagonals.
 -/
@@ -357,6 +357,29 @@ lemma PhiY_sgnY {x : Cfg n} (hx : x ∈ Cube n) (hinj : Function.Injective x) (k
   rw [h1, h2, h3, h4, h5]
   exact ⟨rfl, rfl⟩
 
+/-- **Transfer from the chamber state to its companion**: `Φ (phiY φ) = B φ` a.e., and the
+energy forms agree. -/
+lemma PhiY_phiY_transfer {a : ℕ} {Ψ φ : Cfg n → ℝ} (hΨ : Ψ ∈ DomWS (ymix a)) (hφ : H1W φ)
+    (hφs : ∀ σ, YG a σ → ∀ x, φ (pm σ x) = φ x)
+    (hL : ∀ p ∈ pY a n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1|) (w : Cfg n → ℝ) :
+    (∀ᵐ x ∂μN n, PhiY a Ψ x * phiY a φ x = PhiBY a Ψ x * φ x) ∧
+      h0W n w (PhiY a Ψ) (phiY a φ) = h0W n w (PhiBY a Ψ) φ := by
+  have hp : ∀ᵐ x ∂μN n, PhiY a Ψ x * phiY a φ x = PhiBY a Ψ x * φ x := by
+    filter_upwards [ae_cube, ae_injective] with x hx hinj
+    rw [(PhiY_sgnY (Ψ := Ψ) hx hinj 0).1, phiY_sgnY hφs hx hinj]
+    linear_combination (PhiBY a Ψ x * φ x) * sgnY_mul_self hx hinj
+  have hd : ∀ k, ∀ᵐ x ∂μN n, dW k (PhiY a Ψ) x * dW k (phiY a φ) x =
+      dW k (PhiBY a Ψ) x * dW k φ x := fun k => by
+    filter_upwards [ae_cube, ae_injective, dW_ae_eq (sum_PhiY hΨ k).2,
+      dW_ae_eq (sum_PhiBY hΨ k).2, dW_phiY_ae hφ hφs hL k] with x hx hinj h1 h2 h3
+    rw [h1, h2, h3, (PhiY_sgnY (Ψ := Ψ) hx hinj k).2]
+    linear_combination (DPhiBY a Ψ k x * dW k φ x) * sgnY_mul_self hx hinj
+  refine ⟨hp, ?_⟩
+  simp only [h0W]
+  congr 1
+  · exact Finset.sum_congr rfl fun k _ => integral_congr_ae (hd k)
+  · exact integral_congr_ae (by filter_upwards [hp] with x hx; rw [hx])
+
 /-- **The companion satisfies the weak equation** against `YG a`-symmetric test functions
 vanishing linearly on the same-group planes, with the energy of the chamber ground state. -/
 theorem eq_PhiBY (hΨ : IsGS (settingWS (ymix a) w hw) v Ψ) {φ : Cfg n → ℝ} (hφ : H1W φ)
@@ -368,26 +391,12 @@ theorem eq_PhiBY (hΨ : IsGS (settingWS (ymix a) w hw) v Ψ) {φ : Cfg n → ℝ
   have hel := euler_lagrange (isGS_PhiY hΨ) (phiY_mem hφ hL)
   change h0W n w (PhiY a Ψ) (phiY a φ) + ∫ x, LN n v x * (PhiY a Ψ x * phiY a φ x) ∂μN n =
     _ * ∫ x, PhiY a Ψ x * phiY a φ x ∂μN n at hel
-  have hp : ∀ᵐ x ∂μN n, PhiY a Ψ x * phiY a φ x = PhiBY a Ψ x * φ x := by
-    filter_upwards [ae_cube, ae_injective] with x hx hinj
-    rw [(PhiY_sgnY (Ψ := Ψ) hx hinj 0).1, phiY_sgnY hφs hx hinj]
-    linear_combination (PhiBY a Ψ x * φ x) * sgnY_mul_self hx hinj
-  have hd : ∀ k, ∀ᵐ x ∂μN n, dW k (PhiY a Ψ) x * dW k (phiY a φ) x =
-      dW k (PhiBY a Ψ) x * dW k φ x := fun k => by
-    filter_upwards [ae_cube, ae_injective, dW_ae_eq (sum_PhiY hΨ.1 k).2,
-      dW_ae_eq (sum_PhiBY hΨ.1 k).2, dW_phiY_ae hφ hφs hL k] with x hx hinj h1 h2 h3
-    rw [h1, h2, h3, (PhiY_sgnY (Ψ := Ψ) hx hinj k).2]
-    linear_combination (DPhiBY a Ψ k x * dW k φ x) * sgnY_mul_self hx hinj
+  obtain ⟨hp, e3⟩ := PhiY_phiY_transfer hΨ.1 hφ hφs hL w
   have e1 : ∫ x, PhiY a Ψ x * phiY a φ x ∂μN n = ∫ x, PhiBY a Ψ x * φ x ∂μN n :=
     integral_congr_ae hp
   have e2 : ∫ x, LN n v x * (PhiY a Ψ x * phiY a φ x) ∂μN n =
       ∫ x, LN n v x * (PhiBY a Ψ x * φ x) ∂μN n :=
     integral_congr_ae (by filter_upwards [hp] with x hx; rw [hx])
-  have e3 : h0W n w (PhiY a Ψ) (phiY a φ) = h0W n w (PhiBY a Ψ) φ := by
-    simp only [h0W]
-    congr 1
-    · exact Finset.sum_congr rfl fun k _ => integral_congr_ae (hd k)
-    · exact integral_congr_ae (by filter_upwards [hp] with x hx; rw [hx])
   rw [e1, e2, e3] at hel
   exact hel
 

@@ -66,23 +66,9 @@ theorem eq_PhiBY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ} (hΨ 
   have hG := isGSN_PhiY hw hΨ
   have hφD : phiY (n + 1) φ ∈ DomW .fer n := mem_fer_iff.2 (phiY_mem hφ hL)
   have hel := euler_lagrangeN hw hG hφD
-  have hp : ∀ᵐ x ∂μN n, PhiY (n + 1) Ψ x * phiY (n + 1) φ x = PhiBY (n + 1) Ψ x * φ x := by
-    filter_upwards [ae_cube, ae_injective] with x hx hinj
-    rw [(PhiY_sgnY (Ψ := Ψ) hx hinj 0).1, phiY_sgnY hφs hx hinj]
-    linear_combination (PhiBY (n + 1) Ψ x * φ x) * sgnY_mul_self hx hinj
-  have hd : ∀ k, ∀ᵐ x ∂μN n, dW k (PhiY (n + 1) Ψ) x * dW k (phiY (n + 1) φ) x =
-      dW k (PhiBY (n + 1) Ψ) x * dW k φ x := fun k => by
-    filter_upwards [ae_cube, ae_injective, dW_ae_eq (sum_PhiY hY k).2,
-      dW_ae_eq (sum_PhiBY hY k).2, dW_phiY_ae hφ hφs hL k] with x hx hinj h1 h2 h3
-    rw [h1, h2, h3, (PhiY_sgnY (Ψ := Ψ) hx hinj k).2]
-    linear_combination (DPhiBY (n + 1) Ψ k x * dW k φ x) * sgnY_mul_self hx hinj
+  obtain ⟨hp, e3⟩ := PhiY_phiY_transfer hY hφ hφs hL w
   have e1 : ∫ x, PhiY (n + 1) Ψ x * phiY (n + 1) φ x ∂μN n =
       ∫ x, PhiBY (n + 1) Ψ x * φ x ∂μN n := integral_congr_ae hp
-  have e3 : h0W n w (PhiY (n + 1) Ψ) (phiY (n + 1) φ) = h0W n w (PhiBY (n + 1) Ψ) φ := by
-    simp only [h0W]
-    congr 1
-    · exact Finset.sum_congr rfl fun k _ => integral_congr_ae (hd k)
-    · exact integral_congr_ae (by filter_upwards [hp] with x hx; rw [hx])
   refine ⟨rhoHat2 .fer (PhiY (n + 1) Ψ) (phiY (n + 1) φ), fun v => ?_, ?_⟩
   · rw [int_rhoHat2 (w := w) hw hG.1 hφD]
     exact integral_congr_ae (by filter_upwards [hp] with x hx; rw [hx]; rfl)
