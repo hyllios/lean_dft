@@ -12,8 +12,8 @@ import DFT.Continuum.Line.MeasurePotential.GS
 This file starts Corso's setting (Lett. Math. Phys. 2026, arXiv:2504.05501): particles on `[0, 1]`
 with Neumann walls, in potentials from the dual of `H¹(0, 1)`.
 
-* `H1N g`: `g` is absolutely continuous on `[0, 1]` with `g' ∈ L²`; no boundary values. This is
-  `H¹(0, 1)`.
+* `H1N g` (`Line/H1/WeakRep`): `g` is absolutely continuous on `[0, 1]` with `g' ∈ L²`; no
+  boundary values. This is `H¹(0, 1)`.
 * `H1E := WithLp 2 (ℝ × L²(0, 1))`. The map `g ↦ (g(0), g')` (`toE`) identifies `H¹(0, 1)` with
   `H1E`, and its norm `g(0)² + ∫ g'²` is equivalent to the `H¹` norm.
 * `PotH := StrongDual ℝ H1E`: the `H⁻¹` potentials. Every `v` is `v(ρ) = α ρ(0) + ∫ β ρ'` with
@@ -27,61 +27,6 @@ with Neumann walls, in potentials from the dual of `H¹(0, 1)`.
 namespace DFT.Continuum.Line
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Interval
-
-/-! ### `H¹(0, 1)` -/
-
-/-- `g ∈ H¹(0, 1)`: absolutely continuous on `[0, 1]`, `g' ∈ L²`. No boundary conditions. -/
-def H1N (g : ℝ → ℝ) : Prop :=
-  AbsolutelyContinuousOnInterval g 0 1 ∧ IntegrableOn (fun t => deriv g t ^ 2) (Ioo (0 : ℝ) 1)
-
-namespace H1N
-
-variable {g h : ℝ → ℝ}
-
-lemma continuousOn (hg : H1N g) : ContinuousOn g (Icc 0 1) := by
-  simpa [uIcc01] using hg.1.continuousOn
-
-lemma of_H10 (hg : H10 g) : H1N g := ⟨hg.1, hg.2.2.2⟩
-
-lemma int_sq (hg : H1N g) : Integrable (fun t => g t ^ 2) vol01 :=
-  H10.int_sq_of_contOn hg.continuousOn
-
-lemma int_dsq (hg : H1N g) : Integrable (fun t => deriv g t ^ 2) vol01 := hg.2
-
-lemma memLp_deriv (hg : H1N g) : MemLp (deriv g) 2 vol01 :=
-  (memLp_two_iff_integrable_sq (measurable_deriv g).aestronglyMeasurable).2 hg.2
-
-lemma ac_mono (hg : H1N g) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) (hb : b ∈ Icc (0 : ℝ) 1) :
-    AbsolutelyContinuousOnInterval g a b :=
-  hg.1.mono (by rw [uIcc01]; exact uIcc_subset_Icc ha hb)
-
-/-- The fundamental theorem of calculus on `[0, 1]`. -/
-lemma integral_deriv (hg : H1N g) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) (hb : b ∈ Icc (0 : ℝ) 1) :
-    ∫ s in a..b, deriv g s = g b - g a :=
-  (hg.ac_mono ha hb).integral_deriv_eq_sub
-
-lemma ae_deriv_mul (hg : H1N g) (hh : H1N h) :
-    ∀ᵐ s ∂(volume : Measure ℝ), s ∈ Icc (0 : ℝ) 1 →
-      deriv (fun t => g t * h t) s = deriv g s * h s + g s * deriv h s := by
-  have hdg := hg.1.ae_differentiableAt
-  have hdh := hh.1.ae_differentiableAt
-  rw [uIcc01] at hdg hdh
-  filter_upwards [hdg, hdh] with s hs hs' hsI
-  exact ((hs hsI).hasDerivAt.mul (hs' hsI).hasDerivAt).deriv
-
-/-- Functions that agree on `(0, 1)` have the same derivative there. -/
-lemma deriv_eq_of_eqOn (he : EqOn g h (Icc 0 1)) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
-    deriv g t = deriv h t :=
-  Filter.EventuallyEq.deriv_eq (Filter.mem_of_superset (isOpen_Ioo.mem_nhds ht)
-    fun s hs => he (Ioo_subset_Icc_self hs))
-
-/-- `H¹(0, 1)` only sees the values on `[0, 1]`. -/
-lemma congr (hg : H1N g) (he : EqOn g h (Icc 0 1)) : H1N h :=
-  ⟨hg.1.congr (by rwa [uIcc01]),
-    hg.2.congr_fun (fun t ht => by simp only [deriv_eq_of_eqOn he ht]) measurableSet_Ioo⟩
-
-
-end H1N
 
 /-! ### The sup bound without boundary conditions -/
 
