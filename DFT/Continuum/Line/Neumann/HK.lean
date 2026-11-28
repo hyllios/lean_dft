@@ -636,110 +636,11 @@ theorem int_rhoE2_L1N {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n)
     {χ : Cfg n → ℝ} (hχ : ContDiff ℝ 1 χ) {Cχ : ℝ} (hχb : ∀ x, |χ x| ≤ Cχ)
     (hχs : ∀ σ x, χ (pm σ x) = χ x) {e : ℝ → ℝ} (he : Integrable e vol01) :
     ∫ t, e t * iccExt (evE (rhoE2 τ Φ (fun x => χ x * Φ x))) t ∂vol01 =
-      (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n := by
-  have hN : (0 : ℝ) < n + 1 := by positivity
-  have hCχ : 0 ≤ Cχ := (abs_nonneg _).trans (hχb 0)
-  have hχΦ := mul_memN hΦ hχ hχs
-  set p := evE (rhoE2 τ Φ (fun x => χ x * Φ x))
-  have hG := sq_sym_ae_of (fun σ => hΦ.2.2 σ trivial) hχs
-  -- integrability of `u(x₀) χ Φ²` for `u ∈ L¹`
-  have hint : ∀ {u : ℝ → ℝ}, Integrable u vol01 → Integrable (fun x => u (x 0) * (χ x * Φ x ^ 2))
-      (μN n) := fun {u} hu => by
-    have := (integrable_x0_sq_of hΦ.1 (marg_le_N hΦ) hu).1.bdd_mul (c := Cχ) hχ.continuous.aestronglyMeasurable
-      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact hχb x)
-    exact this.congr (ae_of_all _ fun x => by ring)
-  -- the identity for continuous compactly supported weights
-  have hcont : ∀ (v : ℝ → ℝ), Continuous v → HasCompactSupport v →
-      ∫ t, v t * iccExt p t ∂vol01 = (n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n := by
-    intro v hv hvs
-    obtain ⟨Cv, hCv⟩ := hv.bounded_above_of_compact_support hvs
-    have h1 : ∫ t, v t * iccExt p t ∂vol01 = ∫ t, iccExt (fP hv) t * iccExt p t ∂vol01 :=
-      integral_congr_ae (by
-        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-        rw [ext_fP hv (Ioo_subset_Icc_self ht)])
-    rw [h1]
-    refine (int_rhoE2 hΦ hχΦ (fP hv)).trans ?_
-    rw [pfN]
-    have hGi : Integrable (fun x => χ x * Φ x ^ 2) (μN n) :=
-      (int_sq hΦ.1).bdd_mul hχ.continuous.aestronglyMeasurable (ae_of_all _ fun x => by
-        rw [Real.norm_eq_abs]; exact hχb x)
-    have hb : ∀ t, ‖iccExt (fP hv) t‖ ≤ ‖fP hv‖ := fun t => by
-      rw [Real.norm_eq_abs]; exact Box.abs_ext_le _ _
-    have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt (fP hv) (x k) * (χ x * Φ x ^ 2))
-        (μN n) := fun k =>
-      hGi.bdd_mul ((continuous_iccExt _).comp (continuous_apply k)).aestronglyMeasurable
-        (ae_of_all _ fun x => hb _)
-    have e1 : (fun x => (∑ k, iccExt (fP hv) (x k)) * (Φ x * (χ x * Φ x))) =
-        fun x => ∑ k, iccExt (fP hv) (x k) * (χ x * Φ x ^ 2) := by
-      funext x
-      rw [Finset.sum_mul]; congr 1; funext k; ring
-    rw [e1, integral_finsetSum _ fun k _ => hk k]
-    simp only [integral_xk_ae (G := fun x => χ x * Φ x ^ 2) hG (iccExt (fP hv)), Finset.sum_const,
-      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    push_cast
-    congr 1
-    refine integral_congr_ae ?_
-    filter_upwards [ae_cube_x0] with x hx
-    rw [ext_fP hv hx]
-  -- approximation of `L¹` weights
-  have hpb : ∀ t, |iccExt p t| ≤ ‖p‖ := fun t => Box.abs_ext_le _ _
-  have hint1 : ∀ {u : ℝ → ℝ}, Integrable u vol01 → Integrable (fun t => u t * iccExt p t) vol01 :=
-    fun hu => (hu.bdd_mul (c := ‖p‖) (continuous_iccExt p).aestronglyMeasurable
-      (ae_of_all _ fun t => by rw [Real.norm_eq_abs]; exact hpb t)).congr
-        (ae_of_all _ fun t => by ring)
-  set K := ‖p‖ + Cχ * (‖evE‖ * ‖rhoE τ Φ‖)
-  have hK0 : 0 ≤ K := by positivity
-  have hbound : ∀ j : ℕ, |∫ t, e t * iccExt p t ∂vol01 -
-      (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n| ≤ K * (1 / ((j : ℝ) + 1)) := by
-    intro j
-    obtain ⟨v, hvs, hvl, hvc, hvi⟩ := Integrable.exists_hasCompactSupport_integral_sub_le he
-      (by positivity : (0 : ℝ) < 1 / ((j : ℝ) + 1))
-    have hev : Integrable (fun t => e t - v t) vol01 := he.sub hvi
-    have hl : |∫ t, e t * iccExt p t ∂vol01 - ∫ t, v t * iccExt p t ∂vol01| ≤ ‖p‖ * (1 / ((j : ℝ) + 1)) := by
-      rw [← integral_sub (hint1 he) (hint1 hvi)]
-      calc |∫ t, (e t * iccExt p t - v t * iccExt p t) ∂vol01| ≤ ∫ t, ‖p‖ * ‖e t - v t‖ ∂vol01 := by
-            rw [← Real.norm_eq_abs]
-            refine norm_integral_le_of_norm_le (hev.norm.const_mul _) (ae_of_all _ fun t => ?_)
-            rw [← sub_mul, Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, mul_comm]
-            exact mul_le_mul_of_nonneg_right (hpb t) (abs_nonneg _)
-        _ ≤ ‖p‖ * (1 / ((j : ℝ) + 1)) := by
-            rw [integral_const_mul]; exact mul_le_mul_of_nonneg_left hvl (norm_nonneg _)
-    have hr : |(n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n -
-        (n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n| ≤
-          Cχ * (‖evE‖ * ‖rhoE τ Φ‖) * (1 / ((j : ℝ) + 1)) := by
-      rw [← mul_sub, ← integral_sub (hint he) (hint hvi), abs_mul, abs_of_pos hN]
-      have hT := (integrable_x0_sq_of hΦ.1 (marg_le_N hΦ) hev).2
-      have hbd : |∫ x, (e (x 0) * (χ x * Φ x ^ 2) - v (x 0) * (χ x * Φ x ^ 2)) ∂μN n| ≤
-          Cχ * ∫ x, |e (x 0) - v (x 0)| * Φ x ^ 2 ∂μN n := by
-        rw [← Real.norm_eq_abs, ← integral_const_mul]
-        refine norm_integral_le_of_norm_le (((integrable_x0_sq_of hΦ.1 (marg_le_N hΦ) hev).1.norm).const_mul Cχ
-          |>.congr (ae_of_all _ fun x => by
-            simp only [norm_mul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (Φ x))])) ?_
-        refine ae_of_all _ fun x => ?_
-        rw [← sub_mul, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg (Φ x))]
-        nlinarith [hχb x, abs_nonneg (e (x 0) - v (x 0)), sq_nonneg (Φ x), abs_nonneg (χ x),
-          mul_nonneg (abs_nonneg (e (x 0) - v (x 0))) (sq_nonneg (Φ x))]
-      calc (n + 1) * |∫ x, (e (x 0) * (χ x * Φ x ^ 2) - v (x 0) * (χ x * Φ x ^ 2)) ∂μN n|
-          ≤ (n + 1) * (Cχ * ((‖evE‖ * ‖rhoE τ Φ‖) / (n + 1) * ∫ t, |e t - v t| ∂vol01)) :=
-            mul_le_mul_of_nonneg_left (hbd.trans (mul_le_mul_of_nonneg_left hT hCχ)) hN.le
-        _ = Cχ * (‖evE‖ * ‖rhoE τ Φ‖) * ∫ t, ‖e t - v t‖ ∂vol01 := by
-            simp only [Real.norm_eq_abs]; field_simp
-        _ ≤ Cχ * (‖evE‖ * ‖rhoE τ Φ‖) * (1 / ((j : ℝ) + 1)) :=
-            mul_le_mul_of_nonneg_left hvl (by positivity)
-    rw [hcont v hvc hvs] at hl
-    calc _ ≤ |∫ t, e t * iccExt p t ∂vol01 - (n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n| +
-          |(n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n -
-            (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n| := abs_sub_le _ _ _
-      _ ≤ ‖p‖ * (1 / ((j : ℝ) + 1)) + Cχ * (‖evE‖ * ‖rhoE τ Φ‖) * (1 / ((j : ℝ) + 1)) := by
-          rw [abs_sub_comm ((n + 1) * ∫ x, v (x 0) * _ ∂μN n)]; exact add_le_add hl hr
-      _ = K * (1 / ((j : ℝ) + 1)) := by simp only [K]; ring
-  have hlim : Tendsto (fun j : ℕ => K * (1 / ((j : ℝ) + 1))) atTop (𝓝 0) := by
-    simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul K
-  have h0 := ge_of_tendsto' hlim hbound
-  have := abs_nonneg (∫ t, e t * iccExt p t ∂vol01 - (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n)
-  linarith [abs_eq_zero.1 (le_antisymm h0 this), sub_eq_zero.1 (abs_eq_zero.1
-    (le_antisymm h0 this))]
-
+      (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n :=
+  integral_mul_eq_of_forall_C01 hΦ.1 hχ.continuous hχb (marg_le_N hΦ) (fun u => by
+    rw [int_rhoE2 hΦ (mul_memN hΦ hχ hχs), pfN]
+    exact integral_sum_mul_sq_sym hΦ.1 hχ.continuous hχb
+      (sq_sym_ae_of (fun σ => hΦ.2.2 σ trivial) hχs) u) he
 
 /-! ### Hohenberg–Kohn -/
 

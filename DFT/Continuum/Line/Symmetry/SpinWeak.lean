@@ -182,8 +182,6 @@ lemma ae_pm {P : Cfg n → Prop} (h : ∀ᵐ x ∂μN n, P x) (σ : Equiv.Perm (
     ∀ᵐ x ∂μN n, P (pm σ x) :=
   (mpN σ).quasiMeasurePreserving.ae h
 
-lemma ae_cube : ∀ᵐ x ∂μN n, x ∈ Cube n := ae_restrict_mem measurableSet_cube
-
 /-- **Weak derivatives under relabelling**, for any test class. -/
 lemma IsWDT.comp_pm {𝒯 : TestFam n} {k : Fin (n + 1)} {f G : Cfg n → ℝ}
     (σ : Equiv.Perm (Fin (n + 1))) (h : IsWDT 𝒯 (σ⁻¹ k) f G) :

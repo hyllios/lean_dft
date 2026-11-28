@@ -45,6 +45,8 @@ lemma isOpen_cube : IsOpen (Cube n) := isOpen_set_pi finite_univ fun _ _ => isOp
 lemma measurableSet_cube : MeasurableSet (Cube n) :=
   MeasurableSet.univ_pi fun _ => measurableSet_Ioo
 
+lemma ae_cube : ∀ᵐ x ∂μN n, x ∈ Cube n := ae_restrict_mem measurableSet_cube
+
 lemma isCompact_cubeC : IsCompact (CubeC n) := isCompact_univ_pi fun _ => isCompact_Icc
 
 lemma cube_subset : Cube n ⊆ CubeC n := pi_mono fun _ _ => Ioo_subset_Icc_self

@@ -77,10 +77,6 @@ lemma ext_TXP {X : Cfg n → ℝ} (hX : Continuous X) {f : ℝ → ℝ} (hf : Co
     (ht : t ∈ Icc (0 : ℝ) 1) : iccExt (TXP hX hf) t = TX X f t := by
   simp [SturmLiouville.iccExt, TXP, projIcc_of_mem _ ht]
 
-lemma ae_cube_x0 : ∀ᵐ x ∂μN n, x 0 ∈ Icc (0 : ℝ) 1 := by
-  filter_upwards [ae_cube] with x hx
-  exact Ioo_subset_Icc_self (hx 0 trivial)
-
 /-- **The mixed density with `F_f X`**: `ρ̂(X, F_f X) = f ρ̂_X + T_X f` for a continuous state
 `X ∈ H¹₀` with `X² ∘ σ = X²`. -/
 theorem rhoHat2_FF (hw : Continuous w) {X : Cfg n → ℝ} (hX : X ∈ DomW τ n) (hXc : Continuous X)

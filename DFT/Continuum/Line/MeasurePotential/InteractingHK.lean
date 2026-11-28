@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import DFT.Continuum.Line.MeasurePotential.PairLimit
 
 /-!
@@ -289,71 +288,10 @@ theorem D_eq_integral (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h : 
 
 /-! ### (G1) Weights in `L¹` -/
 
-/-- The converse of `integrable_cons_prod`. -/
-lemma integrable_of_cons_prod {F : Cfg n → ℝ}
-    (hF : Integrable (fun p : ℝ × (Fin n → ℝ) => F (Fin.cons p.1 p.2))
-      ((volume.restrict (Ioo (0 : ℝ) 1)).prod (volume.restrict (Cube' n)))) :
-    Integrable F (μN n) := by
-  set e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0
-  have he : MeasurePreserving e.symm (volume.prod volume) (volume : Measure (Cfg n)) :=
-    (volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0).symm
-  have hcomp : ∀ p : ℝ × (Fin n → ℝ), e.symm p = Fin.insertNth 0 p.1 p.2 := by
-    rintro ⟨t, y⟩; rfl
-  have hpre : e.symm ⁻¹' Cube n = Ioo (0 : ℝ) 1 ×ˢ Cube' n := by
-    ext ⟨t, y⟩
-    simp only [mem_preimage, hcomp, mem_prod]
-    exact insertNth_mem_cube 0 t y
-  have hr := he.restrict_preimage_emb e.symm.measurableEmbedding (Cube n)
-  rw [hpre, ← Measure.prod_restrict] at hr
-  refine (hr.integrable_comp_emb e.symm.measurableEmbedding).1 ?_
-  simpa [Function.comp_def, hcomp, Fin.insertNth_zero'] using hF
-
-/-- **Tonelli on the cube**: if the marginal of `Φ²` is a.e. at most `B`, then for `u ∈ L¹(0, 1)`,
-`u(x₀) Φ²` is integrable and `∫ |u(x₀)| Φ² ≤ B ∫ |u|`. -/
-theorem integrable_x0_sq_of {Φ : Cfg n → ℝ} (hΦ1 : MemLp Φ 2 (μN n)) {B : ℝ}
-    (hmarg : ∀ᵐ t ∂vol01, ∫ y in Cube' n, Φ (Fin.cons t y) ^ 2 ≤ B) {u : ℝ → ℝ}
-    (hu : Integrable u vol01) :
-    Integrable (fun x => u (x 0) * Φ x ^ 2) (μN n) ∧
-      ∫ x, |u (x 0)| * Φ x ^ 2 ∂μN n ≤ B * ∫ t, |u t| ∂vol01 := by
-  have hΦ2 := integrable_cons_prod (int_sq hΦ1)
-  have hslice := hΦ2.prod_right_ae
-  have hGm : AEStronglyMeasurable (fun p : ℝ × (Fin n → ℝ) => u p.1 * Φ (Fin.cons p.1 p.2) ^ 2)
-      ((volume.restrict (Ioo (0 : ℝ) 1)).prod (volume.restrict (Cube' n))) :=
-    (hu.1.comp_fst (ν := volume.restrict (Cube' n))).mul hΦ2.1
-  have hG : Integrable (fun p : ℝ × (Fin n → ℝ) => u p.1 * Φ (Fin.cons p.1 p.2) ^ 2)
-      ((volume.restrict (Ioo (0 : ℝ) 1)).prod (volume.restrict (Cube' n))) := by
-    rw [integrable_prod_iff hGm]
-    refine ⟨hslice.mono fun t ht => ht.const_mul (u t), ?_⟩
-    refine ((hu.norm.mul_const B)).mono' hGm.norm.integral_prod_right' ?_
-    filter_upwards [hmarg] with t ht
-    rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun _ => norm_nonneg _)]
-    simp only [norm_mul, norm_pow, Real.norm_eq_abs, sq_abs]
-    rw [integral_const_mul]
-    exact mul_le_mul_of_nonneg_left ht (abs_nonneg _)
-  have hI : Integrable (fun x => u (x 0) * Φ x ^ 2) (μN n) :=
-    integrable_of_cons_prod (F := fun x => u (x 0) * Φ x ^ 2) (by simpa using hG)
-  refine ⟨hI, ?_⟩
-  have hIa : Integrable (fun x => |u (x 0)| * Φ x ^ 2) (μN n) :=
-    hI.norm.congr (ae_of_all _ fun x => by
-      simp only [norm_mul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (Φ x))])
-  rw [integral_cube_cons' hIa]
-  simp only [Fin.cons_zero]
-  rw [← integral_const_mul]
-  refine integral_mono_ae ?_ ((hu.abs.const_mul _)) ?_
-  · exact (integrable_cons_prod hIa).integral_prod_left.congr (ae_of_all _ fun t => by
-      simp only [Fin.cons_zero])
-  · filter_upwards [hmarg] with t ht
-    rw [integral_const_mul, mul_comm B]
-    exact mul_le_mul_of_nonneg_left ht (abs_nonneg _)
-
-/-- **Tonelli on the cube**: for `u ∈ L¹(0, 1)`, `u(x₀) Φ²` is integrable and
-`∫ |u(x₀)| Φ² ≤ ‖ρ̂‖ / N ∫ |u|`. -/
-theorem integrable_x0_sq {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {u : ℝ → ℝ}
-    (hu : Integrable u vol01) :
-    Integrable (fun x => u (x 0) * Φ x ^ 2) (μN n) ∧
-      ∫ x, |u (x 0)| * Φ x ^ 2 ∂μN n ≤ ‖rhoHat τ Φ‖ / (n + 1) * ∫ t, |u t| ∂vol01 := by
+/-- The marginal of `Φ²` is at most `‖ρ̂‖ / N`. -/
+lemma marg_sq_le_rhoHat {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) :
+    ∀ᵐ t ∂vol01, ∫ y in Cube' n, Φ (Fin.cons t y) ^ 2 ≤ ‖rhoHat τ Φ‖ / (n + 1) := by
   have hN : (0 : ℝ) < n + 1 := by positivity
-  refine integrable_x0_sq_of hΦ.1 ?_ hu
   filter_upwards [ae_ext_rhoHat hΦ, ae_restrict_mem measurableSet_Ioo] with t h1 ht
   have hb : iccExt (rhoHat τ Φ) t ≤ ‖rhoHat τ Φ‖ := (le_abs_self _).trans (Box.abs_ext_le _ _)
   rw [h1] at hb
@@ -361,12 +299,13 @@ theorem integrable_x0_sq {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {u : ℝ 
   simp only [rhoN, marg] at hb
   linarith
 
-lemma integral_xk_ae {G : Cfg n → ℝ} (hG : ∀ σ, ∀ᵐ x ∂μN n, G (pm σ x) = G x) (g : ℝ → ℝ)
-    (k : Fin (n + 1)) : ∫ x, g (x k) * G x ∂μN n = ∫ x, g (x 0) * G x ∂μN n := by
-  rw [← integral_pm (Equiv.swap 0 k) (fun x => g (x 0) * G x)]
-  refine integral_congr_ae ?_
-  filter_upwards [hG (Equiv.swap 0 k)] with x hx
-  simp only [pm_apply, Equiv.swap_apply_left, hx]
+/-- **Tonelli on the cube**: for `u ∈ L¹(0, 1)`, `u(x₀) Φ²` is integrable and
+`∫ |u(x₀)| Φ² ≤ ‖ρ̂‖ / N ∫ |u|`. -/
+theorem integrable_x0_sq {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {u : ℝ → ℝ}
+    (hu : Integrable u vol01) :
+    Integrable (fun x => u (x 0) * Φ x ^ 2) (μN n) ∧
+      ∫ x, |u (x 0)| * Φ x ^ 2 ∂μN n ≤ ‖rhoHat τ Φ‖ / (n + 1) * ∫ t, |u t| ∂vol01 :=
+  integrable_x0_sq_of hΦ.1 (marg_sq_le_rhoHat hΦ) hu
 
 lemma mem_mul_sym {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {χ : Cfg n → ℝ} (hχ : ContDiff ℝ 1 χ)
     (hχs : ∀ σ x, χ (pm σ x) = χ x) : (fun x => χ x * Φ x) ∈ DomW τ n := by
@@ -375,128 +314,10 @@ lemma mem_mul_sym {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {χ : Cfg n → 
   filter_upwards [hΦ.2.2 σ trivial] with x hx
   simp only [hχs, hx]; ring
 
-lemma sq_sym_ae_of {Φ : Cfg n → ℝ} (hs : ∀ σ, ∀ᵐ x ∂μN n, Φ (pm σ x) = ch τ σ * Φ x)
-    {χ : Cfg n → ℝ} (hχs : ∀ σ x, χ (pm σ x) = χ x) (σ : Equiv.Perm (Fin (n + 1))) :
-    ∀ᵐ x ∂μN n, χ (pm σ x) * Φ (pm σ x) ^ 2 = χ x * Φ x ^ 2 := by
-  filter_upwards [hs σ] with x hx
-  rw [hχs, hx, mul_pow, sq (ch τ σ), ch_mul_self, one_mul]
-
 lemma sq_sym_ae {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {χ : Cfg n → ℝ}
     (hχs : ∀ σ x, χ (pm σ x) = χ x) (σ : Equiv.Perm (Fin (n + 1))) :
     ∀ᵐ x ∂μN n, χ (pm σ x) * Φ (pm σ x) ^ 2 = χ x * Φ x ^ 2 :=
   sq_sym_ae_of (fun σ => hΦ.2.2 σ trivial) hχs σ
-
-/-- **The mixed density against an `L¹` weight**:
-`∫ e ρ̂(Φ, χΦ) = N ∫ e(x₀) χ Φ²` for a bounded symmetric `C¹` function `χ`. -/
-theorem int_rhoHat2_L1 (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n)
-    {χ : Cfg n → ℝ} (hχ : ContDiff ℝ 1 χ) {Cχ : ℝ} (hχb : ∀ x, |χ x| ≤ Cχ)
-    (hχs : ∀ σ x, χ (pm σ x) = χ x) {e : ℝ → ℝ} (he : Integrable e vol01) :
-    ∫ t, e t * iccExt (rhoHat2 τ Φ (fun x => χ x * Φ x)) t ∂vol01 =
-      (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n := by
-  have hN : (0 : ℝ) < n + 1 := by positivity
-  have hCχ : 0 ≤ Cχ := (abs_nonneg _).trans (hχb 0)
-  have hχΦ := mem_mul_sym hΦ hχ hχs
-  set p := rhoHat2 τ Φ (fun x => χ x * Φ x)
-  have hG := sq_sym_ae hΦ hχs
-  -- integrability of `u(x₀) χ Φ²` for `u ∈ L¹`
-  have hint : ∀ {u : ℝ → ℝ}, Integrable u vol01 → Integrable (fun x => u (x 0) * (χ x * Φ x ^ 2))
-      (μN n) := fun {u} hu => by
-    have := (integrable_x0_sq hΦ hu).1.bdd_mul (c := Cχ) hχ.continuous.aestronglyMeasurable
-      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact hχb x)
-    exact this.congr (ae_of_all _ fun x => by ring)
-  -- the identity for continuous compactly supported weights
-  have hcont : ∀ (v : ℝ → ℝ), Continuous v → HasCompactSupport v →
-      ∫ t, v t * iccExt p t ∂vol01 = (n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n := by
-    intro v hv hvs
-    obtain ⟨Cv, hCv⟩ := hv.bounded_above_of_compact_support hvs
-    have h1 : ∫ t, v t * iccExt p t ∂vol01 = ∫ t, iccExt (fP hv) t * iccExt p t ∂vol01 :=
-      integral_congr_ae (by
-        filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-        rw [ext_fP hv (Ioo_subset_Icc_self ht)])
-    rw [h1, int_rhoHat2 hw hΦ hχΦ]
-    change ∫ x, LN n (fP hv) x * (Φ x * (χ x * Φ x)) ∂μN n = _
-    have hGi : Integrable (fun x => χ x * Φ x ^ 2) (μN n) :=
-      (int_sq hΦ.1).bdd_mul hχ.continuous.aestronglyMeasurable (ae_of_all _ fun x => by
-        rw [Real.norm_eq_abs]; exact hχb x)
-    have hb : ∀ t, ‖iccExt (fP hv) t‖ ≤ ‖fP hv‖ := fun t => by
-      rw [Real.norm_eq_abs]; exact Box.abs_ext_le _ _
-    have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt (fP hv) (x k) * (χ x * Φ x ^ 2))
-        (μN n) := fun k =>
-      hGi.bdd_mul ((continuous_iccExt _).comp (continuous_apply k)).aestronglyMeasurable
-        (ae_of_all _ fun x => hb _)
-    have e1 : (fun x => LN n (fP hv) x * (Φ x * (χ x * Φ x))) =
-        fun x => ∑ k, iccExt (fP hv) (x k) * (χ x * Φ x ^ 2) := by
-      funext x
-      change (∑ k, iccExt (fP hv) (x k)) * _ = _
-      rw [Finset.sum_mul]; congr 1; funext k; ring
-    rw [e1, integral_finsetSum _ fun k _ => hk k]
-    simp only [integral_xk_ae (G := fun x => χ x * Φ x ^ 2) hG (iccExt (fP hv)), Finset.sum_const,
-      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    push_cast
-    congr 1
-    refine integral_congr_ae ?_
-    filter_upwards [ae_cube_x0] with x hx
-    rw [ext_fP hv hx]
-  -- approximation of `L¹` weights
-  have hpb : ∀ t, |iccExt p t| ≤ ‖p‖ := fun t => Box.abs_ext_le _ _
-  have hint1 : ∀ {u : ℝ → ℝ}, Integrable u vol01 → Integrable (fun t => u t * iccExt p t) vol01 :=
-    fun hu => (hu.bdd_mul (c := ‖p‖) (continuous_iccExt p).aestronglyMeasurable
-      (ae_of_all _ fun t => by rw [Real.norm_eq_abs]; exact hpb t)).congr
-        (ae_of_all _ fun t => by ring)
-  set K := ‖p‖ + Cχ * ‖rhoHat τ Φ‖
-  have hK0 : 0 ≤ K := by positivity
-  have hbound : ∀ j : ℕ, |∫ t, e t * iccExt p t ∂vol01 -
-      (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n| ≤ K * (1 / ((j : ℝ) + 1)) := by
-    intro j
-    obtain ⟨v, hvs, hvl, hvc, hvi⟩ := Integrable.exists_hasCompactSupport_integral_sub_le he
-      (by positivity : (0 : ℝ) < 1 / ((j : ℝ) + 1))
-    have hev : Integrable (fun t => e t - v t) vol01 := he.sub hvi
-    have hl : |∫ t, e t * iccExt p t ∂vol01 - ∫ t, v t * iccExt p t ∂vol01| ≤ ‖p‖ * (1 / ((j : ℝ) + 1)) := by
-      rw [← integral_sub (hint1 he) (hint1 hvi)]
-      calc |∫ t, (e t * iccExt p t - v t * iccExt p t) ∂vol01| ≤ ∫ t, ‖p‖ * ‖e t - v t‖ ∂vol01 := by
-            rw [← Real.norm_eq_abs]
-            refine norm_integral_le_of_norm_le (hev.norm.const_mul _) (ae_of_all _ fun t => ?_)
-            rw [← sub_mul, Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, mul_comm]
-            exact mul_le_mul_of_nonneg_right (hpb t) (abs_nonneg _)
-        _ ≤ ‖p‖ * (1 / ((j : ℝ) + 1)) := by
-            rw [integral_const_mul]; exact mul_le_mul_of_nonneg_left hvl (norm_nonneg _)
-    have hr : |(n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n -
-        (n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n| ≤
-          Cχ * ‖rhoHat τ Φ‖ * (1 / ((j : ℝ) + 1)) := by
-      rw [← mul_sub, ← integral_sub (hint he) (hint hvi), abs_mul, abs_of_pos hN]
-      have hT := (integrable_x0_sq hΦ hev).2
-      have hbd : |∫ x, (e (x 0) * (χ x * Φ x ^ 2) - v (x 0) * (χ x * Φ x ^ 2)) ∂μN n| ≤
-          Cχ * ∫ x, |e (x 0) - v (x 0)| * Φ x ^ 2 ∂μN n := by
-        rw [← Real.norm_eq_abs, ← integral_const_mul]
-        refine norm_integral_le_of_norm_le (((integrable_x0_sq hΦ hev).1.norm).const_mul Cχ
-          |>.congr (ae_of_all _ fun x => by
-            simp only [norm_mul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (Φ x))])) ?_
-        refine ae_of_all _ fun x => ?_
-        rw [← sub_mul, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg (Φ x))]
-        nlinarith [hχb x, abs_nonneg (e (x 0) - v (x 0)), sq_nonneg (Φ x), abs_nonneg (χ x),
-          mul_nonneg (abs_nonneg (e (x 0) - v (x 0))) (sq_nonneg (Φ x))]
-      calc (n + 1) * |∫ x, (e (x 0) * (χ x * Φ x ^ 2) - v (x 0) * (χ x * Φ x ^ 2)) ∂μN n|
-          ≤ (n + 1) * (Cχ * (‖rhoHat τ Φ‖ / (n + 1) * ∫ t, |e t - v t| ∂vol01)) :=
-            mul_le_mul_of_nonneg_left (hbd.trans (mul_le_mul_of_nonneg_left hT hCχ)) hN.le
-        _ = Cχ * ‖rhoHat τ Φ‖ * ∫ t, ‖e t - v t‖ ∂vol01 := by
-            simp only [Real.norm_eq_abs]; field_simp
-        _ ≤ Cχ * ‖rhoHat τ Φ‖ * (1 / ((j : ℝ) + 1)) :=
-            mul_le_mul_of_nonneg_left hvl (by positivity)
-    rw [hcont v hvc hvs] at hl
-    calc _ ≤ |∫ t, e t * iccExt p t ∂vol01 - (n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n| +
-          |(n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n -
-            (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n| := abs_sub_le _ _ _
-      _ ≤ ‖p‖ * (1 / ((j : ℝ) + 1)) + Cχ * ‖rhoHat τ Φ‖ * (1 / ((j : ℝ) + 1)) := by
-          rw [abs_sub_comm ((n + 1) * ∫ x, v (x 0) * _ ∂μN n)]; exact add_le_add hl hr
-      _ = K * (1 / ((j : ℝ) + 1)) := by simp only [K]; ring
-  have hlim : Tendsto (fun j : ℕ => K * (1 / ((j : ℝ) + 1))) atTop (𝓝 0) := by
-    simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul K
-  have h0 := ge_of_tendsto' hlim hbound
-  have := abs_nonneg (∫ t, e t * iccExt p t ∂vol01 - (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n)
-  linarith [abs_eq_zero.1 (le_antisymm h0 this), sub_eq_zero.1 (abs_eq_zero.1
-    (le_antisymm h0 this))]
-
-/-! ### (G2) Localised test states -/
 
 /-- `∫ v ρ̂(Φ, χΦ) = N ∫ v(x₀) χ Φ²` for continuous `v`. -/
 lemma int_rhoHat2_sym (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n)
@@ -505,22 +326,19 @@ lemma int_rhoHat2_sym (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ Dom
     ∫ t, iccExt v t * iccExt (rhoHat2 τ Φ (fun x => χ x * Φ x)) t ∂vol01 =
       (n + 1) * ∫ x, iccExt v (x 0) * (χ x * Φ x ^ 2) ∂μN n := by
   rw [int_rhoHat2 hw hΦ (mem_mul_sym hΦ hχ hχs)]
-  change ∫ x, LN n v x * (Φ x * (χ x * Φ x)) ∂μN n = _
-  have hGi : Integrable (fun x => χ x * Φ x ^ 2) (μN n) :=
-    (int_sq hΦ.1).bdd_mul hχ.continuous.aestronglyMeasurable (ae_of_all _ fun x => by
-      rw [Real.norm_eq_abs]; exact hχb x)
-  have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt v (x k) * (χ x * Φ x ^ 2)) (μN n) :=
-    fun k => hGi.bdd_mul ((continuous_iccExt _).comp (continuous_apply k)).aestronglyMeasurable
-      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact Box.abs_ext_le _ _)
-  have e1 : (fun x => LN n v x * (Φ x * (χ x * Φ x))) =
-      fun x => ∑ k, iccExt v (x k) * (χ x * Φ x ^ 2) := by
-    funext x
-    change (∑ k, iccExt v (x k)) * _ = _
-    rw [Finset.sum_mul]; congr 1; funext k; ring
-  rw [e1, integral_finsetSum _ fun k _ => hk k]
-  simp only [integral_xk_ae (G := fun x => χ x * Φ x ^ 2) (sq_sym_ae hΦ hχs) (iccExt v),
-    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  push_cast; ring
+  exact integral_sum_mul_sq_sym hΦ.1 hχ.continuous hχb (sq_sym_ae hΦ hχs) v
+
+/-- **The mixed density against an `L¹` weight**:
+`∫ e ρ̂(Φ, χΦ) = N ∫ e(x₀) χ Φ²` for a bounded symmetric `C¹` function `χ`. -/
+theorem int_rhoHat2_L1 (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n)
+    {χ : Cfg n → ℝ} (hχ : ContDiff ℝ 1 χ) {Cχ : ℝ} (hχb : ∀ x, |χ x| ≤ Cχ)
+    (hχs : ∀ σ x, χ (pm σ x) = χ x) {e : ℝ → ℝ} (he : Integrable e vol01) :
+    ∫ t, e t * iccExt (rhoHat2 τ Φ (fun x => χ x * Φ x)) t ∂vol01 =
+      (n + 1) * ∫ x, e (x 0) * (χ x * Φ x ^ 2) ∂μN n :=
+  integral_mul_eq_of_forall_C01 hΦ.1 hχ.continuous hχb (marg_sq_le_rhoHat hΦ)
+    (int_rhoHat2_sym hw hΦ hχ hχb hχs) he
+
+/-! ### (G2) Localised test states -/
 
 /-- If `χ` vanishes unless all coordinates are in `[a, 1 - a]`, then `ρ̂(Φ, χΦ)` vanishes outside
 `[a, 1 - a]`. -/
