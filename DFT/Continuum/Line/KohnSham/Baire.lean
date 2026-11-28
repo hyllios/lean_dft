@@ -5,6 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.KohnSham.Basic
 import DFT.Continuum.Line.KohnSham.Prim
+import ForMathlib.Topology.Baire.NowhereDense
 
 /-!
 # Second differences of densities and tents
@@ -16,6 +17,10 @@ The tools for the Baire-category arguments of `Line/KohnSham/Meagre`, `Line/Kohn
 * `sq_prim_sub_le`, `integral_sq_le_mu1`: Cauchy–Schwarz for the primitive.
 * `tentF` and its lemmas; `exists_tent_L2`, `exists_tent_L2'`: the tent as a primitive.
 * `D2_perturb`: the second difference at the apex of a tent added to a density.
+* `D2Set ω h₀`: densities with second differences at most `ω h` for `h ≤ h₀`, closed
+  (`isClosed_D2Set`); **`exists_not_D2Set`**, `isNowhereDense_D2Set`: empty interior in `SN n` as
+  soon as `ω(h) = o(√h)` (`tendsto_mul_rpow_div_sqrt` covers `ω(h) = L hᵖ`, `p > 1/2`).
+* `prim_sq_eq_of_profile`: a density with a continuous profile `K` has `(prim x)² = K`.
 -/
 
 namespace DFT.Continuum.Line
@@ -327,5 +332,255 @@ lemma integral_sq_le_mu1 (x : L2I) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (h
   rw [norm_sq_L2I, intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo]
   exact setIntegral_mono_set (show IntegrableOn _ (Ioo (0 : ℝ) 1) volume from integrable_sq_L2I x)
     (ae_of_all _ fun s => sq_nonneg _) (LE.le.eventuallySubset (Ioo_subset_Ioo ha hb))
+
+/-! ### The closed sets `D2Set ω h₀` -/
+
+/-- Densities `ρ_f = (prim f)²` whose second differences are at most `ω h` for `0 ≤ h ≤ h₀`. -/
+def D2Set (ω : ℝ → ℝ) (h₀ : ℝ) : Set L2I :=
+  {f | ∀ t h : ℝ, 0 ≤ h → h ≤ h₀ → 0 ≤ t - h → t + h ≤ 1 →
+    |D2 (fun s => prim f s ^ 2) t h| ≤ ω h}
+
+lemma isClosed_D2Set (ω : ℝ → ℝ) (h₀ : ℝ) : IsClosed (D2Set ω h₀) := by
+  have e : D2Set ω h₀ = ⋂ t : ℝ, ⋂ h : ℝ, {f : L2I | 0 ≤ h → h ≤ h₀ → 0 ≤ t - h →
+      t + h ≤ 1 → |D2 (fun s => prim f s ^ 2) t h| ≤ ω h} := by
+    ext f; simp [D2Set]
+  rw [e]
+  refine isClosed_iInter fun t => isClosed_iInter fun h => ?_
+  by_cases hc : 0 ≤ h ∧ h ≤ h₀ ∧ 0 ≤ t - h ∧ t + h ≤ 1
+  · obtain ⟨h0, hk, h1, h2⟩ := hc
+    have m1 : t + h ∈ Icc (0 : ℝ) 1 := ⟨by linarith, h2⟩
+    have m2 : t ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
+    have m3 : t - h ∈ Icc (0 : ℝ) 1 := ⟨h1, by linarith⟩
+    have e2 : {f : L2I | 0 ≤ h → h ≤ h₀ → 0 ≤ t - h → t + h ≤ 1 →
+        |D2 (fun s => prim f s ^ 2) t h| ≤ ω h} =
+        {f : L2I | |D2 (fun s => prim f s ^ 2) t h| ≤ ω h} := by
+      ext f; exact ⟨fun H => H h0 hk h1 h2, fun H _ _ _ _ => H⟩
+    rw [e2]
+    refine isClosed_le ?_ continuous_const
+    simp only [D2]
+    exact continuous_abs.comp ((((continuous_prim_at m1).pow 2).sub
+      (((continuous_prim_at m2).pow 2).const_mul 2)).add ((continuous_prim_at m3).pow 2))
+  · have e2 : {f : L2I | 0 ≤ h → h ≤ h₀ → 0 ≤ t - h → t + h ≤ 1 →
+        |D2 (fun s => prim f s ^ 2) t h| ≤ ω h} = univ := by
+      ext f
+      simp only [mem_ofPred_eq, mem_univ, iff_true]
+      intro h0 hk h1 h2
+      exact absurd ⟨h0, hk, h1, h2⟩ hc
+    rw [e2]; exact isClosed_univ
+
+/-- `L hᵖ / √h → 0` as `h → 0⁺` for `p > 1/2`. -/
+lemma tendsto_mul_rpow_div_sqrt {L p : ℝ} (hp : 1 / 2 < p) :
+    Tendsto (fun h => L * h ^ p / √h) (𝓝[>] 0) (𝓝 0) := by
+  have hc : Tendsto (fun h : ℝ => L * h ^ (p - 1 / 2)) (𝓝 0) (𝓝 (L * 0 ^ (p - 1 / 2))) :=
+    ((Real.continuousAt_rpow_const 0 (p - 1 / 2) (Or.inr (by linarith))).tendsto).const_mul L
+  rw [Real.zero_rpow (by linarith), mul_zero] at hc
+  refine (hc.mono_left nhdsWithin_le_nhds).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with h (hh : 0 < h)
+  rw [Real.sqrt_eq_rpow, mul_div_assoc, Real.rpow_sub hh]
+
+/-! ### Empty interior -/
+
+/-- **Empty interior** as soon as `ω(h) = o(√h)`: a tent of width `w` and height
+`δ = √w (√m + √w)`, `m = max (ω w / √w) 0`, beats `ω(w)` at its apex and costs `O(δ/√w)` in
+`L²`. -/
+theorem exists_not_D2Set {n : ℕ} {ω : ℝ → ℝ} {h₀ : ℝ} (hh₀ : 0 < h₀)
+    (hω : Tendsto (fun h => ω h / √h) (𝓝[>] 0) (𝓝 0))
+    {x : L2I} (hx : x ∈ SN n) (hxB : x ∈ D2Set ω h₀) {ε : ℝ} (hε : 0 < ε) :
+    ∃ y ∈ SN n, ‖y - x‖ < ε ∧ y ∉ D2Set ω h₀ := by
+  set g := prim x
+  have hN : ∫ t, g t ^ 2 ∂vol01 = n + 1 := hx.2
+  set N : ℝ := n + 1
+  have hNp : 0 < N := by positivity
+  obtain ⟨t0, ht0, hg0⟩ : ∃ t0 ∈ Ioo (0 : ℝ) 1, g t0 ≠ 0 := by
+    by_contra hcon
+    push Not at hcon
+    have : ∫ t, g t ^ 2 ∂vol01 = 0 :=
+      setIntegral_eq_zero_of_forall_eq_zero fun t ht => by simp [hcon t ht]
+    linarith
+  set γ := g t0
+  have hγ : 0 < |γ| := abs_pos.2 hg0
+  set M := ‖x‖
+  set c2 := min t0 (1 - t0) / 2
+  have hmin : 0 < min t0 (1 - t0) := lt_min ht0.1 (by linarith [ht0.2])
+  have hc2 : 0 < c2 := by simp only [c2]; positivity
+  have hc2t : c2 ≤ t0 := by simp only [c2]; linarith [min_le_left t0 (1 - t0)]
+  have hc2s : c2 ≤ 1 - t0 := by simp only [c2]; linarith [min_le_right t0 (1 - t0)]
+  -- the normalised perturbation `z ↦ √(N / J(x + z)) (x + z)` is continuous at `0`
+  have hJc : Continuous fun z : L2I => ∫ t, prim (x + z) t ^ 2 ∂vol01 :=
+    continuous_int_prim_sq.comp (continuous_const.add continuous_id)
+  have hJ0 : ∫ t, prim (x + 0) t ^ 2 ∂vol01 = N := by rw [add_zero]; exact hN
+  have hYc : ContinuousAt
+      (fun z : L2I => √(N / ∫ t, prim (x + z) t ^ 2 ∂vol01) • (x + z)) 0 :=
+    ((continuous_const.continuousAt.div hJc.continuousAt (by rw [hJ0]; exact hNp.ne')).sqrt).smul
+      (continuous_const.add continuous_id).continuousAt
+  have hev : ∀ᶠ z in 𝓝 (0 : L2I), N / 2 < ∫ t, prim (x + z) t ^ 2 ∂vol01 ∧
+      ∫ t, prim (x + z) t ^ 2 ∂vol01 < 2 * N ∧
+      ‖√(N / ∫ t, prim (x + z) t ^ 2 ∂vol01) • (x + z) - x‖ < ε := by
+    have h1 := hJc.continuousAt (x := 0)
+    rw [ContinuousAt, hJ0] at h1
+    have hY0 : √(N / ∫ t, prim (x + 0) t ^ 2 ∂vol01) • (x + 0) = x := by
+      rw [hJ0, div_self hNp.ne', Real.sqrt_one, one_smul, add_zero]
+    have h2 : Tendsto (fun z : L2I => √(N / ∫ t, prim (x + z) t ^ 2 ∂vol01) • (x + z)) (𝓝 0)
+        (𝓝 x) := by
+      convert hYc.tendsto using 2
+      exact hY0.symm
+    have hN2 : N / 2 < N := by linarith
+    have hN3 : N < 2 * N := by linarith
+    filter_upwards [h1.eventually (Ioo_mem_nhds hN2 hN3),
+      h2.eventually (Metric.ball_mem_nhds x hε)] with z hz1 hz2
+    exact ⟨hz1.1, hz1.2, by rwa [dist_eq_norm] at hz2⟩
+  obtain ⟨η, hη, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  -- the width `w`
+  set m : ℝ → ℝ := fun w => max (ω w / √w) 0
+  have hm : Tendsto m (𝓝[>] 0) (𝓝 0) := by
+    simpa using hω.max (tendsto_const_nhds (x := (0 : ℝ)))
+  have hs : Tendsto (fun w : ℝ => √w) (𝓝[>] 0) (𝓝 0) := by
+    have := Real.continuous_sqrt.tendsto 0
+    rw [Real.sqrt_zero] at this
+    exact this.mono_left nhdsWithin_le_nhds
+  have hsm : Tendsto (fun w => √(m w)) (𝓝[>] 0) (𝓝 0) := by
+    have := (Real.continuous_sqrt.tendsto 0).comp hm
+    rwa [Real.sqrt_zero] at this
+  have hA : Tendsto (fun w => √2 * (√(m w) + √w)) (𝓝[>] 0) (𝓝 0) := by
+    simpa using (hsm.add hs).const_mul √2
+  have hid : Tendsto (fun w : ℝ => w) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+  have hB : Tendsto (fun w => √w * m w + 2 * w * M ^ 2) (𝓝[>] 0) (𝓝 0) := by
+    simpa using (hs.mul hm).add ((hid.const_mul 2).mul_const (M ^ 2))
+  have hev2 : ∀ᶠ w in 𝓝[>] (0 : ℝ), w < c2 ∧ w < h₀ ∧ √2 * (√(m w) + √w) < η ∧
+      √(m w) < 2 * |γ| / 3 ∧ √w * m w + 2 * w * M ^ 2 < |γ| ^ 2 :=
+    (hid.eventually (gt_mem_nhds hc2)).and ((hid.eventually (gt_mem_nhds hh₀)).and
+      ((hA.eventually (gt_mem_nhds hη)).and ((hsm.eventually (gt_mem_nhds (by positivity))).and
+        (hB.eventually (gt_mem_nhds (by positivity))))))
+  obtain ⟨w, ⟨hwc, hwh, hwη, hw3, hwB⟩, hw⟩ := (hev2.and self_mem_nhdsWithin).exists
+  have hw : 0 < w := hw
+  have hsw : 0 < √w := Real.sqrt_pos.2 hw
+  have hm0 : 0 ≤ m w := le_max_right _ _
+  have hwt0 : w ≤ t0 := by linarith
+  have hw1 : w ≤ 1 - t0 := by linarith
+  obtain ⟨q, hq1, hqp, hqn⟩ := exists_tent_L2' hw hwt0 hw1
+  -- the height `δ`
+  set sg : ℝ := if 0 < γ then 1 else -1
+  have hsg : |sg| = 1 := by simp only [sg]; split_ifs <;> simp
+  have hsgγ : sg * γ = |γ| := by
+    simp only [sg]; split_ifs with h
+    · rw [one_mul, abs_of_pos h]
+    · have : γ < 0 := lt_of_le_of_ne (not_lt.1 h) hg0
+      rw [abs_of_neg this]; ring
+  set da := √w * (√(m w) + √w)
+  have hda : 0 < da := by positivity
+  set δ := sg * da
+  have hδabs : |δ| = da := by simp only [δ]; rw [abs_mul, hsg, one_mul, abs_of_pos hda]
+  have hδγ : δ * γ = da * |γ| := by simp only [δ]; rw [← hsgγ]; ring
+  have hq : ‖q‖ ≤ √2 / √w := by
+    have : ‖q‖ ^ 2 ≤ (√2 / √w) ^ 2 := by
+      rw [div_pow, Real.sq_sqrt (by norm_num), Real.sq_sqrt hw.le]; exact hqn
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 this
+  have hz : dist (δ • q) 0 < η := by
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, hδabs]
+    calc da * ‖q‖ ≤ da * (√2 / √w) := mul_le_mul_of_nonneg_left hq hda.le
+      _ = √2 * (√(m w) + √w) := by simp only [da]; field_simp
+      _ < η := hwη
+  obtain ⟨hJl, hJu, hclose⟩ := hball hz
+  set J := ∫ t, prim (x + δ • q) t ^ 2 ∂vol01
+  have hJpos : 0 < J := by linarith
+  set lam := √(N / J)
+  have hlam2 : lam ^ 2 = N / J := Real.sq_sqrt (by positivity)
+  have hlam2' : 1 / 2 ≤ lam ^ 2 := by rw [hlam2, le_div_iff₀ hJpos]; linarith
+  set y : L2I := lam • (x + δ • q)
+  have hySN : y ∈ SN n := by
+    refine ⟨?_, ?_⟩
+    · simp only [y]
+      rw [prim_smul _ _ ⟨zero_le_one, le_rfl⟩, prim_add _ _ ⟨zero_le_one, le_rfl⟩,
+        prim_smul _ _ ⟨zero_le_one, le_rfl⟩, hx.1, hq1]
+      ring
+    · have : ∫ t, prim y t ^ 2 ∂vol01 = lam ^ 2 * J := by
+        rw [← integral_const_mul]
+        refine setIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
+        simp only [y]
+        rw [prim_smul _ _ (Ioo_subset_Icc_self ht)]
+        ring
+      rw [this, hlam2, div_mul_cancel₀ _ hJpos.ne']
+  refine ⟨y, hySN, hclose, fun hyB => ?_⟩
+  -- the violation at the apex, `h = w`
+  have ht1 : 0 ≤ t0 - w := by linarith
+  have ht2 : t0 + w ≤ 1 := by linarith
+  have hD := hxB t0 w hw.le hwh.le ht1 ht2
+  have hyD := hyB t0 w hw.le hwh.le ht1 ht2
+  have key := D2_perturb (lam := lam) (δ := δ) hw hw le_rfl ht1 ht2 hqp hg0 hlam2' hD
+  set S := ∫ s in (t0 - w)..(t0 + w), (x : ℝ → ℝ) s ^ 2
+  have hS : S ≤ M ^ 2 := integral_sq_le_mu1 x ht1 (by linarith) ht2
+  have hωm : ω w ≤ √w * m w := by
+    have : ω w / √w ≤ m w := le_max_left _ _
+    rw [div_le_iff₀ hsw] at this; linarith
+  have hsmall : ω w + 2 * (w * S) ≤ |γ| ^ 2 := by
+    have := mul_le_mul_of_nonneg_left hS hw.le
+    linarith
+  have hviol : 3 * ω w < 2 * |γ| * da := by
+    have hsm0 : 0 ≤ √(m w) := Real.sqrt_nonneg _
+    have hsq : √(m w) * √(m w) = m w := Real.mul_self_sqrt hm0
+    have e : 3 * (√w * m w) = √w * √(m w) * (3 * √(m w)) := by
+      linear_combination (-3 * √w) * hsq
+    have h1 : 3 * (√w * m w) ≤ 2 * |γ| * (√w * √(m w)) := by
+      rw [e]
+      calc √w * √(m w) * (3 * √(m w)) ≤ √w * √(m w) * (2 * |γ|) :=
+            mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hsw.le hsm0)
+        _ = 2 * |γ| * (√w * √(m w)) := by ring
+    have h2 : 2 * |γ| * (√w * √(m w)) < 2 * |γ| * da := by
+      have h3 : √w * √(m w) < √w * (√(m w) + √w) := mul_lt_mul_of_pos_left (by linarith) hsw
+      exact mul_lt_mul_of_pos_left h3 (by positivity)
+    linarith
+  have hA4 : 4 * (δ * prim x t0) / w * w = 4 * (da * |γ|) := by
+    change 4 * (δ * γ) / w * w = _
+    rw [hδγ]; field_simp
+  rw [hA4, hδabs] at key
+  have herr : da * (ω w + 2 * (w * S)) / |prim x t0| ≤ da * |γ| := by
+    change da * (ω w + 2 * (w * S)) / |γ| ≤ _
+    rw [div_le_iff₀ hγ]
+    have := mul_le_mul_of_nonneg_left hsmall hda.le
+    nlinarith
+  change |D2 (fun s => prim (lam • (x + δ • q)) s ^ 2) t0 w| ≤ ω w at hyD
+  have hpos : 0 < da * |γ| := mul_pos hda hγ
+  linarith
+
+/-- **The sets `D2Set ω h₀` are nowhere dense in `SN n`** when `ω(h) = o(√h)`. -/
+lemma isNowhereDense_D2Set {n : ℕ} {ω : ℝ → ℝ} {h₀ : ℝ} (hh₀ : 0 < h₀)
+    (hω : Tendsto (fun h => ω h / √h) (𝓝[>] 0) (𝓝 0)) :
+    IsNowhereDense (Subtype.val ⁻¹' D2Set ω h₀ : Set (SN n)) :=
+  ((isClosed_D2Set ω h₀).preimage continuous_subtype_val).isNowhereDense_of_forall_exists_notMem
+    fun x hx ε hε => by
+      obtain ⟨y, hy, hyx, hyB⟩ := exists_not_D2Set hh₀ hω x.2 hx hε
+      exact ⟨⟨y, hy⟩, by rw [Subtype.dist_eq, dist_eq_norm]; exact hyx, hyB⟩
+
+/-- A density given by a continuous profile `K` vanishing at the walls has `(prim x)² = K` on
+`[0,1]`. -/
+lemma prim_sq_eq_of_profile {n : ℕ} (x : SN n) {K : ℝ → ℝ} (hK : ContinuousOn K (Icc 0 1))
+    (hK0 : K 0 = 0) (hK1 : K 1 = 0) (hρ : rhoF x = fun u => ∫ t, iccExt u t * K t ∂vol01) :
+    ∀ t ∈ Icc (0 : ℝ) 1, prim (x : L2I) t ^ 2 = K t := by
+  set Kc : ℝ → ℝ := fun t => K (projIcc (0 : ℝ) 1 zero_le_one t)
+  have hKcc : Continuous Kc :=
+    hK.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+      fun t => (projIcc _ _ _ t).2
+  have hc := H10.continuous_clamp (h10_prim x.2.1)
+  have he := eqOn_of_integral_pot (f := fun t => H10.clamp (prim (x : L2I)) t ^ 2) (g := Kc)
+    (hc.pow 2) hKcc fun u => by
+      have h1 := congrFun hρ u
+      change ∫ t, iccExt u t * prim (x : L2I) t ^ 2 ∂vol01 = ∫ t, iccExt u t * K t ∂vol01 at h1
+      have h2 : ∫ t in Ioo (0 : ℝ) 1, iccExt u t * H10.clamp (prim (x : L2I)) t ^ 2 =
+          ∫ t, iccExt u t * prim (x : L2I) t ^ 2 ∂vol01 :=
+        setIntegral_congr_fun measurableSet_Ioo fun t ht => by
+          simp only [H10.clamp_eq (Ioo_subset_Icc_self ht)]
+      have h3 : ∫ t in Ioo (0 : ℝ) 1, iccExt u t * Kc t = ∫ t, iccExt u t * K t ∂vol01 :=
+        setIntegral_congr_fun measurableSet_Ioo fun t ht => by
+          simp only [Kc, projIcc_of_mem _ (Ioo_subset_Icc_self ht)]
+      rw [h2, h3, h1]
+  intro t ⟨h0, h1⟩
+  rcases eq_or_lt_of_le h0 with rfl | h0
+  · rw [prim_zero, hK0]; ring
+  rcases eq_or_lt_of_le h1 with rfl | h1
+  · rw [x.2.1, hK1]; ring
+  have := he ⟨h0, h1⟩
+  simp only [H10.clamp_eq (⟨h0.le, h1.le⟩ : t ∈ Icc (0 : ℝ) 1), Kc,
+    projIcc_of_mem _ (⟨h0.le, h1.le⟩ : t ∈ Icc (0 : ℝ) 1)] at this
+  exact this
 
 end DFT.Continuum.Line

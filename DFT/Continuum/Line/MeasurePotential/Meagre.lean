@@ -112,17 +112,11 @@ lemma mem_BsetL_of_MeasDensN {x : SN n} (h : MeasDensN x) :
     _ ≤ L * h := mul_le_mul_of_nonneg_right hL h0
 
 /-- `BsetL L 0` in `SN n`. -/
-def BsetLS (n : ℕ) (L : ℝ) : Set (SN n) := Subtype.val ⁻¹' BsetL L 0
+noncomputable def BsetLS (n : ℕ) (L : ℝ) : Set (SN n) := Subtype.val ⁻¹' BsetL L 0
 
-lemma isNowhereDense_BsetLS {L : ℝ} (hL : 0 ≤ L) : IsNowhereDense (BsetLS n L) := by
-  have hcl : IsClosed (BsetLS n L) := (isClosed_BsetL L 0).preimage continuous_subtype_val
-  rw [IsNowhereDense, hcl.closure_eq]
-  refine eq_empty_iff_forall_notMem.2 fun x hx => ?_
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 isOpen_interior x hx
-  obtain ⟨y, hy, hyx, hyB⟩ := exists_not_BsetL hL 0 x.2 (interior_subset hx : x ∈ BsetLS n L) hε
-  have hyb : (⟨y, hy⟩ : SN n) ∈ Metric.ball x ε := by
-    rw [Metric.mem_ball, Subtype.dist_eq, dist_eq_norm]; exact hyx
-  exact hyB (show (⟨y, hy⟩ : SN n) ∈ BsetLS n L from interior_subset (hball hyb))
+lemma isNowhereDense_BsetLS {L : ℝ} (_hL : 0 ≤ L) : IsNowhereDense (BsetLS n L) :=
+  isNowhereDense_D2Set (by positivity)
+    (by simpa using tendsto_mul_rpow_div_sqrt (L := L) (p := 1) (by norm_num))
 
 /-- **Measure-`v`-representable densities are meagre**: in the space of `N`-representable
 densities, `N` times the ground-state densities of one particle in measure potentials (one

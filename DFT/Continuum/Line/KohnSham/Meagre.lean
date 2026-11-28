@@ -21,10 +21,9 @@ ground-state densities are too regular. With distributional potentials (`H⁻¹`
 
 The proof:
 * `D2_bound_of_C2`: a `C²` function has second differences `|K(t+h) - 2K(t) + K(t-h)| ≤ L h²`;
-* `Cond L`: densities with that bound, closed in `L²` (`isClosed_Cond`);
-* `exists_not_Cond`: **empty interior.** Add a small tentF of width `w` to `g = √ρ` at a point
-  where `g ≠ 0` and renormalise. The second difference at the apex picks up a term of order `h/w`,
-  while the cross terms are `O(h²) + O(h ∫_{t-h}^{t+h} g'²) = o(h)` by Cauchy–Schwarz.
+* `Cond L = D2Set (L h²) 1`: densities with that bound, closed in `L²` (`isClosed_Cond`);
+* `exists_not_Cond`: **empty interior**, from `exists_not_D2Set` (`Line/KohnSham/Baire`): add a
+  small tent to `g = √ρ` at a point where `g ≠ 0` and renormalise.
 * `meagre_C2Dens`, **`ks_meagre`**, **`ks_nonrep_dense`**, **`one_vrep_meagre`**.
 -/
 
@@ -72,36 +71,9 @@ theorem D2_bound_of_C2 {K : ℝ → ℝ} (hK : ContDiff ℝ 2 K) :
 /-! ### The closed sets `Cond L` -/
 
 /-- `ρ_f` has second differences at most `L h²` on `[0, 1]`. -/
-def Cond (L : ℝ) : Set L2I :=
-  {f | ∀ t h : ℝ, 0 ≤ h → 0 ≤ t - h → t + h ≤ 1 → |D2 (fun s => prim f s ^ 2) t h| ≤ L * h ^ 2}
+abbrev Cond (L : ℝ) : Set L2I := D2Set (fun h => L * h ^ 2) 1
 
-lemma isClosed_Cond (L : ℝ) : IsClosed (Cond L) := by
-  have e : Cond L = ⋂ t : ℝ, ⋂ h : ℝ, {f : L2I | 0 ≤ h → 0 ≤ t - h → t + h ≤ 1 →
-      |D2 (fun s => prim f s ^ 2) t h| ≤ L * h ^ 2} := by
-    ext f; simp [Cond]
-  rw [e]
-  refine isClosed_iInter fun t => isClosed_iInter fun h => ?_
-  by_cases hc : 0 ≤ h ∧ 0 ≤ t - h ∧ t + h ≤ 1
-  · obtain ⟨h0, h1, h2⟩ := hc
-    have m1 : t + h ∈ Icc (0 : ℝ) 1 := ⟨by linarith, h2⟩
-    have m2 : t ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
-    have m3 : t - h ∈ Icc (0 : ℝ) 1 := ⟨h1, by linarith⟩
-    have e2 : {f : L2I | 0 ≤ h → 0 ≤ t - h → t + h ≤ 1 →
-        |D2 (fun s => prim f s ^ 2) t h| ≤ L * h ^ 2} =
-        {f : L2I | |D2 (fun s => prim f s ^ 2) t h| ≤ L * h ^ 2} := by
-      ext f; simp [h0, h1, h2]
-    rw [e2]
-    refine isClosed_le ?_ continuous_const
-    simp only [D2]
-    exact continuous_abs.comp ((((continuous_prim_at m1).pow 2).sub
-      (((continuous_prim_at m2).pow 2).const_mul 2)).add ((continuous_prim_at m3).pow 2))
-  · have e2 : {f : L2I | 0 ≤ h → 0 ≤ t - h → t + h ≤ 1 →
-        |D2 (fun s => prim f s ^ 2) t h| ≤ L * h ^ 2} = univ := by
-      ext f
-      simp only [mem_ofPred_eq, mem_univ, iff_true]
-      intro h0 h1 h2
-      exact absurd ⟨h0, h1, h2⟩ hc
-    rw [e2]; exact isClosed_univ
+lemma isClosed_Cond (L : ℝ) : IsClosed (Cond L) := isClosed_D2Set _ _
 
 /-! ### Empty interior -/
 
@@ -109,207 +81,10 @@ variable {n : ℕ}
 
 /-- **The sets `Cond L` have empty interior in `SN n`**: every `x ∈ SN n` with `ρ_x ∈ Cond L` is a
 limit of `y ∈ SN n` with `ρ_y ∉ Cond L`. -/
-theorem exists_not_Cond {L : ℝ} (hL : 0 ≤ L) {x : L2I} (hx : x ∈ SN n) (hxL : x ∈ Cond L)
-    {ε : ℝ} (hε : 0 < ε) : ∃ y ∈ SN n, ‖y - x‖ < ε ∧ y ∉ Cond L := by
-  set g := prim x with hgdef
-  have hN : ∫ t, g t ^ 2 ∂vol01 = n + 1 := hx.2
-  have hNp : (0 : ℝ) < n + 1 := by positivity
-  -- a point where `g ≠ 0`
-  obtain ⟨t0, ht0, hg0⟩ : ∃ t0 ∈ Ioo (0 : ℝ) 1, g t0 ≠ 0 := by
-    by_contra hcon
-    push Not at hcon
-    have : ∫ t, g t ^ 2 ∂vol01 = 0 :=
-      setIntegral_eq_zero_of_forall_eq_zero fun t ht => by simp [hcon t ht]
-    linarith
-  set γ := g t0
-  set w := min t0 (1 - t0) / 2
-  have hmin : 0 < min t0 (1 - t0) := lt_min ht0.1 (by linarith [ht0.2])
-  have hw : 0 < w := by positivity
-  have hw0 : w ≤ t0 := by have := min_le_left t0 (1 - t0); simp only [w]; linarith
-  have hw1 : w ≤ 1 - t0 := by have := min_le_right t0 (1 - t0); simp only [w]; linarith
-  obtain ⟨q, hq1, hqp⟩ := exists_tent_L2 hw hw0 hw1
-  -- the perturbed family
-  set F : ℝ → L2I := fun δ => x + δ • q
-  have hFc : Continuous F := continuous_const.add (continuous_id.smul continuous_const)
-  have hFp : ∀ δ : ℝ, ∀ t ∈ Icc (0 : ℝ) 1, prim (F δ) t = g t + δ * tentF t0 w t :=
-    fun δ t ht => by simp only [F]; rw [prim_add _ _ ht, prim_smul _ _ ht, hqp t ht]
-  set J : ℝ → ℝ := fun δ => ∫ t, prim (F δ) t ^ 2 ∂vol01
-  have hJc : Continuous J := continuous_int_prim_sq.comp hFc
-  have hJ0 : J 0 = n + 1 := by simp only [J, F, zero_smul, add_zero]; exact hN
-  set lam : ℝ → ℝ := fun δ => √((n + 1) / J δ)
-  set y : ℝ → L2I := fun δ => lam δ • F δ
-  have hyc : ContinuousAt y 0 := by
-    have hl : ContinuousAt lam 0 :=
-      (continuous_const.continuousAt.div hJc.continuousAt (by rw [hJ0]; exact hNp.ne')).sqrt
-    exact hl.smul hFc.continuousAt
-  have hy0 : y 0 = x := by
-    simp only [y, lam, F, hJ0, div_self hNp.ne', Real.sqrt_one, zero_smul, add_zero, one_smul]
-  have hev1 : ∀ᶠ δ in 𝓝 (0 : ℝ), (n + 1 : ℝ) / 2 < J δ ∧ J δ < 2 * (n + 1) := by
-    have := hJc.continuousAt (x := 0)
-    rw [ContinuousAt, hJ0] at this
-    exact this.eventually (Ioo_mem_nhds (by linarith) (by linarith))
-  have hev2 : ∀ᶠ δ in 𝓝 (0 : ℝ), ‖y δ - x‖ < ε := by
-    have := hyc.tendsto
-    rw [hy0] at this
-    filter_upwards [this.eventually (Metric.ball_mem_nhds x hε)] with δ hδ
-    rwa [dist_eq_norm] at hδ
-  obtain ⟨δ0, hδ0, hball⟩ := Metric.eventually_nhds_iff.1 (hev1.and hev2)
-  set sg : ℝ := if 0 < γ then 1 else -1
-  have hsg : |sg| = 1 := by simp only [sg]; split_ifs <;> simp
-  have hsgγ : 0 < sg * γ := by
-    simp only [sg]; split_ifs with h
-    · simpa using h
-    · have : γ < 0 := lt_of_le_of_ne (not_lt.1 h) hg0
-      linarith
-  set δ := sg * (δ0 / 2)
-  have hδabs : |δ| = δ0 / 2 := by
-    simp only [δ]; rw [abs_mul, hsg, one_mul, abs_of_pos (by positivity)]
-  have hδγ : 0 < δ * γ := by
-    have : δ * γ = (sg * γ) * (δ0 / 2) := by simp only [δ]; ring
-    rw [this]; positivity
-  have hδin : dist δ 0 < δ0 := by rw [Real.dist_eq, sub_zero, hδabs]; linarith
-  obtain ⟨⟨hJl, hJu⟩, hclose⟩ := hball hδin
-  have hJpos : 0 < J δ := by linarith
-  have hlam2 : lam δ ^ 2 = (n + 1) / J δ := Real.sq_sqrt (by positivity)
-  have hlam2' : 1 / 2 ≤ lam δ ^ 2 := by
-    rw [hlam2, le_div_iff₀ hJpos]; linarith
-  have hyp : ∀ t ∈ Icc (0 : ℝ) 1, prim (y δ) t = lam δ * (g t + δ * tentF t0 w t) :=
-    fun t ht => by simp only [y]; rw [prim_smul _ _ ht, hFp δ t ht]
-  have hySN : y δ ∈ SN n := by
-    refine ⟨?_, ?_⟩
-    · simp only [y]
-      rw [prim_smul _ _ ⟨zero_le_one, le_rfl⟩]
-      simp only [F]
-      rw [prim_add _ _ ⟨zero_le_one, le_rfl⟩, prim_smul _ _ ⟨zero_le_one, le_rfl⟩, hx.1, hq1]
-      ring
-    · have : ∫ t, prim (y δ) t ^ 2 ∂vol01 = lam δ ^ 2 * J δ := by
-        rw [← integral_const_mul]
-        refine setIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
-        simp only [y]
-        rw [prim_smul _ _ (Ioo_subset_Icc_self ht)]
-        ring
-      rw [this, hlam2, div_mul_cancel₀ _ hJpos.ne']
-  -- the oscillation of `g` near `t₀`
-  set Φ : ℝ → ℝ := fun t => ∫ s in (0 : ℝ)..t, (x : ℝ → ℝ) s ^ 2
-  have hΦc : ContinuousOn Φ (Icc 0 1) := by
-    simpa [uIcc01] using ((intervalIntegrable_of_mu1 (integrable_sq_L2I x)
-      ⟨zero_le_one, le_rfl⟩).absolutelyContinuousOnInterval_intervalIntegral
-      (c := 0) (by simp)).continuousOn
-  have hσ : Tendsto (fun h => Φ (t0 + h) - Φ (t0 - h)) (𝓝 0) (𝓝 0) := by
-    have hΦt : ContinuousAt Φ t0 := hΦc.continuousAt (Icc_mem_nhds ht0.1 ht0.2)
-    have h1 : Tendsto (fun h : ℝ => t0 + h) (𝓝 0) (𝓝 t0) := by
-      exact (by fun_prop : Continuous fun h : ℝ => t0 + h).tendsto' 0 t0 (by simp)
-    have h2 : Tendsto (fun h : ℝ => t0 - h) (𝓝 0) (𝓝 t0) := by
-      exact (by fun_prop : Continuous fun h : ℝ => t0 - h).tendsto' 0 t0 (by simp)
-    simpa using (hΦt.tendsto.comp h1).sub (hΦt.tendsto.comp h2)
-  set A := 4 * (δ * γ) / w
-  have hA : 0 < A := by positivity
-  have hγabs : 0 < |γ| := abs_pos.2 hg0
-  have hR : Tendsto (fun h => 3 * L * h + |δ| * (L * h + 2 * (Φ (t0 + h) - Φ (t0 - h))) / |γ|)
-      (𝓝 0) (𝓝 0) := by
-    have := (tendsto_id.const_mul (3 * L)).add
-      ((((tendsto_id.const_mul L).add (hσ.const_mul 2)).const_mul |δ|).div_const |γ|)
-    simpa using this
-  have hev3 : ∀ᶠ h in 𝓝[>] (0 : ℝ),
-      (3 * L * h + |δ| * (L * h + 2 * (Φ (t0 + h) - Φ (t0 - h))) / |γ| < A ∧ h < w) :=
-    ((hR.eventually (gt_mem_nhds hA)).and (Iio_mem_nhds hw)).filter_mono nhdsWithin_le_nhds
-  obtain ⟨h, ⟨hRh, hhw⟩, hh0⟩ := (hev3.and self_mem_nhdsWithin).exists
-  have hh0' : 0 < h := hh0
-  refine ⟨y δ, hySN, hclose, fun hyC => ?_⟩
-  have ht1 : 0 ≤ t0 - h := by linarith
-  have ht2 : t0 + h ≤ 1 := by linarith
-  have m1 : t0 + h ∈ Icc (0 : ℝ) 1 := ⟨by linarith, ht2⟩
-  have m2 : t0 ∈ Icc (0 : ℝ) 1 := Ioo_subset_Icc_self ht0
-  have m3 : t0 - h ∈ Icc (0 : ℝ) 1 := ⟨ht1, by linarith⟩
-  have key := hyC t0 h hh0'.le ht1 ht2
-  obtain ⟨tp, tm⟩ := tent_side (t0 := t0) hw hh0'.le hhw.le
-  simp only [D2] at key
-  rw [hyp _ m1, hyp _ m2, hyp _ m3, tp, tm, tent_center t0 w] at key
-  have hD := hxL t0 h hh0'.le ht1 ht2
-  simp only [D2] at hD
-  -- notation
-  set P := g (t0 + h)
-  set R := g (t0 - h)
-  set a := 1 - h / w
-  have ha0 : 0 ≤ a := by simp only [a]; rw [sub_nonneg, div_le_one hw]; linarith
-  have ha1 : a ≤ 1 := by simp only [a]; have : 0 ≤ h / w := by positivity
-                         linarith
-  have h1a : 1 - a = h / w := by simp only [a]; ring
-  set σ := Φ (t0 + h) - Φ (t0 - h)
-  -- Cauchy–Schwarz on both sides
-  have hΦsub : ∀ {u v : ℝ}, 0 ≤ u → u ≤ v → v ≤ 1 →
-      Φ v - Φ u = ∫ s in u..v, (x : ℝ → ℝ) s ^ 2 := fun hu huv hv =>
-    intervalIntegral.integral_interval_sub_left
-      (intervalIntegrable_of_mu1 (integrable_sq_L2I x) ⟨le_trans hu huv, hv⟩)
-      (intervalIntegrable_of_mu1 (integrable_sq_L2I x) ⟨hu, huv.trans hv⟩)
-  have hmono : ∀ {u v : ℝ}, 0 ≤ u → u ≤ v → v ≤ 1 → 0 ≤ Φ v - Φ u := fun hu huv hv => by
-    rw [hΦsub hu huv hv]; exact intervalIntegral.integral_nonneg huv fun s _ => sq_nonneg _
-  have hdP : (P - γ) ^ 2 ≤ h * σ := by
-    have := sq_prim_sub_le x m2.1 (by linarith : t0 ≤ t0 + h) ht2
-    rw [← hΦsub m2.1 (by linarith) ht2, show t0 + h - t0 = h by ring] at this
-    have hm := hmono ht1 (by linarith : t0 - h ≤ t0) m2.2
-    calc (P - γ) ^ 2 ≤ h * (Φ (t0 + h) - Φ t0) := this
-      _ ≤ h * σ := by gcongr; simp only [σ]; linarith
-  have hdR : (R - γ) ^ 2 ≤ h * σ := by
-    have := sq_prim_sub_le x ht1 (by linarith : t0 - h ≤ t0) m2.2
-    rw [← hΦsub ht1 (by linarith) m2.2, show t0 - (t0 - h) = h by ring] at this
-    have hm := hmono m2.1 (by linarith : t0 ≤ t0 + h) ht2
-    calc (R - γ) ^ 2 = (γ - R) ^ 2 := by ring
-      _ ≤ h * (Φ t0 - Φ (t0 - h)) := this
-      _ ≤ h * σ := by gcongr; simp only [σ]; linarith
-  -- the cross term
-  set T := (P + δ * a) ^ 2 - 2 * (γ + δ * 1) ^ 2 + (R + δ * a) ^ 2
-  have hid : 2 * γ * ((P - γ) + (R - γ)) =
-      (P ^ 2 - 2 * γ ^ 2 + R ^ 2) - (P - γ) ^ 2 - (R - γ) ^ 2 := by ring
-  have hcross : |2 * δ * a * ((P - γ) + (R - γ))| ≤ |δ| * (L * h ^ 2 + 2 * (h * σ)) / |γ| := by
-    rw [le_div_iff₀ hγabs]
-    have e3 : |2 * δ * a * ((P - γ) + (R - γ))| * |γ| =
-        |δ| * a * |2 * γ * ((P - γ) + (R - γ))| := by
-      rw [abs_mul, abs_mul, abs_mul, abs_mul, abs_of_nonneg ha0, abs_mul, abs_mul]; ring
-    rw [e3, hid]
-    have hb : |(P ^ 2 - 2 * γ ^ 2 + R ^ 2) - (P - γ) ^ 2 - (R - γ) ^ 2| ≤
-        L * h ^ 2 + 2 * (h * σ) := by
-      have := abs_sub (P ^ 2 - 2 * γ ^ 2 + R ^ 2 - (P - γ) ^ 2) ((R - γ) ^ 2)
-      have := abs_sub (P ^ 2 - 2 * γ ^ 2 + R ^ 2) ((P - γ) ^ 2)
-      rw [abs_of_nonneg (sq_nonneg (P - γ))] at this
-      have := abs_of_nonneg (sq_nonneg (R - γ))
-      linarith
-    calc |δ| * a * |P ^ 2 - 2 * γ ^ 2 + R ^ 2 - (P - γ) ^ 2 - (R - γ) ^ 2|
-        ≤ |δ| * 1 * (L * h ^ 2 + 2 * (h * σ)) := by
-          gcongr
-      _ = _ := by ring
-  -- `-T` is large
-  have hT : -T ≥ A * h - L * h ^ 2 - |δ| * (L * h ^ 2 + 2 * (h * σ)) / |γ| := by
-    have e4 : -T = -(P ^ 2 - 2 * γ ^ 2 + R ^ 2) + 4 * (δ * γ) * (1 - a)
-        - 2 * δ * a * ((P - γ) + (R - γ)) + 2 * δ ^ 2 * (1 - a ^ 2) := by
-      simp only [T]; ring
-    have hA' : 4 * (δ * γ) * (1 - a) = A * h := by
-      rw [h1a]; simp only [A]; field_simp
-    have h5 : 0 ≤ 2 * δ ^ 2 * (1 - a ^ 2) := by
-      have : 0 ≤ 1 - a ^ 2 := by
-        rw [show 1 - a ^ 2 = (1 - a) * (1 + a) by ring]
-        exact mul_nonneg (sub_nonneg.2 ha1) (by linarith)
-      positivity
-    have h6 := le_abs_self (2 * δ * a * ((P - γ) + (R - γ)))
-    have h7 := le_abs_self (P ^ 2 - 2 * γ ^ 2 + R ^ 2)
-    rw [e4, hA']
-    linarith only [h5, h6, h7, hD, hcross]
-  have hgoal : 2 * L * h ^ 2 < -T := by
-    set Q := |δ| * (L * h + 2 * σ) / |γ|
-    have e5 : |δ| * (L * h ^ 2 + 2 * (h * σ)) / |γ| = h * Q := by simp only [Q]; ring
-    have h8 : 3 * L * h ^ 2 + h * Q < A * h := by
-      calc 3 * L * h ^ 2 + h * Q = (3 * L * h + Q) * h := by ring
-        _ < A * h := mul_lt_mul_of_pos_right hRh hh0'
-    rw [e5] at hT
-    linarith only [hT, h8]
-  have hkey : (lam δ * (P + δ * a)) ^ 2 - 2 * (lam δ * (γ + δ * 1)) ^ 2 +
-      (lam δ * (R + δ * a)) ^ 2 = lam δ ^ 2 * T := by simp only [T]; ring
-  rw [hkey] at key
-  have hLh : 0 ≤ 2 * L * h ^ 2 := by positivity
-  have hTneg : T < 0 := by linarith
-  rw [abs_mul, abs_of_nonneg (sq_nonneg _), abs_of_neg hTneg] at key
-  have h9 : 1 / 2 * -T ≤ lam δ ^ 2 * -T := mul_le_mul_of_nonneg_right hlam2' (by linarith)
-  linarith
+theorem exists_not_Cond {L : ℝ} (_hL : 0 ≤ L) {x : L2I} (hx : x ∈ SN n) (hxL : x ∈ Cond L)
+    {ε : ℝ} (hε : 0 < ε) : ∃ y ∈ SN n, ‖y - x‖ < ε ∧ y ∉ Cond L :=
+  exists_not_D2Set one_pos
+    (by simpa using tendsto_mul_rpow_div_sqrt (L := L) (p := 2) (by norm_num)) hx hxL hε
 
 /-! ### Meagreness -/
 
@@ -319,16 +94,13 @@ def CondS (n : ℕ) (L : ℝ) : Set (SN n) := Subtype.val ⁻¹' Cond L
 lemma isClosed_CondS (L : ℝ) : IsClosed (CondS n L) :=
   (isClosed_Cond L).preimage continuous_subtype_val
 
-lemma interior_CondS {L : ℝ} (hL : 0 ≤ L) : interior (CondS n L) = ∅ := by
-  refine eq_empty_iff_forall_notMem.2 fun x hx => ?_
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 isOpen_interior x hx
-  obtain ⟨y, hy, hyx, hyC⟩ := exists_not_Cond hL x.2 (interior_subset hx : x ∈ CondS n L) hε
-  have hyb : (⟨y, hy⟩ : SN n) ∈ Metric.ball x ε := by
-    rw [Metric.mem_ball, Subtype.dist_eq, dist_eq_norm]; exact hyx
-  exact hyC (show (⟨y, hy⟩ : SN n) ∈ CondS n L from interior_subset (hball hyb))
+lemma isNowhereDense_CondS {L : ℝ} (_hL : 0 ≤ L) : IsNowhereDense (CondS n L) :=
+  isNowhereDense_D2Set one_pos
+    (by simpa using tendsto_mul_rpow_div_sqrt (L := L) (p := 2) (by norm_num))
 
-lemma isNowhereDense_CondS {L : ℝ} (hL : 0 ≤ L) : IsNowhereDense (CondS n L) := by
-  rw [IsNowhereDense, (isClosed_CondS L).closure_eq, interior_CondS hL]
+lemma interior_CondS {L : ℝ} (hL : 0 ≤ L) : interior (CondS n L) = ∅ := by
+  have := isNowhereDense_CondS (n := n) hL
+  rwa [IsNowhereDense, (isClosed_CondS L).closure_eq] at this
 
 /-- `ρ` has a `C²` profile vanishing at the walls. -/
 def C2Dens (ρ : C01 → ℝ) : Prop :=
@@ -337,23 +109,8 @@ def C2Dens (ρ : C01 → ℝ) : Prop :=
 lemma mem_CondS_of_C2Dens (x : SN n) (h : C2Dens (rhoF x)) : ∃ L : ℕ, x ∈ CondS n L := by
   obtain ⟨K, hK, hK0, hK1, hρ⟩ := h
   obtain ⟨L, -, hL⟩ := D2_bound_of_C2 hK
-  have hc := H10.continuous_clamp (h10_prim x.2.1)
-  have he := eqOn_of_integral_pot (f := fun t => H10.clamp (prim (x : L2I)) t ^ 2) (g := K)
-    (hc.pow 2) hK.continuous fun u => by
-      rw [← show ∫ t, iccExt u t * prim (x : L2I) t ^ 2 ∂vol01 = ∫ t, iccExt u t * K t ∂vol01 from
-        congrFun hρ u]
-      exact setIntegral_congr_fun measurableSet_Ioo fun t ht => by
-        simp only [H10.clamp_eq (Ioo_subset_Icc_self ht)]
-  have heq : ∀ t ∈ Icc (0 : ℝ) 1, prim (x : L2I) t ^ 2 = K t := by
-    intro t ⟨h0, h1⟩
-    rcases eq_or_lt_of_le h0 with rfl | h0
-    · rw [prim_zero, hK0]; ring
-    rcases eq_or_lt_of_le h1 with rfl | h1
-    · rw [x.2.1, hK1]; ring
-    have := he ⟨h0, h1⟩
-    simp only [H10.clamp_eq (⟨h0.le, h1.le⟩ : t ∈ Icc (0 : ℝ) 1)] at this
-    exact this
-  refine ⟨⌈L⌉₊, fun t h h0 h1 h2 => ?_⟩
+  have heq := prim_sq_eq_of_profile x hK.continuous.continuousOn hK0 hK1 hρ
+  refine ⟨⌈L⌉₊, fun t h h0 _ h1 h2 => ?_⟩
   have m1 : t + h ∈ Icc (0 : ℝ) 1 := ⟨by linarith, h2⟩
   have m2 : t ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
   have m3 : t - h ∈ Icc (0 : ℝ) 1 := ⟨h1, by linarith⟩
