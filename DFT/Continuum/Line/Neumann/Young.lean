@@ -16,7 +16,7 @@ Neumann walls. For a fermionic Neumann state `Ψ` let `u = 1_R |Ψ|`, `Φ = Σ_�
 `DphiYN`: the instances of `DuYT`, ... for `TestFam.face`), and the statements about the
 pointwise bounds and the test functions are instances of the generic ones of `Line/YoungGS`.
 
-* `isWDN_sumY`, `sorted_YN`;
+* `isWDN_sumY`;
 * `PhiY_memN`, `abs_DPhiYN_le`, `kinN_PhiY_le`, **`isGSNH_PhiY`**: `Φ` is again a ground state;
 * `phiY_memN`, `dWN_phiY_ae`: test functions of fermionic symmetry from symmetric `φ` vanishing
   linearly on the diagonals;
@@ -50,19 +50,6 @@ noncomputable def DPhiYN (Ψ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ 
 noncomputable def DPhiBYN (Ψ : Cfg n → ℝ) (k : Fin (n + 1)) : Cfg n → ℝ :=
   DPhiBYT (TestFam.face n) (n + 1) Ψ k
 
-lemma DuYN_of_notMem {Ψ : Cfg n → ℝ} {y : Cfg n} (hy : y ∉ RY (n + 1) n) (l : Fin (n + 1)) :
-    DuYN Ψ l y = 0 := by
-  simp [DuYN, DuYT, indicator_of_notMem hy, Real.sign]
-
-lemma sorted_YN {Ψ : Cfg n → ℝ} {x : Cfg n} (hx : x ∈ Cube n) (hinj : Function.Injective x)
-    {σ : Equiv.Perm (Fin (n + 1))} (hσ : YG (n + 1) σ) (hσR : pm σ x ∈ RY (n + 1) n)
-    (k : Fin (n + 1)) :
-    DPhiYN Ψ k x = sgn σ * DuYN Ψ (σ⁻¹ k) (pm σ x) ∧
-      DPhiBYN Ψ k x = DuYN Ψ (σ⁻¹ k) (pm σ x) := by
-  have hd : ∀ (ρ : Equiv.Perm (Fin (n + 1))) y, y ∉ RY (n + 1) n → DuYN Ψ (ρ⁻¹ k) y = 0 :=
-    fun _ _ hy => DuYN_of_notMem hy _
-  exact ⟨sumY_sort hd hx hinj hσ hσR, (sumY_sort hd hx hinj hσ hσR).trans (one_mul _)⟩
-
 private lemma mem_ymix {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomN .fer n) : Ψ ∈ DomNS (ymix (n + 1)) :=
   ⟨hΨ.1, hΨ.2.1, fun σ _ => hΨ.2.2 σ trivial⟩
 
@@ -80,7 +67,7 @@ lemma h1NW_RY : H1NW ((RY (n + 1) n).indicator Ψ) :=
 lemma memLp_uYN : MemLp (uY (n + 1) Ψ) 2 (μN n) := (h1NW_RY hΨ).1.abs
 
 lemma isWDN_uY (l : Fin (n + 1)) : IsWDN l (uY (n + 1) Ψ) (DuYN Ψ l) :=
-  isWDN_abs (mem_symT1 (h1NW_RY hΨ)) l
+  TestFam.hasChain_face.abs (h1NW_RY hΨ) l
 
 lemma sum_PhiYN (k : Fin (n + 1)) :
     MemLp (PhiY (n + 1) Ψ) 2 (μN n) ∧ IsWDN k (PhiY (n + 1) Ψ) (DPhiYN Ψ k) :=
@@ -88,12 +75,12 @@ lemma sum_PhiYN (k : Fin (n + 1)) :
 
 lemma sum_PhiBYN (k : Fin (n + 1)) :
     MemLp (PhiBY (n + 1) Ψ) 2 (μN n) ∧ IsWDN k (PhiBY (n + 1) Ψ) (DPhiBYN Ψ k) :=
-  isWDN_sumY _ (fun _ _ => memLp_uYN hΨ) (fun σ _ => isWDN_uY hΨ (σ⁻¹ k))
+  ⟨(h1T_PhiBY (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face).1,
+    isWDT_PhiBY (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face k⟩
 
 /-- **`Φ` is a fermionic Neumann state.** -/
 theorem PhiY_memN : PhiY (n + 1) Ψ ∈ DomN .fer n :=
-  ⟨(sum_PhiYN hΨ 0).1, fun k => ⟨_, (sum_PhiYN hΨ k).2⟩,
-    fun σ _ => ae_of_all _ fun x => altY_pm _ (YG_all σ) x⟩
+  of_mem_ymix (PhiY_memT (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face)
 
 /-- **`B` is a bosonic Neumann state.** -/
 theorem PhiBY_memN : PhiBY (n + 1) Ψ ∈ DomN .bos n :=
@@ -111,16 +98,8 @@ theorem abs_DPhiYN_le (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, |DPhiYN Ψ k x| ≤
   abs_DPhiYT_le (mem_ymix hΨ) (isWDN_RY hΨ) k
 
 /-- **`T(Φ) ≤ T(Ψ)`.** -/
-theorem kinN_PhiY_le : kinN (PhiY (n + 1) Ψ) ≤ kinN Ψ := by
-  simp only [kinN, kinT, ← dWN.eq_1]
-  refine Finset.sum_le_sum fun k _ => ?_
-  have hd := dWN_ae_eq (sum_PhiYN hΨ k).2
-  have hm := memLp_dWN (h1NW_of_mem hΨ) k
-  rw [integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx])]
-  refine integral_mono_of_nonneg (ae_of_all _ fun x => mul_self_nonneg _) (int_mul_L2 hm hm) ?_
-  filter_upwards [abs_DPhiYN_le hΨ k] with x hx
-  rw [← abs_mul_abs_self (DPhiYN Ψ k x), ← abs_mul_abs_self (dWN k Ψ x)]
-  exact mul_le_mul hx hx (abs_nonneg _) (abs_nonneg _)
+theorem kinN_PhiY_le : kinN (PhiY (n + 1) Ψ) ≤ kinN Ψ :=
+  kinT_PhiY_le (mem_ymix hΨ) (isWDN_RY hΨ) TestFam.hasChain_face
 
 end state
 
@@ -171,7 +150,11 @@ lemma PhiY_sgnYN {Ψ : Cfg n → ℝ} {x : Cfg n} (hx : x ∈ Cube n) (hinj : Fu
       DPhiYN Ψ k x = sgnY (n + 1) x * DPhiBYN Ψ k x := by
   obtain ⟨σ, hσ, hσR⟩ := exists_YG_sort (a := n + 1) hx hinj
   obtain ⟨h1, -, h3, -, h5⟩ := sorted_Y (Ψ := Ψ) hx hinj hσ hσR k
-  obtain ⟨h2, h4⟩ := sorted_YN (Ψ := Ψ) hx hinj hσ hσR k
+  have hd : ∀ (ρ : Equiv.Perm (Fin (n + 1))) y, y ∉ RY (n + 1) n → DuYN Ψ (ρ⁻¹ k) y = 0 :=
+    fun _ _ hy => by simp [DuYN, DuYT, indicator_of_notMem hy, Real.sign]
+  have h2 : DPhiYN Ψ k x = sgn σ * DuYN Ψ (σ⁻¹ k) (pm σ x) := sumY_sort hd hx hinj hσ hσR
+  have h4 : DPhiBYN Ψ k x = DuYN Ψ (σ⁻¹ k) (pm σ x) :=
+    (sumY_sort hd hx hinj hσ hσR).trans (one_mul _)
   rw [h1, h2, h3, h4, h5]
   exact ⟨rfl, rfl⟩
 

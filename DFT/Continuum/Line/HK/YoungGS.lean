@@ -16,10 +16,12 @@ The chamber construction for the Young symmetry. For `Ψ ∈ DomWS (ymix a)` let
 
 * `sumY`: sums over the Young group, `isWDT_sumY` (any test class), `isWD_sumY`, `sumY_sort`
   (at an injective point of the cube only the sorting relabelling contributes);
-* `abs_PhiY`, `PhiBY_ae_eq_abs` (any test class `𝒯`, `Ψ ∈ DomTS 𝒯 (ymix a)`), `abs_DPhiYT_le`
-  (derivatives `DuYT`, `DPhiYT`, `DPhiBYT`, given the chamber restriction of `Ψ`); the Dirichlet
-  names (`DuY`, `abs_DPhiY_le`, ...) are their instances for `TestFam.all`;
-* `PhiY_mem`, `kinW_PhiY_le`, **`isGS_PhiY`**: `Φ` is again a ground state;
+* `abs_PhiY`, `PhiBY_ae_eq_abs` (any test class `𝒯`, `Ψ ∈ DomTS 𝒯 (ymix a)`), `abs_DPhiYT_le`,
+  `PhiY_memT`, `h1T_PhiBY`, `isWDT_PhiBY`, `kinT_PhiY_le` (derivatives `DuYT`, `DPhiYT`,
+  `DPhiBYT`, given the chamber restriction of `Ψ` and the chain rule for `𝒯`); the Dirichlet
+  names (`DuY`, `abs_DPhiY_le`, `PhiY_mem`, `kinW_PhiY_le`, ...) are their instances for
+  `TestFam.all`;
+* **`isGS_PhiY`**: `Φ` is again a ground state;
 * `phiY φ = Σ sgn σ · (1_{RY} φ) ∘ σ` is a test function of mixed symmetry for `YG a`-symmetric
   `φ` vanishing linearly on same-group planes, with derivatives `S · ∂φ`, for any test class
   (`isWDT_RY_of_bound`, `phiY_memT`, `dWT_phiY_ae`; Dirichlet instances `phiY_mem`, `dW_phiY_ae`);
@@ -247,6 +249,53 @@ theorem abs_DPhiYT_le (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, |DPhiYT 𝒯 a Ψ k
     hinj hσ hσR, abs_mul, abs_sgn, one_mul]
   exact (hDu σ (σ⁻¹ k)).trans (hdW σ hσ k).le
 
+include hΨ in
+private lemma memLp_uYT : MemLp (uY a Ψ) 2 (μN n) :=
+  (hΨ.1.indicator measurableSet_RY.nullMeasurableSet).abs
+
+variable (h𝒯 : 𝒯.HasChain)
+
+include hΨ hR h𝒯 in
+private lemma isWDT_uY (l : Fin (n + 1)) : IsWDT 𝒯 l (uY a Ψ) (DuYT 𝒯 a Ψ l) :=
+  h𝒯.abs ⟨hΨ.1.indicator measurableSet_RY.nullMeasurableSet, fun k => ⟨_, hR k⟩⟩ l
+
+include hΨ hR h𝒯 in
+private lemma sum_PhiYT (k : Fin (n + 1)) :
+    MemLp (PhiY a Ψ) 2 (μN n) ∧ IsWDT 𝒯 k (PhiY a Ψ) (DPhiYT 𝒯 a Ψ k) :=
+  isWDT_sumY sgn (fun _ _ => memLp_uYT hΨ) (fun σ _ => isWDT_uY hΨ hR h𝒯 (σ⁻¹ k))
+
+include hΨ hR h𝒯 in
+private lemma sum_PhiBYT (k : Fin (n + 1)) :
+    MemLp (PhiBY a Ψ) 2 (μN n) ∧ IsWDT 𝒯 k (PhiBY a Ψ) (DPhiBYT 𝒯 a Ψ k) :=
+  isWDT_sumY _ (fun _ _ => memLp_uYT hΨ) (fun σ _ => isWDT_uY hΨ hR h𝒯 (σ⁻¹ k))
+
+include hΨ hR h𝒯 in
+/-- **`Φ` is a state of mixed symmetry**, for any test class with the chain rule. -/
+theorem PhiY_memT : PhiY a Ψ ∈ DomTS 𝒯 (ymix a) :=
+  ⟨(sum_PhiYT hΨ hR h𝒯 0).1, fun k => ⟨_, (sum_PhiYT hΨ hR h𝒯 k).2⟩,
+    fun _ hρ => ae_of_all _ fun x => altY_pm _ hρ x⟩
+
+include hΨ hR h𝒯 in
+lemma h1T_PhiBY : H1T 𝒯 (PhiBY a Ψ) :=
+  ⟨(sum_PhiBYT hΨ hR h𝒯 0).1, fun k => ⟨_, (sum_PhiBYT hΨ hR h𝒯 k).2⟩⟩
+
+include hΨ hR h𝒯 in
+lemma isWDT_PhiBY (k : Fin (n + 1)) : IsWDT 𝒯 k (PhiBY a Ψ) (DPhiBYT 𝒯 a Ψ k) :=
+  (sum_PhiBYT hΨ hR h𝒯 k).2
+
+include hΨ hR h𝒯 in
+/-- **`T(Φ) ≤ T(Ψ)`**, for any test class with the chain rule. -/
+theorem kinT_PhiY_le : kinT 𝒯 (PhiY a Ψ) ≤ kinT 𝒯 Ψ := by
+  unfold kinT
+  refine Finset.sum_le_sum fun k _ => ?_
+  have hd := dWT_ae_eq (sum_PhiYT hΨ hR h𝒯 k).2
+  have hm := (dWT_spec (hΨ.2.1 k)).1
+  rw [integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx])]
+  refine integral_mono_of_nonneg (ae_of_all _ fun x => mul_self_nonneg _) (int_mul_L2 hm hm) ?_
+  filter_upwards [abs_DPhiYT_le hΨ hR k] with x hx
+  rw [← abs_mul_abs_self (DPhiYT 𝒯 a Ψ k x), ← abs_mul_abs_self (dWT 𝒯 k Ψ x)]
+  exact mul_le_mul hx hx (abs_nonneg _) (abs_nonneg _)
+
 end stateT
 
 section state
@@ -259,22 +308,18 @@ lemma h1W_RY : H1W ((RY a n).indicator Ψ) :=
 
 lemma memLp_uY : MemLp (uY a Ψ) 2 (μN n) := (h1W_RY hΨ).1.abs
 
-lemma isWD_uY (l : Fin (n + 1)) : IsWD l (uY a Ψ) (DuY a Ψ l) := isWD_abs (h1W_RY hΨ) l
-
 lemma sum_PhiY (k : Fin (n + 1)) :
     MemLp (PhiY a Ψ) 2 (μN n) ∧ IsWD k (PhiY a Ψ) (DPhiY a Ψ k) :=
-  isWD_sumY sgn (fun _ _ => memLp_uY hΨ) (fun σ _ => isWD_uY hΨ (σ⁻¹ k))
+  sum_PhiYT hΨ (isWD_RY hΨ) TestFam.hasChain_all k
 
 lemma sum_PhiBY (k : Fin (n + 1)) :
     MemLp (PhiBY a Ψ) 2 (μN n) ∧ IsWD k (PhiBY a Ψ) (DPhiBY a Ψ k) :=
-  isWD_sumY _ (fun _ _ => memLp_uY hΨ) (fun σ _ => isWD_uY hΨ (σ⁻¹ k))
+  sum_PhiBYT hΨ (isWD_RY hΨ) TestFam.hasChain_all k
 
 /-- **`Φ` is a state of mixed symmetry.** -/
-theorem PhiY_mem : PhiY a Ψ ∈ DomWS (ymix a) :=
-  ⟨(sum_PhiY hΨ 0).1, fun k => ⟨_, (sum_PhiY hΨ k).2⟩,
-    fun _ hρ => ae_of_all _ fun x => altY_pm _ hρ x⟩
+theorem PhiY_mem : PhiY a Ψ ∈ DomWS (ymix a) := PhiY_memT hΨ (isWD_RY hΨ) TestFam.hasChain_all
 
-lemma h1W_PhiBY : H1W (PhiBY a Ψ) := ⟨(sum_PhiBY hΨ 0).1, fun k => ⟨_, (sum_PhiBY hΨ k).2⟩⟩
+lemma h1W_PhiBY : H1W (PhiBY a Ψ) := h1T_PhiBY hΨ (isWD_RY hΨ) TestFam.hasChain_all
 
 lemma ae_abs_pmY : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), YG a σ →
     |Ψ (pm σ x)| = |Ψ x| := ae_abs_pmYT hΨ
@@ -290,16 +335,7 @@ theorem abs_DPhiY_le (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, |DPhiY a Ψ k x| ≤
   abs_DPhiYT_le hΨ (isWD_RY hΨ) k
 
 /-- **`T(Φ) ≤ T(Ψ)`.** -/
-theorem kinW_PhiY_le : kinW (PhiY a Ψ) ≤ kinW Ψ := by
-  simp only [kinW, kinT, ← dW.eq_1]
-  refine Finset.sum_le_sum fun k _ => ?_
-  have hd := dW_ae_eq (sum_PhiY hΨ k).2
-  have hm := memLp_dW_H (h1W_of_mem hΨ) k
-  rw [integral_congr_ae (by filter_upwards [hd] with x hx; rw [hx])]
-  refine integral_mono_of_nonneg (ae_of_all _ fun x => mul_self_nonneg _) (int_mul_L2 hm hm) ?_
-  filter_upwards [abs_DPhiY_le hΨ k] with x hx
-  rw [← abs_mul_abs_self (DPhiY a Ψ k x), ← abs_mul_abs_self (dW k Ψ x)]
-  exact mul_le_mul hx hx (abs_nonneg _) (abs_nonneg _)
+theorem kinW_PhiY_le : kinW (PhiY a Ψ) ≤ kinW Ψ := kinT_PhiY_le hΨ (isWD_RY hΨ) TestFam.hasChain_all
 
 end state
 
