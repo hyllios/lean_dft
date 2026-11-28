@@ -14,7 +14,7 @@ The chamber construction for the Young symmetry. For `Ψ ∈ DomWS (ymix a)` let
 `u = 1_{RY} |Ψ|`, `Φ = Σ_{σ ∈ YG a} sgn σ · u ∘ σ` (`PhiY`) and `B = Σ_{σ ∈ YG a} u ∘ σ`
 (`PhiBY`, `= |Ψ|` a.e.).
 
-* `sumY`: sums over the Young group, `isWD_sumY`, `sumY_sort` (at an injective point of the cube
+* `sumY`: sums over the Young group, `isWDT_sumY` (any test class), `isWD_sumY`, `sumY_sort` (at an injective point of the cube
   only the sorting relabelling contributes);
 * `PhiY_mem`, `abs_PhiY`, `kinW_PhiY_le`, **`isGS_PhiY`**: `Φ` is again a ground state;
 * `phiY φ = Σ sgn σ · (1_{RY} φ) ∘ σ` is a test function of mixed symmetry for `YG a`-symmetric
@@ -54,13 +54,14 @@ lemma sumY_sort {c : Equiv.Perm (Fin (n + 1)) → ℝ} {F : Equiv.Perm (Fin (n +
       rw [hF ρ _ (fun hR => hρ (YG_eq_of_mem_RY hx hinj hρY hσ hR hσR)), mul_zero]
     · simp only [hρY, ↓reduceIte]
 
-/-- Weak derivatives of Young sums. -/
-lemma isWD_sumY (c : Equiv.Perm (Fin (n + 1)) → ℝ) {F G : Equiv.Perm (Fin (n + 1)) → Cfg n → ℝ}
-    {k : Fin (n + 1)} (hF : ∀ σ, YG a σ → MemLp (F σ) 2 (μN n))
-    (hG : ∀ σ, YG a σ → IsWD (σ⁻¹ k) (F σ) (G σ)) :
-    MemLp (sumY a c F) 2 (μN n) ∧ IsWD k (sumY a c F) (sumY a c G) := by
+/-- Weak derivatives of Young sums, for any test class. -/
+lemma isWDT_sumY {𝒯 : TestFam n} (c : Equiv.Perm (Fin (n + 1)) → ℝ)
+    {F G : Equiv.Perm (Fin (n + 1)) → Cfg n → ℝ} {k : Fin (n + 1)}
+    (hF : ∀ σ, YG a σ → MemLp (F σ) 2 (μN n))
+    (hG : ∀ σ, YG a σ → IsWDT 𝒯 (σ⁻¹ k) (F σ) (G σ)) :
+    MemLp (sumY a c F) 2 (μN n) ∧ IsWDT 𝒯 k (sumY a c F) (sumY a c G) := by
   classical
-  exact IsWD.sum (k := k) Finset.univ
+  exact IsWDT.sum (k := k) Finset.univ
     (Φs := fun σ x => if YG a σ then c σ * F σ (pm σ x) else 0)
     (Gs := fun σ x => if YG a σ then c σ * G σ (pm σ x) else 0)
     (fun σ _ => by
@@ -71,7 +72,14 @@ lemma isWD_sumY (c : Equiv.Perm (Fin (n + 1)) → ℝ) {F G : Equiv.Perm (Fin (n
     (fun σ _ => by
       by_cases hσ : YG a σ
       · simp only [hσ, ↓reduceIte]; exact ((hG σ hσ).comp_pm σ).const_mul _
-      · simp only [hσ, ↓reduceIte]; exact IsWD.zero k)
+      · simp only [hσ, ↓reduceIte]; exact ⟨MemLp.zero, fun φ _ => by simp⟩)
+
+/-- Weak derivatives of Young sums. -/
+lemma isWD_sumY (c : Equiv.Perm (Fin (n + 1)) → ℝ) {F G : Equiv.Perm (Fin (n + 1)) → Cfg n → ℝ}
+    {k : Fin (n + 1)} (hF : ∀ σ, YG a σ → MemLp (F σ) 2 (μN n))
+    (hG : ∀ σ, YG a σ → IsWD (σ⁻¹ k) (F σ) (G σ)) :
+    MemLp (sumY a c F) 2 (μN n) ∧ IsWD k (sumY a c F) (sumY a c G) :=
+  isWDT_sumY (𝒯 := TestFam.all n) c hF hG
 
 /-- The symmetrisation over the Young group is `YG a`-invariant. -/
 lemma sumY_one_pm (f : Cfg n → ℝ) {ρ : Equiv.Perm (Fin (n + 1))} (hρ : YG a ρ) (x : Cfg n) :

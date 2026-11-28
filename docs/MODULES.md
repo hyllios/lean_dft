@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59423 lines.
+235 modules, 59403 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -278,8 +278,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.HK.RefState` | 261 | A highest-weight reference state of mixed symmetry |
 | `DFT.Continuum.Line.HK.UcpBos` | 70 | Unique continuation for bosonic `H¹₀` ground states |
 | `DFT.Continuum.Line.HK.UcpY` | 237 | Unique continuation for `H¹₀` ground states of mixed symmetry |
-| `DFT.Continuum.Line.HK.YoungChamber` | 236 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
-| `DFT.Continuum.Line.HK.YoungGS` | 433 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
+| `DFT.Continuum.Line.HK.YoungChamber` | 270 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
+| `DFT.Continuum.Line.HK.YoungGS` | 441 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
 | `DFT.Continuum.Line.HK.YoungInj` | 287 | Lowering is injective |
 | `DFT.Continuum.Line.HK.YoungL2` | 308 | The Young antisymmetrisation on `L²` and `H¹₀` |
 
@@ -337,7 +337,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Free` | 436 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.GS` | 532 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
 | `DFT.Continuum.Line.Neumann.HK` | 874 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
-| `DFT.Continuum.Line.Neumann.Half` | 127 | Fermionic Neumann states restricted to the chamber |
+| `DFT.Continuum.Line.Neumann.Half` | 77 | Fermionic Neumann states restricted to the chamber |
 | `DFT.Continuum.Line.Neumann.ND` | 287 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.NGS` | 406 | `N` particles with Neumann walls in an `H⁻¹` potential |
 | `DFT.Continuum.Line.Neumann.PairSmooth` | 831 | The pair-density term for smooth states |
@@ -352,7 +352,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
 | `DFT.Continuum.Line.Neumann.Ucp` | 519 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Weak` | 182 | The `N`-particle state space with Neumann walls |
-| `DFT.Continuum.Line.Neumann.Young` | 301 | The fermionic chamber state with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Young` | 289 | The fermionic chamber state with Neumann walls |
 
 ### `DFT/Continuum/Line/NeumannKS/`
 
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78215 lines of Lean.
+Total: 78195 lines of Lean.

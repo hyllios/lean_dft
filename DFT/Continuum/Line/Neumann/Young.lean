@@ -33,20 +33,8 @@ lemma isWDN_sumY {a : ℕ} (c : Equiv.Perm (Fin (n + 1)) → ℝ)
     {F G : Equiv.Perm (Fin (n + 1)) → Cfg n → ℝ} {k : Fin (n + 1)}
     (hF : ∀ σ, YG a σ → MemLp (F σ) 2 (μN n))
     (hG : ∀ σ, YG a σ → IsWDN (σ⁻¹ k) (F σ) (G σ)) :
-    MemLp (sumY a c F) 2 (μN n) ∧ IsWDN k (sumY a c F) (sumY a c G) := by
-  classical
-  exact IsWDN.sum (k := k) Finset.univ
-    (Φs := fun σ x => if YG a σ then c σ * F σ (pm σ x) else 0)
-    (Gs := fun σ x => if YG a σ then c σ * G σ (pm σ x) else 0)
-    (fun σ _ => by
-      by_cases hσ : YG a σ
-      · simp only [hσ, ↓reduceIte]
-        exact ((hF σ hσ).comp_measurePreserving (mpN σ)).const_mul _
-      · simp only [hσ, ↓reduceIte]; exact MemLp.zero)
-    (fun σ _ => by
-      by_cases hσ : YG a σ
-      · simp only [hσ, ↓reduceIte]; exact ((hG σ hσ).comp_pm σ).const_mul _
-      · simp only [hσ, ↓reduceIte]; exact IsWDN.zero k)
+    MemLp (sumY a c F) 2 (μN n) ∧ IsWDN k (sumY a c F) (sumY a c G) :=
+  isWDT_sumY (𝒯 := TestFam.face n) c hF hG
 
 /-! ### Neumann derivatives of the chamber states -/
 
