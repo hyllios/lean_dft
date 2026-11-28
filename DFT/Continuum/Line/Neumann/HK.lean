@@ -411,16 +411,16 @@ lemma dE2_rhoE_one {Φ : Cfg 0 → ℝ} (hΦ : Φ ∈ DomN τ 0) {g : ℝ → �
   refine eq_of_int fun u => ?_
   have hwc : Continuous fun t => iccExt u t * g t := (continuous_iccExt u).mul hg.continuous
   have e1 : ∫ t, iccExt u t * iccExt (evE (dE2 (toE (h1N_of_C1 hg)) (rhoE τ Φ))) t ∂vol01 =
-      ∫ t, iccExt (potOf _ hwc) t * iccExt (evE (rhoE τ Φ)) t ∂vol01 := by
+      ∫ t, iccExt (fP hwc) t * iccExt (evE (rhoE τ Φ)) t ∂vol01 := by
     refine integral_congr_ae ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     have htI := Ioo_subset_Icc_self ht
-    rw [ext_evE htI, ext_evE htI, fnE_dE2 _ _ htI, fnE_toE _ htI, ext_potOf hwc htI]; ring
+    rw [ext_evE htI, ext_evE htI, fnE_dE2 _ _ htI, fnE_toE _ htI, ext_fP hwc htI]; ring
   rw [e1, int_rhoE hΦ, int_rhoE2 hΦ hχ, pfN, pfN]
   refine integral_congr_ae ?_
   filter_upwards [ae_cube_x0] with x hx
   simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, FF]
-  rw [ext_potOf hwc hx]
+  rw [ext_fP hwc hx]
   ring
 
 /-- **The pair-density identity.** If `D` annihilates every mixed density `ρ(Φ, χ)`, then
@@ -653,34 +653,34 @@ theorem int_rhoE2_L1N {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n)
       ∫ t, v t * iccExt p t ∂vol01 = (n + 1) * ∫ x, v (x 0) * (χ x * Φ x ^ 2) ∂μN n := by
     intro v hv hvs
     obtain ⟨Cv, hCv⟩ := hv.bounded_above_of_compact_support hvs
-    have h1 : ∫ t, v t * iccExt p t ∂vol01 = ∫ t, iccExt (potOf v hv) t * iccExt p t ∂vol01 :=
+    have h1 : ∫ t, v t * iccExt p t ∂vol01 = ∫ t, iccExt (fP hv) t * iccExt p t ∂vol01 :=
       integral_congr_ae (by
         filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-        rw [ext_potOf hv (Ioo_subset_Icc_self ht)])
+        rw [ext_fP hv (Ioo_subset_Icc_self ht)])
     rw [h1]
-    refine (int_rhoE2 hΦ hχΦ (potOf v hv)).trans ?_
+    refine (int_rhoE2 hΦ hχΦ (fP hv)).trans ?_
     rw [pfN]
     have hGi : Integrable (fun x => χ x * Φ x ^ 2) (μN n) :=
       (int_sq hΦ.1).bdd_mul hχ.continuous.aestronglyMeasurable (ae_of_all _ fun x => by
         rw [Real.norm_eq_abs]; exact hχb x)
-    have hb : ∀ t, ‖iccExt (potOf v hv) t‖ ≤ ‖potOf v hv‖ := fun t => by
+    have hb : ∀ t, ‖iccExt (fP hv) t‖ ≤ ‖fP hv‖ := fun t => by
       rw [Real.norm_eq_abs]; exact Box.abs_ext_le _ _
-    have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt (potOf v hv) (x k) * (χ x * Φ x ^ 2))
+    have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt (fP hv) (x k) * (χ x * Φ x ^ 2))
         (μN n) := fun k =>
       hGi.bdd_mul ((continuous_iccExt _).comp (continuous_apply k)).aestronglyMeasurable
         (ae_of_all _ fun x => hb _)
-    have e1 : (fun x => (∑ k, iccExt (potOf v hv) (x k)) * (Φ x * (χ x * Φ x))) =
-        fun x => ∑ k, iccExt (potOf v hv) (x k) * (χ x * Φ x ^ 2) := by
+    have e1 : (fun x => (∑ k, iccExt (fP hv) (x k)) * (Φ x * (χ x * Φ x))) =
+        fun x => ∑ k, iccExt (fP hv) (x k) * (χ x * Φ x ^ 2) := by
       funext x
       rw [Finset.sum_mul]; congr 1; funext k; ring
     rw [e1, integral_finsetSum _ fun k _ => hk k]
-    simp only [integral_xk_ae (G := fun x => χ x * Φ x ^ 2) hG (iccExt (potOf v hv)), Finset.sum_const,
+    simp only [integral_xk_ae (G := fun x => χ x * Φ x ^ 2) hG (iccExt (fP hv)), Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     push_cast
     congr 1
     refine integral_congr_ae ?_
     filter_upwards [ae_cube_x0] with x hx
-    rw [ext_potOf hv hx]
+    rw [ext_fP hv hx]
   -- approximation of `L¹` weights
   have hpb : ∀ t, |iccExt p t| ≤ ‖p‖ := fun t => Box.abs_ext_le _ _
   have hint1 : ∀ {u : ℝ → ℝ}, Integrable u vol01 → Integrable (fun t => u t * iccExt p t) vol01 :=

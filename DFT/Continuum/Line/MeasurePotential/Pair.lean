@@ -73,14 +73,6 @@ lemma continuous_TX {X : Cfg n → ℝ} (hX : Continuous X) {f : ℝ → ℝ} (h
 noncomputable def TXP {X : Cfg n → ℝ} (hX : Continuous X) {f : ℝ → ℝ} (hf : Continuous f) : C01 :=
   ⟨fun t => TX X f t, (continuous_TX hX hf).comp continuous_subtype_val⟩
 
-/-- `f` as a continuous function on `[0, 1]`. -/
-noncomputable def fP {f : ℝ → ℝ} (hf : Continuous f) : C01 :=
-  ⟨fun t => f t, hf.comp continuous_subtype_val⟩
-
-lemma ext_fP {f : ℝ → ℝ} (hf : Continuous f) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    iccExt (fP hf) t = f t := by
-  simp [SturmLiouville.iccExt, fP, projIcc_of_mem _ ht]
-
 lemma ext_TXP {X : Cfg n → ℝ} (hX : Continuous X) {f : ℝ → ℝ} (hf : Continuous f) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : iccExt (TXP hX hf) t = TX X f t := by
   simp [SturmLiouville.iccExt, TXP, projIcc_of_mem _ ht]

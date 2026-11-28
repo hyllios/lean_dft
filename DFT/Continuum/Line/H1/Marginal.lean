@@ -20,7 +20,8 @@ and the Neumann developments.
   `abs_hQ_le_of_forall` (global bound);
 * `mF_mulG`: `∫ F(t, y) Σ_j g(y_j) dy = Σ_j ∫ g(u) hQ F j t u du`;
 * `integral_abs_hQ_sub_le`: `∫ |hQ F j t · - hQ F' j t ·| ≤ ∫ |F - F'|(t, y) dy`;
-* `integral_abs_mul_le` (Cauchy–Schwarz on the cube), `mF_abs_sq_sub_le`.
+* `integral_abs_mul_le` (Cauchy–Schwarz on the cube), `mF_abs_sq_sub_le`;
+* `fP`: a continuous function as an element of `C([0, 1])`.
 -/
 
 namespace DFT.Continuum.Line
@@ -31,6 +32,19 @@ variable {n m : ℕ}
 
 instance isFiniteMeasure_cube' : IsFiniteMeasure (volume.restrict (Cube' m)) :=
   isFiniteMeasure_restrict.2 (by rw [volume_cube']; exact ENNReal.one_ne_top)
+
+/-! ### Continuous functions on `[0, 1]` -/
+
+/-- `f` as a continuous function on `[0, 1]`. -/
+noncomputable def fP {f : ℝ → ℝ} (hf : Continuous f) : C01 :=
+  ⟨fun t => f t, hf.comp continuous_subtype_val⟩
+
+lemma ext_fP {f : ℝ → ℝ} (hf : Continuous f) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    iccExt (fP hf) t = f t := by
+  simp [SturmLiouville.iccExt, fP, projIcc_of_mem _ ht]
+
+lemma fP_ext (h : C01) : fP (continuous_iccExt h) = h := by
+  ext t; simp [fP, SturmLiouville.iccExt]
 
 /-! ### Compactness bounds -/
 

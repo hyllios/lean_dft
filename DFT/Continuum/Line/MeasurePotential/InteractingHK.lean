@@ -245,9 +245,6 @@ lemma rhoHat_pos_gs (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h : Is
   | bos => exact rhoHat_pos_bos hw h ht
   | fer => exact rhoHat_pos_fer hw h ht
 
-lemma fP_ext (h : C01) : fP (continuous_iccExt h) = h := by
-  ext t; simp [fP, SturmLiouville.iccExt]
-
 /-- `ρ̂ ≥ c > 0` on `[a, 1 - a]`. -/
 lemma exists_rhoHat_ge (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h : IsGSN τ w ν Φ)
     {a : ℝ} (ha : 0 < a) (ha2 : a ≤ 1 / 2) :

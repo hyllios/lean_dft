@@ -49,37 +49,29 @@ lemma ae_eq_zero_of_test1 {f : ℝ → ℝ} (hf : Integrable f vol01)
     · intro x hx
       rw [image_eq_zero_of_notMem_tsupport fun h' => hx (hsub h'), zero_smul]
 
-/-- A continuous function as an element of `C([0, 1])`. -/
-noncomputable def potOf (χ : ℝ → ℝ) (hχ : Continuous χ) : C01 :=
-  ⟨fun t => χ t, hχ.comp continuous_subtype_val⟩
-
-lemma ext_potOf {χ : ℝ → ℝ} (hχ : Continuous χ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    iccExt (potOf χ hχ) t = χ t := by
-  simp [SturmLiouville.iccExt, potOf, projIcc_of_mem _ ht]
-
 lemma integrable_ext_mul_of {f : ℝ → ℝ} (hf : Integrable f vol01) (u : C01) :
     Integrable (fun t => iccExt u t * f t) vol01 :=
   hf.bdd_mul (continuous_iccExt u).aestronglyMeasurable
     (ae_of_all _ fun t => by simpa using Box.abs_ext_le u t)
 
-lemma integral_ext_potOf {f : ℝ → ℝ} {χ : ℝ → ℝ} (hχ : Continuous χ) :
-    ∫ t, iccExt (potOf χ hχ) t * f t ∂vol01 = ∫ t, f t * χ t ∂vol01 :=
+lemma integral_ext_fP {f : ℝ → ℝ} {χ : ℝ → ℝ} (hχ : Continuous χ) :
+    ∫ t, iccExt (fP hχ) t * f t ∂vol01 = ∫ t, f t * χ t ∂vol01 :=
   setIntegral_congr_fun measurableSet_Ioo fun t ht => by
-    rw [ext_potOf hχ (Ioo_subset_Icc_self ht), mul_comm]
+    rw [ext_fP hχ (Ioo_subset_Icc_self ht), mul_comm]
 
 lemma integrable_mul_cont1 {f : ℝ → ℝ} (hf : Integrable f vol01) {χ : ℝ → ℝ}
     (hχ : Continuous χ) : Integrable (fun t => f t * χ t) vol01 := by
-  have h := integrable_ext_mul_of hf (potOf χ hχ)
+  have h := integrable_ext_mul_of hf (fP hχ)
   refine h.congr (ae_restrict_of_forall_mem measurableSet_Ioo fun t ht => ?_)
-  show iccExt (potOf χ hχ) t * f t = f t * χ t
-  rw [ext_potOf hχ (Ioo_subset_Icc_self ht), mul_comm]
+  show iccExt (fP hχ) t * f t = f t * χ t
+  rw [ext_fP hχ (Ioo_subset_Icc_self ht), mul_comm]
 
 /-- An integrable function on `(0, 1)` is determined by its integrals against `C([0, 1])`. -/
 lemma ae_eq_of_int_pot {f g : ℝ → ℝ} (hf : Integrable f vol01) (hg : Integrable g vol01)
     (h : ∀ u : C01, ∫ t, iccExt u t * f t ∂vol01 = ∫ t, iccExt u t * g t ∂vol01) : f =ᵐ[vol01] g := by
   have hz := ae_eq_zero_of_test1 (hf.sub hg) fun χ hχ => by
-    have e := h (potOf χ hχ.1.continuous)
-    rw [integral_ext_potOf, integral_ext_potOf] at e
+    have e := h (fP hχ.1.continuous)
+    rw [integral_ext_fP, integral_ext_fP] at e
     rw [show (fun t => (f - g) t * χ t) = fun t => f t * χ t - g t * χ t from
         funext fun t => by simp only [Pi.sub_apply]; ring,
       integral_sub (integrable_mul_cont1 hf hχ.1.continuous)
@@ -204,8 +196,8 @@ theorem snd_marg {e : H1E} {p G : Cfg n → ℝ} (hp : MemLp p 2 (μN n)) (hG : 
   have hfi : Integrable (fnE e) vol01 := ((h1N_fnE e).memLp).integrable one_le_two
   refine ⟨ae_eq_of_int_pot hfi hpi fun u => by rw [← hfn, he], snd_ae_eq hGi fun χ hχ => ?_⟩
   have hdχ : Continuous (deriv χ) := hχ.1.continuous_deriv le_rfl
-  have h1 := he (potOf _ hdχ)
-  rw [hfn, integral_ext_potOf, integral_ext_potOf] at h1
+  have h1 := he (fP hdχ)
+  rw [hfn, integral_ext_fP, integral_ext_fP] at h1
   rw [h1]
   have h2 := marg_wd hp hG hχ
   simp only [mul_assoc, integral_const_mul, h2]
