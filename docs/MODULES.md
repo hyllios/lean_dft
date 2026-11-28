@@ -212,7 +212,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-236 modules, 57934 lines.
+236 modules, 57951 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -280,7 +280,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.H1.Complete` | 387 | Sine truncations of `H¹₀` states |
 | `DFT.Continuum.Line.H1.Density` | 304 | Densities of states on a line have `√ρ ∈ H¹` |
 | `DFT.Continuum.Line.H1.Represent` | 456 | Which densities come from states on a line (`N`-representability) |
-| `DFT.Continuum.Line.H1.Test` | 274 | Weak derivatives against a class of test functions |
+| `DFT.Continuum.Line.H1.Test` | 283 | Weak derivatives against a class of test functions |
 | `DFT.Continuum.Line.H1.Weak` | 293 | The finite-kinetic-energy state space `H¹₀` on a line |
 | `DFT.Continuum.Line.H1.WeakNec` | 430 | Lieb's characterisation of `N`-representable densities on a line |
 | `DFT.Continuum.Line.H1.WeakRep` | 438 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
@@ -297,7 +297,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.HK.UcpBos` | 48 | Unique continuation for bosonic `H¹₀` ground states |
 | `DFT.Continuum.Line.HK.UcpY` | 258 | Unique continuation for `H¹₀` ground states of mixed symmetry |
 | `DFT.Continuum.Line.HK.YoungChamber` | 271 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
-| `DFT.Continuum.Line.HK.YoungGS` | 525 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
+| `DFT.Continuum.Line.HK.YoungGS` | 538 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
 | `DFT.Continuum.Line.HK.YoungInj` | 287 | Lowering is injective |
 | `DFT.Continuum.Line.HK.YoungL2` | 308 | The Young antisymmetrisation on `L²` and `H¹₀` |
 
@@ -347,7 +347,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Line.Neumann.Basis` | 238 | The cosine basis: Neumann walls |
-| `DFT.Continuum.Line.Neumann.Chain` | 172 | The chain rule with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Chain` | 176 | The chain rule with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Cpt` | 158 | The ground-state energy and the converse of Hellmann–Feynman |
 | `DFT.Continuum.Line.Neumann.Dens` | 361 | `√ρ ∈ H¹` for Neumann states |
 | `DFT.Continuum.Line.Neumann.DensD` | 270 | The derivative of a marginal |
@@ -362,7 +362,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.PairSmooth` | 831 | The pair-density term for smooth states |
 | `DFT.Continuum.Line.Neumann.Pos` | 818 | Ground-state densities with Neumann walls are positive on `[0, 1]` |
 | `DFT.Continuum.Line.Neumann.Pot` | 274 | Neumann walls and `H⁻¹` potentials: one particle, the form bound |
-| `DFT.Continuum.Line.Neumann.Rep` | 505 | Local `N`-representability with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Rep` | 503 | Local `N`-representability with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Series` | 417 | Cosine series and the kinetic energy with Neumann walls |
 | `DFT.Continuum.Line.Neumann.SizeBounds` | 252 | Estimates for the Hohenberg–Kohn theorem with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Slater` | 249 | Slater determinants and product states of `H¹` orbitals (Neumann walls) |
@@ -371,7 +371,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
 | `DFT.Continuum.Line.Neumann.Ucp` | 355 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Weak` | 164 | The `N`-particle state space with Neumann walls |
-| `DFT.Continuum.Line.Neumann.Young` | 213 | The fermionic chamber state with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Young` | 196 | The fermionic chamber state with Neumann walls |
 
 ### `DFT/Continuum/Line/NeumannKS/`
 
@@ -413,8 +413,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.UCP.AbsW` | 199 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
-| `DFT.Continuum.Line.UCP.Chain` | 216 | The chain rule in `H¹₀` |
+| `DFT.Continuum.Line.UCP.AbsW` | 205 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
+| `DFT.Continuum.Line.UCP.Chain` | 220 | The chain rule in `H¹₀` |
 | `DFT.Continuum.Line.UCP.CollisionTrace` | 192 | Coordinate collision traces for weak Dirichlet states |
 | `DFT.Continuum.Line.UCP.Cut` | 64 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
 | `DFT.Continuum.Line.UCP.H1Approx` | 149 | Approximation of `H¹₀` states by `C²` states |
@@ -615,4 +615,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 77013 lines of Lean.
+Total: 77030 lines of Lean.
