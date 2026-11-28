@@ -45,6 +45,7 @@ import DFT.Continuum.Line.HK.YoungChamber
 import DFT.Continuum.Line.HK.YoungGS
 import DFT.Continuum.Line.HK.YoungInj
 import DFT.Continuum.Line.HK.YoungL2
+import DFT.Continuum.Line.KohnSham.Baire
 import DFT.Continuum.Line.KohnSham.Basic
 import DFT.Continuum.Line.KohnSham.Dense
 import DFT.Continuum.Line.KohnSham.Meagre

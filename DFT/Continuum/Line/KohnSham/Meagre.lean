@@ -3,8 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import DFT.Continuum.Line.KohnSham.Basic
-import DFT.Continuum.Line.KohnSham.Prim
+import DFT.Continuum.Line.KohnSham.Baire
 
 /-!
 # Kohn–Sham `v`-representable densities are meagre
@@ -32,9 +31,6 @@ The proof:
 namespace DFT.Continuum.Line
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology
-
-/-- The second difference `F(t + h) - 2 F(t) + F(t - h)`. -/
-def D2 (F : ℝ → ℝ) (t h : ℝ) : ℝ := F (t + h) - 2 * F t + F (t - h)
 
 /-! ### `C²` functions have bounded second differences -/
 
@@ -79,11 +75,6 @@ theorem D2_bound_of_C2 {K : ℝ → ℝ} (hK : ContDiff ℝ 2 K) :
 def Cond (L : ℝ) : Set L2I :=
   {f | ∀ t h : ℝ, 0 ≤ h → 0 ≤ t - h → t + h ≤ 1 → |D2 (fun s => prim f s ^ 2) t h| ≤ L * h ^ 2}
 
-lemma continuous_prim_at {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) : Continuous fun f : L2I => prim f s :=
-  (LipschitzWith.of_dist_le_mul (K := 1) fun f f' => by
-    rw [Real.dist_eq, dist_eq_norm, NNReal.coe_one, one_mul]
-    exact abs_prim_sub_le f f' hs).continuous
-
 lemma isClosed_Cond (L : ℝ) : IsClosed (Cond L) := by
   have e : Cond L = ⋂ t : ℝ, ⋂ h : ℝ, {f : L2I | 0 ≤ h → 0 ≤ t - h → t + h ≤ 1 →
       |D2 (fun s => prim f s ^ 2) t h| ≤ L * h ^ 2} := by
@@ -111,110 +102,6 @@ lemma isClosed_Cond (L : ℝ) : IsClosed (Cond L) := by
       intro h0 h1 h2
       exact absurd ⟨h0, h1, h2⟩ hc
     rw [e2]; exact isClosed_univ
-
-/-! ### Cauchy–Schwarz for the primitive -/
-
-lemma sq_prim_sub_le (f : L2I) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
-    (prim f b - prim f a) ^ 2 ≤ (b - a) * ∫ s in a..b, (f : ℝ → ℝ) s ^ 2 := by
-  have hii : ∀ {k : ℝ → ℝ}, Integrable k vol01 → IntervalIntegrable k volume a b := fun hk =>
-    (intervalIntegrable_iff_integrableOn_Ioo_of_le hab).2
-      ((show IntegrableOn _ (Ioo (0 : ℝ) 1) volume from hk).mono_set (Ioo_subset_Ioo ha hb))
-  have e : prim f b - prim f a = ∫ s in a..b, (f : ℝ → ℝ) s :=
-    intervalIntegral.integral_interval_sub_left
-      (intervalIntegrable_of_mu1 (integrable_L2I f) ⟨le_trans ha hab, hb⟩)
-      (intervalIntegrable_of_mu1 (integrable_L2I f) ⟨ha, hab.trans hb⟩)
-  rw [e]
-  set I := ∫ s in a..b, (f : ℝ → ℝ) s
-  set J := ∫ s in a..b, (f : ℝ → ℝ) s ^ 2
-  rcases eq_or_lt_of_le hab with h | h
-  · subst h; simp [I]
-  · have hpos : 0 < b - a := sub_pos.2 h
-    set m := I / (b - a)
-    have h0 : 0 ≤ ∫ s in a..b, ((f : ℝ → ℝ) s - m) ^ 2 :=
-      intervalIntegral.integral_nonneg hab (fun s _ => sq_nonneg _)
-    have i1 : IntervalIntegrable (fun s => (f : ℝ → ℝ) s ^ 2 - 2 * m * (f : ℝ → ℝ) s) volume a b :=
-      (hii (integrable_sq_L2I f)).sub ((hii (integrable_L2I f)).const_mul _)
-    have hexp : ∫ s in a..b, ((f : ℝ → ℝ) s - m) ^ 2 = J - 2 * m * I + m ^ 2 * (b - a) := by
-      have : (fun s => ((f : ℝ → ℝ) s - m) ^ 2) =
-          fun s => ((f : ℝ → ℝ) s ^ 2 - 2 * m * (f : ℝ → ℝ) s) + m ^ 2 := by
-        funext s; ring
-      rw [this, intervalIntegral.integral_add i1 intervalIntegrable_const,
-        intervalIntegral.integral_sub (hii (integrable_sq_L2I f))
-          ((hii (integrable_L2I f)).const_mul _),
-        intervalIntegral.integral_const_mul, intervalIntegral.integral_const, smul_eq_mul]
-      ring
-    have e2 : J - 2 * m * I + m ^ 2 * (b - a) = J - I ^ 2 / (b - a) := by
-      simp only [m]; field_simp; ring
-    rw [hexp, e2] at h0
-    have h3 : I ^ 2 / (b - a) ≤ J := by linarith
-    rw [div_le_iff₀ hpos] at h3
-    linarith
-
-/-! ### A tentF -/
-
-/-- The tentF of height `1` and half-width `w` centred at `t₀`. -/
-noncomputable def tentF (t0 w t : ℝ) : ℝ := max 0 (1 - |t - t0| / w)
-
-lemma tentF_nonneg (t0 w t : ℝ) : 0 ≤ tentF t0 w t := le_max_left _ _
-
-lemma tentF_le_one {t0 w t : ℝ} (hw : 0 < w) : tentF t0 w t ≤ 1 :=
-  max_le zero_le_one (by have : 0 ≤ |t - t0| / w := by positivity
-                         linarith)
-
-lemma lipschitz_tent {t0 w : ℝ} (hw : 0 < w) :
-    LipschitzWith ⟨1 / w, by positivity⟩ (tentF t0 w) :=
-  LipschitzWith.of_dist_le_mul fun x y => by
-    simp only [tentF, Real.dist_eq]
-    calc |max 0 (1 - |x - t0| / w) - max 0 (1 - |y - t0| / w)|
-        ≤ |(1 - |x - t0| / w) - (1 - |y - t0| / w)| := by
-          rw [max_comm 0, max_comm 0]; exact abs_max_sub_max_le_abs _ _ _
-      _ = |(|y - t0| - |x - t0|)| / w := by
-          rw [show (1 - |x - t0| / w) - (1 - |y - t0| / w) = (|y - t0| - |x - t0|) / w by ring,
-            abs_div, abs_of_pos hw]
-      _ ≤ |x - y| / w := by
-          refine div_le_div_of_nonneg_right ?_ hw.le
-          have := abs_abs_sub_abs_le_abs_sub (y - t0) (x - t0)
-          rw [show y - t0 - (x - t0) = y - x by ring] at this
-          rw [abs_sub_comm x y]; exact this
-      _ = 1 / w * |x - y| := by ring
-
-lemma tent_center (t0 w : ℝ) : tentF t0 w t0 = 1 := by
-  simp [tentF]
-
-lemma tent_side {t0 w h : ℝ} (hw : 0 < w) (h0 : 0 ≤ h) (hhw : h ≤ w) :
-    tentF t0 w (t0 + h) = 1 - h / w ∧ tentF t0 w (t0 - h) = 1 - h / w := by
-  have hle : h / w ≤ 1 := by rw [div_le_one hw]; exact hhw
-  constructor
-  · simp only [tentF, add_sub_cancel_left, abs_of_nonneg h0]
-    exact max_eq_right (by linarith)
-  · simp only [tentF, sub_sub_cancel_left, abs_neg, abs_of_nonneg h0]
-    exact max_eq_right (by linarith)
-
-lemma tent_far {t0 w t : ℝ} (hw : 0 < w) (ht : w ≤ |t - t0|) : tentF t0 w t = 0 := by
-  simp only [tentF]
-  refine max_eq_left ?_
-  have : 1 ≤ |t - t0| / w := by rw [le_div_iff₀ hw, one_mul]; exact ht
-  linarith
-
-/-- The tentF as the primitive of an `L²` function. -/
-lemma exists_tent_L2 {t0 w : ℝ} (hw : 0 < w) (hw0 : w ≤ t0) (hw1 : w ≤ 1 - t0) :
-    ∃ q : L2I, prim q 1 = 0 ∧ ∀ t ∈ Icc (0 : ℝ) 1, prim q t = tentF t0 w t := by
-  have hl := lipschitz_tent (t0 := t0) hw
-  have hb : ∀ t, ‖deriv (tentF t0 w) t‖ ≤ 1 / w := fun t => norm_deriv_le_of_lipschitz hl
-  have hm : MemLp (deriv (tentF t0 w)) 2 vol01 :=
-    MemLp.of_bound (measurable_deriv _).aestronglyMeasurable (1 / w) (ae_of_all _ hb)
-  set q : L2I := hm.toLp _
-  have h0 : tentF t0 w 0 = 0 := by
-    refine tent_far hw ?_
-    rw [zero_sub, abs_neg, abs_of_pos (by linarith : (0 : ℝ) < t0)]
-    exact hw0
-  have hp : ∀ t ∈ Icc (0 : ℝ) 1, prim q t = tentF t0 w t := fun t ht => by
-    rw [prim, integral_congr_mu1 (MemLp.coeFn_toLp hm) ht,
-      (hl.lipschitzOnWith (s := uIcc 0 t)).absolutelyContinuousOnInterval.integral_deriv_eq_sub,
-      h0, sub_zero]
-  refine ⟨q, ?_, hp⟩
-  rw [hp 1 ⟨zero_le_one, le_rfl⟩]
-  exact tent_far hw (by rw [abs_of_pos (by linarith)]; exact hw1)
 
 /-! ### Empty interior -/
 
