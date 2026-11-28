@@ -23,7 +23,7 @@ every continuous potential: `exists_min_cont`.
 namespace DFT.Continuum.Sine
 
 open MeasureTheory Set Filter Topology SturmLiouville Line Real
-open MeasureTheory.UnitCube (productVolume)
+open MeasureTheory.UnitCube
 
 variable {n : ℕ}
 

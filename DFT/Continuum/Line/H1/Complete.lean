@@ -8,7 +8,8 @@ import DFT.Continuum.Line.H1.Closure
 /-!
 # Sine truncations of `H¹₀` states
 
-The product sines `s_m` form a Hilbert basis of `L²` of the cube (`bN`). For an `H¹₀` state `Φ`
+The product sines `s_m` form a Hilbert basis of `L²` of the cube (`bN`; completeness from Parseval
+for continuous functions, `eq_zero_of_parseval`, shared with the cosines). For an `H¹₀` state `Φ`
 the truncations `P_M = Σ_{m ∈ [0, M)ᴺ} ⟨s_m, Φ⟩ s_m`
 * converge to `Φ` in `L²` (`tendsto_trunc`),
 * are `C²` states of the same exchange symmetry (`trunc_mem`), and
@@ -78,52 +79,59 @@ lemma norm_sq_toLp {f : Cfg n → ℝ} (hf : MemLp f 2 (μN n)) :
   filter_upwards [MemLp.coeFn_toLp hf] with x hx
   rw [hx, sq]
 
-/-- An element orthogonal to every sine is orthogonal to every continuous function. -/
-lemma integral_cont_mul_eq_zero {F : HN n} (hF : ∀ m, inner ℝ (eN m) F = 0) {ψ : Cfg n → ℝ}
-    (hψ : Continuous ψ) : ∫ x, ψ x * F x ∂μN n = 0 := by
-  set x0 : HN n := (memLp_cont hψ).toLp
-  set a : (Fin (n + 1) → ℕ) → ℝ := fun m => inner ℝ (eN m) x0
-  have ea : ∀ m, a m = cf m ψ := fun m => by
-    simp only [a, inner_eN, cf, ← muN_eq]
-    refine integral_congr_ae ?_
-    filter_upwards [MemLp.coeFn_toLp (memLp_cont hψ)] with x hx
-    simp only [x0] at *; rw [hx]
-  have hpar : HasSum (fun m => a m ^ 2) (‖x0‖ ^ 2) := by
-    rw [norm_sq_toLp]
-    have h := hasSum_sq_cube (d := n + 1) hψ
-    rw [← muN_eq] at h
-    simp only [ea]
-    convert h using 1
-    exact integral_congr_ae (ae_of_all _ fun x => sq _)
-  have hS : Tendsto (fun s : Finset _ => ∑ m ∈ s, a m • eN m) atTop (𝓝 x0) := by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
-    have key : ∀ s : Finset _, ‖∑ m ∈ s, a m • eN m - x0‖ =
-        √(‖x0‖ ^ 2 - ∑ m ∈ s, a m ^ 2) := fun s => by
-      rw [← orthonormal_norm_sub_sq eN_orthonormal x0 s, norm_sub_rev, Real.sqrt_sq (norm_nonneg _)]
-    simp only [key]
-    have h := (tendsto_const_nhds (x := ‖x0‖ ^ 2)).sub hpar
-    rw [sub_self] at h
-    simpa using h.sqrt
-  have hlim := Filter.Tendsto.inner (𝕜 := ℝ) hS (tendsto_const_nhds (x := F))
-  have hz : ∀ s : Finset _, inner ℝ (∑ m ∈ s, a m • eN m) F = 0 := fun s => by
-    simp [sum_inner, inner_smul_left, hF]
-  simp only [hz] at hlim
-  have h0 := tendsto_nhds_unique tendsto_const_nhds hlim
-  rw [inner_toLp_left] at h0
-  exact h0.symm
-
-/-- **Completeness of the product sines in `L²` of the cube.** -/
-lemma eN_complete (F : HN n) (hF : ∀ m, inner ℝ (eN m) F = 0) : F = 0 := by
+/-- **Completeness from Parseval**: an orthonormal family in `L²` of the cube that satisfies
+Parseval for continuous functions is complete. -/
+lemma eq_zero_of_parseval {e : (Fin (n + 1) → ℕ) → HN n} (he : Orthonormal ℝ e)
+    (hpar : ∀ ψ : Cfg n → ℝ, (hψ : Continuous ψ) →
+      HasSum (fun m => inner ℝ (e m) ((memLp_cont hψ).toLp ψ) ^ 2) (∫ x, ψ x ^ 2 ∂μN n))
+    (F : HN n) (hF : ∀ m, inner ℝ (e m) F = 0) : F = 0 := by
+  -- `F` is orthogonal to every continuous function
+  have hcont : ∀ {ψ : Cfg n → ℝ}, Continuous ψ → ∫ x, ψ x * F x ∂μN n = 0 := by
+    intro ψ hψ
+    set x0 : HN n := (memLp_cont hψ).toLp
+    set a : (Fin (n + 1) → ℕ) → ℝ := fun m => inner ℝ (e m) x0
+    have hp : HasSum (fun m => a m ^ 2) (‖x0‖ ^ 2) := by
+      rw [norm_sq_toLp]; exact hpar ψ hψ
+    have hS : Tendsto (fun s : Finset _ => ∑ m ∈ s, a m • e m) atTop (𝓝 x0) := by
+      rw [tendsto_iff_norm_sub_tendsto_zero]
+      have key : ∀ s : Finset _, ‖∑ m ∈ s, a m • e m - x0‖ =
+          √(‖x0‖ ^ 2 - ∑ m ∈ s, a m ^ 2) := fun s => by
+        rw [← orthonormal_norm_sub_sq he x0 s, norm_sub_rev, Real.sqrt_sq (norm_nonneg _)]
+      simp only [key]
+      have h := (tendsto_const_nhds (x := ‖x0‖ ^ 2)).sub hp
+      rw [sub_self] at h
+      simpa using h.sqrt
+    have hlim := Filter.Tendsto.inner (𝕜 := ℝ) hS (tendsto_const_nhds (x := F))
+    have hz : ∀ s : Finset _, inner ℝ (∑ m ∈ s, a m • e m) F = 0 := fun s => by
+      simp [sum_inner, inner_smul_left, hF]
+    simp only [hz] at hlim
+    have h0 := tendsto_nhds_unique tendsto_const_nhds hlim
+    rw [inner_toLp_left] at h0
+    exact h0.symm
   have hint : IntegrableOn (fun x => (F : Cfg n → ℝ) x) (Cube n) volume :=
     (Lp.memLp F).integrable one_le_two
   have h := isOpen_cube.ae_eq_zero_of_integral_contDiff_smul_eq_zero (μ := volume)
     hint.locallyIntegrableOn (fun g hg _ hsupp => by
       rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Cube n) fun x hx => by
         rw [image_eq_zero_of_notMem_tsupport fun h => hx (hsupp h), zero_smul]]
-      simpa [smul_eq_mul] using integral_cont_mul_eq_zero hF hg.continuous)
+      simpa [smul_eq_mul] using hcont hg.continuous)
   rw [Lp.eq_zero_iff_ae_eq_zero]
   filter_upwards [(ae_restrict_iff' measurableSet_cube).2 h] with x hx
   exact hx
+
+/-- **Completeness of the product sines in `L²` of the cube.** -/
+lemma eN_complete (F : HN n) (hF : ∀ m, inner ℝ (eN m) F = 0) : F = 0 :=
+  eq_zero_of_parseval eN_orthonormal (fun ψ hψ => by
+    have ea : ∀ m, inner ℝ (eN m) ((memLp_cont hψ).toLp ψ) = cf m ψ := fun m => by
+      simp only [inner_eN, cf, ← muN_eq]
+      refine integral_congr_ae ?_
+      filter_upwards [MemLp.coeFn_toLp (memLp_cont hψ)] with x hx
+      rw [hx]
+    have h := hasSum_sq_cube (d := n + 1) hψ
+    rw [← muN_eq] at h
+    simp only [ea]
+    convert h using 1
+    exact integral_congr_ae (ae_of_all _ fun x => sq _)) F hF
 
 lemma eN_span_orthogonal : (Submodule.span ℝ (Set.range (eN (n := n))))ᗮ = ⊥ := by
   rw [Submodule.eq_bot_iff]
