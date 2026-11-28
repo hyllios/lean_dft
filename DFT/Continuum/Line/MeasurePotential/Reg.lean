@@ -11,7 +11,7 @@ import DFT.Continuum.Line.MeasurePotential.PairLimit
 Tools for the `H^{1 + 1/4}` regularity of ground states of `N` interacting particles in a measure
 potential (`Line/MeasurePotential/Holder`):
 
-* `sum_boxI_cons`: a sum over the box of multi-indices splits into the first index and the rest.
+* `sum_box_cons`: a sum over the box of multi-indices splits into the first index and the rest.
 * **`trace_le`**: the trace inequality for finite sine sums `F = Σ_m e_m s_m`: for any weights
   `W_k > 0` and numbers `β_k`,
   `∫ (Σ_m e_m β_{m₀} s_{m'}(y))² dy ≤ (Σ_m W_{m₀} e_m²) (Σ_k β_k² / W_k)`.
@@ -31,17 +31,17 @@ variable {n : ℕ}
 /-- The box of multi-indices of the other `n` particles. -/
 def boxT (n M : ℕ) : Finset (Fin n → ℕ) := Fintype.piFinset fun _ => Finset.range M
 
-lemma sum_boxI_cons {M : ℕ} (f : (Fin (n + 1) → ℕ) → ℝ) :
-    ∑ m ∈ boxI n M, f m = ∑ k ∈ Finset.range M, ∑ μ ∈ boxT n M, f (Fin.cons k μ) := by
+lemma sum_box_cons {M : ℕ} (f : (Fin (n + 1) → ℕ) → ℝ) :
+    ∑ m ∈ Sine.box (n := n) M, f m = ∑ k ∈ Finset.range M, ∑ μ ∈ boxT n M, f (Fin.cons k μ) := by
   rw [← Finset.sum_product']
   refine Finset.sum_nbij' (fun m => (m 0, Fin.tail m)) (fun p => Fin.cons p.1 p.2) ?_ ?_ ?_ ?_ ?_
   · intro m hm
-    rw [mem_boxI] at hm
+    rw [Sine.mem_box] at hm
     simp only [Finset.mem_product, boxT, Fintype.mem_piFinset, Finset.mem_range]
     exact ⟨hm 0, fun i => hm _⟩
   · rintro ⟨k, μ⟩ hp
     simp only [Finset.mem_product, boxT, Fintype.mem_piFinset, Finset.mem_range] at hp
-    rw [mem_boxI]
+    rw [Sine.mem_box]
     intro j
     refine Fin.cases ?_ (fun i => ?_) j
     · simpa using hp.1
@@ -75,16 +75,16 @@ lemma integral_sum_smd_sq (T : Finset (Fin n → ℕ)) (A : (Fin n → ℕ) → 
 
 /-- **The trace inequality for finite sine sums.** -/
 theorem trace_le {M : ℕ} (e : (Fin (n + 1) → ℕ) → ℝ) (β W : ℕ → ℝ) (hW : ∀ k, 0 < W k) :
-    ∫ y in Cube' n, (∑ m ∈ boxI n M, e m * β (m 0) * smd (Fin.tail m) y) ^ 2 ≤
-      (∑ m ∈ boxI n M, W (m 0) * e m ^ 2) * ∑ k ∈ Finset.range M, β k ^ 2 / W k := by
+    ∫ y in Cube' n, (∑ m ∈ Sine.box (n := n) M, e m * β (m 0) * smd (Fin.tail m) y) ^ 2 ≤
+      (∑ m ∈ Sine.box (n := n) M, W (m 0) * e m ^ 2) * ∑ k ∈ Finset.range M, β k ^ 2 / W k := by
   set A : (Fin n → ℕ) → ℝ := fun μ => ∑ k ∈ Finset.range M, e (Fin.cons k μ) * β k
-  have hG : ∀ y, ∑ m ∈ boxI n M, e m * β (m 0) * smd (Fin.tail m) y =
+  have hG : ∀ y, ∑ m ∈ Sine.box (n := n) M, e m * β (m 0) * smd (Fin.tail m) y =
       ∑ μ ∈ boxT n M, A μ * smd μ y := fun y => by
-    rw [sum_boxI_cons, Finset.sum_comm]
+    rw [sum_box_cons, Finset.sum_comm]
     refine Finset.sum_congr rfl fun μ _ => ?_
     simp only [A, Fin.cons_zero, Fin.tail_cons, Finset.sum_mul]
   simp only [hG]
-  rw [integral_sum_smd_sq, sum_boxI_cons, Finset.sum_comm, Finset.sum_mul]
+  rw [integral_sum_smd_sq, sum_box_cons, Finset.sum_comm, Finset.sum_mul]
   refine Finset.sum_le_sum fun μ _ => ?_
   simp only [Fin.cons_zero]
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq (Finset.range M)
@@ -104,7 +104,7 @@ theorem trace_le {M : ℕ} (e : (Fin (n + 1) → ℕ) → ℝ) (β W : ℕ → �
 
 /-- The finite sine sum `Σ_{m ∈ box} a_m s_m`. -/
 noncomputable def sumS (M : ℕ) (a : (Fin (n + 1) → ℕ) → ℝ) (x : Cfg n) : ℝ :=
-  ∑ m ∈ boxI n M, a m * smd m x
+  ∑ m ∈ Sine.box (n := n) M, a m * smd m x
 
 lemma continuous_sumS (M : ℕ) (a : (Fin (n + 1) → ℕ) → ℝ) : Continuous (sumS M a) :=
   continuous_finsetSum _ fun m _ => continuous_const.mul (continuous_smd m)
@@ -115,7 +115,7 @@ lemma smd_cons' (m : Fin (n + 1) → ℕ) (t : ℝ) (y : Fin n → ℝ) :
   rwa [Fin.cons_self_tail] at this
 
 lemma sumS_cons (M : ℕ) (a : (Fin (n + 1) → ℕ) → ℝ) (t : ℝ) (y : Fin n → ℝ) :
-    sumS M a (Fin.cons t y) = ∑ m ∈ boxI n M, a m * sn (m 0 + 1) t * smd (Fin.tail m) y := by
+    sumS M a (Fin.cons t y) = ∑ m ∈ Sine.box (n := n) M, a m * sn (m 0 + 1) t * smd (Fin.tail m) y := by
   simp only [sumS, smd_cons', mul_assoc]
 
 /-- A finite sine sum with coefficients of the right exchange symmetry is a `C²` state. -/
@@ -124,8 +124,8 @@ theorem sumS_mem {τ : Stat} (M : ℕ) {a : (Fin (n + 1) → ℕ) → ℝ}
   refine ⟨ContDiff.sum fun m _ => contDiff_const.mul (contDiff_smd m), fun σ x => ?_,
     fun x k hk => ?_⟩
   · simp only [sumS, smd_pm', Finset.mul_sum]
-    refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (pmI_mem_boxI σ⁻¹).2 hm)
-      (fun m hm => (pmI_mem_boxI σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
+    refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (Sine.pmI_mem_box σ⁻¹).2 hm)
+      (fun m hm => (Sine.pmI_mem_box σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
     · rw [pmI_pmI, inv_mul_cancel, pmI_one]
     · rw [pmI_pmI, mul_inv_cancel, pmI_one]
     · have h := ha σ (pmI σ⁻¹ m)
@@ -135,8 +135,8 @@ theorem sumS_mem {τ : Stat} (M : ℕ) {a : (Fin (n + 1) → ℕ) → ℝ}
 
 lemma integral_mul_sumS {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (M : ℕ)
     (a : (Fin (n + 1) → ℕ) → ℝ) :
-    ∫ x, Φ x * sumS M a x ∂μN n = ∑ m ∈ boxI n M, a m * cN m Φ := by
-  have e : (fun x => Φ x * sumS M a x) = fun x => ∑ m ∈ boxI n M, a m * (smd m x * Φ x) := by
+    ∫ x, Φ x * sumS M a x ∂μN n = ∑ m ∈ Sine.box (n := n) M, a m * cN m Φ := by
+  have e : (fun x => Φ x * sumS M a x) = fun x => ∑ m ∈ Sine.box (n := n) M, a m * (smd m x * Φ x) := by
     funext x; simp only [sumS, Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _ => by ring
   rw [e, integral_finsetSum _ fun m _ =>
@@ -146,16 +146,16 @@ lemma integral_mul_sumS {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (M : ℕ
 /-- **The energy form against a finite sine sum.** -/
 theorem h0W_sumS {w : Cfg n → ℝ} (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (M : ℕ)
     (a : (Fin (n + 1) → ℕ) → ℝ) :
-    h0W n w Φ (sumS M a) = ∑ m ∈ boxI n M, a m * h0W n w Φ (smd m) := by
+    h0W n w Φ (sumS M a) = ∑ m ∈ Sine.box (n := n) M, a m * h0W n w Φ (smd m) := by
   have hd : ∀ k, dW k (sumS M a) =ᵐ[μN n]
-      fun x => ∑ m ∈ boxI n M, a m * (π * (m k + 1) * cmd k m x) := fun k =>
-    dW_ae_eq (IsWD.sum (boxI n M) (fun m _ => (memLp_cont (continuous_smd m)).const_mul _)
+      fun x => ∑ m ∈ Sine.box (n := n) M, a m * (π * (m k + 1) * cmd k m x) := fun k =>
+    dW_ae_eq (IsWD.sum (Sine.box (n := n) M) (fun m _ => (memLp_cont (continuous_smd m)).const_mul _)
       (fun m _ => IsWD.const_mul (a m) (isWD_smd k m))).2
   have hk : ∀ k, ∫ x, dW k Φ x * dW k (sumS M a) x ∂μN n =
-      ∑ m ∈ boxI n M, a m * ∫ x, dW k Φ x * dW k (smd m) x ∂μN n := fun k => by
+      ∑ m ∈ Sine.box (n := n) M, a m * ∫ x, dW k Φ x * dW k (smd m) x ∂μN n := fun k => by
     rw [integral_congr_ae ((hd k).mono fun x hx => by
       simp only [hx, Finset.mul_sum] : (fun x => dW k Φ x * dW k (sumS M a) x) =ᵐ[μN n]
-        fun x => ∑ m ∈ boxI n M, dW k Φ x * (a m * (π * (m k + 1) * cmd k m x))),
+        fun x => ∑ m ∈ Sine.box (n := n) M, dW k Φ x * (a m * (π * (m k + 1) * cmd k m x))),
       integral_finsetSum (f := fun m x => dW k Φ x * (a m * (π * (m k + 1) * cmd k m x))) _
         fun m _ => int_mul_L2 (memLp_dW_H hΦ k)
         (memLp_cont (continuous_const.mul ((contDiff_cmd k m).continuous.const_mul _)))]
@@ -165,10 +165,10 @@ theorem h0W_sumS {w : Cfg n → ℝ} (hw : Continuous w) {Φ : Cfg n → ℝ} (h
     filter_upwards [dW_ae_eq (isWD_smd k m)] with x hx
     rw [hx]; ring
   have hwt : ∫ x, w x * (Φ x * sumS M a x) ∂μN n =
-      ∑ m ∈ boxI n M, a m * ∫ x, w x * (Φ x * smd m x) ∂μN n := by
+      ∑ m ∈ Sine.box (n := n) M, a m * ∫ x, w x * (Φ x * smd m x) ∂μN n := by
     obtain ⟨C, hC⟩ := ae_bound_cont hw
     have e : (fun x => w x * (Φ x * sumS M a x)) =
-        fun x => ∑ m ∈ boxI n M, a m * (w x * (Φ x * smd m x)) := by
+        fun x => ∑ m ∈ Sine.box (n := n) M, a m * (w x * (Φ x * smd m x)) := by
       funext x; simp only [sumS, Finset.mul_sum]
       exact Finset.sum_congr rfl fun _ _ => by ring
     rw [e, integral_finsetSum _ fun m _ => ((int_mul_L2 hΦ.1
@@ -227,7 +227,7 @@ lemma summable_Z32 : Summable fun k : ℕ => 2 / ((k : ℝ) + 1) ^ (3 / 2 : ℝ)
 /-- **The density of a finite sine sum is bounded by its `H^{3/4}`-type size in `x₀`.** -/
 theorem rhoHat_sumS_le (hw : Continuous w) (M : ℕ) {a : (Fin (n + 1) → ℕ) → ℝ}
     (ha : ∀ σ m, a (pmI σ m) = ch τ σ * a m) (t : Icc (0 : ℝ) 1) :
-    rhoHat τ (sumS M a) t ≤ (n + 1) * (Z32 * ∑ m ∈ boxI n M, lam m ^ (3 / 4 : ℝ) * a m ^ 2) := by
+    rhoHat τ (sumS M a) t ≤ (n + 1) * (Z32 * ∑ m ∈ Sine.box (n := n) M, lam m ^ (3 / 4 : ℝ) * a m ^ 2) := by
   have hD := sumS_mem (τ := τ) M ha
   rw [rhoHat_eq_marg (w := w) hw (Dom_le_DomW hD) (continuous_sumS M a) (Dom_sq_pm hD)]
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -294,9 +294,9 @@ theorem summable_lam54 (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h :
   have hA : 0 ≤ A := by positivity
   set K := √Bw + ‖ν‖ * √A
   have hpar := parsevalW (memLp_mul_cont hw h.1.1)
-  have key : ∀ M, ∑ m ∈ boxI n M, g m ≤ K ^ 2 := by
+  have key : ∀ M, ∑ m ∈ Sine.box (n := n) M, g m ≤ K ^ 2 := by
     intro M
-    set X := ∑ m ∈ boxI n M, g m
+    set X := ∑ m ∈ Sine.box (n := n) M, g m
     have hX0 : 0 ≤ X := Finset.sum_nonneg fun m _ => hg0 m
     set Ψ := sumS M a
     have hΨ : Ψ ∈ DomW τ n := Dom_le_DomW (sumS_mem M ha)
@@ -304,15 +304,15 @@ theorem summable_lam54 (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h :
     have hel := euler_lagrangeN hw h hΨ
     rw [h0W_sumS hw hH, integral_mul_sumS h.1.1] at hel
     simp only [h0W_smd hH] at hel
-    have e1 : ∑ m ∈ boxI n M, a m * (lam m * cN m Φ + wc m) =
-        X + E * ∑ m ∈ boxI n M, a m * cN m Φ + ∑ m ∈ boxI n M, a m * wc m := by
+    have e1 : ∑ m ∈ Sine.box (n := n) M, a m * (lam m * cN m Φ + wc m) =
+        X + E * ∑ m ∈ Sine.box (n := n) M, a m * cN m Φ + ∑ m ∈ Sine.box (n := n) M, a m * wc m := by
       rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun m _ => ?_
       simp only [g, a, fW]; ring
-    have hX : X = -(∑ m ∈ boxI n M, a m * wc m) - ν (rhoHat2 τ Φ Ψ) := by
+    have hX : X = -(∑ m ∈ Sine.box (n := n) M, a m * wc m) - ν (rhoHat2 τ Φ Ψ) := by
       have := e1; simp only [wc] at this; linarith
     -- the interaction term
-    have ha2 : ∑ m ∈ boxI n M, a m ^ 2 ≤ X := Finset.sum_le_sum fun m _ => by
+    have ha2 : ∑ m ∈ Sine.box (n := n) M, a m ^ 2 ≤ X := Finset.sum_le_sum fun m _ => by
       simp only [a, g, fW]
       have h1 := rpow_neg34_le_one m
       have h0 := rpow_neg34_nonneg m
@@ -322,12 +322,12 @@ theorem summable_lam54 (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h :
             ring
         _ ≤ lam m ^ (-(3 / 4 : ℝ)) * 1 * ((lam m - E) ^ 2 * cN m Φ ^ 2) := by gcongr
         _ = _ := by ring
-    have hwc2 : ∑ m ∈ boxI n M, wc m ^ 2 ≤ Bw := by
+    have hwc2 : ∑ m ∈ Sine.box (n := n) M, wc m ^ 2 ≤ Bw := by
       have e : ∀ m, wc m = cN m (fun x => w x * Φ x) := fun m => by
         simp only [wc, cN_eq]; congr 1; funext x; ring
       simp only [e]
       exact sum_le_hasSum _ (fun m _ => sq_nonneg _) hpar
-    have hT1 : |∑ m ∈ boxI n M, a m * wc m| ≤ √X * √Bw := by
+    have hT1 : |∑ m ∈ Sine.box (n := n) M, a m * wc m| ≤ √X * √Bw := by
       rw [← Real.sqrt_mul hX0]
       refine Real.abs_le_sqrt ?_
       exact (Finset.sum_mul_sq_le_sq_mul_sq _ _ _).trans (mul_le_mul ha2 hwc2
@@ -357,13 +357,13 @@ theorem summable_lam54 (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h :
       rw [← Real.norm_eq_abs]
       exact (ν.le_opNorm _).trans (mul_le_mul_of_nonneg_left hρ2 (norm_nonneg _))
     have hXK : X ≤ K * √X := by
-      have := neg_abs_le (∑ m ∈ boxI n M, a m * wc m)
+      have := neg_abs_le (∑ m ∈ Sine.box (n := n) M, a m * wc m)
       have := neg_abs_le (ν (rhoHat2 τ Φ Ψ))
       have e : K * √X = √X * √Bw + ‖ν‖ * (√A * √X) := by simp only [K]; ring
       rw [e]; linarith
     exact le_sq_of_le_mul_sqrt hX0 hXK
   have hgs : Summable g := summable_of_sum_le hg0 fun s => by
-    obtain ⟨M, hM⟩ := (tendsto_boxI.eventually (eventually_ge_atTop s)).exists
+    obtain ⟨M, hM⟩ := (tendsto_box.eventually (eventually_ge_atTop s)).exists
     exact (Finset.sum_le_sum_of_subset_of_nonneg hM fun i _ _ => hg0 i).trans (key M)
   have hc2 := (parsevalW h.1.1).summable
   refine Summable.of_nonneg_of_le (fun m => mul_nonneg (Real.rpow_nonneg (lam_pos' m).le _)

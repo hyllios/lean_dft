@@ -90,9 +90,6 @@ end energy
 
 end KBd
 
-/-- The box `T_K = {m | m_j < K for all j}`. -/
-def box (K : ℕ) : Finset (Fin (n + 1) → ℕ) := Fintype.piFinset fun _ => Finset.range K
-
 /-- Outside the box `T_K`, `λ_m ≥ K + 1`. -/
 lemma lam_ge {K : ℕ} {m : Fin (n + 1) → ℕ} (hm : m ∉ box K) : (K : ℝ) + 1 ≤ lam m := by
   simp only [box, Fintype.mem_piFinset, Finset.mem_range, not_forall, not_lt] at hm
@@ -195,14 +192,8 @@ lemma tendsto_l2 {d : ℕ → (Fin (n + 1) → ℕ) → ℝ} {a : (Fin (n + 1) �
   have e : 4 * M / ((K : ℝ) + 1) = 4 * (M / ((K : ℝ) + 1)) := mul_div_assoc _ _ _
   linarith
 
-
 lemma lam_pm (σ : Equiv.Perm (Fin (n + 1))) (m : Fin (n + 1) → ℕ) : lam (pmI σ m) = lam m := by
   simp only [lam, ksq_pm]
-
-lemma mem_box_pm {K : ℕ} (σ : Equiv.Perm (Fin (n + 1))) (m : Fin (n + 1) → ℕ) :
-    pmI σ m ∈ box K ↔ m ∈ box K := by
-  simp only [box, Fintype.mem_piFinset, Finset.mem_range, pmI]
-  exact ⟨fun h i => by simpa using h (σ.symm i), fun h i => h _⟩
 
 lemma mem_box_sup (m : Fin (n + 1) → ℕ) : m ∈ box (Finset.univ.sup m + 1) := by
   simp only [box, Fintype.mem_piFinset, Finset.mem_range]

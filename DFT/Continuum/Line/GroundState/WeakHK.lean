@@ -268,7 +268,7 @@ lemma Bf_cNW {V Ψ : Cfg n → ℝ} (hV : Continuous V) (hΨ : MemLp Ψ 2 (μN n
 lemma sum_lam_le {Ψ : Cfg n → ℝ} (hΨ : H1W Ψ) (s : Finset (Fin (n + 1) → ℕ)) :
     ∑ m ∈ s, lam m * cN m Ψ ^ 2 ≤ kinW Ψ := by
   set M := (s.sup fun m => Finset.univ.sup m) + 1
-  have hsub : s ⊆ boxI n M := fun m hm => mem_boxI.2 fun j => by
+  have hsub : s ⊆ Sine.box (n := n) M := fun m hm => Sine.mem_box.2 fun j => by
     have h1 : m j ≤ Finset.univ.sup m := Finset.le_sup (f := m) (Finset.mem_univ j)
     have h2 : Finset.univ.sup m ≤ s.sup fun m => Finset.univ.sup m :=
       Finset.le_sup (f := fun m => Finset.univ.sup m) hm
@@ -304,6 +304,5 @@ lemma ae_eq_of_cN_eq {f g : Cfg n → ℝ} (hf : MemLp f 2 (μN n)) (hg : MemLp 
   rw [sub_eq_zero] at hz
   filter_upwards [MemLp.coeFn_toLp hf, MemLp.coeFn_toLp hg] with x h1 h2
   rw [← h1, ← h2, hz]
-
 
 end DFT.Continuum.Line

@@ -182,6 +182,17 @@ theorem hasSum_kin {φ : Cfg n → ℝ} (hφ : φ ∈ Dom τ n) :
 /-- Relabelling of multi-indices. -/
 def pmI (σ : Equiv.Perm (Fin (n + 1))) (m : Fin (n + 1) → ℕ) : Fin (n + 1) → ℕ := fun i => m (σ i)
 
+/-- The box `T_K = {m | m_j < K for all j}` of multi-indices. -/
+def box (K : ℕ) : Finset (Fin (n + 1) → ℕ) := Fintype.piFinset fun _ => Finset.range K
+
+lemma mem_box {K : ℕ} {m : Fin (n + 1) → ℕ} : m ∈ box K ↔ ∀ j, m j < K := by
+  simp [box, Fintype.mem_piFinset]
+
+lemma pmI_mem_box {K : ℕ} (σ : Equiv.Perm (Fin (n + 1))) {m : Fin (n + 1) → ℕ} :
+    pmI σ m ∈ box K ↔ m ∈ box K := by
+  simp only [mem_box, pmI]
+  exact ⟨fun h j => by simpa using h (σ⁻¹ j), fun h j => h (σ j)⟩
+
 lemma pmI_pmI (σ ρ : Equiv.Perm (Fin (n + 1))) (m : Fin (n + 1) → ℕ) :
     pmI σ (pmI ρ m) = pmI (ρ * σ) m := by
   funext i; simp [pmI]

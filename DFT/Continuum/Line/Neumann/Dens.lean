@@ -188,7 +188,7 @@ lemma contDiff_cP2 (m : Fin (n + 1) → ℕ) : ContDiff ℝ 2 (cP m) :=
 
 /-- The truncated cosine series. -/
 noncomputable def truncC (M : ℕ) (Φ : Cfg n → ℝ) (x : Cfg n) : ℝ :=
-  ∑ m ∈ boxI n M, cC m Φ * cP m x
+  ∑ m ∈ Sine.box (n := n) M, cC m Φ * cP m x
 
 lemma continuous_truncC (M : ℕ) (Φ : Cfg n → ℝ) : Continuous (truncC M Φ) :=
   continuous_finsetSum _ fun m _ => continuous_const.mul (continuous_cP m)
@@ -208,20 +208,20 @@ lemma coeFn_sum_eC (s : Finset (Fin (n + 1) → ℕ)) (c : (Fin (n + 1) → ℕ)
     rw [h1, Pi.add_apply, h2, Pi.smul_apply, h3, h4, Finset.sum_insert ha, smul_eq_mul]
 
 lemma integral_sub_truncC_sq {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (M : ℕ) :
-    ∫ x, (Φ x - truncC M Φ x) ^ 2 ∂μN n = ∫ x, Φ x ^ 2 ∂μN n - ∑ m ∈ boxI n M, cC m Φ ^ 2 := by
-  have h := orthonormal_norm_sub_sq eC_orthonormal (hΦ.toLp Φ) (boxI n M)
+    ∫ x, (Φ x - truncC M Φ x) ^ 2 ∂μN n = ∫ x, Φ x ^ 2 ∂μN n - ∑ m ∈ Sine.box (n := n) M, cC m Φ ^ 2 := by
+  have h := orthonormal_norm_sub_sq eC_orthonormal (hΦ.toLp Φ) (Sine.box (n := n) M)
   simp only [inner_eC_toLp hΦ, norm_sq_toLp hΦ] at h
   rw [← h, ← real_inner_self_eq_norm_sq, L2.inner_def]
   refine integral_congr_ae ?_
-  filter_upwards [Lp.coeFn_sub (hΦ.toLp Φ) (∑ m ∈ boxI n M, cC m Φ • eC m),
-    MemLp.coeFn_toLp hΦ, coeFn_sum_eC (boxI n M) (fun m => cC m Φ)] with x h1 h2 h3
+  filter_upwards [Lp.coeFn_sub (hΦ.toLp Φ) (∑ m ∈ Sine.box (n := n) M, cC m Φ • eC m),
+    MemLp.coeFn_toLp hΦ, coeFn_sum_eC (Sine.box (n := n) M) (fun m => cC m Φ)] with x h1 h2 h3
   rw [h1, Pi.sub_apply, h2, h3]
   simp [truncC, sq]
 
 theorem tendsto_truncC {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) :
     Tendsto (fun M => ∫ x, (Φ x - truncC M Φ x) ^ 2 ∂μN n) atTop (𝓝 0) := by
   simp only [integral_sub_truncC_sq hΦ]
-  have h := (parsevalCW hΦ).comp tendsto_boxI
+  have h := (parsevalCW hΦ).comp tendsto_box
   have := (tendsto_const_nhds (x := ∫ x, Φ x ^ 2 ∂μN n)).sub h
   rwa [sub_self] at this
 
@@ -234,8 +234,8 @@ lemma cP_pm' (σ : Equiv.Perm (Fin (n + 1))) (m : Fin (n + 1) → ℕ) (x : Cfg 
 theorem truncC_mem {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) (M : ℕ) : truncC M Φ ∈ DomC τ n := by
   refine ⟨contDiff_truncC M Φ, fun σ x => ?_⟩
   simp only [truncC, cP_pm', Finset.mul_sum]
-  refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (pmI_mem_boxI σ⁻¹).2 hm)
-    (fun m hm => (pmI_mem_boxI σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
+  refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (Sine.pmI_mem_box σ⁻¹).2 hm)
+    (fun m hm => (Sine.pmI_mem_box σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
   · rw [pmI_pmI, inv_mul_cancel, pmI_one]
   · rw [pmI_pmI, mul_inv_cancel, pmI_one]
   · have h := cC_pmNS hΦ (σ := σ) trivial (pmI σ⁻¹ m)
@@ -243,10 +243,10 @@ theorem truncC_mem {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) (M : ℕ) : tru
     rw [h]; change _ = τ.toSym.χ σ * _; ring
 
 lemma cC_truncC (Φ : Cfg n → ℝ) (M : ℕ) (m' : Fin (n + 1) → ℕ) :
-    cC m' (truncC M Φ) = if m' ∈ boxI n M then cC m' Φ else 0 := by
+    cC m' (truncC M Φ) = if m' ∈ Sine.box (n := n) M then cC m' Φ else 0 := by
   rw [cC]
   have e : (fun x => cP m' x * truncC M Φ x) =
-      fun x => ∑ m ∈ boxI n M, cC m Φ * (cP m' x * cP m x) := by
+      fun x => ∑ m ∈ Sine.box (n := n) M, cC m Φ * (cP m' x * cP m x) := by
     funext x; simp only [truncC, Finset.mul_sum]; congr 1; funext m; ring
   rw [e, integral_finsetSum (f := fun m x => cC m Φ * (cP m' x * cP m x)) _
     fun m _ => integrableN (continuous_const.mul ((continuous_cP m').mul (continuous_cP m)))]
@@ -264,13 +264,13 @@ lemma IsWDN.congr_ae {k : Fin (n + 1)} {Φ Ψ G : Cfg n → ℝ} (h : IsWDN k Φ
 theorem kin_truncC_le {s : Sine.SymT n} {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomNS s) (M : ℕ) :
     ∫ x, ∑ k, dk k (truncC M Φ) x * dk k (truncC M Φ) x ∂μN n ≤ kinN Φ := by
   classical
-  set a : (Fin (n + 1) → ℕ) → ℝ := fun m => if m ∈ boxI n M then cC m Φ else 0
-  have hfin : ∀ m, m ∉ boxI n M → a m = 0 := fun m hm => by simp [a, hm]
+  set a : (Fin (n + 1) → ℕ) → ℝ := fun m => if m ∈ Sine.box (n := n) M then cC m Φ else 0
+  have hfin : ∀ m, m ∉ Sine.box (n := n) M → a m = 0 := fun m hm => by simp [a, hm]
   have ha : DirN s a :=
-    { sq := summable_of_ne_finset_zero (s := boxI n M) fun m hm => by simp [hfin m hm]
-      kin := summable_of_ne_finset_zero (s := boxI n M) fun m hm => by simp [hfin m hm]
+    { sq := summable_of_ne_finset_zero (s := Sine.box (n := n) M) fun m hm => by simp [hfin m hm]
+      kin := summable_of_ne_finset_zero (s := Sine.box (n := n) M) fun m hm => by simp [hfin m hm]
       sym := fun σ hσ m => by
-        simp only [a, pmI_mem_boxI]
+        simp only [a, Sine.pmI_mem_box]
         split_ifs
         · exact cC_pmNS hΦ hσ m
         · simp }
@@ -286,8 +286,8 @@ theorem kin_truncC_le {s : Sine.SymT n} {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomNS
         (continuous_dk_of_C1 ((contDiff_truncC M Φ).of_le (by norm_num)) k))]
     refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
     filter_upwards [hk k] with x hx; rw [hx]
-  rw [← hkin, kinN_serN ha, tsum_eq_sum (s := boxI n M) fun m hm => by simp [hfin m hm]]
-  calc ∑ m ∈ boxI n M, lamC m * a m ^ 2 = ∑ m ∈ boxI n M, lamC m * cC m Φ ^ 2 :=
+  rw [← hkin, kinN_serN ha, tsum_eq_sum (s := Sine.box (n := n) M) fun m hm => by simp [hfin m hm]]
+  calc ∑ m ∈ Sine.box (n := n) M, lamC m * a m ^ 2 = ∑ m ∈ Sine.box (n := n) M, lamC m * cC m Φ ^ 2 :=
         Finset.sum_congr rfl fun m hm => by simp [a, hm]
     _ ≤ kinN Φ := sum_lamC_le (h1NW_of_mem hΦ) _
 

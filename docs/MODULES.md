@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-33 modules, 5557 lines.
+34 modules, 5591 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -78,6 +78,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SturmLiouville.Operator` | 243 | The Green operator on `L²(0, 1)`: compact and symmetric |
 | `ForMathlib.Analysis.SturmLiouville.Solve` | 236 | Solving `y'' = W y` on `[0, 1]` |
 | `ForMathlib.Analysis.SturmLiouville.Sturm` | 225 | Sturm-type facts for the shooting solution on `[0, 1]` |
+
+### `ForMathlib/Basic/Real/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Basic.Real.Sign` | 34 | The sign of a real number |
 
 ### `ForMathlib/LinearAlgebra/Matrix/`
 
@@ -188,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-234 modules, 59744 lines.
+234 modules, 59734 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -246,14 +252,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `DFT.Continuum.Line.GroundState.ContHK` | 70 | Hohenberg–Kohn on `H¹₀` for continuous potentials, modulo unique continuation |
 | `DFT.Continuum.Line.GroundState.Realize` | 269 | Ground states in `H¹₀` for continuous potentials |
-| `DFT.Continuum.Line.GroundState.WeakHK` | 309 | Hohenberg–Kohn and the Lieb functional on `H¹₀` |
+| `DFT.Continuum.Line.GroundState.WeakHK` | 308 | Hohenberg–Kohn and the Lieb functional on `H¹₀` |
 
 ### `DFT/Continuum/Line/H1/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Line.H1.Closure` | 225 | A closure property of `H¹₀(0, 1)` |
-| `DFT.Continuum.Line.H1.Complete` | 390 | Sine truncations of `H¹₀` states |
+| `DFT.Continuum.Line.H1.Complete` | 379 | Sine truncations of `H¹₀` states |
 | `DFT.Continuum.Line.H1.Density` | 304 | Densities of states on a line have `√ρ ∈ H¹` |
 | `DFT.Continuum.Line.H1.Represent` | 428 | Which densities come from states on a line (`N`-representability) |
 | `DFT.Continuum.Line.H1.Weak` | 359 | The finite-kinetic-energy state space `H¹₀` on a line |
@@ -402,13 +408,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Sine.Coeff` | 203 | States of `N` particles in the sine basis |
+| `DFT.Continuum.Sine.Coeff` | 214 | States of `N` particles in the sine basis |
 | `DFT.Continuum.Sine.Cont` | 164 | Continuous potentials act boundedly on coefficient sequences |
 | `DFT.Continuum.Sine.Cube` | 190 | The sine basis of the cube |
 | `DFT.Continuum.Sine.Exists` | 77 | Energies and norms in sine coefficients |
 | `DFT.Continuum.Sine.Form` | 226 | The potential acting on coefficient sequences |
 | `DFT.Continuum.Sine.Kernel` | 32 | The potential in the sine basis |
-| `DFT.Continuum.Sine.Min` | 330 | A minimiser in coefficient space |
+| `DFT.Continuum.Sine.Min` | 321 | A minimiser in coefficient space |
 | `DFT.Continuum.Sine.OneD` | 227 | The sine basis of `L²(0, 1)` |
 
 ### `DFT/Continuum/Spectral/`
@@ -589,4 +595,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78520 lines of Lean.
+Total: 78544 lines of Lean.

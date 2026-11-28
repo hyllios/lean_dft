@@ -155,21 +155,15 @@ theorem parsevalW {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) :
 
 /-! ### Truncations -/
 
-/-- The box `[0, M)ᴺ` of multi-indices. -/
-def boxI (n M : ℕ) : Finset (Fin (n + 1) → ℕ) := Fintype.piFinset fun _ => Finset.range M
-
-lemma mem_boxI {M : ℕ} {m : Fin (n + 1) → ℕ} : m ∈ boxI n M ↔ ∀ j, m j < M := by
-  simp [boxI, Fintype.mem_piFinset]
-
-lemma tendsto_boxI : Tendsto (boxI n) atTop atTop :=
+lemma tendsto_box : Tendsto (Sine.box (n := n)) atTop atTop :=
   tendsto_atTop_finset_of_monotone
-    (fun a b hab m hm => mem_boxI.2 fun j => (mem_boxI.1 hm j).trans_le hab)
-    (fun m => ⟨Finset.univ.sup m + 1, mem_boxI.2 fun j => by
+    (fun a b hab m hm => Sine.mem_box.2 fun j => (Sine.mem_box.1 hm j).trans_le hab)
+    (fun m => ⟨Finset.univ.sup m + 1, Sine.mem_box.2 fun j => by
       have := Finset.le_sup (f := m) (Finset.mem_univ j); omega⟩)
 
 /-- The truncated sine series. -/
 noncomputable def trunc (M : ℕ) (Φ : Cfg n → ℝ) (x : Cfg n) : ℝ :=
-  ∑ m ∈ boxI n M, cN m Φ * smd m x
+  ∑ m ∈ Sine.box (n := n) M, cN m Φ * smd m x
 
 lemma continuous_trunc (M : ℕ) (Φ : Cfg n → ℝ) : Continuous (trunc M Φ) :=
   continuous_finsetSum _ fun m _ => continuous_const.mul (continuous_smd m)
@@ -187,13 +181,13 @@ lemma coeFn_sum_eN (s : Finset (Fin (n + 1) → ℕ)) (c : (Fin (n + 1) → ℕ)
 
 /-- `∫ (Φ - P_M)² = ∫ Φ² - Σ_{m ∈ box} ⟨s_m, Φ⟩²`. -/
 lemma integral_sub_trunc_sq {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (M : ℕ) :
-    ∫ x, (Φ x - trunc M Φ x) ^ 2 ∂μN n = ∫ x, Φ x ^ 2 ∂μN n - ∑ m ∈ boxI n M, cN m Φ ^ 2 := by
-  have h := orthonormal_norm_sub_sq eN_orthonormal (hΦ.toLp Φ) (boxI n M)
+    ∫ x, (Φ x - trunc M Φ x) ^ 2 ∂μN n = ∫ x, Φ x ^ 2 ∂μN n - ∑ m ∈ Sine.box (n := n) M, cN m Φ ^ 2 := by
+  have h := orthonormal_norm_sub_sq eN_orthonormal (hΦ.toLp Φ) (Sine.box (n := n) M)
   simp only [inner_eN_toLp hΦ, norm_sq_toLp hΦ] at h
   rw [← h, ← real_inner_self_eq_norm_sq, L2.inner_def]
   refine integral_congr_ae ?_
-  filter_upwards [Lp.coeFn_sub (hΦ.toLp Φ) (∑ m ∈ boxI n M, cN m Φ • eN m),
-    MemLp.coeFn_toLp hΦ, coeFn_sum_eN (boxI n M) (fun m => cN m Φ)] with x h1 h2 h3
+  filter_upwards [Lp.coeFn_sub (hΦ.toLp Φ) (∑ m ∈ Sine.box (n := n) M, cN m Φ • eN m),
+    MemLp.coeFn_toLp hΦ, coeFn_sum_eN (Sine.box (n := n) M) (fun m => cN m Φ)] with x h1 h2 h3
   rw [h1, Pi.sub_apply, h2, h3]
   simp [trunc, sq]
 
@@ -201,16 +195,11 @@ lemma integral_sub_trunc_sq {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (M :
 theorem tendsto_trunc {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) :
     Tendsto (fun M => ∫ x, (Φ x - trunc M Φ x) ^ 2 ∂μN n) atTop (𝓝 0) := by
   simp only [integral_sub_trunc_sq hΦ]
-  have h := (parsevalW hΦ).comp tendsto_boxI
+  have h := (parsevalW hΦ).comp tendsto_box
   have := (tendsto_const_nhds (x := ∫ x, Φ x ^ 2 ∂μN n)).sub h
   rwa [sub_self] at this
 
 /-! ### The truncations are `C²` states -/
-
-lemma pmI_mem_boxI {M : ℕ} (σ : Equiv.Perm (Fin (n + 1))) {m : Fin (n + 1) → ℕ} :
-    pmI σ m ∈ boxI n M ↔ m ∈ boxI n M := by
-  simp only [mem_boxI, pmI]
-  exact ⟨fun h j => by simpa using h (σ⁻¹ j), fun h j => h (σ j)⟩
 
 lemma cN_pmWS {s : SymT n} {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomWS s) {σ : Equiv.Perm (Fin (n + 1))}
     (hσ : s.G σ) (m : Fin (n + 1) → ℕ) : cN (pmI σ m) Φ = s.χ σ * cN m Φ := by
@@ -239,8 +228,8 @@ theorem trunc_mem {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) (M : ℕ) : trun
   refine ⟨ContDiff.sum fun m _ => contDiff_const.mul (contDiff_smd m), fun σ x => ?_,
     fun x k hk => ?_⟩
   · simp only [trunc, smd_pm', Finset.mul_sum]
-    refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (pmI_mem_boxI σ⁻¹).2 hm)
-      (fun m hm => (pmI_mem_boxI σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
+    refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (Sine.pmI_mem_box σ⁻¹).2 hm)
+      (fun m hm => (Sine.pmI_mem_box σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
     · rw [pmI_pmI, inv_mul_cancel, pmI_one]
     · rw [pmI_pmI, mul_inv_cancel, pmI_one]
     · have h := cN_pmW hΦ σ (pmI σ⁻¹ m)
@@ -249,10 +238,10 @@ theorem trunc_mem {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) (M : ℕ) : trun
   · simp only [trunc, smd_face _ x k hk, mul_zero, Finset.sum_const_zero]
 
 lemma cN_trunc (Φ : Cfg n → ℝ) (M : ℕ) (m' : Fin (n + 1) → ℕ) :
-    cN m' (trunc M Φ) = if m' ∈ boxI n M then cN m' Φ else 0 := by
+    cN m' (trunc M Φ) = if m' ∈ Sine.box (n := n) M then cN m' Φ else 0 := by
   rw [cN_eq]
   have e : (fun x => smd m' x * trunc M Φ x) =
-      fun x => ∑ m ∈ boxI n M, cN m Φ * (smd m' x * smd m x) := by
+      fun x => ∑ m ∈ Sine.box (n := n) M, cN m Φ * (smd m' x * smd m x) := by
     funext x; simp only [trunc, Finset.mul_sum]; congr 1; funext m; ring
   rw [e, integral_finsetSum (f := fun m x => cN m Φ * (smd m' x * smd m x)) _
     fun m _ => integrableN (continuous_const.mul
@@ -263,12 +252,12 @@ lemma cN_trunc (Φ : Cfg n → ℝ) (M : ℕ) (m' : Fin (n + 1) → ℕ) :
 /-- The kinetic energy of a truncation, in coefficients. -/
 lemma kin_trunc (Φ : Cfg n → ℝ) (M : ℕ) :
     ∫ x, ∑ k, dk k (trunc M Φ) x * dk k (trunc M Φ) x ∂μN n =
-      ∑ m ∈ boxI n M, π ^ 2 * ksq m * cN m Φ ^ 2 := by
+      ∑ m ∈ Sine.box (n := n) M, π ^ 2 * ksq m * cN m Φ ^ 2 := by
   have hF : (fun m => π ^ 2 * (ksq m : ℝ) * cN m (trunc M Φ) ^ 2) =
-      fun m => if m ∈ boxI n M then π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 else 0 := by
+      fun m => if m ∈ Sine.box (n := n) M then π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 else 0 := by
     funext m; rw [cN_trunc]; split_ifs <;> simp
-  have h : HasSum (fun m => if m ∈ boxI n M then π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 else 0)
-      (∑ m ∈ boxI n M, if m ∈ boxI n M then π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 else 0) :=
+  have h : HasSum (fun m => if m ∈ Sine.box (n := n) M then π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 else 0)
+      (∑ m ∈ Sine.box (n := n) M, if m ∈ Sine.box (n := n) M then π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 else 0) :=
     hasSum_sum_of_ne_finset_zero fun m hm => by simp [hm]
   rw [Finset.sum_ite_mem, Finset.inter_self] at h
   exact (hasSum_kin0 (contDiff_trunc M Φ) (trunc_wall M Φ)).unique (by rw [hF]; exact h)
@@ -376,8 +365,8 @@ theorem kin_trunc_le {Φ : Cfg n → ℝ} (hΦ : H1W Φ) (M : ℕ) :
     ∫ x, ∑ k, dk k (trunc M Φ) x * dk k (trunc M Φ) x ∂μN n ≤
       ∑ k, ∫ x, dW k Φ x * dW k Φ x ∂μN n := by
   rw [kin_trunc Φ]
-  have e : ∑ m ∈ boxI n M, π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 =
-      ∑ k, ∑ m ∈ boxI n M, (π * (m k + 1) * cN m Φ) ^ 2 := by
+  have e : ∑ m ∈ Sine.box (n := n) M, π ^ 2 * (ksq m : ℝ) * cN m Φ ^ 2 =
+      ∑ k, ∑ m ∈ Sine.box (n := n) M, (π * (m k + 1) * cN m Φ) ^ 2 := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun m _ => ?_
     simp only [ksq]; push_cast

@@ -114,8 +114,8 @@ include hΨ
 lemma trunc_pmY (M : ℕ) {σ : Equiv.Perm (Fin (n + 1))} (hσ : YG a σ) (x : Cfg n) :
     trunc M Ψ (pm σ x) = sgn σ * trunc M Ψ x := by
   simp only [trunc, smd_pm', Finset.mul_sum]
-  refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (pmI_mem_boxI σ⁻¹).2 hm)
-    (fun m hm => (pmI_mem_boxI σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
+  refine Finset.sum_nbij' (pmI σ⁻¹) (pmI σ) (fun m hm => (Sine.pmI_mem_box σ⁻¹).2 hm)
+    (fun m hm => (Sine.pmI_mem_box σ).2 hm) (fun m _ => ?_) (fun m _ => ?_) (fun m _ => ?_)
   · rw [pmI_pmI, inv_mul_cancel, pmI_one]
   · rw [pmI_pmI, mul_inv_cancel, pmI_one]
   · have h := cN_pmWS hΨ (s := ymix a) hσ (pmI σ⁻¹ m)

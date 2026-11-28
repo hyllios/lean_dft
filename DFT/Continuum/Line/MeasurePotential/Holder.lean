@@ -140,13 +140,13 @@ noncomputable def C58 : ℝ := √(3 * 5 ^ (5 / 4 : ℝ) * Z54 * (8 * Z52))
 theorem rhoHat_sumS_holder (hw : Continuous w) (M : ℕ) {a : (Fin (n + 1) → ℕ) → ℝ}
     (ha : ∀ σ m, a (pmI σ m) = ch τ σ * a m) (t t' : Icc (0 : ℝ) 1) :
     |rhoHat τ (sumS M a) t' - rhoHat τ (sumS M a) t| ≤
-      (n + 1) * (∑ m ∈ boxI n M, lam m ^ (5 / 4 : ℝ) * a m ^ 2) * C58 *
+      (n + 1) * (∑ m ∈ Sine.box (n := n) M, lam m ^ (5 / 4 : ℝ) * a m ^ 2) * C58 *
         |(t' : ℝ) - t| ^ (5 / 8 : ℝ) := by
   have hD := sumS_mem (τ := τ) M ha
   set F := sumS M a
   rw [rhoHat_eq_marg (w := w) hw (Dom_le_DomW hD) (continuous_sumS M a) (Dom_sq_pm hD),
     rhoHat_eq_marg (w := w) hw (Dom_le_DomW hD) (continuous_sumS M a) (Dom_sq_pm hD)]
-  set S := ∑ m ∈ boxI n M, lam m ^ (5 / 4 : ℝ) * a m ^ 2
+  set S := ∑ m ∈ Sine.box (n := n) M, lam m ^ (5 / 4 : ℝ) * a m ^ 2
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun m _ =>
     mul_nonneg (Real.rpow_nonneg (lam_pos' m).le _) (sq_nonneg _)
   set u : (Fin n → ℝ) → ℝ := fun y => F (Fin.cons (t' : ℝ) y) - F (Fin.cons (t : ℝ) y)
@@ -163,14 +163,14 @@ theorem rhoHat_sumS_holder (hw : Continuous w) (M : ℕ) {a : (Fin (n + 1) → �
       (integrableOn_cube' ((hFc _).pow 2))]
     congr 1; funext y; simp only [u, v]; ring
   have hW : ∀ k : ℕ, 0 < ((k : ℝ) + 1) ^ (5 / 2 : ℝ) := fun k => by positivity
-  have hSW : ∑ m ∈ boxI n M, ((m 0 : ℝ) + 1) ^ (5 / 2 : ℝ) * a m ^ 2 ≤ S :=
+  have hSW : ∑ m ∈ Sine.box (n := n) M, ((m 0 : ℝ) + 1) ^ (5 / 2 : ℝ) * a m ^ 2 ≤ S :=
     Finset.sum_le_sum fun m _ => by
       refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
       have := rpow_le_lam m (s := 5 / 4) (by norm_num)
       rwa [show 2 * (5 / 4 : ℝ) = 5 / 2 by norm_num] at this
   have hu2 : ∫ y in Cube' n, u y ^ 2 ≤
       S * (3 * 5 ^ (5 / 4 : ℝ) * Z54 * |(t' : ℝ) - t| ^ (5 / 4 : ℝ)) := by
-    have e : ∀ y, u y = ∑ m ∈ boxI n M,
+    have e : ∀ y, u y = ∑ m ∈ Sine.box (n := n) M,
         a m * (sn (m 0 + 1) t' - sn (m 0 + 1) t) * smd (Fin.tail m) y := fun y => by
       simp only [u, F, sumS_cons, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun m _ => by ring
@@ -179,7 +179,7 @@ theorem rhoHat_sumS_holder (hw : Continuous w) (M : ℕ) {a : (Fin (n + 1) → �
     exact mul_le_mul hSW (sum_sn_diff_le M t t') (Finset.sum_nonneg fun k _ =>
       div_nonneg (sq_nonneg _) (hW k).le) hS0
   have hv2 : ∫ y in Cube' n, v y ^ 2 ≤ S * (8 * Z52) := by
-    have e : ∀ y, v y = ∑ m ∈ boxI n M,
+    have e : ∀ y, v y = ∑ m ∈ Sine.box (n := n) M,
         a m * (sn (m 0 + 1) t' + sn (m 0 + 1) t) * smd (Fin.tail m) y := fun y => by
       simp only [v, F, sumS_cons, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun m _ => by ring
@@ -265,7 +265,7 @@ theorem rhoHat_holder (hw : Continuous w) {ν : PotM} {Φ : Cfg n → ℝ} (h : 
       (n + 1) * S * C58 * |(t' : ℝ) - t| ^ (5 / 8 : ℝ) := fun M => by
     rw [trunc_eq_sumS]
     refine (rhoHat_sumS_holder hw M ha t t').trans ?_
-    have : ∑ m ∈ boxI n M, lam m ^ (5 / 4 : ℝ) * cN m Φ ^ 2 ≤ S :=
+    have : ∑ m ∈ Sine.box (n := n) M, lam m ^ (5 / 4 : ℝ) * cN m Φ ^ 2 ≤ S :=
       hs.sum_le_tsum _ fun m _ => mul_nonneg (Real.rpow_nonneg (lam_pos' m).le _) (sq_nonneg _)
     gcongr
   have hlim := ((tendsto_rhoHat_trunc hw h.1 t').sub (tendsto_rhoHat_trunc hw h.1 t)).abs

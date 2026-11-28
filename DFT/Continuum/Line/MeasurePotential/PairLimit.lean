@@ -50,26 +50,26 @@ lemma trunc_memW {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) (M : ℕ) : trunc
 theorem tendsto_kinW_sub_trunc {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) :
     Tendsto (fun M => kinW (Φ - trunc M Φ)) atTop (𝓝 0) := by
   have hD : ∀ M, Φ - trunc M Φ ∈ DomW τ n := fun M => sub_mem hΦ (trunc_memW hΦ M)
-  have hc : ∀ M m, cN m (Φ - trunc M Φ) = if m ∈ boxI n M then 0 else cN m Φ := fun M m => by
+  have hc : ∀ M m, cN m (Φ - trunc M Φ) = if m ∈ Sine.box (n := n) M then 0 else cN m Φ := fun M m => by
     rw [cN_sub hΦ.1 (trunc_memW hΦ M).1, cN_trunc]
     split_ifs <;> ring
   have hk := (dir_cNW hΦ).kin
   have e : ∀ M, kinW (Φ - trunc M Φ) =
-      ∑' m, lam m * cN m Φ ^ 2 - ∑ m ∈ boxI n M, lam m * cN m Φ ^ 2 := fun M => by
+      ∑' m, lam m * cN m Φ ^ 2 - ∑ m ∈ Sine.box (n := n) M, lam m * cN m Φ ^ 2 := fun M => by
     rw [kinW_eq_tsum (hD M)]
     simp only [hc]
-    have hfin : Summable fun m => if m ∈ boxI n M then lam m * cN m Φ ^ 2 else 0 :=
-      summable_of_ne_finset_zero (s := boxI n M) fun m hm => by simp [hm]
-    have htsum : ∑' m, (if m ∈ boxI n M then lam m * cN m Φ ^ 2 else 0) =
-        ∑ m ∈ boxI n M, lam m * cN m Φ ^ 2 := by
-      rw [tsum_eq_sum (s := boxI n M) fun m hm => by simp [hm]]
+    have hfin : Summable fun m => if m ∈ Sine.box (n := n) M then lam m * cN m Φ ^ 2 else 0 :=
+      summable_of_ne_finset_zero (s := Sine.box (n := n) M) fun m hm => by simp [hm]
+    have htsum : ∑' m, (if m ∈ Sine.box (n := n) M then lam m * cN m Φ ^ 2 else 0) =
+        ∑ m ∈ Sine.box (n := n) M, lam m * cN m Φ ^ 2 := by
+      rw [tsum_eq_sum (s := Sine.box (n := n) M) fun m hm => by simp [hm]]
       exact Finset.sum_congr rfl fun m hm => by simp [hm]
-    have h1 : (fun m => lam m * (if m ∈ boxI n M then 0 else cN m Φ) ^ 2) =
-        fun m => lam m * cN m Φ ^ 2 - if m ∈ boxI n M then lam m * cN m Φ ^ 2 else 0 := by
+    have h1 : (fun m => lam m * (if m ∈ Sine.box (n := n) M then 0 else cN m Φ) ^ 2) =
+        fun m => lam m * cN m Φ ^ 2 - if m ∈ Sine.box (n := n) M then lam m * cN m Φ ^ 2 else 0 := by
       funext m; split_ifs <;> simp
     rw [h1, hk.tsum_sub hfin, htsum]
   simp only [e]
-  have h := hk.hasSum.comp tendsto_boxI
+  have h := hk.hasSum.comp tendsto_box
   have := (tendsto_const_nhds (x := ∑' m, lam m * cN m Φ ^ 2)).sub h
   rwa [sub_self] at this
 
@@ -359,7 +359,7 @@ lemma abs_smd_le {d : ℕ} (m : Fin d → ℕ) (x : Fin d → ℝ) : |smd m x| �
 
 lemma abs_trunc_le (M : ℕ) (Φ : Cfg n → ℝ) :
     ∃ C, ∀ x, |trunc M Φ x| ≤ C :=
-  ⟨∑ m ∈ boxI n M, |cN m Φ| * √2 ^ (n + 1), fun x => by
+  ⟨∑ m ∈ Sine.box (n := n) M, |cN m Φ| * √2 ^ (n + 1), fun x => by
     rw [trunc]
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun m _ => ?_)
     rw [abs_mul]

@@ -47,26 +47,26 @@ theorem kinN_eq_tsum {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) :
 theorem tendsto_kinN_sub_truncC {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) :
     Tendsto (fun M => kinN (Φ - truncC M Φ)) atTop (𝓝 0) := by
   have hD : ∀ M, Φ - truncC M Φ ∈ DomN τ n := fun M => sub_mem hΦ (truncC_memN hΦ M)
-  have hc : ∀ M m, cC m (Φ - truncC M Φ) = if m ∈ boxI n M then 0 else cC m Φ := fun M m => by
+  have hc : ∀ M m, cC m (Φ - truncC M Φ) = if m ∈ Sine.box (n := n) M then 0 else cC m Φ := fun M m => by
     rw [cC_sub hΦ.1 (truncC_memN hΦ M).1, cC_truncC]
     split_ifs <;> ring
   have hk := (dirN_cC hΦ).kin
   have e : ∀ M, kinN (Φ - truncC M Φ) =
-      ∑' m, lamC m * cC m Φ ^ 2 - ∑ m ∈ boxI n M, lamC m * cC m Φ ^ 2 := fun M => by
+      ∑' m, lamC m * cC m Φ ^ 2 - ∑ m ∈ Sine.box (n := n) M, lamC m * cC m Φ ^ 2 := fun M => by
     rw [kinN_eq_tsum (hD M)]
     simp only [hc]
-    have hfin : Summable fun m => if m ∈ boxI n M then lamC m * cC m Φ ^ 2 else 0 :=
-      summable_of_ne_finset_zero (s := boxI n M) fun m hm => by simp [hm]
-    have htsum : ∑' m, (if m ∈ boxI n M then lamC m * cC m Φ ^ 2 else 0) =
-        ∑ m ∈ boxI n M, lamC m * cC m Φ ^ 2 := by
-      rw [tsum_eq_sum (s := boxI n M) fun m hm => by simp [hm]]
+    have hfin : Summable fun m => if m ∈ Sine.box (n := n) M then lamC m * cC m Φ ^ 2 else 0 :=
+      summable_of_ne_finset_zero (s := Sine.box (n := n) M) fun m hm => by simp [hm]
+    have htsum : ∑' m, (if m ∈ Sine.box (n := n) M then lamC m * cC m Φ ^ 2 else 0) =
+        ∑ m ∈ Sine.box (n := n) M, lamC m * cC m Φ ^ 2 := by
+      rw [tsum_eq_sum (s := Sine.box (n := n) M) fun m hm => by simp [hm]]
       exact Finset.sum_congr rfl fun m hm => by simp [hm]
-    have h1 : (fun m => lamC m * (if m ∈ boxI n M then 0 else cC m Φ) ^ 2) =
-        fun m => lamC m * cC m Φ ^ 2 - if m ∈ boxI n M then lamC m * cC m Φ ^ 2 else 0 := by
+    have h1 : (fun m => lamC m * (if m ∈ Sine.box (n := n) M then 0 else cC m Φ) ^ 2) =
+        fun m => lamC m * cC m Φ ^ 2 - if m ∈ Sine.box (n := n) M then lamC m * cC m Φ ^ 2 else 0 := by
       funext m; split_ifs <;> simp
     rw [h1, hk.tsum_sub hfin, htsum]
   simp only [e]
-  have h := hk.hasSum.comp tendsto_boxI
+  have h := hk.hasSum.comp tendsto_box
   have := (tendsto_const_nhds (x := ∑' m, lamC m * cC m Φ ^ 2)).sub h
   rwa [sub_self] at this
 
