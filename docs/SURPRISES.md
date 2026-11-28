@@ -47,6 +47,10 @@ into the open, drops one, or refutes a draft statement.
   stated with weak derivatives against test functions on all of ℝᴺ, which forced a wall cutoff (`zetaA`) for
   Neumann states. With `P` compact and an internal C¹ cutoff, interior derivatives suffice, and the Neumann
   cutoff code disappeared (2026-11-28, `LogData.cpt`, `IsWDT.mul_cutoff`).
+- **The mixed-density identity extends from continuous weights without compact support** (line, pair
+  density): the old `int_rhoHat2_L1`/`int_rhoE2_L1N` proofs passed through compactly supported weights, but
+  continuity alone suffices, and the L¹ extension needs no sign condition on the bound B
+  (`integral_mul_eq_of_forall_C01`, 2026-11-28).
 - **`isWDN_tens` does not need continuous factors** (tensor products of H¹ functions on [0,1]); the hypothesis
   was dropped when the Dirichlet and Neumann versions were merged into `isWDT_tens` (2026-11-28).
 
