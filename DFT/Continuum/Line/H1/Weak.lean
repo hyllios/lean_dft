@@ -294,4 +294,16 @@ theorem liebF_W_le {w : Cfg n → ℝ} {hw : Continuous w} (ρ : C01 → ℝ) :
   rw [h0W_eq hψ.1 hψ.1]
   rfl
 
+/-- `∫ (Φ + sΨ)² = ∫ Φ² + 2s ∫ ΦΨ + s² ∫ Ψ²`. -/
+lemma integral_add_smul_sq {Φ Ψ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n))
+    (s : ℝ) :
+    ∫ x, (Φ + s • Ψ) x ^ 2 ∂μN n =
+      ∫ x, Φ x ^ 2 ∂μN n + 2 * s * ∫ x, Φ x * Ψ x ∂μN n + s ^ 2 * ∫ x, Ψ x ^ 2 ∂μN n := by
+  have := integral_expand (μ := μN n) (g := fun _ => (1 : ℝ)) (ψ := Φ) (φ := Ψ)
+    (by simpa using int_mul_L2 hΦ hΦ) (by simpa using int_mul_L2 hΦ hΨ)
+    (by simpa using int_mul_L2 hΨ hΨ) s
+  simp only [one_mul] at this
+  simp only [sq] at this ⊢
+  rw [this]
+
 end DFT.Continuum.Line

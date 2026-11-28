@@ -231,20 +231,13 @@ lemma QNH_null (v : PotH) {χ : Cfg n → ℝ} (hχ : χ ∈ DomN τ n) (h0 : �
 
 /-- A normalised ground state with energy `E` has `E ∫ χ² ≤ QNH χ` on Neumann states. -/
 lemma EN_mul_leH {v : PotH} {Φ : Cfg n → ℝ} (h : IsGSNH τ w v Φ)
-    {χ : Cfg n → ℝ} (hχ : χ ∈ DomN τ n) : QNH τ w v Φ * ∫ x, χ x ^ 2 ∂μN n ≤ QNH τ w v χ := by
-  set m := ∫ x, χ x ^ 2 ∂μN n
-  have hm : 0 ≤ m := integral_nonneg fun _ => sq_nonneg _
-  rcases hm.eq_or_lt with h0 | hpos
-  · rw [← h0, mul_zero]; exact QNH_null v hχ h0.symm
-  · set c := 1 / √m
-    have hc2 : c ^ 2 = 1 / m := by rw [div_pow, Real.sq_sqrt hm, one_pow]
-    have hn : ∫ x, (c • χ) x ^ 2 ∂μN n = 1 := by
-      simp only [Pi.smul_apply, smul_eq_mul, mul_pow, integral_const_mul, hc2]
-      exact one_div_mul_cancel hpos.ne'
-    have := h.2.2 _ (Submodule.smul_mem _ c hχ) hn
-    rw [QNH_smul v hχ, hc2] at this
-    rw [div_mul_eq_mul_div, one_mul, le_div_iff₀ hpos] at this
-    linarith [mul_comm (QNH τ w v Φ) m]
+    {χ : Cfg n → ℝ} (hχ : χ ∈ DomN τ n) : QNH τ w v Φ * ∫ x, χ x ^ 2 ∂μN n ≤ QNH τ w v χ :=
+  mul_le_of_forall_sq_mul (integral_nonneg fun _ => sq_nonneg _) (QNH_null v hχ)
+    fun c hc => by
+      have hn : ∫ x, (c • χ) x ^ 2 ∂μN n = 1 := by
+        simp only [Pi.smul_apply, smul_eq_mul, mul_pow, integral_const_mul]; exact hc
+      have := h.2.2 _ (Submodule.smul_mem _ c hχ) hn
+      rwa [QNH_smul v hχ] at this
 
 /-- **The Euler–Lagrange equation** for a normalised `N`-particle Neumann ground state of an
 `H⁻¹` potential, with energy `E = QNH Φ`. -/
@@ -253,20 +246,10 @@ theorem euler_lagrangeNH (hw : Continuous w) {v : PotH} {Φ : Cfg n → ℝ} (h 
     kinN2 Φ Ψ + ∫ x, w x * (Φ x * Ψ x) ∂μN n + v (rhoE2 τ Φ Ψ) =
       QNH τ w v Φ * ∫ x, Φ x * Ψ x ∂μN n := by
   have hΦ := h.1
-  have hsq : ∀ s : ℝ, ∫ x, (Φ + s • Ψ) x ^ 2 ∂μN n =
-      1 + 2 * s * ∫ x, Φ x * Ψ x ∂μN n + s ^ 2 * ∫ x, Ψ x ^ 2 ∂μN n := fun s => by
-    have := integral_expand (μ := μN n) (g := fun _ => (1 : ℝ)) (ψ := Φ) (φ := Ψ)
-      (by simpa using int_mul_L2 hΦ.1 hΦ.1) (by simpa using int_mul_L2 hΦ.1 hΨ.1)
-      (by simpa using int_mul_L2 hΨ.1 hΨ.1) s
-    simp only [one_mul] at this
-    simp only [sq]; rw [this, ← h.2.1]; simp only [sq]
-  have key := eq_zero_of_quad (a := kinN2 Φ Ψ + ∫ x, w x * (Φ x * Ψ x) ∂μN n +
-      v (rhoE2 τ Φ Ψ) - QNH τ w v Φ * ∫ x, Φ x * Ψ x ∂μN n)
-    (c := QNH τ w v Ψ - QNH τ w v Φ * ∫ x, Ψ x ^ 2 ∂μN n) fun s => by
+  exact eq_of_forall_quad_le fun s => by
     have h1 := EN_mul_leH h (add_mem hΦ (Submodule.smul_mem _ s hΨ))
-    rw [hsq, QNH_expand hw v hΦ hΨ] at h1
-    linarith
-  linarith
+    rw [integral_add_smul_sq hΦ.1 hΨ.1, h.2.1, QNH_expand hw v hΦ hΨ] at h1
+    exact h1
 
 /-! ### `|Φ|` for bosons -/
 

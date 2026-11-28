@@ -416,30 +416,22 @@ lemma QE_add (v : PotH) (e h : H1E) (s : ℝ) :
 /-! ### Ground states -/
 
 /-- `E₀ ∫ (fnE e)² ≤ QE v e` for all `e`. -/
-theorem EH_mul_le (v : PotH) (e : H1E) : EH v * nrmE e ≤ QE v e := by
-  have hm := nrmE_nonneg e
-  rcases hm.eq_or_lt with h | h
-  · rw [← h, mul_zero]
-    have := QE_ge v e
-    rw [← h, mul_zero] at this
-    linarith [sq_nonneg ‖e.snd‖]
-  · set c := 1 / √(nrmE e)
-    have hc : c ^ 2 = 1 / nrmE e := by rw [div_pow, Real.sq_sqrt hm, one_pow]
-    have hn' : nrmE (c • e) = 1 := by rw [nrmE_smul, hc, one_div_mul_cancel h.ne']
-    have := EH_le v hn'
-    rw [QE_smul, hc, div_mul_eq_mul_div, one_mul, le_div_iff₀ h] at this
-    exact this
+theorem EH_mul_le (v : PotH) (e : H1E) : EH v * nrmE e ≤ QE v e :=
+  mul_le_of_forall_sq_mul (nrmE_nonneg e) (fun h => by
+      have := QE_ge v e
+      rw [h, mul_zero] at this
+      linarith [sq_nonneg ‖e.snd‖]) fun c hc => by
+    have := EH_le v (show nrmE (c • e) = 1 by rw [nrmE_smul]; exact hc)
+    rwa [QE_smul] at this
 
 /-- **Euler–Lagrange on `H1E`**: a normalised minimiser satisfies
 `⟨e', h'⟩ + v(ψ_e ψ_h) = E₀ ∫ ψ_e ψ_h` for every `h`. -/
 theorem euler_lagrangeE {v : PotH} {e : H1E} (hn : nrmE e = 1) (hmin : QE v e = EH v) (h : H1E) :
-    inner ℝ e.snd h.snd + v (dE2 e h) = EH v * ∫ t, fnE e t * fnE h t ∂vol01 := by
-  have key := eq_zero_of_quad (a := inner ℝ e.snd h.snd + v (dE2 e h) -
-      EH v * ∫ t, fnE e t * fnE h t ∂vol01) (c := QE v h - EH v * nrmE h) fun s => by
+    inner ℝ e.snd h.snd + v (dE2 e h) = EH v * ∫ t, fnE e t * fnE h t ∂vol01 :=
+  eq_of_forall_quad_le fun s => by
     have h1 := EH_mul_le v (e + s • h)
     rw [QE_add, nrmE_add, hn, hmin] at h1
-    linarith
-  linarith
+    exact h1
 
 /-! ### Ground states as functions -/
 

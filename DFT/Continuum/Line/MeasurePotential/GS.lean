@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
+import ForMathlib.Algebra.Order.Quadratic
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Topology.UniformSpace.Ascoli
 import DFT.Continuum.Line.MeasurePotential.Pot
@@ -373,21 +374,13 @@ theorem exists_min (ν : PotM) :
 /-- `E₀ ∫ φ² ≤ QM ν φ` on all of `H¹₀`. -/
 theorem EM_mul_le (ν : PotM) {φ : ℝ → ℝ} (hφ : H10 φ) :
     EM ν * ∫ t, φ t ^ 2 ∂vol01 ≤ QM ν hφ := by
-  set m := ∫ t, φ t ^ 2 ∂vol01
-  have hm : 0 ≤ m := integral_nonneg fun _ => sq_nonneg _
-  rcases hm.eq_or_lt with h | h
-  · rw [← h, mul_zero]
-    have := QM_ge ν hφ
+  refine mul_le_of_forall_sq_mul (integral_nonneg fun _ => sq_nonneg _) (fun h => ?_)
+    fun c hc => ?_
+  · have := QM_ge ν hφ
     have hk : 0 ≤ kinM φ := integral_nonneg fun _ => sq_nonneg _
-    change _ - cM ν * m ≤ _ at this
-    rw [← h, mul_zero] at this; linarith
-  · set c := 1 / √m
-    have hc : c ^ 2 = 1 / m := by rw [div_pow, Real.sq_sqrt hm, one_pow]
-    have hn' : ∫ t, (c * φ t) ^ 2 ∂vol01 = 1 := by
-      rw [norm2_smul, hc, one_div_mul_cancel h.ne']
-    have := EM_le ν (hφ.const_mul c) hn'
-    rw [QM_smul ν hφ c, hc, div_mul_eq_mul_div, one_mul, le_div_iff₀ h] at this
-    exact this
+    rw [h, mul_zero] at this; linarith
+  · have := EM_le ν (hφ.const_mul c) (by rw [norm2_smul]; exact hc)
+    rwa [QM_smul ν hφ c] at this
 
 /-- A normalised minimiser is a ground state. -/
 theorem isGSM_of_min {ν : PotM} {ψ : ℝ → ℝ} (hψ : H10 ψ) (hn : ∫ t, ψ t ^ 2 ∂vol01 = 1)
@@ -485,30 +478,14 @@ lemma QM_add {ν : PotM} {ψ φ : ℝ → ℝ} (hψ : H10 ψ) (hφ : H10 φ) (s 
     smul_eq_mul]
   ring
 
-lemma eq_zero_of_quad {a c : ℝ} (h : ∀ s : ℝ, 0 ≤ 2 * s * a + s ^ 2 * c) : a = 0 := by
-  set k := |c| + 1
-  have hk : 0 < k := by positivity
-  have h1 := h (-a / k)
-  have e : 2 * (-a / k) * a + (-a / k) ^ 2 * c = a ^ 2 * (c - 2 * k) / k ^ 2 := by
-    field_simp; ring
-  rw [e] at h1
-  have h2 : 0 ≤ a ^ 2 * (c - 2 * k) := by
-    have := mul_nonneg h1 (sq_nonneg k)
-    rwa [div_mul_cancel₀ _ (by positivity)] at this
-  have h3 : c - 2 * k < 0 := by simp only [k]; linarith [le_abs_self c, abs_nonneg c]
-  have : a ^ 2 ≤ 0 := by nlinarith [sq_nonneg a]
-  exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm this (sq_nonneg a))
-
 /-- **The Euler–Lagrange equation**: a normalised minimiser satisfies `-ψ'' + ν ψ = E₀ ψ` weakly,
 `∫ ψ' φ' + ν(ψ φ) = E₀ ∫ ψ φ` for all `φ ∈ H¹₀(0, 1)`. -/
 theorem euler_lagrange {ν : PotM} {ψ : ℝ → ℝ} (hψ : H10 ψ) (hn : ∫ t, ψ t ^ 2 ∂vol01 = 1)
     (hmin : QM ν hψ = EM ν) {φ : ℝ → ℝ} (hφ : H10 φ) :
-    ∫ t, deriv ψ t * deriv φ t ∂vol01 + ν (mulP hψ hφ) = EM ν * ∫ t, ψ t * φ t ∂vol01 := by
-  have key := eq_zero_of_quad (a := ∫ t, deriv ψ t * deriv φ t ∂vol01 + ν (mulP hψ hφ) -
-      EM ν * ∫ t, ψ t * φ t ∂vol01) (c := QM ν hφ - EM ν * ∫ t, φ t ^ 2 ∂vol01) fun s => by
+    ∫ t, deriv ψ t * deriv φ t ∂vol01 + ν (mulP hψ hφ) = EM ν * ∫ t, ψ t * φ t ∂vol01 :=
+  eq_of_forall_quad_le fun s => by
     have h := EM_mul_le ν (hψ.add_const_mul hφ s)
     rw [QM_add hψ hφ s, norm2_add ψ φ hψ hφ s, hn, hmin] at h
-    linarith
-  linarith
+    exact h
 
 end DFT.Continuum.Line

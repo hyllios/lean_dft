@@ -1,5 +1,6 @@
 import ForMathlib.Algebra.MvPolynomial.Harmonic
 import ForMathlib.Algebra.MvPolynomial.RationalFunctions
+import ForMathlib.Algebra.Order.Quadratic
 import ForMathlib.Analysis.Calculus.Deriv.Sandwich
 import ForMathlib.Analysis.Convex.DualAttained
 import ForMathlib.Analysis.Convex.Ekeland
