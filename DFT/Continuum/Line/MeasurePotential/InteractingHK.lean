@@ -20,10 +20,12 @@ every mixed density `ρ̂(Φ, Ψ)` (Euler–Lagrange).
 * (G) `integrable_x0_sq` (Tonelli on the cube), `int_rhoHat2_L1` (mixed densities against `L¹`
   weights), `rhoHat2_vanish`, `sum_ae_zero` (symmetrised tests and the fundamental lemma give
   `Σₖ e(xₖ) Φ² = 0` a.e.), `product_identity` (product tests give `∫ φ e + n ∫ φ ∫ η e = 0`).
-* (H) `D_vanish`, `D_vanish_walls`; **`hk_meas_N`**: two measure potentials with a common ground
-  state differ by `C dx + a δ₀ + b δ₁`; **`hk_meas_N_dens`**: the same if they only have ground
-  states with the same density. This is the Hohenberg–Kohn theorem for `N` interacting bosons or
-  fermions (continuous interaction) in measure potentials on a line.
+* (H) `integral_mul_eq_zero_of_sum_ae_zero` (a normalised tent in `product_identity` gives
+  `∫ φ e = 0`; shared with the Neumann proof), `D_vanish`, `D_vanish_walls`; **`hk_meas_N`**:
+  two measure potentials with a common ground state differ by `C dx + a δ₀ + b δ₁`;
+  **`hk_meas_N_dens`**: the same if they only have ground states with the same density. This is
+  the Hohenberg–Kohn theorem for `N` interacting bosons or fermions (continuous interaction) in
+  measure potentials on a line.
 -/
 
 namespace DFT.Continuum.Line
@@ -616,6 +618,40 @@ lemma integral_pos_of_cont {T : ℝ → ℝ} (hT : Continuous T) (h0 : ∀ t, 0 
   have := le_of_int_nonneg_zero hT h0 hle t0 ht0
   linarith
 
+/-- **The end of the Hohenberg–Kohn argument**: if `Σₖ e(xₖ) = 0` a.e. in the box `(a, 1 - a)ᴺ`,
+then `∫ φ e = 0` for every continuous `φ` vanishing outside `(a, 1 - a)`. -/
+theorem integral_mul_eq_zero_of_sum_ae_zero {e : ℝ → ℝ} (he : Integrable e vol01) {a : ℝ}
+    (_ha : 0 ≤ a) (ha2 : a < 1 / 2) (hsum : ∀ᵐ x ∂μN n, x ∈ boxU n a → ∑ k, e (x k) = 0)
+    {φ : ℝ → ℝ} (hφ : Continuous φ) (hφ0 : ∀ t, t ∉ Ioo a (1 - a) → φ t = 0) :
+    ∫ t, φ t * e t ∂vol01 = 0 := by
+  have hN : (0 : ℝ) < n + 1 := by positivity
+  -- a normalised tent
+  set T : ℝ → ℝ := tentF (1 / 2) (1 / 2 - a)
+  have hw2 : 0 < 1 / 2 - a := by linarith
+  have hTc : Continuous T := (lipschitz_tent hw2).continuous
+  have hT0 : ∀ t, t ∉ Ioo a (1 - a) → T t = 0 := fun t ht => by
+    refine tent_far hw2 ?_
+    rw [mem_Ioo, not_and_or, not_lt, not_lt] at ht
+    rcases ht with h | h
+    · rw [abs_of_neg (by linarith)]; linarith
+    · rw [abs_of_nonneg (by linarith)]; linarith
+  have hTnn : ∀ t, 0 ≤ T t := fun t => le_max_left _ _
+  have hTpos : 0 < ∫ t, T t ∂vol01 :=
+    integral_pos_of_cont hTc hTnn (t0 := 1 / 2) ⟨by norm_num, by norm_num⟩
+      (by simp only [T, tentF, sub_self, abs_zero, zero_div, sub_zero]; norm_num)
+  set η : ℝ → ℝ := fun t => T t / ∫ t, T t ∂vol01
+  have hηc : Continuous η := hTc.div_const _
+  have hη0 : ∀ t, t ∉ Ioo a (1 - a) → η t = 0 := fun t ht => by simp [η, hT0 t ht]
+  have hη1 : ∫ t, η t ∂vol01 = 1 := by
+    simp only [η]; rw [integral_div]; exact div_self hTpos.ne'
+  have hκ : ∫ t, η t * e t ∂vol01 = 0 := by
+    have := product_identity he hsum hηc hηc hη0 hη0 hη1
+    rw [hη1, one_mul] at this
+    have : ((n : ℝ) + 1) * ∫ t, η t * e t ∂vol01 = 0 := by linarith
+    exact (mul_eq_zero.1 this).resolve_left hN.ne'
+  have := product_identity he hsum hφ hηc hφ0 hη0 hη1
+  rwa [hκ, mul_zero, mul_zero, add_zero] at this
+
 /-- A continuous function on `[0, 1]` vanishing outside `[a, 1 - a]` extends by zero outside
 `(a, 1 - a)`. -/
 lemma ext_vanish {q : C01} {a : ℝ} (ha : 0 < a) (_ha2 : a < 1 / 2)
@@ -714,32 +750,8 @@ theorem D_vanish (hw : Continuous w) {Φ : Cfg n → ℝ} (h : IsGSN τ w (nuOf 
     rcases mul_eq_zero.1 this with h3 | h3
     · exact h3
     · exact absurd (pow_eq_zero_iff two_ne_zero |>.1 h3) h2
-  -- a normalised tent
-  set T : ℝ → ℝ := tentF (1 / 2) (1 / 2 - a)
-  have hw2 : 0 < 1 / 2 - a := by linarith
-  have hTc : Continuous T := (lipschitz_tent hw2).continuous
-  have hT0 : ∀ t, t ∉ Ioo a (1 - a) → T t = 0 := fun t ht => by
-    refine tent_far hw2 ?_
-    rw [mem_Ioo, not_and_or, not_lt, not_lt] at ht
-    rcases ht with h | h
-    · rw [abs_of_neg (by linarith)]; linarith
-    · rw [abs_of_nonneg (by linarith)]; linarith
-  have hTnn : ∀ t, 0 ≤ T t := fun t => le_max_left _ _
-  have hTpos : 0 < ∫ t, T t ∂vol01 :=
-    integral_pos_of_cont hTc hTnn (t0 := 1 / 2) ⟨by norm_num, by norm_num⟩
-      (by simp only [T, tentF, sub_self, abs_zero, zero_div, sub_zero]; norm_num)
-  set η : ℝ → ℝ := fun t => T t / ∫ t, T t ∂vol01
-  have hηc : Continuous η := hTc.div_const _
-  have hη0 : ∀ t, t ∉ Ioo a (1 - a) → η t = 0 := fun t ht => by simp [η, hT0 t ht]
-  have hη1 : ∫ t, η t ∂vol01 = 1 := by
-    simp only [η]; rw [integral_div]; exact div_self hTpos.ne'
-  have hκ : ∫ t, η t * ea t ∂vol01 = 0 := by
-    have := product_identity hea hsum hηc hηc hη0 hη0 hη1
-    rw [hη1, one_mul] at this
-    have : ((n : ℝ) + 1) * ∫ t, η t * ea t ∂vol01 = 0 := by linarith
-    exact (mul_eq_zero.1 this).resolve_left hN.ne'
-  have := product_identity hea hsum (continuous_iccExt q) hηc (ext_vanish ha ha2 hq) hη0 hη1
-  rw [hκ, mul_zero, mul_zero, add_zero] at this
+  have := integral_mul_eq_zero_of_sum_ae_zero hea ha.le ha2 hsum (continuous_iccExt q)
+    (ext_vanish ha ha2 hq)
   rw [hDq q hq, this]
 
 /-- **`D` vanishes on all continuous functions vanishing at the walls.** -/

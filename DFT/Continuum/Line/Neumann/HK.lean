@@ -640,30 +640,6 @@ theorem D_eq_zero_of_gs {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Φ :
     rcases mul_eq_zero.1 (h1 hxU) with h3 | h3
     · exact h3
     · exact absurd (pow_eq_zero_iff two_ne_zero |>.1 h3) h2
-  -- a normalised tent
-  set T : ℝ → ℝ := tentF (1 / 2) (1 / 2 - 0)
-  have hw2 : (0 : ℝ) < 1 / 2 - 0 := by norm_num
-  have hTc : Continuous T := (lipschitz_tent hw2).continuous
-  have hT0 : ∀ t, t ∉ Ioo 0 (1 - 0) → T t = 0 := fun t ht => by
-    refine tent_far hw2 ?_
-    rw [mem_Ioo, not_and_or, not_lt, not_lt] at ht
-    rcases ht with h | h
-    · rw [abs_of_neg (by linarith)]; linarith
-    · rw [abs_of_nonneg (by linarith)]; linarith
-  have hTnn : ∀ t, 0 ≤ T t := fun t => le_max_left _ _
-  have hTpos : 0 < ∫ t, T t ∂vol01 :=
-    integral_pos_of_cont hTc hTnn (t0 := 1 / 2) ⟨by norm_num, by norm_num⟩
-      (by simp only [T, tentF, sub_self, abs_zero, zero_div, sub_zero]; norm_num)
-  set η : ℝ → ℝ := fun t => T t / ∫ t, T t ∂vol01
-  have hηc : Continuous η := hTc.div_const _
-  have hη0 : ∀ t, t ∉ Ioo 0 (1 - 0) → η t = 0 := fun t ht => by simp [η, hT0 t ht]
-  have hη1 : ∫ t, η t ∂vol01 = 1 := by
-    simp only [η]; rw [integral_div]; exact div_self hTpos.ne'
-  have hκ : ∫ t, η t * d t ∂vol01 = 0 := by
-    have := product_identity hd hsum hηc hηc hη0 hη0 hη1
-    rw [hη1, one_mul] at this
-    have : ((n : ℝ) + 1) * ∫ t, η t * d t ∂vol01 = 0 := by linarith
-    exact (mul_eq_zero.1 this).resolve_left hN.ne'
   -- `d = 0`
   have hd0 : d =ᵐ[vol01] 0 := by
     refine ae_eq_zero_of_test1 hd fun χ hχ => ?_
@@ -678,8 +654,7 @@ theorem D_eq_zero_of_gs {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Φ :
         simp only [φ, e, hχ.2.1]
       · have e : max 0 (min 1 t) = (1 : ℝ) := by rw [min_eq_left h, max_eq_right zero_le_one]
         simp only [φ, e, hχ.2.2]
-    have h1 := product_identity hd hsum hφc hηc hφ0 hη0 hη1
-    rw [hκ, mul_zero, mul_zero, add_zero] at h1
+    have h1 := integral_mul_eq_zero_of_sum_ae_zero hd le_rfl (by norm_num) hsum hφc hφ0
     calc ∫ t, d t * χ t ∂vol01 = ∫ t, φ t * d t ∂vol01 := by
           refine integral_congr_ae ?_
           filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
