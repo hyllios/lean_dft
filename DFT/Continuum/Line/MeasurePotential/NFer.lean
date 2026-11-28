@@ -143,78 +143,23 @@ theorem logData_ballY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
 theorem gsN_ne_zero_fer (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
     (hΨ : IsGSN .fer w ν Ψ) : ∀ᵐ x ∂μN n, Ψ x ≠ 0 := by
   have hY := mem_fer_iff.1 hΨ.1
-  set u := PhiBY (n + 1) Ψ
-  have hum := (h1W_PhiBY hY).1.aestronglyMeasurable
-  set u' := hum.mk u
-  have hue : u =ᵐ[μN n] u' := hum.ae_eq_mk
-  have hu'm : Measurable u' := hum.stronglyMeasurable_mk.measurable
-  set Z : Set (Cfg n) := {x | u' x = 0}
-  have hZ : MeasurableSet Z := hu'm (measurableSet_singleton 0)
-  have hv : ∀ᵐ x ∂volume, x ∈ Cube n → u x = u' x := (ae_restrict_iff' measurableSet_cube).1 hue
-  have hloc : ∀ x0 ∈ RY (n + 1) n, ∃ B, IsOpen B ∧ x0 ∈ B ∧ B ⊆ RY (n + 1) n ∧
-      ((∀ᵐ y ∂volume.restrict B, y ∈ Z) ∨ (∀ᵐ y ∂volume.restrict B, y ∉ Z)) := by
-    intro x0 hx0
-    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 isOpen_RY x0 hx0
-    set R := δ / 4
-    have hR : 0 < R := by positivity
-    have hR2 : 2 * R < δ := by simp only [R]; linarith
-    have hP : closedBall x0 (2 * R) ⊆ RY (n + 1) n := (closedBall_subset_ball hR2).trans hball
-    have hL := logData_ballY_meas hw hΨ (by positivity) hP
-    set P := closedBall x0 (2 * R)
-    have hPc : P ⊆ Cube n := fun x hx => (hP hx).1
-    have hinv : ∀ k (h : ℝ), 0 ≤ h →
-        ∀ᵐ x ∂volume, x ∈ SP P h k → (x ∈ Z ↔ x + h • ek k ∈ Z) := by
-      intro k h hh
-      have hv' := (measurePreserving_add_right volume (h • ek k)).quasiMeasurePreserving.ae hv
-      filter_upwards [hL.zero_set_translate k hh, hv, hv'] with x hx h1 h2 hxS
-      simp only [Z, mem_ofPred_eq]
-      rw [← h1 (hPc hxS.1), ← h2 (hPc hxS.2)]
-      exact hx hxS
-    have hPpi : P = univ.pi fun j => closedBall (x0 j) (2 * R) := closedBall_pi x0 (by positivity)
-    have hV : ∀ t : Cfg n, ∀ᵐ x ∂volume, x ∈ P → x + t ∈ P → (x ∈ Z ↔ x + t ∈ Z) := by
-      intro t
-      have hA := invariant_all_gen hinv
-      rw [hPpi] at hA ⊢
-      exact invariant_vec_gen hA t
-    refine ⟨ball x0 R, isOpen_ball, mem_ball_self hR,
-      (ball_subset_ball (by linarith)).trans hball, ?_⟩
-    refine const_on_set hZ hPc isOpen_ball (convex_ball x0 R).isPreconnected hR ?_ hV
-    intro x hx t ht
-    rw [hPpi]
-    rw [ball_pi x0 hR] at hx
-    refine Set.mem_univ_pi.2 fun j => ?_
-    have h1 := Set.mem_univ_pi.1 hx j
-    have h2 := Set.mem_univ_pi.1 ht j
-    rw [mem_ball, Real.dist_eq] at h1
-    rw [mem_closedBall, Real.dist_eq, Pi.sub_apply]
-    have h3 : |t j| ≤ R := abs_le.2 h2
-    calc |x j - t j - x0 j| ≤ |x j - x0 j| + |t j| := by
-          rw [show x j - t j - x0 j = (x j - x0 j) + -t j by ring]
-          exact (abs_add_le _ _).trans (by rw [abs_neg])
-      _ ≤ 2 * R := by linarith
-  have hUc : ∀ᵐ x ∂volume.restrict (RY (n + 1) n), u x = u' x :=
-    (ae_restrict_iff' measurableSet_RY).2 (by filter_upwards [hv] with x hx hxU using hx hxU.1)
-  have hsym : ∀ (q : ℝ → Prop) σ, YG (n + 1) σ → ∀ x, q (u (pm σ x)) ↔ q (u x) :=
-    fun q σ hσ x => by simp only [u, PhiBY_pm Ψ hσ]
-  rcases null_or_conull_of_local convex_RY.isPreconnected hloc with h | h
-  · exfalso
-    have h0 : ∀ᵐ x ∂μN n, u x = 0 := ae_of_ae_RY (hsym (· = 0)) (by
-      filter_upwards [h, hUc] with x hx he
-      simp only [Z, mem_ofPred_eq] at hx
-      rw [he, hx])
+  have hne : ¬ ∀ᵐ x ∂μN n, PhiBY (n + 1) Ψ x = 0 := fun h => by
     have hz : ∀ᵐ x ∂μN n, Ψ x ^ 2 = 0 := by
-      filter_upwards [h0, PhiBY_ae_eq_abs hY] with x h1 h2
+      filter_upwards [h, PhiBY_ae_eq_abs hY] with x h1 h2
       have : |Ψ x| = 0 := h2 ▸ h1
       rw [abs_eq_zero.1 this]; ring
     have := integral_eq_zero_of_ae hz
     rw [hΨ.2.1] at this; exact one_ne_zero this
-  · have h0 : ∀ᵐ x ∂μN n, u x ≠ 0 := ae_of_ae_RY (hsym (· ≠ 0)) (by
-      filter_upwards [h, hUc] with x hx he
-      simp only [Z, mem_ofPred_eq] at hx
-      rwa [he])
-    filter_upwards [h0, PhiBY_ae_eq_abs hY] with x h1 h2
-    have : |Ψ x| ≠ 0 := h2 ▸ h1
-    exact abs_ne_zero.1 this
+  have hL : ∀ x0 ∈ RY (n + 1) n, ∃ r > 0, ∀ R, 0 < R → R ≤ r → ∃ u' : Cfg n → ℝ,
+      LogData u' (closedBall x0 R) ∧ EqOn u' (PhiBY (n + 1) Ψ) (closedBall x0 R) :=
+    fun x0 hx0 => by
+      obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 isOpen_RY x0 hx0
+      exact ⟨δ / 2, by positivity, fun R hR hRr => ⟨_, logData_ballY_meas hw hΨ hR.le
+        ((closedBall_subset_ball (by linarith)).trans hball), eqOn_refl _ _⟩⟩
+  filter_upwards [ae_ne_zero_of_logData_RY (h1W_PhiBY hY).1.aestronglyMeasurable
+    (fun σ hσ x => PhiBY_pm Ψ hσ x) hne hL, PhiBY_ae_eq_abs hY] with x h1 h2
+  have : |Ψ x| ≠ 0 := h2 ▸ h1
+  exact abs_ne_zero.1 this
 
 /-- **The density of a fermionic ground state of a measure potential is positive on `(0, 1)`.** -/
 theorem rhoHat_pos_fer (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ} (hΨ : IsGSN .fer w ν Ψ)

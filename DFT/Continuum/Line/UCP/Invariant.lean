@@ -361,6 +361,41 @@ theorem null_or_conull {Z : Set (Cfg n)} (hZ : MeasurableSet Z)
     · exact (hclash 0 (ae_restrict_of_ae_restrict_of_subset (B0_sub m) hm) h0).elim
     · exact hm
 
+/-! ### The endgame of unique continuation -/
+
+/-- **Unique continuation from the logarithmic data.** If, on every cube `[a, 1 - a]ᴺ`, `u` agrees
+with a function having the logarithmic data there, and `u` is not a.e. zero, then `u` is nonzero
+almost everywhere. -/
+theorem ae_ne_zero_of_logData {u : Cfg n → ℝ} (hum : AEStronglyMeasurable u (μN n))
+    (hne : ¬ ∀ᵐ x ∂μN n, u x = 0)
+    (hL : ∀ a : ℝ, 0 < a → a ≤ 1 / 2 →
+      ∃ u' : Cfg n → ℝ, LogData u' (Qa n a) ∧ EqOn u' u (Qa n a)) :
+    ∀ᵐ x ∂μN n, u x ≠ 0 := by
+  set u' := hum.mk u
+  have hue : u =ᵐ[μN n] u' := hum.ae_eq_mk
+  have hu'm : Measurable u' := hum.stronglyMeasurable_mk.measurable
+  set Z : Set (Cfg n) := {x | u' x = 0}
+  have hZ : MeasurableSet Z := hu'm (measurableSet_singleton 0)
+  have hv : ∀ᵐ x ∂volume, x ∈ Cube n → u x = u' x := (ae_restrict_iff' measurableSet_cube).1 hue
+  have hinv : ∀ a : ℝ, 0 < a → a ≤ 1 / 2 → ∀ k (h : ℝ), 0 ≤ h →
+      ∀ᵐ x ∂volume, x ∈ Sa n a h k → (x ∈ Z ↔ x + h • ek k ∈ Z) := by
+    intro a ha ha2 k h hh
+    obtain ⟨u'', hLD, hEq⟩ := hL a ha ha2
+    have hQc := Qa_sub_cube (n := n) ha
+    have hv' := (measurePreserving_add_right volume (h • ek k)).quasiMeasurePreserving.ae hv
+    filter_upwards [hLD.zero_set_translate k hh, hv, hv'] with x hx h1 h2 hxS
+    simp only [Z, mem_ofPred_eq]
+    rw [← h1 (hQc hxS.1), ← h2 (hQc hxS.2), ← hEq hxS.1, ← hEq hxS.2]
+    exact hx hxS
+  rcases null_or_conull hZ hinv with h | h
+  · refine absurd ?_ hne
+    filter_upwards [h, hue] with x hx he
+    simp only [Z, mem_ofPred_eq] at hx
+    rw [he, hx]
+  · filter_upwards [h, hue] with x hx he
+    simp only [Z, mem_ofPred_eq] at hx
+    rwa [he]
+
 /-! ### Locally null or conull sets -/
 
 /-- **Local constancy propagates through a connected set.** If every point of the preconnected
