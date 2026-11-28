@@ -6,11 +6,8 @@ Authors: Miguel A. L. Marques
 import DFT.Continuum.Line.Neumann.ND
 
 /-!
-# Compactness, the ground-state energy, and the converse of Hellmann–Feynman
+# The ground-state energy and the converse of Hellmann–Feynman
 
-* **`compact_states`**: normalised Neumann states with bounded kinetic energy have a subsequence
-  converging to a normalised state `Ψ`, with lower semicontinuous kinetic energy, convergent
-  interaction energy, and `u(ρ_k) → u(ρ_Ψ)` for every `u ∈ H⁻¹`.
 * `gsEH`: the ground-state energy `E(v)`; `gsEH_le`, `gsEH_of_isGSNH`, `isGSNH_of_le`.
 * **`rhoE_eq_of_supergrad`**: if `ρ ∈ H¹` is a supergradient of `E` at `v`, that is
   `E(v') ≤ E(v) + (v' - v)(ρ)` for all `v'`, then `ρ` is the ground-state density of `v`. Along
@@ -23,122 +20,6 @@ namespace DFT.Continuum.Line
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine
 
 variable {n : ℕ}
-
-/-- **Compactness of normalised states with bounded kinetic energy.** -/
-theorem compact_states {τ : Stat} {w : Cfg n → ℝ} (hw : Continuous w) {Φ : ℕ → Cfg n → ℝ}
-    (hΦ : ∀ j, Φ j ∈ DomN τ n) (hΦn : ∀ j, ∫ x, Φ j x ^ 2 ∂μN n = 1) {M : ℝ}
-    (hkin : ∀ j, kinN (Φ j) ≤ M) :
-    ∃ (Ψ : Cfg n → ℝ) (χ : ℕ → ℕ), StrictMono χ ∧ Ψ ∈ DomN τ n ∧ ∫ x, Ψ x ^ 2 ∂μN n = 1 ∧
-      (∀ L : ℝ, (∀ ε > 0, ∀ᶠ k in atTop, kinN (Φ (χ k)) ≤ L + ε) → kinN Ψ ≤ L) ∧
-      Tendsto (fun k => ∫ x, w x * (Φ (χ k) x * Φ (χ k) x) ∂μN n) atTop
-        (𝓝 (∫ x, w x * (Ψ x * Ψ x) ∂μN n)) ∧
-      ∀ u : PotH, Tendsto (fun k => u (rhoE τ (Φ (χ k)))) atTop (𝓝 (u (rhoE τ Ψ))) := by
-  -- cosine coefficients
-  set c := fun j m => cC m (Φ j)
-  have hc : ∀ j, DirN τ.toSym (c j) := fun j => dirN_cC (hΦ j)
-  have hcn : ∀ j, ∑' m, c j m ^ 2 = 1 := fun j =>
-    (parsevalCW (hΦ j).1).tsum_eq.trans (hΦn j)
-  have hckinC : ∀ j, ∑' m, lamC m * c j m ^ 2 ≤ M := fun j =>
-    (tsum_lamC_le (hΦ j)).trans (hkin j)
-  set K := 2 * M + 2 * π ^ 2 * (n + 1)
-  have hclam : ∀ j, Summable (fun m => lam m * c j m ^ 2) ∧ ∑' m, lam m * c j m ^ 2 ≤ K :=
-    fun j => by
-      have hb : ∀ m, lam m * c j m ^ 2 ≤
-          2 * (lamC m * c j m ^ 2) + 2 * π ^ 2 * (n + 1) * c j m ^ 2 := fun m => by
-        have := lam_le_lamC m
-        nlinarith [sq_nonneg (c j m)]
-      have hs : Summable fun m => 2 * (lamC m * c j m ^ 2) + 2 * π ^ 2 * (n + 1) * c j m ^ 2 :=
-        ((hc j).kin.mul_left 2).add ((hc j).sq.mul_left _)
-      have hsl : Summable (fun m => lam m * c j m ^ 2) :=
-        Summable.of_nonneg_of_le (fun m => mul_nonneg (lam_nonneg m) (sq_nonneg _)) hb hs
-      have e : ∑' m, (2 * (lamC m * c j m ^ 2) + 2 * π ^ 2 * (n + 1) * c j m ^ 2) =
-          2 * ∑' m, lamC m * c j m ^ 2 + 2 * π ^ 2 * (n + 1) * ∑' m, c j m ^ 2 := by
-        rw [Summable.tsum_add ((hc j).kin.mul_left 2) ((hc j).sq.mul_left _), tsum_mul_left,
-          tsum_mul_left]
-      refine ⟨hsl, (Summable.tsum_le_tsum hb hsl hs).trans ?_⟩
-      rw [e, hcn j]; linarith [hckinC j]
-  obtain ⟨a, φ, hφ, haA, hlim, hl2⟩ := exists_subseq_l2 (fun j => (hc j).sq) hcn
-    (fun j => (hc j).sym) (fun j => (hclam j).1) (fun j => (hclam j).2)
-  have hakC := lim_sum_le hlim (fun m => lamC_nonneg m) (fun j => (hc (φ j)).kin)
-    (fun j => hckinC (φ j))
-  have ha : DirN τ.toSym a := ⟨haA.sq, hakC.1, haA.sym⟩
-  have hnorm : ∑' m, a m ^ 2 = 1 := haA.norm
-  set Ψ := serN a
-  have hΨ : Ψ ∈ DomN τ n := serN_mem ha
-  have hΨn : ∫ x, Ψ x ^ 2 ∂μN n = 1 := by
-    rw [← (parsevalCW (memLp_serN (a := a))).tsum_eq]
-    simp only [cC_serN ha.sq]; exact hnorm
-  -- `L²` convergence along `φ`
-  have hD : Tendsto (fun j => ∫ x, (Φ (φ j) x - Ψ x) ^ 2 ∂μN n) atTop (𝓝 0) := by
-    refine hl2.congr fun j => ?_
-    change _ = ∫ x, (Φ (φ j) - Ψ) x ^ 2 ∂μN n
-    rw [← (parsevalCW ((hΦ (φ j)).1.sub hΨ.1)).tsum_eq]
-    refine tsum_congr fun m => ?_
-    rw [cC_sub (hΦ (φ j)).1 hΨ.1, cC_serN ha.sq]
-  have hL1 := tendsto_int_abs_sq_sub (fun j => (hΦ (φ j)).1) hΨ.1 (fun j => hΦn (φ j)) hΨn hD
-  -- the `H¹` square roots of the densities: bounded in `H1E`
-  set g := fun j => gNH τ (Φ (φ j))
-  have hg : ∀ j, H1N (g j) := fun j => h1N_gNH _
-  set e := fun j => toE (hg j)
-  have hR : ∀ j, ‖(e j).snd‖ ≤ √M := fun j => by
-    have h : ‖(e j).snd‖ ^ 2 ≤ M := by
-      change ‖dN (hg j)‖ ^ 2 ≤ M
-      rw [norm_dN_sq]; exact (kinM_gNH_le (hΦ _)).trans (hkin _)
-    have := Real.abs_le_sqrt h
-    rwa [abs_of_nonneg (norm_nonneg _)] at this
-  set K' := √(2 * (n + 1) + M)
-  have hF : ∀ j, |(e j).fst| ≤ K' := fun j => by
-    refine Real.abs_le_sqrt ?_
-    have h1 := sq_le_H1N (hg j) one_pos (t := 0) ⟨le_rfl, zero_le_one⟩
-    have h2 := integral_gNH_sq (τ := τ) (hΦ (φ j))
-    rw [hΦn, mul_one] at h2
-    have h3 := (kinM_gNH_le (hΦ (φ j))).trans (hkin (φ j))
-    change g j 0 ^ 2 ≤ _
-    have h2' : ∫ s, g j s ^ 2 ∂vol01 = n + 1 := h2
-    have h3' : kinM (g j) ≤ M := h3
-    rw [h2'] at h1
-    linarith
-  obtain ⟨c0, -, φ₁, hφ₁, hc0⟩ := tendsto_subseq_of_bounded (x := fun k => (e k).fst)
-    (Metric.isBounded_Icc (-K') K') fun k => abs_le.1 (hF k)
-  obtain ⟨G, φ₂, hφ₂, hwk⟩ := exists_weak_subseq (f := fun k => (e (φ₁ k)).snd) fun k => hR _
-  set ψ := φ₁ ∘ φ₂
-  have hψ : StrictMono ψ := hφ₁.comp hφ₂
-  set e₀ : H1E := WithLp.toLp 2 (c0, G)
-  have hfst : Tendsto (fun k => (e (ψ k)).fst) atTop (𝓝 e₀.fst) := hc0.comp hφ₂.tendsto_atTop
-  have hP : Tendsto (fun k => evE (e (ψ k))) atTop (𝓝 (evE e₀)) := by
-    simp only [evE_eq]
-    exact ((ContinuousMap.continuous_const').tendsto _ |>.comp hfst).add
-      (tendsto_primP (fun k => hR _) hwk)
-  -- the limit is the density of `Ψ`
-  have hRlim : Tendsto (fun k => evE (e (ψ k)) * evE (e (ψ k))) atTop
-      (𝓝 (evE e₀ * evE e₀)) := hP.mul hP
-  have hL1' := hL1.comp hψ.tendsto_atTop
-  have hid : evE e₀ * evE e₀ =
-      evE (toE (h1N_gNH (τ := τ) Ψ)) * evE (toE (h1N_gNH (τ := τ) Ψ)) := by
-    refine pot_eq_of_integral fun u => ?_
-    rw [integral_ext_evE_sq hΨ u]
-    have h1 := (tendsto_int_pot u hRlim).congr fun k => integral_ext_evE_sq (hΦ (φ (ψ k))) u
-    have h2 := tendsto_int_rhoN u (fun k => (hΦ (φ (ψ k))).1) hΨ.1 hL1'
-    exact tendsto_nhds_unique h1 h2
-  have hrho : dE e₀ = rhoE τ Ψ := by
-    rw [dE_eq_sqE, rhoE]
-    refine sqE_congr _ _ fun t ht => ?_
-    have := congrArg (fun P : C01 => P ⟨t, ht⟩) hid
-    simp only [ContinuousMap.mul_apply, evE_apply, fnE_toE _ ht] at this
-    rw [sq, sq]; exact this
-  refine ⟨Ψ, φ ∘ ψ, hφ.comp hψ, hΨ, hΨn, fun L hL => ?_, ?_, fun u => ?_⟩
-  · have hle : ∀ T : Finset (Fin (n + 1) → ℕ), ∑ m ∈ T, lamC m * a m ^ 2 ≤ L := fun T => by
-      refine le_of_forall_pos_le_add fun ε hε => ?_
-      refine le_of_tendsto (tendsto_finsetSum T fun m _ =>
-        (((hlim m).comp hψ.tendsto_atTop).pow 2).const_mul (lamC m)) ?_
-      filter_upwards [hL ε hε] with k hk
-      exact (sum_lamC_le (h1NW_of_mem (hΦ _)) T).trans hk
-    rw [kinN_serN ha]
-    exact Real.tsum_le_of_sum_le (fun m => mul_nonneg (lamC_nonneg m) (sq_nonneg (a m))) hle
-  · exact tendsto_int_w hw (fun k => (hΦ (φ (ψ k))).1) hΨ.1 hL1'
-  · rw [← hrho]
-    exact (tendsto_v_dE u hfst (fun k => hR _) hwk).congr fun k => by
-      simp only [Function.comp_apply]; rw [rhoE, sqE_eq_dE]
 
 /-! ### The ground-state energy -/
 

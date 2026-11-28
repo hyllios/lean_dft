@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.MeasurePotential.NEnergy
+import ForMathlib.Topology.Order.DirectMethod
 
 /-!
 # `N`-particle ground states in a measure potential
@@ -11,8 +12,9 @@ import DFT.Continuum.Line.MeasurePotential.NEnergy
 For every measure potential `ν ∈ C([0, 1])*`, continuous interaction `w`, and bosons or fermions,
 `T + w + ν` has a normalised ground state in `H¹₀` (**`exists_isGSN`**).
 
-Direct method. A minimising sequence `Φ_j` has bounded kinetic energy (`QMN_ge`). In sine
-coefficients a subsequence converges coordinatewise, hence in `ℓ²` (`tendsto_l2`), to an admissible
+Direct method (`exists_isMinOn_of_subseq`). A minimising sequence `Φ_j` has bounded kinetic energy
+(`QMN_ge`), and **`compact_statesW`** applies: in sine coefficients a subsequence converges
+coordinatewise, hence in `ℓ²` (`Sine.exists_subseq_l2`), to an admissible
 `a`; `Φ = Σ a_m s_m` has kinetic energy `Σ λ a² ≤ lim inf T(Φ_j)`, and `Φ_j → Φ` in `L²`, so the
 interaction energy converges. The continuous square roots `g_j = √ρ̂_j` are bounded in `H¹₀`, so a
 further subsequence converges uniformly (`exists_weak_subseq`, `tendsto_primP`); the limit of `g_j²`
@@ -119,90 +121,37 @@ lemma tendsto_int_pot (v : C01) {p : ℕ → C01} {q : C01} (h : Tendsto p atTop
         norm_integral_le_of_norm_le_const (ae_of_all _ hle)
     _ = ‖v‖ * ‖p j - q‖ := by simp
 
-/-! ### Existence -/
+/-! ### Compactness -/
 
-variable {τ : Stat}
-
-/-- **`N`-particle ground states exist for every measure potential**, every continuous interaction,
-bosons or fermions. -/
-theorem exists_isGSN (τ : Stat) {w : Cfg n → ℝ} (hw : Continuous w) (ν : PotM) :
-    ∃ Φ : Cfg n → ℝ, IsGSN τ w ν Φ := by
-  set S := {e | ∃ Φ ∈ DomW τ n, ∫ x, Φ x ^ 2 ∂μN n = 1 ∧ QMN τ w ν Φ = e}
-  obtain ⟨C, hC⟩ := QMN_ge (τ := τ) hw ν
-  -- nonempty
-  have hSne : S.Nonempty := by
-    obtain ⟨a, ha⟩ := exists_adm (n := n) τ
-    have hD := serW_mem (s := τ.toSym) ha.toDir
-    have hn : ∫ x, serW a x ^ 2 ∂μN n = 1 := by
-      rw [← (parsevalW (memLp_serW (a := a))).tsum_eq]
-      simp only [cN_serW ha.sq]; exact ha.norm
-    exact ⟨_, _, hD, hn, rfl⟩
-  have hbdd : BddBelow S := ⟨-C, fun e ⟨Φ, hΦ, hn, he⟩ => by
-    rw [← he]; have := hC Φ hΦ hn; linarith [kinW_nonneg Φ]⟩
-  set E := sInf S
-  have hE_le : ∀ Φ ∈ DomW τ n, ∫ x, Φ x ^ 2 ∂μN n = 1 → E ≤ QMN τ w ν Φ :=
-    fun Φ hΦ hn => csInf_le hbdd ⟨Φ, hΦ, hn, rfl⟩
-  -- a minimising sequence
-  have hseq : ∀ j : ℕ, ∃ Φ ∈ DomW τ n, ∫ x, Φ x ^ 2 ∂μN n = 1 ∧
-      QMN τ w ν Φ < E + 1 / ((j : ℝ) + 1) := fun j => by
-    obtain ⟨_, ⟨Φ, hΦ, hn, rfl⟩, h⟩ := exists_lt_of_csInf_lt hSne
-      (lt_add_of_pos_right E (by positivity : (0 : ℝ) < 1 / ((j : ℝ) + 1)))
-    exact ⟨Φ, hΦ, hn, h⟩
-  choose Φ hΦ hΦn hΦE using hseq
-  set M := 2 * (E + 1 + C)
-  have hkin : ∀ j, kinW (Φ j) ≤ M := fun j => by
-    have h1 := hC _ (hΦ j) (hΦn j)
-    have h2 : 1 / ((j : ℝ) + 1) ≤ 1 := by
-      rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
-    linarith [hΦE j]
+/-- **Compactness of normalised `H¹₀` states with bounded kinetic energy** (the Dirichlet twin of
+`compact_states`). -/
+theorem compact_statesW {τ : Stat} {w : Cfg n → ℝ} (hw : Continuous w) {Φ : ℕ → Cfg n → ℝ}
+    (hΦ : ∀ j, Φ j ∈ DomW τ n) (hΦn : ∀ j, ∫ x, Φ j x ^ 2 ∂μN n = 1) {M : ℝ}
+    (hkin : ∀ j, kinW (Φ j) ≤ M) :
+    ∃ (Ψ : Cfg n → ℝ) (χ : ℕ → ℕ), StrictMono χ ∧ Ψ ∈ DomW τ n ∧ ∫ x, Ψ x ^ 2 ∂μN n = 1 ∧
+      (∀ L : ℝ, (∀ ε > 0, ∀ᶠ k in atTop, kinW (Φ (χ k)) ≤ L + ε) → kinW Ψ ≤ L) ∧
+      Tendsto (fun k => ∫ x, w x * (Φ (χ k) x * Φ (χ k) x) ∂μN n) atTop
+        (𝓝 (∫ x, w x * (Ψ x * Ψ x) ∂μN n)) ∧
+      ∀ ν : PotM, Tendsto (fun k => ν (rhoHat τ (Φ (χ k)))) atTop (𝓝 (ν (rhoHat τ Ψ))) := by
   -- coefficients
   set c := fun j m => cN m (Φ j)
   have hc : ∀ j, Adm τ.toSym (c j) := fun j => adm_cNW (hΦ j) (hΦn j)
   have hckin : ∀ j, ∑' m, lam m * c j m ^ 2 ≤ M := fun j =>
     (Summable.tsum_le_of_sum_le (hc j).kin (sum_lam_le (h1W_of_mem (hΦ j)))).trans (hkin j)
-  have hbox : ∀ j, c j ∈ Set.univ.pi fun _ : Fin (n + 1) → ℕ => Set.Icc (-1 : ℝ) 1 := fun j =>
-    Set.mem_univ_pi.2 fun m => by
-      have h : c j m ^ 2 ≤ 1 :=
-        (hc j).norm ▸ (hc j).sq.le_tsum m (fun m' _ => sq_nonneg (c j m'))
-      exact abs_le.1 ((sq_le_one_iff_abs_le_one _).1 h)
-  obtain ⟨a, -, φ, hφ, hlim⟩ :=
-    (isCompact_univ_pi fun _ : Fin (n + 1) → ℕ => isCompact_Icc).tendsto_subseq hbox
-  rw [tendsto_pi_nhds] at hlim
-  -- the limit coefficients
-  have hak := lim_sum_le hlim (fun m => lam_nonneg m) (fun j => (hc (φ j)).kin)
-    (fun j => hckin (φ j))
-  have has := lim_sum_le hlim (w := fun _ => 1) (B := 1) (fun _ => zero_le_one)
-    (fun j => by simpa using (hc (φ j)).sq) (fun j => by simpa using (hc (φ j)).norm.le)
-  simp only [one_mul] at has
-  have hsym : InS τ.toSym a := fun σ hσ m =>
-    tendsto_nhds_unique (hlim (pmI σ m))
-      (by simpa only [Function.comp_apply, (hc _).sym σ hσ m] using
-        (hlim m).const_mul (τ.toSym.χ σ))
-  have hnorm : ∑' m, a m ^ 2 = 1 := by
-    refine le_antisymm has.2 (le_of_forall_pos_lt_add fun ε hε => ?_)
-    obtain ⟨K, hK⟩ := exists_div_lt (M := M) hε
-    have hT : 1 - M / ((K : ℝ) + 1) ≤ ∑ m ∈ box K, a m ^ 2 := by
-      refine ge_of_tendsto' (tendsto_finsetSum (box (n := n) K) fun m _ => (hlim m).pow 2)
-        fun j => ?_
-      have := sum_box_ge (hc (φ j)).sq (hc (φ j)).kin (hckin (φ j)) K
-      rwa [(hc (φ j)).norm] at this
-    have := has.1.sum_le_tsum (box K) fun m _ => sq_nonneg (a m)
-    linarith
-  have ha : Adm τ.toSym a := ⟨⟨has.1, hak.1, hsym⟩, hnorm⟩
+  obtain ⟨a, φ, hφ, ha, hlim, hl2⟩ := exists_subseq_l2 (fun j => (hc j).sq)
+    (fun j => (hc j).norm) (fun j => (hc j).sym) (fun j => (hc j).kin) hckin
   set Ψ := serW a
   have hΨ : Ψ ∈ DomW τ n := serW_mem ha.toDir
   have hΨn : ∫ x, Ψ x ^ 2 ∂μN n = 1 := by
     rw [← (parsevalW (memLp_serW (a := a))).tsum_eq]
     simp only [cN_serW ha.sq]; exact ha.norm
   -- `L²` convergence along `φ`
-  have hl2 := tendsto_l2 hlim (fun j => (hc (φ j)).sq) (fun j => (hc (φ j)).kin)
-    (fun j => hckin (φ j)) has.1 hak.1 hak.2
   have hD : Tendsto (fun j => ∫ x, (Φ (φ j) x - Ψ x) ^ 2 ∂μN n) atTop (𝓝 0) := by
     refine hl2.congr fun j => ?_
     change _ = ∫ x, (Φ (φ j) - Ψ) x ^ 2 ∂μN n
     rw [← (parsevalW ((hΦ (φ j)).1.sub hΨ.1)).tsum_eq]
     refine tsum_congr fun m => ?_
-    rw [cN_sub (hΦ (φ j)).1 hΨ.1, cN_serW ha.sq]; rfl
+    rw [cN_sub (hΦ (φ j)).1 hΨ.1, cN_serW ha.sq]
   have hL1 := tendsto_int_abs_sq_sub (fun j => (hΦ (φ j)).1) hΨ.1 (fun j => hΦn (φ j)) hΨn hD
   -- the continuous square roots of the densities, and a uniformly convergent subsequence
   set g := fun j => gN τ (Φ (φ j))
@@ -220,15 +169,16 @@ theorem exists_isGSN (τ : Stat) {w : Cfg n → ℝ} (hw : Continuous w) (ν : P
   have hRlim : Tendsto (fun k => rhoHat τ (Φ (φ (ψ k)))) atTop
       (𝓝 (primP F * primP F)) := by
     simp only [hrho]; exact hP.mul hP
+  have hL1' := hL1.comp hψ.tendsto_atTop
   -- the limit is the continuous density of `Ψ`
   have hid : rhoHat τ Ψ = primP F * primP F := by
     refine rhoHat_unique hΨ fun v => ?_
     have h1 := tendsto_int_pot v hRlim
     have h2 : Tendsto (fun k => ∫ t, iccExt v t * rhoN (Φ (φ (ψ k))) t ∂vol01) atTop
         (𝓝 (∫ t, iccExt v t * rhoN Ψ t ∂vol01)) := by
-      have hL1' := hL1.comp hψ.tendsto_atTop
       rw [tendsto_iff_norm_sub_tendsto_zero]
-      have hb : ∀ x, |iccExt v x| ≤ ‖v‖ := fun x => by simpa [SturmLiouville.iccExt] using v.norm_coe_le_norm _
+      have hb : ∀ x, |iccExt v x| ≤ ‖v‖ := fun x => by
+        simpa [SturmLiouville.iccExt] using v.norm_coe_le_norm _
       refine squeeze_zero (fun _ => norm_nonneg _) (fun k => ?_)
         (by simpa using (hL1'.const_mul ((n + 1) * ‖v‖)))
       have hρi : ∀ (P : Cfg n → ℝ), MemLp P 2 (μN n) →
@@ -254,35 +204,53 @@ theorem exists_isGSN (τ : Stat) {w : Cfg n → ℝ} (hw : Continuous w) (ν : P
         (𝓝 (∫ t, iccExt v t * iccExt (primP F * primP F) t ∂vol01)) :=
       h1.congr fun k => rhoHat_spec (hΦ _) v
     exact tendsto_nhds_unique h1' h2
-  -- convergence of the interaction and potential terms
-  have hwlim : Tendsto (fun k => ∫ x, w x * (Φ (φ (ψ k)) x * Φ (φ (ψ k)) x) ∂μN n) atTop
-      (𝓝 (∫ x, w x * (Ψ x * Ψ x) ∂μN n)) :=
-    tendsto_int_w hw (fun k => (hΦ _).1) hΨ.1 (hL1.comp hψ.tendsto_atTop)
-  have hνlim : Tendsto (fun k => ν (rhoHat τ (Φ (φ (ψ k))))) atTop (𝓝 (ν (rhoHat τ Ψ))) := by
-    rw [hid]; exact (ν.continuous.tendsto _).comp hRlim
-  -- the energies converge to `E`
-  have hQlim : Tendsto (fun k => QMN τ w ν (Φ (φ (ψ k)))) atTop (𝓝 E) := by
-    have hz : Tendsto (fun k : ℕ => E + 1 / ((φ (ψ k) : ℝ) + 1)) atTop (𝓝 E) := by
-      have := (tendsto_const_nhds (x := E)).add
-        (tendsto_one_div_add_atTop_nhds_zero_nat.comp (hφ.comp hψ).tendsto_atTop)
-      rw [add_zero] at this; exact this
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hz
-      (fun k => hE_le _ (hΦ _) (hΦn _)) fun k => (hΦE _).le
-  set L := E - ∫ x, w x * (Ψ x * Ψ x) ∂μN n - ν (rhoHat τ Ψ)
-  have hkinlim : Tendsto (fun k => kinW (Φ (φ (ψ k)))) atTop (𝓝 L) := by
-    refine ((hQlim.sub hwlim).sub hνlim).congr fun k => ?_
-    simp only [QMN, h0W_self]; ring
-  -- lower semicontinuity of the kinetic energy
-  have hle : ∀ T : Finset (Fin (n + 1) → ℕ), ∑ m ∈ T, lam m * a m ^ 2 ≤ L := fun T => by
-    refine le_of_tendsto_of_tendsto
-      (tendsto_finsetSum T fun m _ => (((hlim m).comp hψ.tendsto_atTop).pow 2).const_mul (lam m))
-      hkinlim (Eventually.of_forall fun k => ?_)
-    exact sum_lam_le (h1W_of_mem (hΦ _)) T
-  have hkinΨ : kinW Ψ ≤ L := by
+  refine ⟨Ψ, φ ∘ ψ, hφ.comp hψ, hΨ, hΨn, fun L hL => ?_,
+    tendsto_int_w hw (fun k => (hΦ _).1) hΨ.1 hL1', fun ν => ?_⟩
+  · have hle : ∀ T : Finset (Fin (n + 1) → ℕ), ∑ m ∈ T, lam m * a m ^ 2 ≤ L := fun T => by
+      refine le_of_forall_pos_le_add fun ε hε => ?_
+      refine le_of_tendsto (tendsto_finsetSum T fun m _ =>
+        (((hlim m).comp hψ.tendsto_atTop).pow 2).const_mul (lam m)) ?_
+      filter_upwards [hL ε hε] with k hk
+      exact (sum_lam_le (h1W_of_mem (hΦ _)) T).trans hk
     rw [kinW_serW ha.toDir]
     exact Real.tsum_le_of_sum_le (fun m => mul_nonneg (lam_nonneg m) (sq_nonneg (a m))) hle
-  refine ⟨Ψ, hΨ, hΨn, fun Φ' hΦ' hΦ'n => ?_⟩
-  have : QMN τ w ν Ψ ≤ E := by simp only [QMN, h0W_self]; linarith
-  exact this.trans (hE_le Φ' hΦ' hΦ'n)
+  · rw [hid]; exact (ν.continuous.tendsto _).comp hRlim
+
+/-! ### Existence -/
+
+variable {τ : Stat}
+
+/-- **`N`-particle ground states exist for every measure potential**, every continuous interaction,
+bosons or fermions. -/
+theorem exists_isGSN (τ : Stat) {w : Cfg n → ℝ} (hw : Continuous w) (ν : PotM) :
+    ∃ Φ : Cfg n → ℝ, IsGSN τ w ν Φ := by
+  set S := {Φ : Cfg n → ℝ | Φ ∈ DomW τ n ∧ ∫ x, Φ x ^ 2 ∂μN n = 1}
+  obtain ⟨C, hC⟩ := QMN_ge (τ := τ) hw ν
+  have hSne : S.Nonempty := by
+    obtain ⟨a, ha⟩ := exists_adm (n := n) τ
+    have hn : ∫ x, serW a x ^ 2 ∂μN n = 1 := by
+      rw [← (parsevalW (memLp_serW (a := a))).tsum_eq]
+      simp only [cN_serW ha.sq]; exact ha.norm
+    exact ⟨_, serW_mem (s := τ.toSym) ha.toDir, hn⟩
+  have hbdd : BddBelow (QMN τ w ν '' S) := ⟨-C, fun e ⟨Φ, ⟨hΦ, hn⟩, he⟩ => by
+    rw [← he]; have := hC Φ hΦ hn; linarith [kinW_nonneg Φ]⟩
+  obtain ⟨Ψ, ⟨hΨ, hΨn⟩, hmin⟩ := exists_isMinOn_of_subseq hSne (QMN τ w ν) hbdd
+    fun Φ hΦS ⟨M', hM'⟩ => by
+      obtain ⟨Ψ, χ, hχ, hΨ, hΨn, hkin, hwl, hνl⟩ := compact_statesW hw (fun j => (hΦS j).1)
+        (fun j => (hΦS j).2) (M := 2 * (M' + C)) fun j => by
+          have := hC _ (hΦS j).1 (hΦS j).2; linarith [hM' j]
+      refine ⟨Ψ, ⟨hΨ, hΨn⟩, χ, hχ, fun L hL => ?_⟩
+      set W := ∫ x, w x * (Ψ x * Ψ x) ∂μN n
+      set V := ν (rhoHat τ Ψ)
+      have hk := hkin (L - W - V) fun ε hε => by
+        filter_upwards [hL (ε / 3) (by positivity),
+          hwl.eventually (Metric.ball_mem_nhds W (by positivity : (0 : ℝ) < ε / 3)),
+          (hνl ν).eventually (Metric.ball_mem_nhds V (by positivity : (0 : ℝ) < ε / 3))]
+          with k h1 h2 h3
+        rw [Real.dist_eq, abs_lt] at h2 h3
+        simp only [QMN, h0W_self] at h1
+        linarith [h2.1, h3.1]
+      simp only [QMN, h0W_self]; linarith
+  exact ⟨Ψ, hΨ, hΨn, fun Φ' hΦ' hΦ'n => isMinOn_iff.1 hmin Φ' ⟨hΦ', hΦ'n⟩⟩
 
 end DFT.Continuum.Line

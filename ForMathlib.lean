@@ -32,4 +32,5 @@ import ForMathlib.MeasureTheory.ZeroSetDim
 import ForMathlib.Order.FiniteSublevel
 import ForMathlib.Topology.Baire.NowhereDense
 import ForMathlib.Topology.Instances.UnitaryGroup
+import ForMathlib.Topology.Order.DirectMethod
 import ForMathlib.Topology.Semicontinuity.FiberInf
