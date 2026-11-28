@@ -26,8 +26,9 @@ of the density itself (`nrepW_of_sqrt`): every `ρ ≥ 0` on `[0, 1]` with `√�
 characterisation of `N`-representable densities on a line, except that necessity is proved for
 `C²` states only.
 
-The key step is `isWD_tens`: a product `Π_j f_j(x_j)` of `H10` functions has weak derivatives
-`f_k'(x_k) Π_{j ≠ k} f_j(x_j)` with zero boundary values. Its proof is Fubini and Mathlib's
+The key step is `isWDT_tens`: a product `Π_j f_j(x_j)` of `H1N` functions has weak derivatives
+`f_k'(x_k) Π_{j ≠ k} f_j(x_j)` against any test class for which the boundary term vanishes; for
+`H10` functions this gives `isWD_tens`. Its proof is Fubini and Mathlib's
 integration by parts for absolutely continuous functions.
 -/
 
@@ -206,27 +207,31 @@ lemma tens_ins (f : Fin (n + 1) → ℝ → ℝ) (k : Fin (n + 1)) (t : ℝ) (y 
   rw [Fin.prod_univ_succAbove _ k]
   simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
 
-/-- **Weak derivatives of products**: `∂_k Π_j f_j(x_j) = f_k'(x_k) Π_{j ≠ k} f_j(x_j)`, with
-zero boundary values. -/
-theorem isWD_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H10 (f j)) (k : Fin (n + 1)) :
-    IsWD k (tens f) (tens (Function.update f k (deriv (f k)))) := by
+/-- **Weak derivatives of products** against a test class `𝒯`: `∂_k Π_j f_j(x_j) =
+f_k'(x_k) Π_{j ≠ k} f_j(x_j)` for `f_j ∈ H¹(0, 1)`, provided the boundary term `[f_k φ]₀¹` vanishes
+for every admissible test function. -/
+theorem isWDT_tens {𝒯 : TestFam n} {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H1N (f j))
+    (k : Fin (n + 1))
+    (hbd : ∀ φ, 𝒯.T k φ → ∀ y,
+      f k 1 * φ (Fin.insertNth k 1 y) = 0 ∧ f k 0 * φ (Fin.insertNth k 0 y) = 0) :
+    IsWDT 𝒯 k (tens f) (tens (Function.update f k (deriv (f k)))) := by
   have hT : MemLp (tens f) 2 (μN n) :=
-    memLp_tens (fun j => H10.aesm_of_contOn (hf j).continuousOn)
-      (fun j => H10.int_sq_of_contOn (hf j).continuousOn)
+    memLp_tens (fun j => H10.aesm_of_contOn (hf j).continuousOn) (fun j => (hf j).int_sq)
   have hG : MemLp (tens (Function.update f k (deriv (f k)))) 2 (μN n) := by
     refine memLp_tens (fun j => ?_) (fun j => ?_)
     · rcases eq_or_ne j k with rfl | hj
       · simpa using (measurable_deriv (f j)).aestronglyMeasurable
       · simpa [Function.update_of_ne hj] using H10.aesm_of_contOn (hf j).continuousOn
     · rcases eq_or_ne j k with rfl | hj
-      · simp only [Function.update_self]; exact (hf j).2.2.2
-      · simpa [Function.update_of_ne hj] using H10.int_sq_of_contOn (hf j).continuousOn
-  refine ⟨hG, fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
-  have hd := continuous_dk_of_C1 hφ k
-  have hφd : Differentiable ℝ φ := hφ.differentiable one_ne_zero
+      · simp only [Function.update_self]; exact (hf j).int_dsq
+      · simpa [Function.update_of_ne hj] using (hf j).int_sq
+  refine ⟨hG, fun φ hφ => ?_⟩
+  have hφ1 := 𝒯.c1 hφ
+  have hd := continuous_dk_of_C1 hφ1 k
+  have hφd : Differentiable ℝ φ := hφ1.differentiable one_ne_zero
   rw [integral_cube_ins (F := fun x => tens f x * dk k φ x) k (int_mul_cont hT hd),
     integral_cube_ins (F := fun x => tens (Function.update f k (deriv (f k))) x * φ x) k
-      (int_mul_cont hG hφ.continuous), ← integral_neg]
+      (int_mul_cont hG hφ1.continuous), ← integral_neg]
   refine setIntegral_congr_fun measurableSet_cube' fun y _ => ?_
   set P := ∏ i, f (k.succAbove i) (y i)
   have hG' : ∀ t, tens (Function.update f k (deriv (f k))) (Fin.insertNth k t y) =
@@ -239,9 +244,11 @@ theorem isWD_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H10 (f j)) (k :
   set u : ℝ → ℝ := fun t => φ (Fin.insertNth k t y)
   have hu : ∀ t, HasDerivAt u (dk k φ (Fin.insertNth k t y)) t := hasDerivAt_insertNth hφd k y
   have huAC : AbsolutelyContinuousOnInterval u 0 1 :=
-    ContDiffOn.absolutelyContinuousOnInterval (hφ.comp (contDiff_ins k y)).contDiffOn
+    ContDiffOn.absolutelyContinuousOnInterval (hφ1.comp (contDiff_ins k y)).contDiffOn
+  have hb1 : f k 1 * u 1 = 0 := (hbd φ hφ y).1
+  have hb0 : f k 0 * u 0 = 0 := (hbd φ hφ y).2
   have ibp := (hf k).1.integral_mul_deriv_eq_deriv_mul huAC
-  rw [(hf k).2.1, (hf k).2.2.1, zero_mul, zero_mul, sub_zero, zero_sub] at ibp
+  rw [hb1, hb0, sub_zero, zero_sub] at ibp
   have e1 : ∫ t in (0 : ℝ)..1, f k t * P * dk k φ (Fin.insertNth k t y) =
       P * ∫ t in (0 : ℝ)..1, f k t * deriv u t := by
     rw [← intervalIntegral.integral_const_mul]
@@ -251,6 +258,12 @@ theorem isWD_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H10 (f j)) (k :
     rw [← intervalIntegral.integral_const_mul]
     congr 1; funext t; ring
   rw [e1, e2, ibp]; ring
+
+/-- **Weak derivatives of products**: `∂_k Π_j f_j(x_j) = f_k'(x_k) Π_{j ≠ k} f_j(x_j)`, with
+zero boundary values. -/
+theorem isWD_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H10 (f j)) (k : Fin (n + 1)) :
+    IsWD k (tens f) (tens (Function.update f k (deriv (f k)))) :=
+  isWDT_tens (fun j => H1N.of_H10 (hf j)) k fun _ _ _ => by simp [(hf k).2.1, (hf k).2.2.1]
 
 /-! ### Bosons -/
 

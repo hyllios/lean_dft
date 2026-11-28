@@ -30,52 +30,13 @@ variable {n : ℕ}
 
 /-! ### Products of `H¹(0, 1)` functions -/
 
-/-- **Weak derivatives of products** with Neumann walls. -/
+/-- **Weak derivatives of products** with Neumann walls. (The continuity hypothesis is no longer
+needed.) -/
 theorem isWDN_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H1N (f j))
-    (hfc : ∀ j, Continuous (f j)) (k : Fin (n + 1)) :
-    IsWDN k (tens f) (tens (Function.update f k (deriv (f k)))) := by
-  have hT : MemLp (tens f) 2 (μN n) :=
-    memLp_tens (fun j => (hfc j).aestronglyMeasurable) (fun j => (hf j).int_sq)
-  have hG : MemLp (tens (Function.update f k (deriv (f k)))) 2 (μN n) := by
-    refine memLp_tens (fun j => ?_) (fun j => ?_)
-    · rcases eq_or_ne j k with rfl | hj
-      · simpa using (measurable_deriv (f j)).aestronglyMeasurable
-      · simpa [Function.update_of_ne hj] using (hfc j).aestronglyMeasurable
-    · rcases eq_or_ne j k with rfl | hj
-      · simp only [Function.update_self]; exact (hf j).int_dsq
-      · simpa [Function.update_of_ne hj] using (hf j).int_sq
-  refine ⟨hG, fun φ hφ => ?_⟩
-  have hd := continuous_dk_of_C1 hφ.1 k
-  have hφd : Differentiable ℝ φ := hφ.1.differentiable one_ne_zero
-  rw [integral_cube_ins (F := fun x => tens f x * dk k φ x) k (int_mul_cont hT hd),
-    integral_cube_ins (F := fun x => tens (Function.update f k (deriv (f k))) x * φ x) k
-      (int_mul_cont hG hφ.1.continuous), ← integral_neg]
-  refine setIntegral_congr_fun measurableSet_cube' fun y _ => ?_
-  set P := ∏ i, f (k.succAbove i) (y i)
-  have hG' : ∀ t, tens (Function.update f k (deriv (f k))) (Fin.insertNth k t y) =
-      deriv (f k) t * P := fun t => by
-    rw [tens_ins]
-    simp only [Function.update_self, P]
-    congr 1
-    exact Finset.prod_congr rfl fun i _ => by rw [Function.update_of_ne (Fin.succAbove_ne k i)]
-  simp only [tens_ins, hG', integral_Ioo_eq_interval]
-  set u : ℝ → ℝ := fun t => φ (Fin.insertNth k t y)
-  have hu : ∀ t, HasDerivAt u (dk k φ (Fin.insertNth k t y)) t := hasDerivAt_insertNth hφd k y
-  have huAC : AbsolutelyContinuousOnInterval u 0 1 :=
-    ContDiffOn.absolutelyContinuousOnInterval (hφ.1.comp (contDiff_ins k y)).contDiffOn
-  have hu0 : u 0 = 0 := hφ.2 _ (Or.inl (by simp))
-  have hu1 : u 1 = 0 := hφ.2 _ (Or.inr (by simp))
-  have ibp := (hf k).1.integral_mul_deriv_eq_deriv_mul huAC
-  rw [hu0, hu1, mul_zero, mul_zero, sub_zero, zero_sub] at ibp
-  have e1 : ∫ t in (0 : ℝ)..1, f k t * P * dk k φ (Fin.insertNth k t y) =
-      P * ∫ t in (0 : ℝ)..1, f k t * deriv u t := by
-    rw [← intervalIntegral.integral_const_mul]
-    congr 1; funext t; rw [(hu t).deriv]; ring
-  have e2 : ∫ t in (0 : ℝ)..1, deriv (f k) t * P * φ (Fin.insertNth k t y) =
-      P * ∫ t in (0 : ℝ)..1, deriv (f k) t * u t := by
-    rw [← intervalIntegral.integral_const_mul]
-    congr 1; funext t; ring
-  rw [e1, e2, ibp]; ring
+    (_hfc : ∀ j, Continuous (f j)) (k : Fin (n + 1)) :
+    IsWDN k (tens f) (tens (Function.update f k (deriv (f k)))) :=
+  isWDT_tens hf k fun _ hφ _ =>
+    ⟨by rw [hφ.2 _ (Or.inr (by simp)), mul_zero], by rw [hφ.2 _ (Or.inl (by simp)), mul_zero]⟩
 
 lemma integral_tens_sq (f : Fin (n + 1) → ℝ → ℝ) :
     ∫ x, tens f x ^ 2 ∂μN n = ∏ i, ∫ t, f i t ^ 2 ∂vol01 := by
