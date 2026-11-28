@@ -299,21 +299,6 @@ theorem D_smooth (D : PotH) {τ : Stat} {X : Cfg (m + 1) → ℝ} (hX : X ∈ Do
 
 /-! ### The `L¹` estimate for the pair densities -/
 
-/-- Cauchy–Schwarz on `(0, 1)`. -/
-lemma integral_abs_mul_le_mu1 {a b : ℝ → ℝ} (ha : MemLp a 2 vol01) (hb : MemLp b 2 vol01) :
-    ∫ t, |a t * b t| ∂vol01 ≤ √(∫ t, a t ^ 2 ∂vol01) * √(∫ t, b t ^ 2 ∂vol01) := by
-  have h := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := vol01) Real.HolderConjugate.two_two
-    (f := fun t => |a t|) (g := fun t => |b t|)
-    (ae_of_all _ fun t => abs_nonneg _) (ae_of_all _ fun t => abs_nonneg _)
-    (by rw [ENNReal.ofReal_ofNat]; exact ha.abs) (by rw [ENNReal.ofReal_ofNat]; exact hb.abs)
-  have e1 : (∫ t, |a t| ^ (2 : ℝ) ∂vol01) = ∫ t, a t ^ 2 ∂vol01 := by
-    congr 1; funext t; rw [Real.rpow_two, sq_abs]
-  have e2 : (∫ t, |b t| ^ (2 : ℝ) ∂vol01) = ∫ t, b t ^ 2 ∂vol01 := by
-    congr 1; funext t; rw [Real.rpow_two, sq_abs]
-  rw [e1, e2, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow] at h
-  calc ∫ t, |a t * b t| ∂vol01 = ∫ t, |a t| * |b t| ∂vol01 := by congr 1; funext t; rw [abs_mul]
-    _ ≤ _ := h
-
 section est
 
 variable {τ : Stat}
@@ -473,7 +458,7 @@ lemma int_abs_mul_sqrt_le {β : ℝ → ℝ} (hβ : MemLp β 2 vol01) {b : ℝ �
     ∫ t, |β t| * √(b t) ∂vol01 ≤ √(∫ t, β t ^ 2 ∂vol01) * √(∫ t, b t ∂vol01) := by
   have hm : MemLp (fun t => √(b t)) 2 vol01 :=
     (memLp_two_iff_integrable_sq hb.sqrt.aestronglyMeasurable).2 (SturmLiouville.integrable_of_continuous (hb.sqrt.pow 2))
-  have h := integral_abs_mul_le_mu1 hβ hm
+  have h := integral_abs_mul_le_sqrt hβ hm
   have e1 : ∫ t, |β t * √(b t)| ∂vol01 = ∫ t, |β t| * √(b t) ∂vol01 := by
     congr 1; funext t; rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
   have e2 : ∫ t, √(b t) ^ 2 ∂vol01 = ∫ t, b t ∂vol01 := by

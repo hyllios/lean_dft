@@ -240,23 +240,11 @@ lemma le_two_sqrt_of_forall {K A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
 /-- **Cauchy–Schwarz on the cube of the other particles.** -/
 lemma integral_abs_mul_le {a b : (Fin n → ℝ) → ℝ} (ha : Continuous a) (hb : Continuous b) :
     ∫ y in Cube' n, |a y * b y| ≤ √((∫ y in Cube' n, a y ^ 2) * ∫ y in Cube' n, b y ^ 2) := by
-  have hA : 0 ≤ ∫ y in Cube' n, a y ^ 2 := integral_nonneg fun _ => sq_nonneg _
-  have hB : 0 ≤ ∫ y in Cube' n, b y ^ 2 := integral_nonneg fun _ => sq_nonneg _
-  have := le_two_sqrt_of_forall (K := 2 * ∫ y in Cube' n, |a y * b y|) hA hB fun ε hε => by
-    have i1 : IntegrableOn (fun y => |a y * b y|) (Cube' n) := integrableOn_cube' (by fun_prop)
-    have i2 : IntegrableOn (fun y => a y ^ 2) (Cube' n) := integrableOn_cube' (by fun_prop)
-    have i3 : IntegrableOn (fun y => b y ^ 2) (Cube' n) := integrableOn_cube' (by fun_prop)
-    rw [← integral_const_mul, ← integral_const_mul, ← integral_div,
-      ← integral_add (i2.const_mul ε) (i3.div_const ε)]
-    refine integral_mono (i1.const_mul 2) ((i2.const_mul ε).add (i3.div_const ε)) fun y => ?_
-    have h := sq_nonneg (ε * |a y| - |b y|)
-    rw [abs_mul]
-    have e : ε * a y ^ 2 + b y ^ 2 / ε - 2 * (|a y| * |b y|) =
-        (ε * |a y| - |b y|) ^ 2 / ε := by
-      field_simp; rw [← sq_abs (a y), ← sq_abs (b y)]; ring
-    have : 0 ≤ (ε * |a y| - |b y|) ^ 2 / ε := by positivity
-    linarith
-  linarith
+  have hm : ∀ {c : (Fin n → ℝ) → ℝ}, Continuous c → MemLp c 2 (volume.restrict (Cube' n)) :=
+    fun hc => (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2
+      (integrableOn_cube' (hc.pow 2))
+  rw [Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _)]
+  exact integral_abs_mul_le_sqrt (hm ha) (hm hb)
 
 /-- `∫ |X² - Y²|(t, y) dy ≤ √(mF (X - Y)² · mF (X + Y)²)`. -/
 lemma mF_abs_sq_sub_le {X Y : Cfg (m + 1) → ℝ} (hX : Continuous X) (hY : Continuous Y) (t : ℝ) :

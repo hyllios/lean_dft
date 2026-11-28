@@ -3,6 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
+import ForMathlib.MeasureTheory.Integral.MeanInequalities
 import DFT.Continuum.Line.H1.Complete
 
 /-!
@@ -165,14 +166,10 @@ lemma tendsto_abs_sq_trunc {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) :
     intro M
     have hd : MemLp (fun x => trunc M Φ x - Φ x) 2 (μN n) := (hPm M).sub hΦ
     have hs : MemLp (fun x => trunc M Φ x + Φ x) 2 (μN n) := (hPm M).add hΦ
-    have h := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μN n) Real.HolderConjugate.two_two
-      (f := fun x => |trunc M Φ x - Φ x|) (g := fun x => |trunc M Φ x + Φ x|)
-      (ae_of_all _ fun x => abs_nonneg _) (ae_of_all _ fun x => abs_nonneg _)
-      (by rw [ENNReal.ofReal_ofNat]; exact hd.abs) (by rw [ENNReal.ofReal_ofNat]; exact hs.abs)
-    have e1 : (∫ x, |trunc M Φ x - Φ x| ^ (2 : ℝ) ∂μN n) = D M := by
-      simp only [D]; congr 1; funext x; rw [Real.rpow_two, sq_abs]; ring
-    have e2 : ∫ x, |trunc M Φ x + Φ x| ^ (2 : ℝ) ∂μN n ≤ 2 * D M + 8 * S := by
-      simp only [D, S, Real.rpow_two, sq_abs]
+    have e1 : ∫ x, (trunc M Φ x - Φ x) ^ 2 ∂μN n = D M := by
+      simp only [D]; congr 1; funext x; ring
+    have e2 : ∫ x, (trunc M Φ x + Φ x) ^ 2 ∂μN n ≤ 2 * D M + 8 * S := by
+      simp only [D, S]
       have iD : Integrable (fun x => (Φ x - trunc M Φ x) ^ 2) (μN n) :=
         int_sq (hΦ.sub (hPm M))
       have iS := int_sq hΦ
@@ -183,12 +180,11 @@ lemma tendsto_abs_sq_trunc {Φ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) :
       refine integral_mono iA ((iD.const_mul _).add (iS.const_mul _)) fun x => ?_
       nlinarith [sq_nonneg (trunc M Φ x - Φ x - 2 * Φ x)]
     calc ∫ x, |trunc M Φ x ^ 2 - Φ x ^ 2| ∂μN n
-        = ∫ x, |trunc M Φ x - Φ x| * |trunc M Φ x + Φ x| ∂μN n := by
-          congr 1; funext x; exact abs_sq_sub_sq_le _ _
-      _ ≤ _ := h
-      _ ≤ √(D M) * √(2 * D M + 8 * S) := by
-          rw [e1, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow]
-          gcongr
+        = ∫ x, |(trunc M Φ x - Φ x) * (trunc M Φ x + Φ x)| ∂μN n := by
+          congr 1; funext x; rw [abs_mul]; exact abs_sq_sub_sq_le _ _
+      _ ≤ √(∫ x, (trunc M Φ x - Φ x) ^ 2 ∂μN n) * √(∫ x, (trunc M Φ x + Φ x) ^ 2 ∂μN n) :=
+          integral_abs_mul_le_sqrt hd hs
+      _ ≤ √(D M) * √(2 * D M + 8 * S) := by rw [e1]; gcongr
   have hlim : Tendsto (fun M => √(D M) * √(2 * D M + 8 * S)) atTop (𝓝 0) := by
     have := (hD.sqrt).mul (((hD.const_mul 2).add_const (8 * S)).sqrt)
     simpa using this
