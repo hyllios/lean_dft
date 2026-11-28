@@ -18,6 +18,7 @@ logarithmic estimate, through a lower bound on `Σ_k ∫ ∂ₖu ∂ₖφ` for t
 (`norm_rhoHat2_le`), so `|ν(ρ̂(u, φ))| ≤ N ‖ν‖`.
 
 * `log_estimate_core`; `pot_le_of_int`, `pot_nonneg_of_int`, `norm_rhoHat2_le`;
+  `neg_le_of_weak_eq_meas` (the bound on the potential term);
   `logData_meas`; **`gsN_ne_zero_bos`**.
 -/
 
@@ -148,6 +149,45 @@ lemma norm_rhoHat2_le {w : Cfg n → ℝ} (hw : Continuous w) {τ : Stat} {u φ 
     ‖rhoHat2 τ u φ‖ ≤ (n + 1) * M :=
   norm_pot_le_of_int (int_mul_L2 hu.1 hφ.1) hM h0 h1 fun v => int_rhoHat2 (w := w) hw hu hφ v
 
+/-- **The potential term of Moser's estimate for a measure potential**: if `0 ≤ u φ ≤ M` and the
+weak equation `h0W(u, φ) + ν(p) = E ∫ u φ` holds with `p` having the integrals of `u φ`, then
+`Σ_k ∫ ∂ₖu ∂ₖφ` is bounded below. -/
+lemma neg_le_of_weak_eq_meas {ν : PotM} {w u φ : Cfg n → ℝ} {p : C01} {B M E : ℝ}
+    (hB : ∀ᵐ x ∂μN n, ‖w x‖ ≤ B) (hM : 0 ≤ M) (huφ : Integrable (fun x => u x * φ x) (μN n))
+    (h0 : ∀ᵐ x ∂μN n, 0 ≤ u x * φ x) (h1 : ∀ᵐ x ∂μN n, u x * φ x ≤ M)
+    (hp : ∀ v : C01, ∫ t, iccExt v t * iccExt p t ∂vol01 = ∫ x, LN n v x * (u x * φ x) ∂μN n)
+    (hel : h0W n w u φ + ν p = E * ∫ x, u x * φ x ∂μN n) :
+    -((|E| + max B 0 + ‖ν‖ * (n + 1)) * M) ≤ ∑ k, ∫ x, dW k u x * dW k φ x ∂μN n := by
+  rw [h0W] at hel
+  have hI : 0 ≤ ∫ x, u x * φ x ∂μN n ∧ ∫ x, u x * φ x ∂μN n ≤ M := by
+    refine ⟨integral_nonneg_of_ae h0, ?_⟩
+    calc ∫ x, u x * φ x ∂μN n ≤ ∫ _x, M ∂μN n := integral_mono_ae huφ (integrable_const _) h1
+      _ = M := by simp [measureReal_def, Measure.restrict_apply MeasurableSet.univ, volume_cube]
+  have hW : |∫ x, w x * (u x * φ x) ∂μN n| ≤ max B 0 * M := by
+    rw [← Real.norm_eq_abs]
+    calc ‖∫ x, w x * (u x * φ x) ∂μN n‖ ≤ ∫ x, max B 0 * (u x * φ x) ∂μN n := by
+          refine norm_integral_le_of_norm_le (huφ.const_mul _) ?_
+          filter_upwards [hB, h0] with x hx hx'
+          rw [norm_mul, Real.norm_eq_abs (u x * φ x), abs_of_nonneg hx']
+          exact mul_le_mul_of_nonneg_right (hx.trans (le_max_left _ _)) hx'
+      _ = max B 0 * ∫ x, u x * φ x ∂μN n := integral_const_mul _ _
+      _ ≤ max B 0 * M := mul_le_mul_of_nonneg_left hI.2 (le_max_right _ _)
+  have hN := norm_pot_le_of_int huφ hM h0 h1 hp
+  have hν : |ν p| ≤ ‖ν‖ * (n + 1) * M := by
+    have := ν.le_opNorm p
+    rw [Real.norm_eq_abs] at this
+    calc |ν p| ≤ ‖ν‖ * ‖p‖ := this
+      _ ≤ ‖ν‖ * ((n + 1) * M) := mul_le_mul_of_nonneg_left hN (norm_nonneg ν)
+      _ = _ := by ring
+  have hE : |E * ∫ x, u x * φ x ∂μN n| ≤ |E| * M := by
+    rw [abs_mul, abs_of_nonneg hI.1]
+    exact mul_le_mul_of_nonneg_left hI.2 (abs_nonneg _)
+  have hKe : (|E| + max B 0 + ‖ν‖ * (n + 1)) * M =
+      |E| * M + max B 0 * M + ‖ν‖ * (n + 1) * M := by ring
+  rw [hKe]
+  linarith [neg_abs_le (E * ∫ x, u x * φ x ∂μN n), le_abs_self (∫ x, w x * (u x * φ x) ∂μN n),
+    le_abs_self (ν p)]
+
 /-! ### The logarithmic data and unique continuation -/
 
 lemma abs_etaS_le_one (x : Cfg n) : |etaS x| ≤ 1 := by
@@ -183,54 +223,16 @@ theorem logData_meas (hw : Continuous w) {ν : PotM} {u : Cfg n → ℝ} (hu : I
     simp only [ch_bos, one_mul] at hx ⊢
     simp only [φ, logTest, etaS_pm, hx]
   have hel := euler_lagrangeN hw hu hφD
-  rw [h0W] at hel
   -- `0 ≤ u φ ≤ η² ≤ 1`
-  have hb : ∀ᵐ x ∂μN n, 0 ≤ u x * φ x ∧ u x * φ x ≤ etaS x ^ 2 := by
-    filter_upwards [hu0] with x h0
-    have hp : 0 < u x + ε := by linarith
-    have hφx : φ x = etaS x * etaS x / (u x + ε) := by
-      simp only [φ, logTest, Gr_of_nonneg h0]
-      field_simp; ring
-    constructor
-    · rw [hφx]; exact mul_nonneg h0 (div_nonneg (mul_self_nonneg _) hp.le)
-    · rw [hφx, mul_div_assoc', div_le_iff₀ hp]
-      nlinarith [mul_self_nonneg (etaS x)]
   have hb1 : ∀ᵐ x ∂μN n, 0 ≤ u x * φ x ∧ u x * φ x ≤ 1 := by
-    filter_upwards [hb] with x hx
-    refine ⟨hx.1, hx.2.trans ?_⟩
+    filter_upwards [hu0] with x h0
+    obtain ⟨h1, h2, -⟩ := logTest_bounds (η := etaS) hε h0
+    refine ⟨h1, h2.trans ?_⟩
     have := abs_etaS_le_one x
     rw [← sq_abs]; nlinarith [abs_nonneg (etaS x)]
-  have iuφ := int_mul_L2 hu.1.1 hφD.1
-  have hI : 0 ≤ ∫ x, u x * φ x ∂μN n ∧ ∫ x, u x * φ x ∂μN n ≤ 1 := by
-    refine ⟨integral_nonneg_of_ae (hb1.mono fun x hx => hx.1), ?_⟩
-    calc ∫ x, u x * φ x ∂μN n ≤ ∫ _x, (1 : ℝ) ∂μN n :=
-          integral_mono_ae iuφ (integrable_const _) (hb1.mono fun x hx => hx.2)
-      _ = 1 := by simp [measureReal_def, Measure.restrict_apply MeasurableSet.univ, volume_cube]
-  have hW : |∫ x, w x * (u x * φ x) ∂μN n| ≤ max B 0 := by
-    rw [← Real.norm_eq_abs]
-    calc ‖∫ x, w x * (u x * φ x) ∂μN n‖ ≤ ∫ x, max B 0 * (u x * φ x) ∂μN n := by
-          refine norm_integral_le_of_norm_le (iuφ.const_mul _) ?_
-          filter_upwards [hB, hb1] with x hx hx'
-          rw [norm_mul, Real.norm_eq_abs (u x * φ x), abs_of_nonneg hx'.1]
-          exact mul_le_mul_of_nonneg_right (hx.trans (le_max_left _ _)) hx'.1
-      _ = max B 0 * ∫ x, u x * φ x ∂μN n := integral_const_mul _ _
-      _ ≤ max B 0 * 1 := mul_le_mul_of_nonneg_left hI.2 (le_max_right _ _)
-      _ = max B 0 := mul_one _
-  have hN := norm_rhoHat2_le hw hu.1 hφD zero_le_one (hb1.mono fun x hx => hx.1)
-    (hb1.mono fun x hx => hx.2)
-  have hν : |ν (rhoHat2 .bos u φ)| ≤ ‖ν‖ * (n + 1) := by
-    have := ν.le_opNorm (rhoHat2 .bos u φ)
-    rw [Real.norm_eq_abs] at this
-    calc |ν (rhoHat2 .bos u φ)| ≤ ‖ν‖ * ‖rhoHat2 .bos u φ‖ := this
-      _ ≤ ‖ν‖ * ((n + 1) * 1) := mul_le_mul_of_nonneg_left hN (norm_nonneg ν)
-      _ = ‖ν‖ * (n + 1) := by ring
-  have hE : |E * ∫ x, u x * φ x ∂μN n| ≤ |E| := by
-    rw [abs_mul, abs_of_nonneg hI.1]
-    calc |E| * ∫ x, u x * φ x ∂μN n ≤ |E| * 1 := mul_le_mul_of_nonneg_left hI.2 (abs_nonneg _)
-      _ = |E| := mul_one _
-  simp only [K]
-  linarith [neg_abs_le (E * ∫ x, u x * φ x ∂μN n), le_abs_self (∫ x, w x * (u x * φ x) ∂μN n),
-    le_abs_self (ν (rhoHat2 .bos u φ))]
+  simpa only [K, mul_one] using neg_le_of_weak_eq_meas hB zero_le_one (int_mul_L2 hu.1.1 hφD.1)
+    (hb1.mono fun x hx => hx.1) (hb1.mono fun x hx => hx.2)
+    (fun v => int_rhoHat2 (w := w) hw hu.1 hφD v) hel
 
 /-- **Bosonic ground states of measure potentials are nonzero almost everywhere.** -/
 theorem gsN_ne_zero_bos (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}

@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-235 modules, 59235 lines.
+235 modules, 59195 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -310,11 +310,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.NBos` | 208 | Non-interacting bosons in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NEL` | 181 | The Euler–Lagrange equation for `N` particles in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NEnergy` | 158 | `N` particles in a measure potential: the energy |
-| `DFT.Continuum.Line.MeasurePotential.NFer` | 276 | Unique continuation for fermionic ground states of measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.NFer` | 234 | Unique continuation for fermionic ground states of measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.NGS` | 302 | `N`-particle ground states in a measure potential |
 | `DFT.Continuum.Line.MeasurePotential.NHK` | 79 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
 | `DFT.Continuum.Line.MeasurePotential.NPos` | 202 | Bosonic ground-state densities of measure potentials are positive |
-| `DFT.Continuum.Line.MeasurePotential.NUcp` | 271 | Unique continuation for bosonic ground states of measure potentials |
+| `DFT.Continuum.Line.MeasurePotential.NUcp` | 273 | Unique continuation for bosonic ground states of measure potentials |
 | `DFT.Continuum.Line.MeasurePotential.Pair` | 426 | The pair-density operator for smooth states |
 | `DFT.Continuum.Line.MeasurePotential.PairLimit` | 596 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
 | `DFT.Continuum.Line.MeasurePotential.Pos` | 150 | Positive solutions are ground states (measure potentials, one particle) |
@@ -596,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78027 lines of Lean.
+Total: 77987 lines of Lean.

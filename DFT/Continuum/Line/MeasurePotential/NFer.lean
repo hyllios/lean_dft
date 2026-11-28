@@ -127,59 +127,17 @@ theorem logData_ballY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
       fun x hx => etaY_diag x _ _ (Finset.mem_filter.1 hp).2.1.ne (Finset.mem_filter.1 hp).2.2 hx
   have hφH := h1W_logTest (h1W_PhiBY hY) hη etaY_wall hε
   obtain ⟨p, hpint, hel⟩ := eq_PhiBY_meas hw hΨ hφH hφs hL
-  rw [h0W] at hel
   -- `0 ≤ u φ ≤ η² ≤ M2`
   have hb : ∀ᵐ x ∂μN n, 0 ≤ u x * φ x ∧ u x * φ x ≤ max M2 1 := by
     filter_upwards [ae_cube] with x hxc
-    have hp : 0 < u x + ε := by linarith [hu0 x]
-    have hφx : φ x = η x * η x / (u x + ε) := by
-      simp only [φ, logTest, Gr_of_nonneg (hu0 x)]
-      field_simp; ring
-    constructor
-    · rw [hφx]; exact mul_nonneg (hu0 x) (div_nonneg (mul_self_nonneg _) hp.le)
-    · have h1 : u x * φ x ≤ η x * η x := by
-        rw [hφx, mul_div_assoc', div_le_iff₀ hp]
-        nlinarith [mul_self_nonneg (η x), hu0 x]
-      have h2 : η x * η x ≤ M2 := by
-        have := hMη x hxc
-        have h' : |η x| ≤ max Mη 0 := this.trans (le_max_left _ _)
-        rw [← abs_mul_abs_self]
-        simp only [M2, sq]
-        exact mul_le_mul h' h' (abs_nonneg _) ((abs_nonneg _).trans h')
-      exact h1.trans (h2.trans (le_max_left _ _))
-  have hM1 : 0 ≤ max M2 1 := le_max_of_le_right zero_le_one
-  have iuφ := int_mul_L2 (h1W_PhiBY hY).1 hφH.1
-  have hI : 0 ≤ ∫ x, u x * φ x ∂μN n ∧ ∫ x, u x * φ x ∂μN n ≤ max M2 1 := by
-    refine ⟨integral_nonneg_of_ae (hb.mono fun x hx => hx.1), ?_⟩
-    calc ∫ x, u x * φ x ∂μN n ≤ ∫ _x, max M2 1 ∂μN n :=
-          integral_mono_ae iuφ (integrable_const _) (hb.mono fun x hx => hx.2)
-      _ = max M2 1 := by
-          simp [measureReal_def, Measure.restrict_apply MeasurableSet.univ, volume_cube]
-  have hW : |∫ x, w x * (u x * φ x) ∂μN n| ≤ max B 0 * max M2 1 := by
-    rw [← Real.norm_eq_abs]
-    calc ‖∫ x, w x * (u x * φ x) ∂μN n‖ ≤ ∫ x, max B 0 * (u x * φ x) ∂μN n := by
-          refine norm_integral_le_of_norm_le (iuφ.const_mul _) ?_
-          filter_upwards [hB, hb] with x hx hx'
-          rw [norm_mul, Real.norm_eq_abs (u x * φ x), abs_of_nonneg hx'.1]
-          exact mul_le_mul_of_nonneg_right (hx.trans (le_max_left _ _)) hx'.1
-      _ = max B 0 * ∫ x, u x * φ x ∂μN n := integral_const_mul _ _
-      _ ≤ max B 0 * max M2 1 := mul_le_mul_of_nonneg_left hI.2 (le_max_right _ _)
-  have hN := norm_pot_le_of_int iuφ hM1 (hb.mono fun x hx => hx.1) (hb.mono fun x hx => hx.2)
-    hpint
-  have hν : |ν p| ≤ ‖ν‖ * (n + 1) * max M2 1 := by
-    have := ν.le_opNorm p
-    rw [Real.norm_eq_abs] at this
-    calc |ν p| ≤ ‖ν‖ * ‖p‖ := this
-      _ ≤ ‖ν‖ * ((n + 1) * max M2 1) := mul_le_mul_of_nonneg_left hN (norm_nonneg ν)
-      _ = _ := by ring
-  have hE : |E * ∫ x, u x * φ x ∂μN n| ≤ |E| * max M2 1 := by
-    rw [abs_mul, abs_of_nonneg hI.1]
-    exact mul_le_mul_of_nonneg_left hI.2 (abs_nonneg _)
-  have hKe : K * max M2 1 = |E| * max M2 1 + max B 0 * max M2 1 + ‖ν‖ * (n + 1) * max M2 1 := by
-    simp only [K]; ring
-  rw [hKe]
-  linarith [neg_abs_le (E * ∫ x, u x * φ x ∂μN n), le_abs_self (∫ x, w x * (u x * φ x) ∂μN n),
-    le_abs_self (ν p)]
+    obtain ⟨h0, h1, -⟩ := logTest_bounds (η := η) hε (hu0 x)
+    refine ⟨h0, h1.trans ((?_ : η x ^ 2 ≤ M2).trans (le_max_left _ _))⟩
+    have h' : |η x| ≤ max Mη 0 := (hMη x hxc).trans (le_max_left _ _)
+    rw [← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) h' 2
+  exact neg_le_of_weak_eq_meas hB (le_max_of_le_right zero_le_one)
+    (int_mul_L2 (h1W_PhiBY hY).1 hφH.1) (hb.mono fun x hx => hx.1) (hb.mono fun x hx => hx.2)
+    hpint hel
 
 /-- **Fermionic ground states of measure potentials are nonzero almost everywhere.** -/
 theorem gsN_ne_zero_fer (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
