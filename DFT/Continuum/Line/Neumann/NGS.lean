@@ -124,21 +124,6 @@ theorem abs_v_rhoE_le (v : PotH) {Φ : Cfg n → ℝ} (h : Φ ∈ DomN τ n) :
   rw [integral_gNH_sq h] at this
   exact this.trans (by linarith [kinM_gNH_le h])
 
-lemma abs_int_w_le {w : Cfg n → ℝ} {B : ℝ} (hB : ∀ᵐ x ∂μN n, ‖w x‖ ≤ B) {Φ : Cfg n → ℝ}
-    (hΦ : MemLp Φ 2 (μN n)) (hn : ∫ x, Φ x ^ 2 ∂μN n = 1) :
-    |∫ x, w x * (Φ x * Φ x) ∂μN n| ≤ B := by
-  have hi := int_mul_L2 hΦ hΦ
-  calc |∫ x, w x * (Φ x * Φ x) ∂μN n| ≤ ∫ x, B * (Φ x * Φ x) ∂μN n := by
-        rw [← Real.norm_eq_abs]
-        refine norm_integral_le_of_norm_le (hi.const_mul B) ?_
-        filter_upwards [hB] with x hx
-        rw [norm_mul, Real.norm_eq_abs (Φ x * Φ x), abs_of_nonneg (mul_self_nonneg _)]
-        exact mul_le_mul_of_nonneg_right hx (mul_self_nonneg _)
-    _ = B := by
-        rw [integral_const_mul]
-        have : ∫ x, Φ x * Φ x ∂μN n = 1 := by rw [← hn]; simp_rw [sq]
-        rw [this, mul_one]
-
 /-- The energy is bounded below on normalised states, and controls the kinetic energy. -/
 theorem QNH_ge {w : Cfg n → ℝ} (hw : Continuous w) (v : PotH) :
     ∃ C, ∀ Φ ∈ DomN τ n, ∫ x, Φ x ^ 2 ∂μN n = 1 → kinN Φ / 2 - C ≤ QNH τ w v Φ := by
@@ -197,27 +182,6 @@ lemma tendsto_int_rhoN (u : C01) {P : ℕ → Cfg n → ℝ} {Ψ : Cfg n → ℝ
     _ ≤ ‖u‖ * ((n + 1) * ∫ x, |P k x ^ 2 - Ψ x ^ 2| ∂μN n) :=
         mul_le_mul_of_nonneg_left (integral_abs_rhoN_sub (hP k) hΨ) (norm_nonneg _)
     _ = (n + 1) * ‖u‖ * ∫ x, |P k x ^ 2 - Ψ x ^ 2| ∂μN n := by ring
-
-/-- `L¹` convergence of `P_k²` gives convergence of the interaction energy. -/
-lemma tendsto_int_w {w : Cfg n → ℝ} (hw : Continuous w) {P : ℕ → Cfg n → ℝ} {Ψ : Cfg n → ℝ}
-    (hP : ∀ k, MemLp (P k) 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n))
-    (hL1 : Tendsto (fun k => ∫ x, |P k x ^ 2 - Ψ x ^ 2| ∂μN n) atTop (𝓝 0)) :
-    Tendsto (fun k => ∫ x, w x * (P k x * P k x) ∂μN n) atTop
-      (𝓝 (∫ x, w x * (Ψ x * Ψ x) ∂μN n)) := by
-  obtain ⟨B, hB⟩ := ae_bound_cont (n := n) hw
-  rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero (fun _ => norm_nonneg _) (fun k => ?_) (by simpa using hL1.const_mul B)
-  have hi : ∀ (Q : Cfg n → ℝ), MemLp Q 2 (μN n) →
-      Integrable (fun x => w x * (Q x * Q x)) (μN n) :=
-    fun Q hQ => (int_mul_L2 hQ hQ).bdd_mul hw.aestronglyMeasurable hB
-  rw [← integral_sub (hi _ (hP k)) (hi _ hΨ)]
-  refine (norm_integral_le_of_norm_le
-    (((int_sq (hP k)).sub (int_sq hΨ)).abs.const_mul B) ?_).trans
-    (by rw [integral_const_mul]; exact le_rfl)
-  filter_upwards [hB] with x hx
-  rw [← mul_sub, norm_mul, Real.norm_eq_abs (P k x * P k x - Ψ x * Ψ x)]
-  rw [show P k x * P k x - Ψ x * Ψ x = P k x ^ 2 - Ψ x ^ 2 by ring]
-  exact mul_le_mul_of_nonneg_right hx (abs_nonneg _)
 
 /-- **`N`-particle ground states exist with Neumann walls for every `H⁻¹` potential**, every
 continuous interaction, bosons or fermions. -/

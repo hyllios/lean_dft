@@ -21,6 +21,9 @@ vanishes at `0` and `1`, and has `∫ u_M'² ≤ ∫ ρ_M'² / (4ρ_M) ≤ T(P_M
 **The characterisation** (`lieb_characterisation`): a density functional `ρ` is the density of a
 normalised `H¹₀` state of `N` bosons or fermions iff `ρ(v) = ∫₀¹ v g²` for some `g ∈ H10` with
 `∫₀¹ g² = N`.
+
+The interaction term: `abs_int_w_le` (a bound on `∫ w Φ²` for normalised `Φ`), `tendsto_int_w`
+(`L¹` convergence of `Φ_k²` gives convergence of `∫ w Φ_k²`).
 -/
 
 namespace DFT.Continuum.Line
@@ -359,5 +362,44 @@ theorem lieb_characterisation {w : Cfg n → ℝ} {hw : Continuous w} (ρ : C01 
     rw [hd v]
     congr 1; funext t
     linear_combination (SturmLiouville.iccExt v t * g t ^ 2) * hc2
+
+/-! ### The interaction term -/
+
+/-- The interaction term of a normalised state is bounded by a bound of `w`. -/
+lemma abs_int_w_le {w : Cfg n → ℝ} {B : ℝ} (hB : ∀ᵐ x ∂μN n, ‖w x‖ ≤ B) {Φ : Cfg n → ℝ}
+    (hΦ : MemLp Φ 2 (μN n)) (hn : ∫ x, Φ x ^ 2 ∂μN n = 1) :
+    |∫ x, w x * (Φ x * Φ x) ∂μN n| ≤ B := by
+  have hi := int_mul_L2 hΦ hΦ
+  calc |∫ x, w x * (Φ x * Φ x) ∂μN n| ≤ ∫ x, B * (Φ x * Φ x) ∂μN n := by
+        rw [← Real.norm_eq_abs]
+        refine norm_integral_le_of_norm_le (hi.const_mul B) ?_
+        filter_upwards [hB] with x hx
+        rw [norm_mul, Real.norm_eq_abs (Φ x * Φ x), abs_of_nonneg (mul_self_nonneg _)]
+        exact mul_le_mul_of_nonneg_right hx (mul_self_nonneg _)
+    _ = B := by
+        rw [integral_const_mul]
+        have : ∫ x, Φ x * Φ x ∂μN n = 1 := by rw [← hn]; simp_rw [sq]
+        rw [this, mul_one]
+
+/-- `L¹` convergence of `P_k²` gives convergence of the interaction energy. -/
+lemma tendsto_int_w {w : Cfg n → ℝ} (hw : Continuous w) {P : ℕ → Cfg n → ℝ} {Ψ : Cfg n → ℝ}
+    (hP : ∀ k, MemLp (P k) 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n))
+    (hL1 : Tendsto (fun k => ∫ x, |P k x ^ 2 - Ψ x ^ 2| ∂μN n) atTop (𝓝 0)) :
+    Tendsto (fun k => ∫ x, w x * (P k x * P k x) ∂μN n) atTop
+      (𝓝 (∫ x, w x * (Ψ x * Ψ x) ∂μN n)) := by
+  obtain ⟨B, hB⟩ := ae_bound_cont (n := n) hw
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  refine squeeze_zero (fun _ => norm_nonneg _) (fun k => ?_) (by simpa using hL1.const_mul B)
+  have hi : ∀ (Q : Cfg n → ℝ), MemLp Q 2 (μN n) →
+      Integrable (fun x => w x * (Q x * Q x)) (μN n) :=
+    fun Q hQ => (int_mul_L2 hQ hQ).bdd_mul hw.aestronglyMeasurable hB
+  rw [← integral_sub (hi _ (hP k)) (hi _ hΨ)]
+  refine (norm_integral_le_of_norm_le
+    (((int_sq (hP k)).sub (int_sq hΨ)).abs.const_mul B) ?_).trans
+    (by rw [integral_const_mul]; exact le_rfl)
+  filter_upwards [hB] with x hx
+  rw [← mul_sub, norm_mul, Real.norm_eq_abs (P k x * P k x - Ψ x * Ψ x)]
+  rw [show P k x * P k x - Ψ x * Ψ x = P k x ^ 2 - Ψ x ^ 2 by ring]
+  exact mul_le_mul_of_nonneg_right hx (abs_nonneg _)
 
 end DFT.Continuum.Line

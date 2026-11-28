@@ -255,23 +255,9 @@ theorem exists_isGSN (τ : Stat) {w : Cfg n → ℝ} (hw : Continuous w) (ν : P
       h1.congr fun k => rhoHat_spec (hΦ _) v
     exact tendsto_nhds_unique h1' h2
   -- convergence of the interaction and potential terms
-  obtain ⟨B, hB⟩ := ae_bound_cont (n := n) hw
   have hwlim : Tendsto (fun k => ∫ x, w x * (Φ (φ (ψ k)) x * Φ (φ (ψ k)) x) ∂μN n) atTop
-      (𝓝 (∫ x, w x * (Ψ x * Ψ x) ∂μN n)) := by
-    have hL1' := hL1.comp hψ.tendsto_atTop
-    rw [tendsto_iff_norm_sub_tendsto_zero]
-    refine squeeze_zero (fun _ => norm_nonneg _) (fun k => ?_) (by simpa using hL1'.const_mul B)
-    have hi : ∀ (P : Cfg n → ℝ), MemLp P 2 (μN n) →
-        Integrable (fun x => w x * (P x * P x)) (μN n) :=
-      fun P hP' => (int_mul_L2 hP' hP').bdd_mul hw.aestronglyMeasurable hB
-    rw [← integral_sub (hi _ (hΦ _).1) (hi _ hΨ.1)]
-    refine (norm_integral_le_of_norm_le
-      (((int_sq (hΦ (φ (ψ k))).1).sub (int_sq hΨ.1)).abs.const_mul B) ?_).trans
-      (by rw [integral_const_mul]; exact le_rfl)
-    filter_upwards [hB] with x hx
-    rw [← mul_sub, norm_mul, Real.norm_eq_abs (Φ (φ (ψ k)) x * Φ (φ (ψ k)) x - Ψ x * Ψ x)]
-    rw [show Φ (φ (ψ k)) x * Φ (φ (ψ k)) x - Ψ x * Ψ x = Φ (φ (ψ k)) x ^ 2 - Ψ x ^ 2 by ring]
-    exact mul_le_mul_of_nonneg_right hx (abs_nonneg _)
+      (𝓝 (∫ x, w x * (Ψ x * Ψ x) ∂μN n)) :=
+    tendsto_int_w hw (fun k => (hΦ _).1) hΨ.1 (hL1.comp hψ.tendsto_atTop)
   have hνlim : Tendsto (fun k => ν (rhoHat τ (Φ (φ (ψ k))))) atTop (𝓝 (ν (rhoHat τ Ψ))) := by
     rw [hid]; exact (ν.continuous.tendsto _).comp hRlim
   -- the energies converge to `E`

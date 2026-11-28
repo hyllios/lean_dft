@@ -140,18 +140,7 @@ theorem QMN_ge {w : Cfg n → ℝ} (hw : Continuous w) (ν : PotM) :
   refine ⟨cM ν * (n + 1) + B, fun Φ h hn => ?_⟩
   have h1 := abs_nu_rhoHat_le ν h
   rw [hn, mul_one] at h1
-  have h2 : |∫ x, w x * (Φ x * Φ x) ∂μN n| ≤ B := by
-    have hi := int_mul_L2 h.1 h.1
-    calc |∫ x, w x * (Φ x * Φ x) ∂μN n| ≤ ∫ x, B * (Φ x * Φ x) ∂μN n := by
-          rw [← Real.norm_eq_abs]
-          refine norm_integral_le_of_norm_le (hi.const_mul B) ?_
-          filter_upwards [hB] with x hx
-          rw [norm_mul, Real.norm_eq_abs (Φ x * Φ x), abs_of_nonneg (mul_self_nonneg _)]
-          exact mul_le_mul_of_nonneg_right hx (mul_self_nonneg _)
-      _ = B := by
-          rw [integral_const_mul]
-          have : ∫ x, Φ x * Φ x ∂μN n = 1 := by rw [← hn]; simp_rw [sq]
-          rw [this, mul_one]
+  have h2 := abs_int_w_le hB h.1 hn
   rw [QMN, h0W_self]
   linarith [neg_abs_le (ν (rhoHat τ Φ)), neg_abs_le (∫ x, w x * (Φ x * Φ x) ∂μN n)]
 
