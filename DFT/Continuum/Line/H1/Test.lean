@@ -21,6 +21,9 @@ the particles, and it contains the `C¹` functions with compact support in the o
   `IsWDT.mul_C1` (the product rule with a `C¹` function), `IsWDT.mul_cutoff` (a cutoff supported
   in the open cube turns interior derivatives into Dirichlet ones); `dWT`: a chosen
   representative (`dWT_spec`, `dWT_ae_eq`).
+* `H1T 𝒯`, `DomTS 𝒯 s` (the states of symmetry type `s`), `kinT 𝒯`: the state space and the
+  kinetic energy for the test class `𝒯`; `H1W`, `DomWS`, `kinW` (Dirichlet) and `H1NW`, `DomNS`,
+  `kinN` (Neumann) are their instances.
 * Helpers: `ae_bound_cont`, `memLp_cont`, `int_mul_cont`, `int_mul_L2`, `memLp_mul_cont`,
   `continuous_dk_of_C1`, `dk_mul`.
 -/
@@ -235,5 +238,37 @@ lemma dWT_spec {𝒯 : TestFam n} {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : �
 lemma dWT_ae_eq {𝒯 : TestFam n} {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWDT 𝒯 k Φ G) :
     dWT 𝒯 k Φ =ᵐ[μN n] G :=
   (dWT_spec ⟨G, h⟩).unique h
+
+/-! ### The state space and the kinetic energy -/
+
+/-- `L²` functions with all `𝒯`-weak first derivatives. -/
+def H1T (𝒯 : TestFam n) (Φ : Cfg n → ℝ) : Prop := MemLp Φ 2 (μN n) ∧ ∀ k, ∃ G, IsWDT 𝒯 k Φ G
+
+/-- `H1T` states of symmetry type `s`: `Φ(σx) = χ(σ) Φ(x)` a.e. for `σ ∈ G`. -/
+def DomTS (𝒯 : TestFam n) (s : Sine.SymT n) : Submodule ℝ (Cfg n → ℝ) where
+  carrier := {Φ | MemLp Φ 2 (μN n) ∧ (∀ k, ∃ G, IsWDT 𝒯 k Φ G) ∧
+    ∀ σ, s.G σ → ∀ᵐ x ∂μN n, Φ (pm σ x) = s.χ σ * Φ x}
+  add_mem' {a b} ha hb := ⟨ha.1.add hb.1, fun k => by
+      obtain ⟨G, hG⟩ := ha.2.1 k
+      obtain ⟨H, hH⟩ := hb.2.1 k
+      exact ⟨_, IsWDT.add ha.1 hb.1 hG hH⟩,
+    fun σ hσ => by
+      filter_upwards [ha.2.2 σ hσ, hb.2.2 σ hσ] with x h1 h2
+      simp only [Pi.add_apply, h1, h2]; ring⟩
+  zero_mem' := ⟨MemLp.zero, fun _ => ⟨0, MemLp.zero, fun φ _ => by simp⟩,
+    fun σ _ => ae_of_all _ fun x => by simp⟩
+  smul_mem' c a ha := ⟨ha.1.const_smul c, fun k => by
+      obtain ⟨G, hG⟩ := ha.2.1 k
+      exact ⟨_, IsWDT.const_mul c hG⟩,
+    fun σ hσ => by
+      filter_upwards [ha.2.2 σ hσ] with x h1
+      simp only [Pi.smul_apply, smul_eq_mul, h1]; ring⟩
+
+lemma h1T_of_mem {𝒯 : TestFam n} {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h : Φ ∈ DomTS 𝒯 s) :
+    H1T 𝒯 Φ := ⟨h.1, h.2.1⟩
+
+/-- The kinetic energy `Σ_k ∫ |∂ₖΦ|²` with `𝒯`-weak derivatives. -/
+noncomputable def kinT (𝒯 : TestFam n) (Φ : Cfg n → ℝ) : ℝ :=
+  ∑ k, ∫ x, dWT 𝒯 k Φ x * dWT 𝒯 k Φ x ∂μN n
 
 end DFT.Continuum.Line

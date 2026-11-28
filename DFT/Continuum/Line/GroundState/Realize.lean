@@ -225,7 +225,8 @@ theorem kinW_serW {s : SymT n} (ha : Dir s a) : kinW (serW a) = ∑' m, lam m * 
     rw [e, dserW, (orth_series (cL_orthonormal k) (summable_dcoef ha.kin k)).2.2.tsum_eq,
       ← real_inner_self_eq_norm_sq, L2.inner_def]
     exact integral_congr_ae (ae_of_all _ fun x => by simp [sq])
-  rw [kinW, Finset.sum_congr rfl fun k _ => hk k,
+  simp only [kinW, kinT, ← dW.eq_1]
+  rw [Finset.sum_congr rfl fun k _ => hk k,
     ← Summable.tsum_finsetSum fun k _ => summable_dcoef ha.kin k]
   refine tsum_congr fun m => ?_
   simp only [lam, ksq]; push_cast

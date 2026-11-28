@@ -19,7 +19,8 @@ builds in the Dirichlet condition.
   `TestFam.face`), `IsWDN.add`, `IsWDN.const_mul`, `IsWDN.sum`, `IsWDN.unique`.
 * `IsWD.toN`: Dirichlet weak derivatives are Neumann weak derivatives.
 * `isWDN_of_C1`: every `C¹` function has its classical derivatives as weak derivatives.
-* `dWN`, `H1NW`, `DomNS s`, `DomN τ n`: the state space of symmetry type `s`; `kinN`, `h0NW`.
+* `dWN`, `H1NW`, `DomNS s`, `DomN τ n`: the state space of symmetry type `s`; `kinN`, `h0NW`
+  (`H1NW`, `DomNS`, `kinN` are `H1T`, `DomTS`, `kinT` of `Line/H1/Test` for `TestFam.face`).
 -/
 
 namespace DFT.Continuum.Line
@@ -129,26 +130,10 @@ lemma dWN_ae_eq {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWDN k Φ G) : dW
   (dWN_spec ⟨G, h⟩).unique h
 
 /-- `H¹` of the cube: `L²` functions with all weak first derivatives. -/
-def H1NW (Φ : Cfg n → ℝ) : Prop := MemLp Φ 2 (μN n) ∧ ∀ k, ∃ G, IsWDN k Φ G
+def H1NW (Φ : Cfg n → ℝ) : Prop := H1T (TestFam.face n) Φ
 
 /-- `H¹` states of symmetry type `s` with Neumann walls. -/
-def DomNS (s : Sine.SymT n) : Submodule ℝ (Cfg n → ℝ) where
-  carrier := {Φ | MemLp Φ 2 (μN n) ∧ (∀ k, ∃ G, IsWDN k Φ G) ∧
-    ∀ σ, s.G σ → ∀ᵐ x ∂μN n, Φ (pm σ x) = s.χ σ * Φ x}
-  add_mem' {a b} ha hb := ⟨ha.1.add hb.1, fun k => by
-      obtain ⟨G, hG⟩ := ha.2.1 k
-      obtain ⟨H, hH⟩ := hb.2.1 k
-      exact ⟨_, IsWDN.add ha.1 hb.1 hG hH⟩,
-    fun σ hσ => by
-      filter_upwards [ha.2.2 σ hσ, hb.2.2 σ hσ] with x h1 h2
-      simp only [Pi.add_apply, h1, h2]; ring⟩
-  zero_mem' := ⟨MemLp.zero, fun k => ⟨0, IsWDN.zero k⟩, fun σ _ => ae_of_all _ fun x => by simp⟩
-  smul_mem' c a ha := ⟨ha.1.const_smul c, fun k => by
-      obtain ⟨G, hG⟩ := ha.2.1 k
-      exact ⟨_, IsWDN.const_mul c hG⟩,
-    fun σ hσ => by
-      filter_upwards [ha.2.2 σ hσ] with x h1
-      simp only [Pi.smul_apply, smul_eq_mul, h1]; ring⟩
+def DomNS (s : Sine.SymT n) : Submodule ℝ (Cfg n → ℝ) := DomTS (TestFam.face n) s
 
 /-- `H¹` states of exchange symmetry `τ` with Neumann walls. -/
 noncomputable abbrev DomN (τ : Stat) (n : ℕ) : Submodule ℝ (Cfg n → ℝ) := DomNS (n := n) τ.toSym
@@ -157,22 +142,23 @@ lemma h1NW_of_mem {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h : Φ ∈ DomNS s) : 
 
 /-- Dirichlet states are Neumann states. -/
 lemma DomWS_le_DomNS (s : Sine.SymT n) : DomWS s ≤ DomNS s := fun _ h =>
-  ⟨h.1, fun k => by obtain ⟨G, hG⟩ := h.2.1 k; exact ⟨G, hG.toN⟩, h.2.2⟩
+  ⟨h.1, fun k => by obtain ⟨G, hG⟩ := h.2.1 k; exact ⟨G, IsWD.toN hG⟩, h.2.2⟩
 
 lemma memLp_dWN {Φ : Cfg n → ℝ} (hΦ : H1NW Φ) (k : Fin (n + 1)) : MemLp (dWN k Φ) 2 (μN n) :=
   (dWN_spec (hΦ.2 k)).1
 
 /-- The kinetic energy `Σ_k ∫ |∂ₖΦ|²` with Neumann walls. -/
-noncomputable def kinN (Φ : Cfg n → ℝ) : ℝ := ∑ k, ∫ x, dWN k Φ x * dWN k Φ x ∂μN n
+noncomputable def kinN (Φ : Cfg n → ℝ) : ℝ := kinT (TestFam.face n) Φ
 
-lemma kinN_nonneg (Φ : Cfg n → ℝ) : 0 ≤ kinN Φ :=
-  Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => mul_self_nonneg _
+lemma kinN_nonneg (Φ : Cfg n → ℝ) : 0 ≤ kinN Φ := by
+  unfold kinN kinT
+  exact Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => mul_self_nonneg _
 
 /-- On Dirichlet states the two kinetic energies agree. -/
 lemma kinN_eq_kinW {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h : Φ ∈ DomWS s) : kinN Φ = kinW Φ := by
-  simp only [kinN, kinW]
+  simp only [kinN, kinW, kinT]
   refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
   filter_upwards [dWN_ae_eq (dW_spec (h.2.1 k)).toN] with x hx
-  rw [hx]
+  exact congrArg₂ (· * ·) hx hx
 
 end DFT.Continuum.Line

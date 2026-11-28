@@ -151,7 +151,7 @@ theorem kinN_eq_slices (hX : X ∈ DomC τ n) :
     refine integral_congr_ae ?_
     filter_upwards [dWN_ae_eq (isWDN_of_C1 (hX.1.of_le (by norm_num)) k)] with x hx
     rw [hx]
-  simp only [kinN, hk, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  simp only [kinN, kinT, ← dWN.eq_1, hk, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast
   congr 1
   rw [integral_cube_ins 0 (F := fun x => dk 0 X x * dk 0 X x) (integrableN ((hd 0).mul (hd 0)))]

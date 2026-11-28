@@ -54,10 +54,11 @@ lemma QW_eq_Q (v : C01) {φ : Cfg n → ℝ} (hφ : φ ∈ Dom τ n) :
   rw [h0W_eq hφ hφ]; rfl
 
 /-- The weak kinetic energy. -/
-noncomputable def kinW (Ψ : Cfg n → ℝ) : ℝ := ∑ k, ∫ x, dW k Ψ x * dW k Ψ x ∂μN n
+noncomputable def kinW (Ψ : Cfg n → ℝ) : ℝ := kinT (TestFam.all n) Ψ
 
-lemma kinW_nonneg (Ψ : Cfg n → ℝ) : 0 ≤ kinW Ψ :=
-  Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => mul_self_nonneg _
+lemma kinW_nonneg (Ψ : Cfg n → ℝ) : 0 ≤ kinW Ψ := by
+  unfold kinW kinT
+  exact Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => mul_self_nonneg _
 
 /-- `Q = T + ∫ V ψ²` with `V = Σ_k v(x_k) + w`. -/
 lemma QW_eq {s : SymT n} (v : C01) {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomWS s) :
@@ -70,7 +71,7 @@ lemma QW_eq {s : SymT n} (v : C01) {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomWS s) :
       fun x => LN n v x * (Ψ x * Ψ x) + w x * (Ψ x * Ψ x) from funext fun x => by ring,
     integral_add (hsq.bdd_mul (continuous_LN v).aestronglyMeasurable hC1)
       (hsq.bdd_mul hw.aestronglyMeasurable hC2)]
-  simp only [h0W, kinW]; ring
+  simp only [h0W, kinW, kinT, dW]; ring
 
 lemma Q_le_trunc (v : C01) {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomW τ n) (M : ℕ) :
     Q (setting τ n w hw) v (trunc M Ψ) ≤
@@ -79,13 +80,13 @@ lemma Q_le_trunc (v : C01) {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomW τ n) (M : �
   rw [← QW_eq_Q v hP, QW_eq v (Dom_le_DomW hP)]
   gcongr
   have h := kin_trunc_le (h1W_of_mem hΨ) M
-  rw [kinW]
+  rw [kinW, kinT]
   refine le_trans (le_of_eq ?_) h
   rw [integral_finsetSum (f := fun k x => dk k (trunc M Ψ) x * dk k (trunc M Ψ) x) _
     fun k _ => integrableN ((cont_dk hP k).mul (cont_dk hP k))]
   refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
   filter_upwards [dW_ae_eq_dk hP k] with x hx
-  rw [hx]
+  exact congrArg₂ (· * ·) hx hx
 
 end setting
 
@@ -269,7 +270,7 @@ lemma sum_lam_le {Ψ : Cfg n → ℝ} (hΨ : H1W Ψ) (s : Finset (Fin (n + 1) �
     mul_nonneg (lam_nonneg m) (sq_nonneg _)).trans ?_
   have h := kin_trunc_le hΨ M
   rw [kin_trunc Ψ] at h
-  simpa [lam, kinW] using h
+  simpa [lam, kinW, kinT, dW] using h
 
 lemma adm_cNW {s : SymT n} {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomWS s) (h1 : ∫ x, Ψ x ^ 2 ∂μN n = 1) :
     Adm s fun m => cN m Ψ :=

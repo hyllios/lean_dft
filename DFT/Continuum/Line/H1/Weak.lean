@@ -26,8 +26,8 @@ the boundary term of the integration by parts is `∫_{walls} Φ φ`. Equivalent
   and their uniqueness a.e. (fundamental lemma of the calculus of variations): `IsWD` is
   `IsWDT` (`Line/H1/Test`) for the class `TestFam.all` of all `C¹` test functions
   (`isWD_iff_isWDT`), and the lemmas are instances of the `IsWDT` ones.
-* `DomWS s`: `L²` functions with all `N` weak derivatives and symmetry type `s` (a.e.);
-  `DomW τ n = DomWS τ.toSym` for bosons and fermions.
+* `DomWS s = DomTS (TestFam.all n) s`: `L²` functions with all `N` weak derivatives and symmetry
+  type `s` (a.e.); `DomW τ n = DomWS τ.toSym` for bosons and fermions.
 * `dW k Φ = dWT (TestFam.all n) k Φ`: the weak derivative (a chosen representative).
 * `settingWS s w hw`, `settingW τ n w hw = settingWS τ.toSym w hw`: the Hohenberg–Kohn setting,
   with kinetic energy
@@ -93,29 +93,13 @@ lemma dW_ae_eq {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWD k Φ G) : dW k
 
 /-- `H¹₀` states of symmetry type `s`: `L²` functions with all weak derivatives, with
 `Φ(σx) = χ(σ) Φ(x)` a.e. for `σ ∈ G`. -/
-def DomWS (s : Sine.SymT n) : Submodule ℝ (Cfg n → ℝ) where
-  carrier := {Φ | MemLp Φ 2 (μN n) ∧ (∀ k, ∃ G, IsWD k Φ G) ∧
-    ∀ σ, s.G σ → ∀ᵐ x ∂μN n, Φ (pm σ x) = s.χ σ * Φ x}
-  add_mem' {a b} ha hb := ⟨ha.1.add hb.1, fun k => by
-      obtain ⟨G, hG⟩ := ha.2.1 k
-      obtain ⟨H, hH⟩ := hb.2.1 k
-      exact ⟨_, IsWD.add ha.1 hb.1 hG hH⟩,
-    fun σ hσ => by
-      filter_upwards [ha.2.2 σ hσ, hb.2.2 σ hσ] with x h1 h2
-      simp only [Pi.add_apply, h1, h2]; ring⟩
-  zero_mem' := ⟨MemLp.zero, fun k => ⟨0, IsWD.zero k⟩, fun σ _ => ae_of_all _ fun x => by simp⟩
-  smul_mem' c a ha := ⟨ha.1.const_smul c, fun k => by
-      obtain ⟨G, hG⟩ := ha.2.1 k
-      exact ⟨_, IsWD.const_mul c hG⟩,
-    fun σ hσ => by
-      filter_upwards [ha.2.2 σ hσ] with x h1
-      simp only [Pi.smul_apply, smul_eq_mul, h1]; ring⟩
+def DomWS (s : Sine.SymT n) : Submodule ℝ (Cfg n → ℝ) := DomTS (TestFam.all n) s
 
 /-- `H¹₀` states of exchange symmetry `τ`. -/
 noncomputable abbrev DomW (τ : Stat) (n : ℕ) : Submodule ℝ (Cfg n → ℝ) := DomWS (n := n) τ.toSym
 
 /-- `L²` functions with all weak first derivatives (zero boundary values), no symmetry. -/
-def H1W (Φ : Cfg n → ℝ) : Prop := MemLp Φ 2 (μN n) ∧ ∀ k, ∃ G, IsWD k Φ G
+def H1W (Φ : Cfg n → ℝ) : Prop := H1T (TestFam.all n) Φ
 
 lemma h1W_of_mem {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h : Φ ∈ DomWS s) : H1W Φ := ⟨h.1, h.2.1⟩
 

@@ -280,12 +280,13 @@ theorem kin_truncC_le {s : Sine.SymT n} {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomNS
   have hk : ∀ k, dWN k (serN a) =ᵐ[μN n] dk k (truncC M Φ) := fun k =>
     dWN_ae_eq ((isWDN_of_C1 ((contDiff_truncC M Φ).of_le (by norm_num)) k).congr_ae hae.symm)
   have hkin : kinN (serN a) = ∫ x, ∑ k, dk k (truncC M Φ) x * dk k (truncC M Φ) x ∂μN n := by
-    rw [kinN, integral_finsetSum (f := fun k x => dk k (truncC M Φ) x * dk k (truncC M Φ) x) _
+    simp only [kinN, kinT, ← dWN.eq_1]
+    rw [integral_finsetSum (f := fun k x => dk k (truncC M Φ) x * dk k (truncC M Φ) x) _
       fun k _ => integrableN
       ((continuous_dk_of_C1 ((contDiff_truncC M Φ).of_le (by norm_num)) k).mul
         (continuous_dk_of_C1 ((contDiff_truncC M Φ).of_le (by norm_num)) k))]
     refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
-    filter_upwards [hk k] with x hx; rw [hx]
+    filter_upwards [hk k] with x hx; exact congrArg₂ (· * ·) hx hx
   rw [← hkin, kinN_serN ha, tsum_eq_sum (s := Sine.box (n := n) M) fun m hm => by simp [hfin m hm]]
   calc ∑ m ∈ Sine.box (n := n) M, lamC m * a m ^ 2 = ∑ m ∈ Sine.box (n := n) M, lamC m * cC m Φ ^ 2 :=
         Finset.sum_congr rfl fun m hm => by simp [a, hm]

@@ -152,7 +152,7 @@ lemma kinN_expand {Φ Ψ : Cfg n → ℝ} (hΦ : H1NW Φ) (hΨ : H1NW Ψ) (s : �
     refine integral_congr_ae ?_
     filter_upwards [dWN_add_smul hΦ hΨ s k] with x hx
     rw [hx]; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  simp only [kinN, kinN2, hk, Finset.sum_add_distrib, ← Finset.mul_sum]
+  simp only [kinN, kinT, ← dWN.eq_1, kinN2, hk, Finset.sum_add_distrib, ← Finset.mul_sum]
 
 /-! ### Expansion of the energy -/
 
@@ -173,7 +173,7 @@ lemma QNH_expand (hw : Continuous w) (v : PotH) {Φ Ψ : Cfg n → ℝ} (hΦ : �
   ring
 
 lemma kinN_smul {Ψ : Cfg n → ℝ} (hΨ : H1NW Ψ) (c : ℝ) : kinN (c • Ψ) = c ^ 2 * kinN Ψ := by
-  simp only [kinN, Finset.mul_sum]
+  simp only [kinN, kinT, ← dWN.eq_1, Finset.mul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   have hd : dWN k (c • Ψ) =ᵐ[μN n] fun x => c * dWN k Ψ x :=
     dWN_ae_eq ((dWN_spec (hΨ.2 k)).const_mul c)

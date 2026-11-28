@@ -176,7 +176,8 @@ theorem sum_lamC_le {Φ : Cfg n → ℝ} (hΦ : H1NW Φ) (T : Finset (Fin (n + 1
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun m _ => ?_
     simp only [lamC, Finset.mul_sum, Finset.sum_mul]
-  rw [e, kinN]
+  rw [e]
+  simp only [kinN, kinT, ← dWN.eq_1]
   refine Finset.sum_le_sum fun k _ => ?_
   classical
   have hinj : Set.InjOn (bumpC k) (bumpC k ⁻¹' ↑T) := (bumpC_injective k).injOn
@@ -408,7 +409,8 @@ theorem kinN_serN {s : SymT n} (ha : DirN s a) : kinN (serN a) = ∑' m, lamC m 
           (f := fun j => ((m j : ℕ) : ℝ) ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ k))
           (sq_nonneg _)
       exact mul_le_mul_of_nonneg_right this (sq_nonneg _)) ha.kin
-  rw [kinN, Finset.sum_congr rfl fun k _ => hk k, ← Summable.tsum_finsetSum fun k _ => hsk k]
+  simp only [kinN, kinT, ← dWN.eq_1]
+  rw [Finset.sum_congr rfl fun k _ => hk k, ← Summable.tsum_finsetSum fun k _ => hsk k]
   refine tsum_congr fun m => ?_
   simp only [lamC, Finset.mul_sum, Finset.sum_mul]
 

@@ -24,6 +24,7 @@ open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine
 variable {n : ℕ} {τ : Stat}
 
 lemma kinW_congr {Φ Ψ : Cfg n → ℝ} (hΦ : H1W Φ) (h : Φ =ᵐ[μN n] Ψ) : kinW Φ = kinW Ψ := by
+  simp only [kinW, kinT, ← dW.eq_1]
   refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
   have hd : dW k Ψ =ᵐ[μN n] dW k Φ := dW_ae_eq ((dW_spec (hΦ.2 k)).congr h)
   filter_upwards [hd] with x hx
@@ -103,10 +104,12 @@ theorem kinW_mul_le {Y : Cfg n → ℝ} (hY : H1W Y) {ζ : Cfg n → ℝ} (hζ :
       (mul_self_nonneg (dW k Y x)), mul_le_mul_of_nonneg_right h2 (sq_nonneg (Y x))]
   calc kinW (fun x => ζ x * Y x)
       ≤ ∑ k : Fin (n + 1), (2 * Z ^ 2 * ∫ x, dW k Y x * dW k Y x ∂μN n +
-          2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n) := Finset.sum_le_sum fun k _ => hk k
+          2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n) := by
+        simp only [kinW, kinT, ← dW.eq_1]; exact Finset.sum_le_sum fun k _ => hk k
     _ = _ := by
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, nsmul_eq_mul, kinW]
+          Fintype.card_fin, nsmul_eq_mul]
+        simp only [kinW, kinT, ← dW.eq_1]
         push_cast; ring
 
 /-! ### Bilinearity of the mixed density -/
@@ -177,7 +180,7 @@ lemma abs_rhoHat2_le_SH {w : Cfg n → ℝ} (hw : Continuous w) {A B : Cfg n →
 
 lemma kinW_add_le {X Y : Cfg n → ℝ} (hX : H1W X) (hY : H1W Y) :
     kinW (X + Y) ≤ 2 * kinW X + 2 * kinW Y := by
-  simp only [kinW, Finset.mul_sum, ← Finset.sum_add_distrib]
+  simp only [kinW, kinT, ← dW.eq_1, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun k _ => ?_
   have hd := dW_add_H hX hY k
   have hmX := memLp_dW_H hX k
@@ -207,7 +210,7 @@ lemma SH_neg {X : Cfg n → ℝ} (hX : H1W X) : SH (-X) = SH X := by
     have := kinW_congr (Φ := (-1 : ℝ) • X) (Ψ := -X) ⟨hX.1.const_smul _, fun k =>
       ⟨_, (dW_spec (hX.2 k)).const_mul (-1)⟩⟩ (ae_of_all _ fun x => by simp)
     rw [← this]
-    simp only [kinW]
+    simp only [kinW, kinT, ← dW.eq_1]
     refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
     filter_upwards [dW_smul_H hX (-1) k] with x hx
     rw [hx]; simp

@@ -67,7 +67,7 @@ lemma kinN_prodS (hg : H1N g) (hgc : Continuous g) (hnorm : ∫ t, g t ^ 2 ∂vo
     rw [Finset.prod_eq_single k (fun i _ hi => by simp [Function.update_of_ne hi, hnorm])
       (fun h => absurd (Finset.mem_univ k) h)]
     simp only [Function.update_self, kinM]
-  simp only [kinN, hk, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  simp only [kinN, kinT, ← dWN.eq_1, hk, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast; ring
 
 end bos
@@ -251,8 +251,8 @@ lemma kinN_slater_le (hφ : ∀ j, H1N (φ j)) (hφc : ∀ j, Continuous (φ j))
       _ = (Nat.factorial (n + 1) : ℝ) ^ 2 * K := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
             nsmul_eq_mul]; ring
-  calc kinN (slater φ) ≤ ∑ _k : Fin (n + 1), (Nat.factorial (n + 1) : ℝ) ^ 2 * K :=
-        Finset.sum_le_sum fun k _ => hk k
+  calc kinN (slater φ) ≤ ∑ _k : Fin (n + 1), (Nat.factorial (n + 1) : ℝ) ^ 2 * K := by
+        simp only [kinN, kinT, ← dWN.eq_1]; exact Finset.sum_le_sum fun k _ => hk k
     _ = _ := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
 

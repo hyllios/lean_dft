@@ -25,7 +25,7 @@ variable {n : ℕ} {τ : Stat}
 /-! ### Convergence of the cosine truncations in `H¹` -/
 
 lemma kinN_congr {Φ Ψ : Cfg n → ℝ} (hΦ : H1NW Φ) (h : Φ =ᵐ[μN n] Ψ) : kinN Φ = kinN Ψ := by
-  simp only [kinN]
+  simp only [kinN, kinT, ← dWN.eq_1]
   refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
   have h1 := dWN_spec (hΦ.2 k)
   have h2 := dWN_ae_eq (h1.congr_ae h)
@@ -100,10 +100,12 @@ theorem kinN_mul_le {Y : Cfg n → ℝ} (hY : H1NW Y) {ζ : Cfg n → ℝ} (hζ 
       (mul_self_nonneg (dWN k Y x)), mul_le_mul_of_nonneg_right h2 (sq_nonneg (Y x))]
   calc kinN (fun x => ζ x * Y x)
       ≤ ∑ k : Fin (n + 1), (2 * Z ^ 2 * ∫ x, dWN k Y x * dWN k Y x ∂μN n +
-          2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n) := Finset.sum_le_sum fun k _ => hk k
+          2 * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n) := by
+        simp only [kinN, kinT, ← dWN.eq_1]; exact Finset.sum_le_sum fun k _ => hk k
     _ = _ := by
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, nsmul_eq_mul, kinN]
+          Fintype.card_fin, nsmul_eq_mul]
+        simp only [kinN, kinT, ← dWN.eq_1]
         push_cast; ring
 
 /-! ### The `H¹` size of states and the size of densities -/

@@ -232,6 +232,7 @@ theorem abs_DPhiY_le (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, |DPhiY a Ψ k x| ≤
 
 /-- **`T(Φ) ≤ T(Ψ)`.** -/
 theorem kinW_PhiY_le : kinW (PhiY a Ψ) ≤ kinW Ψ := by
+  simp only [kinW, kinT, ← dW.eq_1]
   refine Finset.sum_le_sum fun k _ => ?_
   have hd := dW_ae_eq (sum_PhiY hΨ k).2
   have hm := memLp_dW_H (h1W_of_mem hΨ) k

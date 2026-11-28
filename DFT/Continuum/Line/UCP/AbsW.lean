@@ -162,6 +162,7 @@ theorem abs_mem_DomW {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) :
 
 /-- **Kato's inequality in `H¹₀`**: `T(|Φ|) ≤ T(Φ)`. -/
 theorem kinW_abs_le {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) : kinW (fun x => |Φ x|) ≤ kinW Φ := by
+  simp only [kinW, kinT, ← dW.eq_1]
   refine Finset.sum_le_sum fun k _ => ?_
   have hd := dW_ae_eq (isWD_abs (h1W_of_mem hΦ) k)
   have hm := memLp_dW hΦ k

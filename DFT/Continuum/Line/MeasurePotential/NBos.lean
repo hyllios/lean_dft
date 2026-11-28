@@ -73,7 +73,7 @@ lemma kinW_prodS (hg : H10 g) (hn : ∫ t, g t ^ 2 ∂vol01 = 1) :
     rw [Finset.prod_eq_single k (fun i _ hi => ite_eq_right hi)
       (fun h => absurd (Finset.mem_univ k) h), ite_eq_left rfl]
     rfl
-  simp only [kinW, hk, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  simp only [kinW, kinT, ← dW.eq_1, hk, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast; ring
 
 lemma rhoHat_prodS (hg : H10 g) (hgc : Continuous g) (hn : ∫ t, g t ^ 2 ∂vol01 = 1) :

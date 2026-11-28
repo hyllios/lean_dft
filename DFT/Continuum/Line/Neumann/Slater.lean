@@ -159,7 +159,7 @@ lemma kinN_slater_orbs :
     filter_upwards [dWN_ae_eq (isWDN_slater (φ := orbs e) (fun j => h1N_orbF (e j))
       (fun j => continuous_orbF (e j)) k)] with x hx
     rw [hx]; rfl
-  simp only [kinN, hk]
+  simp only [kinN, kinT, ← dWN.eq_1, hk]
   rw [Finset.sum_comm]
   simp only [fun σ : Equiv.Perm (Fin (n + 1)) =>
     Equiv.sum_comp σ (fun j => ‖(e j).snd‖ ^ 2), Finset.sum_const, Finset.card_univ,

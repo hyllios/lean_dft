@@ -133,6 +133,7 @@ theorem abs_mem_DomN {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) : (fun x => |
 
 /-- **Kato's inequality with Neumann walls**: `T(|Φ|) ≤ T(Φ)`. -/
 theorem kinN_abs_le {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n) : kinN (fun x => |Φ x|) ≤ kinN Φ := by
+  simp only [kinN, kinT, ← dWN.eq_1]
   refine Finset.sum_le_sum fun k _ => ?_
   have hd := dWN_ae_eq (isWDN_abs hΦ k)
   have hm := memLp_dWN (h1NW_of_mem hΦ) k
