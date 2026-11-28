@@ -321,15 +321,6 @@ theorem PhiY_mem : PhiY a Ψ ∈ DomWS (ymix a) := PhiY_memT hΨ (isWD_RY hΨ) T
 
 lemma h1W_PhiBY : H1W (PhiBY a Ψ) := h1T_PhiBY hΨ (isWD_RY hΨ) TestFam.hasChain_all
 
-lemma ae_abs_pmY : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), YG a σ →
-    |Ψ (pm σ x)| = |Ψ x| := ae_abs_pmYT hΨ
-
-lemma ae_abs_dW_pmY : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), YG a σ → ∀ k : Fin (n + 1),
-    |dW (σ⁻¹ k) Ψ (pm σ x)| = |dW k Ψ x| := ae_abs_dWT_pmY hΨ
-
-lemma ae_abs_DuY_pm : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), ∀ l : Fin (n + 1),
-    |DuY a Ψ l (pm σ x)| ≤ |dW l Ψ (pm σ x)| := ae_abs_DuYT_pm (𝒯 := TestFam.all n) (isWD_RY hΨ)
-
 /-- **`|∂ₖΦ| ≤ |∂ₖΨ|` a.e.** -/
 theorem abs_DPhiY_le (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, |DPhiY a Ψ k x| ≤ |dW k Ψ x| :=
   abs_DPhiYT_le hΨ (isWD_RY hΨ) k
@@ -441,15 +432,6 @@ variable {φ : Cfg n → ℝ} (hφ : H1W φ) (hφs : ∀ σ, YG a σ → ∀ x, 
   (hL : ∀ p ∈ pY a n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1|)
 
 include hφ hL in
-lemma isWD_RY_of_bound (k : Fin (n + 1)) :
-    IsWD k ((RY a n).indicator φ) ((RY a n).indicator (dW k φ)) :=
-  isWDT_RY_of_bound hφ hL k
-
-include hφ hL in
-lemma sum_phiY (k : Fin (n + 1)) : MemLp (phiY a φ) 2 (μN n) ∧ IsWD k (phiY a φ) (DphiY a φ k) :=
-  sum_phiYT hφ hL k
-
-include hφ hL in
 /-- **`phiY φ` is a state of mixed symmetry.** -/
 theorem phiY_mem : phiY a φ ∈ DomWS (ymix a) := phiY_memT hφ hL
 
@@ -460,11 +442,6 @@ lemma phiY_sgnY {x : Cfg n} (hx : x ∈ Cube n) (hinj : Function.Injective x) :
   rw [phiY, altY_eq_sumY, sumY_sort (F := fun _ => (RY a n).indicator φ)
     (fun _ y hy => indicator_of_notMem hy _) hx hinj hσ hσR, indicator_of_mem hσR, hφs σ hσ,
     (sorted_Y (Ψ := φ) hx hinj hσ hσR 0).2.2.2.2]
-
-include hφ hφs in
-lemma ae_dW_pm_symY : ∀ᵐ x ∂μN n, ∀ σ : Equiv.Perm (Fin (n + 1)), YG a σ →
-    ∀ k : Fin (n + 1), dW (σ⁻¹ k) φ (pm σ x) = dW k φ x :=
-  ae_dWT_pm_symY hφ hφs
 
 include hφ hφs hL in
 lemma dW_phiY_ae (k : Fin (n + 1)) : ∀ᵐ x ∂μN n, dW k (phiY a φ) x = sgnY a x * dW k φ x :=
