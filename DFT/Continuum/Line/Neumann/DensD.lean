@@ -59,7 +59,7 @@ lemma ext_potOf {χ : ℝ → ℝ} (hχ : Continuous χ) {t : ℝ} (ht : t ∈ I
 lemma integrable_ext_mul_of {f : ℝ → ℝ} (hf : Integrable f vol01) (u : C01) :
     Integrable (fun t => iccExt u t * f t) vol01 :=
   hf.bdd_mul (continuous_iccExt u).aestronglyMeasurable
-    (ae_of_all _ fun t => by simpa using abs_ext_le u t)
+    (ae_of_all _ fun t => by simpa using Box.abs_ext_le u t)
 
 lemma integral_ext_potOf {f : ℝ → ℝ} {χ : ℝ → ℝ} (hχ : Continuous χ) :
     ∫ t, iccExt (potOf χ hχ) t * f t ∂vol01 = ∫ t, f t * χ t ∂vol01 :=

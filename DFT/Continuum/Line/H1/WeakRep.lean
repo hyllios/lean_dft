@@ -44,8 +44,6 @@ def H10 (g : ℝ → ℝ) : Prop :=
   AbsolutelyContinuousOnInterval g 0 1 ∧ g 0 = 0 ∧ g 1 = 0 ∧
     IntegrableOn (fun t => deriv g t ^ 2) (Ioo (0 : ℝ) 1)
 
-instance : IsProbabilityMeasure vol01 := ⟨by simp⟩
-
 lemma uIcc01 : uIcc (0 : ℝ) 1 = Icc 0 1 := uIcc_of_le zero_le_one
 
 namespace H10
@@ -184,7 +182,7 @@ theorem isWD_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H10 (f j)) (k :
     exact Finset.prod_congr rfl fun i _ => by rw [Function.update_of_ne (Fin.succAbove_ne k i)]
   simp only [tens_ins, hG', integral_Ioo_eq_interval]
   set u : ℝ → ℝ := fun t => φ (Fin.insertNth k t y)
-  have hu : ∀ t, HasDerivAt u (dk k φ (Fin.insertNth k t y)) t := hasDerivAt_ins hφd k y
+  have hu : ∀ t, HasDerivAt u (dk k φ (Fin.insertNth k t y)) t := hasDerivAt_insertNth hφd k y
   have huAC : AbsolutelyContinuousOnInterval u 0 1 :=
     ContDiffOn.absolutelyContinuousOnInterval (hφ.comp (contDiff_ins k y)).contDiffOn
   have ibp := (hf k).1.integral_mul_deriv_eq_deriv_mul huAC

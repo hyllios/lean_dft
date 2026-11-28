@@ -90,8 +90,8 @@ noncomputable def hartreeB : C01 →L[ℝ] C01 →L[ℝ] ℝ :=
             norm_integral_le_of_norm_le_const (Eventually.of_forall fun p => by
               simp only [hartreeInt, norm_mul, Real.norm_eq_abs]
               have h1 := abs_sqExt_le u p.1 p.2
-              have h2 := abs_ext_le f p.1
-              have h3 := abs_ext_le g p.2
+              have h2 := Box.abs_ext_le f p.1
+              have h3 := Box.abs_ext_le g p.2
               have := mul_le_mul h1 (mul_le_mul h2 h3 (abs_nonneg _) (norm_nonneg _))
                 (by positivity) (norm_nonneg _)
               linarith)

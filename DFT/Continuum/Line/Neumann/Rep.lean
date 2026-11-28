@@ -60,7 +60,7 @@ theorem isWDN_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, H1N (f j))
     exact Finset.prod_congr rfl fun i _ => by rw [Function.update_of_ne (Fin.succAbove_ne k i)]
   simp only [tens_ins, hG', integral_Ioo_eq_interval]
   set u : ℝ → ℝ := fun t => φ (Fin.insertNth k t y)
-  have hu : ∀ t, HasDerivAt u (dk k φ (Fin.insertNth k t y)) t := hasDerivAt_ins hφd k y
+  have hu : ∀ t, HasDerivAt u (dk k φ (Fin.insertNth k t y)) t := hasDerivAt_insertNth hφd k y
   have huAC : AbsolutelyContinuousOnInterval u 0 1 :=
     ContDiffOn.absolutelyContinuousOnInterval (hφ.1.comp (contDiff_ins k y)).contDiffOn
   have hu0 : u 0 = 0 := hφ.2 _ (Or.inl (by simp))
@@ -336,7 +336,7 @@ lemma harrimanN {Gm Kg : ℝ} (hGm : ∀ t ∈ Icc (0 : ℝ) 1, |g t| ≤ Gm) (h
     ((contDiff_eH (e j)).of_le le_top).comp (contDiff_cumF' hgc)
   have huN : ∀ j, H1N (fun x => eH (e j) (cumF g x)) := fun j =>
     ⟨(hu j).contDiffOn.absolutelyContinuousOnInterval,
-      integrable_cont_mu1 (((hu j).continuous_deriv le_rfl).pow 2)⟩
+      SturmLiouville.integrable_of_continuous (((hu j).continuous_deriv le_rfl).pow 2)⟩
   have hF : ∀ t ∈ Icc (0 : ℝ) 1, cumF g t ∈ Icc (0 : ℝ) 1 := fun t ht =>
     int_mem01 (hgc.pow 2) (fun s => sq_nonneg _) hnorm ht
   have hGm0 : 0 ≤ Gm := (abs_nonneg _).trans (hGm 0 ⟨le_rfl, zero_le_one⟩)

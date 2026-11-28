@@ -19,9 +19,6 @@ namespace DFT
 
 variable {M N : ℕ}
 
-lemma sum_occF (s : Conf M N) : ∑ i, occF i s = (N : ℝ) := by
-  simp [occF, Finset.sum_ite_mem, s.2]
-
 /-- **Ensemble v-representability for lattice fermions.** -/
 theorem v_representable_lattice_fermions [Nonempty (Conf M N)] (G : SimpleGraph (Fin M))
     [DecidableRel G.Adj] (t : ℝ) (Vint : Conf M N → ℝ)

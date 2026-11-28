@@ -358,7 +358,7 @@ theorem integrable_x0_sq {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW τ n) {u : ℝ 
   have hN : (0 : ℝ) < n + 1 := by positivity
   refine integrable_x0_sq_of hΦ.1 ?_ hu
   filter_upwards [ae_ext_rhoHat hΦ, ae_restrict_mem measurableSet_Ioo] with t h1 ht
-  have hb : iccExt (rhoHat τ Φ) t ≤ ‖rhoHat τ Φ‖ := (le_abs_self _).trans (ext_le_norm _ _)
+  have hb : iccExt (rhoHat τ Φ) t ≤ ‖rhoHat τ Φ‖ := (le_abs_self _).trans (Box.abs_ext_le _ _)
   rw [h1] at hb
   rw [le_div_iff₀ hN]
   simp only [rhoN, marg] at hb
@@ -422,7 +422,7 @@ theorem int_rhoHat2_L1 (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ Do
       (int_sq hΦ.1).bdd_mul hχ.continuous.aestronglyMeasurable (ae_of_all _ fun x => by
         rw [Real.norm_eq_abs]; exact hχb x)
     have hb : ∀ t, ‖iccExt (fP hv) t‖ ≤ ‖fP hv‖ := fun t => by
-      rw [Real.norm_eq_abs]; exact ext_le_norm _ _
+      rw [Real.norm_eq_abs]; exact Box.abs_ext_le _ _
     have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt (fP hv) (x k) * (χ x * Φ x ^ 2))
         (μN n) := fun k =>
       hGi.bdd_mul ((continuous_iccExt _).comp (continuous_apply k)).aestronglyMeasurable
@@ -441,7 +441,7 @@ theorem int_rhoHat2_L1 (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ Do
     filter_upwards [ae_cube_x0] with x hx
     rw [ext_fP hv hx]
   -- approximation of `L¹` weights
-  have hpb : ∀ t, |iccExt p t| ≤ ‖p‖ := fun t => ext_le_norm _ _
+  have hpb : ∀ t, |iccExt p t| ≤ ‖p‖ := fun t => Box.abs_ext_le _ _
   have hint1 : ∀ {u : ℝ → ℝ}, Integrable u vol01 → Integrable (fun t => u t * iccExt p t) vol01 :=
     fun hu => (hu.bdd_mul (c := ‖p‖) (continuous_iccExt p).aestronglyMeasurable
       (ae_of_all _ fun t => by rw [Real.norm_eq_abs]; exact hpb t)).congr
@@ -514,7 +514,7 @@ lemma int_rhoHat2_sym (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ Dom
       rw [Real.norm_eq_abs]; exact hχb x)
   have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt v (x k) * (χ x * Φ x ^ 2)) (μN n) :=
     fun k => hGi.bdd_mul ((continuous_iccExt _).comp (continuous_apply k)).aestronglyMeasurable
-      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact ext_le_norm _ _)
+      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact Box.abs_ext_le _ _)
   have e1 : (fun x => LN n v x * (Φ x * (χ x * Φ x))) =
       fun x => ∑ k, iccExt v (x k) * (χ x * Φ x ^ 2) := by
     funext x
@@ -576,16 +576,11 @@ lemma rhoHat2_vanish (hw : Continuous w) {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomW
 
 /-! ### (G3) The fundamental lemma -/
 
-lemma mp_pm_cube (σ : Equiv.Perm (Fin (n + 1))) : MeasurePreserving (pm σ) (μN n) (μN n) := by
-  have h := (mp_pm (n := n) σ).restrict_preimage measurableSet_cube
-  have hpre : pm σ ⁻¹' Cube n = Cube n := by ext x; exact pm_mem_cube
-  rwa [hpre] at h
-
 lemma integrable_comp_pm {F : Cfg n → ℝ} (hF : Integrable F (μN n)) (σ : Equiv.Perm (Fin (n + 1))) :
     Integrable (fun x => F (pm σ x)) (μN n) := by
   have hme : MeasurableEmbedding (pm σ : Cfg n → Cfg n) := by
     rw [← coe_pmE]; exact (pmE σ).measurableEmbedding
-  exact ((mp_pm_cube (n := n) σ).integrable_comp_emb hme (g := F)).2 hF
+  exact ((mpN (n := n) σ).integrable_comp_emb hme (g := F)).2 hF
 
 /-- The open box `(a, 1 - a)ᴺ`. -/
 def boxU (n : ℕ) (a : ℝ) : Set (Cfg n) := univ.pi fun _ => Ioo a (1 - a)

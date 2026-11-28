@@ -26,11 +26,7 @@ lemma Ker_symm (V : Cfg n → ℝ) (m' m : Fin (n + 1) → ℕ) : Ker V m' m = K
   simp only [Ker]
   exact integral_congr_ae (ae_of_all _ fun x => by ring)
 
-instance : IsFiniteMeasure (μN n) :=
-  isFiniteMeasure_restrict.2 (by rw [volume_cube]; exact ENNReal.one_ne_top)
-
 lemma muN_real_univ : (μN n).real univ = 1 := by
   simp [measureReal_def, Measure.restrict_apply MeasurableSet.univ, volume_cube]
-
 
 end DFT.Continuum.Sine

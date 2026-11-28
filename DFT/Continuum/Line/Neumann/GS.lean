@@ -78,9 +78,6 @@ lemma ext_evE {e : H1E} {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : iccExt (evE e) 
 
 /-! ### Multiplication by continuous functions on `L²` -/
 
-lemma abs_ext_le (P : C01) (t : ℝ) : |iccExt P t| ≤ ‖P‖ := by
-  rw [← Real.norm_eq_abs]; exact P.norm_coe_le_norm _
-
 lemma memLp_mulL (P : C01) (f : L2I) : MemLp (fun t => iccExt P t * (f : ℝ → ℝ) t) 2 vol01 := by
   refine (memLp_two_iff_integrable_sq
     ((continuous_iccExt P).aestronglyMeasurable.mul (Lp.aestronglyMeasurable f))).2 ?_
@@ -90,7 +87,7 @@ lemma memLp_mulL (P : C01) (f : L2I) : MemLp (fun t => iccExt P t * (f : ℝ →
   change ‖(iccExt P t * (f : ℝ → ℝ) t) ^ 2‖ ≤ _
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), mul_pow]
   exact mul_le_mul_of_nonneg_right
-    (by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (abs_ext_le P t) 2) (sq_nonneg _)
+    (by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (Box.abs_ext_le P t) 2) (sq_nonneg _)
 
 /-- Multiplication of `f ∈ L²(0, 1)` by a continuous function `P` on `[0, 1]`. -/
 noncomputable def mulL (P : C01) (f : L2I) : L2I := (memLp_mulL P f).toLp _
@@ -106,7 +103,7 @@ lemma norm_mulL_le (P : C01) (f : L2I) : ‖mulL P f‖ ≤ ‖P‖ * ‖f‖ :=
     filter_upwards [mulL_ae P f] with t ht
     rw [ht, mul_pow]
     exact mul_le_mul_of_nonneg_right
-      (by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (abs_ext_le P t) 2) (sq_nonneg _)
+      (by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (Box.abs_ext_le P t) 2) (sq_nonneg _)
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h
 
 lemma inner_mulL (P : C01) (f β : L2I) : inner ℝ (mulL P f) β = inner ℝ f (mulL P β) := by
@@ -234,7 +231,7 @@ lemma tendsto_nrmE {e : ℕ → H1E} {e₀ : H1E} (hP : Tendsto (fun k => evE (e
     (fun k => ((continuous_iccExt _).pow 2).aestronglyMeasurable) (integrable_const _)
     (fun k => ae_of_all _ fun t => ?_) (ae_of_all _ fun t => ?_)
   · rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), ← sq_abs]
-    exact pow_le_pow_left₀ (abs_nonneg _) ((abs_ext_le _ t).trans (hB k)) 2
+    exact pow_le_pow_left₀ (abs_nonneg _) ((Box.abs_ext_le _ t).trans (hB k)) 2
   · have := ((ContinuousMap.evalCLM ℝ (projIcc (0 : ℝ) 1 zero_le_one t)).continuous.tendsto _).comp hP
     exact this.pow 2
 

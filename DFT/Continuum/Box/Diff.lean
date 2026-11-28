@@ -118,7 +118,7 @@ theorem fsh_close (v : C01) : ∃ C, 0 ≤ C ∧ ∀ v' : C01, ‖v' - v‖ ≤ 
   have hE' : |E' - E| ≤ ‖v' - v‖ := estar_lipschitz v' v
   have hB : ∀ t ∈ Icc (0 : ℝ) 1, |Wof v' E' t| ≤ ‖v‖ + 1 + (|E| + 1) := by
     intro t _
-    have h1 := abs_ext_le v' t
+    have h1 := Box.abs_ext_le v' t
     have h2 : ‖v'‖ ≤ ‖v‖ + 1 := by linarith [norm_sub_norm_le v' v]
     have h3 : |E'| ≤ |E| + 1 := by linarith [abs_sub_abs_le_abs_sub E' E]
     calc |Wof v' E' t| = |iccExt v' t - E'| := rfl
@@ -126,7 +126,7 @@ theorem fsh_close (v : C01) : ∃ C, 0 ≤ C ∧ ∀ v' : C01, ‖v' - v‖ ≤ 
       _ ≤ _ := by linarith
   have hε : ∀ t ∈ Icc (0 : ℝ) 1, |Wof v' E' t - Wof v E t| ≤ 2 * ‖v' - v‖ := by
     intro t _
-    have h1 := abs_ext_le (v' - v) t
+    have h1 := Box.abs_ext_le (v' - v) t
     have hx : Wof v' E' t - Wof v E t = iccExt (v' - v) t - (E' - E) := by
       simp only [Wof, SturmLiouville.iccExt, ContinuousMap.sub_apply]; ring
     rw [hx]
@@ -204,7 +204,7 @@ theorem supergrad_eq {v : C01} {ρ' : StrongDual ℝ C01}
   have key : ∀ u : C01, dens setting ψ u ≤ ρ' u := by
     intro u
     have h1 : ContinuousOn (fun _ : ℝ => (1 : ℝ)) (Icc 0 1) := continuousOn_const
-    have hr := (tendsto_Nsh v u (continuous_iccExt u).continuousOn (fun s _ => abs_ext_le u s)).div
+    have hr := (tendsto_Nsh v u (continuous_iccExt u).continuousOn (fun s _ => Box.abs_ext_le u s)).div
       (tendsto_Nsh v u h1 (H := 1) (fun s _ => by simp)) hD.ne'
     rw [← hdens] at hr
     refine le_of_tendsto (hr.mono_left nhdsWithin_le_nhds)

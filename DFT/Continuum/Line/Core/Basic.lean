@@ -49,6 +49,10 @@ lemma isCompact_cubeC : IsCompact (CubeC n) := isCompact_univ_pi fun _ => isComp
 
 lemma cube_subset : Cube n ⊆ CubeC n := pi_mono fun _ _ => Ioo_subset_Icc_self
 
+instance : IsFiniteMeasure (μN n) :=
+  isFiniteMeasure_restrict.2 (ne_top_of_le_ne_top isCompact_cubeC.measure_lt_top.ne
+    (measure_mono cube_subset))
+
 lemma integrableN {F : Cfg n → ℝ} (hF : Continuous F) : Integrable F (μN n) :=
   (hF.continuousOn.integrableOn_compact isCompact_cubeC).mono_set cube_subset
 

@@ -29,7 +29,7 @@ variable {n m : ℕ} {τ : Stat}
 
 lemma h1N_of_C1 {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) : H1N g :=
   ⟨hg.contDiffOn.absolutelyContinuousOnInterval,
-    integrable_cont_mu1 ((hg.continuous_deriv le_rfl).pow 2)⟩
+    SturmLiouville.integrable_of_continuous ((hg.continuous_deriv le_rfl).pow 2)⟩
 
 lemma eq_of_fnE {e e' : H1E} (h : ∀ t ∈ Icc (0 : ℝ) 1, fnE e t = fnE e' t) : e = e' :=
   evE_inj (ContinuousMap.ext fun t => by rw [evE_apply, evE_apply]; exact h t t.2)
@@ -179,7 +179,7 @@ lemma integrable_RfD (D : PotH) {X : Cfg (m + 1) → ℝ} (hX1 : ContDiff ℝ 1 
   unfold RfD
   apply Integrable.const_mul
   refine integrable_finsetSum Finset.univ fun j _ => ?_
-  refine (Integrable.const_mul (integrable_cont_mu1 ((continuous_hQ (hX1.continuous.mul
+  refine (Integrable.const_mul (SturmLiouville.integrable_of_continuous ((continuous_hQ (hX1.continuous.mul
     hX1.continuous) j).comp (f := fun u : ℝ => ((0 : ℝ), u))
       (Continuous.prodMk continuous_const continuous_id))) _).add ?_
   exact integrable_hQ_beta (integrable_L2I _) (continuous_dk_of_C1 (hX1.mul hX1) 0) j
@@ -664,7 +664,7 @@ theorem int_rhoE2_L1N {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n)
       (int_sq hΦ.1).bdd_mul hχ.continuous.aestronglyMeasurable (ae_of_all _ fun x => by
         rw [Real.norm_eq_abs]; exact hχb x)
     have hb : ∀ t, ‖iccExt (potOf v hv) t‖ ≤ ‖potOf v hv‖ := fun t => by
-      rw [Real.norm_eq_abs]; exact ext_le_norm _ _
+      rw [Real.norm_eq_abs]; exact Box.abs_ext_le _ _
     have hk : ∀ k : Fin (n + 1), Integrable (fun x => iccExt (potOf v hv) (x k) * (χ x * Φ x ^ 2))
         (μN n) := fun k =>
       hGi.bdd_mul ((continuous_iccExt _).comp (continuous_apply k)).aestronglyMeasurable
@@ -682,7 +682,7 @@ theorem int_rhoE2_L1N {Φ : Cfg n → ℝ} (hΦ : Φ ∈ DomN τ n)
     filter_upwards [ae_cube_x0] with x hx
     rw [ext_potOf hv hx]
   -- approximation of `L¹` weights
-  have hpb : ∀ t, |iccExt p t| ≤ ‖p‖ := fun t => ext_le_norm _ _
+  have hpb : ∀ t, |iccExt p t| ≤ ‖p‖ := fun t => Box.abs_ext_le _ _
   have hint1 : ∀ {u : ℝ → ℝ}, Integrable u vol01 → Integrable (fun t => u t * iccExt p t) vol01 :=
     fun hu => (hu.bdd_mul (c := ‖p‖) (continuous_iccExt p).aestronglyMeasurable
       (ae_of_all _ fun t => by rw [Real.norm_eq_abs]; exact hpb t)).congr

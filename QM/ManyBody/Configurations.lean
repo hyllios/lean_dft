@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Data.Fintype.Fin
 
 /-!
 # Spinless lattice fermions: configurations and occupations
@@ -24,6 +25,10 @@ abbrev Conf (M N : ℕ) := {s : Finset (Fin M) // s.card = N}
 
 /-- Occupation numbers. -/
 def occF (i : Fin M) (s : Conf M N) : ℝ := if i ∈ s.1 then 1 else 0
+
+/-- The occupations of a configuration add up to `N`. -/
+lemma sum_occF (s : Conf M N) : ∑ i, occF i s = (N : ℝ) := by
+  simp [occF, Finset.sum_ite_mem, s.2]
 
 end
 

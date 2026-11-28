@@ -26,8 +26,6 @@ noncomputable abbrev cubeVolume (d : ℕ) : Measure (Fin d → ℝ) :=
 noncomputable abbrev productVolume (d : ℕ) : Measure (Fin d → ℝ) :=
   Measure.pi fun _ => vol01
 
-local instance : IsProbabilityMeasure vol01 := ⟨by simp⟩
-
 private theorem cubeVolume_eq (d : ℕ) : cubeVolume d = productVolume d := by
   rw [productVolume, ← Measure.restrict_pi_pi, ← volume_pi]
 

@@ -19,7 +19,7 @@ Parseval for the pair `(-Δφ, φ)`. Relabelling the particles relabels the coef
 
 * `muN_eq`: the measure of the cube is the product measure.
 * `dkk_smd`: `∂ₖₖ s_m = -(π kₖ)² s_m`.
-* `ibpN'`: integration by parts against any `C²` function vanishing on the faces.
+* `ibpN0`: integration by parts against any `C²` function vanishing on the faces.
 * `hasSum_kin`: **the kinetic energy in the sine basis**.
 * `cf_pm`: the coefficients of a state of exchange symmetry `τ`.
 -/
@@ -106,30 +106,6 @@ lemma smd_face (m : Fin (n + 1) → ℕ) (x : Cfg n) (j : Fin (n + 1)) (h : x j 
 
 /-! ### Integration by parts -/
 
-/-- **Integration by parts along coordinate `k`**, against a `C²` function vanishing on the
-faces. -/
-lemma ibpN' {Φ φ : Cfg n → ℝ} (hΦ : ContDiff ℝ 2 Φ) (hφ : ContDiff ℝ 2 φ)
-    (hφ0 : ∀ x k, (x k = 0 ∨ x k = 1) → φ x = 0) (k : Fin (n + 1)) :
-    ∫ x, dk k Φ x * dk k φ x ∂μN n = -∫ x, dkk k Φ x * φ x ∂μN n := by
-  have hdc : Continuous (dk k Φ) := (contDiff_dk hΦ k).continuous
-  have hdφ : Continuous (dk k φ) := (contDiff_dk hφ k).continuous
-  rw [integral_cube_insertNth (F := fun x => dk k Φ x * dk k φ x) (hdc.mul hdφ) k,
-    integral_cube_insertNth (F := fun x => dkk k Φ x * φ x)
-      ((continuous_dkk hΦ k).mul hφ.continuous) k, ← integral_neg]
-  congr 1; funext y
-  have hd1 : Differentiable ℝ (dk k Φ) := (contDiff_dk hΦ k).differentiable one_ne_zero
-  have h := intervalIntegral.integral_mul_deriv_eq_deriv_mul (a := 0) (b := 1)
-    (u := fun t => dk k Φ (Fin.insertNth k t y)) (u' := fun t => dkk k Φ (Fin.insertNth k t y))
-    (v := fun t => φ (Fin.insertNth k t y)) (v' := fun t => dk k φ (Fin.insertNth k t y))
-    (fun t _ => hasDerivAt_insertNth hd1 k y t)
-    (fun t _ => hasDerivAt_insertNth (hφ.differentiable (by norm_num)) k y t)
-    (((continuous_dkk hΦ k).comp (by fun_prop)).intervalIntegrable _ _)
-    ((hdφ.comp (by fun_prop)).intervalIntegrable _ _)
-  have h0 : φ (Fin.insertNth k 0 y) = 0 := hφ0 _ k (Or.inl (by simp))
-  have h1 : φ (Fin.insertNth k 1 y) = 0 := hφ0 _ k (Or.inr (by simp))
-  rw [h0, h1, mul_zero, mul_zero, sub_zero, zero_sub, integral_unit', integral_unit'] at h
-  rw [h]
-
 /-! ### The kinetic energy -/
 
 /-- The coefficient over the cube of `n + 1` particles. -/
@@ -148,7 +124,7 @@ lemma cN_lap0 {φ : Cfg n → ℝ} (hφ2 : ContDiff ℝ 2 φ)
   have hc := hφ2.continuous
   have hj : ∀ j, ∫ x, smd m x * dkk j φ x ∂μN n = -(π * (m j + 1 : ℕ)) ^ 2 * cN m φ := by
     intro j
-    have a := ibpN' hφ2 hs (smd_face m) j
+    have a := ibpN0 hφ2 hs (smd_face m) j
     have b := ibpN0 hs hφ2 hφw j
     have e : ∫ x, dk j φ x * dk j (smd m) x ∂μN n = ∫ x, dk j (smd m) x * dk j φ x ∂μN n :=
       integral_congr_ae (ae_of_all _ fun x => mul_comm _ _)

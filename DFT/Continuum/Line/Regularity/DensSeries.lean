@@ -75,12 +75,6 @@ lemma abs_sn_le (k : ℕ) (t : ℝ) : |sn k t| ≤ √2 := by
   simp only [sn, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
   exact mul_le_of_le_one_right (Real.sqrt_nonneg _) (Real.abs_sin_le_one _)
 
-lemma sn_zero (k : ℕ) : sn k 0 = 0 := by simp [sn]
-
-lemma sn_one (k : ℕ) : sn k 1 = 0 := by
-  simp only [sn, mul_one]
-  rw [show π * (k : ℝ) = (k : ℕ) * π by ring, Real.sin_nat_mul_pi, mul_zero]
-
 variable {c : (Fin (n + 1) → ℕ) → ℝ}
 
 section free
@@ -122,11 +116,6 @@ lemma KS_one : KS c 1 = 0 := by simp [KS, uS_one]
 
 /-- `a(k', k) = ∫ v s_{k'+1} s_{k+1}`. -/
 noncomputable def aK (v : C01) (k' k : ℕ) : ℝ := ∫ t, sn (k' + 1) t * (iccExt v t * sn (k + 1) t) ∂vol01
-
-lemma integrable_mu1_cont {f : ℝ → ℝ} (hf : Continuous f) : Integrable f vol01 :=
-  (hf.continuousOn.integrableOn_compact (K := Icc (0 : ℝ) 1) isCompact_Icc).mono_set
-    Ioo_subset_Icc_self
-
 
 end free
 
@@ -284,14 +273,14 @@ lemma integral_uS_sq (v : C01) (μ : Fin n → ℕ) :
   have habs := summable_abs_cc hcl μ
   -- the outer sum
   have hF : ∀ k' : ℕ, Integrable (fun t => cc c k' μ * sn (k' + 1) t * (iccExt v t * uS c μ t)) vol01 :=
-    fun k' => integrable_mu1_cont ((continuous_const.mul (continuous_sn _)).mul
+    fun k' => SturmLiouville.integrable_of_continuous ((continuous_const.mul (continuous_sn _)).mul
       ((continuous_iccExt v).mul (continuous_uS hcl μ)))
   have hbd : ∀ k' : ℕ, ∫ t, ‖cc c k' μ * sn (k' + 1) t * (iccExt v t * uS c μ t)‖ ∂vol01 ≤
       |cc c k' μ| * (√2 * (‖v‖ * (√2 * S1 c μ))) := fun k' => by
     have hb : ∀ t, ‖cc c k' μ * sn (k' + 1) t * (iccExt v t * uS c μ t)‖ ≤
         |cc c k' μ| * (√2 * (‖v‖ * (√2 * S1 c μ))) := fun t => by
       have a1 := abs_sn_le (k' + 1) t
-      have a2 := abs_ext_le v t
+      have a2 := Box.abs_ext_le v t
       have a3 := abs_uS_le hcl μ t
       rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_mul]
       calc |cc c k' μ| * |sn (k' + 1) t| * (|iccExt v t| * |uS c μ t|)
@@ -317,14 +306,14 @@ lemma integral_uS_sq (v : C01) (μ : Fin n → ℕ) :
   -- the inner sum
   have hG : ∀ k : ℕ,
       Integrable (fun t => cc c k μ * (sn (k' + 1) t * (iccExt v t * sn (k + 1) t))) vol01 :=
-    fun k => integrable_mu1_cont (continuous_const.mul ((continuous_sn _).mul
+    fun k => SturmLiouville.integrable_of_continuous (continuous_const.mul ((continuous_sn _).mul
       ((continuous_iccExt v).mul (continuous_sn _))))
   have hbd2 : ∀ k : ℕ, ∫ t, ‖cc c k μ * (sn (k' + 1) t * (iccExt v t * sn (k + 1) t))‖ ∂vol01 ≤
       |cc c k μ| * (√2 * (‖v‖ * √2)) := fun k => by
     have hb : ∀ t, ‖cc c k μ * (sn (k' + 1) t * (iccExt v t * sn (k + 1) t))‖ ≤
         |cc c k μ| * (√2 * (‖v‖ * √2)) := fun t => by
       have a1 := abs_sn_le (k' + 1) t
-      have a2 := abs_ext_le v t
+      have a2 := Box.abs_ext_le v t
       have a3 := abs_sn_le (k + 1) t
       rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_mul]
       calc |cc c k μ| * (|sn (k' + 1) t| * (|iccExt v t| * |sn (k + 1) t|))
@@ -355,12 +344,12 @@ theorem integral_KS (v : C01) :
     ∫ t, iccExt v t * KS c t ∂vol01 =
       (n + 1) * ∑' μ, ∑' k', cc c k' μ * ∑' k, aK v k' k * cc c k μ := by
   have hF : ∀ μ : Fin n → ℕ, Integrable (fun t => iccExt v t * uS c μ t ^ 2) vol01 :=
-    fun μ => integrable_mu1_cont ((continuous_iccExt v).mul ((continuous_uS hcl μ).pow 2))
+    fun μ => SturmLiouville.integrable_of_continuous ((continuous_iccExt v).mul ((continuous_uS hcl μ).pow 2))
   have hbd : ∀ μ : Fin n → ℕ, ∫ t, ‖iccExt v t * uS c μ t ^ 2‖ ∂vol01 ≤ ‖v‖ * (2 * (Z2 * A4 c μ)) :=
     fun μ => by
       have hb : ∀ t, ‖iccExt v t * uS c μ t ^ 2‖ ≤ ‖v‖ * (2 * (Z2 * A4 c μ)) := fun t => by
         rw [norm_mul, Real.norm_eq_abs]
-        exact mul_le_mul (abs_ext_le v t) (bound_KS hcl μ t) (norm_nonneg _) (norm_nonneg _)
+        exact mul_le_mul (Box.abs_ext_le v t) (bound_KS hcl μ t) (norm_nonneg _) (norm_nonneg _)
       calc _ ≤ ∫ t, ‖v‖ * (2 * (Z2 * A4 c μ)) ∂vol01 :=
             integral_mono_of_nonneg (ae_of_all _ fun t => norm_nonneg _) (integrable_const _)
               (ae_of_all _ hb)

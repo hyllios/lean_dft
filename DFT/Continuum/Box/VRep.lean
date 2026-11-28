@@ -8,6 +8,7 @@ import DFT.Continuum.Box.Ground
 import DFT.Continuum.Box.PiconeEq
 import DFT.Continuum.General.Lieb
 import DFT.Continuum.General.VRep
+import ForMathlib.Analysis.SturmLiouville.Injective
 
 /-!
 # `v`-representable densities of one particle in a box, exactly
@@ -75,15 +76,12 @@ lemma eqOn_of_integral_pot {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continu
 
 variable {g : ℝ → ℝ}
 
-lemma contDiff_deriv_of_mem (hg : g ∈ Dom) : ContDiff ℝ 1 (deriv g) :=
-  (contDiff_succ_iff_deriv.mp hg.1).2.2
-
 lemma hasDerivAt_deriv_of_mem (hg : g ∈ Dom) (t : ℝ) :
     HasDerivAt (deriv g) (deriv (deriv g) t) t :=
-  ((contDiff_deriv_of_mem hg).differentiable one_ne_zero t).hasDerivAt
+  ((SturmLiouville.dom_c2 hg).differentiable one_ne_zero t).hasDerivAt
 
 lemma continuous_dd_of_mem (hg : g ∈ Dom) : Continuous (deriv (deriv g)) :=
-  (contDiff_deriv_of_mem hg).continuous_deriv le_rfl
+  (SturmLiouville.dom_c2 hg).continuous_deriv le_rfl
 
 lemma ip_eq_sq (g : ℝ → ℝ) : ip (μ := vol01) g g = ∫ t, g t ^ 2 ∂vol01 := by
   simp only [ip, sq]
@@ -236,7 +234,7 @@ theorem pureVRep_box_iff (ρ : C01 → ℝ) :
       deriv_const_mul s (diff_of_mem hφD t)
     have hddg : deriv (deriv g) = fun t => s * deriv (deriv φ) t := by
       rw [hdg]; exact funext fun t =>
-        deriv_const_mul s ((contDiff_deriv_of_mem hφD).differentiable one_ne_zero t)
+        deriv_const_mul s ((SturmLiouville.dom_c2 hφD).differentiable one_ne_zero t)
     have hφode := ode_of_isGS hφ
     set q : C01 := v - ContinuousMap.const _ (energy v φ)
     have hq : ∀ t, iccExt q t = iccExt v t - energy v φ := fun t => rfl
@@ -327,7 +325,7 @@ theorem quartDens_not_vrep :
     rcases mul_eq_zero.1 this with h | h
     · linarith
     · linarith
-  have hb := abs_ext_le q t
+  have hb := Box.abs_ext_le q t
   have hp : 0 < t * (1 - t) := mul_pos ht0 (by linarith)
   have : |iccExt q t| * (t * (1 - t)) = 2 := by
     rw [← abs_of_pos hp, ← abs_mul, hq]; norm_num

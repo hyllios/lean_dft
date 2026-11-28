@@ -59,7 +59,7 @@ theorem smooth_primitive {P : Cfg n → ℝ} (hc : ContDiff ℝ 1 P)
     primitive k (dk k P) y t = P (line k y t) := by
   unfold primitive
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (fun s _ => hasDerivAt_ins hc.differentiable_one k y s)
+    (fun s _ => hasDerivAt_insertNth hc.differentiable_one k y s)
     (((continuous_dk_of_C1 hc k).comp (continuous_ins k y)).intervalIntegrable _ _),
     hw _ k (Fin.insertNth_apply_same ..), sub_zero]
 

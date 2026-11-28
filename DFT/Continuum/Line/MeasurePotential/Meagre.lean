@@ -56,7 +56,7 @@ theorem lipschitz_of_vrepMeas {ρ : C01} (h : VRepMeas ρ) :
       have := intervalIntegral.norm_integral_le_of_norm_le_const_ae (a := a) (b := b)
         (f := deriv g) (C := B) (by
           have h1 := (ae_restrict_iff' measurableSet_Ioo).1 hdb
-          filter_upwards [h1, ae_ne_pt' 1] with t ht ht1 htI
+          filter_upwards [h1, ae_ne_pt 1] with t ht ht1 htI
           rw [uIoc_of_le hab] at htI
           rw [Real.norm_eq_abs]
           exact ht ⟨lt_of_le_of_lt ha.1 htI.1,

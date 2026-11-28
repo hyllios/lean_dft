@@ -80,8 +80,8 @@ lemma isWD_of_C1 {Φ : Cfg n → ℝ} (hC1 : ContDiff ℝ 1 Φ)
     (hg.comp (continuous_ins k y)).intervalIntegrable 0 1
   rw [intervalIntegral.integral_mul_deriv_eq_deriv_mul
     (u := fun t => Φ (Fin.insertNth k t y)) (v := fun t => φ (Fin.insertNth k t y))
-    (fun t _ => hasDerivAt_ins (hC1.differentiable one_ne_zero) k y t)
-    (fun t _ => hasDerivAt_ins hφd k y t) (hc hdc) (hc hd)]
+    (fun t _ => hasDerivAt_insertNth (hC1.differentiable one_ne_zero) k y t)
+    (fun t _ => hasDerivAt_insertNth hφd k y t) (hc hdc) (hc hd)]
   have w0 : Φ (Fin.insertNth k 0 y) = 0 := hface _ k (Or.inl (by simp))
   have w1 : Φ (Fin.insertNth k 1 y) = 0 := hface _ k (Or.inr (by simp))
   rw [w0, w1]; ring

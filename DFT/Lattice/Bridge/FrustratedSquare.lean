@@ -97,7 +97,7 @@ theorem dimH_nonUVDens_frustrated_square {N : ℕ} {t : Fin 4 → Fin 4 → ℝ}
     (h30 : 0 < t 3 0) (hN0 : 0 < N) (hN4 : N < 4) (Vint : Conf 4 N → ℝ) :
     dimH (NonUVDens (H0Fw sqG t Vint) (occF : Fin 4 → Conf 4 N → ℝ)) ≤ (4 : ENNReal) - 3 := by
   obtain ⟨P, hP, hPZ⟩ := exists_poly_frustrated_square htsym h01 h12 h23 h30 hN0 hN4 Vint
-  simpa using dimH_nonUVDens_le (H0Fw_isSymm sqG htsym Vint) ⟨N, sum_occF_eq⟩ hP hPZ
+  simpa using dimH_nonUVDens_le (H0Fw_isSymm sqG htsym Vint) ⟨N, sum_occF⟩ hP hPZ
 
 /-- `dimH_nonUVDens_frustrated_square` in the form `dimH + 3 ≤ 4` (when there are non-uv densities
 at all). -/
@@ -107,7 +107,7 @@ theorem dimH_nonUVDens_frustrated_square' {N : ℕ} {t : Fin 4 → Fin 4 → ℝ
     (hne : (NonUVDens (H0Fw sqG t Vint) (occF : Fin 4 → Conf 4 N → ℝ)).Nonempty) :
     dimH (NonUVDens (H0Fw sqG t Vint) (occF : Fin 4 → Conf 4 N → ℝ)) + 3 ≤ 4 := by
   obtain ⟨P, hP, hPZ⟩ := exists_poly_frustrated_square htsym h01 h12 h23 h30 hN0 hN4 Vint
-  simpa using dimH_nonUVDens (H0Fw_isSymm sqG htsym Vint) ⟨N, sum_occF_eq⟩ hP hPZ hne
+  simpa using dimH_nonUVDens (H0Fw_isSymm sqG htsym Vint) ⟨N, sum_occF⟩ hP hPZ hne
 
 /-! ### Every sign pattern, by orbital sign changes -/
 
@@ -274,7 +274,7 @@ theorem dimH_nonUVDens_square_of_ne_zero {N : ℕ} {t : Fin 4 → Fin 4 → ℝ}
     (h30 : t 3 0 ≠ 0) (hN0 : 0 < N) (hN4 : N < 4) (Vint : Conf 4 N → ℝ) :
     dimH (NonUVDens (H0Fw sqG t Vint) (occF : Fin 4 → Conf 4 N → ℝ)) ≤ (4 : ENNReal) - 3 := by
   obtain ⟨P, hP, hPZ⟩ := exists_poly_square_of_ne_zero htsym h01 h12 h23 h30 hN0 hN4 Vint
-  simpa using dimH_nonUVDens_le (H0Fw_isSymm sqG htsym Vint) ⟨N, sum_occF_eq⟩ hP hPZ
+  simpa using dimH_nonUVDens_le (H0Fw_isSymm sqG htsym Vint) ⟨N, sum_occF⟩ hP hPZ
 
 end Bridge.Square
 

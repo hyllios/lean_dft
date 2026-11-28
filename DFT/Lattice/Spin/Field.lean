@@ -53,16 +53,13 @@ end
 
 variable {M Nu Nd : ℕ}
 
-lemma sum_occF' {N : ℕ} (s : Conf M N) : ∑ i, occF i s = (N : ℝ) := by
-  simp [occF, Finset.sum_ite_mem, s.2]
-
 /-- Separate constants on the two spins are constant on every configuration. -/
 lemma sum_spinConst {w : Fin M ⊕ Fin M → ℝ} (hw : w ∈ spinConst) :
     ∃ κ, ∀ x : Conf M Nu × Conf M Nd, ∑ i, w i * occS i x = κ := by
   obtain ⟨a, b, hab⟩ := hw
   refine ⟨a * Nu + b * Nd, fun x => ?_⟩
   rw [sum_occS]
-  simp only [wC, (hab _).1, (hab _).2, ← Finset.mul_sum, sum_occF']
+  simp only [wC, (hab _).1, (hab _).2, ← Finset.mul_sum, sum_occF]
 
 /-- The spin-dependent potential of a scalar potential and a magnetic field:
 `v↑ = v - B`, `v↓ = v + B`. -/

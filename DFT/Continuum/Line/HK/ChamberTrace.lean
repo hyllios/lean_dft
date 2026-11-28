@@ -28,7 +28,7 @@ private theorem line_parts {Φ φ : Cfg n → ℝ} {k : Fin (n + 1)} {y : Fin n 
       dW k Φ (line k y t) * φ (line k y t))) = 0 := by
   let F := primitive k (dW k Φ) y
   let g := fun t => φ (line k y t)
-  have hg t : HasDerivAt g (dk k φ (line k y t)) t := hasDerivAt_ins hφ.differentiable_one k y t
+  have hg t : HasDerivAt g (dk k φ (line k y t)) t := hasDerivAt_insertNth hφ.differentiable_one k y t
   have hgc : ContDiff ℝ 1 g := by
     apply hφ.comp
     exact contDiff_pi.2 fun i => by

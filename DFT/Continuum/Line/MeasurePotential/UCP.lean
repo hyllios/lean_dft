@@ -323,9 +323,6 @@ lemma R_sub_le (hψc : Continuous ψ) {a t M : ℝ} (hM0 : 0 ≤ M)
   · rw [abs_sub_comm]
     exact R_sub_le_of_le hψc h hM0 fun x hx => hM x (by rw [uIcc_of_ge h]; exact hx)
 
-lemma ae_ne_pt' (c : ℝ) : ∀ᵐ x ∂(volume : Measure ℝ), x ≠ c := by
-  rw [ae_iff]; simp
-
 omit [IsMeas01 μp] [IsMeas01 μm] in
 lemma intervalIntegrable_R (hψ : H10 ψ) (hR : deriv ψ =ᵐ[vol01] Rψ μp μm ψ E c) {a t : ℝ}
     (ha : a ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -343,7 +340,7 @@ lemma psi_sub (hψ : H10 ψ) (hR : deriv ψ =ᵐ[vol01] Rψ μp μm ψ E c) {a t
     rw [uIcc01]; exact uIcc_subset_Icc ha ht)
   rw [← hac.integral_deriv_eq_sub]
   refine intervalIntegral.integral_congr_ae ?_
-  filter_upwards [(ae_restrict_iff' measurableSet_Ioo).1 hR, ae_ne_pt' 0, ae_ne_pt' 1]
+  filter_upwards [(ae_restrict_iff' measurableSet_Ioo).1 hR, ae_ne_pt 0, ae_ne_pt 1]
     with x hx h0 h1 hxI
   have hx' := uIcc_subset_Icc ha ht (uIoc_subset_uIcc hxI)
   exact hx ⟨lt_of_le_of_ne hx'.1 (Ne.symm h0), lt_of_le_of_ne hx'.2 h1⟩

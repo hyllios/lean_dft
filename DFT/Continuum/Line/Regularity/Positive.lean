@@ -222,7 +222,7 @@ theorem slab_small {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomW τ n) {K : ℝ → �
     have hb : ∀ t ∈ Ioo (0 : ℝ) 1, iccExt vb t ≤ (Icc (t0 - 2 * d) (t0 + d)).indicator 1 t :=
       fun t ht => ext_bumpP_le_indicator hd (Ioo_subset_Icc_self ht)
     calc ∫ t, iccExt vb t ∂vol01 ≤ ∫ t, (Icc (t0 - 2 * d) (t0 + d)).indicator 1 t ∂vol01 :=
-          setIntegral_mono_on (integrable_mu1_cont hvbc)
+          setIntegral_mono_on (SturmLiouville.integrable_of_continuous hvbc)
             ((integrable_const (1 : ℝ)).indicator measurableSet_Icc) measurableSet_Ioo hb
       _ ≤ t0 + d - (t0 - 2 * d) := integral_indicator_Icc_le (by linarith)
       _ = 3 * d := by ring
@@ -311,7 +311,7 @@ theorem gs_profile_pos (hws : ∀ σ x, w (pm σ x) = w x) {v : C01} {Ψ : Cfg n
     exact (le_abs_self _).trans h'
   -- the density is `∫ v K`
   have hρ := dens_eq_KS (w := w) (hw := hw) hΨ.1 hcl
-  have hKi : Integrable K vol01 := integrable_mu1_cont (continuous_KS hcl)
+  have hKi : Integrable K vol01 := SturmLiouville.integrable_of_continuous (continuous_KS hcl)
   have hslab := fun (F : Cfg n → ℝ) (_ : AEStronglyMeasurable F (μN n)) hF i =>
     slab_small (w := w) (hw := hw) hΨ.1 (K := K) (fun v' => congrFun hρ v') hKi
       (by positivity : (0 : ℝ) < η / 2) zero_le_one hKle (F := F) hF i

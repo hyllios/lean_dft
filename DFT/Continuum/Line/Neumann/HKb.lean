@@ -343,7 +343,7 @@ theorem D_smooth (D : PotH) {τ : Stat} {X : Cfg (m + 1) → ℝ} (hX : X ∈ Do
   -- the pair term as `∫ g R`
   have hR : α * (N * G 0) + ∫ t, β t * (N * GD t) ∂vol01 = ∫ u, g u * RfD D X u ∂vol01 := by
     have hQ0i : ∀ j : Fin (m + 1), Integrable (fun u => g u * hQ p0 j 0 u) vol01 := fun j =>
-      integrable_cont_mu1 (hgc.mul ((continuous_hQ hp0.continuous j).comp
+      SturmLiouville.integrable_of_continuous (hgc.mul ((continuous_hQ hp0.continuous j).comp
         (Continuous.prodMk continuous_const continuous_id)))
     have hQDi : ∀ j : Fin (m + 1), Integrable (fun u => g u * ∫ t, β t * hQ (dk 0 p0) j t u ∂vol01)
         vol01 := fun j => by
@@ -430,7 +430,7 @@ lemma integral_abs_hQ_sub_le {F F' : Cfg (m + 1) → ℝ} (hF : Continuous F) (h
     rw [integral_cube_insertNth hc j, integral_integral_swap hFi]
   rw [hR]
   have hi1 : Integrable (fun u => |hQ F j t u - hQ F' j t u|) vol01 :=
-    integrable_cont_mu1 (((continuous_hQ hF j).comp (Continuous.prodMk continuous_const
+    SturmLiouville.integrable_of_continuous (((continuous_hQ hF j).comp (Continuous.prodMk continuous_const
       continuous_id)).sub ((continuous_hQ hF' j).comp (Continuous.prodMk continuous_const
         continuous_id))).abs
   exact integral_mono hi1 hFi.integral_prod_right hpt
@@ -545,7 +545,7 @@ variable {τ : Stat}
 lemma sqrt_mF_memLp {F : Cfg n → ℝ} (hF : Continuous F) :
     MemLp (fun t => √(mF F t)) 2 vol01 :=
   (memLp_two_iff_integrable_sq ((continuous_mF hF).sqrt).aestronglyMeasurable).2
-    (integrable_cont_mu1 (((continuous_mF hF).sqrt).pow 2))
+    (SturmLiouville.integrable_of_continuous (((continuous_mF hF).sqrt).pow 2))
 
 /-- `∫ |X² - Y²|(t, y) dy ≤ √(mF (X - Y)² · mF (X + Y)²)`. -/
 lemma mF_abs_sq_sub_le {X Y : Cfg (m + 1) → ℝ} (hX : Continuous X) (hY : Continuous Y) (t : ℝ) :
@@ -629,7 +629,7 @@ lemma int_abs_mul_sqrt_le {β : ℝ → ℝ} (hβ : MemLp β 2 vol01) {b : ℝ �
     (hb0 : ∀ t, 0 ≤ b t) :
     ∫ t, |β t| * √(b t) ∂vol01 ≤ √(∫ t, β t ^ 2 ∂vol01) * √(∫ t, b t ∂vol01) := by
   have hm : MemLp (fun t => √(b t)) 2 vol01 :=
-    (memLp_two_iff_integrable_sq hb.sqrt.aestronglyMeasurable).2 (integrable_cont_mu1 (hb.sqrt.pow 2))
+    (memLp_two_iff_integrable_sq hb.sqrt.aestronglyMeasurable).2 (SturmLiouville.integrable_of_continuous (hb.sqrt.pow 2))
   have h := integral_abs_mul_le_mu1 hβ hm
   have e1 : ∫ t, |β t * √(b t)| ∂vol01 = ∫ t, |β t| * √(b t) ∂vol01 := by
     congr 1; funext t; rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
@@ -690,7 +690,7 @@ theorem integral_abs_RfD_sub_le (D : PotH) {X Y : Cfg (m + 1) → ℝ} (hX : X �
     congr 1; funext t; rw [Real.norm_eq_abs, abs_mul]
   -- integrability of the upper function
   have hU0 : ∀ j : Fin (m + 1), Integrable (fun u => |hQ FX j 0 u - hQ FY j 0 u|) vol01 := fun j =>
-    integrable_cont_mu1 (((continuous_hQ hFX j).comp (Continuous.prodMk continuous_const
+    SturmLiouville.integrable_of_continuous (((continuous_hQ hFX j).comp (Continuous.prodMk continuous_const
       continuous_id)).sub ((continuous_hQ hFY j).comp (Continuous.prodMk continuous_const
         continuous_id))).abs
   have hU1 : ∀ j : Fin (m + 1), Integrable (fun u => ∫ t, |β t| * |hQ GX j t u - hQ GY j t u| ∂vol01)

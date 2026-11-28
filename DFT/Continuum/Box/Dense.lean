@@ -78,7 +78,7 @@ lemma abs_dens_le (hψ : ψ ∈ Nst setting) (u : C01) : |dens setting ψ u| ≤
           (integrable_of_continuous (continuous_const.mul (cont_sq hD)))
           (Filter.Eventually.of_forall fun t => ?_)
         rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg (ψ t))]
-        exact mul_le_mul_of_nonneg_right (abs_ext_le u t) (sq_nonneg _)
+        exact mul_le_mul_of_nonneg_right (Box.abs_ext_le u t) (sq_nonneg _)
     _ = ‖u‖ := by rw [integral_const_mul, hn, mul_one]
 
 /-- The density of a normalised state, as a continuous linear functional of norm `≤ 1`. -/

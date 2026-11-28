@@ -135,7 +135,7 @@ theorem exists_nonvrep_near {g : ℝ → ℝ} (hg : H10 g) (hN : ∫ t, g t ^ 2 
       have hc1 : 0 ≤ c ^ 2 - 1 := by
         rw [hc2, sub_nonneg, le_div_iff₀ hIpos, one_mul]; exact hIN
       rw [e1, norm_mul, Real.norm_eq_abs]
-      refine mul_le_mul (abs_ext_le u t) ?_ (norm_nonneg _) (norm_nonneg _)
+      refine mul_le_mul (Box.abs_ext_le u t) ?_ (norm_nonneg _) (norm_nonneg _)
       rw [Real.norm_eq_abs, abs_le]
       constructor <;> nlinarith [(hF0 K t).1, sq_nonneg (H t)]
     have hFi : Integrable (F K) vol01 := hG2.sub hH2

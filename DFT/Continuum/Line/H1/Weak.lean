@@ -41,10 +41,6 @@ open MeasureTheory Set Box SturmLiouville Real Filter Topology
 
 variable {n : ℕ} {τ : Stat}
 
-instance : IsFiniteMeasure (μN n) :=
-  isFiniteMeasure_restrict.2 (ne_top_of_le_ne_top isCompact_cubeC.measure_lt_top.ne
-    (measure_mono cube_subset))
-
 /-- Continuous functions are bounded on the cube. -/
 lemma ae_bound_cont {f : Cfg n → ℝ} (hf : Continuous f) : ∃ C, ∀ᵐ x ∂μN n, ‖f x‖ ≤ C := by
   obtain ⟨C, hC⟩ := isCompact_cubeC.exists_bound_of_continuousOn hf.continuousOn
@@ -296,11 +292,6 @@ lemma integral_cube_ins (k : Fin (n + 1)) {F : Cfg n → ℝ} (hF : Integrable F
 
 /-! ### `C²` states are `H¹₀` states -/
 
-lemma hasDerivAt_ins {f : Cfg n → ℝ} (hf : Differentiable ℝ f) (k : Fin (n + 1))
-    (y : Fin n → ℝ) (t : ℝ) :
-    HasDerivAt (fun s => f (Fin.insertNth k s y)) (dk k f (Fin.insertNth k t y)) t := by
-  simpa [Fin.update_insertNth] using hasDerivAt_slice hf (Fin.insertNth k t y) k t
-
 lemma continuous_ins (k : Fin (n + 1)) (y : Fin n → ℝ) :
     Continuous fun s : ℝ => (Fin.insertNth k s y : Cfg n) :=
   continuous_pi fun i => by
@@ -328,7 +319,7 @@ lemma isWD_dk {Φ : Cfg n → ℝ} (hΦ : Φ ∈ Dom τ n) (k : Fin (n + 1)) : I
     (hg.comp (continuous_ins k y)).intervalIntegrable 0 1
   rw [intervalIntegral.integral_mul_deriv_eq_deriv_mul
     (u := fun t => Φ (Fin.insertNth k t y)) (v := fun t => φ (Fin.insertNth k t y))
-    (fun t _ => hasDerivAt_ins (diffF hΦ) k y t) (fun t _ => hasDerivAt_ins hφd k y t)
+    (fun t _ => hasDerivAt_insertNth (diffF hΦ) k y t) (fun t _ => hasDerivAt_insertNth hφd k y t)
     (hc (cont_dk hΦ k)) (hc hd)]
   have w0 : Φ (Fin.insertNth k 0 y) = 0 := hΦ.2.2 _ k (Or.inl (by simp))
   have w1 : Φ (Fin.insertNth k 1 y) = 0 := hΦ.2.2 _ k (Or.inr (by simp))

@@ -121,9 +121,6 @@ lemma le_of_int_nonneg_zero {g : ℝ → ℝ} (hg : Continuous g) (h0 : ∀ t, 0
   exact hIoo.of_subset_closure hg.continuousOn continuousOn_const Ioo_subset_Icc_self
     (by rw [closure_Ioo zero_ne_one])
 
-lemma ext_le_norm (p : C01) (t : ℝ) : |iccExt p t| ≤ ‖p‖ := by
-  simpa [SturmLiouville.iccExt] using p.norm_coe_le_norm _
-
 /-- A continuous `p` with `∫ v p ≤ M ∫ v` for all `v ≥ 0` is at most `M`. -/
 lemma pot_le_of_int {p : C01} {M : ℝ}
     (h : ∀ v : C01, (∀ t, 0 ≤ v t) → ∫ t, iccExt v t * iccExt p t ∂vol01 ≤ M * ∫ t, iccExt v t ∂vol01) :

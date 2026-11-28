@@ -185,7 +185,7 @@ lemma potW_occR (w : SpinIdx K → ℝ) (x : SConf K Nu Nd) :
 lemma sum_occR (x : SConf K Nu Nd) : ∑ k, occR k x = (Nu : ℝ) := by
   rw [Fintype.sum_sum_type]
   simp only [occR, Sum.elim_inl, Sum.elim_inr, Finset.sum_sub_distrib, Finset.sum_const,
-    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, sum_occF' x.1]
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, sum_occF x.1]
   have hK : ((K : ℝ) + 1) ≠ 0 := by positivity
   push_cast
   field_simp
@@ -245,7 +245,7 @@ lemma hamN_occS_shift
   split_ifs with hxy
   · subst hxy
     simp only [h, add_mul, Finset.sum_add_distrib, Fintype.sum_sum_type, occS, Sum.elim_inl,
-      Sum.elim_inr, zero_mul, Finset.sum_const_zero, ← Finset.mul_sum, sum_occF' x.2]
+      Sum.elim_inr, zero_mul, Finset.sum_const_zero, ← Finset.mul_sum, sum_occF x.2]
     ring
   · ring
 
@@ -360,7 +360,7 @@ lemma sum_tdens_dn (ψ : (SConf K Nu Nd → ℝ) × (SConf K Nu Nd → ℝ)) :
   simp only [tdens_eq_sum, occS, Sum.elim_inr]
   rw [Finset.sum_comm, h1, Finset.mul_sum]
   apply Finset.sum_congr rfl; intro c _
-  rw [← Finset.sum_mul, sum_occF' c.2]
+  rw [← Finset.sum_mul, sum_occF c.2]
 
 /-- Spin densities from the reduced ones, given the number of down electrons. -/
 lemma spin_of_red {a b : Fin (K + 1) ⊕ Fin (K + 1) → ℝ} (h : ∀ k, redDens a k = redDens b k)

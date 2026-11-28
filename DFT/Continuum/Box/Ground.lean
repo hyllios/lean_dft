@@ -7,6 +7,7 @@ import ForMathlib.Analysis.SturmLiouville.Extend
 import DFT.Continuum.Box.Picone
 import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
+import ForMathlib.Analysis.SturmLiouville.Kernel
 
 /-!
 # Ground states in the box exist
@@ -56,10 +57,8 @@ lemma abs_ext_le (v : C01) (x : ℝ) : |iccExt v x| ≤ ‖v‖ := by
   have := v.norm_coe_le_norm (projIcc 0 1 zero_le_one x)
   simpa [SturmLiouville.iccExt, Real.norm_eq_abs] using this
 
-lemma Icc01_sub : Icc (0 : ℝ) 1 ⊆ Ioo (-1) 2 := fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
-
 lemma continuousOn_sol (v : C01) (E : ℝ) : ContinuousOn (sol v E) (Icc 0 1) :=
-  fun t ht => (sol_deriv v E t (Icc01_sub ht)).continuousAt.continuousWithinAt
+  fun t ht => (sol_deriv v E t (SturmLiouville.Icc_sub_Ioo' ht)).continuousAt.continuousWithinAt
 
 /-- Uniform continuity of the shooting solution in `E`. -/
 lemma sol_close (v : C01) (E : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ E', |E' - E| ≤ 1 →
@@ -151,7 +150,7 @@ lemma star_nonneg (v : C01) : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ (sol v (Estar v) 
   simp only [m] at *
   linarith
 
-lemma Icc01_mem {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : t ∈ Ioo (-1 : ℝ) 2 := Icc01_sub ht
+lemma Icc01_mem {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : t ∈ Ioo (-1 : ℝ) 2 := SturmLiouville.Icc_sub_Ioo' ht
 
 lemma star_pos (v : C01) : ∀ t ∈ Ioo (0 : ℝ) 1, 0 < (sol v (Estar v) t).1 := by
   intro z hz

@@ -40,7 +40,7 @@ noncomputable def vCLM (v : C01) : PotM :=
       map_smul' := fun c h => by simpa using int_ext_smul v h c }
     ‖v‖ fun h => by
       simp only [LinearMap.coe_mk, AddHom.coe_mk]
-      have hb : ∀ (r : C01) (x : ℝ), |iccExt r x| ≤ ‖r‖ := fun r x => ext_le_norm r x
+      have hb : ∀ (r : C01) (x : ℝ), |iccExt r x| ≤ ‖r‖ := fun r x => Box.abs_ext_le r x
       calc ‖∫ t, iccExt v t * iccExt h t ∂vol01‖ ≤ ‖v‖ * ‖h‖ * vol01.real univ :=
             norm_integral_le_of_norm_le_const (ae_of_all _ fun t => by
               rw [Real.norm_eq_abs, abs_mul]

@@ -43,8 +43,8 @@ noncomputable def intPot : C01 →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun f => ∫ t, iccExt f t ∂vol01
       map_add' := fun f g => by
-        rw [← integral_add (integrable_cont_mu1 (continuous_iccExt f))
-          (integrable_cont_mu1 (continuous_iccExt g))]
+        rw [← integral_add (SturmLiouville.integrable_of_continuous (continuous_iccExt f))
+          (SturmLiouville.integrable_of_continuous (continuous_iccExt g))]
         rfl
       map_smul' := fun c f => by
         simp only [RingHom.id_apply, smul_eq_mul]
@@ -54,7 +54,7 @@ noncomputable def intPot : C01 →L[ℝ] ℝ :=
       simp only [LinearMap.coe_mk, AddHom.coe_mk, one_mul]
       calc ‖∫ t, iccExt f t ∂vol01‖ ≤ ‖f‖ * vol01.real univ :=
             norm_integral_le_of_norm_le_const (ae_of_all _ fun t => by
-              simpa [Real.norm_eq_abs] using abs_ext_le f t)
+              simpa [Real.norm_eq_abs] using Box.abs_ext_le f t)
         _ = ‖f‖ := by rw [mu1_real_univ, mul_one]
 
 /-- The mass functional `e ↦ ∫ fnE e`, a constant potential. -/

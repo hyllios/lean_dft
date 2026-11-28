@@ -37,7 +37,7 @@ theorem exists_orbitals (v : C01) (n : ℕ) : ∃ (φ : Fin (n + 1) → ℝ → 
   set E := -‖v‖
   have hWc := continuous_Wof v E
   have hW0 : ∀ t ∈ Icc (0 : ℝ) 1, 0 ≤ Wof v E t := fun t _ => by
-    have := abs_ext_le v t
+    have := Box.abs_ext_le v t
     simp only [Wof, E, sub_neg_eq_add]
     linarith [neg_abs_le (iccExt v t)]
   obtain ⟨f, hf⟩ := exists_injective_idx hWc hW0 (n + 1)

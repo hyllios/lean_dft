@@ -30,6 +30,8 @@ open MeasureTheory Set Filter Topology
 /-- Lebesgue measure on `(0, 1)`. -/
 noncomputable abbrev vol01 : Measure ℝ := volume.restrict (Ioo (0 : ℝ) 1)
 
+instance : IsProbabilityMeasure vol01 := ⟨by simp⟩
+
 lemma integral_vol01 {f : ℝ → ℝ} : ∫ t, f t ∂vol01 = ∫ t in (0 : ℝ)..1, f t := by
   rw [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
 

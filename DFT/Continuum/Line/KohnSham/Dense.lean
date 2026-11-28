@@ -122,7 +122,7 @@ lemma abs_LN_le (u : C01) (x : Cfg n) : |LN n u x| ≤ ((n : ℝ) + 1) * ‖u‖
   change |∑ k, SturmLiouville.iccExt u (x k)| ≤ _
   calc |∑ k, SturmLiouville.iccExt u (x k)| ≤ ∑ k : Fin (n + 1), |SturmLiouville.iccExt u (x k)| :=
         Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _k : Fin (n + 1), ‖u‖ := Finset.sum_le_sum fun k _ => abs_ext_le u _
+    _ ≤ ∑ _k : Fin (n + 1), ‖u‖ := Finset.sum_le_sum fun k _ => Box.abs_ext_le u _
     _ = _ := by simp
 
 section densW

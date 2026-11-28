@@ -59,16 +59,13 @@ lemma tentR_ge_half (hh : 0 < h) {t : ℝ} (ht : |t - m| ≤ h / 2) : 1 / 2 ≤ 
   have : |t - m| / h ≤ 1 / 2 := by rw [div_le_iff₀ hh]; linarith
   linarith
 
-lemma integrable_cont_mu1 {f : ℝ → ℝ} (hf : Continuous f) : Integrable f vol01 :=
-  hf.integrableOn_Icc.mono_set Ioo_subset_Icc_self
-
 lemma integral_tentR_pos (hh : 0 < h) (h0 : 0 ≤ m - h) (h1 : m + h ≤ 1) :
     0 < ∫ t, tentR m h t ∂vol01 := by
   set J := Ioo (m - h / 2) (m + h / 2)
   have hJ : J ⊆ Ioo 0 1 := fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hle : ∫ t, J.indicator (fun _ => (1 / 2 : ℝ)) t ∂vol01 ≤ ∫ t, tentR m h t ∂vol01 := by
     refine integral_mono ((integrable_const _).indicator measurableSet_Ioo)
-      (integrable_cont_mu1 (continuous_tentR m h)) fun t => ?_
+      (SturmLiouville.integrable_of_continuous (continuous_tentR m h)) fun t => ?_
     by_cases ht : t ∈ J
     · rw [indicator_of_mem ht]
       exact tentR_ge_half hh (abs_le.2 ⟨by linarith [ht.1], by linarith [ht.2]⟩)
@@ -200,14 +197,6 @@ lemma dk0_eq_zero {Z : Cfg n → ℝ} (hZ : ContDiff ℝ 1 Z)
     rw [this]; exact hasDerivAt_const _ _
   exact h1.unique h2
 
-lemma integral_coord0 {f : ℝ → ℝ} (hf : Continuous f) :
-    ∫ x, f (x 0) ∂μN n = ∫ t, f t ∂vol01 := by
-  have hi : Integrable (fun x : Cfg n => f (x 0)) (μN n) :=
-    integrableN (hf.comp (continuous_apply 0))
-  rw [integral_cube_cons' hi]
-  simp only [Fin.cons_zero, setIntegral_const, measureReal_def, volume_cube',
-    ENNReal.toReal_one, one_smul]
-
 /-- **The basic inequality.** For `u ≥ 0` with the weighted logarithmic bound `K`, the test
 `χ(x₀) Z(x)` with `χ' = α - β` gives
 `∫ log(1 + u/ε) α(x₀) Z ≤ (2ε³)⁻¹ ∫ u² β(x₀) + ε/2 + √K / c`, where `c ≤ |η|` on the support of
@@ -274,7 +263,7 @@ theorem log_wall_ineq {u : Cfg n → ℝ} (hu : u ∈ DomN .bos n) (hu0 : ∀ᵐ
     simp only [mul_comm]
   have hβc : Integrable (fun x : Cfg n => β (x 0)) (μN n) :=
     integrableN (hβ.comp (continuous_apply 0))
-  have hβ1' : ∫ x, β (x 0) ∂μN n = 1 := by rw [integral_coord0 hβ, hβ1]
+  have hβ1' : ∫ x, β (x 0) ∂μN n = 1 := by rw [integral_x0 hβ, hβ1]
   have hnear : ∫ x, L x * (β (x 0) * Z x) ∂μN n ≤
       1 / (2 * ε ^ 3) * ∫ x, u x ^ 2 * β (x 0) ∂μN n + ε / 2 := by
     have i2 : Integrable (fun x => 1 / (2 * ε ^ 3) * (u x ^ 2 * β (x 0)) + ε / 2 * β (x 0))
@@ -680,7 +669,7 @@ theorem rho_pos_core {u : Cfg n → ℝ} (hu : u ∈ DomN .bos n) (hu0 : ∀ᵐ 
       field_simp
     have hb : ∫ t, β t * rhoN u t ∂vol01 ≤ δ * Lc := by
       calc ∫ t, β t * rhoN u t ∂vol01 ≤ ∫ t, β t * (δ * Lc) ∂vol01 := by
-            refine integral_mono_ae hρi ((integrable_cont_mu1 hβc).mul_const _) ?_
+            refine integral_mono_ae hρi ((SturmLiouville.integrable_of_continuous hβc).mul_const _) ?_
             filter_upwards [hgρ, ae_restrict_mem measurableSet_Ioo] with t h1 ht
             rw [← h1]
             by_cases hβt : β t = 0
