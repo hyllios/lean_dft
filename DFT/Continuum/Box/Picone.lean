@@ -15,8 +15,12 @@ On `[a, b] ⊂ (0, 1)`, with `F = φ² ψ'/ψ`, one has `φ'² + W φ² - F' = (
 `∫_a^b (φ'² + W φ²) ≥ F(b) - F(a)`. Near the walls `|φ| ≤ C·dist`, `ψ ≥ c·dist` and `|ψ'| ≤ M`, so
 the boundary terms vanish as `a → 0`, `b = 1 - a → 1`.
 
-* `picone_interior`: the inequality on `[a, b] ⊂ (0, 1)`.
 * `tendsto_zero_of_abs_le_mul`: a function bounded by `K a` tends to `0` as `a → 0⁺`.
+* `picone_interior_eq`: the exact identity on `[a, b] ⊂ (0, 1)`, with remainder
+  `R = (φ' ψ - φ ψ')² / ψ² ≥ 0`.
+* `picone_tendsto`: the integral over `[a, 1 - a]` minus the boundary terms tends to the integral
+  over `(0, 1)`.
+* `picone_interior`: the inequality on `[a, b] ⊂ (0, 1)`.
 * `picone`: the inequality on `(0, 1)`.
 -/
 
@@ -40,14 +44,15 @@ lemma tendsto_zero_of_abs_le_mul {f : ℝ → ℝ} {K δ : ℝ} (hδ : 0 < δ)
   filter_upwards [Ioo_mem_nhdsGT hδ] with a ha
   simpa [Real.norm_eq_abs] using h a ha
 
-/-- **Picone inequality on an interior interval.** -/
-lemma picone_interior {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → ℝ}
+/-- **Picone identity on an interior interval.** -/
+lemma picone_interior_eq {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → ℝ}
     (hψd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ (ψ' t) t)
     (hψ'd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ' (W t * ψ t) t)
     (hpos : ∀ t ∈ Ioo (0 : ℝ) 1, 0 < ψ t) {φ : ℝ → ℝ} (hφ : φ ∈ Dom) {a b : ℝ}
     (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) :
-    φ b ^ 2 * ψ' b / ψ b - φ a ^ 2 * ψ' a / ψ a ≤
-      ∫ x in a..b, (deriv φ x ^ 2 + W x * φ x ^ 2) := by
+    ∫ x in a..b, (deriv φ x * ψ x - φ x * ψ' x) ^ 2 / ψ x ^ 2 =
+      (∫ x in a..b, (deriv φ x ^ 2 + W x * φ x ^ 2)) -
+        (φ b ^ 2 * ψ' b / ψ b - φ a ^ 2 * ψ' a / ψ a) := by
   have hφd := diff_of_mem hφ
   have hφc := cont_deriv_of_mem hφ
   have hin : ∀ x ∈ Icc a b, x ∈ Ioo (0 : ℝ) 1 := fun x hx =>
@@ -80,28 +85,26 @@ lemma picone_interior {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → �
     · intro x hx; exact pow_ne_zero 2 (hψne x hx)
   have hG : Continuous fun x => deriv φ x ^ 2 + W x * φ x ^ 2 :=
     (hφc.pow 2).add (hW.mul (hφ.1.continuous.pow 2))
-  rw [← intervalIntegral.integral_eq_sub_of_hasDerivAt hF
-    ((uIcc_of_le hab).symm ▸ hF'c).intervalIntegrable]
-  refine intervalIntegral.integral_mono_on hab
-    ((uIcc_of_le hab).symm ▸ hF'c).intervalIntegrable (hG.intervalIntegrable _ _) ?_
-  intro x hx
+  have hF'i : IntervalIntegrable F' volume a b := ((uIcc_of_le hab).symm ▸ hF'c).intervalIntegrable
+  rw [← intervalIntegral.integral_eq_sub_of_hasDerivAt hF hF'i,
+    ← intervalIntegral.integral_sub (f := fun x => deriv φ x ^ 2 + W x * φ x ^ 2) (g := F')
+      (hG.intervalIntegrable _ _) hF'i]
+  refine intervalIntegral.integral_congr fun x hx => ?_
+  rw [uIcc_of_le hab] at hx
   have hψx := hpos x (hin x hx)
-  have key : deriv φ x ^ 2 + W x * φ x ^ 2 - F' x =
-      (deriv φ x * ψ x - φ x * ψ' x) ^ 2 / ψ x ^ 2 := by
-    simp only [F']
-    field_simp
-    ring
-  have : 0 ≤ (deriv φ x * ψ x - φ x * ψ' x) ^ 2 / ψ x ^ 2 := by positivity
-  linarith
+  simp only [F']
+  field_simp
+  ring
 
-/-- **Picone inequality in the box.** If `ψ'' = W ψ`, `ψ > 0` on `(0, 1)`, `ψ` vanishes at the
-walls with nonzero slopes, then `∫ (φ'² + W φ²) ≥ 0` for every `φ` in the form domain. -/
-theorem picone {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → ℝ}
+/-- The integral over `[a, 1 - a]` minus the boundary terms tends to the integral over `(0, 1)`. -/
+lemma picone_tendsto {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → ℝ}
     (hψd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ (ψ' t) t)
     (hψ'd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ' (W t * ψ t) t)
-    (hpos : ∀ t ∈ Ioo (0 : ℝ) 1, 0 < ψ t) (h0 : ψ 0 = 0) (h1 : ψ 1 = 0)
+    (h0 : ψ 0 = 0) (h1 : ψ 1 = 0)
     (hd0 : 0 < ψ' 0) (hd1 : ψ' 1 < 0) {φ : ℝ → ℝ} (hφ : φ ∈ Dom) :
-    0 ≤ ∫ x, (deriv φ x ^ 2 + W x * φ x ^ 2) ∂vol01 := by
+    Tendsto (fun a => (∫ x in a..(1 - a), (deriv φ x ^ 2 + W x * φ x ^ 2)) -
+      (φ (1 - a) ^ 2 * ψ' (1 - a) / ψ (1 - a) - φ a ^ 2 * ψ' a / ψ a)) (𝓝[>] 0)
+      (𝓝 (∫ x, (deriv φ x ^ 2 + W x * φ x ^ 2) ∂vol01)) := by
   have hφd := diff_of_mem hφ
   have hφc := cont_deriv_of_mem hφ
   have hI : ∀ x ∈ Icc (0 : ℝ) 1, x ∈ Ioo (-1 : ℝ) 2 := fun x hx =>
@@ -224,22 +227,39 @@ theorem picone {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → ℝ}
     exact tendsto_nhdsWithin_of_tendsto_nhds h
   have hlim := (hPl.sub (hb1.sub hb0))
   simp only [sub_zero] at hlim
-  have hev : ∀ᶠ a in 𝓝[>] (0 : ℝ), 0 ≤ (P (1 - a) - P a) -
-      (φ (1 - a) ^ 2 * ψ' (1 - a) / ψ (1 - a) - φ a ^ 2 * ψ' a / ψ a) := by
-    filter_upwards [Ioo_mem_nhdsGT hδ] with a ha
-    rw [← hint]
-    have := picone_interior (a := a) (b := 1 - a) hW hψd hψ'd hpos hφ ha.1
-      (by linarith [ha.2, hδh])
-      (by linarith [ha.1])
-    linarith
   have h0P : P 0 = 0 := by simp [P]
-  have hfin := ge_of_tendsto hlim hev
-  rw [h0P, sub_zero] at hfin
   have hP1 : P 1 = ∫ x, (deriv φ x ^ 2 + W x * φ x ^ 2) ∂vol01 := by
     simp only [P]
     rw [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
-  rw [← hP1]
-  exact hfin
+  rw [h0P, sub_zero, hP1] at hlim
+  refine hlim.congr fun a => ?_
+  rw [hint]
+
+/-- **Picone inequality on an interior interval.** -/
+lemma picone_interior {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → ℝ}
+    (hψd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ (ψ' t) t)
+    (hψ'd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ' (W t * ψ t) t)
+    (hpos : ∀ t ∈ Ioo (0 : ℝ) 1, 0 < ψ t) {φ : ℝ → ℝ} (hφ : φ ∈ Dom) {a b : ℝ}
+    (ha : 0 < a) (hab : a ≤ b) (hb : b < 1) :
+    φ b ^ 2 * ψ' b / ψ b - φ a ^ 2 * ψ' a / ψ a ≤
+      ∫ x in a..b, (deriv φ x ^ 2 + W x * φ x ^ 2) := by
+  have h := picone_interior_eq hW hψd hψ'd hpos hφ ha hab hb
+  have : 0 ≤ ∫ x in a..b, (deriv φ x * ψ x - φ x * ψ' x) ^ 2 / ψ x ^ 2 :=
+    intervalIntegral.integral_nonneg hab fun x _ => by positivity
+  linarith
+
+/-- **Picone inequality in the box.** If `ψ'' = W ψ`, `ψ > 0` on `(0, 1)`, `ψ` vanishes at the
+walls with nonzero slopes, then `∫ (φ'² + W φ²) ≥ 0` for every `φ` in the form domain. -/
+theorem picone {W : ℝ → ℝ} (hW : Continuous W) {ψ ψ' : ℝ → ℝ}
+    (hψd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ (ψ' t) t)
+    (hψ'd : ∀ t ∈ Ioo (-1 : ℝ) 2, HasDerivAt ψ' (W t * ψ t) t)
+    (hpos : ∀ t ∈ Ioo (0 : ℝ) 1, 0 < ψ t) (h0 : ψ 0 = 0) (h1 : ψ 1 = 0)
+    (hd0 : 0 < ψ' 0) (hd1 : ψ' 1 < 0) {φ : ℝ → ℝ} (hφ : φ ∈ Dom) :
+    0 ≤ ∫ x, (deriv φ x ^ 2 + W x * φ x ^ 2) ∂vol01 := by
+  refine ge_of_tendsto (picone_tendsto hW hψd hψ'd h0 h1 hd0 hd1 hφ) ?_
+  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 / 2 by norm_num)] with a ha
+  rw [← picone_interior_eq hW hψd hψ'd hpos hφ ha.1 (by linarith [ha.2]) (by linarith [ha.1])]
+  exact intervalIntegral.integral_nonneg (by linarith [ha.2]) fun x _ => by positivity
 
 end Box
 
