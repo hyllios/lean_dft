@@ -16,7 +16,7 @@ symmetry).
 * `lamS`, `sum_sectors`, `multiplet_lb`: the multiplet lower bound along `S₊`, for any pair of
   bilinear forms.
 
-* `IsWD.pm`, `dW_pm`: weak derivatives under relabelling.
+* `IsWDT.comp_pm` (any test class), `IsWD.comp_pm`, `dW_pm`: weak derivatives under relabelling.
 * `BQW`, `BipW`: the energy `Σ_k ∫ ∂_k f ∂_k g + ∫ (Σ v + w) f g` and the `L²` product on `W0`,
   bilinear, unchanged under a.e. modification, invariant under relabelling.
 * `FermW`, `EigW`: fermionic antisymmetry and `S² Ψ = λ Ψ`, almost everywhere.
@@ -184,15 +184,16 @@ lemma ae_pm {P : Cfg n → Prop} (h : ∀ᵐ x ∂μN n, P x) (σ : Equiv.Perm (
 
 lemma ae_cube : ∀ᵐ x ∂μN n, x ∈ Cube n := ae_restrict_mem measurableSet_cube
 
-/-- **Weak derivatives under relabelling.** -/
-lemma IsWD.comp_pm {k : Fin (n + 1)} {f G : Cfg n → ℝ} (σ : Equiv.Perm (Fin (n + 1)))
-    (h : IsWD (σ⁻¹ k) f G) : IsWD k (fun x => f (pm σ x)) (fun x => G (pm σ x)) := by
+/-- **Weak derivatives under relabelling**, for any test class. -/
+lemma IsWDT.comp_pm {𝒯 : TestFam n} {k : Fin (n + 1)} {f G : Cfg n → ℝ}
+    (σ : Equiv.Perm (Fin (n + 1))) (h : IsWDT 𝒯 (σ⁻¹ k) f G) :
+    IsWDT 𝒯 k (fun x => f (pm σ x)) (fun x => G (pm σ x)) := by
   refine ⟨h.1.comp_measurePreserving (mpN σ), fun φ hφ => ?_⟩
   set ψ : Cfg n → ℝ := fun y => φ (pm σ⁻¹ y)
-  have hψ : ContDiff ℝ 1 ψ := hφ.comp (contDiff_pm σ⁻¹)
+  have hψ : 𝒯.T (σ⁻¹ k) ψ := 𝒯.pm σ hφ
   have hφψ : (fun x => ψ (pm σ x)) = φ := funext fun x => by simp only [ψ, pm_inv_pm]
   have hd : ∀ x, dk k φ x = dk (σ⁻¹ k) ψ (pm σ x) := fun x => by
-    have := dk_comp_pm (hψ.differentiable one_ne_zero) σ k x
+    have := dk_comp_pm ((𝒯.c1 hψ).differentiable one_ne_zero) σ k x
     rwa [hφψ] at this
   calc ∫ x, f (pm σ x) * dk k φ x ∂μN n
       = ∫ x, (fun y => f y * dk (σ⁻¹ k) ψ y) (pm σ x) ∂μN n := by simp only [hd]
@@ -201,6 +202,11 @@ lemma IsWD.comp_pm {k : Fin (n + 1)} {f G : Cfg n → ℝ} (σ : Equiv.Perm (Fin
     _ = -∫ x, G (pm σ x) * φ x ∂μN n := by
       rw [← integral_pm σ (fun y => G y * ψ y)]
       simp only [ψ, pm_inv_pm]
+
+/-- **Weak derivatives under relabelling.** -/
+lemma IsWD.comp_pm {k : Fin (n + 1)} {f G : Cfg n → ℝ} (σ : Equiv.Perm (Fin (n + 1)))
+    (h : IsWD (σ⁻¹ k) f G) : IsWD k (fun x => f (pm σ x)) (fun x => G (pm σ x)) :=
+  (isWD_iff_isWDT.1 h).comp_pm σ
 
 lemma comp_pm_mem_W0 {f : Cfg n → ℝ} (hf : f ∈ W0 n) (σ : Equiv.Perm (Fin (n + 1))) :
     (fun x => f (pm σ x)) ∈ W0 n :=

@@ -5,6 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.General.Lieb
 import DFT.Continuum.Line.H1.Density
+import DFT.Continuum.Line.H1.Test
 
 /-!
 # The finite-kinetic-energy state space `H¹₀` on a line
@@ -22,7 +23,8 @@ the boundary term of the integration by parts is `∫_{walls} Φ φ`. Equivalent
 `Φ` by zero has weak derivative `G` (extended by zero) on all of `ℝᴺ`.
 
 * `IsWD`, `IsWD.add`, `IsWD.smul`, `IsWD.sum`, `IsWD.unique`: weak derivatives, their linearity
-  and their uniqueness a.e. (fundamental lemma of the calculus of variations).
+  and their uniqueness a.e. (fundamental lemma of the calculus of variations); `isWD_iff_isWDT`:
+  `IsWD` is `IsWDT` (`Line/H1/Test`) for the class of all `C¹` test functions.
 * `DomWS s`: `L²` functions with all `N` weak derivatives and symmetry type `s` (a.e.);
   `DomW τ n = DomWS τ.toSym` for bosons and fermions.
 * `dW k Φ`: the weak derivative (a chosen representative).
@@ -41,25 +43,6 @@ open MeasureTheory Set Box SturmLiouville Real Filter Topology
 
 variable {n : ℕ} {τ : Stat}
 
-/-- Continuous functions are bounded on the cube. -/
-lemma ae_bound_cont {f : Cfg n → ℝ} (hf : Continuous f) : ∃ C, ∀ᵐ x ∂μN n, ‖f x‖ ≤ C := by
-  obtain ⟨C, hC⟩ := isCompact_cubeC.exists_bound_of_continuousOn hf.continuousOn
-  exact ⟨C, (ae_restrict_mem measurableSet_cube).mono fun x hx => hC x (cube_subset hx)⟩
-
-lemma memLp_cont {f : Cfg n → ℝ} (hf : Continuous f) : MemLp f 2 (μN n) := by
-  obtain ⟨C, hC⟩ := ae_bound_cont hf
-  exact MemLp.of_bound hf.aestronglyMeasurable C hC
-
-/-- An `L²` function times a continuous function is integrable on the cube. -/
-lemma int_mul_cont {Φ f : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (hf : Continuous f) :
-    Integrable (fun x => Φ x * f x) (μN n) := by
-  obtain ⟨C, hC⟩ := ae_bound_cont hf
-  exact (hΦ.integrable one_le_two).mul_bdd hf.aestronglyMeasurable hC
-
-lemma int_mul_L2 {Φ Ψ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n)) :
-    Integrable (fun x => Φ x * Ψ x) (μN n) :=
-  hΦ.integrable_mul hΨ
-
 /-! ### Weak derivatives -/
 
 /-- `G` is the weak `k`-th partial derivative of `Φ`, with zero boundary values. -/
@@ -67,9 +50,9 @@ def IsWD (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop :=
   MemLp G 2 (μN n) ∧ ∀ φ : Cfg n → ℝ, ContDiff ℝ 1 φ →
     ∫ x, Φ x * dk k φ x ∂μN n = -∫ x, G x * φ x ∂μN n
 
-lemma continuous_dk_of_C1 {φ : Cfg n → ℝ} (hφ : ContDiff ℝ 1 φ) (k : Fin (n + 1)) :
-    Continuous (dk k φ) :=
-  (hφ.continuous_fderiv one_ne_zero).clm_apply continuous_const
+/-- `IsWD` is `IsWDT` for the test class of all `C¹` functions. -/
+lemma isWD_iff_isWDT {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} :
+    IsWD k Φ G ↔ IsWDT (TestFam.all n) k Φ G := Iff.rfl
 
 namespace IsWD
 
@@ -79,63 +62,21 @@ lemma zero (k : Fin (n + 1)) : IsWD k (0 : Cfg n → ℝ) 0 :=
   ⟨MemLp.zero, fun φ _ => by simp⟩
 
 lemma add (hΦ : MemLp Φ 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n)) (hG : IsWD k Φ G) (hH : IsWD k Ψ H) :
-    IsWD k (fun x => Φ x + Ψ x) (fun x => G x + H x) := by
-  refine ⟨hG.1.add hH.1, fun φ hφ => ?_⟩
-  have hd := continuous_dk_of_C1 hφ k
-  have e1 : ∫ x, (Φ x + Ψ x) * dk k φ x ∂μN n =
-      ∫ x, Φ x * dk k φ x ∂μN n + ∫ x, Ψ x * dk k φ x ∂μN n := by
-    rw [← integral_add (int_mul_cont hΦ hd) (int_mul_cont hΨ hd)]
-    congr 1; funext x; ring
-  have e2 : ∫ x, (G x + H x) * φ x ∂μN n = ∫ x, G x * φ x ∂μN n + ∫ x, H x * φ x ∂μN n := by
-    rw [← integral_add (int_mul_cont hG.1 hφ.continuous) (int_mul_cont hH.1 hφ.continuous)]
-    congr 1; funext x; ring
-  rw [e1, e2, hG.2 φ hφ, hH.2 φ hφ]; ring
+    IsWD k (fun x => Φ x + Ψ x) (fun x => G x + H x) :=
+  IsWDT.add (𝒯 := TestFam.all n) hΦ hΨ hG hH
 
-lemma const_mul (c : ℝ) (hG : IsWD k Φ G) : IsWD k (fun x => c * Φ x) (fun x => c * G x) := by
-  refine ⟨hG.1.const_mul c, fun φ hφ => ?_⟩
-  have e1 : ∫ x, c * Φ x * dk k φ x ∂μN n = c * ∫ x, Φ x * dk k φ x ∂μN n := by
-    rw [← integral_const_mul]; congr 1; funext x; ring
-  have e2 : ∫ x, c * G x * φ x ∂μN n = c * ∫ x, G x * φ x ∂μN n := by
-    rw [← integral_const_mul]; congr 1; funext x; ring
-  rw [e1, e2, hG.2 φ hφ]; ring
+lemma const_mul (c : ℝ) (hG : IsWD k Φ G) : IsWD k (fun x => c * Φ x) (fun x => c * G x) :=
+  IsWDT.const_mul (𝒯 := TestFam.all n) c hG
 
 lemma sum {ι : Type*} (s : Finset ι) {Φs Gs : ι → Cfg n → ℝ} (hΦ : ∀ i ∈ s, MemLp (Φs i) 2 (μN n))
     (hG : ∀ i ∈ s, IsWD k (Φs i) (Gs i)) :
     MemLp (fun x => ∑ i ∈ s, Φs i x) 2 (μN n) ∧
-      IsWD k (fun x => ∑ i ∈ s, Φs i x) (fun x => ∑ i ∈ s, Gs i x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact ⟨by exact MemLp.zero, by exact MemLp.zero, fun φ _ => by simp⟩
-  | insert a s ha ih =>
-    simp only [Finset.sum_insert ha]
-    have ih' := ih (fun i hi => hΦ i (Finset.mem_insert_of_mem hi))
-      (fun i hi => hG i (Finset.mem_insert_of_mem hi))
-    have h1 := hΦ a (Finset.mem_insert_self a s)
-    exact ⟨by exact h1.add ih'.1, add h1 ih'.1 (hG a (Finset.mem_insert_self a s)) ih'.2⟩
+      IsWD k (fun x => ∑ i ∈ s, Φs i x) (fun x => ∑ i ∈ s, Gs i x) :=
+  IsWDT.sum (𝒯 := TestFam.all n) s hΦ hG
 
 /-- **Uniqueness of weak derivatives** (a.e. on the cube). -/
-lemma unique (hG : IsWD k Φ G) (hH : IsWD k Φ H) : G =ᵐ[μN n] H := by
-  have hint : Integrable (fun x => G x - H x) (μN n) :=
-    (hG.1.integrable one_le_two).sub (hH.1.integrable one_le_two)
-  have h0 : ∀ φ : Cfg n → ℝ, ContDiff ℝ 1 φ → ∫ x, φ x * (G x - H x) ∂μN n = 0 := by
-    intro φ hφ
-    have a := hG.2 φ hφ
-    have b := hH.2 φ hφ
-    have e : ∫ x, φ x * (G x - H x) ∂μN n = ∫ x, G x * φ x ∂μN n - ∫ x, H x * φ x ∂μN n := by
-      rw [← integral_sub (int_mul_cont hG.1 hφ.continuous) (int_mul_cont hH.1 hφ.continuous)]
-      congr 1; funext x; ring
-    rw [e]; linarith
-  have h := isOpen_cube.ae_eq_zero_of_integral_contDiff_smul_eq_zero (μ := volume)
-    (f := fun x => G x - H x)
-    ((show IntegrableOn (fun x => G x - H x) (Cube n) volume from hint).locallyIntegrableOn)
-    (fun g hg _ hsupp => by
-      rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Cube n) fun x hx => by
-        rw [image_eq_zero_of_notMem_tsupport fun h => hx (hsupp h), zero_smul]]
-      exact h0 g (hg.of_le (by exact_mod_cast le_top)))
-  filter_upwards [(ae_restrict_iff' measurableSet_cube).2 h] with x hx
-  exact sub_eq_zero.1 hx
+lemma unique (hG : IsWD k Φ G) (hH : IsWD k Φ H) : G =ᵐ[μN n] H :=
+  IsWDT.unique (𝒯 := TestFam.all n) hG hH
 
 end IsWD
 

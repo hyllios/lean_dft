@@ -134,11 +134,8 @@ theorem isWDN_half_of_bound {F G : Cfg n → ℝ} {k : Fin (n + 1)} (hF : MemLp 
 
 
 lemma IsWDN.congr_right {k : Fin (n + 1)} {F G G' : Cfg n → ℝ} (h : IsWDN k F G)
-    (hG : G =ᵐ[μN n] G') : IsWDN k F G' := by
-  refine ⟨h.1.ae_eq hG, fun φ hφ => ?_⟩
-  rw [h.2 φ hφ]
-  congr 1
-  exact integral_congr_ae (by filter_upwards [hG] with x hx; rw [hx])
+    (hG : G =ᵐ[μN n] G') : IsWDN k F G' :=
+  (isWDN_iff_isWDT.1 h).congr_right hG
 
 /-- **Restriction to a pair-inequality set**, for functions vanishing linearly on each plane. -/
 theorem isWDN_pairs_of_bound {F G : Cfg n → ℝ} {k : Fin (n + 1)} (hF : MemLp F 2 (μN n))
@@ -224,21 +221,7 @@ theorem isWDN_RY {Ψ : Cfg n → ℝ} (hΨ : Ψ ∈ DomN .fer n) (k : Fin (n + 1
 
 /-- **Weak derivatives after relabelling the particles.** -/
 lemma IsWDN.comp_pm {k : Fin (n + 1)} {f G : Cfg n → ℝ} (σ : Equiv.Perm (Fin (n + 1)))
-    (h : IsWDN (σ⁻¹ k) f G) : IsWDN k (fun x => f (pm σ x)) (fun x => G (pm σ x)) := by
-  refine ⟨h.1.comp_measurePreserving (mpN σ), fun φ hφ => ?_⟩
-  set ψ : Cfg n → ℝ := fun y => φ (pm σ⁻¹ y)
-  have hψ : TestN (σ⁻¹ k) ψ := ⟨hφ.1.comp (contDiff_pm σ⁻¹), fun y hy => hφ.2 _ (by
-    simpa only [pm_apply] using hy)⟩
-  have hφψ : (fun x => ψ (pm σ x)) = φ := funext fun x => by simp only [ψ, pm_inv_pm]
-  have hd : ∀ x, dk k φ x = dk (σ⁻¹ k) ψ (pm σ x) := fun x => by
-    have := dk_comp_pm (hψ.1.differentiable one_ne_zero) σ k x
-    rwa [hφψ] at this
-  calc ∫ x, f (pm σ x) * dk k φ x ∂μN n
-      = ∫ x, (fun y => f y * dk (σ⁻¹ k) ψ y) (pm σ x) ∂μN n := by simp only [hd]
-    _ = ∫ y, f y * dk (σ⁻¹ k) ψ y ∂μN n := integral_pm σ (fun y => f y * dk (σ⁻¹ k) ψ y)
-    _ = -∫ y, G y * ψ y ∂μN n := h.2 ψ hψ
-    _ = -∫ x, G (pm σ x) * φ x ∂μN n := by
-        rw [← integral_pm σ (fun y => G y * ψ y)]
-        simp only [ψ, pm_inv_pm]
+    (h : IsWDN (σ⁻¹ k) f G) : IsWDN k (fun x => f (pm σ x)) (fun x => G (pm σ x)) :=
+  (isWDN_iff_isWDT.1 h).comp_pm σ
 
 end DFT.Continuum.Line

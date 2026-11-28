@@ -17,7 +17,7 @@ Let `u ≥ 0` be a bosonic `H¹₀` ground state with energy `E`, and `|V - E| �
 uniformly in `ε`: the gradient of `log(u + ε)` is locally bounded in `L²`. This is Moser's
 estimate, obtained by testing the weak Schrödinger equation with `η²/(u + ε)`.
 
-* `dk_mul`, `IsWD.mul_C1`: the product rule with a `C¹` function.
+* `IsWD.mul_C1`: the product rule with a `C¹` function (from `IsWDT.mul_C1`).
 * `oddExt`, `hasDerivAt_oddExt`: odd extensions of functions on `[0, ∞)`, used to apply the chain
   rule to `1/(u + ε)` (and later `log(1 + u/ε)`) with bounded derivatives.
 * `Gr`: `Gr ε t = 1/ε - 1/(t + ε)` for `t ≥ 0`.
@@ -32,42 +32,11 @@ variable {n : ℕ} {τ : Stat}
 
 /-! ### The product rule -/
 
-lemma dk_mul {a b : Cfg n → ℝ} (ha : Differentiable ℝ a) (hb : Differentiable ℝ b)
-    (k : Fin (n + 1)) (x : Cfg n) :
-    dk k (fun y => a y * b y) x = a x * dk k b x + dk k a x * b x := by
-  have h := fderiv_mul (ha x) (hb x)
-  simp only [dk]
-  rw [show (fun y => a y * b y) = a * b from rfl, h]
-  simp [mul_comm]
-
 /-- **The product rule** with a `C¹` function. -/
 lemma IsWD.mul_C1 {k : Fin (n + 1)} {f G : Cfg n → ℝ} (h : IsWD k f G) (hf : MemLp f 2 (μN n))
     {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ) :
-    IsWD k (fun x => ζ x * f x) (fun x => ζ x * G x + dk k ζ x * f x) := by
-  have hdζ := continuous_dk_of_C1 hζ k
-  refine ⟨(memLp_mul_cont hζ.continuous h.1).add (memLp_mul_cont hdζ hf), fun φ hφ => ?_⟩
-  have hd := continuous_dk_of_C1 hφ k
-  have hζφ : ContDiff ℝ 1 (fun x => ζ x * φ x) := hζ.mul hφ
-  have h1 := h.2 _ hζφ
-  have hprod : ∀ x, dk k (fun y => ζ y * φ y) x = ζ x * dk k φ x + dk k ζ x * φ x :=
-    dk_mul (hζ.differentiable one_ne_zero) (hφ.differentiable one_ne_zero) k
-  simp only [hprod] at h1
-  have i1 : Integrable (fun x => f x * (ζ x * dk k φ x)) (μN n) :=
-    int_mul_cont hf (hζ.continuous.mul hd)
-  have i2 : Integrable (fun x => f x * (dk k ζ x * φ x)) (μN n) :=
-    int_mul_cont hf (hdζ.mul hφ.continuous)
-  have i3 : Integrable (fun x => G x * (ζ x * φ x)) (μN n) := int_mul_cont h.1 hζφ.continuous
-  have e1 : ∫ x, f x * (ζ x * dk k φ x + dk k ζ x * φ x) ∂μN n =
-      ∫ x, f x * (ζ x * dk k φ x) ∂μN n + ∫ x, f x * (dk k ζ x * φ x) ∂μN n := by
-    rw [← integral_add i1 i2]; exact integral_congr_ae (ae_of_all _ fun x => by ring)
-  rw [e1] at h1
-  have e2 : ∫ x, ζ x * f x * dk k φ x ∂μN n = ∫ x, f x * (ζ x * dk k φ x) ∂μN n :=
-    integral_congr_ae (ae_of_all _ fun x => by ring)
-  have e3 : ∫ x, (ζ x * G x + dk k ζ x * f x) * φ x ∂μN n =
-      ∫ x, G x * (ζ x * φ x) ∂μN n + ∫ x, f x * (dk k ζ x * φ x) ∂μN n := by
-    rw [← integral_add i3 i2]; exact integral_congr_ae (ae_of_all _ fun x => by ring)
-  rw [e2, e3]
-  linarith
+    IsWD k (fun x => ζ x * f x) (fun x => ζ x * G x + dk k ζ x * f x) :=
+  (isWD_iff_isWDT.1 h).mul_C1 hf hζ
 
 /-! ### Odd extensions -/
 

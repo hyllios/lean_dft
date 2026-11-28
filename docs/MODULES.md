@@ -194,7 +194,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-234 modules, 59718 lines.
+235 modules, 59758 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -252,7 +252,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `DFT.Continuum.Line.GroundState.ContHK` | 70 | Hohenberg–Kohn on `H¹₀` for continuous potentials, modulo unique continuation |
 | `DFT.Continuum.Line.GroundState.Realize` | 269 | Ground states in `H¹₀` for continuous potentials |
-| `DFT.Continuum.Line.GroundState.WeakHK` | 308 | Hohenberg–Kohn and the Lieb functional on `H¹₀` |
+| `DFT.Continuum.Line.GroundState.WeakHK` | 300 | Hohenberg–Kohn and the Lieb functional on `H¹₀` |
 
 ### `DFT/Continuum/Line/H1/`
 
@@ -262,7 +262,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.H1.Complete` | 379 | Sine truncations of `H¹₀` states |
 | `DFT.Continuum.Line.H1.Density` | 304 | Densities of states on a line have `√ρ ∈ H¹` |
 | `DFT.Continuum.Line.H1.Represent` | 428 | Which densities come from states on a line (`N`-representability) |
-| `DFT.Continuum.Line.H1.Weak` | 359 | The finite-kinetic-energy state space `H¹₀` on a line |
+| `DFT.Continuum.Line.H1.Test` | 201 | Weak derivatives against a class of test functions |
+| `DFT.Continuum.Line.H1.Weak` | 300 | The finite-kinetic-energy state space `H¹₀` on a line |
 | `DFT.Continuum.Line.H1.WeakNec` | 363 | Lieb's characterisation of `N`-representable densities on a line |
 | `DFT.Continuum.Line.H1.WeakRep` | 408 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
 
@@ -277,7 +278,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.HK.RefState` | 261 | A highest-weight reference state of mixed symmetry |
 | `DFT.Continuum.Line.HK.UcpBos` | 70 | Unique continuation for bosonic `H¹₀` ground states |
 | `DFT.Continuum.Line.HK.UcpY` | 237 | Unique continuation for `H¹₀` ground states of mixed symmetry |
-| `DFT.Continuum.Line.HK.YoungChamber` | 239 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
+| `DFT.Continuum.Line.HK.YoungChamber` | 236 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
 | `DFT.Continuum.Line.HK.YoungGS` | 433 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
 | `DFT.Continuum.Line.HK.YoungInj` | 287 | Lowering is injective |
 | `DFT.Continuum.Line.HK.YoungL2` | 308 | The Young antisymmetrisation on `L²` and `H¹₀` |
@@ -327,7 +328,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Line.Neumann.Basis` | 356 | The cosine basis: Neumann walls |
-| `DFT.Continuum.Line.Neumann.Chain` | 365 | The chain rule with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Chain` | 340 | The chain rule with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Cpt` | 304 | Compactness, the ground-state energy, and the converse of Hellmann–Feynman |
 | `DFT.Continuum.Line.Neumann.Dens` | 360 | `√ρ ∈ H¹` for Neumann states |
 | `DFT.Continuum.Line.Neumann.DensD` | 270 | The derivative of a marginal |
@@ -336,7 +337,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Free` | 436 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.GS` | 532 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
 | `DFT.Continuum.Line.Neumann.HK` | 874 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
-| `DFT.Continuum.Line.Neumann.Half` | 244 | Fermionic Neumann states restricted to the chamber |
+| `DFT.Continuum.Line.Neumann.Half` | 227 | Fermionic Neumann states restricted to the chamber |
 | `DFT.Continuum.Line.Neumann.ND` | 287 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.NGS` | 406 | `N` particles with Neumann walls in an `H⁻¹` potential |
 | `DFT.Continuum.Line.Neumann.PairSmooth` | 831 | The pair-density term for smooth states |
@@ -350,7 +351,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Spec` | 225 | Neumann orbitals for `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
 | `DFT.Continuum.Line.Neumann.Ucp` | 519 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
-| `DFT.Continuum.Line.Neumann.Weak` | 206 | The `N`-particle state space with Neumann walls |
+| `DFT.Continuum.Line.Neumann.Weak` | 182 | The `N`-particle state space with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Young` | 301 | The fermionic chamber state with Neumann walls |
 
 ### `DFT/Continuum/Line/NeumannKS/`
@@ -385,7 +386,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Symmetry.HardCore` | 138 | Girardeau's map |
 | `DFT.Continuum.Line.Symmetry.SpinBridge` | 126 | Spin operators and linear maps |
 | `DFT.Continuum.Line.Symmetry.SpinStates` | 73 | Spin sectors of `N` spin-½ particles |
-| `DFT.Continuum.Line.Symmetry.SpinWeak` | 509 | Spin-orbital states of finite kinetic energy |
+| `DFT.Continuum.Line.Symmetry.SpinWeak` | 515 | Spin-orbital states of finite kinetic energy |
 | `DFT.Continuum.Line.Symmetry.Young` | 162 | States of mixed exchange symmetry |
 | `DFT.Continuum.Line.Symmetry.YoungStrong` | 283 | Mixed symmetry: the ordered region and collisions |
 
@@ -400,7 +401,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.UCP.H1Approx` | 149 | Approximation of `H¹₀` states by `C²` states |
 | `DFT.Continuum.Line.UCP.HalfSpace` | 417 | Restricting `H¹₀` functions to a half-space |
 | `DFT.Continuum.Line.UCP.Invariant` | 416 | Translation-invariant sets are null or conull |
-| `DFT.Continuum.Line.UCP.LogEst` | 361 | The logarithmic estimate for nonnegative ground states |
+| `DFT.Continuum.Line.UCP.LogEst` | 330 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.UCP.Translate` | 165 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.UCP.ZeroSet` | 493 | The zero set of a nonnegative ground state is translation invariant |
 
@@ -595,4 +596,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78510 lines of Lean.
+Total: 78550 lines of Lean.

@@ -243,14 +243,6 @@ lemma parsevalW_pair {f g : Cfg n → ℝ} (hf : MemLp f 2 (μN n)) (hg : MemLp 
   filter_upwards [MemLp.coeFn_toLp hg] with x hx
   rw [hx]
 
-lemma memLp_mul_cont {V Ψ : Cfg n → ℝ} (hV : Continuous V) (hΨ : MemLp Ψ 2 (μN n)) :
-    MemLp (fun x => V x * Ψ x) 2 (μN n) := by
-  obtain ⟨C, hC⟩ := ae_bound_cont hV
-  refine hΨ.of_le_mul (c := C) (hV.aestronglyMeasurable.mul hΨ.aestronglyMeasurable) ?_
-  filter_upwards [hC] with x hx
-  rw [norm_mul]
-  exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
-
 /-- **The potential energy in coefficients**, for `L²` states. -/
 lemma Bf_cNW {V Ψ : Cfg n → ℝ} (hV : Continuous V) (hΨ : MemLp Ψ 2 (μN n)) :
     Bf V (fun m => cN m Ψ) (fun m => cN m Ψ) = ∫ x, V x * (Ψ x * Ψ x) ∂μN n := by

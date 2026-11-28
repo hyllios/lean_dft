@@ -1,0 +1,201 @@
+/-
+Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Miguel A. L. Marques
+-/
+import DFT.Continuum.Line.Core.Basic
+
+/-!
+# Weak derivatives against a class of test functions
+
+The weak derivatives with Dirichlet walls (`IsWD`, `Line/H1/Weak`) and with Neumann walls
+(`IsWDN`, `Line/Neumann/Weak`) have the same definition and differ only in the class of test
+functions. The proofs about them use only four properties of that class, collected in `TestFam`:
+its members are `C¹`, it is closed under multiplication by `C¹` functions and under relabelling of
+the particles, and it contains the `C¹` functions with compact support in the open cube.
+
+* `TestFam`, `TestFam.all` (all `C¹` functions: Dirichlet walls).
+* `IsWDT 𝒯 k Φ G`: `G` is the weak `k`-th derivative of `Φ` against the test class `𝒯`;
+  `IsWDT.add`, `IsWDT.const_mul`, `IsWDT.sum`, `IsWDT.unique`, `IsWDT.congr_right`,
+  `IsWDT.mul_C1` (the product rule with a `C¹` function).
+* Helpers: `ae_bound_cont`, `memLp_cont`, `int_mul_cont`, `int_mul_L2`, `memLp_mul_cont`,
+  `continuous_dk_of_C1`, `dk_mul`.
+-/
+
+namespace DFT.Continuum.Line
+
+open MeasureTheory Set
+
+variable {n : ℕ}
+
+/-! ### Functions on the cube -/
+
+/-- Continuous functions are bounded on the cube. -/
+lemma ae_bound_cont {f : Cfg n → ℝ} (hf : Continuous f) : ∃ C, ∀ᵐ x ∂μN n, ‖f x‖ ≤ C := by
+  obtain ⟨C, hC⟩ := isCompact_cubeC.exists_bound_of_continuousOn hf.continuousOn
+  exact ⟨C, (ae_restrict_mem measurableSet_cube).mono fun x hx => hC x (cube_subset hx)⟩
+
+lemma memLp_cont {f : Cfg n → ℝ} (hf : Continuous f) : MemLp f 2 (μN n) := by
+  obtain ⟨C, hC⟩ := ae_bound_cont hf
+  exact MemLp.of_bound hf.aestronglyMeasurable C hC
+
+/-- An `L²` function times a continuous function is integrable on the cube. -/
+lemma int_mul_cont {Φ f : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (hf : Continuous f) :
+    Integrable (fun x => Φ x * f x) (μN n) := by
+  obtain ⟨C, hC⟩ := ae_bound_cont hf
+  exact (hΦ.integrable one_le_two).mul_bdd hf.aestronglyMeasurable hC
+
+lemma int_mul_L2 {Φ Ψ : Cfg n → ℝ} (hΦ : MemLp Φ 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n)) :
+    Integrable (fun x => Φ x * Ψ x) (μN n) :=
+  hΦ.integrable_mul hΨ
+
+lemma memLp_mul_cont {V Ψ : Cfg n → ℝ} (hV : Continuous V) (hΨ : MemLp Ψ 2 (μN n)) :
+    MemLp (fun x => V x * Ψ x) 2 (μN n) := by
+  obtain ⟨C, hC⟩ := ae_bound_cont hV
+  refine hΨ.of_le_mul (c := C) (hV.aestronglyMeasurable.mul hΨ.aestronglyMeasurable) ?_
+  filter_upwards [hC] with x hx
+  rw [norm_mul]
+  exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
+
+lemma continuous_dk_of_C1 {φ : Cfg n → ℝ} (hφ : ContDiff ℝ 1 φ) (k : Fin (n + 1)) :
+    Continuous (dk k φ) :=
+  (hφ.continuous_fderiv one_ne_zero).clm_apply continuous_const
+
+lemma dk_mul {a b : Cfg n → ℝ} (ha : Differentiable ℝ a) (hb : Differentiable ℝ b)
+    (k : Fin (n + 1)) (x : Cfg n) :
+    dk k (fun y => a y * b y) x = a x * dk k b x + dk k a x * b x := by
+  have h := fderiv_mul (ha x) (hb x)
+  simp only [dk]
+  rw [show (fun y => a y * b y) = a * b from rfl, h]
+  simp [mul_comm]
+
+/-! ### Test classes -/
+
+/-- A class of test functions for the weak `k`-th derivatives on the cube. -/
+structure TestFam (n : ℕ) where
+  /-- The admissible test functions for the `k`-th derivative. -/
+  T : Fin (n + 1) → (Cfg n → ℝ) → Prop
+  c1 : ∀ {k φ}, T k φ → ContDiff ℝ 1 φ
+  mul : ∀ {k θ φ}, ContDiff ℝ 1 θ → T k φ → T k (fun x => θ x * φ x)
+  pm : ∀ (σ : Equiv.Perm (Fin (n + 1))) {k φ}, T k φ → T (σ⁻¹ k) (fun y => φ (pm σ⁻¹ y))
+  cc : ∀ {k φ}, ContDiff ℝ 1 φ → tsupport φ ⊆ Cube n → T k φ
+
+/-- All `C¹` functions: Dirichlet walls. -/
+def TestFam.all (n : ℕ) : TestFam n where
+  T _ φ := ContDiff ℝ 1 φ
+  c1 h := h
+  mul hθ hφ := hθ.mul hφ
+  pm σ _ _ hφ := hφ.comp (contDiff_pm σ⁻¹)
+  cc h _ := h
+
+/-- `G` is the weak `k`-th derivative of `Φ` against the test class `𝒯`. -/
+def IsWDT (𝒯 : TestFam n) (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop :=
+  MemLp G 2 (μN n) ∧ ∀ φ, 𝒯.T k φ → ∫ x, Φ x * dk k φ x ∂μN n = -∫ x, G x * φ x ∂μN n
+
+namespace IsWDT
+
+variable {𝒯 : TestFam n} {k : Fin (n + 1)} {Φ Ψ G H : Cfg n → ℝ}
+
+lemma add (hΦ : MemLp Φ 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n)) (hG : IsWDT 𝒯 k Φ G)
+    (hH : IsWDT 𝒯 k Ψ H) : IsWDT 𝒯 k (fun x => Φ x + Ψ x) (fun x => G x + H x) := by
+  refine ⟨hG.1.add hH.1, fun φ hφ => ?_⟩
+  have hc := (𝒯.c1 hφ).continuous
+  have hd := continuous_dk_of_C1 (𝒯.c1 hφ) k
+  have e1 : ∫ x, (Φ x + Ψ x) * dk k φ x ∂μN n =
+      ∫ x, Φ x * dk k φ x ∂μN n + ∫ x, Ψ x * dk k φ x ∂μN n := by
+    rw [← integral_add (int_mul_cont hΦ hd) (int_mul_cont hΨ hd)]
+    congr 1; funext x; ring
+  have e2 : ∫ x, (G x + H x) * φ x ∂μN n = ∫ x, G x * φ x ∂μN n + ∫ x, H x * φ x ∂μN n := by
+    rw [← integral_add (int_mul_cont hG.1 hc) (int_mul_cont hH.1 hc)]
+    congr 1; funext x; ring
+  rw [e1, e2, hG.2 φ hφ, hH.2 φ hφ]; ring
+
+lemma const_mul (c : ℝ) (hG : IsWDT 𝒯 k Φ G) :
+    IsWDT 𝒯 k (fun x => c * Φ x) (fun x => c * G x) := by
+  refine ⟨hG.1.const_mul c, fun φ hφ => ?_⟩
+  have e1 : ∫ x, c * Φ x * dk k φ x ∂μN n = c * ∫ x, Φ x * dk k φ x ∂μN n := by
+    rw [← integral_const_mul]; congr 1; funext x; ring
+  have e2 : ∫ x, c * G x * φ x ∂μN n = c * ∫ x, G x * φ x ∂μN n := by
+    rw [← integral_const_mul]; congr 1; funext x; ring
+  rw [e1, e2, hG.2 φ hφ]; ring
+
+lemma sum {ι : Type*} (s : Finset ι) {Φs Gs : ι → Cfg n → ℝ}
+    (hΦ : ∀ i ∈ s, MemLp (Φs i) 2 (μN n)) (hG : ∀ i ∈ s, IsWDT 𝒯 k (Φs i) (Gs i)) :
+    MemLp (fun x => ∑ i ∈ s, Φs i x) 2 (μN n) ∧
+      IsWDT 𝒯 k (fun x => ∑ i ∈ s, Φs i x) (fun x => ∑ i ∈ s, Gs i x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    exact ⟨by exact MemLp.zero, by exact MemLp.zero, fun φ _ => by simp⟩
+  | insert a s ha ih =>
+    simp only [Finset.sum_insert ha]
+    have ih' := ih (fun i hi => hΦ i (Finset.mem_insert_of_mem hi))
+      (fun i hi => hG i (Finset.mem_insert_of_mem hi))
+    have h1 := hΦ a (Finset.mem_insert_self a s)
+    exact ⟨by exact h1.add ih'.1, add h1 ih'.1 (hG a (Finset.mem_insert_self a s)) ih'.2⟩
+
+/-- **Uniqueness of weak derivatives** (a.e. on the cube). -/
+lemma unique (hG : IsWDT 𝒯 k Φ G) (hH : IsWDT 𝒯 k Φ H) : G =ᵐ[μN n] H := by
+  have hint : Integrable (fun x => G x - H x) (μN n) :=
+    (hG.1.integrable one_le_two).sub (hH.1.integrable one_le_two)
+  have h0 : ∀ φ : Cfg n → ℝ, 𝒯.T k φ → ∫ x, φ x * (G x - H x) ∂μN n = 0 := by
+    intro φ hφ
+    have a := hG.2 φ hφ
+    have b := hH.2 φ hφ
+    have hc := (𝒯.c1 hφ).continuous
+    have e : ∫ x, φ x * (G x - H x) ∂μN n = ∫ x, G x * φ x ∂μN n - ∫ x, H x * φ x ∂μN n := by
+      rw [← integral_sub (int_mul_cont hG.1 hc) (int_mul_cont hH.1 hc)]
+      congr 1; funext x; ring
+    rw [e]; linarith
+  have h := isOpen_cube.ae_eq_zero_of_integral_contDiff_smul_eq_zero (μ := volume)
+    (f := fun x => G x - H x)
+    ((show IntegrableOn (fun x => G x - H x) (Cube n) volume from hint).locallyIntegrableOn)
+    (fun g hg _ hsupp => by
+      rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Cube n) fun x hx => by
+        rw [image_eq_zero_of_notMem_tsupport fun h => hx (hsupp h), zero_smul]]
+      exact h0 g (𝒯.cc (hg.of_le (by exact_mod_cast le_top)) hsupp))
+  filter_upwards [(ae_restrict_iff' measurableSet_cube).2 h] with x hx
+  exact sub_eq_zero.1 hx
+
+lemma congr_right {G' : Cfg n → ℝ} (h : IsWDT 𝒯 k Φ G) (hG : G =ᵐ[μN n] G') :
+    IsWDT 𝒯 k Φ G' := by
+  refine ⟨h.1.ae_eq hG, fun φ hφ => ?_⟩
+  rw [h.2 φ hφ]
+  congr 1
+  exact integral_congr_ae (by filter_upwards [hG] with x hx; rw [hx])
+
+/-- **The product rule** with a `C¹` function. -/
+lemma mul_C1 (h : IsWDT 𝒯 k Φ G) (hf : MemLp Φ 2 (μN n)) {ζ : Cfg n → ℝ}
+    (hζ : ContDiff ℝ 1 ζ) :
+    IsWDT 𝒯 k (fun x => ζ x * Φ x) (fun x => ζ x * G x + dk k ζ x * Φ x) := by
+  have hdζ := continuous_dk_of_C1 hζ k
+  refine ⟨(memLp_mul_cont hζ.continuous h.1).add (memLp_mul_cont hdζ hf), fun φ hφ => ?_⟩
+  have hφ1 := 𝒯.c1 hφ
+  have hd := continuous_dk_of_C1 hφ1 k
+  have hζφ : 𝒯.T k (fun x => ζ x * φ x) := 𝒯.mul hζ hφ
+  have h1 := h.2 _ hζφ
+  have hprod : ∀ x, dk k (fun y => ζ y * φ y) x = ζ x * dk k φ x + dk k ζ x * φ x :=
+    dk_mul (hζ.differentiable one_ne_zero) (hφ1.differentiable one_ne_zero) k
+  simp only [hprod] at h1
+  have i1 : Integrable (fun x => Φ x * (ζ x * dk k φ x)) (μN n) :=
+    int_mul_cont hf (hζ.continuous.mul hd)
+  have i2 : Integrable (fun x => Φ x * (dk k ζ x * φ x)) (μN n) :=
+    int_mul_cont hf (hdζ.mul hφ1.continuous)
+  have i3 : Integrable (fun x => G x * (ζ x * φ x)) (μN n) :=
+    int_mul_cont h.1 (hζ.continuous.mul hφ1.continuous)
+  have e1 : ∫ x, Φ x * (ζ x * dk k φ x + dk k ζ x * φ x) ∂μN n =
+      ∫ x, Φ x * (ζ x * dk k φ x) ∂μN n + ∫ x, Φ x * (dk k ζ x * φ x) ∂μN n := by
+    rw [← integral_add i1 i2]; exact integral_congr_ae (ae_of_all _ fun x => by ring)
+  rw [e1] at h1
+  have e2 : ∫ x, ζ x * Φ x * dk k φ x ∂μN n = ∫ x, Φ x * (ζ x * dk k φ x) ∂μN n :=
+    integral_congr_ae (ae_of_all _ fun x => by ring)
+  have e3 : ∫ x, (ζ x * G x + dk k ζ x * Φ x) * φ x ∂μN n =
+      ∫ x, G x * (ζ x * φ x) ∂μN n + ∫ x, Φ x * (dk k ζ x * φ x) ∂μN n := by
+    rw [← integral_add i3 i2]; exact integral_congr_ae (ae_of_all _ fun x => by ring)
+  rw [e2, e3]
+  linarith
+
+end IsWDT
+
+end DFT.Continuum.Line

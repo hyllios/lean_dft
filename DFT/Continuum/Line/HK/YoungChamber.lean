@@ -47,11 +47,8 @@ lemma measurableSet_PairS (s : Finset (Fin (n + 1) × Fin (n + 1))) :
   exact Finset.measurableSet_biInter s fun p _ => measurableSet_Hij _ _
 
 lemma IsWD.congr_right {k : Fin (n + 1)} {F G G' : Cfg n → ℝ} (h : IsWD k F G)
-    (hG : G =ᵐ[μN n] G') : IsWD k F G' := by
-  refine ⟨h.1.ae_eq hG, fun φ hφ => ?_⟩
-  rw [h.2 φ hφ]
-  congr 1
-  exact integral_congr_ae (by filter_upwards [hG] with x hx; rw [hx])
+    (hG : G =ᵐ[μN n] G') : IsWD k F G' :=
+  (isWD_iff_isWDT.1 h).congr_right hG
 
 /-- **Restriction to a pair-inequality set**, for functions vanishing linearly on each plane. -/
 theorem isWD_pairs_of_bound {F G : Cfg n → ℝ} {k : Fin (n + 1)} (hF : MemLp F 2 (μN n))
