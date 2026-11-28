@@ -91,15 +91,10 @@ lemma QMN_prodS (ν : PotM) (hg : H10 g) (hgc : Continuous g) (hn : ∫ t, g t ^
     QMN .bos 0 ν (prodS (n := n) g) = (n + 1) * QM ν hg := by
   rw [QMN_zero, kinW_prodS hg hn, rhoHat_prodS hg hgc hn, map_smul, smul_eq_mul, QM]; ring
 
-lemma norm_prodS (hn : ∫ t, g t ^ 2 ∂vol01 = 1) : ∫ x, prodS (n := n) g x ^ 2 ∂μN n = 1 := by
-  have := ip_prodS (n := n) hn
-  simp only [ip] at this
-  rw [← this]; simp_rw [sq]
-
 /-- **The product of a one-particle ground state is an `N`-boson ground state.** -/
 theorem isGSN_prodS (ν : PotM) (hg : H10 g) (hgc : Continuous g) (hn : ∫ t, g t ^ 2 ∂vol01 = 1)
     (hmin : QM ν hg = EM ν) : IsGSN .bos 0 ν (prodS (n := n) g) :=
-  ⟨prodS_memW hg hgc, norm_prodS hn, fun Ψ hΨ hΨn => by
+  ⟨prodS_memW hg hgc, integral_prodS_sq hn, fun Ψ hΨ hΨn => by
     rw [QMN_prodS ν hg hgc hn, hmin]; exact QMN_ge_EM ν hΨ hΨn⟩
 
 end prod
@@ -121,7 +116,7 @@ lemma QMN_isGSN {ν : PotM} {Φ : Cfg n → ℝ} (h : IsGSN .bos 0 ν Φ) :
     QMN .bos 0 ν Φ = (n + 1) * EM ν := by
   obtain ⟨g, hg, hgc, hn, hmin⟩ := exists_min_cont ν
   refine le_antisymm ?_ (QMN_ge_EM ν h.1 h.2.1)
-  have := h.2.2 _ (prodS_memW (n := n) hg hgc) (norm_prodS hn)
+  have := h.2.2 _ (prodS_memW (n := n) hg hgc) (integral_prodS_sq hn)
   rwa [QMN_prodS ν hg hgc hn, hmin] at this
 
 /-- **The density of an `N`-boson ground state is `N g²`, `g` a one-particle ground state.** -/

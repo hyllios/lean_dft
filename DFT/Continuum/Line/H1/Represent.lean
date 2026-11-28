@@ -58,19 +58,14 @@ lemma integral_LN_mul (v : C01) {F : Cfg n → ℝ} (hF : Continuous F) :
   change (∑ k, iccExt v (x k)) * F x = _
   rw [Finset.sum_mul]
 
-/-- **Bosonic `N`-representability**: `Π g(x_k)` is normalised with density `N g²`. -/
-theorem nrep_bos (hg : g ∈ SturmLiouville.Dom) (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) :
-    prodS (n := n) g ∈ Nst (setting .bos n w hw) ∧
-      ∀ v, dens (setting .bos n w hw) (prodS g) v = ∫ t, iccExt v t * ((n + 1) * g t ^ 2) ∂vol01 := by
-  have hgc := hg.1.continuous
+lemma dens_prodS (hgc : Continuous g) (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) (v : C01) :
+    ∫ x, LN n v x * (prodS g x * prodS g x) ∂μN n = ∫ t, iccExt v t * ((n + 1) * g t ^ 2) ∂vol01 := by
   have hsq : ∀ x : Cfg n, prodS g x * prodS g x = ∏ i, g (x i) ^ 2 := fun x => by
     simp only [prodS, ← Finset.prod_mul_distrib, sq]
-  have hip : ip (μ := μN n) (prodS g) (prodS g) = 1 := by
-    simp only [ip, hsq, integral_prod_cube (fun _ t => g t ^ 2), hnorm, Finset.prod_const_one]
-  refine ⟨⟨prodS_mem hg, hip⟩, fun v => ?_⟩
-  have hPc : Continuous fun x : Cfg n => prodS g x * prodS g x :=
-    (prodS_mem hg).1.continuous.mul (prodS_mem hg).1.continuous
-  change ∫ x, LN n v x * (prodS g x * prodS g x) ∂μN n = _
+  have hPc : Continuous fun x : Cfg n => prodS g x * prodS g x := by
+    have : Continuous (prodS (n := n) g) :=
+      continuous_finsetProd _ fun k _ => hgc.comp (continuous_apply k)
+    exact this.mul this
   rw [integral_LN_mul v hPc]
   have hk : ∀ k : Fin (n + 1), ∫ x, iccExt v (x k) * (prodS g x * prodS g x) ∂μN n =
       ∫ t, iccExt v t * g t ^ 2 ∂vol01 := fun k => by
@@ -87,6 +82,25 @@ theorem nrep_bos (hg : g ∈ SturmLiouville.Dom) (hnorm : ∫ t, g t ^ 2 ∂vol0
   rw [← integral_const_mul]
   push_cast
   exact integral_congr_ae (ae_of_all _ fun t => by ring)
+
+lemma ip_prodS (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) : ip (μ := μN n) (prodS g) (prodS g) = 1 := by
+  have hsq : ∀ x : Cfg n, prodS g x * prodS g x = ∏ i, g (x i) ^ 2 := fun x => by
+    simp only [prodS, ← Finset.prod_mul_distrib, sq]
+  simp only [ip, hsq, integral_prod_cube (fun _ t => g t ^ 2), hnorm, Finset.prod_const_one]
+
+lemma integral_prodS_sq (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) :
+    ∫ x, prodS (n := n) g x ^ 2 ∂μN n = 1 := by
+  have := ip_prodS (n := n) hnorm
+  simp only [ip] at this
+  rw [← this]; simp_rw [sq]
+
+/-- **Bosonic `N`-representability**: `Π g(x_k)` is normalised with density `N g²`. -/
+theorem nrep_bos (hg : g ∈ SturmLiouville.Dom) (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) :
+    prodS (n := n) g ∈ Nst (setting .bos n w hw) ∧
+      ∀ v, dens (setting .bos n w hw) (prodS g) v = ∫ t, iccExt v t * ((n + 1) * g t ^ 2) ∂vol01 := by
+  refine ⟨⟨prodS_mem hg, ip_prodS hnorm⟩, fun v => ?_⟩
+  change ∫ x, LN n v x * (prodS g x * prodS g x) ∂μN n = _
+  exact dens_prodS hg.1.continuous hnorm v
 
 end bos
 
@@ -211,6 +225,26 @@ lemma integral_LN_slater (v : C01) :
     nsmul_eq_mul]
 
 end slater
+
+/-- A normalised Slater determinant of continuous orthonormal orbitals has density `Σ φⱼ²`. -/
+lemma slater_normalised {φ : Fin (n + 1) → ℝ → ℝ} (hφc : ∀ j, Continuous (φ j))
+    (hon : ∀ i j, ∫ t, φ i t * φ j t ∂vol01 = if i = j then 1 else 0) :
+    ∫ x, ((√(n + 1).factorial)⁻¹ • slater φ) x ^ 2 ∂μN n = 1 ∧
+      ∀ v : C01, ∫ x, LN n v x * (((√(n + 1).factorial)⁻¹ • slater φ) x) ^ 2 ∂μN n =
+        ∫ t, iccExt v t * ∑ j, φ j t ^ 2 ∂vol01 := by
+  have hfac : (0 : ℝ) < ((n + 1).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
+  set c := (√((n + 1).factorial : ℝ))⁻¹
+  have hc2 : c ^ 2 * ((n + 1).factorial : ℝ) = 1 := by
+    simp only [c]; rw [inv_pow, Real.sq_sqrt hfac.le, inv_mul_cancel₀ hfac.ne']
+  refine ⟨?_, fun v => ?_⟩
+  · simp only [Pi.smul_apply, smul_eq_mul, mul_pow]
+    rw [integral_const_mul, show (fun x => slater φ x ^ 2) = fun x => slater φ x * slater φ x
+      from funext fun x => sq _, integral_slater_sq hφc hon, hc2]
+  · simp only [Pi.smul_apply, smul_eq_mul, mul_pow]
+    rw [show (fun x => LN n v x * (c ^ 2 * slater φ x ^ 2)) =
+      fun x => c ^ 2 * (LN n v x * (slater φ x * slater φ x)) from funext fun x => by ring,
+      integral_const_mul, integral_LN_slater hφc hon, ← mul_assoc, hc2, one_mul]
+
 
 /-! ### Real Harriman orbitals -/
 
@@ -383,24 +417,18 @@ theorem nrep_fer (hg : g ∈ SturmLiouville.Dom) (hnorm : ∫ t, g t ^ 2 ∂vol0
   have hsum : ∀ t, ∑ j, φ j t ^ 2 = N * g t ^ 2 := fun t => by
     simp only [φ, mul_pow, ← Finset.mul_sum]
     rw [e.sum_comp (fun a => eH a (cumF g t) ^ 2), sum_eH_sq]; ring
-  have hfac : (0 : ℝ) < (Nat.factorial N : ℝ) := by exact_mod_cast Nat.factorial_pos N
-  set c := (√(Nat.factorial N : ℝ))⁻¹
-  have hc2 : c * c * (Nat.factorial N : ℝ) = 1 := by
-    simp only [c]; rw [← mul_inv, Real.mul_self_sqrt hfac.le, inv_mul_cancel₀ hfac.ne']
+  set c := (√((n + 1).factorial : ℝ))⁻¹
+  obtain ⟨hn1, hd1⟩ := slater_normalised hφc hon
   have hD : c • slater φ ∈ DomF n := (DomF n).smul_mem c (slater_mem hφD)
   refine ⟨c • slater φ, ⟨hD, ?_⟩, fun v => ?_⟩
   · change ∫ x, (c • slater φ) x * (c • slater φ) x ∂μN n = 1
-    simp only [Pi.smul_apply, smul_eq_mul]
-    rw [show (fun x => c * slater φ x * (c * slater φ x)) =
-      fun x => (c * c) * (slater φ x * slater φ x) from funext fun x => by ring,
-      integral_const_mul, integral_slater_sq hφc hon, hc2]
+    simpa only [sq] using hn1
   · change ∫ x, LN n v x * ((c • slater φ) x * (c • slater φ) x) ∂μN n = _
-    simp only [Pi.smul_apply, smul_eq_mul]
-    rw [show (fun x => LN n v x * (c * slater φ x * (c * slater φ x))) =
-      fun x => (c * c) * (LN n v x * (slater φ x * slater φ x)) from funext fun x => by ring,
-      integral_const_mul, integral_LN_slater hφc hon, ← mul_assoc, hc2, one_mul]
+    have := hd1 v
+    simp only [sq] at this
+    rw [this]
     refine integral_congr_ae (ae_of_all _ fun t => ?_)
-    simp only
+    simp only [← sq]
     rw [hsum t]
     simp only [N]
     push_cast

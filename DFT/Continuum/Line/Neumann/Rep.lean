@@ -96,10 +96,6 @@ lemma prodS_memN (hg : H1N g) (hgc : Continuous g) : prodS (n := n) g ∈ DomN .
   rw [one_mul]
   exact Equiv.prod_comp σ fun i => g (x i)
 
-lemma integral_prodS_sq (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) :
-    ∫ x, prodS (n := n) g x ^ 2 ∂μN n = 1 := by
-  rw [prodS_eq_tens, integral_tens_sq]; simp [hnorm]
-
 lemma kinN_prodS (hg : H1N g) (hgc : Continuous g) (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) :
     kinN (prodS (n := n) g) = (n + 1) * kinM g := by
   have hk : ∀ k : Fin (n + 1), ∫ x, dWN k (prodS (n := n) g) x * dWN k (prodS g) x ∂μN n =

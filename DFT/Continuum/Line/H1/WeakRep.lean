@@ -212,36 +212,6 @@ lemma prodS_memW (hg : H10 g) (hgc : Continuous g) : prodS (n := n) g ∈ DomW .
   simp only [prodS, pm, ch_bos, one_mul]
   exact Equiv.prod_comp σ fun i => g (x i)
 
-lemma dens_prodS (hgc : Continuous g) (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) (v : C01) :
-    ∫ x, LN n v x * (prodS g x * prodS g x) ∂μN n = ∫ t, iccExt v t * ((n + 1) * g t ^ 2) ∂vol01 := by
-  have hsq : ∀ x : Cfg n, prodS g x * prodS g x = ∏ i, g (x i) ^ 2 := fun x => by
-    simp only [prodS, ← Finset.prod_mul_distrib, sq]
-  have hPc : Continuous fun x : Cfg n => prodS g x * prodS g x := by
-    have : Continuous (prodS (n := n) g) :=
-      continuous_finsetProd _ fun k _ => hgc.comp (continuous_apply k)
-    exact this.mul this
-  rw [integral_LN_mul v hPc]
-  have hk : ∀ k : Fin (n + 1), ∫ x, iccExt v (x k) * (prodS g x * prodS g x) ∂μN n =
-      ∫ t, iccExt v t * g t ^ 2 ∂vol01 := fun k => by
-    have e : (fun x : Cfg n => iccExt v (x k) * (prodS g x * prodS g x)) = fun x =>
-        ∏ i, (if i = k then fun t => iccExt v t * g t ^ 2 else fun t => g t ^ 2) (x i) := by
-      funext x
-      rw [hsq, ← prod_ite_mul k (fun i => iccExt v (x i)) (fun i => g (x i) ^ 2)]
-      exact Finset.prod_congr rfl fun i _ => by split_ifs with h <;> simp [h]
-    rw [e, integral_prod_cube]
-    simp only [apply_ite (fun f : ℝ → ℝ => ∫ t, f t ∂vol01), hnorm]
-    rw [Finset.prod_eq_single k (fun i _ hi => ite_eq_right hi)
-      (fun h => absurd (Finset.mem_univ k) h), ite_eq_left rfl]
-  simp only [hk, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  rw [← integral_const_mul]
-  push_cast
-  exact integral_congr_ae (ae_of_all _ fun t => by ring)
-
-lemma ip_prodS (hnorm : ∫ t, g t ^ 2 ∂vol01 = 1) : ip (μ := μN n) (prodS g) (prodS g) = 1 := by
-  have hsq : ∀ x : Cfg n, prodS g x * prodS g x = ∏ i, g (x i) ^ 2 := fun x => by
-    simp only [prodS, ← Finset.prod_mul_distrib, sq]
-  simp only [ip, hsq, integral_prod_cube (fun _ t => g t ^ 2), hnorm, Finset.prod_const_one]
-
 end bos
 
 /-! ### Fermions: Harriman orbitals of an `H¹₀` function -/
@@ -333,24 +303,17 @@ lemma nrepW_cont {τ : Stat} (hg : H10 g) (hgc : Continuous g) (hnorm : ∫ t, g
   · refine ⟨prodS g, ⟨prodS_memW hg hgc, ip_prodS hnorm⟩, fun v => ?_⟩
     exact dens_prodS hgc hnorm v
   · obtain ⟨φ, hφH, hφc, hon, hsum⟩ := harriman (n := n) hg hgc hnorm
-    have hfac : (0 : ℝ) < (Nat.factorial (n + 1) : ℝ) := by
-      exact_mod_cast Nat.factorial_pos (n + 1)
-    set c := (√(Nat.factorial (n + 1) : ℝ))⁻¹
-    have hc2 : c * c * (Nat.factorial (n + 1) : ℝ) = 1 := by
-      simp only [c]; rw [← mul_inv, Real.mul_self_sqrt hfac.le, inv_mul_cancel₀ hfac.ne']
+    set c := (√((n + 1).factorial : ℝ))⁻¹
+    obtain ⟨hn1, hd1⟩ := slater_normalised hφc hon
     have hD : c • slater φ ∈ DomW .fer n := (DomW .fer n).smul_mem c (slater_memW hφH hφc)
     refine ⟨c • slater φ, ⟨hD, ?_⟩, fun v => ?_⟩
     · change ∫ x, (c • slater φ) x * (c • slater φ) x ∂μN n = 1
-      simp only [Pi.smul_apply, smul_eq_mul]
-      rw [show (fun x => c * slater φ x * (c * slater φ x)) =
-        fun x => (c * c) * (slater φ x * slater φ x) from funext fun x => by ring,
-        integral_const_mul, integral_slater_sq hφc hon, hc2]
+      simpa only [sq] using hn1
     · change ∫ x, LN n v x * ((c • slater φ) x * (c • slater φ) x) ∂μN n = _
-      simp only [Pi.smul_apply, smul_eq_mul]
-      rw [show (fun x => LN n v x * (c * slater φ x * (c * slater φ x))) =
-        fun x => (c * c) * (LN n v x * (slater φ x * slater φ x)) from funext fun x => by ring,
-        integral_const_mul, integral_LN_slater hφc hon, ← mul_assoc, hc2, one_mul]
-      exact integral_congr_ae (ae_of_all _ fun t => by simp only [hsum t])
+      have := hd1 v
+      simp only [sq] at this
+      rw [this]
+      exact integral_congr_ae (ae_of_all _ fun t => by simp only [← sq, hsum t])
 
 /-- **`N`-representability on `H¹₀`**: for `g ∈ H¹₀(0, 1)` with `∫ g² = 1`, the density `N g²`
 is the density of a normalised `H¹₀` state, bosonic or fermionic. -/
