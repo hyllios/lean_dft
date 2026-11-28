@@ -297,61 +297,6 @@ theorem norm_TG_sub_le (hw : Continuous w) {A B : Cfg n → ℝ} (hA : A ∈ Dom
 
 /-! ### Helpers for the limit of the truncations -/
 
-/-- If `K ≤ ε A + B / ε` for all `ε > 0` (`A, B ≥ 0`), then `K ≤ 2 √(A B)`. -/
-lemma le_two_sqrt_of_forall {K A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
-    (h : ∀ ε > 0, K ≤ ε * A + B / ε) : K ≤ 2 * √(A * B) := by
-  rcases hA.eq_or_lt with hA0 | hApos
-  · -- `A = 0`: `K ≤ B / ε` for all `ε`
-    rw [← hA0, zero_mul, Real.sqrt_zero, mul_zero]
-    refine le_of_forall_pos_lt_add fun δ hδ => ?_
-    have := h ((B + 1) / δ) (by positivity)
-    rw [← hA0, mul_zero, zero_add, div_div_eq_mul_div] at this
-    have hlt : B * δ / (B + 1) < δ := by
-      rw [div_lt_iff₀ (by positivity)]; nlinarith
-    linarith
-  rcases hB.eq_or_lt with hB0 | hBpos
-  · rw [← hB0, mul_zero, Real.sqrt_zero, mul_zero]
-    refine le_of_forall_pos_lt_add fun δ hδ => ?_
-    have := h (δ / (A + 1)) (by positivity)
-    rw [← hB0, zero_div, add_zero] at this
-    have hlt : δ / (A + 1) * A < δ := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]; nlinarith
-    linarith
-  · set ε := √(B / A)
-    have hε : 0 < ε := Real.sqrt_pos.2 (by positivity)
-    have h1 := h ε hε
-    have e1 : ε * A = √(A * B) := by
-      simp only [ε]
-      rw [← Real.sqrt_sq hApos.le, ← Real.sqrt_mul (by positivity), Real.sqrt_sq hApos.le]
-      congr 1; field_simp
-    have e2 : B / ε = √(A * B) := by
-      rw [div_eq_iff hε.ne', ← e1]
-      simp only [ε]
-      rw [mul_comm (√(B / A)) A, mul_assoc, Real.mul_self_sqrt (by positivity)]
-      field_simp
-    linarith
-
-/-- **Cauchy–Schwarz on the cube of the other particles.** -/
-lemma integral_abs_mul_le {a b : (Fin n → ℝ) → ℝ} (ha : Continuous a) (hb : Continuous b) :
-    ∫ y in Cube' n, |a y * b y| ≤ √((∫ y in Cube' n, a y ^ 2) * ∫ y in Cube' n, b y ^ 2) := by
-  have hA : 0 ≤ ∫ y in Cube' n, a y ^ 2 := integral_nonneg fun _ => sq_nonneg _
-  have hB : 0 ≤ ∫ y in Cube' n, b y ^ 2 := integral_nonneg fun _ => sq_nonneg _
-  have := le_two_sqrt_of_forall (K := 2 * ∫ y in Cube' n, |a y * b y|) hA hB fun ε hε => by
-    have i1 : IntegrableOn (fun y => |a y * b y|) (Cube' n) := integrableOn_cube' (by fun_prop)
-    have i2 : IntegrableOn (fun y => a y ^ 2) (Cube' n) := integrableOn_cube' (by fun_prop)
-    have i3 : IntegrableOn (fun y => b y ^ 2) (Cube' n) := integrableOn_cube' (by fun_prop)
-    rw [← integral_const_mul, ← integral_const_mul, ← integral_div,
-      ← integral_add (i2.const_mul ε) (i3.div_const ε)]
-    refine integral_mono (i1.const_mul 2) ((i2.const_mul ε).add (i3.div_const ε)) fun y => ?_
-    have h := sq_nonneg (ε * |a y| - |b y|)
-    rw [abs_mul]
-    have e : ε * a y ^ 2 + b y ^ 2 / ε - 2 * (|a y| * |b y|) =
-        (ε * |a y| - |b y|) ^ 2 / ε := by
-      field_simp; rw [← sq_abs (a y), ← sq_abs (b y)]; ring
-    have : 0 ≤ (ε * |a y| - |b y|) ^ 2 / ε := by positivity
-    linarith
-  linarith
-
 lemma abs_smd_le {d : ℕ} (m : Fin d → ℕ) (x : Fin d → ℝ) : |smd m x| ≤ √2 ^ d := by
   rw [smd, Finset.abs_prod]
   calc ∏ j, |sn (m j + 1) (x j)| ≤ ∏ _j : Fin d, √2 :=
@@ -381,7 +326,9 @@ variable {m : ℕ} {w : Cfg (m + 1) → ℝ}
 lemma integrable_rX (ρ : Measure ℝ) [IsMeas01 ρ] {X : Cfg (m + 1) → ℝ} (hX : Continuous X)
     {CX : ℝ} (hCX : ∀ x, |X x| ≤ CX) : Integrable (rX ρ X) vol01 := by
   have hF : ∀ j : Fin (m + 1), Integrable (fun p : ℝ × ℝ => hP X j p.1 p.2) (ρ.prod vol01) :=
-    fun j => integrable_bdd_cont (C := CX ^ 2) (continuous_hP hX j) fun p => abs_hP_le hCX j _ _
+    fun j => integrable_bdd_cont (C := CX ^ 2) (continuous_hQ (hX.pow 2) j) fun p =>
+      abs_hQ_le_of_forall (fun x => by
+        rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (hCX x) 2) j _ _
   exact (integrable_finsetSum _ fun j _ => (hF j).integral_prod_right).const_mul _
 
 /-- `∫ |X² - X'²|(t, y) dy ≤ √(S(X - X') S(X + X')) / N` for continuous states. -/

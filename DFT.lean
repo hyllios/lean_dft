@@ -29,6 +29,7 @@ import DFT.Continuum.Line.GroundState.WeakHK
 import DFT.Continuum.Line.H1.Closure
 import DFT.Continuum.Line.H1.Complete
 import DFT.Continuum.Line.H1.Density
+import DFT.Continuum.Line.H1.Marginal
 import DFT.Continuum.Line.H1.Represent
 import DFT.Continuum.Line.H1.Test
 import DFT.Continuum.Line.H1.Weak

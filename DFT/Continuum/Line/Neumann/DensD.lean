@@ -3,6 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
+import DFT.Continuum.Line.H1.Marginal
 import DFT.Continuum.Line.Neumann.Dens
 
 /-!
@@ -119,12 +120,6 @@ lemma snd_ae_eq {e : H1E} {g : ℝ → ℝ} (hg : Integrable g vol01)
   simpa [sub_eq_zero] using ht
 
 /-! ### Marginals -/
-
-/-- The marginal `∫ F(t, y) dy`. -/
-noncomputable def mF (F : Cfg n → ℝ) (t : ℝ) : ℝ := ∫ y in Cube' n, F (Fin.cons t y)
-
-lemma integrable_mF {F : Cfg n → ℝ} (hF : Integrable F (μN n)) : Integrable (mF F) vol01 :=
-  (integrable_cons_prod hF).integral_prod_left
 
 lemma sq_integral_le_of_prob {ν : Measure (Fin n → ℝ)} [IsFiniteMeasure ν] (hν : ν univ = 1)
     {f : (Fin n → ℝ) → ℝ} (hf : Integrable f ν) (hf2 : Integrable (fun y => f y ^ 2) ν) :

@@ -3,6 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
+import DFT.Continuum.Line.H1.Marginal
 import DFT.Continuum.Line.MeasurePotential.NEL
 
 /-!
@@ -203,39 +204,9 @@ section fubini
 
 variable {m : ℕ}
 
-instance isFiniteMeasure_cube' : IsFiniteMeasure (volume.restrict (Cube' m)) :=
-  isFiniteMeasure_restrict.2 (by rw [volume_cube']; exact ENNReal.one_ne_top)
-
 /-- `h_j(t, u) = ∫ X(t, (z with u in slot j))² dz`. -/
-noncomputable def hP (X : Cfg (m + 1) → ℝ) (j : Fin (m + 1)) (t u : ℝ) : ℝ :=
-  ∫ z in Cube' m, X (Fin.cons t (Fin.insertNth j u z)) ^ 2
-
-lemma continuous_hP {X : Cfg (m + 1) → ℝ} (hX : Continuous X) (j : Fin (m + 1)) :
-    Continuous fun p : ℝ × ℝ => hP X j p.1 p.2 := by
-  have hae : Cube' m =ᵐ[volume] Icc (0 : Fin m → ℝ) 1 :=
-    Measure.univ_pi_Ioo_ae_eq_Icc (μ := fun _ : Fin m => (volume : Measure ℝ)) (f := 0) (g := 1)
-  have e : ∀ p : ℝ × ℝ, hP X j p.1 p.2 =
-      ∫ z in Icc (0 : Fin m → ℝ) 1, X (Fin.cons p.1 (Fin.insertNth j p.2 z)) ^ 2 :=
-    fun p => setIntegral_congr_set hae
-  simp only [e]
-  exact continuous_parametric_integral_of_continuous
-    (f := fun (p : ℝ × ℝ) (z : Fin m → ℝ) => X (Fin.cons p.1 (Fin.insertNth j p.2 z)) ^ 2)
-    (by fun_prop) isCompact_Icc
-
-/-- `hP X j · u` is continuous in the first variable. -/
-lemma continuous_hP_left {X : Cfg (m + 1) → ℝ} (hX : Continuous X) (j : Fin (m + 1)) (u : ℝ) :
-    Continuous fun t => hP X j t u :=
-  (continuous_hP hX j).comp (f := fun t : ℝ => (t, u)) (continuous_id.prodMk continuous_const)
-
-lemma abs_hP_le {X : Cfg (m + 1) → ℝ} {C : ℝ} (hC : ∀ x, |X x| ≤ C) (j : Fin (m + 1)) (t u : ℝ) :
-    |hP X j t u| ≤ C ^ 2 := by
-  rw [hP, ← Real.norm_eq_abs]
-  calc ‖∫ z in Cube' m, X (Fin.cons t (Fin.insertNth j u z)) ^ 2‖
-      ≤ C ^ 2 * (volume.restrict (Cube' m)).real univ :=
-        norm_integral_le_of_norm_le_const (ae_of_all _ fun z => by
-          rw [Real.norm_eq_abs, abs_pow]
-          exact pow_le_pow_left₀ (abs_nonneg _) (hC _) 2)
-    _ = C ^ 2 := by simp [measureReal_def, volume_cube']
+noncomputable abbrev hP (X : Cfg (m + 1) → ℝ) (j : Fin (m + 1)) (t u : ℝ) : ℝ :=
+  hQ (fun x => X x ^ 2) j t u
 
 /-- The density of `T_X` against `ρ`: `r(u) = N Σ_j ∫ h_j(t, u) dρ(t)`. -/
 noncomputable def rX (ρ : Measure ℝ) (X : Cfg (m + 1) → ℝ) (u : ℝ) : ℝ :=
@@ -248,34 +219,11 @@ lemma integrable_bdd_cont {α : Type*} [TopologicalSpace α] [MeasurableSpace α
     rw [Real.norm_eq_abs]; exact hC a)
 
 /-- `T_X f(t) = N Σ_j ∫ f(u) h_j(t, u) du`. -/
-lemma TX_eq {X : Cfg (m + 1) → ℝ} (hX : Continuous X) {CX : ℝ} (hCX : ∀ x, |X x| ≤ CX)
-    {f : ℝ → ℝ} (hf : Continuous f) {Cf : ℝ} (hCf : ∀ t, |f t| ≤ Cf) (t : ℝ) :
-    TX X f t = ((m + 1 : ℕ) + 1) * ∑ j, ∫ u in Ioo (0 : ℝ) 1, f u * hP X j t u := by
-  rw [TX]
-  congr 1
-  have hint : ∀ j : Fin (m + 1), IntegrableOn (fun y : Fin (m + 1) → ℝ =>
-      X (Fin.cons t y) ^ 2 * f (y j)) (Cube' (m + 1)) := fun j =>
-    integrableOn_cube' (by fun_prop)
-  simp only [Finset.mul_sum]
-  rw [integral_finsetSum _ fun j _ => hint j]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  have hc : Continuous fun y : Cfg m => X (Fin.cons t y) ^ 2 * f (y j) := by fun_prop
-  change ∫ y, X (Fin.cons t y) ^ 2 * f (y j) ∂μN m = _
-  rw [integral_cube_insertNth hc j]
-  simp only [Fin.insertNth_apply_same]
-  -- swap the two integrals
-  have hCX0 : 0 ≤ CX := (abs_nonneg _).trans (hCX 0)
-  have hF : Integrable (Function.uncurry fun (z : Fin m → ℝ) (u : ℝ) =>
-      X (Fin.cons t (Fin.insertNth j u z)) ^ 2 * f u)
-      ((volume.restrict (Cube' m)).prod (volume.restrict (Ioo (0 : ℝ) 1))) :=
-    integrable_bdd_cont (C := CX ^ 2 * Cf) (by fun_prop) fun p => by
-      simp only [Function.uncurry, abs_mul, abs_pow]
-      exact mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) (hCX _) 2) (hCf _) (abs_nonneg _)
-        (by positivity)
-  rw [integral_integral_swap hF]
-  refine setIntegral_congr_fun measurableSet_Ioo fun u _ => ?_
-  rw [hP, ← integral_const_mul]
-  congr 1; funext z; ring
+lemma TX_eq {X : Cfg (m + 1) → ℝ} (hX : Continuous X) {f : ℝ → ℝ} (hf : Continuous f) (t : ℝ) :
+    TX X f t = ((m + 1 : ℕ) + 1) * ∑ j, ∫ u, f u * hP X j t u ∂vol01 := by
+  have h := mF_mulG (F := fun x => X x ^ 2) (hX.pow 2) hf t
+  simp only [mF, Fin.cons_succ] at h
+  rw [TX, h]
 
 /-- **Fubini for the pair-density operator**: `∫ T_X f dρ = ∫ f r`. -/
 theorem intCLM_TXP (ρ : Measure ℝ) [IsMeas01 ρ] {X : Cfg (m + 1) → ℝ} (hX : Continuous X)
@@ -284,16 +232,20 @@ theorem intCLM_TXP (ρ : Measure ℝ) [IsMeas01 ρ] {X : Cfg (m + 1) → ℝ} (h
     intCLM ρ (TXP hX hf) = ∫ u, f u * rX ρ X u ∂vol01 := by
   have hCX0 : 0 ≤ CX := (abs_nonneg _).trans (hCX 0)
   have hCf0 : 0 ≤ Cf := (abs_nonneg _).trans (hCf 0)
+  have hb : ∀ {Y : Cfg (m + 1) → ℝ}, (∀ x, |Y x| ≤ CX) → ∀ j t u, |hP Y j t u| ≤ CX ^ 2 :=
+    fun hY j t u => abs_hQ_le_of_forall (fun x => by
+      rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (hY x) 2) j t u
   rw [intCLM_apply]
   rw [integral_congr_ae ((IsMeas01.ae_mem ρ).mono fun t ht => by
-    rw [ext_TXP hX hf ht, TX_eq hX hCX hf hCf t])]
+    rw [ext_TXP hX hf ht, TX_eq hX hf t])]
   -- the integrand `f(u) h_j(t, u)` on `ρ × du`
   have hFj : ∀ j : Fin (m + 1), Integrable (fun p : ℝ × ℝ => f p.2 * hP X j p.1 p.2)
       (ρ.prod vol01) := fun j =>
-    integrable_bdd_cont (C := Cf * CX ^ 2) ((hf.comp continuous_snd).mul (continuous_hP hX j))
+    integrable_bdd_cont (C := Cf * CX ^ 2)
+      ((hf.comp continuous_snd).mul (continuous_hQ (hX.pow 2) j))
       fun p => by
         rw [abs_mul]
-        exact mul_le_mul (hCf _) (abs_hP_le hCX j _ _) (abs_nonneg _) hCf0
+        exact mul_le_mul (hCf _) (hb hCX j _ _) (abs_nonneg _) hCf0
   have hin : ∀ j : Fin (m + 1), Integrable (fun t => ∫ u, f u * hP X j t u ∂vol01) ρ := fun j =>
     (hFj j).integral_prod_left
   rw [integral_const_mul, integral_finsetSum _ fun j _ => hin j]
@@ -308,47 +260,6 @@ theorem intCLM_TXP (ρ : Measure ℝ) [IsMeas01 ρ] {X : Cfg (m + 1) → ℝ} (h
   simp only [rX, integral_const_mul, Finset.mul_sum]
   ring_nf
 
-/-- `∫ |h_j(t, ·) - h'_j(t, ·)| ≤ ∫ |X² - X'²|(t, y) dy`. -/
-lemma integral_abs_hP_sub_le {X X' : Cfg (m + 1) → ℝ} (hX : Continuous X) (hX' : Continuous X')
-    {CX : ℝ} (hCX : ∀ x, |X x| ≤ CX) (hCX' : ∀ x, |X' x| ≤ CX) (j : Fin (m + 1)) (t : ℝ) :
-    ∫ u, |hP X j t u - hP X' j t u| ∂vol01 ≤
-      ∫ y in Cube' (m + 1), |X (Fin.cons t y) ^ 2 - X' (Fin.cons t y) ^ 2| := by
-  have hCX0 : 0 ≤ CX := (abs_nonneg _).trans (hCX 0)
-  have hpt : ∀ u, |hP X j t u - hP X' j t u| ≤
-      ∫ z in Cube' m, |X (Fin.cons t (Fin.insertNth j u z)) ^ 2 -
-        X' (Fin.cons t (Fin.insertNth j u z)) ^ 2| := fun u => by
-    rw [hP, hP, ← integral_sub (integrableOn_cube' (by fun_prop))
-      (integrableOn_cube' (by fun_prop))]
-    exact abs_integral_le_integral_abs
-  have hc : Continuous fun y : Cfg m => |X (Fin.cons t y) ^ 2 - X' (Fin.cons t y) ^ 2| := by
-    fun_prop
-  have hF : Integrable (Function.uncurry fun (z : Fin m → ℝ) (u : ℝ) =>
-      |X (Fin.cons t (Fin.insertNth j u z)) ^ 2 - X' (Fin.cons t (Fin.insertNth j u z)) ^ 2|)
-      ((volume.restrict (Cube' m)).prod (volume.restrict (Ioo (0 : ℝ) 1))) :=
-    integrable_bdd_cont (C := 2 * CX ^ 2) (by fun_prop) fun p => by
-      simp only [Function.uncurry, abs_abs]
-      have h1 := pow_le_pow_left₀ (abs_nonneg _) (hCX (Fin.cons t (Fin.insertNth j p.2 p.1))) 2
-      have h2 := pow_le_pow_left₀ (abs_nonneg _) (hCX' (Fin.cons t (Fin.insertNth j p.2 p.1))) 2
-      rw [sq_abs] at h1 h2
-      rw [abs_le]; constructor <;> nlinarith [sq_nonneg (X (Fin.cons t (Fin.insertNth j p.2 p.1))),
-        sq_nonneg (X' (Fin.cons t (Fin.insertNth j p.2 p.1)))]
-  have hR : ∫ y in Cube' (m + 1), |X (Fin.cons t y) ^ 2 - X' (Fin.cons t y) ^ 2| =
-      ∫ u in Ioo (0 : ℝ) 1, ∫ z in Cube' m, |X (Fin.cons t (Fin.insertNth j u z)) ^ 2 -
-        X' (Fin.cons t (Fin.insertNth j u z)) ^ 2| := by
-    change ∫ y, |X (Fin.cons t y) ^ 2 - X' (Fin.cons t y) ^ 2| ∂μN m = _
-    rw [integral_cube_insertNth hc j, integral_integral_swap hF]
-  rw [hR]
-  have hi1 : Integrable (fun u => |hP X j t u - hP X' j t u|) vol01 :=
-    integrable_bdd_cont (C := 2 * CX ^ 2) (by
-      have h1 := continuous_hP hX j; have h2 := continuous_hP hX' j
-      exact ((h1.comp (Continuous.prodMk continuous_const continuous_id)).sub
-        (h2.comp (Continuous.prodMk continuous_const continuous_id))).abs) fun u => by
-      rw [abs_abs]
-      have h1 := abs_hP_le hCX j t u; have h2 := abs_hP_le hCX' j t u
-      calc |hP X j t u - hP X' j t u| ≤ |hP X j t u| + |hP X' j t u| := abs_sub _ _
-        _ ≤ 2 * CX ^ 2 := by linarith
-  exact integral_mono hi1 hF.integral_prod_right hpt
-
 /-- **The densities of nearby states are `L¹`-close**:
 `∫ |r_X - r_{X'}| ≤ N n ρ([0,1]) sup_t ∫ |X² - X'²|(t, y) dy`. -/
 theorem integral_abs_rX_sub_le (ρ : Measure ℝ) [IsMeas01 ρ] {X X' : Cfg (m + 1) → ℝ}
@@ -358,30 +269,35 @@ theorem integral_abs_rX_sub_le (ρ : Measure ℝ) [IsMeas01 ρ] {X X' : Cfg (m +
       ∫ y in Cube' (m + 1), |X (Fin.cons t y) ^ 2 - X' (Fin.cons t y) ^ 2| ≤ K) :
     ∫ u, |rX ρ X u - rX ρ X' u| ∂vol01 ≤ ((m + 1 : ℕ) + 1) * (m + 1) * (ρ.real univ * K) := by
   have hCX0 : 0 ≤ CX := (abs_nonneg _).trans (hCX 0)
+  have hb : ∀ {Y : Cfg (m + 1) → ℝ}, (∀ x, |Y x| ≤ CX) → ∀ j t u, |hP Y j t u| ≤ CX ^ 2 :=
+    fun hY j t u => abs_hQ_le_of_forall (fun x => by
+      rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (hY x) 2) j t u
   set N : ℝ := (m + 1 : ℕ) + 1
   have hN : 0 ≤ N := by positivity
   have hD : ∀ j : Fin (m + 1), Integrable (fun p : ℝ × ℝ => |hP X j p.1 p.2 - hP X' j p.1 p.2|)
       (ρ.prod vol01) := fun j =>
-    integrable_bdd_cont (C := 2 * CX ^ 2) ((continuous_hP hX j).sub (continuous_hP hX' j)).abs
+    integrable_bdd_cont (C := 2 * CX ^ 2)
+      ((continuous_hQ (hX.pow 2) j).sub (continuous_hQ (hX'.pow 2) j)).abs
       fun p => by
         rw [abs_abs]
-        have h1 := abs_hP_le hCX j p.1 p.2; have h2 := abs_hP_le hCX' j p.1 p.2
+        have h1 := hb hCX j p.1 p.2; have h2 := hb hCX' j p.1 p.2
         calc _ ≤ |hP X j p.1 p.2| + |hP X' j p.1 p.2| := abs_sub _ _
           _ ≤ 2 * CX ^ 2 := by linarith
   have hd : ∀ j : Fin (m + 1), Integrable (fun p : ℝ × ℝ => hP X j p.1 p.2 - hP X' j p.1 p.2)
       (ρ.prod vol01) := fun j =>
-    integrable_bdd_cont (C := 2 * CX ^ 2) ((continuous_hP hX j).sub (continuous_hP hX' j))
+    integrable_bdd_cont (C := 2 * CX ^ 2)
+      ((continuous_hQ (hX.pow 2) j).sub (continuous_hQ (hX'.pow 2) j))
       fun p => by
-        have h1 := abs_hP_le hCX j p.1 p.2; have h2 := abs_hP_le hCX' j p.1 p.2
+        have h1 := hb hCX j p.1 p.2; have h2 := hb hCX' j p.1 p.2
         calc _ ≤ |hP X j p.1 p.2| + |hP X' j p.1 p.2| := abs_sub _ _
           _ ≤ 2 * CX ^ 2 := by linarith
   -- pointwise bound
   have hpt : ∀ u, |rX ρ X u - rX ρ X' u| ≤
       N * ∑ j, ∫ t, |hP X j t u - hP X' j t u| ∂ρ := fun u => by
     have hiX : ∀ j : Fin (m + 1), Integrable (fun t => hP X j t u) ρ := fun j =>
-      integrable_bdd_cont (C := CX ^ 2) (continuous_hP_left hX j u) fun t => abs_hP_le hCX j t u
+      integrable_bdd_cont (C := CX ^ 2) (continuous_hQ_left (hX.pow 2) j u) fun t => hb hCX j t u
     have hiX' : ∀ j : Fin (m + 1), Integrable (fun t => hP X' j t u) ρ := fun j =>
-      integrable_bdd_cont (C := CX ^ 2) (continuous_hP_left hX' j u) fun t => abs_hP_le hCX' j t u
+      integrable_bdd_cont (C := CX ^ 2) (continuous_hQ_left (hX'.pow 2) j u) fun t => hb hCX' j t u
     rw [rX, rX, ← mul_sub, abs_mul, abs_of_nonneg hN, ← Finset.sum_sub_distrib]
     refine mul_le_mul_of_nonneg_left ((Finset.abs_sum_le_sum_abs _ _).trans
       (Finset.sum_le_sum fun j _ => ?_)) hN
@@ -396,9 +312,11 @@ theorem integral_abs_rX_sub_le (ρ : Measure ℝ) [IsMeas01 ρ] {X X' : Cfg (m +
           integrable_finsetSum _ fun j _ => (hd j).integral_prod_right
         refine ((h1.const_mul N).aestronglyMeasurable).congr (ae_of_all _ fun u => ?_)
         have hiX : ∀ j : Fin (m + 1), Integrable (fun t => hP X j t u) ρ := fun j =>
-          integrable_bdd_cont (C := CX ^ 2) (continuous_hP_left hX j u) fun t => abs_hP_le hCX j t u
+          integrable_bdd_cont (C := CX ^ 2) (continuous_hQ_left (hX.pow 2) j u) fun t =>
+            hb hCX j t u
         have hiX' : ∀ j : Fin (m + 1), Integrable (fun t => hP X' j t u) ρ := fun j =>
-          integrable_bdd_cont (C := CX ^ 2) (continuous_hP_left hX' j u) fun t => abs_hP_le hCX' j t u
+          integrable_bdd_cont (C := CX ^ 2) (continuous_hQ_left (hX'.pow 2) j u) fun t =>
+            hb hCX' j t u
         simp only [rX, ← mul_sub, ← Finset.sum_sub_distrib]
         congr 1
         exact Finset.sum_congr rfl fun j _ => integral_sub (hiX j) (hiX' j)
@@ -415,7 +333,7 @@ theorem integral_abs_rX_sub_le (ρ : Measure ℝ) [IsMeas01 ρ] {X X' : Cfg (m +
         refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun j _ => ?_) hN
         refine integral_mono_ae (hD j).integral_prod_left (integrable_const K) ?_
         filter_upwards [IsMeas01.ae_mem ρ] with t ht
-        exact (integral_abs_hP_sub_le hX hX' hCX hCX' j t).trans (hK t ht)
+        exact (integral_abs_hQ_sub_le (hX.pow 2) (hX'.pow 2) j t).trans (hK t ht)
     _ = N * (m + 1) * (ρ.real univ * K) := by
         simp only [integral_const, smul_eq_mul, Finset.sum_const, Finset.card_univ,
           Fintype.card_fin, nsmul_eq_mul]
