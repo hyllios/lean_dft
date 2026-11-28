@@ -66,7 +66,7 @@ theorem smooth_primitive {P : Cfg n → ℝ} (hc : ContDiff ℝ 1 P)
 /-- A common subsequence on almost every line converges at every point to the primitive,
 and almost everywhere to the original state. -/
 theorem slice_approx {Φ : Cfg n → ℝ} (h : H1W Φ) (k : Fin (n + 1)) :
-    ∃ s : ℕ → ℕ, ∀ᵐ y ∂Sine.piM n,
+    ∃ s : ℕ → ℕ, ∀ᵐ y ∂productVolume n,
       (∀ t ∈ Icc (0 : ℝ) 1, Tendsto (fun m => trunc (s m) Φ (line k y t)) atTop
         (𝓝 (primitive k (dW k Φ) y t))) ∧
       (∀ᵐ t ∂vol01, primitive k (dW k Φ) y t = Φ (line k y t)) := by
@@ -77,13 +77,13 @@ theorem slice_approx {Φ : Cfg n → ℝ} (h : H1W Φ) (k : Fin (n + 1)) :
     (continuous_dk_of_C1 ((contDiff_trunc _ Φ).of_le (by norm_num)) k))
   let e := fun (m : ℕ) (y : Fin n → ℝ) => ∫ t, |d m (line k y t)| ∂vol01
   have hp m := line_int k ((hd m).integrable one_le_two).abs
-  have hi m : Integrable (e m) (Sine.piM n) := (hp m).integral_prod_left
+  have hi m : Integrable (e m) (productVolume n) := (hp m).integral_prod_left
   have hn m y : 0 ≤ e m y := integral_nonneg fun _ => abs_nonneg _
-  have hl : Tendsto (fun m => ∫ y, e m y ∂Sine.piM n) atTop (𝓝 0) := by
+  have hl : Tendsto (fun m => ∫ y, e m y ∂productVolume n) atTop (𝓝 0) := by
     have lim := ((derivative_trunc h k).comp hr.tendsto_atTop).sqrt.mul_const
       (Real.sqrt (∫ _ : Cfg n, (1 : ℝ) ^ 2 ∂μN n))
     refine squeeze_zero (fun m => integral_nonneg (hn m)) (fun m => ?_) (by simpa using lim)
-    change (∫ y, ∫ t, |d m (line k y t)| ∂vol01 ∂Sine.piM n) ≤ _
+    change (∫ y, ∫ t, |d m (line k y t)| ∂vol01 ∂productVolume n) ≤ _
     rw [line_fubini (F := fun x => |d m x|) k ((hd m).integrable one_le_two).abs]
     have aux := abs_integral_mul_le ((hd m).norm) (memLp_const (1 : ℝ) (μ := μN n) (p := 2))
     simpa [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg (fun x => abs_nonneg (d m x))), d]
@@ -118,23 +118,23 @@ theorem slice_approx {Φ : Cfg n → ℝ} (h : H1W Φ) (k : Fin (n + 1)) :
 
 /-- The collision between particle k and particle k.succAbove j. -/
 noncomputable def trace (k : Fin (n + 1)) (j : Fin n) (Φ : Cfg n → ℝ) (h : H1W Φ) :
-    Lp ℝ 2 (Sine.piM n) := faceTrace k j (dW k Φ) (memLp_dW_H h k)
+    Lp ℝ 2 (productVolume n) := faceTrace k j (dW k Φ) (memLp_dW_H h k)
 
 theorem trace_zero {Φ : Cfg n → ℝ} (h : H1W Φ) (k : Fin (n + 1)) (j : Fin n) :
-    trace k j Φ h = 0 ↔ ∀ᵐ y ∂Sine.piM n, face k j (dW k Φ) y = 0 := by
-  have he : ⇑(trace k j Φ h) =ᵐ[Sine.piM n] face k j (dW k Φ) :=
+    trace k j Φ h = 0 ↔ ∀ᵐ y ∂productVolume n, face k j (dW k Φ) y = 0 := by
+  have he : ⇑(trace k j Φ h) =ᵐ[productVolume n] face k j (dW k Φ) :=
     MemLp.coeFn_toLp (UnitCube.face_mem k j (memLp_dW_H h k))
   constructor
   · intro hz
     exact he.symm.trans (hz ▸ Lp.coeFn_zero ℝ 2 _)
   · intro hz
-    change face k j (dW k Φ) =ᵐ[Sine.piM n] 0 at hz
+    change face k j (dW k Φ) =ᵐ[productVolume n] 0 at hz
     exact Lp.ext (he.trans (hz.trans (Lp.coeFn_zero ℝ 2 _).symm))
 
 /-- Girardeau images have the same absolute value on a collision face as their preimages. -/
 theorem face_sq_congr {Φ Ψ : Cfg n → ℝ} (h : H1W Φ) (h' : H1W Ψ)
     (he : ∀ᵐ x ∂μN n, Φ x ^ 2 = Ψ x ^ 2) (k : Fin (n + 1)) (j : Fin n) :
-    ∀ᵐ y ∂Sine.piM n, face k j (dW k Φ) y ^ 2 = face k j (dW k Ψ) y ^ 2 := by
+    ∀ᵐ y ∂productVolume n, face k j (dW k Φ) y ^ 2 = face k j (dW k Ψ) y ^ 2 := by
   obtain ⟨_, hs⟩ := slice_approx h k
   obtain ⟨_, hs'⟩ := slice_approx h' k
   filter_upwards [hs, hs', line_ae k he, coordinate_interior j,
@@ -152,7 +152,7 @@ theorem face_sq_congr {Φ Ψ : Cfg n → ℝ} (h : H1W Φ) (h' : H1W Ψ)
 
 theorem trace_smooth {P : Cfg n → ℝ} (hc : ContDiff ℝ 1 P)
     (hw : ∀ x k, (x k = 0 ∨ x k = 1) → P x = 0) (h : H1W P) (k : Fin (n + 1)) (j : Fin n) :
-    ⇑(trace k j P h) =ᵐ[Sine.piM n] fun y => P (line k y (y j)) := by
+    ⇑(trace k j P h) =ᵐ[productVolume n] fun y => P (line k y (y j)) := by
   refine (MemLp.coeFn_toLp (UnitCube.face_mem k j (memLp_dW_H h k))).trans ?_
   filter_upwards [line_ae k (dW_ae_eq (isWD_of_C1 hc hw k)), coordinate_interior j] with y hy ht
   change (∫ s in (0 : ℝ)..y j, dW k P (line k y s)) = _
@@ -164,14 +164,14 @@ theorem trace_smooth {P : Cfg n → ℝ} (hc : ContDiff ℝ 1 P)
 
 /-- Quantitative continuity in the directional Sobolev seminorm. -/
 theorem trace_stability {Φ Ψ : Cfg n → ℝ} (h : H1W Φ) (h' : H1W Ψ) (k : Fin (n + 1)) (j : Fin n) :
-    (∫ y, (trace k j Φ h y - trace k j Ψ h' y) ^ 2 ∂Sine.piM n) ≤
+    (∫ y, (trace k j Φ h y - trace k j Ψ h' y) ^ 2 ∂productVolume n) ≤
       ∫ x, (dW k Φ x - dW k Ψ x) ^ 2 ∂μN n := by
   exact faceTrace_sub_bound k j (memLp_dW_H h k) (memLp_dW_H h' k)
 
 /-- The L² trace is the continuous extension of ordinary restriction, as witnessed by
 the dense sequence of smooth Dirichlet sine truncations. -/
 theorem restrictions_converge {Φ : Cfg n → ℝ} (h : H1W Φ) (k : Fin (n + 1)) (j : Fin n) :
-    Tendsto (fun m => ∫ y, (trace k j Φ h y - trunc m Φ (line k y (y j))) ^ 2 ∂Sine.piM n)
+    Tendsto (fun m => ∫ y, (trace k j Φ h y - trunc m Φ (line k y (y j))) ^ 2 ∂productVolume n)
       atTop (𝓝 0) := by
   refine squeeze_zero (fun _ => integral_nonneg fun _ => sq_nonneg _) (fun m => ?_)
     (derivative_trunc h k)
@@ -182,7 +182,7 @@ theorem restrictions_converge {Φ : Cfg n → ℝ} (h : H1W Φ) (k : Fin (n + 1)
   have hface := trace_smooth hc hw hP k j
   have hd := dW_ae_eq (isWD_of_C1 hc hw k)
   calc
-    _ = ∫ y, (trace k j Φ h y - trace k j P hP y) ^ 2 ∂Sine.piM n := by
+    _ = ∫ y, (trace k j Φ h y - trace k j P hP y) ^ 2 ∂productVolume n := by
       apply integral_congr_ae
       filter_upwards [hface] with y hy
       rw [hy]

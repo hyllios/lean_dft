@@ -43,7 +43,7 @@ theorem collisionTrace_iff {Φ : Cfg n → ℝ} (h : Φ ∈ DomW .bos n) :
     (∀ k j, trace k j Φ (h1W_of_mem h) = 0) ↔
       ∃ Ψ ∈ DomW .fer n, Φ =ᵐ[μN n] mulA Ψ := by
   classical
-  let zero := fun f : Cfg n → ℝ => ∀ k j, ∀ᵐ y ∂Sine.piM n, face k j (dW k f) y = 0
+  let zero := fun f : Cfg n → ℝ => ∀ k j, ∀ᵐ y ∂productVolume n, face k j (dW k f) y = 0
   have hz (f : Cfg n → ℝ) (hf : H1W f) : zero f ↔ ∀ k j, trace k j f hf = 0 := by
     exact ⟨fun z k j => (trace_zero hf k j).2 (z k j), fun z k j => (trace_zero hf k j).1 (z k j)⟩
   rw [← hz Φ (h1W_of_mem h)]

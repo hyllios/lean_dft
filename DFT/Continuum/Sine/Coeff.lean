@@ -27,11 +27,12 @@ Parseval for the pair `(-Δφ, φ)`. Relabelling the particles relabels the coef
 namespace DFT.Continuum.Sine
 
 open MeasureTheory Set Filter Topology Box SturmLiouville Line Real
+open MeasureTheory.UnitCube (productVolume)
 
 variable {n : ℕ}
 
-lemma muN_eq : μN n = piM (n + 1) := by
-  rw [piM, ← Measure.restrict_pi_pi, ← volume_pi]
+lemma muN_eq : μN n = productVolume (n + 1) := by
+  rw [productVolume, ← Measure.restrict_pi_pi, ← volume_pi]
 
 /-- `|k|² = Σⱼ (mⱼ + 1)²`. -/
 def ksq (m : Fin (n + 1) → ℕ) : ℕ := ∑ j, (m j + 1) ^ 2

@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-32 modules, 5534 lines.
+33 modules, 5557 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -61,7 +61,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
-| `ForMathlib.Analysis.Sobolev.CubeTrace` | 197 | Traces of coordinate primitives on the unit cube |
+| `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
 | `ForMathlib.Analysis.Sobolev.Weak` | 296 | Weak derivatives in the plane |
 
 ### `ForMathlib/Analysis/SturmLiouville/`
@@ -89,6 +89,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.MeasureTheory.UnitCube` | 31 | Measures on the unit cube |
 | `ForMathlib.MeasureTheory.ZeroSetDim` | 259 | Hausdorff dimension of zero sets of polynomials |
 
 ### `ForMathlib/Order/`
@@ -187,7 +188,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-234 modules, 59754 lines.
+234 modules, 59744 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -257,7 +258,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.H1.Represent` | 428 | Which densities come from states on a line (`N`-representability) |
 | `DFT.Continuum.Line.H1.Weak` | 359 | The finite-kinetic-energy state space `H¹₀` on a line |
 | `DFT.Continuum.Line.H1.WeakNec` | 363 | Lieb's characterisation of `N`-representable densities on a line |
-| `DFT.Continuum.Line.H1.WeakRep` | 407 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
+| `DFT.Continuum.Line.H1.WeakRep` | 408 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
 
 ### `DFT/Continuum/Line/HK/`
 
@@ -281,8 +282,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `DFT.Continuum.Line.KohnSham.Basic` | 265 | Kohn–Sham theory on the line (`H¹₀`, continuous potentials) |
 | `DFT.Continuum.Line.KohnSham.Dense` | 407 | `v`-representable densities are dense (`N` particles on `H¹₀`) |
-| `DFT.Continuum.Line.KohnSham.Meagre` | 508 | Kohn–Sham `v`-representable densities are meagre |
-| `DFT.Continuum.Line.KohnSham.MeagreC1` | 633 | Densities with a `C¹` profile are meagre |
+| `DFT.Continuum.Line.KohnSham.Meagre` | 514 | Kohn–Sham `v`-representable densities are meagre |
+| `DFT.Continuum.Line.KohnSham.MeagreC1` | 627 | Densities with a `C¹` profile are meagre |
 | `DFT.Continuum.Line.KohnSham.NotVRep` | 171 | `N`-representable densities that are not `v`-representable |
 | `DFT.Continuum.Line.KohnSham.NotVRepDense` | 210 | Non-`v`-representable densities are dense too |
 | `DFT.Continuum.Line.KohnSham.Prim` | 224 | The space of `N`-representable densities as a complete metric space |
@@ -311,7 +312,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.MeasurePotential.PairLimit` | 596 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
 | `DFT.Continuum.Line.MeasurePotential.Pos` | 150 | Positive solutions are ground states (measure potentials, one particle) |
 | `DFT.Continuum.Line.MeasurePotential.Pot` | 199 | One particle with measure potentials |
-| `DFT.Continuum.Line.MeasurePotential.Reg` | 386 | Regularity of interacting ground states in measure potentials: finite sine sums |
+| `DFT.Continuum.Line.MeasurePotential.Reg` | 387 | Regularity of interacting ground states in measure potentials: finite sine sums |
 | `DFT.Continuum.Line.MeasurePotential.Trap` | 226 | A plateau density: two δ-functions |
 | `DFT.Continuum.Line.MeasurePotential.UCP` | 624 | Ground states of measure potentials have no interior zeros |
 
@@ -319,7 +320,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.Neumann.Basis` | 355 | The cosine basis: Neumann walls |
+| `DFT.Continuum.Line.Neumann.Basis` | 356 | The cosine basis: Neumann walls |
 | `DFT.Continuum.Line.Neumann.Chain` | 366 | The chain rule with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Cpt` | 304 | Compactness, the ground-state energy, and the converse of Hellmann–Feynman |
 | `DFT.Continuum.Line.Neumann.Dens` | 360 | `√ρ ∈ H¹` for Neumann states |
@@ -333,7 +334,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.ND` | 287 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.NGS` | 406 | `N` particles with Neumann walls in an `H⁻¹` potential |
 | `DFT.Continuum.Line.Neumann.PairSmooth` | 831 | The pair-density term for smooth states |
-| `DFT.Continuum.Line.Neumann.Pos` | 847 | Ground-state densities with Neumann walls are positive on `[0, 1]` |
+| `DFT.Continuum.Line.Neumann.Pos` | 836 | Ground-state densities with Neumann walls are positive on `[0, 1]` |
 | `DFT.Continuum.Line.Neumann.Pot` | 329 | Neumann walls and `H⁻¹` potentials: one particle, the form bound |
 | `DFT.Continuum.Line.Neumann.Rep` | 548 | Local `N`-representability with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Series` | 415 | Cosine series and the kinetic energy with Neumann walls |
@@ -342,7 +343,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Neumann.Slices` | 302 | Slices of smooth states with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Spec` | 225 | Neumann orbitals for `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Suff` | 257 | Sufficiency: `v`-representability from local `N`-representability |
-| `DFT.Continuum.Line.Neumann.Ucp` | 522 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.Neumann.Ucp` | 519 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.Neumann.Weak` | 206 | The `N`-particle state space with Neumann walls |
 | `DFT.Continuum.Line.Neumann.Young` | 301 | The fermionic chamber state with Neumann walls |
 
@@ -401,9 +402,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Sine.Coeff` | 202 | States of `N` particles in the sine basis |
-| `DFT.Continuum.Sine.Cont` | 163 | Continuous potentials act boundedly on coefficient sequences |
-| `DFT.Continuum.Sine.Cube` | 191 | The sine basis of the cube |
+| `DFT.Continuum.Sine.Coeff` | 203 | States of `N` particles in the sine basis |
+| `DFT.Continuum.Sine.Cont` | 164 | Continuous potentials act boundedly on coefficient sequences |
+| `DFT.Continuum.Sine.Cube` | 190 | The sine basis of the cube |
 | `DFT.Continuum.Sine.Exists` | 77 | Energies and norms in sine coefficients |
 | `DFT.Continuum.Sine.Form` | 226 | The potential acting on coefficient sequences |
 | `DFT.Continuum.Sine.Kernel` | 32 | The potential in the sine basis |
@@ -588,4 +589,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 78507 lines of Lean.
+Total: 78520 lines of Lean.

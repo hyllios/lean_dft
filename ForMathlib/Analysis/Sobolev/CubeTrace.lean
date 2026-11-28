@@ -3,7 +3,7 @@ Copyright (c) 2026 lean_dft contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import ForMathlib.Analysis.SturmLiouville.Basic
+import ForMathlib.MeasureTheory.UnitCube
 import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 
@@ -17,14 +17,6 @@ field has an L² face value with operator norm at most one.
 namespace MeasureTheory.UnitCube
 
 open Set Filter Topology SturmLiouville
-
-/-- Lebesgue measure restricted to the open unit cube. -/
-noncomputable abbrev cubeVolume (d : ℕ) : Measure (Fin d → ℝ) :=
-  volume.restrict (univ.pi fun _ => Ioo (0 : ℝ) 1)
-
-/-- Product Lebesgue measure in the free face coordinates. -/
-noncomputable abbrev productVolume (d : ℕ) : Measure (Fin d → ℝ) :=
-  Measure.pi fun _ => vol01
 
 private theorem cubeVolume_eq (d : ℕ) : cubeVolume d = productVolume d := by
   rw [productVolume, ← Measure.restrict_pi_pi, ← volume_pi]

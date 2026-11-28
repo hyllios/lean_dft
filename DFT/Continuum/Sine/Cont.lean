@@ -23,14 +23,15 @@ every continuous potential: `exists_min_cont`.
 namespace DFT.Continuum.Sine
 
 open MeasureTheory Set Filter Topology SturmLiouville Line Real
+open MeasureTheory.UnitCube (productVolume)
 
 variable {n : ℕ}
 
 lemma Ker_eq_cf (V : Cfg n → ℝ) (m' m : Fin (n + 1) → ℕ) :
     Ker V m' m = cf m (fun x => V x * smd m' x) := Ker_eq_cN V m' m
 
-lemma ae_cubeC : ∀ᵐ x ∂piM (n + 1), x ∈ CubeC n := by
-  rw [piM_eq_Icc]
+lemma ae_cubeC : ∀ᵐ x ∂productVolume (n + 1), x ∈ CubeC n := by
+  rw [productVolume_eq_Icc]
   exact ae_restrict_mem (MeasurableSet.univ_pi fun _ => measurableSet_Icc)
 
 section cont
@@ -62,8 +63,8 @@ lemma cf_finSer {T : Finset (Fin (n + 1) → ℕ)} {c : (Fin (n + 1) → ℕ) �
     (hT : ∀ m ∉ T, c m = 0) (m : Fin (n + 1) → ℕ) : cf m (finSer T c) = c m := by
   simp only [cf, finSer, Finset.mul_sum]
   rw [integral_finsetSum T (f := fun m' x => smd m x * (c m' * smd m' x)) fun m' _ =>
-    integrable_piM ((continuous_smd m).mul (continuous_const.mul (continuous_smd m')))]
-  have e : ∀ m' ∈ T, ∫ x, smd m x * (c m' * smd m' x) ∂piM (n + 1) =
+    integrable_productVolume ((continuous_smd m).mul (continuous_const.mul (continuous_smd m')))]
+  have e : ∀ m' ∈ T, ∫ x, smd m x * (c m' * smd m' x) ∂productVolume (n + 1) =
       c m' * (if m = m' then 1 else 0) := fun m' _ => by
     rw [← smd_orthonormal, ← integral_const_mul]
     exact integral_congr_ae (ae_of_all _ fun x => by ring)
@@ -79,7 +80,7 @@ lemma Kc_finSer {T : Finset (Fin (n + 1) → ℕ)} {c : (Fin (n + 1) → ℕ) �
   rw [Kc, tsum_eq_sum (s := T) fun m hm => by simp [hT m hm]]
   simp only [Ker, cf, finSer, Finset.mul_sum]
   rw [integral_finsetSum T (f := fun m x => smd m' x * (V x * (c m * smd m x)))
-    fun m _ => integrable_piM ((continuous_smd m').mul
+    fun m _ => integrable_productVolume ((continuous_smd m').mul
     (hV.mul (continuous_const.mul (continuous_smd m))))]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [muN_eq, ← integral_mul_const]
@@ -101,8 +102,8 @@ lemma Kc_fin_bound {T : Finset (Fin (n + 1) → ℕ)} {c : (Fin (n + 1) → ℕ)
   rw [e2] at h2
   refine ⟨h1.summable, ?_⟩
   rw [h1.tsum_eq, h2.tsum_eq, ← integral_const_mul]
-  refine integral_mono_ae (integrable_piM ((hV.mul hφ).mul (hV.mul hφ)))
-    (integrable_piM (continuous_const.mul (hφ.mul hφ))) ?_
+  refine integral_mono_ae (integrable_productVolume ((hV.mul hφ).mul (hV.mul hφ)))
+    (integrable_productVolume (continuous_const.mul (hφ.mul hφ))) ?_
   filter_upwards [ae_cubeC] with x hx
   have hv : V x ^ 2 ≤ B ^ 2 := sq_le_sq' (abs_le.1 (hB x hx)).1 (abs_le.1 (hB x hx)).2
   nlinarith [mul_self_nonneg (φ x)]

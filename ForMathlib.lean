@@ -26,6 +26,7 @@ import ForMathlib.Analysis.SturmLiouville.Operator
 import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
+import ForMathlib.MeasureTheory.UnitCube
 import ForMathlib.MeasureTheory.ZeroSetDim
 import ForMathlib.Order.FiniteSublevel
 import ForMathlib.Topology.Instances.UnitaryGroup

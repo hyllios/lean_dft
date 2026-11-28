@@ -34,6 +34,7 @@ integration by parts for absolutely continuous functions.
 namespace DFT.Continuum.Line
 
 open MeasureTheory Set SturmLiouville Real Filter Topology
+open MeasureTheory.UnitCube (productVolume)
 
 variable {n : ℕ}
 
@@ -130,7 +131,7 @@ lemma continuous_tens {f : Fin (n + 1) → ℝ → ℝ} (hf : ∀ j, Continuous 
 lemma memLp_tens {f : Fin (n + 1) → ℝ → ℝ} (hm : ∀ j, AEStronglyMeasurable (f j) vol01)
     (hs : ∀ j, Integrable (fun t => f j t ^ 2) vol01) : MemLp (tens f) 2 (μN n) := by
   rw [Sine.muN_eq]
-  have hmeas : AEStronglyMeasurable (tens f) (Sine.piM (n + 1)) :=
+  have hmeas : AEStronglyMeasurable (tens f) (productVolume (n + 1)) :=
     Finset.aestronglyMeasurable_fun_prod _ fun j _ =>
       (hm j).comp_measurePreserving (measurePreserving_eval (μ := fun _ => vol01) j)
   refine (memLp_two_iff_integrable_sq hmeas).2 ?_

@@ -24,6 +24,7 @@ potential (`Line/MeasurePotential/Holder`):
 namespace DFT.Continuum.Line
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine
+open MeasureTheory.UnitCube (productVolume)
 
 variable {n : ℕ}
 
@@ -49,8 +50,8 @@ lemma sum_boxI_cons {M : ℕ} (f : (Fin (n + 1) → ℕ) → ℝ) :
   · rintro ⟨k, μ⟩ _; simp
   · intro m _; simp
 
-lemma setIntegral_cube'_eq (f : (Fin n → ℝ) → ℝ) : ∫ y in Cube' n, f y = ∫ y, f y ∂piM n := by
-  rw [piM, volume_pi, Measure.restrict_pi_pi]
+lemma setIntegral_cube'_eq (f : (Fin n → ℝ) → ℝ) : ∫ y in Cube' n, f y = ∫ y, f y ∂productVolume n := by
+  rw [productVolume, volume_pi, Measure.restrict_pi_pi]
 
 lemma smd_orthonormal' (μ μ' : Fin n → ℕ) :
     ∫ y in Cube' n, smd μ y * smd μ' y = if μ = μ' then 1 else 0 := by

@@ -24,6 +24,7 @@ the role the sines play for Dirichlet walls.
 namespace DFT.Continuum.Line
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine Spectral
+open MeasureTheory.UnitCube (productVolume)
 
 /-! ### One dimension -/
 
@@ -139,7 +140,7 @@ lemma continuous_cP {d : ℕ} (m : Fin d → ℕ) : Continuous (cP m) :=
   continuous_finsetProd _ fun j _ => (continuous_cn (m j)).comp (continuous_apply j)
 
 lemma cP_orthonormal {d : ℕ} (m m' : Fin d → ℕ) :
-    ∫ x, cP m x * cP m' x ∂piM d = if m = m' then 1 else 0 := by
+    ∫ x, cP m x * cP m' x ∂productVolume d = if m = m' then 1 else 0 := by
   have e : (fun x => cP m x * cP m' x) =
       fun x => ∏ j, (cn (m j) (x j) * cn (m' j) (x j)) := by
     funext x; simp only [cP, Finset.prod_mul_distrib]
@@ -157,20 +158,20 @@ lemma cP_cons {d : ℕ} (k : ℕ) (m : Fin d → ℕ) (t : ℝ) (y : Fin d → �
 
 /-- **Parseval** for continuous functions on the cube, cosine version. -/
 theorem parsevalC : ∀ (d : ℕ) {f : (Fin d → ℝ) → ℝ}, Continuous f →
-    ∑' m : Fin d → ℕ, ENNReal.ofReal ((∫ x, cP m x * f x ∂piM d) ^ 2) =
-      ∫⁻ x, ENNReal.ofReal (f x ^ 2) ∂piM d := by
+    ∑' m : Fin d → ℕ, ENNReal.ofReal ((∫ x, cP m x * f x ∂productVolume d) ^ 2) =
+      ∫⁻ x, ENNReal.ofReal (f x ^ 2) ∂productVolume d := by
   intro d
   induction d with
   | zero =>
     intro f _
-    have hpi : piM 0 = Measure.dirac (isEmptyElim : Fin 0 → ℝ) := Measure.pi_of_empty _ _
+    have hpi : productVolume 0 = Measure.dirac (isEmptyElim : Fin 0 → ℝ) := Measure.pi_of_empty _ _
     rw [hpi, tsum_fintype, Finset.univ_unique, Finset.sum_singleton, lintegral_dirac,
       integral_dirac]
     simp [cP]
   | succ d ih =>
     intro f hf
     set e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (d + 1) => ℝ) 0
-    have hmp : MeasurePreserving e (piM (d + 1)) (vol01.prod (piM d)) :=
+    have hmp : MeasurePreserving e (productVolume (d + 1)) (vol01.prod (productVolume d)) :=
       measurePreserving_piFinSuccAbove (fun _ => vol01) 0
     have hsymm : ∀ p : ℝ × (Fin d → ℝ), e.symm p = Fin.cons p.1 p.2 := fun p => by
       simp [e, MeasurableEquiv.piFinSuccAbove_symm_apply]
@@ -178,25 +179,25 @@ theorem parsevalC : ∀ (d : ℕ) {f : (Fin d → ℝ) → ℝ}, Continuous f �
     have hFc : Continuous (Function.uncurry F) :=
       hf.comp (Continuous.finCons (A := fun _ : Fin (d + 1) => ℝ) continuous_fst continuous_snd)
     have hFt : ∀ t, Continuous (F t) := fun t => hFc.comp (continuous_const.prodMk continuous_id)
-    set a : (Fin d → ℕ) → ℝ → ℝ := fun m t => ∫ y, cP m y * F t y ∂piM d
+    set a : (Fin d → ℕ) → ℝ → ℝ := fun m t => ∫ y, cP m y * F t y ∂productVolume d
     have ha : ∀ m, Continuous (a m) := fun m =>
       continuous_param (G := fun t y => cP m y * F t y)
         (((continuous_cP m).comp continuous_snd).mul hFc)
     have hint : ∀ G : (Fin (d + 1) → ℝ) → ℝ, Continuous G →
-        ∫ x, G x ∂piM (d + 1) = ∫ t, ∫ y, G (Fin.cons t y) ∂piM d ∂vol01 := by
+        ∫ x, G x ∂productVolume (d + 1) = ∫ t, ∫ y, G (Fin.cons t y) ∂productVolume d ∂vol01 := by
       intro G hG
       rw [← hmp.symm.integral_comp' (f := e.symm) (g := G)]
-      have hi : Integrable (fun p : ℝ × (Fin d → ℝ) => G (e.symm p)) (vol01.prod (piM d)) :=
-        (hmp.symm.integrable_comp_emb e.symm.measurableEmbedding).2 (integrable_piM hG)
+      have hi : Integrable (fun p : ℝ × (Fin d → ℝ) => G (e.symm p)) (vol01.prod (productVolume d)) :=
+        (hmp.symm.integrable_comp_emb e.symm.measurableEmbedding).2 (integrable_productVolume hG)
       rw [integral_prod _ hi]
       simp only [hsymm]
-    have hlint : ∫⁻ x, ENNReal.ofReal (f x ^ 2) ∂piM (d + 1) =
-        ∫⁻ t, ∫⁻ y, ENNReal.ofReal (F t y ^ 2) ∂piM d ∂vol01 := by
+    have hlint : ∫⁻ x, ENNReal.ofReal (f x ^ 2) ∂productVolume (d + 1) =
+        ∫⁻ t, ∫⁻ y, ENNReal.ofReal (F t y ^ 2) ∂productVolume d ∂vol01 := by
       rw [← hmp.symm.lintegral_comp_emb e.symm.measurableEmbedding, lintegral_prod]
       · simp only [hsymm, F]
       · exact ((hf.measurable.comp e.symm.measurable).pow_const 2).ennreal_ofReal.aemeasurable
     rw [hlint]
-    have hslice : ∀ t, ∫⁻ y, ENNReal.ofReal (F t y ^ 2) ∂piM d =
+    have hslice : ∀ t, ∫⁻ y, ENNReal.ofReal (F t y ^ 2) ∂productVolume d =
         ∑' m, ENNReal.ofReal ((a m t) ^ 2) := fun t => (ih (hFt t)).symm
     simp only [hslice]
     rw [lintegral_tsum (f := fun m t => ENNReal.ofReal (a m t ^ 2))
@@ -206,7 +207,7 @@ theorem parsevalC : ∀ (d : ℕ) {f : (Fin d → ℝ) → ℝ}, Continuous f �
       (parsevalC1 (ha m)).symm
     simp only [h1]
     have hcoef : ∀ k m, ∫ t, cn k t * a m t ∂vol01 =
-        ∫ x, cP (Fin.cons k m : Fin (d + 1) → ℕ) x * f x ∂piM (d + 1) := by
+        ∫ x, cP (Fin.cons k m : Fin (d + 1) → ℕ) x * f x ∂productVolume (d + 1) := by
       intro k m
       rw [hint (fun x => cP (Fin.cons k m : Fin (d + 1) → ℕ) x * f x)
         ((continuous_cP _).mul hf)]
@@ -214,25 +215,25 @@ theorem parsevalC : ∀ (d : ℕ) {f : (Fin d → ℝ) → ℝ}, Continuous f �
       simp only [a, cP_cons, ← integral_const_mul, F, mul_assoc]
     simp only [hcoef]
     set g : (Fin (d + 1) → ℕ) → ENNReal :=
-      fun m => ENNReal.ofReal ((∫ x, cP m x * f x ∂piM (d + 1)) ^ 2)
+      fun m => ENNReal.ofReal ((∫ x, cP m x * f x ∂productVolume (d + 1)) ^ 2)
     rw [tsum_comm, ← tsum_prod' (f := fun p : ℕ × (Fin d → ℕ) =>
       g (Fin.cons p.1 p.2))]
     exact ((Fin.consEquiv (fun _ : Fin (d + 1) => ℕ)).tsum_eq g).symm
 
 /-- **Parseval**, real form, for continuous functions on the cube. -/
 theorem hasSum_sq_cubeC {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : Continuous f) :
-    HasSum (fun m => (∫ x, cP m x * f x ∂piM d) ^ 2) (∫ x, f x * f x ∂piM d) := by
+    HasSum (fun m => (∫ x, cP m x * f x ∂productVolume d) ^ 2) (∫ x, f x * f x ∂productVolume d) := by
   have hP := parsevalC d hf
-  have hI : ∫⁻ x, ENNReal.ofReal (f x ^ 2) ∂piM d = ENNReal.ofReal (∫ x, f x * f x ∂piM d) := by
+  have hI : ∫⁻ x, ENNReal.ofReal (f x ^ 2) ∂productVolume d = ENNReal.ofReal (∫ x, f x * f x ∂productVolume d) := by
     rw [ofReal_integral_eq_lintegral_ofReal (f := fun x => f x * f x)
-      (integrable_piM (hf.mul hf)) (ae_of_all _ fun x => mul_self_nonneg _)]
+      (integrable_productVolume (hf.mul hf)) (ae_of_all _ fun x => mul_self_nonneg _)]
     simp only [sq]
   rw [hI] at hP
-  have hne : ∑' m, ENNReal.ofReal ((∫ x, cP m x * f x ∂piM d) ^ 2) ≠ ⊤ := by
+  have hne : ∑' m, ENNReal.ofReal ((∫ x, cP m x * f x ∂productVolume d) ^ 2) ≠ ⊤ := by
     rw [hP]; exact ENNReal.ofReal_ne_top
   have hs := ENNReal.summable_toReal hne
-  have e : ∀ m, (ENNReal.ofReal ((∫ x, cP m x * f x ∂piM d) ^ 2)).toReal =
-      (∫ x, cP m x * f x ∂piM d) ^ 2 := fun m => ENNReal.toReal_ofReal (sq_nonneg _)
+  have e : ∀ m, (ENNReal.ofReal ((∫ x, cP m x * f x ∂productVolume d) ^ 2)).toReal =
+      (∫ x, cP m x * f x ∂productVolume d) ^ 2 := fun m => ENNReal.toReal_ofReal (sq_nonneg _)
   simp only [e] at hs
   convert hs.hasSum using 1
   rw [← ENNReal.toReal_ofReal (integral_nonneg fun x => mul_self_nonneg (f x)), ← hP,
@@ -270,7 +271,7 @@ lemma integral_cont_mul_eq_zeroC {F : HN n} (hF : ∀ m, inner ℝ (eC m) F = 0)
     (hψ : Continuous ψ) : ∫ x, ψ x * F x ∂μN n = 0 := by
   set x0 : HN n := (memLp_cont hψ).toLp
   set a : (Fin (n + 1) → ℕ) → ℝ := fun m => inner ℝ (eC m) x0
-  have ea : ∀ m, a m = ∫ x, cP m x * ψ x ∂piM (n + 1) := fun m => by
+  have ea : ∀ m, a m = ∫ x, cP m x * ψ x ∂productVolume (n + 1) := fun m => by
     simp only [a, inner_eC, ← muN_eq]
     refine integral_congr_ae ?_
     filter_upwards [MemLp.coeFn_toLp (memLp_cont hψ)] with x hx
