@@ -168,36 +168,4 @@ lemma IsWDN.mul_C1 {k : Fin (n + 1)} {f G : Cfg n → ℝ} (h : IsWDN k f G)
     IsWDN k (fun x => ζ x * f x) (fun x => ζ x * G x + dk k ζ x * f x) :=
   (isWDN_iff_isWDT.1 h).mul_C1 hf hζ
 
-/-- A Neumann `H¹` function times a `C¹` cutoff vanishing on the whole boundary is in `H¹₀`. -/
-lemma IsWDN.mul_cutoff {k : Fin (n + 1)} {f G : Cfg n → ℝ} (h : IsWDN k f G)
-    (hf : MemLp f 2 (μN n)) {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ)
-    (hζw : ∀ x j, (x j = 0 ∨ x j = 1) → ζ x = 0) :
-    IsWD k (fun x => ζ x * f x) (fun x => ζ x * G x + dk k ζ x * f x) := by
-  have hdζ := continuous_dk_of_C1 hζ k
-  refine ⟨(memLp_mul_cont hζ.continuous h.1).add (memLp_mul_cont hdζ hf), fun φ (hφ : ContDiff ℝ 1 φ) => ?_⟩
-  have hd := continuous_dk_of_C1 hφ k
-  have hζφ : TestN k (fun x => ζ x * φ x) :=
-    ⟨hζ.mul hφ, fun x hx => by simp [hζw x k hx]⟩
-  have h1 := h.2 _ hζφ
-  have hprod : ∀ x, dk k (fun y => ζ y * φ y) x = ζ x * dk k φ x + dk k ζ x * φ x :=
-    dk_mul (hζ.differentiable one_ne_zero) (hφ.differentiable one_ne_zero) k
-  simp only [hprod] at h1
-  have i1 : Integrable (fun x => f x * (ζ x * dk k φ x)) (μN n) :=
-    int_mul_cont hf (hζ.continuous.mul hd)
-  have i2 : Integrable (fun x => f x * (dk k ζ x * φ x)) (μN n) :=
-    int_mul_cont hf (hdζ.mul hφ.continuous)
-  have i3 : Integrable (fun x => G x * (ζ x * φ x)) (μN n) :=
-    int_mul_cont h.1 hζφ.1.continuous
-  have e1 : ∫ x, f x * (ζ x * dk k φ x + dk k ζ x * φ x) ∂μN n =
-      ∫ x, f x * (ζ x * dk k φ x) ∂μN n + ∫ x, f x * (dk k ζ x * φ x) ∂μN n := by
-    rw [← integral_add i1 i2]; exact integral_congr_ae (ae_of_all _ fun x => by ring)
-  rw [e1] at h1
-  have e2 : ∫ x, ζ x * f x * dk k φ x ∂μN n = ∫ x, f x * (ζ x * dk k φ x) ∂μN n :=
-    integral_congr_ae (ae_of_all _ fun x => by ring)
-  have e3 : ∫ x, (ζ x * G x + dk k ζ x * f x) * φ x ∂μN n =
-      ∫ x, G x * (ζ x * φ x) ∂μN n + ∫ x, f x * (dk k ζ x * φ x) ∂μN n := by
-    rw [← integral_add i3 i2]; exact integral_congr_ae (ae_of_all _ fun x => by ring)
-  rw [e2, e3]
-  linarith
-
 end DFT.Continuum.Line

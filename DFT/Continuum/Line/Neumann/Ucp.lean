@@ -19,11 +19,10 @@ The proof is that of `Line/MeasurePotential/NUcp`, with two changes.
   bound `‖ρ(u, φ)‖² ≤ 2N² (∫ p² + ∫ (∂₀p)²)` (`Line/Neumann/DensD`) and Young's inequality bound
   `|v(ρ(u, φ))|` by a quarter of the logarithmic gradient plus a constant, which is absorbed
   (`log_estimate_H`).
-* The zero-set machinery (`LogData`) needs only interior weak derivatives. `logData_H` states it
-  for `ζ u`, with a cutoff `ζ` equal to `1` near the support of `η` and vanishing on the walls,
-  which does not change `u` on `[a, 1 - a]ᴺ` or near the support of `η`.
+* The zero-set machinery (`LogData`) needs only interior weak derivatives, which the Neumann
+  weak derivatives are, so `logData_H` states it for `u` itself.
 
-* `prodS`, `bmp`, `etaA`, `zetaA`: product cutoffs.
+* `prodS`, `bmp`, `etaA`: product cutoffs.
 * `log_estimate_coreN`, `logTest_memN`, `memLp_logA`, **`log_estimate_H`**, **`logData_H`**,
   **`gsNH_ne_zero_bos`**.
 -/
@@ -64,16 +63,9 @@ variable {a : ℝ} (ha : 0 < a) (ha2 : a ≤ 1 / 2)
 noncomputable def etaA : Cfg n → ℝ :=
   prodS (bmp (1 / 2 - a / 2) (1 / 2 - a / 4) (by linarith) (by linarith))
 
-/-- `ζ_a = Π_j z(x_j)`, `z = 1` on `[a/8, 1 - a/8]`, supported in `(a/16, 1 - a/16)`. -/
-noncomputable def zetaA : Cfg n → ℝ :=
-  prodS (bmp (1 / 2 - a / 8) (1 / 2 - a / 16) (by linarith) (by linarith))
-
 include ha ha2
 
 lemma contDiff_etaA : ContDiff ℝ 1 (etaA (n := n) ha ha2) := contDiff_prodS (ContDiffBump.contDiff _)
-
-lemma contDiff_zetaA : ContDiff ℝ 1 (zetaA (n := n) ha ha2) :=
-  contDiff_prodS (ContDiffBump.contDiff _)
 
 lemma etaA_pm (σ : Equiv.Perm (Fin (n + 1))) (x : Cfg n) :
     etaA ha ha2 (pm σ x) = etaA ha ha2 x := prodS_pm _ σ x
@@ -83,54 +75,12 @@ lemma abs_etaA_le (x : Cfg n) : |etaA ha ha2 x| ≤ 1 := by
   rw [abs_of_nonneg (prodS_nonneg (fun t => ContDiffBump.nonneg _) x)]
   exact prodS_le_one (fun t => ContDiffBump.nonneg _) (fun _ => ContDiffBump.le_one _) x
 
-lemma zetaA_nonneg (x : Cfg n) : 0 ≤ zetaA ha ha2 x := prodS_nonneg (fun _ => ContDiffBump.nonneg _) x
-
 lemma etaA_eq_one {x : Cfg n} (hx : x ∈ Qa n a) : etaA ha ha2 x = 1 := by
   unfold etaA prodS
   refine Finset.prod_eq_one fun j _ => ContDiffBump.one_of_mem_closedBall _ ?_
   have := Set.mem_univ_pi.1 hx j
   rw [Metric.mem_closedBall, Real.dist_eq, abs_le]
   change -(1 / 2 - a / 2) ≤ x j - 1 / 2 ∧ x j - 1 / 2 ≤ 1 / 2 - a / 2
-  constructor <;> linarith [this.1, this.2]
-
-lemma zetaA_wall (x : Cfg n) (j : Fin (n + 1)) (h : x j = 0 ∨ x j = 1) : zetaA ha ha2 x = 0 := by
-  unfold zetaA prodS
-  refine Finset.prod_eq_zero (Finset.mem_univ j) (ContDiffBump.zero_of_le_dist _ ?_)
-  change 1 / 2 - a / 16 ≤ dist (x j) (1 / 2)
-  rcases h with h | h <;> rw [h, Real.dist_eq] <;> norm_num <;> linarith
-
-/-- The open set where `ζ_a = 1`. -/
-def Va (n : ℕ) (a : ℝ) : Set (Cfg n) := {x | ∀ j, dist (x j) (1 / 2) < 1 / 2 - a / 8}
-
-omit ha ha2 in
-lemma isOpen_Va : IsOpen (Va n a) := by
-  simp only [Va, ofPred_forall]
-  exact isOpen_iInter_of_finite fun j =>
-    isOpen_lt ((continuous_apply j).dist continuous_const) continuous_const
-
-lemma zetaA_eq_one {x : Cfg n} (hx : x ∈ Va n a) : zetaA ha ha2 x = 1 := by
-  unfold zetaA prodS
-  exact Finset.prod_eq_one fun j _ => ContDiffBump.one_of_mem_closedBall _
-    (Metric.mem_closedBall.2 (hx j).le)
-
-lemma dk_zetaA {x : Cfg n} (hx : x ∈ Va n a) (k : Fin (n + 1)) : dk k (zetaA ha ha2) x = 0 := by
-  have he : zetaA ha ha2 =ᶠ[𝓝 x] fun _ => (1 : ℝ) :=
-    Filter.eventually_of_mem (isOpen_Va.mem_nhds hx) fun y hy => zetaA_eq_one ha ha2 hy
-  simp [dk, he.fderiv_eq]
-
-lemma mem_Va_of_etaA {x : Cfg n} (hx : etaA ha ha2 x ≠ 0) : x ∈ Va n a := fun j => by
-  unfold etaA prodS at hx
-  have hj : bmp (1 / 2 - a / 2) (1 / 2 - a / 4) (by linarith) (by linarith) (x j) ≠ 0 :=
-    (Finset.prod_ne_zero_iff.1 hx) j (Finset.mem_univ j)
-  have := (ContDiffBump.support_eq _).le (Function.mem_support.2 hj)
-  rw [Metric.mem_ball] at this
-  change dist (x j) (1 / 2) < 1 / 2 - a / 4 at this
-  linarith
-
-omit ha2 in
-lemma Qa_sub_Va : Qa n a ⊆ Va n a := fun x hx j => by
-  have := Set.mem_univ_pi.1 hx j
-  rw [Real.dist_eq, abs_lt]
   constructor <;> linarith [this.1, this.2]
 
 end cutoffs
@@ -372,33 +322,21 @@ theorem log_estimate_H {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {u : C
 
 /-! ### The logarithmic data -/
 
-/-- A nonnegative bosonic Neumann ground state, cut off by `ζ_a`, gives the logarithmic data on
-`[a, 1 - a]ᴺ`. -/
+/-- A nonnegative bosonic Neumann ground state gives the logarithmic data on `[a, 1 - a]ᴺ`. -/
 theorem logData_H {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {u : Cfg n → ℝ}
     (hu : IsGSNH .bos w v u) (hu0 : ∀ᵐ x ∂μN n, 0 ≤ u x) {a : ℝ} (ha : 0 < a)
-    (ha2 : a ≤ 1 / 2) : LogData (fun x => zetaA ha ha2 x * u x) (Qa n a) := by
-  have hζ := contDiff_zetaA (n := n) ha ha2
-  have hζw : ∀ (x : Cfg n) (j : Fin (n + 1)), (x j = 0 ∨ x j = 1) → zetaA ha ha2 x = 0 :=
-    fun x j h => zetaA_wall ha ha2 x j h
-  have hWD : ∀ k, IsWD k (fun x => zetaA ha ha2 x * u x)
-      (fun x => zetaA ha ha2 x * dWN k u x + dk k (zetaA ha ha2) x * u x) := fun k =>
-    (dWN_spec (hu.1.2.1 k)).mul_cutoff hu.1.1 hζ hζw
+    (ha2 : a ≤ 1 / 2) : LogData u (Qa n a) := by
+  have hloc : ∀ k, IsWDT (TestFam.loc n) k u (dWN k u) := fun k =>
+    ⟨(dWN_spec (hu.1.2.1 k)).1, fun φ hφ =>
+      (dWN_spec (hu.1.2.1 k)).2 φ (IsWDN.testN_of_tsupport hφ.1 hφ.2 k)⟩
   obtain ⟨K, hK0, hK⟩ := log_estimate_H hw hu hu0 (contDiff_etaA ha ha2) (etaA_pm ha ha2)
     (abs_etaA_le ha ha2)
-  refine LogData.of_H1W ⟨memLp_mul_cont hζ.continuous hu.1.1, fun k => ⟨_, hWD k⟩⟩ ?_
-    (measurableSet_Qa a) (Qa_sub_cube ha) (convex_Qa a) (isCompact_univ_pi fun _ => isCompact_Icc)
-    ⟨etaA ha ha2, (contDiff_etaA ha ha2).continuous, 1, one_pos,
-      fun x hx => by rw [etaA_eq_one ha ha2 hx, abs_one], K, hK0, fun ε hε => ?_⟩
-  · filter_upwards [hu0] with x h0
-    exact mul_nonneg (zetaA_nonneg ha ha2 x) h0
-  refine le_trans (le_of_eq ?_) (hK ε hε)
-  refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
-  filter_upwards [dW_ae_eq (hWD k)] with x hx
+  refine ⟨⟨hu.1.1, fun k => ⟨_, hloc k⟩⟩, hu0, measurableSet_Qa a, Qa_sub_cube ha, convex_Qa a,
+    isCompact_univ_pi fun _ => isCompact_Icc, etaA ha ha2, (contDiff_etaA ha ha2).continuous, 1,
+    one_pos, fun x hx => by rw [etaA_eq_one ha ha2 hx, abs_one], K, hK0, fun ε hε => ?_⟩
+  refine le_of_eq_of_le (Finset.sum_congr rfl fun k _ => integral_congr_ae ?_) (hK ε hε)
+  filter_upwards [dWT_ae_eq (hloc k)] with x hx
   rw [hx]
-  by_cases h0 : etaA ha ha2 x = 0
-  · simp [h0]
-  · have hV := mem_Va_of_etaA ha ha2 h0
-    rw [zetaA_eq_one ha ha2 hV, dk_zetaA ha ha2 hV, one_mul, one_mul, zero_mul, add_zero]
 
 /-- **Bosonic Neumann ground states of `H⁻¹` potentials are nonzero almost everywhere.** -/
 theorem gsNH_ne_zero_bos {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Ψ : Cfg n → ℝ}
@@ -411,8 +349,7 @@ theorem gsNH_ne_zero_bos {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Ψ 
       simp [hx])
     rw [hu.2.1] at this; exact one_ne_zero this
   filter_upwards [ae_ne_zero_of_logData hu.1.1.aestronglyMeasurable hne fun a ha ha2 =>
-    ⟨_, logData_H hw hu hu0 ha ha2, fun x hx => by
-      simp only [zetaA_eq_one ha ha2 (Qa_sub_Va ha hx), one_mul]⟩] with x hx
+    ⟨u, logData_H hw hu hu0 ha ha2, fun _ _ => rfl⟩] with x hx
   exact abs_ne_zero.1 hx
 
 end DFT.Continuum.Line

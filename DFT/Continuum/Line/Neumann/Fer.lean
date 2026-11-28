@@ -15,7 +15,7 @@ every ground state is nonzero almost everywhere (**`gsNH_ne_zero_fer`**).
 The companion `B = |Ψ|` of the chamber ground state satisfies the weak equation against symmetric
 test functions vanishing linearly on the diagonals (`eq_PhiBY_H`). Moser's estimate for `H⁻¹`
 potentials (`log_estimate_gen`) applies with the cutoff `η = η_a · Π_{i≠j}(xᵢ - xⱼ)`
-(`log_estimate_fer`), and the cutoff `ζ_a` moves `B` into `H¹₀` on balls of the chamber inside
+(`log_estimate_fer`), which gives the logarithmic data for `B` on balls of the chamber inside
 `[a, 1 - a]ᴺ` (`logData_fer`).
 -/
 
@@ -84,9 +84,6 @@ lemma etaF_ne_zero {x : Cfg n} (hR : x ∈ RY (n + 1) n) (hQ : x ∈ Qa n a) :
     etaF ha ha2 x ≠ 0 := by
   rw [etaF, etaA_eq_one ha ha2 hQ, one_mul]; exact DgY_ne_zero hR
 
-lemma mem_Va_of_etaF {x : Cfg n} (h : etaF ha ha2 x ≠ 0) : x ∈ Va n a :=
-  mem_Va_of_etaA ha ha2 (left_ne_zero_of_mul h)
-
 end cut
 
 /-! ### Moser's estimate for the companion -/
@@ -120,38 +117,29 @@ theorem log_estimate_fer {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Ψ 
   log_estimate_ferη hw hΨ (contDiff_etaF ha ha2) (etaF_pm ha ha2) (abs_etaF_le ha ha2)
     fun x _ _ hij h => etaF_plane ha ha2 x hij h
 
-/-- A fermionic Neumann ground state gives the logarithmic data for `ζ_a B` on closed balls in
-the chamber inside `[a, 1 - a]ᴺ`. -/
+/-- A fermionic Neumann ground state gives the logarithmic data for its companion `B` on closed
+balls in the chamber inside `[a, 1 - a]ᴺ`. -/
 theorem logData_fer {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Ψ : Cfg n → ℝ}
     (hΨ : IsGSNH .fer w v Ψ) {a : ℝ} (ha : 0 < a) (ha2 : a ≤ 1 / 2) {x0 : Cfg n} {R : ℝ}
     (hR : 0 ≤ R) (hsub : closedBall x0 R ⊆ RY (n + 1) n) (hsubQ : closedBall x0 R ⊆ Qa n a) :
-    LogData (fun x => zetaA ha ha2 x * PhiBY (n + 1) Ψ x) (closedBall x0 R) := by
+    LogData (PhiBY (n + 1) Ψ) (closedBall x0 R) := by
   set u := PhiBY (n + 1) Ψ
   have hu : u ∈ DomN .bos n := PhiBY_memN hΨ.1
-  have hζ := contDiff_zetaA (n := n) ha ha2
-  have hζw : ∀ (x : Cfg n) (j : Fin (n + 1)), (x j = 0 ∨ x j = 1) → zetaA ha ha2 x = 0 :=
-    fun x j h => zetaA_wall ha ha2 x j h
-  have hWD : ∀ k, IsWD k (fun x => zetaA ha ha2 x * u x)
-      (fun x => zetaA ha ha2 x * dWN k u x + dk k (zetaA ha ha2) x * u x) := fun k =>
-    (dWN_spec (hu.2.1 k)).mul_cutoff hu.1 hζ hζw
+  have hloc : ∀ k, IsWDT (TestFam.loc n) k u (dWN k u) := fun k =>
+    ⟨(dWN_spec (hu.2.1 k)).1, fun φ hφ =>
+      (dWN_spec (hu.2.1 k)).2 φ (IsWDN.testN_of_tsupport hφ.1 hφ.2 k)⟩
   obtain ⟨K, hK0, hK⟩ := log_estimate_fer hw hΨ ha ha2
   have hηc := (contDiff_etaF (n := n) ha ha2).continuous
   obtain ⟨xm, hxm, hmin⟩ := (isCompact_closedBall x0 R).exists_isMinOn
     ⟨x0, mem_closedBall_self hR⟩ (continuous_abs.comp hηc).continuousOn
-  refine LogData.of_H1W ⟨memLp_mul_cont hζ.continuous hu.1, fun k => ⟨_, hWD k⟩⟩ ?_
-    isClosed_closedBall.measurableSet (fun x hx => (hsub hx).1) (convex_closedBall x0 R)
-    (isCompact_closedBall x0 R) ⟨etaF ha ha2, hηc, |etaF ha ha2 xm|,
-      abs_pos.2 (etaF_ne_zero ha ha2 (hsub hxm) (hsubQ hxm)), fun x hx => hmin hx, K, hK0,
-      fun ε hε => ?_⟩
-  · exact ae_of_all _ fun x => mul_nonneg (zetaA_nonneg ha ha2 x) (PhiBY_nonneg Ψ x)
-  refine le_trans (le_of_eq ?_) (hK ε hε)
-  refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
-  filter_upwards [dW_ae_eq (hWD k)] with x hx
+  refine ⟨⟨hu.1, fun k => ⟨_, hloc k⟩⟩, ae_of_all _ (PhiBY_nonneg Ψ),
+    isClosed_closedBall.measurableSet, fun x hx => (hsub hx).1, convex_closedBall x0 R,
+    isCompact_closedBall x0 R, etaF ha ha2, hηc, |etaF ha ha2 xm|,
+    abs_pos.2 (etaF_ne_zero ha ha2 (hsub hxm) (hsubQ hxm)), fun x hx => hmin hx, K, hK0,
+    fun ε hε => ?_⟩
+  refine le_of_eq_of_le (Finset.sum_congr rfl fun k _ => integral_congr_ae ?_) (hK ε hε)
+  filter_upwards [dWT_ae_eq (hloc k)] with x hx
   rw [hx]
-  by_cases h0 : etaF ha ha2 x = 0
-  · simp [h0]
-  · have hV := mem_Va_of_etaF ha ha2 h0
-    rw [zetaA_eq_one ha ha2 hV, dk_zetaA ha ha2 hV, one_mul, one_mul, zero_mul, add_zero]
 
 /-- Every point of the open cube has a sub-cube `[a, 1 - a]ᴺ` containing a ball around it. -/
 lemma exists_Qa_ball {x0 : Cfg n} (hx0 : x0 ∈ Cube n) :
@@ -195,8 +183,7 @@ theorem gsNH_ne_zero_fer {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Ψ 
       (closedBall_subset_ball (by linarith [min_le_left (δ / 2) a])).trans hball
     have hPQ : closedBall x0 R ⊆ Qa n a :=
       (closedBall_subset_closedBall (hRr.trans (min_le_right _ _))).trans hQ
-    exact ⟨_, logData_fer hw hΨ ha ha2 hR.le hP hPQ, fun x hx => by
-      simp only [zetaA_eq_one ha ha2 (Qa_sub_Va ha (hPQ hx)), one_mul]⟩
+    exact ⟨_, logData_fer hw hΨ ha ha2 hR.le hP hPQ, fun _ _ => rfl⟩
   filter_upwards [ae_ne_zero_of_logData_RY (PhiBY_memN hΨ.1).1.aestronglyMeasurable
     (fun σ hσ x => PhiBY_pm Ψ hσ x) hne hL, PhiBY_ae_eq_absN hΨ.1] with x h1 h2
   have : |Ψ x| ≠ 0 := h2 ▸ h1
