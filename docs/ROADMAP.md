@@ -38,7 +38,7 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 
 | Track | Done | Open |
 |---|---|---|
-| A. Finite-dimensional QM | A1–A5, A4+ | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Sturm oscillation (statements pending approval) |
+| A. Finite-dimensional QM | A1–A5, A4+ | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Sturm oscillation (statements approved; Tier 1 done) |
 | B. Many-body, finitely many modes | B1–B3, B3+ | B4 Gibbs/KMS, B5 Borland–Dennis and pinning (proposal) |
 | C. Green's functions | C1 for eigenstates | C1 rest, C2–C7 |
 | D. DFT | D0, D4, D5 | D1–D3 |
@@ -56,7 +56,8 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 - A4++ ⬜ Spherical harmonics (**statements approved 2026-11-26**; plan in §6.1).
 - A5 ✅ Ground states, configurations, Slater determinants, (anti)symmetrizers.
 - A6 ⬜ Kato cusp conditions, three tiers (plan in §6.2).
-- A7 ⬜ Sturm oscillation theorem (statements drafted in `blueprint/src/chapters/sturm.tex`, **pending approval**; plan in §6.3).
+- A7 🟡 Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
+  Tier 1 ✅ Jacobi matrices (`ForMathlib/LinearAlgebra/Matrix/Jacobi`) and the open chain (`DFT/Lattice/Basic/Chain`).
 
 ### B. Many-body theory with finitely many modes (`QM/ManyBody`, `QM/Thermal`)
 - B1 ✅ Fock space with Jordan–Wigner signs, CAR, number operator, particle–hole, bridges to the lattice and spin code.
@@ -113,7 +114,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 
 ## 4. Next steps (as of 2026-11-27)
 
-1. **A7** Sturm oscillation: approve the statements, then Tier 1 (Jacobi matrices) and Tier 2 (Prüfer angle).
+1. **A7** Sturm oscillation: Tier 2 (Prüfer angle); Tier 1 done.
 2. **A4++** spherical harmonics: stages A → B → C → D.
 3. **C1 remainder**, then **C2 + B4**, then C3.
 4. **A6** Kato cusp, Tiers 1–2.
@@ -159,9 +160,9 @@ integrals, associated Legendre functions) in `ForMathlib`; physics in `QM/Angula
 - Tier 3: Kato's theorem (1957) for N-electron Coulomb eigenfunctions; needs elliptic regularity, sphere integrals (E6,
   A4++) and the Coulomb domain (E3). Research scale, possibly with Physlib.
 
-### 6.3 A7 Sturm oscillation (statements in `sturm.tex`, pending approval)
+### 6.3 A7 Sturm oscillation (statements in `sturm.tex`, approved 2026-11-29)
 In 1D the eigenvalues are simple and the n-th eigenfunction has exactly n nodes (in higher dimensions only Courant's bound).
-- Tier 1 (`ForMathlib`/`QM/Finite`): a Jacobi matrix with negative off-diagonal entries has simple eigenvalues, and its n-th
+- Tier 1 ✅ (`ForMathlib/LinearAlgebra/Matrix/Jacobi`, `DFT/Lattice/Basic/Chain`): a Jacobi matrix with negative off-diagonal entries has simple eigenvalues, and its n-th
   eigenvector has nonzero end entries and exactly n sign changes (Sturm sequences of leading minors). Also gives the nodal
   structure of the lattice chain.
 - Tier 2 (`ForMathlib/Analysis/SturmLiouville/`): `-ψ'' + Wψ = Eψ` on `[0, 1]`, Dirichlet, `W` continuous: simplicity,
@@ -200,3 +201,5 @@ First step: numerics on small lattices; the conjecture may be false.
   lattice, RDMFT and spin-chain instances; the lattice Kohn–Sham existence proofs rebuilt on the framework (−480 lines,
   weaker hypotheses; `ks_potential_exists(_interior)` generalised with approval). Roadmap reorganised. D4 stage 3 done
   (reduction, purification, Bloch, double qubit): D4 complete.
+- 2026-11-29: A7 statements approved. A7 Tier 1 done: Jacobi matrices have simple spectrum, nonzero end entries, and the
+  `k`-th eigenvector has `k` sign changes (`Matrix.IsJacobi`); the open-chain Hamiltonian is Jacobi.

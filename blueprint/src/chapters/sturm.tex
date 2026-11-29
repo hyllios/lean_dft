@@ -1,8 +1,8 @@
 \chapter{Sturm oscillation}
 \label{chap:sturm}
 
-% ROADMAP A7. All statements in this chapter are (statement pending approval), docs/AGENTS.md §4.
-% No \lean{} references yet; the planned Lean names are given in comments.
+% ROADMAP A7. Statements approved by Miguel 2026-11-29 (docs/AGENTS.md §4). Jacobi section formalized;
+% for the Sturm--Liouville section the planned Lean names are given in comments.
 
 In one dimension the eigenvalues of a Schrödinger operator are simple and the $n$-th eigenfunction (counting from
 $0$) has exactly $n$ nodes. This is specific to 1D: in higher dimensions only Courant's upper bound survives. We prove
@@ -11,12 +11,10 @@ $-y''+Wy=Ey$ on $[0,1]$ with Dirichlet walls.
 
 \section{Jacobi matrices}
 
-% Lean: ForMathlib/LinearAlgebra/Matrix/Jacobi.lean, namespace Matrix.
-
 \begin{definition}[Jacobi matrix]
   \label{def:jacobi}
-  (statement pending approval)
-  % Lean: Matrix.IsJacobi (J : Matrix (Fin n) (Fin n) ℝ) : Prop
+  \lean{Matrix.IsJacobi}
+  \leanok
   A real $n\times n$ matrix $J$ is a \emph{Jacobi matrix} if it is symmetric, tridiagonal ($J_{ij}=0$ for
   $|i-j|\ge2$) and its off-diagonal entries are negative: $J_{i,i+1}<0$ for $1\le i<n$.
 \end{definition}
@@ -26,25 +24,25 @@ state has no sign change. (Positive off-diagonal entries are reduced to this cas
 
 \begin{definition}[Sign changes]
   \label{def:sign_changes}
-  (statement pending approval)
-  % Lean: signChanges (x : Fin n → ℝ) : ℕ, via List.ofFn, dropping zeros.
+  \lean{List.signVariations}
+  \leanok
   For $x\in\mathbb R^n$, $S(x)$ is the number of sign changes in the sequence $x_1,\dots,x_n$ after its zero entries
   are deleted, i.e.\ the number of adjacent pairs of the remaining sequence with negative product.
 \end{definition}
 
 \begin{theorem}[Simple spectrum and the ends of eigenvectors]
   \label{thm:jacobi_simple}
-  (statement pending approval)
-  % Lean: Matrix.IsJacobi.card_roots_charpoly : J.charpoly.roots.toFinset.card = n,
-  %       Matrix.IsJacobi.eigenvector_unique (J v = λ v, J w = λ w, v ≠ 0 → ∃ c, w = c • v),
-  %       Matrix.IsJacobi.eigenvector_first_ne_zero, Matrix.IsJacobi.eigenvector_last_ne_zero,
-  %       Matrix.IsJacobi.eigenvector_zero_interior (x i = 0 → x (i-1) * x (i+1) < 0).
+  \lean{Matrix.IsJacobi.card_roots_charpoly, Matrix.IsJacobi.eigenvector_unique,
+    Matrix.IsJacobi.eigenvector_first_ne_zero, Matrix.IsJacobi.eigenvector_last_ne_zero,
+    Matrix.IsJacobi.eigenvector_zero_interior}
+  \leanok
   \uses{def:jacobi}
   Let $J$ be an $n\times n$ Jacobi matrix. Then $J$ has $n$ distinct real eigenvalues, every eigenspace is
   one-dimensional, and every eigenvector $x\ne0$ satisfies $x_1\ne0$, $x_n\ne0$, and $x_{i-1}x_{i+1}<0$ whenever
   $x_i=0$ ($1<i<n$).
 \end{theorem}
 \begin{proof}
+  \leanok
   Row $i$ of $Jx=\lambda x$ is the three-term recurrence
   $J_{i,i+1}x_{i+1}=(\lambda-J_{ii})x_i-J_{i,i-1}x_{i-1}$ with $J_{i,i+1}\ne0$, so $x$ is determined by $x_1$:
   $x_1=0$ forces $x=0$, and the eigenspace is at most one-dimensional. Reading the recurrence from the other end
@@ -55,15 +53,14 @@ state has no sign change. (Positive off-diagonal entries are reduced to this cas
 
 \begin{theorem}[Oscillation theorem for Jacobi matrices; Gantmacher--Krein]
   \label{thm:jacobi_oscillation}
-  (statement pending approval)
-  % Lean: Matrix.IsJacobi.signChanges_eigenvector :
-  %   J *ᵥ x = λ • x → x ≠ 0 →
-  %     signChanges x = (J.charpoly.roots.toFinset.filter (· < λ)).card
+  \lean{Matrix.IsJacobi.signVariations_eigenvector, Matrix.IsJacobi.eigenvector_pos_or_neg}
+  \leanok
   \uses{thm:jacobi_simple, def:sign_changes}
   Let $J$ be a Jacobi matrix with eigenvalues $\lambda_0<\lambda_1<\dots<\lambda_{n-1}$. If $Jx=\lambda_kx$, $x\ne0$, then
   $S(x)=k$. In particular the ground state ($k=0$) can be chosen with all entries positive.
 \end{theorem}
 \begin{proof}
+  \leanok
   Write $a_i=J_{ii}$, $b_i=-J_{i,i+1}>0$, and let $q_k(\lambda)=\det(J_{[k]}-\lambda)$ with $J_{[k]}$ the leading
   $k\times k$ block ($q_0=1$). Expanding along the last row, $q_{k+1}=(a_{k+1}-\lambda)q_k-b_k^2q_{k-1}$, while row $k$
   of $Jx=\lambda x$ reads $b_kx_{k+1}=(a_k-\lambda)x_k-b_{k-1}x_{k-1}$. Hence for $x_1=1$ the eigenvector is
@@ -78,9 +75,8 @@ state has no sign change. (Positive off-diagonal entries are reduced to this cas
 
 \begin{corollary}[Nodes on the open chain]
   \label{cor:chain_nodes}
-  (statement pending approval)
-  % Lean: DFT/Lattice/Basic/Chain.lean: DFT.isJacobi_ham_pathGraph (0 < t → (ham (pathGraph n) t v).IsJacobi),
-  %       then the two theorems above for ham (pathGraph n) t v.
+  \lean{DFT.isJacobi_ham_pathGraph}
+  \leanok
   \uses{thm:jacobi_oscillation}
   For $t>0$ and any $v$, the single-particle Hamiltonian $H(v)=\operatorname{diag}(v)-tA$ of the open chain of $n$ sites
   is a Jacobi matrix. Hence its eigenvalues are simple, the ground state is strictly positive, and the $k$-th

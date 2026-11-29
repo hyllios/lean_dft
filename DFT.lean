@@ -143,6 +143,7 @@ import DFT.Continuum.Sine.Kernel
 import DFT.Continuum.Sine.Min
 import DFT.Continuum.Sine.OneD
 import DFT.Continuum.Spectral.Orbitals
+import DFT.Lattice.Basic.Chain
 import DFT.Lattice.Basic.SingleParticle
 import DFT.Lattice.Basic.Spectral
 import DFT.Lattice.Bridge.FrustratedSquare
