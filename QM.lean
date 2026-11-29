@@ -28,6 +28,7 @@ import QM.Green.Representability
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
 import QM.Green.TwoMode
+import QM.Green.TwoModeComplete
 import QM.Green.TwoModeEnsemble
 import QM.ManyBody.Configurations
 import QM.ManyBody.Fock

@@ -26,7 +26,7 @@ the behaviour of approximations such as self-consistent GW on the Hubbard atom
 
 * `mulVec_oneState_of_numConserving`: `H c†(u)|∅⟩ = c†(B u)|∅⟩` with `B` the one-particle block.
 * `selfEnergy_static_of_pure` (**R3.1**), `not_isNRepGreenPure_of_dynamic`.
-* `isNRepGreen_two_mode_four_poles` (**R3.2**).
+* `ens_levels_two_mode`, `isNRepGreen_two_mode_four_poles` (**R3.2**).
 * `tendsto_selfEnergy_hubH_eps_second` (**S4**, Hubbard atom): `Σ₂ = U² n (1 - n)`.
 -/
 
@@ -107,6 +107,27 @@ theorem not_isNRepGreenPure_of_dynamic {h : Matrix (Fin 2) (Fin 2) ℂ}
   obtain ⟨z₁, z₂, h₁, h₂, hne⟩ := hdyn
   exact hne ((hS z₁ h₁).trans (hS z₂ h₂).symm)
 
+/-- The one-particle energies of an ensemble take at most two values: every `E_k` is `E_{k₀}` or
+`tr B - E_{k₀}`, with `B` the one-particle block. -/
+lemma ens_levels_two_mode {H : FockOp 2} (hH : H.IsHermitian) (hc : IsNumConserving H) {n : ℕ}
+    {w : Fin n → ℝ} {Ψ : Fin n → Fock 2} {E : Fin n → ℝ} (hens : IsNEnsemble 1 w Ψ)
+    (heig : ∀ k, toFockCLM H (Ψ k) = (E k : ℂ) • Ψ k) (k₀ k : Fin n) :
+    E k = E k₀ ∨ E k = ((oneBlock H) 0 0).re + ((oneBlock H) 1 1).re - E k₀ := by
+  set B := oneBlock H
+  have hBre : ∀ i : Fin 2, ((B i i).re : ℂ) = B i i := fun i => coe_re_of_isHermitian hH {i}
+  set t : ℝ := (B 0 0).re + (B 1 1).re
+  have ht : (t : ℂ) = B 0 0 + B 1 1 := by simp only [t]; push_cast; rw [hBre, hBre]
+  have hroot : ∀ k, (E k : ℂ) ^ 2 - (t : ℂ) * E k + (B 0 0 * B 1 1 - B 0 1 * B 1 0) = 0 := by
+    intro k
+    have hφ : amp (Ψ k) ≠ 0 := by
+      intro h0; have := amp_unit (hens.2.2 k); rw [h0] at this; simp at this
+    rw [ht]; exact eigen_root_two hφ (oneBlock_eigen hc (hens.2.2 k) (heig k))
+  have h := (hroot k).trans (hroot k₀).symm
+  have : ((E k : ℂ) - E k₀) * ((E k : ℂ) - (t - E k₀)) = 0 := by linear_combination h
+  rcases mul_eq_zero.mp this with h0 | h0
+  · left; exact_mod_cast sub_eq_zero.mp h0
+  · right; exact_mod_cast sub_eq_zero.mp h0
+
 /-- **R3.2 (ensembles of two modes have at most four poles)**: every N-representable Green's
 function of two modes with one particle is `Σ_{k=1}^4 W_k / (z - ω_k)` with real `ω_k` and positive
 semidefinite `W_k` adding up to `1`. -/
@@ -121,22 +142,8 @@ theorem isNRepGreen_two_mode_four_poles {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ}
     · subst h0; have := hens.2.1; simp at this
     · exact h0
   set k₀ : Fin n := ⟨0, hn⟩
-  -- the one-particle energies are roots of the characteristic polynomial of `B`
-  have hBre : ∀ i : Fin 2, ((B i i).re : ℂ) = B i i := fun i => coe_re_of_isHermitian hH {i}
   set t : ℝ := (B 0 0).re + (B 1 1).re
-  have ht : (t : ℂ) = B 0 0 + B 1 1 := by simp only [t]; push_cast; rw [hBre, hBre]
-  have hroot : ∀ k, (E k : ℂ) ^ 2 - (t : ℂ) * E k + (B 0 0 * B 1 1 - B 0 1 * B 1 0) = 0 := by
-    intro k
-    have hφ : amp (Ψ k) ≠ 0 := by
-      intro h0; have := amp_unit (hens.2.2 k); rw [h0] at this; simp at this
-    rw [ht]; exact eigen_root_two hφ (oneBlock_eigen hc (hens.2.2 k) (heig k))
-  have hlev : ∀ k, E k = E k₀ ∨ E k = t - E k₀ := by
-    intro k
-    have h := (hroot k).trans (hroot k₀).symm
-    have : ((E k : ℂ) - E k₀) * ((E k : ℂ) - (t - E k₀)) = 0 := by linear_combination h
-    rcases mul_eq_zero.mp this with h0 | h0
-    · left; exact_mod_cast sub_eq_zero.mp h0
-    · right; exact_mod_cast sub_eq_zero.mp h0
+  have hlev : ∀ k, E k = E k₀ ∨ E k = t - E k₀ := ens_levels_two_mode hH hc hens heig k₀
   set e₀ : ℝ := (H ∅ ∅).re
   set e₂ : ℝ := (H Finset.univ Finset.univ).re
   set P : Fin n → Matrix (Fin 2) (Fin 2) ℂ := fun k => (rdm1 (Ψ k))ᵀ
