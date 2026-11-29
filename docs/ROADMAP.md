@@ -115,7 +115,8 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 
 1. **A7** Sturm oscillation: approve the statements, then Tier 1 (Jacobi matrices) and Tier 2 (Prüfer angle).
 2. **A4++** spherical harmonics: stages A → B → C → D.
-3. **C1 remainder**, then **C2 + B4**, then C3.
+3. **B4** (`docs/proposals/b4-gibbs-2026-11.md`), then **C1 remainder + C2 + C7** as in
+   `docs/proposals/green-representability-2026-11.md` (approved 2026-11-29), then C3.
 4. **A6** Kato cusp, Tiers 1–2.
 5. Speculative: **F3** numerics first; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); first contact with Physlib about E1/E3.
@@ -200,3 +201,6 @@ First step: numerics on small lattices; the conjecture may be false.
   lattice, RDMFT and spin-chain instances; the lattice Kohn–Sham existence proofs rebuilt on the framework (−480 lines,
   weaker hypotheses; `ks_potential_exists(_interior)` generalised with approval). Roadmap reorganised. D4 stage 3 done
   (reduction, purification, Bloch, double qubit): D4 complete.
+- 2026-11-29: C7 made concrete: representability of G in one- and two-mode models (one-point model, Hubbard atom),
+  `docs/proposals/green-representability-2026-11.md`, statements approved. B4 moved first; its statements are in
+  `docs/proposals/b4-gibbs-2026-11.md` (pending approval).

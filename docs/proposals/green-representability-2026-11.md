@@ -1,0 +1,204 @@
+# Representability of the one-body Green's function (2026-11-29) — statements for approval
+
+Roadmap items C2 (self-energy) and C7 (N-representability of G), extended to the small models of the
+"one-point" literature. Per `AGENTS.md` §4, **every definition and statement below needs approval before it is proved.**
+Nothing here is implemented or compiled. The Lean signatures are sketches and may change while they are written; any
+change to a statement's meaning comes back for approval. Approve item by item (e.g. "O1–O3 yes, T4 change …").
+
+## 1. Motivation and literature
+
+A series of papers studies Hedin's equations, the Kadanoff–Baym equation and the self-consistent Dyson equation on
+models so small that the functional equations become algebraic or ordinary differential equations:
+
+- Lani, Romaniello, Reining, NJP **14**, 013056 (2012): "one-point model" (one point in space, spin and time).
+- Berger, Romaniello, Tandetzky, Mendoza, Brouder, Reining, NJP **16**, 113025 (2014): the full equation in one point.
+  Its general solution has a free constant `C(v, y₀)`. They pick the physical one by asking that `y → y₀` as `v → 0`
+  *and* that `C` be Taylor-expandable in `v`, and they write that "it is a major challenge to find constraints that a
+  physical solution should satisfy". In one point, GW is a quartic with four roots. The usual iteration stops converging
+  and oscillates for `4λ y₀² v > 2`.
+- Tandetzky, Dewhurst, Sharma, Gross, PRB **92**, 115125 (2015): GW-type equations have many solutions, and two
+  theorems explain why the iterative methods in use find the one connected to `v = 0`.
+- Tarantino, Romaniello, Berger, Reining, PRB **96**, 045124 (2017), on the Hubbard atom: the self-consistent Dyson
+  equation (SCDE) has exactly one solution *if the self-energy functional's domain is restricted to the physical Green's
+  functions*. They conclude that "the conditions to be imposed on the search of G in order to restrict it to the physical
+  ones are not known in the general case."
+- Kozik, Ferrero, Georges, PRL **114**, 156402 (2015); Rossi, Werner, J. Phys. A **48**, 485202 (2015) (zero
+  dimensions); Van Houcke et al., SciPost Phys. **16**, 133 (2024); Eßl et al., PRL (2026): the functional Σ[G] has
+  several branches, and the skeleton series can converge to the wrong one.
+- Lin, Lindsey, PNAS **115**, 2282 (2018) and ARMA (2021): a rigorous Luttinger–Ward theory for *bosonic* Gibbs
+  measures, whose domain is exactly the set of representable G. There is no fermionic analogue.
+
+**Thesis.** The missing constraints are representability conditions: G must be the Green's function of an actual
+quantum state. There are two levels:
+
+- **(N)** N-representability: G comes from an N-particle state of *some* number-conserving Hamiltonian.
+- **(V)** Interacting v-representability: G comes from the ground state(s) of `h + W` for a *fixed* interaction `W`. This
+  is the Hohenberg–Kohn level, where lattice HK and generic HK in this repository connect.
+
+What representability decides in the smallest models:
+
+- **One mode (one spin-orbital).** `n² = n`, so every number-conserving Hamiltonian is `εn + const` and there is no
+  interaction. Every representable G equals `G₀ = (z − ε)⁻¹`, at level (N) as well as (V). This explains Berger et al.'s
+  λ = 1 result (y = y₀) by the Pauli principle. It also shows that their λ = ½ model, whose solution depends on `v`, and
+  every GW root at `v > 0` lie outside the representable set.
+- **Two modes, pure N = 1 states.** G has at most two poles with complementary rank-one weights. For `W = U n₁n₂` the
+  self-energy is static and equals the Hartree–Fock self-energy exactly.
+- **Two modes, ensembles (Hubbard atom).** The first dynamical self-energy appears: `Σ(z) = Σ_HF + U² γᵀ(1 − γᵀ)
+  (z − ε − Uγᵀ)⁻¹`. Its dynamical part vanishes exactly when the state is pure.
+
+## 2. Conventions (existing code)
+
+- `Fock M`, `FockOp M`, `cre`, `ann`, `numTot`, `oneBody h = Σ h_ij c_i† c_j`, `twoBody V`, `ham h V`
+  (`QM/ManyBody/{Fock,Number,OneBody,HartreeFock}`).
+- `rdm1 Ψ` with `γ_ij = ⟨c_i† c_j⟩`. In the Lehmann representation the hole weights add up to `γᵀ`
+  (`(γᵀ)_ij = ⟨c_j† c_i⟩`). Below, `n := γᵀ`.
+- `greenMat H Ψ z` is the matrix `G_ij(z)`, `Im z > 0`; `imPart A = (A − Aᴴ)/2i` (`QM/Green/{Lehmann,Spectral}`).
+- `IsNState N Ψ` and `IsNEnsemble N w Ψ` (`QM/ManyBody/RDM`).
+- Retarded functions only. The time-ordered function (C1 remainder) is not needed for the items below.
+
+## 3. Proposed definitions
+
+**D1 (free Green's function).** `greenFree h z := (z • 1 − h)⁻¹`.
+
+**D2 (number conservation).** `IsNumConserving (H : FockOp M) : Prop := Commute H numTot`.
+
+**D3 (ensemble Green's function).** `greenEns H w Ψ z := Σ k, (w k : ℂ) • greenMat H (Ψ k) z`.
+
+**D4 (self-energy).** `selfEnergy h G z := (z • 1 − h) − (G z)⁻¹`, i.e. `Σ = G₀⁻¹ − G⁻¹`. This is the approved
+`def:self-energy`; the free part `h` is an explicit argument.
+
+**D5 (N-representable).** `IsNRepGreen N G` means: there are a Hermitian, number-conserving `H` and an ensemble
+`(w, Ψ)` of eigenvectors of `H` with `IsNEnsemble N w Ψ` such that `G z = greenEns H w Ψ z` for all `Im z > 0`.
+`IsNRepGreenPure N G` is the same with a single state.
+
+**D6 (V-representable for fixed `V`).** `IsVRepGreen V N G` means: there are a Hermitian `h` and an ensemble of
+N-particle *ground states* of `ham h V` (minimal energy among N-particle states) such that `G = greenEns (ham h V) w Ψ`
+on `Im z > 0`.
+
+*Decision needed (D6):* which ensembles are allowed when the ground state is degenerate? The choices are (a) any
+ensemble of ground states, (b) the equal-weight ensemble, which is the T → 0 limit of the Gibbs state, or (c) both, as
+two definitions. Kozik et al. and Tarantino et al. work with Gibbs states (needs B4). My recommendation is (c): (a) is
+the natural convex object, and (b) makes the map from `G₀` to `G` single-valued.
+
+## 4. Proposed statements
+
+### O. Free Green's functions and one mode
+
+**O1 (one-body Hamiltonians).** For `h` Hermitian and *any* normalized `Ψ` (not necessarily an eigenstate),
+`greenMat (oneBody h) Ψ z = greenFree h z` for `Im z > 0`.
+*Proof idea:* `[c_i, oneBody h] = Σ_l h_il c_l`, so `c(t) = e^{−iht} c` and `{c_i(t), c_j†} = (e^{−iht})_ij`, which
+is a multiple of the identity.
+
+**O2 (one mode has no interaction).** For `M = 1`: `twoBody V = 0` for every `V`, and every Hermitian number-conserving
+`H` equals `oneBody (ε) + c • 1` with `ε, c ∈ ℝ`.
+
+**O3 (one mode: representable means free).** For `M = 1`, every N-representable G (pure or ensemble, `N ∈ {0, 1}`) is
+of the form `greenFree ε` for some `ε ∈ ℝ`. In particular every V-representable G equals the free G of the same `ε`.
+
+### C2. Self-energy (approved informally as `thm:herglotz` on 2026-11-26; Lean form to confirm)
+
+**S1 (invertibility).** For `H` Hermitian, `Ψ` a normalized eigenvector and `Im z > 0`, `greenMat H Ψ z` is invertible.
+The same holds for ensembles.
+
+**S2 (Herglotz bound).** Under the same hypotheses, `imPart (G z)⁻¹ − (Im z) • 1` is positive semidefinite. As a
+consequence `−imPart (selfEnergy h G z)` is positive semidefinite for every Hermitian `h`.
+*Proof idea:* `G = Σ_k W_k/(z − ω_k)` with `W_k ⪰ 0` and `Σ W_k = 1`. Kadison–Schwarz for the unital positive map
+`f ↦ Σ_k f(k) W_k` gives `G G† ⪯ Σ_k W_k/|z − ω_k|²`. Hence `−Im G ⪰ Im z · G G†`, and
+`Im G⁻¹ = G⁻¹(−Im G)G⁻† ⪰ Im z`.
+
+**S3 (first moment and Hartree–Fock limit).** For `H = ham h V` Hermitian and number-conserving, and `Ψ` an N-particle
+eigenstate: `Σ_k ω_k W_k = h + Σ_HF[γ]`, where `Σ_HF` is the Hartree–Fock self-energy of `V`, written with the
+existing `pairForm`. Consequently `selfEnergy h G z → Σ_HF[γ]` as `|z| → ∞` along `z = iη`. This is the second half of
+`thm:herglotz`.
+
+### N. Necessary conditions for N-representability (general `M`)
+
+**N1 (hole and particle parts).** For a normalized `Ψ`, the hole weights add up to `γᵀ` and the particle weights to
+`1 − γᵀ`. The same holds for ensembles. With `rdm1` (B2/B3) this gives `0 ⪯ γ ⪯ 1` and `tr γ = N`.
+
+**N2 (pole counting).** If `H` is number-conserving and `Ψ` is an N-particle eigenstate, every hole weight comes from an
+(N−1)-particle eigenvector and every particle weight from an (N+1)-particle eigenvector. So G has at most
+`choose M (N−1)` hole poles and `choose M (N+1)` particle poles, each carrying a rank-one weight.
+
+(Deliberately *not* proposed: removal poles below addition poles. That is convexity of `E(N)`, which fails in general,
+ROADMAP §6.5.)
+
+### T. Two modes, N = 1 (`M = 2`, `W = U n₁ n₂`, i.e. the Hubbard atom when the two modes are ↑ and ↓)
+
+**T1 (pure N-representable G, classification).** For `M = 2`, `IsNRepGreenPure 1 G` holds iff there are a rank-one
+orthogonal projector `P` and `a, b ∈ ℝ` with `G z = P/(z − a) + (1 − P)/(z − b)` for `Im z > 0`. Then `P = γᵀ`,
+`a = E_Ψ − E_vac` and `b = E₂ − E_Ψ`.
+
+**T2 (fixed U, non-degenerate ground state).** Let `h` be Hermitian with eigenvalues `e₁ < e₂` and eigenprojectors
+`P₁, P₂`, and let `Ψ` be the N = 1 ground state of `ham h V_U`, where `V_U` encodes `U n₁n₂`. Then
+- (a) `G z = P₁/(z − e₁) + P₂/(z − e₂ − U)`;
+- (b) `selfEnergy h G z = U • P₂ = Σ_HF[γ]` for all `z`: the self-energy is static and Hartree–Fock is exact;
+- (c) **HK for G:** `h ↦ G` is injective on `{h | e₁ < e₂}`, for every fixed `U`;
+- (d) the image is `{P/(z − a) + (1 − P)/(z − b) | P rank-one projector, b − U > a}`. This is the V-representable set,
+  a proper subset of the T1 family.
+
+**T3 (Hubbard atom, ensembles).** Let `h = ε • 1` (degenerate N = 1 ground state) and take any ensemble of the two
+N = 1 ground states, with `n = γᵀ` (`0 ⪯ n ⪯ 1`, `tr n = 1`). Then
+- (a) `G z = n/(z − ε) + (1 − n)/(z − ε − U)`;
+- (b) `selfEnergy (ε • 1) G z = U(1 − n) + U² n(1 − n) (z − ε − U n)⁻¹`, whose first term is `Σ_HF[γ]`;
+- (c) the dynamical part vanishes identically iff the ensemble is pure, i.e. iff `n` is a projector.
+
+At half filling (`n = ½`) this is the textbook `Σ = U/2 + (U/2)²/(z − ε − U/2)`.
+
+**T4 (uniqueness of the SCDE on the representable set).** Fix `U` and the ensemble convention (b) of D6. Then:
+- every V-representable G determines its `h`, which gives a well-defined map `L : G ↦ greenFree h`;
+- with `S[G] := L[G]⁻¹ − G⁻¹`, the equation `G = G₀ + G₀ S[G] G`, solved for `G` in the V-representable set, has
+  exactly one solution for every `h`, namely the physical one.
+
+This is Tarantino et al.'s statement, made precise, for two modes.
+
+## 5. Research questions after T1–T4 (no statements yet)
+
+- **R1 (spurious branches).** At half filling the pointwise inversion gives
+  `Σ_c[G] = (−1 ± √(1 + U²G²))/(2G)`, the two Kozik–Ferrero–Georges branches. Show that the SCDE built on the "wrong"
+  branch, or on the skeleton series continued beyond its radius, has solutions, and that every one of them violates
+  S2, N1 or T3. To be explored numerically with a sympy script first.
+- **R2 (approximations).** Are self-consistent GW, second Born and T-matrix solutions for the Hubbard atom
+  N-representable? Which of their roots satisfy S2 and N1? Can imposing representability during self-consistency
+  repair an approximation, as N-representability conditions do in RDMFT?
+- **R3 (one-point models).** Make precise that the λ = ½ one-point model of Berger et al. has no representable
+  realization, and find the smallest representable model that shows their phenomena (multiple GW roots, oscillating
+  iterations).
+- **R4 (Hubbard dimer).** Four modes with N = 2: the smallest pure-state model with a dynamical self-energy. It connects
+  to the lattice-HK machinery in `DFT/Lattice`.
+- **R5 (sufficiency).** For two modes, are S2 + N1 + N2 sufficient for N-representability? That would be a first
+  complete answer to C7.
+- **R6 (zero-dimensional integrals).** In the integral (Euclidean) formulation, the many solutions correspond to
+  integration contours (Garcia, Guralnik, Guralnik, hep-th/9612079), and representability means a positive measure
+  (Hankel positivity). Bosonic first; fermions need a Berezin integral, which Mathlib lacks.
+
+## 6. Files and order of work
+
+| Order | Items | File | Depends on |
+|---|---|---|---|
+| 1 | D1, O1 | `QM/Green/Free.lean` | Lehmann |
+| 2 | D3, D4, S1, S2 | `QM/Green/SelfEnergy.lean` | 1 |
+| 3 | D2, D5, D6, N1, N2 | `QM/Green/Representability.lean` | 2, RDM, Number |
+| 4 | O2, O3 | `QM/Green/OneMode.lean` | 3 |
+| 5 | T1–T3 | `QM/Green/TwoMode.lean` | 3 |
+| 6 | T4 | `QM/Green/TwoMode.lean` | 5 |
+| 7 | S3 | `QM/Green/SelfEnergy.lean` | HartreeFock |
+
+All of this is in `QM` (generic many-body theory); nothing is DFT-specific. The blueprint gets a section
+"Representability of the Green's function" in `qm_green.tex` once statements are approved. Each order step is one
+commit.
+
+## Approval log
+
+| Date | Item | Decision (Miguel) |
+|---|---|---|
+| 2026-11-29 | D1–D6, O1–O3, S1–S3, N1–N2, T1–T4 | approved |
+| 2026-11-29 | D6 ensemble convention | both: (a) any ensemble of ground states and (b) the equal-weight ensemble, as two definitions |
+| 2026-11-29 | T3/T4 temperature | zero temperature first |
+| 2026-11-29 | Order of work | B4 (Gibbs states, `docs/proposals/b4-gibbs-2026-11.md`) before this proposal |
+
+## Decisions needed from Miguel
+
+1. Approve, change or reject D1–D6, O1–O3, S1–S3, N1–N2 and T1–T4.
+2. D6: which ensemble convention for degenerate ground states, (a), (b) or both?
+3. T3/T4 at T > 0: wait for B4 (Gibbs states) or do the T = 0 ensembles first? (Recommendation: T = 0 first.)
