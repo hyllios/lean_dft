@@ -24,7 +24,8 @@ Code moved into `ForMathlib`/`QM` from `DFT` takes the namespace of the object i
 exists, e.g. `SturmLiouville`, `CompactEigenbasis`, `MeasureTheory.UnitCube`); call sites are updated in the same
 commit, without deprecation aliases (`AGENTS.md` §5). Some earlier moves still carry `DFT.…` names (e.g.
 `ForMathlib/Analysis/Convex`, `QM/ManyBody`); they are renamed when touched or upstreamed. File names do not repeat
-their folder (`Neumann/Pot`, not `Neumann/NeuPot`).
+their folder (`Neumann/Pot`, not `Neumann/NeuPot`). The torus TDDFT modules moved into
+`ForMathlib` and `QM/ManyBody/Torus` retain the namespace `DFT.Continuum.Torus.TDDFT`.
 
 The blueprint (`blueprint/src/content.tex`) follows the same layering in three parts: quantum mechanics (`QM`),
 lattices (`DFT/Lattice`, `DFT/Scope`), continuum (`DFT/Continuum`).
@@ -103,6 +104,8 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 7. `Line/MeasurePotential`: measure potentials (needs `Line/H1`, `Line/Regularity`)
 8. `Line/Neumann`: Neumann walls and `H⁻¹` potentials (reuses `Line/MeasurePotential` and `Line/Regularity`)
 9. `Line/NeumannKS`: the exact Kohn–Sham scheme with Neumann walls (Lieb functional, its differentiability, `E_Hxc`, `E_xc`, Aufbau)
+10. `Torus/TDDFT` proves time-dependent v-representability on the torus (Theorem 2.6 of arXiv:2611.22942).
+    Its many-body operators and states are in `QM/ManyBody/Torus`. The torus Fourier and Sobolev analysis is in `ForMathlib`.
 
 Shared infrastructure of the line, and where it lives:
 

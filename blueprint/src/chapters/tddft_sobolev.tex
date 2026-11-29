@@ -1,0 +1,1700 @@
+\chapter{TDDFT on the torus: the Sobolev inverse problem}
+\label{chap:tddft_sobolev}
+
+% All statements in this chapter are (statement pending approval), docs/AGENTS.md §4.
+
+\emph{Stefano Pittalis developed the Sobolev TDDFT formalization with assistance from Claude Opus 5.5 (Anthropic) and Codex (OpenAI).}
+
+Lauritsen, Lewin and Oldenburg (arXiv:2611.22942) prove that on the torus $\Lambda=[0,1]^D$, $D\le3$, a density
+trajectory $\rho\in\mathcal D=C^0([0,T];H^4)\cap C^1([0,T];H^2)\cap C^2([0,T];L^2)$ that is normalized, positive and
+compatible with the initial state is produced by a unique real, mean-zero potential $V\in C^0([0,T'];H^2)$ on a
+short time interval (their Theorem~2.6). The proof rewrites the inverse problem as the nonlinear Schrödinger equation
+$i\partial_t\Psi=\mathcal H_{U_\Psi}\Psi$ with
+\[
+  V_\Psi=\tfrac12K_\rho^{-1}\bigl(-\partial_t^2\rho-\Delta^2\rho+Q_\Psi\bigr),\qquad
+  U_\Psi=V_\Psi-(\nabla\cdot j_\Psi+\partial_t\rho),\qquad K_\rho f=-\nabla\cdot(\rho\nabla f).
+\]
+The counter-term $-(\nabla\cdot j_\Psi+\partial_t\rho)$ vanishes on the sought solution by the continuity equation, and
+in the energy estimate it produces a negative square $-\|\nabla\cdot j_\Psi\|_{H^2}^2$ that absorbs the loss of
+derivatives (completion of the square).
+
+This chapter formalizes the proof of Theorem~2.6 completely. Proved: Lemma~3.2 (uniqueness, existence and the
+$H^2$ estimate); Lemma~3.3 (the bilinear density bound); Lemma~3.4 (the one-body product bound); Lemma~3.5
+(3.3)--(3.4) in their paper form; Lemmas~3.6--3.9 (local existence for (2.8)).
+The spectral construction uses the normalized initial state, both integrated energy estimates,
+and the Duhamel limit of equation (3.12)
+(Theorems~\ref{thm:tddft_sob_paper_spectral_3_6}, \ref{thm:tddft_sob_paper_spectral_3_7}
+and~\ref{thm:tddft_sob_paper_spectral_3_9}). The momentum-cutoff construction independently
+gives Theorem~\ref{thm:tddft_sob_nls_exists}. The chapter also proves Lemmas~3.10, 3.11 and~3.13
+(Theorem~\ref{thm:tddft_sob_lemmas}); Lemma~3.12 (with an $M$-uniform variant of the bound of Lemma~3.8); the
+continuity equation, the force balance, and the identification of $H^s$ with the Sobolev space defined by weak
+derivatives. Theorem~2.6 is then derived from its own hypotheses only, with no remaining analytic input.
+
+Everything is written in Fourier coefficients: $\hat f(k)=\int_\Lambda f(x)e^{-ikx}\,dx$ for $k\in2\pi\mathbb Z^D$,
+$\|f\|_{H^s}^2=\sum_k(1+|k|^{2s})|\hat f(k)|^2$, and on time-dependent densities the time derivative is taken
+coefficient by coefficient (the distributional derivative on the torus).
+
+\section{Weights and symbol bounds}
+
+\begin{definition}[Bracket and truncated norm]
+  \label{def:tddft_sob_weights}
+  (statement pending approval)
+  \lean{ForMathlib.br, ForMathlib.tnorm}
+  \leanok
+  $\langle r\rangle=\sqrt{1+r^2}$ for $r\in\mathbb R$, and $|x|_M=\min\{\|x\|,M\}$.
+\end{definition}
+
+\begin{lemma}[Elementary weight inequalities]
+  \label{lem:tddft_sob_weights}
+  (statement pending approval)
+  \lean{ForMathlib.tnorm_add_le, ForMathlib.abs_tnorm_sub_tnorm_le, ForMathlib.tnorm_mul_br_le,
+    ForMathlib.rpow_neg_mul_rpow_neg_le, ForMathlib.br_rpow_le_peetre, ForMathlib.norm_sum_le_sqrt_card_mul}
+  \leanok
+  \uses{def:tddft_sob_weights}
+  For $M\ge0$: $|x+y|_M\le|x|_M+|y|_M$ and $\bigl||x|_M-|y|_M\bigr|\le|x-y|_M$; if $\|q\|\le\|p\|$ then
+  $|p|_M\langle q\rangle\le\langle p\rangle\langle|q|_M\rangle$. For $z_j>0$, $a_j\ge0$:
+  $z_1^{-a_1}z_2^{-a_2}\le z_1^{-a_1-a_2}+z_2^{-a_1-a_2}$ (paper (3.1)). For $s\ge0$:
+  $\langle p\rangle^s\le2^s(\langle P\rangle^s+\langle p+P\rangle^s)$. For $\vec p\in E^N$ with the $\ell^2$ norm:
+  $\|\sum_jp_j\|\le\sqrt N\,\|\vec p\|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Monotonicity of $\min$, the triangle inequality, and Cauchy--Schwarz.
+\end{proof}
+
+\begin{definition}[The symbol $\Xi$]
+  \label{def:tddft_sob_xi}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.total, DFT.Continuum.Torus.TDDFT.shift, DFT.Continuum.Torus.TDDFT.xi,
+    DFT.Continuum.Torus.TDDFT.xiWeight, DFT.Continuum.Torus.TDDFT.a1Symbol, DFT.Continuum.Torus.TDDFT.a11Symbol}
+  \leanok
+  \uses{def:tddft_sob_weights}
+  For momenta $\vec p=(p_1,\dots,p_N)$ in a real normed space $E$ (the paper: $2\pi\mathbb Z^D\subset\mathbb R^D$),
+  $P=\sum_jp_j$, $\vec p-p=(p_1-p,p_2,\dots,p_N)$ and $M>0$:
+  \[
+    \Xi=|\vec p|^2\bigl(|P|_M^4-|p|_M^4\bigr)-|\vec p-p|^2\bigl(|P-p|_M^4-|p|_M^4\bigr).
+  \]
+  It is the difference of the symbols of $A_1=2\Im\langle\mathcal T(1+|\mathcal P|_M^4)\Psi,\mathcal V\Psi\rangle$
+  and $A_{11}=\int V(1+|\nabla|_M^4)\nabla\cdot j_\Psi$ in the proof of Lemma~3.8.
+\end{definition}
+
+\begin{theorem}[Symbol bound (3.14)]
+  \label{thm:tddft_sob_xi_bound}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.a1Symbol_sub_a11Symbol, DFT.Continuum.Torus.TDDFT.xi_eq_split,
+    DFT.Continuum.Torus.TDDFT.xi_shift_neg, DFT.Continuum.Torus.TDDFT.xiWeight_shift_neg,
+    DFT.Continuum.Torus.TDDFT.bound_315, DFT.Continuum.Torus.TDDFT.abs_xi_le_316,
+    DFT.Continuum.Torus.TDDFT.abs_xi_le}
+  \leanok
+  \uses{def:tddft_sob_xi, lem:tddft_sob_weights}
+  There is $C$ depending only on $N$ such that
+  \[
+    |\Xi|\le C\langle p\rangle^2\langle\vec p\rangle\langle|P|_M\rangle^2\langle\vec p-p\rangle\langle|P-p|_M\rangle^2
+    \Bigl(\frac1{\langle p\rangle^2}+\frac1{\langle P\rangle^2}+\frac1{\langle P-p\rangle^2}\Bigr).
+  \]
+  The formal proof gives $C=60(1+\sqrt N)(2+\sqrt N)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The involution $(\vec p,p)\mapsto(\vec p-p,-p)$ flips the sign of $\Xi$ and fixes the right-hand side, so assume
+  $|P-p|\le|P|$. Then (3.15): $|p|\le2|P|$, $|p|_M\le2|P|_M$, $|\vec p-p|\le(1+2\sqrt N)|\vec p|$. Splitting
+  $\Xi=(|\vec p|^2-|\vec p-p|^2)(|P|_M^4-|p|_M^4)+|\vec p-p|^2(|P|_M^4-|P-p|_M^4)$ gives (3.16),
+  $|\Xi|\le C|P|_M^3|\vec p|\,(|p||P-p|_M+|\vec p-p||p|_M)$. The cases $|p|\le|P-p|$ and $|p|>|P-p|$ use the
+  $\langle p\rangle^{-2}$ and the $\langle P-p\rangle^{-2}$ term respectively.
+\end{proof}
+
+\begin{lemma}[Commutator symbol]
+  \label{lem:tddft_sob_comm}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.abs_tnorm_sq_sub_le}
+  \leanok
+  \uses{lem:tddft_sob_weights}
+  $\bigl||P|_M^2-|P-p|_M^2\bigr|\le C\langle p\rangle^2\langle P-p\rangle^2(\langle p\rangle^{-2}+\langle P-p\rangle^{-2})$,
+  with $C=2$ (the estimate of $A_2$ in Lemma~3.8).
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\bigl||P|_M^2-|P-p|_M^2\bigr|\le|p|_M(|P|_M+|P-p|_M)\le2(|p|_M^2+|P-p|_M^2)$.
+\end{proof}
+
+\section{Energy inequalities}
+
+\begin{lemma}[Completing the square]
+  \label{lem:tddft_sob_square}
+  (statement pending approval)
+  \lean{ForMathlib.neg_sq_add_mul_le, ForMathlib.energy_square_bound, ForMathlib.energy_square_dissipation}
+  \leanok
+  $-x^2+bx\le b^2/4$. For $c\ge0$ there is $C$ with
+  $-x^2+c(e+r)x+c(e+r)^2\le C(e^2+r^2)$ and $\le-x^2/2+C(e+r)^2$ (the step from (3.13) in Lemma~3.7).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Algebra; $C=c^2/2+2c$ and $C=c^2/2+c$.
+\end{proof}
+
+\begin{lemma}[Riccati comparison, dissipation, Gr\"onwall to zero]
+  \label{lem:tddft_sob_gronwall}
+  (statement pending approval)
+  \lean{ForMathlib.riccatiTime, ForMathlib.riccati_bound, ForMathlib.integral_le_of_dissipation,
+    ForMathlib.eq_zero_of_deriv_le_mul}
+  \leanok
+  If $E'\le aE^2+k$ ($a,k\ge0$) and $E(0)\le z_0$, then $E(t)\le2m$ for
+  $0\le t\le m/(4am^2+k+1)$, $m=\max\{z_0,1\}$. If $E'+g/2\le K$ on $[0,T]$ then
+  $\int_0^Tg\le2(E(0)-E(T)+KT)$ (the bound (3.8)). If $E\ge0$, $E(0)=0$ and $E'\le CE$ then $E\equiv0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Comparison with the line $m+(4am^2+k+1)t$; the fundamental theorem of calculus; Mathlib's Gr\"onwall bound.
+\end{proof}
+
+\begin{theorem}[Energy uniqueness for damped equations]
+  \label{thm:tddft_sob_damped}
+  (statement pending approval)
+  \lean{ForMathlib.damped_energy_deriv_le, ForMathlib.damped_unique}
+  \leanok
+  \uses{lem:tddft_sob_gronwall}
+  In a real inner product space let $A$ be bounded, symmetric and $\ge0$, $K(t)\ge0$, and
+  $|\langle y,B(t)x\rangle|\le\beta\|y\|(\|x\|^2+\langle Ax,x\rangle)^{1/2}$. A solution of
+  $h''=-Ah+B(t)h-K(t)h'$ with $h(0)=h'(0)=0$ vanishes. This is the mechanism of Lemma~3.10, where
+  $A=\Delta^2$, $B(t)h=2\nabla\cdot(h\nabla V_\Psi)$, $K=2K_{\rho_\Psi}$; for the unbounded $\Delta^2$ the paper uses
+  the Lions--Magenes theorem. The concrete case is proved separately, mode by mode
+  (Theorem~\ref{thm:tddft_sob_damped_energy}); this abstract version is not used there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $E=\|h\|^2+\langle Ah,h\rangle+\|h'\|^2$ the $A$-terms cancel in $E'$ and the damping term has a sign, so
+  $E'\le(1+\beta)E$.
+\end{proof}
+
+\begin{theorem}[Lemma 3.6, abstract form]
+  \label{thm:tddft_sob_norm_preserving}
+  (statement pending approval)
+  \lean{ForMathlib.norm_sq_const_of_norm_preserving, ForMathlib.exists_unique_global_of_norm_preserving}
+  \leanok
+  On a finite-dimensional complex inner product space, let $F(t,\psi)$ be continuous, Lipschitz in $\psi$ on balls
+  uniformly for $t\in[0,T]$, and norm preserving: $\Re\langle\psi,F(t,\psi)\rangle=0$. Then $\psi'=F(t,\psi)$ has a
+  unique solution on $[0,T]$ from every initial state, and $\|\psi(t)\|$ is constant. The spectrally truncated
+  equation $i\partial_t\Psi_L=\Pi_L\mathcal H_{U_{\Psi_L}}\Pi_L\Psi_L$ of Lemma~3.6 has this form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Norm conservation keeps solutions in a fixed ball; Picard--Lindel\"of then gives a uniform time step, and
+  finitely many glued steps reach $T$. Uniqueness by Gr\"onwall.
+\end{proof}
+
+\section{The setting in momentum space}
+
+\begin{definition}[Coefficients, Sobolev classes, curves]
+  \label{def:tddft_sob_setting}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.Mom, DFT.Continuum.Torus.TDDFT.Fn, DFT.Continuum.Torus.TDDFT.Wf,
+    DFT.Continuum.Torus.TDDFT.kSq, DFT.Continuum.Torus.TDDFT.kDot, DFT.Continuum.Torus.TDDFT.kSqN,
+    DFT.Continuum.Torus.TDDFT.totalMom, DFT.Continuum.Torus.TDDFT.MemHs, DFT.Continuum.Torus.TDDFT.normHsSq,
+    DFT.Continuum.Torus.TDDFT.MemHsN, DFT.Continuum.Torus.TDDFT.normHsSqN, DFT.Continuum.Torus.TDDFT.MemL2N,
+    DFT.Continuum.Torus.TDDFT.normL2SqN, DFT.Continuum.Torus.TDDFT.MemH12, DFT.Continuum.Torus.TDDFT.ContHs,
+    DFT.Continuum.Torus.TDDFT.HasDerivHs, DFT.Continuum.Torus.TDDFT.ContHsN, DFT.Continuum.Torus.TDDFT.ContL2N,
+    DFT.Continuum.Torus.TDDFT.HasDerivL2N, DFT.Continuum.Torus.TDDFT.InD, DFT.Continuum.Torus.TDDFT.IsReal,
+    DFT.Continuum.Torus.TDDFT.pointValue}
+  \leanok
+  Momenta are labelled by $m\in\mathbb Z^D$ ($k=2\pi m$); one- and $N$-body functions are their Fourier
+  coefficients. $H^s$ ($s\in\mathbb N$) is $\sum_k(1+|k|^{2s})|\hat f(k)|^2<\infty$, likewise on $\Lambda^N$ with
+  $|\vec p|^2=\sum_j|p_j|^2$. $H^1_2$ is defined through the norm $\|(1+|\mathcal P|^2)\Psi\|_{H^1}$, which
+  Definition~2.5 of the paper states is equivalent to $E_2^{1/2}$. Curves are continuous or differentiable on $[0,T]$
+  in the $H^s$ norm; $\mathcal D$ carries the derivatives $\rho',\rho''$ explicitly. $f$ is real when
+  $\hat f(-k)=\overline{\hat f(k)}$, and $f(x)=\sum_k\hat f(k)e^{ikx}$.
+\end{definition}
+
+\begin{definition}[Hamiltonian, solutions, density, current]
+  \label{def:tddft_sob_dynamics}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.potAct, DFT.Continuum.Torus.TDDFT.veeAct, DFT.Continuum.Torus.TDDFT.kinAct,
+    DFT.Continuum.Torus.TDDFT.hamAct, DFT.Continuum.Torus.TDDFT.IsSymm, DFT.Continuum.Torus.TDDFT.innerN,
+    DFT.Continuum.Torus.TDDFT.IsSolution, DFT.Continuum.Torus.TDDFT.rhoBil, DFT.Continuum.Torus.TDDFT.density,
+    DFT.Continuum.Torus.TDDFT.lapOne, DFT.Continuum.Torus.TDDFT.divCurrent}
+  \leanok
+  \uses{def:tddft_sob_setting}
+  $\widehat{V(x_j)\Psi}(\vec p)=\sum_q\hat V(q)\hat\Psi(\vec p-qe_j)$,
+  $\widehat{V_{ee}(x_j-x_k)\Psi}(\vec p)=\sum_q\hat V_{ee}(q)\hat\Psi(\vec p-qe_j+qe_k)$. A solution of
+  $i\partial_t\Psi=\mathcal H_{V(t)}\Psi$ lies in $C^0([0,T];H^2)\cap C^1([0,T];L^2)$ (Remark~2.4).
+  $\hat\rho_{\Psi_1,\Psi_2}(k)=N\sum_{\vec p}\overline{\hat\Psi_1(\vec p)}\hat\Psi_2(\vec p+ke_1)$,
+  $\rho_\Psi=\rho_{\Psi,\Psi}$, $\nabla\cdot j_\Psi=-i(\rho_{\Psi,\Delta_1\Psi}-\rho_{\Delta_1\Psi,\Psi})$.
+  These formulas reproduce the continuity and force-balance equations exactly on finitely supported states
+  (numerical check, workstream script \texttt{check\_force\_balance.py}).
+\end{definition}
+
+\begin{definition}[Assumption 2.1 and the statement of Theorem 2.6]
+  \label{def:tddft_sob_statement}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.VeeAssumption, DFT.Continuum.Torus.TDDFT.AdmissiblePot,
+    DFT.Continuum.Torus.TDDFT.Reproduces, DFT.Continuum.Torus.TDDFT.DensityData,
+    DFT.Continuum.Torus.TDDFT.InverseProblem}
+  \leanok
+  \uses{def:tddft_sob_dynamics}
+  $V_{ee}$ is real and even, and $V_{ee}^2\le C(1-\Delta)$ (tested on finitely supported functions). The paper's
+  normalization $\mathcal H_0\ge1$ is not imposed: a constant shift of $V_{ee}$ only changes a global phase, and for
+  $N=1$ no shift of $V_{ee}$ achieves it. The data: $T>0$; $\Psi_0\in H^2\cap H^1_2$ (anti)symmetric with
+  $\|\Psi_0\|_2=1$; $\rho\in\mathcal D$ real with $\hat\rho(t,0)=N$, $\rho(0)=\rho_{\Psi_0}$,
+  $\partial_t\rho(0)=-\nabla\cdot j_{\Psi_0}$ and $\rho(t,x)\ge c>0$. The conclusion: there are $0<T'\le T$ and a
+  real, mean-zero $V\in C^0([0,T'];H^2)$ whose Schrödinger solution from $\Psi_0$ has density $\rho$ on
+  $[0,T']$, and every other such potential equals $V$ on $[0,T']$. (``Whose solution'' is existential; by
+  Remark~2.4 the solution is unique, so this is the paper's statement.)
+\end{definition}
+
+\begin{theorem}[Remark 2.4, the linear direct problem]
+  \label{thm:tddft_sob_direct}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.FullHamiltonianData,
+    DFT.Continuum.Torus.TDDFT.exists_fullHamiltonianData,
+    DFT.Continuum.Torus.TDDFT.direct_graph_perturbation, ForMathlib.exists_interaction_evolution,
+    DFT.Continuum.Torus.TDDFT.direct_duhamel_exists, DFT.Continuum.Torus.TDDFT.direct_solution_unique,
+    DFT.Continuum.Torus.TDDFT.paper_remark_2_4}
+  \leanok
+  \uses{def:tddft_sob_statement, def:tddft_sob_dynamics}
+  Let $D\leq 3$ and assume the interaction satisfies Assumption~2.1. For every
+  $\Psi_0\in H^2(\Lambda^N)$ and every $V\in C^0([0,T];H^2(\Lambda))$, the linear
+  Schrödinger equation has a unique solution in
+  $C^0([0,T];H^2(\Lambda^N))\cap C^1([0,T];L^2(\Lambda^N))$.
+  The result holds on the whole coefficient space and allows complex external potentials.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a shift $a$ for which $R=(H_0+a)^{-1}$ maps $L^2$ onto $H^2$.
+  For $W(t)=\sum_j V(t,x_j)$, the operators $(H_0+a)W(t)R$ are uniformly bounded on $L^2$.
+  Solving the integral equation in the interaction picture and applying $R$ gives
+  Duhamel's formula for $\Psi$. The graph bound gives continuity in $H^2$,
+  and differentiating gives the Schrödinger equation in $L^2$. A Grönwall estimate
+  for the difference of two strong solutions gives uniqueness.
+\end{proof}
+
+\section{The bilinear density bound}
+
+\begin{theorem}[Lemma 3.3]
+  \label{thm:tddft_sob_bilinear}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.totWeight, DFT.Continuum.Torus.TDDFT.totNormSq,
+    DFT.Continuum.Torus.TDDFT.rhoAbs, DFT.Continuum.Torus.TDDFT.rhoAbs_bound,
+    DFT.Continuum.Torus.TDDFT.rhoBil_bound, DFT.Continuum.Torus.TDDFT.divCurrent_eq,
+    DFT.Continuum.Torus.TDDFT.density_memHs_two, DFT.Continuum.Torus.TDDFT.divCurrent_memHs_zero,
+    ForMathlib.summable_mul_and_tsum_mul_sq_le, ForMathlib.summable_tsum_mul_add_and_eq}
+  \leanok
+  \uses{def:tddft_sob_dynamics, lem:tddft_sob_weights}
+  For $s\in\mathbb N$ and $s\le s_1,s_2$ with $s_1+s_2>s+D/2$:
+  $\|\rho_{\Psi_1,\Psi_2}\|_{H^s}\le C\|\langle\mathcal P\rangle^{s_1}\Psi_1\|_2\|\langle\mathcal P\rangle^{s_2}\Psi_2\|_2$.
+  Consequently, for $D\le3$ and $\Psi\in H^1_2$: $\rho_\Psi\in H^2$ and $\nabla\cdot j_\Psi\in L^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Peetre and (3.1) split the weight $\langle k\rangle^s$ into two pieces carrying
+  $\langle P\rangle^{-(s_1+s_2-s)}$ or $\langle P+k\rangle^{-(s_1+s_2-s)}$; for each piece one Cauchy--Schwarz over
+  $\vec p$, then the sum over $k$ after the shift $\vec p\mapsto\vec p+ke_1$, leaves
+  $\sum_{m\in\mathbb Z^D}\langle m\rangle^{-2(s_1+s_2-s)}<\infty$.
+\end{proof}
+
+\begin{theorem}[Lemma 3.4]
+  \label{thm:tddft_sob_one_body}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.mulOne, DFT.Continuum.Torus.TDDFT.mulAbs_bound,
+    DFT.Continuum.Torus.TDDFT.mulOne_bound, DFT.Continuum.Torus.TDDFT.mulOne_bound_L2,
+    DFT.Continuum.Torus.TDDFT.mulOne_bound_Hs, DFT.Continuum.Torus.TDDFT.potAct_eq_mulOne_add}
+  \leanok
+  \uses{def:tddft_sob_dynamics, lem:tddft_sob_weights}
+  Let $(f\Psi)\hat{}(\vec p)=\sum_q\hat f(q)\hat\Psi(\vec p-qe_1)$ (multiplication by $f(x_1)$). For $s\in\mathbb N$,
+  $s\le s_1$, $0\le s_2$, $s_1+s_2>D/2$, the series converges absolutely and
+  $\|f\Psi\|_{H^s}^2\le C\|f\|_{H^{s_1}}^2\|\langle\mathcal P\rangle^{s_2}\Psi\|_{H^s}^2$. For $D\le3$:
+  $\|f\Psi\|_2^2\le C\|f\|_{H^1}^2\|\langle\mathcal P\rangle\Psi\|_2^2$ and, for $s\le2$,
+  $\|f\Psi\|_{H^s}^2\le C\|f\|_{H^s}^2\|\langle\mathcal P\rangle^{2-s}\Psi\|_{H^s}^2$. The one-body potential
+  $\sum_jV(x_j)$ acts as the sum of these products over the particles.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Peetre splits the weight between $f$ and $\Psi$; Cauchy--Schwarz over $q$ leaves
+  $\sum_m\langle m\rangle^{-2(s_1+s_2)}<\infty$.
+\end{proof}
+
+\section{The nonlinear potentials}
+
+\begin{definition}[$\Delta^2$, $K_\rho$, $Q_\Psi$, $V_\Psi$, $U_\Psi$ and the nonlinear equations]
+  \label{def:tddft_sob_nonlinear}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.bilap, DFT.Continuum.Torus.TDDFT.kAct, DFT.Continuum.Torus.TDDFT.qPsi,
+    DFT.Continuum.Torus.TDDFT.IsVPsi, DFT.Continuum.Torus.TDDFT.nlsPot, DFT.Continuum.Torus.TDDFT.BddHs,
+    DFT.Continuum.Torus.TDDFT.normH12Sq, DFT.Continuum.Torus.TDDFT.ContH12, DFT.Continuum.Torus.TDDFT.InClass,
+    DFT.Continuum.Torus.TDDFT.IsNLS, DFT.Continuum.Torus.TDDFT.IsNLSV}
+  \leanok
+  \uses{def:tddft_sob_dynamics}
+  $\widehat{K_\rho f}(k)=\sum_q(k\cdot q)\hat\rho(k-q)\hat f(q)$ and
+  \[
+    \hat Q_\Psi(k)=-4N\sum_{\vec p}(k\cdot p_1)(k\cdot(p_1+k))\overline{\hat\Psi(\vec p)}\hat\Psi(\vec p+ke_1)
+    -2N(N-1)\sum_{\vec p,q}\hat V_{ee}(q)(k\cdot q)\overline{\hat\Psi(\vec p)}\hat\Psi(p_1+k-q,p_2+q,p_3,\dots),
+  \]
+  the transcription of (2.5). $V=V_\Psi(t)$ means: $V\in H^2$, $\hat V(0)=0$ and
+  $2K_{\rho(t)}V=-\partial_t^2\rho(t)-\Delta^2\rho(t)+Q_\Psi$. $U_\Psi=V_\Psi-(\nabla\cdot j_\Psi+\partial_t\rho)$.
+  Equations (2.8) and (2.6) are posed in $C^0H^2\cap L^\infty H^1_2\cap C^1L^2$ with $V_\Psi$ real and bounded in $H^2$.
+\end{definition}
+
+\begin{lemma}[Bookkeeping]
+  \label{lem:tddft_sob_bookkeeping}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.memHs_mono, DFT.Continuum.Torus.TDDFT.MemHs.sub,
+    DFT.Continuum.Torus.TDDFT.MemHs.add, DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_coeff,
+    DFT.Continuum.Torus.TDDFT.ContHs.bdd, DFT.Continuum.Torus.TDDFT.ContH12.bdd,
+    DFT.Continuum.Torus.TDDFT.InD.isReal_deriv, DFT.Continuum.Torus.TDDFT.kAct_add_right,
+    DFT.Continuum.Torus.TDDFT.kAct_sub_left, DFT.Continuum.Torus.TDDFT.IsSolution.congr,
+    DFT.Continuum.Torus.TDDFT.isReal_density, DFT.Continuum.Torus.TDDFT.isReal_divCurrent}
+  \leanok
+  \uses{def:tddft_sob_nonlinear}
+  Sobolev classes are nested and linear; $H^s$-derivatives give coefficientwise derivatives; continuous curves on
+  $[0,T]$ are bounded; real densities have real time derivatives; $K_\rho f$ is bilinear for $\rho\in H^1$,
+  $f\in L^2$; densities and current divergences are real.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Termwise comparison of weighted series; compactness of $[0,T]$; reindexing $\vec p\mapsto\vec p+ke_1$.
+\end{proof}
+
+\section{Theorem 2.6}
+
+\begin{theorem}[Lemma 3.2, uniqueness]
+  \label{thm:tddft_sob_krho_unique}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.kComp, DFT.Continuum.Torus.TDDFT.kGradCoeff,
+    DFT.Continuum.Torus.TDDFT.sum_kComp_sq, DFT.Continuum.Torus.TDDFT.sum_kComp_mul,
+    DFT.Continuum.Torus.TDDFT.norm_kGradCoeff_sq, DFT.Continuum.Torus.TDDFT.MemHs.memL2_kGradCoeff,
+    DFT.Continuum.Torus.TDDFT.summable_kAct_of_summable, DFT.Continuum.Torus.TDDFT.norm_le_one_add_tsum,
+    DFT.Continuum.Torus.TDDFT.summable_mul_sub, DFT.Continuum.Torus.TDDFT.hasSum_conj_mul_conv,
+    DFT.Continuum.Torus.TDDFT.tsum_conj_mul_kAct, DFT.Continuum.Torus.TDDFT.le_re_integral_mul_norm_sq,
+    DFT.Continuum.Torus.TDDFT.kAct_coercive, DFT.Continuum.Torus.TDDFT.kAct_injective,
+    DFT.Continuum.Torus.TDDFT.DensityData.invert_K_unique}
+  \leanok
+  \uses{def:tddft_sob_nonlinear, def:tddft_sob_statement, thm:tddft_sob_torus_l2, thm:tddft_sob_point,
+    thm:tddft_sob_phys}
+  If $\hat\rho$ is absolutely summable and $\Re\rho\ge c>0$ everywhere, then
+  $\sum_k\overline{\hat f(k)}\,(K_\rho f)^\wedge(k)=\int_\Lambda\rho|\nabla f|^2$ for $f\in H^1$, and $K_\rho$ is
+  injective on mean-zero $H^1$. In particular, under the hypotheses of Theorem~2.6 ($D\le3$), $K_{\rho(t)}$ is
+  injective on mean-zero $H^2$ for every $t\in[0,T]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\partial_af$ is the $L^2$ function with coefficients $ik_a\hat f(k)$; Parseval and
+  $(\rho g)^\wedge=\hat\rho*\hat g$ give the energy identity. Then
+  $\Re\int\rho|\nabla f|^2\ge c\int|\nabla f|^2=c\sum_k|k|^2|\hat f(k)|^2$, so $K_\rho f=0$ forces $\hat f(k)=0$
+  for $k\ne0$, and $\hat f(0)=0$ by the mean-zero condition. For $\rho\in H^4$, $D\le3$, the coefficients are
+  summable ($H^2\subset\ell^1$).
+\end{proof}
+
+\begin{theorem}[Lemma 3.2, existence and the $H^2$ estimate]
+  \label{thm:tddft_sob_krho_exists}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.ke_kAct_bound, DFT.Continuum.Torus.TDDFT.ke_l1_le_H4,
+    DFT.Continuum.Torus.TDDFT.kAct_H2_estimate, DFT.Continuum.Torus.TDDFT.kAct_exists,
+    DFT.Continuum.Torus.TDDFT.DensityData.invert_K_exists}
+  \leanok
+  \uses{thm:tddft_sob_krho_unique, thm:tddft_sob_rellich}
+  For $c>0$ and $A$ there is $C$ such that for every $\rho$ with $\sum_k(1+|k|^2)|\hat\rho(k)|\le A$ and
+  $\Re\rho\ge c$: $\|V\|_{H^2}^2\le C\|K_\rho V\|_2^2$ for mean-zero $V\in H^2$, and every mean-zero $F\in L^2$ is
+  $K_\rho V$ for a mean-zero $V\in H^2$ with $\|V\|_{H^2}^2\le C\|F\|_2^2$ (the case $s=2$ of the paper,
+  $\|K_\rho^{-1}(1-\Delta)\|_{op}\le C$; the case $s=0$ and the difference bound in $H^3$ are not formalized). Under the hypotheses of Theorem~2.6 ($D\le3$) the constant is uniform in
+  $t\in[0,T]$, and $V$ is real when $F$ is.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $K_\rho V=\rho(-\Delta V)-\nabla\rho\cdot\nabla V$. Coercivity (Theorem~\ref{thm:tddft_sob_krho_unique})
+  and Poincaré bound $\|\nabla V\|$; $c\|g\|_2\le\|\rho g\|_2$ and Young's inequality
+  $\|\hat f\ast\hat g\|_2\le\|\hat f\|_1\|\hat g\|_2$ bound the two terms. Existence by Galerkin truncation, the
+  uniform estimate and Rellich; reality from uniqueness.
+\end{proof}
+
+\begin{theorem}[Lemma 3.5, (3.3)--(3.4): continuity of $V_\Psi$]
+  \label{thm:tddft_sob_vpsi}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.vo_form_ext, DFT.Continuum.Torus.TDDFT.vo_dual_bound,
+    DFT.Continuum.Torus.TDDFT.von_bound, DFT.Continuum.Torus.TDDFT.qKin_bound,
+    DFT.Continuum.Torus.TDDFT.qVee_bound, DFT.Continuum.Torus.TDDFT.qPsi_lipschitz,
+    DFT.Continuum.Torus.TDDFT.contHs_zero_qPsi, DFT.Continuum.Torus.TDDFT.DensityData.contHs_two_of_contHs_qPsi,
+    DFT.Continuum.Torus.TDDFT.DensityData.vpsi_continuous}
+  \leanok
+  \uses{thm:tddft_sob_krho_exists, thm:tddft_sob_bilinear, def:tddft_sob_nonlinear}
+  For $D\le3$ under Assumption~2.1: $\|Q_a-Q_b\|_2^2\le C\|a-b\|_{H^1_2}^2(\|a\|_{H^1_2}^2+\|b\|_{H^1_2}^2)$ (the
+  $Q$-part of (3.3), in a form weaker than the paper's but sufficient here), so
+  $t\mapsto Q_{\Psi(t)}$ is in $C^0L^2$ for $\Psi\in C^0H^1_2$. Under the hypotheses of Theorem~2.6, if
+  $V(t)=V_{\Psi(t)}(t)$ on $[0,T'']$ for such $\Psi$, then $V\in C^0([0,T''];H^2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The kinetic part of $Q$ by Cauchy--Schwarz with $H^1_2$ weights; the interaction part by moving one derivative
+  off $V_{ee}$ ($k\cdot q=k\cdot p_1'-k\cdot(p_1'-q)$), the symmetry of the two-body operator and the form bound of
+  Assumption~2.1 extended to $H^1$ by duality. Then
+  $2K_{\rho(t')}(V(t')-V(t))=F(t')-F(t)-2K_{\rho(t')-\rho(t)}V(t)$ with $F=-\partial_t^2\rho-\Delta^2\rho+Q_\Psi$,
+  the $H^2$ estimate of Theorem~\ref{thm:tddft_sob_krho_exists} (uniform on $[0,T]$) and
+  $\|K_\sigma V\|_2\le C\|\sigma\|_{H^4}\|V\|_{H^2}$.
+\end{proof}
+
+\begin{theorem}[Lemma 3.10, the energy step]
+  \label{thm:tddft_sob_damped_energy}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.du_tsum_eq_zero_of_deriv, DFT.Continuum.Torus.TDDFT.du_kAct_bound_H2,
+    DFT.Continuum.Torus.TDDFT.du_pair_kAct_bound, DFT.Continuum.Torus.TDDFT.du_density_bound,
+    DFT.Continuum.Torus.TDDFT.du_divCurrent_bound, DFT.Continuum.Torus.TDDFT.du_tsum_conj_mul_density,
+    DFT.Continuum.Torus.TDDFT.du_re_kAct_density_nonneg, DFT.Continuum.Torus.TDDFT.du_mode_identity,
+    DFT.Continuum.Torus.TDDFT.du_energy_step, DFT.Continuum.Torus.TDDFT.DensityData.damped_unique}
+  \leanok
+  \uses{thm:tddft_sob_bilinear, thm:tddft_sob_one_body, def:tddft_sob_nonlinear}
+  Under the hypotheses of Theorem~2.6, let $\Psi$ be in the class on $[0,T'']$ and $V$ real and bounded in $H^2$
+  (reality is not used in the proof). If
+  $h=\rho_\Psi-\rho$ satisfies, coefficientwise, $\partial_th=-\nabla\cdot j_\Psi-\partial_t\rho$ and
+  $\partial_t^2h=-\Delta^2h-2K_hV-2K_{\rho_\Psi}\partial_th$ with $h(0)=\partial_th(0)=0$, then $h=0$ on $[0,T'']$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The energy $E=\|h\|_{H^2}^2+\|\partial_th\|_2^2$ is a sum of mode energies; the $\Delta^2$ terms cancel mode by
+  mode. $\Re\langle g,K_{\rho_\Psi}g\rangle=\int\rho_\Psi|\nabla g|^2\ge0$ through the identity
+  $\sum_k\overline{\hat G(k)}(\hat G\ast\hat\rho_\Psi)(k)=N\|G(x_1)\Psi\|_2^2$, and
+  $\|K_hV\|_2\le C\|h\|_{H^2}\|V\|_{H^2}$ ($D\le3$), so the sum of the mode derivatives is at most $CE$. Instead of
+  Lions--Magenes: the fundamental theorem of calculus in each mode, dominated convergence for the series (using
+  $\partial_th\in L^\infty H^1$ from $\Psi\in L^\infty H^1_2$), and Grönwall.
+\end{proof}
+
+\begin{theorem}[Lemma 3.11, the energy step]
+  \label{thm:tddft_sob_nls_energy}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.ne_mulJ_bound, DFT.Continuum.Torus.TDDFT.ne_rhoJ_bound,
+    DFT.Continuum.Torus.TDDFT.ne_veeAct_bound, DFT.Continuum.Torus.TDDFT.ne_ham0_sym,
+    DFT.Continuum.Torus.TDDFT.ne_ham0_bound, DFT.Continuum.Torus.TDDFT.ne_quad_deriv,
+    DFT.Continuum.Torus.TDDFT.ne_comm_identity, DFT.Continuum.Torus.TDDFT.ne_im_potAct_kin,
+    DFT.Continuum.Torus.TDDFT.ne_kAct_sym, DFT.Continuum.Torus.TDDFT.ne_dual_bound,
+    DFT.Continuum.Torus.TDDFT.ne_qPsi_dual, DFT.Continuum.Torus.TDDFT.DensityData.ne_vpsi_lip,
+    DFT.Continuum.Torus.TDDFT.ne_comm_bound, DFT.Continuum.Torus.TDDFT.ne_klmn,
+    DFT.Continuum.Torus.TDDFT.ne_deriv_bound, DFT.Continuum.Torus.TDDFT.DensityData.nls_energy}
+  \leanok
+  \uses{thm:tddft_sob_one_body, thm:tddft_sob_bilinear, thm:tddft_sob_vpsi, thm:tddft_sob_krho_exists,
+    thm:tddft_sob_continuity, thm:tddft_sob_force_balance}
+  Under the hypotheses of Theorem~2.6, for two solutions $\Psi,\tilde\Psi$ of (2.6) on $[0,T'']$ with density $\rho$
+  and $\delta=\Psi-\tilde\Psi$, there are $C$ and $K\ge0$ such that
+  $E=\Re\langle\delta,\mathcal H_0\delta\rangle+K\|\delta\|^2$ is continuous, has a right derivative $E'\le CE$, and
+  $\|\delta\|^2\le E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\mathcal H_0$ is symmetric and bounded $H^2\to L^2$, so $E$ is differentiable along $C^0H^2\cap C^1L^2$. The
+  form bound of Assumption~2.1 gives $\|\delta\|^2\le E$ (KLMN). In $E'$ the kinetic commutator with
+  $V_\Psi-V_{\tilde\Psi}$ cancels by the continuity equation (equal densities give equal currents; symmetry of the
+  solutions is proved, Theorem~\ref{thm:tddft_sob_force_balance}). The rest is bounded using the Lipschitz bound
+  $\|V_\Psi-V_{\tilde\Psi}\|_2\le C\|\delta\|_{H^1}$ (from a duality estimate for $K_\rho^{-1}$ and $Q$ in $H^{-2}$),
+  Lemmas~3.3--3.4 at particle $j$ and the $H^1\to L^2$ bound for $V_{ee}$.
+\end{proof}
+
+\begin{theorem}[Lemma 3.12: regularity]
+  \label{thm:tddft_sob_regularity}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.rgB, DFT.Continuum.Torus.TDDFT.rg_xi_bound,
+    DFT.Continuum.Torus.TDDFT.rg_tri_sum, DFT.Continuum.Torus.TDDFT.rg_comm_bound,
+    DFT.Continuum.Torus.TDDFT.rg_im_inner_vee_mulOne, DFT.Continuum.Torus.TDDFT.rg_two_im_eq,
+    DFT.Continuum.Torus.TDDFT.rgD, DFT.Continuum.Torus.TDDFT.rg_D_eq, DFT.Continuum.Torus.TDDFT.rg_D_bound,
+    DFT.Continuum.Torus.TDDFT.rg_Qf_bounds, DFT.Continuum.Torus.TDDFT.rg_EM_deriv,
+    DFT.Continuum.Torus.TDDFT.rg_H12_of_rgEbar, DFT.Continuum.Torus.TDDFT.rg_uniform,
+    DFT.Continuum.Torus.TDDFT.rg_radon_riesz, DFT.Continuum.Torus.TDDFT.rg_contH12_of,
+    DFT.Continuum.Torus.TDDFT.DensityData.regularity}
+  \leanok
+  \uses{thm:tddft_sob_bilinear, thm:tddft_sob_one_body, thm:tddft_sob_continuity}
+  Under the hypotheses of Theorem~2.6, let $W$ be real and bounded in $H^2$ on $[0,T'']$ and let $\Psi$ solve
+  $i\partial_t\Psi=\mathcal H_W\Psi$ from $\Psi_0$ in $C^0H^2\cap C^1L^2$ with density $\rho$. Then
+  $\Psi\in C^0([0,T''];H^1_2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The proof re-proves the symbol bound (3.14) in momentum coordinates with the shift $K$ (\texttt{rg\_xi\_bound}),
+  rather than deriving it from Theorem~\ref{thm:tddft_sob_xi_bound}, and uses a variant of Lemma~3.8: the current
+  term is bounded in absolute value, as in the paper's proof of Lemma~3.12. The regularized energy $E^M=\Re\langle\Psi,(\mathcal H_0+K)\Psi\rangle+\Re\langle b\Psi,(\mathcal H_0+K)b\Psi\rangle$,
+  $b=\min(|\mathcal P|^2,M^2)$, with $K$ from the form bound of Assumption~2.1, has derivative bounded uniformly in
+  $M$ (Lemma~3.8, the bound (3.14) on the symbol; symmetry reduces the one-body terms to particle 1; the current
+  term uses $\nabla\cdot j_\Psi=-\partial_t\rho$). Grönwall and $M\to\infty$ on finite sets of momenta give a
+  uniform $H^1_2$ bound and a uniform Lipschitz bound; continuity of the norms plus coefficientwise convergence
+  (a Radon--Riesz argument in weighted $\ell^2$) gives continuity in $H^1_2$.
+\end{proof}
+
+\begin{theorem}[Continuity equation]
+  \label{thm:tddft_sob_continuity}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.continuity_equation, DFT.Continuum.Torus.TDDFT.pairS,
+    DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_pairS, DFT.Continuum.Torus.TDDFT.ShiftSymm,
+    DFT.Continuum.Torus.TDDFT.summable_convTriple, DFT.Continuum.Torus.TDDFT.shiftSymm_conv,
+    DFT.Continuum.Torus.TDDFT.shiftSymm_pot_vee, DFT.Continuum.Torus.TDDFT.neg_divCurrent_eq_pairS}
+  \leanok
+  \uses{def:tddft_sob_dynamics}
+  Let $D\le3$, $V_{ee}$ satisfy Assumption~2.1, $W(t)$ be real and in $L^2$ for $t\in[0,T]$, and
+  $\Psi\in C^0H^2\cap C^1L^2$ solve $i\partial_t\Psi=H_W\Psi$ on $[0,T]$. Then for every $k$,
+  $\partial_t\hat\rho_\Psi(t,k)=-(\nabla\cdot j_\Psi)^\wedge(t,k)$ on $[0,T]$ (one-sided at the endpoints).
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\hat\rho_\Psi(k)=N\langle\Psi,S\Psi\rangle$ with the shift $(S\Phi)(\vec p)=\Phi(\vec p+ke_1)$, so the product rule
+  in $L^2$ gives $\partial_t\hat\rho_\Psi=N(\langle\Psi',S\Psi\rangle+\langle\Psi,S\Psi'\rangle)$. Insert
+  $\Psi'=-iH_W\Psi$. The multiplication operators by $W(x_j)$ and $V_{ee}(x_j-x_k)$ drop out:
+  $\langle M\Psi,S\Psi\rangle=\langle\Psi,SM\Psi\rangle$ for real multipliers, a rearrangement of a double series
+  that converges absolutely because $\Psi\in H^2$, $\hat V\in\ell^2$ and $\sum_q\langle q\rangle^{-4}<\infty$ for
+  $D\le3$. The kinetic part gives $-\nabla\cdot j_\Psi$ through $|\vec p+ke_1|^2-|\vec p|^2=|p_1+k|^2-|p_1|^2$.
+\end{proof}
+
+\begin{theorem}[Force balance, {[LLO26a, Prop.~5.1]}]
+  \label{thm:tddft_sob_force_balance}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.force_balance_eq, DFT.Continuum.Torus.TDDFT.IsSolution.unique,
+    DFT.Continuum.Torus.TDDFT.IsSolution.isSymm, DFT.Continuum.Torus.TDDFT.hamAct_sub,
+    DFT.Continuum.Torus.TDDFT.hamAct_permWf, DFT.Continuum.Torus.TDDFT.pairG,
+    DFT.Continuum.Torus.TDDFT.neg_divCurrent_eq_pairG, DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_pairG,
+    DFT.Continuum.Torus.TDDFT.commG, DFT.Continuum.Torus.TDDFT.hasSum_commG_kin,
+    DFT.Continuum.Torus.TDDFT.fb_summable_triple, DFT.Continuum.Torus.TDDFT.hasSum_commG_mul,
+    DFT.Continuum.Torus.TDDFT.hasSum_commG_ham}
+  \leanok
+  \uses{def:tddft_sob_dynamics, def:tddft_sob_nonlinear, thm:tddft_sob_continuity}
+  Let $D\le3$, $V_{ee}$ satisfy Assumption~2.1, $W(t)$ be real and in $L^2$ for $t\in[0,T]$, and
+  $\Psi\in C^0H^2\cap C^1L^2$ solve $i\partial_t\Psi=H_W\Psi$ on $[0,T]$ with $\Psi(0)$ symmetric (bosons) or
+  antisymmetric (fermions). Then solutions of this linear equation are unique, $\Psi(t)$ has the symmetry of
+  $\Psi(0)$, and for every $k$,
+  $\partial_t(-\nabla\cdot j_\Psi)^\wedge(t,k)=-|k|^4\hat\rho_\Psi(t,k)-2(K_{\rho_\Psi}W)^\wedge(t,k)+\hat Q_\Psi(t,k)$
+  on $[0,T]$ (one-sided at the endpoints).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Uniqueness: for the difference $\delta$ of two solutions, $\partial_t\|\delta\|^2=2\Re\langle\delta',\delta\rangle=0$,
+  since $\langle M\delta,\delta\rangle$ is real for the multiplication operators (the cancellation of
+  Theorem~\ref{thm:tddft_sob_continuity} with zero shift) and the kinetic energy is real. $H_W$ commutes with
+  relabelling the particles, so the relabelled solution, equal to $\pm\Psi$ at $t=0$, is $\pm\Psi$ for all $t$.
+
+  $-\nabla\cdot j_\Psi(k)=iN\langle\Psi,J\Psi\rangle$ with $(J\Phi)(\vec p)=g(\vec p)\hat\Phi(\vec p+ke_1)$,
+  $g(\vec p)=|p_1|^2-|p_1+k|^2$; $J$ is first order, so $\|J\Phi\|_2\le C_k\|\Phi\|_{H^2}$ and the product rule holds
+  for $\Psi\in C^0H^2\cap C^1L^2$ without moving $H_W$ onto $J\Psi$. Insert $\Psi'=-iH_W\Psi$. The kinetic part is
+  $-N\sum g^2\overline{\hat\Psi}\hat\Psi(\cdot+ke_1)$, and $g^2=|k|^4+4(k\cdot p_1)(k\cdot(p_1+k))$ gives
+  $-|k|^4\hat\rho_\Psi$ plus the first term of $\hat Q_\Psi$. For a multiplication operator
+  $\sum_q\hat V(q)\hat\Psi(\vec p-Lq)$, the substitution $(\vec p,q)\mapsto(\vec p-Lq,-q)$ in one of two absolutely
+  convergent double series leaves $g(\vec p)-g(\vec p-Lq)=-2k\cdot(Lq)_1$: for $W$ this is $-2K_{\rho_\Psi}W$, for
+  $V_{ee}(x_1-x_j)$ it is the pair term, and the symmetry of $\Psi$ reduces all $N-1$ pairs to the pair $(1,2)$ of
+  $\hat Q_\Psi$. Absolute convergence: the weight trick of Theorem~\ref{thm:tddft_sob_continuity} with $J\Psi$ and
+  $g\Psi$ in $\ell^2$.
+\end{proof}
+
+\begin{theorem}[Lemma 3.9 with Lemmas 3.6--3.8: existence for (2.8)]
+  \label{thm:tddft_sob_nls_exists}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.DensityData.nx_galerkin, DFT.Continuum.Torus.TDDFT.DensityData.nx_uniform,
+    DFT.Continuum.Torus.TDDFT.nx_diffquot_le, DFT.Continuum.Torus.TDDFT.nx_hasDerivL2N_of,
+    DFT.Continuum.Torus.TDDFT.nx_restart, DFT.Continuum.Torus.TDDFT.nx_logG_le,
+    DFT.Continuum.Torus.TDDFT.nx_contHsN_two, DFT.Continuum.Torus.TDDFT.DensityData.nls_exists}
+  \leanok
+  \uses{def:tddft_sob_nonlinear, def:tddft_sob_statement, thm:tddft_sob_rellich, thm:tddft_sob_regularity,
+    thm:tddft_sob_krho_exists, thm:tddft_sob_krho_unique, thm:tddft_sob_vpsi, thm:tddft_sob_nls_energy,
+    thm:tddft_sob_bilinear, thm:tddft_sob_one_body, thm:tddft_sob_norm_preserving, lem:tddft_sob_gronwall,
+    lem:tddft_sob_square}
+  Under $D\le3$, Assumption~2.1 and the hypotheses of Theorem~2.6 there are $T'\in(0,T]$, $\Psi$ and $V$ such that $\Psi$ solves (2.8) on
+  $[0,T']$ in the class of Definition~\ref{def:tddft_sob_nonlinear}, with $V=V_\Psi$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Regularized solutions $\Psi_n$: the equation projected onto the finite momentum set
+  $S_n=\{|\vec p|^2\le n\}$ (a Fourier multiplier, used instead of the spectral projection $\Pi_L$ of (3.5), which is
+  not available; it does not commute with $V_{ee}$, and the resulting error terms are bounded like the $A_2$ term of
+  Lemma~3.8) is a finite-dimensional norm-preserving ODE, so it has a global solution (Lemma~3.6). For
+  $Z=E+G$, with $E$ the regularized energy of Lemma~3.7 and $G=\|P_n(\mathcal H_0+K)\Psi_n\|^2$ an $H^2$ energy,
+  $Z'\le-\frac12\|\nabla\cdot j\|_{H^2}^2+C(1+Z)^2$, and the Riccati step bounds $Z$ on a $[0,T']$ independent of
+  $n$ (Lemma~3.7). Compactness (Theorem~\ref{thm:tddft_sob_rellich}) gives a limit $\Psi$ uniformly in $H^1_1$; the
+  derivative of the limit follows from a mean-value inequality on finite sets of momenta (no Duhamel formula, no
+  time integrals). Continuity in $H^2$, which the paper obtains from the Duhamel formula with $e^{-i\mathcal H_0t}$,
+  is proved by restarting the truncated linear equation at each time $s$ from $P_n\Psi(s)$: the bound
+  $1+G(t)\le(1+G(s))e^{\mu B+c_\mu|t-s|}$, uniform in $n$, controls $\limsup_{t\to s}\|(\mathcal H_0+K)\Psi(t)\|$,
+  and weak convergence plus convergence of norms gives continuity in $L^2$ of $(\mathcal H_0+K)\Psi$.
+\end{proof}
+
+\begin{theorem}[Lemmas 3.10, 3.11, 3.13]
+  \label{thm:tddft_sob_lemmas}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.density_eq_of_isNLS, DFT.Continuum.Torus.TDDFT.nlsPot_eq,
+    DFT.Continuum.Torus.TDDFT.isNLSV_of_isNLS, DFT.Continuum.Torus.TDDFT.isNLSV_of_reproduces,
+    DFT.Continuum.Torus.TDDFT.eq_of_isNLSV}
+  \leanok
+  \uses{thm:tddft_sob_continuity, thm:tddft_sob_force_balance, thm:tddft_sob_bilinear,
+    thm:tddft_sob_vpsi, thm:tddft_sob_damped_energy, thm:tddft_sob_nls_energy,
+    thm:tddft_sob_regularity,
+    lem:tddft_sob_bookkeeping, lem:tddft_sob_gronwall}
+  Solutions of (2.8) reproduce $\rho$, so $U_\Psi=V_\Psi$ and they solve (2.6) and
+  the linear equation with
+  $V_\Psi\in C^0H^2$; an admissible potential reproducing $\rho$ is $V_{\tilde\Psi}$ for its own solution; two
+  solutions of (2.6) with density $\rho$ coincide. All these steps are proved from the
+  hypotheses of Theorem~2.6.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $h=\rho_\Psi-\rho$: the continuity equation gives $\partial_th=-\nabla\cdot j_\Psi-\partial_t\rho$, so
+  $U_\Psi=V_\Psi+\partial_th$; the force balance and the definition of $V_\Psi$ give
+  $\partial_t^2h=-\Delta^2h-2K_hV_\Psi-2K_{\rho_\Psi}\partial_th$, with $h(0)=\partial_th(0)=0$ by compatibility;
+  the energy step of Lemma~3.10 (Theorem~\ref{thm:tddft_sob_damped_energy}) gives $h=0$. For uniqueness of (2.6),
+  Gr\"onwall to zero on the energy $E$ of the energy step of Lemma~3.11 (Theorem~\ref{thm:tddft_sob_nls_energy}),
+  which dominates $\|\Psi-\tilde\Psi\|^2$.
+\end{proof}
+
+\begin{theorem}[Theorem 2.6]
+  \label{thm:tddft_sob_main}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.inverse_problem}
+  \leanok
+  \uses{thm:tddft_sob_lemmas, def:tddft_sob_statement, thm:tddft_sob_krho_unique, thm:tddft_sob_nls_exists}
+  Under $D\le3$, Assumption~2.1 and the hypotheses of Theorem~2.6, the inverse problem has a unique solution on
+  some $[0,T']$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Existence: take the solution of (2.8) from Lemma~3.9 and $V=V_\Psi$. Uniqueness: an admissible $\tilde V$
+  reproducing $\rho$ is $V_{\tilde\Psi}$, so $\tilde\Psi$ solves (2.6); by Lemma~3.11 $\tilde\Psi=\Psi$, and then
+  $K_\rho\tilde V=K_\rho V$ gives $\tilde V=V$ by Lemma~3.2.
+\end{proof}
+
+\section{Section 3 lemmas in the paper's form}
+
+The lemmas of Section~3 in the paper's own form, derived from the results above (file PaperLemmas.lean;
+audit in the workstream notes; files PaperLemmas.lean and PaperLemmas2.lean). All are in momentum space.
+Lemma~3.2 is read as $K_{\rho(t)}:H^{s,\perp}\to H^{s-2,\perp}$ (companion paper, Lemma~6.7 at $\sigma=0$).
+For Lemmas~3.6, 3.7 and 3.9 take the physical spectral projection
+$\Pi_L=\mathbf{1}_{(-\infty,L]}(H_0)$ on the exchange sector. Its range obeys the
+total-momentum-weighted $H^2$ estimate used in the proof of Lemma~3.6. The spectral
+solutions obey the integrated estimates on a common time interval and converge along
+a subsequence to a solution of (3.12). Uniqueness identifies this solution with the one
+constructed using $P_S$ on the overlap of their intervals.
+Lemmas~3.3--3.4 hold for real exponents, Lemma~3.2 for $s=0$ on all of $L^{2,\perp}$ (with $H^{-2}$ the dual of $H^2$),
+and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side is finite).
+
+\begin{theorem}[Shifted inverse on the torus]
+  \label{thm:tddft_sob_spectral_inverse}
+  (statement pending approval)
+  \lean{QM.ManyBody.Torus.freeResolvent, QM.ManyBody.Torus.kinAct_freeResolvent,
+    QM.ManyBody.Torus.freeResolvent_memHsN_two, QM.ManyBody.Torus.freeResolvent_normHsSqN_one_le,
+    QM.ManyBody.Torus.exists_veeAct_freeResolvent_bound,
+    QM.ManyBody.Torus.exists_shiftedHamiltonian_inverse,
+    QM.ManyBody.Torus.exists_shiftedHamiltonian_inverse_ge,
+    QM.ManyBody.Torus.shiftedHamiltonian_inverse_isSymm,
+    DFT.Continuum.Torus.TDDFT.exchangeSector, DFT.Continuum.Torus.TDDFT.exists_sector_resolvent}
+  \leanok
+  \uses{def:tddft_sob_setting}
+  Under Assumption~2.1, one can choose a shift $a$ above any prescribed minimum such that
+  $(H_0+a)u=f$ has exactly one $H^2$ solution for every $f\in L^2$, with
+  $\|u\|_{H^2}\le 2\|f\|_2$. The inverse preserves the exchange statistic. On either
+  exchange sector a sufficiently large shift gives a compact, positive, injective,
+  self-adjoint bounded inverse.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The free resolvent is a Fourier multiplier. For large $a$ its composition with the pair
+  interaction has operator norm at most $1/2$. The contraction theorem gives the inverse,
+  the energy form gives positivity, and compactness follows from the $H^2$ bound and Rellich.
+\end{proof}
+
+\begin{theorem}[Energy cutoffs in the proof of Lemma 3.6]
+  \label{thm:tddft_sob_spectral_cutoff}
+  (statement pending approval)
+  \lean{ContinuousLinearMap.exists_hilbertBasis_reciprocal_eigenvalues,
+    HilbertBasis.energySubspace, HilbertBasis.finiteDimensional_energySubspace,
+    HilbertBasis.energyProjection, HilbertBasis.energyProjection_apply,
+    HilbertBasis.tendsto_energyProjection, HilbertBasis.energyProjection_commute,
+    DFT.Continuum.Torus.TDDFT.exists_sector_hamiltonian_basis,
+    DFT.Continuum.Torus.TDDFT.spectralCutoff_projection,
+    DFT.Continuum.Torus.TDDFT.spectralCutoff_graph,
+    DFT.Continuum.Torus.TDDFT.spectralCutoff_weighted_range}
+  \leanok
+  \uses{thm:tddft_sob_spectral_inverse}
+  Each exchange sector has an orthonormal eigenbasis of $H_0$ in its $H^2$ domain.
+  Counting multiplicities, only finitely many energies lie at or below each real $L$.
+  The orthogonal projection $\Pi_L$ onto those basis vectors commutes with $H_0$ on its domain,
+  and $\Pi_L\Phi\to\Phi$ in $L^2$ for every $\Phi$ in the sector. For each real $s\ge0$ and
+  $\Phi\in\operatorname{Ran}\Pi_L$, the total-momentum weight satisfies
+  $\|\langle\mathcal P\rangle^s\Phi\|_{H^2}\le C_{L,s}\|\Phi\|_2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the compact spectral theorem to the shifted inverse. Inverting its positive eigenvalues
+  and subtracting the shift gives the original energies. The finite partial sums of the Hilbert
+  expansion converge strongly. Restriction of an eigenvector to a single total momentum preserves
+  its eigen-equation. The energy form bounds every occupied total momentum, giving the weighted
+  estimate on the finite span.
+\end{proof}
+
+\begin{theorem}[Spectral regularization, Lemma 3.6]
+  \label{thm:tddft_sob_paper_spectral_3_6}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.spectralProject,
+    DFT.Continuum.Torus.TDDFT.spectralLin,
+    DFT.Continuum.Torus.TDDFT.spectralProject_inner,
+    DFT.Continuum.Torus.TDDFT.spectralLin_sub_le,
+    DFT.Continuum.Torus.TDDFT.spectralLin_skew,
+    DFT.Continuum.Torus.TDDFT.spectralODE_exists,
+    DFT.Continuum.Torus.TDDFT.DensityData.spectralPotential_spec,
+    DFT.Continuum.Torus.TDDFT.DensityData.spectralPotential_props,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_6_PiL}
+  \leanok
+  \uses{thm:tddft_sob_spectral_cutoff}
+  Let $L>0$ satisfy $\|\Pi_L\Psi_0\|_2>1/2$.
+  The normalized initial state $\Pi_L\Psi_0/\|\Pi_L\Psi_0\|_2$ admits a unique
+  $C^1([0,T];\operatorname{Ran}\Pi_L)$ solution of
+  $i\partial_t\Psi_L=\Pi_L H_{U_{\Psi_L}}\Pi_L\Psi_L$.
+  Its norm equals one throughout the interval.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The weighted range bound controls the state norms in the current and elliptic potential
+  estimates. These estimates give continuity in time and a Lipschitz bound on each ball for
+  the compressed field. Its pairing with the state has zero real part. The norm-preserving
+  finite-dimensional ODE theorem gives the solution on $[0,T]$. Elliptic uniqueness identifies
+  the potential in every solution of the physical equation.
+\end{proof}
+
+\begin{theorem}[Uniform spectral energy estimates, Lemma 3.7]
+  \label{thm:tddft_sob_paper_spectral_3_7}
+  (statement pending approval)
+  \lean{ForMathlib.integrated_energy_bounds,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_7,
+    DFT.Continuum.Torus.TDDFT.spectral_form_le,
+    DFT.Continuum.Torus.TDDFT.spectral_initial_energy_le,
+    DFT.Continuum.Torus.TDDFT.spectral_energy_deriv,
+    DFT.Continuum.Torus.TDDFT.spectralGraph_h2_le,
+    DFT.Continuum.Torus.TDDFT.spectralGraph_initial_le,
+    DFT.Continuum.Torus.TDDFT.spectralLin_normSq_le,
+    DFT.Continuum.Torus.TDDFT.spectralGraph_log_deriv_le,
+    DFT.Continuum.Torus.TDDFT.spectralGraphOperator,
+    DFT.Continuum.Torus.TDDFT.spectralGraphOperator_apply,
+    DFT.Continuum.Torus.TDDFT.spectralGraphOperator_symmetric,
+    DFT.Continuum.Torus.TDDFT.sectorSymbol,
+    DFT.Continuum.Torus.TDDFT.sectorSymbol_apply,
+    DFT.Continuum.Torus.TDDFT.spectral_symbol_commute,
+    DFT.Continuum.Torus.TDDFT.spectral_symbol_cutoff,
+    DFT.Continuum.Torus.TDDFT.DensityData.spectral_energy_rates,
+    DFT.Continuum.Torus.TDDFT.spectral_current_control,
+    DFT.Continuum.Torus.TDDFT.DensityData.spectral_time_integrable}
+  \leanok
+  \uses{thm:tddft_sob_paper_spectral_3_6}
+  There are $0<T'\leq T$ and $C$ independent of the eligible cutoff $L$ such that
+  $E_2(\Psi_L(t))$, $\|\Psi_L(t)\|_{H^2}$ and $\|\partial_t\Psi_L(t)\|_2$ are bounded
+  by $C$ throughout $[0,T']$. Both $\int_0^{T'}\|\nabla\cdot j_{\Psi_L(t)}\|_{H^2}^2\,dt$
+  and $\int_0^{T'}\|U_{\Psi_L(t)}(t)\|_{H^2}^2\,dt$ are bounded by $C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The spectral projection commutes with bounded total-momentum multipliers. On its range a
+  single truncation of total momentum recovers both the energy and the current pairing.
+  Lemma 3.8 and completion of the square retain half the squared current norm as dissipation.
+  Integrating the Riccati bound and then the logarithmic graph-energy bound gives the common
+  interval and all five estimates.
+\end{proof}
+
+\begin{theorem}[Unitary evolution and Duhamel's formula]
+  \label{thm:tddft_sob_paper_duhamel}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.spectral_duhamel_contHs,
+    DFT.Continuum.Torus.TDDFT.spectral_duhamel_iff,
+    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_continuousOn,
+    DFT.Continuum.Torus.TDDFT.spectral_strong_duhamel_iff,
+    DFT.Continuum.Torus.TDDFT.spectralEvolution_graph,
+    DFT.Continuum.Torus.TDDFT.spectralEvolution_hasDerivAt,
+    DFT.Continuum.Torus.TDDFT.spectralEvolution_contHs,
+    HilbertBasis.spectralEvolution,
+    HilbertBasis.spectralEvolution_repr,
+    HilbertBasis.spectralEvolution_zero,
+    HilbertBasis.spectralEvolution_add,
+    HilbertBasis.continuous_spectralEvolution,
+    HilbertBasis.continuous_spectralEvolution_apply,
+    HilbertBasis.hasDerivAt_spectralEvolution,
+    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_image,
+    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_graph_iff,
+    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_integral,
+    DFT.Continuum.Torus.TDDFT.spectral_graph_contHs,
+    ForMathlib.unitary_duhamel_iff}
+  \leanok
+  \uses{thm:tddft_sob_paper_spectral_3_6}
+  In the exchange sector, the eigenbasis of $H_0$ defines a strongly continuous unitary group
+  $U(t)=e^{-itH_0}$ preserving $H^2$, with generator $-iH_0$ on that domain.
+  For continuous $L^2$ forcing $F$ and states in the operator domain, the initial condition
+  and Schrödinger equation on $[0,T]$ are equivalent to
+  \[
+    \Psi(t)=U(t)\Psi_0-i\int_0^t U(t-s)F(s)\,ds ,
+  \]
+  where $\Psi_0$ is the prescribed initial state. If $F$ lies in the operator domain almost
+  everywhere and both $F$ and $H_0F$ are integrable in time, the integral depends
+  continuously on $t$ in $H^2$, including at both endpoints. For $H^2$-continuous $\Psi$,
+  the equation gives a continuous $L^2$ time derivative.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the energy basis each coordinate acquires the phase $e^{-itE_j}$.
+  Square summability controls the tails of the group and its difference quotient on the
+  graph domain. The graph norm controls the $H^2$ norm. Applying $U(-t)$ to the differential
+  equation and integrating gives the displayed identity. Differentiating the continuous
+  forcing primitive and multiplying by $U(t)$ gives the converse.
+\end{proof}
+
+\begin{theorem}[Convergence of regularized solutions, Lemma 3.9]
+  \label{thm:tddft_sob_paper_spectral_3_9}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_9,
+    DFT.Continuum.Torus.TDDFT.spectral_solution_agreement,
+    DFT.Continuum.Torus.TDDFT.spectral_agrees_with_nls_exists,
+    DFT.Continuum.Torus.TDDFT.spectral_approximate_duhamel,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData,
+    DFT.Continuum.Torus.TDDFT.spectral_compactness,
+    DFT.Continuum.Torus.TDDFT.spectral_H2_fatou,
+    DFT.Continuum.Torus.TDDFT.spectral_forcing_graph_integrable,
+    DFT.Continuum.Torus.TDDFT.SpectralPotentialLimit,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.potential,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.forcing,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.mild,
+    DFT.Continuum.Torus.TDDFT.sectorPotentialAction,
+    DFT.Continuum.Torus.TDDFT.sectorPotentialAction_apply,
+    DFT.Continuum.Torus.TDDFT.spectral_potAct_h11,
+    DFT.Continuum.Torus.TDDFT.spectral_potAct_tendsto,
+    DFT.Continuum.Torus.TDDFT.spectral_potAct_h2,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.strong_solution}
+  \leanok
+  \uses{thm:tddft_sob_paper_spectral_3_7,thm:tddft_sob_paper_duhamel}
+  On a common interval $[0,T']$ a subsequence of the normalized $\Pi_L$ solutions converges
+  uniformly in $H^1_1$ to $\Psi$. The limit is continuous in $H^2$, bounded in $H^1_2$,
+  and continuously differentiable in $L^2$. Its potential $V_\Psi$ is bounded in $H^2$.
+  The Schrödinger potential $U_\Psi$ is bounded in $H^1$ and belongs to $L^2([0,T'];H^2)$.
+  Equation (3.12) holds with forcing $F(t)=\sum_j U_\Psi(t,x_j)\Psi(t)$. The limit and
+  elliptic potential agree with the solution obtained by nonlinear existence on their common
+  interval of definition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The uniform spectral energy and velocity bounds give compactness and interpolation in
+  $H^1_1$. The elliptic and current estimates give strong convergence of the potentials in
+  $L^2$. Applying Fatou's lemma to the nonnegative weighted Fourier energies yields $H^2$
+  membership almost everywhere and the time integral bound. The product inequality and strong
+  convergence of $\Pi_L$ allow passage through the retarded Bochner integral by dominated
+  convergence. The forced term lies in the Hamiltonian graph with integrable norm, giving
+  continuity of the mild formula in $H^2$. Its derivative is continuous in $L^2$. Lemma 3.11
+  then identifies the wavefunctions, and elliptic uniqueness identifies the potentials.
+\end{proof}
+
+\begin{theorem}[Lemma 3.2, paper form]
+  \label{thm:tddft_sob_paper_3_2}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_a, DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_b}
+  \leanok
+  \uses{thm:tddft_sob_krho_unique}
+  For $\rho\in\mathcal D$ real with $\rho\ge c>0$, $K_{\rho(t)}$ maps mean-zero $H^2$ bijectively onto mean-zero $L^2$, and
+  $\|K_{\rho(t)}^{-1}(1-\Delta)\|_{\mathrm{op},s}\le C$ uniformly in $t$ for $s\in\{0,2\}$ (the case $s=0$ tested on the dense
+  subspace $H^{2,\perp}$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemmas 3.3 and 3.4, paper form]
+  \label{thm:tddft_sob_paper_3_3_3_4}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_3, DFT.Continuum.Torus.TDDFT.paper_lemma_3_3_special, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4_special_L2, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4_special_Hs}
+  \leanok
+  \uses{thm:tddft_sob_bilinear}
+  The asymmetric bilinear density bound and the one-body product bounds for natural $s$ (real $s_1,s_2$), with their
+  special cases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemma 3.5, paper form]
+  \label{thm:tddft_sob_paper_3_5}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_VPsi_wellDefined, DFT.Continuum.Torus.TDDFT.paper_lemma_3_5_eq_3_2, DFT.Continuum.Torus.TDDFT.paper_lemma_3_5_eq_3_4}
+  \leanok
+  \uses{thm:tddft_sob_vpsi}
+  (2.4) defines $V_\Psi(t)$ uniquely for $\Psi\in H^1_2$; the bound (3.2) and the time modulus (3.4).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemmas 3.10--3.13, paper form]
+  \label{thm:tddft_sob_paper_3_10_3_13}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_10, DFT.Continuum.Torus.TDDFT.paper_lemma_3_11, DFT.Continuum.Torus.TDDFT.paper_lemma_3_12, DFT.Continuum.Torus.TDDFT.paper_lemma_3_13}
+  \leanok
+  \uses{thm:tddft_sob_main}
+  Solutions of (2.8) in the class reproduce $\rho$ and solve (2.6); uniqueness of such solutions; regularity of
+  density-reproducing states (reading: $V$ real-valued); upgraded continuity of the solution of (2.8).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemma 3.2, difference bounds, paper form]
+  \label{thm:tddft_sob_paper_3_2_c}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_c, DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_c_zero}
+  \leanok
+  \uses{thm:tddft_sob_paper_3_2}
+  $\|(K_{\rho(t)}^{-1}-K_{\rho(t')}^{-1})(1-\Delta)\|_{\mathrm{op},s}\le C\|\rho(t)-\rho(t')\|_{H^3}$ for $s\in\{0,2\}$ (the case
+  $s=0$ tested on the dense subspace $H^{2,\perp}$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemma 3.5 (3.3), paper form]
+  \label{thm:tddft_sob_paper_3_5_3}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_5_eq_3_3}
+  \leanok
+  \uses{thm:tddft_sob_paper_3_5}
+  $\|V_{\Psi_1}-V_{\Psi_2}\|_{H^s}\le C\|\Psi_1-\Psi_2\|_{H^1_s}\|\Psi_1+\Psi_2\|_{H^1_2}$ for $s\in\{0,2\}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemmas 3.6 and 3.8, paper form]
+  \label{thm:tddft_sob_paper_3_6_3_8}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_6, DFT.Continuum.Torus.TDDFT.paper_lemma_3_8}
+  \leanok
+  \uses{thm:tddft_sob_nls_exists}
+  Lemma~3.6 for the momentum-cutoff equation $i\partial_t\Psi=P_SH_{U_\Psi}P_S\Psi$, $\Psi(0)=P_S\Psi_0$: a unique $C^1$
+  solution on $[0,T]$. Lemma~3.8 with the paper's error term $\|\langle\mathcal P\rangle^2\Psi\|^2$, uniformly in $M$, for
+  $\Psi\in H^2$ and every energy shift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemmas 3.3 and 3.4 for real exponents]
+  \label{thm:tddft_sob_paper_real_s}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.MemHsR, DFT.Continuum.Torus.TDDFT.MemHsB, DFT.Continuum.Torus.TDDFT.paper_lemma_3_3_real, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4_real}
+  \leanok
+  \uses{thm:tddft_sob_paper_3_3_3_4}
+  Sobolev classes with real exponents (the paper's weight $1+|k|^{2s}$ for $s\ge0$; the weight $(1+|k|^2)^s$ for any real
+  $s$, so that $H^{-2}$ is the dual of $H^2$), and Lemmas~3.3--3.4 for real $0\le s\le s_1,s_2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemma 3.2 for $s=0$ on all of $L^{2,\perp}$]
+  \label{thm:tddft_sob_paper_3_2_full}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_b_full, DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_c_zero_full}
+  \leanok
+  \uses{thm:tddft_sob_paper_3_2_c}
+  $K_{\rho(t)}:L^{2,\perp}\to H^{-2,\perp}$ is bounded uniformly in $t$ and bijective, with
+  $\|K_{\rho(t)}^{-1}(1-\Delta)\|_{\mathrm{op},0}\le C$ and the $H^3$ difference bound on all of $L^{2,\perp}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\begin{theorem}[Lemma 3.8 without $\Psi\in H^2$]
+  \label{thm:tddft_sob_paper_3_8_full}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.formH0, DFT.Continuum.Torus.TDDFT.paper_lemma_3_8_full, DFT.Continuum.Torus.TDDFT.paper_lemma_3_8_of_full}
+  \leanok
+  \uses{thm:tddft_sob_paper_3_6_3_8}
+  Lemma~3.8 with $\langle\Psi,H_0\mathcal V\Psi\rangle$ read as the $H^1$--$H^{-1}$ pairing, for every $\Psi\in H^1$ with
+  $\langle\mathcal P\rangle^2\Psi\in L^2$ (exactly where its right side is finite); on $H^2$ it gives the earlier form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Derived from the results named in the Lean docstrings.
+\end{proof}
+
+\section{From Fourier coefficients to functions on the box}
+
+The objects above are Fourier coefficient sequences. Through Mathlib's Fourier theory on the torus
+(\texttt{UnitAddTorus}, \texttt{mFourierBasis}) they are identified with functions on
+$\Lambda=[0,1]^D$ and $\Lambda^N$. Mathlib's coefficient
+$\int e^{-2\pi i n\cdot x}f(x)\,dx$ is the paper's $\hat f(k)$ at $k=2\pi n$, and the measure is Lebesgue measure on
+the unit box, so no constants appear.
+
+\begin{theorem}[Coefficient sequences are $L^2$ functions]
+  \label{thm:tddft_sob_torus_l2}
+  (statement pending approval)
+  \lean{ForMathlib.torusMeasure, ForMathlib.TorusL2, ForMathlib.ofCoeff, ForMathlib.mFourierCoeff_ofCoeff,
+    ForMathlib.summable_sq_mFourierCoeff, ForMathlib.ofCoeff_mFourierCoeff, ForMathlib.eq_of_mFourierCoeff_eq,
+    ForMathlib.integral_norm_sq_ofCoeff, ForMathlib.integral_conj_mul_ofCoeff,
+    ForMathlib.integral_torusMeasure_eq_box, ForMathlib.mFourierCoeff_congr_ae,
+    DFT.Continuum.Torus.TDDFT.fnToL2, DFT.Continuum.Torus.TDDFT.mFourierCoeff_fnToL2,
+    DFT.Continuum.Torus.TDDFT.exists_fnToL2_eq, DFT.Continuum.Torus.TDDFT.normL2Sq_eq_integral,
+    DFT.Continuum.Torus.TDDFT.MemHs.memL2}
+  \leanok
+  \uses{def:tddft_sob_setting}
+  Square-summable sequences on $\mathbb Z^d$ and $L^2((\mathbb R/\mathbb Z)^d)$ correspond bijectively through the
+  Fourier coefficients, with $\int|f|^2=\sum_n|\hat f(n)|^2$ and $\int\bar fg=\sum_n\overline{\hat f(n)}\hat g(n)$.
+  In particular every one-body $f\in L^2$ (and every $H^s$) is a function on $\Lambda$ with
+  $\|f\|_{L^2}^2=\int_\Lambda|f|^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Mathlib's Hilbert basis \texttt{mFourierBasis} and Parseval.
+\end{proof}
+
+\begin{theorem}[Point values; positivity and reality of the density]
+  \label{thm:tddft_sob_point}
+  (statement pending approval)
+  \lean{ForMathlib.contOfCoeff, ForMathlib.contOfCoeff_apply, ForMathlib.mFourier_apply_coe,
+    ForMathlib.mFourierCoeff_contOfCoeff, ForMathlib.toLp_contOfCoeff, ForMathlib.ae_le_re_iff_forall,
+    ForMathlib.mFourierCoeff_conj, DFT.Continuum.Torus.TDDFT.summable_of_memHs_two,
+    DFT.Continuum.Torus.TDDFT.pointValue_eq_contOfCoeff, DFT.Continuum.Torus.TDDFT.fnToL2_eq_toLp,
+    DFT.Continuum.Torus.TDDFT.forall_le_pointValue_iff_ae, DFT.Continuum.Torus.TDDFT.isReal_iff_ae,
+    DFT.Continuum.Torus.TDDFT.DensityData.positivity_ae, DFT.Continuum.Torus.TDDFT.DensityData.real_ae}
+  \leanok
+  \uses{thm:tddft_sob_torus_l2, def:tddft_sob_statement}
+  For $D\le3$, $H^2\subset\ell^1$ in momentum space, and $\sum_k\hat f(k)e^{ikx}$ is the continuous representative of
+  $f$. Hence the positivity hypothesis $\rho(t,x)\ge c$ of Theorem~2.6 says $\operatorname{Re}\rho(t)\ge c$ almost everywhere on
+  $\Lambda$, and $\hat\rho(-k)=\overline{\hat\rho(k)}$ says that $\rho(t)$ is real almost everywhere (together:
+  $\rho(t)\ge c$ almost everywhere on $\Lambda$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Uniform convergence of the Fourier series; a.e.\ and everywhere bounds agree for continuous functions because
+  the measure charges every nonempty open set.
+\end{proof}
+
+\begin{theorem}[$N$-body wavefunctions on $\Lambda^N$; exchange symmetry]
+  \label{thm:tddft_sob_nbody}
+  (statement pending approval)
+  \lean{ForMathlib.measurePreserving_comp_equiv, ForMathlib.mFourierCoeff_comp_equiv,
+    ForMathlib.compMeasurePreserving_ofCoeff, DFT.Continuum.Torus.TDDFT.wfCoeff,
+    DFT.Continuum.Torus.TDDFT.wfToL2, DFT.Continuum.Torus.TDDFT.mFourierCoeff_wfToL2,
+    DFT.Continuum.Torus.TDDFT.exists_wfToL2_eq, DFT.Continuum.Torus.TDDFT.normL2SqN_eq_integral,
+    DFT.Continuum.Torus.TDDFT.innerN_eq_integral, DFT.Continuum.Torus.TDDFT.particlePerm,
+    DFT.Continuum.Torus.TDDFT.isSymm_iff}
+  \leanok
+  \uses{thm:tddft_sob_torus_l2, def:tddft_sob_dynamics}
+  $N$-body coefficient functions in $L^2$ are functions on $\Lambda^N$ (coordinate $(j,a)$: the $a$-th coordinate of
+  particle $j$), with norm and inner product given by integrals over $\Lambda^N$. The condition
+  $\hat\Psi(\vec p\circ\sigma)=\varepsilon(\sigma)\hat\Psi(\vec p)$ for all $\sigma$, with
+  $\varepsilon(\sigma)=\operatorname{sgn}\sigma$ (fermions) or $1$ (bosons), is exchange (anti)symmetry
+  $\Psi(x_{\sigma(1)},\dots,x_{\sigma(N)})=\varepsilon(\sigma)\Psi(x_1,\dots,x_N)$ almost everywhere.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Permuting coordinates preserves the measure and permutes the Fourier coefficients.
+\end{proof}
+
+\begin{theorem}[Density and external potential in position space]
+  \label{thm:tddft_sob_phys}
+  (statement pending approval)
+  \lean{ForMathlib.mFourierCoeff_mFourier_mul, ForMathlib.mFourierCoeff_contOfCoeff_mul,
+    DFT.Continuum.Torus.TDDFT.proj, DFT.Continuum.Torus.TDDFT.density_eq_integral,
+    DFT.Continuum.Torus.TDDFT.potAct_eq_mFourierCoeff}
+  \leanok
+  \uses{thm:tddft_sob_nbody, thm:tddft_sob_point}
+  For $\Psi\in L^2(\Lambda^N)$, $\hat\rho_\Psi(k)=N\int_{\Lambda^N}e^{-ik\cdot y_1}|\Psi(y)|^2\,dy$, i.e.\ (by Fubini) the
+  Fourier coefficients of $\rho_\Psi$ are those of the one-particle marginal
+  $N\int|\Psi(x,x_2,\dots,x_N)|^2dx_2\cdots dx_N\in L^1(\Lambda)$ of the paper's definition (for (anti)symmetric
+  $\Psi$). (Neither this Fubini step nor the conclusion that $\rho_\Psi$ \emph{is} this marginal, which needs
+  uniqueness of Fourier coefficients of $L^1$ functions, is formalized; $\rho_\Psi$ need not be in $L^2$.) For $V$ with absolutely
+  summable coefficients, the momentum-space action of $\sum_jV(x_j)$ is the coefficient sequence of the function
+  $(\sum_jV(x_j))\Psi$. The interaction and kinetic terms are not treated here.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Multiplying by a character shifts coefficients; multiplying by a continuous function with summable coefficients
+  convolves them; Parseval for inner products.
+\end{proof}
+
+\section{Sobolev spaces by weak derivatives}
+
+The space $H^s$ above is defined by Fourier weights. For integer $s$ it is the textbook Sobolev space: a function
+whose weak derivatives up to order $s$ lie in $L^2$. Test functions are smooth ($C^\infty$) complex functions on
+$\mathbb R^D$ that are periodic under each unit vector; integrals are over the unit box $(0,1]^D$.
+
+\begin{definition}[Weak derivatives on the torus]
+  \label{def:tddft_sob_weak_deriv}
+  (statement pending approval)
+  \lean{ForMathlib.torusBox, ForMathlib.torusProj, ForMathlib.IsTorusTest, ForMathlib.pderiv,
+    ForMathlib.pderivList, ForMathlib.HasWeakDeriv, ForMathlib.HasWeakDerivList, ForMathlib.multiIndexList,
+    ForMathlib.HasWeakDerivMulti}
+  \leanok
+  \uses{thm:tddft_sob_torus_l2}
+  For $f,g\in L^2$ and a list of directions $a_1,\dots,a_k$, $g=\partial_{a_1}\cdots\partial_{a_k}f$ weakly if
+  $\int_\Lambda f\,\partial_{a_1}\cdots\partial_{a_k}\varphi=(-1)^k\int_\Lambda g\,\varphi$ for every test function
+  $\varphi$. For a multi-index $\alpha$, $\partial^\alpha f$ uses the list with each direction $a$ repeated $\alpha_a$
+  times. The intermediate derivatives are not required to exist.
+\end{definition}
+
+\begin{theorem}[Fourier characterization of weak derivatives]
+  \label{thm:tddft_sob_weak_fourier}
+  (statement pending approval)
+  \lean{ForMathlib.boxCoeff_pderiv, ForMathlib.integral_box_mul_eq_tsum, ForMathlib.hasWeakDeriv_iff,
+    ForMathlib.HasWeakDeriv.unique, ForMathlib.hasWeakDerivList_iff, ForMathlib.hasWeakDerivMulti_iff,
+    ForMathlib.hasWeakDerivMulti_iff_list, ForMathlib.HasWeakDerivMulti.unique,
+    ForMathlib.HasWeakDerivMulti.add_single}
+  \leanok
+  \uses{def:tddft_sob_weak_deriv}
+  $g=\partial^\alpha f$ weakly if and only if $\hat g(n)=\prod_a(2\pi i n_a)^{\alpha_a}\hat f(n)$ for all $n$. Hence
+  weak derivatives are unique and do not depend on the order of the directions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Periodic integration by parts (Fubini and the fundamental theorem of calculus in one coordinate) gives
+  $\widehat{\partial_a\varphi}(n)=2\pi i n_a\hat\varphi(n)$; Parseval turns $\int f\psi$ into a sum of coefficients;
+  testing against characters gives the converse.
+\end{proof}
+
+\begin{theorem}[$H^s$ is the Sobolev space $W^{s,2}$]
+  \label{thm:tddft_sob_weak_hs}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.multiIdxLe, DFT.Continuum.Torus.TDDFT.memHs_iff_hasWeakDerivMulti,
+    DFT.Continuum.Torus.TDDFT.normHsSq_equiv}
+  \leanok
+  \uses{thm:tddft_sob_weak_fourier, def:tddft_sob_setting}
+  For $f\in L^2$ and $s\in\mathbb N$: $f\in H^s$ if and only if $\partial^\alpha f\in L^2$ weakly for every
+  $|\alpha|\le s$, and there are $c,C>0$ depending only on $D,s$ with
+  $c\|f\|_{H^s}^2\le\sum_{|\alpha|\le s}\|\partial^\alpha f\|_{L^2}^2\le C\|f\|_{H^s}^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the Fourier characterization, $\sum_{|\alpha|\le s}|k^\alpha|^2$ is comparable to $1+|k|^{2s}$.
+\end{proof}
+
+\section{Compactness}
+
+\begin{theorem}[Rellich and Arzelà--Ascoli in weighted $\ell^2$]
+  \label{thm:tddft_sob_weighted_compact}
+  (statement pending approval)
+  \lean{ForMathlib.exists_subseq_tendsto_weighted, ForMathlib.exists_subseq_tendstoUniformlyOn_weighted}
+  \leanok
+  Let $w\ge0$, $w'>0$ with $\{i: w'_i\le Rw_i\}$ finite for every $R$ (that is, $w'/w\to\infty$). A sequence
+  bounded by $B$ in the $w'$-weighted $\ell^2$ norm has a subsequence converging coefficientwise and in the
+  $w$-weighted norm to a limit bounded by $B$. For curves on $[0,T]$ bounded by $B$ in the $w'$ norm and with
+  $\sum_iw_{0,i}|u_n(t)_i-u_n(s)_i|^2\le L|t-s|$ ($0<w_0\le w'$), the subsequence converges uniformly on $[0,T]$ in
+  the $w$ norm to a curve continuous in the $w$ norm. (The convergence statements are about $\sum_i w_i|\cdot|^2$;
+  summability of these series follows from the $w'$ bounds.)
+\end{theorem}
+\begin{proof}
+  \leanok
+  Diagonal extraction over a countable index set and a countable dense set of times; the tail outside the finite set
+  $\{w'\le Rw\}$ is at most $4B/R$.
+\end{proof}
+
+\begin{theorem}[Rellich on the torus; the compactness step of Lemma 3.9]
+  \label{thm:tddft_sob_rellich}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.rellich_Hs, DFT.Continuum.Torus.TDDFT.rellich_HsN,
+    DFT.Continuum.Torus.TDDFT.normH11Sq, DFT.Continuum.Torus.TDDFT.lemma39_compactness}
+  \leanok
+  \uses{thm:tddft_sob_weighted_compact, def:tddft_sob_setting}
+  For $s<s'$, sequences bounded in $H^{s'}(\Lambda)$ or $H^{s'}(\Lambda^N)$ have subsequences converging in $H^s$.
+  Curves $\Psi_n$ with $\|\Psi_n(t)\|_{H^2}^2\le B$, $\|\Psi_n(t)\|_{H^1_2}^2\le B$ and
+  $\|\Psi_n(t)-\Psi_n(s)\|_2^2\le K|t-s|^2$ on $[0,T]$ have a subsequence converging uniformly on $[0,T]$ in $H^1_1$
+  (norm weight $(1+|P|^2)(1+|\vec p|^2)$) to a curve with the same bounds, continuous in $H^1_1$. This is the first
+  step in both constructions of Lemma~3.9. The spectral limit is in
+  Theorem~\ref{thm:tddft_sob_paper_spectral_3_9}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:tddft_sob_weighted_compact} with the weights $1+|k|^{2s}$, $1+|k|^{2s'}$, respectively the
+  $H^2\cap H^1_2$ and $H^1_1$ weights.
+\end{proof}
+
+\subsection{Position-space weak forms, products and time regularity}
+\begin{theorem}[Weak elliptic operator, bilinear marginal and products]
+  \label{thm:tddft_position_weak_products}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.hasWeakDeriv_kGradCoeff,
+    DFT.Continuum.Torus.TDDFT.hasSum_kAct_weakForm,DFT.Continuum.Torus.TDDFT.kAct_eq_iff_weakForm,
+    DFT.Continuum.Torus.TDDFT.hasSum_kAct_transpose,DFT.Continuum.Torus.TDDFT.rhoBilFn,
+    DFT.Continuum.Torus.TDDFT.integrable_rhoBilFn,DFT.Continuum.Torus.TDDFT.mFourierCoeff_rhoBilFn,
+    DFT.Continuum.Torus.TDDFT.rhoBil_eq_iff_ae,DFT.Continuum.Torus.TDDFT.mFourierCoeff_proj_mul,
+    DFT.Continuum.Torus.TDDFT.mulOne_eq_iff_ae,DFT.Continuum.Torus.TDDFT.mulOne_ae_eq_product}
+  \leanok
+  For $u,v\in H^1$, the pairing of $\widehat v$ with $K_\rho\widehat u$ equals
+  $\int\rho\nabla u\cdot\overline{\nabla v}$ when $\widehat\rho\in\ell^1$.
+  For real $\rho$ with $(1+|k|^2)\widehat\rho\in\ell^1$, the transpose acts on
+  $L^2$ by testing against $K_\rho v$ for $v\in H^2$.
+  For two $L^2$ states the bilinear density is the marginal of their conjugate product.
+  Multiplication by an $L^2$ one-body factor on one particle gives the single-coordinate
+  Fourier convolution as an $L^1$ function, and its $L^2$ reconstruction agrees almost
+  everywhere wherever the output coefficients are square summable.
+\end{theorem}
+
+\begin{theorem}[Time regularity in spatial weak-derivative norms]
+  \label{thm:tddft_position_sobolev_time}
+  (statement pending approval)
+  \lean{ForMathlib.wsNormSq,ForMathlib.tendsto_sobolev_iff_wsNormSq,
+    DFT.Continuum.Torus.TDDFT.contHs_iff_wsNormSq,DFT.Continuum.Torus.TDDFT.hasDerivHs_iff_wsNormSq,
+    DFT.Continuum.Torus.TDDFT.contHsN_iff_wsNormSq}
+  \leanok
+  For integral $s\geq0$, continuity in $H^s$ is equivalent to continuity in the sum
+  of the squared $L^2$ norms of spatial weak derivatives through order $s$.
+  On curves taking values in $H^s$, the same comparison holds for the error in
+  the time difference quotient with relative limits at both endpoints.
+\end{theorem}
+
+\begin{theorem}[The force, momentum and trajectory in position space]
+  \label{thm:tddft_position_force}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.memH12_one_iff_memHsN_three,
+    DFT.Continuum.Torus.TDDFT.qKin_eq_marginal_symbol,
+    DFT.Continuum.Torus.TDDFT.qVee_eq_marginal_symbol,
+    DFT.Continuum.Torus.TDDFT.memLp_pairDiff_mul_of_posVee,
+    DFT.Continuum.Torus.TDDFT.qPsi_eq_weak_force,
+    DFT.Continuum.Torus.TDDFT.exists_position_bilap,
+    DFT.Continuum.Torus.TDDFT.isVPsi_iff_weakForm,
+    DFT.Continuum.Torus.TDDFT.nlsPot_eq_iff_weakCurrent,
+    DFT.Continuum.Torus.TDDFT.HasTotalMomMultiplier,
+    DFT.Continuum.Torus.TDDFT.hasTotalMomMultiplier_iff,
+    DFT.Continuum.Torus.TDDFT.exists_totalMomMultiplier_iff,
+    DFT.Continuum.Torus.TDDFT.norm_sq_totalMomBracket,
+    DFT.Continuum.Torus.TDDFT.totalMomCutoffSq_iff,
+    DFT.Continuum.Torus.TDDFT.hasTotalMomMultiplier_component,
+    DFT.Continuum.Torus.TDDFT.exists_totalMomCutoff,
+    DFT.Continuum.Torus.TDDFT.position_form_norm_bounds,
+    DFT.Continuum.Torus.TDDFT.position_weighted_form_norm_bounds,
+    DFT.Continuum.Torus.TDDFT.position_unshifted_form_norm_bounds,
+    DFT.Continuum.Torus.TDDFT.ContinuousInWs,
+    DFT.Continuum.Torus.TDDFT.HasDerivativeInWs,
+    DFT.Continuum.Torus.TDDFT.inD_iff_position}
+  \leanok
+  On $H^1_2$, $Q_\Psi$ is the $L^2$ representative of the distribution formed from the
+  kinetic and pair-interaction marginals in~(2.5). Testing moves derivatives onto smooth
+  periodic test functions. The elliptic equation for $V_\Psi$ and the correction defining
+  $U_\Psi$ then have their physical weak formulations.
+  Synthesis in the torus plane-wave basis identifies the total-momentum multipliers on their
+  maximal $L^2$ domains. The component operators give the corresponding sums of weak
+  first derivatives. The energy form is equivalent to the weak spatial Sobolev norm,
+  including for the unshifted form when the Hamiltonian is bounded below by one.
+  At $N=1$ the space $H^1_2$ equals $H^3$.
+  The three density trajectory norms and the two time derivatives agree with the
+  closed-interval conditions in Definition~2.5.
+\end{theorem}
+
+\begin{theorem}[Lemma 3.9 by weak convergence of the spectral potentials]
+  \label{thm:tddft_weak_spectral_limit}
+  (statement pending approval)
+  \lean{InnerProductSpace.exists_subseq_inner_tendsto_of_norm_le,
+    DFT.Continuum.Torus.TDDFT.spectral_potential_weak_subsequence,
+    DFT.Continuum.Torus.TDDFT.weak_potential_H2_bound,
+    ForMathlib.intervalIntegral_inner_primitives,
+    ForMathlib.intervalIntegral_inner_primitive_parts,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.weak_potential,
+    DFT.Continuum.Torus.TDDFT.spectralCutoff_tendsto_H2,
+    DFT.Continuum.Torus.TDDFT.spectral_approximate_ode,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.projected_forcing,
+    DFT.Continuum.Torus.TDDFT.SpectralWeakTest,
+    DFT.Continuum.Torus.TDDFT.SpectralWeakEquation,
+    DFT.Continuum.Torus.TDDFT.SpectralWeakTest.of_graph_H1,
+    DFT.Continuum.Torus.TDDFT.SpectralWeakTest.cutoff_converges,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.weak_equation,
+    DFT.Continuum.Torus.TDDFT.spectral_mild_of_weak_equation,
+    DFT.Continuum.Torus.TDDFT.SpectralWeakPotentialWitness,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_9_weak,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.forcing_of_H2,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.strong_solution_of_mild}
+  \leanok
+  The normalized spectral approximants have a subsequence whose nonlinear potentials
+  converge weakly in $L^2([0,T'];H^2)$. Testing individual Fourier coefficients
+  identifies the weak limit with the nonlinear potential of the limiting state.
+  Weak lower semicontinuity bounds its squared norm by the uniform estimate.
+  Integration by parts in the projected equations and strong convergence of the
+  spectral projections on the Hamiltonian domain give the weak Schrödinger equation
+  against absolutely continuous graph tests, including $H^1([0,T'];H^2)$.
+  Backward free orbits yield (3.12) on the whole interval. Graph integrability
+  then gives the strong solution.
+\end{theorem}
+
+\begin{theorem}[Interpolation, density reproduction and the spectral inverse theorem]
+  \label{thm:tddft_weak_inverse}
+  (statement pending approval)
+  \lean{ForMathlib.weighted_lions_magenes_energy,
+    ForMathlib.weighted_lions_magenes_of_uniform_deriv,
+    DFT.Continuum.Torus.TDDFT.density_H3_bound,
+    DFT.Continuum.Torus.TDDFT.kAct_Hneg1_bound,
+    DFT.Continuum.Torus.TDDFT.damped_acceleration_bound,
+    DFT.Continuum.Torus.TDDFT.damped_lions_magenes_energy,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_10_lions_magenes,
+    DFT.Continuum.Torus.TDDFT.paper_inverse_spectral_limit,
+    DFT.Continuum.Torus.TDDFT.inverse_problem_weak_spectral,
+    DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral,
+    ForMathlib.weighted_matrix_interpolation,
+    ForMathlib.weighted_series_interpolation,
+    ForMathlib.weighted_lp_interpolation,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_interpolation,
+    DFT.Continuum.Torus.TDDFT.exists_initial_density_not_H4,
+    DFT.Continuum.Torus.TDDFT.exists_free_density_outside_D}
+  \leanok
+  The three-lines theorem interpolates the inverse elliptic estimates, including the
+  resolvent difference, for all real $0\leq s\leq2$ in the paper's Fourier norm.
+  For the density mismatch, the weighted Lions--Magenes identities give the increments
+  in the $H^2$ density energy and the $L^2$ velocity energy. Their dual pairings are
+  integrable before cancellation. Positivity and the integral Grönwall inequality
+  yield Lemma~3.10. Applied to the weak spectral limit, this gives Lemma~3.13
+  and the unique reproducing potential of Theorem~2.6 on its constructed interval,
+  both in coefficients and in position space.
+  A normalized one-particle state in $H^2\cap H^1_2$ whose initial density lies
+  outside $H^4$ gives a free evolution outside the prescribed density class.
+\end{theorem}
+
+\begin{theorem}[Coulomb examples, the mixed stress estimate and limiting energy]
+  \label{thm:tddft_coulomb_stress}
+  (statement pending approval)
+  \lean{ForMathlib.cubic_lattice_convolution_bound,
+    ForMathlib.schur_finite_input,
+    DFT.Continuum.Torus.TDDFT.periodicCoulombCoeff,
+    DFT.Continuum.Torus.TDDFT.periodicCoulombCoeff_regularity,
+    DFT.Continuum.Torus.TDDFT.memH2_essentially_bounded,
+    DFT.Continuum.Torus.TDDFT.memH4_differentiable_axis,
+    DFT.Continuum.Torus.TDDFT.hydrogen_cusp_not_memH4,
+    DFT.Continuum.Torus.TDDFT.periodicCoulombCoeff_veeAssumption,
+    DFT.Continuum.Torus.TDDFT.qFullInteraction,
+    DFT.Continuum.Torus.TDDFT.qFullStress,
+    DFT.Continuum.Torus.TDDFT.qFullInteraction_eq_qVee,
+    DFT.Continuum.Torus.TDDFT.qFullStress_bound,
+    DFT.Continuum.Torus.TDDFT.position_fullStress_bound,
+    DFT.Continuum.Torus.TDDFT.bracketPower_form_energy_bound,
+    DFT.Continuum.Torus.TDDFT.qFullStress_eq_reduced,
+    DFT.Continuum.Torus.TDDFT.exists_bounded_potential_representative,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_12_ae,
+    DFT.Continuum.Torus.TDDFT.reproducing_energy_lipschitz,
+    DFT.Continuum.Torus.TDDFT.position_wsNormSq_comparable,
+    DFT.Continuum.Torus.TDDFT.interaction_commutator,
+    DFT.Continuum.Torus.TDDFT.directional_pair}
+  \leanok
+  On the cubic lattice the convolution of the inverse-square kernel with a power
+  of order $1<s<3$ decays to order $s-1$. A weighted Schur estimate proves
+  Assumption~2.1 for the periodic three-dimensional Coulomb pair interaction.
+  The same Fourier field lies outside $H^2$ as an external potential.
+  The local hydrogenic cusp is incompatible with the differentiable axis restriction
+  of an $H^4$ density.
+  For two $H^1$ states of the same exchange symmetry, the spectator pairs cancel
+  in the full interaction stress. The asymmetric real-exponent estimate in the proof
+  of Lemma~3.5 holds with the two indicated total-momentum weights.
+  In Lemma~3.12 an essentially bounded $H^2$ potential has a representative
+  satisfying the strong equation at every time. The unshifted limiting energy is Lipschitz.
+\end{theorem}
+
+\begin{theorem}[Domains, ambient tests and the one-particle model]
+  \label{thm:tddft_fidelity_domains}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.model_classical_H3_rate,
+    DFT.Continuum.Torus.TDDFT.model_weighted_pair,
+    DFT.Continuum.Torus.TDDFT.model_clip_tendsto,
+    DFT.Continuum.Torus.TDDFT.model_commutator_limit_bound,
+    DFT.Continuum.Torus.TDDFT.model_H3_comparison,
+    DFT.Continuum.Torus.TDDFT.modelGradSq,
+    DFT.Continuum.Torus.TDDFT.model_H12_le,
+    DFT.Continuum.Torus.TDDFT.modelGradSq_bound,
+    DFT.Continuum.Torus.TDDFT.model_divCurrent_memHs_two,
+    DFT.Continuum.Torus.TDDFT.modelGradSq_unbounded_on_H1_ball,
+    DFT.Continuum.Torus.TDDFT.exists_gradient_fourth_unbounded,
+    DFT.Continuum.Torus.TDDFT.modelGradSq_position,
+    DFT.Continuum.Torus.TDDFT.modelGradSq_position_ae,
+    DFT.Continuum.Torus.TDDFT.modelPotential,
+    DFT.Continuum.Torus.TDDFT.model_H3_rate_bound,
+    DFT.Continuum.Torus.TDDFT.position_marginal_Hs_bound,
+    DFT.Continuum.Torus.TDDFT.position_product_Hs_bound,
+    DFT.Continuum.Torus.TDDFT.sector_hamiltonian_adjoint_graph,
+    DFT.Continuum.Torus.TDDFT.density_norm_attained,
+    DFT.Continuum.Torus.TDDFT.reproducing_eqOn_iff,
+    DFT.Continuum.Torus.TDDFT.distinct_cusp_slopes_not_memH4,
+    DFT.Continuum.Torus.TDDFT.kAct_bessel_eq_iff_transpose,
+    DFT.Continuum.Torus.TDDFT.exchange_projection_graph,
+    DFT.Continuum.Torus.TDDFT.spectralCutoff_ambient_test,
+    DFT.Continuum.Torus.TDDFT.SpectralWeakEquation.ambient_graph_H1,
+    DFT.Continuum.Torus.TDDFT.HasHamiltonianSqrt,
+    DFT.Continuum.Torus.TDDFT.spectral_sqrt_domain,
+    DFT.Continuum.Torus.TDDFT.spectral_sqrt_norm_sq,
+    DFT.Continuum.Torus.TDDFT.spectral_sqrt_weighted_domain,
+    DFT.Continuum.Torus.TDDFT.SpinSolution,
+    DFT.Continuum.Torus.TDDFT.spin_direct,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.exchange,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.continuity,
+    DFT.Continuum.Torus.TDDFT.SpinReproduces,
+    DFT.Continuum.Torus.TDDFT.spin_product_reproduces_iff,
+    DFT.Continuum.Torus.TDDFT.spin_product_inverse,
+    DFT.Continuum.Torus.TDDFT.currentLine_hasDerivAt,
+    DFT.Continuum.Torus.TDDFT.oneParticle_kinetic_rate,
+    DFT.Continuum.Torus.TDDFT.model_damping_bound,
+    DFT.Continuum.Torus.TDDFT.norm_gradSq_eq_lpNorm_four_sq,
+    DFT.Continuum.Torus.TDDFT.polarLine,
+    DFT.Continuum.Torus.TDDFT.polarLine_hasDerivAt,
+    DFT.Continuum.Torus.TDDFT.polarLine_second,
+    DFT.Continuum.Torus.TDDFT.polarLine_current,
+    DFT.Continuum.Torus.TDDFT.polar_schrodinger_iff,
+    DFT.Continuum.Torus.TDDFT.polarLine_current_deriv,
+    DFT.Continuum.Torus.TDDFT.polarLine_model_iff_germ,
+    DFT.Continuum.Torus.TDDFT.polarLine_model_iff,
+    DFT.Continuum.Torus.TDDFT.spinSummedDensity,
+    DFT.Continuum.Torus.TDDFT.SpinExchange,
+    DFT.Continuum.Torus.TDDFT.spinExchange_product,
+    DFT.Continuum.Torus.TDDFT.spinSummedDensity_product,
+    DFT.Continuum.Torus.TDDFT.IsSolution.smul_const,
+    DFT.Continuum.Torus.TDDFT.exists_initial_density_current_not_regular}
+  \leanok
+  The sector Hamiltonian has the physical adjoint graph. Its positive square
+  root after the total-momentum multiplier has the specified form domain.
+  Every ambient time-dependent graph test gives the weak equation after
+  exchange projection. Transposition identifies the elliptic operator on
+  $L^2$ against $H^2$ tests. The marginal and product estimates apply to their
+  position-space representatives. In a local polar chart the one-particle model
+  gives the printed phase and density equations. Its classical kinetic and
+  $H^3$ estimates yield the short-time comparison; the fourth gradient moment
+  is unbounded on a normalized $H^1$-bounded family. Initial density and
+  current regularity can both fail for one normalized state.
+  The finite-spin direct problem preserves simultaneous exchange symmetry.
+  A normalized product of spin and spatial states inherits scalar inverse
+  existence and uniqueness among spinful competitors.
+\end{theorem}
+
+\begin{theorem}[Time representatives, physical current flux and spin-summed force]
+  \label{thm:tddft_summed_current}
+  (statement pending approval)
+  \lean{ForMathlib.weak_divergence_parts,
+    DFT.Continuum.Torus.TDDFT.current_flux_parts,
+    DFT.Continuum.Torus.TDDFT.equal_current_flux,
+    DFT.Continuum.Torus.TDDFT.polarized_current,
+    DFT.Continuum.Torus.TDDFT.paper_current_memLp,
+    DFT.Continuum.Torus.TDDFT.paper_mixed_flux_zero,
+    DFT.Continuum.Torus.TDDFT.boundedH12_iff_ae,
+    DFT.Continuum.Torus.TDDFT.boundedH12_iff_bochner,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_10_essential_state,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_11_essential_state,
+    DFT.Continuum.Torus.TDDFT.nlsPotViscosity,
+    DFT.Continuum.Torus.TDDFT.viscosity_solution_iff,
+    DFT.Continuum.Torus.TDDFT.viscosity_negative_square,
+    DFT.Continuum.Torus.TDDFT.viscosity_spectral_rates,
+    DFT.Continuum.Torus.TDDFT.totalMom_component_iff_weak,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.exchange_real_L2,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.force_balance_L2,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.force_balance,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.reproducing_field,
+    DFT.Continuum.Torus.TDDFT.spinSummedQ,
+    DFT.Continuum.Torus.TDDFT.IsSpinVPsi,
+    DFT.Continuum.Torus.TDDFT.spinSummedQ_difference,
+    DFT.Continuum.Torus.TDDFT.spinVPsi_existsUnique,
+    DFT.Continuum.Torus.TDDFT.spinVPsi_difference,
+    DFT.Continuum.Torus.TDDFT.taggedPair,
+    DFT.Continuum.Torus.TDDFT.tagged_commutator}
+  \leanok
+  On a positive closed interval the continuous state has the same mixed-norm
+  bound as its essentially bounded representative. Weak total momentum is
+  characterized on its maximal domain by simultaneous translation tests.
+  Testing the divergence of the physical current against an $H^1$ field gives
+  the integration by parts and mixed-current cancellation used for uniqueness.
+  For positive viscosity the nonlinear solutions satisfy the same consistency
+  equation, with dissipation proportional to viscosity before cutoff removal.
+  Under joint spin and spatial exchange, summing over spin cancels the tagged
+  pair corrections. Every spinful reproducing field obeys the shared elliptic
+  equation. It has a unique real mean-zero solution at a fixed state; its
+  difference estimates have constants independent of the finite spin alphabet.
+\end{theorem}
+
+\begin{theorem}[The graph estimate and the positive viscosity cutoff]
+  \label{thm:tddft_graph_viscous_cutoff}
+  (statement pending approval)
+  \lean{ForMathlib.positive_integral_gronwall,
+    DFT.Continuum.Torus.TDDFT.spectral_graph_floor,
+    DFT.Continuum.Torus.TDDFT.spectral_graph_commutator_rate,
+    DFT.Continuum.Torus.TDDFT.spectral_graph_gronwall,
+    DFT.Continuum.Torus.TDDFT.paper_lemma_3_7_graph,
+    DFT.Continuum.Torus.TDDFT.HasFullHamiltonianSqrt,
+    DFT.Continuum.Torus.TDDFT.full_spectral_sqrt_domain,
+    DFT.Continuum.Torus.TDDFT.full_spectral_sqrt_norm_sq,
+    DFT.Continuum.Torus.TDDFT.nxUViscosity,
+    DFT.Continuum.Torus.TDDFT.viscosity_field_lipschitz,
+    DFT.Continuum.Torus.TDDFT.viscosity_field_time,
+    DFT.Continuum.Torus.TDDFT.viscosity_spectral_field,
+    DFT.Continuum.Torus.TDDFT.viscosity_spectral_ode,
+    DFT.Continuum.Torus.TDDFT.viscosity_spectral_uniform,
+    DFT.Continuum.Torus.TDDFT.exists_fullHamiltonianBasis,
+    DFT.Continuum.Torus.TDDFT.full_spectral_sqrt_weighted_domain}
+  \leanok
+  In the full many-body Hilbert space, the square root of the shifted
+  Hamiltonian has the physical form domain, including after a total-momentum
+  weight. On the normalized spectral trajectories the unshifted graph energy
+  obeys the printed commutator bound with coefficient linear in the external
+  field norm. Integrating this bound gives the uniform spatial estimate.
+  For every positive viscosity the normalized cutoff evolution exists and
+  all five estimates hold on a common positive interval.
+\end{theorem}
+
+\begin{theorem}[Weak limit for positive viscosity]
+  \label{thm:tddft_positive_viscosity_limit}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.viscosity_limit_potential,
+    DFT.Continuum.Torus.TDDFT.spectral_flow_weak_solution,
+    DFT.Continuum.Torus.TDDFT.viscosity_spectral_weak,
+    DFT.Continuum.Torus.TDDFT.SpectralFlowLimitData,
+    DFT.Continuum.Torus.TDDFT.spectral_flow_compactness}
+  \leanok
+  For each positive coefficient of the current correction there is a
+  cofinal family of actual normalized spectral solutions on a common
+  positive interval. Its nonlinear potentials have a weakly convergent
+  subsequence in the Bochner space of square-integrable $H^2$ fields.
+  Identification of the limiting field, the tested Schrödinger equation
+  and the backward free-orbit identity give a strong solution of the
+  original positive-viscosity problem on that same interval.
+\end{theorem}
+
+\begin{theorem}[Finite spin, shared-field dynamics and density reproduction]
+  \label{thm:tddft_spin_coupled_dynamics}
+  (statement pending approval)
+  \lean{ForMathlib.norm_preserving_flow,
+    ForMathlib.integral_energy_zero,
+    DFT.Continuum.Torus.TDDFT.orbital_energy_rate_with_defect,
+    DFT.Continuum.Torus.TDDFT.spin_kinetic_defect_zero,
+    DFT.Continuum.Torus.TDDFT.spin_rgD_tagged,
+    DFT.Continuum.Torus.TDDFT.spin_rgD_split,
+    DFT.Continuum.Torus.TDDFT.spin_rgD_bound,
+    DFT.Continuum.Torus.TDDFT.spin_energy_propagation,
+    DFT.Continuum.Torus.TDDFT.spin_contH12_of_total_energy,
+    DFT.Continuum.Torus.TDDFT.BddHs.sub,
+    DFT.Continuum.Torus.TDDFT.BddHs.finite_sum,
+    DFT.Continuum.Torus.TDDFT.BddHs.lower,
+    DFT.Continuum.Torus.TDDFT.spin_density_current_bounds,
+    DFT.Continuum.Torus.TDDFT.spin_field_bounded,
+    DFT.Continuum.Torus.TDDFT.spin_damping_form,
+    DFT.Continuum.Torus.TDDFT.spin_density_mismatch_zero,
+    DFT.Continuum.Torus.TDDFT.spinNlsPot,
+    DFT.Continuum.Torus.TDDFT.spin_density_reproduction,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.unique_of_spinVPsi,
+    DFT.Continuum.Torus.TDDFT.common_spin_state_bound,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.unique_reproducing_bounded,
+    DFT.Continuum.Torus.TDDFT.spin_nonlinear_uniqueness,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.regularity_of_current,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.unshifted_energy_lipschitz,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.regularity_of_reproducing,
+    DFT.Continuum.Torus.TDDFT.SpinSolution.unique_reproducing,
+    DFT.Continuum.Torus.TDDFT.ContHs.sub,
+    DFT.Continuum.Torus.TDDFT.ContHs.finite_sum,
+    DFT.Continuum.Torus.TDDFT.spin_field_continuous,
+    DFT.Continuum.Torus.TDDFT.OrbitalCompactLimit,
+    DFT.Continuum.Torus.TDDFT.spin_compactness,
+    DFT.Continuum.Torus.TDDFT.SpinCutoffSpace,
+    DFT.Continuum.Torus.TDDFT.spinCutoffLin,
+    DFT.Continuum.Torus.TDDFT.spin_cutoff_ode,
+    DFT.Continuum.Torus.TDDFT.SpinFieldData,
+    DFT.Continuum.Torus.TDDFT.spinEllipticField,
+    DFT.Continuum.Torus.TDDFT.spinEllipticField_spec,
+    DFT.Continuum.Torus.TDDFT.spinCutoffExt,
+    DFT.Continuum.Torus.TDDFT.spinCutoffField,
+    DFT.Continuum.Torus.TDDFT.spinCutoffField_mem_real,
+    DFT.Continuum.Torus.TDDFT.spinCutoffField_time,
+    DFT.Continuum.Torus.TDDFT.spin_cutoff_field_bounds,
+    DFT.Continuum.Torus.TDDFT.spinCutoffField_lipschitz,
+    DFT.Continuum.Torus.TDDFT.spin_cutoff_component,
+    DFT.Continuum.Torus.TDDFT.spin_cutoff_exchange,
+    DFT.Continuum.Torus.TDDFT.spinCutoffField_bounded,
+    DFT.Continuum.Torus.TDDFT.spin_galerkin_exists,
+    DFT.Continuum.Torus.TDDFT.spinCutoffRes,
+    DFT.Continuum.Torus.TDDFT.spinCutoffInitial,
+    DFT.Continuum.Torus.TDDFT.spinCutoffInitial_bounds,
+    DFT.Continuum.Torus.TDDFT.spinCutoffInitial_converges,
+    DFT.Continuum.Torus.TDDFT.ContHs.integrable_sq,
+    DFT.Continuum.Torus.TDDFT.spin_cutoff_time_regular,
+    DFT.Continuum.Torus.TDDFT.SpinFieldData.restrict,
+    DFT.Continuum.Torus.TDDFT.SpinInverseData,
+    DFT.Continuum.Torus.TDDFT.spin_inverse_of_damped,
+    DFT.Continuum.Torus.TDDFT.spinDensityFn,
+    DFT.Continuum.Torus.TDDFT.integrable_spinDensityFn,
+    DFT.Continuum.Torus.TDDFT.mFourierCoeff_spinDensityFn,
+    DFT.Continuum.Torus.TDDFT.spin_density_iff_ae,
+    DFT.Continuum.Torus.TDDFT.rg_tagged_D_eq,
+    DFT.Continuum.Torus.TDDFT.paper_aux_tagged_rgD_split,
+    DFT.Continuum.Torus.TDDFT.spin_current_difference,
+    DFT.Continuum.Torus.TDDFT.elliptic_field_continuous}
+  \leanok
+  A spatial Galerkin cutoff on each spin label gives a single global
+  finite-dimensional flow in the common real potential. It preserves total
+  norm and simultaneous spin and coordinate exchange. Normalization of the
+  projected spinor is defined on a cofinal sequence.
+  After summation over the spin labels, the clipped energy retains the
+  current term from Lemma 3.8. On a bounded mixed-norm nonlinear solution
+  the two weak energy identities give density reproduction. The summed
+  difference estimate gives uniqueness, and regularized energies give
+  strong mixed-norm continuity for all direct competitors. These statements
+  apply to entangled spatial and spin degrees of freedom.
+\end{theorem}
+
+\begin{theorem}[The inverse problem for finite spin in position space]
+  \label{thm:tddft_spin_inverse_position}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.ContinuousInMixedWs,
+    DFT.Continuum.Torus.TDDFT.contH12_iff_position,
+    DFT.Continuum.Torus.TDDFT.full_forcing_inverse_integrable,
+    DFT.Continuum.Torus.TDDFT.full_strong_of_primitive,
+    DFT.Continuum.Torus.TDDFT.orbital_strong_of_primitive,
+    DFT.Continuum.Torus.TDDFT.planeWave_hamiltonian_mode_limit,
+    DFT.Continuum.Torus.TDDFT.planeWave_l2_of_h11,
+    DFT.Continuum.Torus.TDDFT.planeWave_ambient_curves,
+    DFT.Continuum.Torus.TDDFT.planeGraphRate,
+    DFT.Continuum.Torus.TDDFT.plane_graph_deriv,
+    DFT.Continuum.Torus.TDDFT.plane_projection_rates,
+    DFT.Continuum.Torus.TDDFT.planeWave_primitive,
+    DFT.Continuum.Torus.TDDFT.spinCutoffRate,
+    DFT.Continuum.Torus.TDDFT.spin_cutoff_rate,
+    DFT.Continuum.Torus.TDDFT.spinPlaneOrb,
+    DFT.Continuum.Torus.TDDFT.spinPlaneCurrent,
+    DFT.Continuum.Torus.TDDFT.spin_cutoff_uniform,
+    DFT.Continuum.Torus.TDDFT.spin_feedback_difference,
+    DFT.Continuum.Torus.TDDFT.SpinPlaneFamily,
+    DFT.Continuum.Torus.TDDFT.spin_galerkin_family,
+    DFT.Continuum.Torus.TDDFT.spin_galerkin_strong_limit,
+    DFT.Continuum.Torus.TDDFT.spin_inverse_problem,
+    DFT.Continuum.Torus.TDDFT.spin_limit_fields,
+    DFT.Continuum.Torus.TDDFT.SpinPositionCurrent,
+    DFT.Continuum.Torus.TDDFT.spin_current_iff_position,
+    DFT.Continuum.Torus.TDDFT.SpinPositionExchange,
+    DFT.Continuum.Torus.TDDFT.spin_exchange_iff_position,
+    DFT.Continuum.Torus.TDDFT.SpinPosData,
+    DFT.Continuum.Torus.TDDFT.spin_position_data,
+    DFT.Continuum.Torus.TDDFT.spin_inverse_problem_position,
+    ForMathlib.local_energy_barrier}
+  \leanok
+  Fix a finite spin alphabet, either joint exchange symmetry and normalized
+  initial data of the mixed and ordinary Sobolev regularity in Theorem~2.6.
+  A positive compatible spin-summed density is locally reproduced by a
+  unique continuous real mean-zero external field in $H^2$. The components
+  solve the strong position-space equation, retain joint exchange and are
+  continuous in the mixed norm. Their physical marginals sum to the prescribed
+  density almost everywhere in space at every time. A common subsequence of
+  normalized cutoffs gives the solution. A spatial primitive and the full
+  Hamiltonian graph identify its strong equation before density reproduction
+  and uniqueness are applied.
+\end{theorem}
+
+\begin{theorem}[Uniform convergence and weak tests in the limiting argument]
+  \label{thm:tddft_uniform_field_limit}
+  (statement pending approval)
+  \lean{DFT.Continuum.Torus.TDDFT.marginalTest,
+    DFT.Continuum.Torus.TDDFT.TestedForceBalance,
+    DFT.Continuum.Torus.TDDFT.force_balance_distribution,
+    DFT.Continuum.Torus.TDDFT.paper_force_balance_distribution,
+    DFT.Continuum.Torus.TDDFT.hasSum_bilap_smooth,
+    DFT.Continuum.Torus.TDDFT.hasSum_kAct_smooth,
+    DFT.Continuum.Torus.TDDFT.paper_force_balance_position,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_fields,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.continuous_fields,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_forcing,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_state,
+    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_product,
+    ForMathlib.weightedCoordinates,
+    ForMathlib.weightedCoordinates_spec,
+    ForMathlib.weighted_tendsto_weak,
+    ForMathlib.weighted_tendsto_strong_of_norm,
+    DFT.Continuum.Torus.TDDFT.weak_continuous_h12,
+    DFT.Continuum.Torus.TDDFT.rgTaggedD}
+  \leanok
+  On the interval of Lemma 3.9 the elliptic fields, current divergences,
+  nonlinear potentials and products converge uniformly in time in the
+  spatial $L^2$ norm. The projected products do so on the same subsequence.
+  These estimates apply to the original normalized spectral solutions.
+  Smooth spatial testing gives the distributional acceleration of the
+  physical density. In Lemma 3.12 the bounded mixed norm and continuity
+  in $L^2$ already give weak continuity against every mixed Sobolev test.
+  Convergence of the energy norm then yields strong continuity.
+\end{theorem}

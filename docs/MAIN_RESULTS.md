@@ -15,6 +15,7 @@ hypotheses `0 < N < M` were dropped (no longer used since the proof goes through
 | Declaration | In blueprint |
 |---|---|
 | `DFT.aufbau_lowest` | yes |
+| `DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral` | yes |
 | `DFT.Continuum.Box.exists_isGS` | yes |
 | `DFT.Continuum.Box.hk_box` | yes |
 | `DFT.Continuum.Box.hk_box_complete` | yes |
