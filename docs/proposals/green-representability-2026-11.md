@@ -172,6 +172,34 @@ This is Tarantino et al.'s statement, made precise, for two modes.
   integration contours (Garcia, Guralnik, Guralnik, hep-th/9612079), and representability means a positive measure
   (Hankel positivity). Bosonic first; fermions need a Berezin integral, which Mathlib lacks.
 
+## 5a. R1 made concrete: the two branches of `Σ[G]` for the Hubbard atom (statements pending approval)
+
+Setting: the Hubbard atom with a degenerate level, `h = ε`, `U ≠ 0`, and the equal-weight ground-state ensemble
+(`n = ½`, the `T → 0` limit of the Gibbs state, i.e. the Kozik–Ferrero–Georges setting at `T = 0`). Write
+`w = z - ε - U/2` and `a = U/2`. By T3, `G(z) = w / (w² - a²) · 1` and `Σ(z) = (U/2 + a²/w) · 1`.
+Checked numerically (`/tmp/.../scratchpad/r1.py`, not in the repository).
+
+- **R1.1 (the closed-form skeleton relation).** The exact correlation self-energy `Σ_c = Σ - U/2` satisfies
+  `Σ_c² + Σ_c G⁻¹ = a² · 1` for every `Im z > 0`. This quadratic relation is what the skeleton series resums.
+- **R1.2 (two branches).** The relation has exactly two solutions among scalar matrices `s · 1`: the physical
+  `Σ_c = a²/w` and the spurious `Σ_c' = -w`. They differ for every `z` in the upper half plane (`w² ≠ a²` there).
+- **R1.3 (the Herglotz property does not exclude the spurious branch).** `Σ' = U/2 - w` satisfies
+  `-Im Σ'(z) = Im z > 0`, i.e. S2.
+- **R1.4 (representability does).** (a) `Σ'(iη)` has no limit as `η → ∞`, so it violates S3 (`Σ → Σ_HF` finite).
+  (b) The corresponding "non-interacting" Green's function `G₀' = (G⁻¹ + Σ')⁻¹ = (1/a + 1/(z - ε - U)) · 1` is not
+  the free Green's function `(z - h')⁻¹` of any Hermitian `h'` (indeed `z G₀'(z)` is unbounded, so `G₀'` is not of
+  Lehmann form with weights adding up to `1`).
+- **R1.5 (Kozik–Ferrero–Georges at `T = 0`).** At half filling (`ε = -U/2`, so `w = z`) and on the imaginary axis
+  `z = iη`, the principal-branch closed form `Σ_c^+[G] = (-1 + √(1 + U² G²)) / (2G)` equals the physical `a²/(iη)`
+  for `η ≥ U/2` and the spurious `-iη` for `0 < η < U/2`. The branches cross at `η = U/2`, where
+  `1 + U² G² = 0`.
+
+Reading: the pointwise self-energy functional is two-valued (KFG); the Herglotz property is not enough to select
+the branch, but the high-frequency limit S3 and the representability of `G₀` are. This is the "domain" restriction
+of Tarantino et al. made explicit.
+
+Lean: `QM/Green/Branches.lean`, on top of T3 (`selfEnergy_hubH_eps`) and S3.
+
 ## 6. Files and order of work
 
 | Order | Items | File | Depends on |
@@ -202,6 +230,9 @@ commit.
 | 2026-11-29 | T1–T4 | done (`QM/Green/TwoMode.lean`) |
 | 2026-11-29 | **Correction**: T2(c) and T4 need `U ≥ 0`. For `U < 0` and `e₂ + U = e₁` the two poles merge, `G = (z - e₁)⁻¹` for every eigenvector `u`, and `h ↦ G` is not injective | approved |
 | 2026-11-29 | S3 | done (`QM/Green/HighFrequency.lean`: `sum_lehmannPole_smul_weight`, `tendsto_selfEnergy`) |
+| 2026-11-29 | R1.1–R1.5 (§5a), scalar self-energies in R1.2; generalize where cheap (any ensemble with `n = ½`, any `ε`, `U ≠ 0`) | approved |
+| 2026-11-29 | **Correction**: R1.2 — the two roots coincide at `w² = -a²` (`z = ε + U/2 + i|U|/2`, the crossing point of R1.5); stated as "exactly two roots, equal iff `w² = -a²`" | approved |
+| 2026-11-29 | R1.1–R1.5 | done (`QM/Green/Branches.lean`) |
 | 2026-11-29 | **Refinement**: `IsVRepGreenEq V N G := ∃ h, IsVRepGreenEqBy V N h G` (same meaning; names the representing `h`) | approved |
 
 ## Decisions needed from Miguel

@@ -232,6 +232,28 @@
   $G_0$ and $L$, the Dyson equation $G=G_0+G_0(L^{-1}-G^{-1})G=G_0L^{-1}G$ is equivalent to $L=G_0$, i.e.\ to $h=h_0$.
 \end{proof}
 
+\begin{theorem}[The two branches of the self-energy functional (Kozik--Ferrero--Georges at $T=0$)]\label{thm:green-branches}
+  \lean{QM.Green.greenEns_half, QM.Green.selfEnergy_half, QM.Green.skeleton_relation,
+    QM.Green.skeleton_roots, QM.Green.skeleton_roots_eq_iff, QM.Green.neg_imPart_spurious,
+    QM.Green.posDef_neg_imPart_spurious, QM.Green.not_tendsto_spurious, QM.Green.spurious_G0_eq,
+    QM.Green.spurious_G0_not_free, QM.Green.skeletonClosedForm, QM.Green.closedForm_of_le,
+    QM.Green.closedForm_of_lt}\leanok
+  \uses{thm:green-hubbard-ens, thm:sigma-hf, def:green-free}
+  % Approved by Miguel 2026-11-29 (R1.1--R1.5); R1.2 with the branch point (correction approved 2026-11-29).
+  Hubbard atom with $h=\varepsilon$, $U\ne0$, any ensemble with $n=\gamma^T=\tfrac12$; $w=z-\varepsilon-U/2$, $a=U/2$. Then
+  $G=w/(w^2-a^2)$ and $\Sigma=a+a^2/w$, and $\Sigma_c=\Sigma-a$ satisfies $\Sigma_c^2+\Sigma_cG^{-1}=a^2$. Among scalars the
+  roots are the physical $a^2/w$ and the spurious $-w$, equal only at $w^2=-a^2$. The spurious $\Sigma'=a-w$ is Herglotz
+  ($-\operatorname{Im}\Sigma'=\operatorname{Im}z$) but has no limit as $z=i\eta\to i\infty$, and $(G^{-1}+\Sigma')^{-1}=1/a+1/(z-\varepsilon-U)$
+  is not $(z-h')^{-1}$ for any Hermitian $h'$. At half filling, on $z=i\eta$, the principal-branch closed form
+  $(-1+\sqrt{1+U^2G^2})/(2G)$ is the physical branch for $\eta\ge|U|/2$ and the spurious one for $\eta<|U|/2$.
+\end{theorem}
+\begin{proof}\leanok
+  From Theorem~\ref{thm:green-hubbard-ens} with $n=\tfrac12$. The quadratic factors as $(s-a^2/w)(s+w)$. If
+  $(z-h')^{-1}=1/a+1/(z-\varepsilon-U)$ for all $z$, then $z-h'$ evaluated at $z=\varepsilon+U+i$ and $z=\varepsilon+U+2i$ gives
+  $-i=f(i)-f(2i)$ with $f(u)=au/(u+a)$, whose imaginary part reads $2=0$. On the imaginary axis
+  $1+U^2G^2=((\eta^2-a^2)/(\eta^2+a^2))^2$, whose principal square root is $|\eta^2-a^2|/(\eta^2+a^2)$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.
