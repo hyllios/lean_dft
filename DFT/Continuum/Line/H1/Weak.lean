@@ -307,7 +307,7 @@ lemma sq_int_add_le {X Y : Cfg n → ℝ} (hX : MemLp X 2 (μN n)) (hY : MemLp Y
 `Σₖ ∫ G'ₖ² ≤ 2 Z² Σₖ ∫ Gₖ² + 2 N Z'² ∫ Y²`, for `|ζ| ≤ Z`, `|∂ₖζ| ≤ Z'`. -/
 lemma sum_integral_sq_mul_le {Y : Cfg n → ℝ} (hY : MemLp Y 2 (μN n))
     {G G' : Fin (n + 1) → Cfg n → ℝ} (hG : ∀ k, MemLp (G k) 2 (μN n))
-    {ζ : Cfg n → ℝ} (_hζ : ContDiff ℝ 1 ζ) {Z Z' : ℝ} (hZ : ∀ x, |ζ x| ≤ Z)
+    {ζ : Cfg n → ℝ} {Z Z' : ℝ} (hZ : ∀ x, |ζ x| ≤ Z)
     (hZ' : ∀ k x, |dk k ζ x| ≤ Z')
     (hG' : ∀ k, G' k =ᵐ[μN n] fun x => ζ x * G k x + dk k ζ x * Y x) :
     ∑ k, ∫ x, G' k x * G' k x ∂μN n ≤

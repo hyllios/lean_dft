@@ -70,7 +70,7 @@ theorem kinN_mul_le {Y : Cfg n → ℝ} (hY : H1NW Y) {ζ : Cfg n → ℝ} (hζ 
     {Z Z' : ℝ} (hZ : ∀ x, |ζ x| ≤ Z) (hZ' : ∀ k x, |dk k ζ x| ≤ Z') :
     kinN (fun x => ζ x * Y x) ≤ 2 * Z ^ 2 * kinN Y + 2 * (n + 1) * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n := by
   have h := sum_integral_sq_mul_le hY.1 (G := fun k => dWN k Y)
-    (G' := fun k => dWN k (fun x => ζ x * Y x)) (fun k => (dWN_spec (hY.2 k)).1) hζ hZ hZ'
+    (G' := fun k => dWN k (fun x => ζ x * Y x)) (fun k => (dWN_spec (hY.2 k)).1) hZ hZ'
     fun k => dWN_ae_eq ((dWN_spec (hY.2 k)).mul_C1 hY.1 hζ)
   simp only [kinN, kinT, ← dWN.eq_1]
   exact h

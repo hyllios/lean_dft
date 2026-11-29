@@ -614,7 +614,7 @@ lemma integral_pos_of_cont {T : ℝ → ℝ} (hT : Continuous T) (h0 : ∀ t, 0 
 /-- **The end of the Hohenberg–Kohn argument**: if `Σₖ e(xₖ) = 0` a.e. in the box `(a, 1 - a)ᴺ`,
 then `∫ φ e = 0` for every continuous `φ` vanishing outside `(a, 1 - a)`. -/
 theorem integral_mul_eq_zero_of_sum_ae_zero {e : ℝ → ℝ} (he : Integrable e vol01) {a : ℝ}
-    (_ha : 0 ≤ a) (ha2 : a < 1 / 2) (hsum : ∀ᵐ x ∂μN n, x ∈ boxU n a → ∑ k, e (x k) = 0)
+    (ha2 : a < 1 / 2) (hsum : ∀ᵐ x ∂μN n, x ∈ boxU n a → ∑ k, e (x k) = 0)
     {φ : ℝ → ℝ} (hφ : Continuous φ) (hφ0 : ∀ t, t ∉ Ioo a (1 - a) → φ t = 0) :
     ∫ t, φ t * e t ∂vol01 = 0 := by
   have hN : (0 : ℝ) < n + 1 := by positivity
@@ -743,7 +743,7 @@ theorem D_vanish (hw : Continuous w) {Φ : Cfg n → ℝ} (h : IsGSN τ w (nuOf 
     rcases mul_eq_zero.1 this with h3 | h3
     · exact h3
     · exact absurd (pow_eq_zero_iff two_ne_zero |>.1 h3) h2
-  have := integral_mul_eq_zero_of_sum_ae_zero hea ha.le ha2 hsum (continuous_iccExt q)
+  have := integral_mul_eq_zero_of_sum_ae_zero hea ha2 hsum (continuous_iccExt q)
     (ext_vanish ha ha2 hq)
   rw [hDq q hq, this]
 

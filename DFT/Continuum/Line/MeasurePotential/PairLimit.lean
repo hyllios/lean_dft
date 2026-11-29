@@ -74,7 +74,7 @@ theorem kinW_mul_le {Y : Cfg n → ℝ} (hY : H1W Y) {ζ : Cfg n → ℝ} (hζ :
     (hZ : ∀ x, |ζ x| ≤ Z) (hZ' : ∀ k x, |dk k ζ x| ≤ Z') :
     kinW (fun x => ζ x * Y x) ≤ 2 * Z ^ 2 * kinW Y + 2 * (n + 1) * Z' ^ 2 * ∫ x, Y x ^ 2 ∂μN n := by
   have h := sum_integral_sq_mul_le hY.1 (G := fun k => dW k Y)
-    (G' := fun k => dW k (fun x => ζ x * Y x)) (memLp_dW_H hY) hζ hZ hZ'
+    (G' := fun k => dW k (fun x => ζ x * Y x)) (memLp_dW_H hY) hZ hZ'
     fun k => dW_ae_eq ((dW_spec (hY.2 k)).mul_C1 hY.1 hζ)
   simp only [kinW, kinT, ← dW.eq_1]
   exact h

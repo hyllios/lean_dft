@@ -631,7 +631,7 @@ theorem D_eq_zero_of_gs {w : Cfg n → ℝ} (hw : Continuous w) {v : PotH} {Φ :
         simp only [φ, e, hχ.2.1]
       · have e : max 0 (min 1 t) = (1 : ℝ) := by rw [min_eq_left h, max_eq_right zero_le_one]
         simp only [φ, e, hχ.2.2]
-    have h1 := integral_mul_eq_zero_of_sum_ae_zero hd le_rfl (by norm_num) hsum hφc hφ0
+    have h1 := integral_mul_eq_zero_of_sum_ae_zero hd (by norm_num) hsum hφc hφ0
     calc ∫ t, d t * χ t ∂vol01 = ∫ t, φ t * d t ∂vol01 := by
           refine integral_congr_ae ?_
           filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
