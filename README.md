@@ -1,13 +1,22 @@
-# lean_dft — density-functional theory formalized in Lean 4: lattices, and first steps to the continuum
+# lean_dft — density-functional theory formalized in Lean 4: quantum mechanics, lattices, and particles on a line
 
-A Lean 4 / Mathlib formalization of the foundations of density-functional theory (DFT) for finite lattice
-systems. It covers ground states, the Hohenberg–Kohn (HK) theorem and its failures, second-quantized lattice
-fermions, a **generic Hohenberg–Kohn theorem** (spinless, with non-uv densities of codimension ≥ 2, and spin-resolved for spinful electrons), and
-**Kohn–Sham theory**: existence and generic uniqueness of Kohn–Sham potentials, and convergence of the
-regularised Kohn–Sham iteration. It then treats time-dependent DFT on lattices and takes first steps to
-the continuum: Hohenberg–Kohn on a general configuration space, conditional on unique continuation, and
-unconditional cases in a box (one particle, and any number of interacting bosons or fermions on a line, with
-ground states proved to exist for free bosons and free fermions).
+A Lean 4 / Mathlib formalization of the foundations of density-functional theory (DFT) and of the quantum
+mechanics it rests on. It is organized like the blueprint, in three parts:
+
+1. **Quantum mechanics and many-body theory** (`QM`): finite-dimensional quantum mechanics (ground states, time
+   evolution, the adiabatic theorem, the Schmidt decomposition), angular momentum and its coupling (Clebsch–Gordan
+   coefficients, 3j/6j/9j symbols, Biedenharn–Elliott), fermions with finitely many modes (Fock space, Slater states and
+   Wick's theorem, reduced density matrices, Hartree–Fock theory), and Green's functions (Lehmann representation).
+2. **DFT on lattices** (`DFT/Lattice`, `DFT/Scope`): Hohenberg–Kohn (HK) and its failures, a **generic HK theorem**
+   (spinless and spin-resolved, with non-uniquely v-representable densities of codimension ≥ 2), Kohn–Sham theory
+   (existence and generic uniqueness of the potentials, convergence of the regularised iteration), time-dependent DFT,
+   reduced-density-matrix functional theory (RDMFT), and a unified framework for finite-dimensional functional
+   theories (`DFT/Scope`) of which lattice DFT and RDMFT are instances.
+3. **DFT in the continuum** (`DFT/Continuum`): HK on a general configuration space, conditional on unique continuation;
+   unconditionally for one particle in a box and for `N` interacting bosons or fermions on a line (`H¹₀` states,
+   continuous potentials, unique continuation proved); N-representability; v-representability (dense, but meagre);
+   Kohn–Sham theory; measure potentials; Neumann walls with `H⁻¹` potentials, where every positive `H¹` density is
+   v-representable and the exact Kohn–Sham scheme holds (after Corso).
 
 All proofs use only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and there is no `sorry`.
 
@@ -16,9 +25,28 @@ definition and theorem with links to the Lean code ([web](https://hyllios.github
 [pdf](https://hyllios.github.io/lean_dft/blueprint.pdf),
 [dependency graph](https://hyllios.github.io/lean_dft/blueprint/dep_graph_document.html)).
 
+- [`docs/MAIN_RESULTS.md`](docs/MAIN_RESULTS.md): the list of main results (checked in CI to exist and to be in the blueprint).
+- [`docs/SURPRISES.md`](docs/SURPRISES.md): published claims the formalization refuted, hypotheses that turned out
+  unnecessary or necessary, statements that were false as first drafted.
+
 ## Main results
 
-### Generic Hohenberg–Kohn theorem
+### Part I: quantum mechanics and many-body theory
+
+Selected results (see the blueprint chapters on finite-dimensional quantum mechanics, angular momentum, many-body
+theory and Green's functions):
+
+* `adiabatic` (`QM/Finite/Adiabatic`): the adiabatic theorem for a gapped eigenvalue, `‖(1 − P(1)) U_ε(1) P(0)‖ ≤ C ε`.
+* `biedenharn_elliott` (`QM/AngularMomentum`): the Biedenharn–Elliott identity, on top of Clebsch–Gordan coefficients
+  and the 3j, 6j and 9j symbols.
+* `wick_of_proj`, `wick_quasiFree` (`QM/ManyBody/QuasiFree{,Mixed}`): Wick's theorem for Slater and mixed quasi-free
+  states (for every Hermitian `γ`, see `docs/SURPRISES.md`).
+* `lieb_variational`, `exists_hf_minimizer`, `hf_aufbau` (`QM/ManyBody/HartreeFock{,Aufbau}`): Lieb's variational
+  principle, existence of Hartree–Fock minimisers, and no unfilled shells.
+
+### Part II: DFT on lattices
+
+#### Generic Hohenberg–Kohn theorem
 
 ```lean
 theorem DFT.generic_hk_lattice_fermions
@@ -38,7 +66,7 @@ lattices in general (Penz & van Leeuwen, *J. Chem. Phys.* **155**, 244111 (2021)
 `generic_hk_lattice_fermions_w` extends the theorem to edge-dependent, symmetric hopping amplitudes `t a b`
 that all have the same sign.
 
-### Non-uniquely v-representable densities have codimension ≥ 2
+#### Non-uniquely v-representable densities have codimension ≥ 2
 
 ```lean
 theorem DFT.dimH_nonUVDens_lattice_fermions {G : SimpleGraph (Fin M)} [DecidableRel G.Adj]
@@ -60,7 +88,7 @@ not vanish identically; its zero set there has Hausdorff dimension ≤ `M - 3` (
 and the density is Lipschitz in the potential near a gapped ground state
 (`dimH_image_le_of_pointwise_lipschitz`).
 
-### Spin-resolved generic Hohenberg–Kohn theorem
+#### Spin-resolved generic Hohenberg–Kohn theorem
 
 `generic_hk_spin`: for `N↑` spin-up and `N↓` spin-down electrons (`0 < Nσ < M`) on a connected lattice,
 with spin-conserving hopping of a common sign and any diagonal interaction (e.g. Hubbard,
@@ -73,7 +101,19 @@ In spin-DFT language (`generic_hk_spin_field`, with `v↑ = v - B`, `v↓ = v + 
 magnetic field `B` never changes the ground state (`groundState_field_shift`), and for almost every
 `(v, B)` it is the only freedom besides the usual constant in `v`.
 
-### Time-dependent DFT
+#### Kohn–Sham theory
+
+| Theorem | Statement |
+|---|---|
+| `ks_potential_exists_interior` | every density with `0 < ρ_i < 1` and `Σ ρ_i = N` is the ground-state (ensemble) density of a non-interacting system in some potential |
+| `ks_potential_generic_unique` | for almost every potential, the non-interacting ground state determines the Kohn–Sham potential up to a constant (the generic HK theorem with no interaction); `_w`: edge-dependent hopping |
+| `aufbau_lowest` | a set of orbitals minimises the non-interacting energy exactly when it consists of the lowest orbitals |
+| `lattice_myksoda` | the regularised KS iteration (MYKSODA; Penz, Laestadius, Tellgren, Ruggenthaler, *PRL* **123**, 037401 (2019)): energies decrease, limit points exist and are regularised ground states, and the KS potentials converge along subsequences |
+
+`lattice_myksoda` is the corrected statement from the paper's erratum. The original paper's convergence
+proof is wrong.
+
+#### Time-dependent DFT
 
 Lattice TDDFT reduces to ODEs (Farzanehpour & Tokatly, *Phys. Rev. B* **86**, 125130 (2012)): the
 force-balance equation `K(ψ) v = q(ψ) - n̈` lets one eliminate the potential, which gives a nonlinear
@@ -114,21 +154,6 @@ Schrödinger equation.
   `td_uniqueness`. For the half-filled Hubbard dimer the `S_z = 0` triplet is such a state for every
   `t` and `U` (`hubbard_triplet_frozen`, `hubbard_triplet_not_mem_omega`): total-density TDDFT for
   spinful electrons fails for it outright.
-* Towards the continuum (`Continuum/General/HK`): Hohenberg–Kohn for a configuration space `(X, μ)` (e.g.
-  `ℝ^{3N}`), with the kinetic energy and interaction as a bilinear form on a form domain and one-body
-  potentials coupled by `Σᵢ w(xᵢ)`. `hk_of_ucp`: same density ⇒ potentials differ by a constant,
-  assuming separation (fundamental lemma), rigidity of the coupling, and unique continuation of the
-  ground state. `lattice_hk_of_hstar` recovers the lattice theorem: there, unique continuation is
-  "no zero amplitude", supplied by (H\*).
-  `hk_box` (`Continuum/Box/Basic`) is an unconditional continuum case: one particle on `[0, 1]` with hard
-  walls and a continuous potential. A ground state solves `ψ'' = (v - E)ψ`, its zeros cannot
-  accumulate (ODE uniqueness), so it vanishes only on a null set, and equal densities `ψ² = ψ'²` force
-  `v - v'` to be constant. Ground states exist for every continuous potential (`exists_isGS`, by
-  shooting and the Picone inequality), so `hk_box_complete` needs no assumption at all.
-  The Lieb functional (`Continuum/General/Lieb`): `F(ρ) = sup_v (E(v) − ρ(v))` lies below the constrained
-  search, gives back `E(v) = inf_ψ (F(ρ_ψ) + ρ_ψ(v))`, is convex, and has `-v` as a subgradient at a
-  ground-state density of `v`; Hohenberg–Kohn says this subgradient is unique up to constants
-  (`subgrad_unique`). In the box this is unconditional (`lieb_box`).
 * Dimer reality check (`TDDFT/Dimer`): for one particle on two sites the general machinery gives
   `K = 2Tb [[1,-1],[-1,1]]` with `b = Re(ψ̄₀ψ₁)`, so `Ω = {b ≠ 0}`; the speed limit
   `ṅ₀² ≤ 4T² n₀n₁` holds with equality exactly outside `Ω`; the potential is
@@ -149,44 +174,115 @@ Schrödinger equation.
   purifies the ensemble into one state on configurations `C × κ` and reuses van Leeuwen's theorem
   (`van_leeuwen_ens`).
 
-### Kohn–Sham theory
+#### Reduced-density-matrix functional theory (`DFT/Lattice/RDMFT`)
 
-| Theorem | Statement |
-|---|---|
-| `ks_potential_exists_interior` | every density with `0 < ρ_i < 1` and `Σ ρ_i = N` is the ground-state (ensemble) density of a non-interacting system in some potential |
-| `ks_potential_generic_unique` | for almost every potential, the non-interacting ground state determines the Kohn–Sham potential up to a constant (the generic HK theorem with no interaction); `_w`: edge-dependent hopping |
-| `aufbau_lowest` | a set of orbitals minimises the non-interacting energy exactly when it consists of the lowest orbitals |
-| `lattice_myksoda` | the regularised KS iteration (MYKSODA; Penz, Laestadius, Tellgren, Ruggenthaler, *PRL* **123**, 037401 (2019)): energies decrease, limit points exist and are regularised ground states, and the KS potentials converge along subsequences |
+* `coleman`: Coleman's theorem, the ensemble N-representability of the one-body density matrix.
+* `rdmDetermines_of_trivialStab`, `not_rdmDetermines_of_stab`: the one-body stabilizer of the ground state decides
+  whether the one-body density matrix determines the one-body Hamiltonian (HK for RDMFT).
+* `not_rdmDetermines_of_card`: if `C(M, N) + 1 ≤ C(M + 1, 2)`, the one-body density matrix of a gapped ground state
+  never determines `h`, for every interaction (dimension counting).
+* `not_ks_of_not_idem`: there is no Kohn–Sham system for a non-idempotent one-body density matrix;
+  `generic_nonidem_W42` gives an unconditional instance (two fermions on four sites with pair hopping).
+* `rdmftScope_Be`: in the unified framework below, the ensemble range of RDMFT is the set of one-body matrices with
+  `0 ≤ γ ≤ 1` and trace `N`.
 
-`lattice_myksoda` is the corrected statement from the paper's erratum. The original paper's convergence
-proof is wrong.
+#### A unified framework for finite-dimensional functional theories (`DFT/Scope`)
+
+After Wang, Liebert, Penz and Schilling: a Hermitian `H₀` and observables `B_i` on `𝕜^d`, densities `ρ_i = ⟨B_i⟩`,
+the pure and ensemble ranges `B_p`, `B_e` and the functionals `F_p`, `F_e`.
+
+* `Be_eq_convexHull_Bp`, `Bp_eq_Be_of_abelian`: `B_e` is the convex hull of `B_p`; they agree for commuting observables.
+* `Fe_eq_iSup`: Lieb duality on `B_e`; `lieb_eq_Fe`: lattice DFT is an instance (`latticeScope`), and Lieb's
+  functional is its `F_e`.
+* `isCritical_iff_det`, `strong_hk`: critical states via a real Gram determinant, and the strong HK theorem.
+* `ensemble_vrep`, `eigenstate_vrep`: ensemble v-representability in the intrinsic interior of `B_e`, and
+  representability of regular values by eigenstates.
+* `reduce_Fp`, `purify_Fp`, `qq_Fe_lt_Fp`: reduction and purification of a scope; for the double qubit `F_e < F_p`
+  at a point.
+
+### Part III: DFT in the continuum
+
+#### General configuration spaces and the box
+
+* `hk_of_ucp` (`Continuum/General/HK`): HK for a configuration space `(X, μ)` (e.g. `ℝ^{3N}`), with the kinetic
+  energy and interaction as a bilinear form on a form domain and one-body potentials coupled by `Σᵢ w(xᵢ)`: same
+  density ⇒ potentials differ by a constant, assuming separation (fundamental lemma), rigidity of the coupling, and
+  unique continuation of the ground state. `lattice_hk_of_hstar` recovers the lattice theorem: there, unique
+  continuation is "no zero amplitude", supplied by (H\*).
+* The Lieb functional (`Continuum/General/Lieb`): `F(ρ) = sup_v (E(v) − ρ(v))` lies below the constrained search,
+  gives back `E(v) = inf_ψ (F(ρ_ψ) + ρ_ψ(v))`, is convex, and has `-v` as a subgradient at a ground-state density of
+  `v`; HK says this subgradient is unique up to constants (`subgrad_unique`).
+* One particle on `[0, 1]` with hard walls and a continuous potential (`Continuum/Box`): ground states exist
+  (`exists_isGS`, by shooting and the Picone inequality), their zeros cannot accumulate, and `hk_box_complete` is HK
+  with no assumption at all; `lieb_box` is the Lieb functional in the box.
+
+#### `N` particles on a line (`Continuum/Line`, Dirichlet walls)
+
+States are `H¹₀` functions on the cube `[0, 1]^N` (bosons, fermions, or mixed exchange symmetry), with continuous
+external potential `v` and continuous symmetric interaction `w`.
+
+* Ground states exist (`exists_isGS_W_cont`); for free fermions they are Slater determinants (`slater_isGS`).
+* Unique continuation for bosonic and fermionic ground states (`ucpW_bos`, `ucpW_fer`), hence
+  **HK for interacting particles on a line** (`hk_line_W_cont_stat`) and the Lieb functional with a unique
+  subgradient (`lieb_line_W_cont`); the same in every spin sector (`hk_line_WY`), spin-DFT (`hk_SD`, `sdft_hk_mixed`),
+  the Lieb–Mattis theorem (`lieb_mattis_W`), the Tonks–Girardeau gas (`tonks_girardeau_W`) and the Girardeau image
+  characterised by pairwise collision traces (`CollisionTrace.collisionTrace_iff`).
+* N-representability: every density with `√ρ ∈ H¹₀` is N-representable (`nrepW_of_sqrt`), and Lieb's
+  characterisation holds (`lieb_characterisation`).
+* v-representability: v-representable and Kohn–Sham densities are dense (`dense_pureVRepW`, `ks_dense`), and so are
+  the non-v-representable ones (`vrep_nonvrep_dense`); but interacting ground-state densities have a `C¹` profile, so
+  v-representable densities are meagre (`vrep_meagre`, `fer_vrep_meagre`, `ks_meagre`). A kinked density is
+  N-representable but not v-representable for any `N` (`kink_nrep_not_vrep`). Ground-state density profiles are
+  positive on `(0, 1)` (`gs_profile_pos`).
+* Kohn–Sham theory on `H¹₀` (`Line/KohnSham/Basic`): the Hxc potential is unique up to a constant (`ks_unique`),
+  and `E = T_s(ρ) + ∫ v ρ + E_Hxc(ρ)` (`ks_decomposition`).
+
+#### Measure potentials (`Line/MeasurePotential`)
+
+Potentials that are finite measures on `[0, 1]` (e.g. δ-functions):
+
+* One particle: `hk_meas` (HK up to `C dx + a δ₀ + b δ₁`), and the measure-v-representable densities explicitly
+  (`vrepMeas_iff_explicit`).
+* Interacting particles: `hk_meas_N`, the same HK statement for `N` bosons or fermions; ground-state densities are
+  Hölder continuous of order `5/8` (`rhoHat_holder`), so measure-v-representable densities are still meagre
+  (`vrepMeas_meagre`, `vrepMeasN_meagre`).
+
+#### Neumann walls and `H⁻¹` potentials (`Line/Neumann`, `Line/NeumannKS`, after Corso)
+
+* `vrepNH_iff` (Corso's Theorem 2.3): for bosons or fermions and any continuous interaction, `ρ ∈ H¹(0, 1)` is a
+  ground-state density of some `H⁻¹` potential iff `ρ > 0` on `[0, 1]` and `∫ ρ = N`.
+* `hkNH` (Corso's Theorem 2.9): HK with Neumann walls and `H⁻¹` potentials.
+* The exact Kohn–Sham scheme: the Lieb functional is differentiable (`hasDerivAt_liebNH`, Corso's Lemma 6.1),
+  `ks_exact` gives a unique Kohn–Sham potential with `v_s = v + v_H + v_xc` (`hasDerivAt_xcNH`), `T_KS` is attained by
+  the lowest orbitals (`tksNH_attained`, Lemma 6.2), and `ks_aufbau` is the Aufbau principle (Theorem 2.15). For
+  bosons the non-interacting functional is von Weizsäcker's (`liebNH_bos_free`).
 
 ## Structure
 
-Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in CI):
+Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in CI by `scripts/check_layers.py`):
 
 | Library | Content |
 |---|---|
-| `ForMathlib` | pure mathematics, candidates for Mathlib (Ekeland and Brøndsted–Rockafellar, Moreau–Yosida, weak derivatives, eigenbases of compact operators, zero sets of polynomials) |
-| `QM` | generic quantum mechanics and many-body theory, candidates for Physlib; basic QM is imported from [Physlib](https://github.com/leanprover-community/physlib) |
-| `DFT` | density-functional theory: `DFT/Lattice/` (finite lattices, namespace `DFT`) and `DFT/Continuum/` (general configuration spaces, the box, `N` particles on a line; namespace `DFT.Continuum`) |
+| `ForMathlib` | pure mathematics, candidates for Mathlib: convex analysis (Ekeland, Brøndsted–Rockafellar, Moreau–Yosida), Sturm–Liouville theory and Green operators on `[0, 1]`, eigenbases of compact operators and semibounded forms, weak derivatives and traces on the cube, measures on the unit cube, the direct method, zero sets of polynomials and their Hausdorff dimension, Cauchy–Binet |
+| `QM` | generic quantum mechanics and many-body theory, candidates for Physlib (`Finite`, `AngularMomentum`, `Spin`, `ManyBody`, `Green`); basic QM is imported from [Physlib](https://github.com/leanprover-community/physlib) |
+| `DFT` | density-functional theory: `DFT/Lattice/` (finite lattices, namespace `DFT`), `DFT/Scope/` (the unified framework, namespace `DFT.Scope`) and `DFT/Continuum/` (general configuration spaces, the box, `N` particles on a line; namespace `DFT.Continuum`) |
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the libraries, the order of the folders inside each library, and where new material goes.
-- [`docs/MODULES.md`](docs/MODULES.md): every module with its content (generated from the module docstrings).
+- [`docs/MODULES.md`](docs/MODULES.md): every module with its content and size (generated from the module docstrings by `scripts/gen_module_index.py`).
 - [`docs/AGENTS.md`](docs/AGENTS.md): rules and checks for contributions (written with AI agents in mind; they apply to everyone).
 
 ## Further material
 
-* `blueprint/`: LaTeX source of the blueprint. CI builds it into the website above. To build it locally, run
-  `pip install leanblueprint`, then `leanblueprint web` or `leanblueprint pdf`.
+* `blueprint/`: LaTeX source of the blueprint (three parts: quantum mechanics, lattices, continuum). CI builds it into
+  the website above. To build it locally, run `pip install leanblueprint`, then `leanblueprint web` or `leanblueprint pdf`.
+* `docs/MAIN_RESULTS.md`: the main results; `docs/SURPRISES.md`: what the formalization found that was not expected.
 * `docs/generic-hk-paper-proof.md`: the informal proof of the generic HK theorem, with the literature context
   and an independent review.
 * `docs/formalization-log.md`: how the formal proofs were assembled.
 * `docs/ROADMAP.md`: where the project is going (quantum mechanics → many-body theory → Green's functions → DFT).
-* `docs/ARCHITECTURE.md`, `docs/MODULES.md`, `docs/AGENTS.md`: structure, module index, contribution rules.
-* `scripts/`: Python scripts used for exploration and for exact certificates, e.g. (H\*) for all connected
-  graphs up to 7 sites, and sector by sector for the spinful Hubbard model up to 6 sites. Outputs are in
-  `scripts/data/`.
+* `scripts/`: the CI checks, and Python scripts for exploration and exact certificates: (H\*) for all connected graphs
+  up to 7 sites (`hstar_exact.py`), and the generators of certificate files (`gen_hubbard_sym_lean.py`,
+  `gen_frustrated_square_lean.py`, `gen_nondegenerate.py`). Outputs are in `scripts/data/`.
 
 ## Building
 
@@ -195,15 +291,22 @@ lake exe cache get              # download the Mathlib cache
 lake build ForMathlib QM DFT
 scripts/test_axiom_check.sh     # the axiom audit must catch planted violations
 scripts/check_axioms.sh         # only propext, Classical.choice, Quot.sound (catches sorry)
-python3 scripts/check_hygiene.py
+python3 scripts/check_hygiene.py --strict
+scripts/check_generated.sh      # generated Lean files are reproducible from their generators
 python3 scripts/check_layers.py
+python3 scripts/gen_module_index.py --check
+python3 scripts/check_main_results.py --strict --list main_results.txt && lake exe checkdecls main_results.txt
+lake exe checkdecls blueprint/lean_decls  # lean_decls is written by `leanblueprint web`
 ```
+
+CI also checks that `ForMathlib.lean`, `QM.lean` and `DFT.lean` import every module (`mk_all-check`): after adding
+a file, run `lake exe mk_all`. `scripts/check_generated.sh` needs `sympy`.
 
 Requires the Lean toolchain in `lean-toolchain` (currently `v4.36.0`). Mathlib is the one pinned by Physlib
 (`lake-manifest.json`). On a shared machine, cap the build's parallelism, e.g. `LEAN_NUM_THREADS=16 lake build …`
 (Lake has no `-j`; without the cap it starts one job per core).
 
-## Scope and open directions
+## Open directions
 
 * Spinful (Hubbard) fermions: the spin-resolved theorem (spin-dependent potentials) is proved. For the
   total density with a spin-independent potential, `generic_hk_sym` reduces generic HK to a sector-wise
@@ -228,6 +331,10 @@ Requires the Lean toolchain in `lean-toolchain` (currently `v4.36.0`). Mathlib i
   the total density of spinful electrons (spin-independent potential) runs in the same framework, but
   whether its ground states generically lie in `Ω` is the time-dependent face of the open
   total-density problem above.
+
+* Continuum: the unconditional results are one-dimensional (`[0, 1]`, Dirichlet or Neumann walls). On a general
+  configuration space (e.g. `ℝ^{3N}`) HK is proved only conditionally on unique continuation (`hk_of_ucp`).
+  Time-dependent DFT is formalized only on lattices.
 
 ## License
 
