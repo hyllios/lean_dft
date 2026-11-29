@@ -61,6 +61,10 @@ into the open, drops one, or refutes a draft statement.
   `E_4 + E_2 - 2E_3 = -0.037` (pair binding). Adding `ε Σ_{i<j} n_i n_j` shifts this by exactly `ε`, so even a strictly
   repulsive interaction (`ε = 0.01`) can leave particle and hole poles interleaved. For generic random repulsive `V` on
   `M ≤ 6` modes the gap stayed above the lowest pair eigenvalue of `V`. `scripts/green_fixed_w_gap.py`.
+- **Representability tests separate approximations that agree on Herglotz.** On the asymmetric Hubbard dimer,
+  one-shot 2B, GW and T-matrix are all Herglotz with four poles. But only the T-matrix fails the particle-number
+  cut of C.1 (no cut carries weight exactly 2). All three fail the inversion `h = M₁ - Σ_HF[γ]` (B.1) once the
+  dimer is asymmetric, and GW fails `diag Σ₂ = U² n(1-n)` (D) even when symmetric. `scripts/green_hubbard_dimer.py`.
 
 ## Densities and representability
 
