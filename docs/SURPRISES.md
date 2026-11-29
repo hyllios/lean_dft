@@ -69,6 +69,11 @@ into the open, drops one, or refutes a draft statement.
   T-matrix satisfy the inversion `h = M₁ - Σ_HF[γ]` (B.1) exactly, and their one-shot versions violate it when
   the dimer is asymmetric. Yet one-shot 2B on Hartree–Fock is exact for the symmetric dimer, and self-consistency
   moves 2B and GW away from the exact `G` (and over-polarizes the density). `scripts/green_dimer_selfconsistent.py`.
+- **Beyond the gap, `G` pins down `h` only through fragile coincidences.** For pole-separated ensembles,
+  `γᵀ` is the sum of residues over the hole poles, so `h` is unique when only one set of poles has residue
+  trace `N` (`eq_of_pole_separated_unique`). On the non-convex Hubbard ring this holds, but with a margin of
+  ~1e-8: many poles carry residues of trace 1e-8–1e-3, so other pole sets come within 1e-6 of `N`.
+  `scripts/green_uniqueness.py`.
 
 ## Densities and representability
 

@@ -401,6 +401,42 @@ Lean plan:
   particle–hole. On `N = 2`, a sum-of-squares or explicit eigenbasis on the 6-dim sector.
 - **File.** `QM/Green/HubbardDimer.lean`.
 
+## 5e. Uniqueness beyond the gap (statements approved 2026-11-29)
+
+C.1 recovers `γ` from `G` by cutting the poles at a chemical-potential gap. Without a gap (non-convex `E(N)`,
+e.g. the 4-site Hubbard ring at `N = 3`), particle and hole poles interleave and there is no cut. What survives
+is the residue bookkeeping. Write `P(G)` for the poles of `G` and `R_x` for the residue at `x`; both are
+determined by `G` (`residue_eq_of_lehmann`).
+
+Fix `V` and `N`. For an ensemble of `N`-particle eigenstates of `h + V` (any energies), call `x` a **hole point**
+or a **particle point** if the hole or the particle weight at `x` is nonzero. Call the ensemble
+**pole-separated** if no point is both.
+
+- **U.1 (the hole set determines `γ` and `h`).** If the ensemble is pole-separated with hole points `S`, then
+  `γᵀ = Σ_{x∈S} R_x`, `tr Σ_{x∈S} R_x = N`, and `h = M₁[G] - Σ_HF^V[(Σ_{x∈S} R_x)ᵀ]` (B.1).
+- **U.2 (finite ambiguity).** With `V` and `G` fixed, any `h` for which some pole-separated `N`-particle eigenstate
+  ensemble of `h + V` has Green's function `G` is one of the matrices
+  `M₁[G] - Σ_HF^V[(Σ_{x∈S} R_x)ᵀ]`, `S ⊆ P(G)`, `tr Σ_S R_x = N`. So there are at most `2^{|P(G)|}` of them.
+- **U.3 (uniqueness criterion; generalizes C.1).** Two pole-separated `N`-particle eigenstate ensembles (of `h + V`
+  and `h' + V`) with the same `G` have `γ = γ'` and `h = h'` if either:
+  - (a) their hole sets are nested (`S ⊆ S'` or `S' ⊆ S`). Then `Σ_{S'∖S} R_x` is positive semidefinite with trace
+    `0`, and every pole carries a nonzero residue. C.1 is the case where `S`, `S'` are initial segments.
+  - (b) `S` is the only subset of `P(G)` with residue trace `N`. This is a condition on `G` alone.
+- **U.4 (numerics, `scripts/`).** For the non-convex 4-site Hubbard ring (`U = 2`, `N = 3`, small perturbations that
+  lift the degeneracy and keep the gap negative):
+  - check pole separation; it holds, with the closest particle and hole poles `0.02` apart;
+  - check that the true hole set is the only trace-`N` subset among those differing from it inside the overlap
+    window, and by up to `k` swaps outside it (meet-in-the-middle). Exhaustive search over all `2^98` subsets is
+    out of reach.
+- **Open (not proposed).** Competitors with a mixed point, where a pole carries both kinds of weight. Then
+  `γ'ᵀ = Σ_{S'} R_x + θ` with `0 ⪯ θ ⪯ R_y`, and the trace condition no longer singles out `S`. The gapless case of
+  C.2 is exactly a mixed point at `μ`. Excluding mixed competitors needs more than `G`'s residues, for example the
+  ground-state property itself, or the second moment `Σ₂ = K_V[γ, Γ] - Σ_HF Σ_HF†` of D, which involves `Γ`.
+
+Lean: `QM/Green/Uniqueness.lean`, on top of `FixedInteraction` (C.1: `greenEns_eq_ensSector`, `sum_lt_eq_of_lehmann`,
+`eq_of_sum_lt_of_trace`). U.3(a) needs the "every Lehmann pole of an ensemble has nonzero residue" fact, which
+holds for the merged pole set of `G`.
+
 ## 6. Files and order of work
 
 | Order | Items | File | Depends on |
@@ -453,6 +489,9 @@ commit.
 | 2026-11-29 | R4.1–R4.5 and the decomposition lemma | done (`QM/Green/Explicit.lean`, `QM/Green/HubbardDimer.lean`); R4.1 as `IsNGround` (uniqueness of the ground state not formalized), R4.5 as `IsChemGap` with `μ = U - \|t\| - E₀` plus the C.1 corollary; R4.6 numerics pending |
 | 2026-11-29 | R4.6 | numerics done (`scripts/green_hubbard_dimer.py`): exact `G`/`Σ` match the Lean forms; one-shot HF, 2B, GW, T-matrix tested by S2, the C.1 cut (`tr = N`), B.1 inversion and D (`diag Σ₂ = U² n(1-n)`); all keep the C.1 particle-number cut; B.1 fails for all three when asymmetric, D fails for GW and T-matrix even when symmetric; 2B passes everything only in the symmetric case. **Correction**: a first version reported a T-matrix failure of the C.1 cut, due to a sign error in the pole form of the pp propagator, found by comparing with the Matsubara implementation |
 | 2026-11-29 | R4.6 follow-up: self-consistency | numerics (`scripts/green_dimer_selfconsistent.py`): self-consistent 2B, GW, T-matrix restore B.1 exactly (one-shot ones violate it when asymmetric), but move `G` away from the exact one (one-shot 2B is exact for the symmetric dimer) and over-polarize the density; all Herglotz and gapped; `D` for self-consistent GW/T-matrix not measured (truncation-limited) |
+| 2026-11-29 | U.1–U.4 (§5e) | approved |
+| 2026-11-29 | U.1–U.3 | done (`QM/Green/Uniqueness.lean`: `rdm1Ens_eq_sum_res`, `eq_of_pole_separated`, `mem_candidates`, `eq_of_pole_separated_nested`, `eq_of_pole_separated_unique`) |
+| 2026-11-29 | U.4 | numerics done (`scripts/green_uniqueness.py`): the non-convex ring is pole-separated and satisfies U.3(b) in the explored neighbourhood, but the margin is tiny (many residues of trace 1e-8–1e-3): generic but ill-conditioned |
 
 ## Decisions needed from Miguel
 
@@ -461,3 +500,4 @@ commit.
 3. T3/T4 at T > 0: wait for B4 (Gibbs states) or do the T = 0 ensembles first? (Recommendation: T = 0 first.)
 4. §5c (fixed `W`): approve, change or reject A.1–A.5, B.0–B.3, C.1, D.1–D.3; C.2 is numerics only. Order of work.
 5. §5d (R4, Hubbard dimer): approve, change or reject R4.1–R4.6, and the general decomposition lemma.
+6. §5e (uniqueness beyond the gap): approve, change or reject U.1–U.4.

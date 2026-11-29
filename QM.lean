@@ -35,6 +35,7 @@ import QM.Green.TwoMode
 import QM.Green.TwoModeComplete
 import QM.Green.TwoModeEnsemble
 import QM.Green.TwoModeFixedU
+import QM.Green.Uniqueness
 import QM.ManyBody.Configurations
 import QM.ManyBody.Fock
 import QM.ManyBody.Girardeau

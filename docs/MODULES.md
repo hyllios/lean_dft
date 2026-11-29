@@ -148,7 +148,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-56 modules, 20336 lines.
+57 modules, 20658 lines.
 
 ### `QM/`
 
@@ -206,6 +206,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.TwoModeComplete` | 657 | The complete N-representable set of two modes |
 | `QM.Green.TwoModeEnsemble` | 241 | Two modes: what representability allows a self-energy to do |
 | `QM.Green.TwoModeFixedU` | 522 | Two modes at fixed `U`: the complete V-representable sets |
+| `QM.Green.Uniqueness` | 322 | Uniqueness beyond the gap |
 
 ### `QM/ManyBody/`
 
@@ -642,4 +643,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 83898 lines of Lean.
+Total: 84220 lines of Lean.

@@ -479,6 +479,27 @@
   $(a\pm b)^2=\frac12\pm\frac{2t}c$. The bonding and antibonding projectors are complementary, which inverts $G$.
 \end{proof}
 
+\begin{theorem}[Uniqueness beyond the gap]\label{thm:green-uniqueness}
+  \lean{QM.Green.res, QM.Green.posSemidef_res, QM.Green.pointSet, QM.Green.IsSeparated,
+    QM.Green.sum_res_pointSet, QM.Green.res_ne_zero_of_mem, QM.Green.eq_sum_res_of_nested,
+    QM.Green.eq_sum_res_of_unique, QM.Green.IsHoleIdx, QM.Green.holeSet, QM.Green.IsPoleSeparated,
+    QM.Green.sum_hole_ensWeight, QM.Green.rdm1Ens_eq_sum_res, QM.Green.eq_of_pole_separated,
+    QM.Green.mem_candidates, QM.Green.eq_of_pole_separated_nested,
+    QM.Green.eq_of_pole_separated_unique}\leanok
+  \uses{thm:green-fixed-w-gap}
+  % Approved by Miguel 2026-11-29 (U.1-U.3).
+  Fix $V$ and $N$. For an ensemble of $N$-particle eigenstates in which no pole carries both particle and hole
+  weight (pole-separated), $\gamma^T=\sum_{x\in S}R_x$ with $S$ the hole poles and $R_x$ the residues of $G$, so
+  $h=M_1[G]-\Sigma_{\mathrm{HF}}[(\sum_SR_x)^T]$ (U.1), and $G$ determines $h$ up to finitely many candidates, one per set
+  of poles (U.2). Two pole-separated ensembles with the same $G$ have the same $\gamma$ and $h$ if their hole sets are
+  nested (U.3(a); Theorem~\ref{thm:green-fixed-w-gap} is the case of two cuts) or if the hole set is the only set of
+  poles whose residues have trace $N$ (U.3(b)).
+\end{theorem}
+\begin{proof}\leanok
+  Residues are unique; under separation the residue at a hole point is the hole weight there, and the hole weights add
+  up to $\gamma^T$. For nested sets the difference of the residue sums is positive semidefinite with trace $N-N=0$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.
