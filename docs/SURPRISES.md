@@ -132,6 +132,12 @@ into the open, drops one, or refutes a draft statement.
   of π their derivatives agree, so the naive fence argument fails. `SturmLiouville.exists_eigenvalues_oscillation`,
   `SturmLiouville.zeros_interlace`.
 
+- **The chemical-potential gap of C.1 is a zero-temperature artifact** (2026-11-29). At any `β` (any sign) and
+  `μ`, detailed balance assigns each pole of the thermal `G` its hole fraction `f(ω)`, so `γᵀ = Σ_ω f(ω) Res_ω G`
+  and the thermal `G` determines `h` at fixed `V` with no gap, no unique ground state and no sign of `U`
+  (`eq_of_greenEns_eq_of_gibbs`). The `U < 0` non-injectivity of T2/B.3 disappears at `T > 0`. The B4.9 step
+  (`G` determines `γ`) does not even need the two Hamiltonians to share `V`.
+
 ## Hypotheses that turned out necessary
 
 - **The |·| chain rule does not follow from the abstract test-class axioms.** A class of test functions closed

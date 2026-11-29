@@ -472,6 +472,64 @@ every competitor's diagonal densities satisfy `n'(1 - n') = n(1 - n)` orbital by
 Lean: U.5, U.6 in `QM/Green/Uniqueness.lean` (needs `energy_eq_rdm`, `linear_eq_fockMat`); U.7 in
 `QM/Green/SecondMoment.lean` or a new `QM/Green/HubbardSigma2.lean`.
 
+## 5g. Finite temperature: the thermal `G` determines `h` without a gap (self-approved 2026-11-29)
+
+Miguel's instruction (2026-11-29): "Do not ask for approval, just follow the plan you gave me." The statements below
+are logged as self-approved under that instruction and are open to revision.
+
+The gap in C.1 is needed only because the retarded `G` does not say which poles are hole poles. In a grand-canonical
+Gibbs state, detailed balance says it: a pole at `ω` carries the hole fraction `f(ω) = 1/(e^{β(ω-μ)} + 1)`.
+
+- **B4.8(b), ensemble form (Lean).** For any weights `w_k` on an orthonormal eigenbasis `φ_k` of `H`, with
+  `X_kl(i) = ⟨φ_k|c_i|φ_l⟩`: `G(z) = Σ_{k,l} (w_k + w_l) X_kl X_kl† / (z - (E_l - E_k))` and
+  `γᵀ = Σ_{k,l} w_l X_kl X_kl†`.
+- **B4.2, existence part (Lean).** A number-conserving Hermitian `H` has an orthonormal eigenbasis of states with
+  definite particle numbers (`numBasis`, indexed by configurations).
+- **Detailed balance and fluctuation–dissipation (Lean).** For `w_k = e^{-β(E_k - μN_k)}/Z`: if `N_l = N_k + 1` then
+  `w_l = f(E_l - E_k)(w_k + w_l)`; and `X_kl = 0` otherwise. Hence `γᵀ = Σ_ω f(ω) Res_ω G`.
+- **B4.9 (Lean).** For fixed `β, μ` (any real values), two Gibbs ensembles of any two Hermitian Hamiltonians with the
+  same `G` have the same `γ`.
+- **B4.10 (Lean; Mermin-type HK theorem for `G`).** For fixed `V, β, μ`, the thermal `G` of `h + V` determines `h`.
+  No gap and no uniqueness of the ground state are needed.
+
+**Consequences.**
+
+1. At `T > 0` the map `h ↦ G` (fixed `V`) is injective on the whole parameter space. The `U < 0` non-injectivity of B.3
+   and T2 is a zero-temperature effect: there, the two Hamiltonians have different thermal Green's functions.
+2. The V-representable thermal Green's functions are in bijection with `h`. So `Σ[G] := G₀[h(G)]⁻¹ - G⁻¹` is
+   **single-valued on the V-representable set**. This is the rigorous finite-dimensional form of the invertibility that
+   Kozik, Ferrero and Georges (PRL 114, 156402 (2015), p. 4) attribute to Potthoff (EPJB 32, 429 (2003)) for
+   `G₀⁻¹ = iω_n + μ - t`. Their second (unphysical) `G₀` carries a frequency-dependent hybridization `Δ(iω_n)`, so it is
+   not `(iω_n + μ - h)⁻¹` for any Hermitian `h`. Hence the KFG branch lies outside the V-representable domain of `Σ[G]`,
+   which is the multi-valuedness that representability removes.
+3. Open: whether `β` and `μ` are themselves determined by `G`; and a quantitative (stability) version, since the
+   residues of small weight make the inversion ill-conditioned (U.4).
+
+## 5h. Literature check (2026-11-29)
+
+- **Lin, Lindsey**, PNAS 115, 2282 (2018) (arXiv 1711.07191) and ARMA (2021) (Part II, arXiv 1809.02901). The
+  Luttinger–Ward functional is constructed rigorously for **Gibbs measures** (Euclidean lattice field theory; real
+  symmetric matrices; bosonic), as a concave dual in the spirit of Levy–Lieb and Mermin, with a one-to-one map between
+  non-interacting and interacting Green's functions. They state that its existence for fermions is under debate. Our
+  B4.10 is the fermionic, finite-Fock-space analogue of the injectivity part, for one-body `h` (no hybridization), at
+  fixed `V, β, μ`. It is weaker than Lin–Lindsey's in that it gives no characterization of the image and no
+  variational principle.
+- **Kozik, Ferrero, Georges**, PRL 114, 156402 (2015). Two branches of `Σ[G]` for the Hubbard atom
+  (`G = [1/(z+U/2) + 1/(z-U/2)]/2`, `T = 0.5`), for the Anderson impurity and the 2D Hubbard model; the skeleton series
+  converges to the unphysical branch at strong coupling. Page 4: the map is invertible when `G₀` has the lattice form
+  without hybridization (their ref. 17, Potthoff 2003); the unphysical `G₀` has a dynamical hybridization.
+- **Potthoff**, Condens. Matter Phys. 9, 557 (2006) (cond-mat/0406671): non-perturbative (functional-integral)
+  construction of the Luttinger–Ward functional; universality.
+- **Vučičević et al.**, PRB 97, 125141 (2018): an extra unphysical stationary point in cluster DMFT (nested cluster
+  scheme), attractive from the first vertex divergence on. **Van Houcke et al.**, SciPost Phys. 16, 133 (2024):
+  self-consistent skeleton series of order `N → ∞` converges to `G_∞ ≠ G_exact` at strong coupling (Hubbard atom).
+  **Thunström et al.**, PRB 98, 235107 (2018): analytic irreducible-vertex divergences of the Hubbard atom.
+  **Farid**, arXiv 2108.10903: disputes the KFG conclusion for uniform states.
+- **For our story:** the literature frames multi-valuedness as a property of `Σ[G]` on all `G`. Our results restrict the
+  domain to the V-representable set (fixed `V`), where `Σ[G]` is single-valued at every `T > 0` (B4.10) and, at
+  `T = 0`, in a gap (C.1), for pole-separated competitors (U.3), or for `U ≥ 0` on two modes (U.6). The open question
+  is the characterization of the V-representable set, i.e. which conditions an iterative scheme must enforce.
+
 ## 6. Files and order of work
 
 | Order | Items | File | Depends on |
@@ -528,6 +586,7 @@ commit.
 | 2026-11-29 | U.1–U.3 | done (`QM/Green/Uniqueness.lean`: `rdm1Ens_eq_sum_res`, `eq_of_pole_separated`, `mem_candidates`, `eq_of_pole_separated_nested`, `eq_of_pole_separated_unique`) |
 | 2026-11-29 | U.4 | numerics done (`scripts/green_uniqueness.py`): the non-convex ring is pole-separated and satisfies U.3(b) in the explored neighbourhood, but the margin is tiny (many residues of trace 1e-8–1e-3): generic but ill-conditioned |
 | 2026-11-29 | U.5–U.8 (§5f) | approved |
+| 2026-11-29 | §5g B4.9, B4.10 (thermal uniqueness), B4.2 existence, B4.8(b) ensemble form | self-approved under Miguel's instruction "Do not ask for approval, just follow the plan you gave me"; done (`QM/Green/Thermal.lean`) |
 | 2026-11-29 | U.5–U.8 | done: U.5 `hk_green`, `eq_of_hk_green`; U.6 `hubbard_green_determines_h_all` (`QM/Green/Uniqueness.lean`); U.7 `sigma2_onsite_diag`, `sigma2_eq_of_greenMat_eq`, `density_of_greenMat_eq_onsite` for a general on-site interaction (partner involution) and single eigenstates (`QM/Green/HubbardSigma2.lean`); U.8 numerics in `scripts/green_uniqueness.py` (the `Σ₂` condition removes all near-`N` alternatives) |
 
 ## Decisions needed from Miguel

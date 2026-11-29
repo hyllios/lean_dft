@@ -358,6 +358,42 @@
   Theorem~\ref{thm:green-fixed-w-hk} then gives $h=h'$.
 \end{proof}
 
+\begin{theorem}[Thermal Green's functions: Lehmann form and a number-resolved eigenbasis]\label{thm:green-thermal-lehmann}
+  \lean{QM.Green.annAmp, QM.Green.pairWeight, QM.Green.greenMat_eq_basis, QM.Green.greenEns_eq_pairs,
+    QM.Green.rdm1Ens_transpose_eq_pairs, QM.Green.numBasis, QM.Green.numBasis_eigen}\leanok
+  \uses{thm:green-sector, thm:green-fixed-w-hk}
+  % B4.2 (existence) and B4.8(b), approved by Miguel 2026-11-29 (B4 proposal).
+  Let $\varphi_k$ be an orthonormal eigenbasis of $H$ (energies $E_k$), $X_{kl}(i)=\langle\varphi_k|c_i|\varphi_l\rangle$,
+  and $w_k$ any weights. Then for $\operatorname{Im}z>0$
+  \[ G(z)=\sum_k w_k\,G[\varphi_k](z)=\sum_{k,l}\frac{(w_k+w_l)\,X_{kl}X_{kl}^\dagger}{z-(E_l-E_k)},\qquad
+     \gamma^T=\sum_{k,l}w_l\,X_{kl}X_{kl}^\dagger . \]
+  A number-conserving Hermitian $H$ has such a basis made of states with definite particle numbers.
+\end{theorem}
+\begin{proof}\leanok
+  Expand $c_j^\dagger\varphi_k$ and $c_i\varphi_k$ in the basis and use the decomposition form of the Lehmann
+  representation; the hole terms of $\varphi_k$ are the particle terms of $\varphi_l$ with $k,l$ exchanged. For the
+  basis, take the eigenvectors of each $N$-particle block; vectors in different sectors have disjoint supports, and there
+  are $2^M=\dim$ of them.
+\end{proof}
+
+\begin{theorem}[Mermin-type theorem: the thermal $G$ determines $h$ without a gap]\label{thm:green-thermal-hk}
+  \lean{QM.Green.fermi, QM.Green.gibbsWeight, QM.Green.gibbsWeight_eq_fermi, QM.Green.sum_smul_eq_of_lehmann,
+    QM.Green.rdm1Ens_transpose_eq_fermi, QM.Green.rdm1Ens_eq_of_gibbs, QM.Green.eq_of_greenEns_eq_of_gibbs,
+    QM.Green.eq_of_greenEns_numBasis_eq}\leanok
+  \uses{thm:green-thermal-lehmann, thm:green-fixed-w-hk, thm:green-two-mode-complete}
+  % B4.9-B4.10, self-approved 2026-11-29 under Miguel's instruction to follow the agreed plan without asking.
+  Let $w_k=e^{-\beta(E_k-\mu N_k)}/Z$ be grand-canonical weights on an eigenbasis with definite particle numbers $N_k$,
+  and $f(x)=1/(e^{\beta(x-\mu)}+1)$. (Detailed balance) If $N_l=N_k+1$ then $w_l=f(E_l-E_k)(w_k+w_l)$, so
+  (fluctuation--dissipation) $\gamma^T=\sum_{k,l}f(\omega_{kl})W_{kl}$ with the Lehmann data $(\omega,W)$ of $G$. Hence,
+  for fixed $\beta$ and $\mu$, the thermal $G$ determines $\gamma$, for any two Hamiltonians, and with $V$ fixed as well
+  it determines $h$. No chemical-potential gap is needed.
+\end{theorem}
+\begin{proof}\leanok
+  $e^{-\beta(E_k-\mu N_k)}=e^{-\beta(E_l-\mu N_l)}e^{\beta(E_l-E_k-\mu)}$ gives detailed balance; $X_{kl}=0$ unless
+  $N_l=N_k+1$. Equal Lehmann sums have equal residues at every point, so $\sum g(\omega)W$ agrees for every $g$; take
+  $g=f$. Then Theorem~\ref{thm:green-fixed-w-hk}.
+\end{proof}
+
 \begin{theorem}[No particles: N- and V-representable $G$ are free]\label{thm:green-vacuum-free}
   \lean{QM.Green.hasFirstMoment_greenFree, QM.Green.orthonormal_of_sum_vecMulVec,
     QM.Green.lehmann_eq_greenFree, QM.Green.vacuum, QM.Green.vacuum_eigen, QM.Green.isNGround_vacuum,

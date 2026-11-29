@@ -32,6 +32,7 @@ import QM.Green.Representability
 import QM.Green.SecondMoment
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
+import QM.Green.Thermal
 import QM.Green.TwoMode
 import QM.Green.TwoModeComplete
 import QM.Green.TwoModeEnsemble
