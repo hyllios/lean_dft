@@ -201,11 +201,19 @@ Numerics (2026-11-29, small lattices M ≤ 6) and the literature agree:
 Which degeneracy is needed depends on the field of states and of `H₀`: real states (our `latticeScope`) fail already at
 `g = 2` (two fermions on the triangle, `ρ = (2/3, 2/3, 2/3)`); complex `H₀` with complex states at `g = 2` (M = 4, N = 1);
 real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numerics: `scripts/f3/` (if kept).
-Plan: in `DFT/Scope`, (i) a pure ground state with the density of a ground ensemble of `v` is a ground state of `v`;
-(ii) rank criterion: if the density map is injective on Hermitian (resp. real symmetric) `g × g` matrices of the ground
-space and `g ≥ 2` (resp. `g ≥ 3` for real `H₀` with complex states), the central density and a neighbourhood in the
-degeneracy region are not pure-state v-representable; (iii) instances: triangle in `latticeScope`, the complex `M = 4`
-example, the cuboctahedron.
+Statements (**approved 2026-11-29**, Lean names proposed), `S : Scope 𝕜 d m`, ground space of `S.ham v` with orthonormal
+basis `Φ : Fin g → (d → 𝕜)`, `gsDens Φ i k l = ⟨Φ k, B_i Φ l⟩`, `D(v) = dens '' {Γ | IsEnsGS v Γ}`:
+- F3.1 `IsPureVRep ρ := ∃ v ψ, IsGS v ψ ∧ densPure ψ = ρ`; `IsEnsVRep` with `IsEnsGS`, `dens`.
+- F3.2 `IsEnsGS v Γ → IsGS v' ψ → densPure ψ = dens Γ → IsGS v ψ`.
+- F3.3 (any `𝕜`) `g ≥ 2` and `A ↦ (i ↦ Re tr(A · gsDens Φ i))` injective on Hermitian `g × g` matrices ⇒ the central
+  density `ρ̄ = (1/g) Σ_k densPure (Φ k)` is ensemble but not pure-state v-representable, and `∃ ε > 0` such that no
+  `ρ ∈ D(v)` with `‖ρ − ρ̄‖ < ε` is pure-state v-representable.
+- F3.4 (`𝕜 = ℂ`, `B_i` and `Φ k` real) `g ≥ 3` and injective on real symmetric matrices ⇒ the same (Penz–van Leeuwen Cor. 7).
+- F3.5 instances: (a) triangle, two fermions, `latticeScope` (real states), `ρ* = (2/3, 2/3, 2/3)` and an open set of the
+  density plane; (b) M = 4, N = 1, complex Gaussian-integer `H₀`, an open set; (c) the cuboctahedron (Penz–van Leeuwen 2021
+  Sec. VI.E) as an instance of F3.4.
+Note: Penz–van Leeuwen's neighbourhood is within `D(v)`; (a) and (b) have full-dimensional `D(0)`, so they give open sets
+of the density domain.
 
 ## Log
 - 2026-11-25: roadmap written; Physlib inspected. Decisions (Miguel): depend on Physlib; QM inside lean_dft as a second
