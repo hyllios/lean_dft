@@ -180,7 +180,7 @@ lemma SH_neg {X : Cfg n → ℝ} (hX : H1W X) : SH (-X) = SH X := by
 
 lemma SH_mul_le {Y : Cfg n → ℝ} (hY : H1W Y) {ζ : Cfg n → ℝ} (hζ : ContDiff ℝ 1 ζ) {Z Z' : ℝ}
     (hZ : ∀ x, |ζ x| ≤ Z) (hZ' : ∀ k x, |dk k ζ x| ≤ Z') :
-    SH (fun x => ζ x * Y x) ≤ (2 * Z ^ 2 + 2 * Z' ^ 2 + Z ^ 2) * SH Y := by
+    SH (fun x => ζ x * Y x) ≤ 2 * (Z ^ 2 + Z' ^ 2) * SH Y := by
   have hk := kinW_mul_le hY hζ hZ hZ'
   have hZ0 : 0 ≤ Z := (abs_nonneg _).trans (hZ 0)
   have h2 : ∫ x, (ζ x * Y x) ^ 2 ∂μN n ≤ Z ^ 2 * ∫ x, Y x ^ 2 ∂μN n := by
@@ -196,7 +196,9 @@ lemma SH_mul_le {Y : Cfg n → ℝ} (hY : H1W Y) {ζ : Cfg n → ℝ} (hζ : Con
   have hI : 0 ≤ ∫ x, Y x ^ 2 ∂μN n := integral_nonneg fun _ => sq_nonneg _
   have hN : (0 : ℝ) ≤ n + 1 := by positivity
   unfold SH
-  nlinarith [sq_nonneg Z', mul_nonneg hN hI, mul_nonneg (sq_nonneg Z') (mul_nonneg hN hI)]
+  nlinarith [mul_le_mul_of_nonneg_left h2 hN, mul_nonneg (sq_nonneg Z) hK,
+    mul_nonneg (mul_nonneg hN (sq_nonneg Z)) hI, mul_nonneg (mul_nonneg hN (sq_nonneg Z')) hI,
+    mul_nonneg (sq_nonneg Z') hK]
 
 /-! ### The pair-density operator of an `H¹₀` state, and its continuity -/
 
@@ -424,7 +426,7 @@ theorem exists_pair_density (hw : Continuous w) {Φ : Cfg (m + 1) → ℝ}
     rw [e]
     exact intCLM_TXP ρ (hPc M) (hCP M) hfc hCf
   -- the left side converges
-  set cF := 2 * (N * Cf) ^ 2 + 2 * Cd ^ 2 + (N * Cf) ^ 2
+  set cF := 2 * ((N * Cf) ^ 2 + Cd ^ 2)
   have hFmul : ∀ {Y}, Y ∈ DomW τ (m + 1) → SH (fun x => FF f x * Y x) ≤ cF * SH Y :=
     fun hY => SH_mul_le (hH hY) (contDiff_FF hf) (fun x => abs_FF_le hCf x)
       (fun k x => by rw [dk_FF (hf.differentiable one_ne_zero)]; exact hCd _)
