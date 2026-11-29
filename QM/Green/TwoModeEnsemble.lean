@@ -3,6 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
+import QM.Green.HighFrequency
 import QM.Green.TwoMode
 
 /-!
@@ -26,6 +27,7 @@ the behaviour of approximations such as self-consistent GW on the Hubbard atom
 * `mulVec_oneState_of_numConserving`: `H c†(u)|∅⟩ = c†(B u)|∅⟩` with `B` the one-particle block.
 * `selfEnergy_static_of_pure` (**R3.1**), `not_isNRepGreenPure_of_dynamic`.
 * `isNRepGreen_two_mode_four_poles` (**R3.2**).
+* `tendsto_selfEnergy_hubH_eps_second` (**S4**, Hubbard atom): `Σ₂ = U² n (1 - n)`.
 -/
 
 namespace QM.Green
@@ -189,5 +191,44 @@ theorem isNRepGreen_two_mode_four_poles {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ}
     simp only [Matrix.cons_val, smul_add, Finset.sum_add_distrib, Finset.smul_sum,
       smul_comm (w _ : ℂ)]
     abel
+
+open Filter Topology in
+/-- **S4 for the Hubbard atom**: for `h = ε` and any one-particle ensemble, with `n = γᵀ`,
+`z (Σ(z) - U (1 - n)) → U² n (1 - n)` along `z = iη`: the exact second-order coefficient of the
+self-energy is `Σ₂ = U² n (1 - n)`, a necessary condition that depends on the interaction. -/
+theorem tendsto_selfEnergy_hubH_eps_second (ε U : ℝ) {ι : Type*} [Fintype ι] {w : ι → ℝ}
+    {Ψ : ι → Fock 2} (hens : IsNEnsemble 1 w Ψ) :
+    Tendsto (fun η : ℝ => (I * η : ℂ) • (selfEnergy ((ε : ℂ) • 1)
+        (greenEns (hubH ((ε : ℂ) • 1) U) w Ψ) (I * η) - (U : ℂ) • (1 - (rdm1Ens w Ψ)ᵀ))) atTop
+      (𝓝 (((U : ℂ) ^ 2) • ((rdm1Ens w Ψ)ᵀ * (1 - (rdm1Ens w Ψ)ᵀ)))) := by
+  set n := (rdm1Ens w Ψ)ᵀ
+  set X := ((U : ℂ) ^ 2) • (n * (1 - n))
+  set A : ℝ → Matrix (Fin 2) (Fin 2) ℂ := fun η =>
+    (1 - (ε : ℂ) * ((I * η : ℂ) - (0 : ℝ))⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℂ) -
+      ((U : ℂ) * ((I * η : ℂ) - (0 : ℝ))⁻¹) • n
+  have h0 := tendsto_inv_I_mul_sub 0
+  have hA : Tendsto A atTop (𝓝 1) := by
+    have h1 := ((h0.const_mul (ε : ℂ)).const_sub 1).smul_const (1 : Matrix (Fin 2) (Fin 2) ℂ)
+    have h2 := (h0.const_mul (U : ℂ)).smul_const n
+    have := h1.sub h2
+    rw [mul_zero, sub_zero, one_smul, mul_zero, zero_smul, sub_zero] at this
+    exact this
+  have hlim := (tendsto_inv_of_tendsto_one hA).const_mul X
+  rw [mul_one] at hlim
+  refine hlim.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with η hη
+  have hz : 0 < (I * η : ℂ).im := by simpa using hη
+  have hz0 : (I * η : ℂ) ≠ 0 := mul_ne_zero I_ne_zero (by exact_mod_cast hη.ne')
+  have hB := isUnit_det_hubB ε U hens hz
+  have hAB : A η =
+      (I * η : ℂ)⁻¹ • ((I * η - ε) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - (U : ℂ) • n) := by
+    simp only [A, Complex.ofReal_zero, sub_zero, smul_sub, smul_smul]
+    congr 1
+    · congr 1; field_simp
+    · rw [mul_comm]
+  have := invertibleOfNonzero (inv_ne_zero hz0)
+  rw [selfEnergy_hubH_eps ε U hens hz, add_sub_cancel_left, hAB,
+    Matrix.inv_smul (A := (I * η - ε) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - (U : ℂ) • n)
+      ((I * η : ℂ)⁻¹) hB, invOf_eq_inv, inv_inv, mul_smul_comm]
 
 end QM.Green

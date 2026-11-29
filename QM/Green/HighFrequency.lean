@@ -25,6 +25,10 @@ Since `G(z) = 1/z + M₁/z² + O(z⁻³)`, the self-energy tends to `M₁ - h = 
 * `sum_lehmannPole_smul_weight` (**S3, first moment**): `Σ_k ω_k W_k = F(γ)` for `H = h + V`.
 * `tendsto_lehmann_inv`: `z - G(z)⁻¹ → Σ_k ω_k W_k` along `z = iη`.
 * `tendsto_selfEnergy` (**S3, high-frequency limit**): `Σ(iη) → F(γ) - h` as `η → ∞`.
+* `sum_lehmannPole_sq_smul_weight_eq` (**S4, second moment**):
+  `Σ_k ω_k² W_k = ⟨Ψ| {[[c_i, H], H], c_j†} |Ψ⟩`.
+* `tendsto_lehmann_inv_second`, `tendsto_selfEnergy_second` (**S4**): `Σ(z) = Σ_HF + Σ₂/z + o(1/z)`
+  with `Σ₂ = M₂ - M₁²`.
 -/
 
 namespace QM.Green
@@ -277,6 +281,29 @@ lemma tendsto_I_mul_mul_div (ω : ℝ) :
   field_simp
   ring
 
+/-- The matrix inverse is continuous at `1`: if `A → 1` then `A⁻¹ → 1`. -/
+lemma tendsto_inv_of_tendsto_one {α : Type*} {l : Filter α} {A : α → Matrix (Fin M) (Fin M) ℂ}
+    (hA : Tendsto A l (𝓝 1)) : Tendsto (fun x => (A x)⁻¹) l (𝓝 1) := by
+  have hdet : Tendsto (fun x => (A x).det) l (𝓝 1) := by
+    have := ((continuous_id.matrix_det).tendsto 1).comp hA
+    simpa [Function.comp_def] using this
+  have hadj : Tendsto (fun x => (A x).adjugate) l (𝓝 1) := by
+    have := ((continuous_id.matrix_adjugate).tendsto 1).comp hA
+    simpa [Function.comp_def] using this
+  have h := (hdet.inv₀ one_ne_zero).smul hadj
+  rw [inv_one, one_smul] at h
+  refine h.congr' (Eventually.of_forall fun x => ?_)
+  show _ = (A x)⁻¹
+  rw [Matrix.inv_def, Ring.inverse_eq_inv']
+
+/-- If `A → 1`, then eventually `det A ≠ 0`. -/
+lemma eventually_det_ne_zero {α : Type*} {l : Filter α} {A : α → Matrix (Fin M) (Fin M) ℂ}
+    (hA : Tendsto A l (𝓝 1)) : ∀ᶠ x in l, (A x).det ≠ 0 := by
+  have hdet : Tendsto (fun x => (A x).det) l (𝓝 1) := by
+    have := ((continuous_id.matrix_det).tendsto 1).comp hA
+    simpa [Function.comp_def] using this
+  exact hdet.eventually (isOpen_ne.mem_nhds one_ne_zero)
+
 /-- **The high-frequency expansion of a Lehmann sum**: with `G(z) = Σ_k W_k / (z - ω_k)` and
 `Σ_k W_k = 1`, `z - G(z)⁻¹ → Σ_k ω_k W_k` as `z = iη`, `η → ∞`. -/
 theorem tendsto_lehmann_inv {ι : Type*} [Fintype ι] {W : ι → Matrix (Fin M) (Fin M) ℂ}
@@ -293,24 +320,11 @@ theorem tendsto_lehmann_inv {ι : Type*} [Fintype ι] {W : ι → Matrix (Fin M)
     simpa using (tendsto_I_mul_div (ω k)).smul_const (W k)
   have hB : Tendsto B atTop (𝓝 (∑ k, (ω k : ℂ) • W k)) :=
     tendsto_finsetSum _ fun k _ => (tendsto_I_mul_mul_div (ω k)).smul_const (W k)
-  have hdet : Tendsto (fun η => (A η).det) atTop (𝓝 1) := by
-    have := ((continuous_id.matrix_det).tendsto 1).comp hA
-    simpa [Function.comp_def] using this
-  have hadj : Tendsto (fun η => (A η).adjugate) atTop (𝓝 1) := by
-    have := ((continuous_id.matrix_adjugate).tendsto 1).comp hA
-    simpa [Function.comp_def] using this
-  have hAinv : Tendsto (fun η => (A η)⁻¹) atTop (𝓝 1) := by
-    have h := (hdet.inv₀ one_ne_zero).smul hadj
-    rw [inv_one, one_smul] at h
-    refine h.congr' (Eventually.of_forall fun η => ?_)
-    show _ = (A η)⁻¹
-    rw [Matrix.inv_def, Ring.inverse_eq_inv']
+  have hAinv := tendsto_inv_of_tendsto_one hA
   have hprod := hAinv.mul hB
   rw [one_mul] at hprod
   refine hprod.congr' ?_
-  have hdet_ne : ∀ᶠ η in atTop, (A η).det ≠ 0 :=
-    hdet.eventually (isOpen_ne.mem_nhds one_ne_zero)
-  filter_upwards [hdet_ne, eventually_gt_atTop 0] with η hd hη
+  filter_upwards [eventually_det_ne_zero hA, eventually_gt_atTop 0] with η hd hη
   have hz : (I * η : ℂ) ≠ 0 := mul_ne_zero I_ne_zero (by exact_mod_cast hη.ne')
   have hAdet : IsUnit (A η).det := isUnit_iff_ne_zero.mpr hd
   have hAG : A η = (I * η : ℂ) • ∑ k, ((I * η : ℂ) - ω k)⁻¹ • W k := by
@@ -337,6 +351,142 @@ theorem tendsto_selfEnergy (hH : (ham h V).IsHermitian) {Ψ : Fock M} {E₀ : �
   refine hlim.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with η hη
   rw [selfEnergy, greenMat_eq_lehmann hH hΨ (by simpa using hη)]
+  abel
+
+/-! ### The second moment and the next order of the expansion (S4) -/
+
+section SecondMoment
+
+variable {H : FockOp M} (hH : H.IsHermitian)
+include hH
+
+/-- `Σ_n ⟨a, φ_n⟩ ⟨φ_n, b⟩ E_n² = ⟨a, H² b⟩` over an eigenbasis of `H`. -/
+lemma sum_inner_mul_inner_eigen_sq (a b : Fock M) :
+    ∑ n, inner ℂ a (hH.eigenvectorBasis n) * inner ℂ (hH.eigenvectorBasis n) b *
+      ((hH.eigenvalues n : ℝ) : ℂ) ^ 2 = inner ℂ a (toFockCLM H (toFockCLM H b)) := by
+  conv_rhs => rw [← hH.eigenvectorBasis.sum_repr' b]
+  rw [map_sum, map_sum, inner_sum]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  rw [map_smul, map_smul, toFockCLM_eigenvectorBasis hH n, map_smul,
+    toFockCLM_eigenvectorBasis hH n, smul_smul, smul_smul, inner_smul_right]
+  ring
+
+/-- **S4 (second moment)**: for an eigenstate, `Σ_k ω_k² W_k = ⟨Ψ| {[[c_i, H], H], c_j†} |Ψ⟩`. -/
+theorem sum_lehmannPole_sq_smul_weight_eq {Ψ : Fock M} {E₀ : ℝ}
+    (hΨ : toFockCLM H Ψ = (E₀ : ℂ) • Ψ) :
+    ∑ k, ((lehmannPole hH E₀ k : ℝ) : ℂ) ^ 2 • lehmannWeight hH Ψ k = Matrix.of fun i j =>
+      expectL Ψ (((ann i * H - H * ann i) * H - H * (ann i * H - H * ann i)) * cre j +
+        cre j * ((ann i * H - H * ann i) * H - H * (ann i * H - H * ann i))) := by
+  ext i j
+  rw [Matrix.sum_apply, Fintype.sum_sum_type, of_apply, expectL_apply]
+  simp only [Matrix.smul_apply, smul_eq_mul]
+  simp only [lehmannPole, lehmannWeight]
+  have hp : ∑ n, ((hH.eigenvalues n - E₀ : ℝ) : ℂ) ^ 2 *
+      (inner ℂ Ψ (annOp i (hH.eigenvectorBasis n)) * inner ℂ (hH.eigenvectorBasis n) (creOp j Ψ)) =
+      inner ℂ (creOp i Ψ) (toFockCLM H (toFockCLM H (creOp j Ψ))) -
+        2 * E₀ * inner ℂ (creOp i Ψ) (toFockCLM H (creOp j Ψ)) +
+        E₀ ^ 2 * inner ℂ (creOp i Ψ) (creOp j Ψ) := by
+    rw [← sum_inner_mul_inner_eigen_sq hH, ← sum_inner_mul_inner_eigen hH,
+      ← hH.eigenvectorBasis.sum_inner_mul_inner, Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [inner_annOp]; push_cast; ring
+  have hm : ∑ m, ((E₀ - hH.eigenvalues m : ℝ) : ℂ) ^ 2 *
+      (inner ℂ Ψ (creOp j (hH.eigenvectorBasis m)) * inner ℂ (hH.eigenvectorBasis m) (annOp i Ψ)) =
+      E₀ ^ 2 * inner ℂ (annOp j Ψ) (annOp i Ψ) -
+        2 * E₀ * inner ℂ (annOp j Ψ) (toFockCLM H (annOp i Ψ)) +
+        inner ℂ (annOp j Ψ) (toFockCLM H (toFockCLM H (annOp i Ψ))) := by
+    rw [← sum_inner_mul_inner_eigen_sq hH, ← sum_inner_mul_inner_eigen hH,
+      ← hH.eigenvectorBasis.sum_inner_mul_inner, Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [inner_creOp]; push_cast; ring
+  rw [hp, hm]
+  have ha : toFockCLM (ann i) = annOp i := rfl
+  have hc : toFockCLM (cre j) = creOp j := rfl
+  simp only [map_add, map_mul, map_sub, _root_.add_apply, _root_.sub_apply, mul_apply_eq_comp,
+    inner_add_right, inner_sub_right, ha, hc]
+  simp only [inner_annOp i Ψ, inner_creOp j Ψ, inner_H_of_eigen hH hΨ, hΨ, map_smul,
+    inner_smul_right]
+  ring
+
+end SecondMoment
+
+lemma tendsto_I_mul_cube_div (ω : ℝ) :
+    Tendsto (fun η : ℝ => (I * η : ℂ) * ((I * η : ℂ) * ((I * η : ℂ) * ((I * η : ℂ) - ω)⁻¹ - 1) -
+      ω)) atTop (𝓝 ((ω : ℂ) ^ 2)) := by
+  have h := (tendsto_I_mul_div ω).const_mul ((ω : ℂ) ^ 2)
+  rw [mul_one] at h
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with η hη
+  have hne : (I * η : ℂ) - ω ≠ 0 := by
+    intro h0; have := congrArg Complex.im h0; simp at this; linarith
+  field_simp
+  ring
+
+/-- **The next order of the high-frequency expansion**: with `M₁ = Σ_k ω_k W_k` and
+`M₂ = Σ_k ω_k² W_k`, `z (z - G(z)⁻¹ - M₁) → M₂ - M₁²` along `z = iη`. -/
+theorem tendsto_lehmann_inv_second {ι : Type*} [Fintype ι] {W : ι → Matrix (Fin M) (Fin M) ℂ}
+    {ω : ι → ℝ} (hsum : ∑ k, W k = 1) :
+    Tendsto (fun η : ℝ => (I * η : ℂ) • ((I * η : ℂ) • (1 : Matrix (Fin M) (Fin M) ℂ) -
+      (∑ k, ((I * η : ℂ) - ω k)⁻¹ • W k)⁻¹ - ∑ k, (ω k : ℂ) • W k)) atTop
+      (𝓝 (∑ k, ((ω k : ℂ) ^ 2) • W k - (∑ k, (ω k : ℂ) • W k) * ∑ k, (ω k : ℂ) • W k)) := by
+  set M₁ := ∑ k, (ω k : ℂ) • W k
+  set A : ℝ → Matrix (Fin M) (Fin M) ℂ := fun η =>
+    ∑ k, ((I * η : ℂ) * ((I * η : ℂ) - ω k)⁻¹) • W k
+  set B : ℝ → Matrix (Fin M) (Fin M) ℂ := fun η =>
+    ∑ k, ((I * η : ℂ) * ((I * η : ℂ) * ((I * η : ℂ) - ω k)⁻¹ - 1)) • W k
+  set C : ℝ → Matrix (Fin M) (Fin M) ℂ := fun η =>
+    ∑ k, ((I * η : ℂ) * ((I * η : ℂ) * ((I * η : ℂ) * ((I * η : ℂ) - ω k)⁻¹ - 1) - ω k)) • W k
+  have hA : Tendsto A atTop (𝓝 1) := by
+    rw [← hsum]
+    refine tendsto_finsetSum _ fun k _ => ?_
+    simpa using (tendsto_I_mul_div (ω k)).smul_const (W k)
+  have hB : Tendsto B atTop (𝓝 M₁) :=
+    tendsto_finsetSum _ fun k _ => (tendsto_I_mul_mul_div (ω k)).smul_const (W k)
+  have hC : Tendsto C atTop (𝓝 (∑ k, ((ω k : ℂ) ^ 2) • W k)) :=
+    tendsto_finsetSum _ fun k _ => (tendsto_I_mul_cube_div (ω k)).smul_const (W k)
+  have hAinv := tendsto_inv_of_tendsto_one hA
+  have hlim := hAinv.mul (hC.sub (hB.mul_const M₁))
+  rw [one_mul] at hlim
+  refine hlim.congr' ?_
+  filter_upwards [eventually_det_ne_zero hA, eventually_gt_atTop 0] with η hd hη
+  have hz : (I * η : ℂ) ≠ 0 := mul_ne_zero I_ne_zero (by exact_mod_cast hη.ne')
+  have hAdet : IsUnit (A η).det := isUnit_iff_ne_zero.mpr hd
+  have hAG : ∑ k, ((I * η : ℂ) - ω k)⁻¹ • W k = (I * η : ℂ)⁻¹ • A η := by
+    simp only [A, Finset.smul_sum, smul_smul]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← mul_assoc, inv_mul_cancel₀ hz, one_mul]
+  have hBA : B η = (I * η : ℂ) • (A η - 1) := by
+    simp only [B, A, ← hsum, ← Finset.sum_sub_distrib, Finset.smul_sum]
+    exact Finset.sum_congr rfl fun k _ => by module
+  have hCB : C η = (I * η : ℂ) • (B η - M₁) := by
+    simp only [C, B, M₁, ← Finset.sum_sub_distrib, Finset.smul_sum]
+    exact Finset.sum_congr rfl fun k _ => by module
+  have hGinv : (∑ k, ((I * η : ℂ) - ω k)⁻¹ • W k)⁻¹ = (I * η : ℂ) • (A η)⁻¹ := by
+    have := invertibleOfNonzero (inv_ne_zero hz)
+    rw [hAG, Matrix.inv_smul (A := A η) ((I * η : ℂ)⁻¹) hAdet, invOf_eq_inv, inv_inv]
+  have hAA : (A η)⁻¹ * A η = 1 := nonsing_inv_mul _ hAdet
+  rw [hGinv, hCB, hBA]
+  simp only [smul_sub, mul_sub, mul_smul_comm, sub_mul, smul_mul_assoc, one_mul, mul_one, hAA,
+    smul_smul, ← mul_assoc]
+  module
+
+/-- **S4 (the next order of the self-energy)**: for `H = h + V` and a normalized eigenstate,
+`z (Σ(z) - Σ_HF[γ]) → M₂ - F(γ)²` along `z = iη`, where `M₂ = Σ_k ω_k² W_k` is the second moment
+(`sum_lehmannPole_sq_smul_weight_eq`). So `Σ(z) = Σ_HF + Σ₂/z + o(1/z)` with `Σ₂ = M₂ - M₁²`. -/
+theorem tendsto_selfEnergy_second (hH : (ham h V).IsHermitian) {Ψ : Fock M} {E₀ : ℝ}
+    (hΨ : toFockCLM (ham h V) Ψ = (E₀ : ℂ) • Ψ) (hn : ‖Ψ‖ = 1) :
+    Tendsto (fun η : ℝ => (I * η : ℂ) •
+      (selfEnergy h (greenMat (ham h V) Ψ) (I * η) - (fockMat h V (rdm1 Ψ) - h))) atTop
+      (𝓝 (∑ k, ((lehmannPole hH E₀ k : ℝ) : ℂ) ^ 2 • lehmannWeight hH Ψ k -
+        fockMat h V (rdm1 Ψ) * fockMat h V (rdm1 Ψ))) := by
+  have hlim := tendsto_lehmann_inv_second (ω := lehmannPole hH E₀) (sum_lehmannWeight hH hn)
+  rw [sum_lehmannPole_smul_weight h V hH hΨ hn] at hlim
+  refine hlim.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with η hη
+  rw [selfEnergy, greenMat_eq_lehmann hH hΨ (by simpa using hη)]
+  congr 1
   abel
 
 end QM.Green
