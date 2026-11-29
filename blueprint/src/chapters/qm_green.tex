@@ -358,6 +358,38 @@
   Theorem~\ref{thm:green-fixed-w-hk} then gives $h=h'$.
 \end{proof}
 
+\begin{theorem}[No particles: N- and V-representable $G$ are free]\label{thm:green-vacuum-free}
+  \lean{QM.Green.hasFirstMoment_greenFree, QM.Green.orthonormal_of_sum_vecMulVec,
+    QM.Green.lehmann_eq_greenFree, QM.Green.vacuum, QM.Green.vacuum_eigen, QM.Green.isNGround_vacuum,
+    QM.Green.greenMat_vacuum_free, QM.Green.greenMat_ham_vacuum, QM.Green.isNRepGreen_zero_iff,
+    QM.Green.isVRepGreen_zero_iff}\leanok
+  \uses{thm:green-fixed-w-hk, thm:green-sector}
+  % Approved by Miguel 2026-11-29 (A.4).
+  For any number of modes, $G$ is N-representable with $N=0$ iff $G=(z-h')^{-1}$ for a Hermitian $h'$; for any interaction
+  $V$ with $h+V$ Hermitian the same holds for V-representability, and the vacuum of $h+V$ has $G=(z-h)^{-1}$.
+\end{theorem}
+\begin{proof}\leanok
+  The vacuum is the only zero-particle state up to a phase. Its particle weights $y_ay_a^\dagger$ ($M$ of them) add up to
+  $1-\gamma^T=1$, so the $y_a$ are orthonormal and $G$ is a free resolvent; its first moment is $F(0)=h$.
+\end{proof}
+
+\begin{theorem}[Two modes at fixed $U$: the complete V-representable sets]\label{thm:green-two-mode-vrep}
+  \lean{QM.Green.IsHubbardPure, QM.Green.IsHubbardDeg, QM.Green.IsHubbardHalf,
+    QM.Green.isVRepGreen_hubbard_iff, QM.Green.isVRepGreenEq_hubbard_iff,
+    QM.Green.greenMat_hubH_fullState, QM.Green.isVRepGreen_hubbard_two_iff}\leanok
+  \uses{thm:green-hubbard-nondeg, thm:green-hubbard-ens, thm:green-two-mode-complete, thm:green-vacuum-free}
+  % Approved by Miguel 2026-11-29 (A.1, A.2, A.5).
+  Two modes, interaction $Un_0n_1$. (i) One particle, any ground-state ensemble: $G$ is V-representable iff
+  $G=P/(z-a)+(1-P)/(z-b)$ with $P=uu^\dagger$ and $b-U>a$, or $G=\rho/(z-e)+(1-\rho)/(z-e-U)$ with $\rho$ a density matrix.
+  (ii) For the equal-weight ensemble the second case needs $\rho=\frac12$. (iii) Two particles: $G=(z-h-U)^{-1}$, so the
+  V-representable set is the set of free Green's functions.
+\end{theorem}
+\begin{proof}\leanok
+  The one-particle ground states sit on the lowest eigenvector of $h$ if it is non-degenerate (T2), or span the whole
+  one-particle space if $h=e\cdot1$, where $\gamma^T$ is any density matrix (spectral decomposition). With two particles the
+  only state is $c_0^\dagger c_1^\dagger|\emptyset\rangle$; its $G$ is free and its first moment is $F(1)=h+U$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.

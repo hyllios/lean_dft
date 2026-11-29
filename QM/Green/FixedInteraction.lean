@@ -27,7 +27,7 @@ determines `h`.
 
 * `greenLess_zero`: `G^<_ij(0) = i γ_ji`.
 * `hasFirstMoment_lehmann`: a Lehmann sum with weights adding up to `1` has first moment
-  `Σ_k ω_k W_k`.
+  `Σ_k ω_k W_k`; `hasFirstMoment_greenFree`: `(z - h)⁻¹` has first moment `h`.
 * `fockMat_eq_add`, `sum_smul_fockMat`: `F(γ) = h + Σ_HF[γ]` is affine in `γ`.
 * `hasFirstMoment_greenMat`, `hasFirstMoment_greenEns`: the first moment is `F(γ)`.
 * `eq_of_hasFirstMoment` (**B.1**): `h = M₁[G] - Σ_HF[γ]`.
@@ -39,6 +39,8 @@ determines `h`.
 * `IsChemGap`, `isChemGap_of_convex`: `μ` in the chemical-potential gap.
 * `rdm1Ens_eq_of_gap`, `eq_of_greenEns_eq_of_gap` (**C.1**): in a gap, the retarded `G` alone
   determines `γ` and hence `h`.
+* `greenMat_vacuum_free`, `greenMat_ham_vacuum`, `isNRepGreen_zero_iff`, `isVRepGreen_zero_iff`
+  (**A.4**): with no particles, N- and V-representable Green's functions are exactly the free ones.
 -/
 
 namespace QM.Green
@@ -95,6 +97,32 @@ theorem hasFirstMoment_lehmann {ι : Type*} [Fintype ι] {W : ι → Matrix (Fin
   refine hB.congr fun η => ?_
   simp only [← hsum, Finset.smul_sum, ← Finset.sum_sub_distrib, smul_smul]
   exact Finset.sum_congr rfl fun k _ => by module
+
+/-- The free Green's function `(z - h)⁻¹` has first moment `h`. -/
+theorem hasFirstMoment_greenFree (h : Matrix (Fin M) (Fin M) ℂ) :
+    HasFirstMoment (greenFree h) h := by
+  set A : ℝ → Matrix (Fin M) (Fin M) ℂ := fun η => 1 - (I * η : ℂ)⁻¹ • h
+  have h0 : Tendsto (fun η : ℝ => (I * η : ℂ)⁻¹) atTop (𝓝 0) := by
+    simpa using tendsto_inv_I_mul_sub 0
+  have hA : Tendsto A atTop (𝓝 1) := by
+    have := (h0.smul_const h).const_sub (1 : Matrix (Fin M) (Fin M) ℂ)
+    simpa [A] using this
+  have hprod := (tendsto_inv_of_tendsto_one hA).mul_const h
+  rw [one_mul] at hprod
+  refine hprod.congr' ?_
+  filter_upwards [eventually_det_ne_zero hA, eventually_gt_atTop 0] with η hd hη
+  have hz : (I * η : ℂ) ≠ 0 := mul_ne_zero I_ne_zero (by exact_mod_cast hη.ne')
+  have hAdet : IsUnit (A η).det := isUnit_iff_ne_zero.mpr hd
+  have hzA : (I * η : ℂ) • (1 : Matrix (Fin M) (Fin M) ℂ) - h = (I * η : ℂ) • A η := by
+    simp only [A, smul_sub, smul_smul, mul_inv_cancel₀ hz, one_smul]
+  have := invertibleOfNonzero hz
+  rw [greenFree, hzA, Matrix.inv_smul (A := A η) (I * η : ℂ) hAdet, invOf_eq_inv, smul_smul,
+    mul_inv_cancel₀ hz, one_smul]
+  have h1 : (A η)⁻¹ - 1 = (A η)⁻¹ * ((I * η : ℂ)⁻¹ • h) := by
+    conv_lhs => rw [← nonsing_inv_mul _ hAdet]
+    simp only [A, mul_sub, mul_one]
+    abel
+  rw [h1, mul_smul_comm, smul_smul, mul_inv_cancel₀ hz, one_smul]
 
 /-! ### The Fock matrix is affine in `γ` -/
 
@@ -538,5 +566,206 @@ theorem eq_of_greenEns_eq_of_gap {V : Matrix (Fin M × Fin M) (Fin M × Fin M) �
   eq_of_greenEns_eq hH hH' hens.2.1 hΨ (fun k => (hens.2.2 k).1) hens'.2.1 hΨ'
     (fun k => (hens'.2.2 k).1) hG
     (rdm1Ens_eq_of_gap hH hH' hens hΨ hgap hens' hΨ' hgap' hG)
+
+/-! ### A.4: no particles, any number of modes and any interaction -/
+
+section Vacuum
+
+/-- `M` rank-one projectors `y_a y_a†` adding up to the identity of `ℂ^M` come from an
+orthonormal basis. -/
+lemma orthonormal_of_sum_vecMulVec {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι ≃ Fin M)
+    {y : ι → Fin M → ℂ} (h : ∑ a, vecMulVec (y a) (star (y a)) = 1) (a b : ι) :
+    star (y a) ⬝ᵥ y b = if a = b then 1 else 0 := by
+  let Y : Matrix (Fin M) ι ℂ := of fun i k => y k i
+  have hY : Y * Yᴴ = 1 := by
+    rw [← h]
+    ext i j
+    rw [Matrix.mul_apply, Matrix.sum_apply]
+    rfl
+  have hY' : (Yᴴ * Y) a b = (1 : Matrix ι ι ℂ) a b := by
+    rw [(mul_eq_one_comm_of_equiv e.symm).mp hY]
+  rw [Matrix.mul_apply, Matrix.one_apply] at hY'
+  rw [← hY']
+  rfl
+
+/-- A Lehmann sum whose rank-one weights add up to the identity and come from `M` vectors is a
+free Green's function. -/
+lemma lehmann_eq_greenFree {ι : Type*} [Fintype ι] (hcard : Fintype.card ι = M)
+    {y : ι → Fin M → ℂ} (h : ∑ a, vecMulVec (y a) (star (y a)) = 1) (ω : ι → ℝ) :
+    (∑ a, (ω a : ℂ) • vecMulVec (y a) (star (y a))).IsHermitian ∧ ∀ z : ℂ, 0 < z.im →
+      ∑ a, (z - ω a)⁻¹ • vecMulVec (y a) (star (y a)) =
+        greenFree (∑ a, (ω a : ℂ) • vecMulVec (y a) (star (y a))) z := by
+  classical
+  have hon := orthonormal_of_sum_vecMulVec (Fintype.equivFinOfCardEq hcard) h
+  have hPP : ∀ a b, vecMulVec (y a) (star (y a)) * vecMulVec (y b) (star (y b)) =
+      if a = b then vecMulVec (y a) (star (y a)) else 0 := by
+    intro a b
+    rw [vecMulVec_mul_vecMulVec, hon a b]
+    split_ifs with hab
+    · subst hab; rw [one_smul]
+    · rw [zero_smul]; ext i j; simp [vecMulVec]
+  refine ⟨?_, fun z hz => ?_⟩
+  · rw [IsHermitian, conjTranspose_sum]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [conjTranspose_smul, conjTranspose_vecMulVec, star_star, Complex.star_def,
+      Complex.conj_ofReal]
+  have hne : ∀ a, z - ω a ≠ 0 := by
+    intro a h0; have := congrArg Complex.im h0; simp at this; linarith
+  set P := fun a => vecMulVec (y a) (star (y a))
+  have hHP : ∀ a, (z • (1 : Matrix (Fin M) (Fin M) ℂ) - ∑ b, (ω b : ℂ) • P b) * P a =
+      (z - ω a) • P a := by
+    intro a
+    rw [sub_mul, Finset.sum_mul, smul_mul_assoc, Matrix.one_mul, sub_smul]
+    congr 1
+    rw [Finset.sum_eq_single a]
+    · rw [smul_mul_assoc, hPP, ite_eq_left rfl]
+    · intro b _ hb; rw [smul_mul_assoc, hPP, ite_eq_right hb, smul_zero]
+    · simp
+  refine (Matrix.inv_eq_right_inv ?_).symm
+  rw [Finset.mul_sum]
+  calc _ = ∑ a, P a := Finset.sum_congr rfl fun a _ => by
+          rw [mul_smul_comm, hHP, smul_smul, inv_mul_cancel₀ (hne a), one_smul]
+    _ = 1 := h
+
+/-- The vacuum of `M` modes. -/
+noncomputable def vacuum : Fock M := EuclideanSpace.single ∅ 1
+
+lemma isNState_vacuum : IsNState 0 (vacuum (M := M)) := by
+  have := isNState_single (M := M) ∅
+  rwa [Finset.card_empty] at this
+
+lemma eq_smul_vacuum {Ψ : Fock M} (hΨ : IsNState 0 Ψ) : Ψ = Ψ ∅ • vacuum := by
+  ext s
+  by_cases hs : s = ∅
+  · subst hs; simp [vacuum]
+  · rw [isNState_apply_eq_zero hΨ (by simpa using hs)]
+    simp [vacuum, hs]
+
+lemma rdm1_vacuum : rdm1 (vacuum (M := M)) = 0 := by
+  ext i j
+  have h0 : annOp j (vacuum (M := M)) = 0 := by
+    ext t
+    exact annOp_apply_eq_zero (fun s hs => isNState_apply_eq_zero isNState_vacuum hs) j
+      (by omega)
+  simp [rdm1, h0]
+
+/-- The vacuum is an eigenstate of any number-conserving Hermitian `H`. -/
+lemma vacuum_eigen {H : FockOp M} (hH : H.IsHermitian) (hc : IsNumConserving H) :
+    toFockCLM H vacuum = (((H ∅ ∅).re : ℝ) : ℂ) • vacuum := by
+  change toFockCLM H (WithLp.toLp 2 (Pi.single ∅ 1)) = _
+  rw [toEuclideanCLM_toLp]
+  change _ = _ • WithLp.toLp 2 (Pi.single ∅ 1)
+  rw [← WithLp.toLp_smul, coe_re_of_isHermitian hH]
+  congr 1
+  funext s
+  rw [mulVec_single_one]
+  by_cases hs : s = ∅
+  · subst hs; simp
+  · have hcard : s.card ≠ (∅ : Finset (Fin M)).card := by simpa using hs
+    simp [apply_eq_zero_of_card_ne hc hcard, hs]
+
+/-- The vacuum is the zero-particle ground state. -/
+lemma isNGround_vacuum {H : FockOp M} (hH : H.IsHermitian) (hc : IsNumConserving H) :
+    IsNGround H 0 vacuum (H ∅ ∅).re := by
+  refine ⟨isNState_vacuum, vacuum_eigen hH hc, fun Φ hΦ => ?_⟩
+  have hph := phase_of_unit hΦ.1 isNState_vacuum.1 (eq_smul_vacuum hΦ)
+  rw [eq_smul_vacuum hΦ, map_smul, vacuum_eigen hH hc, inner_smul_left, inner_smul_right,
+    inner_smul_right, inner_self_eq_norm_sq_to_K, isNState_vacuum.1]
+  have : (starRingEnd ℂ) (Φ ∅) * (Φ ∅ * (((H ∅ ∅).re : ℂ) * ((1 : ℝ) : ℂ) ^ 2)) =
+      ((H ∅ ∅).re : ℂ) := by
+    rw [← Complex.star_def]; push_cast; linear_combination ((H ∅ ∅).re : ℂ) * hph
+  have h2 := congrArg Complex.re this
+  rw [Complex.ofReal_re] at h2
+  exact h2.ge
+
+/-- The one-particle configurations are the singletons. -/
+noncomputable def singletonEquiv : {s : Finset (Fin M) // s.card = 0 + 1} ≃ Fin M :=
+  (Equiv.ofBijective (fun i : Fin M => (⟨{i}, by simp⟩ : {s : Finset (Fin M) // s.card = 0 + 1}))
+    ⟨fun i j hij => by simpa using congrArg Subtype.val hij, fun s => by
+      obtain ⟨i, hi⟩ := Finset.card_eq_one.mp s.2
+      exact ⟨i, Subtype.ext hi.symm⟩⟩).symm
+
+/-- The Green's function of the vacuum of a number-conserving Hermitian `H` (any `M`) is a free
+Green's function. -/
+theorem greenMat_vacuum_free {H : FockOp M} (hH : H.IsHermitian) (hc : IsNumConserving H) :
+    ∃ h' : Matrix (Fin M) (Fin M) ℂ, h'.IsHermitian ∧
+      ∀ z : ℂ, 0 < z.im → greenMat H vacuum z = greenFree h' z := by
+  have : IsEmpty {s : Finset (Fin M) // s.card + 1 = 0} := ⟨fun s => by have := s.2; omega⟩
+  have hsum := sum_particle_weight (hH := hH) (isNState_vacuum (M := M))
+  rw [rdm1_vacuum, transpose_zero, sub_zero] at hsum
+  set y := fun a => star (partVec hH 0 vacuum a)
+  have hsum' : ∑ a, vecMulVec (y a) (star (y a)) = 1 := by simpa [y] using hsum
+  set ω := fun a => sectorEnergy hH (fun s => s.card = 0 + 1) a - (H ∅ ∅).re
+  obtain ⟨hh', hfree⟩ := lehmann_eq_greenFree (by simp [Fintype.card_congr singletonEquiv]) hsum' ω
+  refine ⟨_, hh', fun z hz => ?_⟩
+  rw [greenMat_eq_sector (hH := hH) hc isNState_vacuum (vacuum_eigen hH hc) hz, ← hfree z hz,
+    Finset.sum_of_isEmpty (Finset.univ : Finset {s : Finset (Fin M) // s.card + 1 = 0}),
+    add_zero]
+  simp [y, ω]
+
+lemma fockMat_zero_rdm (h : Matrix (Fin M) (Fin M) ℂ)
+    (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) : fockMat h V 0 = h := by
+  ext a b; simp [fockMat]
+
+/-- With `V` fixed, the vacuum Green's function of `h + V` is `(z - h)⁻¹`. -/
+theorem greenMat_ham_vacuum {h : Matrix (Fin M) (Fin M) ℂ}
+    {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} (hH : (ham h V).IsHermitian) {z : ℂ}
+    (hz : 0 < z.im) : greenMat (ham h V) vacuum z = greenFree h z := by
+  have hc := isNumConserving_ham h V
+  obtain ⟨h'', -, hfree⟩ := greenMat_vacuum_free hH hc
+  have m1 := hasFirstMoment_greenMat hH (vacuum_eigen hH hc) isNState_vacuum.1
+  have m2 := (hasFirstMoment_greenFree h'').congr fun z hz => (hfree z hz).symm
+  have hmom := m1.unique m2
+  rw [rdm1_vacuum, fockMat_zero_rdm] at hmom
+  rw [hfree z hz, hmom]
+
+lemma greenEns_vacuum {H : FockOp M} {n : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M}
+    (hens : IsNEnsemble 0 w Ψ) (z : ℂ) : greenEns H w Ψ z = greenMat H vacuum z :=
+  greenEns_of_phases hens.2.1 (fun k => ⟨Ψ k ∅,
+    phase_of_unit (hens.2.2 k).1 isNState_vacuum.1 (eq_smul_vacuum (hens.2.2 k)),
+    eq_smul_vacuum (hens.2.2 k)⟩) z
+
+/-- **A.4 (no particles; any `M`)**: the N-representable Green's functions are exactly the free
+ones `(z - h')⁻¹`, `h'` Hermitian. -/
+theorem isNRepGreen_zero_iff {G : ℂ → Matrix (Fin M) (Fin M) ℂ} :
+    IsNRepGreen 0 G ↔
+      ∃ h' : Matrix (Fin M) (Fin M) ℂ, h'.IsHermitian ∧
+        ∀ z : ℂ, 0 < z.im → G z = greenFree h' z := by
+  constructor
+  · rintro ⟨H, hH, hc, n, w, Ψ, E, hens, -, hGz⟩
+    obtain ⟨h', hh', hfree⟩ := greenMat_vacuum_free hH hc
+    exact ⟨h', hh', fun z hz => by rw [hGz z hz, greenEns_vacuum hens, hfree z hz]⟩
+  · rintro ⟨h', hh', hG⟩
+    have hH : (ham h' 0).IsHermitian := by
+      have : twoBody (0 : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) = 0 := by simp [twoBody]
+      rw [ham, this, add_zero]; exact oneBody_isHermitian hh'
+    have hc := isNumConserving_ham h' 0
+    refine ⟨ham h' 0, hH, hc, 1, ![1], ![vacuum], ![((ham h' 0) ∅ ∅).re],
+      ⟨fun _ => by simp, by simp, fun k => by fin_cases k; exact isNState_vacuum⟩,
+      fun k => by fin_cases k; exact vacuum_eigen hH hc, fun z hz => ?_⟩
+    rw [hG z hz, greenEns_vacuum ⟨fun _ => by simp, by simp,
+      fun k => by fin_cases k; exact isNState_vacuum⟩, greenMat_ham_vacuum hH hz]
+
+/-- **A.4 (no particles; any `M`, any interaction `V` with `h + V` Hermitian)**: the
+V-representable Green's functions are exactly the free ones. -/
+theorem isVRepGreen_zero_iff {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ}
+    (hV : (twoBody V).IsHermitian) {G : ℂ → Matrix (Fin M) (Fin M) ℂ} :
+    IsVRepGreen V 0 G ↔
+      ∃ h' : Matrix (Fin M) (Fin M) ℂ, h'.IsHermitian ∧
+        ∀ z : ℂ, 0 < z.im → G z = greenFree h' z := by
+  constructor
+  · rintro ⟨h, hh, n, w, Ψ, E, hens, -, hGz⟩
+    exact ⟨h, hh, fun z hz => by
+      rw [hGz z hz, greenEns_vacuum hens, greenMat_ham_vacuum ((oneBody_isHermitian hh).add hV) hz]⟩
+  · rintro ⟨h', hh', hG⟩
+    have hH : (ham h' V).IsHermitian := (oneBody_isHermitian hh').add hV
+    have hens : IsNEnsemble 0 ![(1 : ℝ)] ![vacuum (M := M)] :=
+      ⟨fun _ => by simp, by simp, fun k => by fin_cases k; exact isNState_vacuum⟩
+    refine ⟨h', hh', 1, ![1], ![vacuum], ((ham h' V) ∅ ∅).re, hens,
+      fun k => by fin_cases k; exact isNGround_vacuum hH (isNumConserving_ham h' V),
+      fun z hz => ?_⟩
+    rw [hG z hz, greenEns_vacuum hens, greenMat_ham_vacuum hH hz]
+
+end Vacuum
 
 end QM.Green

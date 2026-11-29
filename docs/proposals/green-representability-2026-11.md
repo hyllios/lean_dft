@@ -254,6 +254,20 @@ lowest `N`-particle energy of `ham h V`.
     non-degenerate levels are not ground-state ensembles.
   - Conversely, a pure two-pole `G` with `b > a` is V-representable for every `U < b - a`. So for pure states `G`
     does not determine `U`, while (D) with `ρ` not a projector does (`U = b - a`).
+- **A.3′ (correction of A.3, approved 2026-11-29).** A.3 as drafted is false:
+  - B.3 is a counterexample to its first bullet: relabelling the poles turns an excited-state `G` into a ground-state `G`.
+  - Coinciding poles break its second bullet.
+  - In its third bullet only `|U|` is determined.
+
+  Corrected, all at `N = 1` and as consequences of A.1 and the uniqueness of residues:
+  - (a) A pure two-pole `G = P/(z - a) + (1 - P)/(z - b)` (`P` rank one, any real `a, b`) is V-representable at `U`
+    iff `|a - b| ≥ U`. For `U ≤ 0` every such `G` is. For `U > 0` the ones with `|a - b| < U`, among them the free
+    `(z - a)⁻¹` (`a = b`), are N- but not V-representable.
+  - (b) A `G` with more than two distinct poles is V-representable for no `U`. In particular the R5.1 mixtures with
+    `0 < p < 1` and three or four distinct poles are N- but not V-representable.
+  - (c) If `U ≠ 0` and `G` is of form (D) with `ρ` not a projector (both eigenvalues in `(0, 1)`), then `G` is
+    V-representable at `U'` iff `U' = ±U` (`e' = e + U`, `ρ' = 1 - ρ` for `-U`). So `G` determines `|U|`, not `U`.
+    A pure `G` determines no `U`: by (a) it is representable for every `U ≤ |a - b|`.
 - **A.4 (`N = 0`, general `M`, any `V`).** `IsNRepGreen 0 G ↔ IsVRepGreen V 0 G ↔ ∃ h'` Hermitian with
   `G = (z - h')⁻¹`.
 
@@ -374,6 +388,8 @@ commit.
 | 2026-11-29 | §5c fixed `W`: A.1–A.5, B.0–B.3, C.1, D.1–D.3 approved; C.2 numerics only. Order: B.0–B.2 → C.1 → A → D → C.2 with R4 | approved |
 | 2026-11-29 | B.0–B.3 | done (`QM/Green/FixedInteraction.lean`) |
 | 2026-11-29 | C.1 | done (`QM/Green/FixedInteraction.lean`: `eq_of_greenEns_eq_of_gap`); generalized from ground-state ensembles to any eigenstate ensembles whose levels share a gap `μ` (`IsChemGap`; `isChemGap_of_convex` gives the convexity form) |
+| 2026-11-29 | A.1, A.2, A.4, A.5 | done (`QM/Green/TwoModeFixedU.lean`: `isVRepGreen_hubbard_iff`, `isVRepGreenEq_hubbard_iff`, `isVRepGreen_hubbard_two_iff`; `QM/Green/FixedInteraction.lean`: `isNRepGreen_zero_iff`, `isVRepGreen_zero_iff` for any `M`; A.5 gives `G = (z - h - U)⁻¹`) |
+| 2026-11-29 | **Correction**: A.3 as drafted is false in all three bullets; corrected statements A.3′ in §5c | approved |
 
 ## Decisions needed from Miguel
 
