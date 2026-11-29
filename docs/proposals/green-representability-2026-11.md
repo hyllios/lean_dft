@@ -507,7 +507,15 @@ Gibbs state, detailed balance says it: a pole at `ω` carries the hole fraction 
 4. **Representability test at `T > 0` (round trip).** By B.1 and B4.10, `G` is V-representable at `(V, β, μ)` iff
    `G = G_th[h_rec]` with `h_rec = M₁[G] - Σ_HF[γ[G]]`, where `γ[G] = Σ_ω f(ω) Res_ω G`. For a self-consistent
    Φ-derivable approximation `h_rec = h` exactly, so its `G` is V-representable **only if it is exact**.
-5. Lean, set form: `IsThermalVRepBy V β μ h G`; `exists_isThermalVRepBy` (every `h` has one),
+5. **Numerics** (`scripts/green_ring_thermal.py`, Hubbard ring L = 4 at `β = 5, 10`, with and without on-site
+   disorder). All approximations (HF, 2B, GW, T-matrix; one-shot and self-consistent) are Herglotz; the
+   self-consistent ones satisfy B.1 exactly, but none is V-representable. The round-trip defect equals the error
+   (0.15–0.94), and even the distance to the whole V-representable set (local fit over all `h'`) is 0.015–0.55,
+   with the nearest representable `G` belonging to an `h'` far from `h`. The local test (fixed hopping, on-site
+   potentials only) gives the same picture. One-shot 2B is closest to both the exact `G` and the representable set;
+   self-consistency moves every scheme away from both. L = 6 (round trip only): same ordering, errors 5–10× smaller
+   (0.007–0.21); the 4-site ring is special (degenerate HF levels at the Fermi level).
+6. Lean, set form: `IsThermalVRepBy V β μ h G`; `exists_isThermalVRepBy` (every `h` has one),
    `IsThermalVRepBy.unique`, `selfEnergy_eq_of_isThermalVRepBy` (`Σ[G]` single-valued on the set).
 
 ### Local Green's function with fixed hopping (L.1–L.3; self-approved 2026-11-29, done)

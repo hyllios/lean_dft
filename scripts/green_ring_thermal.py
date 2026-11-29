@@ -18,7 +18,23 @@ h_rec = h, and the approximate G is V-representable only if it is exact. The num
   d_loc = min_{v'} |G_aa - G_exact[t + diag v']_aa|   (local G against fixed hopping, L.2: the DMFT question)
 with |.| the max-abs over the first NFIT Matsubara frequencies; 'exact' calibrates the noise of the fits.
 
-Usage: python3 scripts/green_ring_thermal.py [L]
+Findings (2026-11-30, L = 4, t = 1, mu = U/2, 240 frequencies at beta = 5; conventions checked: at U = 0 every
+scheme equals the exact G to 4e-15, HF errors scale as U^2 and one-shot 2B errors as U^3):
+  * every approximation is Herglotz (Pick test >= -7e-14) and the self-consistent ones satisfy B.1 (h_rec = h to
+    1e-9), yet none is V-representable: rt = |G - Gex| = 0.15-0.94, as B4.10 predicts for a Phi-derivable scheme;
+  * the distance to the whole V-representable set (d_rep, an upper bound: local least-squares fit over all real
+    symmetric h') is 0.015-0.55, i.e. roughly a third to two thirds of the error, and the nearest representable G
+    belongs to an h' far from h (|h_fit - h| = 0.1-2.5): fitting a "best h" to an approximate G is a poor guide;
+  * the local test (d_loc, fixed hopping, on-site potentials only: the L.2 / DMFT question) is of the same size:
+    no approximate local G is the local G of any on-site potential;
+  * one-shot 2B is the closest to both the exact G and the representable set (0.015-0.06); self-consistency moves
+    every scheme away from both (2B: 0.03 -> 0.16 at U = 2, 0.12 -> 0.67 at U = 4, beta = 10), and GW and the
+    T-matrix are farther still. HF is the worst (up to 1.5).
+  * L = 6 (--nofit): the same ordering (one-shot 2B best, self-consistency worse, HF worst; all Herglotz; sc
+    schemes satisfy B.1 to 1e-9), but errors 5-10x smaller (rt 0.007-0.21). The 4-site ring at half filling is
+    special: its HF levels k = +-pi/2 are degenerate at the Fermi level, which makes it strongly correlated.
+
+Usage: python3 scripts/green_ring_thermal.py [L] [--nofit]   (L = 6 with fits takes hours; use --nofit)
 """
 import itertools
 import sys
@@ -214,7 +230,8 @@ def d_rep(ex, G, h0, U, beta, mu, iw):
     def res(p):
         d = ex.green(sym_from(p, L), U, beta, mu, iw) - G
         return np.concatenate([d.real.ravel(), d.imag.ravel()])
-    r = least_squares(res, h0[np.triu_indices(L)], xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    x0 = h0[np.triu_indices(L)]
+    r = least_squares(res, x0, bounds=(x0 - 5, x0 + 5), xtol=1e-12, ftol=1e-12, gtol=1e-12)
     hfit = sym_from(r.x, L)
     return np.abs(ex.green(hfit, U, beta, mu, iw) - G).max(), hfit
 
@@ -224,13 +241,14 @@ def d_loc(ex, G, t_hop, v0, U, beta, mu, iw):
         Gx = ex.green(t_hop + np.diag(v), U, beta, mu, iw)
         d = np.einsum("nii->ni", Gx) - np.einsum("nii->ni", G)
         return np.concatenate([d.real.ravel(), d.imag.ravel()])
-    r = least_squares(res, v0, xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    r = least_squares(res, v0, bounds=(v0 - 5, v0 + 5), xtol=1e-12, ftol=1e-12, gtol=1e-12)
     Gx = ex.green(t_hop + np.diag(r.x), U, beta, mu, iw)
     return np.abs(np.einsum("nii->ni", Gx) - np.einsum("nii->ni", G)).max(), r.x
 
 
 def main():
     L = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+    fit = "--nofit" not in sys.argv
     ex = ExactThermal(L)
     rng = np.random.default_rng(1)
     t_hop = np.zeros((L, L))
@@ -259,8 +277,11 @@ def main():
                 n = np.real(np.diag(s.density(Gfull, nd)))
                 hrec = h + U * np.diag(nd - n)
             rt = np.abs(G - ex.green(hrec, U, beta, mu, iw)).max()
-            dr, hfit = d_rep(ex, G, hrec, U, beta, mu, iw)
-            dl, vfit = d_loc(ex, G, t_hop, np.diag(hrec).copy(), U, beta, mu, iw)
+            if fit:
+                dr, hfit = d_rep(ex, G, hrec, U, beta, mu, iw)
+                dl, vfit = d_loc(ex, G, t_hop, np.diag(hrec).copy(), U, beta, mu, iw)
+            else:
+                dr, hfit, dl, vfit = np.nan, h, np.nan, eps
             label = kind if kind == "exact" else f"{kind} {'sc' if sc else '1s'}"
             print(f"   {label:9s} Pick {pick_min_eig(iw, G):+.1e}  |h_rec-h| {np.abs(hrec - h).max():.1e}"
                   f"  |G-Gex| {np.abs(G - Gex).max():.1e}  rt {rt:.1e}  d_rep {dr:.1e}"
