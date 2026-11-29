@@ -54,6 +54,13 @@ into the open, drops one, or refutes a draft statement.
 - **`isWDN_tens` does not need continuous factors** (tensor products of H¹ functions on [0,1]); the hypothesis
   was dropped when the Dirichlet and Neumann versions were merged into `isWDT_tens` (2026-11-28).
 
+- **Sturm oscillation for Jacobi matrices barely needs symmetry or signs** (A7 Tier 1, 2026-11-29). Simple
+  spectrum, uniqueness of eigenvectors, nonzero end entries and strict interlacing need only nonzero
+  off-diagonal entries; real eigenvalues need only `J_{i,i+1}·J_{i+1,i} > 0`, not symmetry. The negative sign
+  enters in exactly two places: opposite signs around an interior zero, and the count of k sign changes for the
+  k-th eigenvector (all-positive off-diagonals give `n−1−k`; mixed signs give no clean count).
+  `Matrix.IsJacobi.signVariations_eigenvector`.
+
 ## Hypotheses that turned out necessary
 
 - **The |·| chain rule does not follow from the abstract test-class axioms.** A class of test functions closed
