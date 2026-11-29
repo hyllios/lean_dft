@@ -502,8 +502,13 @@ Gibbs state, detailed balance says it: a pole at `ω` carries the hole fraction 
    `G₀⁻¹ = iω_n + μ - t`. Their second (unphysical) `G₀` carries a frequency-dependent hybridization `Δ(iω_n)`, so it is
    not `(iω_n + μ - h)⁻¹` for any Hermitian `h`. Hence the KFG branch lies outside the V-representable domain of `Σ[G]`,
    which is the multi-valuedness that representability removes.
-3. Open: whether `β` and `μ` are themselves determined by `G`; and a quantitative (stability) version, since the
-   residues of small weight make the inversion ill-conditioned (U.4).
+3. `β` and `μ` are **not** determined by `G` in general: for `V = 0` the thermal `G` is `(z - h)⁻¹` at every `β, μ`.
+   Open: a quantitative (stability) version, since residues of small weight make the inversion ill-conditioned (U.4).
+4. **Representability test at `T > 0` (round trip).** By B.1 and B4.10, `G` is V-representable at `(V, β, μ)` iff
+   `G = G_th[h_rec]` with `h_rec = M₁[G] - Σ_HF[γ[G]]`, where `γ[G] = Σ_ω f(ω) Res_ω G`. For a self-consistent
+   Φ-derivable approximation `h_rec = h` exactly, so its `G` is V-representable **only if it is exact**.
+5. Lean, set form: `IsThermalVRepBy V β μ h G`; `exists_isThermalVRepBy` (every `h` has one),
+   `IsThermalVRepBy.unique`, `selfEnergy_eq_of_isThermalVRepBy` (`Σ[G]` single-valued on the set).
 
 ### Local Green's function with fixed hopping (L.1–L.3; self-approved 2026-11-29, done)
 

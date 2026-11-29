@@ -38,6 +38,9 @@ without a gap.
   the one-body density matrix, for any two Hamiltonians.
 * `eq_of_greenEns_eq_of_gibbs` (**B4.10**, Mermin-type HK theorem for `G`): with `V`, `β` and `μ`
   fixed, the thermal Green's function of `h + V` determines `h`. No gap is needed.
+* `IsThermalVRepBy`, `exists_isThermalVRepBy`, `IsThermalVRepBy.unique`,
+  `selfEnergy_eq_of_isThermalVRepBy`: the thermal V-representable set; every `h` has a thermal `G`,
+  and `h ↦ G` is injective, so `Σ[G]` is single-valued on that set.
 
 ## Context
 
@@ -353,5 +356,44 @@ theorem eq_of_greenEns_numBasis_eq {V : Matrix (Fin M × Fin M) (Fin M × Fin M)
     (fun s => (numBasis_eigen hH' (isNumConserving_ham h' V) s).2) β μ hG
 
 end Thermal
+
+/-! ### The thermal V-representable set and the self-energy on it -/
+
+/-- `G` is the thermal (grand-canonical, inverse temperature `β`, chemical potential `μ`) Green's
+function of `h + V`, for some eigenbasis of `h + V` with definite particle numbers. -/
+def IsThermalVRepBy (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) (β μ : ℝ)
+    (h : Matrix (Fin M) (Fin M) ℂ) (G : ℂ → Matrix (Fin M) (Fin M) ℂ) : Prop :=
+  (ham h V).IsHermitian ∧ ∃ (b : OrthonormalBasis (Finset (Fin M)) ℂ (Fock M))
+    (E : Finset (Fin M) → ℝ) (N : Finset (Fin M) → ℕ),
+    (∀ k, toFockCLM (ham h V) (b k) = (E k : ℂ) • b k) ∧ (∀ k, IsNState (N k) (b k)) ∧
+      ∀ z : ℂ, 0 < z.im → G z = greenEns (ham h V) (gibbsWeight β μ E N) b z
+
+/-- Every `h` with `h + V` Hermitian has a thermal Green's function (B4.2). -/
+theorem exists_isThermalVRepBy {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ}
+    {h : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHermitian) (β μ : ℝ) :
+    ∃ G, IsThermalVRepBy V β μ h G :=
+  ⟨greenEns (ham h V) (gibbsWeight β μ (numBasisEnergy hH) Finset.card) (numBasis hH),
+    hH, numBasis hH, numBasisEnergy hH, Finset.card,
+    fun s => (numBasis_eigen hH (isNumConserving_ham h V) s).1,
+    fun s => (numBasis_eigen hH (isNumConserving_ham h V) s).2, fun _ _ => rfl⟩
+
+/-- **B4.10, set form**: a thermal V-representable `G` has exactly one representing `h`. -/
+theorem IsThermalVRepBy.unique {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {β μ : ℝ}
+    {h h' : Matrix (Fin M) (Fin M) ℂ} {G : ℂ → Matrix (Fin M) (Fin M) ℂ}
+    (hG : IsThermalVRepBy V β μ h G) (hG' : IsThermalVRepBy V β μ h' G) : h = h' := by
+  obtain ⟨hH, b, E, N, hb, hN, hGb⟩ := hG
+  obtain ⟨hH', b', E', N', hb', hN', hGb'⟩ := hG'
+  exact eq_of_greenEns_eq_of_gibbs b hH hH' hb hN b' hb' hN' β μ
+    (fun z hz => (hGb z hz).symm.trans (hGb' z hz))
+
+/-- **The self-energy is single-valued on the thermal V-representable set**: if `G` is the thermal
+Green's function of `h + V` and of `h' + V` (same `V`, `β`, `μ`), then `Σ = (z - h) - G⁻¹` is the
+same for both. Multiple branches of `Σ[G]` (Kozik–Ferrero–Georges) therefore need a `G₀` outside
+`{(z - h)⁻¹ : h Hermitian}`. -/
+theorem selfEnergy_eq_of_isThermalVRepBy {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {β μ : ℝ}
+    {h h' : Matrix (Fin M) (Fin M) ℂ} {G : ℂ → Matrix (Fin M) (Fin M) ℂ}
+    (hG : IsThermalVRepBy V β μ h G) (hG' : IsThermalVRepBy V β μ h' G) :
+    selfEnergy h G = selfEnergy h' G := by
+  rw [hG.unique hG']
 
 end QM.Green

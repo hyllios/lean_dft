@@ -379,14 +379,16 @@
 \begin{theorem}[Mermin-type theorem: the thermal $G$ determines $h$ without a gap]\label{thm:green-thermal-hk}
   \lean{QM.Green.fermi, QM.Green.gibbsWeight, QM.Green.gibbsWeight_eq_fermi, QM.Green.sum_smul_eq_of_lehmann,
     QM.Green.rdm1Ens_transpose_eq_fermi, QM.Green.rdm1Ens_eq_of_gibbs, QM.Green.eq_of_greenEns_eq_of_gibbs,
-    QM.Green.eq_of_greenEns_numBasis_eq}\leanok
+    QM.Green.eq_of_greenEns_numBasis_eq, QM.Green.IsThermalVRepBy, QM.Green.exists_isThermalVRepBy,
+    QM.Green.IsThermalVRepBy.unique, QM.Green.selfEnergy_eq_of_isThermalVRepBy}\leanok
   \uses{thm:green-thermal-lehmann, thm:green-fixed-w-hk, thm:green-two-mode-complete}
   % B4.9-B4.10, self-approved 2026-11-29 under Miguel's instruction to follow the agreed plan without asking.
   Let $w_k=e^{-\beta(E_k-\mu N_k)}/Z$ be grand-canonical weights on an eigenbasis with definite particle numbers $N_k$,
   and $f(x)=1/(e^{\beta(x-\mu)}+1)$. (Detailed balance) If $N_l=N_k+1$ then $w_l=f(E_l-E_k)(w_k+w_l)$, so
   (fluctuation--dissipation) $\gamma^T=\sum_{k,l}f(\omega_{kl})W_{kl}$ with the Lehmann data $(\omega,W)$ of $G$. Hence,
   for fixed $\beta$ and $\mu$, the thermal $G$ determines $\gamma$, for any two Hamiltonians, and with $V$ fixed as well
-  it determines $h$. No chemical-potential gap is needed.
+  it determines $h$. No chemical-potential gap is needed. Every Hermitian $h+V$ has a thermal $G$, so $h\mapsto G$ is a
+  bijection onto the thermal V-representable set, and $\Sigma[G]=(z-h)-G^{-1}$ is single-valued on it.
 \end{theorem}
 \begin{proof}\leanok
   $e^{-\beta(E_k-\mu N_k)}=e^{-\beta(E_l-\mu N_l)}e^{\beta(E_l-E_k-\mu)}$ gives detailed balance; $X_{kl}=0$ unless
