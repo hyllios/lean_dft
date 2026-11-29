@@ -450,6 +450,7 @@ commit.
 | 2026-11-29 | D.1–D.3 | done (`QM/Green/SecondMoment.lean`: `moment2_sub_sq`, `restOp_ham`, `posSemidef_sigma2`, `sigma2_eq_kV`, `tendsto_selfEnergy_second_kV`, `sigma2_eq_of_rdm`, `tendsto_selfEnergy_second_kV_ens`); D.1 holds for any Hermitian `H`; `Σ₂ = K_V[γ, Γ] - Σ_HF Σ_HF†` checked numerically for `M = 2–4` |
 | 2026-11-29 | C.2 | numerics done (`scripts/green_fixed_w_gap.py`): no counterexample to uniqueness; repulsion does not imply a gap (4-site Hubbard ring, pair binding, also with a strictly repulsive uniform term); non-convex points locally injective; see §5c C.2 |
 | 2026-11-29 | R4.1–R4.6 (§5d) and the general decomposition lemma | approved; Lean for the symmetric dimer, the asymmetric dimer numerically (R4.6) |
+| 2026-11-29 | R4.1–R4.5 and the decomposition lemma | done (`QM/Green/Explicit.lean`, `QM/Green/HubbardDimer.lean`); R4.1 as `IsNGround` (uniqueness of the ground state not formalized), R4.5 as `IsChemGap` with `μ = U - \|t\| - E₀` plus the C.1 corollary; R4.6 numerics pending |
 
 ## Decisions needed from Miguel
 

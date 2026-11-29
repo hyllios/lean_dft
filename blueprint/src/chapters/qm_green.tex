@@ -441,6 +441,44 @@
   sextic terms cancel). For ensembles, $M_2=K_V+h^2+h\Sigma_{\mathrm{HF}}+\Sigma_{\mathrm{HF}}h$ is linear in $(\gamma,\Gamma)$.
 \end{proof}
 
+\begin{theorem}[Green's functions from explicit eigen-decompositions]\label{thm:green-explicit}
+  \lean{QM.Green.greenRet_of_decomp, QM.Green.greenMat_of_decomp, QM.Green.le_re_inner_of_decomp}\leanok
+  \uses{thm:lehmann}
+  % Approved by Miguel 2026-11-29 (general decomposition lemma of R4).
+  If $c_j^\dagger\Psi=\sum_k\alpha_{jk}\varphi_k$ and $c_i\Psi=\sum_l\beta_{il}\chi_l$ with orthonormal eigenvectors
+  ($H\varphi_k=E_k\varphi_k$, $H\chi_l=F_l\chi_l$), then
+  $G_{ij}(z)=\sum_k\bar\alpha_{ik}\alpha_{jk}/(z-(E_k-E))+\sum_l\beta_{il}\bar\beta_{jl}/(z-(E-F_l))$. If
+  $\Phi=\sum_k\langle v_k,\Phi\rangle v_k$ with orthonormal eigenvectors of energies $\ge m$ and $\|\Phi\|=1$, then
+  $\langle\Phi,H\Phi\rangle\ge m$.
+\end{theorem}
+\begin{proof}\leanok
+  The time evolution acts on each eigenvector by a phase; the transform of a finite sum of oscillations is a Lehmann sum.
+  For the bound, $\langle\Phi,H\Phi\rangle=\sum_kE_k|c_k|^2$ with $\sum_k|c_k|^2=1$.
+\end{proof}
+
+\begin{theorem}[The Hubbard dimer]\label{thm:hubbard-dimer}
+  \lean{QM.Green.Dimer.hop, QM.Green.Dimer.dimerV, QM.Green.Dimer.dimerH,
+    QM.Green.Dimer.isNGround_hubbardDimer, QM.Green.Dimer.greenMat_hubbardDimer,
+    QM.Green.Dimer.selfEnergy_hubbardDimer, QM.Green.Dimer.selfEnergy_hubbardDimer_not_static,
+    QM.Green.Dimer.tendsto_selfEnergy_hubbardDimer, QM.Green.Dimer.isChemGap_hubbardDimer,
+    QM.Green.Dimer.hubbardDimer_green_determines_h}\leanok
+  \uses{thm:green-explicit, thm:green-fixed-w-gap, thm:green-two-mode-pure}
+  % Approved by Miguel 2026-11-29 (R4.1-R4.5).
+  Two sites, hopping $-t\ne0$, on-site $U$ (any real), half filling, $c=\sqrt{U^2+16t^2}$. (i) The singlet
+  $\Psi_0=a(|1{\uparrow}1{\downarrow}\rangle+|2{\uparrow}2{\downarrow}\rangle)+b(\dots)$ is a two-particle ground state with
+  $E_0=(U-c)/2$. (ii) In the bonding/antibonding basis $G=g_bP_b+g_aP_a$ with
+  $g_b=(\frac12+\frac{2t}c)/(z-(\frac U2+t-\frac c2))+(\frac12-\frac{2t}c)/(z-(\frac U2+t+\frac c2))$ and $g_a$ with $t\to-t$.
+  (iii) $\Sigma(z)=(\frac U2+\frac{U^2/4}{z-U/2-3t})P_b+(\frac U2+\frac{U^2/4}{z-U/2+3t})P_a$, not static for $U\ne0$.
+  (iv) $\Sigma_{\mathrm{HF}}=U/2$, $\Sigma_2=U^2/4$. (v) $\mu=U-|t|-E_0$ lies in the charge gap, so by
+  Theorem~\ref{thm:green-fixed-w-gap} the dimer's $G$ determines the hopping among gapped Hamiltonians with the same
+  interaction.
+\end{theorem}
+\begin{proof}\leanok
+  Explicit eigenvectors in the one-, two- and three-particle sectors ($\pm t$; $E_0$, $(U+c)/2$, $U$, $0^3$; $U\pm t$), all
+  checked on the 16 configurations; $c_j^\dagger\Psi_0$ and $c_i\Psi_0$ decompose with coefficients $r(a\pm b)$, and
+  $(a\pm b)^2=\frac12\pm\frac{2t}c$. The bonding and antibonding projectors are complementary, which inverts $G$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.
