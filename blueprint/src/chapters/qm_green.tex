@@ -339,6 +339,25 @@
   Theorem~\ref{thm:green-hubbard-nondeg} for both states.
 \end{proof}
 
+\begin{theorem}[Fixed interaction: the retarded $G$ determines $h$ in a gap]\label{thm:green-fixed-w-gap}
+  \lean{QM.Green.isNumConserving_ham, QM.Green.isNState_of_support, QM.Green.sum_lt_eq_of_lehmann,
+    QM.Green.eq_of_sum_lt_of_trace, QM.Green.IsChemGap, QM.Green.isChemGap_of_convex,
+    QM.Green.greenEns_eq_ensSector, QM.Green.sum_lt_ensWeight, QM.Green.rdm1Ens_eq_of_gap,
+    QM.Green.eq_of_greenEns_eq_of_gap}\leanok
+  \uses{thm:green-fixed-w-hk, thm:green-sector, thm:green-sumrules, thm:green-two-mode-complete}
+  % Approved by Miguel 2026-11-29 (C.1).
+  Fix the interaction $V$ and $N$. Let ensembles of $N$-particle eigenstates of $h+V$ and of $h'+V$ have every level in a
+  chemical-potential gap: hole excitations $E-E_{N-1,m}<\mu\le E_{N+1,n}-E$ (e.g.\ ground states with
+  $E^0_{N+1}+E^0_{N-1}>2E^0_N$). If their retarded Green's functions agree on the upper half plane, then $\gamma=\gamma'$
+  and $h=h'$.
+\end{theorem}
+\begin{proof}\leanok
+  By sectors, $G=\sum_k W_k/(z-\omega_k)$ with positive semidefinite $W_k$; in the gap the weights below $\mu$ are the hole
+  weights, which add up to $\gamma^T$. Residues are unique, so the total weight below any $x$ is determined by $G$. For
+  $\mu\le\mu'$, $\gamma'^T-\gamma^T$ is the weight in $[\mu,\mu')$: positive semidefinite with trace $N-N=0$, hence zero.
+  Theorem~\ref{thm:green-fixed-w-hk} then gives $h=h'$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.

@@ -53,6 +53,10 @@ into the open, drops one, or refutes a draft statement.
 - **"HK for G" needs `U ≥ 0`.** For the Hubbard atom, `h ↦ G` is injective on non-degenerate `h` only for
   `U ≥ 0`: for `U < 0` and `e₂ + U = e₁` the two poles merge and `G = (z - e₁)⁻¹` for every eigenvector.
   `QM.Green.hubH_green_injective`, `hubbard_dyson_unique`.
+  The real condition is a charge gap, not the sign of `U`: for any number of modes and any fixed `V`, eigenstate
+  ensembles with `E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0` have `γᵀ` = the total weight below the gap, and then
+  `h = M₁[G] - Σ_HF[γ]` (`eq_of_greenEns_eq_of_gap`). The `U < 0` counterexample is exactly a zero gap. Outside
+  ground states the retarded `G` alone is not enough even for `U > 0` (`hubH_green_not_injective`).
 
 ## Densities and representability
 

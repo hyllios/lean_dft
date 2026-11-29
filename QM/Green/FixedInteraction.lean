@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Green.HighFrequency
-import QM.Green.TwoMode
+import QM.Green.TwoModeComplete
 
 /-!
 # Fixed interaction: the Green's function and the one-body density matrix determine `h`
@@ -14,7 +14,9 @@ eigenstate (or ensemble of eigenstates of one `H`) is the Fock matrix `F(γ) = h
 Hence `h = M₁[G] - Σ_HF[γ]`: the pair `(G, γ)` determines `h`, with no ground-state or genericity
 assumption. The occupations `γ` are the equal-time value of the lesser Green's function `G^<`.
 They are needed: on two modes an excited state of one `h` and the ground state of another `h'` can
-have the same retarded `G`.
+have the same retarded `G`. In a chemical-potential gap (`E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0`),
+however, `γᵀ` is the total weight of the poles below the gap, so the retarded `G` alone
+determines `h`.
 
 ## Main definitions
 
@@ -31,11 +33,20 @@ have the same retarded `G`.
 * `eq_of_hasFirstMoment` (**B.1**): `h = M₁[G] - Σ_HF[γ]`.
 * `eq_of_greenEns_eq` (**B.2**): fixed `V`, same `G` and same `γ` imply the same `h`.
 * `hubH_green_not_injective` (**B.3**): two modes, `U ≠ 0`: the same `G` from `h ≠ h'`.
+* `isNumConserving_ham`: `h + V` conserves the particle number.
+* `sum_lt_eq_of_lehmann`: the total weight below any `x` is determined by `G`.
+* `eq_of_sum_lt_of_trace`: the gap argument (positive semidefinite, trace zero).
+* `IsChemGap`, `isChemGap_of_convex`: `μ` in the chemical-potential gap.
+* `rdm1Ens_eq_of_gap`, `eq_of_greenEns_eq_of_gap` (**C.1**): in a gap, the retarded `G` alone
+  determines `γ` and hence `h`.
 -/
 
 namespace QM.Green
 
 open Matrix Complex QM.ManyBody Filter Topology
+open scoped ComplexOrder
+
+universe u
 
 variable {M : ℕ}
 
@@ -256,5 +267,276 @@ theorem hubH_green_not_injective (U A : ℝ) (hU : U ≠ 0) :
   · exact isNGround_hubH (cexH'_isHermitian U A) hu₀ he₀ U (by rw [htr']; linarith)
 
 end TwoModeCounterexample
+
+/-! ### Number conservation of `h + V` -/
+
+/-- `N̂ c_j† = c_j† N̂ + c_j†`. -/
+lemma numTot_mul_cre (j : Fin M) : numTot * cre j = cre j * numTot + cre j := by
+  have h := congrArg conjTranspose (numTot_mul_ann (M := M) j)
+  simp only [conjTranspose_mul, conjTranspose_sub, ann, conjTranspose_conjTranspose,
+    numTot_isHermitian.eq] at h
+  rw [h]; abel
+
+/-- Shifts of the particle number add up under products. -/
+lemma mul_shift {R : Type*} [Ring R] {N x y : R} {a b : ℤ} (hx : N * x = x * N + (a : R) * x)
+    (hy : N * y = y * N + (b : R) * y) :
+    N * (x * y) = (x * y) * N + ((a + b : ℤ) : R) * (x * y) := by
+  have hc : x * ((b : R) * y) = (b : R) * (x * y) := by
+    rw [← mul_assoc, ← (Int.cast_commute b x).eq, mul_assoc]
+  rw [← mul_assoc, hx, add_mul, mul_assoc, hy, mul_add, hc, Int.cast_add, add_mul, ← mul_assoc,
+    ← mul_assoc, ← mul_assoc]
+  abel
+
+lemma commute_numTot_of_shift {X : FockOp M} {d : ℤ} (hd : d = 0)
+    (h : numTot * X = X * numTot + (d : FockOp M) * X) : Commute X numTot := by
+  rw [hd, Int.cast_zero, zero_mul, add_zero] at h
+  exact h.symm
+
+/-- `h + V` conserves the particle number. -/
+theorem isNumConserving_ham (h : Matrix (Fin M) (Fin M) ℂ)
+    (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) : IsNumConserving (ham h V) := by
+  have hc : ∀ i, numTot * cre i = cre i * numTot + ((1 : ℤ) : FockOp M) * cre i := by
+    intro i; rw [numTot_mul_cre, Int.cast_one, one_mul]
+  have ha : ∀ i, numTot * ann i = ann i * numTot + ((-1 : ℤ) : FockOp M) * ann i := by
+    intro i; rw [numTot_mul_ann, Int.cast_neg, Int.cast_one, neg_one_mul, sub_eq_add_neg]
+  unfold IsNumConserving ham oneBody twoBody
+  refine Commute.add_left (Commute.sum_left _ _ _ fun i _ => Commute.sum_left _ _ _ fun j _ =>
+    (commute_numTot_of_shift (by norm_num) (mul_shift (hc i) (ha j))).smul_left _)
+    ((Commute.sum_left _ _ _ fun i _ => Commute.sum_left _ _ _ fun j _ =>
+      Commute.sum_left _ _ _ fun k _ => Commute.sum_left _ _ _ fun l _ =>
+        (commute_numTot_of_shift (by norm_num)
+          (mul_shift (mul_shift (mul_shift (hc i) (hc j)) (ha l)) (ha k))).smul_left _).smul_left _)
+
+/-! ### Sector eigenvectors are states of definite particle number -/
+
+lemma isNState_of_support {K : ℕ} {Φ : Fock M} (hn : ‖Φ‖ = 1)
+    (hs : ∀ s : Finset (Fin M), s.card ≠ K → Φ s = 0) : IsNState K Φ := by
+  refine ⟨hn, ?_⟩
+  obtain ⟨φ, rfl⟩ : ∃ φ, Φ = WithLp.toLp 2 φ := ⟨Φ.ofLp, rfl⟩
+  rw [numTotOp, toEuclideanCLM_toLp]
+  ext s
+  simp only [PiLp.smul_apply, mulVec, dotProduct, numTot_apply, ite_mul,
+    zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, smul_eq_mul]
+  by_cases h : s.card = K
+  · rw [h]
+  · have : φ s = 0 := hs s h
+    rw [this, mul_zero, mul_zero]
+
+section Sector
+
+variable {H : FockOp M} (hH : H.IsHermitian) {P : Finset (Fin M) → Prop} [DecidablePred P]
+
+lemma norm_sectorBasis (a : {s // P s}) : ‖sectorBasis hH P a‖ = 1 := by
+  have h := inner_sectorBasis hH a a
+  rw [ite_eq_left rfl, inner_self_eq_norm_sq_to_K] at h
+  have h2 : ‖sectorBasis hH P a‖ ^ 2 = 1 := by
+    have h' : ((‖sectorBasis hH P a‖ ^ 2 : ℝ) : ℂ) = 1 := by push_cast; exact h
+    exact_mod_cast h'
+  nlinarith [norm_nonneg (sectorBasis hH P a), sq_nonneg (‖sectorBasis hH P a‖ - 1)]
+
+lemma sectorBasis_apply_eq_zero (a : {s // P s}) {s : Finset (Fin M)} (hs : ¬P s) :
+    sectorBasis hH P a s = 0 := by
+  rw [sectorBasis, sectorVec_apply, dite_eq_right hs]
+
+lemma re_inner_sectorBasis (hblk : ∀ s t, ¬(P s ↔ P t) → H s t = 0) (a : {s // P s}) :
+    (inner ℂ (sectorBasis hH P a) (toFockCLM H (sectorBasis hH P a))).re = sectorEnergy hH P a := by
+  rw [toFockCLM_sectorBasis hH hblk a, inner_smul_right, inner_sectorBasis, ite_eq_left rfl,
+    mul_one,
+    Complex.ofReal_re]
+
+end Sector
+
+/-! ### Residues below an energy -/
+
+/-- The weights of the poles below `x`, written through the residues at the points of any finite
+set containing all poles. -/
+lemma sum_lt_eq_sum_residue {ι : Type*} [Fintype ι] (ω : ι → ℝ) (W : ι → Matrix (Fin M) (Fin M) ℂ)
+    {T : Finset ℝ} (hT : ∀ k, ω k ∈ T) (x : ℝ) :
+    ∑ k, (if ω k < x then (1 : ℂ) else 0) • W k =
+      ∑ y ∈ T, (if y < x then (1 : ℂ) else 0) • ∑ k, (if ω k = y then (1 : ℂ) else 0) • W k := by
+  simp_rw [Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [← Finset.sum_smul, Finset.sum_eq_single (ω k)]
+  · simp
+  · intro y _ hy; simp [Ne.symm hy]
+  · intro h; exact absurd (hT k) h
+
+/-- Two Lehmann sums that agree on the upper half plane have the same total weight below every
+`x`. -/
+theorem sum_lt_eq_of_lehmann {ι κ : Type*} [Fintype ι] [Fintype κ]
+    {ω : ι → ℝ} {W : ι → Matrix (Fin M) (Fin M) ℂ} {ω' : κ → ℝ} {W' : κ → Matrix (Fin M) (Fin M) ℂ}
+    (hG : ∀ z : ℂ, 0 < z.im → ∑ k, (z - ω k)⁻¹ • W k = ∑ l, (z - ω' l)⁻¹ • W' l) (x : ℝ) :
+    ∑ k, (if ω k < x then (1 : ℂ) else 0) • W k =
+      ∑ l, (if ω' l < x then (1 : ℂ) else 0) • W' l := by
+  classical
+  set T := Finset.univ.image ω ∪ Finset.univ.image ω'
+  rw [sum_lt_eq_sum_residue ω W (T := T) (fun k => by simp [T]) x,
+    sum_lt_eq_sum_residue ω' W' (T := T) (fun k => by simp [T]) x]
+  exact Finset.sum_congr rfl fun y _ => by rw [residue_eq_of_lehmann hG y]
+
+/-- **The gap argument**: if two Lehmann sums with positive semidefinite weights agree, their
+weights below `μ` add up to `A` and below `μ'` to `A'`, and `tr A = tr A'`, then `A = A'`. (For
+`μ ≤ μ'`, `A' - A` is the positive semidefinite weight in `[μ, μ')`, of trace `0`.) -/
+theorem eq_of_sum_lt_of_trace {ι κ : Type u} [Fintype ι] [Fintype κ]
+    {ω : ι → ℝ} {W : ι → Matrix (Fin M) (Fin M) ℂ} {ω' : κ → ℝ} {W' : κ → Matrix (Fin M) (Fin M) ℂ}
+    (hW : ∀ k, (W k).PosSemidef) (hW' : ∀ l, (W' l).PosSemidef)
+    (hG : ∀ z : ℂ, 0 < z.im → ∑ k, (z - ω k)⁻¹ • W k = ∑ l, (z - ω' l)⁻¹ • W' l)
+    {μ μ' : ℝ} {A A' : Matrix (Fin M) (Fin M) ℂ}
+    (hA : ∑ k, (if ω k < μ then (1 : ℂ) else 0) • W k = A)
+    (hA' : ∑ l, (if ω' l < μ' then (1 : ℂ) else 0) • W' l = A') (htr : A.trace = A'.trace) :
+    A = A' := by
+  -- reduce to the case `μ ≤ μ'`
+  wlog hμ : μ ≤ μ' generalizing ι κ ω W ω' W' μ μ' A A'
+  · exact (this hW' hW (fun z hz => (hG z hz).symm) hA' hA htr.symm (le_of_not_ge hμ)).symm
+  rw [← sum_lt_eq_of_lehmann hG μ'] at hA'
+  set D := ∑ k, (if μ ≤ ω k ∧ ω k < μ' then (1 : ℂ) else 0) • W k
+  have hD : A' = A + D := by
+    rw [← hA, ← hA', ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← add_smul]
+    congr 1
+    by_cases h1 : ω k < μ
+    · simp [h1, lt_of_lt_of_le h1 hμ, not_le.mpr h1]
+    · by_cases h2 : ω k < μ' <;> simp [h1, h2, not_lt.mp h1]
+  have hDpsd : D.PosSemidef := by
+    refine Matrix.posSemidef_sum _ fun k _ => ?_
+    split_ifs
+    · rw [one_smul]; exact hW k
+    · rw [zero_smul]; exact PosSemidef.zero
+  have hD0 : D.trace = 0 := by
+    have := congrArg trace hD
+    rw [trace_add, ← htr] at this
+    linear_combination -this
+  rw [hD, (hDpsd.trace_eq_zero_iff).mp hD0, add_zero]
+
+/-! ### C.1: Hohenberg–Kohn for the retarded `G` at a gapped particle number -/
+
+/-- `μ` lies in the chemical-potential gap of the level `E` in the `N`-particle sector: every hole
+excitation `E - E_{N-1,m}` is below `μ` and every particle excitation `E_{N+1,n} - E` is at least
+`μ` (the hole condition is vacuous for `N = 0`). For a ground state such a `μ` exists iff
+`E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0`. -/
+def IsChemGap (H : FockOp M) (N : ℕ) (E μ : ℝ) : Prop :=
+  (∀ Φ, IsNState (N + 1) Φ → μ ≤ (inner ℂ Φ (toFockCLM H Φ)).re - E) ∧
+    ∀ m Φ, m + 1 = N → IsNState m Φ → E - (inner ℂ Φ (toFockCLM H Φ)).re < μ
+
+/-- Strict convexity gives a gap: if all `(N+1)`-particle energies are `≥ E⁺`, all
+`(N-1)`-particle energies are `≥ E⁻`, and `E⁺ + E⁻ > 2E`, then `μ = E⁺ - E` is in the gap. -/
+lemma isChemGap_of_convex {H : FockOp M} {N : ℕ} {E Ep Em : ℝ}
+    (hp : ∀ Φ, IsNState (N + 1) Φ → Ep ≤ (inner ℂ Φ (toFockCLM H Φ)).re)
+    (hm : ∀ m Φ, m + 1 = N → IsNState m Φ → Em ≤ (inner ℂ Φ (toFockCLM H Φ)).re)
+    (hconv : 2 * E < Ep + Em) : IsChemGap H N E (Ep - E) :=
+  ⟨fun Φ hΦ => by linarith [hp Φ hΦ], fun m Φ hmN hΦ => by linarith [hm m Φ hmN hΦ]⟩
+
+section Gap
+
+variable {H : FockOp M} (hH : H.IsHermitian) (N : ℕ) {n : ℕ}
+
+/-- The poles of an ensemble of `N`-particle eigenstates, by sector. -/
+noncomputable def ensPole (E : Fin n → ℝ) :
+    Fin n × ({s : Finset (Fin M) // s.card = N + 1} ⊕ {s : Finset (Fin M) // s.card + 1 = N}) → ℝ
+  | (k, .inl a) => sectorEnergy hH (fun s => s.card = N + 1) a - E k
+  | (k, .inr b) => E k - sectorEnergy hH (fun s => s.card + 1 = N) b
+
+/-- The weights of an ensemble of `N`-particle eigenstates, by sector. -/
+noncomputable def ensWeight (w : Fin n → ℝ) (Ψ : Fin n → Fock M) :
+    Fin n × ({s : Finset (Fin M) // s.card = N + 1} ⊕ {s : Finset (Fin M) // s.card + 1 = N}) →
+      Matrix (Fin M) (Fin M) ℂ
+  | (k, .inl a) => (w k : ℂ) • vecMulVec (star (partVec hH N (Ψ k) a)) (partVec hH N (Ψ k) a)
+  | (k, .inr b) => (w k : ℂ) • vecMulVec (holeVec hH N (Ψ k) b) (star (holeVec hH N (Ψ k) b))
+
+variable {hH N}
+
+lemma ensWeight_posSemidef {w : Fin n → ℝ} (hw : ∀ k, 0 ≤ w k) (Ψ : Fin n → Fock M) (p) :
+    (ensWeight hH N w Ψ p).PosSemidef := by
+  obtain ⟨k, a | b⟩ := p
+  · exact (posSemidef_vecMulVec_star_self _).smul (by exact_mod_cast hw k)
+  · exact (posSemidef_vecMulVec_self_star _).smul (by exact_mod_cast hw k)
+
+/-- **N2 for ensembles**: the ensemble Green's function as one Lehmann sum by sector. -/
+theorem greenEns_eq_ensSector (hc : IsNumConserving H) {w : Fin n → ℝ} {Ψ : Fin n → Fock M}
+    {E : Fin n → ℝ} (hN : ∀ k, IsNState N (Ψ k)) (hΨ : ∀ k, toFockCLM H (Ψ k) = (E k : ℂ) • Ψ k)
+    {z : ℂ} (hz : 0 < z.im) :
+    greenEns H w Ψ z = ∑ p, (z - ensPole hH N E p)⁻¹ • ensWeight hH N w Ψ p := by
+  rw [greenEns, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [greenMat_eq_sector (hH := hH) hc (hN k) (hΨ k) hz, Fintype.sum_sum_type, smul_add,
+    Finset.smul_sum, Finset.smul_sum]
+  simp only [ensPole, ensWeight]
+  congr 1 <;> exact Finset.sum_congr rfl fun _ _ => smul_comm _ _ _
+
+/-- In a gap, the weights below `μ` are exactly the hole weights, which add up to `γᵀ`. -/
+theorem sum_lt_ensWeight (hc : IsNumConserving H) {w : Fin n → ℝ} {Ψ : Fin n → Fock M}
+    {E : Fin n → ℝ} (hN : ∀ k, IsNState N (Ψ k)) {μ : ℝ} (hgap : ∀ k, IsChemGap H N (E k) μ) :
+    ∑ p, (if ensPole hH N E p < μ then (1 : ℂ) else 0) • ensWeight hH N w Ψ p =
+      (rdm1Ens w Ψ)ᵀ := by
+  rw [rdm1Ens, transpose_sum, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Fintype.sum_sum_type, transpose_smul, ← sum_hole_weight (hH := hH) (hN k), Finset.smul_sum]
+  have hp : ∀ a, ¬ ensPole hH N E (k, .inl a) < μ := by
+    intro a
+    have hst : IsNState (N + 1) (sectorBasis hH (fun s => s.card = N + 1) a) :=
+      isNState_of_support (norm_sectorBasis hH a) fun s hs => sectorBasis_apply_eq_zero hH a hs
+    have := (hgap k).1 _ hst
+    rw [re_inner_sectorBasis hH (blk_card hc (N + 1)) a] at this
+    simp only [ensPole]
+    linarith
+  have hh : ∀ b, ensPole hH N E (k, .inr b) < μ := by
+    intro b
+    have hst : IsNState b.1.card (sectorBasis hH (fun s => s.card + 1 = N) b) :=
+      isNState_of_support (norm_sectorBasis hH b) fun s hs => sectorBasis_apply_eq_zero hH b
+        (fun h => hs (by have := b.2; omega))
+    have := (hgap k).2 _ _ b.2 hst
+    rw [re_inner_sectorBasis hH (blk_card_succ hc N) b] at this
+    simpa only [ensPole] using this
+  simp only [hp, hh, ite_false, ite_true, zero_smul, one_smul, Finset.sum_const_zero, zero_add,
+    ensWeight]
+
+end Gap
+
+/-- **C.1 (the retarded `G` determines `γ` in a gap)**: fix `V` and `N`. For ensembles of
+`N`-particle eigenstates of `h + V` and of `h' + V` whose levels all have `μ` (resp. `μ'`) in their
+chemical-potential gap — e.g. ground-state ensembles with `E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0` —
+equal retarded Green's functions imply equal one-body density matrices. -/
+theorem rdm1Ens_eq_of_gap {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {N : ℕ}
+    {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHermitian) (hH' : (ham h' V).IsHermitian)
+    {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
+    (hens : IsNEnsemble N w Ψ) (hΨ : ∀ k, toFockCLM (ham h V) (Ψ k) = (E k : ℂ) • Ψ k)
+    (hgap : ∀ k, IsChemGap (ham h V) N (E k) μ)
+    {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : Fin n' → ℝ} {μ' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hΨ' : ∀ k, toFockCLM (ham h' V) (Ψ' k) = (E' k : ℂ) • Ψ' k)
+    (hgap' : ∀ k, IsChemGap (ham h' V) N (E' k) μ')
+    (hG : ∀ z : ℂ, 0 < z.im → greenEns (ham h V) w Ψ z = greenEns (ham h' V) w' Ψ' z) :
+    rdm1Ens w Ψ = rdm1Ens w' Ψ' := by
+  have hc := isNumConserving_ham h V
+  have hc' := isNumConserving_ham h' V
+  have hT := eq_of_sum_lt_of_trace (ensWeight_posSemidef (hH := hH) hens.1 Ψ)
+    (ensWeight_posSemidef (hH := hH') hens'.1 Ψ')
+    (fun z hz => by
+      rw [← greenEns_eq_ensSector (hH := hH) hc hens.2.2 hΨ hz,
+        ← greenEns_eq_ensSector (hH := hH') hc' hens'.2.2 hΨ' hz]
+      exact hG z hz)
+    (sum_lt_ensWeight (hH := hH) hc hens.2.2 hgap)
+    (sum_lt_ensWeight (hH := hH') hc' hens'.2.2 hgap')
+    (by rw [trace_transpose, trace_transpose, trace_rdm1Ens hens, trace_rdm1Ens hens'])
+  exact transpose_injective hT
+
+/-- **C.1 (Hohenberg–Kohn for the retarded Green's function)**: with the interaction `V` fixed,
+two ensembles of `N`-particle eigenstates of `h + V` and `h' + V` with a chemical-potential gap
+(e.g. ground-state ensembles with `E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0`) and the same retarded
+Green's function have `h = h'`. -/
+theorem eq_of_greenEns_eq_of_gap {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {N : ℕ}
+    {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHermitian) (hH' : (ham h' V).IsHermitian)
+    {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
+    (hens : IsNEnsemble N w Ψ) (hΨ : ∀ k, toFockCLM (ham h V) (Ψ k) = (E k : ℂ) • Ψ k)
+    (hgap : ∀ k, IsChemGap (ham h V) N (E k) μ)
+    {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : Fin n' → ℝ} {μ' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hΨ' : ∀ k, toFockCLM (ham h' V) (Ψ' k) = (E' k : ℂ) • Ψ' k)
+    (hgap' : ∀ k, IsChemGap (ham h' V) N (E' k) μ')
+    (hG : ∀ z : ℂ, 0 < z.im → greenEns (ham h V) w Ψ z = greenEns (ham h' V) w' Ψ' z) :
+    h = h' :=
+  eq_of_greenEns_eq hH hH' hens.2.1 hΨ (fun k => (hens.2.2 k).1) hens'.2.1 hΨ'
+    (fun k => (hens'.2.2 k).1) hG
+    (rdm1Ens_eq_of_gap hH hH' hens hΨ hgap hens' hΨ' hgap' hG)
 
 end QM.Green

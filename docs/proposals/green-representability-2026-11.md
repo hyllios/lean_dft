@@ -373,6 +373,7 @@ commit.
 | 2026-11-29 | **Refinement**: `IsVRepGreenEq V N G := ∃ h, IsVRepGreenEqBy V N h G` (same meaning; names the representing `h`) | approved |
 | 2026-11-29 | §5c fixed `W`: A.1–A.5, B.0–B.3, C.1, D.1–D.3 approved; C.2 numerics only. Order: B.0–B.2 → C.1 → A → D → C.2 with R4 | approved |
 | 2026-11-29 | B.0–B.3 | done (`QM/Green/FixedInteraction.lean`) |
+| 2026-11-29 | C.1 | done (`QM/Green/FixedInteraction.lean`: `eq_of_greenEns_eq_of_gap`); generalized from ground-state ensembles to any eigenstate ensembles whose levels share a gap `μ` (`IsChemGap`; `isChemGap_of_convex` gives the convexity form) |
 
 ## Decisions needed from Miguel
 
