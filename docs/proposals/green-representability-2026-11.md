@@ -358,6 +358,49 @@ Lean: A in `QM/Green/TwoModeComplete.lean` (A.4 in `Representability.lean`); B a
 `QM/Green/FixedInteraction.lean` (imports HighFrequency, TwoModeComplete); D in `QM/Green/HighFrequency.lean` or a
 new `QM/Green/SecondMoment.lean`.
 
+## 5d. R4 made concrete: the Hubbard dimer (statements approved 2026-11-29)
+
+Setting: four modes `(1↑, 1↓, 2↑, 2↓)`. Here `h = -t (c†_{1σ} c_{2σ} + h.c.)` (symmetric dimer, real `t ≠ 0`), and
+`V = U (n_{1↑} n_{1↓} + n_{2↑} n_{2↓})` (any real `U`). Throughout, `N = 2` (half filling) and `c = √(U² + 16t²)`.
+Bonding and antibonding orbitals are `b_σ = (c_{1σ} + c_{2σ})/√2` and `a_σ = (c_{1σ} - c_{2σ})/√2`. Checked
+symbolically (sympy, scratch script `r4sym.py`, not in the repository).
+
+- **R4.1 (spectrum and ground state).** The sector spectra are:
+  - `N = 1`: `±t`, each twice.
+  - `N = 2`: `(U - c)/2`, `0` (three times, the triplet), `U`, `(U + c)/2`.
+  - `N = 3`: `U ± t`, each twice.
+
+  The two-particle ground state is unique, `E₀ = (U - c)/2`, with an explicit singlet `Ψ₀`.
+- **R4.2 (Green's function).** In the bonding/antibonding basis `G` is diagonal, the same for both spins:
+  - `G_b(z) = (½ + 2t/c)/(z - (U/2 + t - c/2)) + (½ - 2t/c)/(z - (U/2 + t + c/2))`,
+  - `G_a(z) = (½ - 2t/c)/(z - (U/2 - t - c/2)) + (½ + 2t/c)/(z - (U/2 - t + c/2))`.
+
+  These are four distinct poles per spin with weights in `(0, 1)`, for a pure state.
+- **R4.3 (dynamical self-energy).** `Σ_b(z) = U/2 + (U²/4)/(z - (U/2 + 3t))` and
+  `Σ_a(z) = U/2 + (U²/4)/(z - (U/2 - 3t))`.
+  - For `U ≠ 0`, `Σ` is not static: the dimer is the smallest pure-state model with a dynamical self-energy (contrast
+    R3.1: on two modes a pure state has a static `Σ`).
+  - The poles of `Σ` (`U/2 ± 3t`) are not excitation energies of `H`.
+- **R4.4 (moments).** `Σ_HF = U/2` and `Σ₂ = U²/4 = U² n(1 - n)` with `n = ½`, an instance of S3 and D.2.
+- **R4.5 (gap, and C.1 applies).** `E₃⁰ + E₁⁰ - 2E₂⁰ = c - 2|t| ≥ 2|t| > 0` for every `U`. So by C.1, among all
+  Hermitian `h'` (4×4) whose `N = 2` ground levels have a gap, the dimer's `G` determines `h'` (it is `h`).
+- **R4.6 (numerics, optional, `scripts/`).** The asymmetric dimer (`ε₁ ≠ ε₂`), with GW, second Born and T-matrix
+  compared with the exact `G` (Romaniello, Guyot, Reining, J. Chem. Phys. **131**, 154111 (2009); Carrascal et al.,
+  J. Phys.: Condens. Matter **27**, 393001 (2015)). Measures:
+  - violations of the necessary conditions (S2, N1, S4/D.2 with `Σ₂`);
+  - whether the C.1 cut gives `tr γ = 2`;
+  - whether the effective `h` recovered by B.1 (`h = M₁ - Σ_HF[γ]`) matches.
+
+Lean plan:
+- **Generalization (cheap).** A general lemma computing `greenMat` from explicit eigen-decompositions: if
+  `c_j†Ψ = Σ_k α_{jk} φ_k` and `c_iΨ = Σ_l β_{il} χ_l`, with orthonormal eigenvectors `φ_k` (energies `E_k`) and `χ_l`
+  (energies `F_l`), then `G_ij(z) = Σ_k conj(α_{ik}) α_{jk}/(z - (E_k - E)) + Σ_l β_{il} conj(β_{jl})/(z - (E - F_l))`.
+  It avoids the abstract sector eigenbases and is reusable for any explicit model.
+- **Dimer.** Explicit vectors in `Fock 4` (16 entries); algebra with `c² = U² + 16t²`.
+- **Minimality and gap.** Lower bounds on the `N = 1`, `N = 3` sectors through the one-particle spectrum `±t` and
+  particle–hole. On `N = 2`, a sum-of-squares or explicit eigenbasis on the 6-dim sector.
+- **File.** `QM/Green/HubbardDimer.lean`.
+
 ## 6. Files and order of work
 
 | Order | Items | File | Depends on |
@@ -406,6 +449,7 @@ commit.
 | 2026-11-29 | A.3′(a)–(c) | done (`QM/Green/TwoModeFixedU.lean`: `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff`) |
 | 2026-11-29 | D.1–D.3 | done (`QM/Green/SecondMoment.lean`: `moment2_sub_sq`, `restOp_ham`, `posSemidef_sigma2`, `sigma2_eq_kV`, `tendsto_selfEnergy_second_kV`, `sigma2_eq_of_rdm`, `tendsto_selfEnergy_second_kV_ens`); D.1 holds for any Hermitian `H`; `Σ₂ = K_V[γ, Γ] - Σ_HF Σ_HF†` checked numerically for `M = 2–4` |
 | 2026-11-29 | C.2 | numerics done (`scripts/green_fixed_w_gap.py`): no counterexample to uniqueness; repulsion does not imply a gap (4-site Hubbard ring, pair binding, also with a strictly repulsive uniform term); non-convex points locally injective; see §5c C.2 |
+| 2026-11-29 | R4.1–R4.6 (§5d) and the general decomposition lemma | approved; Lean for the symmetric dimer, the asymmetric dimer numerically (R4.6) |
 
 ## Decisions needed from Miguel
 
@@ -413,3 +457,4 @@ commit.
 2. D6: which ensemble convention for degenerate ground states, (a), (b) or both?
 3. T3/T4 at T > 0: wait for B4 (Gibbs states) or do the T = 0 ensembles first? (Recommendation: T = 0 first.)
 4. §5c (fixed `W`): approve, change or reject A.1–A.5, B.0–B.3, C.1, D.1–D.3; C.2 is numerics only. Order of work.
+5. §5d (R4, Hubbard dimer): approve, change or reject R4.1–R4.6, and the general decomposition lemma.
