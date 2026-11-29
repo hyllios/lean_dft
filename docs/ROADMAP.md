@@ -112,7 +112,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - F2 ⬜ Lattice → continuum limits of HK/KS; thermodynamic limits.
 - F3 ⬜ Pure-state v-representability fails on open sets of densities (the original conjecture "generic densities are
   pure-state v-representable" is false; known from Penz–van Leeuwen 2021/2023). Formalize their criterion in the D4 Scope
-  framework, with exact small examples (plan in §6.6).
+  framework, with exact small examples (statements approved 2026-11-29; postponed; plan in §6.6).
 
 ## 4. Next steps (as of 2026-11-27)
 
@@ -120,7 +120,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 2. **A4++** spherical harmonics: stages A → B → C → D.
 3. **C1 remainder**, then **C2 + B4**, then C3.
 4. **A6** Kato cusp, Tiers 1–2.
-5. **F3** (statements to be approved): non-pure-state v-representability in `DFT/Scope`; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
+5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); first contact with Physlib about E1/E3.
 
 ## 5. How we work
