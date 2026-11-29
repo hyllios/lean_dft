@@ -71,8 +71,8 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - C1 🟡 Retarded Green's function, Lehmann representation, spectral function for an eigenstate. Remaining: Gibbs-state version
   (with B4), time-ordered and advanced functions, two-site Hubbard sanity theorem.
-- C2 🟡 Self-energy via Dyson's equation; Herglotz property (done, `QM/Green/SelfEnergy`); HF self-energy as the
-  large-|z| limit (open, S3).
+- C2 ✅ Self-energy via Dyson's equation; Herglotz property (`QM/Green/SelfEnergy`); HF self-energy of the exact γ as
+  the large-|z| limit (`QM/Green/HighFrequency`).
 - C3 ⬜ Galitskii–Migdal; Koopmans; quasiparticle poles.
 - C4 ⬜ Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as residues).
 - C5 ⬜ Coupling-constant expansion: convergent for small coupling in finite dimensions; Feynman rules at first and second order.

@@ -201,6 +201,7 @@ commit.
 | 2026-11-29 | D1–D6, O1–O3, S1–S2, N1–N2 | done (1ba2b31..bbb8998) |
 | 2026-11-29 | T1–T4 | done (`QM/Green/TwoMode.lean`) |
 | 2026-11-29 | **Correction**: T2(c) and T4 need `U ≥ 0`. For `U < 0` and `e₂ + U = e₁` the two poles merge, `G = (z - e₁)⁻¹` for every eigenvector `u`, and `h ↦ G` is not injective | approved |
+| 2026-11-29 | S3 | done (`QM/Green/HighFrequency.lean`: `sum_lehmannPole_smul_weight`, `tendsto_selfEnergy`) |
 | 2026-11-29 | **Refinement**: `IsVRepGreenEq V N G := ∃ h, IsVRepGreenEqBy V N h G` (same meaning; names the representing `h`) | approved |
 
 ## Decisions needed from Miguel

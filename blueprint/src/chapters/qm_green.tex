@@ -89,11 +89,23 @@
 \end{proof}
 
 \begin{theorem}[High-frequency limit of the self-energy]\label{thm:sigma-hf}
+  \lean{QM.Green.ann_mul_quartic, QM.Green.anticomm_cubic, QM.Green.anticomm_comm_ham,
+    QM.Green.expect_anticomm_ham, QM.Green.sum_lehmannPole_smul_weight_eq,
+    QM.Green.sum_lehmannPole_smul_weight, QM.Green.tendsto_lehmann_inv,
+    QM.Green.tendsto_selfEnergy}\leanok
   \uses{thm:herglotz}
   % Approved by Miguel 2026-11-26 (second half of the former thm:herglotz) and 2026-11-29 (S3).
-  For $H=h+V$ number-conserving and an $N$-particle eigenstate, $\sum_k\omega_kW_k=h+\Sigma_{\mathrm{HF}}[\gamma]$, and
-  $\Sigma(z)\to\Sigma_{\mathrm{HF}}[\gamma]$ (the Hartree--Fock self-energy) as $|z|\to\infty$.
+  For $H=h+V$ and a normalized eigenstate, $\sum_k\omega_kW_k=F(\gamma)=h+\Sigma_{\mathrm{HF}}[\gamma]$, the Fock matrix of the
+  exact one-body density matrix, and $\Sigma(i\eta)\to\Sigma_{\mathrm{HF}}[\gamma]$ as $\eta\to\infty$.
 \end{theorem}
+\begin{proof}\leanok
+  Completeness of the eigenbasis gives $\sum_k\omega_kW_{k,ij}=\langle\Psi|\{[c_i,H],c_j^\dagger\}|\Psi\rangle$. By the CAR,
+  $[c_i,H]=\sum_lh_{il}c_l+\tfrac12\sum V_{ab,cd}(\delta_{ia}c_b^\dagger c_dc_c-\delta_{ib}c_a^\dagger c_dc_c)$ and
+  $\{c_b^\dagger c_dc_c,c_j^\dagger\}=\delta_{cj}c_b^\dagger c_d-\delta_{dj}c_b^\dagger c_c$, so the anticommutator is a one-body
+  operator whose expectation value is $F(\gamma)_{ij}$ exactly. With $A(z)=zG(z)\to1$ and $z(A(z)-1)\to M_1=\sum_k\omega_kW_k$,
+  $z-G(z)^{-1}=A(z)^{-1}\,z(A(z)-1)\to M_1$ (the inverse is continuous at $1$ by the adjugate formula), so
+  $\Sigma=z-h-G^{-1}\to M_1-h$.
+\end{proof}
 
 \section{Representability of the Green's function}
 % Statements approved by Miguel 2026-11-29 (docs/proposals/green-representability-2026-11.md).
