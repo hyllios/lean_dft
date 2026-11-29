@@ -39,16 +39,119 @@
   convergence with $\int(1+s^2)^{-1}ds=\pi$), so $A=\sum_kW_k\,\delta_{\omega_k}$.
 \end{proof}
 
-\begin{definition}[Self-energy]\label{def:self-energy}
-  \uses{thm:lehmann}
-  $\Sigma(z) = G_0(z)^{-1} - G(z)^{-1}$ (Dyson equation).
+\begin{definition}[Free Green's function]\label{def:green-free}
+  \lean{QM.Green.greenFree, QM.Green.greenFree_eq_sum}\leanok
+  % Approved by Miguel 2026-11-29 (docs/proposals/green-representability-2026-11.md, D1).
+  For a Hermitian one-particle matrix $h$, $G_0(z)=(z-h)^{-1}=\sum_k u_ku_k^\dagger/(z-\lambda_k)$, where $hu_k=\lambda_ku_k$.
 \end{definition}
 
-\begin{theorem}[Herglotz property of the self-energy]\label{thm:herglotz}
-  \uses{def:self-energy}
-  $\operatorname{Im}\Sigma(z)\le 0$ for $\operatorname{Im}z>0$, and $\Sigma(z)\to\Sigma_\infty$ (the Hartree–Fock self-energy)
-  as $|z|\to\infty$.
+\begin{theorem}[Green's function of a one-body Hamiltonian]\label{thm:green-free}
+  \lean{QM.Green.greenMat_oneBody, QM.Green.heis_ann_anticomm, QM.Green.heis_annV_of_eigen,
+    QM.Green.ann_mul_oneBody, QM.Green.greenZ_eq_sum_of_greenRet}\leanok
+  \uses{def:green-ret, def:green-free}
+  % Approved by Miguel 2026-11-29 (O1).
+  Let $H=\sum_{ij}h_{ij}c_i^\dagger c_j$ with $h$ Hermitian. For every normalized state $\Psi$ (not only eigenstates)
+  and $\operatorname{Im}z>0$, $G(z)=(z-h)^{-1}$.
 \end{theorem}
+\begin{proof}\leanok
+  From the CAR, $c_aH=\sum_jh_{aj}c_j+Hc_a$, so for an eigenvector $hu=\lambda u$ the orbital annihilator $c(u)$ satisfies
+  $Hc(u)=c(u)(H-\lambda)$: it maps eigenvectors of $H$ with energy $E$ to eigenvectors with energy $E-\lambda$. Evaluating
+  on an eigenbasis of $H$ gives $e^{iHt}c(u)e^{-iHt}=e^{-i\lambda t}c(u)$. Expanding $c_i=\sum_k(u_k)_ic(u_k)$ and using
+  $\{c(u_k),c_j^\dagger\}=\overline{(u_k)_j}$ gives $\{c_i(t),c_j^\dagger\}=\sum_k(u_k)_i\overline{(u_k)_j}e^{-i\lambda_kt}$,
+  a multiple of the identity, so $G^R_{ij}(t)=-i\sum_k(u_k)_i\overline{(u_k)_j}e^{-i\lambda_kt}$ in every normalized state.
+  The Fourier--Laplace transform of each oscillation is $1/(z-\lambda_k)$.
+\end{proof}
+
+\begin{definition}[Self-energy]\label{def:self-energy}
+  \lean{QM.Green.selfEnergy, QM.Green.greenEns}\leanok
+  \uses{thm:lehmann, def:green-free}
+  $\Sigma(z) = G_0(z)^{-1} - G(z)^{-1} = (z-h)-G(z)^{-1}$ (Dyson equation). For an ensemble of states $\Psi_k$ with weights
+  $w_k$, $G=\sum_kw_kG[\Psi_k]$.
+\end{definition}
+
+\begin{theorem}[Invertibility and Herglotz property of the self-energy]\label{thm:herglotz}
+  \lean{QM.Green.isUnit_lehmann, QM.Green.posSemidef_imPart_inv_lehmann, QM.Green.lehmann_kadison,
+    QM.Green.isUnit_greenMat, QM.Green.isUnit_greenEns, QM.Green.posSemidef_neg_imPart_selfEnergy,
+    QM.Green.posSemidef_neg_imPart_selfEnergy_ens}\leanok
+  \uses{def:self-energy}
+  Let $G(z)=\sum_kW_k/(z-\omega_k)$ with $W_k\succeq0$, $\sum_kW_k=1$ and $\omega_k$ real (the Green's function of an
+  eigenstate, or of an ensemble of eigenstates, of a Hermitian $H$). For $\operatorname{Im}z>0$, $G(z)$ is invertible,
+  $\operatorname{Im}G(z)^{-1}\succeq\operatorname{Im}z$, and hence $-\operatorname{Im}\Sigma(z)\succeq0$ for every Hermitian $h$.
+\end{theorem}
+\begin{proof}\leanok
+  $-\operatorname{Im}G=\sum_k\operatorname{Im}z\,|z-\omega_k|^{-2}W_k\succeq\operatorname{Im}z/(1+\sum_l|z-\omega_l|^2)\cdot1$
+  is positive definite, so $Gx=0$ forces $x^\dagger(\operatorname{Im}G)x=\operatorname{Im}(x^\dagger Gx)=0$ and $x=0$.
+  With $a_k=(z-\omega_k)^{-1}$, the Kadison--Schwarz identity
+  $\sum_k|a_k|^2W_k-GG^\dagger=\sum_k(a_k-G)W_k(a_k-G)^\dagger\succeq0$ gives
+  $-\operatorname{Im}G\succeq\operatorname{Im}z\,GG^\dagger$, and
+  $\operatorname{Im}G^{-1}-\operatorname{Im}z=G^{-1}(-\operatorname{Im}G-\operatorname{Im}z\,GG^\dagger)G^{-\dagger}\succeq0$.
+  Finally $-\operatorname{Im}\Sigma=\operatorname{Im}G^{-1}-\operatorname{Im}z$ for Hermitian $h$.
+\end{proof}
+
+\begin{theorem}[High-frequency limit of the self-energy]\label{thm:sigma-hf}
+  \uses{thm:herglotz}
+  % Approved by Miguel 2026-11-26 (second half of the former thm:herglotz) and 2026-11-29 (S3).
+  For $H=h+V$ number-conserving and an $N$-particle eigenstate, $\sum_k\omega_kW_k=h+\Sigma_{\mathrm{HF}}[\gamma]$, and
+  $\Sigma(z)\to\Sigma_{\mathrm{HF}}[\gamma]$ (the Hartree--Fock self-energy) as $|z|\to\infty$.
+\end{theorem}
+
+\section{Representability of the Green's function}
+% Statements approved by Miguel 2026-11-29 (docs/proposals/green-representability-2026-11.md).
+
+\begin{definition}[Representable Green's functions]\label{def:green-rep}
+  \lean{QM.Green.IsNumConserving, QM.Green.IsNGround, QM.Green.IsNRepGreenPure, QM.Green.IsNRepGreen,
+    QM.Green.IsVRepGreen, QM.Green.IsVRepGreenEq}\leanok
+  \uses{def:self-energy}
+  $G$ is \emph{N-representable} if it is the Green's function of an $N$-particle eigenstate (pure), or of an ensemble of
+  them, of some Hermitian $H$ with $[H,\hat N]=0$. For a fixed two-body interaction $V$, $G$ is \emph{V-representable}
+  if it is the Green's function of an ensemble of $N$-particle ground states of $h+V$ for some Hermitian $h$; in the
+  equal-weight version the ensemble is the uniform mixture of an orthonormal basis of the whole $N$-particle ground
+  space.
+\end{definition}
+
+\begin{theorem}[Sector Lehmann representation; pole counting]\label{thm:green-sector}
+  \lean{QM.Green.apply_eq_zero_of_card_ne, QM.Green.sectorBasis, QM.Green.toFockCLM_sectorBasis,
+    QM.Green.sum_sectorBasis, QM.Green.inner_evol_eq_sector_sum, QM.Green.partVec, QM.Green.holeVec,
+    QM.Green.greenRet_eq_sector, QM.Green.greenMat_eq_sector, QM.Green.card_sector,
+    QM.Green.card_sector_pred}\leanok
+  \uses{def:green-rep, thm:lehmann}
+  Let $H$ be Hermitian and number-conserving and $\Psi$ an $N$-particle eigenstate with energy $E_0$. With orthonormal
+  eigenbases $\chi_a$ of the $(N+1)$-particle sector and $\chi_b$ of the $(N-1)$-particle sector (energies $E_a$, $E_b$),
+  $G(z)=\sum_a\frac{x_a^*x_a^T}{z-(E_a-E_0)}+\sum_b\frac{y_by_b^\dagger}{z-(E_0-E_b)}$ with $x_a(i)=\langle\chi_a|c_i^\dagger\Psi\rangle$
+  and $y_b(i)=\langle\chi_b|c_i\Psi\rangle$: at most $\binom M{N+1}$ particle and $\binom M{N-1}$ hole poles, each with a
+  rank-one weight.
+\end{theorem}
+\begin{proof}\leanok
+  $[H,\hat N]=0$ makes $H$ block diagonal in the particle number, so the eigenvectors of each block, extended by zero, are
+  eigenvectors of $H$ and complete in their sector. $c_j^\dagger\Psi$ lies in the $(N+1)$-particle sector and $c_i\Psi$ in
+  the $(N-1)$-particle sector; expand $e^{-iHt}$ on them as in the Lehmann representation.
+\end{proof}
+
+\begin{theorem}[Sum rules for the hole and particle parts]\label{thm:green-sumrules}
+  \lean{QM.Green.sum_hole_weight, QM.Green.sum_particle_weight}\leanok
+  \uses{thm:green-sector, def:rdm12}
+  For an $N$-particle state, $\sum_by_by_b^\dagger=\gamma^T$ and $\sum_ax_a^*x_a^T=1-\gamma^T$, where
+  $\gamma_{ij}=\langle c_i^\dagger c_j\rangle$.
+\end{theorem}
+\begin{proof}\leanok
+  Completeness in the sector gives $\sum_by_b(i)\overline{y_b(j)}=\langle c_j\Psi,c_i\Psi\rangle=\gamma_{ji}$ and
+  $\sum_a\overline{x_a(i)}x_a(j)=\langle c_i^\dagger\Psi,c_j^\dagger\Psi\rangle=\delta_{ij}-\gamma_{ji}$ by the CAR.
+\end{proof}
+
+\begin{theorem}[One mode: every representable Green's function is free]\label{thm:green-one-mode}
+  \lean{QM.Green.greenMat_add_const, QM.Green.twoBody_eq_zero_of_one_mode,
+    QM.Green.eq_oneBody_add_const_of_one_mode, QM.Green.isNRepGreen_one_mode,
+    QM.Green.isNRepGreenPure_one_mode, QM.Green.isVRepGreen_one_mode}\leanok
+  \uses{def:green-rep, thm:green-free}
+  With a single mode ($M=1$) every two-body operator vanishes and every Hermitian number-conserving $H$ is $\varepsilon n+c$.
+  Hence every N-representable Green's function (pure or ensemble) is $(z-\varepsilon)^{-1}$ for a real $\varepsilon$, and
+  every V-representable one is the free Green's function $(z-h)^{-1}$ of the $h$ that represents it.
+\end{theorem}
+\begin{proof}\leanok
+  $c^\dagger c^\dagger=0$ kills $c^\dagger c^\dagger cc$. The Fock space of one mode has the two configurations $\emptyset$ and
+  $\{0\}$; number conservation kills the off-diagonal entries and Hermiticity makes the diagonal real. A constant shift
+  multiplies $e^{-iHt}$ by a phase that cancels in $e^{iHt}c\,e^{-iHt}$. Conclude with Theorem~\ref{thm:green-free}.
+\end{proof}
 
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
