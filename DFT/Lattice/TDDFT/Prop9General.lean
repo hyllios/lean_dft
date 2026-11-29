@@ -145,34 +145,6 @@ theorem prop9_paper (t0 : ℝ) :
       simp [tdens, Qf, Nmat, occ4, ψsq, Matrix.mulVec, dotProduct, Matrix.diagonal_apply,
         Fin.sum_univ_succ] <;> norm_num
 
-/-- The library's `ft_theorem2_counterexample` is the instance a = 1, u = w: the same density and
-the same acceleration (and the same list of conjuncts, compare the statements). -/
-theorem prop9_library_case (t0 t : ℝ) :
-    ftDensU 1 wsq t0 t = ftDens t0 t ∧ ftAccU 1 wsq = ftAcc := by
-  constructor
-  · ext i; simp [ftDensU, ftAccU, ftDens, ftAcc]
-  · ext i; simp [ftAccU, ftAcc]
-
-/-- The library's `ft_theorem2_counterexample`, statement copied verbatim, derived from
-`prop9_general` with a = 1, u = w. -/
-theorem library_statement_from_general (t0 : ℝ) :
-    IsGroundState (hamN H0sq occ4 vsq0) ψsq ∧
-    (∀ t, HasDerivAt (ftDens t0) (fun i => (t - t0) * ftAcc i) t) ∧
-    (∀ t, HasDerivAt (fun s => fun i => (s - t0) * ftAcc i) ftAcc t) ∧
-    Continuous (fun _ : ℝ => ftAcc) ∧ (∑ i, ftAcc i = 0) ∧
-    (∀ i, ftDens t0 t0 i = tdens occ4 (ψsq, 0) i) ∧
-    (∀ i, tcur H0sq occ4 (ψsq, 0) i = (t0 - t0) * ftAcc i) ∧
-    ∀ (v : ℝ → Fin 4 → ℝ) (ψ : ℝ → (Fin 6 → ℝ) × (Fin 6 → ℝ)), ψ t0 = (ψsq, 0) →
-      ¬ ∀ᶠ t in 𝓝 t0, HasDerivAt ψ (schr H0sq occ4 (v t) (ψ t)) t ∧
-        ∀ i, tdens occ4 (ψ t) i = ftDens t0 t i := by
-  have hsum : ∑ i, wsq i = 0 := by simp [wsq, Fin.sum_univ_four]
-  have hww : ∑ i, wsq i * wsq i ≠ 0 := by simp [wsq, Fin.sum_univ_four]; norm_num
-  have hD : ftDensU 1 wsq t0 = ftDens t0 := funext fun t => (prop9_library_case t0 t).1
-  have hA : ftAccU 1 wsq = ftAcc := (prop9_library_case t0 t0).2
-  have h := prop9_general 1 wsq one_ne_zero hsum hww t0
-  rw [hD, hA, one_smul] at h
-  exact h
-
 /-- Why the counterexample needs ⟨w, u⟩ ≠ 0: for u = (1, −1, 1, −1), with ⟨w, u⟩ = 0 and Σu = 0, the
 force balance at ψsq is no obstruction, because u is in the range of K(ψsq) (K v = u for v = (1/20,
 0, 1/20, 0)). The argument projects the force balance on w, the zero mode of K; a change u without a
