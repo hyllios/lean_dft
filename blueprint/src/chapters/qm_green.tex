@@ -310,6 +310,35 @@
   state); the two sector weights are rank one and add up to $1$, so they are complementary orthogonal projectors.
 \end{proof}
 
+\begin{definition}[Lesser Green's function and first moment]\label{def:green-less}
+  \lean{QM.Green.greenLess, QM.Green.greenLess_zero, QM.Green.HasFirstMoment,
+    QM.Green.hasFirstMoment_lehmann}\leanok
+  \uses{def:green-rep}
+  % Approved by Miguel 2026-11-29 (B.0).
+  $G^<_{ij}(t)=i\langle\Psi|c_j^\dagger c_i(t)|\Psi\rangle$, so that $G^<_{ij}(0)=i\gamma_{ji}$. $G$ has first moment $M_1$ if
+  $i\eta\,(i\eta\,G(i\eta)-1)\to M_1$ as $\eta\to\infty$; a Lehmann sum $\sum_k W_k/(z-\omega_k)$ with $\sum_k W_k=1$ has
+  first moment $\sum_k\omega_kW_k$.
+\end{definition}
+
+\begin{theorem}[Fixed interaction: $G$ and $\gamma$ determine $h$]\label{thm:green-fixed-w-hk}
+  \lean{QM.Green.fockMat_eq_add, QM.Green.sum_smul_fockMat, QM.Green.hasFirstMoment_greenMat,
+    QM.Green.hasFirstMoment_greenEns, QM.Green.eq_of_hasFirstMoment, QM.Green.eq_of_greenEns_eq,
+    QM.Green.eq_of_greenMat_eq, QM.Green.hubH_green_not_injective}\leanok
+  \uses{def:green-less, thm:sigma-hf}
+  % Approved by Miguel 2026-11-29 (B.1-B.3).
+  Fix the interaction $V$. (B.1) If $G$ is the Green's function of an ensemble of normalized eigenstates of $h+V$ (any
+  energies, not necessarily ground states) with density matrix $\gamma$, then $h=M_1[G]-\Sigma_{\mathrm{HF}}^V[\gamma]$.
+  (B.2) Hence two such ensembles of $h+V$ and $h'+V$ with the same $G$ and the same $\gamma$ have $h=h'$. (B.3) $\gamma$ is
+  needed: on two modes with $U\ne0$, $c_1^\dagger|\emptyset\rangle$ for $h=\mathrm{diag}(0,A)$ and
+  $c_0^\dagger|\emptyset\rangle$ for $h'=\mathrm{diag}(U,A-U)$ (its ground state if $2U<A$) both have
+  $G=P_0/(z-U)+P_1/(z-A)$.
+\end{theorem}
+\begin{proof}\leanok
+  The first moment is $\sum_k\omega_kW_k=F(\gamma)=h+\Sigma_{\mathrm{HF}}[\gamma]$ (Theorem~\ref{thm:sigma-hf}), and
+  $F$ is affine in $\gamma$, so the same holds for ensembles. Limits are unique. For B.3 compare the two-mode formula of
+  Theorem~\ref{thm:green-hubbard-nondeg} for both states.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.

@@ -20,6 +20,7 @@ import QM.Finite.Riesz
 import QM.Finite.Schmidt
 import QM.Finite.States
 import QM.Green.Branches
+import QM.Green.FixedInteraction
 import QM.Green.Free
 import QM.Green.HighFrequency
 import QM.Green.Lehmann
