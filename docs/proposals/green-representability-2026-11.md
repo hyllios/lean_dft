@@ -437,6 +437,41 @@ Lean: `QM/Green/Uniqueness.lean`, on top of `FixedInteraction` (C.1: `greenEns_e
 `eq_of_sum_lt_of_trace`). U.3(a) needs the "every Lehmann pole of an ensemble has nonzero residue" fact, which
 holds for the merged pole set of `G`.
 
+## 5f. Mixed-pole competitors and a sharper test (statements approved 2026-11-29)
+
+U.3 excludes only pole-separated competitors. Two further tools need no separation.
+
+**Thread 1: the Hohenberg–Kohn inequality for `G`.** If `G` is the same, so is `M₁`. By B.1 this gives
+`h - h' = Σ_HF[γ' - γ]`. Adding the variational inequalities of the two ground states gives
+`0 ≤ ⟪h - h', γ' - γ⟫ = 2 Re pairForm(V, η, η)` with `η = γ' - γ` (`energy_eq_rdm`, `linear_eq_fockMat`).
+
+- **U.5 (HK inequality; no separation needed).** Fix `V` and `N`. Let `Ψ` be ensembles of `N`-particle ground states
+  of `h + V` (energy `E`) and `Ψ'` of `h' + V` (energy `E'`), with the same Green's function. Then
+  `0 ≤ Re pairForm(V, η, η)`, `η = γ' - γ`. If moreover `Re pairForm(V, η, η) ≤ 0`, every state of `Ψ'` with positive
+  weight has energy `E` under `h + V`. So if the ground state of `h + V` is strictly unique (every `N`-state with
+  energy `≤ E` is a phase multiple of `Ψ₀`), then `γ' = γ` and `h' = h`.
+- **U.6 (two modes, `U ≥ 0`, any `N`).** On two modes `pairForm(V, η, η) = U det η`, and `det η ≤ 0` for traceless `η`.
+  So for `U ≥ 0` the Green's function of a strictly unique ground state determines `h` against **every** ground-state
+  competitor, mixed poles included. This extends T2(c) to all `N` and all competitors. The `U < 0` counterexample
+  of T2 is exactly where `U det η > 0`.
+- **Limitation.** For the Hubbard dimer and ring, charge-transfer `η` makes `pairForm` positive, so U.5 alone does not
+  decide uniqueness there.
+
+**Thread 2: a sharper test than traces.** For on-site Hubbard interactions (modes `(site, spin)`) and a
+spin-diagonal `γ`, the rest operator of D is `R_{iσ} = U c_{iσ}(n̂_{iσ̄} - n_{iσ̄})`. Hence
+`(Σ₂)_{iσ,iσ} = U² ⟨(n̂_{iσ̄} - n_{iσ̄})²⟩ = U² n_{iσ̄}(1 - n_{iσ̄})`, which involves `γ` only. Since `Σ₂` is fixed by `G`,
+every competitor's diagonal densities satisfy `n'(1 - n') = n(1 - n)` orbital by orbital.
+
+- **U.7 (Lean).** The identity `diag Σ₂ = U² n_{σ̄}(1 - n_{σ̄})`, for on-site Hubbard interactions on any number of sites
+  and eigenstate ensembles with spin-diagonal `γ`. Corollary: two such ensembles with the same `G` have, orbital by
+  orbital, `n' = n` or `n' = 1 - n`.
+- **U.8 (numerics).** Non-convex ring with spin-symmetric perturbations (`N = 3`, gap `-0.014`). All 16 alternative hole
+  sets within `1e-6` of trace `N` pass the matrix bounds `0 ⪯ γ' ⪯ 1`. None passes the `Σ₂` condition: the true set
+  satisfies it to `3e-15`. Run more samples and record them in `scripts/green_uniqueness.py`.
+
+Lean: U.5, U.6 in `QM/Green/Uniqueness.lean` (needs `energy_eq_rdm`, `linear_eq_fockMat`); U.7 in
+`QM/Green/SecondMoment.lean` or a new `QM/Green/HubbardSigma2.lean`.
+
 ## 6. Files and order of work
 
 | Order | Items | File | Depends on |
@@ -492,6 +527,8 @@ commit.
 | 2026-11-29 | U.1–U.4 (§5e) | approved |
 | 2026-11-29 | U.1–U.3 | done (`QM/Green/Uniqueness.lean`: `rdm1Ens_eq_sum_res`, `eq_of_pole_separated`, `mem_candidates`, `eq_of_pole_separated_nested`, `eq_of_pole_separated_unique`) |
 | 2026-11-29 | U.4 | numerics done (`scripts/green_uniqueness.py`): the non-convex ring is pole-separated and satisfies U.3(b) in the explored neighbourhood, but the margin is tiny (many residues of trace 1e-8–1e-3): generic but ill-conditioned |
+| 2026-11-29 | U.5–U.8 (§5f) | approved |
+| 2026-11-29 | U.5–U.8 | done: U.5 `hk_green`, `eq_of_hk_green`; U.6 `hubbard_green_determines_h_all` (`QM/Green/Uniqueness.lean`); U.7 `sigma2_onsite_diag`, `sigma2_eq_of_greenMat_eq`, `density_of_greenMat_eq_onsite` for a general on-site interaction (partner involution) and single eigenstates (`QM/Green/HubbardSigma2.lean`); U.8 numerics in `scripts/green_uniqueness.py` (the `Σ₂` condition removes all near-`N` alternatives) |
 
 ## Decisions needed from Miguel
 
@@ -501,3 +538,4 @@ commit.
 4. §5c (fixed `W`): approve, change or reject A.1–A.5, B.0–B.3, C.1, D.1–D.3; C.2 is numerics only. Order of work.
 5. §5d (R4, Hubbard dimer): approve, change or reject R4.1–R4.6, and the general decomposition lemma.
 6. §5e (uniqueness beyond the gap): approve, change or reject U.1–U.4.
+7. §5f (mixed-pole competitors, sharper test): approve, change or reject U.5–U.8.

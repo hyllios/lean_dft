@@ -25,6 +25,7 @@ import QM.Green.FixedInteraction
 import QM.Green.Free
 import QM.Green.HighFrequency
 import QM.Green.HubbardDimer
+import QM.Green.HubbardSigma2
 import QM.Green.Lehmann
 import QM.Green.OneMode
 import QM.Green.Representability

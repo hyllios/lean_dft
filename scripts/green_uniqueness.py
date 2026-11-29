@@ -24,8 +24,13 @@ Findings (2026-11-29, six non-convex samples, gap -0.008 to -0.024):
     2e-8; the perturbation of the symmetric ring gives the formerly forbidden poles tiny weights), so 17-20
     alternative sets come within 1e-6 of N and the closest within 2e-8-2e-7. U.3(b) is generic, but as a
     practical test it needs more than traces (for example the matrix residues together with the D condition).
+  * U.8 (spin-symmetric perturbations, six samples, gap -0.005 to -0.018, doubly degenerate ground level, equal
+    weights): every alternative within 1e-6 of trace N (10-17 per sample) passes 0 <= gamma' <= 1, and none passes
+    the Sigma_2 condition diag Sigma_2 = U^2 n'(1 - n') (QM.Green.sigma2_onsite_diag), which the true hole set
+    satisfies to 1e-15. The matrix-level condition D removes the near-coincidences that the traces cannot. (The
+    Lean statement is for single eigenstates; the ensemble version follows from the same moments.)
 
-Usage: python3 scripts/green_uniqueness.py
+Usage: python3 scripts/green_uniqueness.py   (~5 min)
 """
 import importlib.util
 import itertools
@@ -89,6 +94,68 @@ def analyse(S, h, N, kmax=2):
                 small=int((tr < 1e-3).sum()), mintr=tr.min())
 
 
+def merged_matrix_poles(G, h, tol=1e-9):
+    """Distinct poles with their matrix residues and kinds."""
+    (pp, Wp), (ph, Wh), deg = G.poles(h)
+    pts = []
+    for p, W, k in [(p, W, "p") for p, W in zip(pp, Wp)] + [(p, W, "h") for p, W in zip(ph, Wh)]:
+        if np.trace(W).real < 1e-13:
+            continue
+        for q in pts:
+            if abs(q[0] - p) < tol:
+                q[1] = q[1] + W
+                q[2].add(k)
+                break
+        else:
+            pts.append([p, W.copy(), {k}])
+    pts.sort(key=lambda q: q[0])
+    return pts, deg
+
+
+def sigma2_filter(S, h, N, U, kmax=2):
+    """U.8: alternatives to the hole set with trace within 1e-6 of N, filtered by 0 <= gamma' <= 1 and by
+    diag Sigma_2 = U^2 n'_{partner}(1 - n'_{partner}) (QM.Green.sigma2_onsite_diag; modes 2*site + spin)."""
+    pts, deg = merged_matrix_poles(gap.Green(S, N), h)
+    tr = np.array([np.trace(W).real for _, W, _ in pts])
+    hole = [i for i, q in enumerate(pts) if "h" in q[2]]
+    part = [i for i, q in enumerate(pts) if "p" in q[2]]
+    M1 = sum(p * W for p, W, _ in pts)
+    S2 = sum(p * p * W for p, W, _ in pts) - M1 @ M1
+    partner = lambda i: i ^ 1
+
+    def d_defect(gT):
+        n = np.real(np.diag(gT.T))
+        return max(abs(S2[i, i].real - U ** 2 * n[partner(i)] * (1 - n[partner(i)])) for i in range(len(n)))
+
+    gam_true = sum(pts[i][1] for i in hole)
+    lo, hi = min(pts[i][0] for i in part), max(pts[i][0] for i in hole)
+    window = [i for i, q in enumerate(pts) if lo - 1e-12 <= q[0] <= hi + 1e-12]
+    outside = [i for i in range(len(pts)) if i not in window]
+    alts = psd = dpass = 0
+    for r in range(kmax + 1):
+        for flips in itertools.combinations(outside, r):
+            for q in range(len(window) + 1):
+                for sub in itertools.combinations(window, q):
+                    T = (set(hole) - set(window)) | set(sub)
+                    T ^= set(flips)
+                    if T == set(hole) or abs(tr[list(T)].sum() - N) > 1e-6:
+                        continue
+                    alts += 1
+                    g2 = sum(pts[i][1] for i in T)
+                    ev = np.linalg.eigvalsh((g2 + g2.conj().T) / 2)
+                    if ev.min() < -1e-10 or ev.max() > 1 + 1e-10:
+                        continue
+                    psd += 1
+                    if d_defect(g2) < 1e-10:
+                        dpass += 1
+    return dict(deg=deg, D_true=d_defect(gam_true), alts=alts, psd=psd, dpass=dpass)
+
+
+def spin_symmetric(rng, s):
+    X = rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4))
+    return np.kron(s * (X + X.conj().T) / 2, np.eye(2))
+
+
 def main():
     rng = np.random.default_rng(8)
     S, h0 = gap.hubbard_ring(4, 2.0)
@@ -107,6 +174,17 @@ def main():
               f"{r['sep']:.1e}, window {r['window']}, |tr S - N| {r['trueN']:.1e}, other trace-N sets "
               f"{r['alternatives']} (within 1e-6: {r['near']}), closest other |tr - N| {r['closest']:.1e}, "
               f"residue traces < 1e-3: {r['small']} (min {r['mintr']:.0e})")
+    print("U.8: spin-symmetric perturbations; alternatives within 1e-6 of trace N filtered by 0 <= g <= 1 and D")
+    rng = np.random.default_rng(3)
+    found = 0
+    while found < 6:
+        h = h0 + spin_symmetric(rng, 0.01)
+        if S.gap(h, N) >= 0:
+            continue
+        found += 1
+        r = sigma2_filter(S, h, N, 2.0)
+        print(f"  gap {S.gap(h, N):+.4f} (ground degeneracy {r['deg']}): D defect of the true set "
+              f"{r['D_true']:.0e}; alternatives {r['alts']}, pass 0<=g<=1 {r['psd']}, pass D {r['dpass']}")
 
 
 if __name__ == "__main__":

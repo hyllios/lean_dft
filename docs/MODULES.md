@@ -148,7 +148,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-57 modules, 20658 lines.
+58 modules, 21208 lines.
 
 ### `QM/`
 
@@ -196,6 +196,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.Free` | 247 | The free Green's function |
 | `QM.Green.HighFrequency` | 492 | The high-frequency limit of the self-energy |
 | `QM.Green.HubbardDimer` | 880 | The Hubbard dimer |
+| `QM.Green.HubbardSigma2` | 331 | The second moment for on-site interactions |
 | `QM.Green.Lehmann` | 268 | The Lehmann representation |
 | `QM.Green.OneMode` | 159 | One mode: every representable Green's function is free |
 | `QM.Green.Representability` | 425 | Representability of the one-body Green's function |
@@ -206,7 +207,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.TwoModeComplete` | 657 | The complete N-representable set of two modes |
 | `QM.Green.TwoModeEnsemble` | 241 | Two modes: what representability allows a self-energy to do |
 | `QM.Green.TwoModeFixedU` | 522 | Two modes at fixed `U`: the complete V-representable sets |
-| `QM.Green.Uniqueness` | 322 | Uniqueness beyond the gap |
+| `QM.Green.Uniqueness` | 541 | Uniqueness beyond the gap |
 
 ### `QM/ManyBody/`
 
@@ -643,4 +644,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 84220 lines of Lean.
+Total: 84770 lines of Lean.

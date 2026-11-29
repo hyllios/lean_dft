@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Green.FixedInteraction
+import QM.Green.TwoModeComplete
 
 /-!
 # Uniqueness beyond the gap
@@ -318,5 +319,223 @@ theorem eq_of_pole_separated_unique {V : Matrix (Fin M × Fin M) (Fin M × Fin M
     (fun k => (hens'.2.2 k).1) hG hγ⟩
 
 end Ensemble
+
+/-! ### U.5: the Hohenberg–Kohn inequality for the Green's function -/
+
+section HK
+
+variable {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {N : ℕ}
+
+/-- The pairing `⟪A, γ⟫ = Σ_ij A_ij γ_ij`. -/
+def pairing (A γ : Matrix (Fin M) (Fin M) ℂ) : ℂ := ∑ i, ∑ j, A i j * γ i j
+
+lemma pairing_sub_right (A γ γ' : Matrix (Fin M) (Fin M) ℂ) :
+    pairing A (γ - γ') = pairing A γ - pairing A γ' := by
+  simp only [pairing, Matrix.sub_apply, mul_sub, Finset.sum_sub_distrib]
+
+lemma pairing_neg_left (A γ : Matrix (Fin M) (Fin M) ℂ) : pairing (-A) γ = -pairing A γ := by
+  simp only [pairing, Matrix.neg_apply, neg_mul, Finset.sum_neg_distrib]
+
+lemma pairing_rdm1Ens {ι : Type*} [Fintype ι] (A : Matrix (Fin M) (Fin M) ℂ) (w : ι → ℝ)
+    (Ψ : ι → Fock M) : pairing A (rdm1Ens w Ψ) = ∑ k, (w k : ℂ) * pairing A (rdm1 (Ψ k)) := by
+  simp only [pairing, rdm1Ens, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  conv_rhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  conv_rhs => rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => by ring
+
+lemma fockMat_zero_sub (A B : Matrix (Fin M) (Fin M) ℂ) :
+    fockMat 0 V (A - B) = fockMat 0 V A - fockMat 0 V B := by
+  ext a b
+  simp only [fockMat, of_apply, Matrix.sub_apply, Matrix.zero_apply, zero_add, mul_sub,
+    Finset.sum_sub_distrib]
+
+/-- `⟨Φ, (h + V) Φ⟩ = ⟨Φ, (h' + V) Φ⟩ + ⟪h - h', γ_Φ⟫`. -/
+lemma inner_ham_eq (h h' : Matrix (Fin M) (Fin M) ℂ) (Φ : Fock M) :
+    inner ℂ Φ (toFockCLM (ham h V) Φ) =
+      inner ℂ Φ (toFockCLM (ham h' V) Φ) + pairing (h - h') (rdm1 Φ) := by
+  rw [energy_eq_rdm, energy_eq_rdm, pairing]
+  simp only [Matrix.sub_apply, sub_mul, Finset.sum_sub_distrib]
+  ring
+
+/-- The energy of an ensemble of normalized eigenstates of `h' + V` with energy `E'` under `h + V`.
+-/
+lemma ens_energy_cross {h h' : Matrix (Fin M) (Fin M) ℂ} {n : ℕ} {w : Fin n → ℝ}
+    {Ψ : Fin n → Fock M} {E' : ℝ} (hw1 : ∑ k, w k = 1) (hn : ∀ k, ‖Ψ k‖ = 1)
+    (hΨ : ∀ k, toFockCLM (ham h' V) (Ψ k) = (E' : ℂ) • Ψ k) :
+    ∑ k, w k * (inner ℂ (Ψ k) (toFockCLM (ham h V) (Ψ k))).re =
+      E' + (pairing (h - h') (rdm1Ens w Ψ)).re := by
+  have hk : ∀ k, (inner ℂ (Ψ k) (toFockCLM (ham h V) (Ψ k))).re =
+      E' + (pairing (h - h') (rdm1 (Ψ k))).re := by
+    intro k
+    rw [inner_ham_eq h h', hΨ, inner_smul_right, inner_self_eq_norm_sq_to_K, hn, add_re]
+    simp
+  simp only [hk, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, hw1, one_mul,
+    pairing_rdm1Ens, Complex.re_sum]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Complex.re_ofReal_mul]
+
+/-- The ground energy bounds the energy of any normalized ensemble of `N`-particle states. -/
+lemma le_ens_energy {h : Matrix (Fin M) (Fin M) ℂ} {E : ℝ} {Φ₀ : Fock M}
+    (hgr : IsNGround (ham h V) N Φ₀ E) {n : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M}
+    (hens : IsNEnsemble N w Ψ) :
+    E ≤ ∑ k, w k * (inner ℂ (Ψ k) (toFockCLM (ham h V) (Ψ k))).re := by
+  calc E = ∑ k, w k * E := by rw [← Finset.sum_mul, hens.2.1, one_mul]
+    _ ≤ _ := Finset.sum_le_sum fun k _ =>
+      mul_le_mul_of_nonneg_left (hgr.2.2 _ (hens.2.2 k)) (hens.1 k)
+
+/-- **U.5 (Hohenberg–Kohn inequality for `G`)**: with `V` fixed, ground-state ensembles of `h + V`
+(energy `E`) and of `h' + V` (energy `E'`) with the same Green's function satisfy `0 ≤ Re
+pairForm(V, η, η)`, `η = γ' - γ`; and if `Re pairForm(V, η, η) ≤ 0`, every state of the second
+ensemble with positive weight has energy `E` under `h + V`. No pole separation is assumed. -/
+theorem hk_green {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHermitian)
+    (hH' : (ham h' V).IsHermitian) {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : ℝ}
+    (hens : IsNEnsemble N w Ψ) (hgr : ∀ k, IsNGround (ham h V) N (Ψ k) E)
+    {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hgr' : ∀ k, IsNGround (ham h' V) N (Ψ' k) E')
+    (hG : ∀ z : ℂ, 0 < z.im → greenEns (ham h V) w Ψ z = greenEns (ham h' V) w' Ψ' z) :
+    0 ≤ (pairForm V (rdm1Ens w' Ψ' - rdm1Ens w Ψ) (rdm1Ens w' Ψ' - rdm1Ens w Ψ)).re ∧
+      ((pairForm V (rdm1Ens w' Ψ' - rdm1Ens w Ψ) (rdm1Ens w' Ψ' - rdm1Ens w Ψ)).re ≤ 0 →
+        ∀ k, 0 < w' k → (inner ℂ (Ψ' k) (toFockCLM (ham h V) (Ψ' k))).re = E) := by
+  have hpos : ∀ {m : ℕ} {v : Fin m → ℝ}, ∑ k, v k = 1 → 0 < m := fun {m} {v} h1 => by
+    rcases Nat.eq_zero_or_pos m with h0 | h0
+    · subst h0; simp at h1
+    · exact h0
+  set γ := rdm1Ens w Ψ
+  set γ' := rdm1Ens w' Ψ'
+  set η := γ' - γ
+  -- the first moments agree: h - h' = Σ_HF[η]
+  have hM := (hasFirstMoment_greenEns hH hens.2.1 (fun k => (hgr k).2.1)
+    (fun k => (hens.2.2 k).1)).unique ((hasFirstMoment_greenEns hH' hens'.2.1
+      (fun k => (hgr' k).2.1) (fun k => (hens'.2.2 k).1)).congr fun z hz => (hG z hz).symm)
+  rw [fockMat_eq_add, fockMat_eq_add (h := h')] at hM
+  have hdiff : h - h' = fockMat 0 V η := by
+    rw [fockMat_zero_sub, sub_eq_sub_iff_add_eq_add, hM, add_comm]
+  -- the two variational inequalities
+  have hA := (le_ens_energy (hgr ⟨0, hpos hens.2.1⟩) hens').trans_eq
+    (ens_energy_cross hens'.2.1 (fun k => (hens'.2.2 k).1) (fun k => (hgr' k).2.1))
+  have hB := (le_ens_energy (hgr' ⟨0, hpos hens'.2.1⟩) hens).trans_eq
+    (ens_energy_cross (h := h') hens.2.1 (fun k => (hens.2.2 k).1) (fun k => (hgr k).2.1))
+  have hsum : (pairing (h - h') γ').re + (pairing (h' - h) γ).re =
+      2 * (pairForm V η η).re := by
+    have e : h' - h = -(h - h') := by abel
+    rw [e, pairing_neg_left, neg_re, ← sub_eq_add_neg, ← Complex.sub_re, ← pairing_sub_right,
+      hdiff]
+    have := linear_eq_fockMat 0 V η η
+    simp only [Matrix.zero_apply, zero_mul, Finset.sum_const_zero, zero_add] at this
+    rw [pairing, ← this]
+    simp [Complex.add_re, two_mul]
+  refine ⟨by linarith, fun hneg k hk => ?_⟩
+  -- equality in the first variational inequality
+  have hE0 : ∑ j, w' j * ((inner ℂ (Ψ' j) (toFockCLM (ham h V) (Ψ' j))).re - E) = 0 := by
+    have : ∑ j, w' j * (inner ℂ (Ψ' j) (toFockCLM (ham h V) (Ψ' j))).re = E := by
+      have h1 := ens_energy_cross (h := h) hens'.2.1 (fun j => (hens'.2.2 j).1)
+        (fun j => (hgr' j).2.1)
+      linarith [le_ens_energy (hgr ⟨0, hpos hens.2.1⟩) hens']
+    simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hens'.2.1, one_mul, this,
+      sub_self]
+  have hnn : ∀ j ∈ Finset.univ, 0 ≤ w' j * ((inner ℂ (Ψ' j) (toFockCLM (ham h V) (Ψ' j))).re - E) :=
+    fun j _ => mul_nonneg (hens'.1 j)
+      (sub_nonneg.mpr ((hgr ⟨0, hpos hens.2.1⟩).2.2 _ (hens'.2.2 j)))
+  have := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hE0 k (Finset.mem_univ k)
+  rcases mul_eq_zero.mp this with h0 | h0
+  · exact absurd h0 hk.ne'
+  · linarith
+
+lemma rdm1_smul (c : ℂ) (Ψ : Fock M) : rdm1 (c • Ψ) = (star c * c) • rdm1 Ψ := by
+  ext i j
+  simp only [rdm1, map_smul, inner_smul_left, inner_smul_right, Matrix.smul_apply, smul_eq_mul,
+    Complex.star_def]
+  ring
+
+lemma rdm1Ens_single (Ψ : Fock M) : rdm1Ens ![(1 : ℝ)] ![Ψ] = rdm1 Ψ := by
+  simp [rdm1Ens]
+
+lemma greenEns_single' (H : FockOp M) (Ψ : Fock M) (z : ℂ) :
+    greenEns H ![(1 : ℝ)] ![Ψ] z = greenMat H Ψ z := by
+  simp [greenEns]
+
+/-- **U.5 (uniqueness)**: with `V` fixed, let `Ψ₀` be a strictly unique `N`-particle ground state of
+`h + V` (every normalized `N`-particle state with energy `≤ E` is a phase multiple of `Ψ₀`). If a
+ground-state ensemble of `h' + V` has the same Green's function and `Re pairForm(V, η, η) ≤ 0` with
+`η = γ' - γ₀`, then `γ' = γ₀` and `h' = h`. No pole separation is assumed. -/
+theorem eq_of_hk_green {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHermitian)
+    (hH' : (ham h' V).IsHermitian) {Ψ₀ : Fock M} {E : ℝ} (hgr : IsNGround (ham h V) N Ψ₀ E)
+    (huniq : ∀ Φ, IsNState N Φ → (inner ℂ Φ (toFockCLM (ham h V) Φ)).re ≤ E →
+      ∃ c : ℂ, Φ = c • Ψ₀)
+    {n' : ℕ} {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hgr' : ∀ k, IsNGround (ham h' V) N (Ψ' k) E')
+    (hneg : (pairForm V (rdm1Ens w' Ψ' - rdm1 Ψ₀) (rdm1Ens w' Ψ' - rdm1 Ψ₀)).re ≤ 0)
+    (hG : ∀ z : ℂ, 0 < z.im → greenMat (ham h V) Ψ₀ z = greenEns (ham h' V) w' Ψ' z) :
+    rdm1Ens w' Ψ' = rdm1 Ψ₀ ∧ h' = h := by
+  have hens0 : IsNEnsemble N ![(1 : ℝ)] ![Ψ₀] :=
+    ⟨fun _ => by simp, by simp, fun k => by fin_cases k; exact hgr.1⟩
+  have hgr0 : ∀ k, IsNGround (ham h V) N (![Ψ₀] k) E := fun k => by fin_cases k; exact hgr
+  have hG0 : ∀ z : ℂ, 0 < z.im →
+      greenEns (ham h V) ![(1 : ℝ)] ![Ψ₀] z = greenEns (ham h' V) w' Ψ' z :=
+    fun z hz => by rw [greenEns_single']; exact hG z hz
+  have hk := (hk_green hH hH' hens0 hgr0 hens' hgr' hG0).2 (by rwa [rdm1Ens_single])
+  have hγ : rdm1Ens w' Ψ' = rdm1 Ψ₀ := by
+    have hterm : ∀ k, (w' k : ℂ) • rdm1 (Ψ' k) = (w' k : ℂ) • rdm1 Ψ₀ := by
+      intro k
+      rcases (hens'.1 k).lt_or_eq with hpos | hzero
+      · obtain ⟨c, hc⟩ := huniq _ (hens'.2.2 k) (le_of_eq (hk k hpos))
+        rw [hc, rdm1_smul, phase_of_unit (hens'.2.2 k).1 hgr.1.1 hc, one_smul]
+      · rw [← hzero]; simp
+    rw [rdm1Ens]
+    simp only [hterm]
+    rw [← Finset.sum_smul, ← Complex.ofReal_sum, hens'.2.1, Complex.ofReal_one, one_smul]
+  refine ⟨hγ, (eq_of_greenEns_eq hH hH' hens0.2.1 (fun k => (hgr0 k).2.1)
+    (fun k => (hens0.2.2 k).1) hens'.2.1 (fun k => (hgr' k).2.1) (fun k => (hens'.2.2 k).1) hG0
+    (by rw [rdm1Ens_single, hγ])).symm⟩
+
+/-! ### U.6: two modes with `U ≥ 0` -/
+
+lemma pairForm_hubbardV (U : ℝ) (η : Matrix (Fin 2) (Fin 2) ℂ) :
+    pairForm (hubbardV U) η η = U * (η 0 0 * η 1 1 - η 0 1 * η 1 0) := by
+  simp [pairForm, hubbardV, Fin.sum_univ_two]
+  ring
+
+lemma re_pairForm_hubbardV_nonpos {U : ℝ} (hU : 0 ≤ U) {η : Matrix (Fin 2) (Fin 2) ℂ}
+    (hη : η.IsHermitian) (htr : η.trace = 0) : (pairForm (hubbardV U) η η).re ≤ 0 := by
+  have h00 : (starRingEnd ℂ) (η 0 0) = η 0 0 := by simpa using hη.apply 0 0
+  have h11 : (starRingEnd ℂ) (η 1 1) = η 1 1 := by simpa using hη.apply 1 1
+  have h10 : η 1 0 = (starRingEnd ℂ) (η 0 1) := by simpa using (hη.apply 1 0).symm
+  have hsum : η 0 0 + η 1 1 = 0 := by simpa [trace, Fin.sum_univ_two] using htr
+  have h11' : η 1 1 = -η 0 0 := by linear_combination hsum
+  have him : (η 0 0).im = 0 := Complex.conj_eq_iff_im.mp h00
+  rw [pairForm_hubbardV, h11', h10, Complex.re_ofReal_mul]
+  have : (η 0 0 * -η 0 0 - η 0 1 * (starRingEnd ℂ) (η 0 1)).re =
+      -((η 0 0).re ^ 2 + Complex.normSq (η 0 1)) := by
+    rw [Complex.mul_conj, Complex.sub_re, Complex.ofReal_re]
+    simp [Complex.mul_re, him]; ring
+  rw [this]
+  exact mul_nonpos_of_nonneg_of_nonpos hU (by nlinarith [Complex.normSq_nonneg (η 0 1)])
+
+lemma rdm1Ens_isHermitian {ι : Type*} [Fintype ι] (w : ι → ℝ) (Ψ : ι → Fock M) :
+    (rdm1Ens w Ψ).IsHermitian := by
+  rw [rdm1Ens, IsHermitian, conjTranspose_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [conjTranspose_smul, (rdm1_isHermitian _).eq, Complex.star_def, Complex.conj_ofReal]
+
+/-- **U.6 (two modes, `U ≥ 0`, any `N`)**: the Green's function of a strictly unique `N`-particle
+ground state of the Hubbard atom determines `h` against every ground-state ensemble of `h' + U n₀
+n₁`, mixed poles included. -/
+theorem hubbard_green_determines_h_all {U : ℝ} (hU : 0 ≤ U) {N : ℕ}
+    {h h' : Matrix (Fin 2) (Fin 2) ℂ} (hh : h.IsHermitian) (hh' : h'.IsHermitian)
+    {Ψ₀ : Fock 2} {E : ℝ} (hgr : IsNGround (hubH h U) N Ψ₀ E)
+    (huniq : ∀ Φ, IsNState N Φ → (inner ℂ Φ (toFockCLM (hubH h U) Φ)).re ≤ E →
+      ∃ c : ℂ, Φ = c • Ψ₀)
+    {n' : ℕ} {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock 2} {E' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hgr' : ∀ k, IsNGround (hubH h' U) N (Ψ' k) E')
+    (hG : ∀ z : ℂ, 0 < z.im → greenMat (hubH h U) Ψ₀ z = greenEns (hubH h' U) w' Ψ' z) :
+    h' = h := by
+  refine (eq_of_hk_green (V := hubbardV U) (hubH_isHermitian hh U) (hubH_isHermitian hh' U)
+    hgr huniq hens' hgr' ?_ hG).2
+  refine re_pairForm_hubbardV_nonpos hU ((rdm1Ens_isHermitian w' Ψ').sub (rdm1_isHermitian Ψ₀)) ?_
+  rw [trace_sub, trace_rdm1Ens hens', trace_rdm1 hgr.1, sub_self]
+
+end HK
 
 end QM.Green

@@ -74,6 +74,11 @@ into the open, drops one, or refutes a draft statement.
   trace `N` (`eq_of_pole_separated_unique`). On the non-convex Hubbard ring this holds, but with a margin of
   ~1e-8: many poles carry residues of trace 1e-8–1e-3, so other pole sets come within 1e-6 of `N`.
   `scripts/green_uniqueness.py`.
+- **The second moment repairs what the residue traces cannot.** For on-site interactions without partner
+  coherence, `diag Σ₂ = U² n(1-n)` involves only densities (`sigma2_onsite_diag`). On the non-convex ring, all
+  10–17 alternative hole sets per sample that match the trace `N` within 1e-6 violate it, while the true set
+  satisfies it to 1e-15. And on two modes with `U ≥ 0` a Hohenberg–Kohn inequality for `G` excludes even
+  competitors with mixed poles (`hubbard_green_determines_h_all`).
 
 ## Densities and representability
 

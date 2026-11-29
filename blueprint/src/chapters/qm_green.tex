@@ -500,6 +500,39 @@
   up to $\gamma^T$. For nested sets the difference of the residue sums is positive semidefinite with trace $N-N=0$.
 \end{proof}
 
+\begin{theorem}[Hohenberg–Kohn inequality for the Green's function]\label{thm:green-hk-inequality}
+  \lean{QM.Green.pairing, QM.Green.inner_ham_eq, QM.Green.ens_energy_cross, QM.Green.le_ens_energy,
+    QM.Green.hk_green, QM.Green.rdm1_smul, QM.Green.eq_of_hk_green, QM.Green.pairForm_hubbardV,
+    QM.Green.re_pairForm_hubbardV_nonpos, QM.Green.rdm1Ens_isHermitian,
+    QM.Green.hubbard_green_determines_h_all}\leanok
+  \uses{thm:green-fixed-w-hk, thm:green-uniqueness}
+  % Approved by Miguel 2026-11-29 (U.5, U.6).
+  With $V$ fixed, ground-state ensembles of $h+V$ and $h'+V$ with the same Green's function satisfy
+  $0\le\operatorname{Re}\,\mathrm{pairForm}(V,\eta,\eta)$, $\eta=\gamma'-\gamma$. If the right-hand side is $\le0$ and the
+  ground state of $h+V$ is strictly unique, then $\gamma'=\gamma$ and $h'=h$, with no assumption on the poles. On two
+  modes $\mathrm{pairForm}(V,\eta,\eta)=U\det\eta\le0$ for traceless $\eta$ and $U\ge0$: the Green's function of a strictly
+  unique ground state of the Hubbard atom determines $h$ against every ground-state competitor.
+\end{theorem}
+\begin{proof}\leanok
+  Same $G$ gives the same first moment, so $h-h'=\Sigma_{\mathrm{HF}}[\eta]$ (Theorem~\ref{thm:green-fixed-w-hk}); add the
+  two variational inequalities $E\le\langle H\rangle_{\Psi'}$ and $E'\le\langle H'\rangle_\Psi$.
+\end{proof}
+
+\begin{theorem}[Second moment for on-site interactions]\label{thm:sigma2-onsite}
+  \lean{QM.Green.onsiteV, QM.Green.sum_onsite, QM.Green.comm_ann_twoBody_onsite, QM.Green.fockMat_onsite,
+    QM.Green.numOp_idem, QM.Green.restOp_onsite, QM.Green.sigma2_onsite_diag,
+    QM.Green.sigma2_eq_of_greenMat_eq, QM.Green.density_of_greenMat_eq_onsite}\leanok
+  \uses{thm:sigma2-structure}
+  % Approved by Miguel 2026-11-29 (U.7).
+  For $V=U\sum_an_an_{p(a)}$ ($p$ an involution without fixed points) and an eigenstate with $\gamma_{a,p(a)}=0$, the rest
+  operator is $R_a=U(\hat n_{p(a)}-n_{p(a)})c_a$ and $(\Sigma_2)_{aa}=U^2n_{p(a)}(1-n_{p(a)})$. Since $\Sigma_2$ is fixed by
+  $G$, two such eigenstates with the same $G$ (and $U\ne0$) have $n'_a=n_a$ or $n'_a=1-n_a$ for every mode.
+\end{theorem}
+\begin{proof}\leanok
+  $[c_a,V]=U\hat n_{p(a)}c_a$, $\Sigma_{\mathrm{HF}}=U\operatorname{diag}(n_{p(a)})$; $\hat n$ commutes with $c_a$, so
+  $\{R_a,R_a^\dagger\}=U^2(\hat n-n)^2$ and $\langle(\hat n-n)^2\rangle=n(1-n)$ because $\hat n^2=\hat n$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.
