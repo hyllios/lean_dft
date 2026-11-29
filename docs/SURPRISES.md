@@ -26,6 +26,13 @@ into the open, drops one, or refutes a draft statement.
 
 ## Densities and representability
 
+- **Pure-state v-representability fails on open sets of densities** (lattice, 2026-11-29). Densities of degenerate
+  ground ensembles fill regions of full dimension, and pure states reach only part of each. How much degeneracy is needed
+  depends on the field: our `latticeScope` uses real states, and then two fermions on the triangle already fail
+  (`ρ = (2/3, 2/3, 2/3)` needs weights 1/3 on all three configurations, and no sign choice is orthogonal to the excited
+  state `(1, −1, 1)`); complex `H₀` fails at two-fold degeneracy (4 sites, 1 particle); real `H₀` with complex states
+  needs three-fold degeneracy. Known in the literature (Penz–van Leeuwen 2021, 2023; Levy 1982, Lieb 1983 had vague
+  arguments), but the original roadmap conjecture F3 had it the other way round. ROADMAP §6.6.
 - **An N-representable density that is not v-representable, for every N.** On a line,
   `ρ ∝ (1 − 2|x − ½|)²` (a squared tent, with a kink) is N-representable but not (ensemble) v-representable
   for continuous `v` and any continuous symmetric interaction, bosons or fermions. Ground-state densities

@@ -110,7 +110,9 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - F1 🟡 Semiclassical expansion of exchange (`../semiclassical-xc/`): coefficients 7/81, 8/81, 10/81 reproduced (all known);
   ours: the exact t-representation, shape universality, a rigorous proof. Next: Tier 1 in Lean, paper proof of Tier 2.
 - F2 ⬜ Lattice → continuum limits of HK/KS; thermodynamic limits.
-- F3 ⬜ Generic pure-state v-representability in lattice DFT (conjecture, high risk; plan in §6.6).
+- F3 ⬜ Pure-state v-representability fails on open sets of densities (the original conjecture "generic densities are
+  pure-state v-representable" is false; known from Penz–van Leeuwen 2021/2023). Formalize their criterion in the D4 Scope
+  framework, with exact small examples (plan in §6.6).
 
 ## 4. Next steps (as of 2026-11-27)
 
@@ -118,7 +120,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 2. **A4++** spherical harmonics: stages A → B → C → D.
 3. **C1 remainder**, then **C2 + B4**, then C3.
 4. **A6** Kato cusp, Tiers 1–2.
-5. Speculative: **F3** numerics first; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
+5. **F3** (statements to be approved): non-pure-state v-representability in `DFT/Scope`; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); first contact with Physlib about E1/E3.
 
 ## 5. How we work
@@ -186,10 +188,24 @@ sufficiency for free Hamiltonians; with `H` fixed, the first moment is tied to `
 Trap: do not impose removal poles below addition poles (that is convexity of `E(N)`, false in general; a counterexample
 Hamiltonian is a good sanity theorem). After C2, B4 and D4.
 
-### 6.6 F3 Generic pure-state v-representability (conjecture)
-For generic `H₀`, every density in the hypersimplex outside a null set is the density of a pure ground state of some `H(v)`;
-exceptions come from degeneracies (D4 gives only eigenstate representability). Tools: `DFT/Lattice/Generic`, `GenericHK`.
-First step: numerics on small lattices; the conjecture may be false.
+### 6.6 F3 Non-pure-state v-representable densities
+The original conjecture (generic `H₀`: every interior density is pure-state v-representable outside a null set) is **false**.
+Numerics (2026-11-29, small lattices M ≤ 6) and the literature agree:
+- Penz, van Leeuwen, J. Chem. Phys. 155, 244111 (2021), Sec. VI.C/E: the triangle (two fermions) and the cuboctahedron
+  (two fermions, 3-fold degeneracy, real `H₀`, complex states) as examples; Perron–Frobenius cases (one particle with
+  `h_ij ≤ 0`, chains) are fine.
+- Penz, van Leeuwen, Quantum 7, 918 (2023): degeneracy regions `D_R ⊆ D_C ⊆ D` (real pure, complex pure, ensemble);
+  Lemma 6 / Cor. 7: real `H₀`, degeneracy `g ≥ 3` and injective density map on the ground space (`κ = 0`) ⇒ the central
+  density and a neighbourhood *within the degeneracy region* are not pure-state v-representable. Degeneracy regions of
+  one class fill the full density dimension (their Eq. 32; Ullrich–Kohn 2002 corrected).
+Which degeneracy is needed depends on the field of states and of `H₀`: real states (our `latticeScope`) fail already at
+`g = 2` (two fermions on the triangle, `ρ = (2/3, 2/3, 2/3)`); complex `H₀` with complex states at `g = 2` (M = 4, N = 1);
+real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numerics: `scripts/f3/` (if kept).
+Plan: in `DFT/Scope`, (i) a pure ground state with the density of a ground ensemble of `v` is a ground state of `v`;
+(ii) rank criterion: if the density map is injective on Hermitian (resp. real symmetric) `g × g` matrices of the ground
+space and `g ≥ 2` (resp. `g ≥ 3` for real `H₀` with complex states), the central density and a neighbourhood in the
+degeneracy region are not pure-state v-representable; (iii) instances: triangle in `latticeScope`, the complex `M = 4`
+example, the cuboctahedron.
 
 ## Log
 - 2026-11-25: roadmap written; Physlib inspected. Decisions (Miguel): depend on Physlib; QM inside lean_dft as a second
