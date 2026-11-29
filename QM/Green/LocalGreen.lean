@@ -132,8 +132,8 @@ end Diag
 
 /-- Equal diagonals of `G` on the upper half plane give equal diagonal first moments. -/
 lemma diag_eq_of_hasFirstMoment {G G' : ℂ → Matrix (Fin M) (Fin M) ℂ}
-    {A B : Matrix (Fin M) (Fin M) ℂ} (hA : HasFirstMoment G A) (hB : HasFirstMoment G' B) (a : Fin M)
-    (hG : ∀ z : ℂ, 0 < z.im → G z a a = G' z a a) : A a a = B a a := by
+    {A B : Matrix (Fin M) (Fin M) ℂ} (hA : HasFirstMoment G A) (hB : HasFirstMoment G' B)
+    (a : Fin M) (hG : ∀ z : ℂ, 0 < z.im → G z a a = G' z a a) : A a a = B a a := by
   have h1 := (hA.apply_nhds a).apply_nhds a
   have h2 := (hB.apply_nhds a).apply_nhds a
   refine tendsto_nhds_unique (h1.congr' ?_) h2
