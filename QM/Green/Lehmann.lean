@@ -35,6 +35,7 @@ to the identity for a normalized `Ψ`.
 * `evol_apply_of_eigen`: `e^{-iHt} φ = e^{-iEt} φ` for an eigenvector.
 * `greenRet_eq_sum`: the Lehmann representation in time.
 * `greenZ_eq_sum` (**Lehmann representation**): `G(z) = Σ_k W_k / (z - ω_k)` for `Im z > 0`.
+* `greenZ_eq_sum_of_greenRet`: the transform of a finite sum of oscillations.
 * `lehmannWeight_posSemidef`, `sum_lehmannWeight`: the weights are positive semidefinite and add up
   to the identity.
 -/
@@ -180,35 +181,43 @@ theorem greenRet_eq_sum {H : FockOp M} (hH : H.IsHermitian) {Ψ : Fock M} {E₀ 
   rw [greenRet, ite_eq_left ht, Fintype.sum_sum_type, ← hT1, ← hT2, ← inner_add_right]
   simp only [heis, _root_.add_apply, mul_apply_eq_comp]
 
-/-- **The Lehmann representation**: for `Im z > 0`,
-`G_ij(z) = Σ_n ⟨Ψ|c_i|φ_n⟩⟨φ_n|c_j†|Ψ⟩ / (z - (E_n - E₀))`
-  `+ Σ_m ⟨Ψ|c_j†|φ_m⟩⟨φ_m|c_i|Ψ⟩ / (z + (E_m - E₀))`. -/
-theorem greenZ_eq_sum {H : FockOp M} (hH : H.IsHermitian) {Ψ : Fock M} {E₀ : ℝ}
-    (hΨ : toFockCLM H Ψ = (E₀ : ℂ) • Ψ) (i j : Fin M) {z : ℂ} (hz : 0 < z.im) :
-    greenZ H Ψ i j z = ∑ k, lehmannWeight hH Ψ k i j / (z - lehmannPole hH E₀ k) := by
-  have hre : ∀ k, (I * (z - lehmannPole hH E₀ k)).re < 0 := by
+/-- The Fourier–Laplace transform of a finite sum of oscillations: if
+`G^R_ij(t) = -i Σ_k w_k e^{-iω_k t}` for `t > 0`, then `G_ij(z) = Σ_k w_k / (z - ω_k)`
+for `Im z > 0`. -/
+theorem greenZ_eq_sum_of_greenRet {H : FockOp M} {Ψ : Fock M} {i j : Fin M} {ι : Type*}
+    [Fintype ι] (w : ι → ℂ) (ω : ι → ℝ)
+    (hG : ∀ t : ℝ, 0 < t → greenRet H Ψ i j t = -I * ∑ k, w k * Complex.exp (-I * (ω k : ℂ) * t))
+    {z : ℂ} (hz : 0 < z.im) : greenZ H Ψ i j z = ∑ k, w k / (z - ω k) := by
+  have hre : ∀ k, (I * (z - ω k)).re < 0 := by
     intro k; simp [Complex.mul_re]; linarith
-  have hne : ∀ k, I * (z - lehmannPole hH E₀ k) ≠ 0 := by
+  have hne : ∀ k, I * (z - ω k) ≠ 0 := by
     intro k h; have := hre k; rw [h] at this; simp at this
   have heq : Set.EqOn (fun t : ℝ => Complex.exp (I * z * t) * greenRet H Ψ i j t)
-      (fun t : ℝ => ∑ k, (-I * lehmannWeight hH Ψ k i j) *
-        Complex.exp (I * (z - lehmannPole hH E₀ k) * t)) (Set.Ioi 0) := by
+      (fun t : ℝ => ∑ k, (-I * w k) * Complex.exp (I * (z - ω k) * t)) (Set.Ioi 0) := by
     intro t ht
     simp only
-    rw [greenRet_eq_sum hH hΨ i j ht, Finset.mul_sum, Finset.mul_sum]
+    rw [hG t ht, Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
-    have : Complex.exp (I * z * t) * Complex.exp (-I * (lehmannPole hH E₀ k : ℂ) * t) =
-        Complex.exp (I * (z - lehmannPole hH E₀ k) * t) := by
+    have : Complex.exp (I * z * t) * Complex.exp (-I * (ω k : ℂ) * t) =
+        Complex.exp (I * (z - ω k) * t) := by
       rw [← Complex.exp_add]; ring_nf
     rw [← this]; ring
   rw [greenZ, setIntegral_congr_fun measurableSet_Ioi heq, integral_finsetSum]
   · refine Finset.sum_congr rfl fun k _ => ?_
     rw [integral_const_mul, integral_exp_mul_complex_Ioi (hre k), Complex.ofReal_zero, mul_zero,
       Complex.exp_zero]
-    have hz' : z - lehmannPole hH E₀ k ≠ 0 := fun h => hne k (by rw [h, mul_zero])
+    have hz' : z - ω k ≠ 0 := fun h => hne k (by rw [h, mul_zero])
     field_simp
   · intro k _
     exact (integrableOn_exp_mul_complex_Ioi (hre k) 0).const_mul _
+
+/-- **The Lehmann representation**: for `Im z > 0`,
+`G_ij(z) = Σ_n ⟨Ψ|c_i|φ_n⟩⟨φ_n|c_j†|Ψ⟩ / (z - (E_n - E₀))`
+  `+ Σ_m ⟨Ψ|c_j†|φ_m⟩⟨φ_m|c_i|Ψ⟩ / (z + (E_m - E₀))`. -/
+theorem greenZ_eq_sum {H : FockOp M} (hH : H.IsHermitian) {Ψ : Fock M} {E₀ : ℝ}
+    (hΨ : toFockCLM H Ψ = (E₀ : ℂ) • Ψ) (i j : Fin M) {z : ℂ} (hz : 0 < z.im) :
+    greenZ H Ψ i j z = ∑ k, lehmannWeight hH Ψ k i j / (z - lehmannPole hH E₀ k) :=
+  greenZ_eq_sum_of_greenRet _ _ (fun _ ht => greenRet_eq_sum hH hΨ i j ht) hz
 
 /-! ### The spectral weights -/
 
