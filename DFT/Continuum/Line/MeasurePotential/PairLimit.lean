@@ -287,7 +287,8 @@ variable {m : ℕ} {w : Cfg (m + 1) → ℝ}
 
 lemma integrable_rX (ρ : Measure ℝ) [IsMeas01 ρ] {X : Cfg (m + 1) → ℝ} (hX : Continuous X)
     {CX : ℝ} (hCX : ∀ x, |X x| ≤ CX) : Integrable (rX ρ X) vol01 := by
-  have hF : ∀ j : Fin (m + 1), Integrable (fun p : ℝ × ℝ => hP X j p.1 p.2) (ρ.prod vol01) :=
+  have hF : ∀ j : Fin (m + 1),
+      Integrable (fun p : ℝ × ℝ => hQ (fun x => X x ^ 2) j p.1 p.2) (ρ.prod vol01) :=
     fun j => integrable_bdd_cont (C := CX ^ 2) (continuous_hQ (hX.pow 2) j) fun p =>
       abs_hQ_le_of_forall (fun x => by
         rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (hCX x) 2) j _ _
