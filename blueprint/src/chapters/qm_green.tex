@@ -407,6 +407,40 @@
   ground-state $G$ with the roles of the poles exchanged ($P\to1-P$); in (c) $e\to e+U$, $\rho\to1-\rho$ flips $U$.
 \end{proof}
 
+\begin{theorem}[Structure of the second moment of the self-energy]\label{thm:sigma2-structure}
+  \lean{QM.Green.acomm, QM.Green.commAnn, QM.Green.moment1, QM.Green.moment2, QM.Green.restOp,
+    QM.Green.expectL_acomm_comm, QM.Green.moment1_isHermitian, QM.Green.moment2_eq,
+    QM.Green.moment2_sub_sq, QM.Green.posSemidef_expect_acomm, QM.Green.restOp_ham,
+    QM.Green.tendsto_selfEnergy_second_rest, QM.Green.posSemidef_sigma2}\leanok
+  \uses{thm:sigma-second}
+  % Approved by Miguel 2026-11-29 (D.1).
+  For a normalized eigenstate of a Hermitian $H$, with $R_i=[c_i,H]-\sum_k(M_1)_{ik}c_k$,
+  $M_2-M_1^2=(\langle\{R_i,R_j^\dagger\}\rangle)_{ij}\succeq0$. For $H=h+V$, $R_i=[c_i,V]-\sum_k\Sigma_{\mathrm{HF}}[\gamma]_{ik}c_k$
+  does not involve $h$, and $\Sigma(z)=\Sigma_{\mathrm{HF}}+\Sigma_2/z+o(1/z)$ with $\Sigma_2=M_2-M_1^2\succeq0$.
+\end{theorem}
+\begin{proof}\leanok
+  In an eigenstate $\langle\{[X,H],B\}\rangle=\langle\{X,[H,B]\}\rangle$, so $(M_2)_{ij}=\langle\{[c_i,H],[c_j,H]^\dagger\}\rangle$
+  and $(M_1)_{ij}=\langle\{c_i,[c_j,H]^\dagger\}\rangle$; expand $\{R_i,R_j^\dagger\}$ bilinearly. The matrix is a sum of two
+  Gram matrices.
+\end{proof}
+
+\begin{theorem}[$\Sigma_2$ through the one- and two-body density matrices]\label{thm:sigma2-rdm}
+  \lean{QM.Green.anticomm_cubic_ann, QM.Green.acomm_cubic_cubic, QM.Green.tExp, QM.Green.kBracket,
+    QM.Green.kV, QM.Green.expectL_acomm_commV, QM.Green.sigma2_eq_kV,
+    QM.Green.tendsto_selfEnergy_second_kV, QM.Green.sigma2_eq_of_rdm, QM.Green.kVLin,
+    QM.Green.kV_sum, QM.Green.tendsto_selfEnergy_second_kV_ens}\leanok
+  \uses{thm:sigma2-structure}
+  % Approved by Miguel 2026-11-29 (D.2, D.3).
+  For an eigenstate (or an ensemble of eigenstates of one $h+V$, $h$ Hermitian),
+  $\Sigma_2=K_V[\gamma,\Gamma]-\Sigma_{\mathrm{HF}}[\gamma]\Sigma_{\mathrm{HF}}[\gamma]^\dagger$, with $K_V$ an explicit
+  linear function of $\gamma$ and $\Gamma$. With $V$ fixed, a Green's function must therefore have $\Sigma_2$ of this form
+  for the density matrices of some state.
+\end{theorem}
+\begin{proof}\leanok
+  $\{c_b^\dagger c_dc_c,\,c_e^\dagger c_f^\dagger c_g\}$ normal-orders to $c^\dagger c$ and $c^\dagger c^\dagger cc$ terms (the
+  sextic terms cancel). For ensembles, $M_2=K_V+h^2+h\Sigma_{\mathrm{HF}}+\Sigma_{\mathrm{HF}}h$ is linear in $(\gamma,\Gamma)$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.

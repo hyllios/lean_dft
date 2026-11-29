@@ -26,6 +26,7 @@ import QM.Green.HighFrequency
 import QM.Green.Lehmann
 import QM.Green.OneMode
 import QM.Green.Representability
+import QM.Green.SecondMoment
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
 import QM.Green.TwoMode

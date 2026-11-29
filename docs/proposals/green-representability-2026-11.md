@@ -391,6 +391,7 @@ commit.
 | 2026-11-29 | A.1, A.2, A.4, A.5 | done (`QM/Green/TwoModeFixedU.lean`: `isVRepGreen_hubbard_iff`, `isVRepGreenEq_hubbard_iff`, `isVRepGreen_hubbard_two_iff`; `QM/Green/FixedInteraction.lean`: `isNRepGreen_zero_iff`, `isVRepGreen_zero_iff` for any `M`; A.5 gives `G = (z - h - U)⁻¹`) |
 | 2026-11-29 | **Correction**: A.3 as drafted is false in all three bullets; corrected statements A.3′ in §5c | approved |
 | 2026-11-29 | A.3′(a)–(c) | done (`QM/Green/TwoModeFixedU.lean`: `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff`) |
+| 2026-11-29 | D.1–D.3 | done (`QM/Green/SecondMoment.lean`: `moment2_sub_sq`, `restOp_ham`, `posSemidef_sigma2`, `sigma2_eq_kV`, `tendsto_selfEnergy_second_kV`, `sigma2_eq_of_rdm`, `tendsto_selfEnergy_second_kV_ens`); D.1 holds for any Hermitian `H`; `Σ₂ = K_V[γ, Γ] - Σ_HF Σ_HF†` checked numerically for `M = 2–4` |
 
 ## Decisions needed from Miguel
 
