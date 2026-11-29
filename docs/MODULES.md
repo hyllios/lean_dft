@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-40 modules, 7002 lines.
+42 modules, 8016 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -82,6 +82,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SturmLiouville.Injective` | 132 | The Green operator is injective |
 | `ForMathlib.Analysis.SturmLiouville.Kernel` | 177 | The Green kernel |
 | `ForMathlib.Analysis.SturmLiouville.Operator` | 243 | The Green operator on `L²(0, 1)`: compact and symmetric |
+| `ForMathlib.Analysis.SturmLiouville.Oscillation` | 593 | The Sturm oscillation theorem on `[0, 1]` |
+| `ForMathlib.Analysis.SturmLiouville.Prufer` | 421 | The Prüfer angle of `y'' = V y` |
 | `ForMathlib.Analysis.SturmLiouville.Solve` | 236 | Solving `y'' = W y` on `[0, 1]` |
 | `ForMathlib.Analysis.SturmLiouville.Sturm` | 225 | Sturm-type facts for the shooting solution on `[0, 1]` |
 
@@ -630,4 +632,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 77849 lines of Lean.
+Total: 78863 lines of Lean.
