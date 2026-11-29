@@ -39,9 +39,12 @@ Findings (2026-11-29; one-shot approximations on restricted HF, five parameter s
     gamma that builds its static part: one-shot non-self-consistency is detected by B.1;
   * GW (spin-summed bubble, which also screens the same-spin channel) keeps the particle-number cut but
     fails D already in the symmetric case (diag Sigma_2 off by 0.1-0.5) and B.1 when asymmetric;
-  * the T-matrix (this pp-ladder implementation) is Herglotz but fails the C.1 cut test: no cut between
-    poles has weight trace 2 (deviations 0.006-0.085), i.e. its G is not the Green's function of any gapped
-    two-particle ground state, whatever h; it also fails B.1 and D.
+  * the T-matrix (opposite-spin pp ladder, checked against the Matsubara implementation of
+    green_dimer_selfconsistent.py) keeps the particle-number cut, fails D badly (diag Sigma_2 off by up to
+    1.7 at U = 4, also in the symmetric case) and fails B.1 when asymmetric. (A first version of this script
+    had a sign error in the pp propagator and wrongly reported a failure of the C.1 cut.)
+  * all three one-shot approximations keep an exact particle-number cut (trace 2 below the gap): the C.1 cut
+    does not separate them here; B.1 detects non-self-consistency, D detects the wrong interaction channels.
   Caveats: one-shot only (self-consistent versions not explored here); the GW and T-matrix channels are one
   convention each, not unique.
 
@@ -141,25 +144,35 @@ def sigma_gw(eps, phi, U):
 
 
 def sigma_tmatrix(eps, phi, U):
-    """Opposite-spin pp ladder. pp-RPA in the basis {(1,1) pp pair, (0,0) hh pair} with metric diag(1,-1)."""
-    r11, r00 = phi[:, 1] ** 2, phi[:, 0] ** 2
-    A = np.array([[2 * eps[1] + U * r11 @ r11, U * r11 @ r00],
-                  [U * r00 @ r11, 2 * eps[0] + U * r00 @ r00]])
-    metric = np.diag([1.0, -1.0])
-    w, X = np.linalg.eig(np.linalg.solve(metric, A))
-    w, X = np.real(w), np.real(X)
+    """Opposite-spin particle-particle ladder, T = (1 + U phi_pp)^-1 U with
+    phi_pp(w) = -[r11 r11^T/(w - 2 eps_1) - r00 r00^T/(w - 2 eps_0)], r_aa(i) = phi_a(i)^2 (the Matsubara
+    convention of green_dimer_selfconsistent.py). Poles of T: eigenvalues of diag(E) + U R diag(sigma);
+    Sigma(z) = sum_m sum_c (f_c + n_B(Omega_m - 2mu)) (R_m o P_c)/(z - (Omega_m - eps_c)) at T = 0."""
+    r = [phi[:, 1] ** 2, phi[:, 0] ** 2]
+    E = np.array([2 * eps[1], 2 * eps[0]])
+    sig = np.array([1.0, -1.0])
+    R = np.array([[a @ b for b in r] for a in r])
+    Om = np.real(np.linalg.eigvals(np.diag(E) + U * R * sig[None, :]))
+    two_mu = eps[0] + eps[1]
+    phipp = lambda w: -sum(sig[q] * np.outer(r[q], r[q]) / (w - E[q]) for q in range(2))
+    Tc = lambda w: np.linalg.solve(np.eye(2) + U * phipp(w), U * np.eye(2)) - U * np.eye(2)
+    f = np.array([1.0, 0.0])
     ws, vs = [], []
-    for m in range(2):
-        x = X[:, m]
-        norm = x @ metric @ x
-        x = x / np.sqrt(abs(norm))
-        amp_pair = U * (x[0] * r11 + x[1] * r00)   # pair amplitude on the sites
-        if norm > 0:   # pp pole: the occupied hole line closes it, pole at w - eps_0
-            ws.append(w[m] - eps[0])
-            vs.append(amp_pair * phi[:, 0])
-        else:          # hh pole: the empty line closes it, pole at w - eps_1
-            ws.append(w[m] - eps[1])
-            vs.append(amp_pair * phi[:, 1])
+    for O in Om:
+        d = 1e-7j
+        Rm = (d * Tc(O + d)).real
+        nB = 0.0 if O > two_mu else -1.0
+        for c in range(2):
+            fac = f[c] + nB
+            if fac == 0:
+                continue
+            W = fac * Rm * np.outer(phi[:, c], phi[:, c])
+            lam, vec = np.linalg.eigh(W)
+            k = np.argmax(np.abs(lam))
+            ws.append(O - eps[c])
+            vs.append(np.sqrt(max(lam[k], 0.0)) * vec[:, k])
+            if lam[k] < -1e-12:
+                raise ValueError("negative self-energy residue: not Herglotz")
     return np.array(ws), np.array(vs)
 
 

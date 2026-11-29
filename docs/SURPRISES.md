@@ -62,9 +62,13 @@ into the open, drops one, or refutes a draft statement.
   repulsive interaction (`ε = 0.01`) can leave particle and hole poles interleaved. For generic random repulsive `V` on
   `M ≤ 6` modes the gap stayed above the lowest pair eigenvalue of `V`. `scripts/green_fixed_w_gap.py`.
 - **Representability tests separate approximations that agree on Herglotz.** On the asymmetric Hubbard dimer,
-  one-shot 2B, GW and T-matrix are all Herglotz with four poles. But only the T-matrix fails the particle-number
-  cut of C.1 (no cut carries weight exactly 2). All three fail the inversion `h = M₁ - Σ_HF[γ]` (B.1) once the
-  dimer is asymmetric, and GW fails `diag Σ₂ = U² n(1-n)` (D) even when symmetric. `scripts/green_hubbard_dimer.py`.
+  one-shot 2B, GW and T-matrix are all Herglotz, with four poles and an exact particle-number cut. But all three
+  fail the inversion `h = M₁ - Σ_HF[γ]` (B.1), because the `γ` under their poles is not the `γ` of their static
+  part. GW and T-matrix also fail `diag Σ₂ = U² n(1-n)` (D) even when symmetric. `scripts/green_hubbard_dimer.py`.
+- **Self-consistency buys representability, not accuracy.** On the Hubbard dimer, self-consistent 2B, GW and
+  T-matrix satisfy the inversion `h = M₁ - Σ_HF[γ]` (B.1) exactly, and their one-shot versions violate it when
+  the dimer is asymmetric. Yet one-shot 2B on Hartree–Fock is exact for the symmetric dimer, and self-consistency
+  moves 2B and GW away from the exact `G` (and over-polarizes the density). `scripts/green_dimer_selfconsistent.py`.
 
 ## Densities and representability
 
