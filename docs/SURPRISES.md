@@ -104,6 +104,11 @@ into the open, drops one, or refutes a draft statement.
   hypothesis, and Ψ = 0 satisfies all the others. Fixed with `0 < ∫ Ψ²` (2026-11-28).
 - **Removal poles need not lie below addition poles** in the Green's function: that would be convexity of
   `E(N)`, false in general (ROADMAP C7 trap).
+- **"Excited-state `G` is not V-representable" (A.3, 2026-11-29) is false.** For the Hubbard atom with one
+  particle, the `G` of the excited state of `h` is the ground-state `G` of another `h'` once the two poles swap
+  roles (B.3). The correct statement is `|a - b| ≥ U` (`isVRepGreen_pure_iff`); similarly a degenerate-level `G`
+  fixes only `|U|` (`isVRepGreen_deg_iff`), and R5 mixtures fail to be V-representable only when they have three or
+  more distinct poles (`not_isVRepGreen_of_three_poles`).
 
 ## Conventions and open points
 

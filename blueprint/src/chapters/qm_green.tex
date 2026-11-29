@@ -390,6 +390,23 @@
   only state is $c_0^\dagger c_1^\dagger|\emptyset\rangle$; its $G$ is free and its first moment is $F(1)=h+U$.
 \end{proof}
 
+\begin{theorem}[Two modes at fixed $U$: what is excluded]\label{thm:green-two-mode-vrep-limits}
+  \lean{QM.Green.res2, QM.Green.res_eq_res2, QM.Green.res2_eq_res2, QM.Green.two_pole_of_isVRepGreen,
+    QM.Green.one_sub_posSemidef_of_density, QM.Green.isVRepGreen_pure_iff,
+    QM.Green.not_isVRepGreen_of_three_poles, QM.Green.isVRepGreen_deg_iff}\leanok
+  \uses{thm:green-two-mode-vrep, thm:green-two-mode-complete}
+  % Approved by Miguel 2026-11-29 (A.3', replacing the false A.3).
+  One particle on two modes. (a) $P/(z-a)+(1-P)/(z-b)$ with $P$ rank one is V-representable at $U$ iff $|a-b|\ge U$.
+  (b) A Green's function with nonzero residues at three distinct points is V-representable for no $U$. (c) If $U\ne0$ and
+  $\rho$ is a density matrix with $\rho^2\ne\rho$, then $\rho/(z-e)+(1-\rho)/(z-e-U)$ is V-representable at $U'$ iff
+  $U'=\pm U$.
+\end{theorem}
+\begin{proof}\leanok
+  By Theorem~\ref{thm:green-two-mode-vrep} every V-representable $G$ has at most two poles, with residues $P,1-P$ (rank one)
+  or $\rho,1-\rho$ at $e,e+U$. Residues are unique; compare them point by point. In (a) the excited-state $G$ is the
+  ground-state $G$ with the roles of the poles exchanged ($P\to1-P$); in (c) $e\to e+U$, $\rho\to1-\rho$ flips $U$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.

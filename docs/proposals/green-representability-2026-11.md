@@ -390,6 +390,7 @@ commit.
 | 2026-11-29 | C.1 | done (`QM/Green/FixedInteraction.lean`: `eq_of_greenEns_eq_of_gap`); generalized from ground-state ensembles to any eigenstate ensembles whose levels share a gap `μ` (`IsChemGap`; `isChemGap_of_convex` gives the convexity form) |
 | 2026-11-29 | A.1, A.2, A.4, A.5 | done (`QM/Green/TwoModeFixedU.lean`: `isVRepGreen_hubbard_iff`, `isVRepGreenEq_hubbard_iff`, `isVRepGreen_hubbard_two_iff`; `QM/Green/FixedInteraction.lean`: `isNRepGreen_zero_iff`, `isVRepGreen_zero_iff` for any `M`; A.5 gives `G = (z - h - U)⁻¹`) |
 | 2026-11-29 | **Correction**: A.3 as drafted is false in all three bullets; corrected statements A.3′ in §5c | approved |
+| 2026-11-29 | A.3′(a)–(c) | done (`QM/Green/TwoModeFixedU.lean`: `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff`) |
 
 ## Decisions needed from Miguel
 

@@ -23,6 +23,11 @@ For the equal-weight ensemble (D) is restricted to `ρ = ½`.
 * `isVRepGreenEq_hubbard_iff` (**A.2**).
 * `greenMat_hubH_fullState`, `isVRepGreen_hubbard_two_iff` (**A.5**): with two particles the
   Green's function is `(z - h - U)⁻¹`, and every free Green's function occurs.
+* `isVRepGreen_pure_iff` (**A.3′(a)**): a pure two-pole `G` with poles `a, b` is V-representable at
+  `U` iff `|a - b| ≥ U`.
+* `not_isVRepGreen_of_three_poles` (**A.3′(b)**): three or more poles are never V-representable.
+* `isVRepGreen_deg_iff` (**A.3′(c)**): a degenerate-level `G` with `ρ` not a projector fixes `|U|`
+  but not its sign.
 -/
 
 namespace QM.Green
@@ -326,5 +331,192 @@ theorem isVRepGreen_hubbard_two_iff {U : ℝ} {G : ℂ → Matrix (Fin 2) (Fin 2
       exact isNGround_fullState (hubH_isHermitian hh U) (hubH_isNumConserving _ U)
     change _ = greenEns (hubH _ U) _ _ z
     rw [greenEns_single, greenMat_hubH_fullState hh U hz, sub_add_cancel, hG z hz]
+
+/-! ### A.3′: what the fixed-`U` sets exclude -/
+
+/-- The residue at `x` of `(z - p)⁻¹ A + (z - q)⁻¹ B`. -/
+noncomputable def res2 (p q : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) (x : ℝ) :
+    Matrix (Fin 2) (Fin 2) ℂ :=
+  (if p = x then A else 0) + (if q = x then B else 0)
+
+lemma sum_two_res (p q : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) (x : ℝ) :
+    ∑ l, (if ![p, q] l = x then (1 : ℂ) else 0) • ![A, B] l = res2 p q A B x := by
+  rw [Fin.sum_univ_two]
+  by_cases hp : p = x <;> by_cases hq : q = x <;> simp [res2, hp, hq]
+
+lemma res_eq_res2 {ι : Type*} [Fintype ι] {ω : ι → ℝ} {W : ι → Matrix (Fin 2) (Fin 2) ℂ}
+    {p q : ℝ} {A B : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : ∀ z : ℂ, 0 < z.im → ∑ k, (z - ω k)⁻¹ • W k = (z - p)⁻¹ • A + (z - q)⁻¹ • B) (x : ℝ) :
+    ∑ k, (if ω k = x then (1 : ℂ) else 0) • W k = res2 p q A B x := by
+  have := residue_eq_of_lehmann (ω' := ![p, q]) (W' := ![A, B])
+    (fun z hz => by rw [h z hz, Fin.sum_univ_two]; rfl) x
+  rw [this, sum_two_res]
+
+lemma res2_eq_res2 {p q p' q' : ℝ} {A B A' B' : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : ∀ z : ℂ, 0 < z.im → (z - p)⁻¹ • A + (z - q)⁻¹ • B = (z - p')⁻¹ • A' + (z - q')⁻¹ • B')
+    (x : ℝ) : res2 p q A B x = res2 p' q' A' B' x := by
+  have := res_eq_res2 (ω := ![p, q]) (W := ![A, B]) (p := p') (q := q') (A := A') (B := B')
+    (fun z hz => by rw [Fin.sum_univ_two]; exact h z hz) x
+  rw [← this, sum_two_res]
+
+lemma mem_of_res2_ne {p q x : ℝ} {A B : Matrix (Fin 2) (Fin 2) ℂ} (h : res2 p q A B x ≠ 0) :
+    x = p ∨ x = q := by
+  by_contra hc
+  push Not at hc
+  exact h (by simp [res2, Ne.symm hc.1, Ne.symm hc.2])
+
+lemma res2_left {p q : ℝ} (hpq : p ≠ q) (A B : Matrix (Fin 2) (Fin 2) ℂ) : res2 p q A B p = A := by
+  simp [res2, hpq.symm]
+
+lemma res2_right {p q : ℝ} (hpq : p ≠ q) (A B : Matrix (Fin 2) (Fin 2) ℂ) : res2 p q A B q = B := by
+  simp [res2, hpq]
+
+/-- Every V-representable `G` (one particle, fixed `U`) has at most two poles. -/
+lemma two_pole_of_isVRepGreen {U : ℝ} {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ}
+    (hG : IsVRepGreen (hubbardV U) 1 G) :
+    ∃ (p q : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ),
+      ∀ z : ℂ, 0 < z.im → G z = (z - p)⁻¹ • A + (z - q)⁻¹ • B := by
+  rcases isVRepGreen_hubbard_iff.mp hG with ⟨u, a, b, -, -, hGz⟩ | ⟨ρ, e, -, -, hGz⟩
+  · exact ⟨a, b, _, _, hGz⟩
+  · exact ⟨e, e + U, _, _, hGz⟩
+
+/-- `1 - ρ` is a density matrix with `ρ`. -/
+lemma one_sub_posSemidef_of_density {ρ : Matrix (Fin 2) (Fin 2) ℂ} (hρ : ρ.PosSemidef)
+    (htr : ρ.trace = 1) : (1 - ρ).PosSemidef := by
+  have hH : ρ.IsHermitian := hρ.isHermitian
+  set bN := hH.eigenvectorBasis
+  set u : Fin 2 → Fin 2 → ℂ := fun k => ⇑(bN k)
+  have hon : ∀ i j, star (u i) ⬝ᵥ u j = if i = j then 1 else 0 := by
+    intro i j
+    rw [← (orthonormal_iff_ite.mp bN.orthonormal) i j, EuclideanSpace.inner_eq_star_dotProduct,
+      dotProduct_comm]
+  have hu₁ : star (u 0) ⬝ᵥ u 0 = 1 := by simpa using hon 0 0
+  have hu₂ : star (u 1) ⬝ᵥ u 1 = 1 := by simpa using hon 1 1
+  have h12 : star (u 0) ⬝ᵥ u 1 = 0 := by simpa using hon 0 1
+  set μ := hH.eigenvalues
+  have hcomp := vecMulVec_add_vecMulVec_eq_one hu₁ hu₂ h12
+  have hspec : ρ = (μ 0 : ℂ) • vecMulVec (u 0) (star (u 0)) +
+      (μ 1 : ℂ) • vecMulVec (u 1) (star (u 1)) := by
+    calc ρ = ρ * (vecMulVec (u 0) (star (u 0)) + vecMulVec (u 1) (star (u 1))) := by
+          rw [hcomp, mul_one]
+      _ = _ := by
+          rw [mul_add, mul_vecMulVec, mul_vecMulVec, hH.mulVec_eigenvectorBasis,
+            hH.mulVec_eigenvectorBasis, ← Complex.coe_smul, ← Complex.coe_smul, smul_vecMulVec,
+            smul_vecMulVec]
+  have hμ : (μ 0 : ℂ) + μ 1 = 1 := by
+    rw [← htr, hspec, trace_add, trace_smul, trace_smul, trace_vecMulVec_self hu₁,
+      trace_vecMulVec_self hu₂]
+    simp
+  have h1 : 1 - ρ = (μ 1 : ℂ) • vecMulVec (u 0) (star (u 0)) +
+      (μ 0 : ℂ) • vecMulVec (u 1) (star (u 1)) := by
+    rw [hspec, ← hcomp]
+    have : (μ 1 : ℂ) = 1 - μ 0 := by linear_combination hμ
+    rw [this]; module
+  rw [h1]
+  exact ((posSemidef_vecMulVec_self_star _).smul (by exact_mod_cast hρ.eigenvalues_nonneg 1)).add
+    ((posSemidef_vecMulVec_self_star _).smul (by exact_mod_cast hρ.eigenvalues_nonneg 0))
+
+/-- **A.3′(a)**: a pure two-pole `G = P/(z - a) + (1 - P)/(z - b)` is V-representable at `U` iff
+`|a - b| ≥ U`. -/
+theorem isVRepGreen_pure_iff {U a b : ℝ} {u : Fin 2 → ℂ} (hu : star u ⬝ᵥ u = 1) :
+    IsVRepGreen (hubbardV U) 1
+        (fun z => (z - a)⁻¹ • vecMulVec u (star u) + (z - b)⁻¹ • (1 - vecMulVec u (star u))) ↔
+      U ≤ |a - b| := by
+  set P := vecMulVec u (star u)
+  have hP : P.trace = 1 := trace_vecMulVec_self hu
+  have hab := abs_sub_comm a b
+  have h1 := le_abs_self (a - b)
+  have h2 := neg_abs_le (a - b)
+  constructor
+  · intro hV
+    by_contra hlt
+    push Not at hlt
+    have hU : 0 < U := lt_of_le_of_lt (abs_nonneg _) hlt
+    have hin : ∀ {p q : ℝ} {A B : Matrix (Fin 2) (Fin 2) ℂ},
+        (∀ z : ℂ, 0 < z.im → (z - a)⁻¹ • P + (z - b)⁻¹ • (1 - P) = (z - p)⁻¹ • A + (z - q)⁻¹ • B) →
+        ∀ x, res2 p q A B x ≠ 0 → x = a ∨ x = b := fun hG x hx =>
+      mem_of_res2_ne (by rwa [res2_eq_res2 hG x])
+    rcases isVRepGreen_hubbard_iff.mp hV with ⟨u', a', b', hu', hab', hG'⟩ | ⟨ρ, e, hρ, htr, hG'⟩
+    · have hne : a' ≠ b' := by intro h; linarith
+      have hP' := trace_vecMulVec_self hu'
+      have ha' := hin hG' a' (by rw [res2_left hne]; exact ne_zero_of_trace_one hP')
+      have hb' := hin hG' b' (by rw [res2_right hne]; exact one_sub_ne_zero_of_trace_one hP')
+      rcases ha' with rfl | rfl <;> rcases hb' with rfl | rfl <;> first | exact hne rfl | linarith
+    · have hne : e ≠ e + U := by intro h; linarith
+      have he := hin hG' e (by rw [res2_left hne]; exact ne_zero_of_trace_one htr)
+      have heU := hin hG' (e + U) (by rw [res2_right hne]; exact one_sub_ne_zero_of_trace_one htr)
+      rcases he with rfl | rfl <;> rcases heU with h | h <;> linarith
+  · intro hle
+    have hperp := vecMulVec_add_vecMulVec_eq_one hu (perp_unit hu) (star_dotProduct_perp u)
+    have hQ : 1 - P = vecMulVec (perp u) (star (perp u)) := by rw [← hperp]; abel
+    apply isVRepGreen_hubbard_iff.mpr
+    by_cases hba : U < b - a
+    · exact Or.inl ⟨u, a, b, hu, by linarith, fun z _ => rfl⟩
+    by_cases hab' : U < a - b
+    · refine Or.inl ⟨perp u, b, a, perp_unit hu, by linarith, fun z _ => ?_⟩
+      rw [← hQ, sub_sub_cancel, add_comm]
+    · right
+      rcases abs_cases (a - b) with ⟨habs, -⟩ | ⟨habs, -⟩
+      · -- `a - b = U`
+        refine ⟨1 - P, b, one_sub_posSemidef_of_density (posSemidef_vecMulVec_self_star u) hP,
+          by rw [trace_sub, trace_one, hP]; simp; norm_num, fun z _ => ?_⟩
+        rw [sub_sub_cancel, show b + U = a by linarith, add_comm]
+      · -- `b - a = U`
+        exact ⟨P, a, posSemidef_vecMulVec_self_star u, hP, fun z _ => by
+          rw [show a + U = b by linarith]⟩
+
+/-- **A.3′(b)**: a Green's function with more than two distinct poles (nonzero residues at three
+distinct points) is V-representable (one particle) for no `U`. -/
+theorem not_isVRepGreen_of_three_poles {ι : Type*} [Fintype ι] {ω : ι → ℝ}
+    {W : ι → Matrix (Fin 2) (Fin 2) ℂ} {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ}
+    (hG : ∀ z : ℂ, 0 < z.im → G z = ∑ k, (z - ω k)⁻¹ • W k) {x₁ x₂ x₃ : ℝ} (h12 : x₁ ≠ x₂)
+    (h13 : x₁ ≠ x₃) (h23 : x₂ ≠ x₃)
+    (hr : ∀ x, x = x₁ ∨ x = x₂ ∨ x = x₃ → ∑ k, (if ω k = x then (1 : ℂ) else 0) • W k ≠ 0)
+    (U : ℝ) : ¬ IsVRepGreen (hubbardV U) 1 G := by
+  intro hV
+  obtain ⟨p, q, A, B, hpq⟩ := two_pole_of_isVRepGreen hV
+  have hmem : ∀ x, x = x₁ ∨ x = x₂ ∨ x = x₃ → x = p ∨ x = q := fun x hx =>
+    mem_of_res2_ne (by
+      rw [← res_eq_res2 (fun z hz => (hG z hz).symm.trans (hpq z hz)) x]; exact hr x hx)
+  rcases hmem x₁ (Or.inl rfl) with h1 | h1 <;> rcases hmem x₂ (Or.inr (Or.inl rfl)) with h2 | h2 <;>
+    rcases hmem x₃ (Or.inr (Or.inr rfl)) with h3 | h3 <;>
+    first | exact h12 (h1.trans h2.symm) | exact h13 (h1.trans h3.symm) |
+      exact h23 (h2.trans h3.symm)
+
+/-- **A.3′(c)**: if `U ≠ 0` and `ρ` is a density matrix that is not a projector, then
+`G = ρ/(z - e) + (1 - ρ)/(z - e - U)` is V-representable at `U'` iff `U' = ±U`: `G` determines
+`|U|` but not its sign. -/
+theorem isVRepGreen_deg_iff {U e : ℝ} (hU : U ≠ 0) {ρ : Matrix (Fin 2) (Fin 2) ℂ}
+    (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) (hproj : ρ * ρ ≠ ρ) (U' : ℝ) :
+    IsVRepGreen (hubbardV U') 1 (fun z => (z - e)⁻¹ • ρ + (z - ((e + U : ℝ) : ℂ))⁻¹ • (1 - ρ)) ↔
+      U' = U ∨ U' = -U := by
+  have hne : e ≠ e + U := by intro h; exact hU (by linarith)
+  constructor
+  · intro hV
+    rcases isVRepGreen_hubbard_iff.mp hV with ⟨u', a', b', hu', -, hG'⟩ | ⟨ρ', e', -, htr', hG'⟩
+    · exfalso
+      have hres := res2_eq_res2 hG' e
+      rw [res2_left hne] at hres
+      apply hproj
+      have hP := vecMulVec_mul_self hu'
+      rw [hres, res2]
+      split_ifs <;> simp [sub_mul, mul_sub, hP]
+    · have hin : ∀ x, res2 e' (e' + U') ρ' (1 - ρ') x ≠ 0 → x = e' ∨ x = e' + U' :=
+        fun x hx => mem_of_res2_ne hx
+      have he := hin e (by rw [← res2_eq_res2 hG' e, res2_left hne]; exact ne_zero_of_trace_one htr)
+      have heU := hin (e + U) (by
+        rw [← res2_eq_res2 hG' (e + U), res2_right hne]; exact one_sub_ne_zero_of_trace_one htr)
+      rcases he with h | h <;> rcases heU with h' | h'
+      · exact absurd (by linarith : U = 0) hU
+      · left; linarith
+      · right; linarith
+      · exact absurd (by linarith : U = 0) hU
+  · rintro (rfl | rfl)
+    · exact isVRepGreen_hubbard_iff.mpr (Or.inr ⟨ρ, e, hρ, htr, fun z _ => rfl⟩)
+    · refine isVRepGreen_hubbard_iff.mpr (Or.inr ⟨1 - ρ, e + U,
+        one_sub_posSemidef_of_density hρ htr,
+        by rw [trace_sub, trace_one, htr]; simp; norm_num, fun z _ => ?_⟩)
+      rw [sub_sub_cancel, show e + U + -U = e by ring]
+      exact add_comm _ _
 
 end QM.Green
