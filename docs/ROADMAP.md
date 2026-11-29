@@ -38,7 +38,7 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 
 | Track | Done | Open |
 |---|---|---|
-| A. Finite-dimensional QM | A1–A5, A4+ | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Sturm oscillation (statements pending approval) |
+| A. Finite-dimensional QM | A1–A5, A4+ | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Sturm oscillation (Tiers 1–2 done; Tier 3 optional) |
 | B. Many-body, finitely many modes | B1–B3, B3+ | B4 Gibbs/KMS, B5 Borland–Dennis and pinning (proposal) |
 | C. Green's functions | C1 for eigenstates | C1 rest, C2–C7 |
 | D. DFT | D0, D4, D5 | D1–D3 |
@@ -56,7 +56,10 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 - A4++ ⬜ Spherical harmonics (**statements approved 2026-11-26**; plan in §6.1).
 - A5 ✅ Ground states, configurations, Slater determinants, (anti)symmetrizers.
 - A6 ⬜ Kato cusp conditions, three tiers (plan in §6.2).
-- A7 ⬜ Sturm oscillation theorem (statements drafted in `blueprint/src/chapters/sturm.tex`, **pending approval**; plan in §6.3).
+- A7 ✅ Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
+  Tier 1 ✅ Jacobi matrices (`ForMathlib/LinearAlgebra/Matrix/Jacobi`) and the open chain (`DFT/Lattice/Basic/Chain`).
+  Tier 2 ✅ Sturm–Liouville on `[0, 1]` via the Prüfer angle (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`).
+  Tier 3 (Courant's nodal theorem) optional, not started.
 
 ### B. Many-body theory with finitely many modes (`QM/ManyBody`, `QM/Thermal`)
 - B1 ✅ Fock space with Jordan–Wigner signs, CAR, number operator, particle–hole, bridges to the lattice and spin code.
@@ -113,16 +116,17 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - F1 🟡 Semiclassical expansion of exchange (`../semiclassical-xc/`): coefficients 7/81, 8/81, 10/81 reproduced (all known);
   ours: the exact t-representation, shape universality, a rigorous proof. Next: Tier 1 in Lean, paper proof of Tier 2.
 - F2 ⬜ Lattice → continuum limits of HK/KS; thermodynamic limits.
-- F3 ⬜ Generic pure-state v-representability in lattice DFT (conjecture, high risk; plan in §6.6).
+- F3 ⬜ Pure-state v-representability fails on open sets of densities (the original conjecture "generic densities are
+  pure-state v-representable" is false; known from Penz–van Leeuwen 2021/2023). Formalize their criterion in the D4 Scope
+  framework, with exact small examples (statements approved 2026-11-29; postponed; plan in §6.6).
 
 ## 4. Next steps (as of 2026-11-27)
 
-1. **A7** Sturm oscillation: approve the statements, then Tier 1 (Jacobi matrices) and Tier 2 (Prüfer angle).
-2. **A4++** spherical harmonics: stages A → B → C → D.
-3. **B4** (`docs/proposals/b4-gibbs-2026-11.md`), then **C1 remainder + C2 + C7** as in
-   `docs/proposals/green-representability-2026-11.md` (approved 2026-11-29), then C3.
-4. **A6** Kato cusp, Tiers 1–2.
-5. Speculative: **F3** numerics first; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
+1. **A4++** spherical harmonics: stages A → B → C → D.
+2. **C1 remainder**, then **B4** (`docs/proposals/b4-gibbs-2026-11.md`, approved, deferred), then C3. C2 and C7 are
+   largely done on the branch `green-representability` (`docs/proposals/green-representability-2026-11.md`).
+3. **A6** Kato cusp, Tiers 1–2.
+4. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); first contact with Physlib about E1/E3.
 
 ## 5. How we work
@@ -164,15 +168,16 @@ integrals, associated Legendre functions) in `ForMathlib`; physics in `QM/Angula
 - Tier 3: Kato's theorem (1957) for N-electron Coulomb eigenfunctions; needs elliptic regularity, sphere integrals (E6,
   A4++) and the Coulomb domain (E3). Research scale, possibly with Physlib.
 
-### 6.3 A7 Sturm oscillation (statements in `sturm.tex`, pending approval)
+### 6.3 A7 Sturm oscillation (statements in `sturm.tex`, approved 2026-11-29)
 In 1D the eigenvalues are simple and the n-th eigenfunction has exactly n nodes (in higher dimensions only Courant's bound).
-- Tier 1 (`ForMathlib`/`QM/Finite`): a Jacobi matrix with negative off-diagonal entries has simple eigenvalues, and its n-th
+- Tier 1 ✅ (`ForMathlib/LinearAlgebra/Matrix/Jacobi`, `DFT/Lattice/Basic/Chain`): a Jacobi matrix with negative off-diagonal entries has simple eigenvalues, and its n-th
   eigenvector has nonzero end entries and exactly n sign changes (Sturm sequences of leading minors). Also gives the nodal
   structure of the lattice chain.
-- Tier 2 (`ForMathlib/Analysis/SturmLiouville/`): `-ψ'' + Wψ = Eψ` on `[0, 1]`, Dirichlet, `W` continuous: simplicity,
-  positive ground state, interlacing zeros, the n-th eigenfunction has exactly n simple zeros in `(0, 1)`. Route: Prüfer angle,
-  increasing in `E`, eigenvalues where `θ(1; E) = (n+1)π`; reuses `SturmLiouville/{Solve,Sturm,Expand,Eigen}`. Needs continuous
-  dependence of the shooting solution on `E`.
+- Tier 2 ✅ (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`): `-ψ'' + Wψ = Eψ` on `[0, 1]`, Dirichlet, `W`
+  continuous: simplicity, interlacing zeros (for any two eigenvalues `E < E'`), the n-th eigenfunction has exactly n simple
+  zeros in `(0, 1)`. The Prüfer angle is defined as the solution of its own Lipschitz ODE; the polar form is recovered
+  afterwards, so no argument lifting is needed. Positivity of the ground state is the case n = 0 (no zero in `(0, 1)`) and
+  is not stated separately.
 - Tier 3 (optional): Courant's nodal theorem on `H¹₀(0, 1)`.
 
 ### 6.4 B5 Borland–Dennis and pinning (proposal)
@@ -190,10 +195,32 @@ sufficiency for free Hamiltonians; with `H` fixed, the first moment is tied to `
 Trap: do not impose removal poles below addition poles (that is convexity of `E(N)`, false in general; a counterexample
 Hamiltonian is a good sanity theorem). After C2, B4 and D4.
 
-### 6.6 F3 Generic pure-state v-representability (conjecture)
-For generic `H₀`, every density in the hypersimplex outside a null set is the density of a pure ground state of some `H(v)`;
-exceptions come from degeneracies (D4 gives only eigenstate representability). Tools: `DFT/Lattice/Generic`, `GenericHK`.
-First step: numerics on small lattices; the conjecture may be false.
+### 6.6 F3 Non-pure-state v-representable densities
+The original conjecture (generic `H₀`: every interior density is pure-state v-representable outside a null set) is **false**.
+Numerics (2026-11-29, small lattices M ≤ 6) and the literature agree:
+- Penz, van Leeuwen, J. Chem. Phys. 155, 244111 (2021), Sec. VI.C/E: the triangle (two fermions) and the cuboctahedron
+  (two fermions, 3-fold degeneracy, real `H₀`, complex states) as examples; Perron–Frobenius cases (one particle with
+  `h_ij ≤ 0`, chains) are fine.
+- Penz, van Leeuwen, Quantum 7, 918 (2023): degeneracy regions `D_R ⊆ D_C ⊆ D` (real pure, complex pure, ensemble);
+  Lemma 6 / Cor. 7: real `H₀`, degeneracy `g ≥ 3` and injective density map on the ground space (`κ = 0`) ⇒ the central
+  density and a neighbourhood *within the degeneracy region* are not pure-state v-representable. Degeneracy regions of
+  one class fill the full density dimension (their Eq. 32; Ullrich–Kohn 2002 corrected).
+Which degeneracy is needed depends on the field of states and of `H₀`: real states (our `latticeScope`) fail already at
+`g = 2` (two fermions on the triangle, `ρ = (2/3, 2/3, 2/3)`); complex `H₀` with complex states at `g = 2` (M = 4, N = 1);
+real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numerics: `scripts/f3/`, `scripts/data/f3/`.
+Statements (**approved 2026-11-29**, Lean names proposed), `S : Scope 𝕜 d m`, ground space of `S.ham v` with orthonormal
+basis `Φ : Fin g → (d → 𝕜)`, `gsDens Φ i k l = ⟨Φ k, B_i Φ l⟩`, `D(v) = dens '' {Γ | IsEnsGS v Γ}`:
+- F3.1 `IsPureVRep ρ := ∃ v ψ, IsGS v ψ ∧ densPure ψ = ρ`; `IsEnsVRep` with `IsEnsGS`, `dens`.
+- F3.2 `IsEnsGS v Γ → IsGS v' ψ → densPure ψ = dens Γ → IsGS v ψ`.
+- F3.3 (any `𝕜`) `g ≥ 2` and `A ↦ (i ↦ Re tr(A · gsDens Φ i))` injective on Hermitian `g × g` matrices ⇒ the central
+  density `ρ̄ = (1/g) Σ_k densPure (Φ k)` is ensemble but not pure-state v-representable, and `∃ ε > 0` such that no
+  `ρ ∈ D(v)` with `‖ρ − ρ̄‖ < ε` is pure-state v-representable.
+- F3.4 (`𝕜 = ℂ`, `B_i` and `Φ k` real) `g ≥ 3` and injective on real symmetric matrices ⇒ the same (Penz–van Leeuwen Cor. 7).
+- F3.5 instances: (a) triangle, two fermions, `latticeScope` (real states), `ρ* = (2/3, 2/3, 2/3)` and an open set of the
+  density plane; (b) M = 4, N = 1, complex Gaussian-integer `H₀`, an open set; (c) the cuboctahedron (Penz–van Leeuwen 2021
+  Sec. VI.E) as an instance of F3.4.
+Note: Penz–van Leeuwen's neighbourhood is within `D(v)`; (a) and (b) have full-dimensional `D(0)`, so they give open sets
+of the density domain.
 
 ## Log
 - 2026-11-25: roadmap written; Physlib inspected. Decisions (Miguel): depend on Physlib; QM inside lean_dft as a second
@@ -208,3 +235,5 @@ First step: numerics on small lattices; the conjecture may be false.
 - 2026-11-29: C7 made concrete: representability of G in one- and two-mode models (one-point model, Hubbard atom),
   `docs/proposals/green-representability-2026-11.md`, statements approved. B4 moved first; its statements are in
   `docs/proposals/b4-gibbs-2026-11.md` (pending approval).
+- 2026-11-29: A7 statements approved. A7 Tier 1 done: Jacobi matrices have simple spectrum, nonzero end entries, and the
+  `k`-th eigenvector has `k` sign changes (`Matrix.IsJacobi`); the open-chain Hamiltonian is Jacobi.

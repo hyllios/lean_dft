@@ -82,6 +82,13 @@ into the open, drops one, or refutes a draft statement.
 
 ## Densities and representability
 
+- **Pure-state v-representability fails on open sets of densities** (lattice, 2026-11-29). Densities of degenerate
+  ground ensembles fill regions of full dimension, and pure states reach only part of each. How much degeneracy is needed
+  depends on the field: our `latticeScope` uses real states, and then two fermions on the triangle already fail
+  (`ρ = (2/3, 2/3, 2/3)` needs weights 1/3 on all three configurations, and no sign choice is orthogonal to the excited
+  state `(1, −1, 1)`); complex `H₀` fails at two-fold degeneracy (4 sites, 1 particle); real `H₀` with complex states
+  needs three-fold degeneracy. Known in the literature (Penz–van Leeuwen 2021, 2023; Levy 1982, Lieb 1983 had vague
+  arguments), but the original roadmap conjecture F3 had it the other way round. ROADMAP §6.6.
 - **An N-representable density that is not v-representable, for every N.** On a line,
   `ρ ∝ (1 − 2|x − ½|)²` (a squared tent, with a kink) is N-representable but not (ensemble) v-representable
   for continuous `v` and any continuous symmetric interaction, bosons or fermions. Ground-state densities
@@ -109,6 +116,21 @@ into the open, drops one, or refutes a draft statement.
   (`integral_mul_eq_of_forall_C01`, 2026-11-28).
 - **`isWDN_tens` does not need continuous factors** (tensor products of H¹ functions on [0,1]); the hypothesis
   was dropped when the Dirichlet and Neumann versions were merged into `isWDT_tens` (2026-11-28).
+
+- **Sturm oscillation for Jacobi matrices barely needs symmetry or signs** (A7 Tier 1, 2026-11-29). Simple
+  spectrum, uniqueness of eigenvectors, nonzero end entries and strict interlacing need only nonzero
+  off-diagonal entries; real eigenvalues need only `J_{i,i+1}·J_{i+1,i} > 0`, not symmetry. The negative sign
+  enters in exactly two places: opposite signs around an interior zero, and the count of k sign changes for the
+  k-th eigenvector (all-positive off-diagonals give `n−1−k`; mixed signs give no clean count).
+  `Matrix.IsJacobi.signVariations_eigenvector`.
+
+- **The Sturm–Liouville oscillation theorem needs much less than expected** (A7 Tier 2, 2026-11-29). Continuity
+  of `W` enters only through boundedness; no lift of the argument of `y' + i y` is needed (the Prüfer angle is
+  defined by its own globally Lipschitz ODE); no limits `E → ±∞` are needed (two explicit comparisons suffice); and
+  interlacing holds for any two eigenpairs with `E < E'` and any two zeros of `y`, not only consecutive eigenvalues
+  and consecutive zeros. The delicate step is strict monotonicity of `θ(1; E)`: where both angles sit at a multiple
+  of π their derivatives agree, so the naive fence argument fails. `SturmLiouville.exists_eigenvalues_oscillation`,
+  `SturmLiouville.zeros_interlace`.
 
 ## Hypotheses that turned out necessary
 

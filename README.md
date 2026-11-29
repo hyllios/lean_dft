@@ -1,4 +1,4 @@
-# lean_dft — density-functional theory formalized in Lean 4: quantum mechanics, lattices, and particles on a line
+# lean_dft — density-functional theory formalized in Lean 4: quantum mechanics, lattices, and continuum systems
 
 A Lean 4 / Mathlib formalization of the foundations of density-functional theory (DFT) and of the quantum
 mechanics it rests on. It is organized like the blueprint, in three parts:
@@ -16,7 +16,7 @@ mechanics it rests on. It is organized like the blueprint, in three parts:
    unconditionally for one particle in a box and for `N` interacting bosons or fermions on a line (`H¹₀` states,
    continuous potentials, unique continuation proved); N-representability; v-representability (dense, but meagre);
    Kohn–Sham theory; measure potentials; Neumann walls with `H⁻¹` potentials, where every positive `H¹` density is
-   v-representable and the exact Kohn–Sham scheme holds (after Corso).
+   v-representable and the exact Kohn–Sham scheme holds (after Corso); time-dependent v-representability on the torus.
 
 All proofs use only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and there is no `sorry`.
 
@@ -332,9 +332,11 @@ Requires the Lean toolchain in `lean-toolchain` (currently `v4.36.0`). Mathlib i
   whether its ground states generically lie in `Ω` is the time-dependent face of the open
   total-density problem above.
 
-* Continuum: the unconditional results are one-dimensional (`[0, 1]`, Dirichlet or Neumann walls). On a general
+* Continuum: the unconditional static results described above are one-dimensional (`[0, 1]`, Dirichlet or Neumann walls). On a general
   configuration space (e.g. `ℝ^{3N}`) HK is proved only conditionally on unique continuation (`hk_of_ucp`).
-  Time-dependent DFT is formalized only on lattices.
+  For time-dependent DFT on the periodic torus in dimensions up to three, Theorem 2.6 of
+  arXiv:2611.22942 gives local existence and uniqueness of the mean-zero potential for admissible
+  density trajectories (`DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral`).
 
 ## License
 
@@ -343,3 +345,5 @@ Apache 2.0 (see `LICENSE`), the same license as Mathlib.
 ## Authors
 
 Miguel A. L. Marques and Stefano Pittalis. The formalization was developed with the assistance of Claude (Anthropic).
+
+Stefano Pittalis developed the Sobolev TDDFT formalization with assistance from Claude Opus 5.5 (Anthropic) and Codex (OpenAI).

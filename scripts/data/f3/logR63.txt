@@ -1,0 +1,4 @@
+R 6 3 H#0 S=30 deg=12 failC=0 failR=12 bad=0  15s
+R 6 3 H#1 S=30 deg=13 failC=0 failR=13 bad=0  15s
+R 6 3 H#2 S=30 deg=14 failC=0 failR=14 bad=2  19s
+R 6 3 H#3 S=30 deg=10 failC=0 failR=10 bad=0  12s
