@@ -20,6 +20,7 @@ import QM.Finite.Riesz
 import QM.Finite.Schmidt
 import QM.Finite.States
 import QM.Green.Free
+import QM.Green.HighFrequency
 import QM.Green.Lehmann
 import QM.Green.OneMode
 import QM.Green.Representability
