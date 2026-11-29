@@ -28,6 +28,7 @@ import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
 import ForMathlib.Basic.Real.Sign
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
+import ForMathlib.LinearAlgebra.Matrix.Jacobi
 import ForMathlib.MeasureTheory.Function.L1Space
 import ForMathlib.MeasureTheory.Integral.MeanInequalities
 import ForMathlib.MeasureTheory.UnitCube
