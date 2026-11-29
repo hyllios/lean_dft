@@ -21,7 +21,7 @@ measure-potential and the Neumann developments.
   `abs_hQ_le_of_forall` (global bound);
 * `mF_mulG`: `∫ F(t, y) Σ_j g(y_j) dy = Σ_j ∫ g(u) hQ F j t u du`;
 * `integral_abs_hQ_sub_le`: `∫ |hQ F j t · - hQ F' j t ·| ≤ ∫ |F - F'|(t, y) dy`;
-* `integral_abs_mul_le` (Cauchy–Schwarz on the cube), `mF_abs_sq_sub_le`;
+* `mF_abs_sq_sub_le`: `∫ |X² - Y²|(t, y) dy ≤ √(mF (X - Y)² · mF (X + Y)²)`;
 * `fP`: a continuous function as an element of `C([0, 1])`;
 * `integrable_x0_sq_of` (Tonelli in `x₀`), `integral_xk_ae`, `sq_sym_ae_of`, `mul_self_sym_ae_of`,
   `integral_sum_mul_sq_sym`
@@ -238,21 +238,16 @@ lemma le_two_sqrt_of_forall {K A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
       field_simp
     linarith
 
-/-- **Cauchy–Schwarz on the cube of the other particles.** -/
-lemma integral_abs_mul_le {a b : (Fin n → ℝ) → ℝ} (ha : Continuous a) (hb : Continuous b) :
-    ∫ y in Cube' n, |a y * b y| ≤ √((∫ y in Cube' n, a y ^ 2) * ∫ y in Cube' n, b y ^ 2) := by
-  have hm : ∀ {c : (Fin n → ℝ) → ℝ}, Continuous c → MemLp c 2 (volume.restrict (Cube' n)) :=
-    fun hc => (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2
-      (integrableOn_cube' (hc.pow 2))
-  rw [Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _)]
-  exact integral_abs_mul_le_sqrt (hm ha) (hm hb)
-
 /-- `∫ |X² - Y²|(t, y) dy ≤ √(mF (X - Y)² · mF (X + Y)²)`. -/
 lemma mF_abs_sq_sub_le {X Y : Cfg (m + 1) → ℝ} (hX : Continuous X) (hY : Continuous Y) (t : ℝ) :
     mF (fun x => |X x * X x - Y x * Y x|) t ≤
       √(mF (fun x => (X x - Y x) * (X x - Y x)) t * mF (fun x => (X x + Y x) * (X x + Y x)) t) := by
-  have h := integral_abs_mul_le (n := m + 1) (a := fun y => X (Fin.cons t y) - Y (Fin.cons t y))
-    (b := fun y => X (Fin.cons t y) + Y (Fin.cons t y)) (by fun_prop) (by fun_prop)
+  have hm : ∀ {c : (Fin (m + 1) → ℝ) → ℝ}, Continuous c →
+      MemLp c 2 (volume.restrict (Cube' (m + 1))) := fun hc =>
+    (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2 (integrableOn_cube' (hc.pow 2))
+  have h := integral_abs_mul_le_sqrt (a := fun y => X (Fin.cons t y) - Y (Fin.cons t y))
+    (b := fun y => X (Fin.cons t y) + Y (Fin.cons t y)) (hm (by fun_prop)) (hm (by fun_prop))
+  rw [← Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _)] at h
   calc mF (fun x => |X x * X x - Y x * Y x|) t
       = ∫ y in Cube' (m + 1), |(X (Fin.cons t y) - Y (Fin.cons t y)) *
           (X (Fin.cons t y) + Y (Fin.cons t y))| := by

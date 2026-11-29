@@ -189,7 +189,11 @@ theorem rhoHat_sumS_holder (hw : Continuous w) (M : ℕ) {a : (Fin (n + 1) → �
       div_nonneg (sq_nonneg _) (hW k).le) hS0
   have hcs : |∫ y in Cube' n, u y * v y| ≤
       √((∫ y in Cube' n, u y ^ 2) * ∫ y in Cube' n, v y ^ 2) :=
-    (abs_integral_le_integral_abs).trans ((integral_abs_mul_le hu hv).trans_eq (by rfl))
+    have hm : ∀ {c : (Fin n → ℝ) → ℝ}, Continuous c →
+        MemLp c 2 (volume.restrict (Cube' n)) := fun hc =>
+      (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2 (integrableOn_cube' (hc.pow 2))
+    (abs_integral_le_integral_abs).trans ((integral_abs_mul_le_sqrt (hm hu) (hm hv)).trans_eq
+      (Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _) _).symm)
   have hZ := Z54_nonneg
   have hZ' := Z52_nonneg
   have hh : 0 ≤ |(t' : ℝ) - t| := abs_nonneg _

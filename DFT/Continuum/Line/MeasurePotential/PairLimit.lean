@@ -308,8 +308,12 @@ lemma integral_abs_sq_sub_le_SH (hw : Continuous w) {X X' : Cfg (m + 1) → ℝ}
       |(X - X') (Fin.cons t y) * (X + X') (Fin.cons t y)| := fun y => by
     simp only [Pi.sub_apply, Pi.add_apply]; ring_nf
   simp only [e]
-  refine (integral_abs_mul_le (a := fun y => (X - X') (Fin.cons t y))
-    (b := fun y => (X + X') (Fin.cons t y)) (by fun_prop) (by fun_prop)).trans ?_
+  have hmc : ∀ {c : (Fin (m + 1) → ℝ) → ℝ}, Continuous c →
+      MemLp c 2 (volume.restrict (Cube' (m + 1))) := fun hc =>
+    (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2 (integrableOn_cube' (hc.pow 2))
+  refine ((integral_abs_mul_le_sqrt (a := fun y => (X - X') (Fin.cons t y))
+    (b := fun y => (X + X') (Fin.cons t y)) (hmc (by fun_prop)) (hmc (by fun_prop))).trans_eq
+    (Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _) _).symm).trans ?_
   have hm : ∀ {Y : Cfg (m + 1) → ℝ}, Y ∈ Dom τ (m + 1) →
       ∫ y in Cube' (m + 1), Y (Fin.cons t y) ^ 2 ≤ SH Y / ((m + 1 : ℕ) + 1) := fun {Y} hY => by
     have h1 := rhoHat_eq_marg hw (Dom_le_DomW hY) hY.1.continuous (Dom_sq_pm hY) ⟨t, ht⟩

@@ -418,10 +418,15 @@ lemma mF_abs_dsq_sub_le {X Y : Cfg (m + 1) → ℝ} (hX : ContDiff ℝ 1 X) (hY 
   have hc2 : Continuous fun x => Y x * dk 0 (fun x => X x - Y x) x :=
     hY.continuous.mul hdXYc
   have hcons : Continuous fun y : Fin (m + 1) → ℝ => (Fin.cons t y : Cfg (m + 1)) := by fun_prop
-  have h1 := integral_abs_mul_le (n := m + 1) (a := fun y => X (Fin.cons t y) - Y (Fin.cons t y))
-    (b := fun y => dk 0 X (Fin.cons t y)) (by fun_prop) (hdX.comp hcons)
-  have h2 := integral_abs_mul_le (n := m + 1) (a := fun y => Y (Fin.cons t y))
-    (b := fun y => dk 0 (fun x => X x - Y x) (Fin.cons t y)) (by fun_prop) (hdXYc.comp hcons)
+  have hm : ∀ {c : (Fin (m + 1) → ℝ) → ℝ}, Continuous c →
+      MemLp c 2 (volume.restrict (Cube' (m + 1))) := fun hc =>
+    (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2 (integrableOn_cube' (hc.pow 2))
+  have h1 := integral_abs_mul_le_sqrt (a := fun y => X (Fin.cons t y) - Y (Fin.cons t y))
+    (b := fun y => dk 0 X (Fin.cons t y)) (hm (by fun_prop)) (hm (hdX.comp hcons))
+  have h2 := integral_abs_mul_le_sqrt (a := fun y => Y (Fin.cons t y))
+    (b := fun y => dk 0 (fun x => X x - Y x) (Fin.cons t y)) (hm (by fun_prop))
+    (hm (hdXYc.comp hcons))
+  rw [← Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _)] at h1 h2
   calc mF (fun x => |dk 0 (fun x => X x * X x) x - dk 0 (fun x => Y x * Y x) x|) t
       ≤ mF (fun x => 2 * |(X x - Y x) * dk 0 X x| + 2 * |Y x * dk 0 (fun x => X x - Y x) x|) t :=
         setIntegral_mono_on (integrable_mF_cont (by
