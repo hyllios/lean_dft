@@ -28,7 +28,8 @@ can be written with these bases.
 
 * `IsNumConserving H`: `[H, N̂] = 0`.
 * `IsNGround H N Ψ`: `Ψ` is an `N`-particle eigenstate of lowest energy among `N`-particle states.
-* `IsNRepGreenPure`, `IsNRepGreen`, `IsVRepGreen`, `IsVRepGreenEq`.
+* `IsNRepGreenPure`, `IsNRepGreen`, `IsVRepGreen`, `IsVRepGreenEq` (`IsVRepGreenEqBy`: represented
+  by a given `h`).
 
 ## Main results
 
@@ -405,15 +406,20 @@ def IsVRepGreen (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) (N : ℕ)
       IsNEnsemble N w Ψ ∧ (∀ k, IsNGround (ham h V) N (Ψ k) E) ∧
         ∀ z, 0 < z.im → G z = greenEns (ham h V) w Ψ z
 
+/-- `G` is the Green's function of the equal-weight mixture of an orthonormal basis of the whole
+`N`-particle ground space of `h + V` (the zero-temperature limit of the Gibbs state). -/
+def IsVRepGreenEqBy (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) (N : ℕ)
+    (h : Matrix (Fin M) (Fin M) ℂ) (G : ℂ → Matrix (Fin M) (Fin M) ℂ) : Prop :=
+  h.IsHermitian ∧ ∃ (n : ℕ) (Ψ : Fin n → Fock M) (E : ℝ), 0 < n ∧
+    Orthonormal ℂ Ψ ∧ (∀ k, IsNGround (ham h V) N (Ψ k) E) ∧
+    (∀ Φ, IsNGround (ham h V) N Φ E → Φ ∈ Submodule.span ℂ (Set.range Ψ)) ∧
+      ∀ z, 0 < z.im → G z = greenEns (ham h V) (fun _ => (n : ℝ)⁻¹) Ψ z
+
 /-- **V-representable (equal-weight ensemble)**: as `IsVRepGreen`, but the ensemble is the
 equal-weight mixture of an orthonormal basis of the whole `N`-particle ground space (the
 zero-temperature limit of the Gibbs state). -/
 def IsVRepGreenEq (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) (N : ℕ)
     (G : ℂ → Matrix (Fin M) (Fin M) ℂ) : Prop :=
-  ∃ h : Matrix (Fin M) (Fin M) ℂ, h.IsHermitian ∧
-    ∃ (n : ℕ) (Ψ : Fin n → Fock M) (E : ℝ), 0 < n ∧
-      Orthonormal ℂ Ψ ∧ (∀ k, IsNGround (ham h V) N (Ψ k) E) ∧
-      (∀ Φ, IsNGround (ham h V) N Φ E → Φ ∈ Submodule.span ℂ (Set.range Ψ)) ∧
-        ∀ z, 0 < z.im → G z = greenEns (ham h V) (fun _ => (n : ℝ)⁻¹) Ψ z
+  ∃ h, IsVRepGreenEqBy V N h G
 
 end QM.Green
