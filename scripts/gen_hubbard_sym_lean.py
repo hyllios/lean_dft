@@ -153,25 +153,33 @@ def emit(m, pre, title, v0, nogs=None):
     for (name, P, B, G) in secs:
         HP, mats = km[name]
         d = B.shape[1]
+        # H^0 P = P: the first Krylov power is the projection itself
+        HPn = [f'P{name}{pre}'] + [f'HP{name}{pre}{k}' for k in range(1, d)]
         for k in range(d):
             if k == 0:
-                w(f'def HP{name}{pre}0 : Matrix (Fin {n}) (Fin {n}) ℝ := {mat(HP[0])}\n')
-                w(f'lemma hp{name}{pre}0 : H{pre} ^ 0 * P{name}{pre} = HP{name}{pre}0 := by\n'
-                  f'  rw [pow_zero, Matrix.one_mul]; rfl\n')
+                w(f'lemma hp{name}{pre}0 : H{pre} ^ 0 * P{name}{pre} = P{name}{pre} := by\n'
+                  f'  rw [pow_zero, Matrix.one_mul]\n')
             else:
                 w(f'def HP{name}{pre}{k} : Matrix (Fin {n}) (Fin {n}) ℝ := {mat(HP[k])}\n')
                 w(f'lemma hp{name}{pre}{k} : H{pre} ^ {k} * P{name}{pre} = HP{name}{pre}{k} := by\n'
                   f'  rw [pow_succ\', Matrix.mul_assoc, hp{name}{pre}{k-1}]\n'
-                  f'  {EXT.format(defs=f"H{pre}, HP{name}{pre}{k-1}, HP{name}{pre}{k}")}\n')
-        hps = ', '.join(f'HP{name}{pre}{k}' for k in range(d))
+                  f'  {EXT.format(defs=f"H{pre}, {HPn[k-1]}, HP{name}{pre}{k}")}\n')
+        hps = ', '.join(HPn)
         w(f'lemma hp{name}{pre} (k : Fin {d}) : H{pre} ^ (k : ℕ) * P{name}{pre} = ![{hps}] k := by\n'
           f'  fin_cases k\n' + ''.join(f'  · exact hp{name}{pre}{k}\n' for k in range(d)))
-        # Bᵀ K matrices
-        Ms = []
+        # Bᵀ K matrices: one def per distinct matrix (swapped configurations of the singlet coincide);
+        # configurations outside the sector (P c c = 0) are never used and get 0
+        Ms, names, seen = [], [], {}
         for c in range(n):
-            Mc = mats.get(c, sp.zeros(d, d))
-            w(f'def K{name}{pre}{c} : Matrix (Fin {d}) (Fin {d}) ℝ := {mat(Mc)}\n')
-            Ms.append(f'K{name}{pre}{c}')
+            if c not in mats:
+                Ms.append('0')
+                continue
+            key = tuple(mats[c])
+            if key not in seen:
+                seen[key] = f'K{name}{pre}{c}'
+                names.append(seen[key])
+                w(f'def K{name}{pre}{c} : Matrix (Fin {d}) (Fin {d}) ℝ := {mat(mats[c])}\n')
+            Ms.append(seen[key])
         w(f'def K{name}{pre} : Fin {n} → Matrix (Fin {d}) (Fin {d}) ℝ := ![{", ".join(Ms)}]\n')
         w(f'lemma kry{name}{pre} (c : Fin {n}) (hc : P{name}{pre} c c ≠ 0) :\n'
           f'    (B{name}{pre})ᵀ * symKry (d := {d}) H{pre} P{name}{pre} c = K{name}{pre} c := by\n'
@@ -179,10 +187,10 @@ def emit(m, pre, title, v0, nogs=None):
           f'  rw [Matrix.mul_apply]\n'
           f'  simp only [Matrix.transpose_apply, symKry, hp{name}{pre}]\n'
           f'  fin_cases c <;> simp [P{name}{pre}] at hc <;> fin_cases a <;> fin_cases k <;>\n'
-          f'    simp [B{name}{pre}, K{name}{pre}, {", ".join(Ms)}, {hps}, P{name}{pre}, Fin.sum_univ_succ] <;> norm_num\n')
+          f'    simp [B{name}{pre}, K{name}{pre}, {", ".join(names + HPn[1:])}, P{name}{pre}, Fin.sum_univ_succ] <;> norm_num\n')
         w(f'lemma det{name}{pre} (c : Fin {n}) (hc : P{name}{pre} c c ≠ 0) : (K{name}{pre} c).det ≠ 0 := by\n'
           f'  fin_cases c <;> simp [P{name}{pre}] at hc <;>\n'
-          f'    simp [K{name}{pre}, {", ".join(Ms)}, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num\n')
+          f'    simp [K{name}{pre}, {", ".join(names)}, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num\n')
     w(f'lemma hstar{pre} : ∀ s c, P{pre} s c c ≠ 0 → symKrylovPoly H0{pre} occ{pre} (P{pre} s) (B{pre} s) c ≠ 0 := by\n'
       f'  intro s c hc h\n'
       f'  have := congrArg (eval v{pre}) h\n'

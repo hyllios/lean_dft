@@ -130,12 +130,10 @@ lemma hamN_vD : hamN H0D occD vD = HD := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [hamN, H0D, occD, vD, HD,
     Fin.sum_univ_succ] <;> norm_num
 
-def HPSD0 : Matrix (Fin 4) (Fin 4) ℝ := !![1, 0, 0, 0; 0, (1/2), (1/2), 0; 0, (1/2), (1/2), 0; 0, 0, 0, 1]
-
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpSD0 : HD ^ 0 * PSD = HPSD0 := by
-  rw [pow_zero, Matrix.one_mul]; rfl
+lemma hpSD0 : HD ^ 0 * PSD = PSD := by
+  rw [pow_zero, Matrix.one_mul]
 
 def HPSD1 : Matrix (Fin 4) (Fin 4) ℝ := !![4, -1, -1, 0; -1, (-3/2), (-3/2), -1; -1, (-3/2), (-3/2), -1; 0, -1, -1, -2]
 
@@ -143,7 +141,7 @@ def HPSD1 : Matrix (Fin 4) (Fin 4) ℝ := !![4, -1, -1, 0; -1, (-3/2), (-3/2), -
 set_option maxHeartbeats 4000000 in
 lemma hpSD1 : HD ^ 1 * PSD = HPSD1 := by
   rw [pow_succ', Matrix.mul_assoc, hpSD0]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [HD, HPSD0, HPSD1, Matrix.mul_apply, Fin.sum_univ_succ] <;> norm_num
+  ext i j; fin_cases i <;> fin_cases j <;> simp [HD, PSD, HPSD1, Matrix.mul_apply, Fin.sum_univ_succ] <;> norm_num
 
 def HPSD2 : Matrix (Fin 4) (Fin 4) ℝ := !![18, -1, -1, 2; -1, (13/2), (13/2), 5; -1, (13/2), (13/2), 5; 2, 5, 5, 6]
 
@@ -155,7 +153,7 @@ lemma hpSD2 : HD ^ 2 * PSD = HPSD2 := by
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpSD (k : Fin 3) : HD ^ (k : ℕ) * PSD = ![HPSD0, HPSD1, HPSD2] k := by
+lemma hpSD (k : Fin 3) : HD ^ (k : ℕ) * PSD = ![PSD, HPSD1, HPSD2] k := by
   fin_cases k
   · exact hpSD0
   · exact hpSD1
@@ -165,11 +163,9 @@ def KSD0 : Matrix (Fin 3) (Fin 3) ℝ := !![1, 4, 18; 0, 0, 2; 0, -2, -2]
 
 def KSD1 : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, -1; 0, -1, 5; 1, -3, 13]
 
-def KSD2 : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, -1; 0, -1, 5; 1, -3, 13]
-
 def KSD3 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 2; 1, -2, 6; 0, -2, 10]
 
-def KSD : Fin 4 → Matrix (Fin 3) (Fin 3) ℝ := ![KSD0, KSD1, KSD2, KSD3]
+def KSD : Fin 4 → Matrix (Fin 3) (Fin 3) ℝ := ![KSD0, KSD1, KSD1, KSD3]
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
@@ -179,36 +175,30 @@ lemma krySD (c : Fin 4) (hc : PSD c c ≠ 0) :
   rw [Matrix.mul_apply]
   simp only [Matrix.transpose_apply, symKry, hpSD]
   fin_cases c <;> simp [PSD] at hc <;> fin_cases a <;> fin_cases k <;>
-    simp [BSD, KSD, KSD0, KSD1, KSD2, KSD3, HPSD0, HPSD1, HPSD2, PSD, Fin.sum_univ_succ] <;> norm_num
+    simp [BSD, KSD, KSD0, KSD1, KSD3, HPSD1, HPSD2, PSD, Fin.sum_univ_succ] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
 lemma detSD (c : Fin 4) (hc : PSD c c ≠ 0) : (KSD c).det ≠ 0 := by
   fin_cases c <;> simp [PSD] at hc <;>
-    simp [KSD, KSD0, KSD1, KSD2, KSD3, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
-
-def HPTD0 : Matrix (Fin 4) (Fin 4) ℝ := !![0, 0, 0, 0; 0, (1/2), (-1/2), 0; 0, (-1/2), (1/2), 0; 0, 0, 0, 0]
+    simp [KSD, KSD0, KSD1, KSD3, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpTD0 : HD ^ 0 * PTD = HPTD0 := by
-  rw [pow_zero, Matrix.one_mul]; rfl
+lemma hpTD0 : HD ^ 0 * PTD = PTD := by
+  rw [pow_zero, Matrix.one_mul]
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpTD (k : Fin 1) : HD ^ (k : ℕ) * PTD = ![HPTD0] k := by
+lemma hpTD (k : Fin 1) : HD ^ (k : ℕ) * PTD = ![PTD] k := by
   fin_cases k
   · exact hpTD0
-
-def KTD0 : Matrix (Fin 1) (Fin 1) ℝ := !![0]
 
 def KTD1 : Matrix (Fin 1) (Fin 1) ℝ := !![1]
 
 def KTD2 : Matrix (Fin 1) (Fin 1) ℝ := !![-1]
 
-def KTD3 : Matrix (Fin 1) (Fin 1) ℝ := !![0]
-
-def KTD : Fin 4 → Matrix (Fin 1) (Fin 1) ℝ := ![KTD0, KTD1, KTD2, KTD3]
+def KTD : Fin 4 → Matrix (Fin 1) (Fin 1) ℝ := ![0, KTD1, KTD2, 0]
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
@@ -218,13 +208,13 @@ lemma kryTD (c : Fin 4) (hc : PTD c c ≠ 0) :
   rw [Matrix.mul_apply]
   simp only [Matrix.transpose_apply, symKry, hpTD]
   fin_cases c <;> simp [PTD] at hc <;> fin_cases a <;> fin_cases k <;>
-    simp [BTD, KTD, KTD0, KTD1, KTD2, KTD3, HPTD0, PTD, Fin.sum_univ_succ] <;> norm_num
+    simp [BTD, KTD, KTD1, KTD2, PTD, Fin.sum_univ_succ] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
 lemma detTD (c : Fin 4) (hc : PTD c c ≠ 0) : (KTD c).det ≠ 0 := by
   fin_cases c <;> simp [PTD] at hc <;>
-    simp [KTD, KTD0, KTD1, KTD2, KTD3, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
+    simp [KTD, KTD1, KTD2, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
@@ -383,12 +373,10 @@ lemma hamN_vTr : hamN H0Tr occTr vTr = HTr := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [hamN, H0Tr, occTr, vTr, HTr,
     Fin.sum_univ_succ] <;> norm_num
 
-def HPSTr0 : Matrix (Fin 9) (Fin 9) ℝ := !![1, 0, 0, 0, 0, 0, 0, 0, 0; 0, (1/2), 0, (1/2), 0, 0, 0, 0, 0; 0, 0, (1/2), 0, 0, 0, (1/2), 0, 0; 0, (1/2), 0, (1/2), 0, 0, 0, 0, 0; 0, 0, 0, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, (1/2), 0, (1/2), 0; 0, 0, (1/2), 0, 0, 0, (1/2), 0, 0; 0, 0, 0, 0, 0, (1/2), 0, (1/2), 0; 0, 0, 0, 0, 0, 0, 0, 0, 1]
-
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpSTr0 : HTr ^ 0 * PSTr = HPSTr0 := by
-  rw [pow_zero, Matrix.one_mul]; rfl
+lemma hpSTr0 : HTr ^ 0 * PSTr = PSTr := by
+  rw [pow_zero, Matrix.one_mul]
 
 def HPSTr1 : Matrix (Fin 9) (Fin 9) ℝ := !![4, -1, -1, -1, 0, 0, -1, 0, 0; -1, (3/2), (-1/2), (3/2), -1, (-1/2), (-1/2), (-1/2), 0; -1, (-1/2), (1/2), (-1/2), 0, (-1/2), (1/2), (-1/2), -1; -1, (3/2), (-1/2), (3/2), -1, (-1/2), (-1/2), (-1/2), 0; 0, -1, 0, -1, 10, -1, 0, -1, 0; 0, (-1/2), (-1/2), (-1/2), -1, 2, (-1/2), 2, -1; -1, (-1/2), (1/2), (-1/2), 0, (-1/2), (1/2), (-1/2), -1; 0, (-1/2), (-1/2), (-1/2), -1, 2, (-1/2), 2, -1; 0, 0, -1, 0, 0, -1, -1, -1, 6]
 
@@ -396,7 +384,7 @@ def HPSTr1 : Matrix (Fin 9) (Fin 9) ℝ := !![4, -1, -1, -1, 0, 0, -1, 0, 0; -1,
 set_option maxHeartbeats 4000000 in
 lemma hpSTr1 : HTr ^ 1 * PSTr = HPSTr1 := by
   rw [pow_succ', Matrix.mul_assoc, hpSTr0]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [HTr, HPSTr0, HPSTr1, Matrix.mul_apply, Fin.sum_univ_succ] <;> norm_num
+  ext i j; fin_cases i <;> fin_cases j <;> simp [HTr, PSTr, HPSTr1, Matrix.mul_apply, Fin.sum_univ_succ] <;> norm_num
 
 def HPSTr2 : Matrix (Fin 9) (Fin 9) ℝ := !![20, -6, -4, -6, 2, 2, -4, 2, 2; -6, (15/2), (-1/2), (15/2), -12, -2, (-1/2), -2, 2; -4, (-1/2), (7/2), (-1/2), 2, -1, (7/2), -1, -6; -6, (15/2), (-1/2), (15/2), -12, -2, (-1/2), -2, 2; 2, -12, 2, -12, 104, -13, 2, -13, 2; 2, -2, -1, -2, -13, 11, -1, 11, -9; -4, (-1/2), (7/2), (-1/2), 2, -1, (7/2), -1, -6; 2, -2, -1, -2, -13, 11, -1, 11, -9; 2, 2, -6, 2, 2, -9, -6, -9, 40]
 
@@ -432,7 +420,7 @@ lemma hpSTr5 : HTr ^ 5 * PSTr = HPSTr5 := by
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpSTr (k : Fin 6) : HTr ^ (k : ℕ) * PSTr = ![HPSTr0, HPSTr1, HPSTr2, HPSTr3, HPSTr4, HPSTr5] k := by
+lemma hpSTr (k : Fin 6) : HTr ^ (k : ℕ) * PSTr = ![PSTr, HPSTr1, HPSTr2, HPSTr3, HPSTr4, HPSTr5] k := by
   fin_cases k
   · exact hpSTr0
   · exact hpSTr1
@@ -447,19 +435,13 @@ def KSTr1 : Matrix (Fin 6) (Fin 6) ℝ := !![0, -1, -6, -38, -234, -1508; 0, -1,
 
 def KSTr2 : Matrix (Fin 6) (Fin 6) ℝ := !![0, -1, -4, -22, -114, -584; 0, 0, 2, 23, 240, 2452; 0, -1, -6, -41, -270, -1772; 0, -1, -1, -4, -38, -518; 1, 1, 7, 30, 166, 986; 0, -1, -2, -6, -14, -124]
 
-def KSTr3 : Matrix (Fin 6) (Fin 6) ℝ := !![0, -1, -6, -38, -234, -1508; 0, -1, -12, -131, -1386, -14576; 0, 0, 2, 17, 116, 628; 1, 3, 15, 86, 610, 5002; 0, -1, -1, -4, -38, -518; 0, -1, -4, -10, 106, 2392]
-
 def KSTr4 : Matrix (Fin 6) (Fin 6) ℝ := !![0, 0, 2, 28, 328, 3604; 1, 10, 104, 1090, 11458, 120568; 0, 0, 2, 34, 454, 5460; 0, -2, -24, -262, -2772, -29152; 0, 0, 4, 46, 480, 4904; 0, -2, -26, -296, -3216, -34396]
 
 def KSTr5 : Matrix (Fin 6) (Fin 6) ℝ := !![0, 0, 2, 14, 72, 196; 0, -1, -13, -148, -1608, -17198; 0, -1, -9, -74, -576, -4454; 0, -1, -4, -10, 106, 2392; 0, -1, -2, -6, -14, -124; 1, 4, 22, 138, 1012, 8324]
 
-def KSTr6 : Matrix (Fin 6) (Fin 6) ℝ := !![0, -1, -4, -22, -114, -584; 0, 0, 2, 23, 240, 2452; 0, -1, -6, -41, -270, -1772; 0, -1, -1, -4, -38, -518; 1, 1, 7, 30, 166, 986; 0, -1, -2, -6, -14, -124]
-
-def KSTr7 : Matrix (Fin 6) (Fin 6) ℝ := !![0, 0, 2, 14, 72, 196; 0, -1, -13, -148, -1608, -17198; 0, -1, -9, -74, -576, -4454; 0, -1, -4, -10, 106, 2392; 0, -1, -2, -6, -14, -124; 1, 4, 22, 138, 1012, 8324]
-
 def KSTr8 : Matrix (Fin 6) (Fin 6) ℝ := !![0, 0, 2, 16, 112, 756; 0, 0, 2, 34, 454, 5460; 1, 6, 40, 270, 1850, 12792; 0, 0, 4, 34, 232, 1256; 0, -2, -12, -82, -540, -3544; 0, -2, -18, -148, -1152, -8908]
 
-def KSTr : Fin 9 → Matrix (Fin 6) (Fin 6) ℝ := ![KSTr0, KSTr1, KSTr2, KSTr3, KSTr4, KSTr5, KSTr6, KSTr7, KSTr8]
+def KSTr : Fin 9 → Matrix (Fin 6) (Fin 6) ℝ := ![KSTr0, KSTr1, KSTr2, KSTr1, KSTr4, KSTr5, KSTr2, KSTr5, KSTr8]
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
@@ -469,20 +451,18 @@ lemma krySTr (c : Fin 9) (hc : PSTr c c ≠ 0) :
   rw [Matrix.mul_apply]
   simp only [Matrix.transpose_apply, symKry, hpSTr]
   fin_cases c <;> simp [PSTr] at hc <;> fin_cases a <;> fin_cases k <;>
-    simp [BSTr, KSTr, KSTr0, KSTr1, KSTr2, KSTr3, KSTr4, KSTr5, KSTr6, KSTr7, KSTr8, HPSTr0, HPSTr1, HPSTr2, HPSTr3, HPSTr4, HPSTr5, PSTr, Fin.sum_univ_succ] <;> norm_num
+    simp [BSTr, KSTr, KSTr0, KSTr1, KSTr2, KSTr4, KSTr5, KSTr8, HPSTr1, HPSTr2, HPSTr3, HPSTr4, HPSTr5, PSTr, Fin.sum_univ_succ] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
 lemma detSTr (c : Fin 9) (hc : PSTr c c ≠ 0) : (KSTr c).det ≠ 0 := by
   fin_cases c <;> simp [PSTr] at hc <;>
-    simp [KSTr, KSTr0, KSTr1, KSTr2, KSTr3, KSTr4, KSTr5, KSTr6, KSTr7, KSTr8, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
-
-def HPTTr0 : Matrix (Fin 9) (Fin 9) ℝ := !![0, 0, 0, 0, 0, 0, 0, 0, 0; 0, (1/2), 0, (-1/2), 0, 0, 0, 0, 0; 0, 0, (1/2), 0, 0, 0, (-1/2), 0, 0; 0, (-1/2), 0, (1/2), 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, (1/2), 0, (-1/2), 0; 0, 0, (-1/2), 0, 0, 0, (1/2), 0, 0; 0, 0, 0, 0, 0, (-1/2), 0, (1/2), 0; 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    simp [KSTr, KSTr0, KSTr1, KSTr2, KSTr4, KSTr5, KSTr8, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpTTr0 : HTr ^ 0 * PTTr = HPTTr0 := by
-  rw [pow_zero, Matrix.one_mul]; rfl
+lemma hpTTr0 : HTr ^ 0 * PTTr = PTTr := by
+  rw [pow_zero, Matrix.one_mul]
 
 def HPTTr1 : Matrix (Fin 9) (Fin 9) ℝ := !![0, 0, 0, 0, 0, 0, 0, 0, 0; 0, (3/2), (-1/2), (-3/2), 0, (1/2), (1/2), (-1/2), 0; 0, (-1/2), (1/2), (1/2), 0, (-1/2), (-1/2), (1/2), 0; 0, (-3/2), (1/2), (3/2), 0, (-1/2), (-1/2), (1/2), 0; 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, (1/2), (-1/2), (-1/2), 0, 2, (1/2), -2, 0; 0, (1/2), (-1/2), (-1/2), 0, (1/2), (1/2), (-1/2), 0; 0, (-1/2), (1/2), (1/2), 0, -2, (-1/2), 2, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
@@ -490,7 +470,7 @@ def HPTTr1 : Matrix (Fin 9) (Fin 9) ℝ := !![0, 0, 0, 0, 0, 0, 0, 0, 0; 0, (3/2
 set_option maxHeartbeats 4000000 in
 lemma hpTTr1 : HTr ^ 1 * PTTr = HPTTr1 := by
   rw [pow_succ', Matrix.mul_assoc, hpTTr0]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [HTr, HPTTr0, HPTTr1, Matrix.mul_apply, Fin.sum_univ_succ] <;> norm_num
+  ext i j; fin_cases i <;> fin_cases j <;> simp [HTr, PTTr, HPTTr1, Matrix.mul_apply, Fin.sum_univ_succ] <;> norm_num
 
 def HPTTr2 : Matrix (Fin 9) (Fin 9) ℝ := !![0, 0, 0, 0, 0, 0, 0, 0, 0; 0, (11/2), (-5/2), (-11/2), 0, 4, (5/2), -4, 0; 0, (-5/2), (3/2), (5/2), 0, -3, (-3/2), 3, 0; 0, (-11/2), (5/2), (11/2), 0, -4, (-5/2), 4, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0; 0, 4, -3, -4, 0, 9, 3, -9, 0; 0, (5/2), (-3/2), (-5/2), 0, 3, (3/2), -3, 0; 0, -4, 3, 4, 0, -9, -3, 9, 0; 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
@@ -502,13 +482,11 @@ lemma hpTTr2 : HTr ^ 2 * PTTr = HPTTr2 := by
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
-lemma hpTTr (k : Fin 3) : HTr ^ (k : ℕ) * PTTr = ![HPTTr0, HPTTr1, HPTTr2] k := by
+lemma hpTTr (k : Fin 3) : HTr ^ (k : ℕ) * PTTr = ![PTTr, HPTTr1, HPTTr2] k := by
   fin_cases k
   · exact hpTTr0
   · exact hpTTr1
   · exact hpTTr2
-
-def KTTr0 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 0, 0; 0, 0, 0]
 
 def KTTr1 : Matrix (Fin 3) (Fin 3) ℝ := !![1, 3, 11; 0, -1, -5; 0, 1, 8]
 
@@ -516,17 +494,13 @@ def KTTr2 : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, -5; 1, 1, 3; 0, -1, -6]
 
 def KTTr3 : Matrix (Fin 3) (Fin 3) ℝ := !![-1, -3, -11; 0, 1, 5; 0, -1, -8]
 
-def KTTr4 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 0, 0; 0, 0, 0]
-
 def KTTr5 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 8; 0, -1, -6; 1, 4, 18]
 
 def KTTr6 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 1, 5; -1, -1, -3; 0, 1, 6]
 
 def KTTr7 : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, -8; 0, 1, 6; -1, -4, -18]
 
-def KTTr8 : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 0; 0, 0, 0; 0, 0, 0]
-
-def KTTr : Fin 9 → Matrix (Fin 3) (Fin 3) ℝ := ![KTTr0, KTTr1, KTTr2, KTTr3, KTTr4, KTTr5, KTTr6, KTTr7, KTTr8]
+def KTTr : Fin 9 → Matrix (Fin 3) (Fin 3) ℝ := ![0, KTTr1, KTTr2, KTTr3, 0, KTTr5, KTTr6, KTTr7, 0]
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
@@ -536,13 +510,13 @@ lemma kryTTr (c : Fin 9) (hc : PTTr c c ≠ 0) :
   rw [Matrix.mul_apply]
   simp only [Matrix.transpose_apply, symKry, hpTTr]
   fin_cases c <;> simp [PTTr] at hc <;> fin_cases a <;> fin_cases k <;>
-    simp [BTTr, KTTr, KTTr0, KTTr1, KTTr2, KTTr3, KTTr4, KTTr5, KTTr6, KTTr7, KTTr8, HPTTr0, HPTTr1, HPTTr2, PTTr, Fin.sum_univ_succ] <;> norm_num
+    simp [BTTr, KTTr, KTTr1, KTTr2, KTTr3, KTTr5, KTTr6, KTTr7, HPTTr1, HPTTr2, PTTr, Fin.sum_univ_succ] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
 lemma detTTr (c : Fin 9) (hc : PTTr c c ≠ 0) : (KTTr c).det ≠ 0 := by
   fin_cases c <;> simp [PTTr] at hc <;>
-    simp [KTTr, KTTr0, KTTr1, KTTr2, KTTr3, KTTr4, KTTr5, KTTr6, KTTr7, KTTr8, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
+    simp [KTTr, KTTr1, KTTr2, KTTr3, KTTr5, KTTr6, KTTr7, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] <;> norm_num
 
 -- heartbeats: exact arithmetic on explicit matrices by `norm_num` needs a larger budget.
 set_option maxHeartbeats 4000000 in
