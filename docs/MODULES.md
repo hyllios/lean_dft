@@ -148,7 +148,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-45 modules, 14169 lines.
+46 modules, 14328 lines.
 
 ### `QM/`
 
@@ -192,6 +192,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.Green.Free` | 247 | The free Green's function |
 | `QM.Green.Lehmann` | 268 | The Lehmann representation |
+| `QM.Green.OneMode` | 159 | One mode: every representable Green's function is free |
 | `QM.Green.Representability` | 419 | Representability of the one-body Green's function |
 | `QM.Green.SelfEnergy` | 283 | The self-energy and its Herglotz property |
 | `QM.Green.Spectral` | 117 | The spectral function |
@@ -631,4 +632,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 77731 lines of Lean.
+Total: 77890 lines of Lean.

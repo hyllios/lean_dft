@@ -21,6 +21,7 @@ import QM.Finite.Schmidt
 import QM.Finite.States
 import QM.Green.Free
 import QM.Green.Lehmann
+import QM.Green.OneMode
 import QM.Green.Representability
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
