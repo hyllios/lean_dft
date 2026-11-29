@@ -196,6 +196,9 @@ commit.
 | 2026-11-29 | D6 ensemble convention | both: (a) any ensemble of ground states and (b) the equal-weight ensemble, as two definitions |
 | 2026-11-29 | T3/T4 temperature | zero temperature first |
 | 2026-11-29 | Order of work | B4 (Gibbs states, `docs/proposals/b4-gibbs-2026-11.md`) before this proposal |
+| 2026-11-29 | D6(b) fix: `IsVRepGreenEq` requires `0 < n` (otherwise `G = 0` is representable vacuously) | approved |
+| 2026-11-29 | Helpers: sector eigenbases, `IsNGround`, `greenMat_add_const`, `oneBody` commutators | approved |
+| 2026-11-29 | D1–D6, O1–O3, S1–S2, N1–N2 | done (1ba2b31..bbb8998) |
 
 ## Decisions needed from Miguel
 
