@@ -12,7 +12,8 @@ import ForMathlib.Analysis.SturmLiouville.Sturm
 
 For `W ∈ C([0, 1])` the Dirichlet eigenvalues of `-d²/dx² + W` form a strictly increasing sequence
 `E₀ < E₁ < ⋯ → ∞`, each is simple, and every eigenfunction of `Eₙ` has exactly `n` zeros in
-`(0, 1)`.
+`(0, 1)`; between two zeros of an eigenfunction lies a zero of every eigenfunction of a larger
+eigenvalue.
 
 Proof via the Prüfer angle (`Prufer`): for `E ∈ ℝ` let `y_E` be the shooting solution of
 `y'' = (W - E) y`, `y(0) = 0`, `y'(0) = 1`, and `θ_E` its Prüfer angle. Every eigenfunction is a
@@ -29,6 +30,7 @@ and unbounded above (Sturm comparison with `sin`). The eigenvalues are the `E` w
   `θ_E(1)` as a function of `E`; `exists_zero_Ico`: Sturm comparison with `sin (K (t - a))`.
 * `encard_zeros`: if `θ_E(1) = (n + 1) π`, the shooting solution has `n` zeros in `(0, 1)`.
 * `exists_eigenvalues_oscillation`: the oscillation theorem.
+* `zeros_interlace`: interlacing of zeros (for any two eigenvalues `E < E'`).
 -/
 
 namespace SturmLiouville
@@ -539,5 +541,53 @@ theorem exists_eigenvalues_oscillation (W : C01) :
       · exact fun ⟨ht, h⟩ => ⟨ht, (hy.eq_zero_iff (Ioo_subset_Icc_self ht)).mpr h⟩
     rw [hset]
     exact encard_zeros W (hE n)
+
+/-! ### Interlacing -/
+
+/-- **Interlacing of zeros.** If `(E, y)` and `(E', z)` are Dirichlet eigenpairs with `E < E'`,
+then between two zeros of `y` in `[0, 1]` (the walls included) lies a zero of `z`. -/
+theorem zeros_interlace {E E' : ℝ} {z : ℝ → ℝ} (hy : IsDirichletEigen W E y)
+    (hz : IsDirichletEigen W E' z) (hEE : E < E') {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1)
+    (hb : b ∈ Icc (0 : ℝ) 1) (hya : y a = 0) (hyb : y b = 0) (hab : a < b) :
+    ∃ t ∈ Ioo a b, z t = 0 := by
+  obtain ⟨k, hk⟩ := sin_eq_zero_iff.mp ((hy.eq_zero_iff ha).mp hya)
+  obtain ⟨k', hk'⟩ := sin_eq_zero_iff.mp ((hy.eq_zero_iff hb).mp hyb)
+  have hθb : (k : ℝ) * π < angle W E b := lt_of_le_of_sin_eq_zero (hasDerivAt_angle W E)
+    (sin_int_mul_pi k) (by linarith [ha.1]) (by linarith [hb.2]) hab hk.le
+  have hkk : (k : ℝ) + 1 ≤ k' := by
+    rw [← hk'] at hθb
+    have h1 : (k : ℝ) < k' := lt_of_mul_lt_mul_right hθb pi_pos.le
+    have h2 : k < k' := by exact_mod_cast h1
+    exact_mod_cast (show k + 1 ≤ k' by omega)
+  set m := ⌊angle W E' a / π⌋
+  have hma : angle W E' a < ((m : ℝ) + 1) * π := by
+    have := Int.lt_floor_add_one (angle W E' a / π)
+    rwa [div_lt_iff₀ pi_pos] at this
+  have hma' : (m : ℝ) * π ≤ angle W E' a := by
+    have := Int.floor_le (angle W E' a / π)
+    rwa [le_div_iff₀ pi_pos] at this
+  -- compare the shifted angles `θ - kπ` and `φ - mπ` on `[a, b]`
+  have hcmp := angle_lt_angle (θ₁ := fun t => angle W E t - k * π)
+    (θ₂ := fun t => angle W E' t - m * π)
+    (continuous_pot W E)
+    (fun t ht => by
+      rw [prufer_sub_int_mul_pi]; exact (hasDerivAt_angle W E t ht).sub_const _)
+    (fun t ht => by
+      rw [prufer_sub_int_mul_pi]; exact (hasDerivAt_angle W E' t ht).sub_const _)
+    (by linarith [ha.1]) (by linarith [hb.2]) hab (fun t _ => by simp only [pot]; linarith)
+    (by rw [← hk]; linarith)
+  have hφb : ((m : ℝ) + 1) * π < angle W E' b := by
+    rw [← hk'] at hcmp
+    nlinarith [pi_pos]
+  obtain ⟨t, ht, htv⟩ := intermediate_value_Icc hab.le
+    (continuousOn_angle (hasDerivAt_angle W E') (by linarith [ha.1]) (by linarith [hb.2]))
+    (show ((m : ℝ) + 1) * π ∈ Icc (angle W E' a) (angle W E' b) from ⟨hma.le, hφb.le⟩)
+  have hta : t ≠ a := by rintro rfl; linarith
+  have htb : t ≠ b := by rintro rfl; linarith
+  refine ⟨t, ⟨lt_of_le_of_ne ht.1 (Ne.symm hta), lt_of_le_of_ne ht.2 htb⟩, ?_⟩
+  refine (hz.eq_zero_iff ⟨ha.1.trans ht.1, ht.2.trans hb.2⟩).mpr ?_
+  show sin (angle W E' t) = 0
+  rw [htv]
+  exact_mod_cast sin_int_mul_pi (m + 1)
 
 end SturmLiouville
