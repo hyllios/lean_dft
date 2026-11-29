@@ -85,70 +85,70 @@ state has no sign change. (Positive off-diagonal entries are reduced to this cas
 
 \section{The Sturm--Liouville problem on $[0,1]$}
 
-% Lean: ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}.lean, namespace SturmLiouville.
-% Reuses Solve (shooting solution), Sturm (first zero, comparison), Expand/Eigen (existence of eigenpairs).
-
 Fix $W\in C([0,1])$ (\texttt{C01}, extended to $\mathbb R$ by \texttt{iccExt}).
 
 \begin{definition}[Dirichlet eigenpair]
   \label{def:dirichlet_eigen}
-  (statement pending approval)
-  % Lean: SturmLiouville.IsDirichletEigen (W : C01) (E : ℝ) (y : ℝ → ℝ) : Prop :=
-  %   y ∈ Dom ∧ (∃ t ∈ Ioo 0 1, y t ≠ 0) ∧ ∀ t ∈ Icc 0 1, -deriv (deriv y) t + iccExt W t * y t = E * y t
+  \lean{SturmLiouville.IsDirichletEigen}
+  \leanok
   $(E,y)$ is a \emph{Dirichlet eigenpair} of $-d^2/dx^2+W$ if $y\in C^2$, $y(0)=y(1)=0$, $y\not\equiv0$ on $(0,1)$,
   and $-y''+Wy=Ey$ on $[0,1]$. $E$ is then a \emph{Dirichlet eigenvalue}.
 \end{definition}
 
 \begin{theorem}[Simplicity]
   \label{thm:sl_simple}
-  (statement pending approval)
-  % Lean: SturmLiouville.IsDirichletEigen.eq_smul (two eigenfunctions for the same E: ∃ c, ∀ t ∈ Icc 0 1, z t = c * y t),
-  %       SturmLiouville.IsDirichletEigen.deriv_ne_zero (y t = 0 → t ∈ Icc 0 1 → deriv y t ≠ 0).
+  \lean{SturmLiouville.IsDirichletEigen.eq_smul, SturmLiouville.IsDirichletEigen.deriv_ne_zero}
+  \leanok
   \uses{def:dirichlet_eigen}
   Every Dirichlet eigenvalue is simple: if $(E,y)$ and $(E,z)$ are eigenpairs, then $z=cy$ on $[0,1]$. Every zero of
   an eigenfunction in $[0,1]$ is simple: $y(t)=0\Rightarrow y'(t)\ne0$.
 \end{theorem}
 \begin{proof}
+  \leanok
   $y(t)=y'(t)=0$ forces $y\equiv0$ by uniqueness for the linear ODE (\texttt{sol\_eq\_zero\_of\_eq\_zero}). For simplicity,
   $z-\frac{z'(0)}{y'(0)}y$ solves the equation with zero Cauchy data at $0$.
 \end{proof}
 
 \begin{theorem}[Sturm oscillation theorem]
   \label{thm:sl_oscillation}
-  (statement pending approval)
-  % Lean: SturmLiouville.exists_eigenvalues_oscillation (W : C01) :
-  %   ∃ E : ℕ → ℝ, StrictMono E ∧ Tendsto E atTop atTop ∧
-  %     (∀ e, (∃ y, IsDirichletEigen W e y) ↔ ∃ n, e = E n) ∧
-  %     ∀ n y, IsDirichletEigen W (E n) y → {t ∈ Ioo (0 : ℝ) 1 | y t = 0}.encard = n
+  \lean{SturmLiouville.exists_eigenvalues_oscillation}
+  \leanok
   \uses{thm:sl_simple}
   The Dirichlet eigenvalues of $-d^2/dx^2+W$ form a strictly increasing sequence $E_0<E_1<\cdots\to\infty$, and every
   eigenfunction of $E_n$ has exactly $n$ zeros in $(0,1)$.
 \end{theorem}
 \begin{proof}
-  Prüfer angle: for $E\in\mathbb R$ let $y_E$ be the shooting solution, $y_E(0)=0$, $y_E'(0)=1$, and write
-  $y_E=r\sin\theta$, $y_E'=r\cos\theta$ with $r>0$, $\theta(0;E)=0$, $\theta$ continuous in $t$. Then
-  $\theta'=\cos^2\theta+(E-W)\sin^2\theta$, so $\theta$ increases through every multiple of $\pi$ (where $\theta'=1$):
-  the zeros of $y_E$ in $(0,1]$ are exactly the times where $\theta\in\pi\mathbb Z_{>0}$, and their number in $(0,1)$ is
-  $\lceil\theta(1;E)/\pi\rceil-1$. By comparison for the first-order equation, $\theta(1;E)$ is continuous and strictly
-  increasing in $E$; it tends to $0$ as $E\to-\infty$ (for $E<\min W$ the solution has no zero,
-  \texttt{pos\_of\_nonneg}) and to $\infty$ as $E\to\infty$ (\texttt{exists\_zero\_of\_le} after rescaling). $E$ is an
-  eigenvalue iff $y_E(1)=0$ iff $\theta(1;E)\in\pi\mathbb Z_{>0}$, so the eigenvalues are the $E_n$ with
-  $\theta(1;E_n)=(n+1)\pi$, and $y_{E_n}$ has $n$ zeros in $(0,1)$. By Theorem~\ref{thm:sl_simple} every eigenfunction of
-  $E_n$ is a multiple of $y_{E_n}$.
+  \leanok
+  Prüfer angle (\texttt{SturmLiouville.exists\_angle}): for $E\in\mathbb R$ let $y_E$ be the shooting solution,
+  $y_E(0)=0$, $y_E'(0)=1$, and let $\theta$ solve $\theta'=\cos^2\theta+(E-W)\sin^2\theta$, $\theta(0)=0$ (the right-hand
+  side is globally Lipschitz in $\theta$). The function $y_E\cos\theta-y_E'\sin\theta$ solves a linear first-order
+  equation and vanishes at $0$, hence everywhere, so $y_E=r\sin\theta$, $y_E'=r\cos\theta$ and the zeros of $y_E$ are
+  the times where $\theta\in\pi\mathbb Z$. Where $\sin\theta=0$ we have $\theta'=1$, so $\theta$ crosses every multiple of
+  $\pi$ upwards and never comes back; hence the zeros of $y_E$ in $(0,1)$ are counted by the multiples
+  $k\pi\in(0,\theta(1;E))$. By a fence argument for $\theta_2-\theta_1$ (\texttt{angle\_lt\_angle}), $\theta(1;E)$ is
+  strictly increasing in $E$; by Grönwall it is continuous. For $E\le-\|W\|$ the solution has no zero
+  (\texttt{pos\_of\_nonneg}), so $\theta(1;E)<\pi$; for $W-E\le-K^2$ with $K=(m+1)\pi$, Sturm comparison with
+  $\sin K(t-a)$ (Wronskian) puts a zero of $y_E$ in every interval $[j/(m+1),(j+1)/(m+1))$, so $\theta(1;E)>m\pi$.
+  $E$ is an eigenvalue iff $y_E(1)=0$ iff $\theta(1;E)\in\pi\mathbb Z_{>0}$, so the eigenvalues are the $E_n$ with
+  $\theta(1;E_n)=(n+1)\pi$ (intermediate value theorem), and $y_{E_n}$ has $n$ zeros in $(0,1)$. By
+  Theorem~\ref{thm:sl_simple} every eigenfunction of $E_n$ is a multiple of $y_{E_n}$.
 \end{proof}
 
 \begin{theorem}[Interlacing of zeros]
   \label{thm:sl_interlace}
-  (statement pending approval)
-  % Lean: SturmLiouville.zeros_interlace : IsDirichletEigen W (E n) y → IsDirichletEigen W (E (n+1)) z →
-  %   a < b → a, b ∈ {0, 1} ∪ zeros of y in [0,1] → ∃ t ∈ Ioo a b, z t = 0
+  \lean{SturmLiouville.zeros_interlace}
+  \leanok
   \uses{thm:sl_oscillation}
   With $E_n$ as in Theorem~\ref{thm:sl_oscillation}, let $y$ be an eigenfunction of $E_n$ and $z$ one of $E_{n+1}$.
   Between two consecutive zeros of $y$ in $[0,1]$ (the walls included) lies a zero of $z$.
 \end{theorem}
 \begin{proof}
-  Sturm comparison: on an interval $(a,b)$ with $y>0$, $y(a)=y(b)=0$, if $z$ had no zero the Wronskian identity
-  $[y'z-yz']_a^b=(E_{n+1}-E_n)\int_a^byz$ gives a contradiction of signs.
+  \leanok
+  The Lean statement holds for any two eigenvalues $E<E'$, in particular for $E_n<E_{n+1}$. Let $\theta$, $\varphi$
+  be the Prüfer angles for $E$ and $E'$. If $y(a)=y(b)=0$, $a<b$, then $\theta(a)=k\pi$ and $\theta(b)\ge(k+1)\pi$. Let
+  $m=\lfloor\varphi(a)/\pi\rfloor$. The shifted angles $\theta-k\pi$ and $\varphi-m\pi$ solve the same Prüfer equations
+  and start ordered at $a$, so by comparison $\varphi(b)-m\pi>\theta(b)-k\pi\ge\pi$, while $\varphi(a)<(m+1)\pi$; hence
+  $\varphi=(m+1)\pi$, i.e.\ $z=0$, somewhere in $(a,b)$.
 \end{proof}
 
 Courant's nodal theorem (the $n$-th eigenfunction has at most $n+1$ nodal domains, by the variational principle on

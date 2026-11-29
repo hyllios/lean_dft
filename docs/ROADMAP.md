@@ -38,7 +38,7 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 
 | Track | Done | Open |
 |---|---|---|
-| A. Finite-dimensional QM | A1–A5, A4+ | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Sturm oscillation (statements approved; Tier 1 done) |
+| A. Finite-dimensional QM | A1–A5, A4+ | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Sturm oscillation (Tiers 1–2 done; Tier 3 optional) |
 | B. Many-body, finitely many modes | B1–B3, B3+ | B4 Gibbs/KMS, B5 Borland–Dennis and pinning (proposal) |
 | C. Green's functions | C1 for eigenstates | C1 rest, C2–C7 |
 | D. DFT | D0, D4, D5 | D1–D3 |
@@ -56,8 +56,10 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 - A4++ ⬜ Spherical harmonics (**statements approved 2026-11-26**; plan in §6.1).
 - A5 ✅ Ground states, configurations, Slater determinants, (anti)symmetrizers.
 - A6 ⬜ Kato cusp conditions, three tiers (plan in §6.2).
-- A7 🟡 Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
+- A7 ✅ Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
   Tier 1 ✅ Jacobi matrices (`ForMathlib/LinearAlgebra/Matrix/Jacobi`) and the open chain (`DFT/Lattice/Basic/Chain`).
+  Tier 2 ✅ Sturm–Liouville on `[0, 1]` via the Prüfer angle (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`).
+  Tier 3 (Courant's nodal theorem) optional, not started.
 
 ### B. Many-body theory with finitely many modes (`QM/ManyBody`, `QM/Thermal`)
 - B1 ✅ Fock space with Jordan–Wigner signs, CAR, number operator, particle–hole, bridges to the lattice and spin code.
@@ -116,11 +118,10 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 
 ## 4. Next steps (as of 2026-11-27)
 
-1. **A7** Sturm oscillation: Tier 2 (Prüfer angle); Tier 1 done.
-2. **A4++** spherical harmonics: stages A → B → C → D.
-3. **C1 remainder**, then **C2 + B4**, then C3.
-4. **A6** Kato cusp, Tiers 1–2.
-5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
+1. **A4++** spherical harmonics: stages A → B → C → D.
+2. **C1 remainder**, then **C2 + B4**, then C3.
+3. **A6** Kato cusp, Tiers 1–2.
+4. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); first contact with Physlib about E1/E3.
 
 ## 5. How we work
@@ -167,10 +168,11 @@ In 1D the eigenvalues are simple and the n-th eigenfunction has exactly n nodes 
 - Tier 1 ✅ (`ForMathlib/LinearAlgebra/Matrix/Jacobi`, `DFT/Lattice/Basic/Chain`): a Jacobi matrix with negative off-diagonal entries has simple eigenvalues, and its n-th
   eigenvector has nonzero end entries and exactly n sign changes (Sturm sequences of leading minors). Also gives the nodal
   structure of the lattice chain.
-- Tier 2 (`ForMathlib/Analysis/SturmLiouville/`): `-ψ'' + Wψ = Eψ` on `[0, 1]`, Dirichlet, `W` continuous: simplicity,
-  positive ground state, interlacing zeros, the n-th eigenfunction has exactly n simple zeros in `(0, 1)`. Route: Prüfer angle,
-  increasing in `E`, eigenvalues where `θ(1; E) = (n+1)π`; reuses `SturmLiouville/{Solve,Sturm,Expand,Eigen}`. Needs continuous
-  dependence of the shooting solution on `E`.
+- Tier 2 ✅ (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`): `-ψ'' + Wψ = Eψ` on `[0, 1]`, Dirichlet, `W`
+  continuous: simplicity, interlacing zeros (for any two eigenvalues `E < E'`), the n-th eigenfunction has exactly n simple
+  zeros in `(0, 1)`. The Prüfer angle is defined as the solution of its own Lipschitz ODE; the polar form is recovered
+  afterwards, so no argument lifting is needed. Positivity of the ground state is the case n = 0 (no zero in `(0, 1)`) and
+  is not stated separately.
 - Tier 3 (optional): Courant's nodal theorem on `H¹₀(0, 1)`.
 
 ### 6.4 B5 Borland–Dennis and pinning (proposal)
