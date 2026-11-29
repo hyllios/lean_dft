@@ -153,6 +153,73 @@
   multiplies $e^{-iHt}$ by a phase that cancels in $e^{iHt}c\,e^{-iHt}$. Conclude with Theorem~\ref{thm:green-free}.
 \end{proof}
 
+\begin{theorem}[Two modes: pure N-representable Green's functions]\label{thm:green-two-mode-pure}
+  \lean{QM.Green.greenMat_two_mode, QM.Green.isNRepGreenPure_two_mode_iff, QM.Green.oneState,
+    QM.Green.rdm1_oneState_transpose, QM.Green.sectorEnergy_of_card_eq_one}\leanok
+  \uses{thm:green-sector, thm:green-sumrules}
+  % Approved by Miguel 2026-11-29 (T1).
+  For two modes and one particle, $G$ is the Green's function of an eigenstate of some Hermitian number-conserving $H$
+  iff $G(z)=P/(z-a)+(1-P)/(z-b)$ with $P=uu^\dagger$ a rank-one orthogonal projector and $a,b$ real. Then $P=\gamma^T$,
+  $a=E-E_\emptyset$ and $b=E_{12}-E$.
+\end{theorem}
+\begin{proof}\leanok
+  The $0$- and $2$-particle sectors are one-dimensional, so Theorem~\ref{thm:green-sector} has one hole and one particle
+  pole, whose weights are $\gamma^T$ and $1-\gamma^T$ by Theorem~\ref{thm:green-sumrules}. Conversely, for
+  $\Psi=c^\dagger(u)|\emptyset\rangle$ take $H=a|\Psi\rangle\langle\Psi|+(a+b)|12\rangle\langle12|$.
+\end{proof}
+
+\begin{theorem}[Hubbard atom, non-degenerate ground state]\label{thm:green-hubbard-nondeg}
+  \lean{QM.Green.hubbardV, QM.Green.hubH, QM.Green.hubH_mulVec_oneState, QM.Green.eq_of_eigen_two,
+    QM.Green.greenMat_hubH, QM.Green.selfEnergy_hubH, QM.Green.isNGround_hubH,
+    QM.Green.residue_eq_of_two_pole, QM.Green.two_pole_unique, QM.Green.hubH_green_injective,
+    QM.Green.exists_hubH_of_two_pole}\leanok
+  \uses{thm:green-two-mode-pure}
+  % Approved by Miguel 2026-11-29 (T2); (c) with U >= 0 (correction approved 2026-11-29).
+  Let $H=\sum h_{ij}c_i^\dagger c_j+Un_0n_1$, $hu=e_1u$ with $|u|=1$, $e_2=\operatorname{tr}h-e_1$ and $P=uu^\dagger$.
+  (a) $c^\dagger(u)|\emptyset\rangle$ has $G(z)=P/(z-e_1)+(1-P)/(z-e_2-U)$, and it is the one-particle ground state if
+  $e_1\le e_2$; (b) $\Sigma(z)=U(1-P)=U(1-\gamma^T)$, the Hartree--Fock self-energy, for all $z$; (c) for $U\ge0$ the map
+  $h\mapsto G$ is injective on $h$ with $e_1<e_2$; (d) every $P/(z-a)+(1-P)/(z-b)$ with $b-U>a$ arises this way.
+\end{theorem}
+\begin{proof}\leanok
+  On one-particle states $H$ acts as $h$, $H_{\emptyset\emptyset}=0$ and $H_{12,12}=\operatorname{tr}h+U$. A Hermitian
+  $2\times2$ matrix with a unit eigenvector $u$ is $h=e_1P+(\operatorname{tr}h-e_1)(1-P)$, which gives (a) and, with
+  $(\alpha^{-1}P+\beta^{-1}(1-P))^{-1}=\alpha P+\beta(1-P)$, also (b). For (c), $\lim_{\eta\to0^+}i\eta\,G(x+i\eta)$ is the
+  residue at $x$; two two-pole representations with $a<b$, $a'<b'$ and nonzero weights then have the same poles and
+  weights. For $U<0$ injectivity fails when $e_2+U=e_1$: then $G=(z-e_1)^{-1}$ for every $P$.
+\end{proof}
+
+\begin{theorem}[Hubbard atom, degenerate level: ensembles]\label{thm:green-hubbard-ens}
+  \lean{QM.Green.greenEns_hubH_eps, QM.Green.selfEnergy_hubH_eps, QM.Green.isUnit_det_hubB,
+    QM.Green.selfEnergy_hubH_eps_static_iff, QM.Green.isNGround_hubH_eps}\leanok
+  \uses{thm:green-hubbard-nondeg, thm:herglotz}
+  % Approved by Miguel 2026-11-29 (T3).
+  For $h=\varepsilon$ every one-particle state is a ground state. For any ensemble, with $n=\gamma^T$,
+  $G(z)=n/(z-\varepsilon)+(1-n)/(z-\varepsilon-U)$ and
+  $\Sigma(z)=U(1-n)+U^2n(1-n)(z-\varepsilon-Un)^{-1}$. For $U\ne0$, $\Sigma$ is static iff $n^2=n$.
+\end{theorem}
+\begin{proof}\leanok
+  $G=c\,B$ with $c=((z-\varepsilon)(z-\varepsilon-U))^{-1}$ and $B=z-\varepsilon-Un$, which is invertible because $G$ is
+  (Theorem~\ref{thm:herglotz}). Multiply $\Sigma=(z-\varepsilon)-G^{-1}$ by $B$.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the self-consistent Dyson equation on the representable set]\label{thm:green-dyson-unique}
+  \lean{QM.Green.vrepEqBy_hubbard_form, QM.Green.two_pole_unique_le, QM.Green.vrepEqBy_hubbard_unique,
+    QM.Green.vrepEqBy_hubbard_green_unique, QM.Green.exists_vrepEqBy_hubbard, QM.Green.hubbardReprH,
+    QM.Green.hubbardSigma, QM.Green.SolvesDyson, QM.Green.dyson_iff, QM.Green.hubbard_dyson_unique}\leanok
+  \uses{thm:green-hubbard-nondeg, thm:green-hubbard-ens, def:green-rep}
+  % Approved by Miguel 2026-11-29 (T4), with U >= 0.
+  For the Hubbard atom with $U\ge0$ and equal-weight ground-state ensembles: (i) a V-representable $G$ determines $h$, so
+  $L[G]=(z-h)^{-1}$ is well defined; (ii) $h$ determines $G$; (iii) every Hermitian $h$ has such an ensemble. Hence, for
+  every Hermitian $h_0$, the equation $G=G_0+G_0S[G]G$ with $S[G]=L[G]^{-1}-G^{-1}$ and $G_0=(z-h_0)^{-1}$ has exactly
+  one solution among the V-representable Green's functions, the Green's function of the ground state of $h_0$.
+\end{theorem}
+\begin{proof}\leanok
+  Every equal-weight ground-state ensemble has $G=n/(z-E)+(1-n)/(z-(\operatorname{tr}h-E+U))$ with
+  $h=En+(\operatorname{tr}h-E)(1-n)$, $E\le\operatorname{tr}h-E$, and $n=\tfrac12$ when the level is degenerate (the
+  ensemble then spans the whole one-particle sector). Residues give (i); minimality of $E$ gives (ii). For invertible $G$,
+  $G_0$ and $L$, the Dyson equation $G=G_0+G_0(L^{-1}-G^{-1})G=G_0L^{-1}G$ is equivalent to $L=G_0$, i.e.\ to $h=h_0$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.

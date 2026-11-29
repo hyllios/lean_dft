@@ -71,13 +71,16 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - C1 🟡 Retarded Green's function, Lehmann representation, spectral function for an eigenstate. Remaining: Gibbs-state version
   (with B4), time-ordered and advanced functions, two-site Hubbard sanity theorem.
-- C2 ⬜ Self-energy via Dyson's equation; Herglotz property; HF self-energy as the large-|z| limit.
+- C2 🟡 Self-energy via Dyson's equation; Herglotz property (done, `QM/Green/SelfEnergy`); HF self-energy as the
+  large-|z| limit (open, S3).
 - C3 ⬜ Galitskii–Migdal; Koopmans; quasiparticle poles.
 - C4 ⬜ Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as residues).
 - C5 ⬜ Coupling-constant expansion: convergent for small coupling in finite dimensions; Feynman rules at first and second order.
   Later: Luttinger–Ward / Baym–Kadanoff.
 - C6 ⬜ Two-particle Green's functions, Kubo formula, f-sum rule, fluctuation–dissipation.
-- C7 ⬜ N-representability of the one-body Green's function (proposal, speculative; plan in §6.5).
+- C7 🟡 N-representability of the one-body Green's function: general necessary conditions, one mode and two modes
+  (Hubbard atom, uniqueness of the self-consistent Dyson equation) done (`QM/Green/{Representability,OneMode,TwoMode}`);
+  research questions R1–R6 in `docs/proposals/green-representability-2026-11.md`.
 
 ### D. DFT (`DFT`)
 - D0 ✅ Lattice DFT (HK, generic HK, Kohn–Sham, TDDFT, RDMFT); continuum on a line (H¹₀, unique continuation, HK, Neumann
