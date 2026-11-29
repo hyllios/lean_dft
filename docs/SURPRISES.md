@@ -45,6 +45,11 @@ into the open, drops one, or refutes a draft statement.
   each step lands next to the same wrong solution. The exact second-order coefficient of the self-energy,
   `Σ₂ = U² n(1-n)`, is met by GW and second Born (within ~4%) but missed by the T-matrix (~40%).
   `QM.Green.tendsto_selfEnergy_second`, `tendsto_selfEnergy_hubH_eps_second`, `scripts/gw_hubbard_atom.py`.
+- **The Herglotz and sum-rule conditions are not sufficient for N-representability, even for two modes.**
+  `¼ Σ_{x ∈ {0,1,2,10}} (z - x)⁻¹ · 1` has four poles with positive semidefinite weights adding up to `1` but is
+  not the Green's function of any two-mode one-particle ensemble. The complete condition pairs the poles
+  (`a₁ + b₁ = a₂ + b₂ = E₁₂ - E_∅`) and makes the weights rank-one projectors of one orthonormal basis.
+  `QM.Green.isNRepGreen_two_mode_one_iff`, `quarterG_lehmann_not_isNRepGreen`.
 - **"HK for G" needs `U ≥ 0`.** For the Hubbard atom, `h ↦ G` is injective on non-degenerate `h` only for
   `U ≥ 0`: for `U < 0` and `e₂ + U = e₁` the two poles merge and `G = (z - e₁)⁻¹` for every eigenvector.
   `QM.Green.hubH_green_injective`, `hubbard_dyson_unique`.

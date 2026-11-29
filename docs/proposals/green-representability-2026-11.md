@@ -200,6 +200,28 @@ of Tarantino et al. made explicit.
 
 Lean: `QM/Green/Branches.lean`, on top of T3 (`selfEnergy_hubH_eps`) and S3.
 
+## 5b. R5 made concrete: the complete N-representable set of two modes (statements pending approval)
+
+Setting: two modes, one particle, ensembles of eigenstates of one Hermitian number-conserving `H` (`IsNRepGreen 1`).
+Checked numerically on random `H` and ensembles (`/tmp/.../scratchpad/r5.py`, not in the repository).
+
+- **R5.1 (characterization).** `IsNRepGreen 1 G` iff there are an orthonormal basis `u₁, u₂` of `ℂ²`
+  (`P₁ = u₁u₁†`, `P₂ = u₂u₂† = 1 - P₁`), a weight `p ∈ [0, 1]` and real `a₁, a₂, b₁, b₂` with
+  **`a₁ + b₁ = a₂ + b₂`** such that, for `Im z > 0`,
+  `G(z) = p P₁/(z - a₁) + (1-p) P₂/(z - a₂) + p P₂/(z - b₁) + (1-p) P₁/(z - b₂)`.
+  Here `a_k = λ_k - E_∅`, `b_k = E₁₂ - λ_k` (`λ_k` the one-particle levels) and the constraint is
+  `a_k + b_k = E₁₂ - E_∅`. The degenerate level and the pure states (T1, `p ∈ {0, 1}`) are special cases.
+- **R5.2 (the generic necessary conditions are not sufficient).**
+  `G(z) = ¼ Σ_{x ∈ {0, 1, 2, 10}} (z - x)⁻¹ · 1` is Herglotz, has four simple poles with positive semidefinite
+  weights adding up to `1` (it satisfies S1, S2, N1 and the bound of R3.2), but is not N-representable: each residue
+  `¼ · 1` has rank 2, while the weights of R5.1 have rank at most 1 and there are only four of them.
+
+Reading: on top of the Herglotz/sum-rule conditions, representability imposes (i) a pairing of the poles by a
+common sum `E₁₂ - E_∅` and (ii) weights that are rank-one projectors of one orthonormal basis, shared across the
+pairs with complementary weights. This answers C7 completely for two modes and one particle.
+
+Lean: `QM/Green/TwoModeEnsemble.lean`.
+
 ## 6. Files and order of work
 
 | Order | Items | File | Depends on |
@@ -237,6 +259,8 @@ commit.
 | 2026-11-29 | R3.1, R3.2 | done (`QM/Green/TwoModeEnsemble.lean`); GW exploration in `scripts/gw_hubbard_atom.py` |
 | 2026-11-29 | R2 → numerics (GW, second Born, T-matrix, projected iterations); S4 (second moment `Σ_k ω_k² W_k = ⟨{[[c_i,H],H],c_j†}⟩`, `Σ(z) = Σ_HF + Σ₂/z + o(1/z)` with `Σ₂ = M₂ - M₁²`, Hubbard atom `Σ₂ = U² n(1-n)`); script and SURPRISES update | approved |
 | 2026-11-29 | S4 | done (`QM/Green/HighFrequency.lean`, `QM/Green/TwoModeEnsemble.lean`); R2 numerics in `scripts/gw_hubbard_atom.py` |
+| 2026-11-29 | R5.1, R5.2 (§5b); also N = 0 and N = 2 on two modes (expected: exactly the free `(z - h')⁻¹`, Hermitian `h'`) | approved |
+| 2026-11-29 | R5.1, R5.2, N = 0, 2 | done (`QM/Green/TwoModeComplete.lean`) |
 | 2026-11-29 | **Refinement**: `IsVRepGreenEq V N G := ∃ h, IsVRepGreenEqBy V N h G` (same meaning; names the representing `h`) | approved |
 
 ## Decisions needed from Miguel

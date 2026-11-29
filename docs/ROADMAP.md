@@ -79,7 +79,8 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   Later: Luttinger–Ward / Baym–Kadanoff.
 - C6 ⬜ Two-particle Green's functions, Kubo formula, f-sum rule, fluctuation–dissipation.
 - C7 🟡 N-representability of the one-body Green's function: general necessary conditions, one mode and two modes
-  (Hubbard atom, uniqueness of the self-consistent Dyson equation) done (`QM/Green/{Representability,OneMode,TwoMode}`);
+  (Hubbard atom, uniqueness of the self-consistent Dyson equation, the complete N-representable set for two modes)
+  done (`QM/Green/{Representability,OneMode,TwoMode,TwoModeEnsemble,TwoModeComplete}`);
   research questions R1–R6 in `docs/proposals/green-representability-2026-11.md`.
 
 ### D. DFT (`DFT`)

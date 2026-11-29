@@ -287,6 +287,29 @@
   $\gamma^T/(z-(E-E_\emptyset))+(1-\gamma^T)/(z-(E_{12}-E))$.
 \end{proof}
 
+\begin{theorem}[The complete N-representable set of two modes]\label{thm:green-two-mode-complete}
+  \lean{QM.Green.residue_eq_of_lehmann, QM.Green.proj_eq_of_eigen, QM.Green.IsTwoModeOneForm,
+    QM.Green.isNRepGreen_of_twoModeOneForm, QM.Green.twoModeOneForm_of_isNRepGreen,
+    QM.Green.isNRepGreen_two_mode_one_iff, QM.Green.quarterG, QM.Green.quarterG_lehmann_not_isNRepGreen,
+    QM.Green.orthonormal_of_two_rank_one, QM.Green.free_of_two_rank_one,
+    QM.Green.isNRepGreen_two_mode_zero_iff, QM.Green.isNRepGreen_two_mode_two_iff}\leanok
+  \uses{thm:green-two-mode-limits, thm:green-free}
+  % Approved by Miguel 2026-11-29 (R5.1, R5.2, and N = 0, 2).
+  Two modes. (i) One particle: $G$ is N-representable iff
+  $G=pP_1/(z-a_1)+(1-p)P_2/(z-a_2)+pP_2/(z-b_1)+(1-p)P_1/(z-b_2)$ with $P_k=u_ku_k^\dagger$ for an orthonormal basis, $p\in[0,1]$
+  and real $a_1+b_1=a_2+b_2$. (ii) $\frac14\sum_{x\in\{0,1,2,10\}}(z-x)^{-1}$ has four poles with positive semidefinite weights
+  adding up to $1$ but is not N-representable. (iii) With zero or two particles the N-representable Green's functions are
+  exactly the free $(z-h')^{-1}$, $h'$ Hermitian.
+\end{theorem}
+\begin{proof}\leanok
+  (i) The one-particle energies are $r$ and $\operatorname{tr}B-r$ (Theorem~\ref{thm:green-two-mode-limits}). If they differ,
+  each eigenvector has the projector of $u_1$ or of $u_2=u_1^\perp$; if they coincide, diagonalize the ensemble's $\gamma^T$.
+  Conversely take $H=h+Un_0n_1$ with $h=a_1P_1+a_2P_2$, $U=b_1-a_2$, and the ensemble $p,1-p$ of $c^\dagger(u_k)|\emptyset\rangle$.
+  (ii) Residues are unique; four distinct poles each need a nonzero residue, so each carries exactly one weight of (i), of
+  determinant $0$, while $\det(\frac14)=\frac1{16}$. (iii) Every such state is a phase times the vacuum (or the doubly occupied
+  state); the two sector weights are rank one and add up to $1$, so they are complementary orthogonal projectors.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.
