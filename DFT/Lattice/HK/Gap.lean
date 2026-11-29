@@ -9,6 +9,8 @@ import DFT.Lattice.HK.Basic
 # Gapped ground states and invisible potential directions
 
 * `unique_of_gap`: a gapped ground state is unique up to scale.
+* `qf_hamN_add_smul`, `abs_sum_sub_mul_sq_le`: the energy along a potential direction `w`, split
+  around a constant `κ`, and the bound on its weighted part.
 * `persist_of_gap`: if `W = Σ_i w_i n_i` is constant on the support of a gapped ground state, the
   state remains the ground state of `H(v + ε w)` for all `|ε| · max|W − κ| ≤ gap` (both signs of
   `ε`).
@@ -73,6 +75,31 @@ theorem unique_of_gap {H : Matrix C C ℝ} (hS : H.IsSymm) {ψ : C → ℝ} (hψ
   have : χ = 0 := dotProduct_self_eq_zero.mp hχ
   rw [sub_eq_zero] at this; exact this
 
+/-- The energy along a potential direction, split around a constant `κ`. -/
+lemma qf_hamN_add_smul (H0 : Matrix C C ℝ) (n : V → C → ℝ) (v w : V → ℝ) (ε κ : ℝ) (φ : C → ℝ) :
+    qf (hamN H0 n (v + ε • w)) φ =
+      qf (hamN H0 n v) φ + ε * (κ * (φ ⬝ᵥ φ) + ∑ c, ((∑ i, w i * n i c) - κ) * φ c ^ 2) := by
+  have e1 : ∑ i, w i * dens n φ i = ∑ c, (∑ i, w i * n i c) * φ c ^ 2 := dens_weighted n w φ
+  have e2 : ∑ c, (∑ i, w i * n i c) * φ c ^ 2 =
+      κ * (φ ⬝ᵥ φ) + ∑ c, ((∑ i, w i * n i c) - κ) * φ c ^ 2 := by
+    rw [dotProduct, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl; intro c _; ring
+  rw [qf_hamN, qf_hamN, ← e2, ← e1]
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_mul, Finset.sum_add_distrib,
+    Finset.mul_sum]
+  ring_nf
+
+omit [DecidableEq C] in
+/-- A weight bounded by `m` gives a quadratic form bounded by `m ‖χ‖²`. -/
+lemma abs_sum_sub_mul_sq_le {W : C → ℝ} {κ m : ℝ} (hm : ∀ c, |W c - κ| ≤ m) (χ : C → ℝ) :
+    |∑ c, (W c - κ) * χ c ^ 2| ≤ m * (χ ⬝ᵥ χ) := by
+  calc |∑ c, (W c - κ) * χ c ^ 2| ≤ ∑ c, |(W c - κ) * χ c ^ 2| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ c, m * (χ c * χ c) := by
+        apply Finset.sum_le_sum; intro c _
+        rw [abs_mul, abs_of_nonneg (sq_nonneg (χ c)), sq]
+        exact mul_le_mul_of_nonneg_right (hm c) (mul_self_nonneg _)
+    _ = m * (χ ⬝ᵥ χ) := by simp [dotProduct, Finset.mul_sum]
+
 /-- Invisible direction around a gapped ground state (both signs of ε). -/
 theorem persist_of_gap {H0 : Matrix C C ℝ} (hH0 : H0.IsSymm) {n : V → C → ℝ} {v w : V → ℝ}
     {ψ : C → ℝ} (hψ : IsGroundState (hamN H0 n v) ψ) (hN : ψ ⬝ᵥ ψ = 1) {g κ m ε : ℝ}
@@ -80,52 +107,34 @@ theorem persist_of_gap {H0 : Matrix C C ℝ} (hH0 : H0.IsSymm) {n : V → C → 
     (hsupp : ∀ c, ψ c ≠ 0 → ∑ i, w i * n i c = κ)
     (hm : ∀ c, |∑ i, w i * n i c - κ| ≤ m) (hε : |ε| * m ≤ g) :
     IsGroundState (hamN H0 n (v + ε • w)) ψ := by
-  set H := hamN H0 n v
-  have hS : H.IsSymm := hamN_isSymm hH0 n v
-  have hE : H *ᵥ ψ = (qf H ψ) • ψ := by
+  have hS := hamN_isSymm hH0 n v
+  have hE : hamN H0 n v *ᵥ ψ = (qf (hamN H0 n v) ψ) • ψ := by
     have := isGroundState_eigen hS hψ; rwa [hN, div_one] at this
-  set W : C → ℝ := fun c => ∑ i, w i * n i c
-  have hsplit : ∀ φ : C → ℝ,
-      qf (hamN H0 n (v + ε • w)) φ = qf H φ + ε * (κ * (φ ⬝ᵥ φ) + ∑ c, (W c - κ) * φ c ^ 2) := by
-    intro φ
-    have e1 : ∑ i, w i * dens n φ i = ∑ c, W c * φ c ^ 2 := dens_weighted n w φ
-    have e2 : ∑ c, W c * φ c ^ 2 = κ * (φ ⬝ᵥ φ) + ∑ c, (W c - κ) * φ c ^ 2 := by
-      simp only [dotProduct, Finset.mul_sum, ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl; intro c _; ring
-    rw [qf_hamN, qf_hamN, ← e2, ← e1]
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_mul, Finset.sum_add_distrib,
-        Finset.mul_sum]
-    ring_nf
   -- pointwise: (W c - κ) ψ c = 0
-  have hz : ∀ c, (W c - κ) * ψ c = 0 := by
+  have hz : ∀ c, ((∑ i, w i * n i c) - κ) * ψ c = 0 := by
     intro c; by_cases h : ψ c = 0
     · simp [h]
-    · simp [W, hsupp c h]
+    · simp [hsupp c h]
   refine ⟨hψ.1, fun φ => ?_⟩
   obtain ⟨h0, hn, hq⟩ := decomp hS hN hE φ
   set a := ψ ⬝ᵥ φ
   set χ := φ - a • ψ with hχ
   -- the W-term only sees χ
-  have hWφ : ∑ c, (W c - κ) * φ c ^ 2 = ∑ c, (W c - κ) * χ c ^ 2 := by
+  have hWφ : ∑ c, ((∑ i, w i * n i c) - κ) * φ c ^ 2 =
+      ∑ c, ((∑ i, w i * n i c) - κ) * χ c ^ 2 := by
     apply Finset.sum_congr rfl; intro c _
     have : φ c = a * ψ c + χ c := by simp [hχ]
     rw [this]; have := hz c; linear_combination (a ^ 2 * ψ c + 2 * a * χ c) * this
-  have hWψ : ∑ c, (W c - κ) * ψ c ^ 2 = 0 :=
+  have hWψ : ∑ c, ((∑ i, w i * n i c) - κ) * ψ c ^ 2 = 0 :=
     Finset.sum_eq_zero (fun c _ => by have := hz c; linear_combination ψ c * this)
-  have hbound : |∑ c, (W c - κ) * χ c ^ 2| ≤ m * (χ ⬝ᵥ χ) := by
-    calc |∑ c, (W c - κ) * χ c ^ 2| ≤ ∑ c, |(W c - κ) * χ c ^ 2| := Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ c, m * (χ c * χ c) := by
-          apply Finset.sum_le_sum; intro c _
-          rw [abs_mul, abs_of_nonneg (sq_nonneg (χ c)), sq]
-          exact mul_le_mul_of_nonneg_right (hm c) (mul_self_nonneg _)
-      _ = m * (χ ⬝ᵥ χ) := by simp [dotProduct, Finset.mul_sum]
-  have hεW : -(|ε| * m * (χ ⬝ᵥ χ)) ≤ ε * ∑ c, (W c - κ) * χ c ^ 2 := by
-    have h := abs_le.mp hbound
+  have hεW : -(|ε| * m * (χ ⬝ᵥ χ)) ≤ ε * ∑ c, ((∑ i, w i * n i c) - κ) * χ c ^ 2 := by
+    have h := abs_le.mp (abs_sum_sub_mul_sq_le hm χ)
     rcases le_total 0 ε with he | he
     · rw [abs_of_nonneg he]; nlinarith [h.1, dot_self_nonneg χ]
     · rw [abs_of_nonpos he]; nlinarith [h.2, dot_self_nonneg χ]
   have hg := hgap χ h0
-  rw [hsplit, hsplit, hWψ, hWφ, hN, mul_one, hn, hq]
+  rw [qf_hamN_add_smul H0 n v w ε κ, qf_hamN_add_smul H0 n v w ε κ, hWψ, hWφ, hN, mul_one, hn,
+    hq]
   nlinarith [dot_self_nonneg χ, mul_le_mul_of_nonneg_right hε (dot_self_nonneg χ)]
 
 end
