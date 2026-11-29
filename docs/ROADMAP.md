@@ -200,7 +200,7 @@ Numerics (2026-11-29, small lattices M ≤ 6) and the literature agree:
   one class fill the full density dimension (their Eq. 32; Ullrich–Kohn 2002 corrected).
 Which degeneracy is needed depends on the field of states and of `H₀`: real states (our `latticeScope`) fail already at
 `g = 2` (two fermions on the triangle, `ρ = (2/3, 2/3, 2/3)`); complex `H₀` with complex states at `g = 2` (M = 4, N = 1);
-real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numerics: `scripts/f3/` (if kept).
+real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numerics: `scripts/f3/`, `scripts/data/f3/`.
 Statements (**approved 2026-11-29**, Lean names proposed), `S : Scope 𝕜 d m`, ground space of `S.ham v` with orthonormal
 basis `Φ : Fin g → (d → 𝕜)`, `gsDens Φ i k l = ⟨Φ k, B_i Φ l⟩`, `D(v) = dens '' {Γ | IsEnsGS v Γ}`:
 - F3.1 `IsPureVRep ρ := ∃ v ψ, IsGS v ψ ∧ densPure ψ = ρ`; `IsEnsVRep` with `IsEnsGS`, `dens`.

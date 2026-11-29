@@ -1,0 +1,116 @@
+3 1 chain U_nn=1 0.4s
+3 1 chain Wrand 0.4s
+3 1 ring free 0.4s
+3 1 ring U_nn=1 0.4s
+3 1 ring Wrand 0.4s
+3 1 genericR#0 10.9s
+3 1 genericR#1 0.4s
+3 1 genericC#0 0.3s
+3 1 genericC#1 0.4s
+3 2 chain U_nn=1 0.4s
+3 2 chain Wrand 0.4s
+3 2 ring free 29.7s
+3 2 ring U_nn=1 26.3s
+3 2 ring Wrand 35.0s
+3 2 genericR#0 0.4s
+3 2 genericR#1 8.5s
+3 2 genericC#0 0.5s
+3 2 genericC#1 0.4s
+4 1 chain U_nn=1 0.5s
+4 1 chain Wrand 0.5s
+4 1 ring free 0.5s
+4 1 ring U_nn=1 0.5s
+4 1 ring Wrand 0.5s
+4 1 complete free 0.4s
+4 1 complete U_nn=1 0.4s
+4 1 complete Wrand 0.4s
+4 1 ringdiag U_nn=1 0.5s
+4 1 ringdiag Wrand 0.5s
+4 1 genericR#0 0.5s
+4 1 genericR#1 7.6s
+4 1 genericC#0 0.5s
+4 1 genericC#1 0.5s
+4 2 chain U_nn=1 0.5s
+4 2 chain Wrand 0.6s
+4 2 ring free 33.6s
+4 2 ring U_nn=1 29.1s
+4 2 ring Wrand 31.2s
+4 2 complete free 37.9s
+4 2 complete U_nn=1 35.8s
+4 2 complete Wrand 30.8s
+4 2 ringdiag U_nn=1 29.8s
+4 2 ringdiag Wrand 23.3s
+4 2 genericR#0 14.1s
+4 2 genericR#1 7.6s
+4 2 genericC#0 7.4s
+4 2 genericC#1 0.6s
+4 3 chain U_nn=1 0.6s
+4 3 chain Wrand 0.5s
+4 3 ring free 0.5s
+4 3 ring U_nn=1 0.6s
+4 3 ring Wrand 0.5s
+4 3 complete free 54.8s
+4 3 complete U_nn=1 60.8s
+4 3 complete Wrand 59.5s
+4 3 ringdiag U_nn=1 15.7s
+4 3 ringdiag Wrand 19.5s
+4 3 genericR#0 16.5s
+4 3 genericR#1 4.5s
+4 3 genericC#0 0.6s
+4 3 genericC#1 4.7s
+5 1 chain U_nn=1 0.6s
+5 1 chain Wrand 0.6s
+5 1 ring free 0.6s
+5 1 ring U_nn=1 0.6s
+5 1 ring Wrand 0.7s
+5 1 complete free 0.5s
+5 1 complete U_nn=1 0.5s
+5 1 complete Wrand 0.5s
+5 1 ringdiag U_nn=1 0.6s
+5 1 ringdiag Wrand 0.6s
+5 1 genericR#0 0.6s
+5 1 genericR#1 25.9s
+5 1 genericC#0 6.0s
+5 1 genericC#1 0.6s
+5 2 chain U_nn=1 0.7s
+5 2 chain Wrand 0.7s
+5 2 ring free 27.7s
+5 2 ring U_nn=1 29.5s
+5 2 ring Wrand 26.7s
+5 2 complete free 48.6s
+5 2 complete U_nn=1 44.2s
+5 2 complete Wrand 33.8s
+5 2 ringdiag U_nn=1 21.6s
+5 2 ringdiag Wrand 19.4s
+5 2 genericR#0 10.1s
+5 2 genericR#1 22.5s
+5 2 genericC#0 2.3s
+5 2 genericC#1 6.2s
+5 3 chain U_nn=1 0.7s
+5 3 chain Wrand 0.8s
+5 3 ring free 0.7s
+5 3 ring U_nn=1 0.7s
+5 3 ring Wrand 0.7s
+5 3 complete free 93.4s
+5 3 complete U_nn=1 106.8s
+5 3 complete Wrand 38.6s
+5 3 ringdiag U_nn=1 17.1s
+5 3 ringdiag Wrand 11.3s
+5 3 genericR#0 12.4s
+5 3 genericR#1 14.5s
+5 3 genericC#0 0.7s
+5 3 genericC#1 2.5s
+5 4 chain U_nn=1 0.8s
+5 4 chain Wrand 0.7s
+5 4 ring free 34.9s
+5 4 ring U_nn=1 46.2s
+5 4 ring Wrand 39.7s
+5 4 complete free 89.2s
+5 4 complete U_nn=1 88.4s
+5 4 complete Wrand 87.6s
+5 4 ringdiag U_nn=1 33.6s
+5 4 ringdiag Wrand 30.7s
+5 4 genericR#0 12.3s
+5 4 genericR#1 30.2s
+5 4 genericC#0 0.8s
+5 4 genericC#1 0.8s

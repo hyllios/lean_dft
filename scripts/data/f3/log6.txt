@@ -1,0 +1,8 @@
+6 2 ring U_nn=1 24s
+6 2 ring Wrand 23s
+6 2 complete U_nn=1 47s
+6 2 complete Wrand 27s
+6 3 ring U_nn=1 1s
+6 3 ring Wrand 1s
+6 3 complete U_nn=1 115s
+6 3 complete Wrand 28s
