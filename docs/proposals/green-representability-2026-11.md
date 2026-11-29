@@ -235,6 +235,8 @@ commit.
 | 2026-11-29 | R1.1–R1.5 | done (`QM/Green/Branches.lean`) |
 | 2026-11-29 | R3 → numerical GW exploration (option (a)); R3.1 (pure two-mode `G` ⇒ static `Σ`), R3.2 (two-mode ensembles have ≤ 4 poles); GW script into `scripts/` | approved |
 | 2026-11-29 | R3.1, R3.2 | done (`QM/Green/TwoModeEnsemble.lean`); GW exploration in `scripts/gw_hubbard_atom.py` |
+| 2026-11-29 | R2 → numerics (GW, second Born, T-matrix, projected iterations); S4 (second moment `Σ_k ω_k² W_k = ⟨{[[c_i,H],H],c_j†}⟩`, `Σ(z) = Σ_HF + Σ₂/z + o(1/z)` with `Σ₂ = M₂ - M₁²`, Hubbard atom `Σ₂ = U² n(1-n)`); script and SURPRISES update | approved |
+| 2026-11-29 | S4 | done (`QM/Green/HighFrequency.lean`, `QM/Green/TwoModeEnsemble.lean`); R2 numerics in `scripts/gw_hubbard_atom.py` |
 | 2026-11-29 | **Refinement**: `IsVRepGreenEq V N G := ∃ h, IsVRepGreenEqBy V N h G` (same meaning; names the representing `h`) | approved |
 
 ## Decisions needed from Miguel

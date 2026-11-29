@@ -107,6 +107,22 @@
   $\Sigma=z-h-G^{-1}\to M_1-h$.
 \end{proof}
 
+\begin{theorem}[Second moment and the next order of the self-energy]\label{thm:sigma-second}
+  \lean{QM.Green.sum_inner_mul_inner_eigen_sq, QM.Green.sum_lehmannPole_sq_smul_weight_eq,
+    QM.Green.tendsto_inv_of_tendsto_one, QM.Green.tendsto_lehmann_inv_second,
+    QM.Green.tendsto_selfEnergy_second, QM.Green.tendsto_selfEnergy_hubH_eps_second}\leanok
+  \uses{thm:sigma-hf}
+  % Approved by Miguel 2026-11-29 (S4).
+  For an eigenstate, $M_2=\sum_k\omega_k^2W_k=\langle\Psi|\{[[c_i,H],H],c_j^\dagger\}|\Psi\rangle$, and for any Lehmann sum
+  $z(z-G(z)^{-1}-M_1)\to M_2-M_1^2$ along $z=i\eta$. Hence $\Sigma(z)=\Sigma_{\mathrm{HF}}+\Sigma_2/z+o(1/z)$ with
+  $\Sigma_2=M_2-M_1^2$. For the Hubbard atom with $h=\varepsilon$ and any ensemble, $\Sigma_2=U^2n(1-n)$, $n=\gamma^T$.
+\end{theorem}
+\begin{proof}\leanok
+  As for the first moment, with $\sum_nE_n^2|\varphi_n\rangle\langle\varphi_n|=H^2$. With $A=zG$, $B=z(A-1)$, $C=z(B-M_1)$:
+  $z(z-G^{-1}-M_1)=A^{-1}(C-BM_1)\to M_2-M_1^2$. For the Hubbard atom use Theorem~\ref{thm:green-hubbard-ens}:
+  $z(\Sigma-U(1-n))=U^2n(1-n)\,(z^{-1}(z-\varepsilon-Un))^{-1}\to U^2n(1-n)$.
+\end{proof}
+
 \section{Representability of the Green's function}
 % Statements approved by Miguel 2026-11-29 (docs/proposals/green-representability-2026-11.md).
 

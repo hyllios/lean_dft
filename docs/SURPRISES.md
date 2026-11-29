@@ -39,6 +39,12 @@ into the open, drops one, or refutes a draft statement.
   Numerically (`scripts/gw_hubbard_atom.py`) self-consistent GW for the half-filled atom converges to a
   Herglotz `G` with about five poles (exact: two), its undamped iteration oscillates above `U β ≈ 20`, and it
   has a further, non-Herglotz fixed point: the one-point-model phenomena, in a representable model.
+- **N-representability does not repair conserving approximations; the interaction-dependent second moment
+  separates them.** For the half-filled Hubbard atom, self-consistent GW, second Born and T-matrix all converge
+  to Herglotz, metallic Green's functions with 4–5 poles (exact: 2); projecting onto the representable set at
+  each step lands next to the same wrong solution. The exact second-order coefficient of the self-energy,
+  `Σ₂ = U² n(1-n)`, is met by GW and second Born (within ~4%) but missed by the T-matrix (~40%).
+  `QM.Green.tendsto_selfEnergy_second`, `tendsto_selfEnergy_hubH_eps_second`, `scripts/gw_hubbard_atom.py`.
 - **"HK for G" needs `U ≥ 0`.** For the Hubbard atom, `h ↦ G` is injective on non-degenerate `h` only for
   `U ≥ 0`: for `U < 0` and `e₂ + U = e₁` the two poles merge and `G = (z - e₁)⁻¹` for every eigenvector.
   `QM.Green.hubH_green_injective`, `hubbard_dyson_unique`.
