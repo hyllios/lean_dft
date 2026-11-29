@@ -505,6 +505,20 @@ Gibbs state, detailed balance says it: a pole at `ω` carries the hole fraction 
 3. Open: whether `β` and `μ` are themselves determined by `G`; and a quantitative (stability) version, since the
    residues of small weight make the inversion ill-conditioned (U.4).
 
+### Local Green's function with fixed hopping (L.1–L.3; self-approved 2026-11-29, done)
+
+The lattice (DMFT, spectral-density-functional) question: hopping and interaction fixed, does the **local**
+`G_aa(z)` determine the on-site potentials? Yes, for every density–density interaction
+`W = ½ Σ U_ab c_a† c_b† c_b c_a` (on-site and extended Hubbard, lattice Coulomb with spin-orbital modes), because the
+diagonal of `Σ_HF[γ]` is `½ Σ_b (U_ab + U_ba) n_b - U_aa n_a`, a function of the occupations only.
+
+- **L.1 (Lean).** At fixed `β, μ` the diagonal of the thermal `G` determines all `n_a = γ_aa`, for any two Hamiltonians.
+- **L.2 (Lean).** Fixed density–density `W`, `β`, `μ`: equal local `G` give `h_aa = h'_aa`; with fixed hopping `h = h'`.
+- **L.3 (Lean).** The same at `T = 0` for `N`-particle eigenstate ensembles with a chemical-potential gap: the diagonal
+  parts of the Lehmann weights are positive semidefinite with trace `N`, so C.1's trace argument works on the diagonal.
+- **Not covered.** Interactions with exchange-type or pair-hopping terms, where `Σ_HF[γ]_aa` involves off-diagonal `γ`;
+  and the converse (characterizing which local `G` arise), which is the DMFT representability question proper.
+
 ## 5h. Literature check (2026-11-29)
 
 - **Lin, Lindsey**, PNAS 115, 2282 (2018) (arXiv 1711.07191) and ARMA (2021) (Part II, arXiv 1809.02901). The
@@ -587,6 +601,7 @@ commit.
 | 2026-11-29 | U.4 | numerics done (`scripts/green_uniqueness.py`): the non-convex ring is pole-separated and satisfies U.3(b) in the explored neighbourhood, but the margin is tiny (many residues of trace 1e-8–1e-3): generic but ill-conditioned |
 | 2026-11-29 | U.5–U.8 (§5f) | approved |
 | 2026-11-29 | §5g B4.9, B4.10 (thermal uniqueness), B4.2 existence, B4.8(b) ensemble form | self-approved under Miguel's instruction "Do not ask for approval, just follow the plan you gave me"; done (`QM/Green/Thermal.lean`) |
+| 2026-11-29 | L.1–L.3 (local `G`, density–density `W`, fixed hopping) | self-approved under the same instruction; done (`QM/Green/LocalGreen.lean`) |
 | 2026-11-29 | U.5–U.8 | done: U.5 `hk_green`, `eq_of_hk_green`; U.6 `hubbard_green_determines_h_all` (`QM/Green/Uniqueness.lean`); U.7 `sigma2_onsite_diag`, `sigma2_eq_of_greenMat_eq`, `density_of_greenMat_eq_onsite` for a general on-site interaction (partner involution) and single eigenstates (`QM/Green/HubbardSigma2.lean`); U.8 numerics in `scripts/green_uniqueness.py` (the `Σ₂` condition removes all near-`N` alternatives) |
 
 ## Decisions needed from Miguel

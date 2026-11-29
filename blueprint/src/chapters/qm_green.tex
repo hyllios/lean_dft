@@ -394,6 +394,28 @@
   $g=f$. Then Theorem~\ref{thm:green-fixed-w-hk}.
 \end{proof}
 
+\begin{theorem}[The local Green's function determines the on-site potentials]\label{thm:green-local-hk}
+  \lean{QM.Green.densityV, QM.Green.onsiteV_eq_densityV, QM.Green.fockMat_densityV_diag,
+    QM.Green.lehmann_diagonal, QM.Green.diag_sum_smul_eq_of_lehmann, QM.Green.diag_eq_of_hasFirstMoment,
+    QM.Green.rdm1Ens_diag_eq_of_gibbs, QM.Green.diag_eq_of_greenEns_diag_eq_of_gibbs,
+    QM.Green.eq_of_greenEns_diag_eq_of_gibbs, QM.Green.rdm1Ens_diag_eq_of_gap,
+    QM.Green.diag_eq_of_greenEns_diag_eq_of_gap}\leanok
+  \uses{thm:green-thermal-hk, thm:green-fixed-w-gap, thm:green-fixed-w-hk}
+  % L.1-L.3, self-approved 2026-11-29 under Miguel's instruction to follow the agreed plan without asking.
+  Let $W=\tfrac12\sum_{a,b}U_{ab}c_a^\dagger c_b^\dagger c_bc_a$ be a density--density interaction (on-site Hubbard,
+  extended Hubbard, lattice Coulomb). (L.1) At fixed $\beta,\mu$, the diagonal $G_{aa}(z)$ of the thermal Green's
+  function determines the occupations $\gamma_{aa}$. (L.2) Hence, for $h+W$ and $h'+W$ at fixed $\beta,\mu$, equal local
+  Green's functions give $h_{aa}=h'_{aa}$ for all $a$; with the hopping fixed, $h=h'$. (L.3) The same holds at zero
+  temperature for $N$-particle eigenstate ensembles with a chemical-potential gap.
+\end{theorem}
+\begin{proof}\leanok
+  $\Sigma_{\mathrm{HF}}[\gamma]_{aa}=\tfrac12\sum_b(U_{ab}+U_{ba})\gamma_{bb}-U_{aa}\gamma_{aa}$ involves only
+  occupations, and the diagonal first moment is $h_{aa}+\Sigma_{\mathrm{HF}}[\gamma]_{aa}$. Equal diagonals of two
+  Lehmann sums are equal Lehmann sums of the diagonal parts, so the residue arguments apply to the diagonal: at $T>0$
+  through $f(\omega)$, at $T=0$ through the gap and the trace (the diagonal parts are positive semidefinite and the trace
+  is $N$).
+\end{proof}
+
 \begin{theorem}[No particles: N- and V-representable $G$ are free]\label{thm:green-vacuum-free}
   \lean{QM.Green.hasFirstMoment_greenFree, QM.Green.orthonormal_of_sum_vecMulVec,
     QM.Green.lehmann_eq_greenFree, QM.Green.vacuum, QM.Green.vacuum_eigen, QM.Green.isNGround_vacuum,
