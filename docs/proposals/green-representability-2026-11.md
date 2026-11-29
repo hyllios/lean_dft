@@ -233,6 +233,8 @@ commit.
 | 2026-11-29 | R1.1–R1.5 (§5a), scalar self-energies in R1.2; generalize where cheap (any ensemble with `n = ½`, any `ε`, `U ≠ 0`) | approved |
 | 2026-11-29 | **Correction**: R1.2 — the two roots coincide at `w² = -a²` (`z = ε + U/2 + i|U|/2`, the crossing point of R1.5); stated as "exactly two roots, equal iff `w² = -a²`" | approved |
 | 2026-11-29 | R1.1–R1.5 | done (`QM/Green/Branches.lean`) |
+| 2026-11-29 | R3 → numerical GW exploration (option (a)); R3.1 (pure two-mode `G` ⇒ static `Σ`), R3.2 (two-mode ensembles have ≤ 4 poles); GW script into `scripts/` | approved |
+| 2026-11-29 | R3.1, R3.2 | done (`QM/Green/TwoModeEnsemble.lean`); GW exploration in `scripts/gw_hubbard_atom.py` |
 | 2026-11-29 | **Refinement**: `IsVRepGreenEq V N G := ∃ h, IsVRepGreenEqBy V N h G` (same meaning; names the representing `h`) | approved |
 
 ## Decisions needed from Miguel

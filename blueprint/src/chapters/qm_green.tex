@@ -254,6 +254,23 @@
   $1+U^2G^2=((\eta^2-a^2)/(\eta^2+a^2))^2$, whose principal square root is $|\eta^2-a^2|/(\eta^2+a^2)$.
 \end{proof}
 
+\begin{theorem}[Two modes: static self-energies of pure states, four poles for ensembles]\label{thm:green-two-mode-limits}
+  \lean{QM.Green.oneBlock, QM.Green.mulVec_oneState_of_numConserving, QM.Green.oneBlock_eigen,
+    QM.Green.eigen_root_two, QM.Green.selfEnergy_static_of_pure,
+    QM.Green.not_isNRepGreenPure_of_dynamic, QM.Green.isNRepGreen_two_mode_four_poles}\leanok
+  \uses{thm:green-two-mode-pure, thm:green-sector}
+  % Approved by Miguel 2026-11-29 (R3.1, R3.2).
+  For one particle on two modes: (i) if $G$ is pure N-representable, then for every $h$ the self-energy
+  $\Sigma(z)=(z-h)-G(z)^{-1}$ is independent of $z$; hence $(z-h-S(z))^{-1}$ is not pure N-representable when $S$ is not
+  constant. (ii) Every N-representable $G$ is $\sum_{k=1}^4W_k/(z-\omega_k)$ with $W_k\succeq0$, $\sum_kW_k=1$.
+\end{theorem}
+\begin{proof}\leanok
+  (i) By Theorem~\ref{thm:green-two-mode-pure}, $G^{-1}=(z-a)P+(z-b)(1-P)$, so $\Sigma=aP+b(1-P)-h$. (ii) A number-conserving
+  $H$ acts on one-particle states through its $2\times2$ block $B$, so every one-particle energy is a root of the characteristic
+  polynomial of $B$: at most two values $E$, $\operatorname{tr}B-E$. Group the ensemble by energy; each state contributes
+  $\gamma^T/(z-(E-E_\emptyset))+(1-\gamma^T)/(z-(E_{12}-E))$.
+\end{proof}
+
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
   \uses{thm:lehmann}
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.

@@ -24,6 +24,25 @@ into the open, drops one, or refutes a draft statement.
   accumulation points exist and are regularized ground-state quasi-densities, energies converge to the
   minimum, KS potentials converge along a subsequence. `KohnSham/Iteration`, `KohnSham/RegularizedKS`.
 
+## Green's functions and self-energies
+
+- **The Herglotz property does not select the physical branch of `Σ[G]`; representability does.** For the
+  Hubbard atom with `n = ½` the skeleton relation `Σ_c² + Σ_c G⁻¹ = (U/2)²` has the physical root `(U/2)²/w`
+  and the spurious root `-w` (`w = z - ε - U/2`, Kozik–Ferrero–Georges at `T = 0`). The spurious self-energy is
+  Herglotz, but it has no high-frequency limit and its `G₀` is not a free Green's function. The two roots
+  coincide at the branch point `w² = -(U/2)²` (the first draft said they always differ).
+  `QM.Green.neg_imPart_spurious`, `not_tendsto_spurious`, `spurious_G0_not_free`, `skeleton_roots_eq_iff`.
+- **Pure two-mode states have static self-energies.** For one particle on two modes and any Hermitian
+  number-conserving `H`, `Σ(z) = G₀⁻¹ - G⁻¹` is independent of `z`; any approximation with a dynamical
+  self-energy (GW included) gives a non-representable `G` for a pure state. Ensembles have at most four poles.
+  `QM.Green.selfEnergy_static_of_pure`, `not_isNRepGreenPure_of_dynamic`, `isNRepGreen_two_mode_four_poles`.
+  Numerically (`scripts/gw_hubbard_atom.py`) self-consistent GW for the half-filled atom converges to a
+  Herglotz `G` with about five poles (exact: two), its undamped iteration oscillates above `U β ≈ 20`, and it
+  has a further, non-Herglotz fixed point: the one-point-model phenomena, in a representable model.
+- **"HK for G" needs `U ≥ 0`.** For the Hubbard atom, `h ↦ G` is injective on non-degenerate `h` only for
+  `U ≥ 0`: for `U < 0` and `e₂ + U = e₁` the two poles merge and `G = (z - e₁)⁻¹` for every eigenvector.
+  `QM.Green.hubH_green_injective`, `hubbard_dyson_unique`.
+
 ## Densities and representability
 
 - **An N-representable density that is not v-representable, for every N.** On a line,
