@@ -68,6 +68,14 @@ into the open, drops one, or refutes a draft statement.
   k-th eigenvector (all-positive off-diagonals give `n−1−k`; mixed signs give no clean count).
   `Matrix.IsJacobi.signVariations_eigenvector`.
 
+- **The Sturm–Liouville oscillation theorem needs much less than expected** (A7 Tier 2, 2026-11-29). Continuity
+  of `W` enters only through boundedness; no lift of the argument of `y' + i y` is needed (the Prüfer angle is
+  defined by its own globally Lipschitz ODE); no limits `E → ±∞` are needed (two explicit comparisons suffice); and
+  interlacing holds for any two eigenpairs with `E < E'` and any two zeros of `y`, not only consecutive eigenvalues
+  and consecutive zeros. The delicate step is strict monotonicity of `θ(1; E)`: where both angles sit at a multiple
+  of π their derivatives agree, so the naive fence argument fails. `SturmLiouville.exists_eigenvalues_oscillation`,
+  `SturmLiouville.zeros_interlace`.
+
 ## Hypotheses that turned out necessary
 
 - **The |·| chain rule does not follow from the abstract test-class axioms.** A class of test functions closed
