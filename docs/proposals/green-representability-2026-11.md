@@ -321,6 +321,19 @@ lowest `N`-particle energy of `ham h V`.
   by particle and hole weight), does `G^R` still determine `h` for ground states and repulsive `V`, on 3–4 modes
   (the Hubbard dimer)? Search numerically for `h ≠ h'` with the same ground-state `G`. Statements only after that.
 
+  Results (2026-11-29, `scripts/green_fixed_w_gap.py`):
+  - **Repulsion does not imply a gap.** For generic repulsive `V` the minimum over `h` of `E_{N+1}^0 + E_{N-1}^0 - 2E_N^0`
+    stayed above `λ₂ = min spec(V on two particles)` (`M = 3–6`; immediate for `N = 1`). But the 4-site Hubbard ring at
+    `N = 3`, `0 < U ≲ 4.6`, has a negative gap (pair binding, White et al. 1992). A uniform `ε Σ n_i n_j` shifts the gap by
+    exactly `ε`, so a strictly repulsive `V` can be non-convex. The gap hypothesis of C.1 is genuinely needed.
+  - **No counterexample to uniqueness.**
+    - In the non-convex ring the poles interleave, so the C.1 cut fails. But no cut carries weight exactly `N`, so no
+      gapped `h'` matches.
+    - Near it, `h ↦ G` has full-rank Jacobian (64/64).
+    - A global least-squares search found no `h' ≠ h`. This is weak evidence: the landscape is rugged.
+  - **Open:** prove local or global uniqueness for non-convex ground states. Exactly gapless degenerate points make `G`
+    discontinuous in `h`.
+
 ### D. The second moment for general `V` (medium; the interaction-dependent necessary conditions)
 
 - **D.1 (structure of `Σ₂`).** For a normalized eigenstate (or eigenstate ensemble) of `ham h V`, write
@@ -392,6 +405,7 @@ commit.
 | 2026-11-29 | **Correction**: A.3 as drafted is false in all three bullets; corrected statements A.3′ in §5c | approved |
 | 2026-11-29 | A.3′(a)–(c) | done (`QM/Green/TwoModeFixedU.lean`: `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff`) |
 | 2026-11-29 | D.1–D.3 | done (`QM/Green/SecondMoment.lean`: `moment2_sub_sq`, `restOp_ham`, `posSemidef_sigma2`, `sigma2_eq_kV`, `tendsto_selfEnergy_second_kV`, `sigma2_eq_of_rdm`, `tendsto_selfEnergy_second_kV_ens`); D.1 holds for any Hermitian `H`; `Σ₂ = K_V[γ, Γ] - Σ_HF Σ_HF†` checked numerically for `M = 2–4` |
+| 2026-11-29 | C.2 | numerics done (`scripts/green_fixed_w_gap.py`): no counterexample to uniqueness; repulsion does not imply a gap (4-site Hubbard ring, pair binding, also with a strictly repulsive uniform term); non-convex points locally injective; see §5c C.2 |
 
 ## Decisions needed from Miguel
 

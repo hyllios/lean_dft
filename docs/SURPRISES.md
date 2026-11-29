@@ -57,6 +57,10 @@ into the open, drops one, or refutes a draft statement.
   ensembles with `E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0` have `γᵀ` = the total weight below the gap, and then
   `h = M₁[G] - Σ_HF[γ]` (`eq_of_greenEns_eq_of_gap`). The `U < 0` counterexample is exactly a zero gap. Outside
   ground states the retarded `G` alone is not enough even for `U > 0` (`hubH_green_not_injective`).
+- **Repulsion does not guarantee the charge gap that C.1 needs.** The 4-site Hubbard ring with `U = 2`, `N = 3` has
+  `E_4 + E_2 - 2E_3 = -0.037` (pair binding). Adding `ε Σ_{i<j} n_i n_j` shifts this by exactly `ε`, so even a strictly
+  repulsive interaction (`ε = 0.01`) can leave particle and hole poles interleaved. For generic random repulsive `V` on
+  `M ≤ 6` modes the gap stayed above the lowest pair eigenvalue of `V`. `scripts/green_fixed_w_gap.py`.
 
 ## Densities and representability
 
