@@ -321,22 +321,7 @@ theorem lieb_variational {N : ℕ} (hV : V.PosSemidef) {γ : Matrix (Fin M) (Fin
     rwa [transpose_mul, transpose_one, star_eq_conjTranspose, conjTranspose, transpose_map,
       transpose_transpose] at this
   -- the occupations are in `[0, 1]` and sum to `N`
-  have hb : ∀ k, 0 ≤ ev k ∧ ev k ≤ 1 := by
-    intro k
-    refine ⟨h0.eigenvalues_nonneg k, ?_⟩
-    have hconj : (vᵀ)ᴴ = v.map star := by ext a b; simp
-    have hD1 : 1 - diagonal (fun k => (ev k : ℂ)) = vᵀ * (1 - γ) * (vᵀ)ᴴ := by
-      have hD : diagonal (fun k => (ev k : ℂ)) = vᵀ * γ * (vᵀ)ᴴ := by
-        rw [hconj, hγ]
-        calc diagonal (fun k => (ev k : ℂ)) = (vᵀ * v.map star) * diagonal (fun k => (ev k : ℂ)) *
-              (vᵀ * v.map star) := by rw [hvv, one_mul, mul_one]
-          _ = _ := by simp only [mul_assoc]; rfl
-      rw [mul_sub, sub_mul, mul_one, ← hD, hconj, hvv]
-    have h := (h1.mul_mul_conjTranspose_same vᵀ).diag_nonneg (i := k)
-    rw [← hD1, Matrix.sub_apply, Matrix.one_apply_eq, diagonal_apply_eq] at h
-    have h' := (Complex.nonneg_iff.mp h).1
-    simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re] at h'
-    linarith
+  have hb : ∀ k, 0 ≤ ev k ∧ ev k ≤ 1 := eigenvalues_mem_Icc h0 h1
   have hsum : ∑ k, ev k = N := by
     have := h0.1.trace_eq_sum_eigenvalues
     rw [htr] at this

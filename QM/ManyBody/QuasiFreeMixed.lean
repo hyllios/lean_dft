@@ -30,6 +30,7 @@ Cauchy–Binet `det (A D B) = Σ_K det A_{·K} det B_{K·} Π_{k ∈ K} d_k` is 
 * `sum_confWeight`, `sum_confWeight_mul_prod`: the weights sum to `1`, and the average of
   `Π_{k ∈ K} [k ∈ s]` is `Π_{k ∈ K} n_k`.
 * `det_mul_diagonal_mul`: `det (A diag(d) B) = Σ_K det A_{·K} det B_{K·} Π_{k ∈ K} d_k`.
+* `eigenvalues_mem_Icc`: the eigenvalues (occupations) of `0 ≤ γ ≤ 1` lie in `[0, 1]`.
 * `quasiFree_isDensityMatrix`: `ρ_γ ⪰ 0` and `tr ρ_γ = 1` for `0 ≤ γ ≤ 1`.
 * `wick_quasiFree` (**Wick's theorem**) and `rdm1_quasiFree`: `tr(ρ_γ c_i† c_j) = γ_ij`.
 -/
@@ -210,14 +211,14 @@ theorem rdm1_quasiFree (i j : Fin M) : (quasiFree hγ * (cre i * ann j)).trace =
   exact h
 
 open scoped ComplexOrder in
-/-- **`ρ_γ` is a density matrix** when `0 ≤ γ ≤ 1`. -/
-theorem quasiFree_isDensityMatrix (h0 : γ.PosSemidef) (h1 : (1 - γ).PosSemidef) :
-    (quasiFree h0.1).PosSemidef ∧ (quasiFree h0.1).trace = 1 := by
+/-- The eigenvalues (occupations) of `0 ≤ γ ≤ 1` lie in `[0, 1]`. -/
+lemma eigenvalues_mem_Icc {γ : Matrix (Fin M) (Fin M) ℂ} (h0 : γ.PosSemidef)
+    (h1 : (1 - γ).PosSemidef) (k : Fin M) :
+    0 ≤ h0.1.eigenvalues k ∧ h0.1.eigenvalues k ≤ 1 := by
   have hγ := gamma_eq_qfU h0.1
   have hv := qfU_mem h0.1
   set v := qfU h0.1
   set ev : Fin M → ℝ := fun k => h0.1.eigenvalues k
-  -- `0 ≤ n_k ≤ 1`
   have hvv : vᵀ * v.map star = 1 := by
     have h := (mem_unitaryGroup_iff').mp hv
     have := congrArg transpose h
@@ -231,15 +232,21 @@ theorem quasiFree_isDensityMatrix (h0 : γ.PosSemidef) (h1 : (1 - γ).PosSemidef
       _ = _ := by simp only [mul_assoc]; rfl
   have hD1 : 1 - diagonal (fun k => (ev k : ℂ)) = vᵀ * (1 - γ) * (vᵀ)ᴴ := by
     rw [mul_sub, sub_mul, mul_one, ← hD, hconj, hvv]
-  have hb : ∀ k, 0 ≤ ev k ∧ ev k ≤ 1 := by
-    intro k
-    constructor
-    · exact h0.eigenvalues_nonneg k
-    · have h := (h1.mul_mul_conjTranspose_same vᵀ).diag_nonneg (i := k)
-      rw [← hD1, Matrix.sub_apply, Matrix.one_apply_eq, diagonal_apply_eq] at h
-      have h' := (Complex.nonneg_iff.mp h).1
-      simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re] at h'
-      linarith
+  refine ⟨h0.eigenvalues_nonneg k, ?_⟩
+  have h := (h1.mul_mul_conjTranspose_same vᵀ).diag_nonneg (i := k)
+  rw [← hD1, Matrix.sub_apply, Matrix.one_apply_eq, diagonal_apply_eq] at h
+  have h' := (Complex.nonneg_iff.mp h).1
+  simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re] at h'
+  linarith
+
+open scoped ComplexOrder in
+/-- **`ρ_γ` is a density matrix** when `0 ≤ γ ≤ 1`. -/
+theorem quasiFree_isDensityMatrix (h0 : γ.PosSemidef) (h1 : (1 - γ).PosSemidef) :
+    (quasiFree h0.1).PosSemidef ∧ (quasiFree h0.1).trace = 1 := by
+  have hv := qfU_mem h0.1
+  set v := qfU h0.1
+  set ev : Fin M → ℝ := fun k => h0.1.eigenvalues k
+  have hb : ∀ k, 0 ≤ ev k ∧ ev k ≤ 1 := eigenvalues_mem_Icc h0 h1
   have hw : ∀ s, 0 ≤ confWeight ev s := fun s =>
     Finset.prod_nonneg fun k _ => by split_ifs <;> linarith [hb k]
   refine ⟨?_, ?_⟩
