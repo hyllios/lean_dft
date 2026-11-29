@@ -24,6 +24,7 @@ import ForMathlib.Analysis.SturmLiouville.Green
 import ForMathlib.Analysis.SturmLiouville.Injective
 import ForMathlib.Analysis.SturmLiouville.Kernel
 import ForMathlib.Analysis.SturmLiouville.Operator
+import ForMathlib.Analysis.SturmLiouville.Oscillation
 import ForMathlib.Analysis.SturmLiouville.Prufer
 import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
