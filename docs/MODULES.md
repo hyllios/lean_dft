@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-39 modules, 5970 lines.
+40 modules, 7002 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -96,6 +96,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.LinearAlgebra.Matrix.CauchyBinet` | 123 | The Cauchy–Binet formula |
+| `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 1032 | Jacobi matrices: simple spectrum and Sturm oscillation |
 
 ### `ForMathlib/MeasureTheory/`
 
@@ -224,7 +225,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-237 modules, 57592 lines.
+238 modules, 57636 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -466,6 +467,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Lattice.Basic.Chain` | 44 | Nodes on the open chain |
 | `DFT.Lattice.Basic.SingleParticle` | 174 | Single-particle Hohenberg–Kohn theorem on a graph |
 | `DFT.Lattice.Basic.Spectral` | 137 | Existence of ground states and the ground-state energy |
 
@@ -628,4 +630,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 76773 lines of Lean.
+Total: 77849 lines of Lean.
