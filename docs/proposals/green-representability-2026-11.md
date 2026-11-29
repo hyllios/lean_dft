@@ -222,6 +222,115 @@ pairs with complementary weights. This answers C7 completely for two modes and o
 
 Lean: `QM/Green/TwoModeEnsemble.lean`.
 
+## 5c. Fixed interaction `W` (statements approved 2026-11-29)
+
+The V-representability question: `V` (the interaction `W`) is fixed and only the Hermitian `h` varies. Two
+observations frame it.
+- On two modes every two-body `V` acts as `U n₀ n₁`, because `c_i† c_j† c_l c_k` vanishes unless `i ≠ j` and
+  `k ≠ l`. So "fixed `W`" there means "fixed `U`" (the Hubbard atom), and T2/T4 already cover parts of it.
+- S3 gives `M₁ = h + Σ_HF^V[γ]` for **every** eigenstate. So the first moment of `G` determines `h` once `γ` is
+  known, and the question becomes whether `G` determines `γ`.
+
+Numerical checks are in `/tmp/.../scratchpad/fixedW.py` and `b3.py` (not in the repository):
+- random `h` and random Hermitian `V`, with `M = 3, 4` modes and all `N`, 200 samples;
+- the two-mode counterexample B.3.
+
+Notation: `M₁[G] := lim_{η→∞} iη (iη G(iη) - 1)` (the first moment, extracted from `G` alone). `E_N^0` is the
+lowest `N`-particle energy of `ham h V`.
+
+### A. Two modes, fixed `U`: the complete V-representable sets (cheap; assembles T2, T4, R5)
+
+- **A.1 (`N = 1`, any ground-state ensemble; any real `U`).** `IsVRepGreen (hubbardV U) 1 G` iff either
+  - (P) `G(z) = P/(z - a) + (1 - P)/(z - b)` with `P = uu†` a rank-one projector and `b - U > a`, or
+  - (D) `G(z) = ρ/(z - e) + (1 - ρ)/(z - e - U)` with `ρ` any density matrix (Hermitian, `ρ ⪰ 0`, `tr ρ = 1`).
+
+  (P) is the non-degenerate case (`a = e₁`, `b = e₂ + U`). (D) is the degenerate level `h = e·1`, where the
+  ground space is the whole one-particle space; the pure states with `b - U = a` lie in (D).
+- **A.2 (equal-weight ensemble).** `IsVRepGreenEq (hubbardV U) 1 G` iff (P), or (D) with `ρ = ½`.
+- **A.3 (V-representable is strictly smaller than N-representable).** In the R5.1 family:
+  - A pure two-pole `G` with `b - U < a` is N-representable but not V-representable at this `U`. It is the
+    Green's function of the **excited** one-particle state.
+  - A mixture `0 < p < 1` with `a₁ ≠ a₂` is N-representable, but V-representable for **no** `U`. Mixtures of
+    non-degenerate levels are not ground-state ensembles.
+  - Conversely, a pure two-pole `G` with `b > a` is V-representable for every `U < b - a`. So for pure states `G`
+    does not determine `U`, while (D) with `ρ` not a projector does (`U = b - a`).
+- **A.4 (`N = 0`, general `M`, any `V`).** `IsNRepGreen 0 G ↔ IsVRepGreen V 0 G ↔ ∃ h'` Hermitian with
+  `G = (z - h')⁻¹`.
+
+  The vacuum is the only 0-particle state, and `V` vanishes on one-particle states. This generalizes R5's `N = 0`
+  from `M = 2` to any `M`.
+- **A.5 (`N = 2` on two modes, any `U`).** V-representable = N-representable = the free set: `G = (z - h')⁻¹` with
+  `h' = (tr h + U)·1 - h`, and every Hermitian `h'` is reached. (`N = M` for general `M` is the particle–hole mirror
+  of A.4, but `V` acts on the `(M−1)`-particle sector. It is optional and not cheap.)
+
+### B. Fixed-`W` Hohenberg–Kohn theorem for `(G, γ)` (cheap; any `M`, any `V`, any eigenstate)
+
+- **B.0 (definition: the lesser Green's function).** `G^<_ij(t) = i ⟨Ψ, c_j† c_i(t) Ψ⟩`, the hole half of the
+  anticommutator in `greenRet`, so that `G^<_ij(0) = i γ_ji`. It is introduced so that the occupations have a
+  Green's-function name; the theorems below use only `G^<(0)`, i.e. `γ`.
+- **B.1 (inversion formula).** If `Ψ` is a normalized eigenstate (not necessarily a ground state, any `N`) of
+  `ham h V`, then `M₁[G] = h + Σ_HF^V[γ]`, so `h = M₁[G] - Σ_HF^V[γ]`. The same holds for any ensemble of
+  eigenstates of one `ham h V`, with `γ` the ensemble `γ`. (S3 rearranged, plus the moment as a limit.)
+- **B.2 (HK for the pair).** Fix `V`. If eigenstate ensembles of `ham h V` and `ham h' V` have the same retarded `G`
+  on the upper half plane and the same `γ` (equivalently the same `G^<(0)`), then `h = h'`.
+
+  No ground-state, genericity or `v`-representability assumption is needed, unlike density HK on a lattice, which
+  fails. The inversion is explicit and single-valued, in contrast to the two-valued `Σ[G]` route (R1).
+- **B.3 (`γ` is needed for eigenstates).** Two modes, `U ≠ 0`, any `A`:
+  - `h = diag(0, A)` with mode 1 occupied, and
+  - `h' = diag(U, A - U)` with mode 0 occupied
+
+  have the same `G = P₀/(z - U) + P₁/(z - A)`, but `h ≠ h'` and `γ ≠ γ'`. Both states are eigenstates; for
+  `A > 2U > 0` the second is the ground state of `h'` and the first an excited state of `h`. So the retarded `G`
+  alone does not determine `h` once excited states are allowed.
+
+### C. The retarded `G` alone, for ground states (general theorem plus an open part)
+
+- **C.1 (HK for `G^R` at a gapped particle number; any `M`, any `V`).** Fix `V` and `N`. Let `h, h'` be Hermitian,
+  each with a ground-state ensemble in the `N`-particle sector (`IsVRepGreen`, any weights) and each with a strict
+  chemical-potential gap `E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0` (vacuous for `N = 0, M`). If the two retarded Green's
+  functions agree on the upper half plane, then `γ = γ'` and `h = h'`.
+
+  Proof:
+  - In a ground state with a gap, every hole pole `E_N^0 - E_{N-1,m}` is `≤ E_N^0 - E_{N-1}^0`, which is strictly
+    below every particle pole `E_{N+1,n} - E_N^0 ≥ E_{N+1}^0 - E_N^0`.
+  - So for `μ` in the gap, `γᵀ` is the sum of the residues of `G` below `μ` (N1).
+  - For the two Hamiltonians, with gaps around `μ ≤ μ'`, the difference `γ'ᵀ - γᵀ` is the sum of the residues of
+    the common `G` in `[μ, μ')`. That sum is positive semidefinite with trace `N - N = 0`, hence zero.
+  - Then B.1 gives `h = h'`.
+
+  T2(c) is the special case `M = 2`, `N = 1`, pure, `U ≥ 0`. The gap there is `e₂ - e₁ + U > 0`, and the T2
+  counterexample (`U < 0`, `e₂ + U = e₁`) is exactly a zero gap. Checked numerically: the residues below `μ` add up
+  to `γᵀ` in all gapped samples and fail in the non-convex ones. The residue machinery is `residue_eq_of_lehmann`
+  (R5).
+- **C.2 (open, numerics first; pairs with R4).** Without a gap (`E_{N+1}^0 + E_{N-1}^0 = 2 E_N^0`, a pole shared
+  by particle and hole weight), does `G^R` still determine `h` for ground states and repulsive `V`, on 3–4 modes
+  (the Hubbard dimer)? Search numerically for `h ≠ h'` with the same ground-state `G`. Statements only after that.
+
+### D. The second moment for general `V` (medium; the interaction-dependent necessary conditions)
+
+- **D.1 (structure of `Σ₂`).** For a normalized eigenstate (or eigenstate ensemble) of `ham h V`, write
+  `R_i = [c_i, V] - Σ_k Σ_HF^V[γ]_ik c_k`. Then
+  `Σ₂ = M₂ - M₁² = (⟨{R_i, R_j†}⟩)_ij ⪰ 0`.
+  - `R` does not involve `h`.
+  - `{R_i, R_j†}` is at most quartic, so `Σ₂` is a function of `(V, γ, Γ)` alone, with `Γ = rdm2`.
+  - Proof: `⟨{[A, H], B}⟩ = -⟨{A, [B, H]}⟩` in an eigenstate, and `⟨{R_i, c_j†}⟩ = 0` by the definition of `M₁`.
+
+  Checked numerically, including the `h`-independence of `R`.
+- **D.2 (explicit form).** `Σ₂ = K_V[γ, Γ] - Σ_HF^V[γ]²`, with `K_V` written out in terms of the `V` entries. For
+  the Hubbard atom with `N = 1` (`Γ = 0`) this gives back `U² n(1 - n)` (S4).
+- **D.3 (necessary condition for fixed `V`).** If `G` is V-representable (or comes from any eigenstate ensemble of
+  some `ham h V`), then:
+  - its `Σ₂` (from S4) equals `K_V[γ, Γ] - Σ_HF^V[γ]²` for some N-representable pair `(γ, Γ)` with the `γ` of `G`;
+  - in particular `Σ₂ ⪰ 0`.
+
+  This is the condition that separated GW/2B from the T-matrix numerically (R2), and it links `G`-representability
+  to RDMFT through `Γ`.
+
+Lean: A in `QM/Green/TwoModeComplete.lean` (A.4 in `Representability.lean`); B and C.1 in a new
+`QM/Green/FixedInteraction.lean` (imports HighFrequency, TwoModeComplete); D in `QM/Green/HighFrequency.lean` or a
+new `QM/Green/SecondMoment.lean`.
+
 ## 6. Files and order of work
 
 | Order | Items | File | Depends on |
@@ -262,9 +371,11 @@ commit.
 | 2026-11-29 | R5.1, R5.2 (§5b); also N = 0 and N = 2 on two modes (expected: exactly the free `(z - h')⁻¹`, Hermitian `h'`) | approved |
 | 2026-11-29 | R5.1, R5.2, N = 0, 2 | done (`QM/Green/TwoModeComplete.lean`) |
 | 2026-11-29 | **Refinement**: `IsVRepGreenEq V N G := ∃ h, IsVRepGreenEqBy V N h G` (same meaning; names the representing `h`) | approved |
+| 2026-11-29 | §5c fixed `W`: A.1–A.5, B.0–B.3, C.1, D.1–D.3 approved; C.2 numerics only. Order: B.0–B.2 → C.1 → A → D → C.2 with R4 | approved |
 
 ## Decisions needed from Miguel
 
 1. Approve, change or reject D1–D6, O1–O3, S1–S3, N1–N2 and T1–T4.
 2. D6: which ensemble convention for degenerate ground states, (a), (b) or both?
 3. T3/T4 at T > 0: wait for B4 (Gibbs states) or do the T = 0 ensembles first? (Recommendation: T = 0 first.)
+4. §5c (fixed `W`): approve, change or reject A.1–A.5, B.0–B.3, C.1, D.1–D.3; C.2 is numerics only. Order of work.
