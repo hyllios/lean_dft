@@ -16,6 +16,7 @@ measure-potential and the Neumann developments.
 
 ## Main results
 
+* `memLp_cube'`: a continuous function is in `L²` on `Cube' n`;
 * `mF`, `integrable_mF`, `continuous_mF`, `mF_add`, `mF_mul_coord0`;
 * `hQ`, `continuous_hQ`, `continuous_hQ_left`, `abs_hQ_le` (bound on the closed cube),
   `abs_hQ_le_of_forall` (global bound);
@@ -38,6 +39,11 @@ variable {n m : ℕ} {τ : Stat}
 
 instance isFiniteMeasure_cube' : IsFiniteMeasure (volume.restrict (Cube' m)) :=
   isFiniteMeasure_restrict.2 (by rw [volume_cube']; exact ENNReal.one_ne_top)
+
+/-- A continuous function is in `L²` on the cube `Cube' n`. -/
+lemma memLp_cube' {c : (Fin n → ℝ) → ℝ} (hc : Continuous c) :
+    MemLp c 2 (volume.restrict (Cube' n)) :=
+  (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2 (integrableOn_cube' (hc.pow 2))
 
 /-! ### Continuous functions on `[0, 1]` -/
 
@@ -242,11 +248,9 @@ lemma le_two_sqrt_of_forall {K A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
 lemma mF_abs_sq_sub_le {X Y : Cfg (m + 1) → ℝ} (hX : Continuous X) (hY : Continuous Y) (t : ℝ) :
     mF (fun x => |X x * X x - Y x * Y x|) t ≤
       √(mF (fun x => (X x - Y x) * (X x - Y x)) t * mF (fun x => (X x + Y x) * (X x + Y x)) t) := by
-  have hm : ∀ {c : (Fin (m + 1) → ℝ) → ℝ}, Continuous c →
-      MemLp c 2 (volume.restrict (Cube' (m + 1))) := fun hc =>
-    (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).2 (integrableOn_cube' (hc.pow 2))
   have h := integral_abs_mul_le_sqrt (a := fun y => X (Fin.cons t y) - Y (Fin.cons t y))
-    (b := fun y => X (Fin.cons t y) + Y (Fin.cons t y)) (hm (by fun_prop)) (hm (by fun_prop))
+    (b := fun y => X (Fin.cons t y) + Y (Fin.cons t y))
+    (memLp_cube' (by fun_prop)) (memLp_cube' (by fun_prop))
   rw [← Real.sqrt_mul (integral_nonneg fun _ => sq_nonneg _)] at h
   calc mF (fun x => |X x * X x - Y x * Y x|) t
       = ∫ y in Cube' (m + 1), |(X (Fin.cons t y) - Y (Fin.cons t y)) *
