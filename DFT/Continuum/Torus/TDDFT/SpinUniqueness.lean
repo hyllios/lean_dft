@@ -24,13 +24,16 @@ open scoped ComplexConjugate
 
 variable {N D : ℕ} [NeZero N] {v : Fn D}
 
-private noncomputable def diffEnergy (v : Fn D) (K : ℝ) (d : Wf N D) : ℝ :=
+/-- Shifted field-free energy used to compare two strong solutions. -/
+noncomputable def diffEnergy (v : Fn D) (K : ℝ) (d : Wf N D) : ℝ :=
   (innerN d (hamAct v 0 d)).re + K * normL2SqN d
 
-private noncomputable def diffRate (v : Fn D) (K : ℝ) (d p : Wf N D) : ℝ :=
+/-- Polarized time derivative of the shifted difference energy. -/
+noncomputable def diffRate (v : Fn D) (K : ℝ) (d p : Wf N D) : ℝ :=
   2 * (innerN p (hamAct v 0 d)).re + K * (2 * (innerN p d).re)
 
-private theorem orbital_diff_deriv (hv : VeeAssumption v) (K : ℝ) {T : ℝ}
+/-- Strong time evolution differentiates the shifted quadratic difference energy. -/
+theorem orbital_diff_deriv (hv : VeeAssumption v) (K : ℝ) {T : ℝ}
     {Ψ Ψ' P P' : ℝ → Wf N D} (hc2 : ContHsN 2 Ψ T) (hc2' : ContHsN 2 Ψ' T)
     (hd : HasDerivL2N Ψ P T) (hd' : HasDerivL2N Ψ' P' T) :
     ∀ t ∈ Icc 0 T, HasDerivWithinAt (fun u => diffEnergy v K (Ψ u - Ψ' u))

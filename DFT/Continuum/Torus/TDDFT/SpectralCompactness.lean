@@ -71,7 +71,9 @@ private theorem compact_cutoffs (x₀ : S) (h₀ : ‖x₀‖ = 1) :
     hd _ (by dsimp [a]; linarith [le_max_left d 0])⟩
 
 omit [NeZero N] in
-private theorem compact_limit {τ B K : ℝ} (z : ℕ → ℝ → S)
+/-- Uniform graph, mixed and time-Lipschitz bounds yield a strongly convergent subsequence
+in the exchange sector. -/
+theorem spectral_state_compactness {τ B K : ℝ} (z : ℕ → ℝ → S)
     (h₂ : ∀ n, ∀ t ∈ Icc 0 τ, MemHsN 2 (z n t).val ∧ normHsSqN 2 (z n t).val ≤ B)
     (h₁₂ : ∀ n, ∀ t ∈ Icc 0 τ, MemH12 (z n t).val ∧ normH12Sq (z n t).val ≤ B)
     (hLip : ∀ n, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ,
@@ -193,7 +195,7 @@ theorem spectral_flow_compactness
     rw [Real.norm_eq_abs] at h
     rw [← compact_norm_sq, ← mul_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) h 2
-  obtain ⟨φ, x, hφ, hs, hu, hc, hx₂, hx₁₂⟩ := compact_limit z h₂ h₁₂ hLip
+  obtain ⟨φ, x, hφ, hs, hu, hc, hx₂, hx₁₂⟩ := spectral_state_compactness z h₂ h₁₂ hLip
   let L := l ∘ φ
   have hL : Tendsto L atTop atTop := hlt.comp hφ.tendsto_atTop
   refine ⟨B, hC.trans hCB, L, fun n => ψ (φ n), x, hlm.comp hφ, hL,

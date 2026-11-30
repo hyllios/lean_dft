@@ -3,6 +3,7 @@ import ForMathlib.Algebra.MvPolynomial.RationalFunctions
 import ForMathlib.Algebra.Order.Quadratic
 import ForMathlib.Analysis.Calculus.Deriv.IntervalBound
 import ForMathlib.Analysis.Calculus.Deriv.Sandwich
+import ForMathlib.Analysis.Calculus.UniformDerivWithin
 import ForMathlib.Analysis.Convex.DualAttained
 import ForMathlib.Analysis.Convex.Ekeland
 import ForMathlib.Analysis.Convex.Iteration

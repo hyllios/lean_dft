@@ -1698,3 +1698,269 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   in $L^2$ already give weak continuity against every mixed Sobolev test.
   Convergence of the energy norm then yields strong continuity.
 \end{theorem}
+
+\section{Prescribing the physical current on the continuum ring}
+Tokatly's continuum current equation (Chem. Phys. 391, 78, Eqs.~14--15)
+reconstructs the vector potential from the wavefunction and the prescribed current.
+His lattice theorem (Phys. Rev. B 83, 035127, Theorem 2) proves local
+representability for continuous link currents on an admissible initial branch.
+The ring here is a continuum and its kinetic operator is unbounded.
+
+\begin{theorem}[Continuum ring representability (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.PrescribedCurrentTheorem,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent}
+  \leanok
+  For $N\ge1$ particles, assume the real even periodic pair interaction
+  maps $H^1$ to $L^2$ by multiplication. Start from a normalized symmetric
+  or antisymmetric state in $H^2\cap H^1_2$. Given
+  $J\in C_tH^3\cap C^1_t H^1$, let $n(0)=n_{\Psi_0}$ and
+  $\partial_t n=-\partial_x J$. Suppose $n\ge c>0$ and
+  $n\in C_tH^4\cap C^1_t H^2\cap C^2_tL^2$.
+  On some $[0,T_*]$ with $0<T_*\le T$ there is a unique real temporal-gauge
+  $A\in C^1_t H^1$ producing $J$ from the initial state by a strong
+  many-body evolution. Its density is $n$ and
+  $A(0)=(j_{\rm p}[\Psi_0]-J(0))/(2n(0))$.
+\end{theorem}
+
+\begin{lemma}[Initial field and momentum balance on the ring (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.initial_field_unique,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.scalar_current_balance_nonzero,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.scalar_current_balance}
+  \leanok
+  At positive density the initial physical current fixes the vector potential
+  in temporal gauge. In scalar gauge, the nonconstant modes of the momentum
+  balance follow from the density acceleration. The spatial average of the
+  paramagnetic current is twice the total momentum expectation. Its derivative
+  is $-2\int n_{\Psi}\partial_x V$.
+\end{lemma}
+
+\begin{lemma}[Reconstructing the two parts of the force (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.drive_bound,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.weak_divide_bound,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.weak_drive_difference,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.divideForce_cont,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.feedback_equations}
+  \leanok
+  For a real density $n\ge c>0$ bounded in $H^4$, write $g=F/n$,
+  $\dot a=\int g$, and let $V$ have zero mean and satisfy
+  $\partial_x V=g-\dot a$. Then $|\dot a|+\|V\|_{H^2}$ is controlled
+  by $\|F\|_{H^1}$. For two numerators at the same density, the
+  difference in the rates and the $L^2$ difference in the scalar
+  potentials are controlled by the $H^{-1}$ difference in the numerators.
+  If $n$ and $F$ vary continuously in $H^4$ and $H^1$, respectively,
+  then $g$ varies continuously in $H^1$.
+\end{lemma}
+
+\begin{lemma}[A common energy bound for projected ring trajectories (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.uniform_inputs,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.IsCutoffFlow.norm_eq,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_energy_rate,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_common_bound}
+  \leanok
+  Use coordinates translated by $d(t)$ with $d'=-2a$ and evaluate
+  the prescribed $n,J,\partial_tJ$ at $x+d(t)$. For a solution of
+  the projected equations the wavefunction retains its initial norm.
+  Let $Y=1+E_2(\phi)+a^2$, where $E_2$ is
+  the coercively shifted mixed energy. Then
+  $Y'+\|\partial_x j_{\rm p}[\phi]\|_{H^2}^2/2\le C Y^2$.
+  For normalized projections of a common initial state whose projected
+  norm exceeds $1/2$, there are $\tau>0$ and $Z$ independent of the
+  projection such that $1+\|\phi\|_{H^1_2}^2+a^2\le Z$ on
+  $[0,\min(S,\tau)]$ for every projected solution defined on $[0,S]$.
+\end{lemma}
+
+\begin{lemma}[Projected dynamics on a common interval (statement pending approval)]
+  \lean{ForMathlib.exists_unique_of_apriori_bound,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_exists,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_graph_bound,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.cutoff_family}
+  \leanok
+  Start in the moving frame with a normalized state in $H^2\cap H^1_2$.
+  For prescribed laboratory histories satisfying the ring hypotheses, the
+  projected equations with normalized projected initial data have solutions
+  on a common interval $[0,\tau]$, for all sufficiently large cutoffs.
+  The ordinary $H^2$ bound follows by adding a multiple of the mixed energy
+  to the logarithm of the graph energy. The negative term in the mixed-energy
+  derivative absorbs the current term in the graph-energy derivative.
+  Both Sobolev bounds and all three velocity bounds are uniform in the cutoff.
+\end{lemma}
+
+\begin{lemma}[A common limit for the state and the ring fields (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffFamily.exists_limit,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.mixed_scalar_rate_difference,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.uniform_fields,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.coordinate_equations}
+  \leanok
+  Along one subsequence the wavefunction converges uniformly in $H^1_1$,
+  and the circulation and displacement both converge uniformly in time.
+  The limit has the initial values and the same Sobolev bounds.
+  The penalized scalar multipliers converge uniformly in time in $L^2$,
+  and the circulation rates converge uniformly as real functions, to the
+  feedback evaluated at the limiting wavefunction and coordinates. The limiting
+  circulation and displacement obey their differential equations throughout
+  the closed interval, with one-sided derivatives at the endpoints.
+\end{lemma}
+
+\begin{lemma}[Strong evolution of the penalized ring system (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.weak_equation,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffFamily.scalar_integrated,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.strong_flow,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.penalized_flow}
+  \leanok
+  The current dissipation controls the time integral of the squared $H^2$ norm
+  of the penalized scalar potential uniformly in the cutoff. The limiting
+  scalar potential belongs to $C_tL^2\cap L_t^2H^2$. Each projected equation
+  uses its own potential. These equations yield the continuum weak equation
+  and Duhamel formula with the limiting potential. Consequently the state is
+  continuous in $H^2$ and continuously differentiable in $L^2$.
+  This constructs the coupled penalized evolution from the laboratory data
+  and a normalized moving-frame initial state in $H^2\cap H^1_2$.
+\end{lemma}
+
+\begin{lemma}[The translated scalar elliptic equation (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Inputs.Regular.scalar_elliptic,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Inputs.scalar_eq_nlsPot}
+  \leanok
+  For instantaneous data $n,J,J_t$ in translated coordinates, set
+  $a'=\int F/n$. The target paramagnetic current has formal moving-frame
+  rate $R=J_t-4aJ_x-4a^2n_x+2a'n$. The scalar part of the drive satisfies
+  the elliptic equation of the scalar density theorem with density
+  acceleration $-R_x$. The ring penalty equals the scalar density-rate
+  penalty with density rate $-(J+2an)_x$.
+\end{lemma}
+
+\begin{lemma}[Full current in moving coordinates (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.moving_histories,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.reproduce_moving_current,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.moving_solution}
+  \leanok
+  Suppose that the normalized moving-frame initial state has density $n(0)$
+  and paramagnetic current $J(0)+2a(0)n(0)$. There is a short-time
+  strong solution with a mean-zero scalar potential continuous in $H^2$.
+  Write $d'=-2a$ for the coordinate shift, with $d(0)=0$.
+  Its density at $x$ equals $n(t,x+d(t))$. Its paramagnetic current
+  minus twice $a(t)$ times this density equals $J(t,x+d(t))$.
+  The translated density has the regularity of the scalar theorem.
+  Lemma~3.10 removes the penalty. The momentum balance then gives the
+  same derivative for every Fourier coefficient of the actual and target
+  paramagnetic currents. The common initial value gives equality on the
+  interval, also for the spatially constant coefficient.
+\end{lemma}
+
+\begin{lemma}[Initial vector potential on the ring (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.initial_potential_h2,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.initial_field}
+  \leanok
+  The initial state and current determine a unique field $A_0$ through
+  $2n(0)A_0=j_{\mathrm p}[\Psi_0]-J(0)$. The field is real and belongs to
+  $H^2$. The equation holds almost everywhere for the position-space current.
+\end{lemma}
+
+\begin{lemma}[Laboratory current in the uniform vector gauge (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.laboratory_solution,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_gauge_field,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Admissible.uniform_gauge,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.gauge_field_unique}
+  \leanok
+  Suppose the normalized initial state in the uniform vector gauge has density
+  $n(0)$ and paramagnetic current $J(0)+2a(0)n(0)$, where $a(0)$ is the
+  spatial average of $A_0$. Undoing the displacement and the constant phase
+  produces a strong laboratory-frame state that realizes $n(t,x)$ and
+  $J(t,x)$ in this gauge at every time of the local interval. It preserves
+  normalization and exchange symmetry and is continuous in $H^1_2$.
+  For the mean-zero scalar potential $V$ the return phase satisfies
+  $\partial_t\chi=V$ and yields $A=a+\partial_x\chi\in C_t^1H^1$ with
+  $A(0)=A_0$. Conversely any admissible temporal vector field admits this
+  decomposition. The initial phase, $a$ and $V$ determine $A$ uniquely.
+\end{lemma}
+
+\begin{lemma}[Spatial phase and physical initial data (statement pending approval)]
+  \lean{ForMathlib.boxCoeff_pderiv_of_contDiff_one,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.gaugeState_exchange,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_dx,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_H3,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.weak_product,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.HasCurrent.gauge,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.initial_uniform_current,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.tagged_multiplier_mixed,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.uniform_solution}
+  \leanok
+  Multiplication by $\exp(i\sum_r\eta(x_r))$ preserves normalization,
+  particle-exchange symmetry and density. For a real $H^2$ phase, the
+  paramagnetic current increases by $2n\partial_x\eta$ and the same
+  physical current is obtained after adding $\partial_x\eta$ to the vector
+  potential. An $H^3$ phase also preserves the mixed $H^1_2$ domain.
+  Applying this to the periodic initial phase with
+  $\partial_x\eta=\overline{A_0}-A_0$ produces the compatible state for
+  the uniform-gauge laboratory theorem from the prescribed physical state.
+  Thus the laboratory solution requires only the original interacting
+  initial state, current history and induced density hypotheses.
+\end{lemma}
+
+\begin{lemma}[Position-space observables after restoring the phase (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.uniform_current_of_coeff,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_current_of_uniform,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.temporal_observables}
+  \leanok
+  On the local existence interval, restoring the phase gives an admissible
+  temporal vector potential and a normalized state with the original initial
+  value. At every time the state belongs to $H^2$, has the prescribed exchange
+  symmetry, and reproduces the full physical density and current almost
+  everywhere on the ring.
+\end{lemma}
+
+\begin{proposition}[Existence of a representing current potential on a ring (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.representing_field,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_evolution,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.temporalState_domain,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.temporalState_time,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_contHs,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.gauge_kinetic_coordinate,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.laboratory_position_equation}
+  \leanok
+  Under the original ring data and interaction hypotheses there are a time
+  $0<S\le T$ and a real temporal vector potential $A\in C^1([0,S];H^1)$
+  whose strong Schrödinger evolution starts from the given physical state
+  and reproduces the entire prescribed current and density. The state is
+  continuous in $H^2$ and continuously differentiable in $L^2$ on $[0,S]$.
+  The weak second derivatives in the minimally coupled kinetic operator
+  satisfy the Hamiltonian equation at every time, including the endpoints.
+\end{proposition}
+
+\begin{proposition}[Uniqueness in the uniform gauge (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.UniformCurrentFlow.unique,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.representing_drive_difference,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.kinetic_current_defect,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.scalar_comparison_energy,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.drift_comparison_energy}
+  \leanok
+  Two strong uniform-gauge solutions of the current feedback equations
+  with the same initial state, initial circulation and prescribed current
+  agree throughout their common interval, provided their mixed Sobolev
+  norms stay bounded. Equality of the physical currents fixes the difference
+  of their paramagnetic currents to twice the density times the difference
+  of their uniform vector potentials. Adding the square of that difference
+  to the wavefunction comparison energy closes the Grönwall estimate.
+\end{proposition}
+
+\begin{proposition}[Recognition of arbitrary representing fields (statement pending approval)]
+  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.laboratory_position_iff,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_equation_iff_at,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.StrongSolution.uniform_equation,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.HasCurrent.inverse_uniform,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.inverse_translation_solution,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.uniform_density,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Inputs.Regular.recognize_drive,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.recognize_uniform,
+    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.representing_field_unique}
+  \leanok
+  Consider any admissible temporal potential producing the prescribed current
+  from the given initial state. Its periodic phase and a rigid translation
+  take its strong Schrödinger evolution to a scalar one. Current conservation
+  recovers the prescribed density, so the scalar regularity theorem controls
+  the stress. At each time one may center the moving coordinates at that
+  instant. The full momentum balance in those coordinates determines both
+  the scalar potential and the derivative of the circulation.
+  Uniform-gauge uniqueness now identifies the two histories, and restoring
+  the common initial phase identifies the original temporal potentials.
+\end{proposition}

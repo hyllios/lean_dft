@@ -31,10 +31,10 @@ open scoped ComplexConjugate
 variable {N D : ℕ}
 
 /-- Fourier expansion of the L¹ product of two L² factors, one depending only on particle `j`. -/
-theorem mFourierCoeff_proj_mul (f : TorusL2 (Fin D)) (ψ : TorusL2 (Fin N × Fin D))
+theorem hasSum_proj_mul (f : TorusL2 (Fin D)) (ψ : TorusL2 (Fin N × Fin D))
     (j : Fin N) (n : Fin N × Fin D → ℤ) :
-    mFourierCoeff (fun y => f (proj j y) * ψ y) n =
-      ∑' q, mFourierCoeff f q * mFourierCoeff ψ (n - blockMom j q) := by
+    HasSum (fun q => mFourierCoeff f q * mFourierCoeff ψ (n - blockMom j q))
+      (mFourierCoeff (fun y => f (proj j y) * ψ y) n) := by
   have hmp := measurePreserving_proj (D := D) j
   let T := (Lp.compMeasurePreservingₗᵢ ℂ (proj j) hmp
     (E := ℂ) (p := 2)).toContinuousLinearMap
@@ -60,7 +60,14 @@ theorem mFourierCoeff_proj_mul (f : TorusL2 (Fin D)) (ψ : TorusL2 (Fin N × Fin
     rw [hy]
   have h := (torusBasis.hasSum_repr f).mapL L
   simp only [map_smul, torusBasis_repr, hb, smul_eq_mul] at h
-  exact (hL f).symm.trans h.tsum_eq.symm
+  rwa [hL] at h
+
+/-- Coefficient identity for the product with a function of a single particle position. -/
+theorem mFourierCoeff_proj_mul (f : TorusL2 (Fin D)) (ψ : TorusL2 (Fin N × Fin D))
+    (j : Fin N) (n : Fin N × Fin D → ℤ) :
+    mFourierCoeff (fun y => f (proj j y) * ψ y) n =
+      ∑' q, mFourierCoeff f q * mFourierCoeff ψ (n - blockMom j q) :=
+  (hasSum_proj_mul f ψ j n).tsum_eq.symm
 
 variable [NeZero N]
 
