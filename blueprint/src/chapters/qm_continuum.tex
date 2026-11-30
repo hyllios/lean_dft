@@ -34,14 +34,34 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 \end{proof}
 
 \begin{theorem}[The kinetic energy is essentially self-adjoint]\label{thm:kinetic-esa}
-  % QM/Schrodinger/Kinetic.lean: `kineticOperator_isEssentiallySelfAdjoint`, `kineticOperator_closure_eq`,
-  % `kineticOperator_closure_domain`, `inner_kineticOperator_eq_sum`, `kineticOperator_nonneg`.
+  \lean{QuantumMechanics.SpaceDQuantumSystem.kineticSymbol, QuantumMechanics.SpaceDQuantumSystem.kineticSA,
+    QuantumMechanics.SpaceDQuantumSystem.fourier_kineticCLM,
+    QuantumMechanics.SpaceDQuantumSystem.kineticSA_isSelfAdjoint,
+    QuantumMechanics.SpaceDQuantumSystem.kineticOperator_le_kineticSA,
+    QuantumMechanics.SpaceDQuantumSystem.exists_schwartz_tendsto,
+    QuantumMechanics.SpaceDQuantumSystem.kineticOperator_closure_eq,
+    QuantumMechanics.SpaceDQuantumSystem.kineticOperator_isEssentiallySelfAdjoint,
+    QuantumMechanics.SpaceDQuantumSystem.kineticSA_domain,
+    QuantumMechanics.SpaceDQuantumSystem.kineticOperator_closure_domain,
+    QuantumMechanics.SpaceDQuantumSystem.inner_kineticOperator_eq_sum,
+    QuantumMechanics.SpaceDQuantumSystem.norm_schwartzIncl_momentumCLM,
+    QuantumMechanics.SpaceDQuantumSystem.kineticOperator_nonneg}\leanok
   For a particle of mass $m>0$ in $\mathbb R^d$, the kinetic operator $T=-\frac{\hbar^2}{2m}\Delta$ on Schwartz
   functions (Physlib's \texttt{kineticOperator}) is essentially self-adjoint. Its closure is
   $\mathcal F^{-1}M\mathcal F$, with $\mathcal F$ the $L^2$ Fourier transform and $M$ multiplication by
   $(2\pi\hbar)^2|\xi|^2/2m$ (Mathlib's convention for $\mathcal F$), and its domain is $H^2(\mathbb R^d)$. For Schwartz
   $\psi$, $\langle\psi,T\psi\rangle=\frac{\hbar^2}{2m}\sum_i\|\partial_i\psi\|^2\ge0$.
 \end{theorem}
+\begin{proof}\leanok
+  On Schwartz functions $\mathcal F(p_if)=2\pi\hbar\,\xi_i\,\mathcal Ff$ (Fourier transform of a derivative), so
+  $T\subseteq K=\mathcal F^{-1}M\mathcal F$, which is self-adjoint as the unitary conjugate of a real multiplication
+  operator. Schwartz functions are a core for $K$: for $\varphi\in D(K)$ the function $b=(1+|\xi|^2)\mathcal F\varphi$
+  is in $L^2$; approximate it by Schwartz $g_n$ and put $f_n=\mathcal F^{-1}[(1+|\xi|^2)^{-1}g_n]$, again Schwartz. Since
+  $(1+|\xi|^2)^{-1}$ and $|\xi|^2(1+|\xi|^2)^{-1}$ are bounded, $f_n\to\varphi$ and $Tf_n\to K\varphi$. Hence
+  $\overline T=K$, which is self-adjoint. The domain of $K$ is $\{\psi:|\xi|^2\mathcal F\psi\in L^2\}=
+  \{\psi:(1+|\xi|^2)\mathcal F\psi\in L^2\}=H^2$, using that $L^2$ embeds injectively in the tempered distributions. The
+  quadratic form follows from the symmetry of each $p_i$: $\langle f,p_i^2f\rangle=\|p_if\|^2=\hbar^2\|\partial_if\|^2$.
+\end{proof}
 
 \begin{theorem}[Kato--Rellich]\label{thm:kato-rellich}
   % QM/Schrodinger/KatoRellich.lean: `isSelfAdjoint_add_of_relBound`, `isEssentiallySelfAdjoint_add_of_relBound`,

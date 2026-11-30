@@ -249,7 +249,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-104 modules, 31560 lines.
+105 modules, 32050 lines.
 
 ### `QM/`
 
@@ -382,6 +382,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.SpinPosition` | 55 | The physical spin-summed marginal |
 | `QM.ManyBody.Torus.VeeOp` | 340 | The interaction as an operator: Assumption 2.1 beyond finitely supported functions |
 | `QM.ManyBody.Torus.VeeOpN` | 246 | The two-body operator `𝒱₀₁ = V_ee(x₁ - x₂)` on `N`-body coefficient functions |
+
+### `QM/Schrodinger/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 
 ### `QM/Spin/`
 
@@ -1040,4 +1046,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 151690 lines of Lean.
+Total: 152180 lines of Lean.
