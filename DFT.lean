@@ -6,6 +6,7 @@ import DFT.Continuum.Box.Lieb
 import DFT.Continuum.Box.Picone
 import DFT.Continuum.Box.PiconeEq
 import DFT.Continuum.Box.VRep
+import DFT.Continuum.Coulomb.Wilson
 import DFT.Continuum.General.FromLattice
 import DFT.Continuum.General.HK
 import DFT.Continuum.General.Lieb

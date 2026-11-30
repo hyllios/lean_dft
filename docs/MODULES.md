@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-105 modules, 19750 lines.
+110 modules, 21003 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -25,7 +25,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.Hardy` | 533 | Hardy's inequality |
+| `ForMathlib.Analysis.LaplacianCalculus` | 200 | Calculus rules for the Laplacian |
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
+| `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
+| `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
+| `ForMathlib.Analysis.SphericalLaplacian` | 484 | The Laplacian commutes with spherical averages |
 
 ### `ForMathlib/Analysis/Calculus/`
 
@@ -136,6 +140,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.ODE.NormPreserving` | 235 | Global solutions of norm-preserving ODEs in finite dimension |
 | `ForMathlib.Analysis.ODE.NormPreservingFlow` | 81 | A norm-preserving flow from separate time and state hypotheses |
 | `ForMathlib.Analysis.ODE.PositiveLogGronwall` | 41 | Grönwall for a positive scalar quantity and an integrable coefficient |
+| `ForMathlib.Analysis.ODE.RadialCusp` | 164 | The radial cusp condition |
 | `ForMathlib.Analysis.ODE.UnitaryDuhamel` | 130 | Duhamel formula for a strongly continuous group of complex linear isometries |
 | `ForMathlib.Analysis.ODE.ZeroIntegralEnergy` | 65 | Integral energy comparison at zero initial data |
 
@@ -249,7 +254,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-109 modules, 33302 lines.
+111 modules, 34123 lines.
 
 ### `QM/`
 
@@ -388,7 +393,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Schrodinger.Coulomb` | 166 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
+| `QM.Schrodinger.Cusp` | 269 | Kato's cusp condition for hydrogen-like atoms |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
+| `QM.Schrodinger.KatoCusp` | 552 | Kato's cusp conditions for molecules |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
@@ -402,7 +409,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-476 modules, 100544 lines.
+477 modules, 100745 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -416,6 +423,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Box.Picone` | 268 | The Picone inequality in the box |
 | `DFT.Continuum.Box.PiconeEq` | 117 | The equality case of the Picone inequality |
 | `DFT.Continuum.Box.VRep` | 335 | `v`-representable densities of one particle in a box, exactly |
+
+### `DFT/Continuum/Coulomb/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Coulomb.Wilson` | 201 | Wilson's argument: the potential from a Coulombic density |
 
 ### `DFT/Continuum/General/`
 
@@ -1050,4 +1063,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 153596 lines of Lean.
+Total: 155871 lines of Lean.

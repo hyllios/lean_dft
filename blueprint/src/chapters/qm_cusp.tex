@@ -1,0 +1,168 @@
+\chapter{Kato's cusp conditions}
+\label{chap:qm_cusp}
+
+% A6 (docs/ROADMAP.md §6.2). Statements approved by Miguel 2026-11-30.
+% Drafted 2026-11-30.
+% Planned Lean files and names are given in comments; \lean{} is added when the declarations exist (checkdecls).
+%   ForMathlib/Analysis/SphericalAverage.lean   sphericalAvg, sphericalAvg_zero, hasDerivWithinAt_sphericalAvg_zero,
+%                                               sphericalAvg_laplacian (A6.3 only)
+%   ForMathlib/Analysis/ODE/RadialCusp.lean     radial_cusp
+%   QM/Schrodinger/Cusp.lean                    hydrogen-like sanity theorem, cusp_of_schrodinger
+
+Near a Coulomb centre a wavefunction cannot be smooth. Its spherical average has a kink whose slope is fixed by the
+charge. The mechanism is one-dimensional. The radial equation has a $1/r$ term, and multiplying by $r$ and letting
+$r\to0$ ties $u'(0)$ to $u(0)$. Everything that stays bounded near the centre drops out. This chapter proves that
+statement for the radial equation and for its three-dimensional form, and checks it on hydrogen-like atoms. Kato's
+theorem for $N$-electron eigenfunctions (Tier~3 in the roadmap) is not proposed here.
+
+\begin{definition}[Spherical average]\label{def:spherical-avg}
+  \lean{ForMathlib.sphereMeasure, ForMathlib.sphericalAvg, ForMathlib.sphericalAvg_zero, ForMathlib.integral_sphereMap, ForMathlib.integral_sphereMeasure_coe}\leanok
+  % sphericalAvg (f : E → F) (x₀ : E) (r : ℝ) : F, with the normalised surface measure on the unit sphere of a
+  % finite-dimensional real inner product space E (Measure.toSphere of the Haar measure, normalised).
+  For $f:\mathbb R^3\to\mathbb C$, a point $x_0$ and $r\ge0$, the spherical average of $f$ about $x_0$ is
+  \[\bar f_{x_0}(r)=\frac1{4\pi}\int_{S^2}f(x_0+r\omega)\,d\sigma(\omega).\]
+  In particular $\bar f_{x_0}(0)=f(x_0)$.
+\end{definition}
+
+\begin{lemma}[Averages of differentiable functions are flat]\label{lem:avg-flat}
+  \lean{ForMathlib.hasDerivWithinAt_sphericalAvg_zero}\leanok
+  % hasDerivWithinAt_sphericalAvg_zero
+  \uses{def:spherical-avg}
+  Let $f:\mathbb R^3\to\mathbb C$ be continuous on a punctured neighbourhood of $x_0$ and differentiable at $x_0$. Then
+  $r\mapsto\bar f_{x_0}(r)$ has right derivative $0$ at $r=0$.
+\end{lemma}
+\begin{proof}\leanok
+  $f(x_0+r\omega)=f(x_0)+r\,Df(x_0)\omega+o(r)$ uniformly in $\omega$, and $\int_{S^2}\omega\,d\sigma=0$.
+\end{proof}
+
+\begin{theorem}[Radial cusp condition]\label{thm:radial-cusp}
+  \lean{ForMathlib.radial_cusp_tendsto_deriv, ForMathlib.radial_cusp}\leanok
+  % radial_cusp
+  Let $a>0$ and $\mu,q\in\mathbb R$. Let $u:[0,a)\to\mathbb C$ be continuous at $0$ and twice continuously
+  differentiable on $(0,a)$. Assume
+  \begin{enumerate}
+    \item $r^2u'(r)\to0$ as $r\to0^+$, and
+    \item $g(r)=u''(r)+\frac2ru'(r)-\frac{2\mu q}ru(r)$ is bounded on $(0,a)$.
+  \end{enumerate}
+  Then $u'(r)\to\mu q\,u(0)$ as $r\to0^+$, and $u$ has right derivative $\mu q\,u(0)$ at $0$.
+
+  This applies to every solution of $-\frac1{2\mu}\bigl(u''+\frac2ru'\bigr)+\frac qru+wu=Eu$ with $w$ bounded. The nuclear
+  cusp is the case $\mu=1$, $q=-Z$, which gives $u'(0)=-Z\,u(0)$. The electron--electron cusp is the case
+  $\mu=\frac12$, $q=1$, which gives $u'(0)=\frac12u(0)$. Hypothesis~(1) excludes the irregular solution, which behaves
+  like $1/r$. It holds whenever $u'$ is bounded near $0$.
+\end{theorem}
+\begin{proof}\leanok
+  $(r^2u')'=2\mu q\,ru+r^2g$ on $(0,a)$. Integrate from $\varepsilon$ to $r$ and let $\varepsilon\to0$ using~(1). Then
+  $u'(r)=\frac{2\mu q}{r^2}\int_0^rs\,u(s)\,ds+\frac1{r^2}\int_0^rs^2g(s)\,ds$. The first term tends to $\mu q\,u(0)$ by
+  continuity of $u$ at $0$, and the second is $O(r)$. A function continuous at $0$ whose derivative has a limit there has
+  that limit as its right derivative.
+\end{proof}
+
+\begin{theorem}[Hydrogen-like atoms satisfy the cusp condition]\label{thm:cusp-hydrogen}
+  \lean{ForMathlib.laplacian_comp_norm, QuantumMechanics.Cusp.hydrogen_eigen, QuantumMechanics.Cusp.hasDerivWithinAt_sphericalAvg_hydrogen, QuantumMechanics.Cusp.not_differentiableAt_hydrogen, QuantumMechanics.Cusp.integral_exp_neg_mul_norm, QuantumMechanics.Cusp.integral_hydrogenDensity, QuantumMechanics.Cusp.hasDerivWithinAt_sphericalAvg_hydrogenDensity}\leanok
+  \uses{thm:radial-cusp, lem:avg-flat}
+  Let $Z\neq0$ and $\psi(x)=e^{-Z|x|}$ on $\mathbb R^3$. Then $\psi$ is smooth on $\mathbb R^3\setminus\{0\}$ and
+  satisfies $-\frac12\Delta\psi-\frac Z{|x|}\psi=-\frac{Z^2}2\psi$ there. Its spherical average about $0$ is
+  $e^{-Zr}$, with right derivative $-Z\,\psi(0)$ at $0$, as Theorem~\ref{thm:radial-cusp} predicts. In particular $\psi$
+  is not differentiable at $0$. The density $\rho=\frac{Z^3}\pi e^{-2Z|x|}$ (for $Z>0$) has $\int\rho=1$ and
+  $\bar\rho_0'(0)=-2Z\rho(0)$.
+\end{theorem}
+
+\begin{theorem}[Cusp condition at a Coulomb centre]\label{thm:cusp-3d}
+  \lean{ForMathlib.contDiffOn_sphericalAvg, ForMathlib.sphericalAvg_laplacian, ForMathlib.continuousWithinAt_sphericalAvg_zero, QuantumMechanics.Cusp.continuousOn_laplacian, QuantumMechanics.Cusp.cusp_of_schrodinger}\leanok
+  % cusp_of_schrodinger; needs sphericalAvg_laplacian: (Δψ)‾ = ψ̄'' + (2/r) ψ̄' for ψ ∈ C² on a punctured ball.
+  \uses{def:spherical-avg, thm:radial-cusp}
+  Let $a>0$, $\mu,q\in\mathbb R$ and $x_0\in\mathbb R^3$. Let $\psi$ be continuous on the ball $B_a(x_0)$ and twice
+  continuously differentiable on $B_a(x_0)\setminus\{x_0\}$. Assume
+  \begin{enumerate}
+    \item $F=-\frac1{2\mu}\Delta\psi+\frac q{|x-x_0|}\psi$ is bounded on $B_a(x_0)\setminus\{x_0\}$, and
+    \item $r^2\,\bar\psi_{x_0}'(r)\to0$ as $r\to0^+$ (for instance, $\nabla\psi$ is bounded near $x_0$).
+  \end{enumerate}
+  Then $\bar\psi_{x_0}$ has right derivative $\mu q\,\psi(x_0)$ at $0$.
+
+  Hypothesis~(1) holds for a solution of $-\frac1{2\mu}\Delta\psi+\frac q{|x-x_0|}\psi+W\psi=E\psi$ when $W\psi$ is
+  bounded near $x_0$, for example when the other nuclei are away from $x_0$ and $\psi$ is bounded.
+\end{theorem}
+\begin{proof}\leanok
+  For $\psi$ of class $C^2$ on a punctured ball, $\overline{\Delta\psi}=\bar\psi''+\frac2r\bar\psi'$. This holds because
+  $r^2\Delta=r^2\partial_r^2+2r\partial_r-\sum_iL_i^2$, and the average over the sphere of $L_i\phi$ vanishes by the
+  rotation invariance of $\sigma$. The average of a bounded function is bounded, so Theorem~\ref{thm:radial-cusp}
+  applies to $u=\bar\psi_{x_0}$ with $g=-2\mu\bar F$.
+\end{proof}
+
+\section{Kato's theorem for molecules (Tier 3)}
+% A6 Tier 3. Statements approved by Miguel 2026-11-30 (Theorem thm:kato-regularity approved as a statement; research scale).
+% Source: Fournais, M. and T. Hoffmann-Ostenhof, Sørensen, Commun. Math. Phys. 255 (2005), arXiv math-ph/0312060,
+% p. 3, eqs. (1.5)--(1.7), in units H = -Δ + V; converted here to H = -½Δ + V.
+% Kato, Comm. Pure Appl. Math. 10 (1957) 151--177, read 2026-11-30 (PDF supplied by Miguel): Theorem II (p. 156,
+% continuity, bounded first derivatives off the Coulomb singular points), Theorem IIb (p. 159, eq. (2.13): for
+% H = -Δ + Σ e_i/r the sphere average has (∂φ̄/∂r)_{r=0} = ½ e_i φ, except on a set of lower dimension), the
+% electron pair in the coordinate 2^{-1/2}(r_1 - r_2) (p. 160), the example e^{-r_1-r_2} (eq. (2.16), p. 160).
+% Steiner, J. Chem. Phys. 39 (1963) 2365, eq. (1) restates (2.13); his corollary is the density cusp.
+% Planned Lean file: QM/Schrodinger/KatoCusp.lean.
+
+Throughout, $N$ electrons move in the field of distinct nuclei $R_1,\dots,R_K$ with charges $Z_k>0$. The potential is
+$V(x)=-\sum_{i,k}Z_k|x_i-R_k|^{-1}+\sum_{i<j}|x_i-x_j|^{-1}$ on $\mathbb R^{3N}$, and $\Sigma$ is the set where some
+term is singular. A two-particle coalescence point is a point of $\Sigma$ where exactly one term is singular. The route
+follows Fournais, Hoffmann-Ostenhof and S{\o}rensen. A universal factor $e^F$ carries the whole singularity, and the
+remaining factor solves an equation without a singular potential.
+
+\begin{definition}[Jastrow factor]\label{def:jastrow}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.jastrow}\leanok
+  $F(x)=-\sum_{i=1}^N\sum_{k=1}^KZ_k|x_i-R_k|+\frac12\sum_{1\le i<j\le N}|x_i-x_j|$.
+\end{definition}
+
+\begin{lemma}[The Jastrow factor inverts the Coulomb potential]\label{lem:jastrow-laplacian}
+  \lean{ForMathlib.laplacian_norm_clm_sub, QuantumMechanics.SpaceDQuantumSystem.contDiffAt_jastrow, QuantumMechanics.SpaceDQuantumSystem.norm_gradient_jastrow_le, QuantumMechanics.SpaceDQuantumSystem.laplacian_jastrow}\leanok
+  \uses{def:jastrow}
+  $F$ is smooth on $\mathbb R^{3N}\setminus\Sigma$, $|\nabla F|$ is bounded there, and $\frac12\Delta F=V$ there.
+\end{lemma}
+\begin{proof}\leanok
+  In $\mathbb R^3$, $\Delta|y|=2/|y|$ (Theorem~\ref{thm:cusp-hydrogen} uses the same radial formula). The electron
+  pair term $|x_i-x_j|$ sees the Laplacian $\Delta_i+\Delta_j$, which gives $4/|x_i-x_j|$.
+\end{proof}
+
+\begin{theorem}[The factor $e^F$ removes the Coulomb singularity]\label{thm:jastrow-gauge}
+  \lean{ForMathlib.laplacian_mul, ForMathlib.laplacian_exp_comp, QuantumMechanics.SpaceDQuantumSystem.jastrow_gauge}\leanok
+  \uses{lem:jastrow-laplacian}
+  Let $\Omega\subseteq\mathbb R^{3N}\setminus\Sigma$ be open, and let $\psi=e^F\varphi$ with $\varphi$ of class $C^2$ on
+  $\Omega$. Then $-\frac12\Delta\psi+V\psi=E\psi$ on $\Omega$ if and only if
+  \[-\tfrac12\Delta\varphi-\nabla F\cdot\nabla\varphi-\tfrac12|\nabla F|^2\varphi=E\varphi\quad\text{on }\Omega.\]
+  The coefficients of the second equation are bounded, and $V$ no longer appears.
+\end{theorem}
+
+\begin{theorem}[Kato's cusp conditions from the factorisation]\label{thm:kato-cusp-factor}
+  \lean{ForMathlib.hasDerivWithinAt_sphericalAvg_exp_mul, QuantumMechanics.SpaceDQuantumSystem.cusp_of_split, QuantumMechanics.SpaceDQuantumSystem.kato_nuclear_cusp, QuantumMechanics.SpaceDQuantumSystem.kato_electron_cusp}\leanok
+  \uses{def:jastrow, lem:avg-flat}
+  Let $X$ be a two-particle coalescence point, and let $\psi=e^F\varphi$ near $X$ with $\varphi$ continuous near $X$
+  and differentiable at $X$.
+  \begin{enumerate}
+    \item (Nuclear cusp.) If $X$ has $x_i=R_k$, fix all other coordinates and average $\psi$ over $x_i$ on the sphere
+      of radius $r$ about $R_k$. This average has right derivative $-Z_k\,\psi(X)$ at $r=0$.
+    \item (Electron cusp.) If $X$ has $x_i=x_j$, fix $\frac12(x_i+x_j)$ and all other coordinates and average $\psi$
+      over $x_i-x_j$ on the sphere of radius $r$ about $0$. This average has right derivative $\frac12\psi(X)$ at
+      $r=0$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}\leanok
+  Near $X$, $e^F=e^{-Z_k|x_i-R_k|}G$ (or $e^{|x_i-x_j|/2}G$) with $G$ smooth, since all other terms are regular. The
+  radial factor is constant on the sphere and comes out of the average. The rest, $G\varphi$, is differentiable at
+  $X$, so its average is flat (Lemma~\ref{lem:avg-flat}). The product rule gives the slope.
+\end{proof}
+
+\begin{theorem}[Regularity of Coulomb eigenfunctions (research scale)]
+  \label{thm:kato-regularity}
+  \uses{thm:kato-atoms, thm:jastrow-gauge}
+  Let $\psi\in H^2(\mathbb R^{3N})$ satisfy $H\psi=E\psi$ for the molecular Hamiltonian of
+  Theorem~\ref{thm:kato-atoms} ($c_{ik}=-Z_k$, $c_{ij}=1$, $\hbar=m=1$). Then $\psi$ has a representative
+  $e^F\varphi$ with $\varphi\in C^{1,\alpha}_{\mathrm{loc}}(\mathbb R^{3N})$ for every $\alpha<1$
+  (FHOS, p.~3, eq.~(1.6)). In particular $\psi$ is continuous with bounded first derivatives away from the
+  Coulomb singular points (\href{https://doi.org/10.1002/cpa.3160100201}{Kato (1957)}, Theorem~II, p.~156).
+\end{theorem}
+\noindent
+Theorems~\ref{thm:kato-regularity} and~\ref{thm:kato-cusp-factor} together give Kato's cusp conditions for every
+eigenfunction at every two-particle coalescence point. This is Kato's Theorem~IIb (p.~159, eq.~(2.13)), which in his
+units $H=-\Delta+\sum e_i/r$ reads $\partial_r\bar\phi(0)=\frac12e_i\phi$. The first three statements of this section are elementary.
+Theorem~\ref{thm:kato-regularity} needs interior elliptic regularity for
+$-\frac12\Delta\varphi-\nabla F\cdot\nabla\varphi+c\,\varphi=0$ with bounded $\nabla F$ and $c$. That means $W^{2,p}$
+estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathlib.

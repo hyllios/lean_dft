@@ -56,7 +56,12 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
   Biedenharn–Elliott, orbital `L` on harmonic polynomials, bridge to Physlib's `𝐋` (`QM/AngularMomentum`).
 - A4++ ⬜ Spherical harmonics (**statements approved 2026-11-26**; plan in §6.1).
 - A5 ✅ Ground states, configurations, Slater determinants, (anti)symmetrizers.
-- A6 ⬜ Kato cusp conditions, three tiers (plan in §6.2).
+- A6 ✅ Kato cusp conditions (plan in §6.2; blueprint `qm_cusp.tex`). Tier 1 radial cusp `u'(0) = μ q u(0)`
+  (`ForMathlib/Analysis/ODE/RadialCusp`); Tier 2 spherical averages, `(Δψ)‾ = ψ̄'' + (d-1)/r ψ̄'`, the 3D cusp at a
+  Coulomb centre and hydrogen (`ForMathlib/Analysis/{SphericalAverage,SphericalLaplacian,RadialLaplacian}`,
+  `QM/Schrodinger/Cusp`); Tier 3 Jastrow factor, `½ΔF = V`, the gauge `ψ = e^F φ` and Kato's nuclear and
+  electron–electron cusps from the factorisation (`QM/Schrodinger/KatoCusp`). Open: the regularity input
+  `φ ∈ C^{1,α}` for every `H²` eigenfunction (FHOS 2005; needs Calderón–Zygmund and Morrey), `thm:kato-regularity`.
 - A7 ✅ Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
   Tier 1 ✅ Jacobi matrices (`ForMathlib/LinearAlgebra/Matrix/Jacobi`) and the open chain (`DFT/Lattice/Basic/Chain`).
   Tier 2 ✅ Sturm–Liouville on `[0, 1]` via the Prüfer angle (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`).
@@ -171,9 +176,9 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - F3 ⬜ Pure-state v-representability fails on open sets of densities (the original conjecture "generic densities are
   pure-state v-representable" is false; known from Penz–van Leeuwen 2021/2023). Formalize their criterion in the D4 Scope
   framework, with exact small examples (statements approved 2026-11-29; postponed; plan in §6.6).
-- F4 ⬜ E. Bright Wilson's argument: for a molecule the ground-state density determines the Hamiltonian directly
-  (`N = ∫ρ`; nuclei at the cusps; `Z_k` from Kato's cusp condition), without the HK variational argument. Tier 1
-  conditional, Tier 2 unconditional (research scale). Plan in §6.8.
+- F4 E. Bright Wilson's argument: for a molecule the ground-state density determines the Hamiltonian directly
+  (`N = ∫ρ`; nuclei at the cusps; `Z_k` from Kato's cusp condition), without the HK variational argument. Tier 1 ✅
+  (`DFT/Continuum/Coulomb/Wilson`, blueprint `wilson.tex`), Tier 2 ⬜ unconditional (research scale). Plan in §6.8.
 
 ## 4. Next steps (as of 2026-11-30)
 
@@ -181,7 +186,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
    (§5g B4.9–B4.10 and L.1–L.3 of the Green's-function proposal); L = 6 distance fits or round trip only.
 2. **C3** (Galitskii–Migdal, Koopmans), then **C4** (Matsubara; KMS is in place).
 3. **A4++** spherical harmonics: stages A → B → C → D.
-4. **A6** Kato cusp, Tiers 1–2.
+4. **A6** done except `thm:kato-regularity`; **F4 Tier 2** next if wanted (density cusp from A6 Tier 3, Steiner 1963).
 5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
    literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); offer E3 to Physlib; then E4 (min–max).
@@ -219,7 +224,7 @@ integrals, associated Legendre functions) in `ForMathlib`; physics in `QM/Angula
 - Stage E (later, not approved): addition theorem.
 
 ### 6.2 A6 Kato cusp conditions
-- Tier 1: `u ∈ C²[0, ∞)` solving `-(1/2μ)(u'' + 2u'/r) + (q/r) u = E u` for `r > 0` has `u'(0) = 2μ q u(0)` (nuclear cusp
+- Tier 1: `u ∈ C²[0, ∞)` solving `-(1/2μ)(u'' + 2u'/r) + (q/r) u = E u` for `r > 0` has `u'(0) = μ q u(0)` (nuclear cusp
   `μ = 1`, `q = -Z`; electron–electron `μ = ½`, `q = 1`).
 - Tier 2: `e^{-Zr}` satisfies the nuclear cusp; the spherical-average form reduces to Tier 1.
 - Tier 3: Kato's theorem (1957) for N-electron Coulomb eigenfunctions; needs elliptic regularity, sphere integrals (E6,
@@ -340,3 +345,5 @@ Statements go into the blueprint (pending approval) before any Lean work.
   self-adjoint with domain `H²`, Kato–Rellich (i)–(ii), hydrogen-like atoms, Kato's theorem for molecules
   (`QM/Schrodinger`). Kato–Rellich (iii) postponed.
 - 2026-11-30: F4 added (E. Bright Wilson's argument; tiers in §6.8). Hardy and Kato's theorem added to the main results.
+- 2026-11-30: A6 done (Tiers 1–3; regularity theorem stated, not proved) and F4 Tier 1 done (Wilson's argument, with the
+  hydrogen density as example). Radial cusp corrected to `u'(0) = μ q u(0)`. Kato (1957) read: Theorem IIb, eq. (2.13).

@@ -45,6 +45,7 @@ import ForMathlib.Analysis.InnerProductSpace.FormEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.SpectralEvolution
 import ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit
 import ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes
+import ForMathlib.Analysis.LaplacianCalculus
 import ForMathlib.Analysis.Matrix.HermitianCFC
 import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.RealGram
@@ -67,9 +68,11 @@ import ForMathlib.Analysis.ODE.LocalEnergyBarrier
 import ForMathlib.Analysis.ODE.NormPreserving
 import ForMathlib.Analysis.ODE.NormPreservingFlow
 import ForMathlib.Analysis.ODE.PositiveLogGronwall
+import ForMathlib.Analysis.ODE.RadialCusp
 import ForMathlib.Analysis.ODE.UnitaryDuhamel
 import ForMathlib.Analysis.ODE.ZeroIntegralEnergy
 import ForMathlib.Analysis.PoissonKernel
+import ForMathlib.Analysis.RadialLaplacian
 import ForMathlib.Analysis.Sobolev.CubeChamber
 import ForMathlib.Analysis.Sobolev.CubeTrace
 import ForMathlib.Analysis.Sobolev.Weak
@@ -77,6 +80,8 @@ import ForMathlib.Analysis.SpecialFunctions.Boltzmann
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol
+import ForMathlib.Analysis.SphericalAverage
+import ForMathlib.Analysis.SphericalLaplacian
 import ForMathlib.Analysis.SturmLiouville.Basic
 import ForMathlib.Analysis.SturmLiouville.Eigen
 import ForMathlib.Analysis.SturmLiouville.Expand

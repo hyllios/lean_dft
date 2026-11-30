@@ -1,0 +1,76 @@
+\chapter{Wilson's argument: the potential from a Coulombic density}
+\label{chap:wilson}
+
+% F4 Tier 1 (docs/ROADMAP.md §6.8). Statements approved by Miguel 2026-11-30.
+% Drafted 2026-11-30.
+% Planned Lean file: DFT/Continuum/Coulomb/Wilson.lean, names IsCoulombicDensity, singularSet, cuspCharge, wilsonPotential,
+%   IsCoulombicDensity.{integral_eq, singularSet_eq, cuspCharge_eq, unique, wilsonPotential_eq, molecularPotential_eq},
+%   isCoulombicDensity_hydrogen.
+
+For Coulomb systems the density determines the Hamiltonian constructively, without the variational argument of
+Hohenberg and Kohn. E.~Bright Wilson's observation (reported by Handy) has three steps. The number of electrons is
+$\int\rho$. The nuclei sit at the points where $\rho$ has a cusp. The charge of each nucleus is read off from the slope
+of the cusp. This chapter proves the argument for every density with these features (Tier~1). Whether ground-state
+densities of molecules have them is Tier~2 and is not proposed here. That needs the existence of a ground state, the
+cusp condition for the density, regularity of $\rho$ away from the nuclei and $\rho>0$ at the nuclei.
+
+Throughout, $\bar\rho_{x}$ is the spherical average of Definition~\ref{def:spherical-avg} and $\bar\rho_x'(0^+)$ is its
+right derivative at $0$.
+
+\begin{definition}[Coulombic density]\label{def:coulombic-density}
+  \lean{DFT.Continuum.Coulomb.IsCoulombicDensity}\leanok
+  \uses{def:spherical-avg}
+  Let $N\in\mathbb N$, let $R_1,\dots,R_K\in\mathbb R^3$ be distinct and let $Z_1,\dots,Z_K>0$. A function
+  $\rho:\mathbb R^3\to\mathbb R$ is a Coulombic density for $(N,R,Z)$ if
+  \begin{enumerate}
+    \item $\rho\ge0$, $\rho$ is integrable and $\int\rho=N$,
+    \item $\rho$ is differentiable at every $x\notin\{R_1,\dots,R_K\}$,
+    \item $\rho(R_k)>0$ for every $k$, and
+    \item (density cusp) $\bar\rho_{R_k}$ has right derivative $-2Z_k\,\rho(R_k)$ at $0$ for every $k$.
+  \end{enumerate}
+\end{definition}
+
+\begin{definition}[Singular set, cusp charge and Wilson potential]\label{def:wilson-potential}
+  \lean{DFT.Continuum.Coulomb.singularSet, DFT.Continuum.Coulomb.cuspCharge, DFT.Continuum.Coulomb.wilsonPotential}\leanok
+  \uses{def:spherical-avg}
+  For $\rho:\mathbb R^3\to\mathbb R$ let $S(\rho)$ be the set of points where $\rho$ is not differentiable. For
+  $y\in\mathbb R^3$ let $Z_\rho(y)=-\bar\rho_y'(0^+)/(2\rho(y))$, set to $0$ when the right derivative does not exist.
+  When $S(\rho)$ is finite, the Wilson potential is
+  \[v[\rho](x)=-\sum_{y\in S(\rho)}\frac{Z_\rho(y)}{|x-y|}.\]
+  Every quantity here is defined from $\rho$ alone.
+\end{definition}
+
+\begin{theorem}[Wilson's argument]\label{thm:wilson}
+  \lean{DFT.Continuum.Coulomb.IsCoulombicDensity.natCast_eq_integral, DFT.Continuum.Coulomb.IsCoulombicDensity.singularSet_eq, DFT.Continuum.Coulomb.IsCoulombicDensity.cuspCharge_eq, DFT.Continuum.Coulomb.IsCoulombicDensity.wilsonPotential_eq, DFT.Continuum.Coulomb.IsCoulombicDensity.unique, DFT.Continuum.Coulomb.IsCoulombicDensity.molecularPotential_eq, DFT.Continuum.Coulomb.IsCoulombicDensity.nuclearRepulsion_eq}\leanok
+  \uses{def:coulombic-density, def:wilson-potential, lem:avg-flat}
+  Let $\rho$ be a Coulombic density for $(N,R,Z)$. Then
+  \begin{enumerate}
+    \item $N=\int\rho$,
+    \item $S(\rho)=\{R_1,\dots,R_K\}$,
+    \item $Z_\rho(R_k)=Z_k$ for every $k$, and
+    \item $v[\rho](x)=-\sum_{k=1}^K\frac{Z_k}{|x-R_k|}$ for every $x$.
+  \end{enumerate}
+  Consequently, if $\rho$ is a Coulombic density for $(N,R,Z)$ and for $(N',R',Z')$, then $N=N'$, $K=K'$, and there is
+  a permutation $\sigma$ with $R'_{\sigma(k)}=R_k$ and $Z'_{\sigma(k)}=Z_k$. The $N$-electron molecular Hamiltonian of
+  Theorem~\ref{thm:kato-atoms} with $c_{ik}=-Z_k$ and $c_{ij}=1$ has potential
+  $\sum_iv[\rho](x_i)+\sum_{i<j}|x_i-x_j|^{-1}$. It is therefore determined by $\rho$, and so is the nuclear repulsion
+  $\sum_{k<l}Z_kZ_l/|R_k-R_l|$.
+\end{theorem}
+\begin{proof}\leanok
+  (1) and (3) are the definitions. For (2), points off the nuclei are regular by hypothesis. If $\rho$ were
+  differentiable at $R_k$, Lemma~\ref{lem:avg-flat} would give $\bar\rho_{R_k}'(0^+)=0$. Here $\rho$ is continuous on a
+  punctured neighbourhood of $R_k$ because the nuclei are distinct. But the cusp gives $-2Z_k\rho(R_k)<0$. (4) follows
+  from (2) and (3), and uniqueness follows from (1)--(3).
+\end{proof}
+
+\begin{theorem}[The hypotheses are not vacuous]\label{thm:wilson-hydrogen}
+  \lean{DFT.Continuum.Coulomb.isCoulombicDensity_hydrogen, DFT.Continuum.Coulomb.wilsonPotential_hydrogen}\leanok
+  \uses{def:coulombic-density, thm:cusp-hydrogen}
+  For $Z>0$, $\rho(x)=\frac{Z^3}\pi e^{-2Z|x-R|}$ is a Coulombic density for $(1,(R),(Z))$, and
+  $v[\rho](x)=-Z/|x-R|$.
+\end{theorem}
+
+\noindent
+The cusp hypothesis is not automatic. For $\rho=a\,e^{-2Z_1|x-R_1|}+b\,e^{-2Z_2|x-R_2|}$ with $a,b>0$, the second term
+is differentiable at $R_1$. So $\bar\rho_{R_1}'(0^+)=-2Z_1a$, while $\rho(R_1)>a$. This $\rho$ is a Coulombic density
+only for charges smaller than $Z_1$ and $Z_2$, and Wilson's construction returns those smaller charges.
