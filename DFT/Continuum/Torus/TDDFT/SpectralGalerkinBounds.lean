@@ -3,14 +3,16 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import DFT.Continuum.Torus.TDDFT.PaperSpectral36
+import DFT.Continuum.Torus.TDDFT.SpectralGalerkinExistence
 import DFT.Continuum.Torus.TDDFT.SpectralEnergyDeriv
 import DFT.Continuum.Torus.TDDFT.SpectralGraphEnergy
 import DFT.Continuum.Torus.TDDFT.SpectralTimeControl
 import ForMathlib.Analysis.ODE.IntegratedEnergy
 
 /-!
-# Uniform estimates for the spectral approximation
+# Uniform bounds for the spectral Galerkin solutions
+
+Lemma 3.7 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 
 ## Main results
 

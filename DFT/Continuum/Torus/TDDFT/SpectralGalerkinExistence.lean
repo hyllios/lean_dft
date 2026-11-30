@@ -7,12 +7,14 @@ import DFT.Continuum.Torus.TDDFT.SpectralODE
 import DFT.Continuum.Torus.TDDFT.SpectralPotential
 
 /-!
-# Regularized solutions on the Hamiltonian spectral subspace
+# Existence and uniqueness for the spectral Galerkin equation
+
+Lemma 3.6 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 
 ## Main results
 
 * `paper_lemma_3_6_PiL` gives the unique normalized solution of the spectral Galerkin
-  equation in Lemma 3.6 of arXiv:2611.22942. The statement is (statement pending approval).
+  equation. The statement is (statement pending approval).
 -/
 
 namespace DFT.Continuum.Torus.TDDFT

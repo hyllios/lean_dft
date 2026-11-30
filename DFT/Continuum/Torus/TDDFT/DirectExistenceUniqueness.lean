@@ -7,7 +7,9 @@ import DFT.Continuum.Torus.TDDFT.DirectDuhamel
 import DFT.Continuum.Torus.TDDFT.DirectUniqueness
 
 /-!
-# The linear direct problem in Remark 2.4
+# Existence and uniqueness for the linear Schrödinger evolution
+
+Remark 2.4 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 
 ## Main results
 

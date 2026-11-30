@@ -7,7 +7,9 @@ import DFT.Continuum.Torus.TDDFT.SpectralAgreement
 import DFT.Continuum.Torus.TDDFT.SpectralStrongLimit
 
 /-!
-# Lemma 3.9 for the interacting spectral cutoffs
+# Removal of the Hamiltonian spectral cutoff
+
+Lemma 3.9 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 
 ## Main results
 

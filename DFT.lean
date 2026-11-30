@@ -152,8 +152,10 @@ import DFT.Continuum.Torus.TDDFT.DampedEnergyIdentity
 import DFT.Continuum.Torus.TDDFT.DampedPositivity
 import DFT.Continuum.Torus.TDDFT.DampedSobolev
 import DFT.Continuum.Torus.TDDFT.Defs
+import DFT.Continuum.Torus.TDDFT.DensityRepresentabilityBySpectralLimit
 import DFT.Continuum.Torus.TDDFT.DirectDensityRange
 import DFT.Continuum.Torus.TDDFT.DirectDuhamel
+import DFT.Continuum.Torus.TDDFT.DirectExistenceUniqueness
 import DFT.Continuum.Torus.TDDFT.DirectPerturbation
 import DFT.Continuum.Torus.TDDFT.DirectUniqueness
 import DFT.Continuum.Torus.TDDFT.DistributionalForceBalance
@@ -203,7 +205,6 @@ import DFT.Continuum.Torus.TDDFT.NonlinearPotential
 import DFT.Continuum.Torus.TDDFT.OrbitalEnergyDifference
 import DFT.Continuum.Torus.TDDFT.OrbitalPrimitiveStrong
 import DFT.Continuum.Torus.TDDFT.PaperDamped310
-import DFT.Continuum.Torus.TDDFT.PaperDirect24
 import DFT.Continuum.Torus.TDDFT.PaperEllipticInterpolation
 import DFT.Continuum.Torus.TDDFT.PaperGraph37
 import DFT.Continuum.Torus.TDDFT.PaperGraphRate
@@ -213,10 +214,6 @@ import DFT.Continuum.Torus.TDDFT.PaperLemmas3
 import DFT.Continuum.Torus.TDDFT.PaperLemmas4
 import DFT.Continuum.Torus.TDDFT.PaperProductsPosition
 import DFT.Continuum.Torus.TDDFT.PaperScope
-import DFT.Continuum.Torus.TDDFT.PaperSpectral36
-import DFT.Continuum.Torus.TDDFT.PaperSpectral37
-import DFT.Continuum.Torus.TDDFT.PaperSpectral39
-import DFT.Continuum.Torus.TDDFT.PaperSpectralInverse
 import DFT.Continuum.Torus.TDDFT.PaperWeak39
 import DFT.Continuum.Torus.TDDFT.PaperWeakElliptic
 import DFT.Continuum.Torus.TDDFT.PlaneWaveAmbientCurve
@@ -303,6 +300,7 @@ import DFT.Continuum.Torus.TDDFT.SpectralApproximateEquation
 import DFT.Continuum.Torus.TDDFT.SpectralCompactness
 import DFT.Continuum.Torus.TDDFT.SpectralCutoff
 import DFT.Continuum.Torus.TDDFT.SpectralCutoffH2
+import DFT.Continuum.Torus.TDDFT.SpectralCutoffRemoval
 import DFT.Continuum.Torus.TDDFT.SpectralDuhamel
 import DFT.Continuum.Torus.TDDFT.SpectralDuhamelDomain
 import DFT.Continuum.Torus.TDDFT.SpectralDynamics
@@ -310,6 +308,8 @@ import DFT.Continuum.Torus.TDDFT.SpectralEnergyDeriv
 import DFT.Continuum.Torus.TDDFT.SpectralFatou
 import DFT.Continuum.Torus.TDDFT.SpectralFlowWeakSolution
 import DFT.Continuum.Torus.TDDFT.SpectralForcingGraph
+import DFT.Continuum.Torus.TDDFT.SpectralGalerkinBounds
+import DFT.Continuum.Torus.TDDFT.SpectralGalerkinExistence
 import DFT.Continuum.Torus.TDDFT.SpectralGraphEnergy
 import DFT.Continuum.Torus.TDDFT.SpectralGraphOperator
 import DFT.Continuum.Torus.TDDFT.SpectralHamiltonianGraph

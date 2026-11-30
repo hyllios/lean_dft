@@ -8,7 +8,9 @@ import QM.ManyBody.Torus.RealSolution
 import QM.ManyBody.Torus.Operators
 
 /-!
-# The mixed-current cancellation in Lemma 3.11
+# Cancellation of the mixed current flux
+
+Lemma 3.11 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 
 ## Main results
 

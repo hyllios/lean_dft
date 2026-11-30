@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import DFT.Continuum.Torus.TDDFT.PaperSpectral37
+import DFT.Continuum.Torus.TDDFT.SpectralGalerkinBounds
 
 /-!
 # Compactness of the interacting spectral approximation

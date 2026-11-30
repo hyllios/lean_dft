@@ -65,13 +65,13 @@ import QM.ManyBody.Torus.CurrentFlux
 import QM.ManyBody.Torus.Defs
 import QM.ManyBody.Torus.ForceBalance
 import QM.ManyBody.Torus.InitialDensityRegularity
+import QM.ManyBody.Torus.MixedCurrentFluxCancellation
 import QM.ManyBody.Torus.MixedWeakContinuity
 import QM.ManyBody.Torus.OneBody
 import QM.ManyBody.Torus.OneParticleKinetic
 import QM.ManyBody.Torus.OneParticlePolar
 import QM.ManyBody.Torus.OneParticleRegularity
 import QM.ManyBody.Torus.Operators
-import QM.ManyBody.Torus.PaperCurrentFlux
 import QM.ManyBody.Torus.PositionBilinear
 import QM.ManyBody.Torus.PositionN
 import QM.ManyBody.Torus.PositionPhys
