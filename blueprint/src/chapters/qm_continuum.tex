@@ -64,16 +64,25 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 \end{proof}
 
 \begin{theorem}[Kato--Rellich]\label{thm:kato-rellich}
-  % QM/Schrodinger/KatoRellich.lean: `isSelfAdjoint_add_of_relBound`, `isEssentiallySelfAdjoint_add_of_relBound`,
-  % `add_lowerBound_of_relBound`.
+  \lean{LinearPMap.isSelfAdjoint_add_of_relBound, LinearPMap.isEssentiallySelfAdjoint_add_of_relBound,
+    LinearPMap.exists_add_add_smul_I_eq, LinearPMap.norm_add_smul_I_sq}\leanok
+  % (iii) (the abstract lower bound A + B ≥ -b/(1-a) for A ≥ 0) postponed with Miguel's approval 2026-11-30: it needs
+  % the spectral theorem or square roots of resolvents (Heinz), which reviewed Physlib lacks. For Coulomb potentials
+  % the lower bound follows from Hardy's inequality as a form bound (stages 4-6).
   Let $A$ and $B$ be operators on a complex Hilbert space with $D(A)\subseteq D(B)$, $B$ symmetric, and constants
   $0\le a<1$, $b\ge0$ with $\|B\psi\|\le a\|A\psi\|+b\|\psi\|$ for all $\psi\in D(A)$.
   (i) If $A$ is self-adjoint, then $A+B$ with domain $D(A)$ is self-adjoint.
   (ii) If $A$ is essentially self-adjoint, then $A+B$ with domain $D(A)$ is essentially self-adjoint, and the
   domain of its closure is the domain of the closure of $A$.
-  (iii) If moreover $\langle\psi,A\psi\rangle\ge0$ on $D(A)$, then
-  $\langle\psi,(A+B)\psi\rangle\ge-\frac{b}{1-a}\|\psi\|^2$ on $D(A)$.
 \end{theorem}
+\begin{proof}\leanok
+  (i) For $x\in D(A)$ and real $t$, $\|(A+it)x\|^2=\|Ax\|^2+t^2\|x\|^2$, so $R=(A+it)^{-1}$ has $\|AR\|\le1$,
+  $\|R\|\le1/|t|$ and $\|BR\|\le a+b/|t|<1$ for large $|t|$. Then $1+BR$ is invertible (Neumann series) and
+  $A+B+it=(1+BR)(A+it)$ is onto; rescaling to $t=\pm1$, the range criterion gives self-adjointness. (ii) On $D(A)$,
+  $(1-a)\|Ax\|\le\|(A+B)x\|+b\|x\|\le(1+a)\|Ax\|+2b\|x\|$, so the graph norms are equivalent and the closures of $A$
+  and $A+B$ have the same domain. The difference $\tilde B=\overline{A+B}-\bar A$ is symmetric on $D(\bar A)$ and
+  satisfies the same bound (pass to the limit), so (i) applies to $\bar A+\tilde B=\overline{A+B}$.
+\end{proof}
 
 \begin{theorem}[The Coulomb potential is infinitesimally small with respect to the Laplacian]
   \label{thm:coulomb-rel-bound}

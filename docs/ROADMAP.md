@@ -153,6 +153,9 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   theorem). Statements approved 2026-11-30: `blueprint/src/chapters/qm_continuum.tex`; plan in §6.7.
   Done: stage 1, Hardy's inequality for `d ≥ 3` (`ForMathlib/Analysis/Hardy`); stage 2, Physlib's kinetic operator is
   essentially self-adjoint on Schwartz functions, with closure `𝓕⁻¹ M_k 𝓕` and domain `H²` (`QM/Schrodinger/Kinetic`).
+  Stage 3: Kato–Rellich (i) self-adjoint and (ii) essentially self-adjoint cases (`QM/Schrodinger/KatoRellich`); the
+  abstract lower bound (iii) postponed (needs spectral calculus; Miguel 2026-11-30): bounded-below
+  comes from Hardy as a form bound in stages 4–6.
 - E4 ⬜ Min–max principle; HVZ (later).
 - E5 ⬜ Lieb–Thirring, Lieb–Oxford, Thomas–Fermi (connects to the Lieb–Oxford project).
 - E6 ⬜ Integration on spheres in ℝ³ (semiclassical-xc, A4++) → Mathlib.
