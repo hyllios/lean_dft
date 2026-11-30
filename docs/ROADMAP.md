@@ -171,6 +171,9 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - F3 ⬜ Pure-state v-representability fails on open sets of densities (the original conjecture "generic densities are
   pure-state v-representable" is false; known from Penz–van Leeuwen 2021/2023). Formalize their criterion in the D4 Scope
   framework, with exact small examples (statements approved 2026-11-29; postponed; plan in §6.6).
+- F4 ⬜ E. Bright Wilson's argument: for a molecule the ground-state density determines the Hamiltonian directly
+  (`N = ∫ρ`; nuclei at the cusps; `Z_k` from Kato's cusp condition), without the HK variational argument. Tier 1
+  conditional, Tier 2 unconditional (research scale). Plan in §6.8.
 
 ## 4. Next steps (as of 2026-11-30)
 
@@ -290,6 +293,19 @@ operators and `isSelfAdjoint_of_range_eq_top`, `SpaceDHilbertSpace`, the L² Fou
    and `ℝ^{3N} = (ℝ³)^N`.
 Then: E4 (min–max; HVZ later) and the continuum DFT chapters (Lieb's functional needs `H` self-adjoint and bounded below).
 
+### 6.8 F4 Wilson's argument
+The constructive counterpart of HK for Coulomb systems (E. B. Wilson, reported by Handy). Builds on E3 (the molecular
+Hamiltonian is self-adjoint on `H²`, `QM/Schrodinger/Molecular`).
+- **Tier 1 (conditional).** Hypotheses on a density `ρ ≥ 0` on `ℝ³`: smooth away from a finite set `{R_k}`; at each
+  `R_k`, `ρ(R_k) > 0` and the spherical average satisfies the cusp condition `∂_r ρ̄(R_k) = -2 Z_k ρ(R_k)` with
+  `Z_k > 0`. Conclusion: `ρ` determines `N = ∫ρ`, the set `{R_k}` (the points where `ρ` is not differentiable) and the
+  `Z_k`, hence the molecular Hamiltonian. Cheap; makes the analytic input explicit.
+- **Tier 2 (unconditional).** Discharge the hypotheses for ground states of `molecularHamiltonian`: existence of a
+  ground state (Zhislin, needs HVZ, E4); the cusp condition for the density (Kato 1957, Steiner 1963; A6 Tier 3, E6
+  sphere integrals); real analyticity of `ρ` away from the nuclei (Fournais–Hoffmann-Ostenhof–Hoffmann-Ostenhof–
+  Sørensen 2004); strict positivity of `ρ` at the nuclei. Research scale, possibly with Physlib.
+Statements go into the blueprint (pending approval) before any Lean work.
+
 ## Log
 - 2026-11-25: roadmap written; Physlib inspected. Decisions (Miguel): depend on Physlib; QM inside lean_dft as a second
   library. Reorganization: libraries ForMathlib ← QM ← DFT, layered folders, CI checks, ARCHITECTURE, AGENTS, MODULES,
@@ -323,3 +339,4 @@ Then: E4 (min–max; HVZ later) and the continuum DFT chapters (Lieb's functiona
 - 2026-11-30: E3 done: Hardy (any finite-dimensional space, partial coordinates), the kinetic energy is essentially
   self-adjoint with domain `H²`, Kato–Rellich (i)–(ii), hydrogen-like atoms, Kato's theorem for molecules
   (`QM/Schrodinger`). Kato–Rellich (iii) postponed.
+- 2026-11-30: F4 added (E. Bright Wilson's argument; tiers in §6.8). Hardy and Kato's theorem added to the main results.
