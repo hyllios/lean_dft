@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-110 modules, 21003 lines.
+113 modules, 22556 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -24,12 +24,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.BesselBootstrap` | 389 | Bootstrap for convolution equations with integrable singular kernels |
+| `ForMathlib.Analysis.BesselKernel` | 832 | The Bessel kernel of `-½Δ + λ` |
 | `ForMathlib.Analysis.Hardy` | 533 | Hardy's inequality |
-| `ForMathlib.Analysis.LaplacianCalculus` | 200 | Calculus rules for the Laplacian |
+| `ForMathlib.Analysis.LaplacianCalculus` | 322 | Calculus rules for the Laplacian |
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 | `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
-| `ForMathlib.Analysis.SphericalLaplacian` | 484 | The Laplacian commutes with spherical averages |
+| `ForMathlib.Analysis.SphericalLaplacian` | 489 | The Laplacian commutes with spherical averages |
 
 ### `ForMathlib/Analysis/Calculus/`
 
@@ -202,6 +204,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.MeasureTheory.UnitCube` | 186 | Measures on the unit cube |
+| `ForMathlib.MeasureTheory.Young` | 205 | Young's convolution inequality |
 | `ForMathlib.MeasureTheory.ZeroSetDim` | 259 | Hausdorff dimension of zero sets of polynomials |
 
 ### `ForMathlib/MeasureTheory/Function/`
@@ -254,7 +257,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-111 modules, 34123 lines.
+112 modules, 34781 lines.
 
 ### `QM/`
 
@@ -393,9 +396,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Schrodinger.Coulomb` | 166 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
-| `QM.Schrodinger.Cusp` | 269 | Kato's cusp condition for hydrogen-like atoms |
+| `QM.Schrodinger.Cusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
-| `QM.Schrodinger.KatoCusp` | 552 | Kato's cusp conditions for molecules |
+| `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
+| `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
@@ -409,7 +413,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-477 modules, 100745 lines.
+477 modules, 100747 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -428,7 +432,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Coulomb.Wilson` | 201 | Wilson's argument: the potential from a Coulombic density |
+| `DFT.Continuum.Coulomb.Wilson` | 203 | Wilson's argument: the potential from a Coulombic density |
 
 ### `DFT/Continuum/General/`
 
@@ -1063,4 +1067,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 155871 lines of Lean.
+Total: 158084 lines of Lean.

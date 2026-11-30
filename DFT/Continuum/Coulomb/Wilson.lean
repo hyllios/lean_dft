@@ -124,7 +124,8 @@ theorem unique (hρ : IsCoulombicDensity ρ N R Z) {N' K' : ℕ} {R' : Fin K' �
   have hrange : range R = range R' := hρ.singularSet_eq.symm.trans hρ'.singularSet_eq
   let σ : Fin K ≃ Fin K' :=
     (Equiv.ofInjective R hρ.injective).trans
-      ((Equiv.subtypeEquivRight fun x => by rw [hrange]).trans (Equiv.ofInjective R' hρ'.injective).symm)
+      ((Equiv.subtypeEquivRight fun x => by rw [hrange]).trans
+        (Equiv.ofInjective R' hρ'.injective).symm)
   have hσ : ∀ k, R' (σ k) = R k := fun k => by
     simp only [σ, Equiv.trans_apply]
     rw [Equiv.apply_ofInjective_symm hρ'.injective]
@@ -162,7 +163,8 @@ theorem nuclearRepulsion_eq (hρ : IsCoulombicDensity ρ N R Z) {N' K' : ℕ} {R
       rcases lt_trichotomy k l with h | rfl | h
       · rw [ite_eq_left h.ne, ite_eq_left h, ite_eq_right (lt_asymm h), add_zero]
       · simp
-      · rw [ite_eq_left h.ne', ite_eq_right (lt_asymm h), ite_eq_left h, zero_add, mul_comm (Z l), norm_sub_rev]
+      · rw [ite_eq_left h.ne', ite_eq_right (lt_asymm h), ite_eq_left h, zero_add, mul_comm (Z l),
+          norm_sub_rev]
     simp_rw [hsplit, Finset.sum_add_distrib]
     rw [Finset.sum_comm (f := fun k l => if l < k then Z l * Z k / ‖R l - R k‖ else 0)]
     ring

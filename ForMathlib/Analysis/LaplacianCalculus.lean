@@ -19,6 +19,9 @@ For real functions on a finite-dimensional real inner product space:
 * `ForMathlib.deriv_deriv_norm_add_smul`: `d²/dt² ‖w + t u‖ |_{t=0} = ‖u‖²/‖w‖ - ⟪w, u⟫²/‖w‖³`.
 * `ForMathlib.laplacian_norm_clm_sub`: for a linear map `P : E → V` with `‖P† w‖² = λ ‖w‖²`, and
   `P x ≠ v`, `Δ ‖P · - v‖ (x) = (dim V - 1) λ / ‖P x - v‖`.
+* `ForMathlib.hasFDerivAt_comp_norm_clm_sub`, `ForMathlib.gradient_comp_norm_clm_sub`,
+  `ForMathlib.laplacian_comp_norm_clm_sub`: the same for a radial profile `g(‖P x - v‖)`:
+  `∇ = (g'(r)/r) P†(P x - v)` and `Δ = λ (g''(r) + (dim V - 1) g'(r)/r)`.
 -/
 
 namespace ForMathlib
@@ -193,6 +196,125 @@ theorem laplacian_norm_clm_sub (P : E →L[ℝ] V) {lam : ℝ}
       rw [sq, real_inner_comm (b i)]
     simp_rw [this]
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [hA, hB]
+  have hr : 0 < ‖w‖ := norm_pos_iff.mpr hw
+  field_simp
+
+/-! ### Radial profiles of `‖P x - v‖` -/
+
+omit [FiniteDimensional ℝ V] in
+/-- `d²/dt² g(‖w + t u‖)` at `t = 0`, for `w ≠ 0` and `g` of class `C²` near `‖w‖`. -/
+lemma deriv_deriv_comp_norm_add_smul {g : ℝ → ℝ} {w : V} (hw : w ≠ 0) (u : V)
+    (hg : ContDiffAt ℝ 2 g ‖w‖) :
+    deriv (deriv fun t : ℝ => g ‖w + t • u‖) 0 =
+      deriv (deriv g) ‖w‖ * (inner ℝ w u / ‖w‖) ^ 2 +
+        deriv g ‖w‖ * (‖u‖ ^ 2 / ‖w‖ - inner ℝ w u ^ 2 / ‖w‖ ^ 3) := by
+  by_cases hu : u = 0
+  · subst hu; simp
+  set k := ‖u‖
+  have hk : 0 < k := norm_pos_iff.mpr hu
+  set e : V := k⁻¹ • u
+  have he : ‖e‖ = 1 := by
+    simp only [e, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hk]
+    exact inv_mul_cancel₀ hk.ne'
+  set h : ℝ → ℝ := fun s => g ‖w + s • e‖
+  have hfun : (fun t : ℝ => g ‖w + t • u‖) = fun t => h (k * t) := funext fun t => by
+    simp only [h, e, smul_smul]; congr 3; field_simp
+  have h1 : deriv (fun t => h (k * t)) = fun t => k * deriv h (k * t) :=
+    funext fun t => by rw [deriv_comp_mul_left]; rfl
+  have h2 : deriv (fun t => k * deriv h (k * t)) 0 = k * (k * deriv (deriv h) 0) := by
+    rw [deriv_const_mul_field']
+    dsimp only
+    rw [deriv_comp_mul_left, mul_zero, smul_eq_mul]
+  have hh := deriv_deriv_comp_norm_line hw he hg
+  rw [hfun, h1, h2]
+  change k * (k * deriv (deriv fun t : ℝ => g ‖w + t • e‖) 0) = _
+  rw [hh]
+  have hinner : inner ℝ w u = k * inner ℝ w e := by
+    simp only [e, inner_smul_right]; field_simp
+  rw [hinner]
+  have hr : 0 < ‖w‖ := norm_pos_iff.mpr hw
+  field_simp
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+/-- The derivative of a radial profile of `‖P x - v‖`. -/
+lemma hasFDerivAt_comp_norm_clm_sub (P : E →L[ℝ] V) (v : V) {x : E} (hx : P x ≠ v)
+    {g : ℝ → ℝ} {g' : ℝ} (hg : HasDerivAt g g' ‖P x - v‖) :
+    HasFDerivAt (fun y => g ‖P y - v‖)
+      ((g' / ‖P x - v‖) • (innerSL ℝ (P x - v)).comp P) x := by
+  have hw : P x - v ≠ 0 := sub_ne_zero.mpr hx
+  have hr : 0 < ‖P x - v‖ := norm_pos_iff.mpr hw
+  have h1 : HasFDerivAt (fun y => ‖P y - v‖ ^ 2) (2 • (innerSL ℝ (P x - v)).comp P) x := by
+    have := ((P.hasFDerivAt (x := x)).sub_const v).norm_sq
+    simpa using this
+  have h2 := h1.sqrt (by positivity)
+  have h3 : (fun y => Real.sqrt (‖P y - v‖ ^ 2)) = fun y => ‖P y - v‖ :=
+    funext fun y => Real.sqrt_sq (norm_nonneg _)
+  rw [h3, Real.sqrt_sq hr.le] at h2
+  refine (hg.comp_hasFDerivAt x h2).congr_fderiv ?_
+  ext z
+  simp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply, FunLike.coe_smul,
+    Pi.smul_apply, smul_eq_mul, nsmul_eq_mul]
+  field_simp
+  simp only [Pi.mul_apply, Pi.ofNat_apply, Nat.cast_ofNat, ContinuousLinearMap.comp_apply,
+    innerSL_apply_apply]
+  ring
+
+/-- The gradient of a radial profile: `∇ g(‖P · - v‖)(x) = (g'(r)/r) P†(P x - v)`. -/
+lemma gradient_comp_norm_clm_sub (P : E →L[ℝ] V) (v : V) {x : E} (hx : P x ≠ v)
+    {g : ℝ → ℝ} {g' : ℝ} (hg : HasDerivAt g g' ‖P x - v‖) :
+    gradient (fun y => g ‖P y - v‖) x =
+      (g' / ‖P x - v‖) • ContinuousLinearMap.adjoint P (P x - v) := by
+  refine ext_inner_right ℝ fun z => ?_
+  simp only [gradient, (hasFDerivAt_comp_norm_clm_sub P v hx hg).fderiv, toDual_symm_apply,
+    inner_smul_left, ContinuousLinearMap.adjoint_inner_left, conj_trivial]
+  simp [inner_sub_left]
+
+/-- **The Laplacian of a radial profile of `‖P x - v‖`**: for `‖P† w‖² = λ ‖w‖²`, `P x ≠ v` and
+`g` of class `C²` near `r = ‖P x - v‖`, `Δ g(‖P · - v‖)(x) = λ (g''(r) + (dim V - 1) g'(r) / r)`. -/
+theorem laplacian_comp_norm_clm_sub (P : E →L[ℝ] V) {lam : ℝ}
+    (hP : ∀ w, ‖ContinuousLinearMap.adjoint P w‖ ^ 2 = lam * ‖w‖ ^ 2) (v : V) {x : E}
+    (hx : P x ≠ v) {g : ℝ → ℝ} (hg : ContDiffAt ℝ 2 g ‖P x - v‖) :
+    (Δ (fun y => g ‖P y - v‖) : E → ℝ) x =
+      lam * (deriv (deriv g) ‖P x - v‖ +
+        ((finrank ℝ V : ℝ) - 1) / ‖P x - v‖ * deriv g ‖P x - v‖) := by
+  set w := P x - v
+  have hw : w ≠ 0 := sub_ne_zero.mpr hx
+  have hsmooth : ContDiffAt ℝ 2 (fun y => g ‖P y - v‖) x :=
+    hg.comp x ((contDiffAt_norm ℝ hw).comp x ((P.contDiff.sub contDiff_const).contDiffAt))
+  set b := stdOrthonormalBasis ℝ E
+  rw [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
+  change ∑ i, iteratedFDeriv ℝ 2 (fun y => g ‖P y - v‖) x ![b i, b i] = _
+  have hline : ∀ i, iteratedFDeriv ℝ 2 (fun y => g ‖P y - v‖) x ![b i, b i] =
+      deriv (deriv g) ‖w‖ * (inner ℝ w (P (b i)) / ‖w‖) ^ 2 +
+        deriv g ‖w‖ * (‖P (b i)‖ ^ 2 / ‖w‖ - inner ℝ w (P (b i)) ^ 2 / ‖w‖ ^ 3) := fun i => by
+    rw [iteratedFDeriv_two_apply_eq_deriv_deriv _ hsmooth,
+      ← deriv_deriv_comp_norm_add_smul hw _ hg]
+    congr 2; funext t
+    simp only [w, map_add, map_smul]; abel_nf
+  simp_rw [hline]
+  have hA : ∑ i, inner ℝ w (P (b i)) ^ 2 = lam * ‖w‖ ^ 2 := by
+    rw [← hP, ← real_inner_self_eq_norm_sq, ← b.sum_inner_mul_inner]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← ContinuousLinearMap.adjoint_inner_left, sq, real_inner_comm (b i)]
+  set c := stdOrthonormalBasis ℝ V
+  have hB : ∑ i, ‖P (b i)‖ ^ 2 = finrank ℝ V * lam := by
+    have : ∀ i, ‖P (b i)‖ ^ 2 = ∑ α, inner ℝ (ContinuousLinearMap.adjoint P (c α)) (b i) ^ 2 :=
+      fun i => by
+        rw [← real_inner_self_eq_norm_sq, ← c.sum_inner_mul_inner]
+        refine Finset.sum_congr rfl fun α _ => ?_
+        rw [ContinuousLinearMap.adjoint_inner_left, sq, real_inner_comm (c α)]
+    simp_rw [this]
+    rw [Finset.sum_comm]
+    have : ∀ α, ∑ i, inner ℝ (ContinuousLinearMap.adjoint P (c α)) (b i) ^ 2 = lam := fun α => by
+      rw [show lam = lam * ‖c α‖ ^ 2 by rw [c.orthonormal.1 α]; ring, ← hP,
+        ← real_inner_self_eq_norm_sq, ← b.sum_inner_mul_inner]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [sq, real_inner_comm (b i)]
+    simp_rw [this]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_sub_distrib]
+  simp_rw [div_pow, ← Finset.sum_div]
   rw [hA, hB]
   have hr : 0 < ‖w‖ := norm_pos_iff.mpr hw
   field_simp

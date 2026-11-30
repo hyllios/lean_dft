@@ -92,7 +92,8 @@ lemma deriv_deriv_exp_neg_mul (Z : ℝ) :
 /-- **The hydrogen-like Schrödinger equation** away from the nucleus:
 `-½ Δψ - (Z/|x|) ψ = -(Z²/2) ψ`. -/
 theorem hydrogen_eigen (Z : ℝ) {x : R3} (hx : x ≠ 0) :
-    -(1 / 2) * (Δ (hydrogen Z) : R3 → ℝ) x - Z / ‖x‖ * hydrogen Z x = -(Z ^ 2 / 2) * hydrogen Z x := by
+    -(1 / 2) * (Δ (hydrogen Z) : R3 → ℝ) x - Z / ‖x‖ * hydrogen Z x =
+      -(Z ^ 2 / 2) * hydrogen Z x := by
   have hΔ := laplacian_comp_norm (φ := fun s : ℝ => exp (-(Z * s))) hx
     ((contDiff_exp_neg_mul Z).contDiffAt.of_le (by norm_num))
   have hfun : (fun y : R3 => exp (-(Z * ‖y‖))) = hydrogen Z := rfl

@@ -166,3 +166,79 @@ units $H=-\Delta+\sum e_i/r$ reads $\partial_r\bar\phi(0)=\frac12e_i\phi$. The f
 Theorem~\ref{thm:kato-regularity} needs interior elliptic regularity for
 $-\frac12\Delta\varphi-\nabla F\cdot\nabla\varphi+c\,\varphi=0$ with bounded $\nabla F$ and $c$. That means $W^{2,p}$
 estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathlib.
+
+\subsection*{The route to Theorem~\ref{thm:kato-regularity}}
+% Stages K1–K6 of docs/proposals/kato-regularity-2026-11.md, approved by Miguel 2026-11-30.
+
+\begin{definition}[Cut-off and regularised Jastrow factors (K1.0)]\label{def:jastrow-cut}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.cutoff, QuantumMechanics.SpaceDQuantumSystem.cutProfile,
+    QuantumMechanics.SpaceDQuantumSystem.regProfile, QuantumMechanics.SpaceDQuantumSystem.molTerms,
+    QuantumMechanics.SpaceDQuantumSystem.jastrowCut, QuantumMechanics.SpaceDQuantumSystem.jastrowReg}\leanok
+  \uses{def:jastrow}
+  Let $\chi$ be smooth, equal to $1$ on $(-\infty,1]$ and to $0$ on $[2,\infty)$, and let $c(s)=s\chi(s)$. The cut-off
+  factor $F_c$ is $F$ with every $|y|$ replaced by $c(|y|)$. For $\varepsilon>0$ the regularised factor $F_\varepsilon$
+  replaces $|y|$ by $c(\sqrt{|y|^2+\varepsilon^2})$.
+\end{definition}
+
+\begin{lemma}[Properties of $F_c$ and $F_\varepsilon$ (K1.1, K1.2)]\label{lem:jastrow-cut}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.contDiff_jastrowCut_sub,
+    QuantumMechanics.SpaceDQuantumSystem.abs_jastrowCut_le,
+    QuantumMechanics.SpaceDQuantumSystem.exists_bound_gradient_jastrowCut,
+    QuantumMechanics.SpaceDQuantumSystem.exists_abs_half_laplacian_jastrowCut_sub_le,
+    QuantumMechanics.SpaceDQuantumSystem.contDiff_jastrowReg,
+    QuantumMechanics.SpaceDQuantumSystem.exists_abs_jastrowReg_sub_le,
+    QuantumMechanics.SpaceDQuantumSystem.tendsto_gradient_jastrowReg,
+    QuantumMechanics.SpaceDQuantumSystem.tendsto_laplacian_jastrowReg,
+    QuantumMechanics.SpaceDQuantumSystem.exists_abs_laplacian_jastrowReg_le}\leanok
+  \uses{def:jastrow-cut, lem:jastrow-laplacian}
+  $F_c-F$ is smooth, $F_c$ is bounded, and $|\nabla F_c|$ and $|\nabla F_\varepsilon|$ are bounded uniformly in
+  $\varepsilon$. Off $\Sigma$, $\frac12\Delta F_c-V$ is bounded. $F_\varepsilon$ is smooth, $|F_\varepsilon-F_c|\le
+  C\varepsilon$, and off $\Sigma$ we have $\nabla F_\varepsilon\to\nabla F_c$, $\Delta F_\varepsilon\to\Delta F_c$ and
+  $|\Delta F_\varepsilon|\le C(1+\sum_q 1/r_q)$. The weak identity of K1.2 is used only through this regularisation.
+\end{lemma}
+\begin{proof}\leanok
+  Every term is a radial profile of $|Px-v|$ with $PP^*=\lambda$. Its gradient is $(g'(r)/r)P^*(Px-v)$ and its
+  Laplacian is $\lambda(g''+2g'/r)$. All estimates reduce to bounds on $c'$ and $c''$.
+\end{proof}
+
+\begin{definition}[The Bessel kernel (K3.0)]\label{def:bessel-kernel}
+  \lean{ForMathlib.besselKernel, ForMathlib.besselGrad}\leanok
+  $G_\lambda(x)=\int_0^\infty(2\pi t)^{-n/2}e^{-|x|^2/(2t)}e^{-\lambda t}\,dt$, the kernel of
+  $(-\frac12\Delta+\lambda)^{-1}$, and $\nabla G_\lambda$.
+\end{definition}
+
+\begin{lemma}[Properties of the Bessel kernel (K3.1, K3.2)]\label{lem:bessel-kernel}
+  \lean{ForMathlib.besselKernel_pos, ForMathlib.integrable_besselKernel, ForMathlib.integral_besselKernel,
+    ForMathlib.hasFDerivAt_besselKernel, ForMathlib.fourier_besselKernel, ForMathlib.besselKernel_le,
+    ForMathlib.norm_besselGrad_le, ForMathlib.norm_besselGrad_sub_le, ForMathlib.memLp_besselKernel,
+    ForMathlib.memLp_besselGrad, ForMathlib.exists_norm_besselGrad_le,
+    ForMathlib.exists_norm_besselGrad_sub_le}\leanok
+  \uses{def:bessel-kernel}
+  For $\lambda>0$ and $n\ge3$: $G_\lambda>0$ off $0$, $\int G_\lambda=1/\lambda$, its Fourier transform is
+  $1/(2\pi^2|\xi|^2+\lambda)$, $G_\lambda\le C|x|^{2-n}e^{-c|x|}$, $|\nabla G_\lambda|\le C|x|^{1-n}e^{-c|x|}$, the
+  difference bound holds, and $G_\lambda,\nabla G_\lambda\in L^q$ for $1\le q<n/(n-1)$.
+\end{lemma}
+\begin{proof}\leanok
+  Gaussian Fourier transform and Tonelli in $t$. The bounds come from $\int_0^\infty t^{-m}e^{-a/t}e^{-\lambda t}\,dt$.
+\end{proof}
+
+\begin{lemma}[Young's inequality (K4.1)]\label{lem:young}
+  \lean{ForMathlib.eLpNorm_convolution_le_young, ForMathlib.memLp_convolution_young}\leanok
+  If $1/p+1/q=1+1/r$, then $\|k*f\|_r\le\|k\|_q\|f\|_p$.
+\end{lemma}
+\begin{proof}\leanok
+  Three-factor H\"older inequality.
+\end{proof}
+
+\begin{theorem}[The bootstrap (K4.2--K4.4)]\label{thm:bessel-bootstrap}
+  \lean{ForMathlib.bootstrap_convolution, ForMathlib.exists_bound_convolution_of_holderConjugate,
+    ForMathlib.continuous_convolution_of_holderConjugate, ForMathlib.holder_convolution}\leanok
+  \uses{lem:young}
+  Let $G,K\in L^q$ for every $1\le q<n/(n-1)$, $u,v\in L^2$, $|f|\le A(|u|+|v|)$, $u=f*G$ and $v=f*K$. Then
+  $u,v,f\in L^\infty$, and $f*G$, $f*K$ are bounded and continuous. If moreover $K$ satisfies the size and difference
+  bounds with exponential decay and $f$ is bounded, then $f*K$ is H\"older continuous with every exponent $\alpha<1$.
+\end{theorem}
+\begin{proof}\leanok
+  Young's inequality raises the integrability along $p_k=2n/(n-k)$; at $p>n$ the H\"older-conjugate endpoint gives
+  boundedness and continuity. The H\"older bound splits the integral at radius $2|x-x'|$.
+\end{proof}

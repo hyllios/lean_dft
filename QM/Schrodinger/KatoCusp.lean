@@ -165,7 +165,8 @@ lemma sum_eq_add_sum_ite {ι : Type*} [Fintype ι] [DecidableEq ι] (f : ι → 
 /-! ### Kato's cusp conditions from the factorisation -/
 
 /-- The generic cusp argument: along a differentiable map `m` with `m a = X`, if the Jastrow-type
-exponent splits as `c |y - a| + J_r(m y)` with `J_r` continuous and differentiable at `X`, and `φ` is
+exponent splits as `c |y - a| + J_r(m y)` with `J_r` continuous and differentiable at `X`, and
+`φ` is
 differentiable at `X` and continuous near `X`, then the spherical average of
 `ψ ∘ m = e^{J ∘ m} (φ ∘ m)` about `a` has right derivative `c ψ(X)` at `0`. -/
 theorem cusp_of_split {m : EuclideanSpace ℝ (Fin 3) → Space (N * 3)}
@@ -211,7 +212,8 @@ lemma jastrow_eq_restN (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K →
 /-- **Kato's nuclear cusp** (blueprint `thm:kato-cusp-factor` (1)). Let `X` be a configuration with
 electron `i` at nucleus `k` and no other coalescence, and let `ψ = e^F φ` with `F` the Jastrow
 factor and `φ` differentiable at `X` and continuous near `X`. Averaging `ψ` over electron `i` on
-the sphere of radius `r` about `R_k`, the others fixed, gives right derivative `-Z_k ψ(X)` at `0`. -/
+the sphere of radius `r` about `R_k`, the others fixed, gives right derivative `-Z_k ψ(X)` at
+`0`. -/
 theorem kato_nuclear_cusp (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K → ℝ)
     {φ : Space (N * 3) → ℝ} {X : Space (N * 3)} {i : Fin N} {k : Fin K} (hik : pos i X = R k)
     (hN : ∀ j k', (j, k') ≠ (i, k) → pos j X ≠ R k')

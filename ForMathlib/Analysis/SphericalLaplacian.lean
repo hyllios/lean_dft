@@ -118,7 +118,8 @@ theorem integral_fderiv_skew [Nontrivial E] {A : E →L[ℝ] E} (hA : A ∈ skew
     {h : E → F} {U : Set E} (hU : IsOpen U) (hSU : (S : Set E) ⊆ U) (hh : ContDiffOn ℝ 1 h U) :
     ∫ ω : S, fderiv ℝ h ω (A ω) ∂sphereMeasure E = 0 := by
   set ex : ℝ → E →L[ℝ] E := fun t => NormedSpace.exp (t • A)
-  have hex_cont : Continuous ex := NormedSpace.exp_continuous.comp (continuous_id.smul continuous_const)
+  have hex_cont : Continuous ex :=
+    NormedSpace.exp_continuous.comp (continuous_id.smul continuous_const)
   have hmem : ∀ t (ω : S), ex t ω ∈ U := fun t ω => hSU (by
     have := (sphereMap (rotation hA t) ω).2
     simpa [sphereMap, rotation_apply] using this)
@@ -145,7 +146,8 @@ theorem integral_fderiv_skew [Nontrivial E] {A : E →L[ℝ] E} (hA : A ∈ skew
       simpa using this
     exact (hdiff _ (hmem t ω)).comp_hasDerivAt t h1
   have hD := hasDerivAt_integral_sphere isOpen_univ (mem_univ 0) hφ hφ' hd
-  have hconst : (fun t => ∫ ω, φ t ω ∂sphereMeasure E) = fun _ => ∫ ω : S, h ω ∂sphereMeasure E := by
+  have hconst :
+      (fun t => ∫ ω, φ t ω ∂sphereMeasure E) = fun _ => ∫ ω : S, h ω ∂sphereMeasure E := by
     funext t
     exact integral_sphereMap (rotation hA t) (fun ω => h ω)
   rw [hconst] at hD
@@ -267,7 +269,8 @@ lemma add_smul_mem_punctured {s : ℝ} (hs : s ∈ Ioo 0 a) (ω : S) :
     have : s • (ω : E) = 0 := by simpa using congrArg (· - x₀) (mem_singleton_iff.mp h)
     rw [this, norm_zero] at hn; exact hs.1.ne hn
 
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [Nontrivial E] in
 lemma isOpen_punctured : IsOpen (ball x₀ a \ {x₀}) := isOpen_ball.sdiff isClosed_singleton
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in
@@ -469,12 +472,14 @@ theorem sphericalAvg_laplacian (hψ : ContDiffOn ℝ 2 ψ (ball x₀ a \ {x₀})
       integral_sub (hT.smul (2 : ℝ)) (hY.smul (2 : ℝ))
     rw [← h0, e1, integral_smul, e2, integral_smul, integral_smul, integral_smul]
   rw [hlap]
-  change ∫ ω, T ω ∂sphereMeasure E = ∫ ω, Y ω ∂sphereMeasure E + ((d - 1) / r) • ∫ ω, X ω ∂sphereMeasure E
+  change ∫ ω, T ω ∂sphereMeasure E =
+    ∫ ω, Y ω ∂sphereMeasure E + ((d - 1) / r) • ∫ ω, X ω ∂sphereMeasure E
   have hr0 : r ≠ 0 := hr.1.ne'
   rw [← sub_eq_zero]
   have key : ∫ ω, T ω ∂sphereMeasure E -
       (∫ ω, Y ω ∂sphereMeasure E + ((d - 1) / r) • ∫ ω, X ω ∂sphereMeasure E) =
-      ((2 * r)⁻¹) • (r • ((2 : ℝ) • ∫ ω, T ω ∂sphereMeasure E - (2 : ℝ) • ∫ ω, Y ω ∂sphereMeasure E) +
+      ((2 * r)⁻¹) • (r • ((2 : ℝ) • ∫ ω, T ω ∂sphereMeasure E -
+        (2 : ℝ) • ∫ ω, Y ω ∂sphereMeasure E) +
         (-(2 * (d - 1))) • ∫ ω, X ω ∂sphereMeasure E) := by
     match_scalars <;> field_simp
   rw [key, h1, smul_zero]
