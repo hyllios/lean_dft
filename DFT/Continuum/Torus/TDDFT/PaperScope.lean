@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import DFT.Continuum.Torus.TDDFT.PaperSpectralInverse
+import DFT.Continuum.Torus.TDDFT.DensityRepresentabilityBySpectralLimit
 import DFT.Continuum.Torus.TDDFT.CoulombRegularity
 
 /-!

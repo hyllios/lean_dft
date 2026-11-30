@@ -9,7 +9,9 @@ import DFT.Continuum.Torus.TDDFT.DirectUniqueness
 import DFT.Continuum.Torus.TDDFT.PositionMain
 
 /-!
-# The inverse theorem for the weak spectral limit
+# Density representability from the weak spectral limit
+
+Theorem 2.6 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 
 ## Main results
 

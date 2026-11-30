@@ -344,6 +344,6 @@ Apache 2.0 (see `LICENSE`), the same license as Mathlib.
 
 ## Authors
 
-Miguel A. L. Marques and Stefano Pittalis. The formalization was developed with the assistance of Claude (Anthropic).
+Miguel A. L. Marques started the project with a Lean formalization of lattice density-functional theory, with assistance from Claude (Anthropic).
 
-Stefano Pittalis developed the Sobolev TDDFT formalization with assistance from Claude Opus 5.5 (Anthropic) and Codex (OpenAI).
+Stefano Pittalis contributes to selected parts of the project with assistance from Claude Opus 5.5 (Anthropic) and Codex (OpenAI).

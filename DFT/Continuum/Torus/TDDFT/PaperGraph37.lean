@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TDDFT.PaperGraphRate
-import DFT.Continuum.Torus.TDDFT.PaperSpectral37
+import DFT.Continuum.Torus.TDDFT.SpectralGalerkinBounds
 import ForMathlib.Analysis.ODE.PositiveLogGronwall
 
 /-!

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import QM.ManyBody.Torus.SpinComponents
-import DFT.Continuum.Torus.TDDFT.PaperSpectralInverse
-import DFT.Continuum.Torus.TDDFT.PaperDirect24
+import DFT.Continuum.Torus.TDDFT.DensityRepresentabilityBySpectralLimit
+import DFT.Continuum.Torus.TDDFT.DirectExistenceUniqueness
 
 /-!
 # Finite spin and the scalar external field

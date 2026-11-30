@@ -246,7 +246,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-99 modules, 29984 lines.
+99 modules, 29986 lines.
 
 ### `QM/`
 
@@ -344,13 +344,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Defs` | 193 | `N`-body quantum mechanics on the torus in momentum space |
 | `QM.ManyBody.Torus.ForceBalance` | 801 | Toward the force balance: uniqueness, exchange symmetry and the commutator with `H_W` |
 | `QM.ManyBody.Torus.InitialDensityRegularity` | 253 | A normalized initial state whose density is outside H⁴ |
+| `QM.ManyBody.Torus.MixedCurrentFluxCancellation` | 95 | Cancellation of the mixed current flux |
 | `QM.ManyBody.Torus.MixedWeakContinuity` | 48 | Weak time continuity in the mixed many-body space |
 | `QM.ManyBody.Torus.OneBody` | 417 | Lemma 3.4 of Lauritsen–Lewin–Oldenburg: one-body products |
 | `QM.ManyBody.Torus.OneParticleKinetic` | 117 | Kinetic energy of the illustrative one-particle model |
 | `QM.ManyBody.Torus.OneParticlePolar` | 203 | Local hydrodynamic coordinates for a one-particle wavefunction |
 | `QM.ManyBody.Torus.OneParticleRegularity` | 45 | One-particle weighted energy domain |
 | `QM.ManyBody.Torus.Operators` | 811 | Operator facts shared by the energy steps: pairings, one-body products, `V_ee`, `H₀` |
-| `QM.ManyBody.Torus.PaperCurrentFlux` | 93 | The mixed-current cancellation in Lemma 3.11 |
 | `QM.ManyBody.Torus.PositionBilinear` | 73 | The complex one-particle marginal |
 | `QM.ManyBody.Torus.PositionN` | 125 | `N`-body wavefunctions as functions on the torus `Λ^N` |
 | `QM.ManyBody.Torus.PositionPhys` | 128 | The density and the external potential in position space |
@@ -384,7 +384,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-476 modules, 100534 lines.
+476 modules, 100544 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -629,8 +629,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.DampedPositivity` | 167 | `K_{ρ_Ψ} ≥ 0`: the damping term of Lemma 3.10 has a sign |
 | `DFT.Continuum.Torus.TDDFT.DampedSobolev` | 173 | Sobolev regularity for the density mismatch |
 | `DFT.Continuum.Torus.TDDFT.Defs` | 78 | TDDFT on the torus in momentum space: the statement of Theorem 2.6 of Lauritsen–Lewin–Oldenburg |
+| `DFT.Continuum.Torus.TDDFT.DensityRepresentabilityBySpectralLimit` | 86 | Density representability from the weak spectral limit |
 | `DFT.Continuum.Torus.TDDFT.DirectDensityRange` | 48 | The range of direct densities |
 | `DFT.Continuum.Torus.TDDFT.DirectDuhamel` | 105 | Direct Schrödinger evolution for a prescribed potential |
+| `DFT.Continuum.Torus.TDDFT.DirectExistenceUniqueness` | 41 | Existence and uniqueness for the linear Schrödinger evolution |
 | `DFT.Continuum.Torus.TDDFT.DirectPerturbation` | 109 | Bounded perturbation in the shifted Hamiltonian coordinates |
 | `DFT.Continuum.Torus.TDDFT.DirectUniqueness` | 121 | Uniqueness in the Schrödinger initial value problem |
 | `DFT.Continuum.Torus.TDDFT.DistributionalForceBalance` | 180 | Force balance on every smooth periodic test |
@@ -680,7 +682,6 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.OrbitalEnergyDifference` | 215 | Difference energy before cancelling the traced current |
 | `DFT.Continuum.Torus.TDDFT.OrbitalPrimitiveStrong` | 93 | Strong spatial-orbital limits from the full primitive equation |
 | `DFT.Continuum.Torus.TDDFT.PaperDamped310` | 159 | The Lions–Magenes energy proof of Lemma 3.10 |
-| `DFT.Continuum.Torus.TDDFT.PaperDirect24` | 39 | The linear direct problem in Remark 2.4 |
 | `DFT.Continuum.Torus.TDDFT.PaperEllipticInterpolation` | 260 | The intermediate Sobolev exponents in Lemma 3.2 (TeX l.615) -/ |
 | `DFT.Continuum.Torus.TDDFT.PaperGraph37` | 161 | Lemma 3.7, graph propagation from the integrated potential |
 | `DFT.Continuum.Torus.TDDFT.PaperGraphRate` | 176 | Unshifted graph propagation in Lemma 3.7 |
@@ -690,10 +691,6 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.PaperLemmas4` | 726 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 4: Lemma 3.8 off `H²` |
 | `DFT.Continuum.Torus.TDDFT.PaperProductsPosition` | 83 | The position-space bounds of Lemmas 3.3 and 3.4 |
 | `DFT.Continuum.Torus.TDDFT.PaperScope` | 115 | Operator domains, the density norm and the range of reproducing fields |
-| `DFT.Continuum.Torus.TDDFT.PaperSpectral36` | 79 | Regularized solutions on the Hamiltonian spectral subspace |
-| `DFT.Continuum.Torus.TDDFT.PaperSpectral37` | 189 | Uniform estimates for the spectral approximation |
-| `DFT.Continuum.Torus.TDDFT.PaperSpectral39` | 56 | Lemma 3.9 for the interacting spectral cutoffs |
-| `DFT.Continuum.Torus.TDDFT.PaperSpectralInverse` | 84 | The inverse theorem for the weak spectral limit |
 | `DFT.Continuum.Torus.TDDFT.PaperWeak39` | 83 | Lemma 3.9 by the weak equation |
 | `DFT.Continuum.Torus.TDDFT.PaperWeakElliptic` | 60 | The physical equation at the lower elliptic endpoint |
 | `DFT.Continuum.Torus.TDDFT.PlaneWaveAmbientCurve` | 154 | Ambient graph and multiplication curves before strong regularity |
@@ -780,6 +777,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.SpectralCompactness` | 239 | Compactness of the interacting spectral approximation |
 | `DFT.Continuum.Torus.TDDFT.SpectralCutoff` | 250 | Spectral cutoffs for the interacting torus Hamiltonian |
 | `DFT.Continuum.Torus.TDDFT.SpectralCutoffH2` | 56 | Strong convergence of energy cutoffs on the Hamiltonian domain |
+| `DFT.Continuum.Torus.TDDFT.SpectralCutoffRemoval` | 58 | Removal of the Hamiltonian spectral cutoff |
 | `DFT.Continuum.Torus.TDDFT.SpectralDuhamel` | 41 | Duhamel formula for the interacting torus Hamiltonian |
 | `DFT.Continuum.Torus.TDDFT.SpectralDuhamelDomain` | 76 | H² continuity of the Duhamel integral |
 | `DFT.Continuum.Torus.TDDFT.SpectralDynamics` | 59 | Evolution on the interacting Hamiltonian domain |
@@ -787,6 +785,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.SpectralFatou` | 89 | Lower semicontinuity of the time-integrated Sobolev bound |
 | `DFT.Continuum.Torus.TDDFT.SpectralFlowWeakSolution` | 439 | Weak and strong limits with a prescribed spectral feedback |
 | `DFT.Continuum.Torus.TDDFT.SpectralForcingGraph` | 81 | Integrability of the Hamiltonian image of a forcing term |
+| `DFT.Continuum.Torus.TDDFT.SpectralGalerkinBounds` | 191 | Uniform bounds for the spectral Galerkin solutions |
+| `DFT.Continuum.Torus.TDDFT.SpectralGalerkinExistence` | 81 | Existence and uniqueness for the spectral Galerkin equation |
 | `DFT.Continuum.Torus.TDDFT.SpectralGraphEnergy` | 289 | Graph energy of a spectral solution |
 | `DFT.Continuum.Torus.TDDFT.SpectralGraphOperator` | 108 | The Hamiltonian on a finite spectral subspace |
 | `DFT.Continuum.Torus.TDDFT.SpectralHamiltonianGraph` | 130 | The closed Hamiltonian graph in the energy representation |
@@ -1032,4 +1032,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 149349 lines of Lean.
+Total: 149361 lines of Lean.
