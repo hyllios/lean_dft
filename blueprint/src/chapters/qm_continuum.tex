@@ -15,7 +15,9 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 
 \begin{theorem}[Hardy's inequality]\label{thm:hardy}
   \lean{SchwartzMap.hardy_inequality, SchwartzMap.integrable_norm_sq_div_norm_sq,
-    SchwartzMap.hardy_inequality_regularized}\leanok
+    SchwartzMap.hardy_inequality_regularized, SchwartzMap.hardy_inequality_of_orthonormalBasis,
+    SchwartzMap.integrable_norm_sq_div_norm_sq_of_orthonormalBasis,
+    QuantumMechanics.SpaceDQuantumSystem.integral_norm_sq_div_norm_sq_le}\leanok
   % Proved for Schwartz functions with values in any real inner product space F (F = ℂ is the case approved).
   Let $d\ge3$ and let $f$ be a Schwartz function on $\mathbb R^d$ with values in $\mathbb C$. Then $|f(x)|^2/|x|^2$ is
   integrable and
@@ -86,7 +88,12 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 
 \begin{theorem}[The Coulomb potential is infinitesimally small with respect to the Laplacian]
   \label{thm:coulomb-rel-bound}
-  % QM/Schrodinger/Coulomb.lean: `norm_inv_norm_smul_le`, `coulomb_relBound`.
+  \lean{QuantumMechanics.SpaceDQuantumSystem.sum_norm_deriv_sq_le,
+    QuantumMechanics.SpaceDQuantumSystem.integral_coulomb_sq_le,
+    QuantumMechanics.SpaceDQuantumSystem.norm_coulomb_le}
+  % The single-centre bound is formalized for Space d, d ≥ 3 (QM/Schrodinger/Coulomb.lean), in terms of the kinetic
+  % operator T = -ℏ²Δ/2m: ‖(c/|x|) f‖ ≤ a‖Tf‖ + c²K/(4a)‖f‖ for every a > 0. The R^{3N} version (x_i - R, x_i - x_j)
+  % is stage 6.
   \uses{thm:hardy, thm:kinetic-esa}
   In $\mathbb R^3$, for every Schwartz function $\psi$ and every $\varepsilon>0$,
   \[\Bigl\|\frac{\psi}{|x|}\Bigr\|\le\varepsilon\|\Delta\psi\|+\frac1\varepsilon\|\psi\|.\]
@@ -95,13 +102,23 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 \end{theorem}
 
 \begin{theorem}[Hydrogen-like atoms]\label{thm:hydrogen-sa}
-  % QM/Schrodinger/Coulomb.lean: `coulombHamiltonian_isEssentiallySelfAdjoint`, `coulombHamiltonian_closure_domain`,
-  % `coulombHamiltonian_bddBelow`.
+  \lean{QuantumMechanics.SpaceDQuantumSystem.coulomb, QuantumMechanics.SpaceDQuantumSystem.coulomb_relBound,
+    QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_isEssentiallySelfAdjoint,
+    QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_closure_domain,
+    QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_bddBelow}\leanok
+  % Formalized for Space d with any d ≥ 3 (QM/Schrodinger/Hydrogen.lean).
   \uses{thm:kato-rellich, thm:coulomb-rel-bound}
   For $m>0$ and $Z\in\mathbb R$, the Hamiltonian $-\frac{\hbar^2}{2m}\Delta-Z/|x|$ on Schwartz functions in $\mathbb R^3$
   (Physlib's \texttt{hamiltonianOperator} with potential $-Z/|x|$) is essentially self-adjoint; its closure has domain
   $H^2(\mathbb R^3)$ and is bounded below.
 \end{theorem}
+\begin{proof}\leanok
+  By Theorem~\ref{thm:coulomb-rel-bound} the potential is $T$-bounded with relative bound $\frac12$ on the Schwartz
+  functions, so Theorem~\ref{thm:kato-rellich}(ii) with Theorem~\ref{thm:kinetic-esa} gives essential
+  self-adjointness and the domain $H^2$. For the lower bound, with $t=\langle f,Tf\rangle$ and $s=\|(c/|x|)f\|$,
+  Hardy gives $s^2\le kt$ ($k=c^2K$), so $\operatorname{Re}\langle f,Hf\rangle\ge t-\|f\|s\ge-\frac k4\|f\|^2$; the bound
+  passes to the closure along graph-convergent sequences.
+\end{proof}
 
 \begin{theorem}[Kato's theorem: atoms and molecules]\label{thm:kato-atoms}
   % QM/Schrodinger/Molecular.lean: `molecularHamiltonian`, `molecularHamiltonian_isEssentiallySelfAdjoint`,

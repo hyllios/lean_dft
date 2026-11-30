@@ -68,7 +68,8 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
 6. `Green` (imports `ManyBody`): the Lehmann representation and the spectral function; retarded, advanced, greater,
    lesser and time-ordered functions of a density matrix (`RealTime`).
 7. `Schrodinger`: Schrödinger operators in the continuum, built on Physlib's `SpaceDQuantumSystem`: the kinetic energy
-   is essentially self-adjoint with domain `H²` (`Kinetic`); E3 continues here (Kato–Rellich, Coulomb).
+   is essentially self-adjoint with domain `H²` (`Kinetic`); Kato–Rellich (`KatoRellich`); the Coulomb
+   bound and hydrogen-like atoms (`Coulomb`, `Hydrogen`).
 
 ## `DFT/Scope`
 

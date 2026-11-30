@@ -156,6 +156,9 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   Stage 3: Kato–Rellich (i) self-adjoint and (ii) essentially self-adjoint cases (`QM/Schrodinger/KatoRellich`); the
   abstract lower bound (iii) postponed (needs spectral calculus; Miguel 2026-11-30): bounded-below
   comes from Hardy as a form bound in stages 4–6.
+  Stages 4–5: the Coulomb potential `c/|x|` is `T`-bounded with relative bound 0 on `Space d`, `d ≥ 3` (Hardy now holds on
+  any space with an orthonormal basis); hydrogen-like atoms are essentially self-adjoint with domain `H²` and bounded
+  below (`QM/Schrodinger/{Coulomb,Hydrogen}`). Remaining: stage 6 (molecules, `ℝ^{3N}`).
 - E4 ⬜ Min–max principle; HVZ (later).
 - E5 ⬜ Lieb–Thirring, Lieb–Oxford, Thomas–Fermi (connects to the Lieb–Oxford project).
 - E6 ⬜ Integration on spheres in ℝ³ (semiclassical-xc, A4++) → Mathlib.

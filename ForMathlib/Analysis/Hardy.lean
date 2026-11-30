@@ -9,6 +9,7 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-!
 # Hardy's inequality
@@ -31,6 +32,10 @@ gives the limit `ε → 0`.
 
 * `SchwartzMap.integrable_norm_sq_div_norm_sq`: `‖f x‖² / ‖x‖²` is integrable.
 * `SchwartzMap.hardy_inequality`: **Hardy's inequality**.
+* `SchwartzMap.hardy_inequality_of_orthonormalBasis`,
+  `SchwartzMap.integrable_norm_sq_div_norm_sq_of_orthonormalBasis`:
+  the same on any finite-dimensional real inner product space, with the derivatives taken along an
+  orthonormal basis (transferred through the isometry `b.repr`).
 -/
 
 open MeasureTheory Filter Topology
@@ -46,7 +51,9 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "e" i => EuclideanSpace.single i (1 : ℝ)
 
 /-- `‖h‖²` is integrable for a Schwartz function `h`. -/
-lemma integrable_norm_sq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (h : 𝓢(E, V)) :
+lemma integrable_norm_sq {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] [MeasurableSpace W] [BorelSpace W]
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (h : 𝓢(W, V)) :
     Integrable (fun x => ‖h x‖ ^ 2) := by
   have := (h.integrable (μ := volume)).norm.bdd_mul (c := SchwartzMap.seminorm ℝ 0 0 h)
     h.continuous.norm.aestronglyMeasurable
@@ -365,5 +372,56 @@ theorem hardy_inequality (hd : 3 ≤ d) (f : 𝓢(E, F)) :
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun x => by positivity)
     (aestronglyMeasurable_norm_sq_div f)]
   exact ENNReal.toReal_le_of_le_ofReal hC (lintegral_norm_sq_div_le hd f)
+
+/-! ### Any finite-dimensional inner product space -/
+
+section General
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  [MeasurableSpace V] [BorelSpace V] (b : OrthonormalBasis (Fin d) ℝ V)
+
+/-- `f ∘ b.repr.symm`, a Schwartz function on `ℝ^d`. -/
+noncomputable def toEuclidean (f : 𝓢(V, F)) : 𝓢(E, F) :=
+  compCLMOfContinuousLinearEquiv ℝ b.repr.symm.toContinuousLinearEquiv f
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
+lemma toEuclidean_apply (f : 𝓢(V, F)) (y : E) : toEuclidean b f y = f (b.repr.symm y) := rfl
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
+lemma fderiv_toEuclidean_apply (f : 𝓢(V, F)) (y : E) (i : Fin d) :
+    fderiv ℝ (toEuclidean b f) y (e i) = fderiv ℝ f (b.repr.symm y) (b i) := by
+  have h : (toEuclidean b f : E → F) = f ∘ b.repr.symm.toContinuousLinearEquiv := rfl
+  rw [h, b.repr.symm.toContinuousLinearEquiv.comp_right_fderiv]
+  simp [b.repr_symm_single]
+
+include b in
+/-- **Hardy's inequality** on a finite-dimensional real inner product space, with the derivatives
+taken along an orthonormal basis: `‖f x‖² / ‖x‖²` is integrable. -/
+theorem integrable_norm_sq_div_norm_sq_of_orthonormalBasis (hd : 3 ≤ d) (f : 𝓢(V, F)) :
+    Integrable (fun x : V => ‖f x‖ ^ 2 / ‖x‖ ^ 2) := by
+  have h := integrable_norm_sq_div_norm_sq hd (toEuclidean b f)
+  have hmp := b.measurePreserving_repr
+  rw [← hmp.integrable_comp_emb b.repr.toHomeomorph.measurableEmbedding] at h
+  refine h.congr (ae_of_all _ fun x => ?_)
+  simp [toEuclidean_apply]
+
+/-- **Hardy's inequality** on a finite-dimensional real inner product space:
+`∫ ‖f x‖² / ‖x‖² ≤ (2 / (d - 2))² ∫ Σ_i ‖∂_{b i} f x‖²`. -/
+theorem hardy_inequality_of_orthonormalBasis (hd : 3 ≤ d) (f : 𝓢(V, F)) :
+    ∫ x, ‖f x‖ ^ 2 / ‖x‖ ^ 2 ≤
+      (2 / ((d : ℝ) - 2)) ^ 2 * ∫ x, ∑ i, ‖fderiv ℝ f x (b i)‖ ^ 2 := by
+  have h := hardy_inequality hd (toEuclidean b f)
+  have hmp := b.measurePreserving_repr_symm
+  have hemb := b.repr.symm.toHomeomorph.measurableEmbedding
+  have e1 : ∫ y : E, ‖toEuclidean b f y‖ ^ 2 / ‖y‖ ^ 2 = ∫ x : V, ‖f x‖ ^ 2 / ‖x‖ ^ 2 := by
+    rw [← hmp.integral_comp hemb]
+    simp [toEuclidean_apply]
+  have e2 : ∫ y : E, ∑ i, ‖fderiv ℝ (toEuclidean b f) y (e i)‖ ^ 2 =
+      ∫ x : V, ∑ i, ‖fderiv ℝ f x (b i)‖ ^ 2 := by
+    simp_rw [fderiv_toEuclidean_apply]
+    exact hmp.integral_comp hemb (fun x => ∑ i, ‖fderiv ℝ f x (b i)‖ ^ 2)
+  rwa [e1, e2] at h
+
+end General
 
 end SchwartzMap
