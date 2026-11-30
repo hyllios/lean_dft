@@ -81,6 +81,13 @@ import QM.ManyBody.Torus.RealDensity
 import QM.ManyBody.Torus.RealSobolev
 import QM.ManyBody.Torus.RealSolution
 import QM.ManyBody.Torus.RealVee
+import QM.ManyBody.Torus.RingGauge
+import QM.ManyBody.Torus.RingGaugeCurrent
+import QM.ManyBody.Torus.RingGaugeDomain
+import QM.ManyBody.Torus.RingGaugeKinetic
+import QM.ManyBody.Torus.RingGaugeSobolev
+import QM.ManyBody.Torus.RingGaugeTime
+import QM.ManyBody.Torus.RingTranslation
 import QM.ManyBody.Torus.SobolevRealExp
 import QM.ManyBody.Torus.SobolevTime
 import QM.ManyBody.Torus.SpectralResolvent

@@ -85,7 +85,8 @@ theorem spectral_current_control (hD : D ≤ 3) (hv : VeeAssumption Vee) :
     _ = (P * J * Q ^ 2) * ‖x‖ ^ 4 := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
-private theorem squared_norm_integrable {T : ℝ} (hT : 0 ≤ T) (f : ℝ → Fn D)
+/-- A coefficient field continuous in L² and bounded in H² has integrable squared H² norm. -/
+theorem potential_H2_integrable_of_bounded {T : ℝ} (hT : 0 ≤ T) (f : ℝ → Fn D)
     (hf : ∀ t ∈ Icc 0 T, MemL2 (f t))
     (hc : ∀ t ∈ Icc 0 T, Tendsto (fun s => normL2Sq (f s - f t)) (𝓝[Icc 0 T] t) (𝓝 0))
     (B : ℝ) (hB : ∀ t ∈ Icc 0 T, normHsSq 2 (f t) ≤ B) :
@@ -132,7 +133,7 @@ theorem DensityData.spectral_time_integrable {Ψ₀ : Wf N D} {ρ ρ' ρ'' : ℝ
       (tendsto_iff_norm_sub_tendsto_zero.mp (hc t ht)).pow 2
   obtain ⟨Cj, hCj, hjs⟩ := nx_dj_lip (N := N) hD
   constructor
-  · apply squared_norm_integrable data.T_pos.le _ (fun t _ => (ha (ψ t)).2.2.2.1.memL2) _ A hAj
+  · apply potential_H2_integrable_of_bounded data.T_pos.le _ (fun t _ => (ha (ψ t)).2.2.2.1.memL2) _ A hAj
     intro t ht
     have hl := (hdiff t ht).const_mul (Cj * (2*A) * (4*A))
     rw [mul_zero] at hl
@@ -151,7 +152,7 @@ theorem DensityData.spectral_time_integrable {Ψ₀ : Wf N D} {ρ ρ' ρ'' : ℝ
     apply hx.trans
     calc Cj * _ * _ ≤ Cj * (2 * (A * ‖ψ s - ψ t‖ ^ 2)) * (2*A+2*A) := by gcongr
       _ = _ := by ring
-  · apply squared_norm_integrable data.T_pos.le _ (fun t _ => (hm t (ψ t)).memL2) _
+  · apply potential_H2_integrable_of_bounded data.T_pos.le _ (fun t _ => (hm t (ψ t)).memL2) _
       (B * ((1+A)^2 + A)) ?_
     · intro t ht
       have h1 := ((hdiff t ht).const_mul (2*K)).add

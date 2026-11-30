@@ -300,21 +300,22 @@ theorem integral_torusBox_pderiv_eq_zero {G : (d → ℝ) → ℂ} (hG : ContDif
   rw [h1, ← Measure.prod_restrict, integral_prod_symm _ (by rwa [Measure.prod_restrict])]
   simp [hin]
 
-/-- **Integration by parts on the torus**: the box Fourier coefficient of `∂ₐφ` is `2πi nₐ` times
-that of `φ`. -/
-theorem boxCoeff_pderiv {φ : (d → ℝ) → ℂ} (hφ : IsTorusTest φ) (a : d) (n : d → ℤ) :
+/-- Integration by parts for a continuously differentiable function periodic in the
+coordinate being differentiated. -/
+theorem boxCoeff_pderiv_of_contDiff_one {φ : (d → ℝ) → ℂ} (hφ : ContDiff ℝ 1 φ)
+    (a : d) (periodic : ∀ x, φ (x + Pi.single a 1) = φ x) (n : d → ℤ) :
     boxCoeff (pderiv a φ) n = 2 * Real.pi * I * (n a : ℂ) * boxCoeff φ n := by
   set E : (d → ℝ) → ℂ := fun x => mFourier (-n) (torusProj x) with hEdef
   have hE : IsTorusTest E := isTorusTest_mFourier (-n)
-  have hEφ : ContDiff ℝ 1 (fun x => E x * φ x) := (hE.1.mul hφ.1).of_le (by simp)
+  have hEφ : ContDiff ℝ 1 (fun x => E x * φ x) := (hE.1.of_le (by simp)).mul hφ
   have hper : ∀ x, E (x + Pi.single a 1) * φ (x + Pi.single a 1) = E x * φ x := fun x => by
-    rw [hE.2, hφ.2]
+    rw [hE.2, periodic]
   have hzero := integral_torusBox_pderiv_eq_zero hEφ a hper
   have hpw : ∀ x, pderiv a (fun x => E x * φ x) x =
       E x * pderiv a φ x - 2 * Real.pi * I * (n a : ℂ) * (E x * φ x) := by
     intro x
     have hd := ((hE.1.differentiable (by simp)) x).hasFDerivAt.mul
-      ((hφ.1.differentiable (by simp)) x).hasFDerivAt
+      ((hφ.differentiable one_ne_zero) x).hasFDerivAt
     have hfun : (fun x => E x * φ x) = E * φ := rfl
     rw [pderiv, hfun, hd.fderiv]
     have h2 := pderiv_mFourier a (-n) x
@@ -322,8 +323,8 @@ theorem boxCoeff_pderiv {φ : (d → ℝ) → ℂ} (hφ : IsTorusTest φ) (a : d
     simp only [add_apply, smul_apply, smul_eq_mul, hEdef, h2, pderiv, Pi.neg_apply, Int.cast_neg]
     ring
   have hc1 : Continuous fun x => E x * pderiv a φ x :=
-    hE.1.continuous.mul (hφ.pderiv a).1.continuous
-  have hc2 : Continuous fun x => E x * φ x := hE.1.continuous.mul hφ.1.continuous
+    hE.1.continuous.mul ((hφ.continuous_fderiv one_ne_zero).clm_apply continuous_const)
+  have hc2 : Continuous fun x => E x * φ x := hE.1.continuous.mul hφ.continuous
   simp only [hpw] at hzero
   rw [integral_sub (integrableOn_torusBox hc1)
     ((integrableOn_torusBox hc2).const_mul _), integral_const_mul, sub_eq_zero] at hzero
@@ -334,6 +335,12 @@ theorem IsTorusTest.pderivList {φ : (d → ℝ) → ℂ} (hφ : IsTorusTest φ)
     ∀ l : List d, IsTorusTest (ForMathlib.pderivList l φ)
   | [] => hφ
   | a :: l => (IsTorusTest.pderivList hφ l).pderiv a
+
+/-- **Integration by parts on the torus**: the box Fourier coefficient of `∂ₐφ` is `2πi nₐ` times
+that of `φ`. -/
+theorem boxCoeff_pderiv {φ : (d → ℝ) → ℂ} (hφ : IsTorusTest φ) (a : d) (n : d → ℤ) :
+    boxCoeff (pderiv a φ) n = 2 * Real.pi * I * (n a : ℂ) * boxCoeff φ n :=
+  boxCoeff_pderiv_of_contDiff_one (hφ.1.of_le (by simp)) a (hφ.2 a) n
 
 /-- Iterated version of `boxCoeff_pderiv`. -/
 theorem boxCoeff_pderivList {φ : (d → ℝ) → ℂ} (hφ : IsTorusTest φ) (l : List d) (n : d → ℤ) :

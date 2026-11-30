@@ -372,4 +372,49 @@ theorem vc_normHsSq_zero (f : Fn D) : normHsSq 0 f = 2 * normL2Sq f := by
 
 end
 
+/-! ## The weighted `ℓ¹` norm is controlled by `H⁴` for `D ≤ 3` -/
+
+/-- `∑_k (1 + |k|²)² / (1 + |k|⁸) < ∞` for `D ≤ 3`. -/
+theorem ke_summable_weight (hD : D ≤ 3) :
+    Summable fun m : Mom D => ((1 + kSq m) / √(1 + kSq m ^ 4)) ^ 2 := by
+  have hDr : (D : ℝ) < 2 * 2 := by have : (D : ℝ) ≤ 3 := by exact_mod_cast hD
+                                   linarith
+  have hs := (summable_bracket_rpow_neg (D := D) hDr).mul_left 16
+  refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun m => ?_) hs
+  have hk := kSq_nonneg m
+  have h1 : 0 < 1 + kSq m := bracket_pos m
+  have h4 : 0 < 1 + kSq m ^ 4 := by positivity
+  rw [div_pow, Real.sq_sqrt h4.le, Real.rpow_neg h1.le, Real.rpow_two, div_le_iff₀ h4]
+  have hk2 : (1 + kSq m) ^ 2 * (1 + kSq m) ^ 2 ≤ 16 * (1 + kSq m ^ 4) := by
+    nlinarith [sq_nonneg (kSq m - 1), sq_nonneg (kSq m ^ 2 - 1), sq_nonneg (kSq m),
+      mul_nonneg hk (sq_nonneg (kSq m - 1)), pow_nonneg hk 3]
+  have hinv : 16 * ((1 + kSq m) ^ 2)⁻¹ * (1 + kSq m ^ 4) * (1 + kSq m) ^ 2
+      = 16 * (1 + kSq m ^ 4) := by field_simp
+  have hpos : 0 < (1 + kSq m) ^ 2 := by positivity
+  nlinarith
+
+/-- For `D ≤ 3`: `(∑_k (1 + |k|²) |ρ̂(k)|)² ≤ C ‖ρ‖²_{H⁴}`. -/
+theorem ke_l1_le_H4 (hD : D ≤ 3) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ ρ : Fn D, MemHs 4 ρ →
+      Summable (fun m => (1 + kSq m) * ‖ρ m‖) ∧
+        (∑' m, (1 + kSq m) * ‖ρ m‖) ^ 2 ≤ C * normHsSq 4 ρ := by
+  refine ⟨∑' m : Mom D, ((1 + kSq m) / √(1 + kSq m ^ 4)) ^ 2,
+    tsum_nonneg fun _ => sq_nonneg _, fun ρ hρ => ?_⟩
+  have hb : Summable fun m => (√(1 + kSq m ^ 4) * ‖ρ m‖) ^ 2 := by
+    refine hρ.congr fun m => ?_
+    rw [mul_pow, Real.sq_sqrt (by positivity)]
+  have hcs := ForMathlib.summable_mul_and_tsum_mul_sq_le
+    (f := fun m => (1 + kSq m) / √(1 + kSq m ^ 4))
+    (g := fun m => √(1 + kSq m ^ 4) * ‖ρ m‖) (fun m => by have := kSq_nonneg m; positivity)
+    (fun m => by positivity) (ke_summable_weight hD) hb
+  have e : ∀ m, (1 + kSq m) / √(1 + kSq m ^ 4) * (√(1 + kSq m ^ 4) * ‖ρ m‖)
+      = (1 + kSq m) * ‖ρ m‖ := fun m => by
+    have : 0 < √(1 + kSq m ^ 4) := Real.sqrt_pos.mpr (by positivity)
+    field_simp
+  simp only [e] at hcs
+  refine ⟨hcs.1, hcs.2.trans_eq ?_⟩
+  congr 1
+  refine tsum_congr fun m => ?_
+  rw [mul_pow, Real.sq_sqrt (by positivity)]
+
 end DFT.Continuum.Torus.TDDFT

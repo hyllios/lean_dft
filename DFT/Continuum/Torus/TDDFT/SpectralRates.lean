@@ -23,7 +23,8 @@ variable {N D : ℕ} [NeZero N] {fermionic : Bool} {Vee : Fn D}
 variable {Ψ₀ : Wf N D} {ρ ρ' ρ'' : ℝ → Fn D} {T c : ℝ}
 
 omit [NeZero N] in
-private theorem bracket_sum_le (M : ℝ) {Φ : Wf N D} (h : MemH12 Φ) :
+/-- The truncated bracket and full total momentum are controlled by the mixed energy. -/
+theorem spectral_bracket_sum_le (M : ℝ) {Φ : Wf N D} (h : MemH12 Φ) :
     normHsSqN 1 (rgMul (fun q => 1 + rgB M q) Φ) +
       normL2SqN (rgMul (fun q => 1 + kSq q) Φ) ≤ 4 * normH12Sq Φ := by
   let f (p : Fin N → Mom D) := (1 + kSq (totalMom p) ^ 2) * (1 + kSqN p) * ‖Φ p‖ ^ 2
@@ -137,7 +138,7 @@ theorem DensityData.spectral_energy_rates (hD : D ≤ 3) (hv : VeeAssumption Vee
   · have hh := (abs_le.mp (hrate M W Φ fermionic hM hWr hWm h2 hs)).2
     rw [← paper_aux_current_eq (N := N) M (divCurrent Φ) hWr] at hh
     have hd := nx_A11_le (N := N) M hsub hj (isReal_divCurrent Φ) hband
-    have hwt := bracket_sum_le M h12
+    have hwt := spectral_bracket_sum_le M h12
     have hfac := mul_le_mul_of_nonneg_left hwt (mul_nonneg hC (Real.sqrt_nonneg (normHsSq 2 W)))
     have hfac' : 4 * normH12Sq Φ ≤ 4 * R := by dsimp [R]; linarith
     have hh' := mul_le_mul_of_nonneg_left hfac' (mul_nonneg hC (Real.sqrt_nonneg (normHsSq 2 W)))

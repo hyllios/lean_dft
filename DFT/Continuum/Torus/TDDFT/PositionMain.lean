@@ -117,12 +117,6 @@ theorem fnToL2_mFourierCoeff (f : TorusL2 (Fin D)) (h : MemL2 (mFourierCoeff f))
     fnToL2 (mFourierCoeff f) h = f :=
   ofCoeff_mFourierCoeff f
 
-/-- `f̂(0) = ∫_Λ f`. -/
-theorem mFourierCoeff_zero_eq_integral (f : TorusL2 (Fin D)) :
-    mFourierCoeff f 0 = ∫ x, f x ∂torusMeasure (Fin D) := by
-  simp only [mFourierCoeff, neg_zero, mFourier_zero, ContinuousMap.one_apply, one_smul]
-  rfl
-
 /-- **`H¹₂` in position space against the paper's definitions** (Definition 2.5, without
 `H₀ ≥ 1`): there is `K₀ ≥ 0` such that for `K ≥ K₀` and every `ψ ∈ L²(Λ^N)`, `MemH12Pos ψ`
 (`ψ, |𝒫|²ψ ∈ W^{1,2}`) holds iff `ψ ∈ D(H₀^{1/2}(1 + |𝒫|)²)` (the boxed form, primary match:
@@ -180,15 +174,6 @@ omit [NeZero N] in
 /-- `ContHs` depends only on the values on `[0,T]`. -/
 theorem ContHs.congr_Icc {s : ℕ} {f g : ℝ → Fn D} {T : ℝ} (hf : ContHs s f T)
     (hfg : ∀ t ∈ Icc 0 T, g t = f t) : ContHs s g T := by
-  refine ⟨fun t ht => by rw [hfg t ht]; exact hf.1 t ht, fun t ht => ?_⟩
-  refine (hf.2 t ht).congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with u hu
-  rw [hfg u hu, hfg t ht]
-
-omit [NeZero N] in
-/-- `ContHsN` depends only on the values on `[0,T]`. -/
-theorem ContHsN.congr_Icc {s : ℕ} {f g : ℝ → Wf N D} {T : ℝ} (hf : ContHsN s f T)
-    (hfg : ∀ t ∈ Icc 0 T, g t = f t) : ContHsN s g T := by
   refine ⟨fun t ht => by rw [hfg t ht]; exact hf.1 t ht, fun t ht => ?_⟩
   refine (hf.2 t ht).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with u hu

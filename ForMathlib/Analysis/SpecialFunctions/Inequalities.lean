@@ -654,4 +654,17 @@ theorem nxM_nonneg (N n : ℕ) : 0 ≤ nxM N n := Real.sqrt_nonneg _
 
 end
 
+open Filter Topology
+
+/-- For `f ≥ 0`: `f² → 0` iff `f → 0`. -/
+theorem tendsto_sq_zero_iff {α : Type*} {l : Filter α} {f : α → ℝ} (hf : ∀ a, 0 ≤ f a) :
+    Tendsto (fun a => f a ^ 2) l (𝓝 0) ↔ Tendsto f l (𝓝 0) := by
+  constructor
+  · intro h
+    have h2 := (Real.continuous_sqrt.tendsto 0).comp h
+    simp only [Function.comp_def, Real.sqrt_sq (hf _), Real.sqrt_zero] at h2
+    exact h2
+  · intro h
+    simpa using h.pow 2
+
 end DFT.Continuum.Torus.TDDFT

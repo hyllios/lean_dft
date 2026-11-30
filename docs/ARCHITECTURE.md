@@ -105,7 +105,12 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 8. `Line/Neumann`: Neumann walls and `H⁻¹` potentials (reuses `Line/MeasurePotential` and `Line/Regularity`)
 9. `Line/NeumannKS`: the exact Kohn–Sham scheme with Neumann walls (Lieb functional, its differentiability, `E_Hxc`, `E_xc`, Aufbau)
 10. `Torus/TDDFT` proves time-dependent v-representability on the torus (Theorem 2.6 of arXiv:2611.22942).
-    Its many-body operators and states are in `QM/ManyBody/Torus`. The torus Fourier and Sobolev analysis is in `ForMathlib`.
+    The same folder proves local representability of a prescribed physical current on the continuum ring
+    (`RingRepresentability.lean`). The inverse problem and the reconstruction of the vector potential belong here.
+    `QM/ManyBody/Torus` contains the torus operators, states, translations and gauge transformations, including
+    their action on the current and kinetic energy. The Fourier primitive, weak product rule, and Sobolev
+    curves are in `ForMathlib/Analysis/Fourier`. The coordinate criterion for differentiating an ℓ²-valued curve
+    is in `ForMathlib/Analysis/Normed/Lp`.
 
 Shared infrastructure of the line, and where it lives:
 

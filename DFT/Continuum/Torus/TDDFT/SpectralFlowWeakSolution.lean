@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Stefano Pittalis
+Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.SpectralWeakDuhamel
 import DFT.Continuum.Torus.TDDFT.SpectralWeakPassage
@@ -24,26 +24,58 @@ variable {ι : Type} {b : HilbertBasis ι ℂ (exchangeSector N D fermionic)} {E
 variable {hf : ∀ L : ℝ, {i | E i ≤ L}.Finite}
 local notation3 "S" => ↥(exchangeSector N D fermionic)
 
+/-- Compactness and projected dynamics for separately specified multipliers at each cutoff. -/
+structure SpectralIndexedFlowLimitData (b : HilbertBasis ι ℂ S) (E : ι → ℝ)
+    (hf : ∀ L : ℝ, {i | E i ≤ L}.Finite) (Vee : Fn D) (G : ℕ → ℝ → Fn D) (T τ B : ℝ) (x₀ : S)
+    (L : ℕ → ℝ) (ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range) (x : ℝ → S) :
+    Prop where
+  cofinal : Tendsto L atTop atTop
+  unit : ∀ n, ∀ t ∈ Icc 0 T, ‖ψ n t‖ = 1
+  ode : ∀ n, ∀ t ∈ Icc 0 T, HasDerivWithinAt (ψ n)
+    (spectralLin b E hf (L n) Vee (G n t) (ψ n t)) (Icc 0 T) t
+  rhs_continuous : ∀ n, ContinuousOn
+    (fun t => spectralLin b E hf (L n) Vee (G n t) (ψ n t)) (Icc 0 T)
+  initial_limit : x 0 = x₀
+  strong : ∀ t ∈ Icc 0 τ, Tendsto (fun n => (ψ n t).val) atTop (𝓝 (x t))
+  uniform_h11 : ∀ ε > 0, ∀ᶠ n in atTop, ∀ t ∈ Icc 0 τ,
+    normH11Sq ((ψ n t).val.val - (x t).val) < ε
+  continuous_h11 : ∀ t ∈ Icc 0 τ,
+    Tendsto (fun s => normH11Sq ((x s).val - (x t).val)) (𝓝[Icc 0 τ] t) (𝓝 0)
+  approx_h2 : ∀ n, ∀ t ∈ Icc 0 τ, MemHsN 2 (ψ n t).val.val ∧ normHsSqN 2 (ψ n t).val.val ≤ B
+  approx_h12 : ∀ n, ∀ t ∈ Icc 0 τ, MemH12 (ψ n t).val.val ∧ normH12Sq (ψ n t).val.val ≤ B
+  limit_h2 : ∀ t ∈ Icc 0 τ, MemHsN 2 (x t).val ∧ normHsSqN 2 (x t).val ≤ B
+  limit_h12 : ∀ t ∈ Icc 0 τ, MemH12 (x t).val ∧ normH12Sq (x t).val ≤ B
+
+
+omit [NeZero N] in
+/-- A common wavefunction feedback is a particular family of cutoff-dependent potentials. -/
+theorem SpectralFlowLimitData.toIndexed {T τ B : ℝ} {x₀ : S} {G : ℝ → Wf N D → Fn D}
+    {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
+    (d : SpectralFlowLimitData b E hf Vee G T τ B x₀ L ψ x) :
+    SpectralIndexedFlowLimitData b E hf Vee (fun n t => G t (ψ n t).val.val) T τ B x₀ L ψ x :=
+  ⟨d.cofinal, d.unit, d.ode, d.rhs_continuous, d.initial_limit, d.strong,
+    d.uniform_h11, d.continuous_h11, d.approx_h2, d.approx_h12, d.limit_h2, d.limit_h12⟩
+
 omit [NeZero N] in
 private theorem sector_pair (z w : S) : inner ℂ z w = innerN z.val w.val := by
   change inner ℂ z.val w.val = _
   simp only [lp.inner_eq_tsum, RCLike.inner_apply', innerN]
 
 private theorem flow_projected (hD : D ≤ 3) {τ T B : ℝ} {x₀ : S}
-    {G : ℝ → Wf N D → Fn D}
+    {G : ℕ → ℝ → Fn D}
     {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
-    (d : SpectralFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
-    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G t (ψ n t).val.val))
-    (hb : ∃ M ≥ 0, ∀ n, ∀ t ∈ Icc 0 τ, normL2Sq (G t (ψ n t).val.val) ≤ M)
+    (d : SpectralIndexedFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
+    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G n t))
+    (hb : ∃ M ≥ 0, ∀ n, ∀ t ∈ Icc 0 τ, normL2Sq (G n t) ≤ M)
     (hW : ∀ t ∈ Icc 0 τ, MemL2 (W t))
-    (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G t (ψ n t).val.val - W t)) atTop (𝓝 0)) :
+    (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G n t - W t)) atTop (𝓝 0)) :
     let F := fun t => sectorPotentialAction (W t) (x t)
-    let Z := fun n t => sectorPotentialAction (G t (ψ n t).val.val) (ψ n t).val
+    let Z := fun n t => sectorPotentialAction (G n t) (ψ n t).val
     let P := fun n => b.energyProjection E hf (L n)
     ∃ M, (∀ n, ∀ t ∈ Icc 0 τ, ‖P n (Z n t)‖ ≤ M) ∧
       ∀ t ∈ Icc 0 τ, Tendsto (fun n => P n (Z n t)) atTop (𝓝 (F t)) := by
   let F := fun t => sectorPotentialAction (W t) (x t)
-  let A (n : ℕ) (t : ℝ) := G t (ψ n t).val.val
+  let A (n : ℕ) (t : ℝ) := G n t
   let Z (n : ℕ) (t : ℝ) := sectorPotentialAction (A n t) (ψ n t).val
   let P (n : ℕ) := b.energyProjection E hf (L n)
   obtain ⟨M, hM, hMb⟩ := hb
@@ -103,12 +135,12 @@ set_option maxHeartbeats 1200000 in -- The projected ODE is tested with a depend
 private theorem flow_approx
     (he : ∀ i, MemHsN 2 (b i).val ∧ hamAct Vee 0 (b i).val = (E i : ℂ) • (b i).val)
     (hD : D ≤ 3) (hv : VeeAssumption Vee) {τ T B : ℝ} (hτ : τ ∈ Ioc 0 T) {x₀ : S}
-    {G : ℝ → Wf N D → Fn D}
+    {G : ℕ → ℝ → Fn D}
     {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
-    (d : SpectralFlowLimitData b E hf Vee G T τ B x₀ L ψ x)
-    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G t (ψ n t).val.val)) (n : ℕ) :
+    (d : SpectralIndexedFlowLimitData b E hf Vee G T τ B x₀ L ψ x)
+    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G n t)) (n : ℕ) :
     let F := fun t => sectorPotentialAction
-      (G t (ψ n t).val.val) (ψ n t).val
+      (G n t) (ψ n t).val
     let P := b.energyProjection E hf (L n)
     let H := fun t => (spectralGraphOperator b E hf (L n) he hv 0 (ψ n t)).val
     ContinuousOn (fun t => P (F t)) (Icc 0 τ) ∧ ContinuousOn H (Icc 0 τ) ∧
@@ -117,7 +149,7 @@ private theorem flow_approx
         (-I • (H t + P (F t))) (Icc 0 τ) t := by
   classical
   let P := b.energyProjection E hf (L n)
-  let W (t : ℝ) := G t (ψ n t).val.val
+  let W (t : ℝ) := G n t
   let F (t : ℝ) := sectorPotentialAction (W t) (ψ n t).val
   let A := spectralGraphOperator b E hf (L n) he hv 0
   let H (t : ℝ) := (A (ψ n t)).val
@@ -152,21 +184,22 @@ private theorem flow_approx
     ((d.ode n t (hsub ht)).mono hsub))
 
 set_option maxHeartbeats 850000 in -- The weak limit combines several Bochner integral and projection identities.
-private theorem flow_pass
+/-- Cutoff-dependent scalar potentials pass to the weak many-body equation. -/
+theorem spectral_indexed_weak_equation
     (he : ∀ i, MemHsN 2 (b i).val ∧ hamAct Vee 0 (b i).val = (E i : ℂ) • (b i).val)
     (hD : D ≤ 3) (hv : VeeAssumption Vee) {τ T B : ℝ} (hτ : τ ∈ Ioc 0 T) {x₀ : S}
-    {G : ℝ → Wf N D → Fn D}
+    {G : ℕ → ℝ → Fn D}
     {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
-    (d : SpectralFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
-    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G t (ψ n t).val.val))
-    (hb : ∃ M ≥ 0, ∀ n, ∀ t ∈ Icc 0 τ, normL2Sq (G t (ψ n t).val.val) ≤ M)
+    (d : SpectralIndexedFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
+    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G n t))
+    (hb : ∃ M ≥ 0, ∀ n, ∀ t ∈ Icc 0 τ, normL2Sq (G n t) ≤ M)
     (hW : ∀ t ∈ Icc 0 τ, MemL2 (W t))
-    (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G t (ψ n t).val.val - W t)) atTop (𝓝 0)) :
+    (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G n t - W t)) atTop (𝓝 0)) :
     SpectralWeakEquation Vee τ x₀ x (fun t => sectorPotentialAction (W t) (x t)) := by
   let F (s : ℝ) := sectorPotentialAction (W s) (x s)
   let z (n : ℕ) (s : ℝ) : S := (ψ n s).val
   let p (n : ℕ) (s : ℝ) : S := b.energyProjection E hf (L n) (sectorPotentialAction
-    (G s (ψ n s).val.val) (z n s))
+    (G n s) (z n s))
   let H (n : ℕ) (s : ℝ) := (spectralGraphOperator b E hf (L n) he hv 0 (ψ n s)).val
   obtain ⟨M, hpbound, hpconv⟩ := flow_projected hD d W hm hb hW hl
   have hode := flow_approx he hD hv hτ d hm
@@ -242,9 +275,9 @@ private theorem flow_pass
 private theorem flow_forcing
     (he : ∀ i, MemHsN 2 (b i).val ∧ hamAct Vee 0 (b i).val = (E i : ℂ) • (b i).val)
     (hD : D ≤ 3) (hv : VeeAssumption Vee) {τ T B : ℝ} (hτ : τ ∈ Ioc 0 T) {x₀ : S}
-    {G : ℝ → Wf N D → Fn D}
+    {G : ℕ → ℝ → Fn D}
     {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
-    (d : SpectralFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
+    (d : SpectralIndexedFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
     (hW : ∀ t ∈ Icc 0 τ, MemL2 (W t))
     (hcW : ∀ t ∈ Icc 0 τ, Tendsto (fun s => normL2Sq (W s - W t)) (𝓝[Icc 0 τ] t) (𝓝 0))
     (hae : ∀ᵐ t ∂volume.restrict (Icc 0 τ), MemHs 2 (W t))
@@ -329,17 +362,17 @@ private theorem strong_derivative {τ : ℝ} (x g : ℝ → S)
 
 set_option maxHeartbeats 1000000 in -- Projection, graph-domain and generator identities elaborate on nested subspaces.
 /-- The projected equation yields a weak solution, its Duhamel formula, and full strong regularity. -/
-theorem spectral_flow_weak_solution
+theorem spectral_indexed_flow_weak_solution
     (he : ∀ i, MemHsN 2 (b i).val ∧ hamAct Vee 0 (b i).val = (E i : ℂ) • (b i).val)
     (hD : D ≤ 3) (hv : VeeAssumption Vee) {τ T B : ℝ} (hτ : τ ∈ Ioc 0 T) {x₀ : S}
-    (h₀ : MemHsN 2 x₀.val) {G : ℝ → Wf N D → Fn D}
+    (h₀ : MemHsN 2 x₀.val) {G : ℕ → ℝ → Fn D}
     {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
-    (d : SpectralFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
-    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G t (ψ n t).val.val))
-    (hb : ∃ M ≥ 0, ∀ n, ∀ t ∈ Icc 0 τ, normL2Sq (G t (ψ n t).val.val) ≤ M)
+    (d : SpectralIndexedFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
+    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G n t))
+    (hb : ∃ M ≥ 0, ∀ n, ∀ t ∈ Icc 0 τ, normL2Sq (G n t) ≤ M)
     (hW : ∀ t ∈ Icc 0 τ, MemL2 (W t))
     (hc : ∀ t ∈ Icc 0 τ, Tendsto (fun s => normL2Sq (W s - W t)) (𝓝[Icc 0 τ] t) (𝓝 0))
-    (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G t (ψ n t).val.val - W t)) atTop (𝓝 0))
+    (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G n t - W t)) atTop (𝓝 0))
     (hae : ∀ᵐ t ∂volume.restrict (Icc 0 τ), MemHs 2 (W t))
     (hI : IntervalIntegrable (fun t => normHsSq 2 (W t)) volume 0 τ) :
     let Φ := fun t => ((x t).val : Wf N D)
@@ -350,7 +383,7 @@ theorem spectral_flow_weak_solution
       InClass Φ τ ∧ IsSolution Vee W x₀.val τ Φ := by
   classical
   let F (t : ℝ) := sectorPotentialAction (W t) (x t)
-  have heq := flow_pass he hD hv hτ d W hm hb hW hl
+  have heq := spectral_indexed_weak_equation he hD hv hτ d W hm hb hW hl
   obtain ⟨hcF, H, hiH, hgraph⟩ := flow_forcing he hD hv hτ d W hW hc hae hI
   have hmild := spectral_mild_of_weak_equation b E he hv x₀ x F hcF heq
   let z (t : ℝ) := ∫ s in (0 : ℝ)..t, b.spectralEvolution E (t - s) (F s)
@@ -379,5 +412,28 @@ theorem spectral_flow_weak_solution
   rw [smul_smul, mul_neg, I_mul_I, neg_neg, one_smul, ← hA t ht, show ⇑(F t).val = _ from hF]
   simp only [rg_hamAct_eq Vee (W t) 0, hamK, ofReal_zero, zero_smul, add_zero, sub_zero]
 
+
+set_option maxHeartbeats 1000000 in -- Projection, graph-domain and generator identities elaborate on nested subspaces.
+/-- The projected equation yields a weak solution, its Duhamel formula, and full strong regularity. -/
+theorem spectral_flow_weak_solution
+    (he : ∀ i, MemHsN 2 (b i).val ∧ hamAct Vee 0 (b i).val = (E i : ℂ) • (b i).val)
+    (hD : D ≤ 3) (hv : VeeAssumption Vee) {τ T B : ℝ} (hτ : τ ∈ Ioc 0 T) {x₀ : S}
+    (h₀ : MemHsN 2 x₀.val) {G : ℝ → Wf N D → Fn D}
+    {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
+    (d : SpectralFlowLimitData b E hf Vee G T τ B x₀ L ψ x) (W : ℝ → Fn D)
+    (hm : ∀ n, ∀ t ∈ Icc 0 τ, MemL2 (G t (ψ n t).val.val))
+    (hb : ∃ M ≥ 0, ∀ n, ∀ t ∈ Icc 0 τ, normL2Sq (G t (ψ n t).val.val) ≤ M)
+    (hW : ∀ t ∈ Icc 0 τ, MemL2 (W t))
+    (hc : ∀ t ∈ Icc 0 τ, Tendsto (fun s => normL2Sq (W s - W t)) (𝓝[Icc 0 τ] t) (𝓝 0))
+    (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G t (ψ n t).val.val - W t)) atTop (𝓝 0))
+    (hae : ∀ᵐ t ∂volume.restrict (Icc 0 τ), MemHs 2 (W t))
+    (hI : IntervalIntegrable (fun t => normHsSq 2 (W t)) volume 0 τ) :
+    let Φ := fun t => ((x t).val : Wf N D)
+    let F := fun t => sectorPotentialAction (W t) (x t)
+    SpectralWeakEquation Vee τ x₀ x F ∧
+      (∀ t ∈ Icc 0 τ, x t = b.spectralEvolution E t x₀ -
+        I • ∫ s in (0 : ℝ)..t, b.spectralEvolution E (t - s) (F s)) ∧
+      InClass Φ τ ∧ IsSolution Vee W x₀.val τ Φ :=
+  spectral_indexed_flow_weak_solution he hD hv hτ h₀ d.toIndexed W hm hb hW hc hl hae hI
 
 end DFT.Continuum.Torus.TDDFT

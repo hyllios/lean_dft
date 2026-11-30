@@ -5,7 +5,8 @@ Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TDDFT.NonlinearPotential
 import DFT.Continuum.Torus.TDDFT.PositionPoint
-import ForMathlib.Analysis.Fourier.TorusMul
+import ForMathlib.Analysis.Fourier.TorusFrequency
+import ForMathlib.Analysis.Fourier.TorusConvolution
 
 /-!
 # Lemma 3.2 of Lauritsen–Lewin–Oldenburg, uniqueness: `K_ρ` is injective on mean-zero functions
@@ -43,16 +44,8 @@ variable {D : ℕ}
 
 /-! ## Gradients in momentum space -/
 
-/-- The component `kₐ = 2π mₐ` of the momentum `k = 2πm`. -/
-noncomputable def kComp (m : Mom D) (a : Fin D) : ℝ := 2 * Real.pi * (m a : ℝ)
-
 /-- The Fourier coefficients `(∂ₐ f)^(k) = i kₐ f̂(k)` of the partial derivative `∂ₐ f`. -/
 noncomputable def kGradCoeff (a : Fin D) (f : Fn D) : Fn D := fun m => I * (kComp m a : ℂ) * f m
-
-/-- `∑ₐ kₐ² = |k|²`. -/
-theorem sum_kComp_sq (m : Mom D) : ∑ a, kComp m a ^ 2 = kSq m := by
-  simp only [kComp, kSq, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun a _ => by ring
 
 /-- `∑ₐ kₐ k'ₐ = k · k'`. -/
 theorem sum_kComp_mul (m m' : Mom D) : ∑ a, kComp m a * kComp m' a = kDot m m' := by
@@ -74,14 +67,6 @@ theorem MemHs.memL2_kGradCoeff {f : Fn D} (hf : MemHs 1 f) (a : Fin D) :
     exact Finset.single_le_sum (fun b _ => sq_nonneg (kComp m b)) (Finset.mem_univ a)
   rw [norm_kGradCoeff_sq, pow_one]
   nlinarith [sq_nonneg ‖f m‖]
-
-/-- `|k|² > 0` for `k ≠ 0`. -/
-theorem kSq_pos_of_ne_zero {m : Mom D} (hm : m ≠ 0) : 0 < kSq m := by
-  obtain ⟨a, ha⟩ := Function.ne_iff.mp hm
-  have h1 := sq_le_kSq m a
-  have h2 : ((m a : ℤ) : ℝ) ≠ 0 := by exact_mod_cast ha
-  have h3 : 0 < ((m a : ℤ) : ℝ) ^ 2 := lt_of_le_of_ne (sq_nonneg _) (pow_ne_zero 2 h2).symm
-  linarith
 
 /-! ## The energy identity -/
 
@@ -110,21 +95,6 @@ theorem summable_kAct_of_summable {ρ f : Fn D} (hρ : Summable ρ) (hf : MemHs 
       ≤ (√(kSq m) * √(kSq q)) * ‖ρ (m - q)‖ * ‖f q‖ := by gcongr
     _ = √(kSq m) * (√(kSq q) * ‖f q‖) * ‖ρ (m - q)‖ := by ring
     _ ≤ √(kSq m) * (1 + S) * ‖ρ (m - q)‖ := by gcongr
-
-/-- A square-summable coefficient sequence is bounded: `|ĝ(m)| ≤ 1 + ∑ₙ |ĝ(n)|²`. -/
-theorem norm_le_one_add_tsum {g : Fn D} (hg : MemL2 g) (m : Mom D) :
-    ‖g m‖ ≤ 1 + ∑' n, ‖g n‖ ^ 2 := by
-  have h1 : ‖g m‖ ^ 2 ≤ ∑' n, ‖g n‖ ^ 2 :=
-    (show Summable fun n => ‖g n‖ ^ 2 from hg).le_tsum m (fun n _ => sq_nonneg _)
-  nlinarith [sq_nonneg (‖g m‖ - 1), norm_nonneg (g m)]
-
-/-- `∑_q ρ̂(q) ĝ(n - q)` converges absolutely for summable `ρ̂` and square-summable `ĝ`. -/
-theorem summable_mul_sub {ρ g : Fn D} (hρ : Summable ρ) (hg : MemL2 g) (n : Mom D) :
-    Summable fun q => ρ q * g (n - q) := by
-  refine Summable.of_norm_bounded
-    ((summable_norm_iff.mpr hρ).mul_right (1 + ∑' n, ‖g n‖ ^ 2)) (fun q => ?_)
-  rw [norm_mul]
-  exact mul_le_mul_of_nonneg_left (norm_le_one_add_tsum hg _) (norm_nonneg _)
 
 /-- Parseval for `∫ conj g · (ρ g)`: for `ρ̂` summable and `ĝ` square summable,
 `∑ₙ conj ĝ(n) ∑_q ρ̂(q) ĝ(n - q) = ∫_Λ ρ |g|²`. -/

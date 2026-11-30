@@ -74,17 +74,6 @@ theorem normL2SqN_toWf (ψ : TorusL2 (Fin N × Fin D)) : normL2SqN (toWf ψ) = �
   rw [norm_sq_eq_tsum_mFourierCoeff, normL2SqN]
   exact (Equiv.curry (Fin N) (Fin D) ℤ).symm.tsum_eq fun n => ‖mFourierCoeff ψ n‖ ^ 2
 
-/-- For `f ≥ 0`: `f² → 0` iff `f → 0`. -/
-theorem tendsto_sq_zero_iff {α : Type*} {l : Filter α} {f : α → ℝ} (hf : ∀ a, 0 ≤ f a) :
-    Tendsto (fun a => f a ^ 2) l (𝓝 0) ↔ Tendsto f l (𝓝 0) := by
-  constructor
-  · intro h
-    have h2 := (Real.continuous_sqrt.tendsto 0).comp h
-    simp only [Function.comp_def, Real.sqrt_sq (hf _), Real.sqrt_zero] at h2
-    exact h2
-  · intro h
-    simpa using h.pow 2
-
 /-- **Continuity in `L²`**: the coefficient notion `ContL2N` is continuity of the curve of `L²`
 functions on `[0,T]`. -/
 theorem contL2N_iff (Ψ : ℝ → TorusL2 (Fin N × Fin D)) (T : ℝ) :
@@ -137,24 +126,6 @@ theorem measurePreserving_proj (j : Fin N) :
   have : IsProbabilityMeasure (Measure.map (proj (D := D) j)
       (torusMeasure (Fin N × Fin D))) := inferInstance
   exact ⟨(continuous_proj j).measurable, Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure _ _⟩
-
-/-- Fourier coefficients of a sum of integrable functions. -/
-theorem mFourierCoeff_add_of_integrable {d : Type*} [Fintype d] {f g : UnitAddTorus d → ℂ}
-    (hf : Integrable f (torusMeasure d)) (hg : Integrable g (torusMeasure d)) (n : d → ℤ) :
-    mFourierCoeff (fun y => f y + g y) n = mFourierCoeff f n + mFourierCoeff g n := by
-  have hf' := integrable_cont_mul (mFourier (-n)) hf
-  have hg' := integrable_cont_mul (mFourier (-n)) hg
-  simp only [mFourierCoeff, smul_eq_mul, mul_add]
-  exact integral_add hf' hg'
-
-/-- Fourier coefficients of a constant multiple. -/
-theorem mFourierCoeff_const_mul' {d : Type*} [Fintype d] (c : ℂ) (f : UnitAddTorus d → ℂ)
-    (n : d → ℤ) : mFourierCoeff (fun y => c * f y) n = c * mFourierCoeff f n := by
-  simp only [mFourierCoeff, smul_eq_mul]
-  rw [← integral_const_mul]
-  congr 1
-  funext y
-  ring
 
 /-- **The right-hand side of (2.1) in coefficients**: for `ψ ∈ H²(Λ^N)` with weak second
 derivatives `g`, `V ∈ H²(Λ)` (`D ≤ 3`) and `V_ee` as in Assumption 2.1, the function
@@ -318,5 +289,18 @@ theorem IsPosSolution.unique [NeZero N] (hD : D ≤ 3) {v : UnitAddTorus (Fin D)
   have h2 := (isPosSolution_iff hD hv hV2 ψ₀ Φ).1 hΦ
   intro t ht
   exact toWf_injective (IsSolution.unique hD hVee hW h1 h2 t ht)
+
+section
+variable {N D : ℕ}
+
+/-- `ContHsN` depends only on the values on `[0,T]`. -/
+theorem ContHsN.congr_Icc {s : ℕ} {f g : ℝ → Wf N D} {T : ℝ} (hf : ContHsN s f T)
+    (hfg : ∀ t ∈ Icc 0 T, g t = f t) : ContHsN s g T := by
+  refine ⟨fun t ht => by rw [hfg t ht]; exact hf.1 t ht, fun t ht => ?_⟩
+  refine (hf.2 t ht).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with u hu
+  rw [hfg u hu, hfg t ht]
+
+end
 
 end DFT.Continuum.Torus.TDDFT

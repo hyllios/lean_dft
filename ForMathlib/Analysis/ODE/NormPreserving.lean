@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Stefano Pittalis
+Authors: Stefano Pittalis, Codex
 -/
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.ODE.Gronwall
@@ -24,6 +24,7 @@ this form with `F(t, Ψ) = -i Π_L H_{U_Ψ(t)} Π_L Ψ` and a Hermitian generato
 
 ## Main results
 
+* `ForMathlib.exists_unique_of_apriori_bound`: continuation for bounded trajectories of a real ODE.
 * `ForMathlib.norm_sq_const_of_norm_preserving`: solutions conserve the norm.
 * `ForMathlib.exists_unique_global_of_norm_preserving`: global existence and uniqueness on `[0,T]`.
 -/
@@ -66,14 +67,15 @@ lemma exists_hasDerivWithinAt_of_isPicardLindelof {G : Type*} [NormedAddCommGrou
 
 /-- One Picard–Lindelöf step on `[s, c] ⊆ [0, T]` from a state `x` whose unit ball lies in the ball
 `closedBall 0 R` where `F` is `L`-Lipschitz and bounded by `M`, provided `M (c - s) ≤ 1`. -/
-lemma exists_local_step_of_bound [FiniteDimensional ℂ E] {F : ℝ → E → E}
-    (hcont : Continuous fun p : ℝ × E => F p.1 p.2) {T R M : ℝ} {L : NNReal}
+lemma exists_local_step_of_bound_on {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {F : ℝ → E → E}
+    {T R M : ℝ} {L : NNReal}
+    (hcont : ∀ x ∈ closedBall (0 : E) R, ContinuousOn (fun t => F t x) (Icc 0 T))
     (hlip : ∀ t ∈ Icc 0 T, LipschitzOnWith L (F t) (closedBall 0 R))
     (hM : ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0 : E) R, ‖F t x‖ ≤ M) (hM0 : 0 ≤ M)
     {s c : ℝ} (hs : 0 ≤ s) (hsc : s ≤ c) (hcT : c ≤ T) (hstep : M * (c - s) ≤ 1)
     {x : E} (hx : ‖x‖ + 1 ≤ R) :
     ∃ α : ℝ → E, α s = x ∧ ∀ t ∈ Icc s c, HasDerivWithinAt α (F t (α t)) (Icc s c) t := by
-  have : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
   have hball : closedBall x ((1 : NNReal) : ℝ) ⊆ closedBall (0 : E) R := by
     intro y hy
     rw [NNReal.coe_one, mem_closedBall, dist_eq_norm] at hy
@@ -84,14 +86,27 @@ lemma exists_local_step_of_bound [FiniteDimensional ℂ E] {F : ℝ → E → E}
   have hsub : Icc s c ⊆ Icc 0 T := Icc_subset_Icc hs hcT
   have hPL : IsPicardLindelof F (⟨s, left_mem_Icc.2 hsc⟩ : Icc s c) x 1 0 ⟨M, hM0⟩ L :=
     { lipschitzOnWith := fun t ht => (hlip t (hsub ht)).mono hball
-      continuousOn := fun y _ =>
-        (hcont.comp (Continuous.prodMk continuous_id continuous_const)).continuousOn
+      continuousOn := fun y hy => (hcont y (hball hy)).mono hsub
       norm_le := fun t ht y hy => hM t (hsub ht) y (hball hy)
       mul_max_le := by
         simp only [sub_self, max_eq_left (sub_nonneg.2 hsc), NNReal.coe_zero, sub_zero,
           NNReal.coe_one]
         exact hstep }
   exact exists_hasDerivWithinAt_of_isPicardLindelof hPL
+
+/-- One Picard–Lindelöf step on `[s, c] ⊆ [0, T]` from a state `x` whose unit ball lies in the ball
+`closedBall 0 R` where `F` is `L`-Lipschitz and bounded by `M`, provided `M (c - s) ≤ 1`. -/
+lemma exists_local_step_of_bound [FiniteDimensional ℂ E] {F : ℝ → E → E}
+    (hcont : Continuous fun p : ℝ × E => F p.1 p.2) {T R M : ℝ} {L : NNReal}
+    (hlip : ∀ t ∈ Icc 0 T, LipschitzOnWith L (F t) (closedBall 0 R))
+    (hM : ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0 : E) R, ‖F t x‖ ≤ M) (hM0 : 0 ≤ M)
+    {s c : ℝ} (hs : 0 ≤ s) (hsc : s ≤ c) (hcT : c ≤ T) (hstep : M * (c - s) ≤ 1)
+    {x : E} (hx : ‖x‖ + 1 ≤ R) :
+    ∃ α : ℝ → E, α s = x ∧ ∀ t ∈ Icc s c, HasDerivWithinAt α (F t (α t)) (Icc s c) t := by
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
+  apply exists_local_step_of_bound_on
+    (fun y _ => (hcont.comp (Continuous.prodMk continuous_id continuous_const)).continuousOn)
+    hlip hM hM0 hs hsc hcT hstep hx
 
 /-- Solutions of a norm-preserving equation conserve `‖ψ‖²` on `[0,T]`. -/
 theorem norm_sq_const_of_norm_preserving {F : ℝ → E → E} (hskew : ∀ t ψ, (inner ℂ ψ (F t ψ)).re = 0)
@@ -109,44 +124,29 @@ theorem norm_sq_const_of_norm_preserving {F : ℝ → E → E} (hskew : ∀ t ψ
   exact constant_of_has_deriv_right_zero hc fun s hs =>
     hasDerivWithinAt_Ici_of_Icc (hd s (Ico_subset_Icc_self hs)) hs
 
-/-- **Lemma 3.6 (abstract)**: global existence and uniqueness on `[0,T]` for a continuous,
-locally Lipschitz, norm-preserving vector field on a finite-dimensional complex inner product
-space. -/
-theorem exists_unique_global_of_norm_preserving [FiniteDimensional ℂ E] {F : ℝ → E → E}
-    (hcont : Continuous fun p : ℝ × E => F p.1 p.2)
-    {T : ℝ} (hT : 0 ≤ T)
-    (hlip : ∀ R : ℝ, ∃ L : NNReal, ∀ t ∈ Icc 0 T, LipschitzOnWith L (F t) (closedBall 0 R))
-    (hskew : ∀ t ψ, (inner ℂ ψ (F t ψ)).re = 0) (ψ₀ : E) :
+/-- A priori bounds continue a locally Lipschitz ODE through a prescribed time.
+The Lipschitz and vector-field bounds are needed only on the ball of radius R+1.
+The a priori estimate may be obtained separately for each solution on a shorter interval. -/
+theorem exists_unique_of_apriori_bound {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {F : ℝ → E → E} {T R M₁ : ℝ} (hT : 0 ≤ T)
+    {L : NNReal} (hL : ∀ t ∈ Icc 0 T, LipschitzOnWith L (F t) (closedBall 0 (R + 1)))
+    (hM₁ : ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0 : E) (R + 1), ‖F t x‖ ≤ M₁)
+    (hcont : ∀ x ∈ closedBall (0 : E) (R + 1), ContinuousOn (fun t => F t x) (Icc 0 T))
+    (ψ₀ : E) (hbnd : ∀ {b : ℝ}, 0 ≤ b → b ≤ T → ∀ {φ : ℝ → E}, φ 0 = ψ₀ →
+      (∀ t ∈ Icc 0 b, HasDerivWithinAt φ (F t (φ t)) (Icc 0 b) t) →
+      ∀ t ∈ Icc 0 b, ‖φ t‖ ≤ R) :
     ∃ ψ : ℝ → E, ψ 0 = ψ₀ ∧ (∀ t ∈ Icc 0 T, HasDerivWithinAt ψ (F t (ψ t)) (Icc 0 T) t) ∧
       ∀ φ : ℝ → E, φ 0 = ψ₀ → (∀ t ∈ Icc 0 T, HasDerivWithinAt φ (F t (φ t)) (Icc 0 T) t) →
         ∀ t ∈ Icc 0 T, φ t = ψ t := by
-  have : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
-  have : ProperSpace E := FiniteDimensional.proper ℂ E
-  set R : ℝ := ‖ψ₀‖ + 1 with hR
-  obtain ⟨L, hL⟩ := hlip R
-  -- a bound for `F` on the compact set `[0,T] × closedBall 0 R`
-  obtain ⟨M₁, hM₁⟩ : ∃ M, ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0 : E) R, ‖F t x‖ ≤ M := by
-    have hK : IsCompact (Icc 0 T ×ˢ closedBall (0 : E) R) :=
-      isCompact_Icc.prod (isCompact_closedBall _ _)
-    obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hcont.continuousOn
-    exact ⟨M, fun t ht x hx => hM (t, x) ⟨ht, hx⟩⟩
   set M : ℝ := max M₁ 0
   have hM0 : 0 ≤ M := le_max_right _ _
-  have hM : ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0 : E) R, ‖F t x‖ ≤ M := fun t ht x hx =>
+  have hM : ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0 : E) (R + 1), ‖F t x‖ ≤ M := fun t ht x hx =>
     (hM₁ t ht x hx).trans (le_max_left _ _)
   set h : ℝ := 1 / (M + 1) with hh
   have hh0 : 0 < h := by positivity
   have hMh : M * h ≤ 1 := by
     rw [hh, mul_one_div, div_le_one (by positivity)]
     linarith
-  -- solutions conserve the norm, hence stay in `closedBall 0 R`
-  have hnorm : ∀ {b : ℝ} {φ : ℝ → E}, φ 0 = ψ₀ →
-      (∀ t ∈ Icc 0 b, HasDerivWithinAt φ (F t (φ t)) (Icc 0 b) t) →
-      ∀ t ∈ Icc 0 b, ‖φ t‖ = ‖ψ₀‖ := by
-    intro b φ hφ0 hφ t ht
-    have h2 := norm_sq_const_of_norm_preserving hskew hφ t ht
-    rw [hφ0] at h2
-    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h2
   -- existence on `[0, min T (n h)]` by induction on `n`
   have hstep : ∀ n : ℕ, ∃ ψ : ℝ → E, ψ 0 = ψ₀ ∧ ∀ t ∈ Icc 0 (min T (n * h)),
       HasDerivWithinAt ψ (F t (ψ t)) (Icc 0 (min T (n * h))) t := by
@@ -171,8 +171,9 @@ theorem exists_unique_global_of_norm_preserving [FiniteDimensional ℂ E] {F : �
         rcases le_total T (n * h) with h1 | h1
         · rw [min_eq_left h1, min_eq_left (by linarith), min_eq_left (by linarith)]
         · rw [min_eq_right h1]
-      have hxb : ‖ψ b‖ + 1 ≤ R := by rw [hnorm hψ0 hψ b ⟨hb0, le_rfl⟩]
-      obtain ⟨α, hα0, hα⟩ := exists_local_step_of_bound hcont hL hM hM0 hb0 hbc
+      have hxb : ‖ψ b‖ + 1 ≤ R + 1 := by
+        linarith [hbnd hb0 hbT hψ0 hψ b ⟨hb0, le_rfl⟩]
+      obtain ⟨α, hα0, hα⟩ := exists_local_step_of_bound_on hcont hL hM hM0 hb0 hbc
         (min_le_left _ _) ((mul_le_mul_of_nonneg_left hcb hM0).trans hMh) hxb
       refine ⟨fun t => if t ≤ b then ψ t else α t, by simp [hb0, hψ0], ?_⟩
       rw [hc']
@@ -186,14 +187,14 @@ theorem exists_unique_global_of_norm_preserving [FiniteDimensional ℂ E] {F : �
   obtain ⟨ψ, hψ0, hψ⟩ := hstep N
   rw [hNT] at hψ
   refine ⟨ψ, hψ0, hψ, fun φ hφ0 hφ t ht => ?_⟩
-  -- uniqueness by Grönwall in `closedBall 0 R`
+  -- uniqueness by Grönwall in `closedBall 0 (R + 1)`
   have hball : ∀ {φ : ℝ → E}, φ 0 = ψ₀ →
       (∀ t ∈ Icc 0 T, HasDerivWithinAt φ (F t (φ t)) (Icc 0 T) t) →
-      ∀ t ∈ Ico 0 T, φ t ∈ closedBall (0 : E) R := by
+      ∀ t ∈ Ico 0 T, φ t ∈ closedBall (0 : E) (R + 1) := by
     intro φ hφ0 hφ t ht
-    rw [mem_closedBall_zero_iff, hnorm hφ0 hφ t (Ico_subset_Icc_self ht)]
-    linarith
-  have hd := dist_le_of_trajectories_ODE_of_mem (v := F) (s := fun _ => closedBall (0 : E) R)
+    exact mem_closedBall_zero_iff.mpr
+      ((hbnd hT le_rfl hφ0 hφ t (Ico_subset_Icc_self ht)).trans (by linarith))
+  have hd := dist_le_of_trajectories_ODE_of_mem (v := F) (s := fun _ => closedBall (0 : E) (R + 1))
     (K := L) (δ := 0) (fun t ht => hL t (Ico_subset_Icc_self ht))
     (fun t ht => (hφ t ht).continuousWithinAt)
     (fun t ht => hasDerivWithinAt_Ici_of_Icc (hφ t (Ico_subset_Icc_self ht)) ht)
@@ -202,5 +203,33 @@ theorem exists_unique_global_of_norm_preserving [FiniteDimensional ℂ E] {F : �
     (hball hψ0 hψ) (by rw [hφ0, hψ0, dist_self]) t ht
   rw [zero_mul] at hd
   exact dist_le_zero.1 hd
+
+/-- **Lemma 3.6 (abstract)**: global existence and uniqueness on `[0,T]` for a continuous,
+locally Lipschitz, norm-preserving vector field on a finite-dimensional complex inner product
+space. -/
+theorem exists_unique_global_of_norm_preserving [FiniteDimensional ℂ E] {F : ℝ → E → E}
+    (hcont : Continuous fun p : ℝ × E => F p.1 p.2)
+    {T : ℝ} (hT : 0 ≤ T)
+    (hlip : ∀ R : ℝ, ∃ L : NNReal, ∀ t ∈ Icc 0 T, LipschitzOnWith L (F t) (closedBall 0 R))
+    (hskew : ∀ t ψ, (inner ℂ ψ (F t ψ)).re = 0) (ψ₀ : E) :
+    ∃ ψ : ℝ → E, ψ 0 = ψ₀ ∧ (∀ t ∈ Icc 0 T, HasDerivWithinAt ψ (F t (ψ t)) (Icc 0 T) t) ∧
+      ∀ φ : ℝ → E, φ 0 = ψ₀ → (∀ t ∈ Icc 0 T, HasDerivWithinAt φ (F t (φ t)) (Icc 0 T) t) →
+        ∀ t ∈ Icc 0 T, φ t = ψ t := by
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
+  have : ProperSpace E := FiniteDimensional.proper ℂ E
+  set R : ℝ := ‖ψ₀‖ + 1 with hR
+  obtain ⟨L, hL⟩ := hlip R
+  -- a bound for `F` on the compact set `[0,T] × closedBall 0 R`
+  obtain ⟨M₁, hM₁⟩ : ∃ M, ∀ t ∈ Icc 0 T, ∀ x ∈ closedBall (0 : E) R, ‖F t x‖ ≤ M := by
+    have hK : IsCompact (Icc 0 T ×ˢ closedBall (0 : E) R) :=
+      isCompact_Icc.prod (isCompact_closedBall _ _)
+    obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hcont.continuousOn
+    exact ⟨M, fun t ht x hx => hM (t, x) ⟨ht, hx⟩⟩
+  apply exists_unique_of_apriori_bound (R := ‖ψ₀‖) hT hL hM₁
+    (fun x _ => (hcont.comp (Continuous.prodMk continuous_id continuous_const)).continuousOn) ψ₀
+  intro b _ _ φ hφ0 hφ t ht
+  have h := norm_sq_const_of_norm_preserving hskew hφ t ht
+  rw [hφ0] at h
+  exact ((pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h).le
 
 end ForMathlib

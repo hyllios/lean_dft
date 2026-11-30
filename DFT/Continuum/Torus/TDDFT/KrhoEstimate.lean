@@ -45,14 +45,6 @@ variable {D : ℕ}
 
 /-! ## Splitting `K_ρ V` -/
 
-/-- `|kₐ| ≤ 1 + |k|²`. -/
-theorem ke_abs_kComp_le (m : Mom D) (a : Fin D) : |kComp m a| ≤ 1 + kSq m := by
-  have h : kComp m a ^ 2 ≤ kSq m := by
-    rw [← sum_kComp_sq]
-    exact Finset.single_le_sum (f := fun b => kComp m b ^ 2) (fun b _ => sq_nonneg _)
-      (Finset.mem_univ a)
-  nlinarith [abs_nonneg (kComp m a), sq_abs (kComp m a)]
-
 /-- `ρ̂` with `∑ (1 + |k|²) |ρ̂| < ∞` is summable. -/
 theorem ke_summable_of_l1 {ρ : Fn D} (hρ : Summable fun m => (1 + kSq m) * ‖ρ m‖) :
     Summable ρ := by
@@ -81,11 +73,6 @@ noncomputable def keLap (V : Fn D) : Fn D := fun m => (kSq m : ℂ) * V m
 
 /-- The coefficients `kₐ V̂(k)` (that is `-i ∂ₐ V`). -/
 noncomputable def keGrad (a : Fin D) (V : Fn D) : Fn D := fun m => (kComp m a : ℂ) * V m
-
-theorem ke_kComp_sq_le (m : Mom D) (a : Fin D) : kComp m a ^ 2 ≤ kSq m := by
-  rw [← sum_kComp_sq]
-  exact Finset.single_le_sum (f := fun b => kComp m b ^ 2) (fun b _ => sq_nonneg _)
-    (Finset.mem_univ a)
 
 theorem ke_norm_keLap_sq (V : Fn D) (m : Mom D) :
     ‖keLap V m‖ ^ 2 = kSq m ^ 2 * ‖V m‖ ^ 2 := by
@@ -247,22 +234,6 @@ theorem ke_kAct_bound {σ : Fn D} (hσ : Summable fun m => (1 + kSq m) * ‖σ m
 
 /-! ## Lemma 3.2: the `H²` estimate -/
 
-/-- `4π² ≤ |k|²` for `k ≠ 0`. -/
-theorem ke_four_pi_sq_le_kSq {m : Mom D} (hm : m ≠ 0) : 4 * Real.pi ^ 2 ≤ kSq m := by
-  obtain ⟨a, ha⟩ : ∃ a, m a ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hm (funext h)
-  have h1 : (1 : ℝ) ≤ ((m a : ℤ) : ℝ) ^ 2 := by
-    have h := Int.one_le_abs ha
-    have h' : (1 : ℝ) ≤ |((m a : ℤ) : ℝ)| := by exact_mod_cast h
-    nlinarith [sq_abs ((m a : ℤ) : ℝ), abs_nonneg ((m a : ℤ) : ℝ)]
-  have h2 : ((m a : ℤ) : ℝ) ^ 2 ≤ ∑ b, ((m b : ℤ) : ℝ) ^ 2 :=
-    Finset.single_le_sum (f := fun b => ((m b : ℤ) : ℝ) ^ 2) (fun b _ => sq_nonneg _)
-      (Finset.mem_univ a)
-  unfold kSq
-  nlinarith [Real.pi_pos]
-
 /-- Poincaré: `‖V‖²₂ ≤ (4π²)⁻¹ ∑ |k|² |V̂|²` for mean-zero `V`. -/
 theorem ke_poincare {V : Fn D} (hV : MemL2 V) (h0 : V 0 = 0)
     (hX : Summable fun m => kSq m * ‖V m‖ ^ 2) :
@@ -382,50 +353,5 @@ theorem kAct_H2_estimate {c : ℝ} (hc : 0 < c) (A : ℝ) :
     field_simp
   rw [e]
   linarith
-
-/-! ## The weighted `ℓ¹` norm is controlled by `H⁴` for `D ≤ 3` -/
-
-/-- `∑_k (1 + |k|²)² / (1 + |k|⁸) < ∞` for `D ≤ 3`. -/
-theorem ke_summable_weight (hD : D ≤ 3) :
-    Summable fun m : Mom D => ((1 + kSq m) / √(1 + kSq m ^ 4)) ^ 2 := by
-  have hDr : (D : ℝ) < 2 * 2 := by have : (D : ℝ) ≤ 3 := by exact_mod_cast hD
-                                   linarith
-  have hs := (summable_bracket_rpow_neg (D := D) hDr).mul_left 16
-  refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun m => ?_) hs
-  have hk := kSq_nonneg m
-  have h1 : 0 < 1 + kSq m := bracket_pos m
-  have h4 : 0 < 1 + kSq m ^ 4 := by positivity
-  rw [div_pow, Real.sq_sqrt h4.le, Real.rpow_neg h1.le, Real.rpow_two, div_le_iff₀ h4]
-  have hk2 : (1 + kSq m) ^ 2 * (1 + kSq m) ^ 2 ≤ 16 * (1 + kSq m ^ 4) := by
-    nlinarith [sq_nonneg (kSq m - 1), sq_nonneg (kSq m ^ 2 - 1), sq_nonneg (kSq m),
-      mul_nonneg hk (sq_nonneg (kSq m - 1)), pow_nonneg hk 3]
-  have hinv : 16 * ((1 + kSq m) ^ 2)⁻¹ * (1 + kSq m ^ 4) * (1 + kSq m) ^ 2
-      = 16 * (1 + kSq m ^ 4) := by field_simp
-  have hpos : 0 < (1 + kSq m) ^ 2 := by positivity
-  nlinarith
-
-/-- For `D ≤ 3`: `(∑_k (1 + |k|²) |ρ̂(k)|)² ≤ C ‖ρ‖²_{H⁴}`. -/
-theorem ke_l1_le_H4 (hD : D ≤ 3) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ ρ : Fn D, MemHs 4 ρ →
-      Summable (fun m => (1 + kSq m) * ‖ρ m‖) ∧
-        (∑' m, (1 + kSq m) * ‖ρ m‖) ^ 2 ≤ C * normHsSq 4 ρ := by
-  refine ⟨∑' m : Mom D, ((1 + kSq m) / √(1 + kSq m ^ 4)) ^ 2,
-    tsum_nonneg fun _ => sq_nonneg _, fun ρ hρ => ?_⟩
-  have hb : Summable fun m => (√(1 + kSq m ^ 4) * ‖ρ m‖) ^ 2 := by
-    refine hρ.congr fun m => ?_
-    rw [mul_pow, Real.sq_sqrt (by positivity)]
-  have hcs := ForMathlib.summable_mul_and_tsum_mul_sq_le
-    (f := fun m => (1 + kSq m) / √(1 + kSq m ^ 4))
-    (g := fun m => √(1 + kSq m ^ 4) * ‖ρ m‖) (fun m => by have := kSq_nonneg m; positivity)
-    (fun m => by positivity) (ke_summable_weight hD) hb
-  have e : ∀ m, (1 + kSq m) / √(1 + kSq m ^ 4) * (√(1 + kSq m ^ 4) * ‖ρ m‖)
-      = (1 + kSq m) * ‖ρ m‖ := fun m => by
-    have : 0 < √(1 + kSq m ^ 4) := Real.sqrt_pos.mpr (by positivity)
-    field_simp
-  simp only [e] at hcs
-  refine ⟨hcs.1, hcs.2.trans_eq ?_⟩
-  congr 1
-  refine tsum_congr fun m => ?_
-  rw [mul_pow, Real.sq_sqrt (by positivity)]
 
 end DFT.Continuum.Torus.TDDFT

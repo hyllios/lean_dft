@@ -121,21 +121,6 @@ theorem ne_deriv_bound (hD : D ≤ 3) (hVee : VeeAssumption Vee) {BV B CL K : �
 
 end NeZero
 
-theorem ne_normHsSqN_sub_le {s : ℕ} {a b : Wf N D} (ha : MemHsN s a) (hb : MemHsN s b) :
-    normHsSqN s (a - b) ≤ 2 * normHsSqN s a + 2 * normHsSqN s b := by
-  have hw : ∀ p : Fin N → Mom D, 0 ≤ 1 + kSqN p ^ s := fun p => by
-    have := pow_nonneg (kSqN_nonneg p) s; linarith
-  have hle : ∀ p, (1 + kSqN p ^ s) * ‖(a - b) p‖ ^ 2
-      ≤ 2 * ((1 + kSqN p ^ s) * ‖a p‖ ^ 2) + 2 * ((1 + kSqN p ^ s) * ‖b p‖ ^ 2) := fun p => by
-    have h := norm_sub_sq_le (a p) (b p)
-    have := hw p
-    simp only [Pi.sub_apply]
-    nlinarith
-  have hs := ne_memHsN_sub ha hb
-  unfold normHsSqN
-  rw [← tsum_mul_left, ← tsum_mul_left, ← (ha.mul_left 2).tsum_add (hb.mul_left 2)]
-  exact Summable.tsum_le_tsum hle hs ((ha.mul_left 2).add (hb.mul_left 2))
-
 section Field
 
 variable [NeZero N] {Vee : Fn D} {fermionic : Bool} {Ψ₀ : Wf N D} {ρ ρ' ρ'' : ℝ → Fn D}
