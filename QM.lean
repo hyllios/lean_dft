@@ -104,5 +104,6 @@ import QM.Schrodinger.Coulomb
 import QM.Schrodinger.Hydrogen
 import QM.Schrodinger.KatoRellich
 import QM.Schrodinger.Kinetic
+import QM.Schrodinger.Molecular
 import QM.Spin.Algebra
 import QM.Spin.ClebschGordan

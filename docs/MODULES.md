@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-105 modules, 19644 lines.
+105 modules, 19750 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -24,7 +24,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `ForMathlib.Analysis.Hardy` | 427 | Hardy's inequality |
+| `ForMathlib.Analysis.Hardy` | 533 | Hardy's inequality |
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 
 ### `ForMathlib/Analysis/Calculus/`
@@ -249,7 +249,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-108 modules, 32779 lines.
+109 modules, 33302 lines.
 
 ### `QM/`
 
@@ -391,6 +391,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
+| `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
 
 ### `QM/Spin/`
 
@@ -1049,4 +1050,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 152967 lines of Lean.
+Total: 153596 lines of Lean.

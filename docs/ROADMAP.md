@@ -43,7 +43,7 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 | B. Many-body, finitely many modes | B1–B4, B3+ | B5 Borland–Dennis and pinning (proposal) |
 | C. Green's functions | C1, C2, C7 for small models and fixed interaction | C3–C6, C7 in general |
 | D. DFT | D0, D4, D5, D6, D7 | D1–D3 |
-| E. Continuum operator theory | E1, E2 upstream (PhyslibAlpha) | E3 (statements approved), E4–E6 (with Physlib) |
+| E. Continuum operator theory | E1, E2 upstream (PhyslibAlpha), E3 | E4–E6 (with Physlib) |
 | F. Research frontier | F1 numerics/paper side | F1 in Lean, F2, F3 |
 
 ## 3. Tracks
@@ -149,7 +149,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - E2 ✅ upstream: Stone's theorem in the same folder: `expUnitaryGroup` and its generator (`Flow/StoneAPI`), the converse
   `stoneCandidateGenerator_isEssentiallySelfAdjoint`, `stoneCandidateGenerator_reconstruction`; also Nelson's
   analytic-vector theorem and Weyl's criterion.
-- E3 🟡 Hardy inequality; Kato–Rellich; **self-adjointness of atomic and molecular Hamiltonians** (flagship, Kato's
+- E3 ✅ Hardy inequality; Kato–Rellich; **self-adjointness of atomic and molecular Hamiltonians** (flagship, Kato's
   theorem). Statements approved 2026-11-30: `blueprint/src/chapters/qm_continuum.tex`; plan in §6.7.
   Done: stage 1, Hardy's inequality for `d ≥ 3` (`ForMathlib/Analysis/Hardy`); stage 2, Physlib's kinetic operator is
   essentially self-adjoint on Schwartz functions, with closure `𝓕⁻¹ M_k 𝓕` and domain `H²` (`QM/Schrodinger/Kinetic`).
@@ -158,7 +158,8 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   comes from Hardy as a form bound in stages 4–6.
   Stages 4–5: the Coulomb potential `c/|x|` is `T`-bounded with relative bound 0 on `Space d`, `d ≥ 3` (Hardy now holds on
   any space with an orthonormal basis); hydrogen-like atoms are essentially self-adjoint with domain `H²` and bounded
-  below (`QM/Schrodinger/{Coulomb,Hydrogen}`). Remaining: stage 6 (molecules, `ℝ^{3N}`).
+  below (`QM/Schrodinger/{Coulomb,Hydrogen}`). Stage 6: **Kato's theorem** for `N` particles with fixed nuclei and any
+  real couplings, via finite sums of Coulomb-type terms (`QM/Schrodinger/Molecular`).
 - E4 ⬜ Min–max principle; HVZ (later).
 - E5 ⬜ Lieb–Thirring, Lieb–Oxford, Thomas–Fermi (connects to the Lieb–Oxford project).
 - E6 ⬜ Integration on spheres in ℝ³ (semiclassical-xc, A4++) → Mathlib.
@@ -180,7 +181,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 4. **A6** Kato cusp, Tiers 1–2.
 5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
    literature check for an elementary proof of the Borland–Dennis inequality.
-6. In parallel: semiclassical-xc Tier 1 (F1); **E3** (§6.7); tell Physlib we are doing E3.
+6. In parallel: semiclassical-xc Tier 1 (F1); offer E3 to Physlib; then E4 (min–max).
 
 ## 5. How we work
 
@@ -319,3 +320,6 @@ Then: E4 (min–max; HVZ later) and the continuum DFT chapters (Lieb's functiona
   Green's functions (`QM/Green/RealTime`).
 - 2026-11-30: E1 and E2 found proved in PhyslibAlpha (unbounded spectral theorem, Stone); marked done upstream. E3
   statements proposed and approved (`qm_continuum.tex`: Hardy, kinetic energy, Kato–Rellich, Coulomb, hydrogen, Kato's theorem).
+- 2026-11-30: E3 done: Hardy (any finite-dimensional space, partial coordinates), the kinetic energy is essentially
+  self-adjoint with domain `H²`, Kato–Rellich (i)–(ii), hydrogen-like atoms, Kato's theorem for molecules
+  (`QM/Schrodinger`). Kato–Rellich (iii) postponed.

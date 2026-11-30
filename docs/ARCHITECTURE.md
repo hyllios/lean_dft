@@ -69,7 +69,7 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
    lesser and time-ordered functions of a density matrix (`RealTime`).
 7. `Schrodinger`: Schrödinger operators in the continuum, built on Physlib's `SpaceDQuantumSystem`: the kinetic energy
    is essentially self-adjoint with domain `H²` (`Kinetic`); Kato–Rellich (`KatoRellich`); the Coulomb
-   bound and hydrogen-like atoms (`Coulomb`, `Hydrogen`).
+   bound and hydrogen-like atoms (`Coulomb`, `Hydrogen`); Kato's theorem for molecules (`Molecular`).
 
 ## `DFT/Scope`
 

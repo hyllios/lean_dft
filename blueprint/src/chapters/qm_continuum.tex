@@ -90,10 +90,15 @@ respect to the Laplacian, and the Kato--Rellich theorem.
   \label{thm:coulomb-rel-bound}
   \lean{QuantumMechanics.SpaceDQuantumSystem.sum_norm_deriv_sq_le,
     QuantumMechanics.SpaceDQuantumSystem.integral_coulomb_sq_le,
-    QuantumMechanics.SpaceDQuantumSystem.norm_coulomb_le}
-  % The single-centre bound is formalized for Space d, d ≥ 3 (QM/Schrodinger/Coulomb.lean), in terms of the kinetic
-  % operator T = -ℏ²Δ/2m: ‖(c/|x|) f‖ ≤ a‖Tf‖ + c²K/(4a)‖f‖ for every a > 0. The R^{3N} version (x_i - R, x_i - x_j)
-  % is stage 6.
+    QuantumMechanics.SpaceDQuantumSystem.norm_coulomb_le, SchwartzMap.hardy_inequality_partialSqOf,
+    QuantumMechanics.SpaceDQuantumSystem.sum_norm_apply_sq_eq,
+    QuantumMechanics.SpaceDQuantumSystem.CoulombTerm.norm_sq_le,
+    QuantumMechanics.SpaceDQuantumSystem.norm_coulombSum_le,
+    QuantumMechanics.SpaceDQuantumSystem.nucleusTerm_toFun,
+    QuantumMechanics.SpaceDQuantumSystem.pairTerm_toFun}\leanok
+  % Formalized in terms of the kinetic operator T = -ℏ²Δ/2m (Space d, d ≥ 3): ‖(c/|x|) f‖ ≤ a‖Tf‖ + c²K/(4a)‖f‖ for
+  % every a > 0 (QM/Schrodinger/Coulomb.lean); in R^{3N} every term c/|x_i - R| and c/|x_i - x_j| satisfies
+  % ‖(term) f‖² ≤ κ ⟨f, Tf⟩ (QM/Schrodinger/Molecular.lean), which implies the stated bound.
   \uses{thm:hardy, thm:kinetic-esa}
   In $\mathbb R^3$, for every Schwartz function $\psi$ and every $\varepsilon>0$,
   \[\Bigl\|\frac{\psi}{|x|}\Bigr\|\le\varepsilon\|\Delta\psi\|+\frac1\varepsilon\|\psi\|.\]
@@ -121,8 +126,14 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 \end{proof}
 
 \begin{theorem}[Kato's theorem: atoms and molecules]\label{thm:kato-atoms}
-  % QM/Schrodinger/Molecular.lean: `molecularHamiltonian`, `molecularHamiltonian_isEssentiallySelfAdjoint`,
-  % `molecularHamiltonian_closure_domain`, `molecularHamiltonian_bddBelow`.
+  \lean{QuantumMechanics.SpaceDQuantumSystem.molecularPotential,
+    QuantumMechanics.SpaceDQuantumSystem.molecularPotential_eq,
+    QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_isEssentiallySelfAdjoint,
+    QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_closure_domain,
+    QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_bddBelow,
+    QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_isEssentiallySelfAdjoint,
+    QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_closure_domain,
+    QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_bddBelow}\leanok
   \uses{thm:kato-rellich, thm:coulomb-rel-bound}
   Let $N\ge1$ particles of mass $m>0$ move in $\mathbb R^3$ (configuration space $\mathbb R^{3N}$), with fixed points
   $R_1,\dots,R_K\in\mathbb R^3$ and real coefficients $c_{ik}$, $c_{ij}$. The Hamiltonian
@@ -130,3 +141,13 @@ respect to the Laplacian, and the Kato--Rellich theorem.
   on Schwartz functions is essentially self-adjoint; its closure has domain $H^2(\mathbb R^{3N})$ and is bounded below.
   (Electrons in the field of nuclei: $c_{ik}=-Z_k$, $c_{ij}=1$ in atomic units.)
 \end{theorem}
+\begin{proof}\leanok
+  Each term is $c/\sqrt{\lambda\rho(x)}$ with $\rho(x)=\sum_{k\in S}\langle b_k,x-a\rangle^2$ for an orthonormal basis
+  $b$ and three directions $S$: for $|x_i-R|$ the coordinates of particle $i$ centred at $R$ ($\lambda=1$); for
+  $|x_i-x_j|$ the directions $(e_{i\alpha}-e_{j\alpha})/\sqrt2$, completed to an orthonormal basis ($\lambda=2$). Hardy's
+  inequality in the directions $S$ and the basis independence of $\sum_k\|\partial_{b_k}f\|^2$ give
+  $\|(\text{term})f\|^2\le\kappa\langle f,Tf\rangle$, so $\|Vf\|\le\kappa\sqrt{\langle f,Tf\rangle}\le\frac12\|Tf\|+
+  \frac{\kappa^2}2\|f\|$ with $\kappa=\sum\sqrt{\kappa_t}$. Theorem~\ref{thm:kato-rellich}(ii) and
+  Theorem~\ref{thm:kinetic-esa} give essential self-adjointness and the domain $H^2$; the lower bound
+  $-\frac{\kappa^2}4$ follows as for hydrogen.
+\end{proof}
