@@ -11,8 +11,8 @@
   or a Gibbs state.
 \end{definition}
 % Formalized 2026-11-26 for an eigenstate of H (in particular the ground state), with e^{-iHt} the exponential of a
-% bounded operator and G(z) = int_0^infty e^{izt} G^R(t) dt. The Gibbs-state version follows by linearity once the
-% Gibbs state (def:gibbs, B4) is defined.
+% bounded operator and G(z) = int_0^infty e^{izt} G^R(t) dt; for density matrices (Gibbs states) in
+% thm:green-gibbs-state (B4.8).
 
 \begin{theorem}[Lehmann representation]\label{thm:lehmann}
   \lean{QM.Green.lehmannPole, QM.Green.lehmannWeight, QM.Green.greenRet_eq_sum, QM.Green.greenZ_eq_sum,
@@ -41,7 +41,7 @@
 
 \begin{definition}[Free Green's function]\label{def:green-free}
   \lean{QM.Green.greenFree, QM.Green.greenFree_eq_sum}\leanok
-  % Approved by Miguel 2026-11-29 (docs/proposals/green-representability-2026-11.md, D1).
+  % Approved by Miguel 2026-11-29 (git show d152c4d:docs/proposals/green-representability-2026-11.md, D1).
   For a Hermitian one-particle matrix $h$, $G_0(z)=(z-h)^{-1}=\sum_k u_ku_k^\dagger/(z-\lambda_k)$, where $hu_k=\lambda_ku_k$.
 \end{definition}
 
@@ -124,7 +124,7 @@
 \end{proof}
 
 \section{Representability of the Green's function}
-% Statements approved by Miguel 2026-11-29 (docs/proposals/green-representability-2026-11.md).
+% Statements approved by Miguel 2026-11-29 (git show d152c4d:docs/proposals/green-representability-2026-11.md).
 
 \begin{definition}[Representable Green's functions]\label{def:green-rep}
   \lean{QM.Green.IsNumConserving, QM.Green.IsNGround, QM.Green.IsNRepGreenPure, QM.Green.IsNRepGreen,
@@ -395,6 +395,38 @@
   $e^{-\beta(E_k-\mu N_k)}=e^{-\beta(E_l-\mu N_l)}e^{\beta(E_l-E_k-\mu)}$ gives detailed balance; $X_{kl}=0$ unless
   $N_l=N_k+1$. Equal Lehmann sums have equal residues at every point, so $\sum g(\omega)W$ agrees for every $g$; take
   $g=f$. Then Theorem~\ref{thm:green-fixed-w-hk}.
+\end{proof}
+
+\begin{theorem}[The Green's function of a Gibbs state]\label{thm:green-gibbs-state}
+  \lean{QM.Green.gibbs_eq_sum_gibbsWeight, QM.Green.greenRetState, QM.Green.greenState,
+    QM.Green.greenState_eq_greenEns, QM.Green.greenState_gibbs, QM.Green.numProj, QM.Green.gibbsN,
+    QM.Green.canonWeight, QM.Green.gibbsN_eq_sum, QM.Green.isNEnsemble_canonWeight, QM.Green.trace_gibbsN,
+    QM.Green.numProj_mul_gibbsN, QM.Green.greenState_gibbsN}\leanok
+  \uses{thm:gibbs-basic, thm:green-thermal-lehmann}
+  % B4.2 (Fock space and canonical), B4.1(d), B4.8(a); approved by Miguel 2026-11-29 (B4 proposal).
+  For a density matrix $\rho$ let $G^R_{ij}(t)=-i\theta(t)\operatorname{Tr}\rho\{c_i(t),c_j^\dagger\}$. If
+  $\rho=\sum_kw_k|\varphi_k\rangle\langle\varphi_k|$ with eigenvectors $\varphi_k$ of $H$, then $G(z)=\sum_kw_kG[\varphi_k](z)$.
+  The grand-canonical Gibbs state $\rho_\beta$ of $H-\mu N$ is the ensemble with the weights
+  $w_k=e^{-\beta(E_k-\mu N_k)}/Z$ over a number-resolved eigenbasis, so its $G$ is the thermal $G$ of
+  Theorem~\ref{thm:green-thermal-hk}. The canonical state $P_Ne^{-\beta H}/\operatorname{Tr}P_Ne^{-\beta H}$ is the
+  Boltzmann ensemble of the $N$-particle members, has trace one and lives in the $N$-particle sector.
+\end{theorem}
+\begin{proof}\leanok
+  $\operatorname{Tr}\rho X=\sum_kw_k\langle\varphi_k,X\varphi_k\rangle$; each eigenstate $G^R$ is a finite sum of
+  oscillations, so the transforms are integrable and the integral is linear.
+\end{proof}
+
+\begin{theorem}[Zero-temperature limit of the thermal Green's function]\label{thm:green-zero-temperature}
+  \lean{QM.Green.groundWeight, QM.Green.tendsto_gibbsWeight_atTop, QM.Green.tendsto_greenEns_gibbsWeight,
+    QM.Green.tendsto_canonWeight_atTop, QM.Green.tendsto_greenEns_canonWeight}\leanok
+  \uses{thm:gibbs-zero-temperature, thm:green-gibbs-state}
+  % B4.3 for G, approved by Miguel 2026-11-29 (B4 proposal).
+  As $\beta\to\infty$ the grand-canonical thermal $G$ tends to the $G$ of the equal-weight ensemble over the minimizers of
+  $E_k-\mu N_k$, and the canonical thermal $G$ to the $G$ of the equal-weight ensemble over the $N$-particle ground states
+  of the eigenbasis.
+\end{theorem}
+\begin{proof}\leanok
+  The weights converge (Theorem~\ref{thm:gibbs-zero-temperature}); $G$ is a finite linear combination of them.
 \end{proof}
 
 \begin{theorem}[The local Green's function determines the on-site potentials]\label{thm:green-local-hk}

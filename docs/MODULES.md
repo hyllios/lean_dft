@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-102 modules, 18831 lines.
+104 modules, 19217 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -98,6 +98,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Matrix.HermitianCFC` | 231 | The functional calculus of a Hermitian matrix in an eigenbasis |
 | `ForMathlib.Analysis.Matrix.JointEigenbasis` | 88 | Joint orthonormal eigenbases of commuting Hermitian matrices |
 | `ForMathlib.Analysis.Matrix.RealGram` | 67 | The real Gram determinant of vectors in `𝕜ⁿ` |
 | `ForMathlib.Analysis.Matrix.Spectrum` | 119 | Rank-one spectral decompositions and Rayleigh minimisers of Hermitian matrices |
@@ -149,6 +150,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.SpecialFunctions.Boltzmann` | 155 | Boltzmann weights: the classical Gibbs inequality and the zero-temperature limit |
 | `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 670 | Elementary real and complex inequalities |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
@@ -246,7 +248,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-99 modules, 29986 lines.
+103 modules, 31130 lines.
 
 ### `QM/`
 
@@ -277,7 +279,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.Finite.Adiabatic` | 337 | The adiabatic theorem |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
+| `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
+| `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
+| `QM.Finite.KMS` | 163 | The KMS condition |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 172 | A qubit |
 | `QM.Finite.Riesz` | 365 | Smooth eigenprojections |
@@ -292,6 +297,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.Explicit` | 127 | Green's functions from explicit eigen-decompositions |
 | `QM.Green.FixedInteraction` | 440 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
 | `QM.Green.Free` | 251 | The free Green's function |
+| `QM.Green.GibbsState` | 333 | Gibbs states on the Fock space and their Green's functions |
 | `QM.Green.HighFrequency` | 511 | The high-frequency limit of the self-energy |
 | `QM.Green.HubbardDimer` | 888 | The Hubbard dimer |
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
@@ -1032,4 +1038,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 149361 lines of Lean.
+Total: 150891 lines of Lean.

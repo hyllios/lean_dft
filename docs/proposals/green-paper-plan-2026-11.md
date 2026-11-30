@@ -2,7 +2,8 @@
 
 Brief for the article agent. This file says what the paper claims, in what order, and where each result lives
 (statement, proof, numerics). The technical source of truth is
-`docs/proposals/green-representability-2026-11.md` (cited below as "proposal §…"), the Lean files in `QM/Green/`, the
+the Green's-function proposal, deleted after completion and read with
+`git show d152c4d:docs/proposals/green-representability-2026-11.md` (cited below as "proposal §…"), the Lean files in `QM/Green/`, the
 blueprint chapter `blueprint/src/chapters/qm_green.tex`, and the scripts in `scripts/green_*.py`.
 State a result in the paper only as it appears in those sources. Do not strengthen hypotheses away.
 
@@ -207,7 +208,9 @@ Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_
   - The global search is weak evidence (the landscape is rugged).
   - No proof exists.
 - **Sufficient conditions beyond two modes.** C7 remains open in general.
-- **The T → 0 limit of the thermal theorem (B4.3, not done).** It would link the halves of §4.
+- **The T → 0 limit (B4.3) is done** (`tendsto_greenEns_gibbsWeight`, `tendsto_greenEns_canonWeight`): the thermal G
+  tends to the G of the equal-weight ground ensemble. It links the halves of §4 for the forward map; whether the
+  inverse map (B4.10) has a T → 0 limit that recovers C.1 is open.
 - **Stability.** The inversion is ill-conditioned when residues are small. A quantitative version of B4.10 is open.
 - **Extended systems and the thermodynamic limit.**
 - **The integral (Euclidean) formulation.** Integration contours, and representability as a positive measure (R6).
@@ -217,7 +220,7 @@ Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_
 - **A. Proofs.** Write them in physics style: the thermal Lehmann form, residue uniqueness, the gap cut, the HK
   inequality and the second-moment structure.
 - **B. Lean correspondence table.** Columns: statement, Lean declaration, file. Add the commit hash of the paper
-  version; the current tip is `457bfb4` on branch `green-representability`. Main entries:
+  version; the work is merged into `main` (2026-11-30). All names below were checked against the source on 2026-11-30. Main entries:
 
   | Result | Lean | File |
   |---|---|---|
@@ -240,6 +243,8 @@ Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_
   | U.5 | `eq_of_hk_green` | `Uniqueness.lean` |
   | U.6 | `hubbard_green_determines_h_all` | `TwoModeFixedU.lean` |
   | U.7 | `sigma2_onsite_diag`, `density_of_greenMat_eq_onsite` | `HubbardSigma2.lean` |
+  | Thermal G is the G of the Gibbs state | `gibbs_eq_sum_gibbsWeight`, `greenState_gibbs` | `GibbsState.lean` |
+  | B4.3, T → 0 limit of the thermal G | `tendsto_greenEns_gibbsWeight`, `tendsto_greenEns_canonWeight` | `GibbsState.lean` |
   | B4.9, B4.10, thermal V-rep set | `rdm1Ens_eq_of_gibbs`, `eq_of_greenEns_eq_of_gibbs`, `exists_isThermalVRepBy`, `IsThermalVRepBy.unique`, `selfEnergy_eq_of_isThermalVRepBy` | `Thermal.lean` |
   | L.1–L.3 | `rdm1Ens_diag_eq_of_gibbs`, `eq_of_greenEns_diag_eq_of_gibbs`, `diag_eq_of_greenEns_diag_eq_of_gap` | `LocalGreen.lean` |
 
@@ -270,8 +275,10 @@ Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_
 - **Self-approved statements.** §5g (B4.9, B4.10, the thermal V-representable set) and L.1–L.3 were approved by the
   agent under Miguel's 2026-11-29 instruction. Miguel must review them before submission.
 - **L = 6 distance fits.** Run them, or report only the round trip at L = 6.
-- **The T → 0 limit (B4.3).** It is optional but would unify §4. If it is not done, present T = 0 and T > 0 as two
-  separate theorems and say that the link is open.
+- **The T → 0 limit (B4.3).** Done: `tendsto_greenEns_gibbsWeight` (grand canonical; the limit ensemble is uniform on
+  the minimizers of `E_k − μN_k`, i.e. the N-particle ground states when μ is in the gap) and
+  `tendsto_greenEns_canonWeight` (canonical), in `QM/Green/GibbsState.lean`. Also there: the thermal G is the Green's
+  function of the Gibbs density matrix (`greenState_gibbs`).
 - **Numbers in §6.** Re-run `scripts/green_ring_thermal.py` for every number printed in the paper. The ranges above
   come from its docstring.
 - **Citations.** Fetch each cited paper before citing it. Proposal §1 and §5h list them with the specific pages used

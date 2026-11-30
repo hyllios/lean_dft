@@ -1,6 +1,6 @@
 """Charge gaps and the uniqueness of h given the ground-state Green's function (exploration, not a CI check).
 
-Context: docs/proposals/green-representability-2026-11.md, item C.2, and QM/Green/FixedInteraction.lean
+Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`), item C.2, and QM/Green/FixedInteraction.lean
 (C.1, `eq_of_greenEns_eq_of_gap`): with the interaction V fixed, ground-state ensembles whose levels have a
 chemical-potential gap, E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0, are determined by their retarded Green's function
 (the weight below the gap is gamma^T, then h = M1[G] - Sigma_HF[gamma]). C.2 asks what happens without a gap.

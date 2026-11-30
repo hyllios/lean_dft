@@ -13,7 +13,10 @@ import QM.AngularMomentum.ThreeJ
 import QM.Basic
 import QM.Finite.Adiabatic
 import QM.Finite.Evolution
+import QM.Finite.Gibbs
+import QM.Finite.GibbsVariational
 import QM.Finite.GroundState
+import QM.Finite.KMS
 import QM.Finite.Propagator
 import QM.Finite.Qubit
 import QM.Finite.Riesz
@@ -23,6 +26,7 @@ import QM.Green.Branches
 import QM.Green.Explicit
 import QM.Green.FixedInteraction
 import QM.Green.Free
+import QM.Green.GibbsState
 import QM.Green.HighFrequency
 import QM.Green.HubbardDimer
 import QM.Green.HubbardSigma2

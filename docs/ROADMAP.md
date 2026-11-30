@@ -32,16 +32,16 @@ Not in Mathlib v4.36.0 (checked 2026-11-25): unbounded spectral theorem, unbound
 started spectral measures); explicit (θ, φ) coordinates on spheres (only `Measure.toSphere`); Fock space and CAR/CCR as Hilbert
 space objects (now ours, B1).
 
-## 2. Status at a glance (2026-11-27)
+## 2. Status at a glance (2026-11-30)
 
 Status: ✅ done · 🟡 partly done · ⬜ not started.
 
 | Track | Done | Open |
 |---|---|---|
-| A. Finite-dimensional QM | A1–A5, A4+ | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Sturm oscillation (Tiers 1–2 done; Tier 3 optional) |
-| B. Many-body, finitely many modes | B1–B3, B3+ | B4 Gibbs/KMS, B5 Borland–Dennis and pinning (proposal) |
-| C. Green's functions | C1 for eigenstates | C1 rest, C2–C7 |
-| D. DFT | D0, D4, D5 | D1–D3 |
+| A. Finite-dimensional QM | A1–A5, A4+, A7 Tiers 1–2 | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Tier 3 (optional) |
+| B. Many-body, finitely many modes | B1–B4, B3+ | B5 Borland–Dennis and pinning (proposal) |
+| C. Green's functions | C1 (eigenstates, ensembles, Gibbs states, T → 0), C2, C7 for small models and fixed interaction | C1 time-ordered/advanced, C3–C6, C7 in general |
+| D. DFT | D0, D4, D5, D6, D7 | D1–D3 |
 | E. Continuum operator theory | — | E1–E6 (with Physlib) |
 | F. Research frontier | F1 numerics/paper side | F1 in Lean, F2, F3 |
 
@@ -61,30 +61,56 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
   Tier 2 ✅ Sturm–Liouville on `[0, 1]` via the Prüfer angle (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`).
   Tier 3 (Courant's nodal theorem) optional, not started.
 
-### B. Many-body theory with finitely many modes (`QM/ManyBody`, `QM/Thermal`)
+### B. Many-body theory with finitely many modes (`QM/ManyBody`, `QM/Finite/{Gibbs,KMS,GibbsVariational}`)
 - B1 ✅ Fock space with Jordan–Wigner signs, CAR, number operator, particle–hole, bridges to the lattice and spin code.
 - B2 ✅ One-body operators, 1-RDM conditions, density N-representability, 2-RDM (P, Q, G), mode rotations, Coleman.
 - B3 ✅ Slater states and Wick's theorem (`QuasiFree`), mixed quasi-free states (`QuasiFreeMixed`), Hartree–Fock and Lieb's
   variational principle (`HartreeFock`). Conventions: `γ_ij = ⟨c_i† c_j⟩`, `D_ij,kl = ⟨c_i† c_j† c_l c_k⟩`.
 - B3+ ✅ No unfilled shells in Hartree–Fock (Bach–Lieb–Loss–Solovej), HF equations (`HartreeFockAufbau`).
-- B4 ⬜ Gibbs states, KMS condition, Gibbs variational principle, Peierls–Bogoliubov.
+- B4 ✅ Gibbs states (statements approved 2026-11-29; proposal deleted when done,
+  `git show d152c4d:docs/proposals/b4-gibbs-2026-11.md`). For any Hermitian matrix `K` (Physlib candidates):
+  `QM/Finite/Gibbs` (Gibbs state, `Z > 0`, positivity, Physlib `MState`, the ensemble form in every eigenbasis, the
+  T → 0 limit `Q / Tr Q`); `QM/Finite/KMS` (complex-time Heisenberg picture, KMS identity, analyticity, KMS characterizes
+  the Gibbs state); `QM/Finite/GibbsVariational` (Gibbs variational principle with its equality case, the identity
+  `Tr(ρK) − S/β − F = D(ρ‖ρ_β)/β` with Physlib's entropies, Peierls–Bogoliubov). The uniqueness uses Peierls–Jensen with
+  its equality case instead of the strict Klein inequality, which Physlib lacks (the strict Klein inequality for Gibbs
+  states follows). Fock space (`QM/Green/GibbsState`): the Gibbs state of `H − μN` is the `gibbsWeight` ensemble of
+  `QM/Green/Thermal`; the canonical state `gibbsN`; B4.9–B4.10 (thermal uniqueness) in `QM/Green/Thermal`.
+  Not done: `Commute` and `MState` for the canonical `gibbsN` (cheap if needed).
 - B5 ⬜ Borland–Dennis constraints for `∧³ℂ⁶`, then Schilling's pinning (proposal, high risk; plan in §6.4).
 
 ### C. Green's functions, exact in finite dimensions (`QM/Green`, `QM/Response`)
 Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
-- C1 🟡 Retarded Green's function, Lehmann representation, spectral function for an eigenstate. Remaining: Gibbs-state version
-  (with B4), time-ordered and advanced functions, two-site Hubbard sanity theorem.
+- C1 🟡 Retarded Green's function, Lehmann representation, spectral function for an eigenstate; ensembles, and the thermal
+  (Gibbs-weight) Lehmann form (`QM/Green/Thermal`); the Green's function `greenState` of a density matrix, equal to the
+  ensemble `G` for Gibbs states, and its T → 0 limit (`QM/Green/GibbsState`); sanity theorems: the Hubbard atom (`QM/Green/TwoMode`) and the
+  Hubbard dimer at half filling (`QM/Green/HubbardDimer`). Remaining: time-ordered and advanced functions.
 - C2 ✅ Self-energy via Dyson's equation; Herglotz property (`QM/Green/SelfEnergy`); HF self-energy of the exact γ as
-  the large-|z| limit (`QM/Green/HighFrequency`).
+  the large-|z| limit and the second moment `Σ = Σ_HF + Σ₂/z + o(1/z)` (`QM/Green/HighFrequency`), with
+  `Σ₂ = K_V[γ, Γ] − Σ_HF²` positive semidefinite (`QM/Green/SecondMoment`).
 - C3 ⬜ Galitskii–Migdal; Koopmans; quasiparticle poles.
 - C4 ⬜ Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as residues).
 - C5 ⬜ Coupling-constant expansion: convergent for small coupling in finite dimensions; Feynman rules at first and second order.
   Later: Luttinger–Ward / Baym–Kadanoff.
 - C6 ⬜ Two-particle Green's functions, Kubo formula, f-sum rule, fluctuation–dissipation.
-- C7 🟡 N-representability of the one-body Green's function: general necessary conditions, one mode and two modes
-  (Hubbard atom, uniqueness of the self-consistent Dyson equation, the complete N-representable set for two modes)
-  done (`QM/Green/{Representability,OneMode,TwoMode,TwoModeEnsemble,TwoModeComplete}`);
-  research questions R1–R6 in `docs/proposals/green-representability-2026-11.md`.
+- C7 🟡 Representability of the one-body Green's function (the proposal, all
+  sections done, merged 2026-11-30 and then deleted: `git show d152c4d:docs/proposals/green-representability-2026-11.md`). Done:
+  - N-representability: general necessary conditions; one mode (every representable `G` is free); two modes (Hubbard atom,
+    uniqueness of the self-consistent Dyson equation, the complete N-representable set, where the generic conditions are
+    not sufficient) (`QM/Green/{Representability,OneMode,TwoMode,TwoModeEnsemble,TwoModeComplete,Vacuum}`).
+  - Spurious branches of `Σ[G]` for the Hubbard atom (Kozik–Ferrero–Georges): the wrong branch is Herglotz but not
+    representable (`QM/Green/Branches`).
+  - Fixed interaction (Hohenberg–Kohn theorems for `G`): `(G, γ)` determines `h`; the retarded `G` determines `h` in a
+    charge gap, for pole-separated competitors, and for `U ≥ 0` on two modes; the V-representable sets of two modes; the
+    Hubbard dimer; the on-site `Σ₂` test (`QM/Green/{FixedInteraction,TwoModeFixedU,Uniqueness,HubbardDimer,HubbardSigma2}`).
+  - Finite temperature: the thermal `G` determines `h` without a gap, so `Σ[G]` is single-valued on the thermal
+    V-representable set (`QM/Green/Thermal`); the local `G` determines on-site potentials (`QM/Green/LocalGreen`).
+  - Numerics (GW, second Born, T-matrix against the representability tests; Hubbard atom, dimer, rings): `scripts/green_*.py`,
+    `scripts/gw_hubbard_atom.py`.
+
+  Open: uniqueness without a gap at T = 0 (C.2: numerics find no counterexample, no proof); sufficient conditions beyond
+  two modes; a quantitative (stability) version of the thermal theorem; R6 (zero-dimensional
+  integrals). Paper: `docs/proposals/green-paper-plan-2026-11.md`.
 
 ### D. DFT (`DFT`)
 - D0 ✅ Lattice DFT (HK, generic HK, Kohn–Sham, TDDFT, RDMFT); continuum on a line (H¹₀, unique continuation, HK, Neumann
@@ -103,6 +129,14 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   moment maps (§VIII), generalized Pauli constraints.
 - D5 ✅ Exact Kohn–Sham with Neumann walls and `H⁻¹` potentials (Corso's Theorems 2.12, 2.15, Lemma 6.2;
   `DFT/Continuum/Line/Neumann{,KS}`).
+- D6 ✅ TDDFT on the torus `[0, 1]^D`, `D ≤ 3`: the Sobolev inverse problem (Lauritsen–Lewin–Oldenburg, arXiv:2611.22942,
+  Theorem 2.6 and Lemmas 3.2–3.13): local existence and uniqueness of the mean-zero potential for admissible density
+  trajectories (`DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral`; blueprint chapter `tddft_sobolev`).
+  Contributed by Stefano Pittalis, who maintains D6 and D7.
+- D7 ✅ Current representability on an interacting quantum ring: a prescribed physical current is produced by a unique
+  temporal vector potential on a short time interval (`DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent`,
+  `Torus/TDDFT/RingRepresentability.lean`; operators and gauge transformations in `QM/ManyBody/Torus`). Contributed by
+  Stefano Pittalis.
 
 ### E. Continuum operator theory (contributions to Physlib / Mathlib)
 - E1 ⬜ Spectral theorem for unbounded self-adjoint operators, functional calculus (**coordinate with Physlib**).
@@ -120,13 +154,16 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   pure-state v-representable" is false; known from Penz–van Leeuwen 2021/2023). Formalize their criterion in the D4 Scope
   framework, with exact small examples (statements approved 2026-11-29; postponed; plan in §6.6).
 
-## 4. Next steps (as of 2026-11-27)
+## 4. Next steps (as of 2026-11-30)
 
-1. **A4++** spherical harmonics: stages A → B → C → D.
-2. **C1 remainder**, then **B4** (`docs/proposals/b4-gibbs-2026-11.md`, approved, deferred), then C3. C2 and C7 are
-   largely done on the branch `green-representability` (`docs/proposals/green-representability-2026-11.md`).
-3. **A6** Kato cusp, Tiers 1–2.
-4. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a literature check for an elementary proof of the Borland–Dennis inequality.
+1. **Green's-function paper** (`docs/proposals/green-paper-plan-2026-11.md`): Miguel reviews the self-approved statements
+   (§5g B4.9–B4.10 and L.1–L.3 of the Green's-function proposal); L = 6 distance fits or round trip only.
+2. **C1** time-ordered and advanced functions, then **C3** (Galitskii–Migdal, Koopmans), **C4** (Matsubara; KMS is in
+   place).
+3. **A4++** spherical harmonics: stages A → B → C → D.
+4. **A6** Kato cusp, Tiers 1–2.
+5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
+   literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); first contact with Physlib about E1/E3.
 
 ## 5. How we work
@@ -187,13 +224,10 @@ the inequality needs an elementary proof (literature check first: Borland–Denn
 of reach). Follow-up: pinning and quasipinning (Schilling, Gross, Christandl, PRL 2013): saturation `λ₄ = λ₅ + λ₆` forces `Ψ`
 into the span of `|123⟩, |145⟩, |246⟩` (kernel of `n̂₅ + n̂₆ − n̂₄`), with a stability estimate near saturation.
 
-### 6.5 C7 N-representability of the Green's function (proposal)
-Which matrix-valued `G(z)` are Green's functions of an `N`-particle state? Necessary: (i) Herglotz with a positive spectral
-measure of mass 1; (ii) hole and particle parts positive, the hole part integrating to `γ` with `0 ≤ γ ≤ 1`, `tr γ = N`;
-(iii) pole weights are sums of rank-one terms, with pole counts bounded by the `N ± 1` sector dimensions. Questions:
-sufficiency for free Hamiltonians; with `H` fixed, the first moment is tied to `h` and the HF self-energy (a D4-style scope).
-Trap: do not impose removal poles below addition poles (that is convexity of `E(N)`, false in general; a counterexample
-Hamiltonian is a good sanity theorem). After C2, B4 and D4.
+### 6.5 C7 Representability of the Green's function
+Plan, statements and approval log: `git show d152c4d:docs/proposals/green-representability-2026-11.md` (done; deleted). Open items are
+listed under C7 in §3. Trap that remains relevant: do not impose removal poles below addition poles (that is convexity
+of `E(N)`, false in general; the 4-site Hubbard ring with pair binding is a counterexample, `scripts/green_fixed_w_gap.py`).
 
 ### 6.6 F3 Non-pure-state v-representable densities
 The original conjecture (generic `H₀`: every interior density is pure-state v-representable outside a null set) is **false**.
@@ -233,7 +267,19 @@ of the density domain.
   weaker hypotheses; `ks_potential_exists(_interior)` generalised with approval). Roadmap reorganised. D4 stage 3 done
   (reduction, purification, Bloch, double qubit): D4 complete.
 - 2026-11-29: C7 made concrete: representability of G in one- and two-mode models (one-point model, Hubbard atom),
-  `docs/proposals/green-representability-2026-11.md`, statements approved. B4 moved first; its statements are in
-  `docs/proposals/b4-gibbs-2026-11.md` (pending approval).
+  `docs/proposals/green-representability-2026-11.md`, statements approved (now deleted, see C7). B4 moved first; its statements are in
+  `docs/proposals/b4-gibbs-2026-11.md` (pending approval; deleted when done, see B4).
 - 2026-11-29: A7 statements approved. A7 Tier 1 done: Jacobi matrices have simple spectrum, nonzero end entries, and the
   `k`-th eigenvector has `k` sign changes (`Matrix.IsJacobi`); the open-chain Hamiltonian is Jacobi.
+- 2026-11-29: A7 Tier 2 done (Sturm–Liouville on `[0, 1]` via the Prüfer angle). F3 rewritten (the conjecture is false),
+  statements approved, postponed. C2 done (Herglotz, high-frequency limit, second moment). C7: the whole
+  Green's-function proposal done (two modes, branches, fixed interaction, Hubbard dimer, uniqueness beyond the gap,
+  numerics). B4 statements approved; B4 in ensemble form done with the thermal uniqueness theorem (B4.9–B4.10) and the
+  local Green's function (L.1–L.3), both self-approved under Miguel's instruction. Consolidation proposal complete
+  (deleted 2026-11-30; `git show d152c4d:docs/proposals/consolidation-2026-11.md`).
+  D6 done: the Sobolev inverse problem of TDDFT on the torus (arXiv:2611.22942, Theorem 2.6; Stefano Pittalis).
+- 2026-11-30: Green's-function work merged into `main`; paper plan written (`green-paper-plan-2026-11.md`); `QM/Green`
+  cleaned up (shared `Residue` and `Vacuum` modules); the finished Green's-function and consolidation proposals deleted. D7 done: current representability on an interacting quantum ring
+  (Stefano Pittalis); torus modules renamed by result and reusable parts moved to `ForMathlib` and `QM/ManyBody/Torus`.
+- 2026-11-30: B4 done (Gibbs states, T → 0 limit, KMS, variational principle, Peierls–Bogoliubov; the Green's function of
+  a Gibbs state and its T → 0 limit); B4 proposal deleted.

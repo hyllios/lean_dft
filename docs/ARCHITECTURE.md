@@ -60,7 +60,9 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
 1. `QM/Basic.lean`: re-export of Physlib's basic quantum mechanics.
 2. `AngularMomentum`: su(2) ladders, coupling, Clebsch–Gordan, 3j/6j/9j, Biedenharn–Elliott, orbital angular momentum.
 3. `Spin` (imports `AngularMomentum`): the spin algebra of `N` spin-½ particles.
-4. `Finite` (imports `Basic`): finite-dimensional states and observables, ground states, evolution, the adiabatic theorem, Schmidt.
+4. `Finite` (imports `Basic`): finite-dimensional states and observables, ground states, evolution, the adiabatic theorem, Schmidt;
+   Gibbs states, the KMS condition and the Gibbs variational principle for any Hermitian matrix (`Gibbs` → `KMS` →
+   `GibbsVariational`).
 5. `ManyBody`: configurations, Fock space, Slater determinants, quasi-free states and Wick, RDMs, Hartree–Fock, spin-½ fermions.
 6. `Green` (imports `ManyBody`): the Lehmann representation and the spectral function.
 

@@ -44,6 +44,7 @@ import ForMathlib.Analysis.InnerProductSpace.FormEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.SpectralEvolution
 import ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit
 import ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes
+import ForMathlib.Analysis.Matrix.HermitianCFC
 import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.RealGram
 import ForMathlib.Analysis.Matrix.Spectrum
@@ -71,6 +72,7 @@ import ForMathlib.Analysis.PoissonKernel
 import ForMathlib.Analysis.Sobolev.CubeChamber
 import ForMathlib.Analysis.Sobolev.CubeTrace
 import ForMathlib.Analysis.Sobolev.Weak
+import ForMathlib.Analysis.SpecialFunctions.Boltzmann
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol

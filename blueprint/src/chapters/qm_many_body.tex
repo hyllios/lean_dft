@@ -413,13 +413,80 @@
 \end{proof}
 
 \section{Thermal states}
+% B4. Statements approved by Miguel 2026-11-29 (B4 proposal), stated for any Hermitian matrix K (B4.4-B4.7 in
+% QM/Finite as Physlib candidates); the Fock-space versions take K = H - mu N.
 
 \begin{definition}[Gibbs state]\label{def:gibbs}
-  $\rho_\beta = e^{-\beta(H-\mu N)}/Z$ on $\mathcal F_M$.
+  \lean{QM.boltzmann, QM.partitionFn, QM.gibbs, QM.freeEnergy, QM.expect, QM.gibbsState,
+    QM.groundEnergy, QM.groundProj}\leanok
+  For a Hermitian $K$ (on $\mathcal F_M$: $K=H-\mu N$) and $\beta\in\mathbb R$: $Z=\operatorname{Tr}e^{-\beta K}$,
+  $\rho_\beta=e^{-\beta K}/Z$ and $F=-\beta^{-1}\log Z$, with $e^{-\beta K}$ the functional calculus of $K$.
 \end{definition}
 
-\begin{theorem}[KMS condition]\label{thm:kms}
+\begin{theorem}[Gibbs states are ensembles of eigenstates]\label{thm:gibbs-basic}
+  \lean{Matrix.IsHermitian.cfc_mulVec_of_mulVec_eq, Matrix.IsHermitian.cfc_eq_sum,
+    Matrix.IsHermitian.trace_cfc, QM.boltzmann_eq_sum, QM.partitionFn_eq_sum, QM.gibbs_eq_sum,
+    QM.partitionFn_pos, QM.trace_gibbs, QM.gibbs_isHermitian, QM.gibbs_posDef, QM.commute_gibbs}\leanok
   \uses{def:gibbs}
-  $\operatorname{Tr}\rho_\beta\, A(t) B = \operatorname{Tr}\rho_\beta\, B A(t+i\beta)$ (finite dimensions: an identity of
-  entire functions of $t$).
+  (B4.1, B4.2) In every orthonormal eigenbasis $\varphi_k$ of $K$ (energies $E_k$),
+  $\rho_\beta=\sum_kp_k|\varphi_k\rangle\langle\varphi_k|$ with $p_k=e^{-\beta E_k}/\sum_le^{-\beta E_l}$. Hence $Z>0$,
+  $\operatorname{Tr}\rho_\beta=1$, $\rho_\beta>0$ and $[\rho_\beta,K]=0$; $\rho_\beta$ is a Physlib density matrix.
 \end{theorem}
+\begin{proof}\leanok
+  $f(K)\varphi=f(E)\varphi$ for every eigenvector ($f(K)=U\,f(D)\,U^\dagger$, and $U^\dagger\varphi$ is supported on the
+  eigenvalue $E$). Two matrices that agree on a basis are equal.
+\end{proof}
+
+\begin{theorem}[Zero-temperature limit]\label{thm:gibbs-zero-temperature}
+  \lean{Real.tendsto_exp_div_sum_exp_atTop, QM.groundEnergy_eq, QM.groundProj_eq_sum, QM.trace_groundProj,
+    QM.tendsto_gibbs_atTop}\leanok
+  \uses{thm:gibbs-basic}
+  (B4.3) As $\beta\to\infty$, $\rho_\beta\to Q/\operatorname{Tr}Q$, where $Q$ is the spectral projector of the lowest
+  eigenvalue of $K$: the equal-weight ensemble over the ground space.
+\end{theorem}
+\begin{proof}\leanok
+  $e^{-\beta E_k}/\sum_le^{-\beta E_l}=e^{-\beta(E_k-E_0)}/\sum_le^{-\beta(E_l-E_0)}\to\mathbf 1_{E_k=E_0}/g$.
+\end{proof}
+
+\begin{theorem}[KMS condition]\label{thm:kms}
+  \lean{QM.heisC, Matrix.IsHermitian.exp_smul_eq, Matrix.IsHermitian.exp_smul_eq_sum, QM.boltzmann_eq_exp,
+    QM.differentiable_kms, QM.kms, QM.eq_gibbs_of_kms}\leanok
+  \uses{def:gibbs, thm:gibbs-basic}
+  (B4.4, B4.5) With $A(t)=e^{iKt}Ae^{-iKt}$ for $t\in\mathbb C$: $t\mapsto\operatorname{Tr}\rho_\beta A(t)B$ is entire and
+  $\operatorname{Tr}\rho_\beta\, A(t) B = \operatorname{Tr}\rho_\beta\, B A(t+i\beta)$. Conversely, a matrix $\rho$ with
+  $\operatorname{Tr}\rho=1$ and $\operatorname{Tr}\rho AB=\operatorname{Tr}\rho BA(i\beta)$ for all $A,B$ is $\rho_\beta$.
+\end{theorem}
+\begin{proof}\leanok
+  $e^{iK(t+i\beta)}=e^{iKt}e^{-\beta K}$ and cyclicity of the trace. Conversely, nondegeneracy of the trace pairing gives
+  $B\rho=e^{\beta K}\rho Be^{-\beta K}$ for all $B$; with $B=1$, $\rho e^{\beta K}$ commutes with every matrix, so it is a
+  scalar, and the trace fixes it.
+\end{proof}
+
+\begin{theorem}[Gibbs variational principle]\label{thm:gibbs-variational}
+  \lean{Matrix.IsHermitian.convexOn_le_dotProduct_cfc, Matrix.IsHermitian.mulVec_eq_of_strictConvexOn_eq,
+    Real.neg_log_sum_exp_le, Real.neg_log_sum_exp_eq_iff, QM.freeEnergy_le, QM.freeEnergy_gibbsState,
+    QM.freeEnergy_eq_iff, QM.cfc_log_gibbs, QM.qRelativeEnt_gibbsState,
+    QM.qRelativeEnt_gibbsState_eq_zero_iff}\leanok
+  \uses{thm:gibbs-basic}
+  (B4.6) For $\beta>0$ and every density matrix $\rho$: $\operatorname{Tr}\rho K-\beta^{-1}S(\rho)\ge F$, with equality only
+  for $\rho=\rho_\beta$; more precisely $\operatorname{Tr}\rho K-\beta^{-1}S(\rho)-F=\beta^{-1}D(\rho\|\rho_\beta)$ (Physlib's
+  von Neumann entropy and relative entropy). In particular $D(\rho\|\rho_\beta)=0$ only for $\rho=\rho_\beta$.
+\end{theorem}
+\begin{proof}\leanok
+  In an eigenbasis $\psi_i$ of $\rho$ (eigenvalues $r_i$) put $a_i=\langle\psi_i,K\psi_i\rangle$. The classical Gibbs
+  inequality gives $\beta\operatorname{Tr}\rho K-S(\rho)=\sum_ir_i(\beta a_i+\log r_i)\ge-\log\sum_ie^{-\beta a_i}$, with
+  equality iff $r_i\propto e^{-\beta a_i}$; Jensen for the strictly convex $x\mapsto e^{-\beta x}$ in the spectral
+  measure of $\psi_i$ gives $e^{-\beta a_i}\le\langle\psi_i,e^{-\beta K}\psi_i\rangle$, with equality iff $\psi_i$ is an
+  eigenvector. Summing, $\sum_ie^{-\beta a_i}\le Z$. In the equality case all $\psi_i$ are eigenvectors of $K$ and $r_i$
+  are the Boltzmann weights, so $\rho=\rho_\beta$. For the identity, $\log\rho_\beta=-\beta K-\log Z$.
+\end{proof}
+
+\begin{theorem}[Peierls--Bogoliubov inequality]\label{thm:peierls-bogoliubov}
+  \lean{QM.peierls_bogoliubov, QM.log_trace_exp_add_ge}\leanok
+  \uses{thm:gibbs-variational}
+  (B4.7) $F(K)\le F(K_0)+\operatorname{Tr}\rho_0(K-K_0)$ with $\rho_0$ the Gibbs state of $K_0$; equivalently
+  $\log\operatorname{Tr}e^{A+B}\ge\log\operatorname{Tr}e^A+\operatorname{Tr}(Be^A)/\operatorname{Tr}e^A$ for Hermitian $A,B$.
+\end{theorem}
+\begin{proof}\leanok
+  The variational principle for $K$ with the trial state $\rho_0$, and its equality case for $K_0$.
+\end{proof}

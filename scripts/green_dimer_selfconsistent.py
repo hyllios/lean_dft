@@ -1,7 +1,7 @@
 """Self-consistent second Born, GW and T-matrix for the Hubbard dimer on the Matsubara axis, measured by
 representability conditions (exploration, not a CI check).
 
-Context: docs/proposals/green-representability-2026-11.md (R4.6 follow-up), scripts/green_hubbard_dimer.py
+Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`) (R4.6 follow-up), scripts/green_hubbard_dimer.py
 (the same approximations one-shot, in pole form), scripts/gw_hubbard_atom.py (conventions).
 
 Setting: h = [[e1, -t], [-t, e2]] per spin, on-site U, N = 2, spin-restricted, inverse temperature beta,

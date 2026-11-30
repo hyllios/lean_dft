@@ -1,7 +1,7 @@
 """Hubbard rings at finite temperature: approximate Green's functions measured against V-representability
 (exploration, not a CI check).
 
-Context: docs/proposals/green-representability-2026-11.md §5g (B4.9/B4.10, L.1-L.3), Lean
+Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`) §5g (B4.9/B4.10, L.1-L.3), Lean
 QM/Green/Thermal.lean and QM/Green/LocalGreen.lean; scripts/green_dimer_selfconsistent.py (the same
 approximations on the dimer, conventions checked there against pole formulas).
 

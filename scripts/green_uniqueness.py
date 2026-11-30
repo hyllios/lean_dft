@@ -1,7 +1,7 @@
 """Uniqueness beyond the gap: pole separation and the trace-N criterion on the non-convex 4-site Hubbard
 ring (exploration, not a CI check).
 
-Context: docs/proposals/green-representability-2026-11.md, §5e (U.1-U.4), and QM/Green/Uniqueness.lean.
+Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`), §5e (U.1-U.4), and QM/Green/Uniqueness.lean.
 For a pole-separated ensemble, gamma^T is the sum of the residues of G over the hole poles S
 (QM.Green.rdm1Ens_eq_sum_res); a competitor with the same G and a pole-separated ensemble has the same h if S is
 the only set of poles whose residues have trace N (QM.Green.eq_of_pole_separated_unique). Here: the 4-site

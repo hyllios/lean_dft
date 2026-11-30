@@ -1,7 +1,7 @@
 """Hubbard dimer at half filling: exact Green's function versus HF, second Born, GW and T-matrix,
 measured by representability conditions (exploration, not a CI check).
 
-Context: docs/proposals/green-representability-2026-11.md, item R4.6, and QM/Green/HubbardDimer.lean
+Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`), item R4.6, and QM/Green/HubbardDimer.lean
 (R4.1-R4.5, symmetric dimer). Here the dimer may be asymmetric: h = [[e1, -t], [-t, e2]] per spin,
 on-site U, N = 2, zero temperature, spin-restricted.
 
