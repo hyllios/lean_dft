@@ -248,7 +248,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-103 modules, 31130 lines.
+104 modules, 31560 lines.
 
 ### `QM/`
 
@@ -301,9 +301,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.HighFrequency` | 511 | The high-frequency limit of the self-energy |
 | `QM.Green.HubbardDimer` | 888 | The Hubbard dimer |
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
-| `QM.Green.Lehmann` | 268 | The Lehmann representation |
+| `QM.Green.Lehmann` | 280 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
+| `QM.Green.RealTime` | 418 | Greater, lesser, advanced and time-ordered Green's functions |
 | `QM.Green.Representability` | 552 | Representability of the one-body Green's function |
 | `QM.Green.Residue` | 184 | Residues of finite Lehmann sums |
 | `QM.Green.SecondMoment` | 546 | The second moment of the self-energy |
@@ -1038,4 +1039,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 150891 lines of Lean.
+Total: 151321 lines of Lean.

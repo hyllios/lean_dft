@@ -33,6 +33,7 @@ import QM.Green.HubbardSigma2
 import QM.Green.Lehmann
 import QM.Green.LocalGreen
 import QM.Green.OneMode
+import QM.Green.RealTime
 import QM.Green.Representability
 import QM.Green.Residue
 import QM.Green.SecondMoment

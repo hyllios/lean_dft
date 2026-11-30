@@ -39,6 +39,63 @@
   convergence with $\int(1+s^2)^{-1}ds=\pi$), so $A=\sum_kW_k\,\delta_{\omega_k}$.
 \end{proof}
 
+% C1 (time-ordered and advanced functions): approved by Miguel 2026-11-30.
+\begin{definition}[Greater, lesser, advanced and time-ordered Green's functions]
+  \label{def:green-gtr-adv-to}
+  \lean{QM.Green.greenGtrState, QM.Green.greenLessState, QM.Green.greenAdvState, QM.Green.greenTOState,
+    QM.Green.greenAdvZ}\leanok
+  \uses{def:green-ret, thm:green-gibbs-state}
+  For a matrix $\rho$ on Fock space (a density matrix; $\rho=|\Psi\rangle\langle\Psi|$ for a pure state) and $t\in\mathbb R$:
+  $G^>_{ij}(t)=-i\operatorname{Tr}\rho\,c_i(t)c_j^\dagger$, $G^<_{ij}(t)=i\operatorname{Tr}\rho\,c_j^\dagger c_i(t)$,
+  $G^A_{ij}(t)=i\theta(-t)\operatorname{Tr}\rho\{c_i(t),c_j^\dagger\}$, and
+  $G^T_{ij}(t)=-i\operatorname{Tr}\rho\,\mathcal T c_i(t)c_j^\dagger$, that is $G^>(t)$ for $t>0$ and $G^<(t)$ for $t\le0$
+  (the fermionic sign; at $t=0$ the creation operator is put to the left). $\theta(t)$ is $1$ for $t>0$ and $0$ otherwise.
+  The advanced transform is $G^A_{ij}(z)=\int_{-\infty}^0e^{izt}G^A_{ij}(t)\,dt$ for $\operatorname{Im}z<0$.
+\end{definition}
+
+\begin{theorem}[Relations between the real-time Green's functions]
+  \label{thm:green-real-time-relations}
+  \lean{QM.Green.greenRetState_eq, QM.Green.greenAdvState_eq, QM.Green.greenTOState_eq_ret_add_less,
+    QM.Green.greenTOState_eq_adv_add_gtr, QM.Green.greenRetState_sub_greenAdvState, QM.Green.greenLessState_zero,
+    QM.Green.greenGtrState_zero_sub, QM.Green.greenAdvState_eq_star}\leanok
+  \uses{def:green-gtr-adv-to}
+  For every $\rho$ and $t$: $G^R=\theta(t)(G^>-G^<)$, $G^A=-\theta(-t)(G^>-G^<)$ and $G^T=G^R+G^<$; for $t\ne0$ also
+  $G^T=G^A+G^>$ and $G^R-G^A=G^>-G^<$. At equal times $G^<_{ij}(0)=i\gamma_{ji}$ with the one-body density matrix
+  $\gamma_{ji}=\operatorname{Tr}\rho\,c_j^\dagger c_i$, and $G^>_{ij}(0)-G^<_{ij}(0)=-i\delta_{ij}\operatorname{Tr}\rho$. If $\rho$ is Hermitian and commutes with
+  $H$ (stationary, e.g.\ an eigenstate or a Gibbs state), then $G^A_{ij}(t)=\overline{G^R_{ji}(-t)}$.
+\end{theorem}
+\begin{proof}\leanok
+  $\operatorname{Tr}\rho\{c_i(t),c_j^\dagger\}=i(G^>-G^<)$ by linearity of the trace, which gives the first five
+  relations case by case in the sign of $t$; at $t=0$ the anticommutator is $\delta_{ij}$. For the last one,
+  $\overline{\operatorname{Tr}\rho X}=\operatorname{Tr}\rho X^\dagger$ for Hermitian $\rho$, and
+  $\{c_j(-t),c_i^\dagger\}^\dagger=\{c_i,c_j^\dagger(-t)\}$; conjugating with $e^{iHt}$, which commutes with $\rho$,
+  leaves the trace unchanged and turns this into $\{c_i(t),c_j^\dagger\}$.
+\end{proof}
+
+\begin{theorem}[Lehmann representation of the greater, lesser, advanced and time-ordered functions]
+  \label{thm:lehmann-gtr-adv-to}
+  \lean{QM.Green.greenGtr_eq_sum, QM.Green.greenLess_eq_sum, QM.Green.greenAdvZ_eq_sum,
+    QM.Green.greenAdvZ_eq_conjTranspose, QM.Green.greenTO_fourier_eq_sum, QM.Green.greenGtrState_eq_sum_ens,
+    QM.Green.greenLessState_eq_sum_ens, QM.Green.greenAdvState_eq_sum_ens, QM.Green.greenTOState_eq_sum_ens}\leanok
+  \uses{def:green-gtr-adv-to, thm:lehmann, thm:green-gibbs-state}
+  Let $\Psi$ be a normalized eigenstate of $H$ with energy $E_0$, with the particle poles and weights $\omega_n,W_n$ and the
+  hole poles and weights $\omega_m,W_m$ of Theorem~\ref{thm:lehmann}. Then for all $t$
+  $G^>(t)=-i\sum_nW_ne^{-i\omega_nt}$ and $G^<(t)=i\sum_mW_me^{-i\omega_mt}$. For $\operatorname{Im}z<0$,
+  $G^A(z)=\sum_kW_k/(z-\omega_k)$, the same rational function as $G^R(z)$, and $G^A(z)=G^R(\bar z)^\dagger$. For $\eta>0$
+  and real $\omega$,
+  \[\int_{\mathbb R}e^{i\omega t-\eta|t|}G^T(t)\,dt=\sum_n\frac{W_n}{\omega-\omega_n+i\eta}+\sum_m\frac{W_m}{\omega-\omega_m-i\eta}.\]
+  For an ensemble $\rho=\sum_kw_k|\varphi_k\rangle\langle\varphi_k|$ of eigenstates (in particular a Gibbs state) each of
+  $G^>,G^<,G^A,G^T$ is the $w$-weighted sum of the eigenstate functions.
+\end{theorem}
+\begin{proof}\leanok
+  The two terms of the anticommutator are the particle and hole sums in the proof of Theorem~\ref{thm:lehmann}, valid
+  for all $t$. For $t<0$, $G^A=-(G^>-G^<)=i\sum_kW_ke^{-i\omega_kt}$, and
+  $\int_{-\infty}^0e^{i(z-\omega)t}\,dt=1/(i(z-\omega))$ for $\operatorname{Im}z<0$. The adjoint form follows because each
+  $W_k$ is Hermitian. For $G^T$, split $\mathbb R$ at $0$: on $t>0$ the integrand is
+  $-i\sum_nW_ne^{(i(\omega-\omega_n)-\eta)t}$, on $t\le0$ it is $i\sum_mW_me^{(i(\omega-\omega_m)+\eta)t}$, and both
+  exponential integrals converge. The ensemble statements are linearity of the trace.
+\end{proof}
+
 \begin{definition}[Free Green's function]\label{def:green-free}
   \lean{QM.Green.greenFree, QM.Green.greenFree_eq_sum}\leanok
   % Approved by Miguel 2026-11-29 (git show d152c4d:docs/proposals/green-representability-2026-11.md, D1).

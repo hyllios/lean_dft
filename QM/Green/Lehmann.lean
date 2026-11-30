@@ -150,36 +150,48 @@ noncomputable def lehmannWeight {H : FockOp M} (hH : H.IsHermitian) (Ψ : Fock M
   | .inr m => fun i j => inner ℂ Ψ (creOp j (hH.eigenvectorBasis m)) *
       inner ℂ (hH.eigenvectorBasis m) (annOp i Ψ)
 
+/-- The particle part of the Lehmann expansion: for an eigenstate `Ψ` and all `t`,
+`⟨Ψ, c_i(t) c_j† Ψ⟩ = Σ_n W_n,ij e^{-iω_n t}`. -/
+lemma inner_heis_mul_creOp_eq_sum {H : FockOp M} (hH : H.IsHermitian) {Ψ : Fock M} {E₀ : ℝ}
+    (hΨ : toFockCLM H Ψ = (E₀ : ℂ) • Ψ) (i j : Fin M) (t : ℝ) :
+    inner ℂ Ψ ((heis H t (annOp i) * creOp j) Ψ) =
+      ∑ n, lehmannWeight hH Ψ (.inl n) i j *
+        Complex.exp (-I * (lehmannPole hH E₀ (.inl n) : ℂ) * t) := by
+  change inner ℂ Ψ (evol H (-t) (annOp i (evol H t (creOp j Ψ)))) = _
+  rw [inner_evol_of_eigen hH hΨ, inner_annOp, inner_evol_eq_sum hH, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  simp only [lehmannWeight, lehmannPole]
+  rw [← inner_annOp]
+  have : Complex.exp (-(-(t : ℝ) : ℂ) * I * E₀) * Complex.exp (-(t : ℂ) * I * hH.eigenvalues n) =
+      Complex.exp (-I * ((hH.eigenvalues n - E₀ : ℝ) : ℂ) * t) := by
+    rw [← Complex.exp_add]; push_cast; ring_nf
+  rw [← this]; push_cast; ring_nf
+
+/-- The hole part of the Lehmann expansion: for an eigenstate `Ψ` and all `t`,
+`⟨Ψ, c_j† c_i(t) Ψ⟩ = Σ_m W_m,ij e^{-iω_m t}`. -/
+lemma inner_creOp_mul_heis_eq_sum {H : FockOp M} (hH : H.IsHermitian) {Ψ : Fock M} {E₀ : ℝ}
+    (hΨ : toFockCLM H Ψ = (E₀ : ℂ) • Ψ) (i j : Fin M) (t : ℝ) :
+    inner ℂ Ψ ((creOp j * heis H t (annOp i)) Ψ) =
+      ∑ m, lehmannWeight hH Ψ (.inr m) i j *
+        Complex.exp (-I * (lehmannPole hH E₀ (.inr m) : ℂ) * t) := by
+  change inner ℂ Ψ (creOp j (evol H (-t) (annOp i (evol H t Ψ)))) = _
+  rw [inner_creOp, evol_apply_of_eigen hΨ, map_smul, inner_evol_eq_sum hH, Finset.sum_congr rfl]
+  intro m _
+  simp only [lehmannWeight, lehmannPole]
+  rw [inner_smul_right, ← inner_creOp]
+  have : Complex.exp (-(-(t : ℝ) : ℂ) * I * hH.eigenvalues m) * Complex.exp (-(t : ℂ) * I * E₀) =
+      Complex.exp (-I * ((E₀ - hH.eigenvalues m : ℝ) : ℂ) * t) := by
+    rw [← Complex.exp_add]; push_cast; ring_nf
+  rw [← this]; push_cast; ring_nf
+
 /-- **The Lehmann representation in time**:
 `G^R_ij(t) = -i Σ_k W_k,ij e^{-iω_k t}` for `t > 0`. -/
 theorem greenRet_eq_sum {H : FockOp M} (hH : H.IsHermitian) {Ψ : Fock M} {E₀ : ℝ}
     (hΨ : toFockCLM H Ψ = (E₀ : ℂ) • Ψ) (i j : Fin M) {t : ℝ} (ht : 0 < t) :
     greenRet H Ψ i j t = -I * ∑ k, lehmannWeight hH Ψ k i j *
       Complex.exp (-I * (lehmannPole hH E₀ k : ℂ) * t) := by
-  have hT1 : inner ℂ Ψ (evol H (-t) (annOp i (evol H t (creOp j Ψ)))) =
-      ∑ n, lehmannWeight hH Ψ (.inl n) i j *
-        Complex.exp (-I * (lehmannPole hH E₀ (.inl n) : ℂ) * t) := by
-    rw [inner_evol_of_eigen hH hΨ, inner_annOp, inner_evol_eq_sum hH, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun n _ => ?_
-    simp only [lehmannWeight, lehmannPole]
-    rw [← inner_annOp]
-    have : Complex.exp (-(-(t : ℝ) : ℂ) * I * E₀) * Complex.exp (-(t : ℂ) * I * hH.eigenvalues n) =
-        Complex.exp (-I * ((hH.eigenvalues n - E₀ : ℝ) : ℂ) * t) := by
-      rw [← Complex.exp_add]; push_cast; ring_nf
-    rw [← this]; push_cast; ring_nf
-  have hT2 : inner ℂ Ψ (creOp j (evol H (-t) (annOp i (evol H t Ψ)))) =
-      ∑ m, lehmannWeight hH Ψ (.inr m) i j *
-        Complex.exp (-I * (lehmannPole hH E₀ (.inr m) : ℂ) * t) := by
-    rw [inner_creOp, evol_apply_of_eigen hΨ, map_smul, inner_evol_eq_sum hH, Finset.sum_congr rfl]
-    intro m _
-    simp only [lehmannWeight, lehmannPole]
-    rw [inner_smul_right, ← inner_creOp]
-    have : Complex.exp (-(-(t : ℝ) : ℂ) * I * hH.eigenvalues m) * Complex.exp (-(t : ℂ) * I * E₀) =
-        Complex.exp (-I * ((E₀ - hH.eigenvalues m : ℝ) : ℂ) * t) := by
-      rw [← Complex.exp_add]; push_cast; ring_nf
-    rw [← this]; push_cast; ring_nf
-  rw [greenRet, ite_eq_left ht, Fintype.sum_sum_type, ← hT1, ← hT2, ← inner_add_right]
-  simp only [heis, _root_.add_apply, mul_apply_eq_comp]
+  rw [greenRet, ite_eq_left ht, _root_.add_apply, inner_add_right,
+    inner_heis_mul_creOp_eq_sum hH hΨ, inner_creOp_mul_heis_eq_sum hH hΨ, Fintype.sum_sum_type]
 
 /-- The Fourier–Laplace transform of a finite sum of oscillations: if
 `G^R_ij(t) = -i Σ_k w_k e^{-iω_k t}` for `t > 0`, then `G_ij(z) = Σ_k w_k / (z - ω_k)`

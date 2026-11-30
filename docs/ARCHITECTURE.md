@@ -64,7 +64,8 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
    Gibbs states, the KMS condition and the Gibbs variational principle for any Hermitian matrix (`Gibbs` → `KMS` →
    `GibbsVariational`).
 5. `ManyBody`: configurations, Fock space, Slater determinants, quasi-free states and Wick, RDMs, Hartree–Fock, spin-½ fermions.
-6. `Green` (imports `ManyBody`): the Lehmann representation and the spectral function.
+6. `Green` (imports `ManyBody`): the Lehmann representation and the spectral function; retarded, advanced, greater,
+   lesser and time-ordered functions of a density matrix (`RealTime`).
 
 ## `DFT/Scope`
 
