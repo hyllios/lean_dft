@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-104 modules, 19217 lines.
+105 modules, 19586 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -24,6 +24,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Hardy` | 369 | Hardy's inequality |
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 
 ### `ForMathlib/Analysis/Calculus/`
@@ -1039,4 +1040,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 151321 lines of Lean.
+Total: 151690 lines of Lean.

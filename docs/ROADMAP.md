@@ -151,6 +151,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   analytic-vector theorem and Weyl's criterion.
 - E3 🟡 Hardy inequality; Kato–Rellich; **self-adjointness of atomic and molecular Hamiltonians** (flagship, Kato's
   theorem). Statements approved 2026-11-30: `blueprint/src/chapters/qm_continuum.tex`; plan in §6.7.
+  Done: stage 1, Hardy's inequality for `d ≥ 3` (`ForMathlib/Analysis/Hardy`).
 - E4 ⬜ Min–max principle; HVZ (later).
 - E5 ⬜ Lieb–Thirring, Lieb–Oxford, Thomas–Fermi (connects to the Lieb–Oxford project).
 - E6 ⬜ Integration on spheres in ℝ³ (semiclassical-xc, A4++) → Mathlib.

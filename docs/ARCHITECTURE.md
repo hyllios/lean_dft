@@ -44,6 +44,7 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
 | `Analysis/ODE`, `Analysis/SturmLiouville` | linear ODEs; the Dirichlet problem, Green function and Green operator on `[0, 1]`, Sturm facts |
 | `Analysis/Sobolev` | weak derivatives in the plane, traces of coordinate primitives on the cube, sections of ordering chambers |
 | `Analysis/PoissonKernel` | the Poisson kernel is an approximate identity |
+| `Analysis/Hardy` | Hardy's inequality `∫ ‖f‖²/‖x‖² ≤ (2/(d−2))² ∫ ‖∇f‖²` for Schwartz functions on `ℝ^d`, `d ≥ 3` |
 | `Basic/Real/Sign` | `Real.sign` facts used for the weak derivative of `|f|` |
 | `LinearAlgebra/Matrix` | Cauchy–Binet |
 | `MeasureTheory/UnitCube` | `cubeVolume`, `productVolume` on `(0, 1)^d`; orthonormality and Parseval for product families |

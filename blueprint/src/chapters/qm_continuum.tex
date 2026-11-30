@@ -14,11 +14,24 @@ space $H^2$ and bounded below. The route is Hardy's inequality, the relative bou
 respect to the Laplacian, and the Kato--Rellich theorem.
 
 \begin{theorem}[Hardy's inequality]\label{thm:hardy}
-  % ForMathlib/Analysis/Hardy.lean: `hardy_inequality`, `integrable_norm_sq_div_norm_sq`.
+  \lean{SchwartzMap.hardy_inequality, SchwartzMap.integrable_norm_sq_div_norm_sq,
+    SchwartzMap.hardy_inequality_regularized}\leanok
+  % Proved for Schwartz functions with values in any real inner product space F (F = ℂ is the case approved).
   Let $d\ge3$ and let $f$ be a Schwartz function on $\mathbb R^d$ with values in $\mathbb C$. Then $|f(x)|^2/|x|^2$ is
   integrable and
   \[\int_{\mathbb R^d}\frac{|f(x)|^2}{|x|^2}\,dx\le\Bigl(\frac{2}{d-2}\Bigr)^2\int_{\mathbb R^d}\sum_{i=1}^d|\partial_if(x)|^2\,dx.\]
 \end{theorem}
+\begin{proof}\leanok
+  For $\varepsilon>0$ let $q=|x|^2+\varepsilon^2$ and $w_i=x_i/q$, so that
+  $\sum_i\partial_iw_i=d/q-2|x|^2/q^2\ge(d-2)/q$. Integrating by parts in each coordinate against $g=|f|^2$, with
+  $\partial_ig=2\operatorname{Re}\bar f\partial_if$,
+  \[(d-2)\int\frac gq\le\sum_i\int g\,\partial_iw_i=-\int\sum_i\partial_ig\,w_i.\]
+  Pointwise, with $S=\sum_i|x_i||\partial_if|$ and $G=\sum_i|\partial_if|^2$, Cauchy--Schwarz gives
+  $S^2\le|x|^2G\le qG$, and $2ab\le ta^2+b^2/t$ gives
+  $-\sum_i\partial_ig\,w_i\le2|f|S/q\le t\,g/q+G/t$. With $t=(d-2)/2$ this yields
+  $\int g/q\le(2/(d-2))^2\int G$. As $\varepsilon\to0$, $g/q\to g/|x|^2$ for $x\ne0$, and Fatou's lemma gives the
+  integrability and the inequality.
+\end{proof}
 
 \begin{theorem}[The kinetic energy is essentially self-adjoint]\label{thm:kinetic-esa}
   % QM/Schrodinger/Kinetic.lean: `kineticOperator_isEssentiallySelfAdjoint`, `kineticOperator_closure_eq`,
