@@ -47,6 +47,21 @@ theorem ke_norm_contOfCoeff_le {ρ : Fn D} (hρ : Summable ρ) (x : UnitAddTorus
   exact (norm_tsum_le_tsum_norm hs).trans
     (Summable.tsum_le_tsum hle hs (summable_norm_iff.mpr hρ))
 
+/-- A square-summable coefficient sequence is bounded: `|ĝ(m)| ≤ 1 + ∑ₙ |ĝ(n)|²`. -/
+theorem norm_le_one_add_tsum {g : Fn D} (hg : MemL2 g) (m : Mom D) :
+    ‖g m‖ ≤ 1 + ∑' n, ‖g n‖ ^ 2 := by
+  have h1 : ‖g m‖ ^ 2 ≤ ∑' n, ‖g n‖ ^ 2 :=
+    (show Summable fun n => ‖g n‖ ^ 2 from hg).le_tsum m (fun n _ => sq_nonneg _)
+  nlinarith [sq_nonneg (‖g m‖ - 1), norm_nonneg (g m)]
+
+/-- `∑_q ρ̂(q) ĝ(n - q)` converges absolutely for summable `ρ̂` and square-summable `ĝ`. -/
+theorem summable_mul_sub {ρ g : Fn D} (hρ : Summable ρ) (hg : MemL2 g) (n : Mom D) :
+    Summable fun q => ρ q * g (n - q) := by
+  refine Summable.of_norm_bounded
+    ((summable_norm_iff.mpr hρ).mul_right (1 + ∑' n, ‖g n‖ ^ 2)) (fun q => ?_)
+  rw [norm_mul]
+  exact mul_le_mul_of_nonneg_left (norm_le_one_add_tsum hg _) (norm_nonneg _)
+
 /-- **Young's inequality** `‖f̂ ⋆ ĝ‖₂ ≤ ‖f̂‖₁ ‖ĝ‖₂`, through Parseval for the product. -/
 theorem ke_young {ρ : Fn D} (hρ : Summable ρ) {g : Fn D} (hg : MemL2 g) :
     MemL2 (keConv ρ g) ∧ normL2Sq (keConv ρ g) ≤ (∑' q, ‖ρ q‖) ^ 2 * normL2Sq g := by

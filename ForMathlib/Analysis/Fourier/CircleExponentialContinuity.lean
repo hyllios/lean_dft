@@ -3,7 +3,10 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingGaugeTime
+import ForMathlib.Analysis.Fourier.TorusSobolevWeak
+import ForMathlib.Analysis.Fourier.CircleExponential
+import ForMathlib.Analysis.Fourier.TorusSobolevCurves
+import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
 # Strong spatial regularity of the evolving one-body phase
@@ -16,43 +19,6 @@ Its Fourier product rule then gives strong H² continuity of the exponential.
 namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
-
-private theorem profile_bound_one : ∃ C : ℝ, ∀ f : Fn 1, MemHs 1 f →
-    ‖gaugeProfile f‖^2 ≤ C * normHsSq 1 f := by
-  let w (k : Mom 1) := 1 + kSq k
-  have pos k : 0 < w k := bracket_pos k
-  have sw : Summable fun k => (w k)⁻¹ := by
-    simpa only [w,Real.rpow_neg_one] using summable_bracket_rpow_neg (D := 1) (σ := 1) (by norm_num)
-  refine ⟨∑' k, (w k)⁻¹,fun f hf => ?_⟩
-  have s1 : Summable fun k => (1 / √(w k))^2 := sw.congr fun k => by
-    rw [div_pow,Real.sq_sqrt (pos k).le,one_pow,one_div]
-  have s2 : Summable fun k => (√(w k)*‖f k‖)^2 := hf.congr fun k => by
-    simp only [mul_pow,Real.sq_sqrt (pos k).le,w,pow_one]
-  have cs := (ForMathlib.summable_mul_and_tsum_mul_sq_le (f := fun k => 1 / √(w k))
-    (g := fun k => √(w k)*‖f k‖) (fun k => by positivity) (fun k => by positivity) s1 s2).2
-  have cancel k : 1 / √(w k) * (√(w k)*‖f k‖) = ‖f k‖ := by
-    field_simp [(Real.sqrt_pos.mpr (pos k)).ne']
-  simp only [cancel] at cs
-  have ea k : (1 / √(w k))^2 = (w k)⁻¹ := by rw [div_pow,Real.sq_sqrt (pos k).le,one_pow,one_div]
-  have eb k : (√(w k)*‖f k‖)^2 = (1+kSq k^1)*‖f k‖^2 := by
-    rw [mul_pow,Real.sq_sqrt (pos k).le,pow_one]
-  rw [tsum_congr ea,tsum_congr eb] at cs
-  have le : ‖gaugeProfile f‖ ≤ ∑' k, ‖f k‖ :=
-    (gaugeProfile f).norm_le (tsum_nonneg fun _ => norm_nonneg _) |>.mpr
-      (ke_norm_contOfCoeff_le (summable_norm_H1 hf).of_norm)
-  exact (pow_le_pow_left₀ (norm_nonneg _) le 2).trans cs
-
-theorem gaugeProfile_cont_one {f : ℝ → Fn 1} {T : ℝ} (hf : ContHs 1 f T) :
-    ContinuousOn (fun t => gaugeProfile (f t)) (Icc 0 T) := by
-  obtain ⟨C,b⟩ := profile_bound_one
-  intro t ht
-  apply tendsto_iff_norm_sub_tendsto_zero.mpr
-  apply (tendsto_sq_zero_iff fun _ => norm_nonneg _).mp
-  apply squeeze_zero' (Eventually.of_forall fun _ => sq_nonneg _) _
-    (by simpa using (hf.2 t ht).const_mul C)
-  filter_upwards [self_mem_nhdsWithin] with u hu
-  rw [← gaugeProfile_sub (summable_norm_H1 (hf.1 u hu)).of_norm (summable_norm_H1 (hf.1 t ht)).of_norm]
-  exact b _ ((hf.1 u hu).sub (hf.1 t ht))
 
 private theorem product_time {f g : ℝ → Fn 1} {T : ℝ} (hf : ContHs 1 f T) (hg : ContHs 1 g T) :
     ContHs 1 (fun t => product (f t) (g t)) T := by

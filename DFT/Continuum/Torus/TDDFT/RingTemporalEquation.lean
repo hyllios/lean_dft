@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.RingLaboratoryEquation
-import DFT.Continuum.Torus.TDDFT.RingGaugeKinetic
+import QM.ManyBody.Torus.RingGaugeKinetic
 
 /-!
 # The minimally coupled Schrödinger equation in temporal gauge

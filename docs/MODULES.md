@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-92 modules, 17355 lines.
+102 modules, 18831 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -52,20 +52,28 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Fourier.CircleExponential` | 84 | Weak spatial derivative of a ring gauge phase |
+| `ForMathlib.Analysis.Fourier.CircleExponentialContinuity` | 146 | Strong spatial regularity of the evolving one-body phase |
+| `ForMathlib.Analysis.Fourier.CircleProduct` | 206 | Multiplication in H¹ on the circle |
+| `ForMathlib.Analysis.Fourier.CircleProfile` | 162 | Continuous Fourier profiles on the unit circle |
+| `ForMathlib.Analysis.Fourier.CircleTranslation` | 117 | Translations of scalar fields on the unit circle |
 | `ForMathlib.Analysis.Fourier.CubicLatticeConvolution` | 221 | The convolution of two powers on the cubic lattice |
 | `ForMathlib.Analysis.Fourier.TorusCoeff` | 138 | Square-summable coefficient sequences are `L²` functions on the torus |
 | `ForMathlib.Analysis.Fourier.TorusContinuous` | 178 | Continuous functions on the torus with summable Fourier coefficients |
-| `ForMathlib.Analysis.Fourier.TorusConvolution` | 77 | Convolution of Fourier coefficients on the torus and Young's inequality |
+| `ForMathlib.Analysis.Fourier.TorusConvolution` | 92 | Convolution of Fourier coefficients on the torus and Young's inequality |
 | `ForMathlib.Analysis.Fourier.TorusDeriv` | 566 | Weak derivatives on the torus |
 | `ForMathlib.Analysis.Fourier.TorusDivergenceParts` | 44 | The torus divergence paired with an H¹ test |
+| `ForMathlib.Analysis.Fourier.TorusFrequency` | 71 | Frequencies on the unit torus |
 | `ForMathlib.Analysis.Fourier.TorusL1` | 118 | Uniqueness of Fourier coefficients for integrable functions on the torus |
 | `ForMathlib.Analysis.Fourier.TorusMomenta` | 404 | Momentum labels on the torus: `kSq`, `kDot` and relabellings of `(ℤ^D)^N` |
-| `ForMathlib.Analysis.Fourier.TorusMul` | 139 | Fourier coefficients of products on the torus |
+| `ForMathlib.Analysis.Fourier.TorusMul` | 163 | Fourier coefficients of products on the torus |
 | `ForMathlib.Analysis.Fourier.TorusPerm` | 85 | Permuting the coordinates of the torus |
 | `ForMathlib.Analysis.Fourier.TorusPosition` | 142 | From Fourier coefficients to functions on the torus |
+| `ForMathlib.Analysis.Fourier.TorusPrimitive` | 243 | The mean-zero periodic primitive on the unit circle |
 | `ForMathlib.Analysis.Fourier.TorusReflect` | 55 | Reflection `y ↦ -y` on the torus, and finitely supported coefficients |
 | `ForMathlib.Analysis.Fourier.TorusSobolev` | 500 | Sobolev spaces on the torus in Fourier coefficients |
-| `ForMathlib.Analysis.Fourier.TorusSobolevBounds` | 375 | Bounds in the torus Sobolev spaces |
+| `ForMathlib.Analysis.Fourier.TorusSobolevBounds` | 420 | Bounds in the torus Sobolev spaces |
+| `ForMathlib.Analysis.Fourier.TorusSobolevCurves` | 231 | Sobolev regularity of moving coordinate changes |
 | `ForMathlib.Analysis.Fourier.TorusSobolevRealExp` | 143 | Sobolev classes on the torus with real exponents |
 | `ForMathlib.Analysis.Fourier.TorusSobolevTime` | 117 | Time limits in the weak-derivative Sobolev norm on the torus |
 | `ForMathlib.Analysis.Fourier.TorusSobolevWeak` | 264 | `H^s` on the torus via weak derivatives |
@@ -73,6 +81,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.TorusSobolevWeakLimit` | 210 | Weak limits in the time-integrated Sobolev space of the torus |
 | `ForMathlib.Analysis.Fourier.TorusTestCoeff` | 190 | Test functions on the torus: Fourier coefficients and pairing with `L¹` functions |
 | `ForMathlib.Analysis.Fourier.TorusTruncatedSymbol` | 155 | The truncated symbol `b_M(P) = min(\|P\|², M²)` |
+| `ForMathlib.Analysis.Fourier.TorusWeakProduct` | 70 | A weak product rule for position-space states on the torus |
 
 ### `ForMathlib/Analysis/InnerProductSpace/`
 
@@ -104,6 +113,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Normed.WeightedMatrixInterpolation` | 211 | Interpolation of weighted Euclidean matrix bounds |
 | `ForMathlib.Analysis.Normed.WeightedWeakContinuity` | 122 | Weak limits of bounded weighted square-summable coefficients |
 
+### `ForMathlib/Analysis/Normed/Lp/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Analysis.Normed.Lp.Derivative` | 49 | Coordinate derivatives of square-summable sequences |
+
 ### `ForMathlib/Analysis/ODE/`
 
 | Module | Lines | Content |
@@ -134,7 +149,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 657 | Elementary real and complex inequalities |
+| `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 670 | Elementary real and complex inequalities |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
 
@@ -231,7 +246,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-92 modules, 28985 lines.
+99 modules, 29984 lines.
 
 ### `QM/`
 
@@ -326,7 +341,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Bilinear` | 481 | Lemma 3.3 of Lauritsen–Lewin–Oldenburg: the asymmetric bilinear density bound |
 | `QM.ManyBody.Torus.ContinuityEq` | 439 | The continuity equation `∂ₜρ_Ψ = -∇·j_Ψ` |
 | `QM.ManyBody.Torus.CurrentFlux` | 83 | Current flux and its mixed marginal in position space |
-| `QM.ManyBody.Torus.Defs` | 186 | `N`-body quantum mechanics on the torus in momentum space |
+| `QM.ManyBody.Torus.Defs` | 193 | `N`-body quantum mechanics on the torus in momentum space |
 | `QM.ManyBody.Torus.ForceBalance` | 801 | Toward the force balance: uniqueness, exchange symmetry and the commutator with `H_W` |
 | `QM.ManyBody.Torus.InitialDensityRegularity` | 253 | A normalized initial state whose density is outside H⁴ |
 | `QM.ManyBody.Torus.MixedWeakContinuity` | 48 | Weak time continuity in the mixed many-body space |
@@ -334,7 +349,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.OneParticleKinetic` | 117 | Kinetic energy of the illustrative one-particle model |
 | `QM.ManyBody.Torus.OneParticlePolar` | 203 | Local hydrodynamic coordinates for a one-particle wavefunction |
 | `QM.ManyBody.Torus.OneParticleRegularity` | 45 | One-particle weighted energy domain |
-| `QM.ManyBody.Torus.Operators` | 787 | Operator facts shared by the energy steps: pairings, one-body products, `V_ee`, `H₀` |
+| `QM.ManyBody.Torus.Operators` | 811 | Operator facts shared by the energy steps: pairings, one-body products, `V_ee`, `H₀` |
 | `QM.ManyBody.Torus.PaperCurrentFlux` | 93 | The mixed-current cancellation in Lemma 3.11 |
 | `QM.ManyBody.Torus.PositionBilinear` | 73 | The complex one-particle marginal |
 | `QM.ManyBody.Torus.PositionN` | 125 | `N`-body wavefunctions as functions on the torus `Λ^N` |
@@ -343,8 +358,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.RealCurrent` | 322 | The current as a function on `Λ` and its divergence |
 | `QM.ManyBody.Torus.RealDensity` | 249 | The one-body density as a function on `Λ` |
 | `QM.ManyBody.Torus.RealSobolev` | 295 | `N`-body Sobolev spaces, the kinetic energy and `H¹₂` in position space |
-| `QM.ManyBody.Torus.RealSolution` | 322 | Solutions of the time-dependent Schrödinger equation in position space |
+| `QM.ManyBody.Torus.RealSolution` | 306 | Solutions of the time-dependent Schrödinger equation in position space |
 | `QM.ManyBody.Torus.RealVee` | 476 | The interaction in position space |
+| `QM.ManyBody.Torus.RingGauge` | 108 | Spatial gauge transformations on the many-body ring |
+| `QM.ManyBody.Torus.RingGaugeCurrent` | 152 | The physical current under a spatial gauge transformation |
+| `QM.ManyBody.Torus.RingGaugeDomain` | 109 | Strong H² continuity of the many-body temporal-gauge trajectory |
+| `QM.ManyBody.Torus.RingGaugeKinetic` | 127 | Weak spatial derivatives under a change of vector potential |
+| `QM.ManyBody.Torus.RingGaugeSobolev` | 193 | Spatial regularity under multiplication by one-particle ring fields |
+| `QM.ManyBody.Torus.RingGaugeTime` | 154 | Time differentiation of the periodic gauge phase |
+| `QM.ManyBody.Torus.RingTranslation` | 141 | Simultaneous translation of an interacting ring |
 | `QM.ManyBody.Torus.SobolevRealExp` | 47 | `N`-body Sobolev classes with real exponents |
 | `QM.ManyBody.Torus.SobolevTime` | 54 | Continuity in the many-body weak-derivative norm |
 | `QM.ManyBody.Torus.SpectralResolvent` | 239 | A large real shift of the interacting Hamiltonian on the torus |
@@ -362,7 +384,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-487 modules, 102824 lines.
+476 modules, 100534 lines.
 
 ### `DFT/Continuum/Box/`
 
@@ -623,9 +645,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.FullSpectralSquareRoot` | 221 | The square root on the full many-body Hilbert space |
 | `DFT.Continuum.Torus.TDDFT.FullStressBound` | 211 | Asymmetric real-exponent bound for the bilinear force stress |
 | `DFT.Continuum.Torus.TDDFT.FullStressPosition` | 145 | Physical interpretation of the asymmetric force estimate |
-| `DFT.Continuum.Torus.TDDFT.KrhoEstimate` | 431 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, estimates: the `H²` bound for `K_ρ` on mean-zero `H²` |
+| `DFT.Continuum.Torus.TDDFT.KrhoEstimate` | 357 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, estimates: the `H²` bound for `K_ρ` on mean-zero `H²` |
 | `DFT.Continuum.Torus.TDDFT.KrhoExist` | 399 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, existence: `K_ρ` maps mean-zero `H²` onto mean-zero `L²` |
-| `DFT.Continuum.Torus.TDDFT.KrhoUnique` | 280 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, uniqueness: `K_ρ` is injective on mean-zero functions |
+| `DFT.Continuum.Torus.TDDFT.KrhoUnique` | 250 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, uniqueness: `K_ρ` is injective on mean-zero functions |
 | `DFT.Continuum.Torus.TDDFT.LimitEnergyContinuity` | 77 | The limiting energy in the proof of Lemma 3.12 |
 | `DFT.Continuum.Torus.TDDFT.Main` | 250 | Theorem 2.6 of Lauritsen–Lewin–Oldenburg |
 | `DFT.Continuum.Torus.TDDFT.ModelClassicalRate` | 171 | The H³ energy derivative of the one-particle model |
@@ -635,7 +657,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.ModelGradientCounterexample` | 278 | Failure of the kinetic-energy bound for the squared gradient in TeX 546 -/ |
 | `DFT.Continuum.Torus.TDDFT.ModelGradientPosition` | 69 | Physical squared gradient of the one-particle wavefunction |
 | `DFT.Continuum.Torus.TDDFT.ModelHighEnergy` | 114 | Dissipation at order three for the illustrative model |
-| `DFT.Continuum.Torus.TDDFT.NLSEnergy` | 270 | Lemma 3.11, the energy step: the former analytic input `nls_energy` |
+| `DFT.Continuum.Torus.TDDFT.NLSEnergy` | 255 | Lemma 3.11, the energy step: the former analytic input `nls_energy` |
 | `DFT.Continuum.Torus.TDDFT.NLSEnergyBound` | 440 | The three estimates in the energy inequality of Lemma 3.11 |
 | `DFT.Continuum.Torus.TDDFT.NLSEnergyComm` | 247 | The commutator of `-Δ` with a one-body potential, and the current |
 | `DFT.Continuum.Torus.TDDFT.NLSEnergyLip` | 729 | Lemma 3.5 (3.3) at `s = 0`, weaker form: `‖V_Ψ - V_Ψ̃‖₂ ≤ C ‖Ψ - Ψ̃‖_{H¹}` |
@@ -682,7 +704,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.PositionEllipticDual` | 81 | Elliptic transposition at the lower endpoint of Lemma 3.2 |
 | `DFT.Continuum.Torus.TDDFT.PositionForce` | 145 | The force source as a distribution on smooth periodic tests |
 | `DFT.Continuum.Torus.TDDFT.PositionInteractionStress` | 193 | The pair-interaction contribution to the force |
-| `DFT.Continuum.Torus.TDDFT.PositionMain` | 283 | Theorem 2.6 in position space |
+| `DFT.Continuum.Torus.TDDFT.PositionMain` | 268 | Theorem 2.6 in position space |
 | `DFT.Continuum.Torus.TDDFT.PositionMixedTime` | 95 | Continuity in the physical mixed Sobolev norm |
 | `DFT.Continuum.Torus.TDDFT.PositionMomentum` | 204 | Total-momentum multipliers on the configuration torus |
 | `DFT.Continuum.Torus.TDDFT.PositionNonlinear` | 115 | Position-space equations for the nonlinear potentials |
@@ -694,73 +716,62 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.Regularity` | 496 | Lemma 3.12: density-reproducing solutions lie in `C⁰([0,T]; H¹₂)` |
 | `DFT.Continuum.Torus.TDDFT.RegularityDeriv` | 495 | Lemma 3.8: the regularized energy propagation |
 | `DFT.Continuum.Torus.TDDFT.RegularityEnergy` | 413 | The regularized energy `E₂^M` along a solution (proof of Lemma 3.12, first part) |
-| `DFT.Continuum.Torus.TDDFT.RegularityOps` | 165 | Tools for Lemma 3.12: multiplication by `g(P)` and `H₀ + K` |
+| `DFT.Continuum.Torus.TDDFT.RegularityOps` | 154 | Tools for Lemma 3.12: multiplication by `g(P)` and `H₀ + K` |
 | `DFT.Continuum.Torus.TDDFT.RegularityReal` | 354 | Rearrangements for Lemma 3.8 |
 | `DFT.Continuum.Torus.TDDFT.RegularitySum` | 375 | Summation bounds for Lemma 3.8 |
 | `DFT.Continuum.Torus.TDDFT.RegularitySymbol` | 142 | The symbol estimates of Lemma 3.8 (regularized energy propagation) |
-| `DFT.Continuum.Torus.TDDFT.RingCirculation` | 342 | Total momentum and the constant current mode |
+| `DFT.Continuum.Torus.TDDFT.RingCirculation` | 328 | Total momentum and the constant current mode |
 | `DFT.Continuum.Torus.TDDFT.RingCompactness` | 147 | Compactness of the coupled ring trajectories |
-| `DFT.Continuum.Torus.TDDFT.RingComparisonEnergy` | 53 | Difference energy for two uniform-gauge current representations |
-| `DFT.Continuum.Torus.TDDFT.RingCompatibleState` | 109 | Laboratory evolution from the prescribed physical initial state |
-| `DFT.Continuum.Torus.TDDFT.RingCurrent` | 164 | Prescribing a physical current on the unit ring |
-| `DFT.Continuum.Torus.TDDFT.RingCurrentDefect` | 92 | The kinetic commutator for equal physical currents |
+| `DFT.Continuum.Torus.TDDFT.RingComparisonEnergy` | 52 | Difference energy for two uniform-gauge current representations |
+| `DFT.Continuum.Torus.TDDFT.RingCompatibleState` | 95 | Laboratory evolution from the prescribed physical initial state |
+| `DFT.Continuum.Torus.TDDFT.RingCurrent` | 140 | Prescribing a physical current on the unit ring |
+| `DFT.Continuum.Torus.TDDFT.RingCurrentDefect` | 91 | The kinetic commutator for equal physical currents |
 | `DFT.Continuum.Torus.TDDFT.RingCutoffBounds` | 90 | Uniform time-derivative bounds on the projected ring flow |
 | `DFT.Continuum.Torus.TDDFT.RingCutoffExistence` | 112 | Continuation of the coupled ring cutoff equations |
 | `DFT.Continuum.Torus.TDDFT.RingCutoffFamily` | 99 | A uniformly controlled sequence of actual ring approximations |
 | `DFT.Continuum.Torus.TDDFT.RingCutoffField` | 202 | The ring Galerkin field satisfies the Picard conditions |
 | `DFT.Continuum.Torus.TDDFT.RingCutoffSolutions` | 89 | Normalized ring approximations on a common interval |
-| `DFT.Continuum.Torus.TDDFT.RingData` | 59 | Density induced by a prescribed ring current |
+| `DFT.Continuum.Torus.TDDFT.RingData` | 60 | Density induced by a prescribed ring current |
 | `DFT.Continuum.Torus.TDDFT.RingDriftEnergy` | 192 | Energy of the difference of two uniform drifts |
-| `DFT.Continuum.Torus.TDDFT.RingDrive` | 307 | The force divided by the density on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingDriveContinuity` | 159 | Dependence of the drive on a varying prescribed density |
+| `DFT.Continuum.Torus.TDDFT.RingDrive` | 272 | The force divided by the density on the ring |
+| `DFT.Continuum.Torus.TDDFT.RingDriveContinuity` | 112 | Dependence of the drive on a varying prescribed density |
 | `DFT.Continuum.Torus.TDDFT.RingExistence` | 66 | Existence of a representing temporal vector potential on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingExponentialContinuity` | 180 | Strong spatial regularity of the evolving one-body phase |
-| `DFT.Continuum.Torus.TDDFT.RingFeedback` | 244 | State-dependent scalar and uniform fields for ring current representability |
+| `DFT.Continuum.Torus.TDDFT.RingFeedback` | 215 | State-dependent scalar and uniform fields for ring current representability |
 | `DFT.Continuum.Torus.TDDFT.RingFeedbackDifference` | 204 | Local stability of the coupled force |
-| `DFT.Continuum.Torus.TDDFT.RingFlowData` | 171 | The prescribed current data in translating coordinates |
+| `DFT.Continuum.Torus.TDDFT.RingFlowData` | 103 | The prescribed current data in translating coordinates |
 | `DFT.Continuum.Torus.TDDFT.RingForce` | 73 | The ring force recovered from the double divergence |
 | `DFT.Continuum.Torus.TDDFT.RingGalerkin` | 175 | Uniform control along the ring Galerkin equations |
 | `DFT.Continuum.Torus.TDDFT.RingGalerkinRate` | 88 | Dissipation for the coupled ring evolution |
-| `DFT.Continuum.Torus.TDDFT.RingGaugeCurrent` | 165 | The physical current under a spatial gauge transformation |
+| `DFT.Continuum.Torus.TDDFT.RingGaugeCurrent` | 38 | The physical current under a spatial gauge transformation |
 | `DFT.Continuum.Torus.TDDFT.RingGaugeField` | 180 | Reconstruction of the temporal-gauge vector field |
-| `DFT.Continuum.Torus.TDDFT.RingGaugeKinetic` | 126 | Weak spatial derivatives under a change of vector potential |
-| `DFT.Continuum.Torus.TDDFT.RingGaugeSobolev` | 192 | Spatial regularity under multiplication by one-particle ring fields |
-| `DFT.Continuum.Torus.TDDFT.RingGaugeTime` | 215 | Time differentiation of the periodic gauge phase |
 | `DFT.Continuum.Torus.TDDFT.RingGraphBound` | 155 | Control of the graph norm by the ring current dissipation |
-| `DFT.Continuum.Torus.TDDFT.RingInitialGauge` | 123 | The initial state in the uniform vector gauge |
-| `DFT.Continuum.Torus.TDDFT.RingInitialPotential` | 159 | Regularity of the initial vector potential on a ring |
-| `DFT.Continuum.Torus.TDDFT.RingInputDifference` | 145 | Variations of the laboratory data in the moving frame |
+| `DFT.Continuum.Torus.TDDFT.RingInitialGauge` | 120 | The initial state in the uniform vector gauge |
+| `DFT.Continuum.Torus.TDDFT.RingInitialPotential` | 125 | Regularity of the initial vector potential on a ring |
+| `DFT.Continuum.Torus.TDDFT.RingInputDifference` | 131 | Variations of the laboratory data in the moving frame |
 | `DFT.Continuum.Torus.TDDFT.RingIntegrated` | 122 | Time-integrated H² control of the ring potential |
 | `DFT.Continuum.Torus.TDDFT.RingInverseGauge` | 132 | Returning an arbitrary temporal solution to the uniform gauge |
 | `DFT.Continuum.Torus.TDDFT.RingInverseTranslation` | 75 | Removing a circulating vector potential by a rigid translation |
 | `DFT.Continuum.Torus.TDDFT.RingLaboratory` | 355 | Return from moving coordinates to laboratory coordinates on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingLaboratoryEquation` | 129 | Laboratory Schrödinger equation in position space |
+| `DFT.Continuum.Torus.TDDFT.RingLaboratoryEquation` | 130 | Laboratory Schrödinger equation in position space |
 | `DFT.Continuum.Torus.TDDFT.RingLimitFields` | 126 | Identification of the nonlinear ring fields in the limit |
-| `DFT.Continuum.Torus.TDDFT.RingMomentum` | 105 | Local momentum balance on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingMovingDensity` | 114 | The translated density belongs to the scalar density class |
-| `DFT.Continuum.Torus.TDDFT.RingMovingRegularity` | 229 | Sobolev regularity of moving coordinate changes |
-| `DFT.Continuum.Torus.TDDFT.RingMovingSolution` | 97 | Local current reproduction from a compatible moving-frame state |
-| `DFT.Continuum.Torus.TDDFT.RingPhaseDerivative` | 146 | Weak spatial derivative of a ring gauge phase |
-| `DFT.Continuum.Torus.TDDFT.RingPrimitive` | 179 | Recovering the periodic primitive of a ring force |
+| `DFT.Continuum.Torus.TDDFT.RingMomentum` | 106 | Local momentum balance on the ring |
+| `DFT.Continuum.Torus.TDDFT.RingMovingDensity` | 115 | The translated density belongs to the scalar density class |
+| `DFT.Continuum.Torus.TDDFT.RingMovingSolution` | 96 | Local current reproduction from a compatible moving-frame state |
 | `DFT.Continuum.Torus.TDDFT.RingRecognizeDrive` | 63 | Recovering both drives from current balance |
 | `DFT.Continuum.Torus.TDDFT.RingRecognizeFlow` | 154 | Every representing laboratory evolution obeys the current feedback equations |
 | `DFT.Continuum.Torus.TDDFT.RingRepresentability` | 110 | Current representability on an interacting quantum ring |
 | `DFT.Continuum.Torus.TDDFT.RingRepresentingDensity` | 80 | Conservation determines the density of every representing state |
 | `DFT.Continuum.Torus.TDDFT.RingReproduction` | 106 | Reproduction of the entire current in the translated scalar frame |
 | `DFT.Continuum.Torus.TDDFT.RingScalarBridge` | 68 | The scalar density equation in moving coordinates |
-| `DFT.Continuum.Torus.TDDFT.RingSpatialPhase` | 107 | Spatial gauge transformations on the many-body ring |
 | `DFT.Continuum.Torus.TDDFT.RingStateStability` | 130 | Continuity of the ring feedback in the compactness topology |
 | `DFT.Continuum.Torus.TDDFT.RingStrongFlow` | 147 | Strong dynamics in the moving frame |
 | `DFT.Continuum.Torus.TDDFT.RingTemporalCurrent` | 152 | The prescribed observables in temporal gauge |
-| `DFT.Continuum.Torus.TDDFT.RingTemporalDomain` | 107 | Strong H² continuity of the many-body temporal-gauge trajectory |
 | `DFT.Continuum.Torus.TDDFT.RingTemporalEquation` | 190 | The minimally coupled Schrödinger equation in temporal gauge |
 | `DFT.Continuum.Torus.TDDFT.RingTimeFeedback` | 82 | Time continuity of the ring feedback along a moving trajectory |
-| `DFT.Continuum.Torus.TDDFT.RingTranslation` | 187 | Simultaneous translation of an interacting ring |
 | `DFT.Continuum.Torus.TDDFT.RingUniformUniqueness` | 164 | Uniqueness of a reproducing evolution in the uniform vector gauge |
 | `DFT.Continuum.Torus.TDDFT.RingUniquenessEstimate` | 71 | Comparing two representing uniform-gauge drives |
 | `DFT.Continuum.Torus.TDDFT.RingWaveLimit` | 117 | The penalized many-body equation on the continuum ring |
 | `DFT.Continuum.Torus.TDDFT.RingWeakDrive` | 147 | Weak stability of the reconstructed drive |
-| `DFT.Continuum.Torus.TDDFT.RingWeakProduct` | 69 | A weak product rule for position-space states on the torus |
 | `DFT.Continuum.Torus.TDDFT.SpectatorCancellation` | 189 | Cancellation of spectator pairs in the full interaction stress (TeX 721–726) -/ |
 | `DFT.Continuum.Torus.TDDFT.SpectralAgreement` | 68 | Agreement on the common interval of existence |
 | `DFT.Continuum.Torus.TDDFT.SpectralAmbientTest` | 89 | Testing the sector equation on the full many-body space |
@@ -1021,4 +1032,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 149164 lines of Lean.
+Total: 149349 lines of Lean.

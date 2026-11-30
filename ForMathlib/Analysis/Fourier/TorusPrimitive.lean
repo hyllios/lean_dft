@@ -3,20 +3,46 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingCurrent
+import ForMathlib.Analysis.Fourier.TorusFrequency
+import ForMathlib.Analysis.Fourier.TorusSobolevBounds
+import ForMathlib.Analysis.Fourier.TorusDeriv
 
 /-!
-# Recovering the periodic primitive of a ring force
+# The mean-zero periodic primitive on the unit circle
 
-The scalar part of the force determines a potential up to its spatial average.
+A weak derivative and the spatial mean determine a periodic function.
 Dividing each nonconstant Fourier mode by its physical wave number gains one full
-Sobolev derivative. The constant mode is retained separately as the uniform drive.
+Sobolev derivative. The mean gives the constant term in the decomposition.
 -/
 
 namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
 open scoped ComplexConjugate
+
+/-- On the ring a weak spatial derivative and the spatial average determine the field.
+For each nonzero Fourier mode the single momentum component is nonzero. -/
+theorem eq_of_derivative_and_mean {f g d : TorusL2 (Fin 1)}
+    (hf : HasWeakDerivMulti (Pi.single 0 1) f d)
+    (hg : HasWeakDerivMulti (Pi.single 0 1) g d)
+    (hm : (∫ x, f x ∂torusMeasure (Fin 1)) = ∫ x, g x ∂torusMeasure (Fin 1)) : f = g := by
+  apply eq_of_mFourierCoeff_eq
+  intro k
+  by_cases hk : k = 0
+  · subst k
+    simpa only [mFourierCoeff_zero_eq_integral] using hm
+  · have hk0 : k 0 ≠ 0 := by
+      intro h
+      apply hk
+      funext i
+      rw [Subsingleton.elim i 0]
+      exact h
+    have hc : (2 * (Real.pi : ℂ) * Complex.I * (k 0 : ℂ)) ≠ 0 := by
+      exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num)
+        (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) Complex.I_ne_zero) (by exact_mod_cast hk0)
+    have h₁ := (hasWeakDeriv_iff _ _ _).mp ((hasWeakDerivMulti_single _ _ _).mp hf) k
+    have h₂ := (hasWeakDeriv_iff _ _ _).mp ((hasWeakDerivMulti_single _ _ _).mp hg) k
+    exact mul_left_cancel₀ hc (h₁.symm.trans h₂)
 
 /-- Fourier symbol of differentiation on the unit ring. -/
 noncomputable def derivativeSymbol (k : Mom 1) : ℂ := 2 * Real.pi * Complex.I * (k 0 : ℂ)
@@ -44,6 +70,44 @@ theorem derivative_primitive (f : Fn 1) (k : Mom 1) :
 
 @[simp] theorem primitive_zero_mode (f : Fn 1) : primitive f 0 = 0 := by
   simp [primitive, derivativeSymbol]
+
+/-- Spatial derivative of a periodic scalar field in Fourier coefficients. -/
+noncomputable def dx (f : Fn 1) : Fn 1 := fun k => derivativeSymbol k * f k
+
+theorem dx_bound (s : ℕ) {f : Fn 1} (hf : MemHs (s + 1) f) :
+    MemHs s (dx f) ∧ normHsSq s (dx f) ≤ 2 * normHsSq (s+1) f := by
+  have h (k : Mom 1) : (1 + kSq k ^ s) * ‖dx f k‖ ^ 2 ≤
+      2 * ((1 + kSq k ^ (s+1)) * ‖f k‖ ^ 2) := by
+    have hs := symbol_norm_sq k
+    have hk : kSq k ≤ 1 + kSq k ^ (s+1) := by
+      rcases le_total (kSq k) 1 with h | h
+      · linarith [pow_nonneg (kSq_nonneg k) (s+1)]
+      · have h' := pow_le_pow_right₀ h (show 1 ≤ s+1 by omega)
+        simpa using h'.trans (by linarith : kSq k ^ (s+1) ≤ 1 + kSq k ^ (s+1))
+    rw [dx, norm_mul, mul_pow, hs]
+    have hw : (1 + kSq k ^ s) * kSq k ≤ 2 * (1 + kSq k ^ (s+1)) := by
+      rw [pow_succ] at hk ⊢
+      linarith
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hw (sq_nonneg ‖f k‖)
+  have hm := Summable.of_nonneg_of_le (fun k => mul_nonneg
+    (by have := kSq_nonneg k; positivity) (sq_nonneg _)) h (hf.mul_left 2)
+  exact ⟨hm, (hm.tsum_le_tsum h (hf.mul_left 2)).trans_eq (tsum_mul_left ..)⟩
+
+theorem dx_real {f : Fn 1} (hr : IsReal f) : IsReal (dx f) := by
+  intro k
+  simp [dx, derivativeSymbol, hr k, mul_assoc, map_ofNat]
+
+/-- In one spatial dimension an H¹ function has absolutely summable Fourier coefficients. -/
+theorem summable_norm_H1 {V : Fn 1} (h : MemHs 1 V) : Summable fun q => ‖V q‖ := by
+  have hw : Summable fun q : Mom 1 => (1 + kSq q)⁻¹ := by
+    simpa only [Real.rpow_neg_one] using
+      (summable_bracket_rpow_neg (D := 1) (σ := 1) (by norm_num))
+  have hh : Summable fun q => (1 + kSq q) * ‖V q‖ ^ 2 := by simpa [MemHs] using h
+  apply Summable.of_nonneg_of_le (fun q => norm_nonneg (V q)) _ (hh.add hw)
+  intro q
+  change ‖V q‖ ≤ (1 + kSq q) * ‖V q‖ ^ 2 + (1 + kSq q)⁻¹
+  simpa only [mul_one, one_pow, one_div] using
+    (mul_le_weighted (bracket_pos q) (norm_nonneg (V q)) (zero_le_one : (0:ℝ) ≤ 1))
 
 /-- The primitive of a real force is a real potential. -/
 theorem primitive_real {f : Fn 1} (hf : IsReal f) : IsReal (primitive f) := by
@@ -152,13 +216,13 @@ theorem existsUnique_force_split {s : ℕ} {f : Fn 1} (hf : MemHs s f) (hr : IsR
 
 /-- Existence and uniqueness of the zero-average primitive in position space for a
 zero-average force. Its weak derivative equals the force and it gains one Sobolev order. -/
-theorem existsUnique_primitive {s : ℕ} (f : Field) (hf : MemHs s (mFourierCoeff f))
+theorem existsUnique_primitive {s : ℕ} (f : TorusL2 (Fin 1)) (hf : MemHs s (mFourierCoeff f))
     (hzero : (∫ x, f x ∂torusMeasure (Fin 1)) = 0) :
-    ∃! V : Field, MemHs (s + 1) (mFourierCoeff V) ∧
+    ∃! V : TorusL2 (Fin 1), MemHs (s + 1) (mFourierCoeff V) ∧
       (∫ x, V x ∂torusMeasure (Fin 1)) = 0 ∧ HasWeakDerivMulti (Pi.single 0 1) V f := by
   let c := primitive (mFourierCoeff f)
   have hc := (primitive_bound hf).1
-  let V : Field := ofCoeff c hc.memL2
+  let V : TorusL2 (Fin 1) := ofCoeff c hc.memL2
   have hV (k : Mom 1) : mFourierCoeff V k = c k := mFourierCoeff_ofCoeff _ _ _
   have hm : (∫ x, V x ∂torusMeasure (Fin 1)) = 0 := by
     rw [← mFourierCoeff_zero_eq_integral, hV]

@@ -18,40 +18,6 @@ namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open Complex ForMathlib UnitAddTorus Set MeasureTheory
 
-private theorem conv_summable {v g : Fn 1} (hv : Summable v) (hg : MemL2 g) (k : Mom 1) :
-    Summable (fun l => v (k-l) * g l) :=
-  ((Equiv.subLeft k).summable_iff.mpr (summable_mul_sub hv hg k)).congr
-    fun l => by simp only [Function.comp_apply, Equiv.subLeft_apply, sub_sub_cancel]
-
-/-- The Fourier product rule when the multiplier and its derivative have
-absolutely convergent series. -/
-theorem dx_product_of_summable {n g : Fn 1} (ns : Summable n) (ds : Summable (dx n))
-    (hg : MemHs 1 g) : dx (product n g) = product (dx n) g + product n (dx g) := by
-  funext k
-  rw [Pi.add_apply, product, product, ← (conv_summable ds hg.memL2 k).tsum_add
-    (conv_summable ns (dx_bound 0 hg).1.memL2 k)]
-  change derivativeSymbol k * (∑' l, n (k-l)*g l) = _
-  rw [← tsum_mul_left]
-  apply tsum_congr
-  intro l
-  simp only [dx, derivativeSymbol, Pi.sub_apply, Int.cast_sub]
-  ring
-
-/-- The distributional product rule for a smooth density multiplier and an H¹ field. -/
-theorem dx_product {n g : Fn 1} (hn : MemHs 4 n) (hg : MemHs 1 g) :
-    dx (product n g) = product (dx n) g + product n (dx g) :=
-  dx_product_of_summable (summable_of_memHs_two (by decide) (memHs_mono (by decide) hn))
-    (summable_of_memHs_two (by decide) (memHs_mono (by decide) (dx_bound 3 hn).1)) hg
-
-/-- An H¹ derivative and an L² function give H². -/
-theorem memHs_two_of_dx {g : Fn 1} (hg : MemL2 g) (hd : MemHs 1 (dx g)) : MemHs 2 g := by
-  refine Summable.of_nonneg_of_le (fun k => mul_nonneg (add_nonneg zero_le_one (sq_nonneg _))
-    (sq_nonneg _)) (fun k => ?_) (hg.add hd)
-  have sym : ‖derivativeSymbol k‖^2 = kSq k := by
-    simp [derivativeSymbol, kSq, Complex.norm_real, Real.norm_eq_abs, Complex.norm_intCast, mul_pow, sq_abs]
-  simp only [dx, norm_mul, mul_pow, sym, pow_one]
-  nlinarith only [mul_nonneg (kSq_nonneg k) (sq_nonneg ‖g k‖)]
-
 /-- Division by a positive H⁴ density preserves two derivatives. -/
 theorem divideForce_h2 {n F : Fn 1} {c : ℝ} (hc : 0 < c)
     (hp : ∀ x, c ≤ (pointValue n x).re) (hn : MemHs 4 n) (hF : MemHs 2 F) :

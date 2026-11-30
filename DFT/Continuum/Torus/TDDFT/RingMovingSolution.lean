@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.RingReproduction
-import DFT.Continuum.Torus.TDDFT.RingData
 
 /-!
 # Local current reproduction from a compatible moving-frame state

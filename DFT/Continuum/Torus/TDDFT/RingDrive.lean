@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
+import ForMathlib.Analysis.Fourier.CircleProduct
 import DFT.Continuum.Torus.TDDFT.RingCirculation
-import DFT.Continuum.Torus.TDDFT.KrhoExist
 
 /-!
 # The force divided by the density on the ring
@@ -18,9 +18,6 @@ from the elliptic estimate already used for the scalar density theorem.
 namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open Complex Set UnitAddTorus ForMathlib MeasureTheory
-
-/-- Fourier coefficients of the product of a bounded density and a force. -/
-noncomputable def product (n g : Fn 1) : Fn 1 := fun k => ∑' l, n (k - l) * g l
 
 /-- Multiplying the derivative of the primitive subtracts the constant part of the force. -/
 theorem appliedForce_primitive {n g : Fn 1} (hn : Summable n) (hg : MemL2 g) (k : Mom 1) :
@@ -97,11 +94,6 @@ theorem primitive_quotient_bound {c : ℝ} (hc : 0 < c) (A : ℝ) :
   rw [eq]
   exact ⟨hV, hb.trans ((mul_le_mul_of_nonneg_left hest hC).trans_eq (by ring))⟩
 
-theorem continuous_coeff_l2 (f : C(UnitAddTorus (Fin 1), ℂ)) :
-    MemL2 (mFourierCoeff f) := by
-  have h := summable_sq_mFourierCoeff (f.toLp 2 (torusMeasure (Fin 1)) ℂ)
-  exact h.congr fun k => congrArg (fun z : ℂ => ‖z‖ ^ 2) (mFourierCoeff_toLp f k)
-
 private theorem continuous_parseval (f : C(UnitAddTorus (Fin 1), ℂ)) :
     normL2Sq (mFourierCoeff f) = ∫ x, ‖f x‖ ^ 2 ∂torusMeasure (Fin 1) := by
   let L : Field := f.toLp 2 (torusMeasure (Fin 1)) ℂ
@@ -111,13 +103,6 @@ private theorem continuous_parseval (f : C(UnitAddTorus (Fin 1), ℂ)) :
   rw [hL]
   exact integral_congr_ae ((ContinuousMap.coeFn_toLp (p := 2) (μ := torusMeasure (Fin 1))
     (𝕜 := ℂ) f).mono fun x hx => congrArg (fun z : ℂ => ‖z‖ ^ 2) hx)
-
-/-- Fourier multiplication by a continuous density is pointwise multiplication in L². -/
-theorem product_position {n f : Fn 1} (hn : Summable n) (hf : MemL2 f) :
-    product n f = mFourierCoeff (fun x => contOfCoeff n hn x * fnToL2 f hf x) := by
-  funext k
-  rw [mFourierCoeff_contOfCoeff_mul, product, ← (Equiv.subLeft k).tsum_eq]
-  simp only [Equiv.subLeft_apply, sub_sub_cancel, mFourierCoeff_fnToL2]
 
 /-- A strictly positive density distinguishes all square-integrable forces. -/
 theorem product_injective {n : Fn 1} (hn : Summable n) {c : ℝ} (hc : 0 < c)
@@ -165,18 +150,6 @@ theorem quotient_bound_of_primitive {g : Fn 1} (hg : MemHs 2 (primitive g)) :
   refine ⟨hh, (hh.tsum_le_tsum hb hs).trans_eq ?_⟩
   rw [hm.tsum_add (hg.mul_left (2 : ℝ)), tsum_mul_left]
   simp [m, normHsSq]
-
-theorem product_continuous {n : Fn 1} (hn : Summable n)
-    (g : C(UnitAddTorus (Fin 1), ℂ)) :
-    product n (mFourierCoeff g) = mFourierCoeff (contOfCoeff n hn * g) := by
-  let L : Field := g.toLp 2 (torusMeasure (Fin 1)) ℂ
-  have co : mFourierCoeff L = mFourierCoeff g := funext (mFourierCoeff_toLp g)
-  rw [← co, product_position hn (summable_sq_mFourierCoeff L)]
-  have hL : fnToL2 (mFourierCoeff L) (summable_sq_mFourierCoeff L) = L := ofCoeff_mFourierCoeff L
-  rw [hL]
-  have he : ∀ᵐ x ∂torusMeasure (Fin 1), L x = g x :=
-    ContinuousMap.coeFn_toLp (p := 2) (μ := torusMeasure (Fin 1)) (𝕜 := ℂ) g
-  exact funext (mFourierCoeff_congr_ae (he.mono fun x hx => congrArg (contOfCoeff n hn x * ·) hx))
 
 /-- Division by the positive density produces an actual L² field. Its squared norm is
 bounded by the squared norm of the numerator divided by the squared density floor. -/
@@ -285,14 +258,6 @@ theorem drive_bound {c : ℝ} (hc : 0 < c) {B : ℝ} (hB : 0 ≤ B) :
       _ = _ := by dsimp [L]; ring
   obtain ⟨h1, h1b⟩ := quotient_bound_of_primitive hV
   exact ⟨h1, hV, he, by change ‖g 0‖ ^ 2 + _ + _ ≤ _; nlinarith only [hz, hVb, h1b]⟩
-
-theorem product_sub {n g h : Fn 1} (hn : Summable n) (hg : MemL2 g) (hh : MemL2 h) :
-    product n (g - h) = product n g - product n h := by
-  have sm {f : Fn 1} (hf : MemL2 f) k : Summable fun l => n (k - l) * f l :=
-    ((Equiv.subLeft k).summable_iff.mpr (summable_mul_sub hn hf k)).congr fun l => by
-      simp only [Function.comp_apply, Equiv.subLeft_apply, sub_sub_cancel]
-  funext k
-  simp only [product, Pi.sub_apply, mul_sub, (sm hg k).tsum_sub (sm hh k)]
 
 /-- For a fixed positive density, subtracting two numerators subtracts their forces. -/
 theorem divideForce_sub {n F H : Fn 1} (hn : Summable n) {c : ℝ} (hc : 0 < c)

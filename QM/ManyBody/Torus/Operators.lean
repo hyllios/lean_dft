@@ -42,6 +42,15 @@ All statements here are *pending approval* (`docs/AGENTS.md` §4).
 
 namespace DFT.Continuum.Torus.TDDFT
 
+section
+variable {N D : ℕ}
+
+/-- Multiplication by a real function `g(P)` of the total momentum `P = ∑ⱼ pⱼ`. -/
+noncomputable def rgMul (g : Mom D → ℝ) (Φ : Wf N D) : Wf N D := fun p =>
+  (g (totalMom p) : ℂ) * Φ p
+
+end
+
 open Complex Filter Set Topology
 open scoped ComplexConjugate
 
@@ -446,6 +455,21 @@ theorem ne_memHsN_sub {s : ℕ} {a b : Wf N D} (ha : MemHsN s a) (hb : MemHsN s 
     MemHsN s (a - b) :=
   summable_weighted_sub (w := fun p => 1 + kSqN p ^ s)
     (fun p => by have := pow_nonneg (kSqN_nonneg p) s; linarith) ha hb
+
+theorem ne_normHsSqN_sub_le {s : ℕ} {a b : Wf N D} (ha : MemHsN s a) (hb : MemHsN s b) :
+    normHsSqN s (a - b) ≤ 2 * normHsSqN s a + 2 * normHsSqN s b := by
+  have hw : ∀ p : Fin N → Mom D, 0 ≤ 1 + kSqN p ^ s := fun p => by
+    have := pow_nonneg (kSqN_nonneg p) s; linarith
+  have hle : ∀ p, (1 + kSqN p ^ s) * ‖(a - b) p‖ ^ 2
+      ≤ 2 * ((1 + kSqN p ^ s) * ‖a p‖ ^ 2) + 2 * ((1 + kSqN p ^ s) * ‖b p‖ ^ 2) := fun p => by
+    have h := norm_sub_sq_le (a p) (b p)
+    have := hw p
+    simp only [Pi.sub_apply]
+    nlinarith
+  have hs := ne_memHsN_sub ha hb
+  unfold normHsSqN
+  rw [← tsum_mul_left, ← tsum_mul_left, ← (ha.mul_left 2).tsum_add (hb.mul_left 2)]
+  exact Summable.tsum_le_tsum hle hs ((ha.mul_left 2).add (hb.mul_left 2))
 
 theorem ne_normHsSqN_nonneg (s : ℕ) (a : Wf N D) : 0 ≤ normHsSqN s a :=
   tsum_nonneg fun p => mul_nonneg (by have := pow_nonneg (kSqN_nonneg p) s; linarith)

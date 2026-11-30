@@ -3,7 +3,9 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RegularityOps
+import ForMathlib.Analysis.Normed.Lp.Derivative
+import ForMathlib.Analysis.Fourier.CircleTranslation
+import QM.ManyBody.Torus.Operators
 
 /-!
 # Simultaneous translation of an interacting ring
@@ -20,27 +22,12 @@ open scoped ComplexConjugate
 
 variable {N : ℕ}
 
-/-- The multiplier for translating a Fourier mode by a real displacement. -/
-noncomputable def translationPhase (b : ℝ) (k : Mom 1) : ℂ :=
-  exp ((b * kComp k 0 : ℝ) * I)
-
-private theorem phase_add (b : ℝ) (k l : Mom 1) :
-    translationPhase b (k + l) = translationPhase b k * translationPhase b l := by
-  rw [translationPhase, translationPhase, translationPhase, ← exp_add]
-  congr 1
-  simp only [kComp, Pi.add_apply, Int.cast_add]
-  push_cast
-  ring
-
-private theorem norm_phase (b : ℝ) (k : Mom 1) : ‖translationPhase b k‖ = 1 :=
-  norm_exp_ofReal_mul_I _
-
-/-- Translation acting on a one-body field. -/
-noncomputable def translateField (b : ℝ) (f : Fn 1) : Fn 1 := fun k => translationPhase b k * f k
-
 /-- Translation acting on all particle coordinates by the same displacement. -/
 noncomputable def translateState (b : ℝ) (ψ : Wf N 1) : Wf N 1 :=
   fun p => translationPhase b (totalMom p) * ψ p
+
+/-- Generator of simultaneous spatial translation, with eigenvalues in physical units. -/
+noncomputable def momentum (ψ : Wf N 1) : Wf N 1 := rgMul (fun k => kComp k 0) ψ
 
 /-- Translation preserves every many-body Sobolev norm and its finiteness. -/
 theorem translateState_sobolev (s : ℕ) (b : ℝ) (ψ : Wf N 1) :
@@ -131,39 +118,6 @@ theorem moving_frame_equation {S : Set ℝ} {t : ℝ} {a : ℝ} {b θ : ℝ → 
   ring_nf
   simp [I_sq]
 
-/-- For a continuous square-summable source, the coordinate equations on the closed
-time interval imply the strong Hilbert-space derivative, also at its endpoints. -/
-theorem strong_deriv_of_modes {ι : Type*} {T : ℝ}
-    {ψ F : ℝ → lp (fun _ : ι => ℂ) 2} (hF : ContinuousOn F (Icc 0 T))
-    (hd : ∀ p t, t ∈ Icc 0 T → HasDerivWithinAt (fun u => ψ u p) (F t p) (Icc 0 T) t)
-    {t : ℝ} (ht : t ∈ Icc 0 T) : HasDerivWithinAt ψ (F t) (Icc 0 T) t := by
-  let g := IccExtend (ht.1.trans ht.2) ((Icc 0 T).domRestrict F)
-  have hc : Continuous g := continuous_IccExtend_iff.mpr
-    (continuousOn_iff_continuous_domRestrict.mp hF)
-  have hg u (hu : u ∈ Icc 0 T) : g u = F u := IccExtend_of_mem _ _ hu
-  have sol u (hu : u ∈ Icc 0 T) : ψ u = ψ 0 + ∫ s in (0 : ℝ)..u, g s := by
-    apply lp.ext
-    funext p
-    let ev := lp.evalCLM ℂ (fun _ : ι => ℂ) 2 p
-    have sub : Icc (0 : ℝ) u ⊆ Icc 0 T := Icc_subset_Icc le_rfl hu.2
-    have H := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hu.1
-      (show ContinuousOn (fun s => ψ s p) (Icc 0 u) from
-        fun s hs => ((hd p s (sub hs)).continuousWithinAt).mono sub)
-      (fun s hs => (hd p s (sub (Ioo_subset_Icc_self hs))).hasDerivAt
-        (Icc_mem_nhds hs.1 (hs.2.trans_le hu.2)))
-      (((ev.continuous.comp_continuousOn hF).mono sub).intervalIntegrable_of_Icc hu.1)
-    change ψ u p = ψ 0 p + ev (∫ s in (0 : ℝ)..u, g s)
-    rw [← ev.intervalIntegral_comp_comm (hc.intervalIntegrable 0 u)]
-    apply eq_add_of_sub_eq'
-    refine H.symm.trans (intervalIntegral.integral_congr fun s hs => ?_)
-    rw [uIcc_of_le hu.1] at hs
-    rw [hg s (sub hs)]
-    rfl
-  have d := (hc.integral_hasStrictDerivAt 0 t).hasDerivAt.hasDerivWithinAt
-    (s := Icc 0 T)
-  rw [hg t ht] at d
-  exact (d.const_add (ψ 0)).congr sol (sol t ht)
-
 /-- A strong equation in the moving frame follows from the original mode equations
 whenever the transformed scalar Hamiltonian is continuous in L². -/
 theorem moving_frame_strong {T : ℝ} {a b θ : ℝ → ℝ} (w : Fn 1) (V : ℝ → Fn 1)
@@ -177,7 +131,7 @@ theorem moving_frame_strong {T : ℝ} {a b θ : ℝ → ℝ} (w : Fn 1) (V : ℝ
     (hG : ∀ t ∈ Icc 0 T, ⇑(G t) = -I • hamAct w (translateField (b t) (V t)) (φ t))
     (hc : ContinuousOn G (Icc 0 T)) {t : ℝ} (ht : t ∈ Icc 0 T) :
     HasDerivWithinAt φ (G t) (Icc 0 T) t := by
-  apply strong_deriv_of_modes hc _ ht
+  apply lp.hasDerivWithinAt_of_apply hc _ ht
   intro p u hu
   have h := moving_frame_equation (hb u hu) (hθ u hu) w (V u) ψ (dψ u) (hd u hu) (he u hu) p
   rw [← hφ u hu] at h

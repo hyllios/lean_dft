@@ -3,7 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingGaugeTime
+import QM.ManyBody.Torus.RingGaugeCurrent
+import QM.ManyBody.Torus.PositionProduct
 
 /-!
 # Weak spatial derivatives under a change of vector potential
@@ -31,11 +32,11 @@ private theorem second_as_first {d : Type*} [Fintype d] [DecidableEq d] {i : d}
   · intro j _ hj; simp [Pi.single_eq_of_ne hj]
   · simp
 
-private theorem tagged_integrable (b : Field) (ψ : State N) (j : Fin N) :
+private theorem tagged_integrable (b : TorusL2 (Fin 1)) (ψ : TorusL2 (Fin N × Fin 1)) (j : Fin N) :
     Integrable (fun y => b (proj j y) * ψ y) (torusMeasure (Fin N × Fin 1)) :=
   ((Lp.memLp b).comp_measurePreserving (measurePreserving_proj j)).integrable_mul (Lp.memLp ψ)
 
-private theorem tagged_derivative_coeff {b db : Field} {ψ dψ : State N} (j : Fin N)
+private theorem tagged_derivative_coeff {b db : TorusL2 (Fin 1)} {ψ dψ : TorusL2 (Fin N × Fin 1)} (j : Fin N)
     (hb : HasWeakDeriv 0 b db) (hψ : HasWeakDeriv (j,0) ψ dψ)
     (k : Fin N × Fin 1 → ℤ) :
     mFourierCoeff (fun y => db (proj j y) * ψ y + b (proj j y) * dψ y) k =
@@ -51,7 +52,7 @@ private theorem tagged_derivative_coeff {b db : Field} {ψ dψ : State N} (j : F
 
 /-- Differentiate a gradient written as a regular term plus i times a tagged
 field and a wavefunction. The equality is in position space almost everywhere. -/
-theorem tagged_gradient_deriv {b db : Field} {u du z dz ψ dψ : State N} (j : Fin N)
+theorem tagged_gradient_deriv {b db : TorusL2 (Fin 1)} {u du z dz ψ dψ : TorusL2 (Fin N × Fin 1)} (j : Fin N)
     (hb : HasWeakDeriv 0 b db) (hu : HasWeakDeriv (j,0) u du)
     (hz : HasWeakDeriv (j,0) z dz) (hψ : HasWeakDeriv (j,0) ψ dψ)
     (form : ⇑u =ᵐ[torusMeasure (Fin N × Fin 1)] fun y => z y + I * (b (proj j y) * ψ y)) :
@@ -79,14 +80,14 @@ transformed H² state equals the phase times the original kinetic energy.
 The derivative of the reconstructed vector field occurs only as an L² field. -/
 theorem gauge_kinetic_coordinate (χ β : C(UnitAddTorus (Fin 1), ℝ))
     (hχ : ∀ s, HasDerivAt (fun z => χ (coordinate z)) (β (coordinate s)) s)
-    {b db A : Field} {a : ℝ} (hb : HasWeakDeriv 0 b db)
+    {b db A : TorusL2 (Fin 1)} {a : ℝ} (hb : HasWeakDeriv 0 b db)
     (br : ⇑b =ᵐ[torusMeasure (Fin 1)] fun x => (β x : ℂ))
     (form : ⇑A =ᵐ[torusMeasure (Fin 1)] fun x => (a : ℂ) + b x)
-    {φ g gg : State N} (j : Fin N)
+    {φ g gg : TorusL2 (Fin N × Fin 1)} (j : Fin N)
     (dg : HasWeakDerivMulti (Pi.single (j,0) 1) φ g)
     (dgg : HasWeakDerivMulti (Pi.single (j,0) 2) φ gg)
     (h2 : MemWs 2 (gaugeState χ φ)) :
-    ∃ u du : State N, HasWeakDerivMulti (Pi.single (j,0) 1) (gaugeState χ φ) u ∧
+    ∃ u du : TorusL2 (Fin N × Fin 1), HasWeakDerivMulti (Pi.single (j,0) 1) (gaugeState χ φ) u ∧
       HasWeakDerivMulti (Pi.single (j,0) 2) (gaugeState χ φ) du ∧
       ∀ᵐ y ∂torusMeasure (Fin N × Fin 1),
         -du y + 2*I*A (proj j y)*u y +

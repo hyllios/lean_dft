@@ -3,7 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingTemporalCurrent
+import QM.ManyBody.Torus.RingGauge
+import ForMathlib.Analysis.Fourier.CircleProfile
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
@@ -18,68 +19,6 @@ the scalar-potential term that is removed by the change to temporal gauge.
 namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
-
-/-- Continuous Fourier representative of a ring H² field. -/
-noncomputable def gaugeProfile (f : Fn 1) : C(UnitAddTorus (Fin 1), ℂ) :=
-  ∑' k, f k • mFourier k
-
-/-- Fourier reconstruction commutes with subtraction of summable coefficient series. -/
-theorem gaugeProfile_sub {f g : Fn 1} (hf : Summable f) (hg : Summable g) :
-    gaugeProfile (f-g) = gaugeProfile f - gaugeProfile g := by
-  unfold gaugeProfile
-  rw [← (summable_smul_mFourier hf).tsum_sub (summable_smul_mFourier hg)]
-  apply tsum_congr
-  intro k
-  exact sub_smul (f k) (g k) (mFourier k)
-
-private theorem profile_sub {f g : Fn 1} (hf : MemHs 2 f) (hg : MemHs 2 g) :
-    gaugeProfile (f-g) = gaugeProfile f - gaugeProfile g :=
-  gaugeProfile_sub (summable_of_memHs_two (by decide) hf) (summable_of_memHs_two (by decide) hg)
-
-private theorem profile_smul (a : ℝ) {f : Fn 1} (hf : MemHs 2 f) :
-    gaugeProfile (a • f) = a • gaugeProfile f := by
-  have s := summable_smul_mFourier (summable_of_memHs_two (by decide) hf)
-  simpa only [gaugeProfile,Pi.smul_apply,smul_assoc] using s.tsum_const_smul a
-
-private theorem profile_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ f : Fn 1, MemHs 2 f →
-    ‖gaugeProfile f‖^2 ≤ C * normHsSq 2 f := by
-  obtain ⟨C,hC,B⟩ := du_l1_le_H2 (by decide : 1 ≤ 3)
-  refine ⟨C,hC,fun f hf => ?_⟩
-  obtain ⟨s,b⟩ := B f hf
-  have sn : Summable (fun k => ‖f k • (mFourier k : C(UnitAddTorus (Fin 1), ℂ))‖) := by
-    simpa only [norm_smul,mFourier_norm,mul_one] using s
-  have le := norm_tsum_le_tsum_norm sn
-  simp only [norm_smul,mFourier_norm,mul_one] at le
-  exact (pow_le_pow_left₀ (norm_nonneg _) le 2).trans b
-
-/-- Strong H² continuity implies uniform continuity in space as time varies. -/
-theorem gaugeProfile_cont {f : ℝ → Fn 1} {T : ℝ} (hf : ContHs 2 f T) :
-    ContinuousOn (fun t => gaugeProfile (f t)) (Icc 0 T) := by
-  obtain ⟨C,_,b⟩ := profile_bound
-  intro t ht
-  apply tendsto_iff_norm_sub_tendsto_zero.mpr
-  apply (tendsto_sq_zero_iff fun _ => norm_nonneg _).mp
-  apply squeeze_zero' (Eventually.of_forall fun _ => sq_nonneg _) _
-    (by simpa using (hf.2 t ht).const_mul C)
-  filter_upwards [self_mem_nhdsWithin] with u hu
-  simpa only [profile_sub (hf.1 u hu) (hf.1 t ht)] using b _ ((hf.1 u hu).sub (hf.1 t ht))
-
-/-- The strong time derivative of an H² field also holds in supremum norm,
-including at both endpoints of the time interval. -/
-theorem gaugeProfile_deriv {f g : ℝ → Fn 1} {T : ℝ} (hf : ContHs 2 f T)
-    (hd : HasDerivHs 2 f g T) {t : ℝ} (ht : t ∈ Icc 0 T) :
-    HasDerivWithinAt (fun r => gaugeProfile (f r)) (gaugeProfile (g t)) (Icc 0 T) t := by
-  obtain ⟨C,_,b⟩ := profile_bound
-  apply hasDerivWithinAt_iff_tendsto_slope.mpr
-  apply tendsto_iff_norm_sub_tendsto_zero.mpr
-  apply (tendsto_sq_zero_iff fun _ => norm_nonneg _).mp
-  apply squeeze_zero' (Eventually.of_forall fun _ => sq_nonneg _) _
-    (by simpa using (hd.2 t ht).const_mul C)
-  filter_upwards [self_mem_nhdsWithin] with u hu
-  have diff := (hf.1 u hu.1).sub (hf.1 t ht)
-  simpa only [slope_def_module,profile_sub (diff.smul (u-t)⁻¹) (hd.1 t ht),
-    profile_smul _ diff,profile_sub (hf.1 u hu.1) (hf.1 t ht)] using
-    b _ ((diff.smul (u-t)⁻¹).sub (hd.1 t ht))
 
 variable {N : ℕ}
 
@@ -125,18 +64,18 @@ theorem gaugeMultiplier_deriv {f g : ℝ → Fn 1} {T : ℝ} (hf : ContHs 2 f T)
 
 /-- A continuous multiplier acts boundedly on the many-body L² space. -/
 noncomputable def fieldAction (N : ℕ) :
-    C(UnitAddTorus (Fin N × Fin 1), ℂ) →L[ℝ] State N →L[ℝ] State N :=
+    C(UnitAddTorus (Fin N × Fin 1), ℂ) →L[ℝ] TorusL2 (Fin N × Fin 1) →L[ℝ] TorusL2 (Fin N × Fin 1) :=
   ((ContinuousLinearMap.mul ℝ ℂ).holderL (torusMeasure (Fin N × Fin 1)) ⊤ 2 2).comp
     (ContinuousMap.toLp ⊤ (torusMeasure (Fin N × Fin 1)) ℝ)
 
-theorem fieldAction_ae (F : C(UnitAddTorus (Fin N × Fin 1), ℂ)) (ψ : State N) :
+theorem fieldAction_ae (F : C(UnitAddTorus (Fin N × Fin 1), ℂ)) (ψ : TorusL2 (Fin N × Fin 1)) :
     ⇑(fieldAction N F ψ) =ᵐ[torusMeasure (Fin N × Fin 1)] fun y => F y * ψ y := by
   let μ := torusMeasure (Fin N × Fin 1)
   have h := (ContinuousLinearMap.mul ℝ ℂ).coeFn_holder (r := 2) (F.toLp ⊤ μ ℝ) ψ
   filter_upwards [h,ContinuousMap.coeFn_toLp (p := ⊤) (μ := μ) (𝕜 := ℝ) F] with y hy hF
   exact hy.trans (congrArg (· * ψ y) hF)
 
-theorem fieldAction_phase {f : Fn 1} (s : Summable f) (rf : IsReal f) (ψ : State N) :
+theorem fieldAction_phase {f : Fn 1} (s : Summable f) (rf : IsReal f) (ψ : TorusL2 (Fin N × Fin 1)) :
     fieldAction N (gaugeMultiplier N f) ψ = gaugeState (realProfile f s) ψ := by
   apply Lp.ext
   filter_upwards [fieldAction_ae (gaugeMultiplier N f) ψ,gaugeState_ae (realProfile f s) ψ]
@@ -145,7 +84,7 @@ theorem fieldAction_phase {f : Fn 1} (s : Summable f) (rf : IsReal f) (ψ : Stat
   rfl
 
 /-- Product rule in the state norm for the full, time-dependent gauge change. -/
-theorem gaugeEvolution_deriv {f g : ℝ → Fn 1} {φ : ℝ → State N} {q : State N} {T t : ℝ}
+theorem gaugeEvolution_deriv {f g : ℝ → Fn 1} {φ : ℝ → TorusL2 (Fin N × Fin 1)} {q : TorusL2 (Fin N × Fin 1)} {T t : ℝ}
     (hf : ContHs 2 f T) (hd : HasDerivHs 2 f g T) (ht : t ∈ Icc 0 T)
     (hφ : HasDerivWithinAt φ q (Icc 0 T) t) :
     HasDerivWithinAt (fun u => fieldAction N (gaugeMultiplier N (f u)) (φ u))
@@ -155,7 +94,7 @@ theorem gaugeEvolution_deriv {f g : ℝ → Fn 1} {φ : ℝ → State N} {q : St
   ContinuousLinearMap.hasDerivWithinAt_of_bilinear (gaugeMultiplier_deriv hf hd ht) hφ
 
 /-- Position-space realization of a square-summable coefficient state. -/
-noncomputable def positionState (u : Wf N 1) : State N := by
+noncomputable def positionState (u : Wf N 1) : TorusL2 (Fin N × Fin 1) := by
   classical
   exact if h : MemL2N u then wfToL2 u h else 0
 
@@ -164,7 +103,7 @@ theorem positionState_eq {u : Wf N 1} (h : MemL2N u) : positionState u = wfToL2 
 
 /-- State obtained by restoring the time-dependent spatial phase to the
 laboratory solution. -/
-noncomputable def temporalState (f : Fn 1) (u : Wf N 1) : State N :=
+noncomputable def temporalState (f : Fn 1) (u : Wf N 1) : TorusL2 (Fin N × Fin 1) :=
   fieldAction N (gaugeMultiplier N f) (positionState u)
 
 /-- The laboratory state and its strong derivative transform to a continuously
@@ -172,7 +111,7 @@ differentiable temporal-gauge state. The derivative is given in position space. 
 theorem temporalState_time {χ V : ℝ → Fn 1} {u q : ℝ → Wf N 1} {T : ℝ}
     (hχ : ContHs 2 χ T) (dχ : HasDerivHs 2 χ V T) (hV : ContHs 2 V T)
     (hu : ∀ t ∈ Icc 0 T, MemL2N (u t)) (du : HasDerivL2N u q T) (cq : ContL2N q T) :
-    ∃ r : ℝ → State N, ContinuousOn r (Icc 0 T) ∧ ∀ t ∈ Icc 0 T,
+    ∃ r : ℝ → TorusL2 (Fin N × Fin 1), ContinuousOn r (Icc 0 T) ∧ ∀ t ∈ Icc 0 T,
       HasDerivWithinAt (fun s => temporalState (χ s) (u s)) (r t) (Icc 0 T) t ∧
       ∀ᵐ y ∂torusMeasure (Fin N × Fin 1), r t y = gaugeMultiplier N (χ t) y *
         (positionState (q t) y + (I * ∑ j, gaugeProfile (V t) (proj j y)) * positionState (u t) y) := by

@@ -5,6 +5,7 @@ Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.RingGaugeCurrent
 import DFT.Continuum.Torus.TDDFT.RingGaugeField
+import ForMathlib.Analysis.Fourier.CircleExponential
 
 /-!
 # The initial state in the uniform vector gauge
@@ -16,10 +17,6 @@ potential removes its spatial variation. Density and physical current stay fixed
 namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set
-
-/-- The real continuous representative used in the position-space gauge phase. -/
-noncomputable def realProfile (f : Fn 1) (h : Summable f) : C(UnitAddTorus (Fin 1), ℝ) :=
-  ⟨fun x => (contOfCoeff f h x).re, continuous_re.comp (contOfCoeff f h).continuous⟩
 
 /-- The sign convention for the initial transformation from A₀ to its spatial average. -/
 noncomputable def initialPhase (f : Fn 1) (hf : MemHs 2 f) : C(UnitAddTorus (Fin 1), ℝ) :=

@@ -31,20 +31,6 @@ theorem Inputs.Difference.mono {u v : Inputs} {e f : ℝ} (h : u.Difference v e)
   ⟨h.density.trans hf, h.third.trans hf, h.acceleration.trans hf, h.currentGrad.trans hf,
     h.densityGrad.trans hf⟩
 
-theorem dx_translate (s : ℝ) (f : Fn 1) : dx (translateField s f) = translateField s (dx f) := by
-  funext k
-  simp only [dx, translateField]
-  ring
-
-theorem dx_sub (f g : Fn 1) : dx (f-g) = dx f - dx g := by
-  funext k
-  simp only [dx, Pi.sub_apply, mul_sub]
-
-theorem translate_sub (s : ℝ) (f g : Fn 1) :
-    translateField s (f-g) = translateField s f - translateField s g := by
-  funext k
-  simp only [translateField, Pi.sub_apply, mul_sub]
-
 theorem Inputs.Regular.gradients {u : Inputs} {c B : ℝ} (hu : u.Regular c B) :
     (MemHs 1 (dx (dx (dx u.n))) ∧ normHsSq 1 (dx (dx (dx u.n))) ≤ 8*B) ∧
     (MemHs 1 (dx u.J) ∧ normHsSq 1 (dx u.J) ≤ 4*B) ∧

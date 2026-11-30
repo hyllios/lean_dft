@@ -3,8 +3,9 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingPhaseDerivative
 import QM.ManyBody.Torus.PositionProduct
+import QM.ManyBody.Torus.RingGauge
+import QM.ManyBody.Torus.RingTranslation
 
 /-!
 # Spatial regularity under multiplication by one-particle ring fields
@@ -141,8 +142,8 @@ theorem tagged_multiplier_mixed (j : Fin N) {f : Fn 1} {ψ : Wf N 1}
   exact plus (plus (b _ _ f1 hMM).1 (b _ _ d1 hM).1) (plus (b _ _ d1 hM).1 (b _ _ dd h1).1)
 
 /-- Position-space multiplication by a continuous function in one particle coordinate. -/
-theorem tagged_position (F : C(UnitAddTorus (Fin 1), ℂ)) (j : Fin N) (ψ : State N) :
-    ∃ v : State N, (⇑v =ᵐ[torusMeasure (Fin N × Fin 1)] fun y => F (proj j y)*ψ y) ∧
+theorem tagged_position (F : C(UnitAddTorus (Fin 1), ℂ)) (j : Fin N) (ψ : TorusL2 (Fin N × Fin 1)) :
+    ∃ v : TorusL2 (Fin N × Fin 1), (⇑v =ᵐ[torusMeasure (Fin N × Fin 1)] fun y => F (proj j y)*ψ y) ∧
       toWf v = neMj j (mFourierCoeff F) (toWf ψ) := by
   let L := F.toLp 2 (torusMeasure (Fin 1)) ℂ
   have mem : MemLp (fun y => F (proj j y) * ψ y) 2 (torusMeasure (Fin N × Fin 1)) := by
@@ -168,10 +169,10 @@ theorem tagged_position (F : C(UnitAddTorus (Fin 1), ℂ)) (j : Fin N) (ψ : Sta
 product, for every positive particle number. -/
 theorem gaugeState_domain (χ : C(UnitAddTorus (Fin 1), ℝ)) (F : C(UnitAddTorus (Fin 1), ℂ))
     (ef : ∀ x, F x = exp ((χ x : ℂ)*I)) (Q : Wf N 1 → Prop)
-    (step : ∀ j v, Q v → Q (neMj j (mFourierCoeff F) v)) {ψ : State N} (hψ : Q (toWf ψ)) :
+    (step : ∀ j v, Q v → Q (neMj j (mFourierCoeff F) v)) {ψ : TorusL2 (Fin N × Fin 1)} (hψ : Q (toWf ψ)) :
     Q (toWf (gaugeState χ ψ)) := by
   classical
-  have part (s : Finset (Fin N)) : ∃ v : State N, Q (toWf v) ∧
+  have part (s : Finset (Fin N)) : ∃ v : TorusL2 (Fin N × Fin 1), Q (toWf v) ∧
       ⇑v =ᵐ[torusMeasure (Fin N × Fin 1)] fun y => (∏ r ∈ s, F (proj r y))*ψ y := by
     induction s using Finset.induction_on with
     | empty => exact ⟨ψ,hψ,by simp⟩

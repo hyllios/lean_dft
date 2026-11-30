@@ -122,30 +122,6 @@ theorem initial_field_unique {w : UnitAddTorus (Fin 1) → ℂ} {ψ₀ : State N
     hb.1.2.1 ▸ hb.2 0 ht).field_eq g hg hn] with x hx hy
   exact hx.trans hy.symm
 
-/-- On the ring a weak spatial derivative and the spatial average determine the field.
-For each nonzero Fourier mode the single momentum component is nonzero. -/
-theorem eq_of_derivative_and_mean {f g d : Field}
-    (hf : HasWeakDerivMulti (Pi.single 0 1) f d)
-    (hg : HasWeakDerivMulti (Pi.single 0 1) g d)
-    (hm : (∫ x, f x ∂torusMeasure (Fin 1)) = ∫ x, g x ∂torusMeasure (Fin 1)) : f = g := by
-  apply eq_of_mFourierCoeff_eq
-  intro k
-  by_cases hk : k = 0
-  · subst k
-    simpa only [mFourierCoeff_zero_eq_integral] using hm
-  · have hk0 : k 0 ≠ 0 := by
-      intro h
-      apply hk
-      funext i
-      rw [Subsingleton.elim i 0]
-      exact h
-    have hc : (2 * (Real.pi : ℂ) * Complex.I * (k 0 : ℂ)) ≠ 0 := by
-      exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num)
-        (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) Complex.I_ne_zero) (by exact_mod_cast hk0)
-    have h₁ := (hasWeakDeriv_iff _ _ _).mp ((hasWeakDerivMulti_single _ _ _).mp hf) k
-    have h₂ := (hasWeakDeriv_iff _ _ _).mp ((hasWeakDerivMulti_single _ _ _).mp hg) k
-    exact mul_left_cancel₀ hc (h₁.symm.trans h₂)
-
 /-- Conclusion for a single set of data. Potentials are compared on the existence interval. -/
 def InverseProblem (w : UnitAddTorus (Fin 1) → ℂ) (ψ₀ : State N)
     (J n : ℝ → Field) (T : ℝ) : Prop :=

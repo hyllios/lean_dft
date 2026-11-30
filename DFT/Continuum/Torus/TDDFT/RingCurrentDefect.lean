@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.RingFeedback
-import DFT.Continuum.Torus.TDDFT.NLSEnergyComm
 
 /-!
 # The kinetic commutator for equal physical currents

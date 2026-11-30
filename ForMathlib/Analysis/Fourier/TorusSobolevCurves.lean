@@ -3,7 +3,9 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingInputDifference
+import Mathlib.Analysis.Normed.Group.Tannery
+import ForMathlib.Analysis.Fourier.CircleTranslation
+import ForMathlib.Analysis.Normed.Lp.Derivative
 
 /-!
 # Sobolev regularity of moving coordinate changes
@@ -129,7 +131,7 @@ theorem hasDerivHs_of_modes {s : ℕ} {T : ℝ} {f g : ℝ → Fn D}
       (lift_apply (hf t ht) k)
   refine ⟨hg.1, fun t ht => ?_⟩
   have bound := (tendsto_iff_norm_sub_tendsto_zero.mp
-    (hasDerivWithinAt_iff_tendsto_slope.mp (strong_deriv_of_modes cg coord ht))).pow 2
+    (hasDerivWithinAt_iff_tendsto_slope.mp (lp.hasDerivWithinAt_of_apply cg coord ht))).pow 2
   simp only [zero_pow (by decide : 2 ≠ 0)] at bound
   apply bound.congr'
   filter_upwards [self_mem_nhdsWithin] with r hr

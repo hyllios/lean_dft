@@ -18,53 +18,6 @@ namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open Complex Set Filter Topology
 
-private theorem product_conv (n f : Fn 1) : product n f = keConv n f := by
-  funext k
-  rw [product, keConv, ← (Equiv.subLeft k).tsum_eq]
-  simp only [Equiv.subLeft_apply, sub_sub_cancel]
-
-/-- The algebra estimate for H¹ on the ring, obtained by taking one spatial argument in
-the one-body product bound. -/
-theorem product_bound :
-    ∃ C ≥ 0, ∀ n g : Fn 1, MemHs 1 n → MemHs 1 g → MemHs 1 (product n g) ∧
-      normHsSq 1 (product n g) ≤ C * normHsSq 1 n * normHsSq 1 g := by
-  obtain ⟨C, hC, prod⟩ := mulOne_bound (N := 1) (D := 1) (s := 1) (s₁ := 1) (s₂ := 0)
-    (by norm_num) le_rfl (by norm_num)
-  refine ⟨C, hC, fun n g hn hg => ?_⟩
-  let e := Equiv.funUnique (Fin 1) (Mom 1)
-  let y : Wf 1 1 := fun p => g (e p)
-  have eqs (p : Fin 1 → Mom 1) : kSqN p = kSq (e p) := Fin.sum_univ_one _
-  have eqm (p : Fin 1 → Mom 1) : mulOne n y p = keConv n g (e p) := by
-    unfold mulOne keConv
-    apply tsum_congr
-    intro q
-    change n q * g (Function.update p 0 (p 0 - q) 0) = n q * g (p 0 - q)
-    rw [Function.update_self]
-  have hY : Summable (fun p => (1 + kSqN p ^ 1) * totWeight 0 p * ‖y p‖ ^ 2) := by
-    exact (e.summable_iff.mpr hg).congr fun p => by
-      simp only [Function.comp_apply, y, eqs, totWeight, Real.rpow_zero, mul_one]
-  obtain ⟨_, hm, hb⟩ := prod n y (by simpa [MemHs] using hn) hY
-  rw [product_conv]
-  have hz : (∑' p : Fin 1 → Mom 1, (1 + kSq (e p) ^ 1) * ‖keConv n g (e p)‖ ^ 2)
-      = normHsSq 1 (keConv n g) := e.tsum_eq (fun k => (1+kSq k^1) * ‖keConv n g k‖^2)
-  have hy : (∑' p : Fin 1 → Mom 1, (1 + kSq (e p) ^ 1) * ‖g (e p)‖ ^ 2)
-      = normHsSq 1 g := e.tsum_eq (fun k => (1+kSq k^1) * ‖g k‖^2)
-  have membership : Summable ((fun k => (1 + kSq k ^ 1) * ‖keConv n g k‖^2) ∘ e) := by
-    change Summable fun p => (1 + kSq (e p)^1) * ‖keConv n g (e p)‖^2
-    exact hm.congr fun p => by simp only [eqm, eqs]
-  refine ⟨(e.summable_iff (f := fun k => (1 + kSq k^1) * ‖keConv n g k‖^2)).mp membership, ?_⟩
-  simp only [normHsSqN, eqs, eqm, y, totWeight, Real.rpow_zero, mul_one, hz, hy,
-    Real.rpow_one] at hb
-  simpa only [normHsSq, pow_one] using hb
-
-/-- Subtracting two multipliers subtracts the corresponding products. -/
-theorem product_sub_left {n m g : Fn 1} (hn : Summable n) (hm : Summable m)
-    (hg : MemL2 g) : product (n - m) g = product n g - product m g := by
-  simp only [product_conv]
-  funext k
-  simp only [keConv, Pi.sub_apply, sub_mul, (summable_mul_sub hn hg k).tsum_sub
-    (summable_mul_sub hm hg k)]
-
 /-- Resolvent identity for division with two different positive prescribed densities. -/
 theorem divideForce_difference {n m F H : Fn 1} {c : ℝ} (hc : 0 < c) (hn : MemHs 4 n)
     (hm : MemHs 4 m) (np : ∀ x, c ≤ (pointValue n x).re) (mp : ∀ x, c ≤ (pointValue m x).re)

@@ -3,7 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingCurrent
+import ForMathlib.Analysis.Fourier.TorusDeriv
+import ForMathlib.Analysis.Fourier.TorusMul
 
 /-!
 # A weak product rule for position-space states on the torus

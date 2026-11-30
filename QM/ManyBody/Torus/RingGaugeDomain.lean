@@ -3,7 +3,9 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingExponentialContinuity
+import QM.ManyBody.Torus.RingGaugeSobolev
+import QM.ManyBody.Torus.RingGaugeTime
+import ForMathlib.Analysis.Fourier.CircleExponentialContinuity
 
 /-!
 # Strong H² continuity of the many-body temporal-gauge trajectory
@@ -69,7 +71,7 @@ theorem temporalState_domain {f : ℝ → Fn 1} {u : ℝ → Wf N 1} {T : ℝ}
     ContHsN 2 (fun t => toWf (temporalState (f t) (u t))) T := by
   classical
   let F t := oneBodyPhase (f t)
-  have part (s : Finset (Fin N)) : ∃ v : ℝ → State N, ContHsN 2 (fun t => toWf (v t)) T ∧
+  have part (s : Finset (Fin N)) : ∃ v : ℝ → TorusL2 (Fin N × Fin 1), ContHsN 2 (fun t => toWf (v t)) T ∧
       ∀ t ∈ Icc 0 T, ⇑(v t) =ᵐ[torusMeasure (Fin N × Fin 1)] fun y =>
         (∏ j ∈ s, F t (proj j y)) * positionState (u t) y := by
     induction s using Finset.induction_on with

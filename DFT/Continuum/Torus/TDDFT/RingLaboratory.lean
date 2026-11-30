@@ -238,7 +238,7 @@ theorem lab_deriv_trajectory {T : ℝ} {ψ q : ℝ → Wf N 1} {a d θ : ℝ →
     simpa [MemL2N] using h
   have eqF t : vec (F t : Wf N 1) = F t := lp.ext (vec_apply (hr t))
   have deriv t (ht : t ∈ Icc 0 T) : HasDerivWithinAt (fun s => vec (ψ s)) (F t) (Icc 0 T) t := by
-    apply strong_deriv_of_modes cF _ ht
+    apply lp.hasDerivWithinAt_of_apply cF _ ht
     intro k u hu
     have h := (mode u hu k).congr (fun s hs => congrFun (vec_apply (cp.1.1 s hs)) k)
       (congrFun (vec_apply (cp.1.1 u hu)) k)

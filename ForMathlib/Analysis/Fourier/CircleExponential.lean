@@ -3,8 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import DFT.Continuum.Torus.TDDFT.RingSpatialPhase
-import Mathlib.Analysis.Calculus.SmoothSeries
+import ForMathlib.Analysis.Fourier.CircleProduct
 
 /-!
 # Weak spatial derivative of a ring gauge phase
@@ -19,67 +18,6 @@ namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 open Complex UnitAddTorus ForMathlib Set MeasureTheory
 
 private abbrev RingFun := C(UnitAddTorus (Fin 1), ℂ)
-
-/-- Covering map from the real line to the unit ring. -/
-def coordinate (r : ℝ) : UnitAddTorus (Fin 1) := fun _ => (r : UnitAddCircle)
-
-theorem continuous_coordinate : Continuous coordinate := continuous_pi fun _ => AddCircle.continuous_mk' 1
-
-private theorem char_lift (k : Mom 1) (r : ℝ) :
-    mFourier k (coordinate r) = exp ((kComp k 0*r : ℝ) * I) := by
-  change mFourier k (fun _ => (r : UnitAddCircle)) = _
-  rw [mFourier_apply_coe k (fun _ => r), Fin.sum_univ_one]
-  congr 1
-  simp only [kComp, ofReal_mul, ofReal_ofNat, ofReal_intCast]
-  ring
-
-theorem lift_deriv {f : Fn 1} (hs : Summable f) (hd : Summable (dx f)) (r : ℝ) :
-    HasDerivAt (fun s => contOfCoeff f hs (coordinate s))
-      (contOfCoeff (dx f) hd (coordinate r)) r := by
-  let g k (s : ℝ) := f k * mFourier k (coordinate s)
-  let h k (s : ℝ) := dx f k * mFourier k (coordinate s)
-  have deriv k s : HasDerivAt (g k) (h k s) s := by
-    simp only [g,h,char_lift]
-    have der := ((((hasDerivAt_id s).const_mul (kComp k 0)).ofReal_comp.mul_const I).cexp).const_mul (f k)
-    apply der.congr_deriv
-    simp only [id_eq, dx, derivativeSymbol, kComp, ofReal_mul, ofReal_ofNat, ofReal_intCast, mul_one]
-    ring
-  have bound k s : ‖h k s‖ ≤ ‖dx f k‖ := by
-    simp only [h, char_lift, norm_mul, norm_exp_ofReal_mul_I, mul_one, le_refl]
-  have at_zero : Summable (fun k => g k 0) := by simpa [g,char_lift] using hs
-  simpa only [contOfCoeff_apply, g, h] using hasDerivAt_tsum hd.norm deriv bound at_zero r
-
-private theorem coeff_deriv_lift (F G : RingFun)
-    (h : ∀ s, HasDerivAt (fun t => F (coordinate t)) (G (coordinate s)) s) (k : Mom 1) :
-    mFourierCoeff G k = derivativeSymbol k * mFourierCoeff F k := by
-  let f s := F (coordinate s)
-  let P := ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 1 => ℝ) 0
-  have cd : ContDiff ℝ 1 f := contDiff_one_iff_deriv.mpr
-    ⟨fun s => (h s).differentiableAt, by
-      change Continuous (deriv (fun s => F (coordinate s)))
-      simp_rw [funext fun s => (h s).deriv]
-      exact G.continuous.comp continuous_coordinate⟩
-  have projection (x : Fin 1 → ℝ) : coordinate (x 0) = torusProj x := by
-    ext j
-    fin_cases j
-    rfl
-  have projf : f ∘ P = F ∘ torusProj := funext fun x => congrArg F (projection x)
-  have smooth := cd.comp P.contDiff
-  have dh : pderiv 0 (F ∘ torusProj) = G ∘ torusProj := by
-    funext x
-    rw [← projf, pderiv, ((h (x 0)).hasFDerivAt.comp x P.hasFDerivAt).fderiv]
-    change ((Pi.single (0 : Fin 1) 1 : Fin 1 → ℝ) 0) • G (coordinate (x 0)) = G (torusProj x)
-    simp [projection]
-  have e := boxCoeff_pderiv_of_contDiff_one (projf ▸ smooth) 0
-    (fun x => congrArg F (torusProj_add_single x 0)) k
-  rw [dh] at e
-  exact (boxCoeff_comp_torusProj G k).symm.trans (e.trans (congrArg (_ * ·) (boxCoeff_comp_torusProj F k)))
-
-/-- The complex exponential of a spatial Fourier profile, taken in position space. -/
-noncomputable def spatialExponential (f : Fn 1) (hs : Summable f) :
-    C(UnitAddTorus (Fin 1), ℂ) :=
-  ⟨fun y => exp (I * contOfCoeff f hs y),
-    continuous_exp.comp (continuous_const.mul (contOfCoeff f hs).continuous)⟩
 
 /-- Fourier form of the ordinary spatial chain rule for an H² phase. -/
 theorem exponential_dx {f : Fn 1} (hf : MemHs 2 f) :

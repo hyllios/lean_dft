@@ -33,17 +33,6 @@ variable {D N : ℕ}
 
 /-! ## Multiplication by a function of the total momentum -/
 
-/-- Multiplication by a real function `g(P)` of the total momentum `P = ∑ⱼ pⱼ`. -/
-noncomputable def rgMul (g : Mom D → ℝ) (Φ : Wf N D) : Wf N D := fun p =>
-  (g (totalMom p) : ℂ) * Φ p
-
-/-- A momentum transfer `p_j ↦ p_j - q`, `p_k ↦ p_k + q` (`j ≠ k`) preserves the total momentum. -/
-theorem rg_totalMom_pair (p : Fin N → Mom D) {j k : Fin N} (hjk : j ≠ k) (q : Mom D) :
-    totalMom (Function.update (Function.update p j (p j - q)) k (p k + q)) = totalMom p := by
-  simp only [totalMom]
-  rw [von_sum_update, von_sum_update, Function.update_of_ne hjk.symm]
-  abel
-
 /-- `|g| ≤ G` gives `∑ w |g Φ|² ≤ G² ∑ w |Φ|²` for any nonnegative weight `w`. -/
 theorem rg_rgMul_weighted {g : Mom D → ℝ} {G : ℝ} (hg : ∀ P, |g P| ≤ G)
     {w : (Fin N → Mom D) → ℝ} (hw : ∀ p, 0 ≤ w p) {Φ : Wf N D}

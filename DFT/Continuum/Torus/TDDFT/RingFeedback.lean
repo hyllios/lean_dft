@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.RingDrive
-import DFT.Continuum.Torus.TDDFT.NLSExistsPot
 
 /-!
 # State-dependent scalar and uniform fields for ring current representability
@@ -20,34 +19,6 @@ namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 
 open Complex Set ForMathlib
 open scoped ComplexConjugate
-
-/-- Spatial derivative of a periodic scalar field in Fourier coefficients. -/
-noncomputable def dx (f : Fn 1) : Fn 1 := fun k => derivativeSymbol k * f k
-
-theorem dx_bound (s : ℕ) {f : Fn 1} (hf : MemHs (s + 1) f) :
-    MemHs s (dx f) ∧ normHsSq s (dx f) ≤ 2 * normHsSq (s+1) f := by
-  have h (k : Mom 1) : (1 + kSq k ^ s) * ‖dx f k‖ ^ 2 ≤
-      2 * ((1 + kSq k ^ (s+1)) * ‖f k‖ ^ 2) := by
-    have hs : ‖derivativeSymbol k‖ ^ 2 = kSq k := by
-      simp [derivativeSymbol, kSq, Complex.norm_real, Real.norm_eq_abs,
-        Complex.norm_intCast, mul_pow, sq_abs]
-    have hk : kSq k ≤ 1 + kSq k ^ (s+1) := by
-      rcases le_total (kSq k) 1 with h | h
-      · linarith [pow_nonneg (kSq_nonneg k) (s+1)]
-      · have h' := pow_le_pow_right₀ h (show 1 ≤ s+1 by omega)
-        simpa using h'.trans (by linarith : kSq k ^ (s+1) ≤ 1 + kSq k ^ (s+1))
-    rw [dx, norm_mul, mul_pow, hs]
-    have hw : (1 + kSq k ^ s) * kSq k ≤ 2 * (1 + kSq k ^ (s+1)) := by
-      rw [pow_succ] at hk ⊢
-      linarith
-    simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hw (sq_nonneg ‖f k‖)
-  have hm := Summable.of_nonneg_of_le (fun k => mul_nonneg
-    (by have := kSq_nonneg k; positivity) (sq_nonneg _)) h (hf.mul_left 2)
-  exact ⟨hm, (hm.tsum_le_tsum h (hf.mul_left 2)).trans_eq (tsum_mul_left ..)⟩
-
-theorem dx_real {f : Fn 1} (hr : IsReal f) : IsReal (dx f) := by
-  intro k
-  simp [dx, derivativeSymbol, hr k, mul_assoc, map_ofNat]
 
 private theorem real_add {f g : Fn 1} (hf : IsReal f) (hg : IsReal g) : IsReal (f + g) := by
   intro k

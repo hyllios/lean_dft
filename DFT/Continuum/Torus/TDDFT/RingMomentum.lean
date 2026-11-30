@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.RingForce
+import DFT.Continuum.Torus.TDDFT.RingCurrent
 
 /-!
 # Local momentum balance on the ring

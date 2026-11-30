@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import ForMathlib.Analysis.Fourier.TorusSobolev
+import ForMathlib.Analysis.Fourier.TorusMomenta
 import Mathlib.GroupTheory.Perm.Sign
 
 /-!
@@ -57,6 +57,13 @@ noncomputable def kSqN (pv : Fin N → Mom D) : ℝ := ∑ j, kSq (pv j)
 
 /-- Total momentum label `∑ⱼ pⱼ` (the symbol of `𝒫 = ∑ⱼ -i∇_{x_j}` is `2π` times it). -/
 def totalMom (pv : Fin N → Mom D) : Mom D := ∑ j, pv j
+
+/-- A momentum transfer `p_j ↦ p_j - q`, `p_k ↦ p_k + q` (`j ≠ k`) preserves the total momentum. -/
+theorem rg_totalMom_pair (p : Fin N → Mom D) {j k : Fin N} (hjk : j ≠ k) (q : Mom D) :
+    totalMom (Function.update (Function.update p j (p j - q)) k (p k + q)) = totalMom p := by
+  simp only [totalMom]
+  rw [von_sum_update, von_sum_update, Function.update_of_ne hjk.symm]
+  abel
 
 /-! ## Sobolev classes of `N`-body functions -/
 

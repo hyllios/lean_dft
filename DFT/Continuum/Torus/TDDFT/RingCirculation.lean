@@ -3,6 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
+import QM.ManyBody.Torus.RingTranslation
 import DFT.Continuum.Torus.TDDFT.RingMomentum
 import DFT.Continuum.Torus.TDDFT.SpectralMultiplication
 
@@ -19,9 +20,6 @@ open Complex Set
 open scoped ComplexConjugate
 
 variable {N : ℕ}
-
-/-- Generator of simultaneous spatial translation, with eigenvalues in physical units. -/
-noncomputable def momentum (ψ : Wf N 1) : Wf N 1 := rgMul (fun k => kComp k 0) ψ
 
 /-- A state in H¹ belongs to the domain of the total momentum. -/
 theorem momentum_bound {ψ : Wf N 1} (hψ : MemHsN 1 ψ) :
@@ -223,18 +221,6 @@ theorem pair_potential {V : Fn 1} (hV : Summable fun q => ‖V q‖) {a b : Wf N
     ring
   simp_rw [hc, tsum_mul_left]
   ring
-
-/-- In one spatial dimension an H¹ function has absolutely summable Fourier coefficients. -/
-theorem summable_norm_H1 {V : Fn 1} (h : MemHs 1 V) : Summable fun q => ‖V q‖ := by
-  have hw : Summable fun q : Mom 1 => (1 + kSq q)⁻¹ := by
-    simpa only [Real.rpow_neg_one] using
-      (summable_bracket_rpow_neg (D := 1) (σ := 1) (by norm_num))
-  have hh : Summable fun q => (1 + kSq q) * ‖V q‖ ^ 2 := by simpa [MemHs] using h
-  apply Summable.of_nonneg_of_le (fun q => norm_nonneg (V q)) _ (hh.add hw)
-  intro q
-  change ‖V q‖ ≤ (1 + kSq q) * ‖V q‖ ^ 2 + (1 + kSq q)⁻¹
-  simpa only [mul_one, one_pow, one_div] using
-    (mul_le_weighted (bracket_pos q) (norm_nonneg (V q)) (zero_le_one : (0:ℝ) ≤ 1))
 
 /-- A real potential has Hermitian matrix elements between any two exchange-sector states. -/
 theorem pair_potential_conj {V : Fn 1} (hV : MemHs 1 V) (hr : IsReal V) {a b : Wf N 1}

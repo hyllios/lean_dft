@@ -137,3 +137,27 @@ theorem mFourierCoeff_sum_mul {ι : Type*} (s : Finset ι) (g : ι → UnitAddTo
   exact h
 
 end ForMathlib
+
+namespace DFT.Continuum.Torus.TDDFT
+
+open ForMathlib UnitAddTorus MeasureTheory
+
+/-- Fourier coefficients of a sum of integrable functions. -/
+theorem mFourierCoeff_add_of_integrable {d : Type*} [Fintype d] {f g : UnitAddTorus d → ℂ}
+    (hf : Integrable f (torusMeasure d)) (hg : Integrable g (torusMeasure d)) (n : d → ℤ) :
+    mFourierCoeff (fun y => f y + g y) n = mFourierCoeff f n + mFourierCoeff g n := by
+  have hf' := integrable_cont_mul (mFourier (-n)) hf
+  have hg' := integrable_cont_mul (mFourier (-n)) hg
+  simp only [mFourierCoeff, smul_eq_mul, mul_add]
+  exact integral_add hf' hg'
+
+/-- Fourier coefficients of a constant multiple. -/
+theorem mFourierCoeff_const_mul' {d : Type*} [Fintype d] (c : ℂ) (f : UnitAddTorus d → ℂ)
+    (n : d → ℤ) : mFourierCoeff (fun y => c * f y) n = c * mFourierCoeff f n := by
+  simp only [mFourierCoeff, smul_eq_mul]
+  rw [← integral_const_mul]
+  congr 1
+  funext y
+  ring
+
+end DFT.Continuum.Torus.TDDFT

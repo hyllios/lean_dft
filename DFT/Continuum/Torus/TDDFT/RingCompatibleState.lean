@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TDDFT.RingInitialGauge
-import DFT.Continuum.Torus.TDDFT.RingGaugeSobolev
+import QM.ManyBody.Torus.RingGaugeSobolev
 import DFT.Continuum.Torus.TDDFT.RingLaboratory
 
 /-!
@@ -20,20 +20,6 @@ namespace DFT.Continuum.Torus.TDDFT.RingCurrent
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set
 
 variable {N : ℕ} [NeZero N]
-
-/-- A real Fourier field agrees everywhere with its continuous real representative. -/
-theorem coe_realProfile {f : Fn 1} (s : Summable f) (r : IsReal f) (x : UnitAddTorus (Fin 1)) :
-    ((realProfile f s x : ℝ) : ℂ) = contOfCoeff f s x := by
-  let F := contOfCoeff f s
-  have hm := summable_sq_of_summable s
-  have real := (isReal_iff_ae f hm).mp r
-  rw [fnToL2_eq_toLp f s hm] at real
-  have h : (fun x => (F x).im) =ᵐ[torusMeasure (Fin 1)] fun _ => 0 := by
-    filter_upwards [real, ContinuousMap.coeFn_toLp (p := 2) (μ := torusMeasure (Fin 1)) (𝕜 := ℂ) F]
-      with y hy he
-    rw [← he]; exact hy
-  have he := congrFun (Measure.eq_of_ae_eq h (continuous_im.comp F.continuous) continuous_const) x
-  exact Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr he)
 
 /-- The real profile of a negated Fourier field is the negative of its real profile. -/
 theorem realProfile_neg {f : Fn 1} (s : Summable f) :
