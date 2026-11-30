@@ -9,7 +9,8 @@ import os, re, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 table = open(os.path.join(ROOT, 'docs', 'MAIN_RESULTS.md'), encoding='utf-8').read()
 table = table.split('## Names in the README that no longer exist')[0]
-names = re.findall(r'^\| `((?:DFT|QM|ForMathlib)\.[^`]+)` \|', table, flags=re.M)
+names = re.findall(r'^\| `((?:DFT|QM|ForMathlib|SchwartzMap|QuantumMechanics|LinearPMap)\.[^`]+)` \|', table,
+                   flags=re.M)
 refs = set()
 for f in glob.glob(os.path.join(ROOT, 'blueprint', 'src', '**', '*.tex'), recursive=True):
     for m in re.findall(r'\\lean\{([^}]*)\}', open(f, encoding='utf-8').read()):
