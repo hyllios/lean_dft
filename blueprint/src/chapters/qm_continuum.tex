@@ -1,0 +1,73 @@
+\chapter{Self-adjointness of Schr\"odinger operators}
+\label{chap:qm_continuum}
+
+% E3: statements approved by Miguel 2026-11-30.
+% Built on reviewed Physlib only (PhyslibAlpha must not be imported, docs/ARCHITECTURE.md): unbounded operators
+% `H →ₗ.[ℂ] H`, `LinearPMap.IsSymmetric.isSelfAdjoint_of_range_eq_top`, `SpaceDHilbertSpace d`, `fourierUnitary`,
+% `SobolevSubmodule d s`, `mulOperator` (`mulOperator_isSelfAdjoint`), and `SpaceDQuantumSystem` with
+% `kineticOperator`, `potentialOperator`, `hamiltonianOperator` (all with Schwartz domain or maximal domain).
+% The unbounded spectral theorem and Stone's theorem (E1, E2) are proved in PhyslibAlpha and are not needed here.
+% Planned Lean names are given in comments; \lean{} is added when the declarations exist (checkdecls).
+
+The goal is Kato's theorem: the Hamiltonian of electrons in the field of fixed nuclei is self-adjoint on the Sobolev
+space $H^2$ and bounded below. The route is Hardy's inequality, the relative bound of the Coulomb potential with
+respect to the Laplacian, and the Kato--Rellich theorem.
+
+\begin{theorem}[Hardy's inequality]\label{thm:hardy}
+  % ForMathlib/Analysis/Hardy.lean: `hardy_inequality`, `integrable_norm_sq_div_norm_sq`.
+  Let $d\ge3$ and let $f$ be a Schwartz function on $\mathbb R^d$ with values in $\mathbb C$. Then $|f(x)|^2/|x|^2$ is
+  integrable and
+  \[\int_{\mathbb R^d}\frac{|f(x)|^2}{|x|^2}\,dx\le\Bigl(\frac{2}{d-2}\Bigr)^2\int_{\mathbb R^d}\sum_{i=1}^d|\partial_if(x)|^2\,dx.\]
+\end{theorem}
+
+\begin{theorem}[The kinetic energy is essentially self-adjoint]\label{thm:kinetic-esa}
+  % QM/Schrodinger/Kinetic.lean: `kineticOperator_isEssentiallySelfAdjoint`, `kineticOperator_closure_eq`,
+  % `kineticOperator_closure_domain`, `inner_kineticOperator_eq_sum`, `kineticOperator_nonneg`.
+  For a particle of mass $m>0$ in $\mathbb R^d$, the kinetic operator $T=-\frac{\hbar^2}{2m}\Delta$ on Schwartz
+  functions (Physlib's \texttt{kineticOperator}) is essentially self-adjoint. Its closure is
+  $\mathcal F^{-1}M\mathcal F$, with $\mathcal F$ the $L^2$ Fourier transform and $M$ multiplication by
+  $(2\pi\hbar)^2|\xi|^2/2m$ (Mathlib's convention for $\mathcal F$), and its domain is $H^2(\mathbb R^d)$. For Schwartz
+  $\psi$, $\langle\psi,T\psi\rangle=\frac{\hbar^2}{2m}\sum_i\|\partial_i\psi\|^2\ge0$.
+\end{theorem}
+
+\begin{theorem}[Kato--Rellich]\label{thm:kato-rellich}
+  % QM/Schrodinger/KatoRellich.lean: `isSelfAdjoint_add_of_relBound`, `isEssentiallySelfAdjoint_add_of_relBound`,
+  % `add_lowerBound_of_relBound`.
+  Let $A$ and $B$ be operators on a complex Hilbert space with $D(A)\subseteq D(B)$, $B$ symmetric, and constants
+  $0\le a<1$, $b\ge0$ with $\|B\psi\|\le a\|A\psi\|+b\|\psi\|$ for all $\psi\in D(A)$.
+  (i) If $A$ is self-adjoint, then $A+B$ with domain $D(A)$ is self-adjoint.
+  (ii) If $A$ is essentially self-adjoint, then $A+B$ with domain $D(A)$ is essentially self-adjoint, and the
+  domain of its closure is the domain of the closure of $A$.
+  (iii) If moreover $\langle\psi,A\psi\rangle\ge0$ on $D(A)$, then
+  $\langle\psi,(A+B)\psi\rangle\ge-\frac{b}{1-a}\|\psi\|^2$ on $D(A)$.
+\end{theorem}
+
+\begin{theorem}[The Coulomb potential is infinitesimally small with respect to the Laplacian]
+  \label{thm:coulomb-rel-bound}
+  % QM/Schrodinger/Coulomb.lean: `norm_inv_norm_smul_le`, `coulomb_relBound`.
+  \uses{thm:hardy, thm:kinetic-esa}
+  In $\mathbb R^3$, for every Schwartz function $\psi$ and every $\varepsilon>0$,
+  \[\Bigl\|\frac{\psi}{|x|}\Bigr\|\le\varepsilon\|\Delta\psi\|+\frac1\varepsilon\|\psi\|.\]
+  More generally, in $\mathbb R^{3N}$ with $x=(x_1,\dots,x_N)$, $x_i\in\mathbb R^3$, the same bound holds for
+  $\psi/|x_i-R|$ (any $R\in\mathbb R^3$) and for $\psi/|x_i-x_j|$, $i\ne j$.
+\end{theorem}
+
+\begin{theorem}[Hydrogen-like atoms]\label{thm:hydrogen-sa}
+  % QM/Schrodinger/Coulomb.lean: `coulombHamiltonian_isEssentiallySelfAdjoint`, `coulombHamiltonian_closure_domain`,
+  % `coulombHamiltonian_bddBelow`.
+  \uses{thm:kato-rellich, thm:coulomb-rel-bound}
+  For $m>0$ and $Z\in\mathbb R$, the Hamiltonian $-\frac{\hbar^2}{2m}\Delta-Z/|x|$ on Schwartz functions in $\mathbb R^3$
+  (Physlib's \texttt{hamiltonianOperator} with potential $-Z/|x|$) is essentially self-adjoint; its closure has domain
+  $H^2(\mathbb R^3)$ and is bounded below.
+\end{theorem}
+
+\begin{theorem}[Kato's theorem: atoms and molecules]\label{thm:kato-atoms}
+  % QM/Schrodinger/Molecular.lean: `molecularHamiltonian`, `molecularHamiltonian_isEssentiallySelfAdjoint`,
+  % `molecularHamiltonian_closure_domain`, `molecularHamiltonian_bddBelow`.
+  \uses{thm:kato-rellich, thm:coulomb-rel-bound}
+  Let $N\ge1$ particles of mass $m>0$ move in $\mathbb R^3$ (configuration space $\mathbb R^{3N}$), with fixed points
+  $R_1,\dots,R_K\in\mathbb R^3$ and real coefficients $c_{ik}$, $c_{ij}$. The Hamiltonian
+  \[H=-\frac{\hbar^2}{2m}\Delta+\sum_{i=1}^N\sum_{k=1}^K\frac{c_{ik}}{|x_i-R_k|}+\sum_{1\le i<j\le N}\frac{c_{ij}}{|x_i-x_j|}\]
+  on Schwartz functions is essentially self-adjoint; its closure has domain $H^2(\mathbb R^{3N})$ and is bounded below.
+  (Electrons in the field of nuclei: $c_{ik}=-Z_k$, $c_{ij}=1$ in atomic units.)
+\end{theorem}

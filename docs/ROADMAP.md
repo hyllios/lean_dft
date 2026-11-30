@@ -28,8 +28,9 @@ The lanes meet through **limit theorems** (lattice → continuum, finite volume 
 | Finite-dimensional QM, many-body theory, Green's functions, response | `QM` → PhyslibAlpha → Physlib |
 | Density-functional theory | `DFT` |
 
-Not in Mathlib v4.36.0 (checked 2026-11-25): unbounded spectral theorem, unbounded Stone, Kato–Rellich, Hardy (Physlib has
-started spectral measures); explicit (θ, φ) coordinates on spheres (only `Measure.toSphere`); Fock space and CAR/CCR as Hilbert
+Not in Mathlib v4.36.0 (checked 2026-11-25): unbounded spectral theorem, unbounded Stone, Kato–Rellich, Hardy. The
+unbounded spectral theorem and Stone's theorem are proved in **PhyslibAlpha** (unreviewed, not importable; checked
+2026-11-30, see E1–E2); Kato–Rellich and Hardy are in neither; explicit (θ, φ) coordinates on spheres (only `Measure.toSphere`); Fock space and CAR/CCR as Hilbert
 space objects (now ours, B1).
 
 ## 2. Status at a glance (2026-11-30)
@@ -40,9 +41,9 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 |---|---|---|
 | A. Finite-dimensional QM | A1–A5, A4+, A7 Tiers 1–2 | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Tier 3 (optional) |
 | B. Many-body, finitely many modes | B1–B4, B3+ | B5 Borland–Dennis and pinning (proposal) |
-| C. Green's functions | C1 (eigenstates, ensembles, Gibbs states, T → 0), C2, C7 for small models and fixed interaction | C1 time-ordered/advanced, C3–C6, C7 in general |
+| C. Green's functions | C1, C2, C7 for small models and fixed interaction | C3–C6, C7 in general |
 | D. DFT | D0, D4, D5, D6, D7 | D1–D3 |
-| E. Continuum operator theory | — | E1–E6 (with Physlib) |
+| E. Continuum operator theory | E1, E2 upstream (PhyslibAlpha) | E3 (statements approved), E4–E6 (with Physlib) |
 | F. Research frontier | F1 numerics/paper side | F1 in Lean, F2, F3 |
 
 ## 3. Tracks
@@ -81,10 +82,11 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 
 ### C. Green's functions, exact in finite dimensions (`QM/Green`, `QM/Response`)
 Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
-- C1 🟡 Retarded Green's function, Lehmann representation, spectral function for an eigenstate; ensembles, and the thermal
+- C1 ✅ Retarded Green's function, Lehmann representation, spectral function for an eigenstate; ensembles, and the thermal
   (Gibbs-weight) Lehmann form (`QM/Green/Thermal`); the Green's function `greenState` of a density matrix, equal to the
   ensemble `G` for Gibbs states, and its T → 0 limit (`QM/Green/GibbsState`); sanity theorems: the Hubbard atom (`QM/Green/TwoMode`) and the
-  Hubbard dimer at half filling (`QM/Green/HubbardDimer`). Remaining: time-ordered and advanced functions.
+  Hubbard dimer at half filling (`QM/Green/HubbardDimer`); greater, lesser, advanced and time-ordered functions of any
+  density matrix, their relations, `G^A = (G^R)†` for stationary states, and their Lehmann forms (`QM/Green/RealTime`).
 - C2 ✅ Self-energy via Dyson's equation; Herglotz property (`QM/Green/SelfEnergy`); HF self-energy of the exact γ as
   the large-|z| limit and the second moment `Σ = Σ_HF + Σ₂/z + o(1/z)` (`QM/Green/HighFrequency`), with
   `Σ₂ = K_V[γ, Γ] − Σ_HF²` positive semidefinite (`QM/Green/SecondMoment`).
@@ -139,9 +141,16 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   Stefano Pittalis.
 
 ### E. Continuum operator theory (contributions to Physlib / Mathlib)
-- E1 ⬜ Spectral theorem for unbounded self-adjoint operators, functional calculus (**coordinate with Physlib**).
-- E2 ⬜ Stone's theorem for unbounded generators.
-- E3 ⬜ Hardy inequality in ℝ³; Kato–Rellich; **self-adjointness of atomic and molecular Hamiltonians** (flagship).
+- E1 ✅ upstream: spectral theorem for unbounded self-adjoint operators and functional calculus, proved in PhyslibAlpha
+  (`PhyslibAlpha/ProbabilisticTheory/HilbertSpace/Unbounded`, Tom Ole Diem; checked 2026-11-30 at Physlib `7d98388`,
+  standard axioms only): `unboundedSpectralTheorem` (Cayley transform; domain = finite second moment),
+  `unboundedSpectralTheorem_of_essentiallySelfAdjoint`, `continuousCalculus`, `measurableSpectralIntegral_isSelfAdjoint`.
+  Nothing to do here; we use it once it reaches reviewed Physlib.
+- E2 ✅ upstream: Stone's theorem in the same folder: `expUnitaryGroup` and its generator (`Flow/StoneAPI`), the converse
+  `stoneCandidateGenerator_isEssentiallySelfAdjoint`, `stoneCandidateGenerator_reconstruction`; also Nelson's
+  analytic-vector theorem and Weyl's criterion.
+- E3 🟡 Hardy inequality; Kato–Rellich; **self-adjointness of atomic and molecular Hamiltonians** (flagship, Kato's
+  theorem). Statements approved 2026-11-30: `blueprint/src/chapters/qm_continuum.tex`; plan in §6.7.
 - E4 ⬜ Min–max principle; HVZ (later).
 - E5 ⬜ Lieb–Thirring, Lieb–Oxford, Thomas–Fermi (connects to the Lieb–Oxford project).
 - E6 ⬜ Integration on spheres in ℝ³ (semiclassical-xc, A4++) → Mathlib.
@@ -158,13 +167,12 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 
 1. **Green's-function paper** (`docs/proposals/green-paper-plan-2026-11.md`): Miguel reviews the self-approved statements
    (§5g B4.9–B4.10 and L.1–L.3 of the Green's-function proposal); L = 6 distance fits or round trip only.
-2. **C1** time-ordered and advanced functions, then **C3** (Galitskii–Migdal, Koopmans), **C4** (Matsubara; KMS is in
-   place).
+2. **C3** (Galitskii–Migdal, Koopmans), then **C4** (Matsubara; KMS is in place).
 3. **A4++** spherical harmonics: stages A → B → C → D.
 4. **A6** Kato cusp, Tiers 1–2.
 5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
    literature check for an elementary proof of the Borland–Dennis inequality.
-6. In parallel: semiclassical-xc Tier 1 (F1); first contact with Physlib about E1/E3.
+6. In parallel: semiclassical-xc Tier 1 (F1); **E3** (§6.7); tell Physlib we are doing E3.
 
 ## 5. How we work
 
@@ -256,6 +264,23 @@ basis `Φ : Fin g → (d → 𝕜)`, `gsDens Φ i k l = ⟨Φ k, B_i Φ l⟩`, `
 Note: Penz–van Leeuwen's neighbourhood is within `D(v)`; (a) and (b) have full-dimensional `D(0)`, so they give open sets
 of the density domain.
 
+
+### 6.7 E3 Self-adjointness of Schrödinger operators
+Statements: `blueprint/src/chapters/qm_continuum.tex` (approved 2026-11-30). Uses reviewed Physlib only: unbounded
+operators and `isSelfAdjoint_of_range_eq_top`, `SpaceDHilbertSpace`, the L² Fourier unitary, `SobolevSubmodule`,
+`mulOperator`, `SpaceDQuantumSystem.hamiltonianOperator` (Schwartz domain). Stages, each a separate file:
+1. **Hardy** (`ForMathlib/Analysis/Hardy`, Mathlib candidate), any `d ≥ 3`: regularize `x/(|x|²+ε²)`, integrate by parts
+   against `|f|²`, Cauchy–Schwarz, let `ε → 0` (monotone convergence).
+2. **Kinetic energy** (`QM/Schrodinger/Kinetic`): `p² = 𝓕⁻¹ M 𝓕` on Schwartz; the multiplication operator is
+   self-adjoint (Physlib), Schwartz is a core for it (Fourier maps Schwartz onto Schwartz), domain `H²`.
+3. **Kato–Rellich** (`QM/Schrodinger/KatoRellich`), abstract: `‖B(A ± iμ)⁻¹‖ ≤ a + b/μ < 1` for large `μ`, Neumann
+   series, `isSelfAdjoint_of_range_eq_top`. Physlib candidate.
+4. **Coulomb** (`QM/Schrodinger/Coulomb`): Hardy + `‖∇ψ‖² = ⟨ψ, −Δψ⟩ ≤ ‖ψ‖‖Δψ‖` gives relative bound 0; hydrogen.
+5. **Molecules** (`QM/Schrodinger/Molecular`): Hardy in the coordinate `x_i − R` or `(x_i − x_j)/√2` after an orthogonal
+   change of variables on `ℝ^{3N}`; sum of relative bounds. The main risk is bookkeeping between Physlib's `Space d`
+   and `ℝ^{3N} = (ℝ³)^N`.
+Then: E4 (min–max; HVZ later) and the continuum DFT chapters (Lieb's functional needs `H` self-adjoint and bounded below).
+
 ## Log
 - 2026-11-25: roadmap written; Physlib inspected. Decisions (Miguel): depend on Physlib; QM inside lean_dft as a second
   library. Reorganization: libraries ForMathlib ← QM ← DFT, layered folders, CI checks, ARCHITECTURE, AGENTS, MODULES,
@@ -282,4 +307,7 @@ of the density domain.
   cleaned up (shared `Residue` and `Vacuum` modules); the finished Green's-function and consolidation proposals deleted. D7 done: current representability on an interacting quantum ring
   (Stefano Pittalis); torus modules renamed by result and reusable parts moved to `ForMathlib` and `QM/ManyBody/Torus`.
 - 2026-11-30: B4 done (Gibbs states, T → 0 limit, KMS, variational principle, Peierls–Bogoliubov; the Green's function of
-  a Gibbs state and its T → 0 limit); B4 proposal deleted.
+  a Gibbs state and its T → 0 limit); B4 proposal deleted. C1 done: greater, lesser, advanced and time-ordered
+  Green's functions (`QM/Green/RealTime`).
+- 2026-11-30: E1 and E2 found proved in PhyslibAlpha (unbounded spectral theorem, Stone); marked done upstream. E3
+  statements proposed and approved (`qm_continuum.tex`: Hardy, kinetic energy, Kato–Rellich, Coulomb, hydrogen, Kato's theorem).
