@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Green.Explicit
-import QM.Green.SecondMoment
+import QM.Green.HubbardSigma2
 
 /-!
 # The Hubbard dimer
@@ -29,6 +29,8 @@ All computations are explicit on the 16 configurations: the Hamiltonian acts on 
 * `tendsto_selfEnergy_hubbardDimer` (**R4.4**): `Σ_HF = U/2`, `Σ₂ = U²/4`.
 * `isChemGap_hubbardDimer`, `hubbardDimer_green_determines_h` (**R4.5**): the charge gap, and C.1:
   the dimer's `G` determines the hopping among gapped Hamiltonians with the same interaction.
+* `dimerV_eq_onsiteV`: `dimerV` is the on-site interaction `onsiteV` of `QM/Green/HubbardSigma2`
+  (pairing `0 ↔ 1`, `2 ↔ 3`).
 -/
 
 namespace QM.Green.Dimer
@@ -46,6 +48,12 @@ def dimerV (U : ℝ) : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ :=
 noncomputable def dimerH (t U : ℝ) : FockOp 4 := ham ((-(t : ℂ)) • hop) (dimerV U)
 
 lemma dimerH_eq (t U : ℝ) : dimerH t U = ham ((-(t : ℂ)) • hop) (dimerV U) := rfl
+
+/-- The dimer interaction is the on-site interaction pairing `0 ↔ 1` and `2 ↔ 3`. -/
+lemma dimerV_eq_onsiteV (U : ℝ) : dimerV U = onsiteV U ![1, 0, 3, 2] := by
+  funext x y
+  obtain ⟨a, b⟩ := x
+  fin_cases a <;> fin_cases b <;> simp [dimerV, onsiteV, and_comm]
 
 lemma finset_fin_four (s : Finset (Fin 4)) :
     s ∈ ({∅, {0}, {1}, {2}, {3}, {0, 1}, {0, 2}, {0, 3}, {1, 2}, {1, 3}, {2, 3},

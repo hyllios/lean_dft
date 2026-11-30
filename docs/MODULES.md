@@ -225,7 +225,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-92 modules, 28961 lines.
+92 modules, 28978 lines.
 
 ### `QM/`
 
@@ -272,7 +272,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.FixedInteraction` | 440 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
 | `QM.Green.Free` | 251 | The free Green's function |
 | `QM.Green.HighFrequency` | 511 | The high-frequency limit of the self-energy |
-| `QM.Green.HubbardDimer` | 880 | The Hubbard dimer |
+| `QM.Green.HubbardDimer` | 888 | The Hubbard dimer |
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
 | `QM.Green.Lehmann` | 268 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
@@ -286,7 +286,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.TwoMode` | 1320 | Two modes: the Hubbard atom |
 | `QM.Green.TwoModeComplete` | 371 | The complete N-representable set of two modes |
 | `QM.Green.TwoModeEnsemble` | 241 | Two modes: what representability allows a self-energy to do |
-| `QM.Green.TwoModeFixedU` | 550 | Two modes at fixed `U`: the complete V-representable sets |
+| `QM.Green.TwoModeFixedU` | 559 | Two modes at fixed `U`: the complete V-representable sets |
 | `QM.Green.Uniqueness` | 471 | Uniqueness beyond the gap |
 | `QM.Green.Vacuum` | 256 | The empty and the filled state |
 
@@ -952,4 +952,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 140041 lines of Lean.
+Total: 140058 lines of Lean.

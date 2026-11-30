@@ -5,6 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import QM.Green.TwoModeComplete
 import QM.Green.Uniqueness
+import QM.Green.HubbardSigma2
 
 /-!
 # Two modes at fixed `U`: the complete V-representable sets
@@ -33,6 +34,8 @@ For the equal-weight ensemble (D) is restricted to `ρ = ½`.
   `h' ≠ h` have the same `G`, so `G` alone does not determine `h` once excited states are allowed.
 * `hubbard_green_determines_h_all` (**U.6**): for `U ≥ 0`, the `G` of a strictly unique ground state
   determines `h` against every ground-state ensemble.
+* `hubbardV_eq_onsiteV`: `hubbardV` is the on-site interaction `onsiteV` of
+  `QM/Green/HubbardSigma2` (pairing the two modes).
 -/
 
 namespace QM.Green
@@ -546,5 +549,11 @@ theorem hubbard_green_determines_h_all {U : ℝ} (hU : 0 ≤ U) {N : ℕ}
     hgr huniq hens' hgr' ?_ hG).2
   refine re_pairForm_hubbardV_nonpos hU ((rdm1Ens_isHermitian w' Ψ').sub (rdm1_isHermitian Ψ₀)) ?_
   rw [trace_sub, trace_rdm1Ens hens', trace_rdm1 hgr.1, sub_self]
+
+/-- The two-mode Hubbard interaction is the on-site interaction pairing the two modes. -/
+lemma hubbardV_eq_onsiteV (U : ℝ) : hubbardV U = onsiteV U ![1, 0] := by
+  funext x y
+  obtain ⟨a, b⟩ := x
+  fin_cases a <;> fin_cases b <;> simp [hubbardV, onsiteV, and_comm]
 
 end QM.Green
