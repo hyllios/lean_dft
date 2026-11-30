@@ -5,6 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import QM.Green.OneMode
+import QM.Green.Residue
 
 /-!
 # Two modes: the Hubbard atom
@@ -158,21 +159,6 @@ theorem greenMat_two_mode {H : FockOp 2} (hH : H.IsHermitian) (hc : IsNumConserv
     Fintype.sum_subsingleton _ ah, hsp, hsh, sectorEnergy_of_card_eq_one hH card_two_particle,
     sectorEnergy_of_card_eq_one hH card_zero_particle, add_comm]
 
-/-- Conversely to `apply_eq_zero_of_card_ne`: an operator that does not connect different
-particle numbers conserves the particle number. -/
-lemma isNumConserving_of_apply {M : ℕ} {H : FockOp M}
-    (h : ∀ s t : Finset (Fin M), s.card ≠ t.card → H s t = 0) : IsNumConserving H := by
-  ext s t
-  rw [Matrix.mul_apply, Matrix.mul_apply, Finset.sum_eq_single t, Finset.sum_eq_single s]
-  · rw [numTot_apply, numTot_apply, ite_eq_left rfl, ite_eq_left rfl]
-    by_cases hst : s.card = t.card
-    · rw [hst, mul_comm]
-    · rw [h s t hst]; ring
-  · intro b _ hb; rw [numTot_apply, ite_eq_right (Ne.symm hb), zero_mul]
-  · simp
-  · intro b _ hb; rw [numTot_apply, ite_eq_right hb, mul_zero]
-  · simp
-
 /-- The transposed one-body matrix of a one-particle state on two modes is a rank-one projector
 `u u†`. -/
 lemma exists_rdm1_two_mode {Ψ : Fock 2} (hN : IsNState 1 Ψ) :
@@ -293,10 +279,8 @@ lemma hubH_univ (h : Matrix (Fin 2) (Fin 2) ℂ) (U : ℝ) :
     hubH h U Finset.univ Finset.univ = h 0 0 + h 1 1 + U := by
   simp (config := {decide := true}) [hubH, ham, oneBody_two_mode_apply, twoBody_hubbardV_apply]
 
-lemma hubH_isNumConserving (h : Matrix (Fin 2) (Fin 2) ℂ) (U : ℝ) : IsNumConserving (hubH h U) := by
-  refine isNumConserving_of_apply fun s t hst => ?_
-  rw [hubH, ham, Matrix.add_apply, oneBody_apply_eq_zero_of_card_ne h hst, twoBody_hubbardV_apply,
-    ite_eq_right fun h' => hst (by rw [h'.1, h'.2]), add_zero]
+lemma hubH_isNumConserving (h : Matrix (Fin 2) (Fin 2) ℂ) (U : ℝ) : IsNumConserving (hubH h U) :=
+  isNumConserving_ham h (hubbardV U)
 
 lemma hubH_isHermitian {h : Matrix (Fin 2) (Fin 2) ℂ} (hh : h.IsHermitian) (U : ℝ) :
     (hubH h U).IsHermitian := by
@@ -531,44 +515,6 @@ theorem isNGround_hubH {h : Matrix (Fin 2) (Fin 2) ℂ} (hh : h.IsHermitian) {u 
 
 /-! ### Residues: a two-pole Green's function determines its poles and weights -/
 
-open Filter Topology in
-lemma tendsto_residue (a x : ℝ) :
-    Tendsto (fun η : ℝ => (I * η) * ((x : ℂ) + I * η - a)⁻¹) (𝓝[>] 0)
-      (𝓝 (if a = x then 1 else 0)) := by
-  by_cases hax : a = x
-  · subst hax
-    rw [ite_eq_left rfl]
-    refine tendsto_const_nhds.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with η hη
-    have hη0 : (I * η : ℂ) ≠ 0 := mul_ne_zero I_ne_zero (by exact_mod_cast hη.ne')
-    rw [show (a : ℂ) + I * η - a = I * η by ring, mul_inv_cancel₀ hη0]
-  · rw [ite_eq_right hax]
-    apply tendsto_nhdsWithin_of_tendsto_nhds
-    have hne : ((x : ℂ) + I * ((0 : ℝ) : ℂ) - a) ≠ 0 := by
-      simp only [Complex.ofReal_zero, mul_zero, add_zero]
-      exact sub_ne_zero.mpr (by exact_mod_cast Ne.symm hax)
-    have hc : ContinuousAt (fun η : ℝ => (I * η) * ((x : ℂ) + I * η - a)⁻¹) 0 := by
-      refine ContinuousAt.mul (by fun_prop) (ContinuousAt.inv₀ (by fun_prop) hne)
-    simpa using hc.tendsto
-
-open Filter Topology in
-/-- Two-pole Green's functions that agree on the upper half plane have the same residues. -/
-theorem residue_eq_of_two_pole {a b a' b' : ℝ} {P Q P' Q' : Matrix (Fin 2) (Fin 2) ℂ}
-    (hG : ∀ z : ℂ, 0 < z.im →
-      (z - a)⁻¹ • P + (z - b)⁻¹ • Q = (z - a')⁻¹ • P' + (z - b')⁻¹ • Q') (x : ℝ) :
-    (if a = x then (1 : ℂ) else 0) • P + (if b = x then (1 : ℂ) else 0) • Q =
-      (if a' = x then (1 : ℂ) else 0) • P' + (if b' = x then (1 : ℂ) else 0) • Q' := by
-  have key : ∀ (a b : ℝ) (P Q : Matrix (Fin 2) (Fin 2) ℂ),
-      Tendsto (fun η : ℝ => (I * η) • (((x : ℂ) + I * η - a)⁻¹ • P +
-        ((x : ℂ) + I * η - b)⁻¹ • Q)) (𝓝[>] 0)
-        (𝓝 ((if a = x then (1 : ℂ) else 0) • P + (if b = x then (1 : ℂ) else 0) • Q)) := by
-    intro a b P Q
-    simp only [smul_add, smul_smul]
-    exact ((tendsto_residue a x).smul_const P).add ((tendsto_residue b x).smul_const Q)
-  refine tendsto_nhds_unique (key a b P Q) ((key a' b' P' Q').congr' ?_)
-  filter_upwards [self_mem_nhdsWithin] with η hη
-  rw [hG _ (by simpa using hη)]
-
 lemma trace_vecMulVec_self {M : ℕ} {u : Fin M → ℂ} (hu : star u ⬝ᵥ u = 1) :
     (vecMulVec u (star u)).trace = 1 := by
   rw [← hu, trace, dotProduct]
@@ -596,27 +542,28 @@ theorem two_pole_unique {a b a' b' : ℝ} {P P' : Matrix (Fin 2) (Fin 2) ℂ} (h
       (z - a)⁻¹ • P + (z - b)⁻¹ • (1 - P) = (z - a')⁻¹ • P' + (z - b')⁻¹ • (1 - P')) :
     a = a' ∧ b = b' ∧ P = P' := by
   have R := residue_eq_of_two_pole hG
+  simp only [res_two] at R
   have Ra := R a
   have Ra' := R a'
   have Rb := R b
-  rw [ite_eq_left rfl, ite_eq_right hab.ne', one_smul, zero_smul, add_zero] at Ra
-  rw [ite_eq_left rfl, one_smul, ite_eq_right hab'.ne', zero_smul, add_zero] at Ra'
-  rw [ite_eq_left rfl, ite_eq_right hab.ne, one_smul, zero_smul, zero_add] at Rb
+  rw [ite_eq_left rfl, ite_eq_right hab.ne', add_zero] at Ra
+  rw [ite_eq_left rfl, ite_eq_right hab'.ne', add_zero] at Ra'
+  rw [ite_eq_left rfl, ite_eq_right hab.ne, zero_add] at Rb
   by_cases haa : a' = a
   · subst haa
-    rw [ite_eq_left rfl, one_smul, ite_eq_right hab'.ne', zero_smul, add_zero] at Ra
+    rw [ite_eq_left rfl, ite_eq_right hab'.ne', add_zero] at Ra
     refine ⟨rfl, ?_, Ra⟩
-    rw [ite_eq_right hab.ne, zero_smul, zero_add] at Rb
+    rw [ite_eq_right hab.ne, zero_add] at Rb
     by_contra hbb
-    rw [ite_eq_right (Ne.symm hbb), zero_smul] at Rb
+    rw [ite_eq_right (Ne.symm hbb)] at Rb
     exact hQ Rb
   · exfalso
-    rw [ite_eq_right haa, zero_smul, zero_add] at Ra
+    rw [ite_eq_right haa, zero_add] at Ra
     have hb' : b' = a := by
-      by_contra hb'; rw [ite_eq_right hb', zero_smul] at Ra; exact hP Ra
-    rw [ite_eq_right (Ne.symm haa), zero_smul, zero_add] at Ra'
+      by_contra hb'; rw [ite_eq_right hb'] at Ra; exact hP Ra
+    rw [ite_eq_right (Ne.symm haa), zero_add] at Ra'
     have hb : b = a' := by
-      by_contra hb; rw [ite_eq_right hb, zero_smul] at Ra'; exact hP' Ra'.symm
+      by_contra hb; rw [ite_eq_right hb] at Ra'; exact hP' Ra'.symm
     linarith
 
 /-- **T2(c) (HK for the Green's function)**: for `U ≥ 0` the map `h ↦ G` is injective on Hermitian
@@ -1051,22 +998,22 @@ lemma two_pole_aux {a a' b' : ℝ} {N N' : Matrix (Fin 2) (Fin 2) ℂ} (hN' : N'
       (z - a)⁻¹ • N + (z - a)⁻¹ • (1 - N) = (z - a')⁻¹ • N' + (z - b')⁻¹ • (1 - N')) :
     a' = a ∧ b' = a := by
   have R := residue_eq_of_two_pole hG
+  simp only [res_two] at R
   have one_ne : (1 : Matrix (Fin 2) (Fin 2) ℂ) ≠ 0 := one_ne_zero
   have ha : a' = a := by
     by_contra hne
     have Ra' := R a'
-    rw [ite_eq_right (Ne.symm hne), zero_smul, zero_smul, add_zero, ite_eq_left rfl,
-      one_smul] at Ra'
+    rw [ite_eq_right (Ne.symm hne), ite_eq_right (Ne.symm hne), add_zero, ite_eq_left rfl] at Ra'
     by_cases hb : b' = a'
-    · rw [ite_eq_left hb, one_smul, add_sub_cancel] at Ra'
+    · rw [ite_eq_left hb, add_sub_cancel] at Ra'
       exact one_ne Ra'.symm
-    · rw [ite_eq_right hb, zero_smul, add_zero] at Ra'
+    · rw [ite_eq_right hb, add_zero] at Ra'
       exact hN' Ra'.symm
   refine ⟨ha, ?_⟩
   by_contra hne
   have Rb := R b'
-  rw [ite_eq_right (Ne.symm hne), zero_smul, zero_smul, add_zero, ite_eq_left rfl, one_smul,
-    ite_eq_right (by rw [ha]; exact Ne.symm hne), zero_smul, zero_add] at Rb
+  rw [ite_eq_right (Ne.symm hne), ite_eq_right (Ne.symm hne), add_zero, ite_eq_left rfl,
+    ite_eq_right (by rw [ha]; exact Ne.symm hne), zero_add] at Rb
   exact hQ' Rb.symm
 
 /-- **Uniqueness of a two-pole representation, poles possibly equal**. -/
@@ -1182,11 +1129,6 @@ lemma vecMulVec_add_vecMulVec_eq_one {u v : Fin 2 → ℂ} (hu : star u ⬝ᵥ u
   ext i j
   simp [W, Matrix.mul_apply, vecMulVec_apply, conjTranspose_apply, Fin.sum_univ_two]
 
-lemma oneBody_mulVec_vac {M : ℕ} (h : Matrix (Fin M) (Fin M) ℂ) :
-    oneBody h *ᵥ (vac : Finset (Fin M) → ℂ) = 0 := by
-  simp [oneBody, sum_mulVec, smul_mulVec, ← mulVec_mulVec, ann_mulVec_vac]
-
-
 lemma oneState_smul {M : ℕ} (c : ℂ) (u : Fin M → ℂ) : oneState (c • u) = c • oneState u := by
   rw [oneState, oneState, creV_smul, smul_mulVec, WithLp.toLp_smul]
 
@@ -1295,30 +1237,6 @@ lemma isUnit_of_vrepEqBy {U : ℝ} {h : Matrix (Fin 2) (Fin 2) ℂ}
     (fun k => (hgr k).2.1) (fun k => (hgr k).1.1) hz
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp
-
-lemma isUnit_greenFree {M : ℕ} {h : Matrix (Fin M) (Fin M) ℂ} (hh : h.IsHermitian) {z : ℂ}
-    (hz : 0 < z.im) : IsUnit (greenFree h z) := by
-  set Ω : Fock M := WithLp.toLp 2 vac
-  have hΩ : ‖Ω‖ = 1 := by simp [Ω, vac]
-  have hΩe : toFockCLM (oneBody h) Ω = ((0 : ℝ) : ℂ) • Ω := by
-    rw [toEuclideanCLM_toLp, oneBody_mulVec_vac]; simp [Ω]
-  rw [← greenMat_oneBody hh hΩ hz]
-  exact isUnit_greenMat (oneBody_isHermitian hh) hΩe hΩ hz
-
-lemma inv_greenFree {M : ℕ} {h : Matrix (Fin M) (Fin M) ℂ} (hh : h.IsHermitian) {z : ℂ}
-    (hz : 0 < z.im) : (greenFree h z)⁻¹ = z • 1 - h := by
-  have hu := isUnit_greenFree hh hz
-  rw [greenFree] at hu ⊢
-  rw [isUnit_iff_isUnit_det, isUnit_nonsing_inv_det_iff] at hu
-  exact nonsing_inv_nonsing_inv _ hu
-
-/-- The free Green's function determines `h`. -/
-lemma greenFree_injective {M : ℕ} {h h' : Matrix (Fin M) (Fin M) ℂ} (hh : h.IsHermitian)
-    (hh' : h'.IsHermitian) {z : ℂ} (hz : 0 < z.im) (heq : greenFree h z = greenFree h' z) :
-    h = h' := by
-  have := congrArg Inv.inv heq
-  rw [inv_greenFree hh hz, inv_greenFree hh' hz] at this
-  exact sub_right_injective this
 
 /-- The algebra of Dyson's equation: for invertible `X`, `G₀`, `L`,
 `X = G₀ + G₀ (L⁻¹ - X⁻¹) X` iff `L = G₀`. -/

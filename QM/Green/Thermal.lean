@@ -58,31 +58,6 @@ open scoped ComplexOrder
 
 variable {M : ℕ}
 
-/-! ### Lehmann sums are determined by their residues -/
-
-lemma sum_smul_eq_sum_res {ν : Type*} [Fintype ν] (g : ℝ → ℂ) (ω : ν → ℝ)
-    (W : ν → Matrix (Fin M) (Fin M) ℂ) {T : Finset ℝ} (hT : ∀ k, ω k ∈ T) :
-    ∑ k, g (ω k) • W k = ∑ y ∈ T, g y • ∑ k, (if ω k = y then (1 : ℂ) else 0) • W k := by
-  simp_rw [Finset.smul_sum, smul_smul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.sum_eq_single (ω k)]
-  · simp
-  · intro y _ hy; simp [Ne.symm hy]
-  · intro h; exact absurd (hT k) h
-
-/-- Two Lehmann sums that agree on the upper half plane have the same `g`-weighted total weight,
-for every function `g` of the pole position. -/
-theorem sum_smul_eq_of_lehmann {ι κ : Type*} [Fintype ι] [Fintype κ]
-    {ω : ι → ℝ} {W : ι → Matrix (Fin M) (Fin M) ℂ} {ω' : κ → ℝ} {W' : κ → Matrix (Fin M) (Fin M) ℂ}
-    (hG : ∀ z : ℂ, 0 < z.im → ∑ k, (z - ω k)⁻¹ • W k = ∑ l, (z - ω' l)⁻¹ • W' l) (g : ℝ → ℂ) :
-    ∑ k, g (ω k) • W k = ∑ l, g (ω' l) • W' l := by
-  classical
-  set T := Finset.univ.image ω ∪ Finset.univ.image ω'
-  rw [sum_smul_eq_sum_res g ω W (T := T) (fun k => by simp [T]),
-    sum_smul_eq_sum_res g ω' W' (T := T) (fun k => by simp [T])]
-  exact Finset.sum_congr rfl fun y _ => by rw [residue_eq_of_lehmann hG y]
-
 /-! ### The Lehmann representation in an arbitrary eigenbasis -/
 
 section Basis

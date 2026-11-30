@@ -225,7 +225,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-90 modules, 29081 lines.
+92 modules, 28961 lines.
 
 ### `QM/`
 
@@ -269,31 +269,33 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.Green.Branches` | 329 | The two branches of the self-energy functional of the Hubbard atom |
 | `QM.Green.Explicit` | 127 | Green's functions from explicit eigen-decompositions |
-| `QM.Green.FixedInteraction` | 771 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
-| `QM.Green.Free` | 247 | The free Green's function |
-| `QM.Green.HighFrequency` | 492 | The high-frequency limit of the self-energy |
+| `QM.Green.FixedInteraction` | 440 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
+| `QM.Green.Free` | 251 | The free Green's function |
+| `QM.Green.HighFrequency` | 511 | The high-frequency limit of the self-energy |
 | `QM.Green.HubbardDimer` | 880 | The Hubbard dimer |
-| `QM.Green.HubbardSigma2` | 331 | The second moment for on-site interactions |
+| `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
 | `QM.Green.Lehmann` | 268 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
-| `QM.Green.OneMode` | 159 | One mode: every representable Green's function is free |
-| `QM.Green.Representability` | 425 | Representability of the one-body Green's function |
-| `QM.Green.SecondMoment` | 581 | The second moment of the self-energy |
-| `QM.Green.SelfEnergy` | 283 | The self-energy and its Herglotz property |
+| `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
+| `QM.Green.Representability` | 552 | Representability of the one-body Green's function |
+| `QM.Green.Residue` | 184 | Residues of finite Lehmann sums |
+| `QM.Green.SecondMoment` | 546 | The second moment of the self-energy |
+| `QM.Green.SelfEnergy` | 368 | The self-energy and its Herglotz property |
 | `QM.Green.Spectral` | 117 | The spectral function |
-| `QM.Green.Thermal` | 398 | Thermal Green's functions and a Mermin-type uniqueness theorem |
-| `QM.Green.TwoMode` | 1402 | Two modes: the Hubbard atom |
-| `QM.Green.TwoModeComplete` | 657 | The complete N-representable set of two modes |
+| `QM.Green.Thermal` | 374 | Thermal Green's functions and a Mermin-type uniqueness theorem |
+| `QM.Green.TwoMode` | 1320 | Two modes: the Hubbard atom |
+| `QM.Green.TwoModeComplete` | 371 | The complete N-representable set of two modes |
 | `QM.Green.TwoModeEnsemble` | 241 | Two modes: what representability allows a self-energy to do |
-| `QM.Green.TwoModeFixedU` | 522 | Two modes at fixed `U`: the complete V-representable sets |
-| `QM.Green.Uniqueness` | 541 | Uniqueness beyond the gap |
+| `QM.Green.TwoModeFixedU` | 550 | Two modes at fixed `U`: the complete V-representable sets |
+| `QM.Green.Uniqueness` | 471 | Uniqueness beyond the gap |
+| `QM.Green.Vacuum` | 256 | The empty and the filled state |
 
 ### `QM/ManyBody/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
-| `QM.ManyBody.Fock` | 341 | The fermionic Fock space of `M` modes |
+| `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
 | `QM.ManyBody.HartreeFock` | 427 | Hartree–Fock theory and Lieb's variational principle |
 | `QM.ManyBody.HartreeFockAufbau` | 436 | No unfilled shells in Hartree–Fock theory |
@@ -950,4 +952,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 140161 lines of Lean.
+Total: 140041 lines of Lean.

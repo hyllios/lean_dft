@@ -17,7 +17,6 @@ free one `(z - ε)⁻¹`, and every V-representable one is the free Green's func
 ## Main results
 
 * `greenMat_add_const`: `H` and `H + c` have the same Green's function.
-* `cre_mul_self`: `c_i† c_i† = 0`.
 * `twoBody_eq_zero_of_one_mode` (**O2**): with one mode, every two-body operator vanishes.
 * `eq_oneBody_add_const_of_one_mode` (**O2**): with one mode, every Hermitian number-conserving `H`
   is `ε n + c`.
@@ -71,11 +70,6 @@ theorem greenMat_add_const {H : FockOp M} (hH : H.IsHermitian) (c : ℝ) (Ψ : F
 
 /-! ### One mode -/
 
-lemma cre_mul_self (i : Fin M) : cre i * cre i = (0 : FockOp M) := by
-  have h := cre_mul_cre_add i i
-  rw [← two_smul ℂ] at h
-  exact (smul_eq_zero.mp h).resolve_left two_ne_zero
-
 /-- **O2 (no interaction in one mode)**: with a single mode every two-body operator vanishes. -/
 theorem twoBody_eq_zero_of_one_mode (V : Matrix (Fin 1 × Fin 1) (Fin 1 × Fin 1) ℂ) :
     twoBody V = (0 : FockOp 1) := by
@@ -96,12 +90,6 @@ lemma oneBody_one_mode_apply (ε : ℂ) (s t : Finset (Fin 1)) :
   rcases finset_fin_one s with rfl | rfl <;> rcases finset_fin_one t with rfl | rfl <;>
     simp [oneBody, Matrix.mul_apply, cre, ann_apply, jwSign, below, univ_finset_fin_one,
       Finset.sum_pair (show (∅ : Finset (Fin 1)) ≠ {0} by decide)]
-
-lemma coe_re_of_isHermitian {H : FockOp M} (hH : H.IsHermitian) (s : Finset (Fin M)) :
-    (((H s s).re : ℝ) : ℂ) = H s s := by
-  have h := hH.apply s s
-  rw [Complex.star_def] at h
-  exact Complex.conj_eq_iff_re.mp h
 
 /-- **O2 (one mode)**: every Hermitian number-conserving `H` on one mode is `ε n + c`. -/
 theorem eq_oneBody_add_const_of_one_mode {H : FockOp 1} (hH : H.IsHermitian)

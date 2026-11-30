@@ -31,6 +31,9 @@ of any Hermitian `H` on the Fock space.
 * `isUnit_lehmann`, `posSemidef_imPart_inv_lehmann`: invertibility and `Im G⁻¹ ≥ Im z`.
 * `isUnit_greenMat`, `isUnit_greenEns` (S1): the Green's function is invertible for `Im z > 0`.
 * `posSemidef_neg_imPart_selfEnergy`, `posSemidef_neg_imPart_selfEnergy_ens` (S2): `-Im Σ ≥ 0`.
+* `isUnit_greenFree`, `inv_greenFree`, `greenFree_injective`: `(z - h)⁻¹` is invertible and
+  determines `h`.
+* `lehmann_eq_greenFree`: a Lehmann sum whose `M` rank-one weights add up to `1` is free.
 -/
 
 namespace QM.Green
@@ -279,5 +282,87 @@ theorem posSemidef_neg_imPart_selfEnergy_ens {ι : Type*} [Fintype ι] {H : Fock
     (hz : 0 < z.im) : (-imPart (selfEnergy h (greenEns H w Ψ) z)).PosSemidef := by
   rw [neg_imPart_selfEnergy hh, greenEns_eq_lehmann hH hΨ hz]
   exact posSemidef_imPart_inv_lehmann (ens_weight_posSemidef hH hw Ψ) (sum_ens_weight hH hw1 hn) hz
+
+/-! ### The free Green's function -/
+
+lemma isUnit_greenFree {h : Matrix (Fin M) (Fin M) ℂ} (hh : h.IsHermitian) {z : ℂ}
+    (hz : 0 < z.im) : IsUnit (greenFree h z) := by
+  set Ω : Fock M := WithLp.toLp 2 vac
+  have hΩ : ‖Ω‖ = 1 := by simp [Ω, vac]
+  have hΩe : toFockCLM (oneBody h) Ω = ((0 : ℝ) : ℂ) • Ω := by
+    rw [toEuclideanCLM_toLp, oneBody_mulVec_vac]; simp [Ω]
+  rw [← greenMat_oneBody hh hΩ hz]
+  exact isUnit_greenMat (oneBody_isHermitian hh) hΩe hΩ hz
+
+lemma inv_greenFree {h : Matrix (Fin M) (Fin M) ℂ} (hh : h.IsHermitian) {z : ℂ}
+    (hz : 0 < z.im) : (greenFree h z)⁻¹ = z • 1 - h := by
+  have hu := isUnit_greenFree hh hz
+  rw [greenFree] at hu ⊢
+  rw [isUnit_iff_isUnit_det, isUnit_nonsing_inv_det_iff] at hu
+  exact nonsing_inv_nonsing_inv _ hu
+
+/-- The free Green's function determines `h`. -/
+lemma greenFree_injective {h h' : Matrix (Fin M) (Fin M) ℂ} (hh : h.IsHermitian)
+    (hh' : h'.IsHermitian) {z : ℂ} (hz : 0 < z.im) (heq : greenFree h z = greenFree h' z) :
+    h = h' := by
+  have := congrArg Inv.inv heq
+  rw [inv_greenFree hh hz, inv_greenFree hh' hz] at this
+  exact sub_right_injective this
+
+/-- `M` rank-one projectors `y_a y_a†` adding up to the identity of `ℂ^M` come from an
+orthonormal basis. -/
+lemma orthonormal_of_sum_vecMulVec {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι ≃ Fin M)
+    {y : ι → Fin M → ℂ} (h : ∑ a, vecMulVec (y a) (star (y a)) = 1) (a b : ι) :
+    star (y a) ⬝ᵥ y b = if a = b then 1 else 0 := by
+  let Y : Matrix (Fin M) ι ℂ := of fun i k => y k i
+  have hY : Y * Yᴴ = 1 := by
+    rw [← h]
+    ext i j
+    rw [Matrix.mul_apply, Matrix.sum_apply]
+    rfl
+  have hY' : (Yᴴ * Y) a b = (1 : Matrix ι ι ℂ) a b := by
+    rw [(mul_eq_one_comm_of_equiv e.symm).mp hY]
+  rw [Matrix.mul_apply, Matrix.one_apply] at hY'
+  rw [← hY']
+  rfl
+
+/-- A Lehmann sum whose rank-one weights add up to the identity and come from `M` vectors is a
+free Green's function. -/
+lemma lehmann_eq_greenFree {ι : Type*} [Fintype ι] (hcard : Fintype.card ι = M)
+    {y : ι → Fin M → ℂ} (h : ∑ a, vecMulVec (y a) (star (y a)) = 1) (ω : ι → ℝ) :
+    (∑ a, (ω a : ℂ) • vecMulVec (y a) (star (y a))).IsHermitian ∧ ∀ z : ℂ, 0 < z.im →
+      ∑ a, (z - ω a)⁻¹ • vecMulVec (y a) (star (y a)) =
+        greenFree (∑ a, (ω a : ℂ) • vecMulVec (y a) (star (y a))) z := by
+  classical
+  have hon := orthonormal_of_sum_vecMulVec (Fintype.equivFinOfCardEq hcard) h
+  have hPP : ∀ a b, vecMulVec (y a) (star (y a)) * vecMulVec (y b) (star (y b)) =
+      if a = b then vecMulVec (y a) (star (y a)) else 0 := by
+    intro a b
+    rw [vecMulVec_mul_vecMulVec, hon a b]
+    split_ifs with hab
+    · subst hab; rw [one_smul]
+    · rw [zero_smul]; ext i j; simp [vecMulVec]
+  refine ⟨?_, fun z hz => ?_⟩
+  · rw [IsHermitian, conjTranspose_sum]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [conjTranspose_smul, conjTranspose_vecMulVec, star_star, Complex.star_def,
+      Complex.conj_ofReal]
+  have hne : ∀ a, z - ω a ≠ 0 := by
+    intro a h0; have := congrArg Complex.im h0; simp at this; linarith
+  set P := fun a => vecMulVec (y a) (star (y a))
+  have hHP : ∀ a, (z • (1 : Matrix (Fin M) (Fin M) ℂ) - ∑ b, (ω b : ℂ) • P b) * P a =
+      (z - ω a) • P a := by
+    intro a
+    rw [sub_mul, Finset.sum_mul, smul_mul_assoc, Matrix.one_mul, sub_smul]
+    congr 1
+    rw [Finset.sum_eq_single a]
+    · rw [smul_mul_assoc, hPP, ite_eq_left rfl]
+    · intro b _ hb; rw [smul_mul_assoc, hPP, ite_eq_right hb, smul_zero]
+    · simp
+  refine (Matrix.inv_eq_right_inv ?_).symm
+  rw [Finset.mul_sum]
+  calc _ = ∑ a, P a := Finset.sum_congr rfl fun a _ => by
+          rw [mul_smul_comm, hHP, smul_smul, inv_mul_cancel₀ (hne a), one_smul]
+    _ = 1 := h
 
 end QM.Green

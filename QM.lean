@@ -30,6 +30,7 @@ import QM.Green.Lehmann
 import QM.Green.LocalGreen
 import QM.Green.OneMode
 import QM.Green.Representability
+import QM.Green.Residue
 import QM.Green.SecondMoment
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
@@ -39,6 +40,7 @@ import QM.Green.TwoModeComplete
 import QM.Green.TwoModeEnsemble
 import QM.Green.TwoModeFixedU
 import QM.Green.Uniqueness
+import QM.Green.Vacuum
 import QM.ManyBody.Configurations
 import QM.ManyBody.Fock
 import QM.ManyBody.Girardeau

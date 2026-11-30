@@ -230,13 +230,15 @@ Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_
   | T4 Dyson uniqueness | `hubbard_dyson_unique` | `TwoMode.lean` |
   | R1 branches | `skeleton_relation`, `skeleton_roots`, `posDef_neg_imPart_spurious`, `not_tendsto_spurious`, `spurious_G0_not_free`, `closedForm_of_le`, `closedForm_of_lt` | `Branches.lean` |
   | R5.1, R5.2 two-mode N-rep | `isNRepGreen_two_mode_one_iff`, `quarterG_lehmann_not_isNRepGreen` | `TwoModeComplete.lean` |
+  | A.4, N = 0 and N = M (any M) | `isNRepGreen_zero_iff`, `isNRepGreen_full_iff` | `Vacuum.lean` |
   | A.1, A.3′ two-mode V-rep | `isVRepGreen_hubbard_iff`, `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff` | `TwoModeFixedU.lean` |
   | B.1, B.2 | `eq_of_hasFirstMoment`, `eq_of_greenEns_eq` | `FixedInteraction.lean` |
-  | B.3 | `hubH_green_not_injective` | `FixedInteraction.lean` |
+  | B.3 | `hubH_green_not_injective` | `TwoModeFixedU.lean` |
   | C.1 gap theorem | `rdm1Ens_eq_of_gap`, `eq_of_greenEns_eq_of_gap` | `FixedInteraction.lean` |
   | R4 dimer | `greenMat_hubbardDimer`, `selfEnergy_hubbardDimer`, `isChemGap_hubbardDimer`, `hubbardDimer_green_determines_h` | `HubbardDimer.lean` |
   | U.1–U.3 | `eq_of_pole_separated`, `mem_candidates`, `eq_of_pole_separated_nested`, `eq_of_pole_separated_unique` | `Uniqueness.lean` |
-  | U.5, U.6 | `eq_of_hk_green`, `hubbard_green_determines_h_all` | `Uniqueness.lean` |
+  | U.5 | `eq_of_hk_green` | `Uniqueness.lean` |
+  | U.6 | `hubbard_green_determines_h_all` | `TwoModeFixedU.lean` |
   | U.7 | `sigma2_onsite_diag`, `density_of_greenMat_eq_onsite` | `HubbardSigma2.lean` |
   | B4.9, B4.10, thermal V-rep set | `rdm1Ens_eq_of_gibbs`, `eq_of_greenEns_eq_of_gibbs`, `exists_isThermalVRepBy`, `IsThermalVRepBy.unique`, `selfEnergy_eq_of_isThermalVRepBy` | `Thermal.lean` |
   | L.1–L.3 | `rdm1Ens_diag_eq_of_gibbs`, `eq_of_greenEns_diag_eq_of_gibbs`, `diag_eq_of_greenEns_diag_eq_of_gap` | `LocalGreen.lean` |

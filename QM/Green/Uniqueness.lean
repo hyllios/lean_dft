@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Green.FixedInteraction
-import QM.Green.TwoModeComplete
 
 /-!
 # Uniqueness beyond the gap
@@ -21,7 +20,6 @@ residues have trace `N` (**U.3(b)**, a condition on `G`).
 
 ## Main definitions
 
-* `res ω W x`: the residue at `x` of `Σ_k W_k / (z - ω_k)`.
 * `pointSet ω W P`: the points carrying nonzero weight of the kind `P`.
 * `IsSeparated ω W P`: no point carries nonzero weight of both kinds.
 * `holeSet`, `IsPoleSeparated`: the same for the sector Lehmann form of an ensemble.
@@ -32,6 +30,9 @@ residues have trace `N` (**U.3(b)**, a condition on `G`).
 * `eq_sum_res_of_nested`, `eq_sum_res_of_unique`: the abstract uniqueness statements.
 * `rdm1Ens_eq_sum_res` (**U.1**), `mem_candidates` (**U.2**), `eq_of_pole_separated_nested`,
   `eq_of_pole_separated_unique` (**U.3**).
+* `hk_green`, `eq_of_hk_green` (**U.5**): the Hohenberg–Kohn inequality for `G` and uniqueness
+  against a strictly unique ground state (the two-mode case **U.6** is in
+  `QM.Green.TwoModeFixedU`).
 -/
 
 namespace QM.Green
@@ -46,18 +47,6 @@ variable {M : ℕ}
 section Abstract
 
 variable {ι : Type*} [Fintype ι]
-
-/-- The residue at `x` of `Σ_k W_k / (z - ω_k)`. -/
-noncomputable def res (ω : ι → ℝ) (W : ι → Matrix (Fin M) (Fin M) ℂ) (x : ℝ) :
-    Matrix (Fin M) (Fin M) ℂ :=
-  ∑ k, (if ω k = x then (1 : ℂ) else 0) • W k
-
-lemma posSemidef_res {ω : ι → ℝ} {W : ι → Matrix (Fin M) (Fin M) ℂ}
-    (hW : ∀ k, (W k).PosSemidef) (x : ℝ) : (res ω W x).PosSemidef := by
-  refine Matrix.posSemidef_sum _ fun k _ => ?_
-  split_ifs
-  · rw [one_smul]; exact hW k
-  · rw [zero_smul]; exact PosSemidef.zero
 
 /-- The points carrying nonzero weight of the kind `P`. -/
 noncomputable def pointSet (ω : ι → ℝ) (W : ι → Matrix (Fin M) (Fin M) ℂ) (P : ι → Prop)
@@ -443,19 +432,6 @@ theorem hk_green {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHermitian
   · exact absurd h0 hk.ne'
   · linarith
 
-lemma rdm1_smul (c : ℂ) (Ψ : Fock M) : rdm1 (c • Ψ) = (star c * c) • rdm1 Ψ := by
-  ext i j
-  simp only [rdm1, map_smul, inner_smul_left, inner_smul_right, Matrix.smul_apply, smul_eq_mul,
-    Complex.star_def]
-  ring
-
-lemma rdm1Ens_single (Ψ : Fock M) : rdm1Ens ![(1 : ℝ)] ![Ψ] = rdm1 Ψ := by
-  simp [rdm1Ens]
-
-lemma greenEns_single' (H : FockOp M) (Ψ : Fock M) (z : ℂ) :
-    greenEns H ![(1 : ℝ)] ![Ψ] z = greenMat H Ψ z := by
-  simp [greenEns]
-
 /-- **U.5 (uniqueness)**: with `V` fixed, let `Ψ₀` be a strictly unique `N`-particle ground state of
 `h + V` (every normalized `N`-particle state with energy `≤ E` is a phase multiple of `Ψ₀`). If a
 ground-state ensemble of `h' + V` has the same Green's function and `Re pairForm(V, η, η) ≤ 0` with
@@ -474,7 +450,7 @@ theorem eq_of_hk_green {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHer
   have hgr0 : ∀ k, IsNGround (ham h V) N (![Ψ₀] k) E := fun k => by fin_cases k; exact hgr
   have hG0 : ∀ z : ℂ, 0 < z.im →
       greenEns (ham h V) ![(1 : ℝ)] ![Ψ₀] z = greenEns (ham h' V) w' Ψ' z :=
-    fun z hz => by rw [greenEns_single']; exact hG z hz
+    fun z hz => by rw [greenEns_single]; exact hG z hz
   have hk := (hk_green hH hH' hens0 hgr0 hens' hgr' hG0).2 (by rwa [rdm1Ens_single])
   have hγ : rdm1Ens w' Ψ' = rdm1 Ψ₀ := by
     have hterm : ∀ k, (w' k : ℂ) • rdm1 (Ψ' k) = (w' k : ℂ) • rdm1 Ψ₀ := by
@@ -489,52 +465,6 @@ theorem eq_of_hk_green {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHer
   refine ⟨hγ, (eq_of_greenEns_eq hH hH' hens0.2.1 (fun k => (hgr0 k).2.1)
     (fun k => (hens0.2.2 k).1) hens'.2.1 (fun k => (hgr' k).2.1) (fun k => (hens'.2.2 k).1) hG0
     (by rw [rdm1Ens_single, hγ])).symm⟩
-
-/-! ### U.6: two modes with `U ≥ 0` -/
-
-lemma pairForm_hubbardV (U : ℝ) (η : Matrix (Fin 2) (Fin 2) ℂ) :
-    pairForm (hubbardV U) η η = U * (η 0 0 * η 1 1 - η 0 1 * η 1 0) := by
-  simp [pairForm, hubbardV, Fin.sum_univ_two]
-  ring
-
-lemma re_pairForm_hubbardV_nonpos {U : ℝ} (hU : 0 ≤ U) {η : Matrix (Fin 2) (Fin 2) ℂ}
-    (hη : η.IsHermitian) (htr : η.trace = 0) : (pairForm (hubbardV U) η η).re ≤ 0 := by
-  have h00 : (starRingEnd ℂ) (η 0 0) = η 0 0 := by simpa using hη.apply 0 0
-  have h11 : (starRingEnd ℂ) (η 1 1) = η 1 1 := by simpa using hη.apply 1 1
-  have h10 : η 1 0 = (starRingEnd ℂ) (η 0 1) := by simpa using (hη.apply 1 0).symm
-  have hsum : η 0 0 + η 1 1 = 0 := by simpa [trace, Fin.sum_univ_two] using htr
-  have h11' : η 1 1 = -η 0 0 := by linear_combination hsum
-  have him : (η 0 0).im = 0 := Complex.conj_eq_iff_im.mp h00
-  rw [pairForm_hubbardV, h11', h10, Complex.re_ofReal_mul]
-  have : (η 0 0 * -η 0 0 - η 0 1 * (starRingEnd ℂ) (η 0 1)).re =
-      -((η 0 0).re ^ 2 + Complex.normSq (η 0 1)) := by
-    rw [Complex.mul_conj, Complex.sub_re, Complex.ofReal_re]
-    simp [Complex.mul_re, him]; ring
-  rw [this]
-  exact mul_nonpos_of_nonneg_of_nonpos hU (by nlinarith [Complex.normSq_nonneg (η 0 1)])
-
-lemma rdm1Ens_isHermitian {ι : Type*} [Fintype ι] (w : ι → ℝ) (Ψ : ι → Fock M) :
-    (rdm1Ens w Ψ).IsHermitian := by
-  rw [rdm1Ens, IsHermitian, conjTranspose_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [conjTranspose_smul, (rdm1_isHermitian _).eq, Complex.star_def, Complex.conj_ofReal]
-
-/-- **U.6 (two modes, `U ≥ 0`, any `N`)**: the Green's function of a strictly unique `N`-particle
-ground state of the Hubbard atom determines `h` against every ground-state ensemble of `h' + U n₀
-n₁`, mixed poles included. -/
-theorem hubbard_green_determines_h_all {U : ℝ} (hU : 0 ≤ U) {N : ℕ}
-    {h h' : Matrix (Fin 2) (Fin 2) ℂ} (hh : h.IsHermitian) (hh' : h'.IsHermitian)
-    {Ψ₀ : Fock 2} {E : ℝ} (hgr : IsNGround (hubH h U) N Ψ₀ E)
-    (huniq : ∀ Φ, IsNState N Φ → (inner ℂ Φ (toFockCLM (hubH h U) Φ)).re ≤ E →
-      ∃ c : ℂ, Φ = c • Ψ₀)
-    {n' : ℕ} {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock 2} {E' : ℝ}
-    (hens' : IsNEnsemble N w' Ψ') (hgr' : ∀ k, IsNGround (hubH h' U) N (Ψ' k) E')
-    (hG : ∀ z : ℂ, 0 < z.im → greenMat (hubH h U) Ψ₀ z = greenEns (hubH h' U) w' Ψ' z) :
-    h' = h := by
-  refine (eq_of_hk_green (V := hubbardV U) (hubH_isHermitian hh U) (hubH_isHermitian hh' U)
-    hgr huniq hens' hgr' ?_ hG).2
-  refine re_pairForm_hubbardV_nonpos hU ((rdm1Ens_isHermitian w' Ψ').sub (rdm1_isHermitian Ψ₀)) ?_
-  rw [trace_sub, trace_rdm1Ens hens', trace_rdm1 hgr.1, sub_self]
 
 end HK
 

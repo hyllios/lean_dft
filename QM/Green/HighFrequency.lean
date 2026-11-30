@@ -18,6 +18,7 @@ Since `G(z) = 1/z + M₁/z² + O(z⁻³)`, the self-energy tends to `M₁ - h = 
 
 ## Main results
 
+* `acomm X Y = XY + YX` and its algebra.
 * `ann_mul_quartic`, `anticomm_cubic`, `anticomm_comm_ham`: the anticommutator algebra;
   `{[c_i, H], c_j†}` is a one-body operator.
 * `expect_anticomm_ham`: `⟨Ψ| {[c_i, H], c_j†} |Ψ⟩ = F(γ)_ij`.
@@ -39,15 +40,39 @@ variable {M : ℕ}
 
 /-! ### Anticommutator algebra -/
 
-lemma ann_mul_cre_eq (i a : Fin M) :
-    ann i * cre a = (if i = a then (1 : FockOp M) else 0) - cre a * ann i := by
-  rw [← ann_mul_cre_add i a]; abel
+/-- The anticommutator `{X, Y} = XY + YX`. -/
+def acomm (X Y : FockOp M) : FockOp M := X * Y + Y * X
 
-lemma ann_mul_ann_eq (i d : Fin M) : ann i * ann d = -(ann d * ann i) := by
-  rw [eq_neg_iff_add_eq_zero, ann_mul_ann_add]
+lemma acomm_sub_left (X Y Z : FockOp M) : acomm (X - Y) Z = acomm X Z - acomm Y Z := by
+  simp only [acomm]; noncomm_ring
 
-lemma cre_mul_cre_eq (a b : Fin M) : cre a * cre b = -(cre b * cre a) := by
-  rw [eq_neg_iff_add_eq_zero, cre_mul_cre_add]
+lemma acomm_sub_right (X Y Z : FockOp M) : acomm X (Y - Z) = acomm X Y - acomm X Z := by
+  simp only [acomm]; noncomm_ring
+
+lemma acomm_smul_left (c : ℂ) (X Z : FockOp M) : acomm (c • X) Z = c • acomm X Z := by
+  simp only [acomm, smul_mul_assoc, mul_smul_comm, smul_add]
+
+lemma acomm_smul_right (c : ℂ) (X Z : FockOp M) : acomm X (c • Z) = c • acomm X Z := by
+  simp only [acomm, smul_mul_assoc, mul_smul_comm, smul_add]
+
+lemma acomm_sum_left {ι : Type*} (s : Finset ι) (f : ι → FockOp M) (Z : FockOp M) :
+    acomm (∑ k ∈ s, f k) Z = ∑ k ∈ s, acomm (f k) Z := by
+  simp only [acomm, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib]
+
+lemma acomm_sum_right {ι : Type*} (s : Finset ι) (X : FockOp M) (f : ι → FockOp M) :
+    acomm X (∑ k ∈ s, f k) = ∑ k ∈ s, acomm X (f k) := by
+  simp only [acomm, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib]
+
+lemma star_acomm (X Y : FockOp M) : star (acomm X Y) = acomm (star Y) (star X) := by
+  simp only [acomm, star_add, star_mul]
+
+lemma acomm_ite_left (p : Prop) [Decidable p] (X Y : FockOp M) :
+    acomm (if p then X else 0) Y = if p then acomm X Y else 0 := by
+  split_ifs <;> simp [acomm]
+
+lemma acomm_ite_right (p : Prop) [Decidable p] (X Y : FockOp M) :
+    acomm X (if p then Y else 0) = if p then acomm X Y else 0 := by
+  split_ifs <;> simp [acomm]
 
 /-- `c_i (c_a† c_b† c_d c_c) = δ_ia c_b† c_d c_c - δ_ib c_a† c_d c_c + (c_a† c_b† c_d c_c) c_i`. -/
 lemma ann_mul_quartic (i a b c d : Fin M) :
@@ -59,8 +84,7 @@ lemma ann_mul_quartic (i a b c d : Fin M) :
       (if i = b then cre a else 0) + cre a * cre b * ann i := by
     rw [ann_mul_cre_eq, sub_mul, mul_assoc (cre a), ann_mul_cre_eq, mul_sub, ← mul_assoc]
     split_ifs <;> simp <;> abel
-  have e2 : ann i * ann d * ann c = ann d * ann c * ann i := by
-    rw [ann_mul_ann_eq, neg_mul, mul_assoc, ann_mul_ann_eq, mul_neg, neg_neg, ← mul_assoc]
+  have e2 := ann_mul_ann_mul_ann (M := M) i d c
   calc ann i * (cre a * cre b * ann d * ann c)
       = (ann i * cre a * cre b) * ann d * ann c := by simp only [mul_assoc]
     _ = _ := by
@@ -84,13 +108,6 @@ lemma anticomm_cubic (b c d j : Fin M) :
     _ = _ := by
       rw [e1, e2]
       split_ifs <;> simp [mul_add, mul_sub, mul_assoc]
-
-lemma anticomm_sub {α : Type*} [Ring α] (X Y c : α) :
-    (X - Y) * c + c * (X - Y) = (X * c + c * X) - (Y * c + c * Y) := by noncomm_ring
-
-lemma anticomm_ite {α : Type*} [Ring α] (p : Prop) [Decidable p] (X c : α) :
-    (if p then X else 0) * c + c * (if p then X else 0) = if p then X * c + c * X else 0 := by
-  split_ifs <;> simp
 
 variable (h : Matrix (Fin M) (Fin M) ℂ) (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ)
 
@@ -137,7 +154,9 @@ lemma anticomm_comm_ham (i j : Fin M) :
           (if i = b then (if c = j then cre a * ann d else 0) -
             (if d = j then cre a * ann c else 0) else 0) := by
     intro a b c d
-    rw [anticomm_sub, anticomm_ite, anticomm_ite, anticomm_cubic, anticomm_cubic]
+    change acomm _ _ = _
+    rw [acomm_sub_left, acomm_ite_left, acomm_ite_left, acomm, acomm, anticomm_cubic,
+      anticomm_cubic]
   rw [add_add_add_comm, h1]
   congr 1
   simp only [smul_mul_assoc, mul_smul_comm, Finset.sum_mul, Finset.mul_sum, ← smul_add,

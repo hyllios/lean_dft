@@ -291,10 +291,11 @@
   \lean{QM.Green.residue_eq_of_lehmann, QM.Green.proj_eq_of_eigen, QM.Green.IsTwoModeOneForm,
     QM.Green.isNRepGreen_of_twoModeOneForm, QM.Green.twoModeOneForm_of_isNRepGreen,
     QM.Green.isNRepGreen_two_mode_one_iff, QM.Green.quarterG, QM.Green.quarterG_lehmann_not_isNRepGreen,
-    QM.Green.orthonormal_of_two_rank_one, QM.Green.free_of_two_rank_one,
-    QM.Green.isNRepGreen_two_mode_zero_iff, QM.Green.isNRepGreen_two_mode_two_iff}\leanok
+    QM.Green.lehmann_eq_greenFree, QM.Green.isNRepGreen_zero_iff,
+    QM.Green.isNRepGreen_full_iff}\leanok
   \uses{thm:green-two-mode-limits, thm:green-free}
   % Approved by Miguel 2026-11-29 (R5.1, R5.2, and N = 0, 2).
+  % N = 0, 2: proved for any number of modes M (N = 0 and N = M) in QM/Green/Vacuum (2026-11-30).
   Two modes. (i) One particle: $G$ is N-representable iff
   $G=pP_1/(z-a_1)+(1-p)P_2/(z-a_2)+pP_2/(z-b_1)+(1-p)P_1/(z-b_2)$ with $P_k=u_ku_k^\dagger$ for an orthonormal basis, $p\in[0,1]$
   and real $a_1+b_1=a_2+b_2$. (ii) $\frac14\sum_{x\in\{0,1,2,10\}}(z-x)^{-1}$ has four poles with positive semidefinite weights
@@ -340,7 +341,7 @@
 \end{proof}
 
 \begin{theorem}[Fixed interaction: the retarded $G$ determines $h$ in a gap]\label{thm:green-fixed-w-gap}
-  \lean{QM.Green.isNumConserving_ham, QM.Green.isNState_of_support, QM.Green.sum_lt_eq_of_lehmann,
+  \lean{QM.Green.isNumConserving_ham, QM.Green.isNState_of_support, QM.Green.sum_smul_eq_of_lehmann,
     QM.Green.eq_of_sum_lt_of_trace, QM.Green.IsChemGap, QM.Green.isChemGap_of_convex,
     QM.Green.greenEns_eq_ensSector, QM.Green.sum_lt_ensWeight, QM.Green.rdm1Ens_eq_of_gap,
     QM.Green.eq_of_greenEns_eq_of_gap}\leanok
@@ -451,7 +452,7 @@
 \end{proof}
 
 \begin{theorem}[Two modes at fixed $U$: what is excluded]\label{thm:green-two-mode-vrep-limits}
-  \lean{QM.Green.res2, QM.Green.res_eq_res2, QM.Green.res2_eq_res2, QM.Green.two_pole_of_isVRepGreen,
+  \lean{QM.Green.res, QM.Green.res_two, QM.Green.residue_eq_of_two_pole, QM.Green.two_pole_of_isVRepGreen,
     QM.Green.one_sub_posSemidef_of_density, QM.Green.isVRepGreen_pure_iff,
     QM.Green.not_isVRepGreen_of_three_poles, QM.Green.isVRepGreen_deg_iff}\leanok
   \uses{thm:green-two-mode-vrep, thm:green-two-mode-complete}

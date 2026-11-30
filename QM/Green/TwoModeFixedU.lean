@@ -3,7 +3,8 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Green.FixedInteraction
+import QM.Green.TwoModeComplete
+import QM.Green.Uniqueness
 
 /-!
 # Two modes at fixed `U`: the complete V-representable sets
@@ -28,6 +29,10 @@ For the equal-weight ensemble (D) is restricted to `ρ = ½`.
 * `not_isVRepGreen_of_three_poles` (**A.3′(b)**): three or more poles are never V-representable.
 * `isVRepGreen_deg_iff` (**A.3′(c)**): a degenerate-level `G` with `ρ` not a projector fixes `|U|`
   but not its sign.
+* `hubH_green_not_injective` (**B.3**): with `U ≠ 0` an excited state of `h` and the ground state of
+  `h' ≠ h` have the same `G`, so `G` alone does not determine `h` once excited states are allowed.
+* `hubbard_green_determines_h_all` (**U.6**): for `U ≥ 0`, the `G` of a strictly unique ground state
+  determines `h` against every ground-state ensemble.
 -/
 
 namespace QM.Green
@@ -105,15 +110,6 @@ lemma exists_ens_of_density {ρ : Matrix (Fin 2) (Fin 2) ℂ} (hρ : ρ.PosSemid
     · exact hu₂
   · rw [Fin.sum_univ_two]; exact hspec
 
-/-- An ensemble with one state. -/
-lemma isNEnsemble_single {N : ℕ} {Ψ : Fock 2} (hΨ : IsNState N Ψ) :
-    IsNEnsemble N ![(1 : ℝ)] ![Ψ] :=
-  ⟨fun _ => by simp, by simp, fun k => by fin_cases k; exact hΨ⟩
-
-lemma greenEns_single (H : FockOp 2) (Ψ : Fock 2) (z : ℂ) :
-    greenEns H ![(1 : ℝ)] ![Ψ] z = greenMat H Ψ z := by
-  simp [greenEns]
-
 /-- **A.1 (two modes, fixed `U`, any ground-state ensemble)**: `G` is V-representable with one
 particle iff it has the form (P) or (D). -/
 theorem isVRepGreen_hubbard_iff {U : ℝ} {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ} :
@@ -170,13 +166,6 @@ theorem isVRepGreen_hubbard_iff {U : ℝ} {G : ℂ → Matrix (Fin 2) (Fin 2) �
 def IsHubbardHalf (U : ℝ) (G : ℂ → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
   ∃ e : ℝ, ∀ z : ℂ, 0 < z.im →
     G z = (z - e)⁻¹ • ((2 : ℂ)⁻¹ • 1) + (z - ((e + U : ℝ) : ℂ))⁻¹ • (1 - (2 : ℂ)⁻¹ • 1)
-
-lemma IsVRepGreenEqBy.congr {M : ℕ} {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {N : ℕ}
-    {h : Matrix (Fin M) (Fin M) ℂ} {G G' : ℂ → Matrix (Fin M) (Fin M) ℂ}
-    (hG : IsVRepGreenEqBy V N h G) (heq : ∀ z : ℂ, 0 < z.im → G z = G' z) :
-    IsVRepGreenEqBy V N h G' := by
-  obtain ⟨hh, n, Ψ, E, hn, hon, hgr, hsp, hGz⟩ := hG
-  exact ⟨hh, n, Ψ, E, hn, hon, hgr, hsp, fun z hz => (heq z hz).symm.trans (hGz z hz)⟩
 
 /-- If `h = E N + (tr h - E)(1 - N)` and `E ≠ tr h - E` is the eigenvalue of `φ`, then
 `N = φ φ†`. -/
@@ -249,47 +238,11 @@ theorem isVRepGreenEq_hubbard_iff {U : ℝ} {G : ℂ → Matrix (Fin 2) (Fin 2) 
 
 /-! ### A.5: two particles on two modes -/
 
-lemma rdm1_fullState_eq_one : rdm1 fullState = 1 := by
-  have h := congrArg transpose rdm1_fullState
-  rwa [transpose_transpose, transpose_one] at h
-
 lemma fockMat_hubbardV_one (h : Matrix (Fin 2) (Fin 2) ℂ) (U : ℝ) :
     fockMat h (hubbardV U) 1 = h + (U : ℂ) • 1 := by
   ext a b
   fin_cases a <;> fin_cases b <;>
     simp [fockMat, hubbardV, Fin.sum_univ_two] <;> ring
-
-/-- The doubly occupied state is an eigenstate of any number-conserving Hermitian `H`. -/
-lemma fullState_eigen {H : FockOp 2} (hH : H.IsHermitian) (hc : IsNumConserving H) :
-    toFockCLM H fullState = (((H Finset.univ Finset.univ).re : ℝ) : ℂ) • fullState := by
-  change toFockCLM H (WithLp.toLp 2 (Pi.single Finset.univ 1)) = _
-  rw [toEuclideanCLM_toLp]
-  change _ = _ • WithLp.toLp 2 (Pi.single Finset.univ 1)
-  rw [← WithLp.toLp_smul, coe_re_of_isHermitian hH]
-  congr 1
-  funext s
-  rw [mulVec_single_one]
-  by_cases hs : s = Finset.univ
-  · subst hs; simp
-  · have hcard : s.card ≠ (Finset.univ : Finset (Fin 2)).card := fun h =>
-      hs ((Finset.card_eq_iff_eq_univ s).mp (by simpa using h))
-    simp [apply_eq_zero_of_card_ne hc hcard, hs]
-
-/-- The doubly occupied state is the two-particle ground state. -/
-lemma isNGround_fullState {H : FockOp 2} (hH : H.IsHermitian) (hc : IsNumConserving H) :
-    IsNGround H 2 fullState (H Finset.univ Finset.univ).re := by
-  refine ⟨isNState_fullState, fullState_eigen hH hc, fun Φ hΦ => ?_⟩
-  have hph := phase_of_unit hΦ.1 isNState_fullState.1 (eq_smul_fullState hΦ)
-  rw [eq_smul_fullState hΦ, map_smul, fullState_eigen hH hc, inner_smul_left, inner_smul_right,
-    inner_smul_right, inner_self_eq_norm_sq_to_K, isNState_fullState.1]
-  have : (starRingEnd ℂ) (Φ Finset.univ) * (Φ Finset.univ *
-      (((H Finset.univ Finset.univ).re : ℂ) * ((1 : ℝ) : ℂ) ^ 2)) =
-      ((H Finset.univ Finset.univ).re : ℂ) := by
-    rw [← Complex.star_def]; push_cast
-    linear_combination ((H Finset.univ Finset.univ).re : ℂ) * hph
-  have h2 := congrArg Complex.re this
-  rw [Complex.ofReal_re] at h2
-  exact h2.ge
 
 /-- The Green's function of the doubly occupied state of the Hubbard atom is the free Green's
 function of `h + U`. -/
@@ -298,12 +251,12 @@ theorem greenMat_hubH_fullState {h : Matrix (Fin 2) (Fin 2) ℂ} (hh : h.IsHermi
     greenMat (hubH h U) fullState z = greenFree (h + (U : ℂ) • 1) z := by
   have hH := hubH_isHermitian hh U
   have hc := hubH_isNumConserving h U
-  obtain ⟨h'', -, hfree⟩ := greenMat_fullState_free hH hc (fullState_eigen hH hc)
+  obtain ⟨h'', -, hfree⟩ := greenMat_fullState_free hH hc
   have m1 := hasFirstMoment_greenMat (h := h) (V := hubbardV U) hH (fullState_eigen hH hc)
     isNState_fullState.1
   have m2 := (hasFirstMoment_greenFree h'').congr fun z hz => (hfree z hz).symm
   have hmom := m1.unique m2
-  rw [rdm1_fullState_eq_one, fockMat_hubbardV_one] at hmom
+  rw [rdm1_fullState, fockMat_hubbardV_one] at hmom
   rw [hfree z hz, hmom]
 
 /-- **A.5 (two particles on two modes, any `U`)**: V-representable = N-representable = the free
@@ -333,43 +286,6 @@ theorem isVRepGreen_hubbard_two_iff {U : ℝ} {G : ℂ → Matrix (Fin 2) (Fin 2
     rw [greenEns_single, greenMat_hubH_fullState hh U hz, sub_add_cancel, hG z hz]
 
 /-! ### A.3′: what the fixed-`U` sets exclude -/
-
-/-- The residue at `x` of `(z - p)⁻¹ A + (z - q)⁻¹ B`. -/
-noncomputable def res2 (p q : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) (x : ℝ) :
-    Matrix (Fin 2) (Fin 2) ℂ :=
-  (if p = x then A else 0) + (if q = x then B else 0)
-
-lemma sum_two_res (p q : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) (x : ℝ) :
-    ∑ l, (if ![p, q] l = x then (1 : ℂ) else 0) • ![A, B] l = res2 p q A B x := by
-  rw [Fin.sum_univ_two]
-  by_cases hp : p = x <;> by_cases hq : q = x <;> simp [res2, hp, hq]
-
-lemma res_eq_res2 {ι : Type*} [Fintype ι] {ω : ι → ℝ} {W : ι → Matrix (Fin 2) (Fin 2) ℂ}
-    {p q : ℝ} {A B : Matrix (Fin 2) (Fin 2) ℂ}
-    (h : ∀ z : ℂ, 0 < z.im → ∑ k, (z - ω k)⁻¹ • W k = (z - p)⁻¹ • A + (z - q)⁻¹ • B) (x : ℝ) :
-    ∑ k, (if ω k = x then (1 : ℂ) else 0) • W k = res2 p q A B x := by
-  have := residue_eq_of_lehmann (ω' := ![p, q]) (W' := ![A, B])
-    (fun z hz => by rw [h z hz, Fin.sum_univ_two]; rfl) x
-  rw [this, sum_two_res]
-
-lemma res2_eq_res2 {p q p' q' : ℝ} {A B A' B' : Matrix (Fin 2) (Fin 2) ℂ}
-    (h : ∀ z : ℂ, 0 < z.im → (z - p)⁻¹ • A + (z - q)⁻¹ • B = (z - p')⁻¹ • A' + (z - q')⁻¹ • B')
-    (x : ℝ) : res2 p q A B x = res2 p' q' A' B' x := by
-  have := res_eq_res2 (ω := ![p, q]) (W := ![A, B]) (p := p') (q := q') (A := A') (B := B')
-    (fun z hz => by rw [Fin.sum_univ_two]; exact h z hz) x
-  rw [← this, sum_two_res]
-
-lemma mem_of_res2_ne {p q x : ℝ} {A B : Matrix (Fin 2) (Fin 2) ℂ} (h : res2 p q A B x ≠ 0) :
-    x = p ∨ x = q := by
-  by_contra hc
-  push Not at hc
-  exact h (by simp [res2, Ne.symm hc.1, Ne.symm hc.2])
-
-lemma res2_left {p q : ℝ} (hpq : p ≠ q) (A B : Matrix (Fin 2) (Fin 2) ℂ) : res2 p q A B p = A := by
-  simp [res2, hpq.symm]
-
-lemma res2_right {p q : ℝ} (hpq : p ≠ q) (A B : Matrix (Fin 2) (Fin 2) ℂ) : res2 p q A B q = B := by
-  simp [res2, hpq]
 
 /-- Every V-representable `G` (one particle, fixed `U`) has at most two poles. -/
 lemma two_pole_of_isVRepGreen {U : ℝ} {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ}
@@ -434,17 +350,18 @@ theorem isVRepGreen_pure_iff {U a b : ℝ} {u : Fin 2 → ℂ} (hu : star u ⬝�
     have hU : 0 < U := lt_of_le_of_lt (abs_nonneg _) hlt
     have hin : ∀ {p q : ℝ} {A B : Matrix (Fin 2) (Fin 2) ℂ},
         (∀ z : ℂ, 0 < z.im → (z - a)⁻¹ • P + (z - b)⁻¹ • (1 - P) = (z - p)⁻¹ • A + (z - q)⁻¹ • B) →
-        ∀ x, res2 p q A B x ≠ 0 → x = a ∨ x = b := fun hG x hx =>
-      mem_of_res2_ne (by rwa [res2_eq_res2 hG x])
+        ∀ x, res ![p, q] ![A, B] x ≠ 0 → x = a ∨ x = b := fun hG x hx =>
+      mem_of_res_two_ne (by rwa [residue_eq_of_two_pole hG x])
     rcases isVRepGreen_hubbard_iff.mp hV with ⟨u', a', b', hu', hab', hG'⟩ | ⟨ρ, e, hρ, htr, hG'⟩
     · have hne : a' ≠ b' := by intro h; linarith
       have hP' := trace_vecMulVec_self hu'
-      have ha' := hin hG' a' (by rw [res2_left hne]; exact ne_zero_of_trace_one hP')
-      have hb' := hin hG' b' (by rw [res2_right hne]; exact one_sub_ne_zero_of_trace_one hP')
+      have ha' := hin hG' a' (by rw [res_two_left hne]; exact ne_zero_of_trace_one hP')
+      have hb' := hin hG' b' (by rw [res_two_right hne]; exact one_sub_ne_zero_of_trace_one hP')
       rcases ha' with rfl | rfl <;> rcases hb' with rfl | rfl <;> first | exact hne rfl | linarith
     · have hne : e ≠ e + U := by intro h; linarith
-      have he := hin hG' e (by rw [res2_left hne]; exact ne_zero_of_trace_one htr)
-      have heU := hin hG' (e + U) (by rw [res2_right hne]; exact one_sub_ne_zero_of_trace_one htr)
+      have he := hin hG' e (by rw [res_two_left hne]; exact ne_zero_of_trace_one htr)
+      have heU := hin hG' (e + U) (by
+        rw [res_two_right hne]; exact one_sub_ne_zero_of_trace_one htr)
       rcases he with rfl | rfl <;> rcases heU with h | h <;> linarith
   · intro hle
     have hperp := vecMulVec_add_vecMulVec_eq_one hu (perp_unit hu) (star_dotProduct_perp u)
@@ -476,8 +393,10 @@ theorem not_isVRepGreen_of_three_poles {ι : Type*} [Fintype ι] {ω : ι → �
   intro hV
   obtain ⟨p, q, A, B, hpq⟩ := two_pole_of_isVRepGreen hV
   have hmem : ∀ x, x = x₁ ∨ x = x₂ ∨ x = x₃ → x = p ∨ x = q := fun x hx =>
-    mem_of_res2_ne (by
-      rw [← res_eq_res2 (fun z hz => (hG z hz).symm.trans (hpq z hz)) x]; exact hr x hx)
+    mem_of_res_two_ne (by
+      rw [← residue_eq_of_lehmann (ω := ω) (W := W) (ω' := ![p, q]) (W' := ![A, B])
+        (fun z hz => by rw [lehmann_two]; exact (hG z hz).symm.trans (hpq z hz)) x]
+      exact hr x hx)
   rcases hmem x₁ (Or.inl rfl) with h1 | h1 <;> rcases hmem x₂ (Or.inr (Or.inl rfl)) with h2 | h2 <;>
     rcases hmem x₃ (Or.inr (Or.inr rfl)) with h3 | h3 <;>
     first | exact h12 (h1.trans h2.symm) | exact h13 (h1.trans h3.symm) |
@@ -495,17 +414,19 @@ theorem isVRepGreen_deg_iff {U e : ℝ} (hU : U ≠ 0) {ρ : Matrix (Fin 2) (Fin
   · intro hV
     rcases isVRepGreen_hubbard_iff.mp hV with ⟨u', a', b', hu', -, hG'⟩ | ⟨ρ', e', -, htr', hG'⟩
     · exfalso
-      have hres := res2_eq_res2 hG' e
-      rw [res2_left hne] at hres
+      have hres := residue_eq_of_two_pole hG' e
+      rw [res_two_left hne] at hres
       apply hproj
       have hP := vecMulVec_mul_self hu'
-      rw [hres, res2]
+      rw [hres, res_two]
       split_ifs <;> simp [sub_mul, mul_sub, hP]
-    · have hin : ∀ x, res2 e' (e' + U') ρ' (1 - ρ') x ≠ 0 → x = e' ∨ x = e' + U' :=
-        fun x hx => mem_of_res2_ne hx
-      have he := hin e (by rw [← res2_eq_res2 hG' e, res2_left hne]; exact ne_zero_of_trace_one htr)
+    · have hin : ∀ x, res ![e', e' + U'] ![ρ', 1 - ρ'] x ≠ 0 → x = e' ∨ x = e' + U' :=
+        fun x hx => mem_of_res_two_ne hx
+      have he := hin e (by
+        rw [← residue_eq_of_two_pole hG' e, res_two_left hne]; exact ne_zero_of_trace_one htr)
       have heU := hin (e + U) (by
-        rw [← res2_eq_res2 hG' (e + U), res2_right hne]; exact one_sub_ne_zero_of_trace_one htr)
+        rw [← residue_eq_of_two_pole hG' (e + U), res_two_right hne]
+        exact one_sub_ne_zero_of_trace_one htr)
       rcases he with h | h <;> rcases heU with h' | h'
       · exact absurd (by linarith : U = 0) hU
       · left; linarith
@@ -518,5 +439,112 @@ theorem isVRepGreen_deg_iff {U e : ℝ} (hU : U ≠ 0) {ρ : Matrix (Fin 2) (Fin
         by rw [trace_sub, trace_one, htr]; simp; norm_num, fun z _ => ?_⟩)
       rw [sub_sub_cancel, show e + U + -U = e by ring]
       exact add_comm _ _
+
+/-! ### B.3: on two modes `G` alone does not determine `h` once excited states are allowed -/
+
+section TwoModeCounterexample
+
+/-- `h = diag(0, A)`. -/
+noncomputable def cexH (A : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![0, (A : ℂ)]
+
+/-- `h' = diag(U, A - U)`. -/
+noncomputable def cexH' (U A : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  diagonal ![(U : ℂ), ((A - U : ℝ) : ℂ)]
+
+lemma cexH_isHermitian (A : ℝ) : (cexH A).IsHermitian := by
+  rw [cexH, isHermitian_diagonal_iff]
+  intro i; fin_cases i <;> simp [IsSelfAdjoint]
+
+lemma cexH'_isHermitian (U A : ℝ) : (cexH' U A).IsHermitian := by
+  rw [cexH', isHermitian_diagonal_iff]
+  intro i; fin_cases i <;> simp [IsSelfAdjoint]
+
+lemma one_sub_vecMulVec_single_one :
+    1 - vecMulVec ![(0 : ℂ), 1] (star ![(0 : ℂ), 1]) =
+      vecMulVec ![(1 : ℂ), 0] (star ![(1 : ℂ), 0]) := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [vecMulVec]
+
+lemma one_sub_vecMulVec_single_zero :
+    1 - vecMulVec ![(1 : ℂ), 0] (star ![(1 : ℂ), 0]) =
+      vecMulVec ![(0 : ℂ), 1] (star ![(0 : ℂ), 1]) := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [vecMulVec]
+
+/-- **B.3**: on two modes with `U ≠ 0`, the state `c₁†|∅⟩` of `h = diag(0, A)` and the state
+`c₀†|∅⟩` of `h' = diag(U, A - U)` are eigenstates with the same Green's function
+`G = P₀/(z - U) + P₁/(z - A)`, but `h ≠ h'` and their density matrices differ. For `2U < A` the
+second is the ground state of `h'` (and for `0 < A` the first is an excited state of `h`). -/
+theorem hubH_green_not_injective (U A : ℝ) (hU : U ≠ 0) :
+    (toFockCLM (hubH (cexH A) U) (oneState ![0, 1]) = (A : ℂ) • oneState ![0, 1]) ∧
+    (toFockCLM (hubH (cexH' U A) U) (oneState ![1, 0]) = (U : ℂ) • oneState ![1, 0]) ∧
+    (∀ z : ℂ, 0 < z.im →
+      greenMat (hubH (cexH A) U) (oneState ![0, 1]) z =
+        greenMat (hubH (cexH' U A) U) (oneState ![1, 0]) z) ∧
+    cexH A ≠ cexH' U A ∧ rdm1 (oneState ![(0 : ℂ), 1]) ≠ rdm1 (oneState ![1, 0]) ∧
+    (2 * U < A → IsNGround (hubH (cexH' U A) U) 1 (oneState ![1, 0]) U) := by
+  have hu₁ : star ![(0 : ℂ), 1] ⬝ᵥ ![0, 1] = 1 := by simp [dotProduct, Fin.sum_univ_two]
+  have hu₀ : star ![(1 : ℂ), 0] ⬝ᵥ ![1, 0] = 1 := by simp [dotProduct, Fin.sum_univ_two]
+  have he₁ : cexH A *ᵥ ![0, 1] = (A : ℂ) • ![0, 1] := by
+    ext i; fin_cases i <;> simp [cexH, mulVec_diagonal]
+  have he₀ : cexH' U A *ᵥ ![1, 0] = (U : ℂ) • ![1, 0] := by
+    ext i; fin_cases i <;> simp [cexH', mulVec_diagonal]
+  have htr : (cexH A).trace.re = A := by simp [cexH, trace, Fin.sum_univ_two]
+  have htr' : (cexH' U A).trace.re = A := by simp [cexH', trace, Fin.sum_univ_two]
+  refine ⟨hubH_oneState_eigen U he₁, hubH_oneState_eigen U he₀, fun z hz => ?_, fun hh => ?_,
+    fun hγ => ?_, fun hA => ?_⟩
+  · rw [greenMat_hubH (cexH_isHermitian A) hu₁ he₁ U hz,
+      greenMat_hubH (cexH'_isHermitian U A) hu₀ he₀ U hz, htr, htr',
+      one_sub_vecMulVec_single_one, one_sub_vecMulVec_single_zero]
+    have h1 : ((A - A + U : ℝ) : ℂ) = (U : ℂ) := by push_cast; ring
+    have h2 : ((A - U + U : ℝ) : ℂ) = (A : ℂ) := by push_cast; ring
+    rw [h1, h2, add_comm]
+  · have := congrFun (congrFun hh 0) 0
+    simp [cexH, cexH'] at this
+    exact hU (by exact_mod_cast this.symm)
+  · have := congrFun (congrFun (congrArg transpose hγ) 1) 1
+    rw [rdm1_oneState_transpose, rdm1_oneState_transpose] at this
+    simp [vecMulVec] at this
+  · exact isNGround_hubH (cexH'_isHermitian U A) hu₀ he₀ U (by rw [htr']; linarith)
+
+end TwoModeCounterexample
+
+/-! ### U.6: two modes with `U ≥ 0` -/
+
+lemma pairForm_hubbardV (U : ℝ) (η : Matrix (Fin 2) (Fin 2) ℂ) :
+    pairForm (hubbardV U) η η = U * (η 0 0 * η 1 1 - η 0 1 * η 1 0) := by
+  simp [pairForm, hubbardV, Fin.sum_univ_two]
+  ring
+
+lemma re_pairForm_hubbardV_nonpos {U : ℝ} (hU : 0 ≤ U) {η : Matrix (Fin 2) (Fin 2) ℂ}
+    (hη : η.IsHermitian) (htr : η.trace = 0) : (pairForm (hubbardV U) η η).re ≤ 0 := by
+  have h00 : (starRingEnd ℂ) (η 0 0) = η 0 0 := by simpa using hη.apply 0 0
+  have h11 : (starRingEnd ℂ) (η 1 1) = η 1 1 := by simpa using hη.apply 1 1
+  have h10 : η 1 0 = (starRingEnd ℂ) (η 0 1) := by simpa using (hη.apply 1 0).symm
+  have hsum : η 0 0 + η 1 1 = 0 := by simpa [trace, Fin.sum_univ_two] using htr
+  have h11' : η 1 1 = -η 0 0 := by linear_combination hsum
+  have him : (η 0 0).im = 0 := Complex.conj_eq_iff_im.mp h00
+  rw [pairForm_hubbardV, h11', h10, Complex.re_ofReal_mul]
+  have : (η 0 0 * -η 0 0 - η 0 1 * (starRingEnd ℂ) (η 0 1)).re =
+      -((η 0 0).re ^ 2 + Complex.normSq (η 0 1)) := by
+    rw [Complex.mul_conj, Complex.sub_re, Complex.ofReal_re]
+    simp [Complex.mul_re, him]; ring
+  rw [this]
+  exact mul_nonpos_of_nonneg_of_nonpos hU (by nlinarith [Complex.normSq_nonneg (η 0 1)])
+
+/-- **U.6 (two modes, `U ≥ 0`, any `N`)**: the Green's function of a strictly unique `N`-particle
+ground state of the Hubbard atom determines `h` against every ground-state ensemble of `h' + U n₀
+n₁`, mixed poles included. -/
+theorem hubbard_green_determines_h_all {U : ℝ} (hU : 0 ≤ U) {N : ℕ}
+    {h h' : Matrix (Fin 2) (Fin 2) ℂ} (hh : h.IsHermitian) (hh' : h'.IsHermitian)
+    {Ψ₀ : Fock 2} {E : ℝ} (hgr : IsNGround (hubH h U) N Ψ₀ E)
+    (huniq : ∀ Φ, IsNState N Φ → (inner ℂ Φ (toFockCLM (hubH h U) Φ)).re ≤ E →
+      ∃ c : ℂ, Φ = c • Ψ₀)
+    {n' : ℕ} {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock 2} {E' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hgr' : ∀ k, IsNGround (hubH h' U) N (Ψ' k) E')
+    (hG : ∀ z : ℂ, 0 < z.im → greenMat (hubH h U) Ψ₀ z = greenEns (hubH h' U) w' Ψ' z) :
+    h' = h := by
+  refine (eq_of_hk_green (V := hubbardV U) (hubH_isHermitian hh U) (hubH_isHermitian hh' U)
+    hgr huniq hens' hgr' ?_ hG).2
+  refine re_pairForm_hubbardV_nonpos hU ((rdm1Ens_isHermitian w' Ψ').sub (rdm1_isHermitian Ψ₀)) ?_
+  rw [trace_sub, trace_rdm1Ens hens', trace_rdm1 hgr.1, sub_self]
 
 end QM.Green

@@ -433,7 +433,7 @@ or a **particle point** if the hole or the particle weight at `x` is nonzero. Ca
   C.2 is exactly a mixed point at `μ`. Excluding mixed competitors needs more than `G`'s residues, for example the
   ground-state property itself, or the second moment `Σ₂ = K_V[γ, Γ] - Σ_HF Σ_HF†` of D, which involves `Γ`.
 
-Lean: `QM/Green/Uniqueness.lean`, on top of `FixedInteraction` (C.1: `greenEns_eq_ensSector`, `sum_lt_eq_of_lehmann`,
+Lean: `QM/Green/Uniqueness.lean`, on top of `FixedInteraction` (C.1: `greenEns_eq_ensSector`, `sum_smul_eq_of_lehmann`,
 `eq_of_sum_lt_of_trace`). U.3(a) needs the "every Lehmann pole of an ensemble has nonzero residue" fact, which
 holds for the merged pole set of `G`.
 

@@ -39,6 +39,10 @@ can be written with these bases.
   `choose M (N+1)` particle poles and `choose M (N-1)` hole poles, each with a rank-one weight.
 * `sum_hole_weight`, `sum_particle_weight` (**N1**): the hole weights add up to `γᵀ`, the
   particle weights to `1 - γᵀ`.
+* `isNumConserving_of_apply`, `isNumConserving_ham`: block-diagonal operators and `h + V` conserve
+  the particle number.
+* `greenMat_smul_state`, `phase_of_unit`, `greenEns_of_phases`, `greenEns_single`: phases and
+  single-state ensembles.
 -/
 
 namespace QM.Green
@@ -421,5 +425,128 @@ zero-temperature limit of the Gibbs state). -/
 def IsVRepGreenEq (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) (N : ℕ)
     (G : ℂ → Matrix (Fin M) (Fin M) ℂ) : Prop :=
   ∃ h, IsVRepGreenEqBy V N h G
+
+/-! ### Number conservation -/
+
+/-- Conversely to `apply_eq_zero_of_card_ne`: an operator that does not connect different
+particle numbers conserves the particle number. -/
+lemma isNumConserving_of_apply {H : FockOp M}
+    (h : ∀ s t : Finset (Fin M), s.card ≠ t.card → H s t = 0) : IsNumConserving H := by
+  ext s t
+  rw [Matrix.mul_apply, Matrix.mul_apply, Finset.sum_eq_single t, Finset.sum_eq_single s]
+  · rw [numTot_apply, numTot_apply, ite_eq_left rfl, ite_eq_left rfl]
+    by_cases hst : s.card = t.card
+    · rw [hst, mul_comm]
+    · rw [h s t hst]; ring
+  · intro b _ hb; rw [numTot_apply, ite_eq_right (Ne.symm hb), zero_mul]
+  · simp
+  · intro b _ hb; rw [numTot_apply, ite_eq_right hb, mul_zero]
+  · simp
+
+/-- `N̂ c_j† = c_j† N̂ + c_j†`. -/
+lemma numTot_mul_cre (j : Fin M) : numTot * cre j = cre j * numTot + cre j := by
+  have h := congrArg conjTranspose (numTot_mul_ann (M := M) j)
+  simp only [conjTranspose_mul, conjTranspose_sub, ann, conjTranspose_conjTranspose,
+    numTot_isHermitian.eq] at h
+  rw [h]; abel
+
+/-- Shifts of the particle number add up under products. -/
+lemma mul_shift {R : Type*} [Ring R] {N x y : R} {a b : ℤ} (hx : N * x = x * N + (a : R) * x)
+    (hy : N * y = y * N + (b : R) * y) :
+    N * (x * y) = (x * y) * N + ((a + b : ℤ) : R) * (x * y) := by
+  have hc : x * ((b : R) * y) = (b : R) * (x * y) := by
+    rw [← mul_assoc, ← (Int.cast_commute b x).eq, mul_assoc]
+  rw [← mul_assoc, hx, add_mul, mul_assoc, hy, mul_add, hc, Int.cast_add, add_mul, ← mul_assoc,
+    ← mul_assoc, ← mul_assoc]
+  abel
+
+lemma commute_numTot_of_shift {X : FockOp M} {d : ℤ} (hd : d = 0)
+    (h : numTot * X = X * numTot + (d : FockOp M) * X) : Commute X numTot := by
+  rw [hd, Int.cast_zero, zero_mul, add_zero] at h
+  exact h.symm
+
+/-- `h + V` conserves the particle number. -/
+theorem isNumConserving_ham (h : Matrix (Fin M) (Fin M) ℂ)
+    (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) : IsNumConserving (ham h V) := by
+  have hc : ∀ i, numTot * cre i = cre i * numTot + ((1 : ℤ) : FockOp M) * cre i := by
+    intro i; rw [numTot_mul_cre, Int.cast_one, one_mul]
+  have ha : ∀ i, numTot * ann i = ann i * numTot + ((-1 : ℤ) : FockOp M) * ann i := by
+    intro i; rw [numTot_mul_ann, Int.cast_neg, Int.cast_one, neg_one_mul, sub_eq_add_neg]
+  unfold IsNumConserving ham oneBody twoBody
+  refine Commute.add_left (Commute.sum_left _ _ _ fun i _ => Commute.sum_left _ _ _ fun j _ =>
+    (commute_numTot_of_shift (by norm_num) (mul_shift (hc i) (ha j))).smul_left _)
+    ((Commute.sum_left _ _ _ fun i _ => Commute.sum_left _ _ _ fun j _ =>
+      Commute.sum_left _ _ _ fun k _ => Commute.sum_left _ _ _ fun l _ =>
+        (commute_numTot_of_shift (by norm_num)
+          (mul_shift (mul_shift (mul_shift (hc i) (hc j)) (ha l)) (ha k))).smul_left _).smul_left _)
+
+lemma coe_re_of_isHermitian {H : FockOp M} (hH : H.IsHermitian) (s : Finset (Fin M)) :
+    (((H s s).re : ℝ) : ℂ) = H s s := by
+  have h := hH.apply s s
+  rw [Complex.star_def] at h
+  exact Complex.conj_eq_iff_re.mp h
+
+/-! ### Phases and single-state ensembles -/
+
+/-- `G` is quadratic in the state: `G[cΨ] = |c|² G[Ψ]`. -/
+lemma greenMat_smul_state (H : FockOp M) (c : ℂ) (Ψ : Fock M) (z : ℂ) :
+    greenMat H (c • Ψ) z = (star c * c) • greenMat H Ψ z := by
+  have hR : ∀ i j t, greenRet H (c • Ψ) i j t = (star c * c) * greenRet H Ψ i j t := by
+    intro i j t
+    simp only [greenRet]
+    split_ifs
+    · rw [map_smul, inner_smul_left, inner_smul_right, Complex.star_def]; ring
+    · simp
+  ext i j
+  simp only [greenMat, of_apply, greenZ, hR, Matrix.smul_apply, smul_eq_mul]
+  rw [← MeasureTheory.integral_const_mul]
+  congr 1; funext t; ring
+
+/-- An ensemble of phase multiples of one state has that state's Green's function. -/
+lemma greenEns_of_phases {n : ℕ} {H : FockOp M} {w : Fin n → ℝ} {Ψ : Fin n → Fock M}
+    {Φ : Fock M} (hw : ∑ k, w k = 1) (hΨ : ∀ k, ∃ c : ℂ, star c * c = 1 ∧ Ψ k = c • Φ) (z : ℂ) :
+    greenEns H w Ψ z = greenMat H Φ z := by
+  rw [greenEns]
+  have : ∀ k, (w k : ℂ) • greenMat H (Ψ k) z = (w k : ℂ) • greenMat H Φ z := by
+    intro k
+    obtain ⟨c, hc, hk⟩ := hΨ k
+    rw [hk, greenMat_smul_state, hc, one_smul]
+  simp_rw [this]
+  rw [← Finset.sum_smul, ← Complex.ofReal_sum, hw, Complex.ofReal_one, one_smul]
+
+lemma phase_of_unit {Ψ Φ : Fock M} {c : ℂ} (hΨ : ‖Ψ‖ = 1) (hΦ : ‖Φ‖ = 1)
+    (h : Ψ = c • Φ) : star c * c = 1 := by
+  have hn : ‖c‖ = 1 := by rw [h, norm_smul, hΦ, mul_one] at hΨ; exact hΨ
+  rw [Complex.star_def, Complex.conj_mul', hn]; simp
+
+lemma eigen_of_smul {H : FockOp M} {Φ : Fock M} {c : ℂ} {E : ℝ} (hc : c ≠ 0)
+    (h : toFockCLM H (c • Φ) = (E : ℂ) • (c • Φ)) : toFockCLM H Φ = (E : ℂ) • Φ := by
+  rw [map_smul, smul_comm] at h
+  exact smul_right_injective _ hc h
+
+lemma rdm1_smul (c : ℂ) (Ψ : Fock M) : rdm1 (c • Ψ) = (star c * c) • rdm1 Ψ := by
+  ext i j
+  simp only [rdm1, map_smul, inner_smul_left, inner_smul_right, Matrix.smul_apply, smul_eq_mul,
+    Complex.star_def]
+  ring
+
+lemma rdm1Ens_single (Ψ : Fock M) : rdm1Ens ![(1 : ℝ)] ![Ψ] = rdm1 Ψ := by
+  simp [rdm1Ens]
+
+/-- An ensemble with one state. -/
+lemma isNEnsemble_single {N : ℕ} {Ψ : Fock M} (hΨ : IsNState N Ψ) :
+    IsNEnsemble N ![(1 : ℝ)] ![Ψ] :=
+  ⟨fun _ => by simp, by simp, fun k => by fin_cases k; exact hΨ⟩
+
+lemma greenEns_single (H : FockOp M) (Ψ : Fock M) (z : ℂ) :
+    greenEns H ![(1 : ℝ)] ![Ψ] z = greenMat H Ψ z := by
+  simp [greenEns]
+
+lemma IsVRepGreenEqBy.congr {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {N : ℕ}
+    {h : Matrix (Fin M) (Fin M) ℂ} {G G' : ℂ → Matrix (Fin M) (Fin M) ℂ}
+    (hG : IsVRepGreenEqBy V N h G) (heq : ∀ z : ℂ, 0 < z.im → G z = G' z) :
+    IsVRepGreenEqBy V N h G' := by
+  obtain ⟨hh, n, Ψ, E, hn, hon, hgr, hsp, hGz⟩ := hG
+  exact ⟨hh, n, Ψ, E, hn, hon, hgr, hsp, fun z hz => (heq z hz).symm.trans (hGz z hz)⟩
 
 end QM.Green

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Green.TwoModeEnsemble
+import QM.Green.Vacuum
 
 /-!
 # The complete N-representable set of two modes
@@ -21,41 +22,18 @@ For two modes the representable Green's functions can be listed completely.
 
 ## Main results
 
-* `residue_eq_of_lehmann`: two finite Lehmann sums that agree on the upper half plane have the same
-  residue at every real point.
 * `isNRepGreen_two_mode_one_iff` (**R5.1**).
 * `quarterG_lehmann_not_isNRepGreen` (**R5.2**).
-* `isNRepGreen_two_mode_zero_iff`, `isNRepGreen_two_mode_two_iff`: with zero or two particles the
-  N-representable Green's functions are exactly the free `(z - h')⁻¹`, `h'` Hermitian.
+
+With zero or two particles the N-representable Green's functions are exactly the free
+`(z - h')⁻¹`, `h'` Hermitian: these are `isNRepGreen_zero_iff` and `isNRepGreen_full_iff` (any `M`,
+in `QM.Green.Vacuum`).
 -/
 
 namespace QM.Green
 
 open Matrix Complex QM.ManyBody Filter Topology
 open scoped ComplexOrder
-
-/-! ### Residues of finite Lehmann sums -/
-
-lemma tendsto_residue_sum {M : ℕ} {ν : Type*} [Fintype ν] (ω : ν → ℝ)
-    (W : ν → Matrix (Fin M) (Fin M) ℂ) (x : ℝ) :
-    Tendsto (fun η : ℝ => ∑ k, ((I * η) * ((x : ℂ) + I * η - ω k)⁻¹) • W k) (𝓝[>] 0)
-      (𝓝 (∑ k, (if ω k = x then (1 : ℂ) else 0) • W k)) :=
-  tendsto_finsetSum _ fun k _ => (tendsto_residue (ω k) x).smul_const (W k)
-
-/-- **Uniqueness of the residues of a Lehmann sum**: if two finite sums `Σ_k W_k/(z - ω_k)` agree
-on the upper half plane, then at every real `x` the weights of the poles at `x` add up to the same
-matrix. -/
-theorem residue_eq_of_lehmann {M : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ]
-    {ω : ι → ℝ} {W : ι → Matrix (Fin M) (Fin M) ℂ} {ω' : κ → ℝ} {W' : κ → Matrix (Fin M) (Fin M) ℂ}
-    (hG : ∀ z : ℂ, 0 < z.im → ∑ k, (z - ω k)⁻¹ • W k = ∑ l, (z - ω' l)⁻¹ • W' l) (x : ℝ) :
-    ∑ k, (if ω k = x then (1 : ℂ) else 0) • W k =
-      ∑ l, (if ω' l = x then (1 : ℂ) else 0) • W' l := by
-  refine tendsto_nhds_unique (tendsto_residue_sum ω W x)
-    ((tendsto_residue_sum ω' W' x).congr' ?_)
-  filter_upwards [self_mem_nhdsWithin] with η hη
-  have h := congrArg (fun A => (I * η : ℂ) • A) (hG ((x : ℂ) + I * η) (by simpa using hη))
-  simp only [Finset.smul_sum, smul_smul] at h
-  exact h.symm
 
 /-! ### Two-by-two helpers -/
 
@@ -356,6 +334,7 @@ theorem quarterG_lehmann_not_isNRepGreen :
     simp only [ω', W', Matrix.cons_val, smul_smul]
     congr 1 <;> [congr 1; skip] <;> [congr 1; skip; skip] <;> congr 1 <;> ring
   have R := residue_eq_of_lehmann hL
+  simp only [res] at R
   have hLHS : ∀ k, ∑ j, (if quarterPoles j = quarterPoles k then (1 : ℂ) else 0) •
       ((4 : ℂ)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ)) = (4 : ℂ)⁻¹ • 1 := by
     intro k
@@ -388,270 +367,5 @@ theorem quarterG_lehmann_not_isNRepGreen :
     norm_num at this
   · intro l _ hl; rw [ite_eq_right (fun h => hl (hsingle l h)), zero_smul]
   · simp
-
-/-! ### Zero and two particles -/
-
-/-- `G` is quadratic in the state: `G[cΨ] = |c|² G[Ψ]`. -/
-lemma greenMat_smul_state {M : ℕ} (H : FockOp M) (c : ℂ) (Ψ : Fock M) (z : ℂ) :
-    greenMat H (c • Ψ) z = (star c * c) • greenMat H Ψ z := by
-  have hR : ∀ i j t, greenRet H (c • Ψ) i j t = (star c * c) * greenRet H Ψ i j t := by
-    intro i j t
-    simp only [greenRet]
-    split_ifs
-    · rw [map_smul, inner_smul_left, inner_smul_right, Complex.star_def]; ring
-    · simp
-  ext i j
-  simp only [greenMat, of_apply, greenZ, hR, Matrix.smul_apply, smul_eq_mul]
-  rw [← MeasureTheory.integral_const_mul]
-  congr 1; funext t; ring
-
-/-- Two rank-one weights adding up to the identity of `ℂ²` are complementary orthogonal
-projectors onto an orthonormal pair. -/
-lemma orthonormal_of_two_rank_one {y₀ y₁ : Fin 2 → ℂ}
-    (h : vecMulVec y₀ (star y₀) + vecMulVec y₁ (star y₁) = 1) :
-    star y₀ ⬝ᵥ y₀ = 1 ∧ star y₁ ⬝ᵥ y₁ = 1 ∧ star y₀ ⬝ᵥ y₁ = 0 := by
-  have e := fun i j => congrFun (congrFun h i) j
-  have e00 := e 0 0; have e01 := e 0 1; have e10 := e 1 0; have e11 := e 1 1
-  simp only [Matrix.add_apply, vecMulVec_apply, Pi.star_apply, one_apply_eq, one_apply_ne, ne_eq,
-    zero_ne_one, not_false_eq_true, one_ne_zero] at e00 e01 e10 e11
-  simp only [dotProduct, Fin.sum_univ_two, Pi.star_apply]
-  have hd1 : star (y₁ 0) * y₁ 0 + star (y₁ 1) * y₁ 1 = 1 := by
-    linear_combination (-(y₀ 1 * star (y₀ 0))) * e01 + (y₁ 0 * star (y₁ 1)) * e10 +
-      (y₀ 1 * star (y₀ 1)) * e00 - (y₁ 0 * star (y₁ 0)) * e11 + e11
-  have hd0 : star (y₀ 0) * y₀ 0 + star (y₀ 1) * y₀ 1 = 1 := by
-    linear_combination (-(y₁ 1 * star (y₁ 0))) * e01 + (y₀ 0 * star (y₀ 1)) * e10 +
-      (y₁ 1 * star (y₁ 1)) * e00 - (y₀ 0 * star (y₀ 0)) * e11 + e11
-  refine ⟨hd0, hd1, ?_⟩
-  linear_combination (-(star (y₀ 0) * y₁ 0 + star (y₀ 1) * y₁ 1)) * hd0 +
-    (star (y₀ 0) * y₁ 0) * e00 + (star (y₀ 0) * y₁ 1) * e01 + (star (y₀ 1) * y₁ 0) * e10 +
-    (star (y₀ 1) * y₁ 1) * e11 - (star (y₀ 0) * y₁ 0 + star (y₀ 1) * y₁ 1) * hd1
-
-/-- A two-pole Green's function with rank-one weights adding up to the identity of `ℂ²` is the free
-Green's function of the Hermitian `h' = ω₀ y₀ y₀† + ω₁ y₁ y₁†`. -/
-lemma free_of_two_rank_one {y₀ y₁ : Fin 2 → ℂ}
-    (h : vecMulVec y₀ (star y₀) + vecMulVec y₁ (star y₁) = 1) (ω₀ ω₁ : ℝ) :
-    ((ω₀ : ℂ) • vecMulVec y₀ (star y₀) + (ω₁ : ℂ) • vecMulVec y₁ (star y₁)).IsHermitian ∧
-      ∀ z : ℂ, 0 < z.im →
-        (z - ω₀)⁻¹ • vecMulVec y₀ (star y₀) + (z - ω₁)⁻¹ • vecMulVec y₁ (star y₁) =
-        greenFree ((ω₀ : ℂ) • vecMulVec y₀ (star y₀) + (ω₁ : ℂ) • vecMulVec y₁ (star y₁)) z := by
-  obtain ⟨hu₀, -, -⟩ := orthonormal_of_two_rank_one h
-  set P := vecMulVec y₀ (star y₀)
-  have hQ : vecMulVec y₁ (star y₁) = 1 - P := by rw [← h]; abel
-  have hP := vecMulVec_mul_self hu₀
-  have hPH : P.IsHermitian := by rw [IsHermitian, conjTranspose_vecMulVec, star_star]
-  refine ⟨?_, fun z hz => ?_⟩
-  · rw [hQ, IsHermitian, conjTranspose_add, conjTranspose_smul, conjTranspose_smul,
-      conjTranspose_sub, conjTranspose_one, hPH.eq]
-    simp only [Complex.star_def, Complex.conj_ofReal]
-  have hne : ∀ x : ℝ, z - x ≠ 0 := by
-    intro x h0; have := congrArg Complex.im h0; simp at this; linarith
-  rw [hQ, greenFree]
-  have : z • (1 : Matrix (Fin 2) (Fin 2) ℂ) - ((ω₀ : ℂ) • P + (ω₁ : ℂ) • (1 - P)) =
-      (z - ω₀) • P + (z - ω₁) • (1 - P) := by module
-  rw [this]
-  have hinv := inv_two_pole hP (inv_ne_zero (hne ω₀)) (inv_ne_zero (hne ω₁))
-  rw [inv_inv, inv_inv] at hinv
-  rw [hinv]
-
-/-- The vacuum and the doubly occupied configuration of two modes. -/
-noncomputable def vacState : Fock 2 := EuclideanSpace.single ∅ 1
-noncomputable def fullState : Fock 2 := EuclideanSpace.single Finset.univ 1
-
-lemma isNState_vacState : IsNState 0 vacState := by
-  have := isNState_single (M := 2) ∅
-  rwa [Finset.card_empty] at this
-
-lemma isNState_fullState : IsNState 2 fullState := by
-  have := isNState_single (M := 2) Finset.univ
-  rwa [Finset.card_univ, Fintype.card_fin] at this
-
-lemma eq_smul_vacState {Ψ : Fock 2} (hΨ : IsNState 0 Ψ) : Ψ = Ψ ∅ • vacState := by
-  ext s
-  by_cases hs : s = ∅
-  · subst hs; simp [vacState]
-  · rw [isNState_apply_eq_zero hΨ (by simpa using hs)]
-    simp [vacState, hs]
-
-lemma eq_smul_fullState {Ψ : Fock 2} (hΨ : IsNState 2 Ψ) : Ψ = Ψ Finset.univ • fullState := by
-  ext s
-  by_cases hs : s = Finset.univ
-  · subst hs; simp [fullState]
-  · rw [isNState_apply_eq_zero hΨ (fun h => hs ((Finset.card_eq_iff_eq_univ s).mp
-      (by simpa using h)))]
-    simp [fullState, hs]
-
-lemma rdm1_vacState : rdm1 vacState = 0 := by
-  ext i j
-  have h0 : annOp j vacState = 0 := by
-    ext t
-    exact annOp_apply_eq_zero (fun s hs => isNState_apply_eq_zero isNState_vacState hs) j
-      (by omega)
-  simp [rdm1, h0]
-
-lemma univ_sector_one :
-    (Finset.univ : Finset {s : Finset (Fin 2) // s.card = 0 + 1}) =
-      {⟨{0}, rfl⟩, ⟨{1}, rfl⟩} := by decide
-
-lemma univ_sector_hole_two :
-    (Finset.univ : Finset {s : Finset (Fin 2) // s.card + 1 = 2}) =
-      {⟨{0}, rfl⟩, ⟨{1}, rfl⟩} := by decide
-
-/-- The Green's function of the vacuum of a number-conserving `H` on two modes is a free Green's
-function. -/
-lemma greenMat_vacState_free {H : FockOp 2} (hH : H.IsHermitian) (hc : IsNumConserving H) {E : ℝ}
-    (hE : toFockCLM H vacState = (E : ℂ) • vacState) :
-    ∃ h' : Matrix (Fin 2) (Fin 2) ℂ, h'.IsHermitian ∧
-      ∀ z : ℂ, 0 < z.im → greenMat H vacState z = greenFree h' z := by
-  have : IsEmpty {s : Finset (Fin 2) // s.card + 1 = 0} := ⟨fun s => by have := s.2; omega⟩
-  set a₀ : {s : Finset (Fin 2) // s.card = 0 + 1} := ⟨{0}, rfl⟩
-  set a₁ : {s : Finset (Fin 2) // s.card = 0 + 1} := ⟨{1}, rfl⟩
-  have hsum := sum_particle_weight (hH := hH) isNState_vacState
-  rw [rdm1_vacState, transpose_zero, sub_zero, univ_sector_one,
-    Finset.sum_pair (by decide)] at hsum
-  set x₀ := partVec hH 0 vacState a₀
-  set x₁ := partVec hH 0 vacState a₁
-  have hsum' : vecMulVec (star x₀) (star (star x₀)) + vecMulVec (star x₁) (star (star x₁)) = 1 := by
-    rw [star_star, star_star]; exact hsum
-  set ω₀ := sectorEnergy hH (fun s => s.card = 0 + 1) a₀ - E
-  set ω₁ := sectorEnergy hH (fun s => s.card = 0 + 1) a₁ - E
-  obtain ⟨hh', hfree⟩ := free_of_two_rank_one hsum' ω₀ ω₁
-  refine ⟨_, hh', fun z hz => ?_⟩
-  rw [greenMat_eq_sector (hH := hH) hc isNState_vacState hE hz, ← hfree z hz,
-    Finset.sum_of_isEmpty (Finset.univ : Finset {s : Finset (Fin 2) // s.card + 1 = 0}), add_zero,
-    univ_sector_one, Finset.sum_pair (by decide), star_star, star_star]
-
-lemma rdm1_fullState : (rdm1 fullState)ᵀ = 1 := by
-  have : IsEmpty {s : Finset (Fin 2) // s.card = 2 + 1} :=
-    ⟨fun s => by have := s.2; have := Finset.card_le_univ s.1; simp at this; omega⟩
-  have h0 : (0 : FockOp 2).IsHermitian := isHermitian_zero
-  have hsum := sum_particle_weight (hH := h0) isNState_fullState
-  rw [Finset.sum_of_isEmpty] at hsum
-  exact (sub_eq_zero.mp hsum.symm).symm
-
-/-- The Green's function of the doubly occupied state of a number-conserving `H` on two modes is a
-free Green's function. -/
-lemma greenMat_fullState_free {H : FockOp 2} (hH : H.IsHermitian) (hc : IsNumConserving H) {E : ℝ}
-    (hE : toFockCLM H fullState = (E : ℂ) • fullState) :
-    ∃ h' : Matrix (Fin 2) (Fin 2) ℂ, h'.IsHermitian ∧
-      ∀ z : ℂ, 0 < z.im → greenMat H fullState z = greenFree h' z := by
-  have : IsEmpty {s : Finset (Fin 2) // s.card = 2 + 1} :=
-    ⟨fun s => by have := s.2; have := Finset.card_le_univ s.1; simp at this; omega⟩
-  set b₀ : {s : Finset (Fin 2) // s.card + 1 = 2} := ⟨{0}, rfl⟩
-  set b₁ : {s : Finset (Fin 2) // s.card + 1 = 2} := ⟨{1}, rfl⟩
-  have hsum := sum_hole_weight (hH := hH) isNState_fullState
-  rw [rdm1_fullState, univ_sector_hole_two, Finset.sum_pair (by decide)] at hsum
-  set ω₀ := E - sectorEnergy hH (fun s => s.card + 1 = 2) b₀
-  set ω₁ := E - sectorEnergy hH (fun s => s.card + 1 = 2) b₁
-  obtain ⟨hh', hfree⟩ := free_of_two_rank_one hsum ω₀ ω₁
-  refine ⟨_, hh', fun z hz => ?_⟩
-  rw [greenMat_eq_sector (hH := hH) hc isNState_fullState hE hz, ← hfree z hz,
-    Finset.sum_of_isEmpty (Finset.univ : Finset {s : Finset (Fin 2) // s.card = 2 + 1}), zero_add,
-    univ_sector_hole_two,
-    Finset.sum_pair (by decide)]
-
-/-- An ensemble of phase multiples of one state has that state's Green's function. -/
-lemma greenEns_of_phases {M n : ℕ} {H : FockOp M} {w : Fin n → ℝ} {Ψ : Fin n → Fock M}
-    {Φ : Fock M} (hw : ∑ k, w k = 1) (hΨ : ∀ k, ∃ c : ℂ, star c * c = 1 ∧ Ψ k = c • Φ) (z : ℂ) :
-    greenEns H w Ψ z = greenMat H Φ z := by
-  rw [greenEns]
-  have : ∀ k, (w k : ℂ) • greenMat H (Ψ k) z = (w k : ℂ) • greenMat H Φ z := by
-    intro k
-    obtain ⟨c, hc, hk⟩ := hΨ k
-    rw [hk, greenMat_smul_state, hc, one_smul]
-  simp_rw [this]
-  rw [← Finset.sum_smul, ← Complex.ofReal_sum, hw, Complex.ofReal_one, one_smul]
-
-lemma phase_of_unit {M : ℕ} {Ψ Φ : Fock M} {c : ℂ} (hΨ : ‖Ψ‖ = 1) (hΦ : ‖Φ‖ = 1)
-    (h : Ψ = c • Φ) : star c * c = 1 := by
-  have hn : ‖c‖ = 1 := by rw [h, norm_smul, hΦ, mul_one] at hΨ; exact hΨ
-  rw [Complex.star_def, Complex.conj_mul', hn]; simp
-
-lemma eigen_of_smul {M : ℕ} {H : FockOp M} {Φ : Fock M} {c : ℂ} {E : ℝ} (hc : c ≠ 0)
-    (h : toFockCLM H (c • Φ) = (E : ℂ) • (c • Φ)) : toFockCLM H Φ = (E : ℂ) • Φ := by
-  rw [map_smul, smul_comm] at h
-  exact smul_right_injective _ hc h
-
-/-- **N = 0 on two modes**: the N-representable Green's functions are exactly the free ones. -/
-theorem isNRepGreen_two_mode_zero_iff {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ} :
-    IsNRepGreen 0 G ↔ ∃ h' : Matrix (Fin 2) (Fin 2) ℂ, h'.IsHermitian ∧
-      ∀ z : ℂ, 0 < z.im → G z = greenFree h' z := by
-  constructor
-  · rintro ⟨H, hH, hc, n, w, Ψ, E, hens, heig, hGz⟩
-    have hn : 0 < n := by
-      rcases Nat.eq_zero_or_pos n with h0 | h0
-      · subst h0; have := hens.2.1; simp at this
-      · exact h0
-    set k₀ : Fin n := ⟨0, hn⟩
-    have hphase : ∀ k, Ψ k = Ψ k ∅ • vacState := fun k => eq_smul_vacState (hens.2.2 k)
-    have hc0 : Ψ k₀ ∅ ≠ 0 := by
-      intro h0
-      have := (hens.2.2 k₀).1
-      rw [hphase k₀, h0, zero_smul, norm_zero] at this
-      exact zero_ne_one this
-    have hvac : toFockCLM H vacState = (E k₀ : ℂ) • vacState := by
-      have := heig k₀; rw [hphase k₀] at this; exact eigen_of_smul hc0 this
-    obtain ⟨h', hh', hfree⟩ := greenMat_vacState_free hH hc hvac
-    refine ⟨h', hh', fun z hz => ?_⟩
-    rw [hGz z hz, greenEns_of_phases hens.2.1 (fun k => ⟨Ψ k ∅, phase_of_unit (hens.2.2 k).1
-      isNState_vacState.1 (hphase k), hphase k⟩), hfree z hz]
-  · rintro ⟨h', hh', hG⟩
-    refine ⟨oneBody h', oneBody_isHermitian hh',
-      isNumConserving_of_apply fun s t hst => oneBody_apply_eq_zero_of_card_ne h' hst, 1,
-      fun _ => 1, fun _ => vacState, fun _ => 0, ⟨fun _ => zero_le_one, by simp,
-        fun _ => isNState_vacState⟩, fun _ => ?_, fun z hz => ?_⟩
-    · change toFockCLM (oneBody h') (WithLp.toLp 2 vac) = _
-      rw [toEuclideanCLM_toLp, oneBody_mulVec_vac]
-      simp
-    · rw [hG z hz, greenEns, Fin.sum_univ_one, Complex.ofReal_one, one_smul,
-        greenMat_oneBody hh' isNState_vacState.1 hz]
-
-/-- **N = 2 on two modes**: the N-representable Green's functions are exactly the free ones. -/
-theorem isNRepGreen_two_mode_two_iff {G : ℂ → Matrix (Fin 2) (Fin 2) ℂ} :
-    IsNRepGreen 2 G ↔ ∃ h' : Matrix (Fin 2) (Fin 2) ℂ, h'.IsHermitian ∧
-      ∀ z : ℂ, 0 < z.im → G z = greenFree h' z := by
-  constructor
-  · rintro ⟨H, hH, hc, n, w, Ψ, E, hens, heig, hGz⟩
-    have hn : 0 < n := by
-      rcases Nat.eq_zero_or_pos n with h0 | h0
-      · subst h0; have := hens.2.1; simp at this
-      · exact h0
-    set k₀ : Fin n := ⟨0, hn⟩
-    have hphase : ∀ k, Ψ k = Ψ k Finset.univ • fullState :=
-      fun k => eq_smul_fullState (hens.2.2 k)
-    have hc0 : Ψ k₀ Finset.univ ≠ 0 := by
-      intro h0
-      have := (hens.2.2 k₀).1
-      rw [hphase k₀, h0, zero_smul, norm_zero] at this
-      exact zero_ne_one this
-    have hfull : toFockCLM H fullState = (E k₀ : ℂ) • fullState := by
-      have := heig k₀; rw [hphase k₀] at this; exact eigen_of_smul hc0 this
-    obtain ⟨h', hh', hfree⟩ := greenMat_fullState_free hH hc hfull
-    refine ⟨h', hh', fun z hz => ?_⟩
-    rw [hGz z hz, greenEns_of_phases hens.2.1 (fun k => ⟨Ψ k Finset.univ,
-      phase_of_unit (hens.2.2 k).1 isNState_fullState.1 (hphase k), hphase k⟩), hfree z hz]
-  · rintro ⟨h', hh', hG⟩
-    have hre : ∀ i : Fin 2, (((h' i i).re : ℝ) : ℂ) = h' i i := by
-      intro i
-      have := hh'.apply i i
-      rw [Complex.star_def] at this
-      exact Complex.conj_eq_iff_re.mp this
-    refine ⟨oneBody h', oneBody_isHermitian hh',
-      isNumConserving_of_apply fun s t hst => oneBody_apply_eq_zero_of_card_ne h' hst, 1,
-      fun _ => 1, fun _ => fullState, fun _ => (h' 0 0).re + (h' 1 1).re,
-      ⟨fun _ => zero_le_one, by simp, fun _ => isNState_fullState⟩, fun _ => ?_,
-      fun z hz => ?_⟩
-    · change toFockCLM (oneBody h') (WithLp.toLp 2 (Pi.single Finset.univ 1)) = _
-      rw [toEuclideanCLM_toLp]
-      change _ = _ • WithLp.toLp 2 (Pi.single Finset.univ 1)
-      rw [← WithLp.toLp_smul]
-      congr 1
-      funext s
-      push_cast
-      rw [hre, hre]
-      rcases finset_fin_two s with rfl | rfl | rfl | rfl <;>
-      simp (config := {decide := true}) [mulVec, dotProduct, oneBody_two_mode_apply,
-        univ_finset_fin_two, Pi.single_apply]
-    · rw [hG z hz, greenEns, Fin.sum_univ_one, Complex.ofReal_one, one_smul,
-        greenMat_oneBody hh' isNState_fullState.1 hz]
 
 end QM.Green

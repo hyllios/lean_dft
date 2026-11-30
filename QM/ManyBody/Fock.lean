@@ -302,6 +302,26 @@ theorem cre_mul_cre_add (i j : Fin M) : cre i * cre j + cre j * cre i = (0 : Foc
   have h := congrArg Matrix.conjTranspose (ann_mul_ann_add j i)
   simpa [ann, Matrix.conjTranspose_add, Matrix.conjTranspose_mul, add_comm] using h
 
+lemma ann_mul_cre_eq (i a : Fin M) :
+    ann i * cre a = (if i = a then (1 : FockOp M) else 0) - cre a * ann i := by
+  rw [← ann_mul_cre_add i a]; abel
+
+lemma ann_mul_ann_eq (i d : Fin M) : ann i * ann d = -(ann d * ann i) := by
+  rw [eq_neg_iff_add_eq_zero, ann_mul_ann_add]
+
+lemma cre_mul_cre_eq (a b : Fin M) : cre a * cre b = -(cre b * cre a) := by
+  rw [eq_neg_iff_add_eq_zero, cre_mul_cre_add]
+
+/-- `c_i† c_i† = 0`. -/
+lemma cre_mul_self (i : Fin M) : cre i * cre i = (0 : FockOp M) := by
+  have h := cre_mul_cre_add i i
+  rw [← two_smul ℂ] at h
+  exact (smul_eq_zero.mp h).resolve_left two_ne_zero
+
+/-- `c_i` commutes with a product of two annihilators: `c_i c_d c_c = c_d c_c c_i`. -/
+lemma ann_mul_ann_mul_ann (i d c : Fin M) : ann i * ann d * ann c = ann d * ann c * ann i := by
+  rw [ann_mul_ann_eq, neg_mul, mul_assoc, ann_mul_ann_eq, mul_neg, neg_neg, ← mul_assoc]
+
 /-! ### The anticommutation relations on the Hilbert space -/
 
 /-- The star-algebra equivalence between matrices indexed by configurations and bounded operators

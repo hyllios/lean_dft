@@ -167,10 +167,7 @@ lemma fockMat_onsite {γ : Matrix (Fin M) (Fin M) ℂ} (hγ : ∀ a, γ a (p a) 
 
 omit hp hp' in
 lemma numOp_idem (q : Fin M) : cre q * ann q * (cre q * ann q) = cre q * ann q := by
-  have hcc : cre q * cre q = (0 : FockOp M) := by
-    have h := cre_mul_cre_add (M := M) q q
-    have : (2 : ℂ) • (cre q * cre q) = 0 := by rw [two_smul]; exact h
-    exact (smul_eq_zero.mp this).resolve_left two_ne_zero
+  have hcc := cre_mul_self (M := M) q
   calc cre q * ann q * (cre q * ann q) = cre q * (ann q * cre q) * ann q := by noncomm_ring
     _ = cre q * ann q - (cre q * cre q) * (ann q * ann q) := by
       rw [ann_mul_cre_eq, ite_eq_left rfl]; noncomm_ring

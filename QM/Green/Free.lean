@@ -244,4 +244,8 @@ theorem greenMat_oneBody {h : Matrix (Fin M) (Fin M) ℂ} (hh : h.IsHermitian) {
   refine greenZ_eq_sum_of_greenRet _ (fun k => hh.eigenvalues k) (fun t ht => ?_) hz
   rw [greenRet_oneBody hh hΨ i j ht]
 
+lemma oneBody_mulVec_vac (h : Matrix (Fin M) (Fin M) ℂ) :
+    oneBody h *ᵥ (vac : Finset (Fin M) → ℂ) = 0 := by
+  simp [oneBody, sum_mulVec, smul_mulVec, ← mulVec_mulVec, ann_mulVec_vac]
+
 end QM.Green

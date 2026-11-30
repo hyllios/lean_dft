@@ -17,7 +17,7 @@ is not linear in the annihilation operators. Hence `Σ₂ ⪰ 0` (a sum of two G
 
 ## Main definitions
 
-* `acomm X Y = XY + YX`, `commAnn H i = [c_i, H]`.
+* `commAnn H i = [c_i, H]`.
 * `moment1 H Ψ`, `moment2 H Ψ`: the anticommutator forms of the first two moments.
 * `restOp H Ψ i = [c_i, H] - Σ_k (M₁)_ik c_k`.
 
@@ -43,33 +43,7 @@ open scoped ComplexOrder
 
 variable {M : ℕ}
 
-/-! ### Anticommutators -/
-
-/-- The anticommutator `{X, Y} = XY + YX`. -/
-def acomm (X Y : FockOp M) : FockOp M := X * Y + Y * X
-
-lemma acomm_sub_left (X Y Z : FockOp M) : acomm (X - Y) Z = acomm X Z - acomm Y Z := by
-  simp only [acomm]; noncomm_ring
-
-lemma acomm_sub_right (X Y Z : FockOp M) : acomm X (Y - Z) = acomm X Y - acomm X Z := by
-  simp only [acomm]; noncomm_ring
-
-lemma acomm_smul_left (c : ℂ) (X Z : FockOp M) : acomm (c • X) Z = c • acomm X Z := by
-  simp only [acomm, smul_mul_assoc, mul_smul_comm, smul_add]
-
-lemma acomm_smul_right (c : ℂ) (X Z : FockOp M) : acomm X (c • Z) = c • acomm X Z := by
-  simp only [acomm, smul_mul_assoc, mul_smul_comm, smul_add]
-
-lemma acomm_sum_left {ι : Type*} (s : Finset ι) (f : ι → FockOp M) (Z : FockOp M) :
-    acomm (∑ k ∈ s, f k) Z = ∑ k ∈ s, acomm (f k) Z := by
-  simp only [acomm, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib]
-
-lemma acomm_sum_right {ι : Type*} (s : Finset ι) (X : FockOp M) (f : ι → FockOp M) :
-    acomm X (∑ k ∈ s, f k) = ∑ k ∈ s, acomm X (f k) := by
-  simp only [acomm, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib]
-
-lemma star_acomm (X Y : FockOp M) : star (acomm X Y) = acomm (star Y) (star X) := by
-  simp only [acomm, star_add, star_mul]
+/-! ### Adjoints -/
 
 lemma star_ann (i : Fin M) : star (ann i : FockOp M) = cre i := by
   rw [ann, star_eq_conjTranspose, conjTranspose_conjTranspose]
@@ -245,8 +219,7 @@ end Ham
 lemma anticomm_cubic_ann (b c d g : Fin M) :
     cre b * ann d * ann c * ann g + ann g * (cre b * ann d * ann c) =
       if g = b then ann d * ann c else 0 := by
-  have e1 : ann g * ann d * ann c = ann d * ann c * ann g := by
-    rw [ann_mul_ann_eq, neg_mul, mul_assoc, ann_mul_ann_eq, mul_neg, neg_neg, ← mul_assoc]
+  have e1 := ann_mul_ann_mul_ann (M := M) g d c
   calc cre b * ann d * ann c * ann g + ann g * (cre b * ann d * ann c)
       = cre b * (ann d * ann c * ann g) + (ann g * cre b) * ann d * ann c := by
         simp only [mul_assoc]
@@ -343,14 +316,6 @@ noncomputable def kV (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) (γ : Ma
     (Γ : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) : Matrix (Fin M) (Fin M) ℂ :=
   of fun i j => (2⁻¹ : ℂ) * ∑ a, ∑ b, ∑ c, ∑ d, V (a, b) (c, d) * ((2⁻¹ : ℂ) *
     ∑ a', ∑ b', ∑ c', ∑ d', star (V (a', b') (c', d')) * kBracket γ Γ i j a b c d a' b' c' d')
-
-lemma acomm_ite_left (p : Prop) [Decidable p] (X Y : FockOp M) :
-    acomm (if p then X else 0) Y = if p then acomm X Y else 0 := by
-  split_ifs <;> simp [acomm]
-
-lemma acomm_ite_right (p : Prop) [Decidable p] (X Y : FockOp M) :
-    acomm X (if p then Y else 0) = if p then acomm X Y else 0 := by
-  split_ifs <;> simp [acomm]
 
 lemma expectL_bracket (Ψ : Fock M) (i j a b c d a' b' c' d' : Fin M) :
     expectL Ψ (acomm ((if i = a then cre b * ann d * ann c else 0) -
