@@ -707,6 +707,78 @@ theorem density_cusp_core (hR : Function.Injective R) (hc : 0 < c) (hC : 0 ≤ C
   rw [Finset.mul_sum]
   exact HasDerivWithinAt.fun_sum fun i _ => hcusp i
 
+/-- For almost every choice of the other electrons, the configuration with electron `i` at
+`r₀ ∉ {R_k}` has no coalescence at all. -/
+lemma ae_regPt_embedPos {R : Fin K → R3} (Z : Fin K → ℝ) (i : Fin N) {r₀ : R3}
+    (hr₀ : ∀ k, r₀ ≠ R k) : ∀ᵐ y : OtherSpace i, RegPt (molTerms R Z) (embedPos i r₀ y) := by
+  have hA : ∀ᵐ y : OtherSpace i, ∀ j : Fin N, ∀ k : Fin K, j ≠ i →
+      pos j (embedPos i r₀ y) ≠ R k := by
+    rw [ae_all_iff]; intro j; rw [ae_all_iff]; intro k
+    by_cases hj : j = i
+    · exact ae_of_all _ fun _ h => absurd hj h
+    · filter_upwards [ae_pos_embedPos_ne hj r₀ (R k)] with y hy _ using hy
+  have hA' : ∀ᵐ y : OtherSpace i, ∀ j : Fin N, j ≠ i → pos j (embedPos i r₀ y) ≠ r₀ := by
+    rw [ae_all_iff]; intro j
+    by_cases hj : j = i
+    · exact ae_of_all _ fun _ h => absurd hj h
+    · filter_upwards [ae_pos_embedPos_ne hj r₀ r₀] with y hy _ using hy
+  have hB : ∀ᵐ y : OtherSpace i, ∀ p : ElecPair N, p.1.1 ≠ i → p.1.2 ≠ i →
+      pos p.1.1 (embedPos i r₀ y) ≠ pos p.1.2 (embedPos i r₀ y) := by
+    rw [ae_all_iff]; intro p
+    by_cases h1 : p.1.1 = i
+    · exact ae_of_all _ fun _ h => absurd h1 h
+    by_cases h2 : p.1.2 = i
+    · exact ae_of_all _ fun _ _ h => absurd h2 h
+    filter_upwards [ae_pos_embedPos_ne_pos h1 h2 p.2.ne r₀] with y hy _ _ using hy
+  filter_upwards [hA, hA', hB] with y hA hA' hB
+  rw [regPt_molTerms_iff]
+  refine ⟨fun j k => ?_, fun p => ?_⟩
+  · by_cases hj : j = i
+    · rw [hj, pos_embedPos_self]; exact hr₀ k
+    · exact hA j k hj
+  · by_cases h1 : p.1.1 = i
+    · rw [h1, pos_embedPos_self]
+      exact (hA' _ fun h => p.2.ne (h1.trans h.symm)).symm
+    by_cases h2 : p.1.2 = i
+    · rw [h2, pos_embedPos_self]; exact hA' _ h1
+    exact hB p h1 h2
+
+lemma differentiableAt_embedPos (i : Fin N) (y : OtherSpace i) (r : R3) :
+    DifferentiableAt ℝ (fun r => embedPos i r y) r := by
+  have h : (fun r => embedPos i r y) =
+      fun r => ContinuousLinearMap.adjoint (posCLM i) r + otherAdj i y := by
+    funext r; rw [adjoint_posCLM]; rfl
+  rw [h]
+  exact (ContinuousLinearMap.adjoint (posCLM i)).differentiableAt.add_const _
+
+/-- **The density is differentiable off the nuclei, core form** (D1). -/
+theorem differentiableAt_oneDensity_core (hc : 0 < c) (hC : 0 ≤ C) (hr : LocalBound φr C c)
+    (hi : LocalBound φi C c) {r₀ : R3} (hr₀ : ∀ k, r₀ ≠ R k) :
+    DifferentiableAt ℝ (oneDensity (cutState (N := N) R Z φr φi)) r₀ := by
+  obtain ⟨L, hL0, hL⟩ := exists_lipschitz_jastrowCut (N := N) R Z
+  have hψc := continuous_cutState R Z hr.contDiff.continuous hi.contDiff.continuous
+  have hΦ : ContDiff ℝ 1 (sqSum φr φi) := (hr.contDiff.mul hr.contDiff).add
+    (hi.contDiff.mul hi.contDiff)
+  have hρ : oneDensity (cutState (N := N) R Z φr φi) =
+      fun r => ∑ i, ∫ y : OtherSpace i, ‖cutState R Z φr φi (embedPos i r y)‖ ^ 2 := rfl
+  rw [hρ]
+  refine DifferentiableAt.fun_sum fun i _ => ?_
+  have hb := fun y r hra => densityDom_bounds (R := R) (Z := Z) hr hi hC hL0 hL i r₀ y r hra
+  refine differentiableAt_integral_of_dominated ((hψc.comp (continuous_embedPos i)).norm.pow 2)
+    (integrable_densityDom (R := R) (Z := Z) hc hr hi L i r₀)
+    (fun y => (hb y r₀ (mem_closedBall_self zero_le_one)).1) (fun y r hra => (hb y r hra).2) ?_
+  filter_upwards [ae_regPt_embedPos (N := N) Z i hr₀] with y hy
+  have hF : DifferentiableAt ℝ (jastrowCut (N := N) R Z) (embedPos i r₀ y) :=
+    (contDiffAt_termSum (molTerms R Z) hy fun q =>
+      (contDiff_cutProfile (n := 2)).contDiffAt).differentiableAt (by norm_num)
+  have hfun : (fun r => ‖cutState R Z φr φi (embedPos i r y)‖ ^ 2) =
+      fun r => Real.exp (2 * jastrowCut R Z (embedPos i r y)) * sqSum φr φi (embedPos i r y) := by
+    funext r; exact norm_cutState_sq R Z φr φi _
+  rw [hfun]
+  have he := differentiableAt_embedPos i y r₀
+  exact ((hF.comp r₀ he).const_mul 2).exp.mul
+    ((hΦ.differentiable one_ne_zero _).comp r₀ he)
+
 end Core
 
 end QuantumMechanics.SpaceDQuantumSystem

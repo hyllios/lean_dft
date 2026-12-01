@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-118 modules, 24053 lines.
+118 modules, 24079 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -31,7 +31,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 | `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
-| `ForMathlib.Analysis.SphericalAvgIntegral` | 175 | Spherical averages of parametric integrals |
+| `ForMathlib.Analysis.SphericalAvgIntegral` | 201 | Spherical averages of parametric integrals |
 | `ForMathlib.Analysis.SphericalLaplacian` | 489 | The Laplacian commutes with spherical averages |
 | `ForMathlib.Analysis.WeightedBootstrap` | 263 | The weighted bootstrap (K6.0, abstract form) |
 
@@ -262,7 +262,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-120 modules, 37683 lines.
+120 modules, 37794 lines.
 
 ### `QM/`
 
@@ -403,7 +403,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Coulomb` | 166 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
 | `QM.Schrodinger.CoulombNull` | 130 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
 | `QM.Schrodinger.Cusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
-| `QM.Schrodinger.DensityCusp` | 712 | The one-electron density and its cusp (K6.1, core) |
+| `QM.Schrodinger.DensityCusp` | 784 | The one-electron density and its cusp (K6.1, core) |
 | `QM.Schrodinger.DensityMarginal` | 151 | The one-electron density is the marginal of `\|ψ̃\|²` |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
@@ -415,7 +415,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.KatoTheorem` | 102 | Kato's theorem for molecular eigenfunctions (K5) |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
-| `QM.Schrodinger.SteinerCusp` | 92 | Steiner's density cusp for eigenfunctions (K6.1) |
+| `QM.Schrodinger.SteinerCusp` | 131 | Steiner's density cusp for eigenfunctions (K6.1) |
 
 ### `QM/Spin/`
 
@@ -1080,4 +1080,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 162483 lines of Lean.
+Total: 162620 lines of Lean.

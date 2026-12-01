@@ -191,7 +191,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 2. **C3** (Galitskii–Migdal, Koopmans), then **C4** (Matsubara; KMS is in place).
 3. **A4++** spherical harmonics: stages A → B → C → D.
 4. **A6** done, including Kato's theorem and Steiner's density cusp (K1–K6). **F4 Tier 2** next if wanted (ground-state
-   existence and regularity of `ρ` off the nuclei remain).
+   existence and `ρ(R_k) > 0` for ground states remain; differentiability off the nuclei is done).
 5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
    literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); offer E3 to Physlib; then E4 (min–max).
@@ -359,3 +359,5 @@ Statements go into the blueprint (pending approval) before any Lean work.
   for the gauged eigenfunction; cusps survive integration over the other electrons; `steiner_cusp` for every `H²`
   eigenfunction with distinct nuclei, with no decay hypothesis. The density is the marginal of `|ψ|²`
   (`integral_mul_oneDensity`, `∫ρ = N∫|ψ|²`).
+- 2026-12-01: D1 done (approved by Miguel): `ρ` is differentiable off the nuclei (`steiner_density`). Positivity of
+  `ρ(R_k)` is false for general eigenfunctions (hydrogen 2p) and is deferred to the ground-state work (HVZ/Zhislin).

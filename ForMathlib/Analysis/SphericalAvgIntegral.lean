@@ -6,6 +6,8 @@ Authors: Miguel A. L. Marques
 import ForMathlib.Analysis.SphericalAverage
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-!
 # Spherical averages of parametric integrals
@@ -20,6 +22,8 @@ Lipschitz-type bound `|H r y - H a y| ≤ ‖r - a‖ D y`. Suppose almost every
 
 * `ForMathlib.continuous_integral_of_locally_dominated`.
 * `ForMathlib.hasDerivWithinAt_sphericalAvg_integral`.
+* `ForMathlib.differentiableAt_integral_of_dominated`: the same hypotheses with almost everywhere
+  differentiability at `a` give differentiability of the integral at `a`.
 -/
 
 namespace ForMathlib
@@ -52,6 +56,28 @@ theorem continuous_integral_of_locally_dominated (hH : Continuous (Function.uncu
     (ae_of_all _ fun y => (hH.comp (continuous_id.prodMk continuous_const)).continuousAt)
   filter_upwards [closedBall_mem_nhds a one_pos] with r hr
   exact ae_of_all _ fun y => by rw [Real.norm_eq_abs]; exact hb y r hr
+
+omit [SecondCountableTopology Y] in
+/-- **Differentiation under the integral.** If `H` is jointly continuous, dominated at `a` with a
+Lipschitz-type bound near `a`, and `H · y` is differentiable at `a` for almost every `y`, then
+`r ↦ ∫ H r y dμ` is differentiable at `a`. -/
+theorem differentiableAt_integral_of_dominated [SFinite μ] (hH : Continuous (Function.uncurry H))
+    {a : E} {D : Y → ℝ} (hD : Integrable D μ) (hbd : ∀ y, |H a y| ≤ D y)
+    (hlip : ∀ y, ∀ r ∈ closedBall a 1, |H r y - H a y| ≤ ‖r - a‖ * D y)
+    (hdiff : ∀ᵐ y ∂μ, DifferentiableAt ℝ (fun r => H r y) a) :
+    DifferentiableAt ℝ (fun r => ∫ y, H r y ∂μ) a := by
+  have hswap : Continuous (Function.uncurry fun (y : Y) (r : E) => H r y) :=
+    hH.comp continuous_swap
+  have hF'm : AEStronglyMeasurable (fun y => fderiv ℝ (fun r => H r y) a) μ :=
+    ((measurable_fderiv_with_param ℝ hswap).comp
+      (measurable_id.prodMk measurable_const)).aestronglyMeasurable
+  have h := hasFDerivAt_integral_of_dominated_loc_of_lip' (μ := μ) (F := H) (x₀ := a)
+    (F' := fun y => fderiv ℝ (fun r => H r y) a) (bound := D) (closedBall_mem_nhds a one_pos)
+    (fun r _ => (hH.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
+    (integrable_of_dominated hH hD hbd) hF'm
+    (ae_of_all _ fun y r hr => by rw [Real.norm_eq_abs, mul_comm]; exact hlip y r hr) hD
+    (hdiff.mono fun y hy => hy.hasFDerivAt)
+  exact h.2.differentiableAt
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma Ici_sdiff_self' : Ici (0 : ℝ) \ {0} = Ioi 0 := by

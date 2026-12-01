@@ -401,3 +401,17 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
   $C\|g\|_1\int e^{-c|y|}dy$. Dominated convergence finishes the proof, and the same bound gives finiteness and
   continuity.
 \end{proof}
+
+\begin{theorem}[The density is differentiable off the nuclei (D1)]\label{lem:density-diff}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.steiner_density,
+    QuantumMechanics.SpaceDQuantumSystem.differentiableAt_oneDensity_core,
+    ForMathlib.differentiableAt_integral_of_dominated}\leanok
+  \uses{thm:steiner-cusp, lem:one-density-marginal, lem:cusp-integral}
+  In the setting of Theorem~\ref{thm:steiner-cusp}, $\rho$ is differentiable at every $r\ne R_k$, and
+  $\int\rho=N\int|\psi|^2$.
+\end{theorem}
+\begin{proof}\leanok
+  For almost every $y$ the configuration $(r_0,y)$ has no coalescence, so $r\mapsto|\tilde\psi(r,y)|^2$ is
+  differentiable at $r_0$. The bound of Lemma~\ref{lem:kato-local} gives an integrable Lipschitz constant, and one
+  differentiates under the integral. The normalisation is Lemma~\ref{lem:one-density-marginal}.
+\end{proof}

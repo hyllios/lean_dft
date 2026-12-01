@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Schrodinger.KatoLocal
-import QM.Schrodinger.DensityCusp
+import QM.Schrodinger.DensityMarginal
 
 /-!
 # Steiner's density cusp for eigenfunctions (K6.1)
@@ -16,9 +16,13 @@ representative `ψ̃` whose one-electron density `ρ` is finite and continuous a
 hypothesis is needed. The local estimate K6.0 (`exists_local_bound_gaugePhi`) supplies the
 domination, and `density_cusp_core` does the rest.
 
+The same representative has a density that is differentiable off the nuclei (D1) and integrates to
+`N ∫ |ψ|²` (`steiner_density`).
+
 ## Main results
 
 * `steiner_cusp`.
+* `steiner_density`.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -53,6 +57,35 @@ lemma localBound_of_bound {φ : Space (N * 3) → ℝ} (hφ : ContDiff ℝ 1 φ)
         mul_le_mul_of_nonneg_right hCC hI0
     _ ≤ C * wInt c (gradSq φ) x₀ := mul_le_mul_of_nonneg_left hmono hC
 
+/-- The real and imaginary parts of an eigenfunction, gauged, satisfy `LocalBound` with common
+constants, and `cutState` of them is a representative of `ψ`. -/
+lemma exists_localBound_pair (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+    (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
+    (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
+    (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
+    ∃ (φr φi : Space (N * 3) → ℝ) (C c : ℝ), 0 < c ∧ 0 ≤ C ∧ LocalBound φr C c ∧
+      LocalBound φi C c ∧ (fun x => ψ x) =ᵐ[volume] cutState R Z φr φi := by
+  obtain ⟨φr, hφr, haer, hr2, hr2', Cr, cr, hcr, hbr⟩ :=
+    Q.exists_local_bound_gaugePhi R Z PartMap.re hN hm hQ hψH hE
+  obtain ⟨φi, hφi, haei, hi2, hi2', Ci, ci, hci, hbi⟩ :=
+    Q.exists_local_bound_gaugePhi R Z PartMap.im hN hm hQ hψH hE
+  set c := min cr ci
+  set C := max (max Cr Ci) 0
+  have hc : 0 < c := lt_min hcr hci
+  have hC : 0 ≤ C := le_max_right _ _
+  refine ⟨φr, φi, C, c, hc, hC,
+    localBound_of_bound hφr hr2 hr2' hc.le (min_le_left _ _)
+      ((le_max_left _ _).trans (le_max_left _ _)) hC hbr,
+    localBound_of_bound hφi hi2 hi2' hc.le (min_le_right _ _)
+      ((le_max_right _ _).trans (le_max_left _ _)) hC hbi, ?_⟩
+  filter_upwards [haer, haei] with x hxr hxi
+  have hre : Real.exp (jastrowCut R Z x) * φr x = (ψ x).re := by
+    rw [hxr, ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]; rfl
+  have him : Real.exp (jastrowCut R Z x) * φi x = (ψ x).im := by
+    rw [hxi, ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]; rfl
+  rw [cutState, hre, him]
+  exact (Complex.re_add_im _).symm
+
 /-- **Steiner's density cusp** (blueprint `thm:steiner-cusp`). Every `H²` eigenfunction of the
 molecular Hamiltonian in atomic units, with distinct nuclei, has a continuous representative `ψ̃`
 whose one-electron density `ρ(r) = Σ_i ∫ |ψ̃(r, y)|² dy` is finite and continuous, with
@@ -66,27 +99,33 @@ theorem steiner_cusp (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
       (∀ (i : Fin N) (r : R3), Integrable fun y : OtherSpace i => ‖ψt (embedPos i r y)‖ ^ 2) ∧
       ∀ k, HasDerivWithinAt (sphericalAvg (oneDensity ψt) (R k))
         (-2 * Z k * oneDensity ψt (R k)) (Ici 0) 0 := by
-  obtain ⟨φr, hφr, haer, hr2, hr2', Cr, cr, hcr, hbr⟩ :=
-    Q.exists_local_bound_gaugePhi R Z PartMap.re hN hm hQ hψH hE
-  obtain ⟨φi, hφi, haei, hi2, hi2', Ci, ci, hci, hbi⟩ :=
-    Q.exists_local_bound_gaugePhi R Z PartMap.im hN hm hQ hψH hE
-  set c := min cr ci
-  set C := max (max Cr Ci) 0
-  have hc : 0 < c := lt_min hcr hci
-  have hC : 0 ≤ C := le_max_right _ _
-  have hr : LocalBound φr C c := localBound_of_bound hφr hr2 hr2' hc.le (min_le_left _ _)
-    ((le_max_left _ _).trans (le_max_left _ _)) hC hbr
-  have hi : LocalBound φi C c := localBound_of_bound hφi hi2 hi2' hc.le (min_le_right _ _)
-    ((le_max_right _ _).trans (le_max_left _ _)) hC hbi
+  obtain ⟨φr, φi, C, c, hc, hC, hr, hi, hae⟩ := Q.exists_localBound_pair R Z hN hm hQ hψH hE
   obtain ⟨hcont, hint, hcusp⟩ := density_cusp_core (Z := Z) hR hc hC hr hi
-  refine ⟨cutState R Z φr φi, continuous_cutState R Z hφr.continuous hφi.continuous, ?_, hcont,
-    hint, hcusp⟩
-  filter_upwards [haer, haei] with x hxr hxi
-  have hre : Real.exp (jastrowCut R Z x) * φr x = (ψ x).re := by
-    rw [hxr, ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]; rfl
-  have him : Real.exp (jastrowCut R Z x) * φi x = (ψ x).im := by
-    rw [hxi, ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]; rfl
-  rw [cutState, hre, him]
-  exact (Complex.re_add_im _).symm
+  exact ⟨cutState R Z φr φi, continuous_cutState R Z hr.contDiff.continuous
+    hi.contDiff.continuous, hae, hcont, hint, hcusp⟩
+
+/-- **The density of an eigenfunction** (blueprint `thm:steiner-cusp`, `lem:density-diff`). The
+representative of `steiner_cusp` also has a density that is differentiable at every point other
+than a nucleus (D1) and satisfies `∫ ρ = N ∫ |ψ|²`. -/
+theorem steiner_density (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+    (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
+    (hR : Function.Injective R) (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
+    (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
+    ∃ ψt : Space (N * 3) → ℂ, Continuous ψt ∧ (fun x => ψ x) =ᵐ[volume] ψt ∧
+      Continuous (oneDensity ψt) ∧
+      (∀ r : R3, (∀ k, r ≠ R k) → DifferentiableAt ℝ (oneDensity ψt) r) ∧
+      ∫ r, oneDensity ψt r = N * ∫ x, ‖ψ x‖ ^ 2 ∧
+      ∀ k, HasDerivWithinAt (sphericalAvg (oneDensity ψt) (R k))
+        (-2 * Z k * oneDensity ψt (R k)) (Ici 0) 0 := by
+  obtain ⟨φr, φi, C, c, hc, hC, hr, hi, hae⟩ := Q.exists_localBound_pair R Z hN hm hQ hψH hE
+  obtain ⟨hcont, -, hcusp⟩ := density_cusp_core (Z := Z) hR hc hC hr hi
+  have hψ2 : Integrable fun x => ‖ψ x‖ ^ 2 :=
+    (memLp_two_iff_integrable_sq_norm (Lp.memLp ψ).aestronglyMeasurable).mp (Lp.memLp ψ)
+  have hsq : (fun x => ‖ψ x‖ ^ 2) =ᵐ[volume] fun x => ‖cutState R Z φr φi x‖ ^ 2 :=
+    hae.mono fun x hx => by simp only at hx ⊢; rw [hx]
+  refine ⟨cutState R Z φr φi, continuous_cutState R Z hr.contDiff.continuous
+    hi.contDiff.continuous, hae, hcont,
+    fun r hr₀ => differentiableAt_oneDensity_core hc hC hr hi hr₀, ?_, hcusp⟩
+  rw [integral_oneDensity (hψ2.congr hsq), integral_congr_ae hsq.symm]
 
 end QuantumMechanics.SpaceDQuantumSystem
