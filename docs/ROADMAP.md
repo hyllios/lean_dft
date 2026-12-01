@@ -60,8 +60,10 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
   (`ForMathlib/Analysis/ODE/RadialCusp`); Tier 2 spherical averages, `(Δψ)‾ = ψ̄'' + (d-1)/r ψ̄'`, the 3D cusp at a
   Coulomb centre and hydrogen (`ForMathlib/Analysis/{SphericalAverage,SphericalLaplacian,RadialLaplacian}`,
   `QM/Schrodinger/Cusp`); Tier 3 Jastrow factor, `½ΔF = V`, the gauge `ψ = e^F φ` and Kato's nuclear and
-  electron–electron cusps from the factorisation (`QM/Schrodinger/KatoCusp`). Open: the regularity input
-  `φ ∈ C^{1,α}` for every `H²` eigenfunction (FHOS 2005; needs Calderón–Zygmund and Morrey), `thm:kato-regularity`.
+  electron–electron cusps from the factorisation (`QM/Schrodinger/KatoCusp`). **Kato's theorem** for every `H²`
+  eigenfunction (2026-12-01): `ψ = e^F φ'` with `φ' ∈ C¹` and Kato's cusp conditions at every two-particle coalescence
+  (`QM/Schrodinger/{JastrowCut,CoulombNull,KatoRegularity,KatoGauge,KatoTheorem}`), via the cut-off gauge, the Bessel
+  kernel and an L^p bootstrap (no Calderón–Zygmund; proposal `kato-regularity-2026-11.md`, K1–K5). K6 (density cusp) open.
 - A7 ✅ Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
   Tier 1 ✅ Jacobi matrices (`ForMathlib/LinearAlgebra/Matrix/Jacobi`) and the open chain (`DFT/Lattice/Basic/Chain`).
   Tier 2 ✅ Sturm–Liouville on `[0, 1]` via the Prüfer angle (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`).
@@ -347,3 +349,6 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-11-30: F4 added (E. Bright Wilson's argument; tiers in §6.8). Hardy and Kato's theorem added to the main results.
 - 2026-11-30: A6 done (Tiers 1–3; regularity theorem stated, not proved) and F4 Tier 1 done (Wilson's argument, with the
   hydrogen density as example). Radial cusp corrected to `u'(0) = μ q u(0)`. Kato (1957) read: Theorem IIb, eq. (2.13).
+- 2026-12-01: Kato regularity K1–K5 done: cut-off Jastrow gauge, Bessel kernel, Young/bootstrap/Hölder, weak solutions,
+  C¹ from continuous weak gradients, and Kato's theorem (regularity and cusp conditions) for every molecular eigenfunction.
+  K6 (Steiner's density cusp) not started.

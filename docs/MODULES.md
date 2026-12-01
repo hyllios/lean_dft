@@ -260,7 +260,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-114 modules, 34985 lines.
+116 modules, 36578 lines.
 
 ### `QM/`
 
@@ -404,8 +404,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
-| `QM.Schrodinger.KatoRegularity` | 74 | Kato regularity: the operator side (K2, K3.3) |
+| `QM.Schrodinger.KatoGauge` | 1295 | The weak gauge equation (K2.2) |
+| `QM.Schrodinger.KatoRegularity` | 270 | Kato regularity: the operator side (K2, K3.3) |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
+| `QM.Schrodinger.KatoTheorem` | 102 | Kato's theorem for molecular eigenfunctions (K5) |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
 
@@ -1072,4 +1074,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 159273 lines of Lean.
+Total: 160866 lines of Lean.

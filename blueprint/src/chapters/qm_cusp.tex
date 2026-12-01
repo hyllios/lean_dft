@@ -152,12 +152,16 @@ remaining factor solves an equation without a singular potential.
 
 \begin{theorem}[Regularity of Coulomb eigenfunctions (research scale)]
   \label{thm:kato-regularity}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.exists_contDiff_gaugePhi, QuantumMechanics.SpaceDQuantumSystem.kato_regularity}\leanok
   \uses{thm:kato-atoms, thm:jastrow-gauge}
   Let $\psi\in H^2(\mathbb R^{3N})$ satisfy $H\psi=E\psi$ for the molecular Hamiltonian of
   Theorem~\ref{thm:kato-atoms} ($c_{ik}=-Z_k$, $c_{ij}=1$, $\hbar=m=1$). Then $\psi$ has a representative
   $e^F\varphi$ with $\varphi\in C^{1,\alpha}_{\mathrm{loc}}(\mathbb R^{3N})$ for every $\alpha<1$
   (FHOS, p.~3, eq.~(1.6)). In particular $\psi$ is continuous with bounded first derivatives away from the
   Coulomb singular points (\href{https://doi.org/10.1002/cpa.3160100201}{Kato (1957)}, Theorem~II, p.~156).
+  In Lean: $e^{-F_c}\operatorname{Re}\psi$ and $e^{-F_c}\operatorname{Im}\psi$ have $C^1$ representatives whose
+  gradient is globally $\alpha$-H\"older for every $\alpha<1$, and $\operatorname{Re}\psi,\operatorname{Im}\psi=e^F\varphi'$
+  almost everywhere with $\varphi'=e^{F_c-F}\varphi\in C^1$ ($F_c-F$ is smooth, so $\varphi'\in C^{1,\alpha}_{\rm loc}$).
 \end{theorem}
 \noindent
 Theorems~\ref{thm:kato-regularity} and~\ref{thm:kato-cusp-factor} together give Kato's cusp conditions for every
@@ -287,3 +291,33 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
   Each $\{P_qx=v_q\}$ is a translate of the proper subspace $\ker P_q$. The $L^2$ bound is Hardy's inequality in the
   three directions of each term.
 \end{proof}
+
+\begin{theorem}[Kato's cusp conditions for eigenfunctions (K5.2, K5.3)]\label{thm:kato-cusp-eigen}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.kato_cusp_nuclear,
+    QuantumMechanics.SpaceDQuantumSystem.kato_cusp_electron}\leanok
+  \uses{thm:kato-regularity, thm:kato-cusp-factor}
+  Let $\psi\in H^2$ be an eigenfunction of the molecular Hamiltonian in atomic units. Its real and imaginary parts have
+  continuous representatives $e^F\varphi'$ that satisfy, at every two-particle coalescence point, the nuclear cusp
+  $\bar\psi'(0)=-Z_k\psi$ and the electron--electron cusp $\bar\psi'(0)=\frac12\psi$
+  (\href{https://doi.org/10.1002/cpa.3160100201}{Kato (1957)}, Theorem~IIb, eq.~(2.13)).
+\end{theorem}
+\begin{proof}\leanok
+  Theorem~\ref{thm:kato-regularity} gives $\varphi'\in C^1$; Theorem~\ref{thm:kato-cusp-factor} applies.
+\end{proof}
+
+\begin{lemma}[The gauged eigenfunction solves a bounded-coefficient equation (K2.2, K3.3)]\label{lem:kato-gauge}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.integral_gaugePhi_fderiv,
+    QuantumMechanics.SpaceDQuantumSystem.integral_besselOp_gaugePhi,
+    QuantumMechanics.SpaceDQuantumSystem.gauge_ae_eq_conv}\leanok
+  \uses{lem:jastrow-cut, lem:bessel-weak, lem:coulomb-null}
+  For $\varphi=e^{-F_c}\operatorname{Re}\psi$ (or $\operatorname{Im}\psi$), $v=e^{-F_c}(\nabla u-u\nabla F_c)$ is the
+  weak gradient of $\varphi$, $\varphi$ solves $(-\frac12\Delta+\lambda)\varphi=f_0$ weakly with
+  $f_0=\nabla F_c\cdot v+(E+\lambda+\frac12|\nabla F_c|^2+\frac12\Delta F_c-V)\varphi$, and hence $\varphi=f_0*G_\lambda$
+  and $v=f_0*\nabla G_\lambda$.
+\end{lemma}
+\begin{proof}\leanok
+  Regularise the gauge to $F_\varepsilon$, test the eigenvalue equation against $e^{-F_\varepsilon}\eta$, and let
+  $\varepsilon\to0$ by dominated convergence (Lemmas~\ref{lem:jastrow-cut} and~\ref{lem:coulomb-null}); then
+  Lemma~\ref{lem:bessel-weak}.
+\end{proof}
+

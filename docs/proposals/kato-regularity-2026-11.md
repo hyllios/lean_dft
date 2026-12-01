@@ -1,6 +1,7 @@
 # Proposal: Kato's theorem for molecular eigenfunctions (A6 Tier 3, regularity) (2026-11-30)
 
-Status: **K1–K6 approved by Miguel 2026-11-30** (docs/AGENTS.md §4). Work in progress.
+Status: **K1–K6 approved by Miguel 2026-11-30** (docs/AGENTS.md §4). **K1–K5 done 2026-12-01** (see `qm_cusp.tex`).
+K1.2 is used in regularised form only. K6 not started.
 
 ## 0. Goal and what is already done
 
