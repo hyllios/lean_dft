@@ -101,6 +101,7 @@ import QM.ManyBody.Torus.SpinPosition
 import QM.ManyBody.Torus.VeeOp
 import QM.ManyBody.Torus.VeeOpN
 import QM.Schrodinger.Coulomb
+import QM.Schrodinger.CoulombNull
 import QM.Schrodinger.Cusp
 import QM.Schrodinger.Hydrogen
 import QM.Schrodinger.JastrowCut

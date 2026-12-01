@@ -260,7 +260,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-113 modules, 34855 lines.
+114 modules, 34985 lines.
 
 ### `QM/`
 
@@ -399,6 +399,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Schrodinger.Coulomb` | 166 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
+| `QM.Schrodinger.CoulombNull` | 130 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
 | `QM.Schrodinger.Cusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
@@ -1071,4 +1072,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 159143 lines of Lean.
+Total: 159273 lines of Lean.

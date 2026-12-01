@@ -276,3 +276,14 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
 \begin{proof}\leanok
   Fourier multipliers on Schwartz functions, Fubini, and integration by parts in each heat-kernel slice.
 \end{proof}
+
+\begin{lemma}[The coalescence set is null; Hardy integrability (K2.2 inputs)]\label{lem:coulomb-null}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.ae_regPt_molTerms,
+    QuantumMechanics.SpaceDQuantumSystem.memLp_coulombSize_smul}\leanok
+  \uses{def:jastrow-cut, thm:hardy}
+  $\Sigma$ has measure zero, and $(\sum_q 1/r_q)\,f\in L^2$ for every Schwartz function $f$.
+\end{lemma}
+\begin{proof}\leanok
+  Each $\{P_qx=v_q\}$ is a translate of the proper subspace $\ker P_q$. The $L^2$ bound is Hardy's inequality in the
+  three directions of each term.
+\end{proof}
