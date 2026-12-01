@@ -105,6 +105,7 @@ import QM.Schrodinger.Cusp
 import QM.Schrodinger.Hydrogen
 import QM.Schrodinger.JastrowCut
 import QM.Schrodinger.KatoCusp
+import QM.Schrodinger.KatoRegularity
 import QM.Schrodinger.KatoRellich
 import QM.Schrodinger.Kinetic
 import QM.Schrodinger.Molecular

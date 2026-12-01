@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-113 modules, 22556 lines.
+116 modules, 23541 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -150,9 +150,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Sobolev.BesselRegularity` | 108 | Regularity from a Bessel-potential representation |
+| `ForMathlib.Analysis.Sobolev.ContinuousWeakGrad` | 166 | A continuous function with a continuous weak derivative is `C¹` |
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
 | `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
+| `ForMathlib.Analysis.Sobolev.WeakRn` | 711 | Weak solutions of `(-½Δ + λ) u = f` on `ℝⁿ` (K3.3, abstract part) |
 
 ### `ForMathlib/Analysis/SpecialFunctions/`
 
@@ -257,7 +260,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-112 modules, 34781 lines.
+113 modules, 34855 lines.
 
 ### `QM/`
 
@@ -400,6 +403,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
+| `QM.Schrodinger.KatoRegularity` | 74 | Kato regularity: the operator side (K2, K3.3) |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
@@ -1067,4 +1071,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 158084 lines of Lean.
+Total: 159143 lines of Lean.

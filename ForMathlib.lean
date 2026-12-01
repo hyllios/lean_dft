@@ -75,9 +75,12 @@ import ForMathlib.Analysis.ODE.UnitaryDuhamel
 import ForMathlib.Analysis.ODE.ZeroIntegralEnergy
 import ForMathlib.Analysis.PoissonKernel
 import ForMathlib.Analysis.RadialLaplacian
+import ForMathlib.Analysis.Sobolev.BesselRegularity
+import ForMathlib.Analysis.Sobolev.ContinuousWeakGrad
 import ForMathlib.Analysis.Sobolev.CubeChamber
 import ForMathlib.Analysis.Sobolev.CubeTrace
 import ForMathlib.Analysis.Sobolev.Weak
+import ForMathlib.Analysis.Sobolev.WeakRn
 import ForMathlib.Analysis.SpecialFunctions.Boltzmann
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket

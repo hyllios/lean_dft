@@ -242,3 +242,37 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
   Young's inequality raises the integrability along $p_k=2n/(n-k)$; at $p>n$ the H\"older-conjugate endpoint gives
   boundedness and continuity. The H\"older bound splits the integral at radius $2|x-x'|$.
 \end{proof}
+
+\begin{lemma}[Continuous weak derivatives are classical]\label{lem:weak-c1}
+  \lean{ForMathlib.hasFDerivAt_of_weakDeriv, ForMathlib.contDiff_one_of_weakDeriv}\leanok
+  If $u$ is continuous and its weak derivative $D$ is continuous, then $u$ is $C^1$ with $Du=D$.
+\end{lemma}
+\begin{proof}\leanok
+  Mollify. $\rho*u$ is smooth with derivative $\rho*D$ by the weak identity, $\rho*u\to u$ pointwise and
+  $\rho*D\to D$ locally uniformly.
+\end{proof}
+
+\begin{theorem}[Regularity from a Bessel-potential representation (K5, abstract form)]\label{thm:bessel-regularity}
+  \lean{ForMathlib.bessel_regularity}\leanok
+  \uses{lem:bessel-kernel, thm:bessel-bootstrap, lem:weak-c1}
+  Let $n\ge3$, $\lambda>0$, $u,v\in L^2$ with $v$ the weak gradient of $u$, $|f|\le A(|u|+|v|)$, $u=f*G_\lambda$ and
+  $v=f*\nabla G_\lambda$. Then $f*G_\lambda$ is a $C^1$ representative of $u$ with gradient $f*\nabla G_\lambda$, which
+  is H\"older continuous with every exponent $\alpha<1$.
+\end{theorem}
+\begin{proof}\leanok
+  Theorem~\ref{thm:bessel-bootstrap} gives continuity and boundedness, Lemma~\ref{lem:weak-c1} the $C^1$ property, and
+  the H\"older bound follows from the kernel estimates of Lemma~\ref{lem:bessel-kernel}.
+\end{proof}
+
+\begin{lemma}[Weak solutions of $(-\frac12\Delta+\lambda)u=f$ (K3.3, general part)]\label{lem:bessel-weak}
+  \lean{ForMathlib.besselKernel_conv_eq_besselInv, ForMathlib.integral_besselKernel_mul_fderiv,
+    ForMathlib.integral_fderiv_mul_besselConv, ForMathlib.ae_eq_besselConv_of_weak,
+    ForMathlib.ae_eq_conv_besselKernel_of_weak, ForMathlib.ae_eq_conv_besselGrad_of_weak}\leanok
+  \uses{lem:bessel-kernel}
+  $G_\lambda*g=(-\frac12\Delta+\lambda)^{-1}g$ for Schwartz $g$, and $G_\lambda$ has weak gradient $\nabla G_\lambda$. If
+  $u,f\in L^2$ and $\int u\,(-\frac12\Delta+\lambda)\eta=\int f\eta$ for all Schwartz $\eta$, then $u=f*G_\lambda$
+  almost everywhere. If moreover $u$ has a weak gradient $D$, then $D=f*\nabla G_\lambda$ almost everywhere.
+\end{lemma}
+\begin{proof}\leanok
+  Fourier multipliers on Schwartz functions, Fubini, and integration by parts in each heat-kernel slice.
+\end{proof}
