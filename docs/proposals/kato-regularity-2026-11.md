@@ -121,14 +121,42 @@ Effort: small.
 
 ### K6 (optional). The density cusp
 
-**Theorem K6.1 (Steiner 1963, eq. (1) and corollary).** Let `ψ` be as in K5 with the decay hypothesis
-`e^{a|x|} ψ ∈ L²` for some `a > 0`. Then the density `ρ(r) = N ∫ |ψ(r, x_2, …, x_N)|² dx_2 … dx_N` satisfies
-`ρ̄_{R_k}'(0⁺) = -2 Z_k ρ(R_k)`.
+**Revised 2026-12-01, pending Miguel's approval.** The approved K6.1 below assumed `e^{a|x|} ψ ∈ L²`. That
+hypothesis does not give what the proof needs, and it is not needed. Differentiating `ρ̄` under the integral over the
+other electrons needs a bound on `ψ` and `∇ψ` near the nucleus that is square integrable in the other coordinates.
+Weighted `L²` decay does not give a pointwise bound. A uniform local estimate does, and it needs no decay at all.
+Proving exponential decay itself (Agmon) needs `E` below the ionization threshold, hence the HVZ theorem. That is a
+separate large project and is not part of K6.
 
-Exponential decay (Agmon) is a further gap, so it is a hypothesis here. Together with `ρ(R_k) > 0` and regularity of `ρ`
-off the nuclei, this discharges part of F4 Tier 2 (Wilson's hypotheses for ground-state densities).
+**Lemma K6.0 (uniform local estimate).** Let `φ` be the `C¹` representative of `e^{-F_c} Re ψ` (or `Im ψ`) from K5.
+There is `C` such that for every `x₀ ∈ ℝ^{3N}`,
+`sup_{B(x₀,1)} (|φ| + |∇φ|)² ≤ C ∫_{B(x₀,2)} (|φ|² + |∇φ|²)`.
 
-Effort: medium.
+Proof idea. The coefficients of the gauge equation are bounded on all of `ℝ^{3N}`, so the constant does not depend on
+`x₀`. Localize with cut-offs `η_j` on nested balls of radii `1 + 2^{-j}`. Then `η_j φ` solves
+`(-½Δ + λ)(η_j φ) = η_j f₀ - ∇η_j·∇φ - ½(Δη_j) φ`, and the K4 bootstrap runs on it with the same `3N/2` steps.
+
+**Definition K6.D.** `ρ(r) = Σ_i ∫ |ψ̃(x)|² dx_{≠ i}` with `x_i = r`, for the continuous representative `ψ̃` of K5.
+
+**Theorem K6.1 (Steiner 1963, eq. (1)).** For every `H²` eigenfunction of the molecular Hamiltonian (atomic units, as in
+K5), `ρ` is finite and continuous, and `ρ̄_{R_k}'(0⁺) = -2 Z_k ρ(R_k)` for every nucleus `k`. There is no decay
+hypothesis.
+
+Proof idea. For almost every choice of the other electrons, the cusp of K5 applied to `ψ̃² = e^{2F} φ'²` gives the
+slope `-2 Z_k ψ̃²` for the inner function. K6.0 bounds the difference quotients by
+`C ∫_{B((R_k, X'), 3)} (|φ|² + |∇φ|²)`, and that is integrable in `X'` with integral at most a constant times
+`‖ψ‖²_{H¹}`. Dominated convergence finishes.
+
+Together with `ρ(R_k) > 0` and regularity of `ρ` off the nuclei, this discharges part of F4 Tier 2 (Wilson's hypotheses
+for ground-state densities). Positivity and regularity off the nuclei are not part of K6.
+
+Effort: K6.0 medium to large (localizing the bootstrap), K6.1 medium.
+
+The originally approved version, kept for reference.
+
+> **Theorem K6.1 (Steiner 1963, eq. (1) and corollary).** Let `ψ` be as in K5 with the decay hypothesis
+> `e^{a|x|} ψ ∈ L²` for some `a > 0`. Then the density `ρ(r) = N ∫ |ψ(r, x_2, …, x_N)|² dx_2 … dx_N` satisfies
+> `ρ̄_{R_k}'(0⁺) = -2 Z_k ρ(R_k)`.
 
 ## 3. Order and files
 
