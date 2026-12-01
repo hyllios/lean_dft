@@ -109,6 +109,7 @@ import QM.Schrodinger.HVZEnergy
 import QM.Schrodinger.HVZForm
 import QM.Schrodinger.HVZLocal
 import QM.Schrodinger.HVZLower
+import QM.Schrodinger.HVZPartition
 import QM.Schrodinger.HVZSplit
 import QM.Schrodinger.Hydrogen
 import QM.Schrodinger.JastrowCut

@@ -65,3 +65,18 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   Solve $(A-E+1)y=x$ for $x$ near the bottom and normalise $y$. Weak compactness through Banach--Alaoglu, and
   $D(A^*)=D(A)$.
 \end{proof}
+
+\begin{theorem}[Variational HVZ lower bound (H3)]\label{thm:hvz-lower}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.partJ, QuantumMechanics.SpaceDQuantumSystem.sum_partJ_sq,
+    QuantumMechanics.SpaceDQuantumSystem.hvz_lower_bound}\leanok
+  \uses{lem:ims, lem:hvz-fibre}
+  For every $\varepsilon>0$ there is a smooth compactly supported $J_0$ with $0\le J_0\le1$ such that for every
+  Schwartz $\psi$, $q_N(\psi)\ge q_N(J_0\psi)+E_{N-1}\int(1-J_0^2)|\psi|^2-\varepsilon\|\psi\|^2$.
+  (Modified form approved by Miguel on 2026-12-01.)
+\end{theorem}
+\begin{proof}\leanok
+  Expand $1=\prod_j(a_j^2+b_j^2)$ with $a_j$ equal to $1$ for $|x_j|\le R_0$ and $0$ for $|x_j|\ge\sqrt2R_0$. Each $J_S$
+  with $S\ne\emptyset$ lives where some electron $i$ is far from all nuclei. Apply IMS and
+  Lemma~\ref{lem:hvz-fibre} to each $J_S\psi$. The IMS error is $O(1/R_0^2)$ and the attraction of electron $i$ is
+  $O(1/R_0)$.
+\end{proof}
