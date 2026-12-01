@@ -366,4 +366,5 @@ Statements go into the blueprint (pending approval) before any Lean work.
   `ρ(R_k)` is false for general eigenfunctions (hydrogen 2p) and is deferred to the ground-state work (HVZ/Zhislin).
 - 2026-12-02: HVZ done without symmetry (H1–H7, F1–F3): variational lower bound with a geometric partition, local
   compactness via the integrable Bessel kernel (no Rellich–Kondrachov), ground states from approximate eigenvectors
-  (no lower semicontinuity), Zhislin by induction, wave packets for the upper inclusion. Fermionic version next.
+  (no lower semicontinuity), Zhislin by induction, wave packets for the upper inclusion. The fermionic version
+  (antisymmetric subspace, antisymmetrised Zhislin trial function) stays on the roadmap, to be picked up later.

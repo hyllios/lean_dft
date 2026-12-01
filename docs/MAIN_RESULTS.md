@@ -15,6 +15,8 @@ result is now in the blueprint, and CI runs the blueprint check with `--strict`.
 hypotheses `0 < N < M` were dropped (no longer used since the proof goes through the scope framework).
 2026-12-01: Kato's cusp theorem added by Miguel (`kato_regularity`, `kato_cusp_nuclear`, `kato_cusp_electron`). Every
 H² eigenfunction of the molecular Hamiltonian satisfies the nuclear and electron–electron cusp conditions.
+2026-12-02: the HVZ theorem, Zhislin's theorem and the existence of molecular ground states added by Miguel (`hvz`,
+`zhislin`, `molecule_ground_state`; no symmetry constraint).
 
 | Declaration | In blueprint |
 |---|---|
@@ -97,3 +99,6 @@ H² eigenfunction of the molecular Hamiltonian satisfies the nuclear and electro
 | `QuantumMechanics.SpaceDQuantumSystem.kato_regularity` | yes |
 | `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_nuclear` | yes |
 | `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_electron` | yes |
+| `QuantumMechanics.SpaceDQuantumSystem.hvz` | yes |
+| `QuantumMechanics.SpaceDQuantumSystem.zhislin` | yes |
+| `QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state` | yes |
