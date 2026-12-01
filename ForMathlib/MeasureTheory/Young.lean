@@ -160,35 +160,51 @@ lemma enorm_convolution_le_lintegral (f : G → E') (g : G → E'') (x : G) :
         lintegral_mono fun y => (L.le_opENorm₂ _ _).trans_eq (mul_assoc _ _ _)
     _ = _ := lintegral_const_mul' _ _ eNorm_ne_top
 
+omit [NormedSpace ℝ E'] [NormedSpace ℝ E''] in
+/-- **Young's inequality for a dominated function**: if `‖h x‖ ≤ C ∫⁻ ‖f y‖ ‖g (x - y)‖ dy` almost
+everywhere, then `‖h‖_r ≤ C ‖f‖_p ‖g‖_q` for `1 ≤ p, q`, `0 < r` with `1/p + 1/q = 1 + 1/r`. -/
+theorem eLpNorm_le_young_of_le {F' : Type*} [NormedAddCommGroup F'] {h : G → F'} {f : G → E'}
+    {g : G → E''} (hh : AEStronglyMeasurable h μ) (hf : AEStronglyMeasurable f μ)
+    (hg : AEStronglyMeasurable g μ) {C : ℝ≥0∞}
+    (hb : ∀ᵐ x ∂μ, ‖h x‖ₑ ≤ C * ∫⁻ y, ‖f y‖ₑ * ‖g (x - y)‖ₑ ∂μ) {p q r : ℝ} (hp : 1 ≤ p)
+    (hq : 1 ≤ q) (hr : 0 < r) (hpqr : 1 / p + 1 / q = 1 + 1 / r) :
+    eLpNorm h (ENNReal.ofReal r) μ ≤
+      C * eLpNorm f (ENNReal.ofReal p) μ * eLpNorm g (ENNReal.ofReal q) μ := by
+  have hp0 : 0 < p := by linarith
+  have hq0 : 0 < q := by linarith
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hr) ofReal_ne_top hh,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp0) ofReal_ne_top hf,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hq0) ofReal_ne_top hg,
+    toReal_ofReal hr.le, toReal_ofReal hp0.le, toReal_ofReal hq0.le]
+  have hY := lintegral_conv_rpow_le (μ := μ) hf.eNorm hg.eNorm hp hq hr hpqr
+  calc (∫⁻ x, ‖h x‖ₑ ^ r ∂μ) ^ (1 / r)
+      ≤ (∫⁻ x, (C * ∫⁻ y, ‖f y‖ₑ * ‖g (x - y)‖ₑ ∂μ) ^ r ∂μ) ^ (1 / r) := by
+        gcongr 1
+        refine lintegral_mono_ae (hb.mono fun x hx => ?_)
+        gcongr
+    _ = C * (∫⁻ x, (∫⁻ y, ‖f y‖ₑ * ‖g (x - y)‖ₑ ∂μ) ^ r ∂μ) ^ (1 / r) := by
+        simp_rw [mul_rpow_of_nonneg _ _ hr.le]
+        rw [lintegral_const_mul'' _ (by
+            exact (AEMeasurable.lintegral_prod_right' (μ := μ) (ν := μ)
+              ((hf.eNorm.comp_snd).mul (hg.eNorm.comp_quasiMeasurePreserving
+                (quasiMeasurePreserving_sub μ μ)))).pow_const r),
+          mul_rpow_of_nonneg _ _ (by positivity), ← rpow_mul, mul_one_div_cancel hr.ne',
+          rpow_one]
+    _ ≤ C * ((∫⁻ y, ‖f y‖ₑ ^ p ∂μ) ^ (r / p) * (∫⁻ y, ‖g y‖ₑ ^ q ∂μ) ^ (r / q)) ^ (1 / r) := by
+        gcongr
+    _ = _ := by
+        rw [mul_rpow_of_nonneg _ _ (by positivity), ← rpow_mul, ← rpow_mul, mul_assoc]
+        congr 3 <;> field_simp
+
 /-- **Young's convolution inequality**: for `1 ≤ p, q`, `0 < r` with `1/p + 1/q = 1 + 1/r`,
 `‖f ⋆ g‖_r ≤ ‖L‖ ‖f‖_p ‖g‖_q`. -/
 theorem eLpNorm_convolution_le_young {f : G → E'} {g : G → E''} (hf : AEStronglyMeasurable f μ)
     (hg : AEStronglyMeasurable g μ) {p q r : ℝ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hr : 0 < r)
     (hpqr : 1 / p + 1 / q = 1 + 1 / r) :
     eLpNorm (f ⋆[L, μ] g) (ENNReal.ofReal r) μ ≤
-      ‖L‖ₑ * eLpNorm f (ENNReal.ofReal p) μ * eLpNorm g (ENNReal.ofReal q) μ := by
-  have hp0 : 0 < p := by linarith
-  have hq0 : 0 < q := by linarith
-  have hfg : AEStronglyMeasurable (f ⋆[L, μ] g) μ := hf.convolution L hg
-  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hr) ofReal_ne_top hfg,
-    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp0) ofReal_ne_top hf,
-    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hq0) ofReal_ne_top hg,
-    toReal_ofReal hr.le, toReal_ofReal hp0.le, toReal_ofReal hq0.le]
-  have hY := lintegral_conv_rpow_le (μ := μ) hf.eNorm hg.eNorm hp hq hr hpqr
-  calc (∫⁻ x, ‖(f ⋆[L, μ] g) x‖ₑ ^ r ∂μ) ^ (1 / r)
-      ≤ (∫⁻ x, (‖L‖ₑ * ∫⁻ y, ‖f y‖ₑ * ‖g (x - y)‖ₑ ∂μ) ^ r ∂μ) ^ (1 / r) := by
-        gcongr with x
-        exact enorm_convolution_le_lintegral L f g x
-    _ = ‖L‖ₑ * (∫⁻ x, (∫⁻ y, ‖f y‖ₑ * ‖g (x - y)‖ₑ ∂μ) ^ r ∂μ) ^ (1 / r) := by
-        simp_rw [mul_rpow_of_nonneg _ _ hr.le]
-        rw [lintegral_const_mul' _ _ (rpow_ne_top_of_nonneg hr.le eNorm_ne_top),
-          mul_rpow_of_nonneg _ _ (by positivity), ← rpow_mul, mul_one_div_cancel hr.ne',
-          rpow_one]
-    _ ≤ ‖L‖ₑ * ((∫⁻ y, ‖f y‖ₑ ^ p ∂μ) ^ (r / p) * (∫⁻ y, ‖g y‖ₑ ^ q ∂μ) ^ (r / q)) ^ (1 / r) := by
-        gcongr
-    _ = _ := by
-        rw [mul_rpow_of_nonneg _ _ (by positivity), ← rpow_mul, ← rpow_mul, mul_assoc]
-        congr 3 <;> field_simp
+      ‖L‖ₑ * eLpNorm f (ENNReal.ofReal p) μ * eLpNorm g (ENNReal.ofReal q) μ :=
+  eLpNorm_le_young_of_le (hf.convolution L hg) hf hg
+    (Filter.Eventually.of_forall fun x => enorm_convolution_le_lintegral L f g x) hp hq hr hpqr
 
 /-- Young's inequality, membership form. -/
 theorem memLp_convolution_young {f : G → E'} {g : G → E''} {p q r : ℝ}

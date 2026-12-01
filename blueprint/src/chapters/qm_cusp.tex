@@ -321,3 +321,83 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
   Lemma~\ref{lem:bessel-weak}.
 \end{proof}
 
+
+\subsection{The density cusp (K6)}
+
+\begin{lemma}[Weighted bootstrap (K6.0, abstract)]\label{lem:weighted-bootstrap}
+  \lean{ForMathlib.weighted_bootstrap}\leanok
+  \uses{thm:bessel-bootstrap, lem:young}
+  In the setting of Theorem~\ref{thm:bessel-bootstrap}, suppose that $e^{c|z|}G$ and $e^{c|z|}K$ are in $L^q$ for
+  every $1\le q<n/(n-1)$. Then there is $C$ such that for all $x_0,x$,
+  $e^{-c|x-x_0|}\bigl(|f*G(x)|+|f*K(x)|\bigr)\le C\bigl(\|e^{-c|\cdot-x_0|}u\|_2+\|e^{-c|\cdot-x_0|}v\|_2\bigr)$.
+\end{lemma}
+\begin{proof}\leanok
+  Since $e^{-c|x-x_0|}\le e^{-c|y-x_0|}e^{c|x-y|}$, the weighted functions satisfy the same convolution inequalities
+  with the weighted kernels. Run the Young ladder of Theorem~\ref{thm:bessel-bootstrap} quantitatively and finish with
+  Hölder's inequality at the conjugate exponents. The constant does not depend on $x_0$.
+\end{proof}
+
+\begin{lemma}[Uniform local estimate (K6.0)]\label{lem:kato-local}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.exists_local_bound_gaugePhi}\leanok
+  \uses{lem:weighted-bootstrap, lem:kato-gauge, def:bessel-kernel}
+  Let $\varphi$ be the $C^1$ representative of $e^{-F_c}\operatorname{Re}\psi$ (or $\operatorname{Im}\psi$). There are
+  $C$ and $c>0$ such that for all $x_0$ and all $x$ with $|x-x_0|\le1$,
+  \[ \bigl(|\varphi(x)|+|\nabla\varphi(x)|\bigr)^2\le C\int e^{-c|y-x_0|}\bigl(\varphi(y)^2+|\nabla\varphi(y)|^2\bigr)\,dy. \]
+\end{lemma}
+\begin{proof}\leanok
+  The Bessel kernels are bounded by $C|z|^{a}e^{-\sqrt{\lambda/2}\,|z|}$, so their products with $e^{c|z|}$ for
+  $c<\sqrt{\lambda/2}$ have the same integrability. Apply Lemma~\ref{lem:weighted-bootstrap} to the representation of
+  Lemma~\ref{lem:kato-gauge}.
+\end{proof}
+
+\begin{definition}[One-electron density]\label{def:one-density}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.embedPos, QuantumMechanics.SpaceDQuantumSystem.oneDensity}\leanok
+  For electron $i$, write a configuration as $(r,y)$ with $r\in\mathbb R^3$ the position of electron $i$ and
+  $y\in\mathbb R^{3N-3}$ the remaining coordinates. For a continuous $\tilde\psi$,
+  $\rho(r)=\sum_i\int|\tilde\psi(r,y)|^2\,dy$.
+\end{definition}
+
+\begin{lemma}[The density is the marginal of $|\tilde\psi|^2$]\label{lem:one-density-marginal}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.measurePreserving_embedPos,
+    QuantumMechanics.SpaceDQuantumSystem.integral_mul_oneDensity,
+    QuantumMechanics.SpaceDQuantumSystem.integral_oneDensity}\leanok
+  \uses{def:one-density}
+  If $|\tilde\psi|^2$ is integrable and $g$ is bounded and measurable on $\mathbb R^3$, then
+  $\int g\rho=\sum_i\int g(x_i)|\tilde\psi(x)|^2\,dx$. In particular $\int\rho=N\int|\tilde\psi|^2$.
+\end{lemma}
+\begin{proof}\leanok
+  Placing electron $i$ at $r$ and the other electrons at $y$ is a linear isometry
+  $\mathbb R^3\times\mathbb R^{3N-3}\to\mathbb R^{3N}$, so it preserves volume. Fubini finishes.
+\end{proof}
+
+\begin{lemma}[Cusps survive integration]\label{lem:cusp-integral}
+  \lean{ForMathlib.hasDerivWithinAt_sphericalAvg_integral,
+    ForMathlib.continuous_integral_of_locally_dominated}\leanok
+  \uses{def:spherical-avg}
+  Let $H(r,y)$ be jointly continuous, with $|H(r,y)|\le D(y)$ and $|H(r,y)-H(a,y)|\le|r-a|\,D(y)$ for
+  $|r-a|\le1$ and an integrable $D$. If $\overline{H(\cdot,y)}_a'(0^+)=\kappa H(a,y)$ for almost every $y$, then
+  $r\mapsto\int H(r,y)\,dy$ is continuous near $a$ and its spherical average about $a$ has right derivative
+  $\kappa\int H(a,y)\,dy$ at $0$.
+\end{lemma}
+\begin{proof}\leanok
+  Fubini exchanges the spherical average and the $y$ integral. The difference quotients are bounded by $D$, and
+  dominated convergence finishes.
+\end{proof}
+
+\begin{theorem}[Steiner's density cusp (K6.1)]\label{thm:steiner-cusp}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.steiner_cusp,
+    QuantumMechanics.SpaceDQuantumSystem.density_cusp_core}\leanok
+  \uses{lem:kato-local, def:one-density, thm:kato-cusp-eigen, lem:cusp-integral}
+  Let $\psi\in H^2$ be an eigenfunction of the molecular Hamiltonian in atomic units, with distinct nuclear positions,
+  and let $\tilde\psi$ be its continuous representative. Then $\rho$ is finite and continuous, and
+  $\bar\rho_{R_k}'(0^+)=-2Z_k\rho(R_k)$ for every nucleus $k$
+  (Steiner, J.~Chem.~Phys.~39 (1963) 2365, eq.~(1) and corollary). No decay hypothesis is needed.
+\end{theorem}
+\begin{proof}\leanok
+  For almost every $y$ the configuration $(R_k,y)$ has no other coalescence, and Kato's cusp applied to
+  $|\tilde\psi|^2=e^{2F}(\varphi_{\mathrm{re}}'^2+\varphi_{\mathrm{im}}'^2)$ gives the slope $-2Z_k|\tilde\psi|^2$.
+  Write $\tilde\psi=e^{F_c}\varphi$ with $F_c$ Lipschitz. Lemma~\ref{lem:kato-local} bounds the difference quotients
+  by $C\int e^{-c|z-(R_k,y)|}g(z)\,dz$ with $g=\varphi^2+|\nabla\varphi|^2\in L^1$. Its integral over $y$ is at most
+  $C\|g\|_1\int e^{-c|y|}dy$. Dominated convergence finishes the proof, and the same bound gives finiteness and
+  continuity.
+\end{proof}

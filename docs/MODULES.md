@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-116 modules, 23541 lines.
+118 modules, 24053 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -31,7 +31,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 | `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
+| `ForMathlib.Analysis.SphericalAvgIntegral` | 175 | Spherical averages of parametric integrals |
 | `ForMathlib.Analysis.SphericalLaplacian` | 489 | The Laplacian commutes with spherical averages |
+| `ForMathlib.Analysis.WeightedBootstrap` | 263 | The weighted bootstrap (K6.0, abstract form) |
 
 ### `ForMathlib/Analysis/Calculus/`
 
@@ -150,7 +152,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `ForMathlib.Analysis.Sobolev.BesselRegularity` | 108 | Regularity from a Bessel-potential representation |
+| `ForMathlib.Analysis.Sobolev.BesselRegularity` | 166 | Regularity from a Bessel-potential representation |
 | `ForMathlib.Analysis.Sobolev.ContinuousWeakGrad` | 166 | A continuous function with a continuous weak derivative is `C¹` |
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
 | `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
@@ -207,7 +209,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.MeasureTheory.UnitCube` | 186 | Measures on the unit cube |
-| `ForMathlib.MeasureTheory.Young` | 205 | Young's convolution inequality |
+| `ForMathlib.MeasureTheory.Young` | 221 | Young's convolution inequality |
 | `ForMathlib.MeasureTheory.ZeroSetDim` | 259 | Hausdorff dimension of zero sets of polynomials |
 
 ### `ForMathlib/MeasureTheory/Function/`
@@ -260,7 +262,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-116 modules, 36578 lines.
+120 modules, 37683 lines.
 
 ### `QM/`
 
@@ -401,15 +403,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Coulomb` | 166 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
 | `QM.Schrodinger.CoulombNull` | 130 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
 | `QM.Schrodinger.Cusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
+| `QM.Schrodinger.DensityCusp` | 712 | The one-electron density and its cusp (K6.1, core) |
+| `QM.Schrodinger.DensityMarginal` | 151 | The one-electron density is the marginal of `\|ψ̃\|²` |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
 | `QM.Schrodinger.KatoGauge` | 1295 | The weak gauge equation (K2.2) |
+| `QM.Schrodinger.KatoLocal` | 150 | The uniform local estimate for the gauged eigenfunction (K6.0) |
 | `QM.Schrodinger.KatoRegularity` | 270 | Kato regularity: the operator side (K2, K3.3) |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
 | `QM.Schrodinger.KatoTheorem` | 102 | Kato's theorem for molecular eigenfunctions (K5) |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
+| `QM.Schrodinger.SteinerCusp` | 92 | Steiner's density cusp for eigenfunctions (K6.1) |
 
 ### `QM/Spin/`
 
@@ -1074,4 +1080,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 160866 lines of Lean.
+Total: 162483 lines of Lean.

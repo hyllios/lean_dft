@@ -1,7 +1,8 @@
 # Proposal: Kato's theorem for molecular eigenfunctions (A6 Tier 3, regularity) (2026-11-30)
 
 Status: **K1–K6 approved by Miguel 2026-11-30** (docs/AGENTS.md §4). **K1–K5 done 2026-12-01** (see `qm_cusp.tex`).
-K1.2 is used in regularised form only. K6 not started.
+K1.2 is used in regularised form only. **K6 done 2026-12-01** (K6.0 weighted form, K6.D, K6.1, plus the marginal
+identity for `ρ`).
 
 ## 0. Goal and what is already done
 
@@ -121,20 +122,24 @@ Effort: small.
 
 ### K6 (optional). The density cusp
 
-**Revised 2026-12-01, pending Miguel's approval.** The approved K6.1 below assumed `e^{a|x|} ψ ∈ L²`. That
+**Revised 2026-12-01, approved by Miguel 2026-12-01** (K6.0 in the weighted form below, also approved). The approved K6.1 below assumed `e^{a|x|} ψ ∈ L²`. That
 hypothesis does not give what the proof needs, and it is not needed. Differentiating `ρ̄` under the integral over the
 other electrons needs a bound on `ψ` and `∇ψ` near the nucleus that is square integrable in the other coordinates.
 Weighted `L²` decay does not give a pointwise bound. A uniform local estimate does, and it needs no decay at all.
 Proving exponential decay itself (Agmon) needs `E` below the ionization threshold, hence the HVZ theorem. That is a
 separate large project and is not part of K6.
 
-**Lemma K6.0 (uniform local estimate).** Let `φ` be the `C¹` representative of `e^{-F_c} Re ψ` (or `Im ψ`) from K5.
-There is `C` such that for every `x₀ ∈ ℝ^{3N}`,
-`sup_{B(x₀,1)} (|φ| + |∇φ|)² ≤ C ∫_{B(x₀,2)} (|φ|² + |∇φ|²)`.
+**Lemma K6.0 (uniform local estimate, weighted form).** Let `φ` be the `C¹` representative of `e^{-F_c} Re ψ` (or
+`Im ψ`) from K5. There are `C` and `c > 0` such that for every `x₀ ∈ ℝ^{3N}`,
+`sup_{B(x₀,1)} (|φ| + |∇φ|)² ≤ C ∫ e^{-c|y-x₀|} (|φ|² + |∇φ|²)(y) dy`.
 
-Proof idea. The coefficients of the gauge equation are bounded on all of `ℝ^{3N}`, so the constant does not depend on
-`x₀`. Localize with cut-offs `η_j` on nested balls of radii `1 + 2^{-j}`. Then `η_j φ` solves
-`(-½Δ + λ)(η_j φ) = η_j f₀ - ∇η_j·∇φ - ½(Δη_j) φ`, and the K4 bootstrap runs on it with the same `3N/2` steps.
+The unweighted form with `∫_{B(x₀,2)}` needs cut-offs and a localized weak equation. The weighted form follows from the
+existing representation `φ = f₀ ⋆ G_λ` by Young's inequality with weights, since the Bessel kernels decay
+exponentially, and it is all K6.1 needs.
+
+Proof idea. `e^{-c|x-x₀|} ≤ e^{-c|y-x₀|} e^{c|x-y|}`, so the weighted functions satisfy the K4 convolution
+inequalities with the kernels `e^{c|z|} G_λ`, `e^{c|z|} ∇G_λ`, which are in the same `L^q` for `c < √(λ/2)`. The K4
+ladder, run quantitatively, gives a constant independent of `x₀`.
 
 **Definition K6.D.** `ρ(r) = Σ_i ∫ |ψ̃(x)|² dx_{≠ i}` with `x_i = r`, for the continuous representative `ψ̃` of K5.
 
@@ -144,8 +149,8 @@ hypothesis.
 
 Proof idea. For almost every choice of the other electrons, the cusp of K5 applied to `ψ̃² = e^{2F} φ'²` gives the
 slope `-2 Z_k ψ̃²` for the inner function. K6.0 bounds the difference quotients by
-`C ∫_{B((R_k, X'), 3)} (|φ|² + |∇φ|²)`, and that is integrable in `X'` with integral at most a constant times
-`‖ψ‖²_{H¹}`. Dominated convergence finishes.
+`C ∫ e^{-c|z-(R_k,X')|} (|φ|² + |∇φ|²)(z) dz`, and that is integrable in `X'` with integral at most a constant times
+`‖φ‖²_{H¹}`. Dominated convergence finishes.
 
 Together with `ρ(R_k) > 0` and regularity of `ρ` off the nuclei, this discharges part of F4 Tier 2 (Wilson's hypotheses
 for ground-state densities). Positivity and regularity off the nuclei are not part of K6.
@@ -167,7 +172,9 @@ The originally approved version, kept for reference.
 5. K4.1 → `ForMathlib/MeasureTheory/Young.lean`, if it is missing from Mathlib.
 6. K4.2–K4.4 → `ForMathlib/Analysis/BesselBootstrap.lean`, stated for a general bounded-coefficient equation.
 7. K5 → `QM/Schrodinger/KatoRegularity.lean`.
-8. K6 → `DFT/Continuum/Coulomb/DensityCusp.lean`, if wanted.
+8. K6 → `ForMathlib/Analysis/WeightedBootstrap.lean` and `QM/Schrodinger/KatoLocal.lean` (K6.0),
+   `ForMathlib/Analysis/SphericalAvgIntegral.lean`, `QM/Schrodinger/DensityCusp.lean` and
+   `QM/Schrodinger/SteinerCusp.lean` (K6.D, K6.1).
 
 K3 and K4 do not depend on the Coulomb problem. Once K1 and K2 are fixed, they can be done in parallel with K2.
 

@@ -46,6 +46,64 @@ lemma memLp_besselGrad_of_lt (hn : 3 ≤ Module.finrank ℝ E) {lam : ℝ} (hlam
   simp only [dimR] at *
   nlinarith
 
+/-- The weighted kernel `e^{c|z|} G_λ` is in `L^q` for `1 ≤ q < n/(n-1)` when `c < √(λ/2)`. -/
+lemma memLp_exp_mul_besselKernel (hn : 3 ≤ Module.finrank ℝ E) {lam : ℝ} (hlam : 0 < lam)
+    {c : ℝ} (hc : c < Real.sqrt (lam / 2)) (q : ℝ) (hq : 1 ≤ q)
+    (hqn : q < Module.finrank ℝ E / (Module.finrank ℝ E - 1)) :
+    MemLp (fun z : E => Real.exp (c * ‖z‖) * besselKernel lam z) (ENNReal.ofReal q) := by
+  have : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (M := E) (by omega)
+  have h3 : (3 : ℝ) ≤ Module.finrank ℝ E := by exact_mod_cast hn
+  have hqn' : (dimR E - 2) * q < dimR E := by
+    rw [lt_div_iff₀ (by linarith)] at hqn
+    simp only [dimR] at *
+    nlinarith
+  have hexp : -1 < dimR E - 1 + (2 - dimR E) * q := by
+    have : (2 - dimR E) * q = -((dimR E - 2) * q) := by ring
+    linarith
+  refine memLp_of_le_radial (f := fun z : E => Real.exp (c * ‖z‖) * besselKernel lam z)
+    (a := 2 - dimR E) (q := q) (c := Real.sqrt (lam / 2) - c)
+    (((Real.continuous_exp.comp (continuous_const.mul continuous_norm)).stronglyMeasurable).mul
+      (stronglyMeasurable_besselKernel lam))
+    (besselConst_nonneg hn) (by linarith) (by linarith) hexp fun x hx => ?_
+  rw [Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _),
+    abs_of_nonneg (besselKernel_nonneg lam x)]
+  calc Real.exp (c * ‖x‖) * besselKernel lam x ≤ Real.exp (c * ‖x‖) *
+        (besselConst E * ‖x‖ ^ (2 - dimR E) * Real.exp (-(Real.sqrt (lam / 2) * ‖x‖))) :=
+        mul_le_mul_of_nonneg_left (besselKernel_le hlam hn hx) (Real.exp_pos _).le
+    _ = _ := by
+        rw [mul_comm, mul_assoc, ← Real.exp_add]
+        ring_nf
+
+/-- The weighted gradient kernel `e^{c|z|} ∇G_λ` is in `L^q` for `1 ≤ q < n/(n-1)` when
+`c < √(λ/2)`. -/
+lemma memLp_exp_smul_besselGrad (hn : 3 ≤ Module.finrank ℝ E) {lam : ℝ} (hlam : 0 < lam)
+    {c : ℝ} (hc : c < Real.sqrt (lam / 2)) (q : ℝ) (hq : 1 ≤ q)
+    (hqn : q < Module.finrank ℝ E / (Module.finrank ℝ E - 1)) :
+    MemLp (fun z : E => Real.exp (c * ‖z‖) • besselGrad lam z) (ENNReal.ofReal q) := by
+  have : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (M := E) (by omega)
+  have h3 : (3 : ℝ) ≤ Module.finrank ℝ E := by exact_mod_cast hn
+  have hqn' : (dimR E - 1) * q < dimR E := by
+    rw [lt_div_iff₀ (by linarith)] at hqn
+    simp only [dimR] at *
+    nlinarith
+  have hexp : -1 < dimR E - 1 + (1 - dimR E) * q := by
+    have : (1 - dimR E) * q = -((dimR E - 1) * q) := by ring
+    linarith
+  refine memLp_of_le_radial (f := fun z : E => Real.exp (c * ‖z‖) • besselGrad lam z)
+    (a := 1 - dimR E) (q := q) (c := Real.sqrt (lam / 2) - c)
+    (((Real.continuous_exp.comp (continuous_const.mul continuous_norm)).stronglyMeasurable).smul
+      (stronglyMeasurable_besselGrad lam))
+    (besselGradConst_nonneg (le_trans (by norm_num) hn)) (by linarith) (by linarith) hexp
+    fun x hx => ?_
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+  calc Real.exp (c * ‖x‖) * ‖besselGrad lam x‖ ≤ Real.exp (c * ‖x‖) *
+        (besselGradConst E * ‖x‖ ^ (1 - dimR E) * Real.exp (-(Real.sqrt (lam / 2) * ‖x‖))) :=
+        mul_le_mul_of_nonneg_left (norm_besselGrad_le hlam (le_trans (by norm_num) hn) hx)
+          (Real.exp_pos _).le
+    _ = _ := by
+        rw [mul_comm, mul_assoc, ← Real.exp_add]
+        ring_nf
+
 /-- **Regularity from a Bessel-potential representation** (K5, abstract form). -/
 theorem bessel_regularity (hn : 3 ≤ Module.finrank ℝ E) {lam : ℝ} (hlam : 0 < lam)
     {u : E → ℝ} {v : E → E} {f : E → ℝ} {A : ℝ} (hu : MemLp u 2) (hv : MemLp v 2)

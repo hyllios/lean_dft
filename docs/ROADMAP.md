@@ -63,7 +63,9 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
   electron–electron cusps from the factorisation (`QM/Schrodinger/KatoCusp`). **Kato's theorem** for every `H²`
   eigenfunction (2026-12-01): `ψ = e^F φ'` with `φ' ∈ C¹` and Kato's cusp conditions at every two-particle coalescence
   (`QM/Schrodinger/{JastrowCut,CoulombNull,KatoRegularity,KatoGauge,KatoTheorem}`), via the cut-off gauge, the Bessel
-  kernel and an L^p bootstrap (no Calderón–Zygmund; proposal `kato-regularity-2026-11.md`, K1–K5). K6 (density cusp) open.
+  kernel and an L^p bootstrap (no Calderón–Zygmund; proposal `kato-regularity-2026-11.md`, K1–K5). **Steiner's density
+  cusp** (K6, 2026-12-01): `ρ̄'(0⁺) = -2Z_k ρ(R_k)` for every eigenfunction, no decay hypothesis, and `ρ` is the
+  marginal of `|ψ|²` (`QM/Schrodinger/{KatoLocal,DensityCusp,DensityMarginal,SteinerCusp}`).
 - A7 ✅ Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
   Tier 1 ✅ Jacobi matrices (`ForMathlib/LinearAlgebra/Matrix/Jacobi`) and the open chain (`DFT/Lattice/Basic/Chain`).
   Tier 2 ✅ Sturm–Liouville on `[0, 1]` via the Prüfer angle (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`).
@@ -188,7 +190,8 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
    (§5g B4.9–B4.10 and L.1–L.3 of the Green's-function proposal); L = 6 distance fits or round trip only.
 2. **C3** (Galitskii–Migdal, Koopmans), then **C4** (Matsubara; KMS is in place).
 3. **A4++** spherical harmonics: stages A → B → C → D.
-4. **A6** done except `thm:kato-regularity`; **F4 Tier 2** next if wanted (density cusp from A6 Tier 3, Steiner 1963).
+4. **A6** done, including Kato's theorem and Steiner's density cusp (K1–K6). **F4 Tier 2** next if wanted (ground-state
+   existence and regularity of `ρ` off the nuclei remain).
 5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
    literature check for an elementary proof of the Borland–Dennis inequality.
 6. In parallel: semiclassical-xc Tier 1 (F1); offer E3 to Physlib; then E4 (min–max).
@@ -308,8 +311,8 @@ Hamiltonian is self-adjoint on `H²`, `QM/Schrodinger/Molecular`).
   `Z_k > 0`. Conclusion: `ρ` determines `N = ∫ρ`, the set `{R_k}` (the points where `ρ` is not differentiable) and the
   `Z_k`, hence the molecular Hamiltonian. Cheap; makes the analytic input explicit.
 - **Tier 2 (unconditional).** Discharge the hypotheses for ground states of `molecularHamiltonian`: existence of a
-  ground state (Zhislin, needs HVZ, E4); the cusp condition for the density (Kato 1957, Steiner 1963; A6 Tier 3, E6
-  sphere integrals); real analyticity of `ρ` away from the nuclei (Fournais–Hoffmann-Ostenhof–Hoffmann-Ostenhof–
+  ground state (Zhislin, needs HVZ, E4); the cusp condition for the density (Kato 1957, Steiner 1963; ✅ 2026-12-01,
+  `steiner_cusp`); real analyticity of `ρ` away from the nuclei (Fournais–Hoffmann-Ostenhof–Hoffmann-Ostenhof–
   Sørensen 2004); strict positivity of `ρ` at the nuclei. Research scale, possibly with Physlib.
 Statements go into the blueprint (pending approval) before any Lean work.
 
@@ -352,3 +355,7 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-12-01: Kato regularity K1–K5 done: cut-off Jastrow gauge, Bessel kernel, Young/bootstrap/Hölder, weak solutions,
   C¹ from continuous weak gradients, and Kato's theorem (regularity and cusp conditions) for every molecular eigenfunction.
   K6 (Steiner's density cusp) not started.
+- 2026-12-01: K6 done (approved by Miguel, K6.0 in weighted form). Weighted Young bootstrap gives a uniform local bound
+  for the gauged eigenfunction; cusps survive integration over the other electrons; `steiner_cusp` for every `H²`
+  eigenfunction with distinct nuclei, with no decay hypothesis. The density is the marginal of `|ψ|²`
+  (`integral_mul_oneDensity`, `∫ρ = N∫|ψ|²`).

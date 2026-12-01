@@ -86,6 +86,7 @@ import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol
 import ForMathlib.Analysis.SphericalAverage
+import ForMathlib.Analysis.SphericalAvgIntegral
 import ForMathlib.Analysis.SphericalLaplacian
 import ForMathlib.Analysis.SturmLiouville.Basic
 import ForMathlib.Analysis.SturmLiouville.Eigen
@@ -99,6 +100,7 @@ import ForMathlib.Analysis.SturmLiouville.Oscillation
 import ForMathlib.Analysis.SturmLiouville.Prufer
 import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
+import ForMathlib.Analysis.WeightedBootstrap
 import ForMathlib.Basic.Real.Sign
 import ForMathlib.GroupTheory.Perm.FinPairs
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
