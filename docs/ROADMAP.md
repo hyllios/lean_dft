@@ -169,7 +169,10 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   any space with an orthonormal basis); hydrogen-like atoms are essentially self-adjoint with domain `H²` and bounded
   below (`QM/Schrodinger/{Coulomb,Hydrogen}`). Stage 6: **Kato's theorem** for `N` particles with fixed nuclei and any
   real couplings, via finite sums of Coulomb-type terms (`QM/Schrodinger/Molecular`).
-- E4 ⬜ Min–max principle; HVZ (later).
+- E4 🟡 **HVZ theorem** ✅ 2026-12-02 (no symmetry): `σ_ess(H_N) = [E_{N-1}, ∞)` (`hvz`), with PhyslibAlpha's
+  singular-sequence `essSpectrum`. **Zhislin** (`zhislin`) and **ground states of molecules** for `Σ Z_k > N - 1`
+  (`molecule_ground_state`, with the density properties in `molecule_ground_state_density`). Fermionic version and
+  min–max ⬜. Proposal `hvz-ground-state-2026-12.md`.
 - E5 ⬜ Lieb–Thirring, Lieb–Oxford, Thomas–Fermi (connects to the Lieb–Oxford project).
 - E6 ⬜ Integration on spheres in ℝ³ (semiclassical-xc, A4++) → Mathlib.
 
@@ -361,3 +364,6 @@ Statements go into the blueprint (pending approval) before any Lean work.
   (`integral_mul_oneDensity`, `∫ρ = N∫|ψ|²`).
 - 2026-12-01: D1 done (approved by Miguel): `ρ` is differentiable off the nuclei (`steiner_density`). Positivity of
   `ρ(R_k)` is false for general eigenfunctions (hydrogen 2p) and is deferred to the ground-state work (HVZ/Zhislin).
+- 2026-12-02: HVZ done without symmetry (H1–H7, F1–F3): variational lower bound with a geometric partition, local
+  compactness via the integrable Bessel kernel (no Rellich–Kondrachov), ground states from approximate eigenvectors
+  (no lower semicontinuity), Zhislin by induction, wave packets for the upper inclusion. Fermionic version next.

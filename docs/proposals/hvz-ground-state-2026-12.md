@@ -1,6 +1,7 @@
 # Proposal: variational HVZ and existence of molecular ground states (2026-12-01)
 
-Status: **H1–H7 approved by Miguel 2026-12-01** (no symmetry first, then fermionic). Miguel also chose the full HVZ
+Status: **done without symmetry 2026-12-02** (H1–H7, F1–F3, see `blueprint/src/chapters/hvz.tex`). The fermionic
+version is next. **H1–H7 approved by Miguel 2026-12-01** (no symmetry first, then fermionic). Miguel also chose the full HVZ
 theorem now. Its statements F1–F3 (§1b) were
 **approved by Miguel 2026-12-01**, using PhyslibAlpha's `essSpectrum` by importing that one file.
 

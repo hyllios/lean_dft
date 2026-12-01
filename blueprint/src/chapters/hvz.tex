@@ -127,3 +127,25 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \begin{proof}\leanok
   Theorems~\ref{thm:zhislin} and~\ref{thm:ground-state}, then Theorem~\ref{lem:density-diff}.
 \end{proof}
+
+\begin{theorem}[HVZ, upper inclusion (F2)]\label{thm:hvz-f2}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.exists_weyl_vector,
+    QuantumMechanics.SpaceDQuantumSystem.hvz_upper}\leanok
+  \uses{lem:hvz-split, lem:bottom-spectrum}
+  $[E_{N-1},\infty)\subseteq\sigma_{\mathrm{ess}}(\bar H_N)$.
+\end{theorem}
+\begin{proof}\leanok
+  Take a compactly supported approximate eigenvector $\Phi$ of $\bar H_{N-1}$ at $E_{N-1}$ and multiply it by a wave
+  packet $L^{-3/2}e^{ik\cdot r}h((r-a)/L)$ of the last electron, with $|k|^2/2=\lambda-E_{N-1}$ and $|a|=L^2$. The kinetic
+  defect is $O(1/L)$, the cross potential is $O(1/|a|)$ on the support, and the supports leave every compact set.
+\end{proof}
+
+\begin{theorem}[The HVZ theorem (F3)]\label{thm:hvz}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.hvz}\leanok
+  \uses{thm:hvz-f1, thm:hvz-f2}
+  For the molecular Hamiltonian with $N\ge1$ electrons and fixed nuclei, without symmetry constraint,
+  $\sigma_{\mathrm{ess}}(\bar H_N)=[E_{N-1},\infty)$.
+\end{theorem}
+\begin{proof}\leanok
+  Theorems~\ref{thm:hvz-f1} and~\ref{thm:hvz-f2}.
+\end{proof}

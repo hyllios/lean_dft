@@ -4,11 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Schrodinger.HVZEss
+import QM.Schrodinger.HVZUpper
 import QM.Schrodinger.HVZZhislin
 import QM.Schrodinger.SteinerCusp
 
 /-!
-# Zhislin's theorem and ground states of molecules (H6, H7)
+# The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7)
 
 Stages H6 and H7 of `docs/proposals/hvz-ground-state-2026-12.md`, no symmetry constraint.
 `molEnergy_succ_lt_of_minimizer` (`HVZZhislin`) proves binding from a minimiser of the smaller
@@ -17,6 +18,7 @@ earlier. Induction on the number of electrons removes the hypothesis.
 
 ## Main results
 
+* `hvz`: **the HVZ theorem**, `σ_ess(H_{n+1}) = [E_n, ∞)`.
 * `zhislin`: if `Σ_k Z_k > n`, then `E_{n+1} < E_n`.
 * `molecule_ground_state`: a molecule with `n + 1` electrons and `Σ_k Z_k > n` has a ground state.
 * `molecule_ground_state_density`: its density has Steiner's cusp, is continuous, is differentiable
@@ -28,6 +30,13 @@ open MeasureTheory Set Constants
 namespace QuantumMechanics.SpaceDQuantumSystem
 
 variable {K : ℕ} (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K → ℝ)
+
+/-- **The HVZ theorem** (F3). The essential spectrum of the molecular Hamiltonian with `n + 1`
+electrons, no symmetry constraint, is `[E_n, ∞)`. -/
+theorem hvz (n : ℕ) :
+    PhyslibAlpha.ProbabilisticTheory.QuantumMechanics.Essential.essSpectrum
+      (isSelfAdjoint_molecule R Z (n + 1)) = Ici (molEnergy n R Z) :=
+  Subset.antisymm (essSpectrum_subset_Ici R Z n) fun _ h => hvz_upper R Z n h
 
 /-- **Zhislin's theorem** (H6). If the total nuclear charge exceeds `n`, a molecule binds an
 `(n+1)`-st electron: `E_{n+1} < E_n`. -/
