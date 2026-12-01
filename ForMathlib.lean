@@ -41,6 +41,7 @@ import ForMathlib.Analysis.Fourier.TorusTestCoeff
 import ForMathlib.Analysis.Fourier.TorusTruncatedSymbol
 import ForMathlib.Analysis.Fourier.TorusWeakProduct
 import ForMathlib.Analysis.Hardy
+import ForMathlib.Analysis.InnerProductSpace.BottomSpectrum
 import ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.CompactResolvent
 import ForMathlib.Analysis.InnerProductSpace.FormEigenbasis
@@ -48,6 +49,7 @@ import ForMathlib.Analysis.InnerProductSpace.SpectralEvolution
 import ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit
 import ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes
 import ForMathlib.Analysis.LaplacianCalculus
+import ForMathlib.Analysis.LocalCompact
 import ForMathlib.Analysis.Matrix.HermitianCFC
 import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.RealGram

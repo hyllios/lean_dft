@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-118 modules, 24079 lines.
+120 modules, 24518 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -28,6 +28,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.BesselKernel` | 832 | The Bessel kernel of `-½Δ + λ` |
 | `ForMathlib.Analysis.Hardy` | 533 | Hardy's inequality |
 | `ForMathlib.Analysis.LaplacianCalculus` | 322 | Calculus rules for the Laplacian |
+| `ForMathlib.Analysis.LocalCompact` | 196 | Convolution with an integrable kernel, then localisation, is compact |
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 | `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
@@ -96,6 +97,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.InnerProductSpace.BottomSpectrum` | 243 | The bottom of the form of a self-adjoint operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 196 | Eigenvectors and energy cutoffs for a compact positive inverse |
 | `ForMathlib.Analysis.InnerProductSpace.FormEigenbasis` | 301 | The eigenbasis of a semibounded form with compact domain |
@@ -262,7 +264,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-120 modules, 37794 lines.
+126 modules, 39467 lines.
 
 ### `QM/`
 
@@ -405,6 +407,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Cusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
 | `QM.Schrodinger.DensityCusp` | 784 | The one-electron density and its cusp (K6.1, core) |
 | `QM.Schrodinger.DensityMarginal` | 151 | The one-electron density is the marginal of `\|ψ̃\|²` |
+| `QM.Schrodinger.HVZEnergy` | 128 | The variational ground-state energy (H1) |
+| `QM.Schrodinger.HVZForm` | 274 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
+| `QM.Schrodinger.HVZLocal` | 242 | Local compactness in the domain of the kinetic energy (H4) |
+| `QM.Schrodinger.HVZLower` | 321 | The variational HVZ lower bound (H3) |
+| `QM.Schrodinger.HVZPartition` | 481 | The geometric partition of unity and the variational HVZ lower bound (H3) |
+| `QM.Schrodinger.HVZSplit` | 227 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
@@ -1080,4 +1088,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 162620 lines of Lean.
+Total: 164732 lines of Lean.

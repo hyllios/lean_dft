@@ -13,7 +13,7 @@ import Mathlib.Analysis.Normed.Module.WeakDual
 
 * `exists_subseq_inner_tendsto_of_norm_le` transports sequential Banach–Alaoglu through
   the Riesz isometry. The weak limit retains the radius of the original closed ball.
-  (statement pending approval)
+  (statement approved by Miguel 2026-12-01)
 -/
 
 namespace InnerProductSpace

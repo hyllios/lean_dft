@@ -105,6 +105,11 @@ import QM.Schrodinger.CoulombNull
 import QM.Schrodinger.Cusp
 import QM.Schrodinger.DensityCusp
 import QM.Schrodinger.DensityMarginal
+import QM.Schrodinger.HVZEnergy
+import QM.Schrodinger.HVZForm
+import QM.Schrodinger.HVZLocal
+import QM.Schrodinger.HVZLower
+import QM.Schrodinger.HVZSplit
 import QM.Schrodinger.Hydrogen
 import QM.Schrodinger.JastrowCut
 import QM.Schrodinger.KatoCusp

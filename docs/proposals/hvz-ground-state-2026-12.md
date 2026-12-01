@@ -43,6 +43,14 @@ nonnegative and its kinetic energy is nonnegative, so `H_N ≥ H_{N-1}` (the oth
 `H¹` bound. The low-frequency parts `û_n` are uniformly bounded and uniformly Lipschitz because the supports are bounded,
 so Arzelà–Ascoli (in Mathlib) gives uniform convergence on the frequency ball.
 
+**Implementation note (2026-12-01).** H4 is proved in a weakly-null form for `H²`-bounded sequences,
+`ψ_n ⇀ 0 ⇒ ‖1_B ψ_n‖ → 0`. The proof writes `ψ = G_λ ⋆ (-½Δ + λ)ψ` with the integrable Bessel kernel and uses that
+convolution with an `L¹` kernel followed by a cut-off maps weakly null sequences to norm-null ones. This needs neither
+Fourier analysis on `L²` nor Arzelà–Ascoli. It is all that F1 needs. H5 is then derived from F1 instead of from a
+minimising sequence. Approximate eigenvectors at `E_N` exist by an elementary resolvent argument, and a weak limit of
+them is nonzero because `E_N < E_{N-1} ≤ inf σ_ess`, so it is a ground state. This avoids lower semicontinuity of the
+Coulomb form. The `H¹` subsequence form of H4 is not needed and is not proved.
+
 **H5 (existence of a ground state).** If `E_N^S < E_{N-1}^S`, there is `ψ ∈ D(H_N) ∩ S`, `‖ψ‖ = 1`, with
 `H_N ψ = E_N^S ψ`.
 
@@ -94,6 +102,10 @@ Hamiltonian to `H_{N-1} ⊗ 1 + 1 ⊗ (-½Δ - Σ_k Z_k/|x_N - R_k|) + Σ_j 1/|x
 
 The fermionic version of F1–F3 needs the restriction of `H_N` to the antisymmetric subspace as a self-adjoint operator
 on that subspace. It comes after the no-symmetry version.
+
+**Dependency (2026-12-01).** Weak sequential compactness reuses
+`InnerProductSpace.exists_subseq_inner_tendsto_of_norm_le` (`ForMathlib/Analysis/InnerProductSpace/WeakHilbertLimit.lean`),
+whose statement Miguel approved on 2026-12-01.
 
 ## 2. Decisions for Miguel
 
