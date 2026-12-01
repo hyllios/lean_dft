@@ -101,3 +101,29 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   Approximate eigenvectors at $E_N$ have a weak limit, which is an eigenvector. If it were $0$, $E_N$ would be in the
   essential spectrum, contradicting Theorem~\ref{thm:hvz-f1}.
 \end{proof}
+
+\begin{theorem}[Zhislin's theorem (H6)]\label{thm:zhislin}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.molEnergy_succ_lt_of_minimizer,
+    QuantumMechanics.SpaceDQuantumSystem.molEnergy_one_lt_zero,
+    QuantumMechanics.SpaceDQuantumSystem.zhislin}\leanok
+  \uses{lem:hvz-split, lem:ims, thm:ground-state}
+  If $\sum_kZ_k>N-1$, then $E_N<E_{N-1}$.
+\end{theorem}
+\begin{proof}\leanok
+  Trial function: a ground state of $N-1$ electrons times a wave packet of the last electron in the shell
+  $L<|r|<2L$. The far electron sees net charge $\sum_kZ_k-(N-1)>0$ and gains $-c/L$, while its kinetic energy is
+  $O(1/L^2)$ and the tails of the ground state contribute $o(1/L)$. Induction on $N$ with Theorem~\ref{thm:ground-state}
+  supplies the ground state of $N-1$ electrons.
+\end{proof}
+
+\begin{theorem}[Ground states of molecules (H7)]\label{thm:molecule-ground-state}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state,
+    QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state_density}\leanok
+  \uses{thm:zhislin, thm:ground-state, thm:steiner-cusp, lem:density-diff}
+  A molecule with $N$ electrons and $\sum_kZ_k>N-1$ has a normalised ground state with eigenvalue $E_N$. For distinct
+  nuclei its density is continuous, differentiable off the nuclei, integrates to $N$ and satisfies Steiner's cusp at
+  every nucleus.
+\end{theorem}
+\begin{proof}\leanok
+  Theorems~\ref{thm:zhislin} and~\ref{thm:ground-state}, then Theorem~\ref{lem:density-diff}.
+\end{proof}

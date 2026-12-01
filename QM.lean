@@ -108,10 +108,12 @@ import QM.Schrodinger.DensityMarginal
 import QM.Schrodinger.HVZEnergy
 import QM.Schrodinger.HVZEss
 import QM.Schrodinger.HVZForm
+import QM.Schrodinger.HVZGround
 import QM.Schrodinger.HVZLocal
 import QM.Schrodinger.HVZLower
 import QM.Schrodinger.HVZPartition
 import QM.Schrodinger.HVZSplit
+import QM.Schrodinger.HVZZhislin
 import QM.Schrodinger.Hydrogen
 import QM.Schrodinger.JastrowCut
 import QM.Schrodinger.KatoCusp

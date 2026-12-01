@@ -264,7 +264,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-127 modules, 39800 lines.
+129 modules, 41001 lines.
 
 ### `QM/`
 
@@ -410,10 +410,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZEnergy` | 128 | The variational ground-state energy (H1) |
 | `QM.Schrodinger.HVZEss` | 332 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
 | `QM.Schrodinger.HVZForm` | 274 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
+| `QM.Schrodinger.HVZGround` | 81 | Zhislin's theorem and ground states of molecules (H6, H7) |
 | `QM.Schrodinger.HVZLocal` | 242 | Local compactness in the domain of the kinetic energy (H4) |
 | `QM.Schrodinger.HVZLower` | 321 | The variational HVZ lower bound (H3) |
 | `QM.Schrodinger.HVZPartition` | 482 | The geometric partition of unity and the variational HVZ lower bound (H3) |
 | `QM.Schrodinger.HVZSplit` | 227 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
+| `QM.Schrodinger.HVZZhislin` | 1120 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
@@ -1089,4 +1091,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 165065 lines of Lean.
+Total: 166266 lines of Lean.
