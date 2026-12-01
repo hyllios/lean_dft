@@ -264,7 +264,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-126 modules, 39468 lines.
+127 modules, 39800 lines.
 
 ### `QM/`
 
@@ -408,6 +408,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.DensityCusp` | 784 | The one-electron density and its cusp (K6.1, core) |
 | `QM.Schrodinger.DensityMarginal` | 151 | The one-electron density is the marginal of `\|ψ̃\|²` |
 | `QM.Schrodinger.HVZEnergy` | 128 | The variational ground-state energy (H1) |
+| `QM.Schrodinger.HVZEss` | 332 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
 | `QM.Schrodinger.HVZForm` | 274 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
 | `QM.Schrodinger.HVZLocal` | 242 | Local compactness in the domain of the kinetic energy (H4) |
 | `QM.Schrodinger.HVZLower` | 321 | The variational HVZ lower bound (H3) |
@@ -1088,4 +1089,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 164733 lines of Lean.
+Total: 165065 lines of Lean.

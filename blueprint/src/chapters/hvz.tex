@@ -80,3 +80,24 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   Lemma~\ref{lem:hvz-fibre} to each $J_S\psi$. The IMS error is $O(1/R_0^2)$ and the attraction of electron $i$ is
   $O(1/R_0)$.
 \end{proof}
+
+\begin{theorem}[HVZ, lower inclusion (F1)]\label{thm:hvz-f1}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.isSelfAdjoint_molecule,
+    QuantumMechanics.SpaceDQuantumSystem.essSpectrum_subset_Ici}\leanok
+  \uses{thm:hvz-lower, lem:local-compact}
+  $\sigma_{\mathrm{ess}}(\bar H_N)\subseteq[E_{N-1},\infty)$, with $\sigma_{\mathrm{ess}}$ defined by singular sequences.
+\end{theorem}
+\begin{proof}\leanok
+  Replace a singular sequence by Schwartz functions close in graph norm. Theorem~\ref{thm:hvz-lower} and
+  Lemma~\ref{lem:local-compact} give $\lambda\ge E_{N-1}-\varepsilon$ for every $\varepsilon$.
+\end{proof}
+
+\begin{theorem}[Existence of a ground state (H5)]\label{thm:ground-state}
+  \lean{QuantumMechanics.SpaceDQuantumSystem.exists_ground_state}\leanok
+  \uses{thm:hvz-f1, lem:bottom-spectrum}
+  If $E_N<E_{N-1}$, there is a normalised $\psi\in D(\bar H_N)$ with $\bar H_N\psi=E_N\psi$.
+\end{theorem}
+\begin{proof}\leanok
+  Approximate eigenvectors at $E_N$ have a weak limit, which is an eigenvector. If it were $0$, $E_N$ would be in the
+  essential spectrum, contradicting Theorem~\ref{thm:hvz-f1}.
+\end{proof}

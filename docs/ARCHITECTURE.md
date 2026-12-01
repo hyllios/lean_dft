@@ -17,7 +17,8 @@ ForMathlib  ←  QM  ←  DFT
 | `QM` | Generic quantum mechanics and many-body theory, not specific to DFT. Basic QM (expectation values, variances, uncertainty, unbounded operators) comes from Physlib (`QM/Basic.lean`). | Mathlib, Physlib, ForMathlib | Physlib (via PhyslibAlpha) |
 | `DFT` | Density-functional theory: `DFT/Lattice`, `DFT/Scope`, `DFT/Continuum`. | all of the above | — |
 
-`PhyslibAlpha` (unreviewed) must not be imported. The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
+`PhyslibAlpha` (unreviewed) must not be imported, except the modules Miguel approved, listed in
+`PHYSLIB_ALPHA_ALLOWED` in `scripts/check_layers.py` (currently only `EssentialSpectrum.Defs`, for HVZ). The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
 module of their library; they are maintained with `lake exe mk_all` and checked in CI.
 
 Code moved into `ForMathlib`/`QM` from `DFT` takes the namespace of the object it is about (Mathlib's where one

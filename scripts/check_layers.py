@@ -3,13 +3,18 @@
 
 Rules (see docs/ARCHITECTURE.md):
   1. Library order ForMathlib <- QM <- DFT: a module may not import a library that comes after its own.
-     PhyslibAlpha (unreviewed) may not be imported at all.
+     PhyslibAlpha (unreviewed) may not be imported, except the modules in PHYSLIB_ALPHA_ALLOWED.
   2. Folder DAG: let the folder of a module be its parent directory. The folder-level import graph must
      have no cycles (a folder may import itself and other folders, but never in a loop).
 Exit code 1 on violations unless --report-only.
 """
 import os, sys, collections
 LIBS = ['ForMathlib', 'QM', 'DFT']
+# Unreviewed PhyslibAlpha modules that may be imported, each by Miguel's explicit approval.
+PHYSLIB_ALPHA_ALLOWED = {
+    # The essential spectrum via singular sequences, for the HVZ theorem (approved 2026-12-01).
+    'PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.EssentialSpectrum.Defs',
+}
 ROOT = os.environ.get('LAYERS_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 report_only = '--report-only' in sys.argv
 
@@ -34,7 +39,7 @@ for m, imps in mods.items():
     lm = LIBS.index(m.split('.')[0])
     for i in imps:
         top = i.split('.')[0]
-        if top == 'PhyslibAlpha':
+        if top == 'PhyslibAlpha' and i not in PHYSLIB_ALPHA_ALLOWED:
             errors.append(f'{m} imports unreviewed PhyslibAlpha module {i}')
         if top in LIBS and LIBS.index(top) > lm:
             errors.append(f'library order: {m} ({LIBS[lm]}) imports {i} ({top})')

@@ -18,7 +18,8 @@ The architecture is described in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM` | generic quantum mechanics and many-body theory (not specific to DFT) | Mathlib, Physlib, ForMathlib |
 | `DFT` | density-functional theory proper | all of the above |
 
-- `PhyslibAlpha` (unreviewed) must not be imported.
+- `PhyslibAlpha` (unreviewed) must not be imported, except the modules Miguel approved, listed in
+  `PHYSLIB_ALPHA_ALLOWED` in `scripts/check_layers.py`.
 - Folders inside a library must not import each other in a cycle. If you need something from a "later" folder, the
   thing you need is in the wrong place: move it down.
 - Namespaces of *new* code follow folders (`DFT.Lattice.HK`, `QM.ManyBody`, ...); new `ForMathlib` code uses the Mathlib

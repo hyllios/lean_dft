@@ -106,6 +106,7 @@ import QM.Schrodinger.Cusp
 import QM.Schrodinger.DensityCusp
 import QM.Schrodinger.DensityMarginal
 import QM.Schrodinger.HVZEnergy
+import QM.Schrodinger.HVZEss
 import QM.Schrodinger.HVZForm
 import QM.Schrodinger.HVZLocal
 import QM.Schrodinger.HVZLower
