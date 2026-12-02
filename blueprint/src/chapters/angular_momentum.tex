@@ -293,3 +293,113 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
   $x_ap_b-x_bp_a$ the terms $x_ax_bp-x_bx_ap$ cancel. A complex polynomial that vanishes on $\mathbb R^3$ is zero, and
   $G\ne0$, so $p\mapsto pG$ is injective. The rest is transported from Theorem~\ref{thm:orbital-L}.
 \end{proof}
+
+\section{Spherical harmonics}
+
+% A4++ stages A-D statements approved by Miguel 2026-11-26 (and on the arena board, T31).
+\begin{definition}[Unit sphere, restriction, and spherical harmonics]\label{def:spherical-harmonics}
+  \lean{QM.AngularMomentum.SphericalHarmonics.S2, QM.AngularMomentum.SphericalHarmonics.σ,
+    QM.AngularMomentum.SphericalHarmonics.sphRestrict,
+    QM.AngularMomentum.SphericalHarmonics.sphRestrict_apply,
+    QM.AngularMomentum.SphericalHarmonics.sphericalHarmonics}\leanok
+  \uses{def:orbital-L}
+  Let $S^2=\{\omega\in\mathbb R^3:\|\omega\|=1\}$ with the unnormalised surface area measure
+  $\sigma=\operatorname{volume}.\operatorname{toSphere}$. The restriction map
+  $\operatorname{sphRestrict}:\mathbb C[x,y,z]\to C(S^2,\mathbb C)$ evaluates a polynomial on $S^2$, and the
+  degree-$l$ spherical harmonics are $\mathcal Y_l=\operatorname{sphRestrict}(\mathcal H_l)\le C(S^2,\mathbb C)$.
+\end{definition}
+
+\begin{theorem}[Surface area, injectivity, and dimension]\label{thm:spherical-harmonics-dim}
+  \lean{ForMathlib.toSphere_univ_euclidean_fin_three,
+    QM.AngularMomentum.SphericalHarmonics.σ_univ,
+    QM.AngularMomentum.SphericalHarmonics.sphRestrict_injOn_homogeneous,
+    QM.AngularMomentum.SphericalHarmonics.finrank_sphericalHarmonics}\leanok
+  \uses{def:spherical-harmonics, thm:orbital-L}
+  $\sigma(S^2)=4\pi$. On homogeneous polynomials of degree $l$, $\operatorname{sphRestrict}$ is injective, so
+  $\dim_{\mathbb C}\mathcal Y_l=2l+1$.
+\end{theorem}
+\begin{proof}\leanok
+  $\sigma(S^2)=3\operatorname{vol}(B_1(0))=3\cdot\tfrac{4\pi}{3}=4\pi$. A homogeneous polynomial $p$ of degree $l$
+  vanishing on $S^2$ satisfies $p(r\omega)=r^l p(\omega)=0$ on all of $\mathbb R^3$, hence $p=0$. Transporting
+  $\dim\mathcal H_l=2l+1$ gives $\dim\mathcal Y_l=2l+1$.
+\end{proof}
+
+\begin{theorem}[Orthogonality on $S^2$]\label{thm:spherical-harmonics-ortho}
+  \lean{QM.AngularMomentum.SphericalHarmonics.inner_gaussPoly_eq_radial_mul_sphere,
+    QM.AngularMomentum.SphericalHarmonics.harmonic_sphere_orthogonal,
+    QM.AngularMomentum.SphericalHarmonics.Lz_eigen_sphere_orthogonal,
+    QM.AngularMomentum.SphericalHarmonics.sphere_inner_Lp_eq_Lm,
+    QM.AngularMomentum.SphericalHarmonics.sphere_inner_Lm_eq_Lp}\leanok
+  \uses{thm:spherical-harmonics-dim, thm:orbital-L-schwartz}
+  For $p\in\mathcal H_l$ and $q\in\mathcal H_{l'}$, if $l\ne l'$, or if $L_z p=mp$ and $L_z q=m'q$ with
+  $m\ne m'$, then $\int_{S^2}\overline{p(\omega)}\,q(\omega)\,d\sigma(\omega)=0$. Moreover $L_+$ and $L_-$
+  are formal adjoints on $\mathcal H_l$ with respect to the $L^2(S^2,\sigma)$ inner product.
+\end{theorem}
+\begin{proof}\leanok
+  In polar coordinates $\langle pG,qG\rangle_{L^2(\mathbb R^3)}=\bigl(\int_0^\infty r^{l+l'+2}e^{-r^2}\,dr\bigr)
+  \int_{S^2}\overline p\,q\,d\sigma$, with strictly positive radial factor. Symmetry of Physlib's $\mathbf L^2$,
+  $\mathbf L_x$, $\mathbf L_y$, $\mathbf L_z$ on Schwartz space therefore descends directly to $S^2$.
+\end{proof}
+
+\begin{definition}[Associated Legendre functions]\label{def:assoc-legendre}
+  \lean{ForMathlib.assocLegendre, ForMathlib.assocLegendre_eq_polyDeriv,
+    ForMathlib.assocLegendre_rodrigues, ForMathlib.assocLegendre_neg,
+    ForMathlib.assocLegendre_of_lt, ForMathlib.rodrigues_poly_identity}\leanok
+  For $0\le k\le l$ and $u\in\mathbb R$, Rodrigues' formula with the Condon--Shortley phase defines
+  $P_l^k(u)=\frac{(-1)^k}{2^l l!}(\sqrt{1-u^2})^k\frac{d^{l+k}}{du^{l+k}}(u^2-1)^l$,
+  $P_l^{-k}(u)=(-1)^k\frac{(l-k)!}{(l+k)!}P_l^k(u)$, and $P_l^m(u)=0$ for $|m|>l$.
+\end{definition}
+
+\begin{theorem}[Explicit spherical harmonics $Y_l^m$]\label{thm:ylm-explicit}
+  \lean{ForMathlib.integral_pow_xy_toSphere,
+    QM.AngularMomentum.SphericalHarmonics.sphPoint,
+    QM.AngularMomentum.SphericalHarmonics.sphPoint_apply_zero,
+    QM.AngularMomentum.SphericalHarmonics.sphPoint_apply_one,
+    QM.AngularMomentum.SphericalHarmonics.sphPoint_apply_two,
+    QM.AngularMomentum.SphericalHarmonics.Ylm,
+    QM.AngularMomentum.SphericalHarmonics.Ylm_mem_harmonic,
+    QM.AngularMomentum.SphericalHarmonics.Ylm_of_lt,
+    QM.AngularMomentum.SphericalHarmonics.Lz_Ylm,
+    QM.AngularMomentum.SphericalHarmonics.Lp_Ylm,
+    QM.AngularMomentum.SphericalHarmonics.Lm_Ylm,
+    QM.AngularMomentum.SphericalHarmonics.Ylm_spherical,
+    QM.AngularMomentum.SphericalHarmonics.Ylm_orthonormal}\leanok
+  \uses{def:assoc-legendre, thm:spherical-harmonics-ortho}
+  With $\operatorname{sphPoint}(\theta,\varphi)=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)\in S^2$,
+  there exist solid harmonic polynomials $Y_l^m\in\mathcal H_l$ (vanishing for $|m|>l$) satisfying
+  $L_z Y_l^m=m Y_l^m$, $L_\pm Y_l^m=\sqrt{(l\mp m)(l\pm m+1)}\,Y_l^{m\pm1}$ for $|m|\le l$, the spherical-coordinate
+  formula $Y_l^m(\theta,\varphi)=\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,e^{im\varphi}$ on
+  $0\le\theta\le\pi$, and exact orthonormality $\int_{S^2}\overline{Y_l^m}\,Y_{l'}^{m'}\,d\sigma=\delta_{l,l'}\delta_{m,m'}$.
+\end{theorem}
+\begin{proof}\leanok
+  Define $Y_l^m=\frac{(-1)^l}{2^l l!}\sqrt{\frac{2l+1}{4\pi}\frac{(l+m)!}{(l-m)!}}\,L_-^{l-m}(x+iy)^l$ for $|m|\le l$.
+  The su(2) ladder relations give $L_z,L_+,L_-$. In spherical coordinates $L_-=e^{-i\varphi}(-\partial_\theta+i\cot\theta\,\partial_\varphi)$,
+  so induction on $k$ evaluates $L_-^k(x+iy)^l$ to $(\sin\theta)^{k-l}\frac{d^k}{du^k}(1-u^2)^l\,e^{i(l-k)\varphi}$ on
+  $(0,\pi)$; Leibniz's rule on $(X-1)^l(X+1)^l$ matches $k=l-m$ with $k=l+m$, and continuity extends to $[0,\pi]$.
+  The Gaussian integral $\int_{\mathbb R^3}(x^2+y^2)^l e^{-|x|^2}\,dx$ evaluated in Cartesian and polar coordinates gives
+  $\int_{S^2}(x^2+y^2)^l\,d\sigma=4\pi\frac{4^l(l!)^2}{(2l+1)!}$, fixing $\|Y_l^l\|_{L^2(S^2)}=1$, and ladder adjointness
+  propagates unit norm to all $|m|\le l$.
+\end{proof}
+
+\begin{theorem}[Fischer decomposition and completeness in $L^2(S^2,\sigma)$]\label{thm:ylm-completeness}
+  \lean{MvPolynomial.rSq, MvPolynomial.fischer_disjoint, MvPolynomial.fischer_sup,
+    QM.AngularMomentum.SphericalHarmonics.YlmIdx,
+    QM.AngularMomentum.SphericalHarmonics.SphereL2,
+    QM.AngularMomentum.SphericalHarmonics.toSphereL2,
+    QM.AngularMomentum.SphericalHarmonics.toSphereL2_ae,
+    QM.AngularMomentum.SphericalHarmonics.YlmL2,
+    QM.AngularMomentum.SphericalHarmonics.Ylm_hilbertBasis,
+    QM.AngularMomentum.SphericalHarmonics.Ylm_hilbertBasis_apply}\leanok
+  \uses{thm:ylm-explicit}
+  For every $n\in\mathbb N$, the space of homogeneous polynomials of degree $n+2$ in $\mathbb C[x,y,z]$ splits as
+  $P_{n+2}=\mathcal H_{n+2}\oplus r^2 P_n$. Consequently $\{Y_l^m : l\in\mathbb N,\,|m|\le l\}$ forms a Hilbert basis
+  of $L^2(S^2,\sigma)$.
+\end{theorem}
+\begin{proof}\leanok
+  With respect to the Fischer Hermitian form $\langle p,q\rangle_F=\sum_\alpha\alpha!\,\overline{p_\alpha}q_\alpha$,
+  multiplication by $r^2$ is the adjoint of $\Delta$, giving $\mathcal H_{n+2}\cap r^2 P_n=\{0\}$; rank--nullity of
+  $\Delta:P_{n+2}\to P_n$ and injectivity of multiplication by $r^2$ give $P_{n+2}=\mathcal H_{n+2}\oplus r^2 P_n$.
+  Since $r^2=1$ on $S^2$, every polynomial restriction lies in $\operatorname{span}\{Y_l^m\}$. Polynomial restrictions
+  form a point-separating $*$-subalgebra of $C(S^2,\mathbb C)$, hence dense by complex Stone--Weierstrass, and
+  $C(S^2,\mathbb C)$ is dense in $L^2(S^2,\sigma)$.
+\end{proof}

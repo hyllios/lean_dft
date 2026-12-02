@@ -5,12 +5,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-120 modules, 24518 lines.
+123 modules, 25369 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Algebra.MvPolynomial.Fischer` | 273 | Fischer decomposition of homogeneous polynomials in three variables |
 | `ForMathlib.Algebra.MvPolynomial.Harmonic` | 198 | Harmonic polynomials |
 | `ForMathlib.Algebra.MvPolynomial.RationalFunctions` | 148 | Rational functions on generic points and simultaneous non-vanishing |
 
@@ -31,6 +32,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.LocalCompact` | 196 | Convolution with an integrable kernel, then localisation, is compact |
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 | `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
+| `ForMathlib.Analysis.SphereIntegral` | 277 | Integrals on the unit 2-sphere in `ℝ³` |
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
 | `ForMathlib.Analysis.SphericalAvgIntegral` | 201 | Spherical averages of parametric integrals |
 | `ForMathlib.Analysis.SphericalLaplacian` | 489 | The Laplacian commutes with spherical averages |
@@ -167,6 +169,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Analysis.SpecialFunctions.Boltzmann` | 155 | Boltzmann weights: the classical Gibbs inequality and the zero-temperature limit |
 | `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 670 | Elementary real and complex inequalities |
+| `ForMathlib.Analysis.SpecialFunctions.Legendre` | 301 | Associated Legendre functions (Rodrigues formula, Condon–Shortley phase) |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
 
@@ -264,7 +267,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-130 modules, 42042 lines.
+134 modules, 43767 lines.
 
 ### `QM/`
 
@@ -288,6 +291,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.AngularMomentum.SixJ` | 913 | Recoupling of three angular momenta and the 6j symbols |
 | `QM.AngularMomentum.SpinRep` | 356 | The spin-`j` representation |
 | `QM.AngularMomentum.ThreeJ` | 364 | Wigner 3j symbols |
+
+### `QM/AngularMomentum/SphericalHarmonics/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.AngularMomentum.SphericalHarmonics.Completeness` | 289 | Completeness of the spherical harmonics in `L²(S², σ)` |
+| `QM.AngularMomentum.SphericalHarmonics.Explicit` | 980 | Explicit spherical harmonics `Y_{l,m}` (Condon–Shortley phase) |
+| `QM.AngularMomentum.SphericalHarmonics.Orthogonality` | 226 | `L²(S², σ)` orthogonality of spherical harmonics |
+| `QM.AngularMomentum.SphericalHarmonics.Restriction` | 230 | Restriction of harmonic polynomials to the unit 2-sphere `S²` |
 
 ### `QM/Finite/`
 
@@ -1092,4 +1104,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 167307 lines of Lean.
+Total: 169883 lines of Lean.

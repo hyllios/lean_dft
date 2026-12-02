@@ -8,6 +8,10 @@ import QM.AngularMomentum.Orbital
 import QM.AngularMomentum.Recoupling
 import QM.AngularMomentum.Schwartz
 import QM.AngularMomentum.SixJ
+import QM.AngularMomentum.SphericalHarmonics.Completeness
+import QM.AngularMomentum.SphericalHarmonics.Explicit
+import QM.AngularMomentum.SphericalHarmonics.Orthogonality
+import QM.AngularMomentum.SphericalHarmonics.Restriction
 import QM.AngularMomentum.SpinRep
 import QM.AngularMomentum.ThreeJ
 import QM.Basic

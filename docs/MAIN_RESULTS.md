@@ -102,3 +102,12 @@ H² eigenfunction of the molecular Hamiltonian satisfies the nuclear and electro
 | `QuantumMechanics.SpaceDQuantumSystem.hvz` | yes |
 | `QuantumMechanics.SpaceDQuantumSystem.zhislin` | yes |
 | `QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state` | yes |
+| `ForMathlib.toSphere_univ_euclidean_fin_three` | yes |
+| `ForMathlib.integral_pow_xy_toSphere` | yes |
+| `ForMathlib.assocLegendre_rodrigues` | yes |
+| `QM.AngularMomentum.SphericalHarmonics.finrank_sphericalHarmonics` | yes |
+| `QM.AngularMomentum.SphericalHarmonics.harmonic_sphere_orthogonal` | yes |
+| `QM.AngularMomentum.SphericalHarmonics.Lz_eigen_sphere_orthogonal` | yes |
+| `QM.AngularMomentum.SphericalHarmonics.Ylm_spherical` | yes |
+| `QM.AngularMomentum.SphericalHarmonics.Ylm_orthonormal` | yes |
+| `QM.AngularMomentum.SphericalHarmonics.Ylm_hilbertBasis` | yes |
