@@ -1,3 +1,4 @@
+import ForMathlib.Algebra.MvPolynomial.Fischer
 import ForMathlib.Algebra.MvPolynomial.Harmonic
 import ForMathlib.Algebra.MvPolynomial.RationalFunctions
 import ForMathlib.Algebra.Order.Quadratic
@@ -85,8 +86,10 @@ import ForMathlib.Analysis.Sobolev.Weak
 import ForMathlib.Analysis.Sobolev.WeakRn
 import ForMathlib.Analysis.SpecialFunctions.Boltzmann
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
+import ForMathlib.Analysis.SpecialFunctions.Legendre
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol
+import ForMathlib.Analysis.SphereIntegral
 import ForMathlib.Analysis.SphericalAverage
 import ForMathlib.Analysis.SphericalAvgIntegral
 import ForMathlib.Analysis.SphericalLaplacian
