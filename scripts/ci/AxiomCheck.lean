@@ -9,7 +9,7 @@ Every declaration *defined in a module of this repository* (module name starting
 whatever its namespace) may depend only on `propext`, `Classical.choice` and `Quot.sound`.
 A `sorry` shows up as `sorryAx` and fails the audit. Declarations in the file being checked are included too.
 
-Run via `scripts/check_axioms.sh`; `scripts/test_axiom_check.sh` checks that the audit itself works.
+Run via `scripts/ci/check_axioms.sh`; `scripts/ci/test_axiom_check.sh` checks that the audit itself works.
 -/
 
 open Lean Elab Command

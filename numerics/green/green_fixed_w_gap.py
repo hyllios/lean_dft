@@ -30,7 +30,7 @@ Findings (2026-11-29):
   * At exactly gapless points with a degenerate ground level the equal-weight G jumps as h moves, so local
     searches there are ill-posed; not analysed further.
 
-Usage: python3 scripts/green_fixed_w_gap.py [--global]   (the global search takes ~15 min)
+Usage: python3 numerics/green/green_fixed_w_gap.py [--global]   (the global search takes ~15 min)
 """
 import sys
 

@@ -36,7 +36,7 @@ into the open, drops one, or refutes a draft statement.
   number-conserving `H`, `Σ(z) = G₀⁻¹ - G⁻¹` is independent of `z`; any approximation with a dynamical
   self-energy (GW included) gives a non-representable `G` for a pure state. Ensembles have at most four poles.
   `QM.Green.selfEnergy_static_of_pure`, `not_isNRepGreenPure_of_dynamic`, `isNRepGreen_two_mode_four_poles`.
-  Numerically (`scripts/gw_hubbard_atom.py`) self-consistent GW for the half-filled atom converges to a
+  Numerically (`numerics/green/gw_hubbard_atom.py`) self-consistent GW for the half-filled atom converges to a
   Herglotz `G` with about five poles (exact: two), its undamped iteration oscillates above `U β ≈ 20`, and it
   has a further, non-Herglotz fixed point: the one-point-model phenomena, in a representable model.
 - **N-representability does not repair conserving approximations; the interaction-dependent second moment
@@ -44,7 +44,7 @@ into the open, drops one, or refutes a draft statement.
   to Herglotz, metallic Green's functions with 4–5 poles (exact: 2); projecting onto the representable set at
   each step lands next to the same wrong solution. The exact second-order coefficient of the self-energy,
   `Σ₂ = U² n(1-n)`, is met by GW and second Born (within ~4%) but missed by the T-matrix (~40%).
-  `QM.Green.tendsto_selfEnergy_second`, `tendsto_selfEnergy_hubH_eps_second`, `scripts/gw_hubbard_atom.py`.
+  `QM.Green.tendsto_selfEnergy_second`, `tendsto_selfEnergy_hubH_eps_second`, `numerics/green/gw_hubbard_atom.py`.
 - **The Herglotz and sum-rule conditions are not sufficient for N-representability, even for two modes.**
   `¼ Σ_{x ∈ {0,1,2,10}} (z - x)⁻¹ · 1` has four poles with positive semidefinite weights adding up to `1` but is
   not the Green's function of any two-mode one-particle ensemble. The complete condition pairs the poles
@@ -60,20 +60,20 @@ into the open, drops one, or refutes a draft statement.
 - **Repulsion does not guarantee the charge gap that C.1 needs.** The 4-site Hubbard ring with `U = 2`, `N = 3` has
   `E_4 + E_2 - 2E_3 = -0.037` (pair binding). Adding `ε Σ_{i<j} n_i n_j` shifts this by exactly `ε`, so even a strictly
   repulsive interaction (`ε = 0.01`) can leave particle and hole poles interleaved. For generic random repulsive `V` on
-  `M ≤ 6` modes the gap stayed above the lowest pair eigenvalue of `V`. `scripts/green_fixed_w_gap.py`.
+  `M ≤ 6` modes the gap stayed above the lowest pair eigenvalue of `V`. `numerics/green/green_fixed_w_gap.py`.
 - **Representability tests separate approximations that agree on Herglotz.** On the asymmetric Hubbard dimer,
   one-shot 2B, GW and T-matrix are all Herglotz, with four poles and an exact particle-number cut. But all three
   fail the inversion `h = M₁ - Σ_HF[γ]` (B.1), because the `γ` under their poles is not the `γ` of their static
-  part. GW and T-matrix also fail `diag Σ₂ = U² n(1-n)` (D) even when symmetric. `scripts/green_hubbard_dimer.py`.
+  part. GW and T-matrix also fail `diag Σ₂ = U² n(1-n)` (D) even when symmetric. `numerics/green/green_hubbard_dimer.py`.
 - **Self-consistency buys representability, not accuracy.** On the Hubbard dimer, self-consistent 2B, GW and
   T-matrix satisfy the inversion `h = M₁ - Σ_HF[γ]` (B.1) exactly, and their one-shot versions violate it when
   the dimer is asymmetric. Yet one-shot 2B on Hartree–Fock is exact for the symmetric dimer, and self-consistency
-  moves 2B and GW away from the exact `G` (and over-polarizes the density). `scripts/green_dimer_selfconsistent.py`.
+  moves 2B and GW away from the exact `G` (and over-polarizes the density). `numerics/green/green_dimer_selfconsistent.py`.
 - **Beyond the gap, `G` pins down `h` only through fragile coincidences.** For pole-separated ensembles,
   `γᵀ` is the sum of residues over the hole poles, so `h` is unique when only one set of poles has residue
   trace `N` (`eq_of_pole_separated_unique`). On the non-convex Hubbard ring this holds, but with a margin of
   ~1e-8: many poles carry residues of trace 1e-8–1e-3, so other pole sets come within 1e-6 of `N`.
-  `scripts/green_uniqueness.py`.
+  `numerics/green/green_uniqueness.py`.
 - **The second moment repairs what the residue traces cannot.** For on-site interactions without partner
   coherence, `diag Σ₂ = U² n(1-n)` involves only densities (`sigma2_onsite_diag`). On the non-convex ring, all
   10–17 alternative hole sets per sample that match the trace `N` within 1e-6 violate it, while the true set

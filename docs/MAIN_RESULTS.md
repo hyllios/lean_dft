@@ -2,7 +2,7 @@
 
 The declarations listed here are the main results of the repository. Rules (`AGENTS.md` §4):
 
-- every name listed here must exist (checked by `scripts/check_main_results.py`, enforcing);
+- every name listed here must exist (checked by `scripts/ci/check_main_results.py`, enforcing);
 - every name listed here must be referenced in the blueprint with `\lean{...}` (same script with `--strict`, enforcing);
 - changing the *statement* of a listed result needs explicit approval by Miguel.
 

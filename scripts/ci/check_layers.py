@@ -9,13 +9,15 @@ Rules (see docs/ARCHITECTURE.md):
 Exit code 1 on violations unless --report-only.
 """
 import os, sys, collections
+from pathlib import Path
+
 LIBS = ['ForMathlib', 'QM', 'DFT']
 # Unreviewed PhyslibAlpha modules that may be imported, each by Miguel's explicit approval.
 PHYSLIB_ALPHA_ALLOWED = {
     # The essential spectrum via singular sequences, for the HVZ theorem (approved 2026-12-01).
     'PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.EssentialSpectrum.Defs',
 }
-ROOT = os.environ.get('LAYERS_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get('LAYERS_ROOT') or Path(__file__).resolve().parents[2]
 report_only = '--report-only' in sys.argv
 
 mods = {}

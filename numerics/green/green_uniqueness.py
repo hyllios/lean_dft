@@ -30,7 +30,7 @@ Findings (2026-11-29, six non-convex samples, gap -0.008 to -0.024):
     satisfies to 1e-15. The matrix-level condition D removes the near-coincidences that the traces cannot. (The
     Lean statement is for single eigenstates; the ensemble version follows from the same moments.)
 
-Usage: python3 scripts/green_uniqueness.py   (~5 min)
+Usage: python3 numerics/green/green_uniqueness.py   (~5 min)
 """
 import importlib.util
 import itertools

@@ -6,7 +6,9 @@ usage: check_main_results.py [--strict] [--list FILE]
   --strict     also fail if a listed name is not referenced by a \\lean{...} in blueprint/src
 """
 import os, re, sys, glob
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
 table = open(os.path.join(ROOT, 'docs', 'MAIN_RESULTS.md'), encoding='utf-8').read()
 table = table.split('## Names in the README that no longer exist')[0]
 names = re.findall(r'^\| `((?:DFT|QM|ForMathlib|SchwartzMap|QuantumMechanics|LinearPMap)\.[^`]+)` \|', table,

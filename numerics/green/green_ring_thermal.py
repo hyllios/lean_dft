@@ -2,7 +2,7 @@
 (exploration, not a CI check).
 
 Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`) §5g (B4.9/B4.10, L.1-L.3), Lean
-QM/Green/Thermal.lean and QM/Green/LocalGreen.lean; scripts/green_dimer_selfconsistent.py (the same
+QM/Green/Thermal.lean and QM/Green/LocalGreen.lean; numerics/green/green_dimer_selfconsistent.py (the same
 approximations on the dimer, conventions checked there against pole formulas).
 
 Setting: L-site ring, h = -t (nearest neighbours) + diag(eps), on-site U, spin-restricted, grand canonical at
@@ -34,7 +34,7 @@ scheme equals the exact G to 4e-15, HF errors scale as U^2 and one-shot 2B error
     schemes satisfy B.1 to 1e-9), but errors 5-10x smaller (rt 0.007-0.21). The 4-site ring at half filling is
     special: its HF levels k = +-pi/2 are degenerate at the Fermi level, which makes it strongly correlated.
 
-Usage: python3 scripts/green_ring_thermal.py [L] [--nofit]   (L = 6 with fits takes hours; use --nofit)
+Usage: python3 numerics/green/green_ring_thermal.py [L] [--nofit]   (L = 6 with fits takes hours; use --nofit)
 """
 import itertools
 import sys

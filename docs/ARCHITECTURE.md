@@ -1,7 +1,7 @@
 # Architecture of lean_dft
 
 The repository holds three Lean libraries, strictly layered. The layering is checked in CI by
-`scripts/check_layers.py`: no import may go against the library order below, and inside a library no two folders may
+`scripts/ci/check_layers.py`: no import may go against the library order below, and inside a library no two folders may
 import each other, directly or through a loop. Rules for contributors are in [`AGENTS.md`](AGENTS.md); plans in
 [`ROADMAP.md`](ROADMAP.md); every module with a one-line summary in [`MODULES.md`](MODULES.md) (generated).
 
@@ -18,7 +18,7 @@ ForMathlib  ←  QM  ←  DFT
 | `DFT` | Density-functional theory: `DFT/Lattice`, `DFT/Scope`, `DFT/Continuum`. | all of the above | — |
 
 `PhyslibAlpha` (unreviewed) must not be imported, except the modules Miguel approved, listed in
-`PHYSLIB_ALPHA_ALLOWED` in `scripts/check_layers.py` (currently only `EssentialSpectrum.Defs`, for HVZ). The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
+`PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py` (currently only `EssentialSpectrum.Defs`, for HVZ). The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
 module of their library; they are maintained with `lake exe mk_all` and checked in CI.
 
 Code moved into `ForMathlib`/`QM` from `DFT` takes the namespace of the object it is about (Mathlib's where one
@@ -166,19 +166,19 @@ file up. Never import upwards.
 3. Otherwise → `DFT/…`, in the lowest folder whose material it needs. Infrastructure shared by Dirichlet and Neumann
    walls goes into `Line/H1` and is stated for a test class `𝒯`.
 
-After adding a file: `lake exe mk_all`, then `python3 scripts/gen_module_index.py` (regenerates `MODULES.md`).
+After adding a file: `lake exe mk_all`, then `python3 scripts/ci/gen_module_index.py` (regenerates `MODULES.md`).
 
 ## Checks (all run in CI, see `.github/workflows/blueprint.yml`)
 
 | Check | Command |
 |---|---|
 | Build, root files import every module | `lake build ForMathlib QM DFT` (on the shared host: `LEAN_NUM_THREADS=16`); `mk_all-check` |
-| Axiom audit + self-test | `scripts/check_axioms.sh`, `scripts/test_axiom_check.sh` |
-| Hygiene (forbidden constructs, duplicate names, heartbeat reasons, module docstrings) | `python3 scripts/check_hygiene.py --strict` |
-| Generated files reproducible | `scripts/check_generated.sh` |
-| Layering | `python3 scripts/check_layers.py` |
-| Module index up to date | `python3 scripts/gen_module_index.py --check` |
-| Main results exist and are in the blueprint | `python3 scripts/check_main_results.py --strict --list f`, `lake exe checkdecls f` |
+| Axiom audit + self-test | `scripts/ci/check_axioms.sh`, `scripts/ci/test_axiom_check.sh` |
+| Hygiene (forbidden constructs, duplicate names, heartbeat reasons, module docstrings) | `python3 scripts/ci/check_hygiene.py --strict` |
+| Generated files reproducible | `scripts/ci/check_generated.sh` |
+| Layering | `python3 scripts/ci/check_layers.py` |
+| Module index up to date | `python3 scripts/ci/gen_module_index.py --check` |
+| Main results exist and are in the blueprint | `python3 scripts/ci/check_main_results.py --strict --list f`, `lake exe checkdecls f` |
 | Blueprint references | `lake exe checkdecls blueprint/lean_decls` |
 
 ## Versions

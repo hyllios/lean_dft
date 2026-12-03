@@ -31,7 +31,7 @@ For the square the gap is pinned down: exactly `1/2` at `v = (3/4, −3/4, −3/
 * `square_energy₀`, `square_energy₁`: the ground energy `3/2` of the square at both potentials.
 * `square_gap₀`, `square_gap₁`, `triangle_gap₁`, `triangle_gap₂`, `frustrated_gap₀`,
   `frustrated_gap₁`: the gap bounds, with exact sum-of-squares certificates
-  (`scripts/gen_nondegenerate.py`).
+  (`scripts/gen/gen_nondegenerate.py`).
 * `square_gap₀_sharp`: the bound `1/2` is attained; `square_gap₁_lt`: the second gap is below
   `0.264`.
 * `H0tri_isSymm`, `frustrated_ground₀`, `frustrated_ground₁`: auxiliary facts.
@@ -271,7 +271,7 @@ lemma frustrated_ground₁ :
   nlinarith [sq_nonneg (φ 0 + φ 1 + φ 2), sq_nonneg (φ 2)]
 
 /-- At `v = (0,0,1)` the ground state `(1,−1,0)` has gap `≥ 0.58` (exact gap `2 − √2`, from the
-exact spectrum computed in `scripts/gen_nondegenerate.py`; not formalized). -/
+exact spectrum computed in `scripts/gen/gen_nondegenerate.py`; not formalized). -/
 theorem frustrated_gap₀ : ∀ φ : Fin 3 → ℝ, ![1, -1, 0] ⬝ᵥ φ = 0 →
     (qf (ham (⊤ : SimpleGraph (Fin 3)) (-1) ![0, 0, 1]) ![1, -1, 0] / (![1, -1, 0] ⬝ᵥ ![1, -1, 0]) +
         29 / 50) * (φ ⬝ᵥ φ) ≤ qf (ham (⊤ : SimpleGraph (Fin 3)) (-1) ![0, 0, 1]) φ := by
@@ -287,7 +287,7 @@ theorem frustrated_gap₀ : ∀ φ : Fin 3 → ℝ, ![1, -1, 0] ⬝ᵥ φ = 0 �
     mul_nonneg (by norm_num : (0:ℝ) ≤ (41/3550)) (sq_nonneg (1 * φ 2))]
 
 /-- At `v = (0,0,2)` the ground state `(1,−1,0)` has gap `≥ 1` (exact gap `1`, from the exact
-spectrum computed in `scripts/gen_nondegenerate.py`; not formalized). -/
+spectrum computed in `scripts/gen/gen_nondegenerate.py`; not formalized). -/
 theorem frustrated_gap₁ : ∀ φ : Fin 3 → ℝ, ![1, -1, 0] ⬝ᵥ φ = 0 →
     (qf (ham (⊤ : SimpleGraph (Fin 3)) (-1) ![0, 0, 2]) ![1, -1, 0] / (![1, -1, 0] ⬝ᵥ ![1, -1, 0]) +
         1) * (φ ⬝ᵥ φ) ≤ qf (ham (⊤ : SimpleGraph (Fin 3)) (-1) ![0, 0, 2]) φ := by

@@ -35,7 +35,7 @@ R2 (second Born, T-matrix, representability-projected iteration), same setting, 
     U^2 n(1-n) = U^2/4, QM.Green.tendsto_selfEnergy_hubH_eps_second) separates them: GW and second Born
     satisfy it within ~4%, the T-matrix misses it by ~40% (U = 1, 2). Read Sigma_2 from a fit at mid
     frequencies: at the edge of the frequency grid the truncated sums distort it.
-Usage: python3 scripts/gw_hubbard_atom.py
+Usage: python3 numerics/green/gw_hubbard_atom.py
 """
 import numpy as np
 from scipy.optimize import least_squares

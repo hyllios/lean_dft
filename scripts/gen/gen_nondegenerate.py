@@ -10,7 +10,7 @@ so on psi . phi = 0 the goal follows. In Lean the hint list also gets `mul_self_
 orthogonality, written by hand), which removes the mu term. The script checks every identity with exact
 rationals and prints the `nlinarith` hint lists, plus the test vectors that bound the two square gaps from
 above. "Gap" means the variational gap (minimum Rayleigh quotient on psi-perp minus E0).
-Run from the repository root: python scripts/gen_nondegenerate.py   (needs sympy and numpy)
+Run from the repository root: python scripts/gen/gen_nondegenerate.py   (needs sympy and numpy)
 """
 import numpy as np
 import sympy as sp

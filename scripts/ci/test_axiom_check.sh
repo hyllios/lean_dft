@@ -3,13 +3,13 @@
 # Mathlib-style namespace, as ForMathlib code would be); the audit MUST flag exactly these three
 # and let the clean theorem pass.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 export PATH=$HOME/.elan/toolchains/$(sed 's|leanprover/lean4:|leanprover--lean4---|' lean-toolchain)/bin:$PATH
 tmp=$(mktemp --suffix=.lean)
 trap 'rm -f "$tmp"' EXIT
 python3 - "$tmp" <<'PY'
 import sys
-s = open('scripts/AxiomCheck.lean').read()
+s = open('scripts/ci/AxiomCheck.lean').read()
 bad = '''
 axiom DFT.fakeAxiom : 1 = 2
 theorem DFT.usesFake : 1 = 2 := DFT.fakeAxiom

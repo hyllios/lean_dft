@@ -259,7 +259,7 @@ Potentials that are finite measures on `[0, 1]` (e.g. δ-functions):
 
 ## Structure
 
-Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in CI by `scripts/check_layers.py`):
+Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in CI by `scripts/ci/check_layers.py`):
 
 | Library | Content |
 |---|---|
@@ -268,7 +268,7 @@ Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in
 | `DFT` | density-functional theory: `DFT/Lattice/` (finite lattices, namespace `DFT`), `DFT/Scope/` (the unified framework, namespace `DFT.Scope`) and `DFT/Continuum/` (general configuration spaces, the box, `N` particles on a line; namespace `DFT.Continuum`) |
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the libraries, the order of the folders inside each library, and where new material goes.
-- [`docs/MODULES.md`](docs/MODULES.md): every module with its content and size (generated from the module docstrings by `scripts/gen_module_index.py`).
+- [`docs/MODULES.md`](docs/MODULES.md): every module with its content and size (generated from the module docstrings by `scripts/ci/gen_module_index.py`).
 - [`docs/AGENTS.md`](docs/AGENTS.md): rules and checks for contributions (written with AI agents in mind; they apply to everyone).
 
 ## Further material
@@ -280,27 +280,27 @@ Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in
   and an independent review.
 * `docs/formalization-log.md`: how the formal proofs were assembled.
 * `docs/ROADMAP.md`: where the project is going (quantum mechanics → many-body theory → Green's functions → DFT).
-* `scripts/`: the CI checks, and Python scripts for exploration and exact certificates: (H\*) for all connected graphs
-  up to 7 sites (`hstar_exact.py`), and the generators of certificate files (`gen_hubbard_sym_lean.py`,
-  `gen_frustrated_square_lean.py`, `gen_nondegenerate.py`). Outputs are in `scripts/data/`.
+* `scripts/ci/` contains the repository checks. `scripts/gen/` contains the generators for Lean certificates.
+* `numerics/green/`, `numerics/lattice_hk/`, and `numerics/f3/` contain the numerical experiments.
+  Run the lattice HK scripts from `numerics/lattice_hk/` to write results to its `data/` folder.
 
 ## Building
 
 ```bash
 lake exe cache get              # download the Mathlib cache
 lake build ForMathlib QM DFT
-scripts/test_axiom_check.sh     # the axiom audit must catch planted violations
-scripts/check_axioms.sh         # only propext, Classical.choice, Quot.sound (catches sorry)
-python3 scripts/check_hygiene.py --strict
-scripts/check_generated.sh      # generated Lean files are reproducible from their generators
-python3 scripts/check_layers.py
-python3 scripts/gen_module_index.py --check
-python3 scripts/check_main_results.py --strict --list main_results.txt && lake exe checkdecls main_results.txt
+scripts/ci/test_axiom_check.sh     # the axiom audit must catch planted violations
+scripts/ci/check_axioms.sh         # only propext, Classical.choice, Quot.sound (catches sorry)
+python3 scripts/ci/check_hygiene.py --strict
+scripts/ci/check_generated.sh      # generated Lean files are reproducible from their generators
+python3 scripts/ci/check_layers.py
+python3 scripts/ci/gen_module_index.py --check
+python3 scripts/ci/check_main_results.py --strict --list main_results.txt && lake exe checkdecls main_results.txt
 lake exe checkdecls blueprint/lean_decls  # lean_decls is written by `leanblueprint web`
 ```
 
 CI also checks that `ForMathlib.lean`, `QM.lean` and `DFT.lean` import every module (`mk_all-check`): after adding
-a file, run `lake exe mk_all`. `scripts/check_generated.sh` needs `sympy`.
+a file, run `lake exe mk_all`. `scripts/ci/check_generated.sh` needs `sympy`.
 
 Requires the Lean toolchain in `lean-toolchain` (currently `v4.36.0`). Mathlib is the one pinned by Physlib
 (`lake-manifest.json`). On a shared machine, cap the build's parallelism, e.g. `LEAN_NUM_THREADS=16 lake build …`

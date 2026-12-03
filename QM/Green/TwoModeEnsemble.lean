@@ -11,7 +11,7 @@ import QM.Green.TwoMode
 
 Two consequences of the classification of two-mode Green's functions (one particle), which explain
 the behaviour of approximations such as self-consistent GW on the Hubbard atom
-(`scripts/gw_hubbard_atom.py`):
+(`numerics/green/gw_hubbard_atom.py`):
 
 * **Pure states have static self-energies.** If `G` is the Green's function of a one-particle
   eigenstate of any Hermitian number-conserving `H` on two modes, then `Σ(z) = G₀⁻¹ - G⁻¹` does not

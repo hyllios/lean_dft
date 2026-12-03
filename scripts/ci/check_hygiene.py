@@ -11,7 +11,9 @@ Reported (exit 1 only with --strict, to be switched on once the backlog is clear
   * files without a module docstring (`/-!`).
 """
 import os, re, sys
-ROOT = os.environ.get('HYGIENE_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+
+ROOT = os.environ.get('HYGIENE_ROOT') or Path(__file__).resolve().parents[2]
 LIBS = ['ForMathlib', 'QM', 'DFT']
 strict = '--strict' in sys.argv
 FORBID = [(re.compile(r'\bsorry\b'), 'sorry'), (re.compile(r'\bnative_decide\b'), 'native_decide'),

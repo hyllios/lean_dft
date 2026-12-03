@@ -15,5 +15,5 @@ See ROADMAP §6.6 and docs/SURPRISES.md for the conclusions and the literature (
 - `example_c4.py`, `robust_c4.py`: exact complex-`H₀` counterexample (M = 4, N = 1) and its robustness under
   perturbations of `H₀`.
 
-Data and logs of the runs reported in the roadmap: `scripts/data/f3/` (`survey_3_4_5.jsonl.gz` is gzipped;
+Data and logs of the runs reported in the roadmap: `numerics/f3/data/` (`survey_3_4_5.jsonl.gz` is gzipped;
 `zcat` it before `summarize.py`). Requires numpy, scipy, sympy.

@@ -24,17 +24,17 @@ bosonic frequencies, tail, both Matsubara sums) and an interacting 3-mode Fock-s
 | `QM/Finite/Matsubara.lean` | `QM` | `QM.Finite.KMS`, Mathlib's cotangent series | §2–§5 (M1–M7) |
 | `QM/Green/Matsubara.lean` | `QM.Green` | `QM.Finite.Matsubara`, `QM.Green.GibbsState` | §6 (M8) |
 
-- `QM/Finite` must not import `QM/ManyBody` or `QM/Green` (`scripts/check_layers.py`).
+- `QM/Finite` must not import `QM/ManyBody` or `QM/Green` (`scripts/ci/check_layers.py`).
 - A pure-mathematics helper (e.g. the symmetric partial sums of `π cot πx`) may go to `ForMathlib`
   under its Mathlib namespace (for example `ForMathlib/Analysis/SpecialFunctions/Trigonometric/…`,
   namespace `Complex`); the names in §5 must still exist in namespace `QM`.
 - Register every new module in `QM.lean` (and `ForMathlib.lean`). `lake build` only builds modules
   reachable from these roots; the acceptance tests import `QM.Finite.Matsubara` and
   `QM.Green.Matsubara` and fail if the oleans are missing.
-- Regenerate `docs/MODULES.md` with `python3 scripts/gen_module_index.py`.
+- Regenerate `docs/MODULES.md` with `python3 scripts/ci/gen_module_index.py`.
 - Each file: copyright header, module docstring `/-! # Title … ## Main results -/`, no `sorry`,
   `axiom`, `native_decide`, `implemented_by`, `unsafe`; `maxHeartbeats` only with a
-  `-- heartbeats: <reason>` comment (`scripts/check_hygiene.py --strict`).
+  `-- heartbeats: <reason>` comment (`scripts/ci/check_hygiene.py --strict`).
 - Write `memory/<path>.md` for every new or edited file.
 
 ## 2. Definitions (copy verbatim)

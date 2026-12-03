@@ -4,7 +4,7 @@ Brief for the article agent. This file says what the paper claims, in what order
 (statement, proof, numerics). The technical source of truth is
 the Green's-function proposal, deleted after completion and read with
 `git show d152c4d:docs/proposals/green-representability-2026-11.md` (cited below as "proposal §…"), the Lean files in `QM/Green/`, the
-blueprint chapter `blueprint/src/chapters/qm_green.tex`, and the scripts in `scripts/green_*.py`.
+blueprint chapter `blueprint/src/chapters/qm_green.tex`, and the scripts in `numerics/green/green_*.py`.
 State a result in the paper only as it appears in those sources. Do not strengthen hypotheses away.
 
 ## 0. Thesis and framing
@@ -170,7 +170,7 @@ Source: proposal §5a (R1), §5c.A (A.1–A.3′), §5g consequence 2, §5h.
 
 ## 6. Approximations under the representability lens (numerics)
 
-Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_hubbard_atom.py`,
+Sources: `numerics/green/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_hubbard_atom.py`,
 `green_ring_thermal.py` (findings in its docstring), `green_uniqueness.py`, `green_fixed_w_gap.py`; proposal §5d and
 §5g consequence 5.
 
@@ -265,10 +265,10 @@ Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_
 3. **Two modes.** The V-representable set at fixed U (|a − b| ≥ U for pure states, plus the degenerate family) inside
    the N-representable set, in pole/weight coordinates. Data: A.1 / A.3′ formulas.
 4. **Ring at finite T.** Round-trip defect and d_rep against U for HF, 2B, GW and T-matrix (one-shot and
-   self-consistent), at L = 4 and 6. Data: `scripts/green_ring_thermal.py`. The L = 6 d_rep fits are not run (hours);
+   self-consistent), at L = 4 and 6. Data: `numerics/green/green_ring_thermal.py`. The L = 6 d_rep fits are not run (hours);
    either run them or plot only the round trip at L = 6.
 5. **Optional: the non-convex ring.** Interleaved particle and hole poles at T = 0, against thermal weights f(ω) at
-   T > 0. Data: `scripts/green_uniqueness.py` and `green_fixed_w_gap.py`.
+   T > 0. Data: `numerics/green/green_uniqueness.py` and `green_fixed_w_gap.py`.
 
 ## Before and while writing (open items)
 
@@ -279,7 +279,7 @@ Sources: `scripts/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py`, `gw_
   the minimizers of `E_k − μN_k`, i.e. the N-particle ground states when μ is in the gap) and
   `tendsto_greenEns_canonWeight` (canonical), in `QM/Green/GibbsState.lean`. Also there: the thermal G is the Green's
   function of the Gibbs density matrix (`greenState_gibbs`).
-- **Numbers in §6.** Re-run `scripts/green_ring_thermal.py` for every number printed in the paper. The ranges above
+- **Numbers in §6.** Re-run `numerics/green/green_ring_thermal.py` for every number printed in the paper. The ranges above
   come from its docstring.
 - **Citations.** Fetch each cited paper before citing it. Proposal §1 and §5h list them with the specific pages used
   (KFG p. 4).

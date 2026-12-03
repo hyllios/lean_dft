@@ -1,6 +1,6 @@
 # Proposal: file structure and readability (2026-12-01)
 
-Status: **stages 2 and 3 complete (2026-12-03).** The remaining stages are proposed.
+Status: **stages 2–4 complete (2026-12-03).** The remaining stages are proposed.
 Paths are relative to the repository root unless a section says otherwise.
 
 ## 0. Rules for the whole refactor
@@ -9,12 +9,12 @@ Paths are relative to the repository root unless a section says otherwise.
   `\lean{...}` in the blueprint stay valid. (Files that move out of `Torus/TDDFT` keep their namespace
   `DFT.Continuum.Torus.TDDFT…`; aligning namespaces with folders is a separate, later question.)
 - One commit per stage. Each stage: `git mv`, rewrite the `import` lines, `lake exe mk_all`,
-  `python3 scripts/gen_module_index.py`, `lake build`, all CI checks. Update path references in `docs/`, `blueprint/`,
+  `python3 scripts/ci/gen_module_index.py`, `lake build`, all CI checks. Update path references in `docs/`, `blueprint/`,
   `README.md` and module docstrings in the same commit (about 545 references mention `Torus/TDDFT`).
 - No deprecation aliases (AGENTS §5): call sites are updated directly.
 - Register the folders in `docs/LOCKS.md` before each stage; no other agent works there meanwhile.
 - File names do not repeat their folder (`Krho/Unique`, not `Krho/KrhoUnique`).
-- Every new folder layout was checked against the **current** imports with the rule of `scripts/check_layers.py`
+- Every new folder layout was checked against the **current** imports with the rule of `scripts/ci/check_layers.py`
   (the folder graph has no cycles). The check must be rerun if files are added before the move.
 
 ## 1. Stage 1: split `DFT/Continuum/Torus/TDDFT` (238 files in one folder)
@@ -114,9 +114,8 @@ The continuum list in `docs/ARCHITECTURE.md` records `Line/Box`, `Line/Spectral`
 
 ## 4. Stage 4: `scripts/`
 
-`scripts/` mixes CI checks, Lean generators and physics numerics. CI paths in `.github/workflows/blueprint.yml` and
-`check_generated.sh` (its generator → file pairs, and the relative output path of the generator) are updated in the
-same commit.
+Completed 2026-12-03. CI checks live in `scripts/ci/`, certificate generators in `scripts/gen/`, and numerical
+experiments and their data in `numerics/`. The GitHub workflow invokes the checks from their new paths.
 
 | Old | New |
 |---|---|

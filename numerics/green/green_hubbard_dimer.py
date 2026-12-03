@@ -13,7 +13,7 @@ eigenvectors gives the rank-one weights. Approximations (opposite-spin interacti
   * HF: Sigma_c = 0.
   * 2B (second Born): Sigma_ij = U^2 sum_{abc} phi_a(i)phi_a(j) phi_b(i)phi_b(j) phi_c(i)phi_c(j)
     [(1-f_a)(1-f_b)f_c + f_a f_b (1-f_c)] / (z - (eps_a + eps_b - eps_c)).
-  * GW (spin-summed RPA bubble, as in scripts/gw_hubbard_atom.py): one plasmon Omega^2 = D^2 + 4 D U |rho|^2,
+  * GW (spin-summed RPA bubble, as in numerics/green/gw_hubbard_atom.py): one plasmon Omega^2 = D^2 + 4 D U |rho|^2,
     D = eps_1 - eps_0, rho(i) = phi_0(i) phi_1(i); Sigma_c = U^2 (2D/Omega) sum_a phi_a phi_a^T rho rho^T
     / (z - eps_a +- Omega) (+ for occupied a, - for empty a; entrywise products).
   * T-matrix (opposite-spin particle-particle ladder): pp-RPA on the pair densities phi_a(i)^2; the pp poles
@@ -48,7 +48,7 @@ Findings (2026-11-29; one-shot approximations on restricted HF, five parameter s
   Caveats: one-shot only (self-consistent versions not explored here); the GW and T-matrix channels are one
   convention each, not unique.
 
-Usage: python3 scripts/green_hubbard_dimer.py
+Usage: python3 numerics/green/green_hubbard_dimer.py
 """
 import itertools
 

@@ -190,7 +190,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 \begin{proof}
   \leanok
   Gap bounds: $H-(\tfrac32+g)I+\mu\,\psi\psi^T$ is positive semidefinite, with an exact $LDL^T$ certificate
-  (\texttt{scripts/gen\_nondegenerate.py}); on $\chi\perp\psi$ this is the gap inequality. Upper bounds: the
+  (\texttt{scripts/gen/gen\_nondegenerate.py}); on $\chi\perp\psi$ this is the gap inequality. Upper bounds: the
   vector $(-1,-1,0,0,1,1)\perp\psi$ has energy exactly $2$, and $(191,309,0,0,-309,-500)\perp\psi$ has
   energy below $\tfrac32+0.264$. Non-degeneracy: Theorem~\ref{thm:eq_smul_of_gap}, with the symmetry of $H_{0,\mathrm{sq}}$
   (Lemma~\ref{lem:Qsq}). (Not formalised: the second gap
@@ -225,7 +225,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 \begin{proof}
   \leanok
   $LDL^T$ certificates as above, then Theorem~\ref{thm:eq_smul_of_gap}. (Not formalised: the gaps are $2-\sqrt2$
-  and $1$, from the exact spectrum computed in \texttt{scripts/gen\_nondegenerate.py}.)
+  and $1$, from the exact spectrum computed in \texttt{scripts/gen/gen\_nondegenerate.py}.)
 \end{proof}
 
 \section{The wall of the two-fermion square}

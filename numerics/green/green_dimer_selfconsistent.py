@@ -1,8 +1,8 @@
 """Self-consistent second Born, GW and T-matrix for the Hubbard dimer on the Matsubara axis, measured by
 representability conditions (exploration, not a CI check).
 
-Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`) (R4.6 follow-up), scripts/green_hubbard_dimer.py
-(the same approximations one-shot, in pole form), scripts/gw_hubbard_atom.py (conventions).
+Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`) (R4.6 follow-up), numerics/green/green_hubbard_dimer.py
+(the same approximations one-shot, in pole form), numerics/green/gw_hubbard_atom.py (conventions).
 
 Setting: h = [[e1, -t], [-t, e2]] per spin, on-site U, N = 2, spin-restricted, inverse temperature beta,
 Matsubara frequencies w_n, G(iw) = [(iw + mu) - h - U diag(n) - Sigma_c(iw)]^-1 per spin (2 x 2 in sites),
@@ -38,7 +38,7 @@ Findings (2026-11-29, beta = 40, 320 frequencies; 'exact' calibrates the noise: 
     Sigma_c is truncation-limited (~30% at w ~ 15-48) and equal-time kernels accumulate O(1) errors; an
     imaginary-time implementation would be needed.
 
-Usage: python3 scripts/green_dimer_selfconsistent.py
+Usage: python3 numerics/green/green_dimer_selfconsistent.py
 """
 import importlib.util
 import pathlib

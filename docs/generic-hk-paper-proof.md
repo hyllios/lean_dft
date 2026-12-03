@@ -29,7 +29,7 @@ Proof.
 
 **Status of (H\*)**: certified EXACTLY (integer v, gcd of char. polys mod 2^61−1 = 1 ⇒ resultant ≠ 0 over Z) for
 every connected graph with M ≤ 7, every 1 ≤ N ≤ M−1, U ∈ {0,1}: 11,570 cases, 0 exceptions
-(scripts/hstar_exact.py, hstar_exact_upper.py, certificates in hstar_certificates*.json).
+(numerics/lattice_hk/hstar_exact.py, hstar_exact_upper.py, certificates in hstar_certificates*.json).
 General proof of (H\*) open (N=1 is the classical generic-diagonal statement; for N>1 the diagonal is restricted to
 an M-dim family). Failure of (H\*) would signal a hidden conserved quantity (codim-0 non-uniqueness).
 
@@ -61,7 +61,7 @@ Census M=4,5 (N=2, U=0,1): failures only on the square and the wheel W4.
 4. Obstacle for general k with fermion signs: iterated residues on the hyperplanes {d_x = d_y} can make forms of other
    configurations proportional (commuting moves form "parallelograms" in config space; repeated hops along the same bond),
    so single paths are not isolated and signed sub-sums could in principle cancel.
-5. Evidence: A_xc ≢ 0 checked for ALL pairs, all connected graphs M ≤ 6, all N (667 cases, scripts/pathsum.py);
+5. Evidence: A_xc ≢ 0 checked for ALL pairs, all connected graphs M ≤ 6, all N (667 cases, numerics/lattice_hk/pathsum.py);
    (H*) itself certified exactly for M ≤ 7 (11,570 cases).
 Remark: HK failures need sign cancellations at SPECIAL potentials; violating (H*) would need a cancellation for EVERY
 potential — a much stronger requirement, which is why (H*) is expected to hold universally.
@@ -93,7 +93,7 @@ Step 2 (Slater). At V=0 the eigenvector is det[φ_{x_i}(c_j)], with single-parti
 a_ab(u) = Σ_{shortest routes a→b} Π_e t_e / Π_{z on route, z≠a}(u_a − u_z). Hence the leading term is λ^{−m} D(u),
   D(u) = Σ_{π ∈ Opt} sign(π) Π_i a_{x_i, c_π(i)}(u),   m = min-cost assignment (graph metric), Opt = optimal bijections.
 Since each hop moves one particle one step, k ≥ m; so D ≢ 0 ⇒ k = m and A_xc = ±D ≢ 0.
-(Numerical check: scripts/slater_check.py, 324 pairs, |A|=|D| to 1e-13, k=m always.)
+(Numerical check: numerics/lattice_hk/slater_check.py, 324 pairs, |A|=|D| to 1e-13, k=m always.)
 Step 3 (choose π0). There is an optimal π0 fixing x∩c pointwise (triangle inequality: reroute s→c_j, x_i→s into
 x_i→c_j, s→s). Let n' = |x∖c| = # particles moved by π0. Pair classes K_i = {x_i, c_π0(i)} (disjoint), other sites singletons.
 Step 4 (resonant limit). Let V = {u : u_{x_i} = u_{c_π0(i)} for moved i}, take u = u* + εδ, u* generic in V, ε→0.

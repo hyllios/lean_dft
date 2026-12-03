@@ -128,8 +128,8 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
     Green's function bounds the target energy from above. A gapped target attains the minimum (`QM/Green/TrialEnergy`).
   - Finite temperature: the thermal `G` determines `h` without a gap, so `Σ[G]` is single-valued on the thermal
     V-representable set (`QM/Green/Thermal`); the local `G` determines on-site potentials (`QM/Green/LocalGreen`).
-  - Numerics (GW, second Born, T-matrix against the representability tests; Hubbard atom, dimer, rings): `scripts/green_*.py`,
-    `scripts/gw_hubbard_atom.py`.
+  - Numerics (GW, second Born, T-matrix against the representability tests; Hubbard atom, dimer, rings): `numerics/green/green_*.py`,
+    `numerics/green/gw_hubbard_atom.py`.
 
   Open: uniqueness without a gap at T = 0 (C.2: numerics find no counterexample, no proof); sufficient conditions beyond
   two modes; a quantitative (stability) version of the thermal theorem; R6 (zero-dimensional
@@ -270,7 +270,7 @@ into the span of `|123⟩, |145⟩, |246⟩` (kernel of `n̂₅ + n̂₆ − n̂
 ### 6.5 C7 Representability of the Green's function
 Plan, statements and approval log: `git show d152c4d:docs/proposals/green-representability-2026-11.md` (done; deleted). Open items are
 listed under C7 in §3. Trap that remains relevant: do not impose removal poles below addition poles (that is convexity
-of `E(N)`, false in general; the 4-site Hubbard ring with pair binding is a counterexample, `scripts/green_fixed_w_gap.py`).
+of `E(N)`, false in general; the 4-site Hubbard ring with pair binding is a counterexample, `numerics/green/green_fixed_w_gap.py`).
 
 ### 6.6 F3 Non-pure-state v-representable densities
 The original conjecture (generic `H₀`: every interior density is pure-state v-representable outside a null set) is **false**.
@@ -284,7 +284,7 @@ Numerics (2026-11-29, small lattices M ≤ 6) and the literature agree:
   one class fill the full density dimension (their Eq. 32; Ullrich–Kohn 2002 corrected).
 Which degeneracy is needed depends on the field of states and of `H₀`: real states (our `latticeScope`) fail already at
 `g = 2` (two fermions on the triangle, `ρ = (2/3, 2/3, 2/3)`); complex `H₀` with complex states at `g = 2` (M = 4, N = 1);
-real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numerics: `scripts/f3/`, `scripts/data/f3/`.
+real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numerics: `numerics/f3/`, `numerics/f3/data/`.
 Statements (**approved 2026-11-29**, Lean names proposed), `S : Scope 𝕜 d m`, ground space of `S.ham v` with orthonormal
 basis `Φ : Fin g → (d → 𝕜)`, `gsDens Φ i k l = ⟨Φ k, B_i Φ l⟩`, `D(v) = dens '' {Γ | IsEnsGS v Γ}`:
 - F3.1 `IsPureVRep ρ := ∃ v ψ, IsGS v ψ ∧ densPure ψ = ρ`; `IsEnsVRep` with `IsEnsGS`, `dens`.
