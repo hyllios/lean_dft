@@ -279,7 +279,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-153 modules, 46528 lines.
+153 modules, 46662 lines.
 
 ### `QM/`
 
@@ -324,7 +324,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
 | `QM.Finite.KMS` | 163 | The KMS condition |
-| `QM.Finite.Matsubara` | 354 | Finite-dimensional Matsubara Green's functions |
+| `QM.Finite.Matsubara` | 383 | Finite-dimensional Matsubara Green's functions |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 172 | A qubit |
 | `QM.Finite.Riesz` | 365 | Smooth eigenprojections |
@@ -346,7 +346,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
 | `QM.Green.Lehmann` | 280 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
-| `QM.Green.Matsubara` | 72 | Matsubara values of the retarded Green's function |
+| `QM.Green.Matsubara` | 177 | Matsubara values of the retarded Green's function |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
 | `QM.Green.Quasiparticle` | 158 | Quasiparticle poles of the retarded Green's function |
 | `QM.Green.RealTime` | 418 | Greater, lesser, advanced and time-ordered Green's functions |
@@ -1232,4 +1232,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 173099 lines of Lean.
+Total: 173233 lines of Lean.
