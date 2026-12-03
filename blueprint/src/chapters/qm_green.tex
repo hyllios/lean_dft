@@ -684,6 +684,17 @@
 \end{proof}
 
 \begin{theorem}[Galitskii–Migdal formula]\label{thm:galitskii-migdal}
-  \uses{thm:lehmann}
+  \lean{QM.Green.sum_lt_lehmannWeight, QM.Green.galitskii_migdal}\leanok
+  \uses{thm:lehmann,thm:green-sector}
+  For an $N$-particle ground state of $H=\widehat h+\widehat V$ with a two-body interaction,
+  choose $\mu$ in the chemical-potential gap and integrate over $\omega<\mu$. Then
   $E_0 = \tfrac12\sum_{ij}\int\! d\omega\,\theta(\mu-\omega)\,(\omega\,\delta_{ij}+h_{ij})A_{ji}(\omega)$.
 \end{theorem}
+\begin{proof}\leanok
+  The cutoff selects the removal poles. Their weights sum to $\gamma^{\mathsf T}$, so the
+  $h$ term gives $\langle\widehat h\rangle$. Expanding $c_i\Psi$ in the removal-sector
+  eigenbasis gives the first moment as
+  $\sum_i\langle c_i^\dagger[c_i,H]\rangle
+    =\langle\widehat h+2\widehat V\rangle$.
+  Adding the two terms and dividing by two gives $E_0$.
+\end{proof}

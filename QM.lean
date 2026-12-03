@@ -30,6 +30,7 @@ import QM.Green.Branches
 import QM.Green.Explicit
 import QM.Green.FixedInteraction
 import QM.Green.Free
+import QM.Green.GalitskiiMigdal
 import QM.Green.GibbsState
 import QM.Green.HighFrequency
 import QM.Green.HubbardDimer

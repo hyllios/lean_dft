@@ -284,6 +284,23 @@ lemma isChemGap_of_convex {H : FockOp M} {N : ℕ} {E Ep Em : ℝ}
     (hconv : 2 * E < Ep + Em) : IsChemGap H N E (Ep - E) :=
   ⟨fun Φ hΦ => by linarith [hp Φ hΦ], fun m Φ hmN hΦ => by linarith [hm m Φ hmN hΦ]⟩
 
+/-- The gap puts every addition pole at or above the cutoff. -/
+lemma IsChemGap.le_particlePole {H : FockOp M} {N : ℕ} {E μ : ℝ} (hg : IsChemGap H N E μ)
+    (hH : H.IsHermitian) (hc : IsNumConserving H) (a : {s : Finset (Fin M) // s.card = N + 1}) :
+    μ ≤ sectorEnergy hH (fun s => s.card = N + 1) a - E := by
+  have hs : IsNState (N + 1) (sectorBasis hH _ a) :=
+    isNState_of_support (norm_sectorBasis hH a) fun s h => sectorBasis_apply_eq_zero hH a h
+  simpa only [re_inner_sectorBasis hH (blk_card hc (N + 1)) a] using hg.1 _ hs
+
+/-- The gap puts every removal pole strictly below the cutoff. -/
+lemma IsChemGap.holePole_lt {H : FockOp M} {N : ℕ} {E μ : ℝ} (hg : IsChemGap H N E μ)
+    (hH : H.IsHermitian) (hc : IsNumConserving H) (b : {s : Finset (Fin M) // s.card + 1 = N}) :
+    E - sectorEnergy hH (fun s => s.card + 1 = N) b < μ := by
+  have hs : IsNState b.1.card (sectorBasis hH _ b) :=
+    isNState_of_support (norm_sectorBasis hH b) fun s h => sectorBasis_apply_eq_zero hH b
+      (fun he => h (by have := b.2; omega))
+  simpa only [re_inner_sectorBasis hH (blk_card_succ hc N) b] using hg.2 _ _ b.2 hs
+
 section Gap
 
 variable {H : FockOp M} (hH : H.IsHermitian) (N : ℕ) {n : ℕ}
@@ -329,24 +346,9 @@ theorem sum_lt_ensWeight (hc : IsNumConserving H) {w : Fin n → ℝ} {Ψ : Fin 
   rw [rdm1Ens, transpose_sum, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Fintype.sum_sum_type, transpose_smul, ← sum_hole_weight (hH := hH) (hN k), Finset.smul_sum]
-  have hp : ∀ a, ¬ ensPole hH N E (k, .inl a) < μ := by
-    intro a
-    have hst : IsNState (N + 1) (sectorBasis hH (fun s => s.card = N + 1) a) :=
-      isNState_of_support (norm_sectorBasis hH a) fun s hs => sectorBasis_apply_eq_zero hH a hs
-    have := (hgap k).1 _ hst
-    rw [re_inner_sectorBasis hH (blk_card hc (N + 1)) a] at this
-    simp only [ensPole]
-    linarith
-  have hh : ∀ b, ensPole hH N E (k, .inr b) < μ := by
-    intro b
-    have hst : IsNState b.1.card (sectorBasis hH (fun s => s.card + 1 = N) b) :=
-      isNState_of_support (norm_sectorBasis hH b) fun s hs => sectorBasis_apply_eq_zero hH b
-        (fun h => hs (by have := b.2; omega))
-    have := (hgap k).2 _ _ b.2 hst
-    rw [re_inner_sectorBasis hH (blk_card_succ hc N) b] at this
-    simpa only [ensPole] using this
-  simp only [hp, hh, ite_false, ite_true, zero_smul, one_smul, Finset.sum_const_zero, zero_add,
-    ensWeight]
+  simp only [ensPole, not_lt.mpr ((hgap k).le_particlePole hH hc _),
+    (hgap k).holePole_lt hH hc _, ite_false, ite_true, zero_smul, one_smul,
+    Finset.sum_const_zero, zero_add, ensWeight]
 
 end Gap
 

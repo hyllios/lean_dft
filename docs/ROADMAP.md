@@ -41,7 +41,7 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 |---|---|---|
 | A. Finite-dimensional QM | A1–A5, A4+, A7 Tiers 1–2 | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Tier 3 (optional) |
 | B. Many-body, finitely many modes | B1–B4, B3+ | B5 Borland–Dennis and pinning (proposal) |
-| C. Green's functions | C1, C2, C7 for small models and fixed interaction | C3–C6, C7 in general |
+| C. Green's functions | C1, C2, Galitskii–Migdal (C3), C7 for small models and fixed interaction | Rest of C3, C4–C6, C7 in general |
 | D. DFT | D0, D4, D5, D6, D7 | D1–D3 |
 | E. Continuum operator theory | E1, E2 upstream (PhyslibAlpha), E3 | E4–E6 (with Physlib) |
 | F. Research frontier | F1 numerics/paper side | F1 in Lean, F2, F3 |
@@ -99,7 +99,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - C2 ✅ Self-energy via Dyson's equation; Herglotz property (`QM/Green/SelfEnergy`); HF self-energy of the exact γ as
   the large-|z| limit and the second moment `Σ = Σ_HF + Σ₂/z + o(1/z)` (`QM/Green/HighFrequency`), with
   `Σ₂ = K_V[γ, Γ] − Σ_HF²` positive semidefinite (`QM/Green/SecondMoment`).
-- C3 ⬜ Galitskii–Migdal; Koopmans; quasiparticle poles.
+- C3 🟡 Galitskii–Migdal energy formula in a chemical-potential gap (`QM/Green/GalitskiiMigdal`). Open: Koopmans and quasiparticle poles.
 - C4 ⬜ Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as residues).
 - C5 ⬜ Coupling-constant expansion: convergent for small coupling in finite dimensions; Feynman rules at first and second order.
   Later: Luttinger–Ward / Baym–Kadanoff.
@@ -191,7 +191,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 
 1. **Green's-function paper** (`docs/proposals/green-paper-plan-2026-11.md`): Miguel reviews the self-approved statements
    (§5g B4.9–B4.10 and L.1–L.3 of the Green's-function proposal); L = 6 distance fits or round trip only.
-2. **C3** (Galitskii–Migdal, Koopmans), then **C4** (Matsubara; KMS is in place).
+2. **C3** (Koopmans and quasiparticle poles), then **C4** (Matsubara; KMS is in place).
 3. **A4++** spherical harmonics: stages A → B → C → D.
 4. **A6** done, including Kato's theorem and Steiner's density cusp (K1–K6). **F4 Tier 2** next if wanted (ground-state
    existence and `ρ(R_k) > 0` for ground states remain; differentiability off the nuclei is done).
@@ -368,3 +368,4 @@ Statements go into the blueprint (pending approval) before any Lean work.
   compactness via the integrable Bessel kernel (no Rellich–Kondrachov), ground states from approximate eigenvectors
   (no lower semicontinuity), Zhislin by induction, wave packets for the upper inclusion. The fermionic version
   (antisymmetric subspace, antisymmetrised Zhislin trial function) stays on the roadmap, to be picked up later.
+- 2026-12-03: C3 Galitskii–Migdal formula proved for finite one- and two-body Hamiltonians from the occupied Lehmann weights.
