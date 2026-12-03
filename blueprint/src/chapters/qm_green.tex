@@ -698,3 +698,41 @@
     =\langle\widehat h+2\widehat V\rangle$.
   Adding the two terms and dividing by two gives $E_0$.
 \end{proof}
+
+\section{Variational functionals of the Green's function and screened interaction}
+
+The Luttinger--Ward functional $\Phi[G]$ generates the self-energy at fixed bare interaction
+$v$. Almbladh, von Barth and van Leeuwen introduced $\Psi[G,W]$ with the screened interaction
+$W$ as an independent variable (Int. J. Mod. Phys. B \textbf{13}, 535--540, 1999).
+On a finite grid we differentiate the exchange diagram for $\Phi$ and the first $GW$
+diagram for $\Psi$. We use imaginary-time signs and keep the Hartree term separate.
+
+\begin{theorem}[Exchange and $GW$ derivatives on a finite grid]\label{thm:green-phi-psi-gw}
+  % Approved by Miguel 2026-12-03 (C5).
+  \lean{QM.Green.psiGW, QM.Green.phiExchange, QM.Green.differentiable_psiGW,
+    QM.Green.fderiv_psiGW, QM.Green.fderiv_phiExchange, QM.Green.psiGW_single}\leanok
+  Let $a,b$ range over a finite set of orbital and imaginary-time labels, with unit
+  summation weights and a single spin species. For complex kernels $G$ and symmetric $W$
+  ($W_{ab}=W_{ba}$), set
+  \[
+    \Psi_{GW}(G,W)=-\tfrac12\sum_{a,b}G_{ab}G_{ba}W_{ab},
+    \qquad \Sigma_{ab}=-G_{ab}W_{ab},\qquad P_{ab}=G_{ab}G_{ba}.
+  \]
+  For arbitrary $X$ and symmetric $Y$, the differential with the bilinear trace pairing is
+  \[
+    D\Psi_{GW}(G,W)[X,Y]
+      =\operatorname{tr}(\Sigma X)-\tfrac12\operatorname{tr}(P Y).
+  \]
+  At fixed symmetric bare interaction $v$, the exchange functional
+  $\Phi_{\rm x}(G)=\Psi_{GW}(G,v)$ thus generates the Fock exchange self-energy
+  $\Sigma^{\rm x}_{ab}=-G_{ab}v_{ab}$.
+\end{theorem}
+\begin{proof}\leanok
+  The finite sum is a complex polynomial. Differentiate along
+  $(G+tX,W+tY)$ at $t=0$. Exchanging $a$ and $b$ in one of the two terms containing $X$
+  and using $W_{ba}=W_{ab}$ identifies their sum with $\operatorname{tr}(\Sigma X)$.
+  The term containing $Y$ gives $-\tfrac12\operatorname{tr}(PY)$ by symmetry of $Y$.
+  Holding $W=v$ fixed sets $Y=0$.
+\end{proof}
+Here $P$ has the sign used in $W^{-1}=v^{-1}-P$. The single-spin bubble
+$\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.

@@ -41,7 +41,7 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 |---|---|---|
 | A. Finite-dimensional QM | A1–A5, A4+, A7 Tiers 1–2 | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Tier 3 (optional) |
 | B. Many-body, finitely many modes | B1–B4, B3+ | B5 Borland–Dennis and pinning (proposal) |
-| C. Green's functions | C1, C2, Galitskii–Migdal (C3), C7 for small models and fixed interaction | Rest of C3, C4–C6, C7 in general |
+| C. Green's functions | C1, C2, Galitskii–Migdal (C3), exchange/GW derivatives (C5), C7 for small models and fixed interaction | Rest of C3 and C5, C4, C6, C7 in general |
 | D. DFT | D0, D4, D5, D6, D7 | D1–D3 |
 | E. Continuum operator theory | E1, E2 upstream (PhyslibAlpha), E3 | E4–E6 (with Physlib) |
 | F. Research frontier | F1 numerics/paper side | F1 in Lean, F2, F3 |
@@ -101,8 +101,10 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   `Σ₂ = K_V[γ, Γ] − Σ_HF²` positive semidefinite (`QM/Green/SecondMoment`).
 - C3 🟡 Galitskii–Migdal energy formula in a chemical-potential gap (`QM/Green/GalitskiiMigdal`). Open: Koopmans and quasiparticle poles.
 - C4 ⬜ Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as residues).
-- C5 ⬜ Coupling-constant expansion: convergent for small coupling in finite dimensions; Feynman rules at first and second order.
-  Later: Luttinger–Ward / Baym–Kadanoff.
+- C5 🟡 Finite-grid variational derivatives (approved 2026-12-03): exchange Φ[G] generates the Fock exchange
+  self-energy; GW Ψ[G,W] generates the GW self-energy and bubble polarization (`QM/Green/Variational`).
+  Open: the convergent small-coupling expansion and first- and second-order Feynman rules.
+  Later: Luttinger–Ward / Baym–Kadanoff theory and stationarity of the two-variable grand potential at self-consistency.
 - C6 ⬜ Two-particle Green's functions, Kubo formula, f-sum rule, fluctuation–dissipation.
 - C7 🟡 Representability of the one-body Green's function (the proposal, all
   sections done, merged 2026-11-30 and then deleted: `git show d152c4d:docs/proposals/green-representability-2026-11.md`). Done:
@@ -369,3 +371,4 @@ Statements go into the blueprint (pending approval) before any Lean work.
   (no lower semicontinuity), Zhislin by induction, wave packets for the upper inclusion. The fermionic version
   (antisymmetric subspace, antisymmetrised Zhislin trial function) stays on the roadmap, to be picked up later.
 - 2026-12-03: C3 Galitskii–Migdal formula proved for finite one- and two-body Hamiltonians from the occupied Lehmann weights.
+- 2026-12-03: C5 exchange and GW functional derivatives proved on a finite grid with the complex bilinear trace pairing.

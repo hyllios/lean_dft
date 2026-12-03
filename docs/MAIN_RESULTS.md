@@ -21,6 +21,8 @@ H² eigenfunction of the molecular Hamiltonian satisfies the nuclear and electro
 | Declaration | In blueprint |
 |---|---|
 | `QM.Green.galitskii_migdal` | yes |
+| `QM.Green.fderiv_psiGW` | yes |
+| `QM.Green.fderiv_phiExchange` | yes |
 | `DFT.aufbau_lowest` | yes |
 | `DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral` | yes |
 | `DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent` | yes |
