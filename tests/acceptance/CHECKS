@@ -1,0 +1,11 @@
+# Project checks for lean_dft (docs/AGENTS.md §3), one command per line, run from the repository root
+# after `lake build`; each must exit 0. All are pure Python (standard library) and pass on main 8364202.
+# Forbidden constructs (sorry, axiom, native_decide, ...), duplicate declaration names, maxHeartbeats
+# without a reason, module docstrings:
+python3 scripts/check_hygiene.py --strict
+# Library order ForMathlib <- QM <- DFT and no folder-level import cycles:
+python3 scripts/check_layers.py
+# docs/MODULES.md regenerated (python3 scripts/gen_module_index.py) after adding modules:
+python3 scripts/gen_module_index.py --check
+# Every main result in docs/MAIN_RESULTS.md is referenced by \lean{...} in the blueprint:
+python3 scripts/check_main_results.py --strict --list /dev/null

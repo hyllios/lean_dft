@@ -104,7 +104,11 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   Koopmans’ frozen-orbital addition and removal energies (`QM/ManyBody/Koopmans`). Exact poles from nonzero
   adjacent-sector transition weights, and the quasiparticle equation at a finite self-energy limit
   (`QM/Green/Quasiparticle`).
-- C4 ⬜ Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as residues).
+- C4 ⬜ Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as residues). Specified 2026-12-03 in
+  `SPEC.md` (lean_dft#1): imaginary-time Green's function of any Hermitian `K`, (anti)periodicity and the jump at
+  `τ = 0`, the Lehmann form at Matsubara frequencies, the high-frequency tail, fermionic Matsubara sums, and
+  `G^M(iω_n) = G^R(μ + iω_n)` for `ω_n > 0` (`QM/Finite/Matsubara`, `QM/Green/Matsubara`; acceptance tests in
+  `tests/acceptance/Matsubara*.lean`).
 - C5 🟡 Finite-grid variational derivatives (approved 2026-12-03): exchange Φ[G] generates the Fock exchange
   self-energy; GW Ψ[G,W] generates the GW self-energy and bubble polarization (`QM/Green/Variational`).
   Open: the convergent small-coupling expansion and first- and second-order Feynman rules.
