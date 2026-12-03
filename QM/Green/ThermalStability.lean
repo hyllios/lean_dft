@@ -3,13 +3,13 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Green.Thermal
+import QM.Green.GibbsState
 import ForMathlib.Analysis.Normed.AbelSummation
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Matrix.Normed
 
 /-!
-# Stability of the inverse thermal Green-function map
+# Reconstruction and stability of the inverse thermal Green-function map
 
 On the ordered union of two finite pole sets, integrate the entrywise maximum norm of the
 difference of the cumulative residues. A displaced pole then contributes in proportion to its
@@ -20,6 +20,8 @@ recovers the transpose of the one-body density matrix.
 
 * `IsThermalVRepBy.grid_reconstruction` identifies both spectral observables for an arbitrary
   normalized finite Lehmann representation of a thermal Green function.
+* `thermal_round_trip` tests representability by computing the Gibbs Green function at the
+  reconstructed Hamiltonian.
 * `thermal_inverse_stability` bounds errors in the recovered density and one-body Hamiltonian
   by this cumulative spectral distance at fixed interaction, temperature and chemical potential.
 -/
@@ -175,6 +177,23 @@ theorem IsThermalVRepBy.grid_reconstruction {V : Interaction} {β μ : ℝ} {h :
   rw [← dens, transpose_transpose]
   rw [gridMoment, ← Fin.sum_univ_eq_sum_range]
   exact heq
+
+/-- Exact round-trip test for finite thermal spectral data. The moments select the only
+possible one-body Hamiltonian. It represents the input precisely when its many-body
+Hamiltonian is Hermitian and its Gibbs Green function reproduces the input. -/
+theorem thermal_round_trip {V : Interaction} {β μ : ℝ} {G : ℂ → Mat}
+    {n : ℕ} {x : ℕ → ℝ} {R : ℕ → Mat} (hR : HasLehmannGrid G n x R) :
+    let h := gridMoment n x R id - fockMat 0 V (gridMoment n x R (fermi β μ))ᵀ
+    let H := ham h V
+    (∃ h', IsThermalVRepBy V β μ h' G) ↔
+      H.IsHermitian ∧ ∀ z : ℂ, 0 < z.im →
+        G z = greenState H (gibbs (H - (μ : ℂ) • numTot) β) z := by
+  dsimp only
+  rw [← isThermalVRepBy_iff_greenState_gibbs]
+  constructor
+  · rintro ⟨h, hG⟩
+    exact hG.grid_reconstruction hR ▸ hG
+  · exact fun hG => ⟨_, hG⟩
 
 /-- Quantitative thermal uniqueness. We compare normalized Lehmann spectra on the same grid.
 For increasing energies the distance is the integrated discrepancy of their cumulative weights.

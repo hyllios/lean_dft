@@ -172,6 +172,22 @@ theorem greenState_gibbs (b : OrthonormalBasis ι ℂ (Fock M)) (hH : H.IsHermit
 
 end State
 
+/-- A fixed one-body Hamiltonian represents `G` exactly when its many-body Hamiltonian is
+Hermitian and the Green's function of its grand-canonical Gibbs state agrees with `G`
+throughout the upper half-plane. -/
+theorem isThermalVRepBy_iff_greenState_gibbs
+    {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {β μ : ℝ} {h : Matrix (Fin M) (Fin M) ℂ}
+    {G : ℂ → Matrix (Fin M) (Fin M) ℂ} :
+    IsThermalVRepBy V β μ h G ↔ (ham h V).IsHermitian ∧
+      ∀ z : ℂ, 0 < z.im → G z = greenState (ham h V) (gibbs (ham h V - (μ : ℂ) • numTot) β) z := by
+  constructor
+  · rintro ⟨hH, b, E, N, hb, hN, hG⟩
+    exact ⟨hH, fun z hz => (hG z hz).trans (greenState_gibbs b hH hb hN β μ hz).symm⟩
+  · rintro ⟨hH, hG⟩
+    obtain ⟨_, _, b, E, N, hb, hN, _⟩ := exists_isThermalVRepBy hH β μ
+    exact ⟨hH, b, E, N, hb, hN, fun z hz => (hG z hz).trans (greenState_gibbs b hH hb hN β μ hz)⟩
+
+
 /-! ### The zero-temperature limit of the thermal Green's function (B4.3) -/
 
 section Limit

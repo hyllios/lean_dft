@@ -506,6 +506,25 @@
   oscillations, so the transforms are integrable and the integral is linear.
 \end{proof}
 
+\begin{theorem}[Thermal representability by a round trip]\label{thm:green-thermal-round-trip}
+  \lean{QM.Green.isThermalVRepBy_iff_greenState_gibbs, QM.Green.thermal_round_trip}\leanok
+  \uses{thm:green-thermal-stability, thm:green-gibbs-state}
+  Fix $V$, $\beta>0$ and $\mu$. Suppose $G(z)=\sum_j R_j/(z-x_j)$ for $\operatorname{Im}z>0$,
+  with real $x_j$ and $\sum_jR_j=I$. In the project's density-matrix convention, set
+  \[
+    \gamma_G=\Bigl(\sum_j f_{\beta,\mu}(x_j)R_j\Bigr)^{\mathsf T},\qquad
+    h_G=\sum_j x_jR_j-\Sigma_{\rm HF}^V[\gamma_G].
+  \]
+  Then $G$ is thermally $V$-representable if and only if $H=h_G+V$ on Fock space is Hermitian
+  and its grand-canonical Gibbs Green's function agrees with $G$ throughout the upper half-plane.
+\end{theorem}
+\begin{proof}\leanok
+  The reconstruction identity fixes every representing one-body Hamiltonian to $h_G$.
+  For Hermitian $H$, its Gibbs Green's function agrees with the thermal ensemble expression in a
+  number-resolved eigenbasis. Thus agreement supplies a representation, and a discrepancy at
+  any one point in the upper half-plane excludes every representation.
+\end{proof}
+
 \begin{theorem}[Zero-temperature limit of the thermal Green's function]\label{thm:green-zero-temperature}
   \lean{QM.Green.groundWeight, QM.Green.tendsto_gibbsWeight_atTop, QM.Green.tendsto_greenEns_gibbsWeight,
     QM.Green.tendsto_canonWeight_atTop, QM.Green.tendsto_greenEns_canonWeight}\leanok
