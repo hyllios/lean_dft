@@ -19,8 +19,8 @@ Two weighted `ℓ²` classes of coefficient functions `f : Fn D` (Fourier coeffi
 * `MemHsB s f`, `normHsBSq s f`: the Bessel weight `⟨k⟩^{2s} = (1 + |k|²)^s`, for every real `s`,
   negative exponents included. This is the encoding of the negative Sobolev spaces (the paper does
   not define `H^s` for `s < 0`; its Lemma 3.2 uses `H^{-2}` implicitly, see
-  `DFT/Continuum/Torus/TDDFT/PaperLemmas3.lean`). With this weight `H^{-s}` is the dual of `H^s`
-  under the pairing `∑ conj u · v` (`memHsB_pairing`), and `MemHsB 0 = MemL2`. For `s ≥ 0` the
+  `DFT/Continuum/Torus/TDDFT/Literal/RealExponents.lean`). With this weight `H^{-s}` is the dual
+  of `H^s` under the pairing `∑ conj u · v` (`memHsB_pairing`), and `MemHsB 0 = MemL2`. For `s ≥ 0` the
   two classes coincide (`memHsR_iff_memHsB`) with equivalent norms (`hsR_weight_le`,
   `hsB_weight_le`).
 
@@ -97,14 +97,7 @@ theorem hsR_weight_le {s : ℝ} (hs : 0 ≤ s) (m : Mom D) :
 /-- `(1 + |k|²)^s ≤ 2^s (1 + |k|^{2s})` for `s ≥ 0`. -/
 theorem hsB_weight_le {s : ℝ} (hs : 0 ≤ s) (m : Mom D) :
     (1 + kSq m) ^ s ≤ 2 ^ s * (1 + kSq m ^ s) := by
-  have hx := kSq_nonneg m
-  have hxs := Real.rpow_nonneg hx s
-  rcases le_total (kSq m) 1 with h | h
-  · calc (1 + kSq m) ^ s ≤ 2 ^ s := Real.rpow_le_rpow (by linarith) (by linarith) hs
-      _ ≤ 2 ^ s * (1 + kSq m ^ s) := le_mul_of_one_le_right (by positivity) (by linarith)
-  · calc (1 + kSq m) ^ s ≤ (2 * kSq m) ^ s := Real.rpow_le_rpow (by linarith) (by linarith) hs
-      _ = 2 ^ s * kSq m ^ s := Real.mul_rpow (by norm_num) hx
-      _ ≤ 2 ^ s * (1 + kSq m ^ s) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  exact paper_aux_rpow_le (kSq_nonneg m) hs
 
 /-- For `s ≥ 0` the paper's weight and the Bessel weight define the same class. -/
 theorem memHsR_iff_memHsB {s : ℝ} (hs : 0 ≤ s) (f : Fn D) : MemHsR s f ↔ MemHsB s f := by

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import QM.ManyBody.Torus.Bilinear
+import QM.ManyBody.Torus.SobolevRealExp
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.Fourier.TorusMomenta
 
@@ -113,10 +114,8 @@ theorem summable_mulOne {f : Fn D} {Ψ : Wf N D} (hf : MemL2 f) (hΨ : MemL2N Ψ
   exact (ForMathlib.summable_mul_and_tsum_mul_sq_le (fun _ => norm_nonneg _)
     (fun _ => norm_nonneg _) hf hg).1
 
-/-- The core of Lemma 3.4 for nonnegative sequences:
-`∑_{p⃗} (1 + |p⃗|^{2s}) (∑_q a(q) b(p⃗ - q e₁))²
-  ≤ C (∑_q ⟨q⟩^{2s₁} a(q)²) (∑_{p⃗} (1 + |p⃗|^{2s}) ⟨P⟩^{2s₂} b(p⃗)²)`. -/
-theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h₂ : 0 ≤ s₂)
+/-- The one-body product estimate for nonnegative sequences and a real Sobolev exponent. -/
+theorem paper_aux_mulAbs_bound_real {s s₁ s₂ : ℝ} (hs : 0 ≤ s) (h₁ : s ≤ s₁) (h₂ : 0 ≤ s₂)
     (hsum : (D : ℝ) / 2 < s₁ + s₂) :
     ∃ C ≥ 0, ∀ (a : Mom D → ℝ) (b : (Fin N → Mom D) → ℝ), (∀ q, 0 ≤ a q) → (∀ pv, 0 ≤ b pv) →
       Summable (fun q => (1 + kSq q) ^ s₁ * a q ^ 2) →
@@ -127,14 +126,14 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
         ≤ C * (∑' q, (1 + kSq q) ^ s₁ * a q ^ 2)
           * ∑' pv, (1 + kSqN pv ^ s) * totWeight s₂ pv * b pv ^ 2 := by
   set σ : ℝ := s₁ + s₂ with hσ
-  have hs0 : (0 : ℝ) ≤ s := Nat.cast_nonneg s
+  have hs0 : (0 : ℝ) ≤ s := hs
   have hDσ : (D : ℝ) < 2 * σ := by rw [hσ]; linarith
   have hφ := summable_bracket_rpow_neg hDσ
   have hφ0 : ∀ x : Mom D, 0 ≤ (1 + kSq x) ^ (-σ) := fun x => Real.rpow_nonneg (bracket_pos x).le _
   set c2 := ∑' x : Mom D, (1 + kSq x) ^ (-σ) with hc2
   have hc20 : 0 ≤ c2 := tsum_nonneg hφ0
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
-  set K : ℝ := 2 ^ (s : ℝ) * (1 + (N : ℝ) ^ ((s : ℝ) / 2)) with hK
+  set K : ℝ := 2 ^ s * (1 + (N : ℝ) ^ (s / 2)) with hK
   have hK0 : 0 ≤ K := by positivity
   refine ⟨8 * K ^ 2 * c2 * 2 ^ s, by positivity, ?_⟩
   intro a b ha hb hAs hBs
@@ -153,7 +152,7 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
   -- weighted sequences and the splitting weight
   obtain ⟨F, hFdef⟩ : ∃ F : Mom D → ℝ, F = fun q => (1 + kSq q) ^ (s₁ / 2) * a q := ⟨_, rfl⟩
   obtain ⟨G, hGdef⟩ : ∃ G : (Fin N → Mom D) → ℝ, G = fun pv =>
-      (1 + kSqN pv) ^ ((s : ℝ) / 2) * (1 + kSq (totalMom pv)) ^ (s₂ / 2) * b pv := ⟨_, rfl⟩
+      (1 + kSqN pv) ^ (s / 2) * (1 + kSq (totalMom pv)) ^ (s₂ / 2) * b pv := ⟨_, rfl⟩
   obtain ⟨w, hwdef⟩ : ∃ w : Mom D → ℝ, w = fun x => (1 + kSq x) ^ (-σ / 2) := ⟨_, rfl⟩
   have hY1 : ∀ pv : Fin N → Mom D, 1 ≤ 1 + kSqN pv := fun pv => by linarith [kSqN_nonneg pv]
   have hF0 : ∀ q, 0 ≤ F q := fun q => by
@@ -167,14 +166,14 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     rw [hFdef, mul_pow, rpow_half_sq (bracket_pos _).le]
   have hG2 : ∀ pv, G pv ^ 2 = (1 + kSqN pv) ^ s * totWeight s₂ pv * b pv ^ 2 := fun pv => by
     rw [hGdef, mul_pow, mul_pow, rpow_half_sq (by linarith [hY1 pv]),
-      rpow_half_sq (bracket_pos _).le, Real.rpow_natCast]
+      rpow_half_sq (bracket_pos _).le]
     rfl
   have hw2 : ∀ x, w x ^ 2 = (1 + kSq x) ^ (-σ) := fun x => by
     rw [hwdef, rpow_half_sq (bracket_pos _).le]
   have hG2le : ∀ pv, G pv ^ 2 ≤ 2 ^ s * ((1 + kSqN pv ^ s) * totWeight s₂ pv * b pv ^ 2) :=
     fun pv => by
       rw [hG2]
-      have h1 := one_add_pow_le (kSqN_nonneg pv) s
+      have h1 := paper_aux_rpow_le (kSqN_nonneg pv) hs
       have h2 : 0 ≤ totWeight s₂ pv * b pv ^ 2 :=
         mul_nonneg (Real.rpow_nonneg (bracket_pos _).le _) (sq_nonneg _)
       calc (1 + kSqN pv) ^ s * totWeight s₂ pv * b pv ^ 2
@@ -190,7 +189,7 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     rw [← tsum_mul_left]; exact Summable.tsum_le_tsum hG2le hG2s (hBs.mul_left _)
   -- the pointwise splitting bound
   have hpt : ∀ (pv : Fin N → Mom D) (q : Mom D),
-      (1 + kSqN pv) ^ ((s : ℝ) / 2) * (a q * b (r pv q))
+      (1 + kSqN pv) ^ (s / 2) * (a q * b (r pv q))
         ≤ K * (w q * (F q * G (r pv q)) + w (totalMom pv - q) * (F q * G (r pv q))) := by
     intro pv q
     have hX : 1 + kSqN pv ≤ 2 * (1 + kSqN (r pv q)) + 2 * (1 + kSq q) := by
@@ -200,13 +199,13 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     have hZY : 1 + kSq (totalMom (r pv q)) ≤ N * (1 + kSqN (r pv q)) := by
       have := kSq_totalMom_le (r pv q)
       nlinarith [kSqN_nonneg (r pv q)]
-    have key := one_body_split (s := (s : ℝ)) hs0 h₁ h₂ hσ hN1 (hY1 (r pv q)) (one_le_bracket q)
+    have key := one_body_split (s := s) hs0 h₁ h₂ hσ hN1 (hY1 (r pv q)) (one_le_bracket q)
       (one_le_bracket (totalMom (r pv q))) (by linarith [hY1 pv]) hX hZY
     have hab : 0 ≤ a q * b (r pv q) := mul_nonneg (ha q) (hb (r pv q))
     rw [← hrP pv q]
-    calc (1 + kSqN pv) ^ ((s : ℝ) / 2) * (a q * b (r pv q))
+    calc (1 + kSqN pv) ^ (s / 2) * (a q * b (r pv q))
         ≤ (K * ((1 + kSq q) ^ (s₁ / 2) * (1 + kSq (totalMom (r pv q))) ^ (s₂ / 2)
-            * (1 + kSqN (r pv q)) ^ ((s : ℝ) / 2))
+            * (1 + kSqN (r pv q)) ^ (s / 2))
             * ((1 + kSq q) ^ (-σ / 2) + (1 + kSq (totalMom (r pv q))) ^ (-σ / 2)))
             * (a q * b (r pv q)) := mul_le_mul_of_nonneg_right key hab
       _ = _ := by rw [hFdef, hGdef, hwdef]; ring
@@ -236,7 +235,7 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
       (fun q => mul_nonneg (hF0 q) (hG0 _)) (hw2s' (totalMom pv)) (hS pv)
     rwa [hw2eq'] at this
   have hab : ∀ pv, Summable fun q => a q * b (r pv q) := fun pv => by
-    have hX1 : 1 ≤ (1 + kSqN pv) ^ ((s : ℝ) / 2) := Real.one_le_rpow (hY1 pv) (by positivity)
+    have hX1 : 1 ≤ (1 + kSqN pv) ^ (s / 2) := Real.one_le_rpow (hY1 pv) (by linarith)
     refine Summable.of_nonneg_of_le (fun q => mul_nonneg (ha _) (hb _)) (fun q => ?_)
       (((hCS₁ pv).1.add (hCS₂ pv).1).mul_left K)
     exact (le_mul_of_one_le_left (mul_nonneg (ha _) (hb _)) hX1).trans (hpt pv q)
@@ -261,29 +260,29 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     have hT₂0 : 0 ≤ T₂ := tsum_nonneg fun q => mul_nonneg (hw0 _) (mul_nonneg (hF0 _) (hG0 _))
     set M := ∑' q, a q * b (r pv q)
     have hM0 : 0 ≤ M := tsum_nonneg fun q => mul_nonneg (ha _) (hb _)
-    have hXM : (1 + kSqN pv) ^ ((s : ℝ) / 2) * M ≤ K * (T₁ + T₂) := by
+    have hXM : (1 + kSqN pv) ^ (s / 2) * M ≤ K * (T₁ + T₂) := by
       rw [← tsum_mul_left, ← hs1.tsum_add hs2, ← tsum_mul_left]
       exact Summable.tsum_le_tsum (hpt pv) ((hab pv).mul_left _) ((hs1.add hs2).mul_left _)
-    have hW : 1 + kSqN pv ^ s ≤ 2 * ((1 + kSqN pv) ^ ((s : ℝ) / 2)) ^ 2 := by
-      rw [rpow_half_sq (by linarith [hY1 pv]), Real.rpow_natCast]
+    have hW : 1 + kSqN pv ^ s ≤ 2 * ((1 + kSqN pv) ^ (s / 2)) ^ 2 := by
+      rw [rpow_half_sq (by linarith [hY1 pv])]
       have hk := kSqN_nonneg pv
-      have h1 : kSqN pv ^ s ≤ (1 + kSqN pv) ^ s := pow_le_pow_left₀ hk (by linarith) s
-      have h2 : 1 ≤ (1 + kSqN pv) ^ s := one_le_pow₀ (by linarith)
+      have h1 : kSqN pv ^ s ≤ (1 + kSqN pv) ^ s := Real.rpow_le_rpow hk (by linarith) hs
+      have h2 : 1 ≤ (1 + kSqN pv) ^ s := Real.one_le_rpow (by linarith) hs
       linarith
     have hsq2 : (T₁ + T₂) ^ 2 ≤ 2 * (T₁ ^ 2 + T₂ ^ 2) := by nlinarith [sq_nonneg (T₁ - T₂)]
-    have hXM0 : 0 ≤ (1 + kSqN pv) ^ ((s : ℝ) / 2) * M :=
+    have hXM0 : 0 ≤ (1 + kSqN pv) ^ (s / 2) * M :=
       mul_nonneg (Real.rpow_nonneg (by linarith [hY1 pv]) _) hM0
     rw [hM]
-    calc (1 + kSqN pv ^ s) * M ^ 2 ≤ 2 * ((1 + kSqN pv) ^ ((s : ℝ) / 2)) ^ 2 * M ^ 2 := by
+    calc (1 + kSqN pv ^ s) * M ^ 2 ≤ 2 * ((1 + kSqN pv) ^ (s / 2)) ^ 2 * M ^ 2 := by
           gcongr
-      _ = 2 * ((1 + kSqN pv) ^ ((s : ℝ) / 2) * M) ^ 2 := by ring
+      _ = 2 * ((1 + kSqN pv) ^ (s / 2) * M) ^ 2 := by ring
       _ ≤ 2 * (K * (T₁ + T₂)) ^ 2 := by gcongr
       _ = 2 * K ^ 2 * (T₁ + T₂) ^ 2 := by ring
       _ ≤ 2 * K ^ 2 * (2 * (T₁ ^ 2 + T₂ ^ 2)) := by gcongr
       _ ≤ 2 * K ^ 2 * (2 * (c2 * S + c2 * S)) := by gcongr
       _ = 8 * K ^ 2 * c2 * S := by ring
   have hL0 : ∀ pv, 0 ≤ (1 + kSqN pv ^ s) * mulAbs a b pv ^ 2 := fun pv =>
-    mul_nonneg (by have := kSqN_nonneg pv; positivity) (sq_nonneg _)
+    mul_nonneg (add_nonneg zero_le_one (Real.rpow_nonneg (kSqN_nonneg pv) s)) (sq_nonneg _)
   have hRs := hSs.mul_left (8 * K ^ 2 * c2)
   have hLs := Summable.of_nonneg_of_le hL0 hmain hRs
   refine ⟨fun pv => ?_, hLs, ?_⟩
@@ -297,6 +296,54 @@ theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
           * (2 ^ s * ∑' pv, (1 + kSqN pv ^ s) * totWeight s₂ pv * b pv ^ 2)) := by gcongr
       _ = _ := by ring
 
+/-- The core of Lemma 3.4 for nonnegative sequences:
+`∑_{p⃗} (1 + |p⃗|^{2s}) (∑_q a(q) b(p⃗ - q e₁))²
+  ≤ C (∑_q ⟨q⟩^{2s₁} a(q)²) (∑_{p⃗} (1 + |p⃗|^{2s}) ⟨P⟩^{2s₂} b(p⃗)²)`. -/
+theorem mulAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h₂ : 0 ≤ s₂)
+    (hsum : (D : ℝ) / 2 < s₁ + s₂) :
+    ∃ C ≥ 0, ∀ (a : Mom D → ℝ) (b : (Fin N → Mom D) → ℝ), (∀ q, 0 ≤ a q) → (∀ pv, 0 ≤ b pv) →
+      Summable (fun q => (1 + kSq q) ^ s₁ * a q ^ 2) →
+      Summable (fun pv => (1 + kSqN pv ^ s) * totWeight s₂ pv * b pv ^ 2) →
+      (∀ pv, Summable fun q => a q * b (Function.update pv 0 (pv 0 - q))) ∧
+      Summable (fun pv => (1 + kSqN pv ^ s) * mulAbs a b pv ^ 2) ∧
+      ∑' pv, (1 + kSqN pv ^ s) * mulAbs a b pv ^ 2
+        ≤ C * (∑' q, (1 + kSq q) ^ s₁ * a q ^ 2)
+          * ∑' pv, (1 + kSqN pv ^ s) * totWeight s₂ pv * b pv ^ 2 := by
+  simpa only [Real.rpow_natCast] using
+    paper_aux_mulAbs_bound_real (N := N) (D := D) (Nat.cast_nonneg s) h₁ h₂ hsum
+
+/-- The one-body product estimate in the many-body Sobolev class of real order. -/
+theorem paper_aux_mulOne_bound_real {s s₁ s₂ : ℝ} (hs : 0 ≤ s) (h₁ : s ≤ s₁) (h₂ : 0 ≤ s₂)
+    (hsum : (D : ℝ) / 2 < s₁ + s₂) :
+    ∃ C ≥ 0, ∀ (f : Fn D) (Ψ : Wf N D),
+      Summable (fun q => (1 + kSq q) ^ s₁ * ‖f q‖ ^ 2) →
+      Summable (fun pv => (1 + kSqN pv ^ s) * totWeight s₂ pv * ‖Ψ pv‖ ^ 2) →
+      (∀ pv, Summable fun q => ‖f q * Ψ (Function.update pv 0 (pv 0 - q))‖) ∧
+      MemHsRN s (mulOne f Ψ) ∧
+      normHsRSqN s (mulOne f Ψ)
+        ≤ C * (∑' q, (1 + kSq q) ^ s₁ * ‖f q‖ ^ 2)
+          * ∑' pv, (1 + kSqN pv ^ s) * totWeight s₂ pv * ‖Ψ pv‖ ^ 2 := by
+  obtain ⟨C, hC, hb⟩ := paper_aux_mulAbs_bound_real (N := N) (D := D) hs h₁ h₂ hsum
+  refine ⟨C, hC, fun f Ψ hf hΨ => ?_⟩
+  obtain ⟨hpt, hsm, hle⟩ := hb (fun q => ‖f q‖) (fun pv => ‖Ψ pv‖) (fun _ => norm_nonneg _)
+    (fun _ => norm_nonneg _) hf hΨ
+  have habs : ∀ pv, Summable fun q => ‖f q * Ψ (Function.update pv 0 (pv 0 - q))‖ := fun pv => by
+    simpa only [norm_mul] using hpt pv
+  have hnorm : ∀ pv, ‖mulOne f Ψ pv‖ ≤ mulAbs (fun q => ‖f q‖) (fun pv => ‖Ψ pv‖) pv :=
+    fun pv => by
+      refine (norm_tsum_le_tsum_norm (habs pv)).trans_eq ?_
+      simp only [mulAbs, norm_mul]
+  have hw : ∀ pv : Fin N → Mom D, 0 ≤ 1 + kSqN pv ^ s := fun pv =>
+    add_nonneg zero_le_one (Real.rpow_nonneg (kSqN_nonneg pv) s)
+  have hle' : ∀ pv, (1 + kSqN pv ^ s) * ‖mulOne f Ψ pv‖ ^ 2
+      ≤ (1 + kSqN pv ^ s) * mulAbs (fun q => ‖f q‖) (fun pv => ‖Ψ pv‖) pv ^ 2 := fun pv => by
+    have := hw pv
+    gcongr
+    exact hnorm pv
+  have hmem : MemHsRN s (mulOne f Ψ) :=
+    Summable.of_nonneg_of_le (fun pv => mul_nonneg (hw pv) (sq_nonneg _)) hle' hsm
+  exact ⟨habs, hmem, (Summable.tsum_le_tsum hle' hmem hsm).trans hle⟩
+
 /-- **Lemma 3.4** (one-body products): `‖fΨ‖²_{H^s} ≤ C ‖f‖²_{H^{s₁}} ‖⟨𝒫⟩^{s₂} Ψ‖²_{H^s}` for
 `0 ≤ s ≤ s₁`, `0 ≤ s₂`, `s₁ + s₂ > D/2`; the defining series of `fΨ` converges absolutely. -/
 theorem mulOne_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h₂ : 0 ≤ s₂)
@@ -309,26 +356,8 @@ theorem mulOne_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
       normHsSqN s (mulOne f Ψ)
         ≤ C * (∑' q, (1 + kSq q) ^ s₁ * ‖f q‖ ^ 2)
           * ∑' pv, (1 + kSqN pv ^ s) * totWeight s₂ pv * ‖Ψ pv‖ ^ 2 := by
-  obtain ⟨C, hC, hb⟩ := mulAbs_bound (N := N) (D := D) h₁ h₂ hsum
-  refine ⟨C, hC, fun f Ψ hf hΨ => ?_⟩
-  obtain ⟨hpt, hsm, hle⟩ := hb (fun q => ‖f q‖) (fun pv => ‖Ψ pv‖) (fun _ => norm_nonneg _)
-    (fun _ => norm_nonneg _) hf hΨ
-  have habs : ∀ pv, Summable fun q => ‖f q * Ψ (Function.update pv 0 (pv 0 - q))‖ := fun pv => by
-    simpa only [norm_mul] using hpt pv
-  have hnorm : ∀ pv, ‖mulOne f Ψ pv‖ ≤ mulAbs (fun q => ‖f q‖) (fun pv => ‖Ψ pv‖) pv :=
-    fun pv => by
-      refine (norm_tsum_le_tsum_norm (habs pv)).trans_eq ?_
-      simp only [mulAbs, norm_mul]
-  have hw : ∀ pv : Fin N → Mom D, 0 ≤ 1 + kSqN pv ^ s := fun pv => by
-    have := kSqN_nonneg pv; positivity
-  have hle' : ∀ pv, (1 + kSqN pv ^ s) * ‖mulOne f Ψ pv‖ ^ 2
-      ≤ (1 + kSqN pv ^ s) * mulAbs (fun q => ‖f q‖) (fun pv => ‖Ψ pv‖) pv ^ 2 := fun pv => by
-    have := hw pv
-    gcongr
-    exact hnorm pv
-  have hs : MemHsN s (mulOne f Ψ) :=
-    Summable.of_nonneg_of_le (fun pv => mul_nonneg (hw pv) (sq_nonneg _)) hle' hsm
-  exact ⟨habs, hs, (Summable.tsum_le_tsum hle' hs hsm).trans hle⟩
+  simpa only [Real.rpow_natCast, memHsRN_natCast_iff, normHsRSqN_natCast] using
+    paper_aux_mulOne_bound_real (N := N) (D := D) (Nat.cast_nonneg s) h₁ h₂ hsum
 
 /-- Lemma 3.4, first special case (`D ≤ 3`): `‖fΨ‖₂² ≤ C ‖f‖²_{H¹} ‖⟨𝒫⟩Ψ‖₂²`. -/
 theorem mulOne_bound_L2 (hD : D ≤ 3) :

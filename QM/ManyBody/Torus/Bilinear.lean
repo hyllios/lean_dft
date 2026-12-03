@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import QM.ManyBody.Torus.Defs
+import ForMathlib.Analysis.Fourier.TorusSobolevRealExp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.PSeries
 import ForMathlib.Analysis.Normed.NonnegSeries
@@ -78,9 +79,9 @@ theorem totalMom_add_single (pv : Fin N → Mom D) (m : Mom D) :
 
 /-! ### Lemma 3.3 -/
 
-/-- The core of Lemma 3.3 for nonnegative sequences. -/
-theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h₂ : (s : ℝ) ≤ s₂)
-    (hsum : (s : ℝ) + D / 2 < s₁ + s₂) :
+/-- The asymmetric density estimate for nonnegative sequences and a real Sobolev exponent. -/
+theorem paper_aux_rhoAbs_bound_real {s s₁ s₂ : ℝ} (hs : 0 ≤ s) (h₁ : s ≤ s₁) (h₂ : s ≤ s₂)
+    (hsum : s + D / 2 < s₁ + s₂) :
     ∃ C ≥ 0, ∀ a b : (Fin N → Mom D) → ℝ, (∀ pv, 0 ≤ a pv) → (∀ pv, 0 ≤ b pv) →
       Summable (fun pv => totWeight s₁ pv * a pv ^ 2) →
       Summable (fun pv => totWeight s₂ pv * b pv ^ 2) →
@@ -88,7 +89,7 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
       Summable (fun m => (1 + kSq m ^ s) * rhoAbs a b m ^ 2) ∧
       ∑' m, (1 + kSq m ^ s) * rhoAbs a b m ^ 2 ≤ C * totNormSq s₁ a * totNormSq s₂ b := by
   set σ : ℝ := s₁ + s₂ - s with hσ
-  have hs0 : (0 : ℝ) ≤ s := Nat.cast_nonneg s
+  have hs0 : (0 : ℝ) ≤ s := hs
   have hDσ : (D : ℝ) < 2 * σ := by rw [hσ]; linarith
   have hσ0 : 0 < σ := by have : (0 : ℝ) ≤ D := Nat.cast_nonneg D; linarith
   have hφ := summable_bracket_rpow_neg hDσ
@@ -97,7 +98,7 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     Real.rpow_le_one_of_one_le_of_nonpos (one_le_bracket x) (by linarith)
   set c2 := ∑' x : Mom D, (1 + kSq x) ^ (-σ) with hc2
   have hc20 : 0 ≤ c2 := tsum_nonneg hφ0
-  refine ⟨8 * (N : ℝ) ^ 2 * (2 ^ (s : ℝ)) ^ 2 * c2, by positivity, ?_⟩
+  refine ⟨8 * (N : ℝ) ^ 2 * (2 ^ s) ^ 2 * c2, by positivity, ?_⟩
   intro a b ha hb hAs hBs
   -- weighted sequences and the splitting weight
   obtain ⟨A, hAdef⟩ : ∃ A : (Fin N → Mom D) → ℝ,
@@ -129,8 +130,8 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     (Equiv.addRight (Pi.single (0 : Fin N) m : Fin N → Mom D)).tsum_eq fun q => B q ^ 2
   -- the pointwise Peetre/splitting bound
   have hpt : ∀ (m : Mom D) (pv : Fin N → Mom D),
-      (1 + kSq m) ^ ((s : ℝ) / 2) * (a pv * b (pv + (Pi.single 0 m : Fin N → Mom D)))
-        ≤ 2 ^ (s : ℝ) * (A pv * (w (totalMom pv) * B (pv + (Pi.single 0 m : Fin N → Mom D)))
+      (1 + kSq m) ^ (s / 2) * (a pv * b (pv + (Pi.single 0 m : Fin N → Mom D)))
+        ≤ 2 ^ s * (A pv * (w (totalMom pv) * B (pv + (Pi.single 0 m : Fin N → Mom D)))
           + A pv * w (totalMom pv + m) * B (pv + (Pi.single 0 m : Fin N → Mom D))) := by
     intro m pv
     have hP := totalMom_add_single pv m
@@ -142,8 +143,8 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     have key := peetre_split hs0 h₁ h₂ hσ (one_le_bracket (totalMom pv))
       (one_le_bracket (totalMom pv + m)) (bracket_pos m).le hz
     have hab : 0 ≤ a pv * b (pv + (Pi.single 0 m : Fin N → Mom D)) := mul_nonneg (ha _) (hb _)
-    calc (1 + kSq m) ^ ((s : ℝ) / 2) * (a pv * b (pv + (Pi.single 0 m : Fin N → Mom D)))
-        ≤ (2 ^ (s : ℝ) * ((1 + kSq (totalMom pv)) ^ (s₁ / 2)
+    calc (1 + kSq m) ^ (s / 2) * (a pv * b (pv + (Pi.single 0 m : Fin N → Mom D)))
+        ≤ (2 ^ s * ((1 + kSq (totalMom pv)) ^ (s₁ / 2)
             * (1 + kSq (totalMom pv + m)) ^ (s₂ / 2))
             * ((1 + kSq (totalMom pv)) ^ (-σ / 2) + (1 + kSq (totalMom pv + m)) ^ (-σ / 2)))
             * (a pv * b (pv + (Pi.single 0 m : Fin N → Mom D))) :=
@@ -192,13 +193,13 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     tsum_congr fun pv => by rw [mul_pow, hw2]
   have hab : ∀ m : Mom D, Summable fun pv => a pv * b (pv + (Pi.single 0 m : Fin N → Mom D)) := by
     intro m
-    have hX1 : 1 ≤ (1 + kSq m) ^ ((s : ℝ) / 2) :=
-      Real.one_le_rpow (one_le_bracket m) (by positivity)
+    have hX1 : 1 ≤ (1 + kSq m) ^ (s / 2) :=
+      Real.one_le_rpow (one_le_bracket m) (by linarith)
     refine Summable.of_nonneg_of_le (fun pv => mul_nonneg (ha _) (hb _)) (fun pv => ?_)
-      (((hCS₁ m).1.add (hCS₂ m).1).mul_left (2 ^ (s : ℝ)))
+      (((hCS₁ m).1.add (hCS₂ m).1).mul_left (2 ^ s))
     exact (le_mul_of_one_le_left (mul_nonneg (ha _) (hb _)) hX1).trans (hpt m pv)
   -- the pointwise bound in `m`
-  set K : ℝ := 4 * (N : ℝ) ^ 2 * (2 ^ (s : ℝ)) ^ 2 with hK
+  set K : ℝ := 4 * (N : ℝ) ^ 2 * (2 ^ s) ^ 2 with hK
   have hK0 : 0 ≤ K := by positivity
   have hrho : ∀ m, rhoAbs a b m
       = (N : ℝ) * ∑' pv, a pv * b (pv + (Pi.single 0 m : Fin N → Mom D)) := fun m => by
@@ -218,25 +219,22 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     have hab := hab m
     set S := ∑' pv, a pv * b (pv + (Pi.single 0 m : Fin N → Mom D))
     have hS0 : 0 ≤ S := tsum_nonneg fun pv => mul_nonneg (ha _) (hb _)
-    have hXS : (1 + kSq m) ^ ((s : ℝ) / 2) * S ≤ 2 ^ (s : ℝ) * (T₁ + T₂) := by
+    have hXS : (1 + kSq m) ^ (s / 2) * S ≤ 2 ^ s * (T₁ + T₂) := by
       rw [← tsum_mul_left, ← hs1.tsum_add hs2, ← tsum_mul_left]
       exact Summable.tsum_le_tsum (hpt m) (hab.mul_left _) ((hs1.add hs2).mul_left _)
-    have hW : 1 + kSq m ^ s ≤ 2 * ((1 + kSq m) ^ ((s : ℝ) / 2)) ^ 2 := by
-      rw [rpow_half_sq (bracket_pos m).le, Real.rpow_natCast]
-      have hk := kSq_nonneg m
-      have h1 : kSq m ^ s ≤ (1 + kSq m) ^ s := pow_le_pow_left₀ hk (by linarith) s
-      have h2 : 1 ≤ (1 + kSq m) ^ s := one_le_pow₀ (by linarith)
-      linarith
+    have hW : 1 + kSq m ^ s ≤ 2 * ((1 + kSq m) ^ (s / 2)) ^ 2 := by
+      rw [rpow_half_sq (bracket_pos m).le]
+      exact hsR_weight_le hs m
     have hsq2 : (T₁ + T₂) ^ 2 ≤ 2 * (T₁ ^ 2 + T₂ ^ 2) := by nlinarith [sq_nonneg (T₁ - T₂)]
-    have hXS0 : 0 ≤ (1 + kSq m) ^ ((s : ℝ) / 2) * S :=
+    have hXS0 : 0 ≤ (1 + kSq m) ^ (s / 2) * S :=
       mul_nonneg (Real.rpow_nonneg (bracket_pos m).le _) hS0
     rw [hrho]
     calc (1 + kSq m ^ s) * ((N : ℝ) * S) ^ 2
-        ≤ 2 * ((1 + kSq m) ^ ((s : ℝ) / 2)) ^ 2 * ((N : ℝ) * S) ^ 2 := by gcongr
-      _ = 2 * (N : ℝ) ^ 2 * ((1 + kSq m) ^ ((s : ℝ) / 2) * S) ^ 2 := by ring
-      _ ≤ 2 * (N : ℝ) ^ 2 * (2 ^ (s : ℝ) * (T₁ + T₂)) ^ 2 := by gcongr
-      _ = 2 * (N : ℝ) ^ 2 * (2 ^ (s : ℝ)) ^ 2 * (T₁ + T₂) ^ 2 := by ring
-      _ ≤ 2 * (N : ℝ) ^ 2 * (2 ^ (s : ℝ)) ^ 2 * (2 * (T₁ ^ 2 + T₂ ^ 2)) := by gcongr
+        ≤ 2 * ((1 + kSq m) ^ (s / 2)) ^ 2 * ((N : ℝ) * S) ^ 2 := by gcongr
+      _ = 2 * (N : ℝ) ^ 2 * ((1 + kSq m) ^ (s / 2) * S) ^ 2 := by ring
+      _ ≤ 2 * (N : ℝ) ^ 2 * (2 ^ s * (T₁ + T₂)) ^ 2 := by gcongr
+      _ = 2 * (N : ℝ) ^ 2 * (2 ^ s) ^ 2 * (T₁ + T₂) ^ 2 := by ring
+      _ ≤ 2 * (N : ℝ) ^ 2 * (2 ^ s) ^ 2 * (2 * (T₁ ^ 2 + T₂ ^ 2)) := by gcongr
       _ = K * (T₁ ^ 2 + T₂ ^ 2) := by rw [hK]; ring
       _ ≤ _ := by gcongr
   have hRs : Summable fun m : Mom D =>
@@ -244,7 +242,7 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
         + (∑' pv, A pv ^ 2 * (1 + kSq (totalMom pv + m)) ^ (-σ)) * ∑' pv, B pv ^ 2) :=
     ((hG₁s.mul_left _).add (hG₂s.mul_right _)).mul_left K
   have hL0 : ∀ m : Mom D, 0 ≤ (1 + kSq m ^ s) * rhoAbs a b m ^ 2 := fun m =>
-    mul_nonneg (by have := kSq_nonneg m; positivity) (sq_nonneg _)
+    mul_nonneg (add_nonneg zero_le_one (Real.rpow_nonneg (kSq_nonneg m) s)) (sq_nonneg _)
   have hLs := Summable.of_nonneg_of_le hL0 hmain hRs
   refine ⟨fun m => ?_, hLs, ?_⟩
   · simp only [update_zero_add]
@@ -253,6 +251,18 @@ theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h�
     rw [tsum_mul_left, (hG₁s.mul_left _).tsum_add (hG₂s.mul_right _), tsum_mul_left,
       tsum_mul_right, hG₁, hG₂, hnA, hnB, hK]
     ring
+
+/-- The core of Lemma 3.3 for nonnegative sequences. -/
+theorem rhoAbs_bound {s : ℕ} {s₁ s₂ : ℝ} (h₁ : (s : ℝ) ≤ s₁) (h₂ : (s : ℝ) ≤ s₂)
+    (hsum : (s : ℝ) + D / 2 < s₁ + s₂) :
+    ∃ C ≥ 0, ∀ a b : (Fin N → Mom D) → ℝ, (∀ pv, 0 ≤ a pv) → (∀ pv, 0 ≤ b pv) →
+      Summable (fun pv => totWeight s₁ pv * a pv ^ 2) →
+      Summable (fun pv => totWeight s₂ pv * b pv ^ 2) →
+      (∀ m, Summable fun pv => a pv * b (Function.update pv 0 (pv 0 + m))) ∧
+      Summable (fun m => (1 + kSq m ^ s) * rhoAbs a b m ^ 2) ∧
+      ∑' m, (1 + kSq m ^ s) * rhoAbs a b m ^ 2 ≤ C * totNormSq s₁ a * totNormSq s₂ b := by
+  simpa only [Real.rpow_natCast] using
+    paper_aux_rhoAbs_bound_real (N := N) (D := D) (Nat.cast_nonneg s) h₁ h₂ hsum
 
 omit [NeZero N] in
 /-- `(1 + |P|²)² ≤ 2 (1 + |P|⁴)(1 + |p⃗|²)`. -/

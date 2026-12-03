@@ -158,7 +158,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   Contributed by Stefano Pittalis, who maintains D6 and D7.
 - D7 ✅ Current representability on an interacting quantum ring: a prescribed physical current is produced by a unique
   temporal vector potential on a short time interval (`DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent`,
-  `Torus/TDDFT/RingRepresentability.lean`; operators and gauge transformations in `QM/ManyBody/Torus`). Contributed by
+  `Torus/Ring/Representability.lean`; operators and gauge transformations in `QM/ManyBody/Torus`). Contributed by
   Stefano Pittalis.
 
 ### E. Continuum operator theory (contributions to Physlib / Mathlib)

@@ -39,22 +39,16 @@ private theorem apply_group_deriv (U : ℝ → X ≃ₗᵢ[ℂ] X)
   congr 1
   abel
 
-private theorem primitive_within {T : ℝ} (hT : 0 ≤ T) {g : ℝ → X}
+/-- The primitive of a continuous curve on a closed interval has the given derivative
+within the interval, including at the endpoints. -/
+theorem integral_hasDerivWithinAt_Icc {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [CompleteSpace Y] {T : ℝ} (hT : 0 ≤ T) {g : ℝ → Y}
     (hg : ContinuousOn g (Icc 0 T)) {t : ℝ} (ht : t ∈ Icc 0 T) :
     HasDerivWithinAt (fun u => ∫ s in (0 : ℝ)..u, g s) (g t) (Icc 0 T) t := by
-  let clamp (s : ℝ) := max 0 (min s T)
-  have hcl (s : ℝ) : clamp s ∈ Icc 0 T := ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
-  have hid {s : ℝ} (hs : s ∈ Icc 0 T) : clamp s = s := by simp [clamp, hs.1, hs.2]
-  have hc : Continuous clamp := continuous_const.max (continuous_id.min continuous_const)
-  have hext : Continuous (g ∘ clamp) := hg.comp_continuous hc hcl
-  have he (s : ℝ) (hs : s ∈ Icc 0 T) :
-      (∫ r in (0 : ℝ)..s, g r) = ∫ r in (0 : ℝ)..s, (g ∘ clamp) r := by
-    apply intervalIntegral.integral_congr
-    rw [uIcc_of_le hs.1]
-    exact fun r hr => congrArg g (hid ⟨hr.1, hr.2.trans hs.2⟩).symm
-  have hd := (hext.integral_hasStrictDerivAt 0 t).hasDerivAt.hasDerivWithinAt (s := Icc 0 T)
-  rw [Function.comp_apply, hid ht] at hd
-  exact hd.congr he (he t ht)
+  let _ : Fact (t ∈ Icc 0 T) := ⟨ht⟩
+  apply intervalIntegral.integral_hasDerivWithinAt_right _
+    (hg.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc t) (hg t ht)
+  exact (hg.mono (uIcc_subset_Icc ⟨le_rfl, hT⟩ ht)).intervalIntegrable
 
 /-- Variation of constants on a closed interval. The generator is specified on the states
 of the curve by the derivative of their group orbits. Endpoints have one-sided derivatives. -/
@@ -118,7 +112,7 @@ theorem unitary_duhamel_iff (U : ℝ → X ≃ₗᵢ[ℂ] X)
       have h := (hgen t ht (t-t)).comp_sub_const t t
       simp only [sub_self, hzero] at h
       simpa only [hc₀, ← hadd, sub_eq_add_neg] using h
-    have hprim := ((primitive_within hT hg ht).const_smul I).const_sub x₀
+    have hprim := ((integral_hasDerivWithinAt_Icc hT hg ht).const_smul I).const_sub x₀
     have h := apply_group_deriv U hc hprim hfixed.hasDerivWithinAt
     have hex : U t (-(I • g t)) + -I • H t = -I • (H t + F t) := by
       simp only [g, map_neg, LinearIsometryEquiv.map_smul, ← hadd, add_neg_cancel, hzero,

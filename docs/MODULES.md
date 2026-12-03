@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-123 modules, 25369 lines.
+123 modules, 25384 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -86,11 +86,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.TorusSobolev` | 500 | Sobolev spaces on the torus in Fourier coefficients |
 | `ForMathlib.Analysis.Fourier.TorusSobolevBounds` | 420 | Bounds in the torus Sobolev spaces |
 | `ForMathlib.Analysis.Fourier.TorusSobolevCurves` | 231 | Sobolev regularity of moving coordinate changes |
-| `ForMathlib.Analysis.Fourier.TorusSobolevRealExp` | 143 | Sobolev classes on the torus with real exponents |
+| `ForMathlib.Analysis.Fourier.TorusSobolevRealExp` | 136 | Sobolev classes on the torus with real exponents |
 | `ForMathlib.Analysis.Fourier.TorusSobolevTime` | 117 | Time limits in the weak-derivative Sobolev norm on the torus |
 | `ForMathlib.Analysis.Fourier.TorusSobolevWeak` | 264 | `H^s` on the torus via weak derivatives |
 | `ForMathlib.Analysis.Fourier.TorusSobolevWeakGen` | 282 | `H^s = W^{s,2}` on the torus `(ℝ/ℤ)^d` for an arbitrary finite index type `d` |
-| `ForMathlib.Analysis.Fourier.TorusSobolevWeakLimit` | 210 | Weak limits in the time-integrated Sobolev space of the torus |
+| `ForMathlib.Analysis.Fourier.TorusSobolevWeakLimit` | 222 | Weak limits in the time-integrated Sobolev space of the torus |
 | `ForMathlib.Analysis.Fourier.TorusTestCoeff` | 190 | Test functions on the torus: Fourier coefficients and pairing with `L¹` functions |
 | `ForMathlib.Analysis.Fourier.TorusTruncatedSymbol` | 155 | The truncated symbol `b_M(P) = min(\|P\|², M²)` |
 | `ForMathlib.Analysis.Fourier.TorusWeakProduct` | 70 | A weak product rule for position-space states on the torus |
@@ -101,7 +101,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Analysis.InnerProductSpace.BottomSpectrum` | 243 | The bottom of the form of a self-adjoint operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
-| `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 196 | Eigenvectors and energy cutoffs for a compact positive inverse |
+| `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 207 | Eigenvectors and energy cutoffs for a compact positive inverse |
 | `ForMathlib.Analysis.InnerProductSpace.FormEigenbasis` | 301 | The eigenbasis of a semibounded form with compact domain |
 | `ForMathlib.Analysis.InnerProductSpace.SpectralEvolution` | 228 | Unitary evolution in a Hilbert basis |
 | `ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit` | 41 | Weak subsequences in a Hilbert ball |
@@ -149,7 +149,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.ODE.NormPreservingFlow` | 81 | A norm-preserving flow from separate time and state hypotheses |
 | `ForMathlib.Analysis.ODE.PositiveLogGronwall` | 41 | Grönwall for a positive scalar quantity and an integrable coefficient |
 | `ForMathlib.Analysis.ODE.RadialCusp` | 164 | The radial cusp condition |
-| `ForMathlib.Analysis.ODE.UnitaryDuhamel` | 130 | Duhamel formula for a strongly continuous group of complex linear isometries |
+| `ForMathlib.Analysis.ODE.UnitaryDuhamel` | 124 | Duhamel formula for a strongly continuous group of complex linear isometries |
 | `ForMathlib.Analysis.ODE.ZeroIntegralEnergy` | 65 | Integral energy comparison at zero initial data |
 
 ### `ForMathlib/Analysis/Sobolev/`
@@ -168,7 +168,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.SpecialFunctions.Boltzmann` | 155 | Boltzmann weights: the classical Gibbs inequality and the zero-temperature limit |
-| `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 670 | Elementary real and complex inequalities |
+| `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 675 | Elementary real and complex inequalities |
 | `ForMathlib.Analysis.SpecialFunctions.Legendre` | 301 | Associated Legendre functions (Rodrigues formula, Condon–Shortley phase) |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
@@ -267,7 +267,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-139 modules, 44399 lines.
+139 modules, 44457 lines.
 
 ### `QM/`
 
@@ -378,7 +378,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Torus.Basic` | 81 | Elementary facts about the `N`-body objects on the torus |
-| `QM.ManyBody.Torus.Bilinear` | 481 | Lemma 3.3 of Lauritsen–Lewin–Oldenburg: the asymmetric bilinear density bound |
+| `QM.ManyBody.Torus.Bilinear` | 491 | Lemma 3.3 of Lauritsen–Lewin–Oldenburg: the asymmetric bilinear density bound |
 | `QM.ManyBody.Torus.ContinuityEq` | 439 | The continuity equation `∂ₜρ_Ψ = -∇·j_Ψ` |
 | `QM.ManyBody.Torus.CurrentFlux` | 83 | Current flux and its mixed marginal in position space |
 | `QM.ManyBody.Torus.Defs` | 193 | `N`-body quantum mechanics on the torus in momentum space |
@@ -386,11 +386,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.InitialDensityRegularity` | 253 | A normalized initial state whose density is outside H⁴ |
 | `QM.ManyBody.Torus.MixedCurrentFluxCancellation` | 95 | Cancellation of the mixed current flux |
 | `QM.ManyBody.Torus.MixedWeakContinuity` | 48 | Weak time continuity in the mixed many-body space |
-| `QM.ManyBody.Torus.OneBody` | 417 | Lemma 3.4 of Lauritsen–Lewin–Oldenburg: one-body products |
+| `QM.ManyBody.Torus.OneBody` | 446 | Lemma 3.4 of Lauritsen–Lewin–Oldenburg: one-body products |
 | `QM.ManyBody.Torus.OneParticleKinetic` | 117 | Kinetic energy of the illustrative one-particle model |
 | `QM.ManyBody.Torus.OneParticlePolar` | 203 | Local hydrodynamic coordinates for a one-particle wavefunction |
 | `QM.ManyBody.Torus.OneParticleRegularity` | 45 | One-particle weighted energy domain |
-| `QM.ManyBody.Torus.Operators` | 811 | Operator facts shared by the energy steps: pairings, one-body products, `V_ee`, `H₀` |
+| `QM.ManyBody.Torus.Operators` | 810 | Operator facts shared by the energy steps: pairings, one-body products, `V_ee`, `H₀` |
 | `QM.ManyBody.Torus.PositionBilinear` | 73 | The complex one-particle marginal |
 | `QM.ManyBody.Torus.PositionN` | 125 | `N`-body wavefunctions as functions on the torus `Λ^N` |
 | `QM.ManyBody.Torus.PositionPhys` | 128 | The density and the external potential in position space |
@@ -408,7 +408,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.RingGaugeTime` | 154 | Time differentiation of the periodic gauge phase |
 | `QM.ManyBody.Torus.RingTranslation` | 141 | Simultaneous translation of an interacting ring |
 | `QM.ManyBody.Torus.SobolevRealExp` | 47 | `N`-body Sobolev classes with real exponents |
-| `QM.ManyBody.Torus.SobolevTime` | 54 | Continuity in the many-body weak-derivative norm |
+| `QM.ManyBody.Torus.SobolevTime` | 74 | Continuity in the many-body weak-derivative norm |
 | `QM.ManyBody.Torus.SpectralResolvent` | 239 | A large real shift of the interacting Hamiltonian on the torus |
 | `QM.ManyBody.Torus.SpinComponents` | 83 | Finite spin components on the torus |
 | `QM.ManyBody.Torus.SpinPosition` | 55 | The physical spin-summed marginal |
@@ -455,7 +455,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-477 modules, 100747 lines.
+477 modules, 100064 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -693,248 +693,343 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.UCP.Translate` | 165 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.UCP.ZeroSet` | 566 | The zero set of a nonnegative ground state is translation invariant |
 
-### `DFT/Continuum/Torus/TDDFT/`
+### `DFT/Continuum/Torus/Ring/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Torus.TDDFT.Compactness` | 215 | Compactness on the torus: Rellich and the Arzelà–Ascoli step of Lemma 3.9 |
-| `DFT.Continuum.Torus.TDDFT.CoulombMultiplier` | 133 | The periodic three-dimensional Coulomb interaction satisfies Assumption 2.1 -/ |
-| `DFT.Continuum.Torus.TDDFT.CoulombRegularity` | 137 | External Coulomb fields and density cusps |
-| `DFT.Continuum.Torus.TDDFT.DampedBounds` | 365 | Estimates for the energy step of Lemma 3.10 |
-| `DFT.Continuum.Torus.TDDFT.DampedEnergy` | 272 | Lemma 3.10, the energy step: the damped equation for the density mismatch has only `h = 0` |
-| `DFT.Continuum.Torus.TDDFT.DampedEnergyIdentity` | 96 | The two duality pairings in the damped density energy |
-| `DFT.Continuum.Torus.TDDFT.DampedPositivity` | 167 | `K_{ρ_Ψ} ≥ 0`: the damping term of Lemma 3.10 has a sign |
-| `DFT.Continuum.Torus.TDDFT.DampedSobolev` | 173 | Sobolev regularity for the density mismatch |
-| `DFT.Continuum.Torus.TDDFT.Defs` | 78 | TDDFT on the torus in momentum space: the statement of Theorem 2.6 of Lauritsen–Lewin–Oldenburg |
-| `DFT.Continuum.Torus.TDDFT.DensityRepresentabilityBySpectralLimit` | 86 | Density representability from the weak spectral limit |
-| `DFT.Continuum.Torus.TDDFT.DirectDensityRange` | 48 | The range of direct densities |
-| `DFT.Continuum.Torus.TDDFT.DirectDuhamel` | 105 | Direct Schrödinger evolution for a prescribed potential |
-| `DFT.Continuum.Torus.TDDFT.DirectExistenceUniqueness` | 41 | Existence and uniqueness for the linear Schrödinger evolution |
-| `DFT.Continuum.Torus.TDDFT.DirectPerturbation` | 109 | Bounded perturbation in the shifted Hamiltonian coordinates |
-| `DFT.Continuum.Torus.TDDFT.DirectUniqueness` | 121 | Uniqueness in the Schrödinger initial value problem |
-| `DFT.Continuum.Torus.TDDFT.DistributionalForceBalance` | 180 | Force balance on every smooth periodic test |
-| `DFT.Continuum.Torus.TDDFT.EssentialPotential` | 147 | Essentially bounded potentials in Lemma 3.12 |
-| `DFT.Continuum.Torus.TDDFT.EssentialState` | 159 | Essential time bounds for the total-momentum state norm |
-| `DFT.Continuum.Torus.TDDFT.ForceBalance` | 249 | The force balance `∂ₜ(-∇·j_Ψ) = -Δ²ρ_Ψ - 2K_{ρ_Ψ}W + Q_Ψ` |
-| `DFT.Continuum.Torus.TDDFT.ForceBalanceSpatial` | 177 | Spatial actions in the tested force balance |
-| `DFT.Continuum.Torus.TDDFT.FullForcingGraph` | 70 | Integrability of the full Hamiltonian graph |
-| `DFT.Continuum.Torus.TDDFT.FullHamiltonianEvolution` | 205 | The interacting Hamiltonian on the full coefficient Hilbert space |
-| `DFT.Continuum.Torus.TDDFT.FullInteractionStress` | 34 | The full interaction expression for the bilinear force |
-| `DFT.Continuum.Torus.TDDFT.FullSpacePrimitive` | 167 | Strong regularity for a full-space primitive Schrödinger equation |
-| `DFT.Continuum.Torus.TDDFT.FullSpectralSquareRoot` | 221 | The square root on the full many-body Hilbert space |
-| `DFT.Continuum.Torus.TDDFT.FullStressBound` | 211 | Asymmetric real-exponent bound for the bilinear force stress |
-| `DFT.Continuum.Torus.TDDFT.FullStressPosition` | 145 | Physical interpretation of the asymmetric force estimate |
-| `DFT.Continuum.Torus.TDDFT.KrhoEstimate` | 357 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, estimates: the `H²` bound for `K_ρ` on mean-zero `H²` |
-| `DFT.Continuum.Torus.TDDFT.KrhoExist` | 399 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, existence: `K_ρ` maps mean-zero `H²` onto mean-zero `L²` |
-| `DFT.Continuum.Torus.TDDFT.KrhoUnique` | 250 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, uniqueness: `K_ρ` is injective on mean-zero functions |
-| `DFT.Continuum.Torus.TDDFT.LimitEnergyContinuity` | 77 | The limiting energy in the proof of Lemma 3.12 |
-| `DFT.Continuum.Torus.TDDFT.Main` | 250 | Theorem 2.6 of Lauritsen–Lewin–Oldenburg |
-| `DFT.Continuum.Torus.TDDFT.ModelClassicalRate` | 171 | The H³ energy derivative of the one-particle model |
-| `DFT.Continuum.Torus.TDDFT.ModelCommutator` | 151 | Removing the momentum cutoff in the one-particle energy estimate |
-| `DFT.Continuum.Torus.TDDFT.ModelComparison` | 71 | Comparison up to the scalar blowup time |
-| `DFT.Continuum.Torus.TDDFT.ModelGradient` | 126 | Squared gradient in the one-particle nonlinear model |
-| `DFT.Continuum.Torus.TDDFT.ModelGradientCounterexample` | 278 | Failure of the kinetic-energy bound for the squared gradient in TeX 546 -/ |
-| `DFT.Continuum.Torus.TDDFT.ModelGradientPosition` | 69 | Physical squared gradient of the one-particle wavefunction |
-| `DFT.Continuum.Torus.TDDFT.ModelHighEnergy` | 114 | Dissipation at order three for the illustrative model |
-| `DFT.Continuum.Torus.TDDFT.NLSEnergy` | 255 | Lemma 3.11, the energy step: the former analytic input `nls_energy` |
-| `DFT.Continuum.Torus.TDDFT.NLSEnergyBound` | 440 | The three estimates in the energy inequality of Lemma 3.11 |
-| `DFT.Continuum.Torus.TDDFT.NLSEnergyComm` | 247 | The commutator of `-Δ` with a one-body potential, and the current |
-| `DFT.Continuum.Torus.TDDFT.NLSEnergyLip` | 729 | Lemma 3.5 (3.3) at `s = 0`, weaker form: `‖V_Ψ - V_Ψ̃‖₂ ≤ C ‖Ψ - Ψ̃‖_{H¹}` |
-| `DFT.Continuum.Torus.TDDFT.NLSEnergyOps` | 147 | Lemma 3.4 in the coordinate of particle `j`, and pairings with `∑ⱼ f(x_j)` |
-| `DFT.Continuum.Torus.TDDFT.NLSExists` | 441 | Lemma 3.9: a solution of the `U_Ψ` equation (2.8) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsCont` | 552 | `H²` continuity of the limit (Lemma 3.9) by a linear restart |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsCurrent` | 296 | The current `∇·j_Ψ` is Lipschitz in `H¹₁` (for Lemma 3.9) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsEnergy` | 236 | Time derivatives of the energies along the truncated equations (for Lemma 3.7) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsEnergyBound` | 354 | The energy inequality of Lemma 3.7 for the truncated equations |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsGalerkin` | 376 | The regularized solutions `Ψ_S` (Lemma 3.6 with a momentum cutoff) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsH2` | 448 | The `H²` energy along the truncated equations (for Lemma 3.7, (3.10)) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsLimit` | 298 | Passing to the limit in the regularized equations (Lemma 3.9) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsMul` | 340 | One-body multiplication bounds for the `H²` estimate (for Lemma 3.7) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsODE` | 294 | Global solutions of the truncated equations (Lemma 3.6 with a momentum cutoff) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsPot` | 279 | The nonlinear potential `V_Φ(t)` as a function of `(t, Φ)` (for Lemma 3.9) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsRate` | 432 | Fixed-time rate bounds for the regularized solutions (for Lemma 3.7) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsTrunc` | 220 | The momentum cutoff for the proof of Lemma 3.9 (existence for the `U_Ψ` equation) |
-| `DFT.Continuum.Torus.TDDFT.NLSExistsUniform` | 463 | Uniform bounds for the regularized solutions (Lemma 3.7) |
-| `DFT.Continuum.Torus.TDDFT.NonlinearPotential` | 170 | The nonlinear potentials `V_Ψ`, `U_Ψ` and the nonlinear Schrödinger equations (2.6), (2.8) |
-| `DFT.Continuum.Torus.TDDFT.OrbitalEnergyDifference` | 215 | Difference energy before cancelling the traced current |
-| `DFT.Continuum.Torus.TDDFT.OrbitalPrimitiveStrong` | 93 | Strong spatial-orbital limits from the full primitive equation |
-| `DFT.Continuum.Torus.TDDFT.PaperDamped310` | 159 | The Lions–Magenes energy proof of Lemma 3.10 |
-| `DFT.Continuum.Torus.TDDFT.PaperEllipticInterpolation` | 260 | The intermediate Sobolev exponents in Lemma 3.2 (TeX l.615) -/ |
-| `DFT.Continuum.Torus.TDDFT.PaperGraph37` | 161 | Lemma 3.7, graph propagation from the integrated potential |
-| `DFT.Continuum.Torus.TDDFT.PaperGraphRate` | 176 | Unshifted graph propagation in Lemma 3.7 |
-| `DFT.Continuum.Torus.TDDFT.PaperLemmas` | 774 | Section 3 of arXiv:2611.22942 in the paper's literal form |
-| `DFT.Continuum.Torus.TDDFT.PaperLemmas2` | 1329 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 2 |
-| `DFT.Continuum.Torus.TDDFT.PaperLemmas3` | 1112 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 3 |
-| `DFT.Continuum.Torus.TDDFT.PaperLemmas4` | 726 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 4: Lemma 3.8 off `H²` |
-| `DFT.Continuum.Torus.TDDFT.PaperProductsPosition` | 83 | The position-space bounds of Lemmas 3.3 and 3.4 |
-| `DFT.Continuum.Torus.TDDFT.PaperScope` | 115 | Operator domains, the density norm and the range of reproducing fields |
-| `DFT.Continuum.Torus.TDDFT.PaperWeak39` | 83 | Lemma 3.9 by the weak equation |
-| `DFT.Continuum.Torus.TDDFT.PaperWeakElliptic` | 60 | The physical equation at the lower elliptic endpoint |
-| `DFT.Continuum.Torus.TDDFT.PlaneWaveAmbientCurve` | 154 | Ambient graph and multiplication curves before strong regularity |
-| `DFT.Continuum.Torus.TDDFT.PlaneWaveGraphRate` | 157 | The graph and projection-error rates for a single cutoff orbital |
-| `DFT.Continuum.Torus.TDDFT.PlaneWavePrimitive` | 127 | The primitive equation from actual plane-wave Schrödinger approximants |
-| `DFT.Continuum.Torus.TDDFT.PositionDensityTime` | 58 | Admissible density trajectories in weak spatial derivative norms |
-| `DFT.Continuum.Torus.TDDFT.PositionElliptic` | 129 | The elliptic operator on the position torus |
-| `DFT.Continuum.Torus.TDDFT.PositionEllipticDual` | 81 | Elliptic transposition at the lower endpoint of Lemma 3.2 |
-| `DFT.Continuum.Torus.TDDFT.PositionForce` | 145 | The force source as a distribution on smooth periodic tests |
-| `DFT.Continuum.Torus.TDDFT.PositionInteractionStress` | 193 | The pair-interaction contribution to the force |
-| `DFT.Continuum.Torus.TDDFT.PositionMain` | 268 | Theorem 2.6 in position space |
-| `DFT.Continuum.Torus.TDDFT.PositionMixedTime` | 95 | Continuity in the physical mixed Sobolev norm |
-| `DFT.Continuum.Torus.TDDFT.PositionMomentum` | 204 | Total-momentum multipliers on the configuration torus |
-| `DFT.Continuum.Torus.TDDFT.PositionNonlinear` | 115 | Position-space equations for the nonlinear potentials |
-| `DFT.Continuum.Torus.TDDFT.PositionPoint` | 56 | Point values: the positivity and reality hypotheses are statements about functions |
-| `DFT.Continuum.Torus.TDDFT.PositionStress` | 76 | The kinetic stress in position space |
-| `DFT.Continuum.Torus.TDDFT.PositiveViscosity` | 201 | Positive viscosity in the feedback equation |
-| `DFT.Continuum.Torus.TDDFT.QPsiBound` | 730 | Lemma 3.5 (3.3): `Q_Ψ` is a bounded sesquilinear map `H¹₂ × H¹₂ → L²` |
-| `DFT.Continuum.Torus.TDDFT.RealH12` | 425 | The paper's space `H¹₂` and the coefficient condition `MemH12` |
-| `DFT.Continuum.Torus.TDDFT.Regularity` | 496 | Lemma 3.12: density-reproducing solutions lie in `C⁰([0,T]; H¹₂)` |
-| `DFT.Continuum.Torus.TDDFT.RegularityDeriv` | 495 | Lemma 3.8: the regularized energy propagation |
-| `DFT.Continuum.Torus.TDDFT.RegularityEnergy` | 413 | The regularized energy `E₂^M` along a solution (proof of Lemma 3.12, first part) |
-| `DFT.Continuum.Torus.TDDFT.RegularityOps` | 154 | Tools for Lemma 3.12: multiplication by `g(P)` and `H₀ + K` |
-| `DFT.Continuum.Torus.TDDFT.RegularityReal` | 354 | Rearrangements for Lemma 3.8 |
-| `DFT.Continuum.Torus.TDDFT.RegularitySum` | 375 | Summation bounds for Lemma 3.8 |
-| `DFT.Continuum.Torus.TDDFT.RegularitySymbol` | 142 | The symbol estimates of Lemma 3.8 (regularized energy propagation) |
-| `DFT.Continuum.Torus.TDDFT.RingCirculation` | 328 | Total momentum and the constant current mode |
-| `DFT.Continuum.Torus.TDDFT.RingCompactness` | 147 | Compactness of the coupled ring trajectories |
-| `DFT.Continuum.Torus.TDDFT.RingComparisonEnergy` | 52 | Difference energy for two uniform-gauge current representations |
-| `DFT.Continuum.Torus.TDDFT.RingCompatibleState` | 95 | Laboratory evolution from the prescribed physical initial state |
-| `DFT.Continuum.Torus.TDDFT.RingCurrent` | 140 | Prescribing a physical current on the unit ring |
-| `DFT.Continuum.Torus.TDDFT.RingCurrentDefect` | 91 | The kinetic commutator for equal physical currents |
-| `DFT.Continuum.Torus.TDDFT.RingCutoffBounds` | 90 | Uniform time-derivative bounds on the projected ring flow |
-| `DFT.Continuum.Torus.TDDFT.RingCutoffExistence` | 112 | Continuation of the coupled ring cutoff equations |
-| `DFT.Continuum.Torus.TDDFT.RingCutoffFamily` | 99 | A uniformly controlled sequence of actual ring approximations |
-| `DFT.Continuum.Torus.TDDFT.RingCutoffField` | 202 | The ring Galerkin field satisfies the Picard conditions |
-| `DFT.Continuum.Torus.TDDFT.RingCutoffSolutions` | 89 | Normalized ring approximations on a common interval |
-| `DFT.Continuum.Torus.TDDFT.RingData` | 60 | Density induced by a prescribed ring current |
-| `DFT.Continuum.Torus.TDDFT.RingDriftEnergy` | 192 | Energy of the difference of two uniform drifts |
-| `DFT.Continuum.Torus.TDDFT.RingDrive` | 272 | The force divided by the density on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingDriveContinuity` | 112 | Dependence of the drive on a varying prescribed density |
-| `DFT.Continuum.Torus.TDDFT.RingExistence` | 66 | Existence of a representing temporal vector potential on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingFeedback` | 215 | State-dependent scalar and uniform fields for ring current representability |
-| `DFT.Continuum.Torus.TDDFT.RingFeedbackDifference` | 204 | Local stability of the coupled force |
-| `DFT.Continuum.Torus.TDDFT.RingFlowData` | 103 | The prescribed current data in translating coordinates |
-| `DFT.Continuum.Torus.TDDFT.RingForce` | 73 | The ring force recovered from the double divergence |
-| `DFT.Continuum.Torus.TDDFT.RingGalerkin` | 175 | Uniform control along the ring Galerkin equations |
-| `DFT.Continuum.Torus.TDDFT.RingGalerkinRate` | 88 | Dissipation for the coupled ring evolution |
-| `DFT.Continuum.Torus.TDDFT.RingGaugeCurrent` | 38 | The physical current under a spatial gauge transformation |
-| `DFT.Continuum.Torus.TDDFT.RingGaugeField` | 180 | Reconstruction of the temporal-gauge vector field |
-| `DFT.Continuum.Torus.TDDFT.RingGraphBound` | 155 | Control of the graph norm by the ring current dissipation |
-| `DFT.Continuum.Torus.TDDFT.RingInitialGauge` | 120 | The initial state in the uniform vector gauge |
-| `DFT.Continuum.Torus.TDDFT.RingInitialPotential` | 125 | Regularity of the initial vector potential on a ring |
-| `DFT.Continuum.Torus.TDDFT.RingInputDifference` | 131 | Variations of the laboratory data in the moving frame |
-| `DFT.Continuum.Torus.TDDFT.RingIntegrated` | 122 | Time-integrated H² control of the ring potential |
-| `DFT.Continuum.Torus.TDDFT.RingInverseGauge` | 132 | Returning an arbitrary temporal solution to the uniform gauge |
-| `DFT.Continuum.Torus.TDDFT.RingInverseTranslation` | 75 | Removing a circulating vector potential by a rigid translation |
-| `DFT.Continuum.Torus.TDDFT.RingLaboratory` | 355 | Return from moving coordinates to laboratory coordinates on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingLaboratoryEquation` | 130 | Laboratory Schrödinger equation in position space |
-| `DFT.Continuum.Torus.TDDFT.RingLimitFields` | 126 | Identification of the nonlinear ring fields in the limit |
-| `DFT.Continuum.Torus.TDDFT.RingMomentum` | 106 | Local momentum balance on the ring |
-| `DFT.Continuum.Torus.TDDFT.RingMovingDensity` | 115 | The translated density belongs to the scalar density class |
-| `DFT.Continuum.Torus.TDDFT.RingMovingSolution` | 96 | Local current reproduction from a compatible moving-frame state |
-| `DFT.Continuum.Torus.TDDFT.RingRecognizeDrive` | 63 | Recovering both drives from current balance |
-| `DFT.Continuum.Torus.TDDFT.RingRecognizeFlow` | 154 | Every representing laboratory evolution obeys the current feedback equations |
-| `DFT.Continuum.Torus.TDDFT.RingRepresentability` | 110 | Current representability on an interacting quantum ring |
-| `DFT.Continuum.Torus.TDDFT.RingRepresentingDensity` | 80 | Conservation determines the density of every representing state |
-| `DFT.Continuum.Torus.TDDFT.RingReproduction` | 106 | Reproduction of the entire current in the translated scalar frame |
-| `DFT.Continuum.Torus.TDDFT.RingScalarBridge` | 68 | The scalar density equation in moving coordinates |
-| `DFT.Continuum.Torus.TDDFT.RingStateStability` | 130 | Continuity of the ring feedback in the compactness topology |
-| `DFT.Continuum.Torus.TDDFT.RingStrongFlow` | 147 | Strong dynamics in the moving frame |
-| `DFT.Continuum.Torus.TDDFT.RingTemporalCurrent` | 152 | The prescribed observables in temporal gauge |
-| `DFT.Continuum.Torus.TDDFT.RingTemporalEquation` | 190 | The minimally coupled Schrödinger equation in temporal gauge |
-| `DFT.Continuum.Torus.TDDFT.RingTimeFeedback` | 82 | Time continuity of the ring feedback along a moving trajectory |
-| `DFT.Continuum.Torus.TDDFT.RingUniformUniqueness` | 164 | Uniqueness of a reproducing evolution in the uniform vector gauge |
-| `DFT.Continuum.Torus.TDDFT.RingUniquenessEstimate` | 71 | Comparing two representing uniform-gauge drives |
-| `DFT.Continuum.Torus.TDDFT.RingWaveLimit` | 117 | The penalized many-body equation on the continuum ring |
-| `DFT.Continuum.Torus.TDDFT.RingWeakDrive` | 147 | Weak stability of the reconstructed drive |
-| `DFT.Continuum.Torus.TDDFT.SpectatorCancellation` | 189 | Cancellation of spectator pairs in the full interaction stress (TeX 721–726) -/ |
-| `DFT.Continuum.Torus.TDDFT.SpectralAgreement` | 68 | Agreement on the common interval of existence |
-| `DFT.Continuum.Torus.TDDFT.SpectralAmbientTest` | 89 | Testing the sector equation on the full many-body space |
-| `DFT.Continuum.Torus.TDDFT.SpectralApproximateDuhamel` | 51 | The finite spectral solutions in Duhamel form |
-| `DFT.Continuum.Torus.TDDFT.SpectralApproximateEquation` | 120 | The regularized differential equation in the exchange sector |
-| `DFT.Continuum.Torus.TDDFT.SpectralCompactness` | 239 | Compactness of the interacting spectral approximation |
-| `DFT.Continuum.Torus.TDDFT.SpectralCutoff` | 250 | Spectral cutoffs for the interacting torus Hamiltonian |
-| `DFT.Continuum.Torus.TDDFT.SpectralCutoffH2` | 56 | Strong convergence of energy cutoffs on the Hamiltonian domain |
-| `DFT.Continuum.Torus.TDDFT.SpectralCutoffRemoval` | 58 | Removal of the Hamiltonian spectral cutoff |
-| `DFT.Continuum.Torus.TDDFT.SpectralDuhamel` | 41 | Duhamel formula for the interacting torus Hamiltonian |
-| `DFT.Continuum.Torus.TDDFT.SpectralDuhamelDomain` | 76 | H² continuity of the Duhamel integral |
-| `DFT.Continuum.Torus.TDDFT.SpectralDynamics` | 59 | Evolution on the interacting Hamiltonian domain |
-| `DFT.Continuum.Torus.TDDFT.SpectralEnergyDeriv` | 315 | Energy of the interacting spectral approximation |
-| `DFT.Continuum.Torus.TDDFT.SpectralFatou` | 89 | Lower semicontinuity of the time-integrated Sobolev bound |
-| `DFT.Continuum.Torus.TDDFT.SpectralFlowWeakSolution` | 439 | Weak and strong limits with a prescribed spectral feedback |
-| `DFT.Continuum.Torus.TDDFT.SpectralForcingGraph` | 81 | Integrability of the Hamiltonian image of a forcing term |
-| `DFT.Continuum.Torus.TDDFT.SpectralGalerkinBounds` | 191 | Uniform bounds for the spectral Galerkin solutions |
-| `DFT.Continuum.Torus.TDDFT.SpectralGalerkinExistence` | 81 | Existence and uniqueness for the spectral Galerkin equation |
-| `DFT.Continuum.Torus.TDDFT.SpectralGraphEnergy` | 289 | Graph energy of a spectral solution |
-| `DFT.Continuum.Torus.TDDFT.SpectralGraphOperator` | 108 | The Hamiltonian on a finite spectral subspace |
-| `DFT.Continuum.Torus.TDDFT.SpectralHamiltonianGraph` | 130 | The closed Hamiltonian graph in the energy representation |
-| `DFT.Continuum.Torus.TDDFT.SpectralLimitPotential` | 178 | The physical potential along the compact spectral limit |
-| `DFT.Continuum.Torus.TDDFT.SpectralMildLimit` | 153 | The mild equation for the limit of spectral solutions |
-| `DFT.Continuum.Torus.TDDFT.SpectralMomentum` | 215 | Total-momentum symbols and interacting spectral cutoffs |
-| `DFT.Continuum.Torus.TDDFT.SpectralMultiplication` | 173 | The multiplication term in the spectral limit |
-| `DFT.Continuum.Torus.TDDFT.SpectralODE` | 225 | Evolution on an interacting Hamiltonian spectral subspace |
-| `DFT.Continuum.Torus.TDDFT.SpectralPilot` | 198 | Spectral resolution of the interacting torus Hamiltonian |
-| `DFT.Continuum.Torus.TDDFT.SpectralPotential` | 185 | The self-consistent potential on a spectral subspace |
-| `DFT.Continuum.Torus.TDDFT.SpectralProjectedForcing` | 92 | Convergence of the projected nonlinear forcing |
-| `DFT.Continuum.Torus.TDDFT.SpectralRates` | 155 | Current dissipation in the spectral energy estimate |
-| `DFT.Continuum.Torus.TDDFT.SpectralSquareRoot` | 189 | The physical square root of the interacting sector Hamiltonian |
-| `DFT.Continuum.Torus.TDDFT.SpectralStrongDuhamel` | 70 | Continuous strong derivative in the Duhamel formula |
-| `DFT.Continuum.Torus.TDDFT.SpectralStrongLimit` | 141 | Strong regularity of the spectral limit |
-| `DFT.Continuum.Torus.TDDFT.SpectralTimeControl` | 176 | Integrability of the potential and current on a fixed spectral subspace |
-| `DFT.Continuum.Torus.TDDFT.SpectralUniformFields` | 210 | Uniform convergence of the three one-body fields in Lemma 3.9 |
-| `DFT.Continuum.Torus.TDDFT.SpectralUniformForcing` | 103 | Uniform convergence of the moving spectral projections of the physical force |
-| `DFT.Continuum.Torus.TDDFT.SpectralUniformMultiplication` | 116 | Uniform Hilbert convergence of states and forcing in Lemma 3.9 |
-| `DFT.Continuum.Torus.TDDFT.SpectralWeakDuhamel` | 98 | Duhamel representation from the weak equation |
-| `DFT.Continuum.Torus.TDDFT.SpectralWeakEquation` | 48 | Weak Schrödinger equation on a closed time interval |
-| `DFT.Continuum.Torus.TDDFT.SpectralWeakPassage` | 132 | Testing the spectral approximants and removing the cutoff |
-| `DFT.Continuum.Torus.TDDFT.SpectralWeakPotential` | 99 | Weak extraction of the physical spectral potentials |
-| `DFT.Continuum.Torus.TDDFT.SpectralWeakTest` | 79 | Graph-Sobolev time tests |
-| `DFT.Continuum.Torus.TDDFT.SpectralWeightedSquareRoot` | 130 | The composed graph domain in Definition 2.5 |
-| `DFT.Continuum.Torus.TDDFT.SpinCompactness` | 64 | One common compactness subsequence for a finite spin space |
-| `DFT.Continuum.Torus.TDDFT.SpinCutoffField` | 101 | Fixed-time bounds for the spin-summed field on bounded sets |
-| `DFT.Continuum.Torus.TDDFT.SpinCutoffInitial` | 145 | Normalized finite-spin initial data on the exhaustive plane-wave cutoffs |
-| `DFT.Continuum.Torus.TDDFT.SpinCutoffLipschitz` | 97 | Local Lipschitz continuity for the common spin potential |
-| `DFT.Continuum.Torus.TDDFT.SpinCutoffRate` | 130 | The joint spin energy rate on a fixed bounded set of plane-wave orbitals |
-| `DFT.Continuum.Torus.TDDFT.SpinCutoffUniform` | 187 | A common interval for entangled spin cutoff trajectories |
-| `DFT.Continuum.Torus.TDDFT.SpinDampingForm` | 51 | Positive damping form of a finite spin density |
-| `DFT.Continuum.Torus.TDDFT.SpinDirectInverse` | 101 | Finite spin and the scalar external field |
-| `DFT.Continuum.Torus.TDDFT.SpinDirectUniqueness` | 43 | Uniqueness of the finite-spin reproducing field for direct competitors |
-| `DFT.Continuum.Torus.TDDFT.SpinEnergyContinuity` | 179 | Strong continuity from the total spin energy |
-| `DFT.Continuum.Torus.TDDFT.SpinEnergyPropagation` | 106 | Propagation of the finite sum of regularized energies |
-| `DFT.Continuum.Torus.TDDFT.SpinFeedbackDifference` | 76 | Mixed-norm stability of the spin-summed nonlinear feedback |
-| `DFT.Continuum.Torus.TDDFT.SpinFieldBounds` | 111 | Uniform bounds for the spin-summed density, current and elliptic field |
-| `DFT.Continuum.Torus.TDDFT.SpinFieldContinuity` | 67 | Continuity of a common elliptic field for finite spin |
-| `DFT.Continuum.Torus.TDDFT.SpinForceBalance` | 195 | Force balance for a finite spinor |
-| `DFT.Continuum.Torus.TDDFT.SpinGalerkinExchange` | 67 | Joint exchange along a spatially truncated spin evolution |
-| `DFT.Continuum.Torus.TDDFT.SpinGalerkinExistence` | 71 | The true finite-spin cutoff solution |
-| `DFT.Continuum.Torus.TDDFT.SpinGalerkinFamily` | 158 | An actual spin cutoff sequence on one common time interval |
-| `DFT.Continuum.Torus.TDDFT.SpinGalerkinField` | 107 | Common finite-spin elliptic and Galerkin fields |
-| `DFT.Continuum.Torus.TDDFT.SpinGalerkinODE` | 93 | A shared-field Galerkin equation on the finite spin space |
-| `DFT.Continuum.Torus.TDDFT.SpinGalerkinStrongLimit` | 88 | Strong limit for the common finite-spin Galerkin evolution |
-| `DFT.Continuum.Torus.TDDFT.SpinGalerkinTime` | 98 | Integrability on each actual spin Galerkin trajectory |
-| `DFT.Continuum.Torus.TDDFT.SpinInverse` | 45 | Local density-to-potential inversion with a finite spin space |
-| `DFT.Continuum.Torus.TDDFT.SpinInverseUpgrade` | 77 | The inverse problem from a damped spin solution |
-| `DFT.Continuum.Torus.TDDFT.SpinKineticComparison` | 98 | The current cancellation in finite-spin uniqueness |
-| `DFT.Continuum.Torus.TDDFT.SpinLimitFields` | 162 | The limit of finite-spin feedback fields |
-| `DFT.Continuum.Torus.TDDFT.SpinMismatch` | 114 | Damped mismatch for a spin-summed density |
-| `DFT.Continuum.Torus.TDDFT.SpinNonlinearUniqueness` | 63 | Lemma 3.11 for the spin-summed nonlinear equation |
-| `DFT.Continuum.Torus.TDDFT.SpinPositionData` | 144 | Finite-spin data in position space |
-| `DFT.Continuum.Torus.TDDFT.SpinPositionInverse` | 92 | The local inverse problem for finite spin in position space |
-| `DFT.Continuum.Torus.TDDFT.SpinPotential` | 337 | The elliptic potential for a finite-spin state |
-| `DFT.Continuum.Torus.TDDFT.SpinRegularity` | 131 | Finite-spin regularity of direct Schrödinger solutions |
-| `DFT.Continuum.Torus.TDDFT.SpinReproduction` | 109 | Density reproduction by the finite-spin nonlinear equation |
-| `DFT.Continuum.Torus.TDDFT.SpinUniqueness` | 238 | Uniqueness for entangled finite-spin solutions in the mixed state class |
-| `DFT.Continuum.Torus.TDDFT.SpinWeightedRate` | 115 | The spin-summed weighted rate in Lemma 3.8 |
-| `DFT.Continuum.Torus.TDDFT.SpinWeightedTrace` | 119 | First-particle reduction of a spin-traced energy pairing |
-| `DFT.Continuum.Torus.TDDFT.TotalMomentumTest` | 71 | Simultaneous weak translations on their maximal domain |
-| `DFT.Continuum.Torus.TDDFT.VPsiCont` | 179 | Lemma 3.5 (3.3)–(3.4): continuity in time of `t ↦ V_{Ψ(t)}(t)` in `H²` |
-| `DFT.Continuum.Torus.TDDFT.ViscosityLimitPotential` | 196 | Weak limits of the viscosity-dependent fields |
-| `DFT.Continuum.Torus.TDDFT.ViscosityPotential` | 93 | Continuity and spatial Lipschitz bounds for the viscous field |
-| `DFT.Continuum.Torus.TDDFT.ViscosityRates` | 158 | Positive viscosity in the uniform spectral energy rates |
-| `DFT.Continuum.Torus.TDDFT.ViscositySpectralField` | 109 | The viscous field on an interacting spectral subspace |
-| `DFT.Continuum.Torus.TDDFT.ViscositySpectralODE` | 78 | Projected Schrödinger equation at arbitrary viscosity |
-| `DFT.Continuum.Torus.TDDFT.ViscositySpectralUniform` | 271 | Common-time bounds for positive-viscosity spectral solutions |
-| `DFT.Continuum.Torus.TDDFT.ViscositySpectralWeak` | 76 | Spectral construction at positive viscosity |
-| `DFT.Continuum.Torus.TDDFT.ViscositySquare` | 92 | Completing the square for positive viscosity |
+| `DFT.Continuum.Torus.Ring.CompatibleState` | 95 | Laboratory evolution from the prescribed physical initial state |
+| `DFT.Continuum.Torus.Ring.Existence` | 66 | Existence of a representing temporal vector potential on the ring |
+| `DFT.Continuum.Torus.Ring.InitialGauge` | 120 | The initial state in the uniform vector gauge |
+| `DFT.Continuum.Torus.Ring.InverseGauge` | 132 | Returning an arbitrary temporal solution to the uniform gauge |
+| `DFT.Continuum.Torus.Ring.InverseTranslation` | 75 | Removing a circulating vector potential by a rigid translation |
+| `DFT.Continuum.Torus.Ring.Laboratory` | 355 | Return from moving coordinates to laboratory coordinates on the ring |
+| `DFT.Continuum.Torus.Ring.LaboratoryEquation` | 130 | Laboratory Schrödinger equation in position space |
+| `DFT.Continuum.Torus.Ring.RecognizeDrive` | 63 | Recovering both drives from current balance |
+| `DFT.Continuum.Torus.Ring.RecognizeFlow` | 154 | Every representing laboratory evolution obeys the current feedback equations |
+| `DFT.Continuum.Torus.Ring.Representability` | 110 | Current representability on an interacting quantum ring |
+| `DFT.Continuum.Torus.Ring.RepresentingDensity` | 80 | Conservation determines the density of every representing state |
+| `DFT.Continuum.Torus.Ring.TemporalCurrent` | 152 | The prescribed observables in temporal gauge |
+| `DFT.Continuum.Torus.Ring.TemporalEquation` | 190 | The minimally coupled Schrödinger equation in temporal gauge |
+| `DFT.Continuum.Torus.Ring.UniformUniqueness` | 164 | Uniqueness of a reproducing evolution in the uniform vector gauge |
+
+### `DFT/Continuum/Torus/Ring/Flow/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Ring.Flow.Circulation` | 328 | Total momentum and the constant current mode |
+| `DFT.Continuum.Torus.Ring.Flow.ComparisonEnergy` | 52 | Difference energy for two uniform-gauge current representations |
+| `DFT.Continuum.Torus.Ring.Flow.Current` | 140 | Prescribing a physical current on the unit ring |
+| `DFT.Continuum.Torus.Ring.Flow.CurrentDefect` | 91 | The kinetic commutator for equal physical currents |
+| `DFT.Continuum.Torus.Ring.Flow.Data` | 60 | Density induced by a prescribed ring current |
+| `DFT.Continuum.Torus.Ring.Flow.DriftEnergy` | 192 | Energy of the difference of two uniform drifts |
+| `DFT.Continuum.Torus.Ring.Flow.Drive` | 272 | The force divided by the density on the ring |
+| `DFT.Continuum.Torus.Ring.Flow.DriveContinuity` | 112 | Dependence of the drive on a varying prescribed density |
+| `DFT.Continuum.Torus.Ring.Flow.Feedback` | 215 | State-dependent scalar and uniform fields for ring current representability |
+| `DFT.Continuum.Torus.Ring.Flow.Force` | 73 | The ring force recovered from the double divergence |
+| `DFT.Continuum.Torus.Ring.Flow.GaugeCurrent` | 38 | The physical current under a spatial gauge transformation |
+| `DFT.Continuum.Torus.Ring.Flow.GaugeField` | 180 | Reconstruction of the temporal-gauge vector field |
+| `DFT.Continuum.Torus.Ring.Flow.InitialPotential` | 125 | Regularity of the initial vector potential on a ring |
+| `DFT.Continuum.Torus.Ring.Flow.InputDifference` | 131 | Variations of the laboratory data in the moving frame |
+| `DFT.Continuum.Torus.Ring.Flow.Momentum` | 106 | Local momentum balance on the ring |
+| `DFT.Continuum.Torus.Ring.Flow.PrescribedData` | 103 | The prescribed current data in translating coordinates |
+| `DFT.Continuum.Torus.Ring.Flow.WeakDrive` | 147 | Weak stability of the reconstructed drive |
+
+### `DFT/Continuum/Torus/Ring/Galerkin/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Ring.Galerkin.Compactness` | 147 | Compactness of the coupled ring trajectories |
+| `DFT.Continuum.Torus.Ring.Galerkin.CutoffBounds` | 90 | Uniform time-derivative bounds on the projected ring flow |
+| `DFT.Continuum.Torus.Ring.Galerkin.CutoffExistence` | 112 | Continuation of the coupled ring cutoff equations |
+| `DFT.Continuum.Torus.Ring.Galerkin.CutoffFamily` | 99 | A uniformly controlled sequence of actual ring approximations |
+| `DFT.Continuum.Torus.Ring.Galerkin.CutoffField` | 202 | The ring Galerkin field satisfies the Picard conditions |
+| `DFT.Continuum.Torus.Ring.Galerkin.CutoffSolutions` | 89 | Normalized ring approximations on a common interval |
+| `DFT.Continuum.Torus.Ring.Galerkin.Dissipation` | 88 | Dissipation for the coupled ring evolution |
+| `DFT.Continuum.Torus.Ring.Galerkin.FeedbackDifference` | 204 | Local stability of the coupled force |
+| `DFT.Continuum.Torus.Ring.Galerkin.GraphBound` | 155 | Control of the graph norm by the ring current dissipation |
+| `DFT.Continuum.Torus.Ring.Galerkin.Integrated` | 122 | Time-integrated H² control of the ring potential |
+| `DFT.Continuum.Torus.Ring.Galerkin.LimitFields` | 126 | Identification of the nonlinear ring fields in the limit |
+| `DFT.Continuum.Torus.Ring.Galerkin.MovingDensity` | 115 | The translated density belongs to the scalar density class |
+| `DFT.Continuum.Torus.Ring.Galerkin.MovingSolution` | 96 | Local current reproduction from a compatible moving-frame state |
+| `DFT.Continuum.Torus.Ring.Galerkin.Reproduction` | 106 | Reproduction of the entire current in the translated scalar frame |
+| `DFT.Continuum.Torus.Ring.Galerkin.ScalarBridge` | 68 | The scalar density equation in moving coordinates |
+| `DFT.Continuum.Torus.Ring.Galerkin.StateStability` | 130 | Continuity of the ring feedback in the compactness topology |
+| `DFT.Continuum.Torus.Ring.Galerkin.StrongFlow` | 147 | Strong dynamics in the moving frame |
+| `DFT.Continuum.Torus.Ring.Galerkin.TimeFeedback` | 82 | Time continuity of the ring feedback along a moving trajectory |
+| `DFT.Continuum.Torus.Ring.Galerkin.UniformControl` | 175 | Uniform control along the ring Galerkin equations |
+| `DFT.Continuum.Torus.Ring.Galerkin.UniquenessEstimate` | 71 | Comparing two representing uniform-gauge drives |
+| `DFT.Continuum.Torus.Ring.Galerkin.WaveLimit` | 117 | The penalized many-body equation on the continuum ring |
+
+### `DFT/Continuum/Torus/TDDFT/Direct/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Direct.DensityRange` | 48 | The range of direct densities |
+| `DFT.Continuum.Torus.TDDFT.Direct.Duhamel` | 88 | Direct Schrödinger evolution for a prescribed potential |
+| `DFT.Continuum.Torus.TDDFT.Direct.ExistenceUniqueness` | 41 | Existence and uniqueness for the linear Schrödinger evolution |
+| `DFT.Continuum.Torus.TDDFT.Direct.Perturbation` | 109 | Bounded perturbation in the shifted Hamiltonian coordinates |
+| `DFT.Continuum.Torus.TDDFT.Direct.Uniqueness` | 121 | Uniqueness in the Schrödinger initial value problem |
+
+### `DFT/Continuum/Torus/TDDFT/Interaction/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Interaction.CoulombMultiplier` | 133 | The periodic three-dimensional Coulomb interaction satisfies Assumption 2.1 -/ |
+| `DFT.Continuum.Torus.TDDFT.Interaction.CoulombRegularity` | 137 | External Coulomb fields and density cusps |
+| `DFT.Continuum.Torus.TDDFT.Interaction.SpectatorCancellation` | 189 | Cancellation of spectator pairs in the full interaction stress (TeX 721–726) -/ |
+| `DFT.Continuum.Torus.TDDFT.Interaction.Stress` | 34 | The full interaction expression for the bilinear force |
+| `DFT.Continuum.Torus.TDDFT.Interaction.StressBound` | 211 | Asymmetric real-exponent bound for the bilinear force stress |
+| `DFT.Continuum.Torus.TDDFT.Interaction.StressPosition` | 145 | Physical interpretation of the asymmetric force estimate |
+
+### `DFT/Continuum/Torus/TDDFT/Literal/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Literal.Differences` | 1338 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 2 |
+| `DFT.Continuum.Torus.TDDFT.Literal.EllipticInterpolation` | 260 | The intermediate Sobolev exponents in Lemma 3.2 (TeX l.615) -/ |
+| `DFT.Continuum.Torus.TDDFT.Literal.EssentialPotential` | 147 | Essentially bounded potentials in Lemma 3.12 |
+| `DFT.Continuum.Torus.TDDFT.Literal.EssentialState` | 159 | Essential time bounds for the total-momentum state norm |
+| `DFT.Continuum.Torus.TDDFT.Literal.Lemma38Form` | 724 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 4: Lemma 3.8 off `H²` |
+| `DFT.Continuum.Torus.TDDFT.Literal.LimitEnergyContinuity` | 77 | The limiting energy in the proof of Lemma 3.12 |
+| `DFT.Continuum.Torus.TDDFT.Literal.LionsMagenes` | 159 | The Lions–Magenes energy proof of Lemma 3.10 |
+| `DFT.Continuum.Torus.TDDFT.Literal.RealExponents` | 600 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 3 |
+| `DFT.Continuum.Torus.TDDFT.Literal.Section3` | 828 | Section 3 of arXiv:2611.22942 in the paper's literal form |
+
+### `DFT/Continuum/Torus/TDDFT/Model/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Model.ClassicalRate` | 171 | The H³ energy derivative of the one-particle model |
+| `DFT.Continuum.Torus.TDDFT.Model.Commutator` | 151 | Removing the momentum cutoff in the one-particle energy estimate |
+| `DFT.Continuum.Torus.TDDFT.Model.Comparison` | 71 | Comparison up to the scalar blowup time |
+| `DFT.Continuum.Torus.TDDFT.Model.Gradient` | 126 | Squared gradient in the one-particle nonlinear model |
+| `DFT.Continuum.Torus.TDDFT.Model.GradientCounterexample` | 278 | Failure of the kinetic-energy bound for the squared gradient in TeX 546 -/ |
+| `DFT.Continuum.Torus.TDDFT.Model.GradientPosition` | 69 | Physical squared gradient of the one-particle wavefunction |
+| `DFT.Continuum.Torus.TDDFT.Model.HighEnergy` | 114 | Dissipation at order three for the illustrative model |
+
+### `DFT/Continuum/Torus/TDDFT/Momentum/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Momentum.Main` | 250 | Theorem 2.6 of Lauritsen–Lewin–Oldenburg |
+
+### `DFT/Continuum/Torus/TDDFT/Momentum/Basic/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Momentum.Basic.Compactness` | 215 | Compactness on the torus: Rellich and the Arzelà–Ascoli step of Lemma 3.9 |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Basic.Defs` | 78 | TDDFT on the torus in momentum space: the statement of Theorem 2.6 of Lauritsen–Lewin–Oldenburg |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Basic.ForceBalance` | 249 | The force balance `∂ₜ(-∇·j_Ψ) = -Δ²ρ_Ψ - 2K_{ρ_Ψ}W + Q_Ψ` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Basic.NonlinearPotential` | 170 | The nonlinear potentials `V_Ψ`, `U_Ψ` and the nonlinear Schrödinger equations (2.6), (2.8) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Basic.PointValues` | 56 | Point values: the positivity and reality hypotheses are statements about functions |
+
+### `DFT/Continuum/Torus/TDDFT/Momentum/Damped/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Momentum.Damped.Bounds` | 365 | Estimates for the energy step of Lemma 3.10 |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Damped.Energy` | 272 | Lemma 3.10, the energy step: the damped equation for the density mismatch has only `h = 0` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Damped.EnergyIdentity` | 96 | The two duality pairings in the damped density energy |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Damped.Positivity` | 167 | `K_{ρ_Ψ} ≥ 0`: the damping term of Lemma 3.10 has a sign |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Damped.Sobolev` | 173 | Sobolev regularity for the density mismatch |
+
+### `DFT/Continuum/Torus/TDDFT/Momentum/Existence/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Cont` | 552 | `H²` continuity of the limit (Lemma 3.9) by a linear restart |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Current` | 296 | The current `∇·j_Ψ` is Lipschitz in `H¹₁` (for Lemma 3.9) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Energy` | 236 | Time derivatives of the energies along the truncated equations (for Lemma 3.7) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.EnergyBound` | 354 | The energy inequality of Lemma 3.7 for the truncated equations |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Galerkin` | 376 | The regularized solutions `Ψ_S` (Lemma 3.6 with a momentum cutoff) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.H2` | 448 | The `H²` energy along the truncated equations (for Lemma 3.7, (3.10)) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Limit` | 298 | Passing to the limit in the regularized equations (Lemma 3.9) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Mul` | 340 | One-body multiplication bounds for the `H²` estimate (for Lemma 3.7) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.ODE` | 294 | Global solutions of the truncated equations (Lemma 3.6 with a momentum cutoff) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Pot` | 279 | The nonlinear potential `V_Φ(t)` as a function of `(t, Φ)` (for Lemma 3.9) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Rate` | 432 | Fixed-time rate bounds for the regularized solutions (for Lemma 3.7) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Solution` | 441 | Lemma 3.9: a solution of the `U_Ψ` equation (2.8) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Trunc` | 220 | The momentum cutoff for the proof of Lemma 3.9 (existence for the `U_Ψ` equation) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Existence.Uniform` | 463 | Uniform bounds for the regularized solutions (Lemma 3.7) |
+
+### `DFT/Continuum/Torus/TDDFT/Momentum/Krho/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Momentum.Krho.Estimate` | 357 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, estimates: the `H²` bound for `K_ρ` on mean-zero `H²` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Krho.Exist` | 399 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, existence: `K_ρ` maps mean-zero `H²` onto mean-zero `L²` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Krho.Unique` | 250 | Lemma 3.2 of Lauritsen–Lewin–Oldenburg, uniqueness: `K_ρ` is injective on mean-zero functions |
+
+### `DFT/Continuum/Torus/TDDFT/Momentum/NLS/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.Energy` | 255 | Lemma 3.11, the energy step: the former analytic input `nls_energy` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.EnergyBound` | 440 | The three estimates in the energy inequality of Lemma 3.11 |
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.EnergyComm` | 247 | The commutator of `-Δ` with a one-body potential, and the current |
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.EnergyLip` | 729 | Lemma 3.5 (3.3) at `s = 0`, weaker form: `‖V_Ψ - V_Ψ̃‖₂ ≤ C ‖Ψ - Ψ̃‖_{H¹}` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.EnergyOps` | 147 | Lemma 3.4 in the coordinate of particle `j`, and pairings with `∑ⱼ f(x_j)` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.OrbitalEnergyDifference` | 215 | Difference energy before cancelling the traced current |
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.QPsiBound` | 730 | Lemma 3.5 (3.3): `Q_Ψ` is a bounded sesquilinear map `H¹₂ × H¹₂ → L²` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.NLS.VPsiCont` | 179 | Lemma 3.5 (3.3)–(3.4): continuity in time of `t ↦ V_{Ψ(t)}(t)` in `H²` |
+
+### `DFT/Continuum/Torus/TDDFT/Momentum/Regularity/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.Continuity` | 496 | Lemma 3.12: density-reproducing solutions lie in `C⁰([0,T]; H¹₂)` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.Energy` | 413 | The regularized energy `E₂^M` along a solution (proof of Lemma 3.12, first part) |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.EnergyPropagation` | 495 | Lemma 3.8: the regularized energy propagation |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.H12` | 440 | The paper's space `H¹₂` and the coefficient condition `MemH12` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.Ops` | 154 | Tools for Lemma 3.12: multiplication by `g(P)` and `H₀ + K` |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.Rearrangement` | 354 | Rearrangements for Lemma 3.8 |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.Sum` | 375 | Summation bounds for Lemma 3.8 |
+| `DFT.Continuum.Torus.TDDFT.Momentum.Regularity.Symbol` | 142 | The symbol estimates of Lemma 3.8 (regularized energy propagation) |
+
+### `DFT/Continuum/Torus/TDDFT/PlaneWave/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.PlaneWave.AmbientCurve` | 154 | Ambient graph and multiplication curves before strong regularity |
+| `DFT.Continuum.Torus.TDDFT.PlaneWave.GraphRate` | 157 | The graph and projection-error rates for a single cutoff orbital |
+| `DFT.Continuum.Torus.TDDFT.PlaneWave.OrbitalLimit` | 76 | Strong spatial-orbital limits from the full primitive equation |
+| `DFT.Continuum.Torus.TDDFT.PlaneWave.Primitive` | 127 | The primitive equation from actual plane-wave Schrödinger approximants |
+
+### `DFT/Continuum/Torus/TDDFT/Position/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Position.DensityTime` | 58 | Admissible density trajectories in weak spatial derivative norms |
+| `DFT.Continuum.Torus.TDDFT.Position.Elliptic` | 129 | The elliptic operator on the position torus |
+| `DFT.Continuum.Torus.TDDFT.Position.EllipticDual` | 81 | Elliptic transposition at the lower endpoint of Lemma 3.2 |
+| `DFT.Continuum.Torus.TDDFT.Position.Force` | 145 | The force source as a distribution on smooth periodic tests |
+| `DFT.Continuum.Torus.TDDFT.Position.ForceBalance` | 180 | Force balance on every smooth periodic test |
+| `DFT.Continuum.Torus.TDDFT.Position.ForceBalanceSpatial` | 177 | Spatial actions in the tested force balance |
+| `DFT.Continuum.Torus.TDDFT.Position.InteractionStress` | 193 | The pair-interaction contribution to the force |
+| `DFT.Continuum.Torus.TDDFT.Position.Main` | 268 | Theorem 2.6 in position space |
+| `DFT.Continuum.Torus.TDDFT.Position.MixedTime` | 95 | Continuity in the physical mixed Sobolev norm |
+| `DFT.Continuum.Torus.TDDFT.Position.Momentum` | 204 | Total-momentum multipliers on the configuration torus |
+| `DFT.Continuum.Torus.TDDFT.Position.Nonlinear` | 115 | Position-space equations for the nonlinear potentials |
+| `DFT.Continuum.Torus.TDDFT.Position.Products` | 83 | The position-space bounds of Lemmas 3.3 and 3.4 |
+| `DFT.Continuum.Torus.TDDFT.Position.Stress` | 76 | The kinetic stress in position space |
+| `DFT.Continuum.Torus.TDDFT.Position.TotalMomentumTest` | 71 | Simultaneous weak translations on their maximal domain |
+| `DFT.Continuum.Torus.TDDFT.Position.WeakElliptic` | 60 | The physical equation at the lower elliptic endpoint |
+
+### `DFT/Continuum/Torus/TDDFT/Spectral/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Spectral.Cutoff` | 250 | Spectral cutoffs for the interacting torus Hamiltonian |
+| `DFT.Continuum.Torus.TDDFT.Spectral.CutoffH2` | 56 | Strong convergence of energy cutoffs on the Hamiltonian domain |
+| `DFT.Continuum.Torus.TDDFT.Spectral.Duhamel` | 41 | Duhamel formula for the interacting torus Hamiltonian |
+| `DFT.Continuum.Torus.TDDFT.Spectral.DuhamelDomain` | 76 | H² continuity of the Duhamel integral |
+| `DFT.Continuum.Torus.TDDFT.Spectral.Dynamics` | 59 | Evolution on the interacting Hamiltonian domain |
+| `DFT.Continuum.Torus.TDDFT.Spectral.EnergyDeriv` | 315 | Energy of the interacting spectral approximation |
+| `DFT.Continuum.Torus.TDDFT.Spectral.ForcingGraph` | 81 | Integrability of the Hamiltonian image of a forcing term |
+| `DFT.Continuum.Torus.TDDFT.Spectral.FullForcingGraph` | 70 | Integrability of the full Hamiltonian graph |
+| `DFT.Continuum.Torus.TDDFT.Spectral.FullHamiltonian` | 205 | The interacting Hamiltonian on the full coefficient Hilbert space |
+| `DFT.Continuum.Torus.TDDFT.Spectral.FullSpacePrimitive` | 150 | Strong regularity for a full-space primitive Schrödinger equation |
+| `DFT.Continuum.Torus.TDDFT.Spectral.FullSquareRoot` | 210 | The square root on the full many-body Hilbert space |
+| `DFT.Continuum.Torus.TDDFT.Spectral.GalerkinBounds` | 177 | Uniform bounds for the spectral Galerkin solutions |
+| `DFT.Continuum.Torus.TDDFT.Spectral.GalerkinExistence` | 81 | Existence and uniqueness for the spectral Galerkin equation |
+| `DFT.Continuum.Torus.TDDFT.Spectral.GraphCommutatorRate` | 176 | Unshifted graph propagation in Lemma 3.7 |
+| `DFT.Continuum.Torus.TDDFT.Spectral.GraphEnergy` | 289 | Graph energy of a spectral solution |
+| `DFT.Continuum.Torus.TDDFT.Spectral.GraphGronwall` | 161 | Lemma 3.7, graph propagation from the integrated potential |
+| `DFT.Continuum.Torus.TDDFT.Spectral.GraphOperator` | 108 | The Hamiltonian on a finite spectral subspace |
+| `DFT.Continuum.Torus.TDDFT.Spectral.HamiltonianGraph` | 130 | The closed Hamiltonian graph in the energy representation |
+| `DFT.Continuum.Torus.TDDFT.Spectral.Momentum` | 215 | Total-momentum symbols and interacting spectral cutoffs |
+| `DFT.Continuum.Torus.TDDFT.Spectral.Multiplication` | 173 | The multiplication term in the spectral limit |
+| `DFT.Continuum.Torus.TDDFT.Spectral.ODE` | 225 | Evolution on an interacting Hamiltonian spectral subspace |
+| `DFT.Continuum.Torus.TDDFT.Spectral.Pilot` | 198 | Spectral resolution of the interacting torus Hamiltonian |
+| `DFT.Continuum.Torus.TDDFT.Spectral.Potential` | 185 | The self-consistent potential on a spectral subspace |
+| `DFT.Continuum.Torus.TDDFT.Spectral.Rates` | 155 | Current dissipation in the spectral energy estimate |
+| `DFT.Continuum.Torus.TDDFT.Spectral.SquareRoot` | 178 | The physical square root of the interacting sector Hamiltonian |
+| `DFT.Continuum.Torus.TDDFT.Spectral.TimeControl` | 176 | Integrability of the potential and current on a fixed spectral subspace |
+| `DFT.Continuum.Torus.TDDFT.Spectral.WeightedSquareRoot` | 130 | The composed graph domain in Definition 2.5 |
+
+### `DFT/Continuum/Torus/TDDFT/SpectralLimit/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.Agreement` | 68 | Agreement on the common interval of existence |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.AmbientTest` | 89 | Testing the sector equation on the full many-body space |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.ApproximateDuhamel` | 51 | The finite spectral solutions in Duhamel form |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.ApproximateEquation` | 122 | The regularized differential equation in the exchange sector |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.Compactness` | 239 | Compactness of the interacting spectral approximation |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.CutoffRemoval` | 58 | Removal of the Hamiltonian spectral cutoff |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.Fatou` | 89 | Lower semicontinuity of the time-integrated Sobolev bound |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.FlowWeakSolution` | 377 | Weak and strong limits with a prescribed spectral feedback |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.LimitPotential` | 168 | The physical potential along the compact spectral limit |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.MildLimit` | 153 | The mild equation for the limit of spectral solutions |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.ProjectedForcing` | 92 | Convergence of the projected nonlinear forcing |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.Representability` | 86 | Density representability from the weak spectral limit |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.Scope` | 115 | Operator domains, the density norm and the range of reproducing fields |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.StrongDuhamel` | 70 | Continuous strong derivative in the Duhamel formula |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.StrongLimit` | 136 | Strong regularity of the spectral limit |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.UniformFields` | 210 | Uniform convergence of the three one-body fields in Lemma 3.9 |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.UniformForcing` | 103 | Uniform convergence of the moving spectral projections of the physical force |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.UniformMultiplication` | 116 | Uniform Hilbert convergence of states and forcing in Lemma 3.9 |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.WeakDuhamel` | 98 | Duhamel representation from the weak equation |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.WeakEquation` | 48 | Weak Schrödinger equation on a closed time interval |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.WeakPassage` | 132 | Testing the spectral approximants and removing the cutoff |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.WeakPotential` | 87 | Weak extraction of the physical spectral potentials |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.WeakSolution` | 83 | Lemma 3.9 by the weak equation |
+| `DFT.Continuum.Torus.TDDFT.SpectralLimit.WeakTest` | 79 | Graph-Sobolev time tests |
+
+### `DFT/Continuum/Torus/TDDFT/Spin/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Spin.Compactness` | 64 | One common compactness subsequence for a finite spin space |
+| `DFT.Continuum.Torus.TDDFT.Spin.CutoffField` | 101 | Fixed-time bounds for the spin-summed field on bounded sets |
+| `DFT.Continuum.Torus.TDDFT.Spin.CutoffInitial` | 145 | Normalized finite-spin initial data on the exhaustive plane-wave cutoffs |
+| `DFT.Continuum.Torus.TDDFT.Spin.CutoffLipschitz` | 97 | Local Lipschitz continuity for the common spin potential |
+| `DFT.Continuum.Torus.TDDFT.Spin.CutoffRate` | 130 | The joint spin energy rate on a fixed bounded set of plane-wave orbitals |
+| `DFT.Continuum.Torus.TDDFT.Spin.CutoffUniform` | 187 | A common interval for entangled spin cutoff trajectories |
+| `DFT.Continuum.Torus.TDDFT.Spin.DampingForm` | 51 | Positive damping form of a finite spin density |
+| `DFT.Continuum.Torus.TDDFT.Spin.DirectInverse` | 101 | Finite spin and the scalar external field |
+| `DFT.Continuum.Torus.TDDFT.Spin.DirectUniqueness` | 43 | Uniqueness of the finite-spin reproducing field for direct competitors |
+| `DFT.Continuum.Torus.TDDFT.Spin.EnergyContinuity` | 179 | Strong continuity from the total spin energy |
+| `DFT.Continuum.Torus.TDDFT.Spin.EnergyPropagation` | 106 | Propagation of the finite sum of regularized energies |
+| `DFT.Continuum.Torus.TDDFT.Spin.FeedbackDifference` | 68 | Mixed-norm stability of the spin-summed nonlinear feedback |
+| `DFT.Continuum.Torus.TDDFT.Spin.FieldBounds` | 111 | Uniform bounds for the spin-summed density, current and elliptic field |
+| `DFT.Continuum.Torus.TDDFT.Spin.FieldContinuity` | 67 | Continuity of a common elliptic field for finite spin |
+| `DFT.Continuum.Torus.TDDFT.Spin.ForceBalance` | 195 | Force balance for a finite spinor |
+| `DFT.Continuum.Torus.TDDFT.Spin.GalerkinExchange` | 67 | Joint exchange along a spatially truncated spin evolution |
+| `DFT.Continuum.Torus.TDDFT.Spin.GalerkinExistence` | 71 | The true finite-spin cutoff solution |
+| `DFT.Continuum.Torus.TDDFT.Spin.GalerkinFamily` | 158 | An actual spin cutoff sequence on one common time interval |
+| `DFT.Continuum.Torus.TDDFT.Spin.GalerkinField` | 107 | Common finite-spin elliptic and Galerkin fields |
+| `DFT.Continuum.Torus.TDDFT.Spin.GalerkinODE` | 93 | A shared-field Galerkin equation on the finite spin space |
+| `DFT.Continuum.Torus.TDDFT.Spin.GalerkinStrongLimit` | 88 | Strong limit for the common finite-spin Galerkin evolution |
+| `DFT.Continuum.Torus.TDDFT.Spin.GalerkinTime` | 98 | Integrability on each actual spin Galerkin trajectory |
+| `DFT.Continuum.Torus.TDDFT.Spin.Inverse` | 45 | Local density-to-potential inversion with a finite spin space |
+| `DFT.Continuum.Torus.TDDFT.Spin.InverseUpgrade` | 77 | The inverse problem from a damped spin solution |
+| `DFT.Continuum.Torus.TDDFT.Spin.KineticComparison` | 98 | The current cancellation in finite-spin uniqueness |
+| `DFT.Continuum.Torus.TDDFT.Spin.LimitFields` | 151 | The limit of finite-spin feedback fields |
+| `DFT.Continuum.Torus.TDDFT.Spin.Mismatch` | 114 | Damped mismatch for a spin-summed density |
+| `DFT.Continuum.Torus.TDDFT.Spin.NonlinearUniqueness` | 63 | Lemma 3.11 for the spin-summed nonlinear equation |
+| `DFT.Continuum.Torus.TDDFT.Spin.PositionData` | 144 | Finite-spin data in position space |
+| `DFT.Continuum.Torus.TDDFT.Spin.PositionInverse` | 92 | The local inverse problem for finite spin in position space |
+| `DFT.Continuum.Torus.TDDFT.Spin.Potential` | 337 | The elliptic potential for a finite-spin state |
+| `DFT.Continuum.Torus.TDDFT.Spin.Regularity` | 131 | Finite-spin regularity of direct Schrödinger solutions |
+| `DFT.Continuum.Torus.TDDFT.Spin.Reproduction` | 109 | Density reproduction by the finite-spin nonlinear equation |
+| `DFT.Continuum.Torus.TDDFT.Spin.Uniqueness` | 230 | Uniqueness for entangled finite-spin solutions in the mixed state class |
+| `DFT.Continuum.Torus.TDDFT.Spin.WeightedRate` | 115 | The spin-summed weighted rate in Lemma 3.8 |
+| `DFT.Continuum.Torus.TDDFT.Spin.WeightedTrace` | 119 | First-particle reduction of a spin-traced energy pairing |
+
+### `DFT/Continuum/Torus/TDDFT/Viscosity/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TDDFT.Viscosity.Feedback` | 201 | Positive viscosity in the feedback equation |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.LimitPotential` | 185 | Weak limits of the viscosity-dependent fields |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.Potential` | 93 | Continuity and spatial Lipschitz bounds for the viscous field |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.Rates` | 158 | Positive viscosity in the uniform spectral energy rates |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.SpectralField` | 109 | The viscous field on an interacting spectral subspace |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.SpectralODE` | 78 | Projected Schrödinger equation at arbitrary viscosity |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.SpectralUniform` | 236 | Common-time bounds for positive-viscosity spectral solutions |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.SpectralWeak` | 76 | Spectral construction at positive viscosity |
+| `DFT.Continuum.Torus.TDDFT.Viscosity.Square` | 92 | Completing the square for positive viscosity |
 
 ### `DFT/Lattice/Basic/`
 
@@ -1094,4 +1189,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 170515 lines of Lean.
+Total: 169905 lines of Lean.

@@ -20,7 +20,27 @@ namespace DFT.Continuum.Torus.TDDFT
 
 open ForMathlib Filter Topology Set UnitAddTorus
 
+open scoped lp
+
 variable {N D : ℕ}
+
+/-- A continuously differentiable ℓ² curve has a continuous derivative in the coefficient norm. -/
+theorem hasDerivL2N_of_hasDerivWithinAt {T : ℝ} (ψ g : ℝ → ℓ²(Fin N → Mom D, ℂ))
+    (hd : ∀ t ∈ Icc 0 T, HasDerivWithinAt ψ (g t) (Icc 0 T) t)
+    (hc : ContinuousOn g (Icc 0 T)) :
+    HasDerivL2N (fun t => ψ t) (fun t => g t) T ∧ ContL2N (fun t => g t) T := by
+  have hm (z : ℓ²(Fin N → Mom D, ℂ)) : MemL2N z := by
+    simpa [MemL2N] using (memℓp_gen_iff (by norm_num) |>.mp z.prop)
+  have hn (z : ℓ²(Fin N → Mom D, ℂ)) : normL2SqN z = ‖z‖ ^ 2 := by
+    simpa [normL2SqN] using (lp.norm_rpow_eq_tsum (p := 2) (by norm_num) z).symm
+  refine ⟨⟨fun t _ => hm (g t), fun t ht => ?_⟩, ⟨fun t _ => hm (g t), fun t ht => ?_⟩⟩
+  · have h := (tendsto_iff_norm_sub_tendsto_zero.mp
+      (hasDerivWithinAt_iff_tendsto_slope.mp (hd t ht))).pow 2
+    simp only [zero_pow (by decide : 2 ≠ 0)] at h
+    exact h.congr fun r => (hn (slope ψ t r - g t)).symm
+  · have h := (tendsto_iff_norm_sub_tendsto_zero.mp (hc t ht)).pow 2
+    simp only [zero_pow (by decide : 2 ≠ 0)] at h
+    exact h.congr fun r => (hn (g r - g t)).symm
 
 private theorem memHsN_toWf_iff (s : ℕ) (f : TorusL2 (Fin N × Fin D)) :
     MemHsN s (toWf f) ↔ MemWs s f := by

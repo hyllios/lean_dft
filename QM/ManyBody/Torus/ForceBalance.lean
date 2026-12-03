@@ -41,8 +41,8 @@ The proof has three parts.
 * `hasDerivWithinAt_pairG`: the product rule for `⟨Ψ, JΨ⟩`.
 * `hasSum_commG_kin`, `hasSum_commG_mul`: the commutator, term by term.
 
-The terms are collected, with `K_ρ` of `DFT/Continuum/Torus/TDDFT/NonlinearPotential.lean`, in
-`DFT/Continuum/Torus/TDDFT/ForceBalance.lean` (`fb_W_eq`, `hasSum_commG_ham`, `force_balance_eq`).
+In `DFT/Continuum/Torus/TDDFT/Momentum/Basic/`, `NonlinearPotential.lean` defines `K_ρ` and
+`ForceBalance.lean` collects the terms in `fb_W_eq`, `hasSum_commG_ham` and `force_balance_eq`.
 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/

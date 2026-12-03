@@ -1,6 +1,6 @@
 # Proposal: file structure and readability (2026-12-01)
 
-Status: **stages 2–5 complete (2026-12-03).** The remaining stages are proposed.
+Status: **stages 1–5 complete (2026-12-03).** Stage 6 is proposed.
 Paths are relative to the repository root unless a section says otherwise.
 
 ## 0. Rules for the whole refactor
@@ -19,12 +19,15 @@ Paths are relative to the repository root unless a section says otherwise.
 
 ## 1. Stage 1: split `DFT/Continuum/Torus/TDDFT` (238 files in one folder)
 
-Needs Stefano Pittalis's agreement (he maintains D6 and D7).
+Completed 2026-12-03 with Stefano Pittalis’s agreement for D6 and D7. During the split the
+density and one-body product estimates were consolidated in `QM/ManyBody/Torus/Bilinear.lean`
+and `OneBody.lean`. The real-exponent bounds now supply their natural-exponent specializations.
+The paper statements retain their names. The spectral, viscosity and spin proofs also share
+the coefficient convergence, time derivative and energy comparison lemmas.
 
 The folders follow the real dependency order, not just the file-name prefixes: a pure prefix split
-(`Krho*`, `NLS*`, `Full*`, `Paper*`, …) creates a cycle through 14 folders. The core is the 41 files that
-`Main` (Theorem 2.6) imports, so they form `TDDFT/Momentum/`, ordered like Sec. 3 of the paper. Everything else
-builds on top. The ring-current result (D7) is a separate theorem and leaves the TDDFT folder.
+(`Krho*`, `NLS*`, `Full*`, `Paper*`, …) creates a cycle through 14 folders. The modules used by
+`Main` (Theorem 2.6) form `TDDFT/Momentum/`, ordered like Sec. 3 of the paper. The other TDDFT folders build on these results. The ring-current result (D7) is a separate theorem and leaves the TDDFT folder.
 
 Folder order (each folder imports only folders above it):
 
@@ -140,16 +143,14 @@ Add to `scripts/ci/check_hygiene.py` (warning first, enforcing once the tree is 
 - at most 40 Lean files directly in one folder;
 - at most 1000 lines per file.
 
-Files over 1000 lines today (split plans to be proposed one by one, after stages 1–3):
-`Torus/TDDFT/Literal/Differences` (now `PaperLemmas2`, 1329), `QM/Green/TwoMode` (1320),
-`Torus/TDDFT/Literal/RealExponents` (now `PaperLemmas3`, 1112), `DFT/Lattice/Genericity/SquarePlane` (1065),
+Files over 1000 lines after stage 1 (split plans to be proposed one by one):
+`Torus/TDDFT/Literal/Differences` (formerly `PaperLemmas2`), `QM/Green/TwoMode` (1320),
+`QM/Schrodinger/KatoGauge` (1295), `QM/Schrodinger/HVZZhislin` (1120),
+`DFT/Lattice/Genericity/SquarePlane` (1065), `QM/Schrodinger/HVZUpper` (1032),
 `QM/AngularMomentum/CGCoeff` (1046), `ForMathlib/LinearAlgebra/Matrix/Jacobi` (1032).
 
 ## 7. Order and decisions needed
 
-Order: 2, 3, 4 (mechanical, low risk), 5, then 1 when Stefano agrees, then 6.
+Stages 2, 3, 4, 5 and 1 were completed in that order. Stage 6 follows the torus split.
 
-Decisions for Miguel:
-- the folder names (`Momentum`, `Literal`, `Ring`, `Genericity`, `numerics/`);
-- whether `Ring/` leaves `TDDFT/` (proposed) or stays as `TDDFT/Ring/`;
-- whether namespaces should later follow the new folders (not part of this proposal).
+Aligning namespaces with the new folders remains a separate decision for Miguel.

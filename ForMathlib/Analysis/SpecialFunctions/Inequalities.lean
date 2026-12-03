@@ -162,15 +162,20 @@ end
 
 section
 
+/-- Comparison of the two Sobolev weights for a nonnegative real exponent. -/
+theorem paper_aux_rpow_le {x σ : ℝ} (hx : 0 ≤ x) (hσ : 0 ≤ σ) :
+    (1 + x) ^ σ ≤ 2 ^ σ * (1 + x ^ σ) := by
+  have hxσ := Real.rpow_nonneg hx σ
+  rcases le_total x 1 with h | h
+  · calc (1 + x) ^ σ ≤ 2 ^ σ := Real.rpow_le_rpow (by linarith) (by linarith) hσ
+      _ ≤ 2 ^ σ * (1 + x ^ σ) := le_mul_of_one_le_right (by positivity) (by linarith)
+  · calc (1 + x) ^ σ ≤ (2 * x) ^ σ := Real.rpow_le_rpow (by linarith) (by linarith) hσ
+      _ = 2 ^ σ * x ^ σ := Real.mul_rpow (by norm_num) hx
+      _ ≤ 2 ^ σ * (1 + x ^ σ) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+
 /-- `(1 + x)^s ≤ 2^s (1 + x^s)` for `x ≥ 0`. -/
 theorem one_add_pow_le {x : ℝ} (hx : 0 ≤ x) (s : ℕ) : (1 + x) ^ s ≤ 2 ^ s * (1 + x ^ s) := by
-  have hxs : 0 ≤ x ^ s := pow_nonneg hx s
-  rcases le_total x 1 with h | h
-  · calc (1 + x) ^ s ≤ 2 ^ s := pow_le_pow_left₀ (by linarith) (by linarith) s
-      _ ≤ 2 ^ s * (1 + x ^ s) := le_mul_of_one_le_right (by positivity) (by linarith)
-  · calc (1 + x) ^ s ≤ (2 * x) ^ s := pow_le_pow_left₀ (by linarith) (by linarith) s
-      _ = 2 ^ s * x ^ s := mul_pow _ _ _
-      _ ≤ 2 ^ s * (1 + x ^ s) := by gcongr; linarith
+  simpa only [Real.rpow_natCast] using paper_aux_rpow_le hx (Nat.cast_nonneg s : (0 : ℝ) ≤ s)
 
 /-- The splitting behind Lemma 3.4: for brackets `X = ⟨p⃗⟩²`, `Y = ⟨r⃗⟩²`, `Q = ⟨q⟩²`, `Z = ⟨R⟩²`
 with `X ≤ 2Y + 2Q`, `Z ≤ cY`, and `0 ≤ s ≤ s₁`, `0 ≤ s₂`, `σ = s₁ + s₂`:

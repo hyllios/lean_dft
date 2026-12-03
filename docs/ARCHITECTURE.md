@@ -112,9 +112,18 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 7. `Line/MeasurePotential`: measure potentials (needs `Line/H1`, `Line/Regularity`)
 8. `Line/Neumann`: Neumann walls and `H⁻¹` potentials (reuses `Line/MeasurePotential` and `Line/Regularity`)
 9. `Line/NeumannKS`: the exact Kohn–Sham scheme with Neumann walls (Lieb functional, its differentiability, `E_Hxc`, `E_xc`, Aufbau)
-10. `Torus/TDDFT` proves time-dependent v-representability on the torus (Theorem 2.6 of arXiv:2611.22942).
-    The same folder proves local representability of a prescribed physical current on the continuum ring
-    (`RingRepresentability.lean`). The inverse problem and the reconstruction of the vector potential belong here.
+10. `Torus/TDDFT` proves time-dependent density representability on the torus. Within
+    `Momentum/`, the order is `Basic`, `Krho`, `Damped`, `NLS`, `Regularity`, `Existence`, then
+    [Theorem 2.6 in momentum space](../DFT/Continuum/Torus/TDDFT/Momentum/Main.lean).
+    The remaining folders follow this dependency order.
+    - `Literal`, `Model`, `Position` give the paper's Section 3 estimates, one-particle models and
+      [the position-space theorem](../DFT/Continuum/Torus/TDDFT/Position/Main.lean).
+    - `Interaction`, `Spectral`, `Direct`, `PlaneWave`, `SpectralLimit` construct the interacting
+      evolution and prove [density representability by a spectral limit](../DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean).
+    - `Viscosity` treats positive viscosity and `Spin` extends the construction to finite spin.
+11. `Torus/Ring/Flow` defines the current and feedback field. `Torus/Ring/Galerkin` constructs
+    cutoff solutions and their limits. The modules directly in `Torus/Ring` recover the laboratory
+    vector potential and prove [representability of a prescribed current](../DFT/Continuum/Torus/Ring/Representability.lean).
     `QM/ManyBody/Torus` contains the torus operators, states, translations and gauge transformations, including
     their action on the current and kinetic energy. The Fourier primitive, weak product rule, and Sobolev
     curves are in `ForMathlib/Analysis/Fourier`. The coordinate criterion for differentiating an ℓ²-valued curve

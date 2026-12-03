@@ -104,8 +104,8 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
-| `DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral` | [DFT/Continuum/Torus/TDDFT/DensityRepresentabilityBySpectralLimit.lean](../DFT/Continuum/Torus/TDDFT/DensityRepresentabilityBySpectralLimit.lean) |
-| `DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent` | [DFT/Continuum/Torus/TDDFT/RingRepresentability.lean](../DFT/Continuum/Torus/TDDFT/RingRepresentability.lean) |
+| `DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral` | [DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean](../DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean) |
+| `DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent` | [DFT/Continuum/Torus/Ring/Representability.lean](../DFT/Continuum/Torus/Ring/Representability.lean) |
 
 ## Green’s functions and many-body energies
 

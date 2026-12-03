@@ -15,10 +15,9 @@ import ForMathlib.Analysis.Fourier.TorusMomenta
 /-!
 # Operator facts shared by the energy steps: pairings, one-body products, `V_ee`, `H₀`
 
-Momentum-space facts used both by the energy step of Lemma 3.11 (`NLSEnergy*.lean`) and by the
-regularized energy of Lemma 3.8 (`Regularity*.lean`) of arXiv:2611.22942, and by the Galerkin
-proof of Lemma 3.9 (`NLSExists*.lean`). The three families had identical copies of these lemmas;
-the `NLSEnergy*` copies (prefix `ne_`) are kept here and the others were removed.
+The energy estimates for Lemmas 3.11 and 3.8 and the Galerkin construction for Lemma 3.9 of
+arXiv:2611.22942 use the same momentum-space identities. Their proofs in
+`DFT/Continuum/Torus/TDDFT/Momentum/{NLS,Regularity,Existence}/` use the `ne_` lemmas here.
 
 * Pairings `⟨a, b⟩ = ∑ conj â b̂` (`innerN`): additivity, Cauchy–Schwarz, conjugate symmetry.
 * The one-body product in the coordinate of particle `j`, for nonnegative sequences,

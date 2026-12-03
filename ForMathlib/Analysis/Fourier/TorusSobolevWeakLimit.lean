@@ -28,6 +28,18 @@ open scoped lp ComplexConjugate
 
 variable {D : ℕ}
 
+/-- Convergence in the squared L² norm implies convergence of each Fourier coefficient. -/
+theorem tendsto_coeff_of_tendsto_normL2Sq {α : Type*} {l : Filter α} {f : α → Fn D} {g : Fn D}
+    (hm : ∀ᶠ i in l, MemL2 (f i - g))
+    (hc : Tendsto (fun i => normL2Sq (f i - g)) l (𝓝 0)) (q : Mom D) :
+    Tendsto (fun i => f i q) l (𝓝 (g q)) := by
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
+  have h := hc.sqrt
+  rw [Real.sqrt_zero] at h
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ h
+  filter_upwards [hm] with i hi
+  exact Real.le_sqrt_of_sq_le (hi.le_tsum q fun _ _ => sq_nonneg _)
+
 private theorem space_separable : TopologicalSpace.SeparableSpace (ℓ²(Mom D, ℂ)) := by
   let b : HilbertBasis (Mom D) ℂ (ℓ²(Mom D, ℂ)) := ⟨LinearIsometryEquiv.refl ℂ _⟩
   apply TopologicalSpace.isSeparable_univ_iff.mp

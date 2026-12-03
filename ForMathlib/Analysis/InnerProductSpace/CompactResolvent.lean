@@ -171,6 +171,17 @@ theorem energyProjection_apply (L : ℝ) (x : E) :
     rw [inner_eq_zero_symm, inner_sub_right, sub_eq_zero, ← b.repr_apply_apply]
     exact (b.orthonormal.inner_right_sum (b.repr x) ((hf L).mem_toFinset.mpr hi)).symm
 
+/-- The energy cutoff keeps precisely the basis coefficients at or below its threshold. -/
+theorem repr_energyProjection (L : ℝ) (x : E) (i : ι) :
+    b.repr (b.energyProjection e hf L x) i = if e i ≤ L then b.repr x i else 0 := by
+  classical
+  rw [b.energyProjection_apply e hf, b.repr_apply_apply]
+  by_cases hi : e i ≤ L
+  · simp only [hi, ite_true]
+    exact b.orthonormal.inner_right_sum _ ((hf L).mem_toFinset.mpr hi)
+  · have hm : i ∉ (hf L).toFinset := fun h => hi ((hf L).mem_toFinset.mp h)
+    simp [hi, inner_sum, inner_smul_right, orthonormal_iff_ite.mp b.orthonormal, hm]
+
 /-- Strong convergence as the threshold increases. (statement pending approval) -/
 theorem tendsto_energyProjection (x : E) :
     Tendsto (fun L : ℝ => b.energyProjection e hf L x) atTop (𝓝 x) := by

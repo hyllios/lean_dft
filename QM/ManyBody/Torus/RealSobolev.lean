@@ -25,7 +25,7 @@ coordinate `(j, a)` being the `a`-th Cartesian coordinate of particle `j`. This 
   distributions; `MemH12Pos ψ` says `ψ ∈ H¹` and `|𝒫|²ψ ∈ H¹`, which is the paper's
   equivalent norm `‖(1 + |𝒫|²) ·‖_{H¹}` (Definition 2.5). The paper's boxed definition
   `D(H₀^{1/2}(1 + |𝒫|)²)` and the energy form are related to it in
-  `DFT/Continuum/Torus/TDDFT/RealH12.lean` and `memH12Pos_iff_paper`.
+  `DFT/Continuum/Torus/TDDFT/Momentum/Regularity/H12.lean` and `memH12Pos_iff_paper`.
 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
@@ -141,7 +141,7 @@ def HasTotalMomSq (ψ G : TorusL2 (Fin N × Fin D)) : Prop :=
 `L²` function in `H¹`. This is "`‖(1 + |𝒫|²) ψ‖_{H¹} < ∞`", the norm the paper states to be
 equivalent to `‖·‖_{H¹₂}` (Definition 2.5). The paper's boxed definition
 `D(H₀^{1/2}(1 + |𝒫|)²)` (the primary match) and its energy form `E₂(ψ) < ∞` are shown equivalent to
-it in `memH12Pos_iff_paper` (`DFT/Continuum/Torus/TDDFT/PositionMain.lean`). -/
+it in `memH12Pos_iff_paper` (`DFT/Continuum/Torus/TDDFT/Position/Main.lean`). -/
 def MemH12Pos (ψ : TorusL2 (Fin N × Fin D)) : Prop :=
   MemWs 1 ψ ∧ ∃ G : TorusL2 (Fin N × Fin D), HasTotalMomSq ψ G ∧ MemWs 1 G
 

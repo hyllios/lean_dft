@@ -10,7 +10,7 @@ mechanics it rests on.
 | Hohenberg–Kohn on a lattice | [Generic HK theorem](DFT/Lattice/GenericHK/Main.lean) · [Codimension of exceptional densities](DFT/Lattice/GenericHK/Codimension.lean) |
 | Interacting particles on a line | [Line modules](DFT/Continuum/Line/) · [Exact Kohn–Sham scheme with Neumann walls](DFT/Continuum/Line/NeumannKS/Exact.lean) |
 | Scope framework for finite-dimensional functional theories | [States, densities and potentials](DFT/Scope/Basic.lean) · [Hohenberg–Kohn theorem](DFT/Scope/HK.lean) |
-| Time-dependent DFT | [Lattice](DFT/Lattice/TDDFT/) · [Position-space inverse theorem on the torus](DFT/Continuum/Torus/TDDFT/DensityRepresentabilityBySpectralLimit.lean) |
+| Time-dependent DFT | [Lattice](DFT/Lattice/TDDFT/) · [Position-space inverse theorem on the torus](DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean) · [Prescribed current on a ring](DFT/Continuum/Torus/Ring/Representability.lean) |
 | Green's functions | [Lehmann representation](QM/Green/Lehmann.lean) · [Representability paper and Lean proofs](docs/papers/green-representability.md) |
 | Schrödinger operators | [Molecular Hamiltonian](QM/Schrodinger/Molecular.lean) · [HVZ, Zhislin and molecular ground states](QM/Schrodinger/HVZGround.lean) |
 

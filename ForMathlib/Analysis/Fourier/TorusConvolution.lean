@@ -12,7 +12,7 @@ import ForMathlib.Analysis.Fourier.TorusMul
 The coefficients of a product of two functions on the torus are the convolution
 `(f̂ ⋆ ĝ)(n) = ∑_q f̂(q) ĝ(n - q)` (`keConv`), and `‖f̂ ⋆ ĝ‖₂ ≤ ‖f̂‖₁ ‖ĝ‖₂` (`ke_young`, Young's
 inequality, through Parseval for the product). Moved from
-`DFT/Continuum/Torus/TDDFT/KrhoEstimate.lean` (decision D27: the plain convolution, not `K_ρ`);
+`DFT/Continuum/Torus/TDDFT/Momentum/Krho/Estimate.lean` (decision D27);
 the names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
 
 All definitions and statements here are *pending approval* (repository rule `docs/AGENTS.md` §4).
