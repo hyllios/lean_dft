@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-124 modules, 25415 lines.
+125 modules, 25444 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -120,6 +120,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Normed.AbelSummation` | 29 | A norm bound for finite summation by parts |
 | `ForMathlib.Analysis.Normed.FiniteSchur` | 55 | Schur's test for a nonnegative matrix on finitely supported inputs -/ |
 | `ForMathlib.Analysis.Normed.NonnegSeries` | 85 | Cauchy–Schwarz and shift-invariant double sums for nonnegative real series |
 | `ForMathlib.Analysis.Normed.WeightedCompact` | 411 | Compactness in weighted `ℓ²` spaces: Rellich and Arzelà–Ascoli |
@@ -268,7 +269,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-144 modules, 44605 lines.
+145 modules, 44807 lines.
 
 ### `QM/`
 
@@ -343,6 +344,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.SelfEnergy` | 368 | The self-energy and its Herglotz property |
 | `QM.Green.Spectral` | 117 | The spectral function |
 | `QM.Green.Thermal` | 374 | Thermal Green's functions and a Mermin-type uniqueness theorem |
+| `QM.Green.ThermalStability` | 202 | Stability of the inverse thermal Green-function map |
 | `QM.Green.TrialEnergy` | 163 | A fixed-interaction minimum principle for the exact Green's function |
 | `QM.Green.TwoMode` | 587 | Two modes: the Hubbard atom |
 | `QM.Green.TwoModeComplete` | 371 | The complete N-representable set of two modes |
@@ -1207,4 +1209,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 170671 lines of Lean.
+Total: 170902 lines of Lean.

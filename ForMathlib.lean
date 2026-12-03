@@ -55,6 +55,7 @@ import ForMathlib.Analysis.Matrix.HermitianCFC
 import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.RealGram
 import ForMathlib.Analysis.Matrix.Spectrum
+import ForMathlib.Analysis.Normed.AbelSummation
 import ForMathlib.Analysis.Normed.FiniteSchur
 import ForMathlib.Analysis.Normed.Lp.Derivative
 import ForMathlib.Analysis.Normed.NonnegSeries

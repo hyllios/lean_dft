@@ -10,7 +10,7 @@
 |---|---|---|---|
 | [A · Quantum mechanics](#track-a) | A1–A6, including A4+ and A4++ stages A–D. A7 tiers 1–2. | | A4++ addition theorem (proposed), A7 tier 3 (optional) |
 | [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+ | | B5 Borland–Dennis and pinning |
-| [C · Green’s functions](#track-c) | C1–C3 | C5 exchange and GW derivatives, C7 representability | C4 Matsubara, C6 two-particle response, C8 finite-pole reconstruction |
+| [C · Green’s functions](#track-c) | C1–C3, C7 thermal inverse stability | C5 exchange and GW derivatives, C7 representability | C4 Matsubara, C6 two-particle response, C8 finite-pole reconstruction |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1 adiabatic connection, D2 Sham–Schlüter, D3 RDMFT, [D8–D10 periodic systems](#plan-periodic) |
 | [E · Continuum operator theory](#track-e) | E1–E2 upstream in PhyslibAlpha, E3 in this project | E4 HVZ and molecular ground states | E5 inequalities and Thomas–Fermi, E6 sphere integration |
 | [F · Research frontier](#track-f) | | F1 semiclassical exchange, F4 Wilson’s argument | F2 continuum and thermodynamic limits, F3 pure-state v-representability (postponed), F5 ring flux |
@@ -105,7 +105,9 @@ C1–C3 have approved statements (2026-11-26) and proofs for finite systems. [Gr
 - **C4 ⬜ Matsubara formalism.** For Hermitian `K`, prove (anti)periodicity and the jump at τ = 0, the Lehmann form at Matsubara frequencies, the high-frequency tail, fermionic sums by residues and the positive-frequency connection to the retarded function, `Gᴹ(iωₙ) = Gᴿ(μ + iωₙ)`. [Specification and target modules](../SPEC.md)
 - **C5 🟡 Perturbation theory.** Finite-grid derivatives of exchange Φ[G] and GW Ψ[G,W] give the exchange and GW self-energies and bubble polarization. The next step is a convergent small-coupling expansion and first- and second-order Feynman rules. Luttinger–Ward / Baym–Kadanoff stationarity of the two-variable grand potential at self-consistency comes later. [Proved variational derivatives](../QM/Green/Variational.lean)
 - **C6 ⬜ Two-particle response.** Two-particle Green’s functions, the Kubo formula, the f-sum rule and fluctuation–dissipation.
-- **C7 🟡 Representability.** Open questions are zero-temperature uniqueness without a gap, sufficient conditions beyond two modes, quantitative thermal stability and R6 (zero-dimensional integrals). Numerics have found no counterexample to gapless uniqueness. [Paper-to-Lean guide](papers/green-representability.md) · [Representability plan](#plan-c7)
+- **C7 🟡 Representability.** Open questions are zero-temperature uniqueness without a gap, sufficient conditions beyond two modes and R6 (zero-dimensional integrals). Numerics have found no counterexample to gapless uniqueness. [Paper-to-Lean guide](papers/green-representability.md) · [Representability plan](#plan-c7)
+
+  - **✅ Thermal inverse stability.** At fixed interaction, inverse temperature β and chemical potential, the integrated difference of the cumulative Lehmann residues bounds the recovered density and one-body Hamiltonian. For spectral distance $D$, the density bound is $\beta D/4$ and the Hamiltonian bound is $(1+\beta C_V/4)D$, where $C_V$ is the maximum absolute row sum of the Hartree–Fock map. The two spectra may have different poles. Recovery of the spectra from noisy frequency samples is a separate inverse problem. [Thermal stability theorem](../QM/Green/ThermalStability.lean)
 
 - **C8 ⬜ Proposed · Reconstructing Green’s functions from imaginary-frequency data.** For a scalar finite-pole Green’s function with known distinct real poles, prove that sufficiently many distinct Matsubara samples determine the residues by a Cauchy linear system. Then use C7’s residue and moment tests to reject unphysical fits on the Hubbard atom. Unknown poles and noisy samples are later questions. [Two-mode tests](../QM/Green/TwoModeComplete.lean) · [Research ideas](proposals/new-paper-ideas-2026-11.md)
 
@@ -526,5 +528,6 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-12-03: C7 exact fixed-interaction minimum principle proved for gapped pure ground-state Green's functions.
 - 2026-12-03: C3 complete. Koopmans’ theorem and the quasiparticle pole criterion proved, including degenerate transitions.
 - 2026-12-03: Verified the merged A4++ spherical-harmonics proofs against stages A–D and marked the track complete.
+- 2026-12-03: C7 thermal inverse stability proved for finite Lehmann spectra at fixed interaction, temperature and chemical potential.
 
 </details>

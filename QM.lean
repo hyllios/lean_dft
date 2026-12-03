@@ -47,6 +47,7 @@ import QM.Green.SecondMoment
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
 import QM.Green.Thermal
+import QM.Green.ThermalStability
 import QM.Green.TrialEnergy
 import QM.Green.TwoMode
 import QM.Green.TwoModeComplete

@@ -39,6 +39,7 @@ modules. The proofs were checked against revision `726367b` of the library.
 
 | Paper statement | Lean declaration | Source file |
 |---|---|---|
+| Thermal stability. At fixed V, β and μ, the integrated difference of cumulative residues controls the errors in γ and h, including for different pole sets. | `thermal_density_on_grid`, `thermal_inverse_stability` | [ThermalStability.lean](../../QM/Green/ThermalStability.lean) |
 | B4.2, B4.8. The Gibbs density matrix yields the Gibbs-weighted Lehmann ensemble Green’s function. | `gibbs_eq_sum_gibbsWeight`, `greenState_gibbs` | [GibbsState.lean](../../QM/Green/GibbsState.lean) |
 | B4.3. The grand-canonical and canonical Green’s functions converge to their equal-weight minimizing ensembles as β → ∞. | `tendsto_greenEns_gibbsWeight`, `tendsto_greenEns_canonWeight` | [GibbsState.lean](../../QM/Green/GibbsState.lean) |
 | Fluctuation–dissipation. Fermi-weighted Lehmann residues recover the thermal one-body density matrix. | `rdm1Ens_transpose_eq_fermi` | [Thermal.lean](../../QM/Green/Thermal.lean) |

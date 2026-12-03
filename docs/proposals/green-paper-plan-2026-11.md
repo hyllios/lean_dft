@@ -211,7 +211,7 @@ Sources: `numerics/green/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py
 - **The T → 0 limit (B4.3) is done** (`tendsto_greenEns_gibbsWeight`, `tendsto_greenEns_canonWeight`): the thermal G
   tends to the G of the equal-weight ground ensemble. It links the halves of §4 for the forward map; whether the
   inverse map (B4.10) has a T → 0 limit that recovers C.1 is open.
-- **Stability.** The inversion is ill-conditioned when residues are small. A quantitative version of B4.10 is open.
+- **Stability.** For known finite spectral data, the cumulative-residue distance controls both γ and h at fixed V, β and μ. Recovering those spectral data from noisy sampled values of G remains open. [Quantitative thermal reconstruction](../../QM/Green/ThermalStability.lean)
 - **Extended systems and the thermodynamic limit.**
 - **The integral (Euclidean) formulation.** Integration contours, and representability as a positive measure (R6).
 

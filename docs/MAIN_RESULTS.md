@@ -114,6 +114,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.galitskii_migdal` | [QM/Green/GalitskiiMigdal.lean](../QM/Green/GalitskiiMigdal.lean) |
 | `QM.Green.isPole_greenEns_iff` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
 | `QM.Green.isPole_iff_det_dyson_eq_zero` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
+| `QM.Green.thermal_inverse_stability` | [QM/Green/ThermalStability.lean](../QM/Green/ThermalStability.lean) |
 | `QM.Green.isLeast_trialEnergy` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
 | `QM.Green.trialEnergy_eq_expectation` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
 | `QM.Green.fderiv_phiExchange` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |

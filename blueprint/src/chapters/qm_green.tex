@@ -454,6 +454,39 @@
   $g=f$. Then Theorem~\ref{thm:green-fixed-w-hk}.
 \end{proof}
 
+\begin{theorem}[Stability of thermal reconstruction from Lehmann spectra]\label{thm:green-thermal-stability}
+  % Statement approved by Miguel on 2026-12-03.
+  \lean{Finset.norm_sum_smul_le_of_sum_eq_zero, QM.Green.abs_fermi_sub_le,
+    QM.Green.hasLehmannGrid_of_residues, QM.Green.thermal_density_on_grid,
+    QM.Green.IsThermalVRepBy.grid_reconstruction, QM.Green.thermal_inverse_stability}\leanok
+  \uses{thm:green-thermal-hk, thm:green-fixed-w-hk}
+  Fix a finite mode space, interaction $V$, inverse temperature $\beta>0$ and chemical potential $\mu$.
+  Let $G,G'$ be thermal Green's functions represented by $h,h'$. On any common increasing grid
+  $x_0<\cdots<x_n$ containing both spectra, let $R_j,R'_j$ be the total matrix residues at $x_j$,
+  using zero for an absent pole. Write $\|A\|_{\max}=\max_{ab}|A_{ab}|$ and set
+  \[
+    D=\sum_{j=0}^{n-1}(x_{j+1}-x_j)
+       \left\|\sum_{k=0}^j(R_k-R'_k)\right\|_{\max}.
+  \]
+  If $C_V$ is the maximum absolute row sum of the linear Hartree--Fock map
+  $\gamma\mapsto\Sigma_{\rm HF}^V[\gamma]$ in matrix-entry coordinates, then
+  \[
+     \|\gamma-\gamma'\|_{\max}\leq \tfrac{\beta}{4}D,\qquad
+     \|h-h'\|_{\max}\leq (1+\tfrac{\beta}{4}C_V)D .
+  \]
+  The weights may be degenerate and the two spectra may have different poles.
+\end{theorem}
+\begin{proof}\leanok
+  Write $S_j=\sum_{k\le j}(R_k-R'_k)$. The equal-time sum rule gives $S_n=0$.
+  Summation by parts gives $\sum_j f(x_j)(R_j-R'_j)
+  =-\sum_{j<n}(f(x_{j+1})-f(x_j))S_j$. Taking the max norm bounds this by
+  $\operatorname{Lip}(f)D$. The identity function has Lipschitz constant one.
+  For the Fermi function, $|f'|=\beta f(1-f)\le\beta/4$.
+  The two test functions therefore bound the first moment and the transpose of the Gibbs density.
+  Apply $h=M_1-\Sigma_{\rm HF}^V[\gamma]$ and the row-sum bound.
+\end{proof}
+
+
 \begin{theorem}[The Green's function of a Gibbs state]\label{thm:green-gibbs-state}
   \lean{QM.Green.gibbs_eq_sum_gibbsWeight, QM.Green.greenRetState, QM.Green.greenState,
     QM.Green.greenState_eq_greenEns, QM.Green.greenState_gibbs, QM.Green.numProj, QM.Green.gibbsN,
