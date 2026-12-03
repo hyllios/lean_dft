@@ -298,6 +298,57 @@
   $\gamma=\operatorname{diag}(\lambda)$. Applying $U(u)$ to each state gives $\gamma$.
 \end{proof}
 
+\begin{theorem}[Borland--Dennis occupation inequality]\label{thm:borland-dennis-inequality}
+  \lean{QM.ManyBody.borlandDennis_inequality}\leanok
+  \uses{def:rdm12, thm:natural-orbitals}
+  For every pure three-fermion state in six orbitals, the decreasingly ordered eigenvalues
+  of the one-body matrix satisfy $\lambda_4\leq\lambda_5+\lambda_6$.
+\end{theorem}
+\begin{proof}\leanok
+  In ordered natural orbitals, let $\Phi$ be the component supported entirely on the
+  first four orbitals. It can be written as $c(a)|1234\rangle$ by matching its four
+  determinant coefficients. If $a\ne0$, set $x=a$. Otherwise choose the first orbital
+  for $x$. In either case $x\ne0$ and $c(x)\Phi=0$ by the anticommutation relations.
+  Every configuration contributing to $\Psi-\Phi$ contains orbital 5 or 6, so
+  $\|\Psi-\Phi\|^2\leq\lambda_5+\lambda_6$. The quadratic form of the one-body matrix gives
+  \[
+     \lambda_4\|x\|^2\leq\|c(x)\Psi\|^2
+       =\|c(x)(\Psi-\Phi)\|^2\leq\|x\|^2(\lambda_5+\lambda_6).
+  \]
+\end{proof}
+
+\begin{theorem}[Borland--Dennis necessity]\label{thm:borland-dennis-necessity}
+  % Necessity requested by Miguel 2026-12-03, following the constructive theorem.
+  \lean{QM.ManyBody.borlandDennis_pair_equalities, QM.ManyBody.borlandDennis_necessary}\leanok
+  \uses{def:rdm12, thm:borland-dennis-inequality}
+  Let $\Psi$ be a normalized pure three-fermion state on six orbitals. Its natural occupation
+  numbers, listed with multiplicity in decreasing order, satisfy
+  \[
+    \lambda_1+\lambda_6=\lambda_2+\lambda_5=\lambda_3+\lambda_4=1,
+    \qquad \lambda_4\leq\lambda_5+\lambda_6.
+  \]
+\end{theorem}
+
+\begin{proof}\leanok
+  Fix a natural orbital with occupation $p$. Encode the amplitudes containing it in a
+  $5\times5$ alternating matrix $A$. Encode the remaining amplitudes in $B$ by conjugation
+  and signed complementation of triples on the other five orbitals. Write $q(A)$ for
+  the vector of signed principal Pfaffians. The vanishing off-diagonal entries in the
+  chosen natural orbital's row give $q(A+B)=q(A)+q(B)$. Since $Aq(A)=0$, polarization
+  gives $Aq(B)=Bq(A)=0$. If both Pfaffian vectors vanish, each matrix has rank at most
+  two. Thus $A$ and $B$ always have a common nonzero kernel vector. On the other five
+  orbitals the one-body matrix is $(1-p)I+A^*A-B^*B$, so this vector carries occupation
+  $1-p$.
+
+  To account for multiplicities, write the ordered occupations as $a\ge b\ge c\ge d\ge
+  e\ge f$. Closure under complementation gives $a+f=1$. Suppose $b+e>1$. The complement
+  of $b$ must be $f$, so $b=a$. The trace gives $c+d+e=1+f$, hence $c<a$ and $e>f$.
+  Complementation therefore preserves the three interior values $c,d,e$, giving $c+e=1$
+  and $d=f$, a contradiction. Applying the same argument to the reversed list of
+  complements gives $b+e\ge1$. The trace gives $c+d=1$. The occupation inequality
+  follows from Theorem~\ref{thm:borland-dennis-inequality}.
+\end{proof}
+
 \begin{theorem}[Four-determinant realization of the Borland--Dennis occupations]\label{thm:borland-dennis-realization}
   % B5 sufficiency, approved by Miguel 2026-12-03.
   \lean{QM.ManyBody.borlandDennisConfig, QM.ManyBody.exists_rdm1_of_borlandDennis}\leanok

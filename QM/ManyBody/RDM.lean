@@ -49,6 +49,40 @@ noncomputable def rdm2 (Ψ : Fock M) : Matrix (Fin M × Fin M) (Fin M × Fin M) 
 /-- An `N`-particle state: a unit vector with `N̂ Ψ = N Ψ`. -/
 def IsNState (N : ℕ) (Ψ : Fock M) : Prop := ‖Ψ‖ = 1 ∧ numTotOp Ψ = (N : ℂ) • Ψ
 
+/-- A particle-number eigenstate is supported on configurations of that cardinality. -/
+lemma isNState_apply_eq_zero {N : ℕ} {Ψ : Fock M} (hΨ : IsNState N Ψ) {s : Finset (Fin M)}
+    (hs : s.card ≠ N) : Ψ s = 0 := by
+  have h := congrArg (fun v : Fock M => v s) hΨ.2
+  simp only [numTotOp, ofLp_toEuclideanCLM, numTot_mulVec, PiLp.smul_apply, smul_eq_mul] at h
+  have : ((s.card : ℂ) - N) * Ψ s = 0 := by rw [sub_mul, h, sub_self]
+  rcases mul_eq_zero.mp this with h0 | h0
+  · exact absurd (by exact_mod_cast sub_eq_zero.mp h0) hs
+  · exact h0
+
+/-- Creation raises the particle number of a sector-supported vector by one. -/
+lemma creOp_apply_eq_zero {N : ℕ} {v : Fock M} (hv : ∀ s, s.card ≠ N → v s = 0) (j : Fin M)
+    {t : Finset (Fin M)} (ht : t.card ≠ N + 1) : creOp j v t = 0 := by
+  change (cre j *ᵥ v.ofLp) t = 0
+  rw [mulVec, dotProduct]
+  refine Finset.sum_eq_zero fun s _ => ?_
+  simp only [cre]
+  split_ifs with h
+  · rw [hv s, mul_zero]
+    intro hs; apply ht; rw [h.2, Finset.card_insert_of_notMem h.1, hs]
+  · rw [zero_mul]
+
+/-- Annihilation lowers the particle number of a sector-supported vector by one. -/
+lemma annOp_apply_eq_zero {N : ℕ} {v : Fock M} (hv : ∀ s, s.card ≠ N → v s = 0) (i : Fin M)
+    {t : Finset (Fin M)} (ht : t.card + 1 ≠ N) : annOp i v t = 0 := by
+  change (ann i *ᵥ v.ofLp) t = 0
+  rw [mulVec, dotProduct]
+  refine Finset.sum_eq_zero fun s _ => ?_
+  rw [ann_apply]
+  split_ifs with h
+  · rw [hv s, mul_zero]
+    intro hs; apply ht; rw [← hs, h.2, Finset.card_insert_of_notMem h.1]
+  · rw [zero_mul]
+
 /-- An `N`-particle ensemble: `N`-particle states `Ψ k` with weights `w k ≥ 0` summing to `1`. -/
 def IsNEnsemble {ι : Type*} [Fintype ι] (N : ℕ) (w : ι → ℝ) (Ψ : ι → Fock M) : Prop :=
   (∀ k, 0 ≤ w k) ∧ ∑ k, w k = 1 ∧ ∀ k, IsNState N (Ψ k)
@@ -151,6 +185,39 @@ theorem one_sub_rdm1_posSemidef {Ψ : Fock M} (hΨ : ‖Ψ‖ = 1) : (1 - rdm1 �
   refine posSemidef_iff_dotProduct_mulVec.mpr ⟨isHermitian_one.sub (rdm1_isHermitian Ψ), fun x => ?_⟩
   rw [quad_one_sub_rdm1 hΨ, inner_self_eq_norm_sq_to_K]
   simp
+
+/-- The diagonal density is the total probability weight of configurations containing the mode. -/
+lemma rdm1_diag_re (Ψ : Fock M) (i : Fin M) :
+    (rdm1 Ψ i i).re = ∑ s, if i ∈ s then ‖Ψ s‖ ^ 2 else 0 := by
+  change (inner ℂ Ψ (WithLp.toLp 2 (cre i *ᵥ (ann i *ᵥ Ψ.ofLp)))).re = _
+  rw [Matrix.mulVec_mulVec, PiLp.inner_apply, Complex.re_sum]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  change (inner ℂ (Ψ s) ((num i *ᵥ Ψ.ofLp) s)).re = _
+  rw [num_mulVec]
+  split_ifs <;> simp [inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow]
+
+/-- The annihilation bound from the CAR, with arbitrary normalization of both arguments. -/
+lemma norm_annX_sq_le (Ψ : Fock M) (x : Fin M → ℂ) :
+    ‖annX x Ψ‖ ^ 2 ≤ (∑ i, ‖x i‖ ^ 2) * ‖Ψ‖ ^ 2 := by
+  obtain rfl | hn := eq_or_ne Ψ 0
+  · simp
+  let c : ℂ := ↑‖Ψ‖⁻¹
+  have hc : ‖c‖ = ‖Ψ‖⁻¹ := by simp [c]
+  have hpos := norm_pos_iff.mpr hn
+  have hunit : ‖c • Ψ‖ = 1 := by rw [norm_smul, hc, inv_mul_cancel₀ hpos.ne']
+  have h := quad_one_sub_rdm1 hunit x
+  rw [sub_mulVec, one_mulVec, dotProduct_sub, quad_rdm1] at h
+  have hnrm := congrArg Complex.re h
+  have hinner (v : Fock M) : (inner ℂ v v).re = ‖v‖ ^ 2 := (norm_sq_eq_re_inner (𝕜 := ℂ) v).symm
+  rw [Complex.sub_re, hinner, hinner] at hnrm
+  simp only [map_smul, norm_smul, hc, mul_pow, inv_pow] at hnrm
+  have hx : (star x ⬝ᵥ x).re = ∑ i, ‖x i‖ ^ 2 := by
+    simp [dotProduct, Complex.sq_norm, Complex.normSq_apply]
+  rw [hx] at hnrm
+  have hh : (‖Ψ‖ ^ 2)⁻¹ * ‖(annX x) Ψ‖ ^ 2 ≤ ∑ i, ‖x i‖ ^ 2 := by
+    linarith [mul_nonneg (inv_nonneg.mpr (sq_nonneg ‖Ψ‖)) (sq_nonneg ‖(creX x) Ψ‖)]
+  exact (div_le_iff₀ (sq_pos_of_pos hpos)).mp
+    (show ‖(annX x) Ψ‖ ^ 2 / ‖Ψ‖ ^ 2 ≤ _ by simpa [div_eq_inv_mul] using hh)
 
 /-- **`tr γ = N`** for an `N`-particle state. -/
 theorem trace_rdm1 {N : ℕ} {Ψ : Fock M} (hΨ : IsNState N Ψ) : (rdm1 Ψ).trace = N := by

@@ -200,38 +200,7 @@ theorem inner_evol_eq_sector_sum (hH : H.IsHermitian)
 
 end Sector
 
-/-! ### Particle-number sectors of `c_j† Ψ` and `c_i Ψ` -/
-
-lemma isNState_apply_eq_zero {N : ℕ} {Ψ : Fock M} (hΨ : IsNState N Ψ) {s : Finset (Fin M)}
-    (hs : s.card ≠ N) : Ψ s = 0 := by
-  have h := congrArg (fun v : Fock M => v s) hΨ.2
-  simp only [numTotOp, ofLp_toEuclideanCLM, numTot_mulVec, PiLp.smul_apply, smul_eq_mul] at h
-  have : ((s.card : ℂ) - N) * Ψ s = 0 := by rw [sub_mul, h, sub_self]
-  rcases mul_eq_zero.mp this with h0 | h0
-  · exact absurd (by exact_mod_cast sub_eq_zero.mp h0) hs
-  · exact h0
-
-lemma creOp_apply_eq_zero {N : ℕ} {v : Fock M} (hv : ∀ s, s.card ≠ N → v s = 0) (j : Fin M)
-    {t : Finset (Fin M)} (ht : t.card ≠ N + 1) : creOp j v t = 0 := by
-  change (cre j *ᵥ v.ofLp) t = 0
-  rw [mulVec, dotProduct]
-  refine Finset.sum_eq_zero fun s _ => ?_
-  simp only [cre]
-  split_ifs with h
-  · rw [hv s, mul_zero]
-    intro hs; apply ht; rw [h.2, Finset.card_insert_of_notMem h.1, hs]
-  · rw [zero_mul]
-
-lemma annOp_apply_eq_zero {N : ℕ} {v : Fock M} (hv : ∀ s, s.card ≠ N → v s = 0) (i : Fin M)
-    {t : Finset (Fin M)} (ht : t.card + 1 ≠ N) : annOp i v t = 0 := by
-  change (ann i *ᵥ v.ofLp) t = 0
-  rw [mulVec, dotProduct]
-  refine Finset.sum_eq_zero fun s _ => ?_
-  rw [ann_apply]
-  split_ifs with h
-  · rw [hv s, mul_zero]
-    intro hs; apply ht; rw [← hs, h.2, Finset.card_insert_of_notMem h.1]
-  · rw [zero_mul]
+/-! ### Hamiltonian blocks by particle number -/
 
 lemma blk_card {H : FockOp M} (hH : IsNumConserving H) (K : ℕ) :
     ∀ s t : Finset (Fin M), ¬(s.card = K ↔ t.card = K) → H s t = 0 := by

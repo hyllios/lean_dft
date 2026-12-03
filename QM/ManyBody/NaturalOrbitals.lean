@@ -59,6 +59,27 @@ theorem exists_diag_conj {γ : Matrix (Fin M) (Fin M) ℂ} (hγ : γ.IsHermitian
   simp only [← Matrix.mul_assoc, hWW, Matrix.one_mul]
   rw [Matrix.mul_assoc, hWW, Matrix.mul_one]
 
+/-- There is a natural-orbital basis in which the diagonal lists the eigenvalues in
+decreasing order with multiplicity. -/
+theorem exists_sorted_natural_orbitals (Ψ : Fock M) :
+    ∃ u ∈ unitaryGroup (Fin M) ℂ, rdm1 (modeRotOp u Ψ) = diagonal fun i =>
+      ((rdm1_isHermitian Ψ).eigenvalues₀ (Fin.cast (Fintype.card_fin M).symm i) : ℂ) := by
+  let e := Fintype.equivOfCardEq (α := Fin (Fintype.card (Fin M))) (β := Fin M)
+    (Fintype.card_fin _)
+  let p := (finCongr (Fintype.card_fin M).symm).trans e
+  obtain ⟨u, hu, hd⟩ := exists_diag_conj (rdm1_isHermitian Ψ)
+  have hp : u.submatrix p id ∈ unitaryGroup (Fin M) ℂ := by
+    rw [mem_unitaryGroup_iff]
+    change (u * star u).submatrix p p = 1
+    rw [mem_unitaryGroup_iff.mp hu, submatrix_one_equiv]
+  refine ⟨_, hp, ?_⟩
+  rw [rdm1_modeRotOp hp]
+  change (u.map star * rdm1 Ψ * uᵀ).submatrix p p = _
+  rw [hd, submatrix_diagonal_equiv]
+  congr 1
+  funext i
+  simp [Function.comp_def, Matrix.IsHermitian.eigenvalues, p, e]
+
 /-- The occupation numbers of a diagonal one-body matrix with `0 ≤ γ ≤ 1` and `tr γ = N`. -/
 lemma occupations_of_diag {n : Fin M → ℝ} {N : ℕ}
     (h0 : (diagonal fun k => (n k : ℂ)).PosSemidef)

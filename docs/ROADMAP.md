@@ -9,7 +9,7 @@
 | Track | ✅ Complete | 🟡 Partly proved | ⬜ Open or proposed |
 |---|---|---|---|
 | [A · Quantum mechanics](#track-a) | A1–A6, including A4+ and A4++ stages A–D. A7 tiers 1–2. | | A4++ addition theorem (proposed), A7 tier 3 (optional) |
-| [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+ | B5 Borland–Dennis realization | |
+| [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+. B5 occupation characterization. | B5 | Pinning and quasipinning |
 | [C · Green’s functions](#track-c) | C1–C4, C7 thermal inverse stability and round-trip test | C5 exchange and GW derivatives, C7 representability | C6 two-particle response, C8 finite-pole reconstruction |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1 adiabatic connection, D2 Sham–Schlüter, D3 RDMFT, [D8–D10 periodic systems](#plan-periodic) |
 | [E · Continuum operator theory](#track-e) | E1–E2 upstream in PhyslibAlpha, E3 in this project | E4 HVZ and molecular ground states | E5 inequalities and Thomas–Fermi, E6 sphere integration |
@@ -72,7 +72,7 @@ The finite-dimensional theory covers states, evolution, spin and angular momentu
 
 Finite Fock space, reduced density matrices, Hartree–Fock and Gibbs states.
 
-- **B5 🟡 Borland–Dennis and pinning.** ✅ Every admissible occupation vector has a pure three-fermion realization on four determinants. Necessity for arbitrary pure states, pinning and quasipinning remain open. [Realization theorem](../QM/ManyBody/BorlandDennis.lean) · [Constraints and proof plan](#plan-b5)
+- **B5 🟡 Borland–Dennis and pinning.** ✅ Complete occupation characterization for pure three-fermion states in six modes, including degeneracies. Pinning and quasipinning remain open. [Necessity and realization](../QM/ManyBody/BorlandDennis.lean) · [Proofs and pinning plan](#plan-b5)
 - **B4 · Optional follow-up.** The Gibbs-state task is complete. A commutation lemma and a Physlib `MState` for the canonical `gibbsN` remain available if needed.
 
 <details>
@@ -353,7 +353,8 @@ In 1D the eigenvalues are simple and the n-th eigenfunction has exactly n nodes 
 With occupations ordered as λ₁ ≥ ⋯ ≥ λ₆, every pure three-fermion state in six orbitals satisfies λ₁ + λ₆ = λ₂ + λ₅ = λ₃ + λ₄ = 1 and λ₄ ≤ λ₅ + λ₆.
 
 - **Realization.** Ruskai gives a state on `123, 145, 246, 356` for every admissible spectrum. Any two of these determinants differ by two substitutions, so one-body interference terms vanish. The construction also works on the boundary of the occupation polytope. [Ruskai, §5](https://arxiv.org/pdf/0706.1855#page=6)
-- **Necessity.** First construct a natural-orbital basis in which each configuration uses one orbital from each pair (1,6), (2,5), (3,4). The three trace-one blocks give the pair equalities. Ruskai then derives the inequality from two-dimensional Weyl bounds. An alternative for Lean is the three-qubit marginal argument. In the paired basis, the probability of occupying both orbitals 1 and 2 is at least 1 − λ₆ − λ₅. This probability is at most the largest eigenvalue of the two-qubit marginal, which is λ₃ by Schmidt decomposition across the third pair. Thus λ₄ ≤ λ₅ + λ₆. [Ruskai, §§3–4](https://arxiv.org/pdf/0706.1855#page=3) · [Higuchi, Sudbery and Szulc](https://arxiv.org/abs/quant-ph/0209085) · [Finite Schmidt decomposition](../QM/Finite/Schmidt.lean)
+- **Occupation inequality (proved).** Project the state onto configurations drawn from the first four natural orbitals. Some nonzero orbital in their span annihilates this projection. Its occupation is at least λ₄, and the discarded weight is at most λ₅ + λ₆. This proof includes repeated eigenvalues. [Lean proof](../QM/ManyBody/BorlandDennis.lean)
+- **Pair equalities (proved).** For a natural occupation λ, split the state according to whether its orbital is occupied. The two alternating matrices on the other five modes have a common kernel vector carrying occupation 1 − λ. Ordering and trace three give all three complementary pairs with multiplicity. [Lean proof](../QM/ManyBody/BorlandDennisPairing.lean) · [Ruskai’s natural-orbital proof, §3](https://arxiv.org/pdf/0706.1855#page=3)
 - **Pinning.** With nondegenerate occupations, equality restricts the expansion in ordered natural orbitals to `123, 145, 246`. At λ₃ = λ₄ the basis choice matters. For example, take these three determinants with squared amplitudes 1/2, 1/3 and 1/6. Swapping orbitals 3 and 4 preserves the ordered diagonal density and moves all three amplitudes outside that list. A quantitative fixed-basis bound must account for the middle occupation gap. [Schilling, §V B and Theorems 3–4](https://arxiv.org/pdf/1409.0019#page=8)
 
 <a id="plan-c7"></a>
@@ -531,6 +532,6 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-12-03: C7 thermal inverse stability proved for finite Lehmann spectra at fixed interaction, temperature and chemical potential.
 - 2026-12-03: C4 complete. Proved the eight specified Matsubara results, including the symmetric fermionic sum and the positive-frequency retarded identity.
 - 2026-12-03: C7 thermal round-trip criterion proved for normalized finite spectral data.
-- 2026-12-03: B5 sufficiency proved by four-determinant realization. The plan for necessity now identifies the single-occupancy basis and the three-qubit marginal inequality.
+- 2026-12-03: Proved both directions of the Borland–Dennis occupation characterization, with a four-determinant realization and independent proofs of the pair equalities and inequality.
 
 </details>

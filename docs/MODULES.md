@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-126 modules, 25498 lines.
+127 modules, 25661 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -213,6 +213,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.LinearAlgebra.Matrix.AlternatingFive` | 163 | Common kernels of alternating five-dimensional matrices |
 | `ForMathlib.LinearAlgebra.Matrix.CauchyBinet` | 123 | The Cauchy–Binet formula |
 | `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 437 | Jacobi matrices: simple spectrum and Sturm oscillation |
 | `ForMathlib.LinearAlgebra.Matrix.SturmRecurrence` | 626 | Sturm oscillation for a three-term polynomial recurrence |
@@ -275,7 +276,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-148 modules, 45372 lines.
+149 modules, 45825 lines.
 
 ### `QM/`
 
@@ -346,7 +347,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
 | `QM.Green.Quasiparticle` | 158 | Quasiparticle poles of the retarded Green's function |
 | `QM.Green.RealTime` | 418 | Greater, lesser, advanced and time-ordered Green's functions |
-| `QM.Green.Representability` | 552 | Representability of the one-body Green's function |
+| `QM.Green.Representability` | 521 | Representability of the one-body Green's function |
 | `QM.Green.Residue` | 194 | Residues of finite Lehmann sums |
 | `QM.Green.SecondMoment` | 546 | The second moment of the self-energy |
 | `QM.Green.SelfEnergy` | 368 | The self-energy and its Herglotz property |
@@ -367,7 +368,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.ManyBody.BorlandDennis` | 104 | Pure-state realization of Borland–Dennis occupations |
+| `QM.ManyBody.BorlandDennis` | 251 | Borland–Dennis constraints for pure three-fermion states |
+| `QM.ManyBody.BorlandDennisPairing` | 249 | Complementary pairs of Borland–Dennis occupations |
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
 | `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
@@ -375,13 +377,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.HartreeFockAufbau` | 436 | No unfilled shells in Hartree–Fock theory |
 | `QM.ManyBody.Koopmans` | 65 | Koopmans' theorem for frozen Hartree–Fock orbitals |
 | `QM.ManyBody.ModeRotation` | 505 | Mode rotations |
-| `QM.ManyBody.NaturalOrbitals` | 119 | Natural orbitals |
+| `QM.ManyBody.NaturalOrbitals` | 140 | Natural orbitals |
 | `QM.ManyBody.Number` | 109 | The number operator |
 | `QM.ManyBody.OneBody` | 125 | Second-quantized one-body operators |
 | `QM.ManyBody.ParticleHole` | 223 | The particle–hole transformation |
 | `QM.ManyBody.QuasiFree` | 379 | Slater states and Wick's theorem |
 | `QM.ManyBody.QuasiFreeMixed` | 263 | Mixed quasi-free states |
-| `QM.ManyBody.RDM` | 193 | Reduced density matrices on the Fock space |
+| `QM.ManyBody.RDM` | 260 | Reduced density matrices on the Fock space |
 | `QM.ManyBody.RDM2` | 322 | The two-body reduced density matrix |
 | `QM.ManyBody.Slater` | 84 | Slater determinants in first quantisation |
 | `QM.ManyBody.Spin` | 315 | Spin-1/2 fermions on `M` sites |
@@ -1218,4 +1220,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 171521 lines of Lean.
+Total: 172137 lines of Lean.

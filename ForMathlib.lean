@@ -110,6 +110,7 @@ import ForMathlib.Analysis.SturmLiouville.Sturm
 import ForMathlib.Analysis.WeightedBootstrap
 import ForMathlib.Basic.Real.Sign
 import ForMathlib.GroupTheory.Perm.FinPairs
+import ForMathlib.LinearAlgebra.Matrix.AlternatingFive
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
 import ForMathlib.LinearAlgebra.Matrix.Jacobi
 import ForMathlib.LinearAlgebra.Matrix.SturmRecurrence
