@@ -5,6 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import QM.Finite.Matsubara
 import QM.Green.GibbsState
+import QM.Green.OneMode
 
 /-!
 # Matsubara values of the retarded Green's function
@@ -99,9 +100,7 @@ theorem matsubaraTransform_oneMode_free {β : ℝ} (hβ : 0 < β) (ε μ : ℝ) 
     simp only [K, numTot, Fin.sum_univ_one, Complex.ofReal_sub, sub_smul]
   have hK : K.IsHermitian := by
     rw [hKeq]
-    have hcoeff : IsSelfAdjoint ((ε - μ : ℝ) : ℂ) := by
-      rw [IsSelfAdjoint, Complex.star_def, Complex.conj_ofReal]
-    exact IsSelfAdjoint.smul hcoeff (num_isHermitian 0)
+    exact IsSelfAdjoint.smul (by simp [IsSelfAdjoint]) (num_isHermitian 0)
   let b : OrthonormalBasis (Finset (Fin 1)) ℂ (Fock 1) :=
     EuclideanSpace.basisFun (Finset (Fin 1)) ℂ
   let E : Finset (Fin 1) → ℝ := fun s => if (0 : Fin 1) ∈ s then ε - μ else 0
@@ -117,61 +116,20 @@ theorem matsubaraTransform_oneMode_free {β : ℝ} (hβ : 0 < β) (ε μ : ℝ) 
     split_ifs <;> simp
   rw [matsubaraTransform_eq_sum hK b hb hβ (cexp_fermionFreq hβ.ne' n)
     (fermionFreq_ne_zero hβ.ne' n) (ann 0) (cre 0)]
-  have huniv : (Finset.univ : Finset (Finset (Fin 1))) = {∅, {0}} := by
-    ext s
-    simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
-    by_cases h0 : (0 : Fin 1) ∈ s
-    · right
-      ext x
-      have hx : x = 0 := Fin.eq_zero x
-      subst hx
-      simp [h0]
-    · left
-      ext x
-      have hx : x = 0 := Fin.eq_zero x
-      subst hx
-      simp [h0]
-  have hne01 : (∅ : Finset (Fin 1)) ≠ {0} := by decide
-  have hann : ∀ s : Finset (Fin 1),
-      ann (0 : Fin 1) *ᵥ Pi.single s (1 : ℂ) =
-        if (0 : Fin 1) ∈ s then Pi.single ∅ 1 else 0 := by
-    intro s
-    rw [ann_mulVec_single]
-    split_ifs with hs
-    · have hs' : s = {0} := by
-        ext x; have hx := Fin.eq_zero x; subst hx; simp [hs]
-      subst hs'
-      have hbelow : below (0 : Fin 1) ∅ = 0 := by decide
-      simp [jwSign, hbelow]
-    · rfl
-  have hcre : ∀ s : Finset (Fin 1),
-      cre (0 : Fin 1) *ᵥ Pi.single s (1 : ℂ) =
-        if (0 : Fin 1) ∉ s then Pi.single {0} 1 else 0 := by
-    intro s
-    rw [cre_mulVec_single]
-    by_cases hs : (0 : Fin 1) ∈ s
-    · simp [hs]
-    · have hs' : s = ∅ := by
-        ext x; have hx := Fin.eq_zero x; subst hx; simp [hs]
-      subst hs'
-      have hbelow : below (0 : Fin 1) ∅ = 0 := by decide
-      simp [jwSign, hbelow]
-  have hdot : ∀ s t : Finset (Fin 1),
-      star (Pi.single s (1 : ℂ)) ⬝ᵥ Pi.single t (1 : ℂ) = if s = t then 1 else 0 := by
-    intro s t
-    rw [dotProduct_single]
-    simp [Pi.single_apply, eq_comm]
-  simp_rw [hb_ofLp, hann, hcre]
-  rw [huniv]
-  simp only [Finset.sum_pair hne01, Finset.notMem_empty, Finset.mem_singleton, not_true_eq_false,
-    ite_false, ite_true, not_false_eq_true, dotProduct_zero, mul_zero, zero_mul, zero_div,
-    add_zero, zero_add, hdot, E, Complex.ofReal_zero, sub_zero, neg_one_mul, sub_neg_eq_add]
-  have hZ : (Real.exp 0 + Real.exp (-β * (ε - μ)) : ℝ) ≠ 0 := by positivity
-  have hsum1 :
-      ((Real.exp 0 / (Real.exp 0 + Real.exp (-β * (ε - μ))) : ℝ) : ℂ) +
-        ((Real.exp (-β * (ε - μ)) / (Real.exp 0 + Real.exp (-β * (ε - μ))) : ℝ) : ℂ) =
-        1 := by
-    rw [← Complex.ofReal_add, ← add_div, div_self hZ, Complex.ofReal_one]
-  rw [hsum1, one_mul, one_mul, one_div]
+  have entry (O : FockOp 1) (s t : Finset (Fin 1)) :
+      star (WithLp.ofLp (b s)) ⬝ᵥ (O *ᵥ WithLp.ofLp (b t)) = O s t := by
+    rw [hb_ofLp, hb_ofLp, Matrix.mulVec_single_one, Pi.star_single, star_one, single_dotProduct,
+      one_mul]
+    rfl
+  simp_rw [entry]
+  rw [univ_finset_fin_one]
+  have hne : (∅ : Finset (Fin 1)) ≠ {0} := by decide
+  have hZ : (1 + (Real.exp (-β * (ε - μ)) : ℂ)) ≠ 0 := by
+    exact_mod_cast (show 1 + Real.exp (-β * (ε - μ)) ≠ 0 by positivity)
+  have weights : (1 + (Real.exp (-β * (ε - μ)) : ℂ))⁻¹ +
+      (Real.exp (-β * (ε - μ)) : ℂ) / (1 + (Real.exp (-β * (ε - μ)) : ℂ)) = 1 := by
+    rw [← one_div, ← add_div, div_self hZ]
+  simp at weights
+  simp [Finset.sum_pair hne, E, ann_apply, cre, jwSign, below, weights]
 
 end QM.Green

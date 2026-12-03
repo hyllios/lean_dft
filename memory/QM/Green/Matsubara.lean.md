@@ -13,7 +13,7 @@ Bridges the finite-dimensional Matsubara formalism (`QM/Finite/Matsubara.lean`) 
 
 ## Decisions & Reasons
 - Matches `matsubaraTransform_eq_sum` against `greenState_gibbs` + `greenEns_eq_pairs` in `numBasis hH`; terms with `N_l ≠ N_k + 1` vanish on both sides by `pairWeight_eq_zero_of_num`.
-- `matsubaraTransform_oneMode_free` evaluates M4 directly in `EuclideanSpace.basisFun (Finset (Fin 1)) ℂ` so it holds for all `n : ℤ` (both positive and negative fermionic frequencies).
+- `matsubaraTransform_oneMode_free` evaluates M4 directly in `EuclideanSpace.basisFun (Finset (Fin 1)) ℂ` so it holds for all `n : ℤ` (both positive and negative fermionic frequencies). It reuses `univ_finset_fin_one` and reads the creation and annihilation matrix entries in the occupation basis.
 
 ## Pitfalls
 - Do not change the signature or binder order of `matsubaraTransform_eq_greenState`; checked positionally in `tests/acceptance/MatsubaraContinuation.lean`.
