@@ -2,7 +2,7 @@
 
 Issue #1 was opened without a description. Spec chose the next open item of `docs/ROADMAP.md`
 that needs no human input: **C4, Matsubara formalism (KMS ⇒ (anti)periodicity, Matsubara sums as
-residues)**, step 2 of ROADMAP §4. It builds on the KMS condition (`QM/Finite/KMS`, B4.4) and
+residues)**, item 2 in the [roadmap priorities](docs/ROADMAP.md#2-priorities). It builds on the KMS condition (`QM/Finite/KMS`, B4.4) and
 connects to the retarded Green's function of a Gibbs density matrix (`QM/Green/GibbsState`, C1).
 
 `docs/AGENTS.md` §4 asks for human approval of statements. For this arena work item the statements

@@ -1,7 +1,9 @@
 # New paper ideas beyond the roadmap (2026-11-30)
 
-Brainstorm after finishing the G-representability work (C7). None of these is in `ROADMAP.md`. **No literature check
-yet**: each needs a novelty search before it becomes a proposal. Miguel's shortlist is not decided; Claude's pick: 4, 3, 8.
+Brainstorm after finishing the G-representability work (C7). Idea 1 now has a finite-pole benchmark in
+[roadmap C8](../ROADMAP.md#track-c). The electron–phonon models in
+[G5 and G6](../ROADMAP.md#plan-superconductivity) could also be used to test the representability question in idea 7.
+Each idea still needs a novelty search before it becomes a proposal. Miguel's shortlist is open. Claude's picks were 4, 3 and 8.
 
 ## Using G-representability outside many-body theory
 
