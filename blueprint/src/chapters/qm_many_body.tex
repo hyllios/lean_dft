@@ -377,6 +377,139 @@
 \end{proof}
 
 
+\subsection{Generalized Pauli constraints}
+
+\begin{definition}[Altunbulak--Klyachko inequalities]
+  \label{def:klyachko-inequalities}
+  % B6 statement approved by Miguel, 2026-12-03.
+  \lean{QM.ManyBody.Klyachko.SatisfiesKlyachko, QM.ManyBody.Klyachko.schubertCoefficient,
+    MvPolynomial.adjacentDividedDifference_mul_sub}\leanok
+  Fix $1\le N\le d$ and put $D=\binom dN$. Use one-based indices here.
+  For each strictly decreasing real test vector $a$ whose $N$-subset sums
+  are distinct, enumerate the $N$-subsets $I_1,\ldots,I_D$ in decreasing
+  order of $b_k=\sum_{i\in I_k}a_i$. For $v\in S_d$ and $w\in S_D$
+  of equal inversion length, form the integer
+  \[
+    c_w^v=\partial_v\!\left[
+      \mathfrak S_w\!\left(\sum_{i\in I_1}x_i,\ldots,
+                              \sum_{i\in I_D}x_i\right)\right].
+  \]
+  Here $\partial_i f=(f-s_i f)/(x_i-x_{i+1})$ for the adjacent swap $s_i$,
+  $\partial_v$ is the product along a reduced word, and
+  $\mathfrak S_w=\partial_{w^{-1}w_0}(x_1^{D-1}x_2^{D-2}\cdots x_{D-1})$
+  with $w_0$ the reversal in $S_D$. The equal lengths give degree zero.
+  For each $c_w^v\ne0$ require
+  \[
+       \sum_{i=1}^{d} a_i\lambda_{v(i)}\ \le\ b_{w^{-1}(1)} .
+  \]
+  The right side specializes the many-body spectrum to $(1,0,\ldots,0)$.
+  Within the closure of each strict ordering chamber its inequalities extend
+  to tied test values by continuity.
+\end{definition}
+
+\begin{theorem}[Pure fermionic representability]
+  \label{thm:klyachko-pure}
+  % The declaration describes the proposition. Both general implications remain open.
+  \lean{QM.ManyBody.Klyachko.PureFermionCriterion}
+  \uses{def:klyachko-inequalities, def:rdm12, thm:natural-orbitals}
+  Let $1\le N\le d$ and let $1\ge\lambda_1\ge\cdots\ge\lambda_d\ge0$
+  with $\sum_i\lambda_i=N$. There exists a normalized pure $N$-fermion state
+  on $d$ orbitals with one-body density matrix $\operatorname{diag}(\lambda)$
+  if and only if $\lambda$ satisfies Definition~\ref{def:klyachko-inequalities}.
+  This includes repeated and zero occupations. The criterion is the
+  exterior-power case of Altunbulak and Klyachko,
+  \emph{The Pauli principle revisited}, Theorems~2 and~5.
+\end{theorem}
+
+\begin{theorem}[Two pure-state occupation bounds]\label{thm:occupation-tail}
+  \lean{QM.ManyBody.naturalOccupation_le_sum_tail, QM.ManyBody.sum_naturalOccupations_skip_last_le,
+    QM.ManyBody.min_occupation_le_sum_holes}\leanok
+  \uses{def:rdm12, thm:natural-orbitals}
+  Let $\lambda$ be the decreasing natural occupations of a pure state of $N$ fermions
+  in $d>N\ge1$ orbitals. Then
+  \[
+     \lambda_{N+1}\le\sum_{k=N+2}^d\lambda_k,\qquad
+     \sum_{k=1}^{N-1}\lambda_k+\lambda_{N+1}\le N-1 .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Restrict the state to the first $N+1$ orbitals. Removing one orbital from their
+  filled determinant generates every $N$-particle vector on these modes. Removing
+  that same orbital twice gives zero. Hence some orbital in the subspace annihilates
+  the restriction. In the original state, this normalized orbital has occupation
+  at least $\lambda_{N+1}$ because it lies in the span of the first $N+1$ natural
+  orbitals. The CAR bound its occupation by the discarded probability, which
+  is at most the sum of occupations outside the subspace.
+
+  For the second bound, retain configurations in which the first $N-1$ orbitals
+  are all occupied. Removing orbital $N$ or $N+1$ from this component can produce
+  only the determinant of those first $N-1$ orbitals. Some nonzero linear combination
+  therefore annihilates the component. The discarded probability is at most
+  $\sum_{k=1}^{N-1}(1-\lambda_k)$, giving the second inequality.
+\end{proof}
+
+\begin{lemma}[From flag incidence to an occupation inequality]\label{lem:klyachko-flag}
+  \lean{QM.ManyBody.Klyachko.test_le_of_rank_and_vanishing,
+    Matrix.sum_sq_norm_submatrix_le_rank}\leanok
+  \uses{def:klyachko-inequalities, def:mode-rotation}
+  Work in a natural basis of a pure state with ordered occupations $\lambda$.
+  Fix a test $a$, determinant ordering $I_k$, permutation $v$ and cutoff $c$.
+  Suppose a unitary orbital rotation $U$ has
+  \[
+     \operatorname{rank} U_{[1,j],(l,d]} \le
+        \#\{i\le j : v(i)>l\}\qquad(1\le j,l\le d)
+  \]
+  and the rotated state has zero amplitude on every $I_k$ with $k<c$.
+  Then $\sum_i a_i\lambda_{v(i)}\le b_c$.
+\end{lemma}
+\begin{proof}\leanok
+  The squared Frobenius norm of any block of $U$ is bounded by its rank:
+  its squared singular values are at most one. Apply this bound to the displayed
+  block and subtract from the sum of the first $j$ row norms squared.
+  The resulting lower bounds on the leading column blocks, summed by parts
+  against $\lambda$, show that the first $j$ diagonal occupations in the rotated
+  basis sum to at least $\sum_{i\le j}\lambda_{v(i)}$. A second summation by parts,
+  against $a$, bounds the test by the rotated state's expectation.
+  That expectation is an average of the surviving determinant weights, all at most $b_c$.
+\end{proof}
+
+For the general necessity proof, one must produce this flag at $c=w^{-1}(1)$
+whenever the Schubert coefficient is nonzero.
+\lean{QM.ManyBody.Klyachko.satisfiesKlyachko_of_exists_flag}
+Two unconditional cases are checked:
+the largest-weight test for every $v$, and the second-weight test swapping orbitals
+$N$ and $N+1$. The latter follows from Theorem~\ref{thm:occupation-tail} by weighting
+the core occupations with the decreasing test values.
+\lean{QM.ManyBody.Klyachko.test_le_first_weight, QM.ManyBody.Klyachko.test_le_second_weight_of_diagonal}
+
+The test vectors $a$ can be restricted to rational coordinates for all $N,d$.
+A strict violation persists on an open subset of its strict ordering chamber, which
+contains a rational vector. Each permutation has an adjacent-swap expression of its
+inversion length, so the reduced-word quantifiers cover all permutations.
+\lean{QM.ManyBody.Klyachko.satisfiesKlyachko_iff_rat_tests, Equiv.Perm.exists_isReducedWord}
+
+\begin{theorem}[Pure realization on separated configurations]\label{thm:separated-configurations}
+  \lean{QM.ManyBody.exists_rdm1_of_separated_configs}\leanok
+  \uses{def:rdm12}
+  Let $C_k$ be $N$-orbital configurations satisfying $|C_k\setminus C_l|\ge2$
+  for all $k\ne l$. Every convex combination of their occupation vectors is the
+  diagonal one-body matrix of a pure state supported on these configurations.
+\end{theorem}
+\begin{proof}\leanok
+  For weights $p_k\ge0$ summing to one, take the normalized superposition with
+  coefficients $\sqrt{p_k}$. A one-body operator can replace at most one occupied
+  orbital, so its matrix elements between distinct configurations in this family
+  vanish. The diagonal occupation of orbital $i$ is $\sum_{k:i\in C_k}p_k$.
+\end{proof}
+
+For sufficiency, the normalized $N$-particle sector is compact and its one-body
+matrix depends continuously on the state. Realizing a dense subset of the candidate
+spectra would therefore suffice, including for all boundary points.
+\lean{QM.ManyBody.Klyachko.isCompact_pure_rdm1, QM.ManyBody.Klyachko.exists_rdm1_of_mem_closure}
+Both directions of Theorem~\ref{thm:klyachko-pure} are proved for $N=d$ and for
+$(N,d)=(1,2)$.
+\lean{QM.ManyBody.Klyachko.pureFermionCriterion_full, QM.ManyBody.Klyachko.pureFermionCriterion_two_modes}
+
 \section{Slater states and Wick's theorem}
 
 \begin{definition}[Slater states]\label{def:slater-state}

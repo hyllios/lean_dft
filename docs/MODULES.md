@@ -5,12 +5,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-127 modules, 25661 lines.
+130 modules, 25920 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Algebra.MvPolynomial.DividedDifference` | 72 | Adjacent divided differences on multivariate polynomials |
 | `ForMathlib.Algebra.MvPolynomial.Fischer` | 273 | Fischer decomposition of homogeneous polynomials in three variables |
 | `ForMathlib.Algebra.MvPolynomial.Harmonic` | 198 | Harmonic polynomials |
 | `ForMathlib.Algebra.MvPolynomial.RationalFunctions` | 148 | Rational functions on generic points and simultaneous non-vanishing |
@@ -208,6 +209,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.GroupTheory.Perm.FinPairs` | 166 | Pairs of indices in `Fin N` and relabellings |
+| `ForMathlib.GroupTheory.Perm.ReducedWord` | 108 | Reduced words for finite permutations |
 
 ### `ForMathlib/LinearAlgebra/Matrix/`
 
@@ -217,6 +219,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.LinearAlgebra.Matrix.CauchyBinet` | 123 | The Cauchy–Binet formula |
 | `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 437 | Jacobi matrices: simple spectrum and Sturm oscillation |
 | `ForMathlib.LinearAlgebra.Matrix.SturmRecurrence` | 626 | Sturm oscillation for a three-term polynomial recurrence |
+| `ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix` | 79 | Rank and squared entries of a unitary submatrix |
 
 ### `ForMathlib/MeasureTheory/`
 
@@ -276,7 +279,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-149 modules, 45825 lines.
+153 modules, 46528 lines.
 
 ### `QM/`
 
@@ -368,7 +371,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.ManyBody.BorlandDennis` | 251 | Borland–Dennis constraints for pure three-fermion states |
+| `QM.ManyBody.BorlandDennis` | 80 | Borland–Dennis constraints for pure three-fermion states |
 | `QM.ManyBody.BorlandDennisPairing` | 249 | Complementary pairs of Borland–Dennis occupations |
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
 | `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
@@ -379,15 +382,24 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.ModeRotation` | 505 | Mode rotations |
 | `QM.ManyBody.NaturalOrbitals` | 140 | Natural orbitals |
 | `QM.ManyBody.Number` | 109 | The number operator |
+| `QM.ManyBody.OccupationTail` | 269 | A pure-state bound on the tail of the occupation spectrum |
 | `QM.ManyBody.OneBody` | 125 | Second-quantized one-body operators |
 | `QM.ManyBody.ParticleHole` | 223 | The particle–hole transformation |
 | `QM.ManyBody.QuasiFree` | 379 | Slater states and Wick's theorem |
 | `QM.ManyBody.QuasiFreeMixed` | 263 | Mixed quasi-free states |
 | `QM.ManyBody.RDM` | 260 | Reduced density matrices on the Fock space |
 | `QM.ManyBody.RDM2` | 322 | The two-body reduced density matrix |
+| `QM.ManyBody.SeparatedConfigurations` | 97 | Pure-state realization on separated configurations |
 | `QM.ManyBody.Slater` | 84 | Slater determinants in first quantisation |
 | `QM.ManyBody.Spin` | 315 | Spin-1/2 fermions on `M` sites |
 | `QM.ManyBody.Symmetrizer` | 291 | The symmetrizer and the antisymmetrizer |
+
+### `QM/ManyBody/Klyachko/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Klyachko.Criterion` | 310 | Altunbulak–Klyachko constraints for pure fermions |
+| `QM.ManyBody.Klyachko.Flags` | 198 | Orbital flags and Klyachko inequalities |
 
 ### `QM/ManyBody/Torus/`
 
@@ -1220,4 +1232,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 172137 lines of Lean.
+Total: 173099 lines of Lean.

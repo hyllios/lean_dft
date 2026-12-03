@@ -9,7 +9,7 @@
 | Track | ✅ Complete | 🟡 Partly proved | ⬜ Open or proposed |
 |---|---|---|---|
 | [A · Quantum mechanics](#track-a) | A1–A6, including A4+ and A4++ stages A–D. A7 tiers 1–2. | | A4++ addition theorem (proposed), A7 tier 3 (optional) |
-| [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+. B5 occupation characterization. | B5 | Pinning and quasipinning |
+| [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+. B5 occupation characterization. | B5 pinning, B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C7 thermal inverse stability and round-trip test | C5 exchange and GW derivatives, C7 representability | C6 two-particle response, C8 finite-pole reconstruction |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1 adiabatic connection, D2 Sham–Schlüter, D3 RDMFT, [D8–D10 periodic systems](#plan-periodic) |
 | [E · Continuum operator theory](#track-e) | E1–E2 upstream in PhyslibAlpha, E3 in this project | E4 HVZ and molecular ground states | E5 inequalities and Thomas–Fermi, E6 sphere integration |
@@ -73,6 +73,9 @@ The finite-dimensional theory covers states, evolution, spin and angular momentu
 Finite Fock space, reduced density matrices, Hartree–Fock and Gibbs states.
 
 - **B5 🟡 Borland–Dennis and pinning.** ✅ Complete occupation characterization for pure three-fermion states in six modes, including degeneracies. Pinning and quasipinning remain open. [Necessity and realization](../QM/ManyBody/BorlandDennis.lean) · [Proofs and pinning plan](#plan-b5)
+- **B6 🟡 Generalized Pauli constraints.** Rational tests suffice for all finite particle and orbital counts. Full filling and one fermion in two orbitals satisfy the complete equivalence. [Lean criterion](../QM/ManyBody/Klyachko/Criterion.lean) · [Altunbulak–Klyachko, Theorems 2 and 5](https://arxiv.org/pdf/0802.0918#page=10)
+  - **Necessity.** The flag rank and support conditions imply each inequality. The largest-weight bound holds for every one-body permutation, and the second-weight bound is proved for the swap of orbitals N and N+1. The open step is flag existence from a nonzero Schubert coefficient. [Flag inequalities](../QM/ManyBody/Klyachko/Flags.lean) · [Occupation bounds](../QM/ManyBody/OccupationTail.lean)
+  - **Sufficiency.** Separated determinants realize convex combinations of their occupation vectors, and compactness extends pure realizations to limits. Realization throughout the admissible region remains open. [Pure-state construction](../QM/ManyBody/SeparatedConfigurations.lean)
 - **B4 · Optional follow-up.** The Gibbs-state task is complete. A commutation lemma and a Physlib `MState` for the canonical `gibbsN` remain available if needed.
 
 <details>
