@@ -219,37 +219,9 @@ Sources: `numerics/green/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py
 
 - **A. Proofs.** Write them in physics style: the thermal Lehmann form, residue uniqueness, the gap cut, the HK
   inequality and the second-moment structure.
-- **B. Lean correspondence table.** Columns: statement, Lean declaration, file. Add the commit hash of the paper
-  version; the work is merged into `main` (2026-11-30). All names below were checked against the source on 2026-11-30. Main entries:
-
-  | Result | Lean | File |
-  |---|---|---|
-  | O3 one mode ⇒ free | `isNRepGreen_one_mode`, `isVRepGreen_one_mode` | `OneMode.lean` |
-  | S1, S2 Herglotz | `isUnit_greenEns`, `posSemidef_neg_imPart_selfEnergy_ens` | `SelfEnergy.lean` |
-  | S3 HF limit | `tendsto_selfEnergy` | `HighFrequency.lean` |
-  | D.1 Σ₂ ⪰ 0, Σ₂ = K_V[γ,Γ] − Σ_HF² | `posSemidef_sigma2`, `sigma2_eq_kV` | `SecondMoment.lean` |
-  | T2 HK for two modes | `hubH_green_injective` | `TwoMode.lean` |
-  | T3 Hubbard-atom Σ, static iff pure | `selfEnergy_hubH_eps`, `selfEnergy_hubH_eps_static_iff` | `TwoMode.lean` |
-  | T4 Dyson uniqueness | `hubbard_dyson_unique` | `TwoMode.lean` |
-  | R1 branches | `skeleton_relation`, `skeleton_roots`, `posDef_neg_imPart_spurious`, `not_tendsto_spurious`, `spurious_G0_not_free`, `closedForm_of_le`, `closedForm_of_lt` | `Branches.lean` |
-  | R5.1, R5.2 two-mode N-rep | `isNRepGreen_two_mode_one_iff`, `quarterG_lehmann_not_isNRepGreen` | `TwoModeComplete.lean` |
-  | A.4, N = 0 and N = M (any M) | `isNRepGreen_zero_iff`, `isNRepGreen_full_iff` | `Vacuum.lean` |
-  | A.1, A.3′ two-mode V-rep | `isVRepGreen_hubbard_iff`, `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff` | `TwoModeFixedU.lean` |
-  | B.1, B.2 | `eq_of_hasFirstMoment`, `eq_of_greenEns_eq` | `FixedInteraction.lean` |
-  | B.3 | `hubH_green_not_injective` | `TwoModeFixedU.lean` |
-  | C.1 gap theorem | `rdm1Ens_eq_of_gap`, `eq_of_greenEns_eq_of_gap` | `FixedInteraction.lean` |
-  | R4 dimer | `greenMat_hubbardDimer`, `selfEnergy_hubbardDimer`, `isChemGap_hubbardDimer`, `hubbardDimer_green_determines_h` | `HubbardDimer.lean` |
-  | U.1–U.3 | `eq_of_pole_separated`, `mem_candidates`, `eq_of_pole_separated_nested`, `eq_of_pole_separated_unique` | `Uniqueness.lean` |
-  | U.5 | `eq_of_hk_green` | `Uniqueness.lean` |
-  | U.6 | `hubbard_green_determines_h_all` | `TwoModeFixedU.lean` |
-  | U.7 | `sigma2_onsite_diag`, `density_of_greenMat_eq_onsite` | `HubbardSigma2.lean` |
-  | Thermal G is the G of the Gibbs state | `gibbs_eq_sum_gibbsWeight`, `greenState_gibbs` | `GibbsState.lean` |
-  | B4.3, T → 0 limit of the thermal G | `tendsto_greenEns_gibbsWeight`, `tendsto_greenEns_canonWeight` | `GibbsState.lean` |
-  | B4.9, B4.10, thermal V-rep set | `rdm1Ens_eq_of_gibbs`, `eq_of_greenEns_eq_of_gibbs`, `exists_isThermalVRepBy`, `IsThermalVRepBy.unique`, `selfEnergy_eq_of_isThermalVRepBy` | `Thermal.lean` |
-  | L.1–L.3 | `rdm1Ens_diag_eq_of_gibbs`, `eq_of_greenEns_diag_eq_of_gibbs`, `diag_eq_of_greenEns_diag_eq_of_gap` | `LocalGreen.lean` |
-
-  Check every name against the source before printing it. The blueprint labels are `thm:green-*` in
-  `qm_green.tex`.
+- **B. Lean correspondence table.** The [appendix table](../papers/green-representability.md) gives
+  the statement, Lean declarations and source file for each result. Pin the source revision used
+  for submission when preparing the manuscript.
 - **C. Numerical details.**
   - Sector exact diagonalization.
   - Matsubara solvers at fixed μ.

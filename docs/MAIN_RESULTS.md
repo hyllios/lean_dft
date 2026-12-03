@@ -1,10 +1,157 @@
 # Main results
 
-The declarations listed here are the main results of the repository. Rules (`AGENTS.md` §4):
+The declarations listed here are the main results of the repository. The [contribution rules](AGENTS.md) govern this list.
 
-- every name listed here must exist (checked by `scripts/ci/check_main_results.py`, enforcing);
-- every name listed here must be referenced in the blueprint with `\lean{...}` (same script with `--strict`, enforcing);
-- changing the *statement* of a listed result needs explicit approval by Miguel.
+- Lean checks every declaration for existence with `lake exe checkdecls`.
+- The blueprint must reference every declaration with `\lean{...}`. CI verifies this with `scripts/ci/check_main_results.py --strict`.
+- Changing the *statement* of a listed result needs explicit approval by Miguel.
+
+## Lattice DFT
+
+| Declaration | Source file |
+|---|---|
+| `DFT.dimH_nonUVDens_lattice_fermions_w` | [DFT/Lattice/GenericHK/Codimension.lean](../DFT/Lattice/GenericHK/Codimension.lean) |
+| `DFT.generic_hk_lattice_fermions_w` | [DFT/Lattice/GenericHK/Main.lean](../DFT/Lattice/GenericHK/Main.lean) |
+| `DFT.NonUVDens` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
+| `DFT.dimH_nonUVDens_le` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
+| `DFT.aufbau_lowest` | [DFT/Lattice/KohnSham/Aufbau.lean](../DFT/Lattice/KohnSham/Aufbau.lean) |
+| `DFT.ks_potential_exists` | [DFT/Lattice/KohnSham/Existence.lean](../DFT/Lattice/KohnSham/Existence.lean) |
+| `DFT.ks_potential_exists_interior` | [DFT/Lattice/KohnSham/Hypersimplex.lean](../DFT/Lattice/KohnSham/Hypersimplex.lean) |
+| `DFT.lattice_myksoda` | [DFT/Lattice/KohnSham/RegularizedKS.lean](../DFT/Lattice/KohnSham/RegularizedKS.lean) |
+| `DFT.ks_potential_generic_unique` | [DFT/Lattice/KohnSham/Uniqueness.lean](../DFT/Lattice/KohnSham/Uniqueness.lean) |
+| `DFT.generic_hk_spin_field` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
+| `DFT.groundState_field_shift` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
+| `DFT.generic_hk_spin` | [DFT/Lattice/Spin/Resolved.lean](../DFT/Lattice/Spin/Resolved.lean) |
+| `DFT.T` | [DFT/Lattice/StrongPotential/PowerSums.lean](../DFT/Lattice/StrongPotential/PowerSums.lean) |
+| `DFT.dimH_image_le_of_pointwise_lipschitz` | [ForMathlib/MeasureTheory/ZeroSetDim.lean](../ForMathlib/MeasureTheory/ZeroSetDim.lean) |
+| `DFT.dimH_zeroSet_add_one_le` | [ForMathlib/MeasureTheory/ZeroSetDim.lean](../ForMathlib/MeasureTheory/ZeroSetDim.lean) |
+
+## Time-dependent DFT on lattices
+
+| Declaration | Source file |
+|---|---|
+| `DFT.ft_theorem2_counterexample` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
+| `DFT.kfb_sq_w` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
+| `DFT.square_not_mem_omega` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
+| `DFT.ens_purify` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
+| `DFT.td_kohn_sham_ensemble` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
+| `DFT.van_leeuwen_ens` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
+| `DFT.td_existence` | [DFT/Lattice/TDDFT/Existence.lean](../DFT/Lattice/TDDFT/Existence.lean) |
+| `DFT.td_uniqueness` | [DFT/Lattice/TDDFT/Existence.lean](../DFT/Lattice/TDDFT/Existence.lean) |
+| `DFT.square_kMat_degenerate` | [DFT/Lattice/TDDFT/ForceBalance.lean](../DFT/Lattice/TDDFT/ForceBalance.lean) |
+| `DFT.hubbard_triplet_frozen` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
+| `DFT.hubbard_triplet_not_mem_omega` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
+| `DFT.not_mem_omega_of_frozen` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
+| `DFT.goodOn_unique` | [DFT/Lattice/TDDFT/Global.lean](../DFT/Lattice/TDDFT/Global.lean) |
+| `DFT.td_global` | [DFT/Lattice/TDDFT/Global.lean](../DFT/Lattice/TDDFT/Global.lean) |
+| `DFT.generic_ground_mem_omega` | [DFT/Lattice/TDDFT/GroundStart.lean](../DFT/Lattice/TDDFT/GroundStart.lean) |
+| `DFT.td_kohn_sham` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
+| `DFT.van_leeuwen` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
+| `DFT.van_leeuwen_unique` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
+| `DFT.generic_ground_mem_omega_spin` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
+| `DFT.td_spin_existence` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
+| `DFT.td_spin_uniqueness` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
+
+## Scope and its lattice instances
+
+| Declaration | Source file |
+|---|---|
+| `DFT.lieb_eq_Fe` | [DFT/Lattice/KohnSham/Duality.lean](../DFT/Lattice/KohnSham/Duality.lean) |
+| `DFT.Lattice.RDMFT.rdmftScope_Be` | [DFT/Lattice/RDMFT/Scope.lean](../DFT/Lattice/RDMFT/Scope.lean) |
+| `DFT.Scope.Bp_eq_Be_of_abelian` | [DFT/Scope/Abelian.lean](../DFT/Scope/Abelian.lean) |
+| `DFT.Scope.Fe_eq_iSup` | [DFT/Scope/Duality.lean](../DFT/Scope/Duality.lean) |
+| `DFT.Scope.eigenstate_vrep` | [DFT/Scope/Eigenstates.lean](../DFT/Scope/Eigenstates.lean) |
+| `DFT.Scope.le_Fe_of_convexOn` | [DFT/Scope/Functionals.lean](../DFT/Scope/Functionals.lean) |
+| `DFT.Scope.isCritical_iff_det` | [DFT/Scope/HK.lean](../DFT/Scope/HK.lean) |
+| `DFT.Scope.strong_hk` | [DFT/Scope/HK.lean](../DFT/Scope/HK.lean) |
+| `DFT.Scope.purify_Fp` | [DFT/Scope/Purification.lean](../DFT/Scope/Purification.lean) |
+| `DFT.Scope.qq_Fe_lt_Fp` | [DFT/Scope/Qubits.lean](../DFT/Scope/Qubits.lean) |
+| `DFT.Scope.Be_eq_convexHull_Bp` | [DFT/Scope/Ranges.lean](../DFT/Scope/Ranges.lean) |
+| `DFT.Scope.reduce_Fp` | [DFT/Scope/Reduction.lean](../DFT/Scope/Reduction.lean) |
+| `DFT.Scope.ensemble_vrep` | [DFT/Scope/Representability.lean](../DFT/Scope/Representability.lean) |
+
+## Continuum Hohenberg–Kohn theory
+
+| Declaration | Source file |
+|---|---|
+| `DFT.Continuum.lattice_hk_of_hstar` | [DFT/Continuum/General/FromLattice.lean](../DFT/Continuum/General/FromLattice.lean) |
+| `DFT.Continuum.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
+| `DFT.Continuum.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |
+
+## Particles on a line and in a box
+
+| Declaration | Source file |
+|---|---|
+| `DFT.Continuum.Line.CollisionTrace.collisionTrace_iff` | [DFT/Continuum/Line/Applications/GirardeauTrace.lean](../DFT/Continuum/Line/Applications/GirardeauTrace.lean) |
+| `DFT.Continuum.Box.hk_box` | [DFT/Continuum/Line/Box/Basic.lean](../DFT/Continuum/Line/Box/Basic.lean) |
+| `DFT.Continuum.Box.exists_isGS` | [DFT/Continuum/Line/Box/Ground.lean](../DFT/Continuum/Line/Box/Ground.lean) |
+| `DFT.Continuum.Box.hk_box_complete` | [DFT/Continuum/Line/Box/Ground.lean](../DFT/Continuum/Line/Box/Ground.lean) |
+| `DFT.Continuum.Box.lieb_box` | [DFT/Continuum/Line/Box/Lieb.lean](../DFT/Continuum/Line/Box/Lieb.lean) |
+| `DFT.Continuum.Line.gs_free_fer` | [DFT/Continuum/Line/Neumann/Free.lean](../DFT/Continuum/Line/Neumann/Free.lean) |
+| `DFT.Continuum.Line.exists_neuOrbitals` | [DFT/Continuum/Line/Neumann/Spec.lean](../DFT/Continuum/Line/Neumann/Spec.lean) |
+| `DFT.Continuum.Line.ks_aufbau` | [DFT/Continuum/Line/NeumannKS/Aufbau.lean](../DFT/Continuum/Line/NeumannKS/Aufbau.lean) |
+| `DFT.Continuum.Line.hasDerivAt_liebNH` | [DFT/Continuum/Line/NeumannKS/Diff.lean](../DFT/Continuum/Line/NeumannKS/Diff.lean) |
+| `DFT.Continuum.Line.ks_exact` | [DFT/Continuum/Line/NeumannKS/Exact.lean](../DFT/Continuum/Line/NeumannKS/Exact.lean) |
+| `DFT.Continuum.Line.hasDerivAt_xcNH` | [DFT/Continuum/Line/NeumannKS/Hartree.lean](../DFT/Continuum/Line/NeumannKS/Hartree.lean) |
+| `DFT.Continuum.Line.liebNH_bos_free` | [DFT/Continuum/Line/NeumannKS/Kinetic.lean](../DFT/Continuum/Line/NeumannKS/Kinetic.lean) |
+| `DFT.Continuum.Line.tksNH_attained` | [DFT/Continuum/Line/NeumannKS/Kinetic.lean](../DFT/Continuum/Line/NeumannKS/Kinetic.lean) |
+| `DFT.Continuum.Line.levyDerivativeAtDensity` | [DFT/Continuum/Line/NeumannKS/LevyDerivative.lean](../DFT/Continuum/Line/NeumannKS/LevyDerivative.lean) |
+| `DFT.Continuum.Line.orderedHartree` | [DFT/Continuum/Line/NeumannKS/OrderedHartree.lean](../DFT/Continuum/Line/NeumannKS/OrderedHartree.lean) |
+| `DFT.Continuum.Line.orderedPairSum` | [DFT/Continuum/Line/NeumannKS/OrderedHartree.lean](../DFT/Continuum/Line/NeumannKS/OrderedHartree.lean) |
+| `DFT.Continuum.Spectral.exists_orbitals` | [DFT/Continuum/Line/Spectral/Orbitals.lean](../DFT/Continuum/Line/Spectral/Orbitals.lean) |
+
+## Time-dependent DFT on the torus
+
+| Declaration | Source file |
+|---|---|
+| `DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral` | [DFT/Continuum/Torus/TDDFT/DensityRepresentabilityBySpectralLimit.lean](../DFT/Continuum/Torus/TDDFT/DensityRepresentabilityBySpectralLimit.lean) |
+| `DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent` | [DFT/Continuum/Torus/TDDFT/RingRepresentability.lean](../DFT/Continuum/Torus/TDDFT/RingRepresentability.lean) |
+
+## Green’s functions and many-body energies
+
+| Declaration | Source file |
+|---|---|
+| `QM.Green.galitskii_migdal` | [QM/Green/GalitskiiMigdal.lean](../QM/Green/GalitskiiMigdal.lean) |
+| `QM.Green.isPole_greenEns_iff` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
+| `QM.Green.isPole_iff_det_dyson_eq_zero` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
+| `QM.Green.isLeast_trialEnergy` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
+| `QM.Green.trialEnergy_eq_expectation` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
+| `QM.Green.fderiv_phiExchange` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
+| `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
+| `QM.ManyBody.koopmans_addition` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
+| `QM.ManyBody.koopmans_removal` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
+
+## Schrödinger operators
+
+| Declaration | Source file |
+|---|---|
+| `SchwartzMap.hardy_inequality` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
+| `SchwartzMap.hardy_inequality_partialSqOf` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.hvz` | [QM/Schrodinger/HVZGround.lean](../QM/Schrodinger/HVZGround.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state` | [QM/Schrodinger/HVZGround.lean](../QM/Schrodinger/HVZGround.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.zhislin` | [QM/Schrodinger/HVZGround.lean](../QM/Schrodinger/HVZGround.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_electron` | [QM/Schrodinger/KatoTheorem.lean](../QM/Schrodinger/KatoTheorem.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_nuclear` | [QM/Schrodinger/KatoTheorem.lean](../QM/Schrodinger/KatoTheorem.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.kato_regularity` | [QM/Schrodinger/KatoTheorem.lean](../QM/Schrodinger/KatoTheorem.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_bddBelow` | [QM/Schrodinger/Molecular.lean](../QM/Schrodinger/Molecular.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_closure_domain` | [QM/Schrodinger/Molecular.lean](../QM/Schrodinger/Molecular.lean) |
+| `QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_isEssentiallySelfAdjoint` | [QM/Schrodinger/Molecular.lean](../QM/Schrodinger/Molecular.lean) |
+
+## Spherical harmonics
+
+| Declaration | Source file |
+|---|---|
+| `ForMathlib.assocLegendre_rodrigues` | [ForMathlib/Analysis/SpecialFunctions/Legendre.lean](../ForMathlib/Analysis/SpecialFunctions/Legendre.lean) |
+| `ForMathlib.integral_pow_xy_toSphere` | [ForMathlib/Analysis/SphereIntegral.lean](../ForMathlib/Analysis/SphereIntegral.lean) |
+| `ForMathlib.toSphere_univ_euclidean_fin_three` | [ForMathlib/Analysis/SphereIntegral.lean](../ForMathlib/Analysis/SphereIntegral.lean) |
+| `QM.AngularMomentum.SphericalHarmonics.Ylm_hilbertBasis` | [QM/AngularMomentum/SphericalHarmonics/Completeness.lean](../QM/AngularMomentum/SphericalHarmonics/Completeness.lean) |
+| `QM.AngularMomentum.SphericalHarmonics.Ylm_orthonormal` | [QM/AngularMomentum/SphericalHarmonics/Explicit.lean](../QM/AngularMomentum/SphericalHarmonics/Explicit.lean) |
+| `QM.AngularMomentum.SphericalHarmonics.Ylm_spherical` | [QM/AngularMomentum/SphericalHarmonics/Explicit.lean](../QM/AngularMomentum/SphericalHarmonics/Explicit.lean) |
+| `QM.AngularMomentum.SphericalHarmonics.Lz_eigen_sphere_orthogonal` | [QM/AngularMomentum/SphericalHarmonics/Orthogonality.lean](../QM/AngularMomentum/SphericalHarmonics/Orthogonality.lean) |
+| `QM.AngularMomentum.SphericalHarmonics.harmonic_sphere_orthogonal` | [QM/AngularMomentum/SphericalHarmonics/Orthogonality.lean](../QM/AngularMomentum/SphericalHarmonics/Orthogonality.lean) |
+| `QM.AngularMomentum.SphericalHarmonics.finrank_sphericalHarmonics` | [QM/AngularMomentum/SphericalHarmonics/Restriction.lean](../QM/AngularMomentum/SphericalHarmonics/Restriction.lean) |
+
+## History
 
 **Status (2026-11-25): seeded automatically** from the declarations named in the README section "Main results".
 2026-11-26: `DFT.generic_hk_hubbard` removed by Miguel (it is a corollary of `DFT.generic_hk_spin`). Every listed
@@ -17,106 +164,3 @@ hypotheses `0 < N < M` were dropped (no longer used since the proof goes through
 H² eigenfunction of the molecular Hamiltonian satisfies the nuclear and electron–electron cusp conditions.
 2026-12-02: the HVZ theorem, Zhislin's theorem and the existence of molecular ground states added by Miguel (`hvz`,
 `zhislin`, `molecule_ground_state`; no symmetry constraint).
-
-| Declaration | In blueprint |
-|---|---|
-| `QM.Green.galitskii_migdal` | yes |
-| `QM.ManyBody.koopmans_removal` | yes |
-| `QM.ManyBody.koopmans_addition` | yes |
-| `QM.Green.isPole_greenEns_iff` | yes |
-| `QM.Green.isPole_iff_det_dyson_eq_zero` | yes |
-| `QM.Green.trialEnergy_eq_expectation` | yes |
-| `QM.Green.isLeast_trialEnergy` | yes |
-| `QM.Green.fderiv_psiGW` | yes |
-| `QM.Green.fderiv_phiExchange` | yes |
-| `DFT.aufbau_lowest` | yes |
-| `DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral` | yes |
-| `DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent` | yes |
-| `DFT.Continuum.Box.exists_isGS` | yes |
-| `DFT.Continuum.Box.hk_box` | yes |
-| `DFT.Continuum.Box.hk_box_complete` | yes |
-| `DFT.Continuum.Box.lieb_box` | yes |
-| `DFT.Continuum.hk_of_ucp` | yes |
-| `DFT.Continuum.lattice_hk_of_hstar` | yes |
-| `DFT.Continuum.Line.CollisionTrace.collisionTrace_iff` | yes |
-| `DFT.Continuum.Line.orderedPairSum` | yes |
-| `DFT.Continuum.Line.orderedHartree` | yes |
-| `DFT.Continuum.Line.levyDerivativeAtDensity` | yes |
-| `DFT.Continuum.Line.hasDerivAt_liebNH` | yes |
-| `DFT.Continuum.Line.hasDerivAt_xcNH` | yes |
-| `DFT.Continuum.Line.ks_exact` | yes |
-| `DFT.Continuum.Line.gs_free_fer` | yes |
-| `DFT.Continuum.Line.ks_aufbau` | yes |
-| `DFT.Continuum.Line.tksNH_attained` | yes |
-| `DFT.Continuum.Line.liebNH_bos_free` | yes |
-| `DFT.Continuum.Line.exists_neuOrbitals` | yes |
-| `DFT.Continuum.Spectral.exists_orbitals` | yes |
-| `DFT.Scope.Be_eq_convexHull_Bp` | yes |
-| `DFT.Scope.Fe_eq_iSup` | yes |
-| `DFT.Scope.le_Fe_of_convexOn` | yes |
-| `DFT.Scope.ensemble_vrep` | yes |
-| `DFT.Scope.strong_hk` | yes |
-| `DFT.Scope.isCritical_iff_det` | yes |
-| `DFT.lieb_eq_Fe` | yes |
-| `DFT.Scope.Bp_eq_Be_of_abelian` | yes |
-| `DFT.Scope.eigenstate_vrep` | yes |
-| `DFT.Scope.reduce_Fp` | yes |
-| `DFT.Scope.purify_Fp` | yes |
-| `DFT.Scope.qq_Fe_lt_Fp` | yes |
-| `DFT.Lattice.RDMFT.rdmftScope_Be` | yes |
-| `DFT.Continuum.subgrad_unique` | yes |
-| `DFT.dimH_image_le_of_pointwise_lipschitz` | yes |
-| `DFT.dimH_nonUVDens_lattice_fermions_w` | yes |
-| `DFT.dimH_nonUVDens_le` | yes |
-| `DFT.dimH_zeroSet_add_one_le` | yes |
-| `DFT.ens_purify` | yes |
-| `DFT.ft_theorem2_counterexample` | yes |
-| `DFT.generic_ground_mem_omega` | yes |
-| `DFT.generic_ground_mem_omega_spin` | yes |
-| `DFT.generic_hk_lattice_fermions_w` | yes |
-| `DFT.generic_hk_spin` | yes |
-| `DFT.generic_hk_spin_field` | yes |
-| `DFT.goodOn_unique` | yes |
-| `DFT.groundState_field_shift` | yes |
-| `DFT.hubbard_triplet_frozen` | yes |
-| `DFT.hubbard_triplet_not_mem_omega` | yes |
-| `DFT.kfb_sq_w` | yes |
-| `DFT.ks_potential_exists` | yes |
-| `DFT.ks_potential_exists_interior` | yes |
-| `DFT.ks_potential_generic_unique` | yes |
-| `DFT.lattice_myksoda` | yes |
-| `DFT.NonUVDens` | yes |
-| `DFT.not_mem_omega_of_frozen` | yes |
-| `DFT.square_kMat_degenerate` | yes |
-| `DFT.square_not_mem_omega` | yes |
-| `DFT.T` | yes |
-| `DFT.td_existence` | yes |
-| `DFT.td_global` | yes |
-| `DFT.td_kohn_sham` | yes |
-| `DFT.td_kohn_sham_ensemble` | yes |
-| `DFT.td_spin_existence` | yes |
-| `DFT.td_spin_uniqueness` | yes |
-| `DFT.td_uniqueness` | yes |
-| `DFT.van_leeuwen` | yes |
-| `DFT.van_leeuwen_ens` | yes |
-| `DFT.van_leeuwen_unique` | yes |
-| `SchwartzMap.hardy_inequality` | yes |
-| `SchwartzMap.hardy_inequality_partialSqOf` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_isEssentiallySelfAdjoint` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_closure_domain` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_bddBelow` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.kato_regularity` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_nuclear` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_electron` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.hvz` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.zhislin` | yes |
-| `QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state` | yes |
-| `ForMathlib.toSphere_univ_euclidean_fin_three` | yes |
-| `ForMathlib.integral_pow_xy_toSphere` | yes |
-| `ForMathlib.assocLegendre_rodrigues` | yes |
-| `QM.AngularMomentum.SphericalHarmonics.finrank_sphericalHarmonics` | yes |
-| `QM.AngularMomentum.SphericalHarmonics.harmonic_sphere_orthogonal` | yes |
-| `QM.AngularMomentum.SphericalHarmonics.Lz_eigen_sphere_orthogonal` | yes |
-| `QM.AngularMomentum.SphericalHarmonics.Ylm_spherical` | yes |
-| `QM.AngularMomentum.SphericalHarmonics.Ylm_orthonormal` | yes |
-| `QM.AngularMomentum.SphericalHarmonics.Ylm_hilbertBasis` | yes |

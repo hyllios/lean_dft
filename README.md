@@ -1,7 +1,73 @@
 # lean_dft — density-functional theory formalized in Lean 4: quantum mechanics, lattices, and continuum systems
 
 A Lean 4 / Mathlib formalization of the foundations of density-functional theory (DFT) and of the quantum
-mechanics it rests on. It is organized like the blueprint, in three parts:
+mechanics it rests on.
+
+## Repository map
+
+| Looking for | Start here |
+|---|---|
+| Hohenberg–Kohn on a lattice | [Generic HK theorem](DFT/Lattice/GenericHK/Main.lean) · [Codimension of exceptional densities](DFT/Lattice/GenericHK/Codimension.lean) |
+| Interacting particles on a line | [Line modules](DFT/Continuum/Line/) · [Exact Kohn–Sham scheme with Neumann walls](DFT/Continuum/Line/NeumannKS/Exact.lean) |
+| Scope framework for finite-dimensional functional theories | [States, densities and potentials](DFT/Scope/Basic.lean) · [Hohenberg–Kohn theorem](DFT/Scope/HK.lean) |
+| Time-dependent DFT | [Lattice](DFT/Lattice/TDDFT/) · [Position-space inverse theorem on the torus](DFT/Continuum/Torus/TDDFT/DensityRepresentabilityBySpectralLimit.lean) |
+| Green's functions | [Lehmann representation](QM/Green/Lehmann.lean) · [Representability paper and Lean proofs](docs/papers/green-representability.md) |
+| Schrödinger operators | [Molecular Hamiltonian](QM/Schrodinger/Molecular.lean) · [HVZ, Zhislin and molecular ground states](QM/Schrodinger/HVZGround.lean) |
+
+<details>
+<summary>Folder tree (two levels)</summary>
+
+```text
+DFT/                    Density-functional theory
+├── Continuum/          General configuration spaces, the line, the torus and Coulomb systems
+├── Lattice/            Lattice HK, Kohn–Sham, time-dependent DFT and RDMFT
+└── Scope/              Finite-dimensional functional theories
+QM/                     Quantum mechanics
+├── AngularMomentum/    Angular momentum coupling and spherical harmonics
+├── Finite/             States, dynamics and equilibrium in finite dimensions
+├── Green/              Green's functions, self-energies and representability
+├── ManyBody/           Fock space, reduced density matrices and Hartree–Fock
+├── Schrodinger/        Continuum Schrödinger operators and molecular spectra
+└── Spin/               Spin algebra and coupling
+ForMathlib/             Mathematics used by the physics libraries
+├── Algebra/            Polynomials and ordered algebra
+├── Analysis/           Convex analysis, differential operators and special functions
+├── Basic/              Real sign identities
+├── GroupTheory/        Permutations of pairs
+├── LinearAlgebra/      Matrices, quadratic forms and spectral theory
+├── MeasureTheory/      Integration and Hausdorff dimension
+├── Order/              Finite sublevel sets
+└── Topology/           Topological and variational lemmas
+blueprint/
+└── src/                LaTeX chapters and theorem dependencies
+docs/
+├── papers/             Paper results and their Lean proofs
+└── proposals/          Development plans
+home_page/              Project website source
+numerics/
+├── f3/                 Pure-state v-representability on small lattices
+├── green/              Green's-function calculations
+└── lattice_hk/         Lattice Hohenberg–Kohn calculations
+scripts/
+├── ci/                 Repository checks
+└── gen/                Lean certificate generators
+tests/
+└── acceptance/         Acceptance statements and project checks
+memory/
+├── docs/               Notes on specification changes
+└── tests/              Notes on acceptance checks
+.github/
+└── workflows/          Build and publication workflows
+```
+
+</details>
+
+The [module index](docs/MODULES.md) lists every Lean file. The [architecture guide](docs/ARCHITECTURE.md)
+explains the import order within and between libraries.
+
+## Overview
+
+The blueprint is organized in three parts.
 
 1. **Quantum mechanics and many-body theory** (`QM`): finite-dimensional quantum mechanics (ground states, time
    evolution, the adiabatic theorem, the Schmidt decomposition), angular momentum and its coupling (Clebsch–Gordan

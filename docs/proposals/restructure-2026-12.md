@@ -1,6 +1,6 @@
 # Proposal: file structure and readability (2026-12-01)
 
-Status: **stages 2–4 complete (2026-12-03).** The remaining stages are proposed.
+Status: **stages 2–5 complete (2026-12-03).** The remaining stages are proposed.
 Paths are relative to the repository root unless a section says otherwise.
 
 ## 0. Rules for the whole refactor
@@ -129,13 +129,10 @@ experiments and their data in `numerics/`. The GitHub workflow invokes the check
 
 ## 5. Stage 5: documents for human readers (no code moves)
 
-1. **A map at the top of `README.md`**: the folder tree two levels deep, one line per folder, and a short
-   "where is …" list (HK on a lattice, the line, Scope, TDDFT, Green's functions, Schrödinger operators).
-   `MODULES.md` stays as the complete generated index.
-2. **`MAIN_RESULTS.md` grouped by topic** (lattice, Scope, line, torus, Green's functions, Schrödinger operators), with
-   the file of each result. The list of names does not change.
-3. **`docs/papers/`**: one file per paper, with a table from each theorem in the paper to its Lean name and file. The
-   first one is the Green's-function paper (its appendix table).
+Completed 2026-12-03. The [README map](../../README.md#repository-map) links six research topics to
+their Lean sources and shows the first two levels of the repository. The [main results](../MAIN_RESULTS.md)
+are grouped by topic, with a link to the defining file for each declaration. The first paper guide is
+the [Green's-function representability appendix](../papers/green-representability.md).
 
 ## 6. Stage 6: limits, so that the problem does not come back
 
