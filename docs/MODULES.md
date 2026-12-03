@@ -371,8 +371,6 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.ManyBody.BorlandDennis` | 80 | Borland–Dennis constraints for pure three-fermion states |
-| `QM.ManyBody.BorlandDennisPairing` | 249 | Complementary pairs of Borland–Dennis occupations |
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
 | `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
@@ -398,6 +396,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.Klyachko.BorlandDennis` | 80 | Borland–Dennis constraints for pure three-fermion states |
+| `QM.ManyBody.Klyachko.BorlandDennisPairing` | 249 | Complementary pairs of Borland–Dennis occupations |
 | `QM.ManyBody.Klyachko.Criterion` | 310 | Altunbulak–Klyachko constraints for pure fermions |
 | `QM.ManyBody.Klyachko.Flags` | 198 | Orbital flags and Klyachko inequalities |
 

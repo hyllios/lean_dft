@@ -111,8 +111,8 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
-| `QM.ManyBody.borlandDennis_necessary` | [QM/ManyBody/BorlandDennis.lean](../QM/ManyBody/BorlandDennis.lean) |
-| `QM.ManyBody.exists_rdm1_of_borlandDennis` | [QM/ManyBody/BorlandDennis.lean](../QM/ManyBody/BorlandDennis.lean) |
+| `QM.ManyBody.borlandDennis_necessary` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.exists_rdm1_of_borlandDennis` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
 
 ## Green’s functions and many-body energies
 
