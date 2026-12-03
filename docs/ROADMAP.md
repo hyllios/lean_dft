@@ -39,7 +39,7 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 
 | Track | Done | Open |
 |---|---|---|
-| A. Finite-dimensional QM | A1–A5, A4+, A7 Tiers 1–2 | A4++ spherical harmonics (approved), A6 Kato cusp, A7 Tier 3 (optional) |
+| A. Finite-dimensional QM | A1–A6, A4+, A4++ stages A–D, A7 Tiers 1–2 | A7 Tier 3 (optional) |
 | B. Many-body, finitely many modes | B1–B4, B3+ | B5 Borland–Dennis and pinning (proposal) |
 | C. Green's functions | C1–C3, exchange/GW derivatives (C5), C7 for small models and fixed interaction | C4, rest of C5, C6, C7 in general |
 | D. DFT | D0, D4, D5, D6, D7 | D1–D3 |
@@ -54,7 +54,8 @@ Status: ✅ done · 🟡 partly done · ⬜ not started.
 - A3 ✅ Schmidt decomposition, natural orbitals.
 - A4 ✅ N spins ½, su(2) ladder theorem. A4+ ✅ angular momentum: spin-j, coupling, Clebsch–Gordan, Racah, 3j/6j/9j,
   Biedenharn–Elliott, orbital `L` on harmonic polynomials, bridge to Physlib's `𝐋` (`QM/AngularMomentum`).
-- A4++ ⬜ Spherical harmonics (**statements approved 2026-11-26**; plan in §6.1).
+- A4++ ✅ Spherical harmonics. Stages A–D give restriction to the sphere, orthogonality, explicit normalized
+  harmonics and their completeness in L²(S²) (`QM/AngularMomentum/SphericalHarmonics`, §6.1).
 - A5 ✅ Ground states, configurations, Slater determinants, (anti)symmetrizers.
 - A6 ✅ Kato cusp conditions (plan in §6.2; blueprint `qm_cusp.tex`). Tier 1 radial cusp `u'(0) = μ q u(0)`
   (`ForMathlib/Analysis/ODE/RadialCusp`); Tier 2 spherical averages, `(Δψ)‾ = ψ̄'' + (d-1)/r ψ̄'`, the 3D cusp at a
@@ -199,12 +200,11 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 1. **Green's-function paper** (`docs/proposals/green-paper-plan-2026-11.md`): Miguel reviews the self-approved statements
    (§5g B4.9–B4.10 and L.1–L.3 of the Green's-function proposal); L = 6 distance fits or round trip only.
 2. **C4** (Matsubara; KMS is in place).
-3. **A4++** spherical harmonics: stages A → B → C → D.
-4. **A6** done, including Kato's theorem and Steiner's density cusp (K1–K6). **F4 Tier 2** next if wanted (ground-state
+3. **A6** done, including Kato's theorem and Steiner's density cusp (K1–K6). **F4 Tier 2** next if wanted (ground-state
    existence and `ρ(R_k) > 0` for ground states remain; differentiability off the nuclei is done).
-5. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
+4. **F3** (statements approved 2026-11-29, postponed): non-pure-state v-representability in `DFT/Scope`; **B5** after a
    literature check for an elementary proof of the Borland–Dennis inequality.
-6. In parallel: semiclassical-xc Tier 1 (F1); offer E3 to Physlib; then E4 (min–max).
+5. In parallel: semiclassical-xc Tier 1 (F1); offer E3 to Physlib; then E4 (min–max).
 
 ## 5. How we work
 
@@ -223,20 +223,19 @@ minimal imports; the blueprint plus `README`, `ARCHITECTURE`, `AGENTS` and this 
 
 ## 6. Plans for open items
 
-### 6.1 A4++ Spherical harmonics (statements approved 2026-11-26)
-Notation `S2 = sphere (0 : Space 3) 1`, `σ = (volume : Measure (Space 3)).toSphere`. Pure maths (Fischer decomposition, sphere
-integrals, associated Legendre functions) in `ForMathlib`; physics in `QM/AngularMomentum/SphericalHarmonics/`, one file per stage.
-- Stage A: `σ_univ : σ univ = 4π`; `sphRestrict : Poly3 →ₗ[ℂ] C(S2, ℂ)`; `sphericalHarmonics l := (harmonic l).map sphRestrict`;
-  `sphRestrict` injective on homogeneous polynomials of degree `l`; `finrank_sphericalHarmonics : = 2l + 1`.
-- Stage B (orthogonality): `p ∈ H_l`, `q ∈ H_l'`, `l ≠ l'` ⇒ `∫ conj p · q dσ = 0`; the same for `L_z` eigenvectors with
-  `m ≠ m'`. Proof: eigenvectors of Physlib's symmetric `𝓛²` (`𝓛_z`) with different eigenvalues; polar coordinates factor the
-  integral over ℝ³ into a positive radial integral times the sphere integral.
-- Stage C (explicit `Y_lm`, Condon–Shortley): `assocLegendre l m` by Rodrigues; `Ylm l m : Poly3` with `Ylm_mem_harmonic`,
-  `Lz_Ylm`, `Lp_Ylm : Lp Y_lm = √((l-m)(l+m+1)) Y_l,m+1` (and `Lm_Ylm`), `Ylm_spherical` (the θ, φ formula with normalisation
-  `√((2l+1)/(4π) · (l-m)!/(l+m)!)`), `Ylm_orthonormal`. Norm via `‖L₋Y‖² = (l+m)(l-m+1)‖Y‖²`, so only `∫|x+iy|^{2l} dσ`
-  is computed (Gaussian integral).
-- Stage D (completeness): Fischer decomposition `P_n = H_n ⊕ r² P_{n-2}`; `Ylm_hilbertBasis` (Stone–Weierstrass on S²).
-- Stage E (later, not approved): addition theorem.
+### 6.1 A4++ Spherical harmonics
+
+Stages A–D were approved on 2026-11-26 and merged in `1ba5656`. The
+[angular momentum blueprint](../blueprint/src/chapters/angular_momentum.tex) gives the statements and proofs.
+
+| Stage | Proved | Lean module |
+|---|---|---|
+| A ✅ | Surface area 4π, injectivity of restriction on homogeneous polynomials, dimension 2ℓ + 1 | [Restriction](../QM/AngularMomentum/SphericalHarmonics/Restriction.lean) |
+| B ✅ | Orthogonality for different ℓ or magnetic quantum numbers m | [Orthogonality](../QM/AngularMomentum/SphericalHarmonics/Orthogonality.lean) |
+| C ✅ | Normalized Condon–Shortley harmonics, ladder identities, spherical-coordinate formula and orthonormality | [Explicit](../QM/AngularMomentum/SphericalHarmonics/Explicit.lean) |
+| D ✅ | Fischer decomposition and the explicit harmonics as a Hilbert basis of L²(S²) | [Fischer](../ForMathlib/Algebra/MvPolynomial/Fischer.lean), [Completeness](../QM/AngularMomentum/SphericalHarmonics/Completeness.lean) |
+
+Stage E, the addition theorem, is a proposed follow-up awaiting approval.
 
 ### 6.2 A6 Kato cusp conditions
 - Tier 1: `u ∈ C²[0, ∞)` solving `-(1/2μ)(u'' + 2u'/r) + (q/r) u = E u` for `r > 0` has `u'(0) = μ q u(0)` (nuclear cusp
@@ -379,3 +378,4 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-12-03: C5 exchange and GW functional derivatives proved on a finite grid with the complex bilinear trace pairing.
 - 2026-12-03: C7 exact fixed-interaction minimum principle proved for gapped pure ground-state Green's functions.
 - 2026-12-03: C3 complete. Koopmans’ theorem and the quasiparticle pole criterion proved, including degenerate transitions.
+- 2026-12-03: Verified the merged A4++ spherical-harmonics proofs against stages A–D and marked the track complete.
