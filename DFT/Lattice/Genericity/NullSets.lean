@@ -6,7 +6,7 @@ Authors: Miguel A. L. Marques
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.MvPolynomial.Equiv
-import DFT.Lattice.Generic.Krylov
+import DFT.Lattice.Genericity.Krylov
 
 /-!
 # Zero sets of polynomials are null; generic Hohenberg–Kohn (measure version)

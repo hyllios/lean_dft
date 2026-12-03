@@ -1,7 +1,7 @@
 # Proposal: file structure and readability (2026-12-01)
 
-Status: **pending Miguel's approval.** Nothing has moved yet. Paths are relative to the repository root unless a section
-says otherwise.
+Status: **stage 2 complete (2026-12-03).** The remaining stages are proposed.
+Paths are relative to the repository root unless a section says otherwise.
 
 ## 0. Rules for the whole refactor
 
@@ -78,9 +78,9 @@ A name shown alone keeps its name.
 
 ## 2. Stage 2: the generic Hohenberg–Kohn folders of `DFT/Lattice`
 
-Today `Generic/`, `GenericHK/` and `GenericHK.lean` sit side by side, and each folder has its own `DensityDim/`
-subfolder holding one file. The two folders cannot be merged: `PathSum` and `StrongPotential` lie between them in the
-layer order. So the names are made to say which is which, and the one-file subfolders go.
+Completed 2026-12-03. `Genericity/` holds the ingredients and `GenericHK/Main` proves the generic theorem.
+`PathSum` and `StrongPotential` lie between the two folders in the import order. The two former one-file
+`DensityDim/` folders are folded into their parents.
 
 | Old (`DFT/Lattice/`) | New (`DFT/Lattice/`) |
 |---|---|
@@ -97,7 +97,7 @@ layer order. So the names are made to say which is which, and the one-file subfo
 | `GenericHK/ShortestPathSign` | `GenericHK/ShortestPathSign` |
 | `GenericHK/DensityDim/Fermions` | `GenericHK/Codimension` |
 
-`ARCHITECTURE.md`: item 4 becomes `Genericity`; item 7 becomes `GenericHK`.
+The lattice list in `docs/ARCHITECTURE.md` records `Genericity` at item 4 and `GenericHK` at item 7.
 
 ## 3. Stage 3: one-dimensional continuum material under `Line`
 

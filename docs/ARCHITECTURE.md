@@ -87,10 +87,10 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 1. `Basic`: single-particle Hamiltonians, spectral facts
 2. `HK`: many-body Hamiltonian and density on a configuration space (`HK/Basic`), Hohenberg–Kohn and its failures, gaps
 3. `Fermions`: first and second quantization on lattices, Cauchy–Binet, the bridge to `QM/ManyBody/Fock`
-4. `Generic`: ingredients of the generic HK theorem (Krylov criterion, null sets, elimination, square certificates and plane, `Generic/DensityDim`)
+4. `Genericity`: ingredients of the generic HK theorem (Krylov criterion, null sets, elimination, square certificates and plane, `GapLipschitz` and `Codimension`)
 5. `StrongPotential`: strong-potential expansion, power sums, resolvent
 6. `PathSum`: path sums, resonance, resonant point
-7. `GenericHK.lean` + `GenericHK/`: the generic Hohenberg–Kohn theorem and its consequences (sign gauge, shortest-path signs, density dimension)
+7. `GenericHK`: the generic Hohenberg–Kohn theorem (`Main`) and its consequences (sign gauge, shortest-path signs, density dimension)
 8. `KohnSham`: Kohn–Sham existence (via `DFT/Scope`), uniqueness, representability, the regularized iteration
 9. `Spin`: spin-resolved and symmetric settings, the spin-DFT field form, Hubbard certificates
 10. `RDMFT`: reduced-density-matrix functional theory (stabilizer criterion, counting, no Kohn–Sham scheme, the RDMFT scope)

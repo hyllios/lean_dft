@@ -1,12 +1,12 @@
 > **Module map.** This log was written while the formalization was developed in files named J1–J5, F0–F14,
-> G6–G9. They now live in the `DFT/Lattice/` tree:
+> G6–G9. Paths below are relative to `DFT/Lattice/` unless a library is named:
 > J1 → `Basic/GroundState`, `Basic/SingleParticle`; J2 → `HK/Basic`, `HK/Examples`; J3 → `HK/Gap`, `HK/SquareWall`;
-> J4 → `Generic/Krylov`; J5 → `Generic/NullSets`; J4sq → `Generic/SquareCertificate`; G9 → `Generic/RationalFunctions`;
+> J4 → `Genericity/Krylov`; J5 → `Genericity/NullSets`; J4sq → `Genericity/SquareCertificate`; G9 → `ForMathlib/Algebra/MvPolynomial/RationalFunctions`;
 > F0 → `Fermions/Configurations`; F1 → `Fermions/Slater`; F2+F3 → `Fermions/SecondQuantization`;
 > F4 → `Fermions/FirstQuantization`; G6 → `StrongPotential/LeadingCoefficient`; G7 (+ `ps_unique`) →
 > `StrongPotential/PowerSums`; G8 → `StrongPotential/Resolvent`; F5+F9 → `PathSum/Assignment`;
 > F6+F7 → `PathSum/FreeFermions`; F8 → `PathSum/RouteSums`; F10+F11 → `PathSum/Resonance`;
-> F12+F13 → `PathSum/ResonantPoint`; F14 → `GenericHK`.
+> F12+F13 → `PathSum/ResonantPoint`; F14 → `GenericHK/Main`.
 
 # Blueprint: formal proof of (H*) for spinless fermions on any connected graph (2026-11-06)
 
@@ -530,14 +530,14 @@ standard axioms only.
   (idempotent γ ⇒ `Γ(γ)ψ = Nψ`, via Pauli and PSD-zero on the many-body space);
   `not_idem_of_trivialStab`; `not_rdmDetermines_of_idem`. Full genericity (a.e. `(h, W)`) still open:
   needs an eigenvalue-free polynomial certificate of "ψ is a Slater determinant" plus a witness.
-- `Generic/Eliminate` (done): abstract elimination. `R_c = det q_c(H)`, `q_c(E) = F(adj(H−E)_{·c})`;
+- `Genericity/Eliminate` (done): abstract elimination. `R_c = det q_c(H)`, `q_c(E) = F(adj(H−E)_{·c})`;
   `adj_col_eq_smul` (columns ∝ gapped GS), `aeval_mulVec_of_eigen`, `eval_elimPoly_eq_zero`,
   `generic_avoid` (closed, nowhere dense, null if `R_c ≠ 0`). No resultant API needed.
 - `RDMFT/Generic` (done): `idemP` (degree 8), `hamRP` (h = symOf θ), `generic_nonidem` conditional
   on `elimPoly (hamRP W) idemP c ≠ 0`. Numerics (scratch `witness.py`): for random h and diagonal W
   at (4,2), (5,2), (6,3) the spectrum is simple, every eigenvector is non-idempotent and some c has
   all amplitudes nonzero, so the hypothesis should hold. TODO: exact witness certificate.
-- Exact witness (done, 2026-11-19). `Generic/Eliminate` now eliminates with a vector `u`
+- Exact witness (done, 2026-11-19). `Genericity/Eliminate` now eliminates with a vector `u`
   (`adj(H−E) u`) instead of a column, and has `elimPoly_ne_zero_of_eigenbasis` (orthonormal
   eigenbasis, distinct eigenvalues, `v·u ≠ 0`, `F(αv) ≠ 0`) via `adj(H−E_b) = Π(E_j−E_b) v_b v_bᵀ`.
   `RDMFT/KohnSham`: `exists_slater_of_idem` (idempotent γ ⇒ ψ = c·Slater). `RDMFT/Witness`:
@@ -555,9 +555,9 @@ Recommended order: N5, then N6 (or N1/N2 first as quick wins).
 - N2 Witness over a family of interactions. Make `W` a parameter next to `h` in `hamRP`. The
   `W42` witness then gives genericity in `(h, W)` jointly for any linear family containing `W42`.
 - N3 Generic RDMFT-HK (trivial stabilizer) outside the counting cases. Numerically generic for
-  (7,3), (7,4), (8,4). Use `Generic/Eliminate` with a rank condition on `[Γ(E_ij)ψ]` as `F`. The
+  (7,3), (7,4), (8,4). Use `Genericity/Eliminate` with a rank condition on `[Γ(E_ij)ψ]` as `F`. The
   witness is the hard part (35 to 70 configurations).
-- N4 Blueprint entries for `RDMFT/*` and `Generic/Eliminate`.
+- N4 Blueprint entries for `RDMFT/*` and `Genericity/Eliminate`.
 - N5 Creation/annihilation maps between sectors, `c_i† : (Conf M N → ℝ) → (Conf M (N+1) → ℝ)` with
   fermionic signs, and an interaction defined on all sectors. Then (a) static HK for the Green's
   function: equal `γ` and equal first particle moments ⇒ `h = h'` (no constant; `W` cancels);

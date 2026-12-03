@@ -936,12 +936,6 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TDDFT.ViscositySpectralWeak` | 76 | Spectral construction at positive viscosity |
 | `DFT.Continuum.Torus.TDDFT.ViscositySquare` | 92 | Completing the square for positive viscosity |
 
-### `DFT/Lattice/`
-
-| Module | Lines | Content |
-|---|---|---|
-| `DFT.Lattice.GenericHK` | 229 | Generic Hohenberg–Kohn theorem for spinless lattice fermions |
-
 ### `DFT/Lattice/Basic/`
 
 | Module | Lines | Content |
@@ -971,35 +965,26 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Fermions.FockBridge` | 170 | The lattice second quantization is the Fock-space one |
 | `DFT.Lattice.Fermions.SecondQuantization` | 366 | Second quantisation via determinants |
 
-### `DFT/Lattice/Generic/`
-
-| Module | Lines | Content |
-|---|---|---|
-| `DFT.Lattice.Generic.DensityDim` | 400 | Non-uniquely v-representable densities have codimension at least two |
-| `DFT.Lattice.Generic.Eliminate` | 329 | Generic avoidance of a polynomial condition on gapped ground states |
-| `DFT.Lattice.Generic.Krylov` | 197 | The Krylov criterion and generic Hohenberg–Kohn (topological version) |
-| `DFT.Lattice.Generic.NullSets` | 145 | Zero sets of polynomials are null; generic Hohenberg–Kohn (measure version) |
-| `DFT.Lattice.Generic.SquareCertificate` | 167 | Two fermions on the square: (H*) by exact computation |
-| `DFT.Lattice.Generic.SquarePlane` | 1065 | The plane of the two-fermion square, without a gap |
-
-### `DFT/Lattice/Generic/DensityDim/`
-
-| Module | Lines | Content |
-|---|---|---|
-| `DFT.Lattice.Generic.DensityDim.Gap` | 316 | Spectral gaps of non-degenerate ground states and Lipschitz densities |
-
 ### `DFT/Lattice/GenericHK/`
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Lattice.GenericHK.Codimension` | 87 | Non-uv densities of spinless lattice fermions have codimension at least two |
+| `DFT.Lattice.GenericHK.Main` | 229 | Generic Hohenberg–Kohn theorem for spinless lattice fermions |
 | `DFT.Lattice.GenericHK.ShortestPathSign` | 267 | Generic HK when all shortest paths between two sites have hopping products of one sign |
 | `DFT.Lattice.GenericHK.SignGauge` | 289 | Orbital sign changes: hopping signs up to gauge |
 
-### `DFT/Lattice/GenericHK/DensityDim/`
+### `DFT/Lattice/Genericity/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.GenericHK.DensityDim.Fermions` | 87 | Non-uv densities of spinless lattice fermions have codimension at least two |
+| `DFT.Lattice.Genericity.Codimension` | 400 | Non-uniquely v-representable densities have codimension at least two |
+| `DFT.Lattice.Genericity.Eliminate` | 329 | Generic avoidance of a polynomial condition on gapped ground states |
+| `DFT.Lattice.Genericity.GapLipschitz` | 316 | Spectral gaps of non-degenerate ground states and Lipschitz densities |
+| `DFT.Lattice.Genericity.Krylov` | 197 | The Krylov criterion and generic Hohenberg–Kohn (topological version) |
+| `DFT.Lattice.Genericity.NullSets` | 145 | Zero sets of polynomials are null; generic Hohenberg–Kohn (measure version) |
+| `DFT.Lattice.Genericity.SquareCertificate` | 167 | Two fermions on the square: (H*) by exact computation |
+| `DFT.Lattice.Genericity.SquarePlane` | 1065 | The plane of the two-fermion square, without a gap |
 
 ### `DFT/Lattice/HK/`
 

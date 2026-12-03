@@ -5,7 +5,7 @@ Authors: Miguel A. L. Marques, Stefano Pittalis
 -/
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
-import DFT.Lattice.GenericHK.DensityDim.Fermions
+import DFT.Lattice.GenericHK.Codimension
 import DFT.Lattice.GenericHK.SignGauge
 
 /-!
@@ -25,7 +25,7 @@ Linear Algebra Appl. 608, 236 (2021)).
 
 The class, `ShortestPathSigned.ne_zero`, `Lval_ne_zero_of_shortestPathSigned` and
 `shortestPathSigned_of_common_sign` are in `DFT.Lattice.PathSum.ResonantPoint`, together with
-`exists_DExp_ne_of_Lval`; `exists_good_u_of_Lval` is in `DFT.Lattice.GenericHK`. This file has:
+`exists_DExp_ne_of_Lval`; `exists_good_u_of_Lval` is in `DFT.Lattice.GenericHK.Main`. This file has:
 
 * `hstar_lattice_fermions_shortest`, `generic_hk_lattice_fermions_shortest`,
   `exists_poly_lattice_fermions_shortest`, `dimH_nonUVDens_lattice_fermions_shortest` and its

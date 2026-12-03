@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import DFT.Lattice.Generic.Krylov
+import DFT.Lattice.Genericity.Krylov
 
 /-!
 # Strong-potential limit: the interaction drops out of the leading coefficient
