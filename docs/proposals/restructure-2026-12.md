@@ -1,6 +1,6 @@
 # Proposal: file structure and readability (2026-12-01)
 
-Status: **stages 1–5 complete (2026-12-03).** Stage 6 is proposed.
+Status: **stages 1–6 complete (2026-12-03).**
 The stage 1 and 3 tables record the moves as committed. A subsequent reorganization placed
 the line modules under `Line/GroundState`, the torus density modules under
 `Torus/TimeDependent/Density`, and the ring modules under `Torus/TimeDependent/Current/Ring`.
@@ -142,19 +142,27 @@ the [Green's-function representability appendix](../papers/green-representabilit
 
 ## 6. Stage 6: limits, so that the problem does not come back
 
-Add to `scripts/ci/check_hygiene.py` (warning first, enforcing once the tree is clean):
-- at most 40 Lean files directly in one folder;
-- at most 1000 lines per file.
+CI enforces at most 40 Lean files directly in each library folder and 1,000 physical lines per
+Lean file. Running `python3 scripts/ci/check_hygiene.py` locally reports violations with their
+paths and counts. CI uses `--strict` to fail on violations. Nested folders are counted separately.
 
-Files over 1000 lines after stage 1 (split plans to be proposed one by one):
-`Torus/TimeDependent/Density/Literal/Differences` (formerly `PaperLemmas2`), `QM/Green/TwoMode` (1320),
-`QM/Schrodinger/KatoGauge` (1295), `QM/Schrodinger/HVZZhislin` (1120),
-`DFT/Lattice/Genericity/SquarePlane` (1065), `QM/Schrodinger/HVZUpper` (1032),
-`QM/AngularMomentum/CGCoeff` (1046), `ForMathlib/LinearAlgebra/Matrix/Jacobi` (1032).
+Each original module remains an import entry point for its results. The eight splits follow
+these mathematical dependencies.
+
+| Original module | Extracted module | Contents of the extracted module |
+|---|---|---|
+| [Differences](../../DFT/Continuum/Torus/TimeDependent/Density/Literal/Differences.lean) | [CutoffEnergyError](../../DFT/Continuum/Torus/TimeDependent/Density/Literal/CutoffEnergyError.lean) | Lemma 3.8 and its regularized energy error estimate |
+| [TwoMode](../../QM/Green/TwoMode.lean) | [TwoModeSpectrum](../../QM/Green/TwoModeSpectrum.lean) | Two-pole Green functions and Hubbard-atom self-energies used in Dyson uniqueness |
+| [KatoGauge](../../QM/Schrodinger/KatoGauge.lean) | [KatoGaugeGradient](../../QM/Schrodinger/KatoGaugeGradient.lean) | Weak first derivatives of the Jastrow-gauged eigenfunction |
+| [HVZZhislin](../../QM/Schrodinger/HVZZhislin.lean) | [ZhislinTrial](../../QM/Schrodinger/ZhislinTrial.lean) | Separated-electron trial functions and their form bounds |
+| [HVZUpper](../../QM/Schrodinger/HVZUpper.lean) | [HVZWavePackets](../../QM/Schrodinger/HVZWavePackets.lean) | Compact approximate eigenvectors and escaping electron wave packets |
+| [SquarePlane](../../DFT/Lattice/Genericity/SquarePlane.lean) | [SquareSectors](../../DFT/Lattice/Genericity/SquareSectors.lean) | Ground states in the two symmetry sectors and exceptional potentials |
+| [CGCoeff](../../QM/AngularMomentum/CGCoeff.lean) | [CoupledBasis](../../QM/AngularMomentum/CoupledBasis.lean) | Normalized bases, coefficient orthogonality and recursion used in Racah’s formula |
+| [Jacobi](../../ForMathlib/LinearAlgebra/Matrix/Jacobi.lean) | [SturmRecurrence](../../ForMathlib/LinearAlgebra/Matrix/SturmRecurrence.lean) | Interlacing and Sturm root counts for three-term polynomial recurrences |
 
 ## 7. Order and decisions needed
 
-Stages 2, 3, 4, 5 and 1 were completed in that order. Stage 6 follows the torus split.
+Stages 2, 3, 4, 5 and 1 were completed in that order. Stage 6 completed the restructuring after the continuum namespace alignment.
 
 Miguel approved aligning the line ground-state, torus density and ring current namespaces with
 their physical problems. The [architecture guide](../ARCHITECTURE.md#dftcontinuum-folder-order)

@@ -165,7 +165,7 @@ private theorem interpolated_bound (B : CoeffSpace D →L[ℂ] CoeffSpace D) {C 
   rw [heθ] at hy he
   have ho := (memHsR_iff_memHsB hs.1 _).2 hy
   change normHsBSq s (B x) ≤ (4*C)^2 * normHsBSq s x at he
-  refine ⟨ho, paper_aux_sqrt_le_iff (by positivity) ?_⟩
+  refine ⟨ho, Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩⟩
   rw [mul_pow,Real.sq_sqrt (normHsRSq_nonneg _)]
   calc normHsRSq s (B x) ≤ 2*((4*C)^2*(4*normHsRSq s x)) :=
          (compare_R hs.1 hy).trans (mul_le_mul_of_nonneg_left

@@ -207,6 +207,7 @@ import DFT.Continuum.Torus.TimeDependent.Density.Interaction.SpectatorCancellati
 import DFT.Continuum.Torus.TimeDependent.Density.Interaction.Stress
 import DFT.Continuum.Torus.TimeDependent.Density.Interaction.StressBound
 import DFT.Continuum.Torus.TimeDependent.Density.Interaction.StressPosition
+import DFT.Continuum.Torus.TimeDependent.Density.Literal.CutoffEnergyError
 import DFT.Continuum.Torus.TimeDependent.Density.Literal.Differences
 import DFT.Continuum.Torus.TimeDependent.Density.Literal.EllipticInterpolation
 import DFT.Continuum.Torus.TimeDependent.Density.Literal.EssentialPotential
@@ -407,6 +408,7 @@ import DFT.Lattice.Genericity.Krylov
 import DFT.Lattice.Genericity.NullSets
 import DFT.Lattice.Genericity.SquareCertificate
 import DFT.Lattice.Genericity.SquarePlane
+import DFT.Lattice.Genericity.SquareSectors
 import DFT.Lattice.HK.Basic
 import DFT.Lattice.HK.Examples
 import DFT.Lattice.HK.Gap

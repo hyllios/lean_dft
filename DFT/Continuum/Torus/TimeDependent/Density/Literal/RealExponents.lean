@@ -412,13 +412,13 @@ theorem paper_lemma_3_2_b_full (hD : D ≤ 3) {ρ ρ' ρ'' : ℝ → Fn D} {T c 
     fun t ht G hG hG0 => ?_, ⟨√CE, Real.sqrt_nonneg _, fun t ht F V hF _ hV hV0 hK => ?_⟩⟩
   · obtain ⟨h1, -, h3, -⟩ := paper_aux_kAct_L2 (hA t ht).1 hV
     exact ⟨h1, h3, paper_aux_kAct_zero _ _⟩
-  · refine paper_aux_sqrt_le_iff (by positivity) ?_
+  · refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
     rw [mul_pow, Real.sq_sqrt (paper_aux_normL2Sq_nonneg V)]
     exact hKb t ht V hV
   rotate_left
   · have h := hE t ht V hV hV0
     rw [hK, paper_aux_normHsBSq_oneSubLap] at h
-    refine paper_aux_sqrt_le_iff (by positivity) ?_
+    refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
     rw [mul_pow, Real.sq_sqrt hCE, Real.sq_sqrt (paper_aux_normL2Sq_nonneg F)]
     exact h
   -- existence
@@ -547,7 +547,7 @@ theorem paper_lemma_3_2_c_zero_full (hD : D ≤ 3) {ρ ρ' ρ'' : ℝ → Fn D} 
   have hn3 : 0 ≤ n3 := nx_normHsSq_nonneg _ _
   have hNF := paper_aux_normL2Sq_nonneg F
   suffices h : normL2Sq (V - V') ≤ (2 * Cd) ^ 2 * n3 * normL2Sq F by
-    refine paper_aux_sqrt_le_iff (by positivity) ?_
+    refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
     rw [mul_pow, mul_pow, Real.sq_sqrt hn3, Real.sq_sqrt hNF]
     exact h
   have hK1 : 0 < 6 * CE + 1 := by positivity

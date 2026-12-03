@@ -54,7 +54,7 @@ jobs:
       - name: Axiom audit (only propext, Classical.choice, Quot.sound; catches sorry)
         run: scripts/ci/check_axioms.sh
 
-      - name: Source hygiene (forbidden constructs, duplicate names, heartbeat reasons, module docstrings)
+      - name: Source hygiene (forbidden constructs, duplicate names, heartbeat reasons, module docstrings, file and folder sizes)
         run: python3 scripts/ci/check_hygiene.py --strict
 
       - name: Generated files are reproducible

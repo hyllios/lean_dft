@@ -205,7 +205,7 @@ After adding a file: `lake exe mk_all`, then `python3 scripts/ci/gen_module_inde
 |---|---|
 | Build, root files import every module | `lake build ForMathlib QM DFT`, then `lake exe mk_all --check` |
 | Axiom audit + self-test | `scripts/ci/check_axioms.sh`, `scripts/ci/test_axiom_check.sh` |
-| Hygiene (forbidden constructs, duplicate names, heartbeat reasons, module docstrings) | `python3 scripts/ci/check_hygiene.py --strict` |
+| Hygiene (forbidden constructs, duplicate names, heartbeat reasons, module docstrings, file and folder sizes) | `python3 scripts/ci/check_hygiene.py --strict` |
 | Generated files reproducible | `scripts/ci/check_generated.sh` |
 | Layering | `python3 scripts/ci/check_layers.py` |
 | Module index up to date | `python3 scripts/ci/gen_module_index.py --check` |

@@ -39,7 +39,7 @@ Status of the gates (update when a report-only gate becomes enforcing):
 |---|---|---|
 | Axiom audit + its self-test | `scripts/ci/check_axioms.sh`, `scripts/ci/test_axiom_check.sh` | **enforcing** |
 | Forbidden constructs, duplicate declaration names | `scripts/ci/check_hygiene.py` | **enforcing** |
-| `maxHeartbeats` without a reason comment, module docstrings | `scripts/ci/check_hygiene.py --strict` | **enforcing** |
+| `maxHeartbeats` without a reason comment, module docstrings, ≤1,000 lines per Lean file and ≤40 direct Lean files per library folder | `scripts/ci/check_hygiene.py --strict` | **enforcing** |
 | Generated files reproducible from their generator | `scripts/ci/check_generated.sh` | **enforcing** |
 | Layering (library order, folder DAG) | `scripts/ci/check_layers.py` | **enforcing** |
 | Blueprint references exist | `lake exe checkdecls blueprint/lean_decls` | **enforcing** |

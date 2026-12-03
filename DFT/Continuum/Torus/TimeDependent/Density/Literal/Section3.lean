@@ -46,7 +46,7 @@ All statements here are *pending approval* (repository rule `docs/AGENTS.md` §4
   (`paper_lemma_3_6`).
 * Lemma 3.8 (it has no `Π_L`): the proved variant `nx_rgD_split` has a different error term
   `‖V‖_{H²}(‖Ψ‖_{H²} Ē^{1/2} + Ē)` (neither it nor the paper's bounds the other); the paper's
-  error term is proved in `Differences.lean` (`paper_lemma_3_8`, still for `Ψ ∈ H²`).
+  error term is proved in `CutoffEnergyError.lean` (`paper_lemma_3_8`, still for `Ψ ∈ H²`).
 
 ## Main statements
 

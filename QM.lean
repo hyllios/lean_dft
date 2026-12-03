@@ -1,6 +1,7 @@
 import QM.AngularMomentum.BiedenharnElliott
 import QM.AngularMomentum.CGCoeff
 import QM.AngularMomentum.CGSeries
+import QM.AngularMomentum.CoupledBasis
 import QM.AngularMomentum.Coupling
 import QM.AngularMomentum.Ladder
 import QM.AngularMomentum.NineJ
@@ -51,6 +52,7 @@ import QM.Green.TwoMode
 import QM.Green.TwoModeComplete
 import QM.Green.TwoModeEnsemble
 import QM.Green.TwoModeFixedU
+import QM.Green.TwoModeSpectrum
 import QM.Green.Uniqueness
 import QM.Green.Vacuum
 import QM.Green.Variational
@@ -123,11 +125,13 @@ import QM.Schrodinger.HVZLower
 import QM.Schrodinger.HVZPartition
 import QM.Schrodinger.HVZSplit
 import QM.Schrodinger.HVZUpper
+import QM.Schrodinger.HVZWavePackets
 import QM.Schrodinger.HVZZhislin
 import QM.Schrodinger.Hydrogen
 import QM.Schrodinger.JastrowCut
 import QM.Schrodinger.KatoCusp
 import QM.Schrodinger.KatoGauge
+import QM.Schrodinger.KatoGaugeGradient
 import QM.Schrodinger.KatoLocal
 import QM.Schrodinger.KatoRegularity
 import QM.Schrodinger.KatoRellich
@@ -135,5 +139,6 @@ import QM.Schrodinger.KatoTheorem
 import QM.Schrodinger.Kinetic
 import QM.Schrodinger.Molecular
 import QM.Schrodinger.SteinerCusp
+import QM.Schrodinger.ZhislinTrial
 import QM.Spin.Algebra
 import QM.Spin.ClebschGordan

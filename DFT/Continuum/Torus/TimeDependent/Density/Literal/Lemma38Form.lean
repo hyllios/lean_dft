@@ -3,12 +3,13 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import DFT.Continuum.Torus.TimeDependent.Density.Literal.Differences
+import DFT.Continuum.Torus.TimeDependent.Density.Literal.CutoffEnergyError
+import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Existence.Cont
 
 /-!
 # Section 3 of arXiv:2611.22942 in the paper's literal form, part 4: Lemma 3.8 off `H²`
 
-`paper_lemma_3_8` (`Differences.lean`) proves Lemma 3.8 (paper l.851–866) for `Ψ ∈ H²`. The
+`paper_lemma_3_8` (`CutoffEnergyError.lean`) proves Lemma 3.8 (paper l.851–866) for `Ψ ∈ H²`. The
 paper states it for every `Ψ ∈ L²_a`; the inequality says something only when its right side is
 finite, that is for `Ψ ∈ H¹` with `⟨𝒫⟩²Ψ ∈ L²` (`paper_aux_rhs_finite_iff`). On that set the
 two terms `⟨Ψ, H₀ 𝒱Ψ⟩`, `⟨|𝒫|²_M Ψ, H₀ |𝒫|²_M 𝒱Ψ⟩` are read as values of the quadratic form of

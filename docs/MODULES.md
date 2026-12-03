@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-123 modules, 25384 lines.
+124 modules, 25415 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -207,7 +207,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.LinearAlgebra.Matrix.CauchyBinet` | 123 | The Cauchy–Binet formula |
-| `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 1032 | Jacobi matrices: simple spectrum and Sturm oscillation |
+| `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 437 | Jacobi matrices: simple spectrum and Sturm oscillation |
+| `ForMathlib.LinearAlgebra.Matrix.SturmRecurrence` | 626 | Sturm oscillation for a three-term polynomial recurrence |
 
 ### `ForMathlib/MeasureTheory/`
 
@@ -267,7 +268,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-139 modules, 44457 lines.
+144 modules, 44605 lines.
 
 ### `QM/`
 
@@ -280,8 +281,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.AngularMomentum.BiedenharnElliott` | 669 | The Biedenharn–Elliott identity |
-| `QM.AngularMomentum.CGCoeff` | 1046 | Clebsch–Gordan coefficients |
+| `QM.AngularMomentum.CGCoeff` | 549 | Clebsch–Gordan coefficients |
 | `QM.AngularMomentum.CGSeries` | 400 | The Clebsch–Gordan series |
+| `QM.AngularMomentum.CoupledBasis` | 524 | Normalized coupled states and Clebsch–Gordan coefficients |
 | `QM.AngularMomentum.Coupling` | 147 | Coupling of two angular momenta |
 | `QM.AngularMomentum.Ladder` | 211 | The ladder theorem for su(2) |
 | `QM.AngularMomentum.NineJ` | 655 | Recoupling of four angular momenta and the 9j symbols |
@@ -342,10 +344,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.Spectral` | 117 | The spectral function |
 | `QM.Green.Thermal` | 374 | Thermal Green's functions and a Mermin-type uniqueness theorem |
 | `QM.Green.TrialEnergy` | 163 | A fixed-interaction minimum principle for the exact Green's function |
-| `QM.Green.TwoMode` | 1320 | Two modes: the Hubbard atom |
+| `QM.Green.TwoMode` | 587 | Two modes: the Hubbard atom |
 | `QM.Green.TwoModeComplete` | 371 | The complete N-representable set of two modes |
 | `QM.Green.TwoModeEnsemble` | 241 | Two modes: what representability allows a self-energy to do |
 | `QM.Green.TwoModeFixedU` | 559 | Two modes at fixed `U`: the complete V-representable sets |
+| `QM.Green.TwoModeSpectrum` | 760 | Green functions and self-energies of the Hubbard atom |
 | `QM.Green.Uniqueness` | 471 | Uniqueness beyond the gap |
 | `QM.Green.Vacuum` | 256 | The empty and the filled state |
 | `QM.Green.Variational` | 95 | Exchange and GW functional derivatives on a finite grid |
@@ -432,12 +435,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZLower` | 321 | The variational HVZ lower bound (H3) |
 | `QM.Schrodinger.HVZPartition` | 482 | The geometric partition of unity and the variational HVZ lower bound (H3) |
 | `QM.Schrodinger.HVZSplit` | 227 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
-| `QM.Schrodinger.HVZUpper` | 1032 | The HVZ theorem, upper inclusion (F2) |
-| `QM.Schrodinger.HVZZhislin` | 1120 | Zhislin's binding inequality (H6) |
+| `QM.Schrodinger.HVZUpper` | 470 | The HVZ theorem, upper inclusion (F2) |
+| `QM.Schrodinger.HVZWavePackets` | 590 | Compact approximate eigenvectors and escaping electron wave packets |
+| `QM.Schrodinger.HVZZhislin` | 385 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
-| `QM.Schrodinger.KatoGauge` | 1295 | The weak gauge equation (K2.2) |
+| `QM.Schrodinger.KatoGauge` | 779 | The weak gauge equation (K2.2) |
+| `QM.Schrodinger.KatoGaugeGradient` | 553 | Weak gradient of the Jastrow-gauged eigenfunction |
 | `QM.Schrodinger.KatoLocal` | 150 | The uniform local estimate for the gauged eigenfunction (K6.0) |
 | `QM.Schrodinger.KatoRegularity` | 270 | Kato regularity: the operator side (K2, K3.3) |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
@@ -445,6 +450,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
 | `QM.Schrodinger.SteinerCusp` | 131 | Steiner's density cusp for eigenfunctions (K6.1) |
+| `QM.Schrodinger.ZhislinTrial` | 764 | Separated-electron trial functions for Zhislin’s inequality |
 
 ### `QM/Spin/`
 
@@ -455,7 +461,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-477 modules, 100598 lines.
+479 modules, 100651 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -795,11 +801,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Torus.TimeDependent.Density.Literal.Differences` | 1340 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 2 |
+| `DFT.Continuum.Torus.TimeDependent.Density.Literal.CutoffEnergyError` | 417 | Energy propagation with the cutoff error of Lemma 3.8 |
+| `DFT.Continuum.Torus.TimeDependent.Density.Literal.Differences` | 948 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 2 |
 | `DFT.Continuum.Torus.TimeDependent.Density.Literal.EllipticInterpolation` | 262 | The intermediate Sobolev exponents in Lemma 3.2 (TeX l.615) -/ |
 | `DFT.Continuum.Torus.TimeDependent.Density.Literal.EssentialPotential` | 149 | Essentially bounded potentials in Lemma 3.12 |
 | `DFT.Continuum.Torus.TimeDependent.Density.Literal.EssentialState` | 161 | Essential time bounds for the total-momentum state norm |
-| `DFT.Continuum.Torus.TimeDependent.Density.Literal.Lemma38Form` | 726 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 4: Lemma 3.8 off `H²` |
+| `DFT.Continuum.Torus.TimeDependent.Density.Literal.Lemma38Form` | 727 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 4: Lemma 3.8 off `H²` |
 | `DFT.Continuum.Torus.TimeDependent.Density.Literal.LimitEnergyContinuity` | 79 | The limiting energy in the proof of Lemma 3.12 |
 | `DFT.Continuum.Torus.TimeDependent.Density.Literal.LionsMagenes` | 161 | The Lions–Magenes energy proof of Lemma 3.10 |
 | `DFT.Continuum.Torus.TimeDependent.Density.Literal.RealExponents` | 602 | Section 3 of arXiv:2611.22942 in the paper's literal form, part 3 |
@@ -1089,7 +1096,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Genericity.Krylov` | 197 | The Krylov criterion and generic Hohenberg–Kohn (topological version) |
 | `DFT.Lattice.Genericity.NullSets` | 145 | Zero sets of polynomials are null; generic Hohenberg–Kohn (measure version) |
 | `DFT.Lattice.Genericity.SquareCertificate` | 167 | Two fermions on the square: (H*) by exact computation |
-| `DFT.Lattice.Genericity.SquarePlane` | 1065 | The plane of the two-fermion square, without a gap |
+| `DFT.Lattice.Genericity.SquarePlane` | 521 | The plane of the two-fermion square, without a gap |
+| `DFT.Lattice.Genericity.SquareSectors` | 571 | Ground states and exceptional potentials of the two-fermion square |
 
 ### `DFT/Lattice/HK/`
 
@@ -1199,4 +1207,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 170439 lines of Lean.
+Total: 170671 lines of Lean.
