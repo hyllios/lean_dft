@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.Free.Bosons
-import DFT.Continuum.Sine.Cube
+import DFT.Continuum.Line.Sine.Cube
 
 /-!
 # The potential in the sine basis

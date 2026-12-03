@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.H1.WeakNec
-import DFT.Continuum.Sine.Min
+import DFT.Continuum.Line.Sine.Min
 
 /-!
 # Hohenberg–Kohn and the Lieb functional on `H¹₀`

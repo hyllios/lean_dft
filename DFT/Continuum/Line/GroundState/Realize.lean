@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.GroundState.WeakHK
-import DFT.Continuum.Sine.Cont
-import DFT.Continuum.Sine.Exists
+import DFT.Continuum.Line.Sine.Cont
+import DFT.Continuum.Line.Sine.Exists
 
 /-!
 # Ground states in `H¹₀` for continuous potentials
@@ -20,7 +20,7 @@ kinetic energy `Σ λ_m a_m²`, exchange symmetry `τ`) is the sequence of sine 
   the walls (`isWD_smd`);
 * `serW_mem`, `cN_serW`, `kinW_serW`.
 
-With the coefficient-space minimiser for continuous potentials (`Sine/Cont`) this gives
+With the coefficient-space minimiser for continuous potentials (`Line/Sine/Cont`) this gives
 **`exists_isNGS_W_cont`**: for every continuous `v` and continuous interaction `w`, the `H¹₀`
 Hamiltonian has a normalised ground state, with no smoothness assumption.
 -/

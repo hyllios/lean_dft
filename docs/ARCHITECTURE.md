@@ -101,10 +101,10 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 
 1. `General`: Hohenberg–Kohn on a general configuration space (conditional on unique continuation), Lieb functional,
    v-representability; `General/FromLattice` (the lattice as an instance) imports `DFT/Lattice`
-2. `Box`: one particle in a box: an unconditional HK theorem, Sturm/Picone, v-representable densities
-3. `Spectral`: orbitals of `-d²/dx² + v` on an interval
+2. `Line/Box`: one particle in a box: an unconditional HK theorem, Sturm/Picone, v-representable densities
+3. `Line/Spectral`: orbitals of `-d²/dx² + v` on an interval
 4. `Line/Core`, then `Line/Free`: `N` particles on a line (configurations, chambers, `C²` calculus); free bosons and fermions
-5. `Sine`: sine-basis expansions on the cube (they use `Line/Core` and `Line/Free`)
+5. `Line/Sine`: sine-basis expansions on the cube (they use `Line/Core` and `Line/Free`)
 6. `Line/H1` → `Line/GroundState` → `Line/UCP` → `Line/Symmetry` → `Line/HK` → `Line/Applications` → `Line/KohnSham` →
    `Line/Regularity`: the `H¹₀` theory in the order it is built (state spaces and N-representability, ground states,
    unique continuation, exchange-symmetry and spin sectors, HK theorems, specific systems, Kohn–Sham and

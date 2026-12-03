@@ -212,7 +212,7 @@ the pure and ensemble ranges `B_p`, `B_e` and the functionals `F_p`, `F_e`.
 * The Lieb functional (`Continuum/General/Lieb`): `F(ρ) = sup_v (E(v) − ρ(v))` lies below the constrained search,
   gives back `E(v) = inf_ψ (F(ρ_ψ) + ρ_ψ(v))`, is convex, and has `-v` as a subgradient at a ground-state density of
   `v`; HK says this subgradient is unique up to constants (`subgrad_unique`).
-* One particle on `[0, 1]` with hard walls and a continuous potential (`Continuum/Box`): ground states exist
+* One particle on `[0, 1]` with hard walls and a continuous potential (`Continuum/Line/Box`): ground states exist
   (`exists_isGS`, by shooting and the Picone inequality), their zeros cannot accumulate, and `hk_box_complete` is HK
   with no assumption at all; `lieb_box` is the Lieb functional in the box.
 

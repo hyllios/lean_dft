@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.Core.Strong
-import DFT.Continuum.Sine.Cube
+import DFT.Continuum.Line.Sine.Cube
 
 /-!
 # States of `N` particles in the sine basis

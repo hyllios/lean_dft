@@ -14,7 +14,7 @@ pure-state `v`-representable densities are dense, in the dual norm of `C([0, 1])
 densities of finite Lieb functional, in particular among all `N`-representable densities. With
 `w = 0` this says that **Kohn–Sham `v`-representable densities are dense**.
 
-The `N = 1` proof (`Box/Diff`) used shooting. Here the converse of Hellmann–Feynman comes from
+The `N = 1` proof (`Line/Box/Diff`) used shooting. Here the converse of Hellmann–Feynman comes from
 compactness in coefficient space instead: along `v + t u`, `t → 0`, the sine coefficients of the
 ground states have bounded kinetic energy, so a subsequence converges in `ℓ²`; the limit is a
 ground state of `v`, which is unique, so the densities converge.

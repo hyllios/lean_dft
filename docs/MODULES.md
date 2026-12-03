@@ -457,19 +457,6 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 477 modules, 100747 lines.
 
-### `DFT/Continuum/Box/`
-
-| Module | Lines | Content |
-|---|---|---|
-| `DFT.Continuum.Box.Basic` | 257 | An unconditional continuum Hohenberg–Kohn theorem: one particle in a box |
-| `DFT.Continuum.Box.Dense` | 183 | Supergradient densities are dense (one particle in a box) |
-| `DFT.Continuum.Box.Diff` | 246 | v-representable densities are dense (one particle in a box) |
-| `DFT.Continuum.Box.Ground` | 387 | Ground states in the box exist |
-| `DFT.Continuum.Box.Lieb` | 68 | The Lieb functional for one particle in a box |
-| `DFT.Continuum.Box.Picone` | 268 | The Picone inequality in the box |
-| `DFT.Continuum.Box.PiconeEq` | 117 | The equality case of the Picone inequality |
-| `DFT.Continuum.Box.VRep` | 335 | `v`-representable densities of one particle in a box, exactly |
-
 ### `DFT/Continuum/Coulomb/`
 
 | Module | Lines | Content |
@@ -496,6 +483,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Applications.OneBody` | 294 | One particle on `H¹₀`: `v`-representability is that of the `C²` box |
 | `DFT.Continuum.Line.Applications.SDFT` | 325 | Spin-density functional theory on a line |
 | `DFT.Continuum.Line.Applications.TonksW` | 93 | The Tonks–Girardeau gas on `H¹₀` |
+
+### `DFT/Continuum/Line/Box/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Line.Box.Basic` | 257 | An unconditional continuum Hohenberg–Kohn theorem: one particle in a box |
+| `DFT.Continuum.Line.Box.Dense` | 183 | Supergradient densities are dense (one particle in a box) |
+| `DFT.Continuum.Line.Box.Diff` | 246 | v-representable densities are dense (one particle in a box) |
+| `DFT.Continuum.Line.Box.Ground` | 387 | Ground states in the box exist |
+| `DFT.Continuum.Line.Box.Lieb` | 68 | The Lieb functional for one particle in a box |
+| `DFT.Continuum.Line.Box.Picone` | 268 | The Picone inequality in the box |
+| `DFT.Continuum.Line.Box.PiconeEq` | 117 | The equality case of the Picone inequality |
+| `DFT.Continuum.Line.Box.VRep` | 335 | `v`-representable densities of one particle in a box, exactly |
 
 ### `DFT/Continuum/Line/Core/`
 
@@ -648,6 +648,25 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.Regularity.Kink` | 162 | A kinked density is not `v`-representable, for any number of particles |
 | `DFT.Continuum.Line.Regularity.Positive` | 506 | Interacting ground-state densities are positive |
 
+### `DFT/Continuum/Line/Sine/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Line.Sine.Coeff` | 214 | States of `N` particles in the sine basis |
+| `DFT.Continuum.Line.Sine.Cont` | 164 | Continuous potentials act boundedly on coefficient sequences |
+| `DFT.Continuum.Line.Sine.Cube` | 88 | The sine basis of the cube |
+| `DFT.Continuum.Line.Sine.Exists` | 77 | Energies and norms in sine coefficients |
+| `DFT.Continuum.Line.Sine.Form` | 226 | The potential acting on coefficient sequences |
+| `DFT.Continuum.Line.Sine.Kernel` | 32 | The potential in the sine basis |
+| `DFT.Continuum.Line.Sine.Min` | 333 | A minimiser in coefficient space |
+| `DFT.Continuum.Line.Sine.OneD` | 227 | The sine basis of `L²(0, 1)` |
+
+### `DFT/Continuum/Line/Spectral/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Line.Spectral.Orbitals` | 87 | Orthonormal eigenfunctions and the one-particle bound in the box |
+
 ### `DFT/Continuum/Line/Symmetry/`
 
 | Module | Lines | Content |
@@ -673,25 +692,6 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.UCP.LogEst` | 350 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.UCP.Translate` | 165 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.UCP.ZeroSet` | 566 | The zero set of a nonnegative ground state is translation invariant |
-
-### `DFT/Continuum/Sine/`
-
-| Module | Lines | Content |
-|---|---|---|
-| `DFT.Continuum.Sine.Coeff` | 214 | States of `N` particles in the sine basis |
-| `DFT.Continuum.Sine.Cont` | 164 | Continuous potentials act boundedly on coefficient sequences |
-| `DFT.Continuum.Sine.Cube` | 88 | The sine basis of the cube |
-| `DFT.Continuum.Sine.Exists` | 77 | Energies and norms in sine coefficients |
-| `DFT.Continuum.Sine.Form` | 226 | The potential acting on coefficient sequences |
-| `DFT.Continuum.Sine.Kernel` | 32 | The potential in the sine basis |
-| `DFT.Continuum.Sine.Min` | 333 | A minimiser in coefficient space |
-| `DFT.Continuum.Sine.OneD` | 227 | The sine basis of `L²(0, 1)` |
-
-### `DFT/Continuum/Spectral/`
-
-| Module | Lines | Content |
-|---|---|---|
-| `DFT.Continuum.Spectral.Orbitals` | 87 | Orthonormal eigenfunctions and the one-particle bound in the box |
 
 ### `DFT/Continuum/Torus/TDDFT/`
 

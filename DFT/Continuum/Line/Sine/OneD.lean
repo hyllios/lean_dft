@@ -11,7 +11,7 @@ import ForMathlib.Analysis.SturmLiouville.Expand
 The functions `sₖ(x) = √2 sin(πkx)`, `k ≥ 1`, are orthonormal and complete in `L²(0, 1)`.
 
 Orthonormality is the integral `∫₀¹ cos(πjx) dx = [j = 0]` for integers `j`. Completeness comes from
-the eigenbasis of the Green operator of `-d²/dx²` (`Continuum/Spectral`). Every eigenfunction solves
+the eigenbasis of the Green operator of `-d²/dx²` (`Continuum/Line/Spectral`). Every eigenfunction solves
 `g'' = -ω² g` with `g(0) = g(1) = 0`, and two Wronskians, with `sin(ωx)` and with `cos(ωx)`,
 show that `g` is a multiple of `sin(ωx)`, so `ω = πk`. A function orthogonal to every sine is
 therefore orthogonal to every eigenvector, hence zero.

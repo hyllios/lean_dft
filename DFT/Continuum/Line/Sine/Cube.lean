@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import Mathlib.MeasureTheory.Integral.Pi
-import DFT.Continuum.Sine.OneD
+import DFT.Continuum.Line.Sine.OneD
 import ForMathlib.MeasureTheory.UnitCube
 
 /-!

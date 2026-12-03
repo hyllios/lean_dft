@@ -3,13 +3,13 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import DFT.Continuum.Box.Dense
+import DFT.Continuum.Line.Box.Dense
 
 /-!
 # v-representable densities are dense (one particle in a box)
 
 The converse of the Hellmann–Feynman inequality: every supergradient of the ground-state energy
-`E` at `v` is the density of the ground state of `v`. With Brøndsted–Rockafellar (`Box/Dense`),
+`E` at `v` is the density of the ground state of `v`. With Brøndsted–Rockafellar (`Line/Box/Dense`),
 pure v-representable densities are dense, in the dual norm of `C([0, 1])`, among all densities of
 finite Lieb functional.
 

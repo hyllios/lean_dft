@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import DFT.Continuum.Box.Picone
+import DFT.Continuum.Line.Box.Picone
 
 /-!
 # The equality case of the Picone inequality
@@ -15,7 +15,7 @@ On `[a, b] ⊂ (0, 1)`, `∫_a^b (φ'² + W φ²) = F(b) - F(a) + ∫_a^b R` wit
 `R = (φ' ψ - φ ψ')² / ψ² ≥ 0`. Along `[a, 1 - a]` the left side minus the boundary terms tends to
 `∫₀¹ (φ'² + W φ²) = 0`, so `∫_a^b R = 0` on every interior interval, `R = 0` on `(0, 1)`, and
 `(φ/ψ)' = 0` there. The identity and the limit (`picone_interior_eq`, `picone_tendsto`) are in
-`DFT.Continuum.Box.Picone`.
+`DFT.Continuum.Line.Box.Picone`.
 
 * `picone_eq`: the equality case.
 -/

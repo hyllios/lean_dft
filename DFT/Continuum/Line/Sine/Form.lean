@@ -4,14 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import Mathlib.Analysis.MeanInequalities
-import DFT.Continuum.Sine.Coeff
-import DFT.Continuum.Sine.Kernel
+import DFT.Continuum.Line.Sine.Coeff
+import DFT.Continuum.Line.Sine.Kernel
 
 /-!
 # The potential acting on coefficient sequences
 
 * `Kc`: the action `(Kc)_{m'} = Σ_m K(m', m) c_m` of the kernel; `Bf c d = Σ c (Kd)`;
-* `KBd V C`: an `ℓ²` bound for the kernel (from continuity, `Sine/Cont`), and the consequences
+* `KBd V C`: an `ℓ²` bound for the kernel (from continuity, `Line/Sine/Cont`), and the consequences
   `KBd.Kc_add`, `KBd.Bf_sq_le`, `KBd.Bf_sub_left`, `KBd.Bf_sub_right`;
 * `Kc_cN`, `Bf_cN`: for continuous `φ`, the coefficients of `Vφ` and `∫ V φ²`;
 * `InS`, `Kc_InS`, `cN_InS`: sequences of a symmetry type.
@@ -109,7 +109,7 @@ lemma tsum_mul_sq_le_real {c d : (Fin (n + 1) → ℕ) → ℝ} (hc : Summable f
 /-! ### An abstract `ℓ²` bound for the kernel -/
 
 /-- **An `ℓ²` bound for the kernel**: its rows pair with `ℓ²` sequences, and `‖Kc‖² ≤ C ‖c‖²`.
-It follows from continuity (`Sine/Cont`, `kBd_of_continuous`). -/
+It follows from continuity (`Line/Sine/Cont`, `kBd_of_continuous`). -/
 structure KBd (V : Cfg n → ℝ) (C : ℝ) : Prop where
   nonneg : 0 ≤ C
   row : ∀ {c : (Fin (n + 1) → ℕ) → ℝ}, Summable (fun m => c m ^ 2) →

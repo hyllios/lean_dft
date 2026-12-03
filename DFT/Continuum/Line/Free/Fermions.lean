@@ -5,7 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import DFT.Continuum.Line.Core.Pauli
 import DFT.Continuum.Line.Free.Bosons
-import DFT.Continuum.Spectral.Orbitals
+import DFT.Continuum.Line.Spectral.Orbitals
 
 /-!
 # Free fermions on a line: ground states exist

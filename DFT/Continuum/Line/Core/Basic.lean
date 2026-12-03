@@ -6,7 +6,7 @@ Authors: Miguel A. L. Marques
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.GroupTheory.Perm.Sign
-import DFT.Continuum.Box.Basic
+import DFT.Continuum.Line.Box.Basic
 
 /-!
 # `N` particles on a line

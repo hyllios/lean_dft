@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import DFT.Continuum.Box.Ground
+import DFT.Continuum.Line.Box.Ground
 import DFT.Continuum.General.Lieb
 import DFT.Continuum.Line.Core.Strong
 
@@ -11,7 +11,7 @@ import DFT.Continuum.Line.Core.Strong
 # Free bosons on a line: ground states exist
 
 For `n + 1` non-interacting bosons on `[0, 1]` with a continuous potential `v`, let `ψ₀` be the
-one-particle ground state (energy `E₀`, from `Continuum/Box/Ground`). Then
+one-particle ground state (energy `E₀`, from `Continuum/Line/Box/Ground`). Then
 `Ψ(x) = ψ₀(x₀) ⋯ ψ₀(xₙ)` is an `(n + 1)`-boson ground state.
 
 * `Q_slices`: the energy above `(n + 1) E` is a sum over coordinates of one-particle slice

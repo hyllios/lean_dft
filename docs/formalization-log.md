@@ -155,11 +155,11 @@ infrastructure) → B6 (pure algebra) → B2/B3 → B4 → B5 → B7. Each miles
 Goal: `∃ Φ, IsGS (setting τ n w hw) v Φ` when `V(x) = Σₖ v(xₖ) + w(x)` is a cosine series
 `Σ_l β_l Π_j cos(π l_j x_j)` with `Σ (1+|l|)^s |β_l| < ∞` for all `s` (even 2-periodic extension smooth).
 Work in the sine basis `s_m(x) = Π_j √2 sin(π k_j x_j)`, `k = m + 1`, of `L²(cube)`.
-- S1 `Sine/OneD`: 1D sines orthonormal, complete in `L²(0,1)` (each eigenfunction of the W = 0 Green
+- S1 `Line/Sine/OneD`: 1D sines orthonormal, complete in `L²(0,1)` (each eigenfunction of the W = 0 Green
   operator is a multiple of a sine, via two Wronskians).
-- S2 `Sine/Cube`: products orthonormal and complete in `L²(cube)` (induction on N with Fubini).
-- S3 `Sine/Coeff`: for `φ ∈ Dom`, `∫|∇φ|² = Σ π²|k|² c_m²` and `⟨φ,Vφ⟩` through the basis.
-- S4 `Sine/Min`: direct method in coefficient space within the (anti)symmetric subspace; minimiser,
+- S2 `Line/Sine/Cube`: products orthonormal and complete in `L²(cube)` (induction on N with Fubini).
+- S3 `Line/Sine/Coeff`: for `φ ∈ Dom`, `∫|∇φ|² = Σ π²|k|² c_m²` and `⟨φ,Vφ⟩` through the basis.
+- S4 `Line/Sine/Min`: direct method in coefficient space within the (anti)symmetric subspace; minimiser,
   Euler–Lagrange `π²|k|² c + Kc = E c` (K commutes with relabelling).
 - S5 `Sine/Potential`: kernel `K(m',m) = Σ_l β_l Π_j κ(k'_j,l_j,k_j)`, `κ ≠ 0 ⇒ k' ≤ k + l`; Schur bound
   in weighted ℓ² (in ℝ≥0∞).
@@ -167,15 +167,15 @@ Work in the sine basis `s_m(x) = Π_j √2 sin(π k_j x_j)`, `k = m + 1`, of `L�
   the series is C², vanishes on faces, has the right symmetry and coefficients ⇒ ground state.
 - S7 `Line/Exists`: unconditional HK and Lieb for interacting bosons and fermions in this class.
 Status (2026-11-21): S1–S7 done, uncommitted. All files below build.
-- DONE S1 `Sine/OneD`: sines orthonormal, complete (`sn_complete`), Hilbert basis `sb`, `parseval1`.
-- DONE S2 `Sine/Cube`: `smd`, `smd_orthonormal`, `parseval` (ℝ≥0∞, induction on d), `hasSum_sq_cube`,
+- DONE S1 `Line/Sine/OneD`: sines orthonormal, complete (`sn_complete`), Hilbert basis `sb`, `parseval1`.
+- DONE S2 `Line/Sine/Cube`: `smd`, `smd_orthonormal`, `parseval` (ℝ≥0∞, induction on d), `hasSum_sq_cube`,
   `hasSum_pair_cube`.
-- DONE S3 `Sine/Coeff`: `muN_eq`, `dkk_smd`, `ibpN'`, `cN_lap`, `hasSum_kin`, `pmI`, `cN_pm`.
-- DONE S5 `Sine/Kernel`, `Sine/Schur`, `Sine/Form`: `kap_eq`, `abs_kap_le`, `Ker_eq`, `abs_Ker_le`;
+- DONE S3 `Line/Sine/Coeff`: `muN_eq`, `dkk_smd`, `ibpN'`, `cN_lap`, `hasSum_kin`, `pmI`, `cN_pm`.
+- DONE S5 `Line/Sine/Kernel`, `Sine/Schur`, `Line/Sine/Form`: `kap_eq`, `abs_kap_le`, `Ker_eq`, `abs_Ker_le`;
   `tsum_mul_sq_le`, `tsum_mul_le_sq`, `schur`, `tsum_pi_prod`, `tsum_adm_le(')`, `wt_le`;
   `nw_Kc_le` (weighted Schur bound), `summable_Ker_mul`, `tsum_Kc_sq_le`, `Kc_add`, `Kc_smul`,
   `Bf`, `Bf_sq_le`, `Bf_sub_left/right`, `Kc_cN`, `Bf_cN` (= ∫ V φ²), `Ker_pm`, `Kc_InS`, `cN_InS`.
-- DONE S4 `Sine/Min` (2026-11-21): `lam`, `Dir`, `Adm`, `Fn`, `E0`, `Fn_ge`; direct method with
+- DONE S4 `Line/Sine/Min` (2026-11-21): `lam`, `Dir`, `Adm`, `Fn`, `E0`, `Fn_ge`; direct method with
   `box K` (= `piFinset (range K)`), `out K`, `lam_ge` (λ ≥ K+1 outside), `tail_le`, `lim_sum_le`,
   `sum_box_ge`, `tendsto_l2`, `abs_Bf_sub_le` ⇒ **`exists_min`** (needs `∃ c, Adm τ c`). Euler–Lagrange:
   `Dir_add`, `Fn_add_smul`, `tsum_sq_add_smul`, `Bf_comm_of_fin` (finite support), test direction =
@@ -189,7 +189,7 @@ Status (2026-11-21): S1–S7 done, uncommitted. All files below build.
   `Dc n i (1+πW)^{i(n+1)}`); `ser c x = Σ' c_m smd m x`, **`contDiff_ser`** (`contDiff_tsum`),
   `ser_pm`, `ser_face`, `ser_mem`, **`cN_ser`** (`integral_tsum_of_summable_integral_norm`);
   **`ser_min`**: the minimiser `a` gives `ser a ∈ Dom τ n` with `cN (ser a) = a`.
-- DONE S7 `Sine/Exists` (2026-11-21): `hasSum_ip`, `ip_eq_tsum`, `Dir_cN`, **`Q_eq_Fn`** (energy of
+- DONE S7 `Line/Sine/Exists` (2026-11-21): `hasSum_ip`, `ip_eq_tsum`, `Dir_cN`, **`Q_eq_Fn`** (energy of
   `φ ∈ Dom` = `Fn (LN v + w) (cN φ)`), `exists_dom_pos` (from `prodS_isGS` / `slater_isGS`),
   `exists_adm`; **`exists_isGS_line`**, `exists_isNGS_line`, **`hk_line_sine`**, **`lieb_line_sine`**:
   unconditional HK and Lieb for interacting bosons/fermions with `w` relabelling invariant and
@@ -283,7 +283,7 @@ Status (2026-11-21): S1–S7 done, uncommitted. All files below build.
   **`exists_isGS_W`**, **`exists_unique_gs_W`** (a.e. up to a constant), **`hk_line_W`**,
   **`lieb_line_W`**. (`tendsto_abs_sq_trunc` factored out of `Line/WeakNec`.)
 - DONE (2026-11-21) **Lieb–Mattis on a line** (spatial form).
-  - Refactor: `Sine/Form` `SymT n` (relabelling set `G` + character `χ`), `Stat.toSym`; `InS`,
+  - Refactor: `Line/Sine/Form` `SymT n` (relabelling set `G` + character `χ`), `Stat.toSym`; `InS`,
     `Dir`, `Adm`, `E0`, `exists_min`, `euler_lagrange`, `ser_pm` generic in `SymT`;
     `ibpN0`, `cN_lap0`, `hasSum_kin0` (only `C²` + walls); `pmI_pmI`, `pmI_one` moved to Coeff.
   - `Line/Young`: `DomS s`, `settingS s`, Young subgroup `YG a`, `ymix a` (antisymmetric within
@@ -350,7 +350,7 @@ Status (2026-11-21): S1–S7 done, uncommitted. All files below build.
     continuous v), **`tentDens_not_vrep`** (N·12min(x,1−x)²: H¹₀-N-rep, not v-rep on H¹₀ for smooth V).
   - Caveat: on H¹₀ with merely continuous v, GS regularity is not proven, so H¹₀ statements carry the
     smooth-V hypothesis. Next: item 3 (exact N=1 characterisation), item 4 (density of v-rep).
-- DONE (2026-11-23) `Box/VRep`: item 3, exact N=1 characterisation (box, C² states, continuous v).
+- DONE (2026-11-23) `Line/Box/VRep`: item 3, exact N=1 characterisation (box, C² states, continuous v).
   - `BoxRep g q`: g ∈ Dom, g > 0 on (0,1), ∫g² = 1, g'' = q g on (0,1).
   - `estar_eq_zero` (Wronskian g ψ' − g' ψ with the shooting GS ψ of q: E*·∫gψ = 0),
     `isGS_of_boxRep` (g is a GS of q, energy 0), **`pureVRep_box_iff`** (⇒ via `picone_eq`).
@@ -362,10 +362,10 @@ Status (2026-11-21): S1–S7 done, uncommitted. All files below build.
     none), `exists_minorant_of_ge_neg_norm` (Hahn–Banach via `geometric_hahn_banach_open`),
     **`exists_supergrad_near`** (concave usc E on a Banach space, sup(E−ρ) < ∞ ⇒ supergradient
     within η of ρ in the dual norm).
-  - `Box/Dense`: `gsEr` (real GS energy, `gsE_eq`), `densL` (density as a functional, norm ≤ 1),
+  - `Line/Box/Dense`: `gsEr` (real GS energy, `gsE_eq`), `densL` (density as a functional, norm ≤ 1),
     `gsEr_concave`, `gsEr_lipschitz` (1-Lipschitz in sup norm), `supergrad_of_isNGS`
     (Hellmann–Feynman), `liebF_of_supergrad`, **`dense_supergrad`**, `dense_supergrad_of_nst`.
-- DONE (2026-11-23) item 4b `Box/Diff`: converse Hellmann–Feynman, so v-rep densities are dense.
+- DONE (2026-11-23) item 4b `Line/Box/Diff`: converse Hellmann–Feynman, so v-rep densities are dense.
   - No spectral gap needed: GS = shooting solution; `estar_eq_gsEr` (E* = E, so E* 1-Lipschitz),
     `fsh_close` (Gronwall via `sol_dist_le`: |ψ_{E*(v')} − ψ_{E*(v)}| ≤ C‖v'−v‖ on [0,1]),
     `tendsto_Nsh` (∫ h ψ² continuous along v + t u), `exists_gsN` (normalised GS, density
@@ -378,9 +378,9 @@ Status (2026-11-21): S1–S7 done, uncommitted. All files below build.
   - Gap: existence (`exists_min`) and H¹₀ regularity (`gsW_ae_eq`) needed the summable kernel bound
     `kernel_of_smooth` (V ∈ C^{2N}). Note: for N ≥ 2 and merely continuous V, ground states need not
     be C², so the right target is existence in `settingW` (H¹₀).
-  - Step 1 DONE: `Sine/Form` `KBd V C` (abstract ℓ² kernel bound) + `kBd_of_kernel`; `Sine/Min`
+  - Step 1 DONE: `Line/Sine/Form` `KBd V C` (abstract ℓ² kernel bound) + `kBd_of_kernel`; `Line/Sine/Min`
     energy/minimiser sections now in `namespace KBd` (`KBd.exists_min`, `KBd.euler_lagrange`, …),
-    old names kept as wrappers (no caller changes). `Sine/Cont`: **`kBd_of_continuous`** (C = B²,
+    old names kept as wrappers (no caller changes). `Line/Sine/Cont`: **`kBd_of_continuous`** (C = B²,
     Parseval + finite truncation + `lim_sum_le`), **`exists_min_cont`**, `euler_lagrange_cont`.
   - Step 2 DONE: `Line/Realize`: `orth_series` (orthonormal series in a Hilbert space: sum,
     coefficients, Parseval), `isWD_of_C2` (IBP for C² functions vanishing on the walls), `dk_smd`,
@@ -568,7 +568,7 @@ Recommended order: N5, then N6 (or N1/N2 first as quick wins).
 ## Cleanup (2026-11-23)
 - Duplicates: one `SturmLiouville.integral_mu1` (was three copies), `sgn_mul_self'` removed, unused
   `ladder_Sp`/`ladder_Sm` removed, kernel-bound copies of `Kc_add`/`Bf_sub_left/right` and the
-  Sine/Min wrappers removed (callers use `kBd_of_kernel`), `Gk_test` derived from `Gk_src`.
+  Line/Sine/Min wrappers removed (callers use `kBd_of_kernel`), `Gk_test` derived from `Gk_src`.
 - Fermion UCP chain retired: fermions are Young symmetry with a = N (`DomW_fer_eq`,
   `isGS_fer_Y`), so `gs_ne_zero_W_fer`/`ucpW_fer` now follow from `gs_ne_zero_WY` (in
   `Line/UcpY`). Deleted `Line/ChamberGS`, `Line/FerGS`, `Line/FerLog`, `Line/UcpFer` and the
@@ -636,7 +636,7 @@ C²-density facts (`gs_density`, `contDiff_rhoN`, `rhoN_pos`, `not_pureDens_of_*
 - E DONE (deletion of the smooth-V code). Removed `Line/{LiebMattis, LiebMattisSign,
   LiebMattisSpin, LiebMattisTotal, YoungPos, YoungSign}` and `Sine/{Decay, General, Mirror, Mixed,
   Regular, Schur}`. Trimmed `WeakHK`, `Young`, `VRep`, `HardCore`, `SpinWeak`, `SpinAlg`,
-  `Sine/Exists` (cosine class), `Sine/Form` (kernel-bound route) and `Sine/Kernel` to what the
+  `Line/Sine/Exists` (cosine class), `Line/Sine/Form` (kernel-bound route) and `Line/Sine/Kernel` to what the
   continuous-V results use. Dropped with them the C² facts about smooth-V ground states (positive
   C² densities, explicit non-v-representable densities). Superseded by `exists_unique_gs_W_cont`,
   `ensVRep_iff_W_cont`, `exists_unique_gs_hcW`, `lieb_mattis_W`, `lieb_mattis_total_W_cont`.
@@ -646,7 +646,7 @@ C²-density facts (`gs_density`, `contDiff_rhoN`, `rhoN_pos`, `not_pureDens_of_*
   C² HK/Lieb/nondegeneracy). Trimmed `HardCore` to Girardeau's map (`gA`, `mulA`, `mu_collision`,
   `ae_injective`), `Chamber` (smooth sign `Sgn`, cutoff `chi` removed), `SpinBridge`/`SpinStates`
   (C² spin bridge `D0`, `BQ`, `Bip`, `lift`, `sector_reduce` removed), `Strong`/`YoungStrong`
-  (`strong_eq_line`, `strong_eq_Y`), `Basic` (`hk_line_of_ucp`, `sep_line`), `Sine/Min`/`Cont`
+  (`strong_eq_line`, `strong_eq_Y`), `Basic` (`hk_line_of_ucp`, `sep_line`), `Line/Sine/Min`/`Cont`
   (coefficient Euler–Lagrange), `Free`/`FreeFermions` (w = 0 HK/Lieb special cases). New
   `Line/TonksW`: `isGS_W_of_isGS` (C² ground states are H¹₀ ground states) and
   **`tonks_girardeau_W`**. Found with a declaration-level reachability script from the H¹₀ results
@@ -685,7 +685,7 @@ C²-density facts (`gs_density`, `contDiff_rhoN`, `rhoN_pos`, `not_pureDens_of_*
   v + t u up to a subsequence: coefficients converge in ℓ², limit is the unique GS),
   **`supergrad_eqW`** (converse Hellmann–Feynman, no spectral gap, no shooting),
   **`dense_pureVRepW`**, `dense_pureVRepW_of_nst`, **`ks_dense`** (w = 0). Standard axioms.
-  Blueprint `thm:line_dense`. Box/Diff could now be rederived from this for n = 0.
+  Blueprint `thm:line_dense`. Line/Box/Diff could now be rederived from this for n = 0.
 - K DONE (non-v-rep densities dense). `Line/NotVRepDense`: `cutoff` (smoothTransition),
   `exists_nonvrep_near` (√ρ · cutoff vanishing on [1−ε,1], renormalised; L¹ error by dominated
   convergence), **`nonvrep_dense`**, **`vrep_nonvrep_dense`**, **`ks_vrep_nonvrep_dense`**.

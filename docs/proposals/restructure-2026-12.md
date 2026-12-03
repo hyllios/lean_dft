@@ -1,6 +1,6 @@
 # Proposal: file structure and readability (2026-12-01)
 
-Status: **stage 2 complete (2026-12-03).** The remaining stages are proposed.
+Status: **stages 2 and 3 complete (2026-12-03).** The remaining stages are proposed.
 Paths are relative to the repository root unless a section says otherwise.
 
 ## 0. Rules for the whole refactor
@@ -101,8 +101,8 @@ The lattice list in `docs/ARCHITECTURE.md` records `Genericity` at item 4 and `G
 
 ## 3. Stage 3: one-dimensional continuum material under `Line`
 
-`Box`, `Spectral` and `Sine` all work on `[0, 1]` or `[0, 1]^N` and are used only by `Line` (and by each other).
-`General`, `Line`, `Torus` and `Coulomb` then describe the geometry, and `Continuum/` has four folders instead of seven.
+Completed 2026-12-03. The 17 modules for the interval `[0, 1]` and its Cartesian powers now live under `Line/`.
+The four top-level continuum folders are `General/`, `Line/`, `Torus/` and `Coulomb/`.
 
 | Old (`DFT/Continuum/`) | New (`DFT/Continuum/`) |
 |---|---|
@@ -110,9 +110,7 @@ The lattice list in `docs/ARCHITECTURE.md` records `Genericity` at item 4 and `G
 | `Spectral/Orbitals` | `Line/Spectral/Orbitals` |
 | `Sine/*` (8 files) | `Line/Sine/*` (same file names) |
 
-Unchanged: `General/`, `Coulomb/` (one file today, but F4 Tier 2 will add more), `Torus/`.
-`ARCHITECTURE.md`: items 2, 3 and 5 of the continuum list become `Line/Box`, `Line/Spectral` and `Line/Sine`, in
-the same positions.
+The continuum list in `docs/ARCHITECTURE.md` records `Line/Box`, `Line/Spectral` and `Line/Sine` at items 2, 3 and 5.
 
 ## 4. Stage 4: `scripts/`
 

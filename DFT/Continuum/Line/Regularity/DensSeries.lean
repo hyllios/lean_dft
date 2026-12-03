@@ -5,7 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import Mathlib.Analysis.PSeries
 import DFT.Continuum.Line.H1.WeakRep
-import DFT.Continuum.Sine.Min
+import DFT.Continuum.Line.Sine.Min
 
 /-!
 # The density profile of a coefficient sequence

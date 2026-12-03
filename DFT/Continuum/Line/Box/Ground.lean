@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import ForMathlib.Analysis.SturmLiouville.Extend
-import DFT.Continuum.Box.Picone
+import DFT.Continuum.Line.Box.Picone
 import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
 import ForMathlib.Analysis.SturmLiouville.Kernel
@@ -25,7 +25,7 @@ dependence on `E`:
 * `star_one`: `ψ_{E*}(1) = 0` (otherwise slightly larger `E` would still be positive);
 * `star_d1`: `ψ'_{E*}(1) < 0`.
 
-The Picone inequality (`Continuum/Box/Picone`) then shows that no state has lower energy than `E*`,
+The Picone inequality (`Continuum/Line/Box/Picone`) then shows that no state has lower energy than `E*`,
 and a
 cutoff (`SturmLiouville/Extend`) makes `ψ_{E*}` a `C²` function on `ℝ`.
 
