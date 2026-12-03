@@ -11,8 +11,9 @@ import QM.Finite.GibbsVariational
 
 ## Main results
 
-* `matsubaraGreen_sub_beta` and `tendsto_matsubaraGreen_nhdsLT_zero` give the
-  thermal boundary condition and the left-hand value at the equal-time jump.
+* `matsubaraGreen_sub_beta`, `tendsto_matsubaraGreen_nhdsLT_zero`, `matsubaraGreen_zero`, and
+  `tendsto_matsubaraGreen_jump` give the thermal boundary condition, left-hand limit, and
+  equal-time jump `G(0) - G(0⁻) = -(⟨AB⟩ - ζ⟨BA⟩)`.
 * `matsubaraTransform_eq_sum` gives the Lehmann formula at nonzero Matsubara frequencies.
   Its leading moment is `tendsto_mul_matsubaraTransform`.
 * `tendsto_sum_inv_fermionFreq` and `tendsto_sum_matsubaraTransform` evaluate the
@@ -87,6 +88,21 @@ theorem tendsto_matsubaraGreen_nhdsLT_zero (hK : K.IsHermitian) (β : ℝ) (ζ :
   · simpa [heisIm_zero, Matrix.mul_assoc] using hc.continuousAt.continuousWithinAt
       (s := Set.Iio 0) (x := 0) |>.tendsto
 
+/-- Equal-time value `G(0) = -⟨A B⟩` (the `τ ≥ 0` branch). -/
+lemma matsubaraGreen_zero (K : Matrix d d ℂ) (β : ℝ) (ζ : ℂ) (A B : Matrix d d ℂ) :
+    matsubaraGreen K β ζ A B 0 = -trace (gibbs K β * (A * B)) := by
+  simp [matsubaraGreen, heisIm_zero, Matrix.mul_assoc]
+
+/-- The jump at `τ = 0`: `G(0) - G(0⁻) = -(⟨A B⟩ - ζ ⟨B A⟩)`. -/
+theorem tendsto_matsubaraGreen_jump (hK : K.IsHermitian) (β : ℝ) (ζ : ℂ) (A B : Matrix d d ℂ) :
+    Tendsto (fun τ => matsubaraGreen K β ζ A B 0 - matsubaraGreen K β ζ A B τ) (𝓝[<] 0)
+      (𝓝 (-(trace (gibbs K β * (A * B)) - ζ * trace (gibbs K β * (B * A))))) := by
+  have h := (tendsto_const_nhds (x := -trace (gibbs K β * (A * B)))).sub
+    (tendsto_matsubaraGreen_nhdsLT_zero hK β ζ A B)
+  have hlim : -trace (gibbs K β * (A * B)) - -(ζ * trace (gibbs K β * (B * A))) =
+      -(trace (gibbs K β * (A * B)) - ζ * trace (gibbs K β * (B * A))) := by ring
+  simpa only [matsubaraGreen_zero, hlim] using h
+
 /-- A fermionic frequency acquires phase −1 over one thermal interval. -/
 theorem cexp_fermionFreq {β : ℝ} (hβ : β ≠ 0) (n : ℤ) :
     Complex.exp (I * fermionFreq β n * β) = -1 := by
@@ -104,6 +120,24 @@ theorem cexp_bosonFreq {β : ℝ} (hβ : β ≠ 0) (n : ℤ) :
     unfold bosonFreq
     push_cast
     field_simp [ofReal_ne_zero.mpr hβ], exp_int_mul_two_pi_mul_I]
+
+/-- Every fermionic Matsubara frequency is nonzero when `β ≠ 0`. -/
+lemma fermionFreq_ne_zero {β : ℝ} (hβ : β ≠ 0) (n : ℤ) : fermionFreq β n ≠ 0 := by
+  apply div_ne_zero _ hβ
+  apply mul_ne_zero _ Real.pi_ne_zero
+  exact_mod_cast (show 2 * n + 1 ≠ 0 by omega)
+
+/-- Fermionic frequency pairing symmetry: `ω_{-n-1} = -ω_n`. -/
+lemma fermionFreq_neg_sub_one (β : ℝ) (n : ℤ) : fermionFreq β (-n - 1) = -fermionFreq β n := by
+  simp only [fermionFreq]
+  push_cast
+  ring
+
+/-- Bosonic frequency negation symmetry: `ν_{-n} = -ν_n`. -/
+lemma bosonFreq_neg (β : ℝ) (n : ℤ) : bosonFreq β (-n) = -bosonFreq β n := by
+  simp only [bosonFreq]
+  push_cast
+  ring
 
 section Spectral
 
@@ -302,11 +336,6 @@ theorem tendsto_sum_inv_fermionFreq {β : ℝ} (hβ : 0 < β) (ε : ℝ) :
   ring_nf
   simp [I_sq, add_comm]
 
-private lemma fermionFreq_ne_zero {β : ℝ} (hβ : 0 < β) (n : ℤ) : fermionFreq β n ≠ 0 := by
-  apply div_ne_zero _ hβ.ne'
-  apply mul_ne_zero _ Real.pi_ne_zero
-  exact_mod_cast (show 2 * n + 1 ≠ 0 by omega)
-
 /-- The symmetric fermionic sum gives the midpoint of the equal-time jump. -/
 theorem tendsto_sum_matsubaraTransform (hK : K.IsHermitian) {β : ℝ} (hβ : 0 < β)
     (A B : Matrix d d ℂ) :
@@ -323,7 +352,7 @@ theorem tendsto_sum_matsubaraTransform (hK : K.IsHermitian) {β : ℝ} (hβ : 0 
   have hM (n : ℤ) : matsubaraTransform K β (-1) A B (fermionFreq β n) =
       ∑ k, ∑ l, a k l * (I * fermionFreq β n - (Δ k l : ℂ))⁻¹ := by
     rw [matsubaraTransform_eq_sum hK b hb hβ (cexp_fermionFreq hβ.ne' n)
-      (fermionFreq_ne_zero hβ n)]
+      (fermionFreq_ne_zero hβ.ne' n)]
     simp only [a, prob, elem, Δ, E, ofReal_sub, neg_one_mul, sub_neg_eq_add, div_eq_mul_inv]
   have hs (N : ℕ) : (β : ℂ)⁻¹ * ∑ n ∈ Finset.Ico (-(N : ℤ)) N,
       matsubaraTransform K β (-1) A B (fermionFreq β n) = ∑ k, ∑ l, a k l * S N (Δ k l) := by

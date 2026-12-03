@@ -109,6 +109,9 @@ theory and Green's functions):
   states (for every Hermitian `γ`, see `docs/SURPRISES.md`).
 * `lieb_variational`, `exists_hf_minimizer`, `hf_aufbau` (`QM/ManyBody/HartreeFock{,Aufbau}`): Lieb's variational
   principle, existence of Hartree–Fock minimisers, and no unfilled shells.
+* `matsubaraGreen_sub_beta`, `tendsto_sum_matsubaraTransform`, `matsubaraTransform_eq_greenState`
+  (`QM/Finite/Matsubara`, `QM/Green/Matsubara`): finite-dimensional Matsubara formalism (KMS (anti)periodicity,
+  Lehmann representation, fermionic Matsubara sums, and continuation `G^M(iω_n) = G^R(μ + iω_n)`).
 
 ### Part II: DFT on lattices
 
