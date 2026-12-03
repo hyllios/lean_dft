@@ -267,7 +267,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-136 modules, 44003 lines.
+137 modules, 44170 lines.
 
 ### `QM/`
 
@@ -340,6 +340,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.SelfEnergy` | 368 | The self-energy and its Herglotz property |
 | `QM.Green.Spectral` | 117 | The spectral function |
 | `QM.Green.Thermal` | 374 | Thermal Green's functions and a Mermin-type uniqueness theorem |
+| `QM.Green.TrialEnergy` | 167 | A fixed-interaction minimum principle for the exact Green's function |
 | `QM.Green.TwoMode` | 1320 | Two modes: the Hubbard atom |
 | `QM.Green.TwoModeComplete` | 371 | The complete N-representable set of two modes |
 | `QM.Green.TwoModeEnsemble` | 241 | Two modes: what representability allows a self-energy to do |
@@ -1106,4 +1107,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 170119 lines of Lean.
+Total: 170286 lines of Lean.

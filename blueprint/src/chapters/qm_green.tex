@@ -699,6 +699,40 @@
   Adding the two terms and dividing by two gives $E_0$.
 \end{proof}
 
+\begin{theorem}[Fixed-interaction minimum principle for the exact Green's function]
+  \label{thm:green-trial-energy}
+  % Approved by Miguel 2026-12-03.
+  \lean{QM.Green.spectralMoment, QM.Green.spectralMoment_eq_sum, QM.Green.trialEnergy,
+    QM.Green.IsGappedGroundGreen, QM.Green.trialEnergy_eq_ground_add_trace,
+    QM.Green.trialEnergy_eq_expectation, QM.Green.trialEnergy_eq_of_gaps,
+    QM.Green.groundEnergy_le_trialEnergy, QM.Green.trialEnergy_self, QM.Green.isLeast_trialEnergy}\leanok
+  \uses{thm:galitskii-migdal,thm:green-fixed-w-hk}
+  Fix $V$, particle number $N$, and target Hamiltonian $H[h]=\widehat h+\widehat V$.
+  Let $G$ come from a normalized $N$-particle ground state $\Psi'$ of $H[h']$ with a
+  chemical potential $\mu$ in its gap. Write $D=\sum_{\omega<\mu}A_\omega$,
+  $K=\sum_{\omega<\mu}\omega A_\omega$ and $M_1=\sum_\omega\omega A_\omega$
+  for the moments of its spectral weights. Then $D$ is the usual one-body density
+  operator and $h'=M_1-\Sigma_{\rm HF}[D]$. The trial energy
+  \[
+    \mathcal E_h[G]=\tfrac12\operatorname{Re}\operatorname{tr}(K+h'D)
+      +\operatorname{Re}\operatorname{tr}((h-h')D)
+    =E_0(h')+\operatorname{Re}\operatorname{tr}((h-h')D)
+    =\langle\Psi'|H[h]|\Psi'\rangle
+  \]
+  bounds $E_0(h)$ from above. If the target ground state also has a gap, its Green's
+  function attains the minimum over these trials. The value is independent of the admissible
+  cutoff chosen for $G$.
+\end{theorem}
+\begin{proof}\leanok
+  Boundary residues of $G$ give the spectral weights, including the total weight at a repeated
+  pole. The occupied weights give $D$, and the full first moment gives $h'$ at fixed $V$.
+  Galitskii–Migdal yields the trial ground energy. The two Hamiltonians differ by the one-body
+  operator $\widehat{h-h'}$, whose expectation is $\operatorname{tr}((h-h')D)$.
+  The variational inequality in the $N$-particle sector gives the bound, with equality for the
+  target ground state. For any two gapped representations of the same $G$, the density and
+  one-body Hamiltonian agree by fixed-interaction uniqueness, so the trial energy agrees as well.
+\end{proof}
+
 \section{Variational functionals of the Green's function and screened interaction}
 
 The Luttinger--Ward functional $\Phi[G]$ generates the self-energy at fixed bare interaction

@@ -116,6 +116,8 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   - Fixed interaction (Hohenberg–Kohn theorems for `G`): `(G, γ)` determines `h`; the retarded `G` determines `h` in a
     charge gap, for pole-separated competitors, and for `U ≥ 0` on two modes; the V-representable sets of two modes; the
     Hubbard dimer; the on-site `Σ₂` test (`QM/Green/{FixedInteraction,TwoModeFixedU,Uniqueness,HubbardDimer,HubbardSigma2}`).
+  - At fixed interaction and particle number, the trial energy reconstructed from each gapped pure ground-state
+    Green's function bounds the target energy from above. A gapped target attains the minimum (`QM/Green/TrialEnergy`).
   - Finite temperature: the thermal `G` determines `h` without a gap, so `Σ[G]` is single-valued on the thermal
     V-representable set (`QM/Green/Thermal`); the local `G` determines on-site potentials (`QM/Green/LocalGreen`).
   - Numerics (GW, second Born, T-matrix against the representability tests; Hubbard atom, dimer, rings): `scripts/green_*.py`,
@@ -372,3 +374,4 @@ Statements go into the blueprint (pending approval) before any Lean work.
   (antisymmetric subspace, antisymmetrised Zhislin trial function) stays on the roadmap, to be picked up later.
 - 2026-12-03: C3 Galitskii–Migdal formula proved for finite one- and two-body Hamiltonians from the occupied Lehmann weights.
 - 2026-12-03: C5 exchange and GW functional derivatives proved on a finite grid with the complex bilinear trace pairing.
+- 2026-12-03: C7 exact fixed-interaction minimum principle proved for gapped pure ground-state Green's functions.
