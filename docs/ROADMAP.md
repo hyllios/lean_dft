@@ -9,7 +9,7 @@
 | Track | ✅ Complete | 🟡 Partly proved | ⬜ Open or proposed |
 |---|---|---|---|
 | [A · Quantum mechanics](#track-a) | A1–A6, including A4+ and A4++ stages A–D. A7 tiers 1–2. | | A4++ addition theorem (proposed), A7 tier 3 (optional) |
-| [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+ | | B5 Borland–Dennis and pinning |
+| [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+ | B5 Borland–Dennis realization | |
 | [C · Green’s functions](#track-c) | C1–C4, C7 thermal inverse stability and round-trip test | C5 exchange and GW derivatives, C7 representability | C6 two-particle response, C8 finite-pole reconstruction |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1 adiabatic connection, D2 Sham–Schlüter, D3 RDMFT, [D8–D10 periodic systems](#plan-periodic) |
 | [E · Continuum operator theory](#track-e) | E1–E2 upstream in PhyslibAlpha, E3 in this project | E4 HVZ and molecular ground states | E5 inequalities and Thomas–Fermi, E6 sphere integration |
@@ -24,7 +24,7 @@
 |---|---|
 | 1 · C7 paper | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3). Decide between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 · F4 tier 2 | For the molecular ground states covered by E4, prove strict positivity of the density at each nucleus to apply Wilson’s reconstruction. [Ground-state density theorem](../QM/Schrodinger/HVZGround.lean) · [Wilson plan](#plan-f4) |
-| 3 · F3 and B5 | F3 has approved statements and is postponed. For B5, check the literature for an elementary proof of the Borland–Dennis inequality. [F3 plan](#plan-f3) · [B5 plan](#plan-b5) |
+| 3 · F3 and B5 | F3 has approved statements and is postponed. For B5, formalize the paired natural-orbital normal form and derive the occupation inequality. [F3 plan](#plan-f3) · [B5 plan](#plan-b5) |
 | 4 · Parallel research | Formalize F1 tier 1, offer E3 to Physlib, and pursue min–max in E4. [HVZ and ground-state plan](proposals/hvz-ground-state-2026-12.md) |
 
 ## 3. Research tracks
@@ -72,7 +72,7 @@ The finite-dimensional theory covers states, evolution, spin and angular momentu
 
 Finite Fock space, reduced density matrices, Hartree–Fock and Gibbs states.
 
-- **B5 ⬜ Borland–Dennis and pinning.** Establish the occupation constraints for three fermions in six orbitals, then characterize saturation and near-saturation. [Constraints and proof plan](#plan-b5)
+- **B5 🟡 Borland–Dennis and pinning.** ✅ Every admissible occupation vector has a pure three-fermion realization on four determinants. Necessity for arbitrary pure states, pinning and quasipinning remain open. [Realization theorem](../QM/ManyBody/BorlandDennis.lean) · [Constraints and proof plan](#plan-b5)
 - **B4 · Optional follow-up.** The Gibbs-state task is complete. A commutation lemma and a Physlib `MState` for the canonical `gibbsN` remain available if needed.
 
 <details>
@@ -348,13 +348,13 @@ In 1D the eigenvalues are simple and the n-th eigenfunction has exactly n nodes 
 
 <a id="plan-b5"></a>
 
-### 6.4 B5 Borland–Dennis and pinning (proposal)
+### 6.4 B5 Borland–Dennis and pinning
 
-For `∧³ℂ⁶` the natural occupations satisfy `λ₁ + λ₆ = λ₂ + λ₅ = λ₃ + λ₄ = 1` and `λ₄ ≤ λ₅ + λ₆`: the first formalized
-generalized Pauli constraint and the model case `B_p ≠ B_e` for RDMFT (D4). Equalities from a normal form via mode rotations;
-the inequality needs an elementary proof (literature check first: Borland–Dennis 1972, Ruskai 2007; Klyachko's route is out
-of reach). Follow-up: pinning and quasipinning (Schilling, Gross, Christandl, PRL 2013): saturation `λ₄ = λ₅ + λ₆` forces `Ψ`
-into the span of `|123⟩, |145⟩, |246⟩` (kernel of `n̂₅ + n̂₆ − n̂₄`), with a stability estimate near saturation.
+With occupations ordered as λ₁ ≥ ⋯ ≥ λ₆, every pure three-fermion state in six orbitals satisfies λ₁ + λ₆ = λ₂ + λ₅ = λ₃ + λ₄ = 1 and λ₄ ≤ λ₅ + λ₆.
+
+- **Realization.** Ruskai gives a state on `123, 145, 246, 356` for every admissible spectrum. Any two of these determinants differ by two substitutions, so one-body interference terms vanish. The construction also works on the boundary of the occupation polytope. [Ruskai, §5](https://arxiv.org/pdf/0706.1855#page=6)
+- **Necessity.** First construct a natural-orbital basis in which each configuration uses one orbital from each pair (1,6), (2,5), (3,4). The three trace-one blocks give the pair equalities. Ruskai then derives the inequality from two-dimensional Weyl bounds. An alternative for Lean is the three-qubit marginal argument. In the paired basis, the probability of occupying both orbitals 1 and 2 is at least 1 − λ₆ − λ₅. This probability is at most the largest eigenvalue of the two-qubit marginal, which is λ₃ by Schmidt decomposition across the third pair. Thus λ₄ ≤ λ₅ + λ₆. [Ruskai, §§3–4](https://arxiv.org/pdf/0706.1855#page=3) · [Higuchi, Sudbery and Szulc](https://arxiv.org/abs/quant-ph/0209085) · [Finite Schmidt decomposition](../QM/Finite/Schmidt.lean)
+- **Pinning.** With nondegenerate occupations, equality restricts the expansion in ordered natural orbitals to `123, 145, 246`. At λ₃ = λ₄ the basis choice matters. For example, take these three determinants with squared amplitudes 1/2, 1/3 and 1/6. Swapping orbitals 3 and 4 preserves the ordered diagonal density and moves all three amplitudes outside that list. A quantitative fixed-basis bound must account for the middle occupation gap. [Schilling, §V B and Theorems 3–4](https://arxiv.org/pdf/1409.0019#page=8)
 
 <a id="plan-c7"></a>
 
@@ -531,5 +531,6 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-12-03: C7 thermal inverse stability proved for finite Lehmann spectra at fixed interaction, temperature and chemical potential.
 - 2026-12-03: C4 complete. Proved the eight specified Matsubara results, including the symmetric fermionic sum and the positive-frequency retarded identity.
 - 2026-12-03: C7 thermal round-trip criterion proved for normalized finite spectral data.
+- 2026-12-03: B5 sufficiency proved by four-determinant realization. The plan for necessity now identifies the single-occupancy basis and the three-qubit marginal inequality.
 
 </details>

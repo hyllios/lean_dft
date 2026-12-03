@@ -298,6 +298,34 @@
   $\gamma=\operatorname{diag}(\lambda)$. Applying $U(u)$ to each state gives $\gamma$.
 \end{proof}
 
+\begin{theorem}[Four-determinant realization of the Borland--Dennis occupations]\label{thm:borland-dennis-realization}
+  % B5 sufficiency, approved by Miguel 2026-12-03.
+  \lean{QM.ManyBody.borlandDennisConfig, QM.ManyBody.exists_rdm1_of_borlandDennis}\leanok
+  \uses{def:rdm12}
+  Let $1\geq\lambda_1\geq\cdots\geq\lambda_6\geq0$. Suppose
+  $\lambda_1+\lambda_6=\lambda_2+\lambda_5=\lambda_3+\lambda_4=1$
+  and $\lambda_4\leq\lambda_5+\lambda_6$. There exists a normalized pure three-fermion
+  state in six modes whose one-body matrix in the occupation basis is
+  $\operatorname{diag}(\lambda_1,\ldots,\lambda_6)$ and whose expansion is supported on
+  $|123\rangle,|145\rangle,|246\rangle,|356\rangle$. Zero occupations and repeated
+  occupations are allowed.
+\end{theorem}
+\begin{proof}\leanok
+  Write $u=\lambda_4$, $v=\lambda_5$, $w=\lambda_6$. Choose the four amplitudes as
+  the nonnegative square roots of
+  \[
+    1-\tfrac12(u+v+w),\qquad \tfrac12(u+v-w),\qquad
+    \tfrac12(u+w-v),\qquad \tfrac12(v+w-u).
+  \]
+  The ordering gives $0\leq w\leq v\leq u\leq 1/2$, and the occupation inequality
+  gives $v+w-u\geq0$. The weights sum to one. A one-body operator can replace at
+  most one occupied orbital, whereas any two of the four determinants differ by two
+  replacements. The one-body matrix is therefore diagonal. Summing the weights of
+  the determinants containing each orbital gives the six specified occupations.
+  This construction is due to Ruskai (J.~Phys.~A \textbf{40}, F961--F967, 2007, Sec.~5).
+\end{proof}
+
+
 \section{Slater states and Wick's theorem}
 
 \begin{definition}[Slater states]\label{def:slater-state}

@@ -107,6 +107,12 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.Torus.TimeDependent.Density.inverse_problem_position_weak_spectral` | [DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean](../DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean) |
 | `DFT.Continuum.Torus.TimeDependent.Current.Ring.prescribedCurrent` | [DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean](../DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean) |
 
+## Pure-state occupation spectra
+
+| Declaration | Source file |
+|---|---|
+| `QM.ManyBody.exists_rdm1_of_borlandDennis` | [QM/ManyBody/BorlandDennis.lean](../QM/ManyBody/BorlandDennis.lean) |
+
 ## Green’s functions and many-body energies
 
 | Declaration | Source file |

@@ -59,6 +59,7 @@ import QM.Green.TwoModeSpectrum
 import QM.Green.Uniqueness
 import QM.Green.Vacuum
 import QM.Green.Variational
+import QM.ManyBody.BorlandDennis
 import QM.ManyBody.Configurations
 import QM.ManyBody.Fock
 import QM.ManyBody.Girardeau
