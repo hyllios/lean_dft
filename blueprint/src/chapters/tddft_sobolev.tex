@@ -193,7 +193,7 @@ coefficient by coefficient (the distributional derivative on the torus).
     DFT.Continuum.Torus.TDDFT.MemHsN, DFT.Continuum.Torus.TDDFT.normHsSqN, DFT.Continuum.Torus.TDDFT.MemL2N,
     DFT.Continuum.Torus.TDDFT.normL2SqN, DFT.Continuum.Torus.TDDFT.MemH12, DFT.Continuum.Torus.TDDFT.ContHs,
     DFT.Continuum.Torus.TDDFT.HasDerivHs, DFT.Continuum.Torus.TDDFT.ContHsN, DFT.Continuum.Torus.TDDFT.ContL2N,
-    DFT.Continuum.Torus.TDDFT.HasDerivL2N, DFT.Continuum.Torus.TDDFT.InD, DFT.Continuum.Torus.TDDFT.IsReal,
+    DFT.Continuum.Torus.TDDFT.HasDerivL2N, DFT.Continuum.Torus.TimeDependent.Density.InD, DFT.Continuum.Torus.TDDFT.IsReal,
     DFT.Continuum.Torus.TDDFT.pointValue}
   \leanok
   Momenta are labelled by $m\in\mathbb Z^D$ ($k=2\pi m$); one- and $N$-body functions are their Fourier
@@ -225,9 +225,9 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{definition}[Assumption 2.1 and the statement of Theorem 2.6]
   \label{def:tddft_sob_statement}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.VeeAssumption, DFT.Continuum.Torus.TDDFT.AdmissiblePot,
-    DFT.Continuum.Torus.TDDFT.Reproduces, DFT.Continuum.Torus.TDDFT.DensityData,
-    DFT.Continuum.Torus.TDDFT.InverseProblem}
+  \lean{DFT.Continuum.Torus.TDDFT.VeeAssumption, DFT.Continuum.Torus.TimeDependent.Density.AdmissiblePot,
+    DFT.Continuum.Torus.TimeDependent.Density.Reproduces, DFT.Continuum.Torus.TimeDependent.Density.DensityData,
+    DFT.Continuum.Torus.TimeDependent.Density.InverseProblem}
   \leanok
   \uses{def:tddft_sob_dynamics}
   $V_{ee}$ is real and even, and $V_{ee}^2\le C(1-\Delta)$ (tested on finitely supported functions). The paper's
@@ -243,11 +243,11 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Remark 2.4, the linear direct problem]
   \label{thm:tddft_sob_direct}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.FullHamiltonianData,
-    DFT.Continuum.Torus.TDDFT.exists_fullHamiltonianData,
-    DFT.Continuum.Torus.TDDFT.direct_graph_perturbation, ForMathlib.exists_interaction_evolution,
-    DFT.Continuum.Torus.TDDFT.direct_duhamel_exists, DFT.Continuum.Torus.TDDFT.direct_solution_unique,
-    DFT.Continuum.Torus.TDDFT.paper_remark_2_4}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.FullHamiltonianData,
+    DFT.Continuum.Torus.TimeDependent.Density.exists_fullHamiltonianData,
+    DFT.Continuum.Torus.TimeDependent.Density.direct_graph_perturbation, ForMathlib.exists_interaction_evolution,
+    DFT.Continuum.Torus.TimeDependent.Density.direct_duhamel_exists, DFT.Continuum.Torus.TimeDependent.Density.direct_solution_unique,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_remark_2_4}
   \leanok
   \uses{def:tddft_sob_statement, def:tddft_sob_dynamics}
   Let $D\leq 3$ and assume the interaction satisfies Assumption~2.1. For every
@@ -316,10 +316,10 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{definition}[$\Delta^2$, $K_\rho$, $Q_\Psi$, $V_\Psi$, $U_\Psi$ and the nonlinear equations]
   \label{def:tddft_sob_nonlinear}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.bilap, DFT.Continuum.Torus.TDDFT.kAct, DFT.Continuum.Torus.TDDFT.qPsi,
-    DFT.Continuum.Torus.TDDFT.IsVPsi, DFT.Continuum.Torus.TDDFT.nlsPot, DFT.Continuum.Torus.TDDFT.BddHs,
+  \lean{DFT.Continuum.Torus.TDDFT.bilap, DFT.Continuum.Torus.TimeDependent.Density.kAct, DFT.Continuum.Torus.TimeDependent.Density.qPsi,
+    DFT.Continuum.Torus.TimeDependent.Density.IsVPsi, DFT.Continuum.Torus.TimeDependent.Density.nlsPot, DFT.Continuum.Torus.TDDFT.BddHs,
     DFT.Continuum.Torus.TDDFT.normH12Sq, DFT.Continuum.Torus.TDDFT.ContH12, DFT.Continuum.Torus.TDDFT.InClass,
-    DFT.Continuum.Torus.TDDFT.IsNLS, DFT.Continuum.Torus.TDDFT.IsNLSV}
+    DFT.Continuum.Torus.TimeDependent.Density.IsNLS, DFT.Continuum.Torus.TimeDependent.Density.IsNLSV}
   \leanok
   \uses{def:tddft_sob_dynamics}
   $\widehat{K_\rho f}(k)=\sum_q(k\cdot q)\hat\rho(k-q)\hat f(q)$ and
@@ -338,8 +338,8 @@ coefficient by coefficient (the distributional derivative on the torus).
   \lean{DFT.Continuum.Torus.TDDFT.memHs_mono, DFT.Continuum.Torus.TDDFT.MemHs.sub,
     DFT.Continuum.Torus.TDDFT.MemHs.add, DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_coeff,
     DFT.Continuum.Torus.TDDFT.ContHs.bdd, DFT.Continuum.Torus.TDDFT.ContH12.bdd,
-    DFT.Continuum.Torus.TDDFT.InD.isReal_deriv, DFT.Continuum.Torus.TDDFT.kAct_add_right,
-    DFT.Continuum.Torus.TDDFT.kAct_sub_left, DFT.Continuum.Torus.TDDFT.IsSolution.congr,
+    DFT.Continuum.Torus.TimeDependent.Density.InD.isReal_deriv, DFT.Continuum.Torus.TimeDependent.Density.kAct_add_right,
+    DFT.Continuum.Torus.TimeDependent.Density.kAct_sub_left, DFT.Continuum.Torus.TDDFT.IsSolution.congr,
     DFT.Continuum.Torus.TDDFT.isReal_density, DFT.Continuum.Torus.TDDFT.isReal_divCurrent}
   \leanok
   \uses{def:tddft_sob_nonlinear}
@@ -357,14 +357,14 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.2, uniqueness]
   \label{thm:tddft_sob_krho_unique}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.kComp, DFT.Continuum.Torus.TDDFT.kGradCoeff,
-    DFT.Continuum.Torus.TDDFT.sum_kComp_sq, DFT.Continuum.Torus.TDDFT.sum_kComp_mul,
-    DFT.Continuum.Torus.TDDFT.norm_kGradCoeff_sq, DFT.Continuum.Torus.TDDFT.MemHs.memL2_kGradCoeff,
-    DFT.Continuum.Torus.TDDFT.summable_kAct_of_summable, DFT.Continuum.Torus.TDDFT.norm_le_one_add_tsum,
-    DFT.Continuum.Torus.TDDFT.summable_mul_sub, DFT.Continuum.Torus.TDDFT.hasSum_conj_mul_conv,
-    DFT.Continuum.Torus.TDDFT.tsum_conj_mul_kAct, DFT.Continuum.Torus.TDDFT.le_re_integral_mul_norm_sq,
-    DFT.Continuum.Torus.TDDFT.kAct_coercive, DFT.Continuum.Torus.TDDFT.kAct_injective,
-    DFT.Continuum.Torus.TDDFT.DensityData.invert_K_unique}
+  \lean{DFT.Continuum.Torus.TDDFT.kComp, DFT.Continuum.Torus.TimeDependent.Density.kGradCoeff,
+    DFT.Continuum.Torus.TDDFT.sum_kComp_sq, DFT.Continuum.Torus.TimeDependent.Density.sum_kComp_mul,
+    DFT.Continuum.Torus.TimeDependent.Density.norm_kGradCoeff_sq, DFT.Continuum.Torus.TDDFT.MemHs.memL2_kGradCoeff,
+    DFT.Continuum.Torus.TimeDependent.Density.summable_kAct_of_summable, DFT.Continuum.Torus.TDDFT.norm_le_one_add_tsum,
+    DFT.Continuum.Torus.TDDFT.summable_mul_sub, DFT.Continuum.Torus.TimeDependent.Density.hasSum_conj_mul_conv,
+    DFT.Continuum.Torus.TimeDependent.Density.tsum_conj_mul_kAct, DFT.Continuum.Torus.TimeDependent.Density.le_re_integral_mul_norm_sq,
+    DFT.Continuum.Torus.TimeDependent.Density.kAct_coercive, DFT.Continuum.Torus.TimeDependent.Density.kAct_injective,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.invert_K_unique}
   \leanok
   \uses{def:tddft_sob_nonlinear, def:tddft_sob_statement, thm:tddft_sob_torus_l2, thm:tddft_sob_point,
     thm:tddft_sob_phys}
@@ -385,9 +385,9 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.2, existence and the $H^2$ estimate]
   \label{thm:tddft_sob_krho_exists}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.ke_kAct_bound, DFT.Continuum.Torus.TDDFT.ke_l1_le_H4,
-    DFT.Continuum.Torus.TDDFT.kAct_H2_estimate, DFT.Continuum.Torus.TDDFT.kAct_exists,
-    DFT.Continuum.Torus.TDDFT.DensityData.invert_K_exists}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.ke_kAct_bound, DFT.Continuum.Torus.TDDFT.ke_l1_le_H4,
+    DFT.Continuum.Torus.TimeDependent.Density.kAct_H2_estimate, DFT.Continuum.Torus.TimeDependent.Density.kAct_exists,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.invert_K_exists}
   \leanok
   \uses{thm:tddft_sob_krho_unique, thm:tddft_sob_rellich}
   For $c>0$ and $A$ there is $C$ such that for every $\rho$ with $\sum_k(1+|k|^2)|\hat\rho(k)|\le A$ and
@@ -408,10 +408,10 @@ coefficient by coefficient (the distributional derivative on the torus).
   \label{thm:tddft_sob_vpsi}
   (statement pending approval)
   \lean{DFT.Continuum.Torus.TDDFT.vo_form_ext, DFT.Continuum.Torus.TDDFT.vo_dual_bound,
-    DFT.Continuum.Torus.TDDFT.von_bound, DFT.Continuum.Torus.TDDFT.qKin_bound,
-    DFT.Continuum.Torus.TDDFT.qVee_bound, DFT.Continuum.Torus.TDDFT.qPsi_lipschitz,
-    DFT.Continuum.Torus.TDDFT.contHs_zero_qPsi, DFT.Continuum.Torus.TDDFT.DensityData.contHs_two_of_contHs_qPsi,
-    DFT.Continuum.Torus.TDDFT.DensityData.vpsi_continuous}
+    DFT.Continuum.Torus.TDDFT.von_bound, DFT.Continuum.Torus.TimeDependent.Density.qKin_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.qVee_bound, DFT.Continuum.Torus.TimeDependent.Density.qPsi_lipschitz,
+    DFT.Continuum.Torus.TimeDependent.Density.contHs_zero_qPsi, DFT.Continuum.Torus.TimeDependent.Density.DensityData.contHs_two_of_contHs_qPsi,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.vpsi_continuous}
   \leanok
   \uses{thm:tddft_sob_krho_exists, thm:tddft_sob_bilinear, def:tddft_sob_nonlinear}
   For $D\le3$ under Assumption~2.1: $\|Q_a-Q_b\|_2^2\le C\|a-b\|_{H^1_2}^2(\|a\|_{H^1_2}^2+\|b\|_{H^1_2}^2)$ (the
@@ -432,11 +432,11 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.10, the energy step]
   \label{thm:tddft_sob_damped_energy}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.du_tsum_eq_zero_of_deriv, DFT.Continuum.Torus.TDDFT.du_kAct_bound_H2,
-    DFT.Continuum.Torus.TDDFT.du_pair_kAct_bound, DFT.Continuum.Torus.TDDFT.du_density_bound,
-    DFT.Continuum.Torus.TDDFT.du_divCurrent_bound, DFT.Continuum.Torus.TDDFT.du_tsum_conj_mul_density,
-    DFT.Continuum.Torus.TDDFT.du_re_kAct_density_nonneg, DFT.Continuum.Torus.TDDFT.du_mode_identity,
-    DFT.Continuum.Torus.TDDFT.du_energy_step, DFT.Continuum.Torus.TDDFT.DensityData.damped_unique}
+  \lean{DFT.Continuum.Torus.TDDFT.du_tsum_eq_zero_of_deriv, DFT.Continuum.Torus.TimeDependent.Density.du_kAct_bound_H2,
+    DFT.Continuum.Torus.TimeDependent.Density.du_pair_kAct_bound, DFT.Continuum.Torus.TimeDependent.Density.du_density_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.du_divCurrent_bound, DFT.Continuum.Torus.TimeDependent.Density.du_tsum_conj_mul_density,
+    DFT.Continuum.Torus.TimeDependent.Density.du_re_kAct_density_nonneg, DFT.Continuum.Torus.TDDFT.du_mode_identity,
+    DFT.Continuum.Torus.TimeDependent.Density.du_energy_step, DFT.Continuum.Torus.TimeDependent.Density.DensityData.damped_unique}
   \leanok
   \uses{thm:tddft_sob_bilinear, thm:tddft_sob_one_body, def:tddft_sob_nonlinear}
   Under the hypotheses of Theorem~2.6, let $\Psi$ be in the class on $[0,T'']$ and $V$ real and bounded in $H^2$
@@ -457,14 +457,14 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.11, the energy step]
   \label{thm:tddft_sob_nls_energy}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.ne_mulJ_bound, DFT.Continuum.Torus.TDDFT.ne_rhoJ_bound,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.ne_mulJ_bound, DFT.Continuum.Torus.TDDFT.ne_rhoJ_bound,
     DFT.Continuum.Torus.TDDFT.ne_veeAct_bound, DFT.Continuum.Torus.TDDFT.ne_ham0_sym,
     DFT.Continuum.Torus.TDDFT.ne_ham0_bound, DFT.Continuum.Torus.TDDFT.ne_quad_deriv,
-    DFT.Continuum.Torus.TDDFT.ne_comm_identity, DFT.Continuum.Torus.TDDFT.ne_im_potAct_kin,
-    DFT.Continuum.Torus.TDDFT.ne_kAct_sym, DFT.Continuum.Torus.TDDFT.ne_dual_bound,
-    DFT.Continuum.Torus.TDDFT.ne_qPsi_dual, DFT.Continuum.Torus.TDDFT.DensityData.ne_vpsi_lip,
-    DFT.Continuum.Torus.TDDFT.ne_comm_bound, DFT.Continuum.Torus.TDDFT.ne_klmn,
-    DFT.Continuum.Torus.TDDFT.ne_deriv_bound, DFT.Continuum.Torus.TDDFT.DensityData.nls_energy}
+    DFT.Continuum.Torus.TimeDependent.Density.ne_comm_identity, DFT.Continuum.Torus.TimeDependent.Density.ne_im_potAct_kin,
+    DFT.Continuum.Torus.TimeDependent.Density.ne_kAct_sym, DFT.Continuum.Torus.TimeDependent.Density.ne_dual_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.ne_qPsi_dual, DFT.Continuum.Torus.TimeDependent.Density.DensityData.ne_vpsi_lip,
+    DFT.Continuum.Torus.TimeDependent.Density.ne_comm_bound, DFT.Continuum.Torus.TimeDependent.Density.ne_klmn,
+    DFT.Continuum.Torus.TimeDependent.Density.ne_deriv_bound, DFT.Continuum.Torus.TimeDependent.Density.DensityData.nls_energy}
   \leanok
   \uses{thm:tddft_sob_one_body, thm:tddft_sob_bilinear, thm:tddft_sob_vpsi, thm:tddft_sob_krho_exists,
     thm:tddft_sob_continuity, thm:tddft_sob_force_balance}
@@ -486,14 +486,14 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.12: regularity]
   \label{thm:tddft_sob_regularity}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.rgB, DFT.Continuum.Torus.TDDFT.rg_xi_bound,
-    DFT.Continuum.Torus.TDDFT.rg_tri_sum, DFT.Continuum.Torus.TDDFT.rg_comm_bound,
-    DFT.Continuum.Torus.TDDFT.rg_im_inner_vee_mulOne, DFT.Continuum.Torus.TDDFT.rg_two_im_eq,
-    DFT.Continuum.Torus.TDDFT.rgD, DFT.Continuum.Torus.TDDFT.rg_D_eq, DFT.Continuum.Torus.TDDFT.rg_D_bound,
-    DFT.Continuum.Torus.TDDFT.rg_Qf_bounds, DFT.Continuum.Torus.TDDFT.rg_EM_deriv,
-    DFT.Continuum.Torus.TDDFT.rg_H12_of_rgEbar, DFT.Continuum.Torus.TDDFT.rg_uniform,
-    DFT.Continuum.Torus.TDDFT.rg_radon_riesz, DFT.Continuum.Torus.TDDFT.rg_contH12_of,
-    DFT.Continuum.Torus.TDDFT.DensityData.regularity}
+  \lean{DFT.Continuum.Torus.TDDFT.rgB, DFT.Continuum.Torus.TimeDependent.Density.rg_xi_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.rg_tri_sum, DFT.Continuum.Torus.TimeDependent.Density.rg_comm_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.rg_im_inner_vee_mulOne, DFT.Continuum.Torus.TimeDependent.Density.rg_two_im_eq,
+    DFT.Continuum.Torus.TimeDependent.Density.rgD, DFT.Continuum.Torus.TimeDependent.Density.rg_D_eq, DFT.Continuum.Torus.TimeDependent.Density.rg_D_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.rg_Qf_bounds, DFT.Continuum.Torus.TimeDependent.Density.rg_EM_deriv,
+    DFT.Continuum.Torus.TimeDependent.Density.rg_H12_of_rgEbar, DFT.Continuum.Torus.TimeDependent.Density.rg_uniform,
+    DFT.Continuum.Torus.TDDFT.rg_radon_riesz, DFT.Continuum.Torus.TimeDependent.Density.rg_contH12_of,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.regularity}
   \leanok
   \uses{thm:tddft_sob_bilinear, thm:tddft_sob_one_body, thm:tddft_sob_continuity}
   Under the hypotheses of Theorem~2.6, let $W$ be real and bounded in $H^2$ on $[0,T'']$ and let $\Psi$ solve
@@ -538,13 +538,13 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Force balance, {[LLO26a, Prop.~5.1]}]
   \label{thm:tddft_sob_force_balance}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.force_balance_eq, DFT.Continuum.Torus.TDDFT.IsSolution.unique,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.force_balance_eq, DFT.Continuum.Torus.TDDFT.IsSolution.unique,
     DFT.Continuum.Torus.TDDFT.IsSolution.isSymm, DFT.Continuum.Torus.TDDFT.hamAct_sub,
     DFT.Continuum.Torus.TDDFT.hamAct_permWf, DFT.Continuum.Torus.TDDFT.pairG,
     DFT.Continuum.Torus.TDDFT.neg_divCurrent_eq_pairG, DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_pairG,
     DFT.Continuum.Torus.TDDFT.commG, DFT.Continuum.Torus.TDDFT.hasSum_commG_kin,
     DFT.Continuum.Torus.TDDFT.fb_summable_triple, DFT.Continuum.Torus.TDDFT.hasSum_commG_mul,
-    DFT.Continuum.Torus.TDDFT.hasSum_commG_ham}
+    DFT.Continuum.Torus.TimeDependent.Density.hasSum_commG_ham}
   \leanok
   \uses{def:tddft_sob_dynamics, def:tddft_sob_nonlinear, thm:tddft_sob_continuity}
   Let $D\le3$, $V_{ee}$ satisfy Assumption~2.1, $W(t)$ be real and in $L^2$ for $t\in[0,T]$, and
@@ -576,10 +576,10 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.9 with Lemmas 3.6--3.8: existence for (2.8)]
   \label{thm:tddft_sob_nls_exists}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.DensityData.nx_galerkin, DFT.Continuum.Torus.TDDFT.DensityData.nx_uniform,
-    DFT.Continuum.Torus.TDDFT.nx_diffquot_le, DFT.Continuum.Torus.TDDFT.nx_hasDerivL2N_of,
-    DFT.Continuum.Torus.TDDFT.nx_restart, DFT.Continuum.Torus.TDDFT.nx_logG_le,
-    DFT.Continuum.Torus.TDDFT.nx_contHsN_two, DFT.Continuum.Torus.TDDFT.DensityData.nls_exists}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.DensityData.nx_galerkin, DFT.Continuum.Torus.TimeDependent.Density.DensityData.nx_uniform,
+    DFT.Continuum.Torus.TimeDependent.Density.nx_diffquot_le, DFT.Continuum.Torus.TimeDependent.Density.nx_hasDerivL2N_of,
+    DFT.Continuum.Torus.TimeDependent.Density.nx_restart, DFT.Continuum.Torus.TimeDependent.Density.nx_logG_le,
+    DFT.Continuum.Torus.TimeDependent.Density.nx_contHsN_two, DFT.Continuum.Torus.TimeDependent.Density.DensityData.nls_exists}
   \leanok
   \uses{def:tddft_sob_nonlinear, def:tddft_sob_statement, thm:tddft_sob_rellich, thm:tddft_sob_regularity,
     thm:tddft_sob_krho_exists, thm:tddft_sob_krho_unique, thm:tddft_sob_vpsi, thm:tddft_sob_nls_energy,
@@ -607,9 +607,9 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemmas 3.10, 3.11, 3.13]
   \label{thm:tddft_sob_lemmas}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.density_eq_of_isNLS, DFT.Continuum.Torus.TDDFT.nlsPot_eq,
-    DFT.Continuum.Torus.TDDFT.isNLSV_of_isNLS, DFT.Continuum.Torus.TDDFT.isNLSV_of_reproduces,
-    DFT.Continuum.Torus.TDDFT.eq_of_isNLSV}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.density_eq_of_isNLS, DFT.Continuum.Torus.TimeDependent.Density.nlsPot_eq,
+    DFT.Continuum.Torus.TimeDependent.Density.isNLSV_of_isNLS, DFT.Continuum.Torus.TimeDependent.Density.isNLSV_of_reproduces,
+    DFT.Continuum.Torus.TimeDependent.Density.eq_of_isNLSV}
   \leanok
   \uses{thm:tddft_sob_continuity, thm:tddft_sob_force_balance, thm:tddft_sob_bilinear,
     thm:tddft_sob_vpsi, thm:tddft_sob_damped_energy, thm:tddft_sob_nls_energy,
@@ -634,7 +634,7 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Theorem 2.6]
   \label{thm:tddft_sob_main}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.inverse_problem}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.inverse_problem}
   \leanok
   \uses{thm:tddft_sob_lemmas, def:tddft_sob_statement, thm:tddft_sob_krho_unique, thm:tddft_sob_nls_exists}
   Under $D\le3$, Assumption~2.1 and the hypotheses of Theorem~2.6, the inverse problem has a unique solution on
@@ -649,8 +649,9 @@ coefficient by coefficient (the distributional derivative on the torus).
 
 \section{Section 3 lemmas in the paper's form}
 
-The momentum-space statements in \texttt{TDDFT/Literal/Section3.lean} and
-\texttt{TDDFT/Literal/Differences.lean} derive the paper's Section~3 lemmas from the results above.
+The torus density theory derives the paper's Section~3 lemmas in momentum space.
+The proofs are in \texttt{Section3.lean} and \texttt{Differences.lean} under
+\texttt{TimeDependent/Density/Literal}.
 Lemma~3.2 is read as $K_{\rho(t)}:H^{s,\perp}\to H^{s-2,\perp}$ (companion paper, Lemma~6.7 at $\sigma=0$).
 For Lemmas~3.6, 3.7 and 3.9 take the physical spectral projection
 $\Pi_L=\mathbf{1}_{(-\infty,L]}(H_0)$ on the exchange sector. Its range obeys the
@@ -670,7 +671,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
     QM.ManyBody.Torus.exists_shiftedHamiltonian_inverse,
     QM.ManyBody.Torus.exists_shiftedHamiltonian_inverse_ge,
     QM.ManyBody.Torus.shiftedHamiltonian_inverse_isSymm,
-    DFT.Continuum.Torus.TDDFT.exchangeSector, DFT.Continuum.Torus.TDDFT.exists_sector_resolvent}
+    DFT.Continuum.Torus.TimeDependent.Density.exchangeSector, DFT.Continuum.Torus.TimeDependent.Density.exists_sector_resolvent}
   \leanok
   \uses{def:tddft_sob_setting}
   Under Assumption~2.1, one can choose a shift $a$ above any prescribed minimum such that
@@ -693,10 +694,10 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
     HilbertBasis.energySubspace, HilbertBasis.finiteDimensional_energySubspace,
     HilbertBasis.energyProjection, HilbertBasis.energyProjection_apply,
     HilbertBasis.tendsto_energyProjection, HilbertBasis.energyProjection_commute,
-    DFT.Continuum.Torus.TDDFT.exists_sector_hamiltonian_basis,
-    DFT.Continuum.Torus.TDDFT.spectralCutoff_projection,
-    DFT.Continuum.Torus.TDDFT.spectralCutoff_graph,
-    DFT.Continuum.Torus.TDDFT.spectralCutoff_weighted_range}
+    DFT.Continuum.Torus.TimeDependent.Density.exists_sector_hamiltonian_basis,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralCutoff_projection,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralCutoff_graph,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralCutoff_weighted_range}
   \leanok
   \uses{thm:tddft_sob_spectral_inverse}
   Each exchange sector has an orthonormal eigenbasis of $H_0$ in its $H^2$ domain.
@@ -718,15 +719,15 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Spectral regularization, Lemma 3.6]
   \label{thm:tddft_sob_paper_spectral_3_6}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.spectralProject,
-    DFT.Continuum.Torus.TDDFT.spectralLin,
-    DFT.Continuum.Torus.TDDFT.spectralProject_inner,
-    DFT.Continuum.Torus.TDDFT.spectralLin_sub_le,
-    DFT.Continuum.Torus.TDDFT.spectralLin_skew,
-    DFT.Continuum.Torus.TDDFT.spectralODE_exists,
-    DFT.Continuum.Torus.TDDFT.DensityData.spectralPotential_spec,
-    DFT.Continuum.Torus.TDDFT.DensityData.spectralPotential_props,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_6_PiL}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.spectralProject,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralLin,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralProject_inner,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralLin_sub_le,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralLin_skew,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralODE_exists,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.spectralPotential_spec,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.spectralPotential_props,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_6_PiL}
   \leanok
   \uses{thm:tddft_sob_spectral_cutoff}
   Let $L>0$ satisfy $\|\Pi_L\Psi_0\|_2>1/2$.
@@ -748,24 +749,24 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
   \label{thm:tddft_sob_paper_spectral_3_7}
   (statement pending approval)
   \lean{ForMathlib.integrated_energy_bounds,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_7,
-    DFT.Continuum.Torus.TDDFT.spectral_form_le,
-    DFT.Continuum.Torus.TDDFT.spectral_initial_energy_le,
-    DFT.Continuum.Torus.TDDFT.spectral_energy_deriv,
-    DFT.Continuum.Torus.TDDFT.spectralGraph_h2_le,
-    DFT.Continuum.Torus.TDDFT.spectralGraph_initial_le,
-    DFT.Continuum.Torus.TDDFT.spectralLin_normSq_le,
-    DFT.Continuum.Torus.TDDFT.spectralGraph_log_deriv_le,
-    DFT.Continuum.Torus.TDDFT.spectralGraphOperator,
-    DFT.Continuum.Torus.TDDFT.spectralGraphOperator_apply,
-    DFT.Continuum.Torus.TDDFT.spectralGraphOperator_symmetric,
-    DFT.Continuum.Torus.TDDFT.sectorSymbol,
-    DFT.Continuum.Torus.TDDFT.sectorSymbol_apply,
-    DFT.Continuum.Torus.TDDFT.spectral_symbol_commute,
-    DFT.Continuum.Torus.TDDFT.spectral_symbol_cutoff,
-    DFT.Continuum.Torus.TDDFT.DensityData.spectral_energy_rates,
-    DFT.Continuum.Torus.TDDFT.spectral_current_control,
-    DFT.Continuum.Torus.TDDFT.DensityData.spectral_time_integrable}
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_7,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_form_le,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_initial_energy_le,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_energy_deriv,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralGraph_h2_le,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralGraph_initial_le,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralLin_normSq_le,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralGraph_log_deriv_le,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralGraphOperator,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralGraphOperator_apply,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralGraphOperator_symmetric,
+    DFT.Continuum.Torus.TimeDependent.Density.sectorSymbol,
+    DFT.Continuum.Torus.TimeDependent.Density.sectorSymbol_apply,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_symbol_commute,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_symbol_cutoff,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.spectral_energy_rates,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_current_control,
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.spectral_time_integrable}
   \leanok
   \uses{thm:tddft_sob_paper_spectral_3_6}
   There are $0<T'\leq T$ and $C$ independent of the eligible cutoff $L$ such that
@@ -785,13 +786,13 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Unitary evolution and Duhamel's formula]
   \label{thm:tddft_sob_paper_duhamel}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.spectral_duhamel_contHs,
-    DFT.Continuum.Torus.TDDFT.spectral_duhamel_iff,
-    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_continuousOn,
-    DFT.Continuum.Torus.TDDFT.spectral_strong_duhamel_iff,
-    DFT.Continuum.Torus.TDDFT.spectralEvolution_graph,
-    DFT.Continuum.Torus.TDDFT.spectralEvolution_hasDerivAt,
-    DFT.Continuum.Torus.TDDFT.spectralEvolution_contHs,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.spectral_duhamel_contHs,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_duhamel_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_hamiltonian_continuousOn,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_strong_duhamel_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralEvolution_graph,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralEvolution_hasDerivAt,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralEvolution_contHs,
     HilbertBasis.spectralEvolution,
     HilbertBasis.spectralEvolution_repr,
     HilbertBasis.spectralEvolution_zero,
@@ -799,10 +800,10 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
     HilbertBasis.continuous_spectralEvolution,
     HilbertBasis.continuous_spectralEvolution_apply,
     HilbertBasis.hasDerivAt_spectralEvolution,
-    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_image,
-    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_graph_iff,
-    DFT.Continuum.Torus.TDDFT.spectral_hamiltonian_integral,
-    DFT.Continuum.Torus.TDDFT.spectral_graph_contHs,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_hamiltonian_image,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_hamiltonian_graph_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_hamiltonian_integral,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_graph_contHs,
     ForMathlib.unitary_duhamel_iff}
   \leanok
   \uses{thm:tddft_sob_paper_spectral_3_6}
@@ -830,24 +831,24 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Convergence of regularized solutions, Lemma 3.9]
   \label{thm:tddft_sob_paper_spectral_3_9}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_9,
-    DFT.Continuum.Torus.TDDFT.spectral_solution_agreement,
-    DFT.Continuum.Torus.TDDFT.spectral_agrees_with_nls_exists,
-    DFT.Continuum.Torus.TDDFT.spectral_approximate_duhamel,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData,
-    DFT.Continuum.Torus.TDDFT.spectral_compactness,
-    DFT.Continuum.Torus.TDDFT.spectral_H2_fatou,
-    DFT.Continuum.Torus.TDDFT.spectral_forcing_graph_integrable,
-    DFT.Continuum.Torus.TDDFT.SpectralPotentialLimit,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.potential,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.forcing,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.mild,
-    DFT.Continuum.Torus.TDDFT.sectorPotentialAction,
-    DFT.Continuum.Torus.TDDFT.sectorPotentialAction_apply,
-    DFT.Continuum.Torus.TDDFT.spectral_potAct_h11,
-    DFT.Continuum.Torus.TDDFT.spectral_potAct_tendsto,
-    DFT.Continuum.Torus.TDDFT.spectral_potAct_h2,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.strong_solution}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_9,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_solution_agreement,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_agrees_with_nls_exists,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_approximate_duhamel,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_compactness,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_H2_fatou,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_forcing_graph_integrable,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralPotentialLimit,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.potential,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.forcing,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.mild,
+    DFT.Continuum.Torus.TimeDependent.Density.sectorPotentialAction,
+    DFT.Continuum.Torus.TimeDependent.Density.sectorPotentialAction_apply,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_potAct_h11,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_potAct_tendsto,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_potAct_h2,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.strong_solution}
   \leanok
   \uses{thm:tddft_sob_paper_spectral_3_7,thm:tddft_sob_paper_duhamel}
   On a common interval $[0,T']$ a subsequence of the normalized $\Pi_L$ solutions converges
@@ -873,7 +874,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemma 3.2, paper form]
   \label{thm:tddft_sob_paper_3_2}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_a, DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_b}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_a, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_b}
   \leanok
   \uses{thm:tddft_sob_krho_unique}
   For $\rho\in\mathcal D$ real with $\rho\ge c>0$, $K_{\rho(t)}$ maps mean-zero $H^2$ bijectively onto mean-zero $L^2$, and
@@ -888,7 +889,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemmas 3.3 and 3.4, paper form]
   \label{thm:tddft_sob_paper_3_3_3_4}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_3, DFT.Continuum.Torus.TDDFT.paper_lemma_3_3_special, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4_special_L2, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4_special_Hs}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_3, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_3_special, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_4, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_4_special_L2, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_4_special_Hs}
   \leanok
   \uses{thm:tddft_sob_bilinear}
   The asymmetric bilinear density bound and the one-body product bounds for natural $s$ (real $s_1,s_2$), with their
@@ -902,7 +903,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemma 3.5, paper form]
   \label{thm:tddft_sob_paper_3_5}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_VPsi_wellDefined, DFT.Continuum.Torus.TDDFT.paper_lemma_3_5_eq_3_2, DFT.Continuum.Torus.TDDFT.paper_lemma_3_5_eq_3_4}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_VPsi_wellDefined, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_5_eq_3_2, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_5_eq_3_4}
   \leanok
   \uses{thm:tddft_sob_vpsi}
   (2.4) defines $V_\Psi(t)$ uniquely for $\Psi\in H^1_2$; the bound (3.2) and the time modulus (3.4).
@@ -915,7 +916,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemmas 3.10--3.13, paper form]
   \label{thm:tddft_sob_paper_3_10_3_13}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_10, DFT.Continuum.Torus.TDDFT.paper_lemma_3_11, DFT.Continuum.Torus.TDDFT.paper_lemma_3_12, DFT.Continuum.Torus.TDDFT.paper_lemma_3_13}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_10, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_11, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_12, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_13}
   \leanok
   \uses{thm:tddft_sob_main}
   Solutions of (2.8) in the class reproduce $\rho$ and solve (2.6); uniqueness of such solutions; regularity of
@@ -929,7 +930,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemma 3.2, difference bounds, paper form]
   \label{thm:tddft_sob_paper_3_2_c}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_c, DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_c_zero}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_c, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_c_zero}
   \leanok
   \uses{thm:tddft_sob_paper_3_2}
   $\|(K_{\rho(t)}^{-1}-K_{\rho(t')}^{-1})(1-\Delta)\|_{\mathrm{op},s}\le C\|\rho(t)-\rho(t')\|_{H^3}$ for $s\in\{0,2\}$ (the case
@@ -943,7 +944,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemma 3.5 (3.3), paper form]
   \label{thm:tddft_sob_paper_3_5_3}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_5_eq_3_3}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_5_eq_3_3}
   \leanok
   \uses{thm:tddft_sob_paper_3_5}
   $\|V_{\Psi_1}-V_{\Psi_2}\|_{H^s}\le C\|\Psi_1-\Psi_2\|_{H^1_s}\|\Psi_1+\Psi_2\|_{H^1_2}$ for $s\in\{0,2\}$.
@@ -956,7 +957,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemmas 3.6 and 3.8, paper form]
   \label{thm:tddft_sob_paper_3_6_3_8}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_6, DFT.Continuum.Torus.TDDFT.paper_lemma_3_8}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_6, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_8}
   \leanok
   \uses{thm:tddft_sob_nls_exists}
   Lemma~3.6 for the momentum-cutoff equation $i\partial_t\Psi=P_SH_{U_\Psi}P_S\Psi$, $\Psi(0)=P_S\Psi_0$: a unique $C^1$
@@ -971,7 +972,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemmas 3.3 and 3.4 for real exponents]
   \label{thm:tddft_sob_paper_real_s}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.MemHsR, DFT.Continuum.Torus.TDDFT.MemHsB, DFT.Continuum.Torus.TDDFT.paper_lemma_3_3_real, DFT.Continuum.Torus.TDDFT.paper_lemma_3_4_real}
+  \lean{DFT.Continuum.Torus.TDDFT.MemHsR, DFT.Continuum.Torus.TDDFT.MemHsB, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_3_real, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_4_real}
   \leanok
   \uses{thm:tddft_sob_paper_3_3_3_4}
   Sobolev classes with real exponents (the paper's weight $1+|k|^{2s}$ for $s\ge0$; the weight $(1+|k|^2)^s$ for any real
@@ -985,7 +986,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemma 3.2 for $s=0$ on all of $L^{2,\perp}$]
   \label{thm:tddft_sob_paper_3_2_full}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_b_full, DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_c_zero_full}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_b_full, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_c_zero_full}
   \leanok
   \uses{thm:tddft_sob_paper_3_2_c}
   $K_{\rho(t)}:L^{2,\perp}\to H^{-2,\perp}$ is bounded uniformly in $t$ and bijective, with
@@ -999,7 +1000,7 @@ and Lemma~3.8 without $\Psi\in H^2$ (form sense, on the set where its right side
 \begin{theorem}[Lemma 3.8 without $\Psi\in H^2$]
   \label{thm:tddft_sob_paper_3_8_full}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.formH0, DFT.Continuum.Torus.TDDFT.paper_lemma_3_8_full, DFT.Continuum.Torus.TDDFT.paper_lemma_3_8_of_full}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.formH0, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_8_full, DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_8_of_full}
   \leanok
   \uses{thm:tddft_sob_paper_3_6_3_8}
   Lemma~3.8 with $\langle\Psi,H_0\mathcal V\Psi\rangle$ read as the $H^1$--$H^{-1}$ pairing, for every $\Psi\in H^1$ with
@@ -1048,7 +1049,7 @@ the unit box, so no constants appear.
     ForMathlib.mFourierCoeff_conj, DFT.Continuum.Torus.TDDFT.summable_of_memHs_two,
     DFT.Continuum.Torus.TDDFT.pointValue_eq_contOfCoeff, DFT.Continuum.Torus.TDDFT.fnToL2_eq_toLp,
     DFT.Continuum.Torus.TDDFT.forall_le_pointValue_iff_ae, DFT.Continuum.Torus.TDDFT.isReal_iff_ae,
-    DFT.Continuum.Torus.TDDFT.DensityData.positivity_ae, DFT.Continuum.Torus.TDDFT.DensityData.real_ae}
+    DFT.Continuum.Torus.TimeDependent.Density.DensityData.positivity_ae, DFT.Continuum.Torus.TimeDependent.Density.DensityData.real_ae}
   \leanok
   \uses{thm:tddft_sob_torus_l2, def:tddft_sob_statement}
   For $D\le3$, $H^2\subset\ell^1$ in momentum space, and $\sum_k\hat f(k)e^{ikx}$ is the continuous representative of
@@ -1184,8 +1185,8 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
 \begin{theorem}[Rellich on the torus; the compactness step of Lemma 3.9]
   \label{thm:tddft_sob_rellich}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.rellich_Hs, DFT.Continuum.Torus.TDDFT.rellich_HsN,
-    DFT.Continuum.Torus.TDDFT.normH11Sq, DFT.Continuum.Torus.TDDFT.lemma39_compactness}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.rellich_Hs, DFT.Continuum.Torus.TimeDependent.Density.rellich_HsN,
+    DFT.Continuum.Torus.TimeDependent.Density.normH11Sq, DFT.Continuum.Torus.TimeDependent.Density.lemma39_compactness}
   \leanok
   \uses{thm:tddft_sob_weighted_compact, def:tddft_sob_setting}
   For $s<s'$, sequences bounded in $H^{s'}(\Lambda)$ or $H^{s'}(\Lambda^N)$ have subsequences converging in $H^s$.
@@ -1205,9 +1206,9 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
 \begin{theorem}[Weak elliptic operator, bilinear marginal and products]
   \label{thm:tddft_position_weak_products}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.hasWeakDeriv_kGradCoeff,
-    DFT.Continuum.Torus.TDDFT.hasSum_kAct_weakForm,DFT.Continuum.Torus.TDDFT.kAct_eq_iff_weakForm,
-    DFT.Continuum.Torus.TDDFT.hasSum_kAct_transpose,DFT.Continuum.Torus.TDDFT.rhoBilFn,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.hasWeakDeriv_kGradCoeff,
+    DFT.Continuum.Torus.TimeDependent.Density.hasSum_kAct_weakForm,DFT.Continuum.Torus.TimeDependent.Density.kAct_eq_iff_weakForm,
+    DFT.Continuum.Torus.TimeDependent.Density.hasSum_kAct_transpose,DFT.Continuum.Torus.TDDFT.rhoBilFn,
     DFT.Continuum.Torus.TDDFT.integrable_rhoBilFn,DFT.Continuum.Torus.TDDFT.mFourierCoeff_rhoBilFn,
     DFT.Continuum.Torus.TDDFT.rhoBil_eq_iff_ae,DFT.Continuum.Torus.TDDFT.mFourierCoeff_proj_mul,
     DFT.Continuum.Torus.TDDFT.mulOne_eq_iff_ae,DFT.Continuum.Torus.TDDFT.mulOne_ae_eq_product}
@@ -1239,26 +1240,26 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   \label{thm:tddft_position_force}
   (statement pending approval)
   \lean{DFT.Continuum.Torus.TDDFT.memH12_one_iff_memHsN_three,
-    DFT.Continuum.Torus.TDDFT.qKin_eq_marginal_symbol,
-    DFT.Continuum.Torus.TDDFT.qVee_eq_marginal_symbol,
-    DFT.Continuum.Torus.TDDFT.memLp_pairDiff_mul_of_posVee,
-    DFT.Continuum.Torus.TDDFT.qPsi_eq_weak_force,
-    DFT.Continuum.Torus.TDDFT.exists_position_bilap,
-    DFT.Continuum.Torus.TDDFT.isVPsi_iff_weakForm,
-    DFT.Continuum.Torus.TDDFT.nlsPot_eq_iff_weakCurrent,
-    DFT.Continuum.Torus.TDDFT.HasTotalMomMultiplier,
-    DFT.Continuum.Torus.TDDFT.hasTotalMomMultiplier_iff,
-    DFT.Continuum.Torus.TDDFT.exists_totalMomMultiplier_iff,
-    DFT.Continuum.Torus.TDDFT.norm_sq_totalMomBracket,
-    DFT.Continuum.Torus.TDDFT.totalMomCutoffSq_iff,
-    DFT.Continuum.Torus.TDDFT.hasTotalMomMultiplier_component,
-    DFT.Continuum.Torus.TDDFT.exists_totalMomCutoff,
-    DFT.Continuum.Torus.TDDFT.position_form_norm_bounds,
-    DFT.Continuum.Torus.TDDFT.position_weighted_form_norm_bounds,
-    DFT.Continuum.Torus.TDDFT.position_unshifted_form_norm_bounds,
-    DFT.Continuum.Torus.TDDFT.ContinuousInWs,
-    DFT.Continuum.Torus.TDDFT.HasDerivativeInWs,
-    DFT.Continuum.Torus.TDDFT.inD_iff_position}
+    DFT.Continuum.Torus.TimeDependent.Density.qKin_eq_marginal_symbol,
+    DFT.Continuum.Torus.TimeDependent.Density.qVee_eq_marginal_symbol,
+    DFT.Continuum.Torus.TimeDependent.Density.memLp_pairDiff_mul_of_posVee,
+    DFT.Continuum.Torus.TimeDependent.Density.qPsi_eq_weak_force,
+    DFT.Continuum.Torus.TimeDependent.Density.exists_position_bilap,
+    DFT.Continuum.Torus.TimeDependent.Density.isVPsi_iff_weakForm,
+    DFT.Continuum.Torus.TimeDependent.Density.nlsPot_eq_iff_weakCurrent,
+    DFT.Continuum.Torus.TimeDependent.Density.HasTotalMomMultiplier,
+    DFT.Continuum.Torus.TimeDependent.Density.hasTotalMomMultiplier_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.exists_totalMomMultiplier_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.norm_sq_totalMomBracket,
+    DFT.Continuum.Torus.TimeDependent.Density.totalMomCutoffSq_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.hasTotalMomMultiplier_component,
+    DFT.Continuum.Torus.TimeDependent.Density.exists_totalMomCutoff,
+    DFT.Continuum.Torus.TimeDependent.Density.position_form_norm_bounds,
+    DFT.Continuum.Torus.TimeDependent.Density.position_weighted_form_norm_bounds,
+    DFT.Continuum.Torus.TimeDependent.Density.position_unshifted_form_norm_bounds,
+    DFT.Continuum.Torus.TimeDependent.Density.ContinuousInWs,
+    DFT.Continuum.Torus.TimeDependent.Density.HasDerivativeInWs,
+    DFT.Continuum.Torus.TimeDependent.Density.inD_iff_position}
   \leanok
   On $H^1_2$, $Q_\Psi$ is the $L^2$ representative of the distribution formed from the
   kinetic and pair-interaction marginals in~(2.5). Testing moves derivatives onto smooth
@@ -1281,20 +1282,20 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
     DFT.Continuum.Torus.TDDFT.weak_potential_H2_bound,
     ForMathlib.intervalIntegral_inner_primitives,
     ForMathlib.intervalIntegral_inner_primitive_parts,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.weak_potential,
-    DFT.Continuum.Torus.TDDFT.spectralCutoff_tendsto_H2,
-    DFT.Continuum.Torus.TDDFT.spectral_approximate_ode,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.projected_forcing,
-    DFT.Continuum.Torus.TDDFT.SpectralWeakTest,
-    DFT.Continuum.Torus.TDDFT.SpectralWeakEquation,
-    DFT.Continuum.Torus.TDDFT.SpectralWeakTest.of_graph_H1,
-    DFT.Continuum.Torus.TDDFT.SpectralWeakTest.cutoff_converges,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.weak_equation,
-    DFT.Continuum.Torus.TDDFT.spectral_mild_of_weak_equation,
-    DFT.Continuum.Torus.TDDFT.SpectralWeakPotentialWitness,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_9_weak,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.forcing_of_H2,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.strong_solution_of_mild}
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.weak_potential,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralCutoff_tendsto_H2,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_approximate_ode,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.projected_forcing,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralWeakTest,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralWeakEquation,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralWeakTest.of_graph_H1,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralWeakTest.cutoff_converges,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.weak_equation,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_mild_of_weak_equation,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralWeakPotentialWitness,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_9_weak,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.forcing_of_H2,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.strong_solution_of_mild}
   \leanok
   The normalized spectral approximants have a subsequence whose nonlinear potentials
   converge weakly in $L^2([0,T'];H^2)$. Testing individual Fourier coefficients
@@ -1312,20 +1313,20 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   (statement pending approval)
   \lean{ForMathlib.weighted_lions_magenes_energy,
     ForMathlib.weighted_lions_magenes_of_uniform_deriv,
-    DFT.Continuum.Torus.TDDFT.density_H3_bound,
-    DFT.Continuum.Torus.TDDFT.kAct_Hneg1_bound,
-    DFT.Continuum.Torus.TDDFT.damped_acceleration_bound,
-    DFT.Continuum.Torus.TDDFT.damped_lions_magenes_energy,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_10_lions_magenes,
-    DFT.Continuum.Torus.TDDFT.paper_inverse_spectral_limit,
-    DFT.Continuum.Torus.TDDFT.inverse_problem_weak_spectral,
-    DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral,
+    DFT.Continuum.Torus.TimeDependent.Density.density_H3_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.kAct_Hneg1_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.damped_acceleration_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.damped_lions_magenes_energy,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_10_lions_magenes,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_inverse_spectral_limit,
+    DFT.Continuum.Torus.TimeDependent.Density.inverse_problem_weak_spectral,
+    DFT.Continuum.Torus.TimeDependent.Density.inverse_problem_position_weak_spectral,
     ForMathlib.weighted_matrix_interpolation,
     ForMathlib.weighted_series_interpolation,
     ForMathlib.weighted_lp_interpolation,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_2_interpolation,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_interpolation,
     DFT.Continuum.Torus.TDDFT.exists_initial_density_not_H4,
-    DFT.Continuum.Torus.TDDFT.exists_free_density_outside_D}
+    DFT.Continuum.Torus.TimeDependent.Density.exists_free_density_outside_D}
   \leanok
   The three-lines theorem interpolates the inverse elliptic estimates, including the
   resolvent difference, for all real $0\leq s\leq2$ in the paper's Fourier norm.
@@ -1344,25 +1345,25 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   (statement pending approval)
   \lean{ForMathlib.cubic_lattice_convolution_bound,
     ForMathlib.schur_finite_input,
-    DFT.Continuum.Torus.TDDFT.periodicCoulombCoeff,
-    DFT.Continuum.Torus.TDDFT.periodicCoulombCoeff_regularity,
-    DFT.Continuum.Torus.TDDFT.memH2_essentially_bounded,
-    DFT.Continuum.Torus.TDDFT.memH4_differentiable_axis,
-    DFT.Continuum.Torus.TDDFT.hydrogen_cusp_not_memH4,
-    DFT.Continuum.Torus.TDDFT.periodicCoulombCoeff_veeAssumption,
-    DFT.Continuum.Torus.TDDFT.qFullInteraction,
-    DFT.Continuum.Torus.TDDFT.qFullStress,
-    DFT.Continuum.Torus.TDDFT.qFullInteraction_eq_qVee,
-    DFT.Continuum.Torus.TDDFT.qFullStress_bound,
-    DFT.Continuum.Torus.TDDFT.position_fullStress_bound,
-    DFT.Continuum.Torus.TDDFT.bracketPower_form_energy_bound,
-    DFT.Continuum.Torus.TDDFT.qFullStress_eq_reduced,
-    DFT.Continuum.Torus.TDDFT.exists_bounded_potential_representative,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_12_ae,
-    DFT.Continuum.Torus.TDDFT.reproducing_energy_lipschitz,
-    DFT.Continuum.Torus.TDDFT.position_wsNormSq_comparable,
-    DFT.Continuum.Torus.TDDFT.interaction_commutator,
-    DFT.Continuum.Torus.TDDFT.directional_pair}
+    DFT.Continuum.Torus.TimeDependent.Density.periodicCoulombCoeff,
+    DFT.Continuum.Torus.TimeDependent.Density.periodicCoulombCoeff_regularity,
+    DFT.Continuum.Torus.TimeDependent.Density.memH2_essentially_bounded,
+    DFT.Continuum.Torus.TimeDependent.Density.memH4_differentiable_axis,
+    DFT.Continuum.Torus.TimeDependent.Density.hydrogen_cusp_not_memH4,
+    DFT.Continuum.Torus.TimeDependent.Density.periodicCoulombCoeff_veeAssumption,
+    DFT.Continuum.Torus.TimeDependent.Density.qFullInteraction,
+    DFT.Continuum.Torus.TimeDependent.Density.qFullStress,
+    DFT.Continuum.Torus.TimeDependent.Density.qFullInteraction_eq_qVee,
+    DFT.Continuum.Torus.TimeDependent.Density.qFullStress_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.position_fullStress_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.bracketPower_form_energy_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.qFullStress_eq_reduced,
+    DFT.Continuum.Torus.TimeDependent.Density.exists_bounded_potential_representative,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_12_ae,
+    DFT.Continuum.Torus.TimeDependent.Density.reproducing_energy_lipschitz,
+    DFT.Continuum.Torus.TimeDependent.Density.position_wsNormSq_comparable,
+    DFT.Continuum.Torus.TimeDependent.Density.interaction_commutator,
+    DFT.Continuum.Torus.TimeDependent.Density.directional_pair}
   \leanok
   On the cubic lattice the convolution of the inverse-square kernel with a power
   of order $1<s<3$ decays to order $s-1$. A weighted Schur estimate proves
@@ -1380,42 +1381,42 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
 \begin{theorem}[Domains, ambient tests and the one-particle model]
   \label{thm:tddft_fidelity_domains}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.model_classical_H3_rate,
-    DFT.Continuum.Torus.TDDFT.model_weighted_pair,
-    DFT.Continuum.Torus.TDDFT.model_clip_tendsto,
-    DFT.Continuum.Torus.TDDFT.model_commutator_limit_bound,
-    DFT.Continuum.Torus.TDDFT.model_H3_comparison,
-    DFT.Continuum.Torus.TDDFT.modelGradSq,
-    DFT.Continuum.Torus.TDDFT.model_H12_le,
-    DFT.Continuum.Torus.TDDFT.modelGradSq_bound,
-    DFT.Continuum.Torus.TDDFT.model_divCurrent_memHs_two,
-    DFT.Continuum.Torus.TDDFT.modelGradSq_unbounded_on_H1_ball,
-    DFT.Continuum.Torus.TDDFT.exists_gradient_fourth_unbounded,
-    DFT.Continuum.Torus.TDDFT.modelGradSq_position,
-    DFT.Continuum.Torus.TDDFT.modelGradSq_position_ae,
-    DFT.Continuum.Torus.TDDFT.modelPotential,
-    DFT.Continuum.Torus.TDDFT.model_H3_rate_bound,
-    DFT.Continuum.Torus.TDDFT.position_marginal_Hs_bound,
-    DFT.Continuum.Torus.TDDFT.position_product_Hs_bound,
-    DFT.Continuum.Torus.TDDFT.sector_hamiltonian_adjoint_graph,
-    DFT.Continuum.Torus.TDDFT.density_norm_attained,
-    DFT.Continuum.Torus.TDDFT.reproducing_eqOn_iff,
-    DFT.Continuum.Torus.TDDFT.distinct_cusp_slopes_not_memH4,
-    DFT.Continuum.Torus.TDDFT.kAct_bessel_eq_iff_transpose,
-    DFT.Continuum.Torus.TDDFT.exchange_projection_graph,
-    DFT.Continuum.Torus.TDDFT.spectralCutoff_ambient_test,
-    DFT.Continuum.Torus.TDDFT.SpectralWeakEquation.ambient_graph_H1,
-    DFT.Continuum.Torus.TDDFT.HasHamiltonianSqrt,
-    DFT.Continuum.Torus.TDDFT.spectral_sqrt_domain,
-    DFT.Continuum.Torus.TDDFT.spectral_sqrt_norm_sq,
-    DFT.Continuum.Torus.TDDFT.spectral_sqrt_weighted_domain,
-    DFT.Continuum.Torus.TDDFT.SpinSolution,
-    DFT.Continuum.Torus.TDDFT.spin_direct,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.exchange,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.continuity,
-    DFT.Continuum.Torus.TDDFT.SpinReproduces,
-    DFT.Continuum.Torus.TDDFT.spin_product_reproduces_iff,
-    DFT.Continuum.Torus.TDDFT.spin_product_inverse,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.model_classical_H3_rate,
+    DFT.Continuum.Torus.TimeDependent.Density.model_weighted_pair,
+    DFT.Continuum.Torus.TimeDependent.Density.model_clip_tendsto,
+    DFT.Continuum.Torus.TimeDependent.Density.model_commutator_limit_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.model_H3_comparison,
+    DFT.Continuum.Torus.TimeDependent.Density.modelGradSq,
+    DFT.Continuum.Torus.TimeDependent.Density.model_H12_le,
+    DFT.Continuum.Torus.TimeDependent.Density.modelGradSq_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.model_divCurrent_memHs_two,
+    DFT.Continuum.Torus.TimeDependent.Density.modelGradSq_unbounded_on_H1_ball,
+    DFT.Continuum.Torus.TimeDependent.Density.exists_gradient_fourth_unbounded,
+    DFT.Continuum.Torus.TimeDependent.Density.modelGradSq_position,
+    DFT.Continuum.Torus.TimeDependent.Density.modelGradSq_position_ae,
+    DFT.Continuum.Torus.TimeDependent.Density.modelPotential,
+    DFT.Continuum.Torus.TimeDependent.Density.model_H3_rate_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.position_marginal_Hs_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.position_product_Hs_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.sector_hamiltonian_adjoint_graph,
+    DFT.Continuum.Torus.TimeDependent.Density.density_norm_attained,
+    DFT.Continuum.Torus.TimeDependent.Density.reproducing_eqOn_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.distinct_cusp_slopes_not_memH4,
+    DFT.Continuum.Torus.TimeDependent.Density.kAct_bessel_eq_iff_transpose,
+    DFT.Continuum.Torus.TimeDependent.Density.exchange_projection_graph,
+    DFT.Continuum.Torus.TimeDependent.Density.spectralCutoff_ambient_test,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralWeakEquation.ambient_graph_H1,
+    DFT.Continuum.Torus.TimeDependent.Density.HasHamiltonianSqrt,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_sqrt_domain,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_sqrt_norm_sq,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_sqrt_weighted_domain,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_direct,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.exchange,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.continuity,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinReproduces,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_product_reproduces_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_product_inverse,
     DFT.Continuum.Torus.TDDFT.currentLine_hasDerivAt,
     DFT.Continuum.Torus.TDDFT.oneParticle_kinetic_rate,
     DFT.Continuum.Torus.TDDFT.model_damping_bound,
@@ -1459,26 +1460,26 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
     DFT.Continuum.Torus.TDDFT.polarized_current,
     DFT.Continuum.Torus.TDDFT.paper_current_memLp,
     DFT.Continuum.Torus.TDDFT.paper_mixed_flux_zero,
-    DFT.Continuum.Torus.TDDFT.boundedH12_iff_ae,
-    DFT.Continuum.Torus.TDDFT.boundedH12_iff_bochner,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_10_essential_state,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_11_essential_state,
-    DFT.Continuum.Torus.TDDFT.nlsPotViscosity,
-    DFT.Continuum.Torus.TDDFT.viscosity_solution_iff,
-    DFT.Continuum.Torus.TDDFT.viscosity_negative_square,
-    DFT.Continuum.Torus.TDDFT.viscosity_spectral_rates,
-    DFT.Continuum.Torus.TDDFT.totalMom_component_iff_weak,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.exchange_real_L2,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.force_balance_L2,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.force_balance,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.reproducing_field,
-    DFT.Continuum.Torus.TDDFT.spinSummedQ,
-    DFT.Continuum.Torus.TDDFT.IsSpinVPsi,
-    DFT.Continuum.Torus.TDDFT.spinSummedQ_difference,
-    DFT.Continuum.Torus.TDDFT.spinVPsi_existsUnique,
-    DFT.Continuum.Torus.TDDFT.spinVPsi_difference,
-    DFT.Continuum.Torus.TDDFT.taggedPair,
-    DFT.Continuum.Torus.TDDFT.tagged_commutator}
+    DFT.Continuum.Torus.TimeDependent.Density.boundedH12_iff_ae,
+    DFT.Continuum.Torus.TimeDependent.Density.boundedH12_iff_bochner,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_10_essential_state,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_11_essential_state,
+    DFT.Continuum.Torus.TimeDependent.Density.nlsPotViscosity,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_solution_iff,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_negative_square,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_spectral_rates,
+    DFT.Continuum.Torus.TimeDependent.Density.totalMom_component_iff_weak,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.exchange_real_L2,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.force_balance_L2,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.force_balance,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.reproducing_field,
+    DFT.Continuum.Torus.TimeDependent.Density.spinSummedQ,
+    DFT.Continuum.Torus.TimeDependent.Density.IsSpinVPsi,
+    DFT.Continuum.Torus.TimeDependent.Density.spinSummedQ_difference,
+    DFT.Continuum.Torus.TimeDependent.Density.spinVPsi_existsUnique,
+    DFT.Continuum.Torus.TimeDependent.Density.spinVPsi_difference,
+    DFT.Continuum.Torus.TimeDependent.Density.taggedPair,
+    DFT.Continuum.Torus.TimeDependent.Density.tagged_commutator}
   \leanok
   On a positive closed interval the continuous state has the same mixed-norm
   bound as its essentially bounded representative. Weak total momentum is
@@ -1497,21 +1498,21 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   \label{thm:tddft_graph_viscous_cutoff}
   (statement pending approval)
   \lean{ForMathlib.positive_integral_gronwall,
-    DFT.Continuum.Torus.TDDFT.spectral_graph_floor,
-    DFT.Continuum.Torus.TDDFT.spectral_graph_commutator_rate,
-    DFT.Continuum.Torus.TDDFT.spectral_graph_gronwall,
-    DFT.Continuum.Torus.TDDFT.paper_lemma_3_7_graph,
-    DFT.Continuum.Torus.TDDFT.HasFullHamiltonianSqrt,
-    DFT.Continuum.Torus.TDDFT.full_spectral_sqrt_domain,
-    DFT.Continuum.Torus.TDDFT.full_spectral_sqrt_norm_sq,
-    DFT.Continuum.Torus.TDDFT.nxUViscosity,
-    DFT.Continuum.Torus.TDDFT.viscosity_field_lipschitz,
-    DFT.Continuum.Torus.TDDFT.viscosity_field_time,
-    DFT.Continuum.Torus.TDDFT.viscosity_spectral_field,
-    DFT.Continuum.Torus.TDDFT.viscosity_spectral_ode,
-    DFT.Continuum.Torus.TDDFT.viscosity_spectral_uniform,
-    DFT.Continuum.Torus.TDDFT.exists_fullHamiltonianBasis,
-    DFT.Continuum.Torus.TDDFT.full_spectral_sqrt_weighted_domain}
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_graph_floor,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_graph_commutator_rate,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_graph_gronwall,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_7_graph,
+    DFT.Continuum.Torus.TimeDependent.Density.HasFullHamiltonianSqrt,
+    DFT.Continuum.Torus.TimeDependent.Density.full_spectral_sqrt_domain,
+    DFT.Continuum.Torus.TimeDependent.Density.full_spectral_sqrt_norm_sq,
+    DFT.Continuum.Torus.TimeDependent.Density.nxUViscosity,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_field_lipschitz,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_field_time,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_spectral_field,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_spectral_ode,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_spectral_uniform,
+    DFT.Continuum.Torus.TimeDependent.Density.exists_fullHamiltonianBasis,
+    DFT.Continuum.Torus.TimeDependent.Density.full_spectral_sqrt_weighted_domain}
   \leanok
   In the full many-body Hilbert space, the square root of the shifted
   Hamiltonian has the physical form domain, including after a total-momentum
@@ -1525,11 +1526,11 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
 \begin{theorem}[Weak limit for positive viscosity]
   \label{thm:tddft_positive_viscosity_limit}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.viscosity_limit_potential,
-    DFT.Continuum.Torus.TDDFT.spectral_flow_weak_solution,
-    DFT.Continuum.Torus.TDDFT.viscosity_spectral_weak,
-    DFT.Continuum.Torus.TDDFT.SpectralFlowLimitData,
-    DFT.Continuum.Torus.TDDFT.spectral_flow_compactness}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.viscosity_limit_potential,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_flow_weak_solution,
+    DFT.Continuum.Torus.TimeDependent.Density.viscosity_spectral_weak,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralFlowLimitData,
+    DFT.Continuum.Torus.TimeDependent.Density.spectral_flow_compactness}
   \leanok
   For each positive coefficient of the current correction there is a
   cofinal family of actual normalized spectral solutions on a common
@@ -1545,68 +1546,68 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   (statement pending approval)
   \lean{ForMathlib.norm_preserving_flow,
     ForMathlib.integral_energy_zero,
-    DFT.Continuum.Torus.TDDFT.orbital_energy_rate_with_defect,
-    DFT.Continuum.Torus.TDDFT.spin_kinetic_defect_zero,
-    DFT.Continuum.Torus.TDDFT.spin_rgD_tagged,
-    DFT.Continuum.Torus.TDDFT.spin_rgD_split,
-    DFT.Continuum.Torus.TDDFT.spin_rgD_bound,
-    DFT.Continuum.Torus.TDDFT.spin_energy_propagation,
-    DFT.Continuum.Torus.TDDFT.spin_contH12_of_total_energy,
+    DFT.Continuum.Torus.TimeDependent.Density.orbital_energy_rate_with_defect,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_kinetic_defect_zero,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_rgD_tagged,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_rgD_split,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_rgD_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_energy_propagation,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_contH12_of_total_energy,
     DFT.Continuum.Torus.TDDFT.BddHs.sub,
     DFT.Continuum.Torus.TDDFT.BddHs.finite_sum,
     DFT.Continuum.Torus.TDDFT.BddHs.lower,
-    DFT.Continuum.Torus.TDDFT.spin_density_current_bounds,
-    DFT.Continuum.Torus.TDDFT.spin_field_bounded,
-    DFT.Continuum.Torus.TDDFT.spin_damping_form,
-    DFT.Continuum.Torus.TDDFT.spin_density_mismatch_zero,
-    DFT.Continuum.Torus.TDDFT.spinNlsPot,
-    DFT.Continuum.Torus.TDDFT.spin_density_reproduction,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.unique_of_spinVPsi,
-    DFT.Continuum.Torus.TDDFT.common_spin_state_bound,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.unique_reproducing_bounded,
-    DFT.Continuum.Torus.TDDFT.spin_nonlinear_uniqueness,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.regularity_of_current,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.unshifted_energy_lipschitz,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.regularity_of_reproducing,
-    DFT.Continuum.Torus.TDDFT.SpinSolution.unique_reproducing,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_density_current_bounds,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_field_bounded,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_damping_form,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_density_mismatch_zero,
+    DFT.Continuum.Torus.TimeDependent.Density.spinNlsPot,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_density_reproduction,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.unique_of_spinVPsi,
+    DFT.Continuum.Torus.TimeDependent.Density.common_spin_state_bound,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.unique_reproducing_bounded,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_nonlinear_uniqueness,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.regularity_of_current,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.unshifted_energy_lipschitz,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.regularity_of_reproducing,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinSolution.unique_reproducing,
     DFT.Continuum.Torus.TDDFT.ContHs.sub,
     DFT.Continuum.Torus.TDDFT.ContHs.finite_sum,
-    DFT.Continuum.Torus.TDDFT.spin_field_continuous,
-    DFT.Continuum.Torus.TDDFT.OrbitalCompactLimit,
-    DFT.Continuum.Torus.TDDFT.spin_compactness,
-    DFT.Continuum.Torus.TDDFT.SpinCutoffSpace,
-    DFT.Continuum.Torus.TDDFT.spinCutoffLin,
-    DFT.Continuum.Torus.TDDFT.spin_cutoff_ode,
-    DFT.Continuum.Torus.TDDFT.SpinFieldData,
-    DFT.Continuum.Torus.TDDFT.spinEllipticField,
-    DFT.Continuum.Torus.TDDFT.spinEllipticField_spec,
-    DFT.Continuum.Torus.TDDFT.spinCutoffExt,
-    DFT.Continuum.Torus.TDDFT.spinCutoffField,
-    DFT.Continuum.Torus.TDDFT.spinCutoffField_mem_real,
-    DFT.Continuum.Torus.TDDFT.spinCutoffField_time,
-    DFT.Continuum.Torus.TDDFT.spin_cutoff_field_bounds,
-    DFT.Continuum.Torus.TDDFT.spinCutoffField_lipschitz,
-    DFT.Continuum.Torus.TDDFT.spin_cutoff_component,
-    DFT.Continuum.Torus.TDDFT.spin_cutoff_exchange,
-    DFT.Continuum.Torus.TDDFT.spinCutoffField_bounded,
-    DFT.Continuum.Torus.TDDFT.spin_galerkin_exists,
-    DFT.Continuum.Torus.TDDFT.spinCutoffRes,
-    DFT.Continuum.Torus.TDDFT.spinCutoffInitial,
-    DFT.Continuum.Torus.TDDFT.spinCutoffInitial_bounds,
-    DFT.Continuum.Torus.TDDFT.spinCutoffInitial_converges,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_field_continuous,
+    DFT.Continuum.Torus.TimeDependent.Density.OrbitalCompactLimit,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_compactness,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinCutoffSpace,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffLin,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_cutoff_ode,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinFieldData,
+    DFT.Continuum.Torus.TimeDependent.Density.spinEllipticField,
+    DFT.Continuum.Torus.TimeDependent.Density.spinEllipticField_spec,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffExt,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffField,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffField_mem_real,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffField_time,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_cutoff_field_bounds,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffField_lipschitz,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_cutoff_component,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_cutoff_exchange,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffField_bounded,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_galerkin_exists,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffRes,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffInitial,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffInitial_bounds,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffInitial_converges,
     DFT.Continuum.Torus.TDDFT.ContHs.integrable_sq,
-    DFT.Continuum.Torus.TDDFT.spin_cutoff_time_regular,
-    DFT.Continuum.Torus.TDDFT.SpinFieldData.restrict,
-    DFT.Continuum.Torus.TDDFT.SpinInverseData,
-    DFT.Continuum.Torus.TDDFT.spin_inverse_of_damped,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_cutoff_time_regular,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinFieldData.restrict,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinInverseData,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_inverse_of_damped,
     DFT.Continuum.Torus.TDDFT.spinDensityFn,
     DFT.Continuum.Torus.TDDFT.integrable_spinDensityFn,
     DFT.Continuum.Torus.TDDFT.mFourierCoeff_spinDensityFn,
     DFT.Continuum.Torus.TDDFT.spin_density_iff_ae,
-    DFT.Continuum.Torus.TDDFT.rg_tagged_D_eq,
-    DFT.Continuum.Torus.TDDFT.paper_aux_tagged_rgD_split,
-    DFT.Continuum.Torus.TDDFT.spin_current_difference,
-    DFT.Continuum.Torus.TDDFT.elliptic_field_continuous}
+    DFT.Continuum.Torus.TimeDependent.Density.rg_tagged_D_eq,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_aux_tagged_rgD_split,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_current_difference,
+    DFT.Continuum.Torus.TimeDependent.Density.elliptic_field_continuous}
   \leanok
   A spatial Galerkin cutoff on each spin label gives a single global
   finite-dimensional flow in the common real potential. It preserves total
@@ -1623,36 +1624,36 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
 \begin{theorem}[The inverse problem for finite spin in position space]
   \label{thm:tddft_spin_inverse_position}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.ContinuousInMixedWs,
-    DFT.Continuum.Torus.TDDFT.contH12_iff_position,
-    DFT.Continuum.Torus.TDDFT.full_forcing_inverse_integrable,
-    DFT.Continuum.Torus.TDDFT.full_strong_of_primitive,
-    DFT.Continuum.Torus.TDDFT.orbital_strong_of_primitive,
-    DFT.Continuum.Torus.TDDFT.planeWave_hamiltonian_mode_limit,
-    DFT.Continuum.Torus.TDDFT.planeWave_l2_of_h11,
-    DFT.Continuum.Torus.TDDFT.planeWave_ambient_curves,
-    DFT.Continuum.Torus.TDDFT.planeGraphRate,
-    DFT.Continuum.Torus.TDDFT.plane_graph_deriv,
-    DFT.Continuum.Torus.TDDFT.plane_projection_rates,
-    DFT.Continuum.Torus.TDDFT.planeWave_primitive,
-    DFT.Continuum.Torus.TDDFT.spinCutoffRate,
-    DFT.Continuum.Torus.TDDFT.spin_cutoff_rate,
-    DFT.Continuum.Torus.TDDFT.spinPlaneOrb,
-    DFT.Continuum.Torus.TDDFT.spinPlaneCurrent,
-    DFT.Continuum.Torus.TDDFT.spin_cutoff_uniform,
-    DFT.Continuum.Torus.TDDFT.spin_feedback_difference,
-    DFT.Continuum.Torus.TDDFT.SpinPlaneFamily,
-    DFT.Continuum.Torus.TDDFT.spin_galerkin_family,
-    DFT.Continuum.Torus.TDDFT.spin_galerkin_strong_limit,
-    DFT.Continuum.Torus.TDDFT.spin_inverse_problem,
-    DFT.Continuum.Torus.TDDFT.spin_limit_fields,
-    DFT.Continuum.Torus.TDDFT.SpinPositionCurrent,
-    DFT.Continuum.Torus.TDDFT.spin_current_iff_position,
-    DFT.Continuum.Torus.TDDFT.SpinPositionExchange,
-    DFT.Continuum.Torus.TDDFT.spin_exchange_iff_position,
-    DFT.Continuum.Torus.TDDFT.SpinPosData,
-    DFT.Continuum.Torus.TDDFT.spin_position_data,
-    DFT.Continuum.Torus.TDDFT.spin_inverse_problem_position,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.ContinuousInMixedWs,
+    DFT.Continuum.Torus.TimeDependent.Density.contH12_iff_position,
+    DFT.Continuum.Torus.TimeDependent.Density.full_forcing_inverse_integrable,
+    DFT.Continuum.Torus.TimeDependent.Density.full_strong_of_primitive,
+    DFT.Continuum.Torus.TimeDependent.Density.orbital_strong_of_primitive,
+    DFT.Continuum.Torus.TimeDependent.Density.planeWave_hamiltonian_mode_limit,
+    DFT.Continuum.Torus.TimeDependent.Density.planeWave_l2_of_h11,
+    DFT.Continuum.Torus.TimeDependent.Density.planeWave_ambient_curves,
+    DFT.Continuum.Torus.TimeDependent.Density.planeGraphRate,
+    DFT.Continuum.Torus.TimeDependent.Density.plane_graph_deriv,
+    DFT.Continuum.Torus.TimeDependent.Density.plane_projection_rates,
+    DFT.Continuum.Torus.TimeDependent.Density.planeWave_primitive,
+    DFT.Continuum.Torus.TimeDependent.Density.spinCutoffRate,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_cutoff_rate,
+    DFT.Continuum.Torus.TimeDependent.Density.spinPlaneOrb,
+    DFT.Continuum.Torus.TimeDependent.Density.spinPlaneCurrent,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_cutoff_uniform,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_feedback_difference,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinPlaneFamily,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_galerkin_family,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_galerkin_strong_limit,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_inverse_problem,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_limit_fields,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinPositionCurrent,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_current_iff_position,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinPositionExchange,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_exchange_iff_position,
+    DFT.Continuum.Torus.TimeDependent.Density.SpinPosData,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_position_data,
+    DFT.Continuum.Torus.TimeDependent.Density.spin_inverse_problem_position,
     ForMathlib.local_energy_barrier}
   \leanok
   Fix a finite spin alphabet, either joint exchange symmetry and normalized
@@ -1670,24 +1671,24 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
 \begin{theorem}[Uniform convergence and weak tests in the limiting argument]
   \label{thm:tddft_uniform_field_limit}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.marginalTest,
-    DFT.Continuum.Torus.TDDFT.TestedForceBalance,
-    DFT.Continuum.Torus.TDDFT.force_balance_distribution,
-    DFT.Continuum.Torus.TDDFT.paper_force_balance_distribution,
-    DFT.Continuum.Torus.TDDFT.hasSum_bilap_smooth,
-    DFT.Continuum.Torus.TDDFT.hasSum_kAct_smooth,
-    DFT.Continuum.Torus.TDDFT.paper_force_balance_position,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_fields,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.continuous_fields,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_forcing,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_state,
-    DFT.Continuum.Torus.TDDFT.SpectralLimitData.uniform_product,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.marginalTest,
+    DFT.Continuum.Torus.TimeDependent.Density.TestedForceBalance,
+    DFT.Continuum.Torus.TimeDependent.Density.force_balance_distribution,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_force_balance_distribution,
+    DFT.Continuum.Torus.TimeDependent.Density.hasSum_bilap_smooth,
+    DFT.Continuum.Torus.TimeDependent.Density.hasSum_kAct_smooth,
+    DFT.Continuum.Torus.TimeDependent.Density.paper_force_balance_position,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.uniform_fields,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.continuous_fields,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.uniform_forcing,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.uniform_state,
+    DFT.Continuum.Torus.TimeDependent.Density.SpectralLimitData.uniform_product,
     ForMathlib.weightedCoordinates,
     ForMathlib.weightedCoordinates_spec,
     ForMathlib.weighted_tendsto_weak,
     ForMathlib.weighted_tendsto_strong_of_norm,
     DFT.Continuum.Torus.TDDFT.weak_continuous_h12,
-    DFT.Continuum.Torus.TDDFT.rgTaggedD}
+    DFT.Continuum.Torus.TimeDependent.Density.rgTaggedD}
   \leanok
   On the interval of Lemma 3.9 the elliptic fields, current divergences,
   nonlinear potentials and products converge uniformly in time in the
@@ -1707,8 +1708,8 @@ representability for continuous link currents on an admissible initial branch.
 The ring here is a continuum and its kinetic operator is unbounded.
 
 \begin{theorem}[Continuum ring representability (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.PrescribedCurrentTheorem,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.PrescribedCurrentTheorem,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.prescribedCurrent}
   \leanok
   For $N\ge1$ particles, assume the real even periodic pair interaction
   maps $H^1$ to $L^2$ by multiplication. Start from a normalized symmetric
@@ -1723,9 +1724,9 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{theorem}
 
 \begin{lemma}[Initial field and momentum balance on the ring (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.initial_field_unique,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.scalar_current_balance_nonzero,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.scalar_current_balance}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.initial_field_unique,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.scalar_current_balance_nonzero,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.scalar_current_balance}
   \leanok
   At positive density the initial physical current fixes the vector potential
   in temporal gauge. In scalar gauge, the nonconstant modes of the momentum
@@ -1735,11 +1736,11 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[Reconstructing the two parts of the force (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.drive_bound,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.weak_divide_bound,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.weak_drive_difference,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.divideForce_cont,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.feedback_equations}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.drive_bound,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.weak_divide_bound,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.weak_drive_difference,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.divideForce_cont,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.feedback_equations}
   \leanok
   For a real density $n\ge c>0$ bounded in $H^4$, write $g=F/n$,
   $\dot a=\int g$, and let $V$ have zero mean and satisfy
@@ -1752,10 +1753,10 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[A common energy bound for projected ring trajectories (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.uniform_inputs,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.IsCutoffFlow.norm_eq,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_energy_rate,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_common_bound}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.uniform_inputs,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.IsCutoffFlow.norm_eq,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.cutoff_energy_rate,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.cutoff_common_bound}
   \leanok
   Use coordinates translated by $d(t)$ with $d'=-2a$ and evaluate
   the prescribed $n,J,\partial_tJ$ at $x+d(t)$. For a solution of
@@ -1771,9 +1772,9 @@ The ring here is a continuum and its kinetic operator is unbounded.
 
 \begin{lemma}[Projected dynamics on a common interval (statement pending approval)]
   \lean{ForMathlib.exists_unique_of_apriori_bound,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_exists,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.cutoff_graph_bound,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.cutoff_family}
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.cutoff_exists,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.cutoff_graph_bound,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.cutoff_family}
   \leanok
   Start in the moving frame with a normalized state in $H^2\cap H^1_2$.
   For prescribed laboratory histories satisfying the ring hypotheses, the
@@ -1786,10 +1787,10 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[A common limit for the state and the ring fields (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffFamily.exists_limit,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.mixed_scalar_rate_difference,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.uniform_fields,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.coordinate_equations}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.CutoffFamily.exists_limit,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.mixed_scalar_rate_difference,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.CutoffLimit.uniform_fields,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.CutoffLimit.coordinate_equations}
   \leanok
   Along one subsequence the wavefunction converges uniformly in $H^1_1$,
   and the circulation and displacement both converge uniformly in time.
@@ -1802,10 +1803,10 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[Strong evolution of the penalized ring system (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.weak_equation,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffFamily.scalar_integrated,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.CutoffLimit.strong_flow,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.penalized_flow}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.CutoffLimit.weak_equation,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.CutoffFamily.scalar_integrated,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.CutoffLimit.strong_flow,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.penalized_flow}
   \leanok
   The current dissipation controls the time integral of the squared $H^2$ norm
   of the penalized scalar potential uniformly in the cutoff. The limiting
@@ -1818,8 +1819,8 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[The translated scalar elliptic equation (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Inputs.Regular.scalar_elliptic,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Inputs.scalar_eq_nlsPot}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.Inputs.Regular.scalar_elliptic,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Inputs.scalar_eq_nlsPot}
   \leanok
   For instantaneous data $n,J,J_t$ in translated coordinates, set
   $a'=\int F/n$. The target paramagnetic current has formal moving-frame
@@ -1830,9 +1831,9 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[Full current in moving coordinates (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.moving_histories,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.reproduce_moving_current,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.moving_solution}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.moving_histories,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.reproduce_moving_current,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.moving_solution}
   \leanok
   Suppose that the normalized moving-frame initial state has density $n(0)$
   and paramagnetic current $J(0)+2a(0)n(0)$. There is a short-time
@@ -1848,8 +1849,8 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[Initial vector potential on the ring (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.initial_potential_h2,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.initial_field}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.initial_potential_h2,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.initial_field}
   \leanok
   The initial state and current determine a unique field $A_0$ through
   $2n(0)A_0=j_{\mathrm p}[\Psi_0]-J(0)$. The field is real and belongs to
@@ -1857,10 +1858,10 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[Laboratory current in the uniform vector gauge (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.laboratory_solution,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_gauge_field,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Admissible.uniform_gauge,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.gauge_field_unique}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.laboratory_solution,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.temporal_gauge_field,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Admissible.uniform_gauge,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.gauge_field_unique}
   \leanok
   Suppose the normalized initial state in the uniform vector gauge has density
   $n(0)$ and paramagnetic current $J(0)+2a(0)n(0)$, where $a(0)$ is the
@@ -1880,10 +1881,10 @@ The ring here is a continuum and its kinetic operator is unbounded.
     DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_dx,
     DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_H3,
     DFT.Continuum.Torus.TDDFT.RingCurrent.weak_product,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.HasCurrent.gauge,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.initial_uniform_current,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.HasCurrent.gauge,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.initial_uniform_current,
     DFT.Continuum.Torus.TDDFT.RingCurrent.tagged_multiplier_mixed,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.uniform_solution}
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.uniform_solution}
   \leanok
   Multiplication by $\exp(i\sum_r\eta(x_r))$ preserves normalization,
   particle-exchange symmetry and density. For a real $H^2$ phase, the
@@ -1898,9 +1899,9 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{lemma}[Position-space observables after restoring the phase (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.uniform_current_of_coeff,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_current_of_uniform,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.temporal_observables}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.uniform_current_of_coeff,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.temporal_current_of_uniform,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.temporal_observables}
   \leanok
   On the local existence interval, restoring the phase gives an admissible
   temporal vector potential and a normalized state with the original initial
@@ -1910,13 +1911,13 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{lemma}
 
 \begin{proposition}[Existence of a representing current potential on a ring (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.Data.representing_field,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_evolution,
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.representing_field,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.temporal_evolution,
     DFT.Continuum.Torus.TDDFT.RingCurrent.temporalState_domain,
     DFT.Continuum.Torus.TDDFT.RingCurrent.temporalState_time,
     DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_contHs,
     DFT.Continuum.Torus.TDDFT.RingCurrent.gauge_kinetic_coordinate,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.laboratory_position_equation}
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.laboratory_position_equation}
   \leanok
   Under the original ring data and interaction hypotheses there are a time
   $0<S\le T$ and a real temporal vector potential $A\in C^1([0,S];H^1)$
@@ -1928,11 +1929,11 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{proposition}
 
 \begin{proposition}[Uniqueness in the uniform gauge (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.UniformCurrentFlow.unique,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.representing_drive_difference,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.kinetic_current_defect,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.scalar_comparison_energy,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.drift_comparison_energy}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.UniformCurrentFlow.unique,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.representing_drive_difference,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.kinetic_current_defect,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.scalar_comparison_energy,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.drift_comparison_energy}
   \leanok
   Two strong uniform-gauge solutions of the current feedback equations
   with the same initial state, initial circulation and prescribed current
@@ -1944,15 +1945,15 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \end{proposition}
 
 \begin{proposition}[Recognition of arbitrary representing fields (statement pending approval)]
-  \lean{DFT.Continuum.Torus.TDDFT.RingCurrent.laboratory_position_iff,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.temporal_equation_iff_at,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.StrongSolution.uniform_equation,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.HasCurrent.inverse_uniform,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.inverse_translation_solution,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.uniform_density,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Inputs.Regular.recognize_drive,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.recognize_uniform,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.Data.representing_field_unique}
+  \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.laboratory_position_iff,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.temporal_equation_iff_at,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.StrongSolution.uniform_equation,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.HasCurrent.inverse_uniform,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.inverse_translation_solution,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.uniform_density,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Inputs.Regular.recognize_drive,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.recognize_uniform,
+    DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.representing_field_unique}
   \leanok
   Consider any admissible temporal potential producing the prescribed current
   from the given initial state. Its periodic phase and a rigid translation

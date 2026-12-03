@@ -99,56 +99,78 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 
 ## `DFT/Continuum`: folder order
 
-1. `General`: Hohenberg–Kohn on a general configuration space (conditional on unique continuation), Lieb functional,
-   v-representability; `General/FromLattice` (the lattice as an instance) imports `DFT/Lattice`
-2. `Line/Box`: one particle in a box: an unconditional HK theorem, Sturm/Picone, v-representable densities
-3. `Line/Spectral`: orbitals of `-d²/dx² + v` on an interval
-4. `Line/Core`, then `Line/Free`: `N` particles on a line (configurations, chambers, `C²` calculus); free bosons and fermions
-5. `Line/Sine`: sine-basis expansions on the cube (they use `Line/Core` and `Line/Free`)
-6. `Line/H1` → `Line/GroundState` → `Line/UCP` → `Line/Symmetry` → `Line/HK` → `Line/Applications` → `Line/KohnSham` →
-   `Line/Regularity`: the `H¹₀` theory in the order it is built (state spaces and N-representability, ground states,
-   unique continuation, exchange-symmetry and spin sectors, HK theorems, specific systems, Kohn–Sham and
-   v-representability, regularity and positivity of densities)
-7. `Line/MeasurePotential`: measure potentials (needs `Line/H1`, `Line/Regularity`)
-8. `Line/Neumann`: Neumann walls and `H⁻¹` potentials (reuses `Line/MeasurePotential` and `Line/Regularity`)
-9. `Line/NeumannKS`: the exact Kohn–Sham scheme with Neumann walls (Lieb functional, its differentiability, `E_Hxc`, `E_xc`, Aufbau)
-10. `Torus/TDDFT` proves time-dependent density representability on the torus. Within
-    `Momentum/`, the order is `Basic`, `Krho`, `Damped`, `NLS`, `Regularity`, `Existence`, then
-    [Theorem 2.6 in momentum space](../DFT/Continuum/Torus/TDDFT/Momentum/Main.lean).
-    The remaining folders follow this dependency order.
-    - `Literal`, `Model`, `Position` give the paper's Section 3 estimates, one-particle models and
-      [the position-space theorem](../DFT/Continuum/Torus/TDDFT/Position/Main.lean).
-    - `Interaction`, `Spectral`, `Direct`, `PlaneWave`, `SpectralLimit` construct the interacting
-      evolution and prove [density representability by a spectral limit](../DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean).
-    - `Viscosity` treats positive viscosity and `Spin` extends the construction to finite spin.
-11. `Torus/Ring/Flow` defines the current and feedback field. `Torus/Ring/Galerkin` constructs
-    cutoff solutions and their limits. The modules directly in `Torus/Ring` recover the laboratory
-    vector potential and prove [representability of a prescribed current](../DFT/Continuum/Torus/Ring/Representability.lean).
-    `QM/ManyBody/Torus` contains the torus operators, states, translations and gauge transformations, including
-    their action on the current and kinetic energy. The Fourier primitive, weak product rule, and Sobolev
-    curves are in `ForMathlib/Analysis/Fourier`. The coordinate criterion for differentiating an ℓ²-valued curve
-    is in `ForMathlib/Analysis/Normed/Lp`.
+Within a domain the first folder identifies the physical problem. The interval theory is in
+`Line/GroundState`. The time-dependent torus theory has two observables, `Torus/TimeDependent/Density`
+and `Torus/TimeDependent/Current/Ring`. Domain-independent Hohenberg–Kohn, Lieb-functional and
+v-representability results live in `General`. Its `FromLattice` module imports `DFT/Lattice`.
 
-Shared infrastructure of the line, and where it lives:
+The public Lean namespaces follow the physical problem. For example:
+
+| Theorem | Qualified name |
+|---|---|
+| Exact Kohn–Sham scheme on the interval | `DFT.Continuum.Line.GroundState.ks_exact` |
+| Time-dependent density on the torus | `DFT.Continuum.Torus.TimeDependent.Density.inverse_problem_position_weak_spectral` |
+| Prescribed current on the ring | `DFT.Continuum.Torus.TimeDependent.Current.Ring.prescribedCurrent` |
+
+Within the line theory, `Box`, `Sine`, `Spectral` and `CollisionTrace` qualify their existing families
+of definitions and lemmas. A proof folder such as `SpectralLimit` appears in the module import path.
+General continuum results and methods on existing `QM` or `ForMathlib` objects use their owning namespaces.
+
+**Line ground states.** Paths in this list are relative to `Line/GroundState`, in dependency order.
+
+1. `Box` establishes one-particle HK, ground-state existence and v-representability. `Spectral`
+   constructs interval orbitals. `Core` defines many-particle configurations and chambers.
+2. `Free` treats free bosons and fermions. `Sine` gives the basis expansions on the cube.
+   `H1` defines the shared weak-derivative and marginal machinery and proves N-representability.
+3. `Existence`, `UCP` and `Symmetry` develop ground states, unique continuation and exchange sectors.
+   `HK/Dirichlet` uses these results, followed by `Applications`, `KohnSham/Dirichlet` and `Regularity`.
+4. `MeasurePotential` treats measure-valued potentials. `Neumann` uses this theory and the shared
+   interval estimates to handle Neumann walls and H⁻¹ potentials. These yield the
+   [Neumann HK theorem](../DFT/Continuum/Line/GroundState/HK/Neumann.lean).
+5. `Neumann/Orbitals` builds the spectral and free-particle bounds used in Aufbau.
+   `KohnSham/Neumann` contains the [exact Kohn–Sham scheme](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Exact.lean)
+   and the [Aufbau theorem](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Aufbau.lean).
+
+**Time-dependent density on the torus.** Paths here are relative to `Torus/TimeDependent/Density`.
+
+1. Within `Momentum`, the order is `Basic`, `Krho`, `Damped`, `NLS`, `Regularity`, `Existence`, then
+   [Theorem 2.6 in momentum space](../DFT/Continuum/Torus/TimeDependent/Density/Momentum/Main.lean).
+2. `Literal`, `Model`, `Position` give the paper's Section 3 estimates, one-particle models and
+   [the position-space theorem](../DFT/Continuum/Torus/TimeDependent/Density/Position/Main.lean).
+3. `Interaction`, `Spectral`, `Direct`, `PlaneWave`, `SpectralLimit` construct the interacting
+   evolution and prove [density representability by a spectral limit](../DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean).
+4. `Viscosity` treats positive viscosity and `Spin` extends the construction to finite spin.
+
+**Time-dependent current on the ring.** Within `Torus/TimeDependent/Current/Ring`, `Flow` defines
+the current and feedback field. `Galerkin` constructs cutoff solutions and their limits. The
+modules directly in `Ring` recover the laboratory vector potential and prove
+[representability of a prescribed current](../DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean).
+
+`QM/ManyBody/Torus` supplies torus operators, states, translations and gauge transformations,
+including their action on current and kinetic energy. `ForMathlib/Analysis/Fourier` supplies
+the Fourier primitive, weak product rule and Sobolev curves. The coordinate criterion for
+differentiating an ℓ²-valued curve is in `ForMathlib/Analysis/Normed/Lp`.
+
+Selected interval modules, with paths relative to `Line/GroundState`.
 
 | File | Content |
 |---|---|
-| `Line/H1/Test` | the test-class framework (below): `TestFam`, `IsWDT`, `dWT`, `H1T`, `DomTS`, `kinT`, `TestFam.HasChain` |
-| `Line/H1/Weak` | Dirichlet weak derivatives `IsWD` and `H1W`, `DomWS`, `kinW` (instances for `TestFam.all`) |
-| `Line/H1/Marginal` | one-particle and pair marginals `mF`, `hQ` on the cube, shared by measure potentials and Neumann walls |
-| `Line/UCP/Chain` | the chain rule with Dirichlet walls, `TestFam.hasChain_all` |
-| `Line/UCP/AbsW` | `|Φ|` for any test class with the chain rule (`TestFam.HasChain.abs`) |
-| `Line/UCP/CollisionTrace` | coordinate collision traces of weak Dirichlet states (via sine truncations) |
-| `Line/HK/ChamberTrace` | weak derivatives on an ordering chamber (Dirichlet and collision traces remove the boundary terms) |
-| `Line/KohnSham/Baire` | second differences `D2`, tents, and the closed nowhere-dense sets `D2Set` used by every meagreness proof |
-| `Line/MeasurePotential/PairLimit` | the sine truncations converge in `H¹`; limits for the interacting HK theorem |
-| `Line/MeasurePotential/InteractingHK` | Hohenberg–Kohn for interacting particles in measure potentials (`hk_meas_N`) |
-| `Line/MeasurePotential/ContinuousHK` | Hohenberg–Kohn along continuous directions (`hk_cont_dir`) |
-| `Line/Neumann/Weak` | Neumann weak derivatives `IsWDN` and `H1NW`, `DomNS`, `kinN` (instances for `TestFam.face`) |
-| `Line/Neumann/Chain` | the chain rule with Neumann walls, `TestFam.hasChain_face` |
-| `Line/Neumann/SizeBounds` | cosine truncations converge in `H¹`; `H¹` bounds on the (mixed) density |
-| `Line/Neumann/PairSmooth` | the pair-density term for smooth states |
-| `Line/Neumann/HK` | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials (`hkNH`, Corso's Theorem 2.9) |
+| `H1/Test` | the test-class framework (below): `TestFam`, `IsWDT`, `dWT`, `H1T`, `DomTS`, `kinT`, `TestFam.HasChain` |
+| `H1/Weak` | Dirichlet weak derivatives `IsWD` and `H1W`, `DomWS`, `kinW` (instances for `TestFam.all`) |
+| `H1/Marginal` | one-particle and pair marginals `mF`, `hQ` on the cube, shared by measure potentials and Neumann walls |
+| `UCP/Chain` | the chain rule with Dirichlet walls, `TestFam.hasChain_all` |
+| `UCP/AbsW` | `|Φ|` for any test class with the chain rule (`TestFam.HasChain.abs`) |
+| `UCP/CollisionTrace` | coordinate collision traces of weak Dirichlet states (via sine truncations) |
+| `HK/Dirichlet/ChamberTrace` | weak derivatives on an ordering chamber (Dirichlet and collision traces remove the boundary terms) |
+| `KohnSham/Dirichlet/Baire` | second differences `D2`, tents, and the closed nowhere-dense sets `D2Set` used by every meagreness proof |
+| `MeasurePotential/PairLimit` | the sine truncations converge in `H¹`; limits for the interacting HK theorem |
+| `MeasurePotential/InteractingHK` | Hohenberg–Kohn for interacting particles in measure potentials (`hk_meas_N`) |
+| `MeasurePotential/ContinuousHK` | Hohenberg–Kohn along continuous directions (`hk_cont_dir`) |
+| `Neumann/Weak` | Neumann weak derivatives `IsWDN` and `H1NW`, `DomNS`, `kinN` (instances for `TestFam.face`) |
+| `Neumann/Chain` | the chain rule with Neumann walls, `TestFam.hasChain_face` |
+| `Neumann/SizeBounds` | cosine truncations converge in `H¹`; `H¹` bounds on the (mixed) density |
+| `Neumann/PairSmooth` | the pair-density term for smooth states |
+| `HK/Neumann` | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials (`hkNH`, Corso's Theorem 2.9) |
 
 ### Design: weak derivatives against a test class
 
@@ -173,7 +195,7 @@ file up. Never import upwards.
 1. Pure mathematics with no physics → `ForMathlib/<Mathlib area>/…`. Check Mathlib first.
 2. Quantum mechanics or many-body theory that is not about densities as variables → `QM/…`. Check Physlib first.
 3. Otherwise → `DFT/…`, in the lowest folder whose material it needs. Infrastructure shared by Dirichlet and Neumann
-   walls goes into `Line/H1` and is stated for a test class `𝒯`.
+   walls goes into `Line/GroundState/H1` and is stated for a test class `𝒯`.
 
 After adding a file: `lake exe mk_all`, then `python3 scripts/ci/gen_module_index.py` (regenerates `MODULES.md`).
 

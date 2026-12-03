@@ -10,7 +10,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Form bound for $H^{-1}$ potentials]
   \label{thm:neu_form_bound}
-  \lean{DFT.Continuum.Line.H1N, DFT.Continuum.Line.H1E, DFT.Continuum.Line.PotH, DFT.Continuum.Line.toE, DFT.Continuum.Line.sqE, DFT.Continuum.Line.sq_le_H1N, DFT.Continuum.Line.H1N.mul, DFT.Continuum.Line.norm_sqE_sq_le, DFT.Continuum.Line.cH, DFT.Continuum.Line.abs_v_sq_le, DFT.Continuum.Line.evE, DFT.Continuum.Line.ofM, DFT.Continuum.Line.ofM_sqE, DFT.Continuum.Line.deltaH, DFT.Continuum.Line.deltaH_toE}
+  \lean{DFT.Continuum.Line.GroundState.H1N, DFT.Continuum.Line.GroundState.H1E, DFT.Continuum.Line.GroundState.PotH, DFT.Continuum.Line.GroundState.toE, DFT.Continuum.Line.GroundState.sqE, DFT.Continuum.Line.GroundState.sq_le_H1N, DFT.Continuum.Line.GroundState.H1N.mul, DFT.Continuum.Line.GroundState.norm_sqE_sq_le, DFT.Continuum.Line.GroundState.cH, DFT.Continuum.Line.GroundState.abs_v_sq_le, DFT.Continuum.Line.GroundState.evE, DFT.Continuum.Line.GroundState.ofM, DFT.Continuum.Line.GroundState.ofM_sqE, DFT.Continuum.Line.GroundState.deltaH, DFT.Continuum.Line.GroundState.deltaH_toE}
   \leanok
   For $\psi\in H^1(0,1)$ and $v\in H^{-1}$, $|v(\psi^2)|\le\frac12\int\psi'^2+C_v\int\psi^2$. Measure potentials embed in
   $H^{-1}$, compatibly with $\nu(\psi^2)$.
@@ -23,7 +23,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Neumann ground states for $H^{-1}$ potentials]
   \label{thm:neu_gs}
-  \lean{DFT.Continuum.Line.fnE, DFT.Continuum.Line.toE_fnE, DFT.Continuum.Line.mulL, DFT.Continuum.Line.tendsto_inner_mulL, DFT.Continuum.Line.dE, DFT.Continuum.Line.sqE_eq_dE, DFT.Continuum.Line.tendsto_v_dE, DFT.Continuum.Line.QE, DFT.Continuum.Line.EH, DFT.Continuum.Line.exists_minE, DFT.Continuum.Line.EH_mul_le, DFT.Continuum.Line.euler_lagrangeE, DFT.Continuum.Line.QH, DFT.Continuum.Line.IsGSH, DFT.Continuum.Line.VRepH, DFT.Continuum.Line.exists_isGSH, DFT.Continuum.Line.QH_of_isGSH, DFT.Continuum.Line.euler_lagrangeH}
+  \lean{DFT.Continuum.Line.GroundState.fnE, DFT.Continuum.Line.GroundState.toE_fnE, DFT.Continuum.Line.GroundState.mulL, DFT.Continuum.Line.GroundState.tendsto_inner_mulL, DFT.Continuum.Line.GroundState.dE, DFT.Continuum.Line.GroundState.sqE_eq_dE, DFT.Continuum.Line.GroundState.tendsto_v_dE, DFT.Continuum.Line.GroundState.QE, DFT.Continuum.Line.GroundState.EH, DFT.Continuum.Line.GroundState.exists_minE, DFT.Continuum.Line.GroundState.EH_mul_le, DFT.Continuum.Line.GroundState.euler_lagrangeE, DFT.Continuum.Line.GroundState.QH, DFT.Continuum.Line.GroundState.IsGSH, DFT.Continuum.Line.GroundState.VRepH, DFT.Continuum.Line.GroundState.exists_isGSH, DFT.Continuum.Line.GroundState.QH_of_isGSH, DFT.Continuum.Line.GroundState.euler_lagrangeH}
   \leanok
   \uses{thm:neu_form_bound}
   Every $v\in H^{-1}$ has a normalised ground state $\psi\in H^1(0,1)$ of $-\frac{d^2}{dt^2}+v$ with Neumann walls, and
@@ -41,7 +41,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[The $N$-body Neumann state space]
   \label{thm:neu_states}
-  \lean{DFT.Continuum.Line.cn, DFT.Continuum.Line.cn_complete, DFT.Continuum.Line.parsevalC1, DFT.Continuum.Line.cP, DFT.Continuum.Line.parsevalC, DFT.Continuum.Line.eC, DFT.Continuum.Line.cC, DFT.Continuum.Line.bC, DFT.Continuum.Line.parsevalCW, DFT.Continuum.Line.parsevalCW_pair, DFT.Continuum.Line.TestN, DFT.Continuum.Line.IsWDN, DFT.Continuum.Line.isWDN_of_C1, DFT.Continuum.Line.dWN, DFT.Continuum.Line.H1NW, DFT.Continuum.Line.DomNS, DFT.Continuum.Line.DomN, DFT.Continuum.Line.kinN, DFT.Continuum.Line.DomWS_le_DomNS, DFT.Continuum.Line.kinN_eq_kinW, DFT.Continuum.Line.bessel_dWN, DFT.Continuum.Line.lamC, DFT.Continuum.Line.sum_lamC_le, DFT.Continuum.Line.lam_le_lamC, DFT.Continuum.Line.serN, DFT.Continuum.Line.isWDN_serN, DFT.Continuum.Line.cC_pmNS, DFT.Continuum.Line.ae_eq_of_cC_eq, DFT.Continuum.Line.DirN, DFT.Continuum.Line.dirN_cC, DFT.Continuum.Line.serN_mem, DFT.Continuum.Line.kinN_serN}
+  \lean{DFT.Continuum.Line.GroundState.cn, DFT.Continuum.Line.GroundState.cn_complete, DFT.Continuum.Line.GroundState.parsevalC1, DFT.Continuum.Line.GroundState.cP, DFT.Continuum.Line.GroundState.parsevalC, DFT.Continuum.Line.GroundState.eC, DFT.Continuum.Line.GroundState.cC, DFT.Continuum.Line.GroundState.bC, DFT.Continuum.Line.GroundState.parsevalCW, DFT.Continuum.Line.GroundState.parsevalCW_pair, DFT.Continuum.Line.GroundState.TestN, DFT.Continuum.Line.GroundState.IsWDN, DFT.Continuum.Line.GroundState.isWDN_of_C1, DFT.Continuum.Line.GroundState.dWN, DFT.Continuum.Line.GroundState.H1NW, DFT.Continuum.Line.GroundState.DomNS, DFT.Continuum.Line.GroundState.DomN, DFT.Continuum.Line.GroundState.kinN, DFT.Continuum.Line.GroundState.DomWS_le_DomNS, DFT.Continuum.Line.GroundState.kinN_eq_kinW, DFT.Continuum.Line.GroundState.bessel_dWN, DFT.Continuum.Line.GroundState.lamC, DFT.Continuum.Line.GroundState.sum_lamC_le, DFT.Continuum.Line.GroundState.lam_le_lamC, DFT.Continuum.Line.GroundState.serN, DFT.Continuum.Line.GroundState.isWDN_serN, DFT.Continuum.Line.GroundState.cC_pmNS, DFT.Continuum.Line.GroundState.ae_eq_of_cC_eq, DFT.Continuum.Line.GroundState.DirN, DFT.Continuum.Line.GroundState.dirN_cC, DFT.Continuum.Line.GroundState.serN_mem, DFT.Continuum.Line.GroundState.kinN_serN}
   \leanok
   The cosines $1,\sqrt2\cos(k\pi t)$ are a Hilbert basis of $L^2(0,1)$, and their products a Hilbert basis of $L^2$ of
   the cube. A state $\Phi$ is in $H^1$ of the cube when it has weak derivatives in $L^2$ tested against $C^1$ functions
@@ -58,7 +58,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[$\sqrt\rho\in H^1$ with Neumann walls]
   \label{thm:neu_sqrt_dens}
-  \lean{DFT.Continuum.Line.h1N_closure, DFT.Continuum.Line.tendsto_abs_sq_of_L2, DFT.Continuum.Line.truncC, DFT.Continuum.Line.truncC_mem, DFT.Continuum.Line.tendsto_truncC, DFT.Continuum.Line.kin_truncC_le, DFT.Continuum.Line.sqrt_dens_H1N}
+  \lean{DFT.Continuum.Line.GroundState.h1N_closure, DFT.Continuum.Line.GroundState.tendsto_abs_sq_of_L2, DFT.Continuum.Line.GroundState.truncC, DFT.Continuum.Line.GroundState.truncC_mem, DFT.Continuum.Line.GroundState.tendsto_truncC, DFT.Continuum.Line.GroundState.kin_truncC_le, DFT.Continuum.Line.GroundState.sqrt_dens_H1N}
   \leanok
   \uses{thm:neu_states}
   For every $H^1$ state $\Phi$ of the cube, $\sqrt{\rho_\Phi}$ has a representative $g\in H^1(0,1)$ with
@@ -74,7 +74,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[$N$-body Neumann ground states for $H^{-1}$ potentials]
   \label{thm:neu_gs_N}
-  \lean{DFT.Continuum.Line.toE_congr, DFT.Continuum.Line.sqE_congr, DFT.Continuum.Line.sqE_eq_of_ae, DFT.Continuum.Line.gNH, DFT.Continuum.Line.gNH_spec, DFT.Continuum.Line.rhoE, DFT.Continuum.Line.rhoE_eq_sqE, DFT.Continuum.Line.integral_gNH_sq, DFT.Continuum.Line.kinM_gNH_le, DFT.Continuum.Line.QNH, DFT.Continuum.Line.IsGSNH, DFT.Continuum.Line.abs_v_rhoE_le, DFT.Continuum.Line.QNH_ge, DFT.Continuum.Line.cC_sub, DFT.Continuum.Line.exists_isGSNH}
+  \lean{DFT.Continuum.Line.GroundState.toE_congr, DFT.Continuum.Line.GroundState.sqE_congr, DFT.Continuum.Line.GroundState.sqE_eq_of_ae, DFT.Continuum.Line.GroundState.gNH, DFT.Continuum.Line.GroundState.gNH_spec, DFT.Continuum.Line.GroundState.rhoE, DFT.Continuum.Line.GroundState.rhoE_eq_sqE, DFT.Continuum.Line.GroundState.integral_gNH_sq, DFT.Continuum.Line.GroundState.kinM_gNH_le, DFT.Continuum.Line.GroundState.QNH, DFT.Continuum.Line.GroundState.IsGSNH, DFT.Continuum.Line.GroundState.abs_v_rhoE_le, DFT.Continuum.Line.GroundState.QNH_ge, DFT.Continuum.Line.GroundState.cC_sub, DFT.Continuum.Line.GroundState.exists_isGSNH}
   \leanok
   \uses{thm:neu_form_bound, thm:neu_gs, thm:neu_sqrt_dens}
   For every $v\in H^{-1}$, every continuous interaction $w$, bosons or fermions, the energy
@@ -91,7 +91,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Chain rule and Euler--Lagrange equation with Neumann walls]
   \label{thm:neu_el}
-  \lean{DFT.Continuum.Line.tendsto_truncC_dk, DFT.Continuum.Line.isWDN_comp, DFT.Continuum.Line.isWDN_abs, DFT.Continuum.Line.abs_mem_DomN, DFT.Continuum.Line.kinN_abs_le, DFT.Continuum.Line.IsWDN.mul_C1, DFT.Continuum.Line.symT1, DFT.Continuum.Line.mem_symT1, DFT.Continuum.Line.evE_inj, DFT.Continuum.Line.eq_of_int, DFT.Continuum.Line.int_rhoN_of_sym, DFT.Continuum.Line.int_rhoN_N, DFT.Continuum.Line.pfN, DFT.Continuum.Line.int_rhoE, DFT.Continuum.Line.rhoE2, DFT.Continuum.Line.int_rhoE2, DFT.Continuum.Line.rhoE_expand, DFT.Continuum.Line.rhoE_smul, DFT.Continuum.Line.kinN2, DFT.Continuum.Line.kinN_expand, DFT.Continuum.Line.QNH_expand, DFT.Continuum.Line.QNH_smul, DFT.Continuum.Line.EN_mul_leH, DFT.Continuum.Line.euler_lagrangeNH, DFT.Continuum.Line.rhoE_abs, DFT.Continuum.Line.isGSNH_abs}
+  \lean{DFT.Continuum.Line.GroundState.tendsto_truncC_dk, DFT.Continuum.Line.GroundState.isWDN_comp, DFT.Continuum.Line.GroundState.isWDN_abs, DFT.Continuum.Line.GroundState.abs_mem_DomN, DFT.Continuum.Line.GroundState.kinN_abs_le, DFT.Continuum.Line.GroundState.IsWDN.mul_C1, DFT.Continuum.Line.GroundState.symT1, DFT.Continuum.Line.GroundState.mem_symT1, DFT.Continuum.Line.GroundState.evE_inj, DFT.Continuum.Line.GroundState.eq_of_int, DFT.Continuum.Line.GroundState.int_rhoN_of_sym, DFT.Continuum.Line.GroundState.int_rhoN_N, DFT.Continuum.Line.GroundState.pfN, DFT.Continuum.Line.GroundState.int_rhoE, DFT.Continuum.Line.GroundState.rhoE2, DFT.Continuum.Line.GroundState.int_rhoE2, DFT.Continuum.Line.GroundState.rhoE_expand, DFT.Continuum.Line.GroundState.rhoE_smul, DFT.Continuum.Line.GroundState.kinN2, DFT.Continuum.Line.GroundState.kinN_expand, DFT.Continuum.Line.GroundState.QNH_expand, DFT.Continuum.Line.GroundState.QNH_smul, DFT.Continuum.Line.GroundState.EN_mul_leH, DFT.Continuum.Line.GroundState.euler_lagrangeNH, DFT.Continuum.Line.GroundState.rhoE_abs, DFT.Continuum.Line.GroundState.isGSNH_abs}
   \leanok
   \uses{thm:neu_gs_N}
   For $G\in C^1$ with bounded derivative and $G(0)=0$, $\partial_k(G\circ\Phi)=G'(\Phi)\partial_k\Phi$ for every $H^1$ state
@@ -108,7 +108,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[The derivative of a marginal]
   \label{thm:neu_marg}
-  \lean{DFT.Continuum.Line.Test1, DFT.Continuum.Line.ae_eq_zero_of_test1, DFT.Continuum.Line.ae_eq_of_int_pot, DFT.Continuum.Line.integral_fnE_mul_deriv, DFT.Continuum.Line.snd_ae_eq, DFT.Continuum.Line.mF, DFT.Continuum.Line.integral_sq_mF_le, DFT.Continuum.Line.marg_wd, DFT.Continuum.Line.snd_marg, DFT.Continuum.Line.norm_sq_le_marg, DFT.Continuum.Line.int_mF}
+  \lean{DFT.Continuum.Line.GroundState.Test1, DFT.Continuum.Line.GroundState.ae_eq_zero_of_test1, DFT.Continuum.Line.GroundState.ae_eq_of_int_pot, DFT.Continuum.Line.GroundState.integral_fnE_mul_deriv, DFT.Continuum.Line.GroundState.snd_ae_eq, DFT.Continuum.Line.GroundState.mF, DFT.Continuum.Line.GroundState.integral_sq_mF_le, DFT.Continuum.Line.GroundState.marg_wd, DFT.Continuum.Line.GroundState.snd_marg, DFT.Continuum.Line.GroundState.norm_sq_le_marg, DFT.Continuum.Line.GroundState.int_mF}
   \leanok
   If $p\in L^2$ of the cube has a weak derivative $\partial_0p\in L^2$ and $e\in H^1(0,1)$ has the integrals of
   $N\int p(\cdot,y)\,dy$, then $e'=N\int\partial_0p(\cdot,y)\,dy$ and $\|e\|_{H^1}^2\le2N^2\left(\int p^2+\int(\partial_0p)^2\right)$.
@@ -123,7 +123,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Unique continuation for Neumann ground states of $H^{-1}$ potentials]
   \label{thm:neu_ucp}
-  \lean{DFT.Continuum.Line.prodS, DFT.Continuum.Line.etaA, DFT.Continuum.Line.log_estimate_coreN, DFT.Continuum.Line.logTest_memN, DFT.Continuum.Line.memLp_logA, DFT.Continuum.Line.log_estimate_gen, DFT.Continuum.Line.log_estimate_H, DFT.Continuum.Line.logData_H, DFT.Continuum.Line.gsNH_ne_zero_bos, DFT.Continuum.Line.isWDN_half_of_bound, DFT.Continuum.Line.isWDN_pairs_of_bound, DFT.Continuum.Line.truncC_plane, DFT.Continuum.Line.isWDN_RY, DFT.Continuum.Line.IsWDN.comp_pm, DFT.Continuum.Line.isWDN_sumY, DFT.Continuum.Line.DuYN, DFT.Continuum.Line.PhiY_memN, DFT.Continuum.Line.PhiBY_memN, DFT.Continuum.Line.kinN_PhiY_le, DFT.Continuum.Line.isGSNH_PhiY, DFT.Continuum.Line.phiY_memN, DFT.Continuum.Line.dWN_phiY_ae, DFT.Continuum.Line.eq_PhiBY_H, DFT.Continuum.Line.etaF, DFT.Continuum.Line.log_estimate_fer, DFT.Continuum.Line.logData_fer, DFT.Continuum.Line.exists_Qa_ball, DFT.Continuum.Line.gsNH_ne_zero_fer, DFT.Continuum.Line.gsNH_ne_zero}
+  \lean{DFT.Continuum.Line.GroundState.prodS, DFT.Continuum.Line.GroundState.etaA, DFT.Continuum.Line.GroundState.log_estimate_coreN, DFT.Continuum.Line.GroundState.logTest_memN, DFT.Continuum.Line.GroundState.memLp_logA, DFT.Continuum.Line.GroundState.log_estimate_gen, DFT.Continuum.Line.GroundState.log_estimate_H, DFT.Continuum.Line.GroundState.logData_H, DFT.Continuum.Line.GroundState.gsNH_ne_zero_bos, DFT.Continuum.Line.GroundState.isWDN_half_of_bound, DFT.Continuum.Line.GroundState.isWDN_pairs_of_bound, DFT.Continuum.Line.GroundState.truncC_plane, DFT.Continuum.Line.GroundState.isWDN_RY, DFT.Continuum.Line.GroundState.IsWDN.comp_pm, DFT.Continuum.Line.GroundState.isWDN_sumY, DFT.Continuum.Line.GroundState.DuYN, DFT.Continuum.Line.GroundState.PhiY_memN, DFT.Continuum.Line.GroundState.PhiBY_memN, DFT.Continuum.Line.GroundState.kinN_PhiY_le, DFT.Continuum.Line.GroundState.isGSNH_PhiY, DFT.Continuum.Line.GroundState.phiY_memN, DFT.Continuum.Line.GroundState.dWN_phiY_ae, DFT.Continuum.Line.GroundState.eq_PhiBY_H, DFT.Continuum.Line.GroundState.etaF, DFT.Continuum.Line.GroundState.log_estimate_fer, DFT.Continuum.Line.GroundState.logData_fer, DFT.Continuum.Line.GroundState.exists_Qa_ball, DFT.Continuum.Line.GroundState.gsNH_ne_zero_fer, DFT.Continuum.Line.GroundState.gsNH_ne_zero}
   \leanok
   \uses{thm:neu_el, thm:neu_marg}
   For bosons or fermions, every $v\in H^{-1}$ and every continuous $w$, a ground state with Neumann walls is nonzero
@@ -141,7 +141,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Neumann ground-state densities are positive on the closed interval]
   \label{thm:neu_pos}
-  \lean{DFT.Continuum.Line.tentF, DFT.Continuum.Line.nbump, DFT.Continuum.Line.chiAB, DFT.Continuum.Line.log_estimate_ferη, DFT.Continuum.Line.dk0_eq_zero, DFT.Continuum.Line.integral_x0, DFT.Continuum.Line.log_wall_ineq, DFT.Continuum.Line.exists_grid, DFT.Continuum.Line.sq_sub_le_H1N, DFT.Continuum.Line.DgY_ne_zero_of_inj, DFT.Continuum.Line.memLp_Lg, DFT.Continuum.Line.rho_pos_core, DFT.Continuum.Line.rhoE_pos_bos, DFT.Continuum.Line.rhoE_pos_fer, DFT.Continuum.Line.rhoE_pos, DFT.Continuum.Line.integral_fnE_rhoE, DFT.Continuum.Line.VRepNH, DFT.Continuum.Line.vrepNH_nec}
+  \lean{DFT.Continuum.Line.GroundState.tentF, DFT.Continuum.Line.GroundState.nbump, DFT.Continuum.Line.GroundState.chiAB, DFT.Continuum.Line.GroundState.log_estimate_ferη, DFT.Continuum.Line.GroundState.dk0_eq_zero, DFT.Continuum.Line.GroundState.integral_x0, DFT.Continuum.Line.GroundState.log_wall_ineq, DFT.Continuum.Line.GroundState.exists_grid, DFT.Continuum.Line.GroundState.sq_sub_le_H1N, DFT.Continuum.Line.GroundState.DgY_ne_zero_of_inj, DFT.Continuum.Line.GroundState.memLp_Lg, DFT.Continuum.Line.GroundState.rho_pos_core, DFT.Continuum.Line.GroundState.rhoE_pos_bos, DFT.Continuum.Line.GroundState.rhoE_pos_fer, DFT.Continuum.Line.GroundState.rhoE_pos, DFT.Continuum.Line.GroundState.integral_fnE_rhoE, DFT.Continuum.Line.GroundState.VRepNH, DFT.Continuum.Line.GroundState.vrepNH_nec}
   \leanok
   \uses{thm:neu_ucp}
   For bosons or fermions, every $v\in H^{-1}$ and every continuous $w$, the density of a normalised Neumann ground state
@@ -160,7 +160,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Nondegeneracy of Neumann ground states]
   \label{thm:neu_nondeg}
-  \lean{DFT.Continuum.Line.isGSNH_neg, DFT.Continuum.Line.isGSNH_comb, DFT.Continuum.Line.not_ae_sq_lt, DFT.Continuum.Line.gsNH_sign_bos, DFT.Continuum.Line.gsNH_eq_of_pos_bos, DFT.Continuum.Line.PhiBY_eq_abs_RY, DFT.Continuum.Line.gsNH_sign_fer, DFT.Continuum.Line.ae_sq_lt_of_RY, DFT.Continuum.Line.gsNH_eq_of_pos_fer, DFT.Continuum.Line.gsNH_unique, DFT.Continuum.Line.rhoE_gsNH_unique}
+  \lean{DFT.Continuum.Line.GroundState.isGSNH_neg, DFT.Continuum.Line.GroundState.isGSNH_comb, DFT.Continuum.Line.GroundState.not_ae_sq_lt, DFT.Continuum.Line.GroundState.gsNH_sign_bos, DFT.Continuum.Line.GroundState.gsNH_eq_of_pos_bos, DFT.Continuum.Line.GroundState.PhiBY_eq_abs_RY, DFT.Continuum.Line.GroundState.gsNH_sign_fer, DFT.Continuum.Line.GroundState.ae_sq_lt_of_RY, DFT.Continuum.Line.GroundState.gsNH_eq_of_pos_fer, DFT.Continuum.Line.GroundState.gsNH_unique, DFT.Continuum.Line.GroundState.rhoE_gsNH_unique}
   \leanok
   \uses{thm:neu_ucp}
   For bosons or fermions, every $v\in H^{-1}$ and every continuous $w$, the Neumann ground state is unique up to sign.
@@ -177,7 +177,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Converse of Hellmann--Feynman]
   \label{thm:neu_chf}
-  \lean{DFT.Continuum.Line.compact_states, DFT.Continuum.Line.gsEH, DFT.Continuum.Line.gsEH_le, DFT.Continuum.Line.gsEH_of_isGSNH, DFT.Continuum.Line.isGSNH_of_le, DFT.Continuum.Line.QNH_add_smul, DFT.Continuum.Line.cHr, DFT.Continuum.Line.kinN_le_of_QNH, DFT.Continuum.Line.rhoE_eq_of_supergrad}
+  \lean{DFT.Continuum.Line.GroundState.compact_states, DFT.Continuum.Line.GroundState.gsEH, DFT.Continuum.Line.GroundState.gsEH_le, DFT.Continuum.Line.GroundState.gsEH_of_isGSNH, DFT.Continuum.Line.GroundState.isGSNH_of_le, DFT.Continuum.Line.GroundState.QNH_add_smul, DFT.Continuum.Line.GroundState.cHr, DFT.Continuum.Line.GroundState.kinN_le_of_QNH, DFT.Continuum.Line.GroundState.rhoE_eq_of_supergrad}
   \leanok
   \uses{thm:neu_nondeg}
   If $\rho\in H^1(0,1)$ satisfies $E(v')\le E(v)+(v'-v)(\rho)$ for every $v'\in H^{-1}$, then $\rho$ is the ground-state density
@@ -192,7 +192,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Corso's Theorem 2.3]
   \label{thm:neu_corso}
-  \lean{DFT.Continuum.Line.intPot, DFT.Continuum.Line.ellE, DFT.Continuum.Line.gsEH_shift, DFT.Continuum.Line.exists_weak_subseq_PotH, DFT.Continuum.Line.norm_le_of_lower, DFT.Continuum.Line.le_gsEH_of_tendsto, DFT.Continuum.Line.LocRepNH, DFT.Continuum.Line.gsEH_sub_le_of_rep, DFT.Continuum.Line.vrepNH_of_rep, DFT.Continuum.Line.isWDN_tens, DFT.Continuum.Line.prodS_memN, DFT.Continuum.Line.kinN_prodS, DFT.Continuum.Line.sqrtProf, DFT.Continuum.Line.h1N_sqrtProf, DFT.Continuum.Line.kinM_sqrtProf_le, DFT.Continuum.Line.isWDN_slater, DFT.Continuum.Line.slater_memN, DFT.Continuum.Line.kinN_slater_le, DFT.Continuum.Line.exists_eH_bound, DFT.Continuum.Line.harrimanN, DFT.Continuum.Line.rep_of_prof, DFT.Continuum.Line.locRepNH_of_pos, DFT.Continuum.Line.vrepNH_suff, DFT.Continuum.Line.vrepNH_iff}
+  \lean{DFT.Continuum.Line.GroundState.intPot, DFT.Continuum.Line.GroundState.ellE, DFT.Continuum.Line.GroundState.gsEH_shift, DFT.Continuum.Line.GroundState.exists_weak_subseq_PotH, DFT.Continuum.Line.GroundState.norm_le_of_lower, DFT.Continuum.Line.GroundState.le_gsEH_of_tendsto, DFT.Continuum.Line.GroundState.LocRepNH, DFT.Continuum.Line.GroundState.gsEH_sub_le_of_rep, DFT.Continuum.Line.GroundState.vrepNH_of_rep, DFT.Continuum.Line.GroundState.isWDN_tens, DFT.Continuum.Line.GroundState.prodS_memN, DFT.Continuum.Line.GroundState.kinN_prodS, DFT.Continuum.Line.GroundState.sqrtProf, DFT.Continuum.Line.GroundState.h1N_sqrtProf, DFT.Continuum.Line.GroundState.kinM_sqrtProf_le, DFT.Continuum.Line.GroundState.isWDN_slater, DFT.Continuum.Line.GroundState.slater_memN, DFT.Continuum.Line.GroundState.kinN_slater_le, DFT.Continuum.Line.GroundState.exists_eH_bound, DFT.Continuum.Line.GroundState.harrimanN, DFT.Continuum.Line.GroundState.rep_of_prof, DFT.Continuum.Line.GroundState.locRepNH_of_pos, DFT.Continuum.Line.GroundState.vrepNH_suff, DFT.Continuum.Line.GroundState.vrepNH_iff}
   \leanok
   \uses{thm:neu_pos, thm:neu_chf}
   For bosons or fermions and every continuous interaction, $\rho\in H^1(0,1)$ is the density of a Neumann ground state of some
@@ -210,7 +210,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[The pair-density identity with Neumann walls]
   \label{thm:neu_pair}
-  \lean{DFT.Continuum.Line.D_smooth, DFT.Continuum.Line.integral_abs_RfD_sub_le, DFT.Continuum.Line.norm_rhoE2_le, DFT.Continuum.Line.tendsto_kinN_sub_truncC, DFT.Continuum.Line.exists_R_succ, DFT.Continuum.Line.dE2_rhoE_one, DFT.Continuum.Line.exists_R}
+  \lean{DFT.Continuum.Line.GroundState.D_smooth, DFT.Continuum.Line.GroundState.integral_abs_RfD_sub_le, DFT.Continuum.Line.GroundState.norm_rhoE2_le, DFT.Continuum.Line.GroundState.tendsto_kinN_sub_truncC, DFT.Continuum.Line.GroundState.exists_R_succ, DFT.Continuum.Line.GroundState.dE2_rhoE_one, DFT.Continuum.Line.GroundState.exists_R}
   \leanok
   \uses{thm:neu_gs_N}
   Let $D\in H^{-1}$ annihilate every mixed density $\rho(\Phi,\chi)$ of a Neumann state $\Phi$. Then there is $R\in L^1(0,1)$
@@ -228,7 +228,7 @@ $\beta=1_{[0,x]}$, and every finite signed measure is such a potential.
 
 \begin{theorem}[Corso's Theorem 2.9, Hohenberg--Kohn with Neumann walls]
   \label{thm:neu_hk}
-  \lean{DFT.Continuum.Line.D_dE2_eq, DFT.Continuum.Line.h1N_inv, DFT.Continuum.Line.D_eq_integral_d, DFT.Continuum.Line.int_rhoE2_L1N, DFT.Continuum.Line.integrable_x0_sq_of, DFT.Continuum.Line.sum_ae_zero_of, DFT.Continuum.Line.D_eq_zero_of_gs, DFT.Continuum.Line.ellE_rhoE2, DFT.Continuum.Line.hkNH}
+  \lean{DFT.Continuum.Line.GroundState.D_dE2_eq, DFT.Continuum.Line.GroundState.h1N_inv, DFT.Continuum.Line.GroundState.D_eq_integral_d, DFT.Continuum.Line.GroundState.int_rhoE2_L1N, DFT.Continuum.Line.GroundState.integrable_x0_sq_of, DFT.Continuum.Line.GroundState.sum_ae_zero_of, DFT.Continuum.Line.GroundState.D_eq_zero_of_gs, DFT.Continuum.Line.GroundState.ellE_rhoE2, DFT.Continuum.Line.GroundState.hkNH}
   \leanok
   \uses{thm:neu_pair, thm:neu_pos}
   For bosons or fermions and every continuous interaction, if Neumann ground states of $v,v'\in H^{-1}$ have the same density,

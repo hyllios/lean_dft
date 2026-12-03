@@ -1,0 +1,164 @@
+/-
+Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Miguel A. L. Marques
+-/
+import DFT.Continuum.Line.GroundState.Existence.WeakHK
+
+/-!
+# The `N`-particle state space with Neumann walls
+
+`G` is the weak `k`-th derivative of `Φ` with Neumann walls (`IsWDN k Φ G`) if `G ∈ L²` and
+`∫ Φ ∂ₖφ = -∫ G φ` for every `C¹` function `φ` vanishing on the faces `x_k ∈ {0, 1}` (`TestN k φ`).
+This class of test functions contains `C_c^∞` of the open cube, and integration by parts in `x_k`
+against it produces no boundary term, so `IsWDN` describes exactly `H¹` of the cube, with no
+boundary condition. Compare `IsWD` (`Line/GroundState/H1/Weak`), which tests against all `C¹` functions and so
+builds in the Dirichlet condition.
+
+* `TestN`, `TestFam.face` (the test class), `IsWDN`, `isWDN_iff_isWDT` (`IsWDN` is `IsWDT` for
+  `TestFam.face`), `IsWDN.add`, `IsWDN.const_mul`, `IsWDN.sum`, `IsWDN.unique`.
+* `IsWD.toN`: Dirichlet weak derivatives are Neumann weak derivatives.
+* `isWDN_of_C1`: every `C¹` function has its classical derivatives as weak derivatives.
+* `dWN`, `H1NW`, `DomNS s`, `DomN τ n`: the state space of symmetry type `s`; `kinN`, `h0NW`
+  (`H1NW`, `DomNS`, `kinN` are `H1T`, `DomTS`, `kinT` of `Line/GroundState/H1/Test` for `TestFam.face`).
+-/
+
+namespace DFT.Continuum.Line.GroundState
+
+open MeasureTheory Set Box SturmLiouville Real Filter Topology
+
+variable {n : ℕ} {τ : Stat}
+
+/-- Test functions for the `k`-th weak derivative with Neumann walls: `C¹`, vanishing on the faces
+`x_k ∈ {0, 1}`. -/
+def TestN (k : Fin (n + 1)) (φ : Cfg n → ℝ) : Prop :=
+  ContDiff ℝ 1 φ ∧ ∀ x : Cfg n, (x k = 0 ∨ x k = 1) → φ x = 0
+
+namespace IsWDN
+
+/-- Compactly supported test functions in the open cube are admissible. -/
+lemma testN_of_tsupport {g : Cfg n → ℝ} (hg : ContDiff ℝ 1 g) (hs : tsupport g ⊆ Cube n)
+    (k : Fin (n + 1)) : TestN k g := by
+  refine ⟨hg, fun x hx => image_eq_zero_of_notMem_tsupport fun h => ?_⟩
+  have := (hs h) k (mem_univ k)
+  rcases hx with h0 | h1
+  · rw [h0] at this; exact lt_irrefl _ this.1
+  · rw [h1] at this; exact lt_irrefl _ this.2
+
+end IsWDN
+
+/-- `C¹` functions vanishing on the faces `x_k ∈ {0, 1}`: Neumann walls. -/
+def TestFam.face (n : ℕ) : TestFam n where
+  T := TestN
+  c1 h := h.1
+  mul hθ hφ := ⟨hθ.mul hφ.1, fun x hx => by simp [hφ.2 x hx]⟩
+  pm σ _ _ hφ := ⟨hφ.1.comp (contDiff_pm σ⁻¹), fun y hy => hφ.2 _ (by
+    simpa only [pm_apply] using hy)⟩
+  cc h hs := IsWDN.testN_of_tsupport h hs _
+
+/-- `G` is the weak `k`-th partial derivative of `Φ` on the cube (no boundary condition): the test
+functions are `TestFam.face`. -/
+def IsWDN (k : Fin (n + 1)) (Φ G : Cfg n → ℝ) : Prop := IsWDT (TestFam.face n) k Φ G
+
+/-- `IsWDN` is `IsWDT` for the test class `TestFam.face` (by definition). -/
+lemma isWDN_iff_isWDT {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} :
+    IsWDN k Φ G ↔ IsWDT (TestFam.face n) k Φ G := Iff.rfl
+
+/-- Dirichlet weak derivatives are Neumann weak derivatives. -/
+lemma IsWD.toN {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWD k Φ G) : IsWDN k Φ G :=
+  ⟨h.1, fun φ hφ => h.2 φ hφ.1⟩
+
+namespace IsWDN
+
+variable {k : Fin (n + 1)} {Φ Ψ G H : Cfg n → ℝ}
+
+lemma zero (k : Fin (n + 1)) : IsWDN k (0 : Cfg n → ℝ) 0 :=
+  ⟨MemLp.zero, fun φ _ => by simp⟩
+
+lemma add (hΦ : MemLp Φ 2 (μN n)) (hΨ : MemLp Ψ 2 (μN n)) (hG : IsWDN k Φ G)
+    (hH : IsWDN k Ψ H) : IsWDN k (fun x => Φ x + Ψ x) (fun x => G x + H x) :=
+  IsWDT.add (𝒯 := TestFam.face n) hΦ hΨ hG hH
+
+lemma const_mul (c : ℝ) (hG : IsWDN k Φ G) :
+    IsWDN k (fun x => c * Φ x) (fun x => c * G x) :=
+  IsWDT.const_mul (𝒯 := TestFam.face n) c hG
+
+lemma sum {ι : Type*} (s : Finset ι) {Φs Gs : ι → Cfg n → ℝ}
+    (hΦ : ∀ i ∈ s, MemLp (Φs i) 2 (μN n)) (hG : ∀ i ∈ s, IsWDN k (Φs i) (Gs i)) :
+    MemLp (fun x => ∑ i ∈ s, Φs i x) 2 (μN n) ∧
+      IsWDN k (fun x => ∑ i ∈ s, Φs i x) (fun x => ∑ i ∈ s, Gs i x) :=
+  IsWDT.sum (𝒯 := TestFam.face n) s hΦ hG
+
+/-- **Uniqueness of weak derivatives** (a.e. on the cube). -/
+lemma unique (hG : IsWDN k Φ G) (hH : IsWDN k Φ H) : G =ᵐ[μN n] H :=
+  IsWDT.unique (𝒯 := TestFam.face n) hG hH
+
+end IsWDN
+
+/-- Integration by parts: every `C¹` function has its classical derivatives as Neumann weak
+derivatives. -/
+lemma isWDN_of_C1 {Φ : Cfg n → ℝ} (hC1 : ContDiff ℝ 1 Φ) (k : Fin (n + 1)) :
+    IsWDN k Φ (dk k Φ) := by
+  have hdc : Continuous (dk k Φ) := continuous_dk_of_C1 hC1 k
+  refine ⟨memLp_cont hdc, fun φ hφ => ?_⟩
+  have hd := continuous_dk_of_C1 hφ.1 k
+  have hφd : Differentiable ℝ φ := hφ.1.differentiable one_ne_zero
+  rw [integral_cube_ins (F := fun x => Φ x * dk k φ x) k (integrableN (hC1.continuous.mul hd)),
+    integral_cube_ins (F := fun x => dk k Φ x * φ x) k (integrableN (hdc.mul hφ.1.continuous)),
+    ← integral_neg]
+  refine setIntegral_congr_fun measurableSet_cube' fun y _ => ?_
+  simp only [integral_Ioo_eq_interval]
+  have hc : ∀ {g : Cfg n → ℝ}, Continuous g →
+      IntervalIntegrable (fun t => g (Fin.insertNth k t y)) volume 0 1 := fun hg =>
+    (hg.comp (continuous_ins k y)).intervalIntegrable 0 1
+  rw [intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    (u := fun t => Φ (Fin.insertNth k t y)) (v := fun t => φ (Fin.insertNth k t y))
+    (fun t _ => hasDerivAt_insertNth (hC1.differentiable one_ne_zero) k y t)
+    (fun t _ => hasDerivAt_insertNth hφd k y t) (hc hdc) (hc hd)]
+  have w0 : φ (Fin.insertNth k 0 y) = 0 := hφ.2 _ (Or.inl (by simp))
+  have w1 : φ (Fin.insertNth k 1 y) = 0 := hφ.2 _ (Or.inr (by simp))
+  rw [w0, w1]; ring
+
+/-- The Neumann weak derivative (a chosen representative; `0` if there is none). -/
+noncomputable def dWN (k : Fin (n + 1)) (Φ : Cfg n → ℝ) : Cfg n → ℝ := dWT (TestFam.face n) k Φ
+
+lemma dWN_spec {k : Fin (n + 1)} {Φ : Cfg n → ℝ} (h : ∃ G, IsWDN k Φ G) :
+    IsWDN k Φ (dWN k Φ) :=
+  dWT_spec h
+
+lemma dWN_ae_eq {k : Fin (n + 1)} {Φ G : Cfg n → ℝ} (h : IsWDN k Φ G) : dWN k Φ =ᵐ[μN n] G :=
+  (dWN_spec ⟨G, h⟩).unique h
+
+/-- `H¹` of the cube: `L²` functions with all weak first derivatives. -/
+def H1NW (Φ : Cfg n → ℝ) : Prop := H1T (TestFam.face n) Φ
+
+/-- `H¹` states of symmetry type `s` with Neumann walls. -/
+def DomNS (s : Sine.SymT n) : Submodule ℝ (Cfg n → ℝ) := DomTS (TestFam.face n) s
+
+/-- `H¹` states of exchange symmetry `τ` with Neumann walls. -/
+noncomputable abbrev DomN (τ : Stat) (n : ℕ) : Submodule ℝ (Cfg n → ℝ) := DomNS (n := n) τ.toSym
+
+lemma h1NW_of_mem {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h : Φ ∈ DomNS s) : H1NW Φ := ⟨h.1, h.2.1⟩
+
+/-- Dirichlet states are Neumann states. -/
+lemma DomWS_le_DomNS (s : Sine.SymT n) : DomWS s ≤ DomNS s := fun _ h =>
+  ⟨h.1, fun k => by obtain ⟨G, hG⟩ := h.2.1 k; exact ⟨G, IsWD.toN hG⟩, h.2.2⟩
+
+lemma memLp_dWN {Φ : Cfg n → ℝ} (hΦ : H1NW Φ) (k : Fin (n + 1)) : MemLp (dWN k Φ) 2 (μN n) :=
+  (dWN_spec (hΦ.2 k)).1
+
+/-- The kinetic energy `Σ_k ∫ |∂ₖΦ|²` with Neumann walls. -/
+noncomputable def kinN (Φ : Cfg n → ℝ) : ℝ := kinT (TestFam.face n) Φ
+
+lemma kinN_nonneg (Φ : Cfg n → ℝ) : 0 ≤ kinN Φ := by
+  unfold kinN kinT
+  exact Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => mul_self_nonneg _
+
+/-- On Dirichlet states the two kinetic energies agree. -/
+lemma kinN_eq_kinW {s : Sine.SymT n} {Φ : Cfg n → ℝ} (h : Φ ∈ DomWS s) : kinN Φ = kinW Φ := by
+  simp only [kinN, kinW, kinT]
+  refine Finset.sum_congr rfl fun k _ => integral_congr_ae ?_
+  filter_upwards [dWN_ae_eq (dW_spec (h.2.1 k)).toN] with x hx
+  exact congrArg₂ (· * ·) hx hx
+
+end DFT.Continuum.Line.GroundState

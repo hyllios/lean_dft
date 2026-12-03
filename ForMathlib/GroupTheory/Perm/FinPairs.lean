@@ -11,7 +11,7 @@ import Mathlib.Algebra.BigOperators.Fin
 # Pairs of indices in `Fin N` and relabellings
 
 Combinatorial facts about `Fin N` and its permutations, used in the momentum-space proof of
-Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TDDFT`) to move a particle pair `(j, k)` to
+Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`) to move a particle pair `(j, k)` to
 `(0, 1)`; the names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
 
 ## Main results

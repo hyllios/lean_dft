@@ -8,9 +8,9 @@ mechanics it rests on.
 | Looking for | Start here |
 |---|---|
 | Hohenberg–Kohn on a lattice | [Generic HK theorem](DFT/Lattice/GenericHK/Main.lean) · [Codimension of exceptional densities](DFT/Lattice/GenericHK/Codimension.lean) |
-| Interacting particles on a line | [Line modules](DFT/Continuum/Line/) · [Exact Kohn–Sham scheme with Neumann walls](DFT/Continuum/Line/NeumannKS/Exact.lean) |
+| Ground-state DFT on the line | [Hohenberg–Kohn with Neumann walls](DFT/Continuum/Line/GroundState/HK/Neumann.lean) · [Exact Kohn–Sham scheme with Neumann walls](DFT/Continuum/Line/GroundState/KohnSham/Neumann/Exact.lean) |
 | Scope framework for finite-dimensional functional theories | [States, densities and potentials](DFT/Scope/Basic.lean) · [Hohenberg–Kohn theorem](DFT/Scope/HK.lean) |
-| Time-dependent DFT | [Lattice](DFT/Lattice/TDDFT/) · [Position-space inverse theorem on the torus](DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean) · [Prescribed current on a ring](DFT/Continuum/Torus/Ring/Representability.lean) |
+| Time-dependent DFT | [Lattice](DFT/Lattice/TDDFT/) · [Position-space inverse theorem on the torus](DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean) · [Prescribed current on a ring](DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean) |
 | Green's functions | [Lehmann representation](QM/Green/Lehmann.lean) · [Representability paper and Lean proofs](docs/papers/green-representability.md) |
 | Schrödinger operators | [Molecular Hamiltonian](QM/Schrodinger/Molecular.lean) · [HVZ, Zhislin and molecular ground states](QM/Schrodinger/HVZGround.lean) |
 
@@ -278,7 +278,7 @@ the pure and ensemble ranges `B_p`, `B_e` and the functionals `F_p`, `F_e`.
 * The Lieb functional (`Continuum/General/Lieb`): `F(ρ) = sup_v (E(v) − ρ(v))` lies below the constrained search,
   gives back `E(v) = inf_ψ (F(ρ_ψ) + ρ_ψ(v))`, is convex, and has `-v` as a subgradient at a ground-state density of
   `v`; HK says this subgradient is unique up to constants (`subgrad_unique`).
-* One particle on `[0, 1]` with hard walls and a continuous potential (`Continuum/Line/Box`): ground states exist
+* One particle on `[0, 1]` with hard walls and a continuous potential (`Continuum/Line/GroundState/Box`): ground states exist
   (`exists_isGS`, by shooting and the Picone inequality), their zeros cannot accumulate, and `hk_box_complete` is HK
   with no assumption at all; `lieb_box` is the Lieb functional in the box.
 
@@ -300,10 +300,10 @@ external potential `v` and continuous symmetric interaction `w`.
   v-representable densities are meagre (`vrep_meagre`, `fer_vrep_meagre`, `ks_meagre`). A kinked density is
   N-representable but not v-representable for any `N` (`kink_nrep_not_vrep`). Ground-state density profiles are
   positive on `(0, 1)` (`gs_profile_pos`).
-* Kohn–Sham theory on `H¹₀` (`Line/KohnSham/Basic`): the Hxc potential is unique up to a constant (`ks_unique`),
+* Kohn–Sham theory on `H¹₀` (`Line/GroundState/KohnSham/Dirichlet/Basic`): the Hxc potential is unique up to a constant (`ks_unique`),
   and `E = T_s(ρ) + ∫ v ρ + E_Hxc(ρ)` (`ks_decomposition`).
 
-#### Measure potentials (`Line/MeasurePotential`)
+#### Measure potentials (`Line/GroundState/MeasurePotential`)
 
 Potentials that are finite measures on `[0, 1]` (e.g. δ-functions):
 
@@ -313,7 +313,7 @@ Potentials that are finite measures on `[0, 1]` (e.g. δ-functions):
   Hölder continuous of order `5/8` (`rhoHat_holder`), so measure-v-representable densities are still meagre
   (`vrepMeas_meagre`, `vrepMeasN_meagre`).
 
-#### Neumann walls and `H⁻¹` potentials (`Line/Neumann`, `Line/NeumannKS`, after Corso)
+#### Neumann walls and `H⁻¹` potentials (`Line/GroundState/Neumann`, `Line/GroundState/KohnSham/Neumann`, after Corso)
 
 * `vrepNH_iff` (Corso's Theorem 2.3): for bosons or fermions and any continuous interaction, `ρ ∈ H¹(0, 1)` is a
   ground-state density of some `H⁻¹` potential iff `ρ > 0` on `[0, 1]` and `∫ ρ = N`.
@@ -402,7 +402,7 @@ Requires the Lean toolchain in `lean-toolchain` (currently `v4.36.0`). Mathlib i
   configuration space (e.g. `ℝ^{3N}`) HK is proved only conditionally on unique continuation (`hk_of_ucp`).
   For time-dependent DFT on the periodic torus in dimensions up to three, Theorem 2.6 of
   arXiv:2611.22942 gives local existence and uniqueness of the mean-zero potential for admissible
-  density trajectories (`DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral`).
+  density trajectories (`DFT.Continuum.Torus.TimeDependent.Density.inverse_problem_position_weak_spectral`).
 
 ## License
 

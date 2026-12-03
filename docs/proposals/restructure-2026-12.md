@@ -1,13 +1,16 @@
 # Proposal: file structure and readability (2026-12-01)
 
 Status: **stages 1–5 complete (2026-12-03).** Stage 6 is proposed.
+The stage 1 and 3 tables record the moves as committed. A subsequent reorganization placed
+the line modules under `Line/GroundState`, the torus density modules under
+`Torus/TimeDependent/Density`, and the ring modules under `Torus/TimeDependent/Current/Ring`.
+See the [current continuum layout](../ARCHITECTURE.md#dftcontinuum-folder-order).
 Paths are relative to the repository root unless a section says otherwise.
 
 ## 0. Rules for the whole refactor
 
-- **Only module paths change.** No declaration is renamed and no namespace changes, so `MAIN_RESULTS.md` and every
-  `\lean{...}` in the blueprint stay valid. (Files that move out of `Torus/TDDFT` keep their namespace
-  `DFT.Continuum.Torus.TDDFT…`; aligning namespaces with folders is a separate, later question.)
+- Stages 1–5 changed module paths and preserved declaration names. The subsequent namespace
+  alignment updated declaration references in the blueprint, the main-results index and Lean callers.
 - One commit per stage. Each stage: `git mv`, rewrite the `import` lines, `lake exe mk_all`,
   `python3 scripts/ci/gen_module_index.py`, `lake build`, all CI checks. Update path references in `docs/`, `blueprint/`,
   `README.md` and module docstrings in the same commit (about 545 references mention `Torus/TDDFT`).
@@ -113,7 +116,7 @@ The four top-level continuum folders are `General/`, `Line/`, `Torus/` and `Coul
 | `Spectral/Orbitals` | `Line/Spectral/Orbitals` |
 | `Sine/*` (8 files) | `Line/Sine/*` (same file names) |
 
-The continuum list in `docs/ARCHITECTURE.md` records `Line/Box`, `Line/Spectral` and `Line/Sine` at items 2, 3 and 5.
+These modules now form the `Box`, `Spectral` and `Sine` folders under `Line/GroundState`.
 
 ## 4. Stage 4: `scripts/`
 
@@ -144,7 +147,7 @@ Add to `scripts/ci/check_hygiene.py` (warning first, enforcing once the tree is 
 - at most 1000 lines per file.
 
 Files over 1000 lines after stage 1 (split plans to be proposed one by one):
-`Torus/TDDFT/Literal/Differences` (formerly `PaperLemmas2`), `QM/Green/TwoMode` (1320),
+`Torus/TimeDependent/Density/Literal/Differences` (formerly `PaperLemmas2`), `QM/Green/TwoMode` (1320),
 `QM/Schrodinger/KatoGauge` (1295), `QM/Schrodinger/HVZZhislin` (1120),
 `DFT/Lattice/Genericity/SquarePlane` (1065), `QM/Schrodinger/HVZUpper` (1032),
 `QM/AngularMomentum/CGCoeff` (1046), `ForMathlib/LinearAlgebra/Matrix/Jacobi` (1032).
@@ -153,4 +156,6 @@ Files over 1000 lines after stage 1 (split plans to be proposed one by one):
 
 Stages 2, 3, 4, 5 and 1 were completed in that order. Stage 6 follows the torus split.
 
-Aligning namespaces with the new folders remains a separate decision for Miguel.
+Miguel approved aligning the line ground-state, torus density and ring current namespaces with
+their physical problems. The [architecture guide](../ARCHITECTURE.md#dftcontinuum-folder-order)
+lists their public names and the modules that define them.

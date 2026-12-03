@@ -8,8 +8,8 @@ import QM.ManyBody.Torus.Bilinear
 /-!
 # Elementary facts about the `N`-body objects on the torus
 
-Facts about the objects of `QM/ManyBody/Torus/Defs.lean`, moved from
-`DFT/Continuum/Torus/TDDFT/Momentum/Basic/NonlinearPotential.lean`; the names keep the namespace
+Facts about the objects of `QM/ManyBody/Torus/Defs.lean`, used in
+`DFT/Continuum/Torus/TimeDependent/Density/Momentum/Basic/NonlinearPotential.lean`. The declarations retain the namespace
 `DFT.Continuum.Torus.TDDFT` until upstreamed.
 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).

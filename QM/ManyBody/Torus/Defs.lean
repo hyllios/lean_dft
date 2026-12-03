@@ -13,7 +13,7 @@ import Mathlib.GroupTheory.Perm.Sign
 `(2πℤ^D)^N` (momentum labels `m ∈ ℤ^D`, `k = 2πm`), with the Sobolev classes, the Hamiltonian
 `H_V = -Δ + ∑ⱼ V(x_j) + ∑_{j<k} V_ee(x_j - x_k)`, solutions of `i∂ₜΨ = H_{V(t)} Ψ`, and the
 density and current. This is the setting of arXiv:2611.22942, Sec. 2, used for Theorem 2.6 in
-`DFT/Continuum/Torus/TDDFT`, from where it was moved; the names keep the namespace
+`DFT/Continuum/Torus/TimeDependent/Density`. The declarations retain the namespace
 `DFT.Continuum.Torus.TDDFT` until upstreamed. The one-body objects are in
 `ForMathlib/Analysis/Fourier/TorusSobolev.lean`.
 

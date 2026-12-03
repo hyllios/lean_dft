@@ -82,30 +82,30 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
-| `DFT.Continuum.Line.CollisionTrace.collisionTrace_iff` | [DFT/Continuum/Line/Applications/GirardeauTrace.lean](../DFT/Continuum/Line/Applications/GirardeauTrace.lean) |
-| `DFT.Continuum.Box.hk_box` | [DFT/Continuum/Line/Box/Basic.lean](../DFT/Continuum/Line/Box/Basic.lean) |
-| `DFT.Continuum.Box.exists_isGS` | [DFT/Continuum/Line/Box/Ground.lean](../DFT/Continuum/Line/Box/Ground.lean) |
-| `DFT.Continuum.Box.hk_box_complete` | [DFT/Continuum/Line/Box/Ground.lean](../DFT/Continuum/Line/Box/Ground.lean) |
-| `DFT.Continuum.Box.lieb_box` | [DFT/Continuum/Line/Box/Lieb.lean](../DFT/Continuum/Line/Box/Lieb.lean) |
-| `DFT.Continuum.Line.gs_free_fer` | [DFT/Continuum/Line/Neumann/Free.lean](../DFT/Continuum/Line/Neumann/Free.lean) |
-| `DFT.Continuum.Line.exists_neuOrbitals` | [DFT/Continuum/Line/Neumann/Spec.lean](../DFT/Continuum/Line/Neumann/Spec.lean) |
-| `DFT.Continuum.Line.ks_aufbau` | [DFT/Continuum/Line/NeumannKS/Aufbau.lean](../DFT/Continuum/Line/NeumannKS/Aufbau.lean) |
-| `DFT.Continuum.Line.hasDerivAt_liebNH` | [DFT/Continuum/Line/NeumannKS/Diff.lean](../DFT/Continuum/Line/NeumannKS/Diff.lean) |
-| `DFT.Continuum.Line.ks_exact` | [DFT/Continuum/Line/NeumannKS/Exact.lean](../DFT/Continuum/Line/NeumannKS/Exact.lean) |
-| `DFT.Continuum.Line.hasDerivAt_xcNH` | [DFT/Continuum/Line/NeumannKS/Hartree.lean](../DFT/Continuum/Line/NeumannKS/Hartree.lean) |
-| `DFT.Continuum.Line.liebNH_bos_free` | [DFT/Continuum/Line/NeumannKS/Kinetic.lean](../DFT/Continuum/Line/NeumannKS/Kinetic.lean) |
-| `DFT.Continuum.Line.tksNH_attained` | [DFT/Continuum/Line/NeumannKS/Kinetic.lean](../DFT/Continuum/Line/NeumannKS/Kinetic.lean) |
-| `DFT.Continuum.Line.levyDerivativeAtDensity` | [DFT/Continuum/Line/NeumannKS/LevyDerivative.lean](../DFT/Continuum/Line/NeumannKS/LevyDerivative.lean) |
-| `DFT.Continuum.Line.orderedHartree` | [DFT/Continuum/Line/NeumannKS/OrderedHartree.lean](../DFT/Continuum/Line/NeumannKS/OrderedHartree.lean) |
-| `DFT.Continuum.Line.orderedPairSum` | [DFT/Continuum/Line/NeumannKS/OrderedHartree.lean](../DFT/Continuum/Line/NeumannKS/OrderedHartree.lean) |
-| `DFT.Continuum.Spectral.exists_orbitals` | [DFT/Continuum/Line/Spectral/Orbitals.lean](../DFT/Continuum/Line/Spectral/Orbitals.lean) |
+| `DFT.Continuum.Line.GroundState.CollisionTrace.collisionTrace_iff` | [DFT/Continuum/Line/GroundState/Applications/GirardeauTrace.lean](../DFT/Continuum/Line/GroundState/Applications/GirardeauTrace.lean) |
+| `DFT.Continuum.Line.GroundState.Box.hk_box` | [DFT/Continuum/Line/GroundState/Box/Basic.lean](../DFT/Continuum/Line/GroundState/Box/Basic.lean) |
+| `DFT.Continuum.Line.GroundState.Box.exists_isGS` | [DFT/Continuum/Line/GroundState/Box/Ground.lean](../DFT/Continuum/Line/GroundState/Box/Ground.lean) |
+| `DFT.Continuum.Line.GroundState.Box.hk_box_complete` | [DFT/Continuum/Line/GroundState/Box/Ground.lean](../DFT/Continuum/Line/GroundState/Box/Ground.lean) |
+| `DFT.Continuum.Line.GroundState.Box.lieb_box` | [DFT/Continuum/Line/GroundState/Box/Lieb.lean](../DFT/Continuum/Line/GroundState/Box/Lieb.lean) |
+| `DFT.Continuum.Line.GroundState.gs_free_fer` | [DFT/Continuum/Line/GroundState/Neumann/Orbitals/Free.lean](../DFT/Continuum/Line/GroundState/Neumann/Orbitals/Free.lean) |
+| `DFT.Continuum.Line.GroundState.exists_neuOrbitals` | [DFT/Continuum/Line/GroundState/Neumann/Orbitals/Spec.lean](../DFT/Continuum/Line/GroundState/Neumann/Orbitals/Spec.lean) |
+| `DFT.Continuum.Line.GroundState.ks_aufbau` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/Aufbau.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Aufbau.lean) |
+| `DFT.Continuum.Line.GroundState.hasDerivAt_liebNH` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/Diff.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Diff.lean) |
+| `DFT.Continuum.Line.GroundState.ks_exact` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/Exact.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Exact.lean) |
+| `DFT.Continuum.Line.GroundState.hasDerivAt_xcNH` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/Hartree.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Hartree.lean) |
+| `DFT.Continuum.Line.GroundState.liebNH_bos_free` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/Kinetic.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Kinetic.lean) |
+| `DFT.Continuum.Line.GroundState.tksNH_attained` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/Kinetic.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Kinetic.lean) |
+| `DFT.Continuum.Line.GroundState.levyDerivativeAtDensity` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/LevyDerivative.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/LevyDerivative.lean) |
+| `DFT.Continuum.Line.GroundState.orderedHartree` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/OrderedHartree.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/OrderedHartree.lean) |
+| `DFT.Continuum.Line.GroundState.orderedPairSum` | [DFT/Continuum/Line/GroundState/KohnSham/Neumann/OrderedHartree.lean](../DFT/Continuum/Line/GroundState/KohnSham/Neumann/OrderedHartree.lean) |
+| `DFT.Continuum.Line.GroundState.Spectral.exists_orbitals` | [DFT/Continuum/Line/GroundState/Spectral/Orbitals.lean](../DFT/Continuum/Line/GroundState/Spectral/Orbitals.lean) |
 
 ## Time-dependent DFT on the torus
 
 | Declaration | Source file |
 |---|---|
-| `DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral` | [DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean](../DFT/Continuum/Torus/TDDFT/SpectralLimit/Representability.lean) |
-| `DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent` | [DFT/Continuum/Torus/Ring/Representability.lean](../DFT/Continuum/Torus/Ring/Representability.lean) |
+| `DFT.Continuum.Torus.TimeDependent.Density.inverse_problem_position_weak_spectral` | [DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean](../DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean) |
+| `DFT.Continuum.Torus.TimeDependent.Current.Ring.prescribedCurrent` | [DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean](../DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean) |
 
 ## Green’s functions and many-body energies
 

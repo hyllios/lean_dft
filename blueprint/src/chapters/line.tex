@@ -9,7 +9,7 @@ walls; the interaction $w$ is continuous and invariant under relabelling, and $v
 
 \begin{theorem}[$N$ particles on a line]
   \label{thm:hk_line_ucp}
-  \lean{DFT.Continuum.Line.Cfg, DFT.Continuum.Line.Cube, DFT.Continuum.Line.CubeC, DFT.Continuum.Line.μN, DFT.Continuum.Line.isOpen_cube, DFT.Continuum.Line.measurableSet_cube, DFT.Continuum.Line.isCompact_cubeC, DFT.Continuum.Line.cube_subset, DFT.Continuum.Line.integrableN, DFT.Continuum.Line.sgn, DFT.Continuum.Line.sgn_mul, DFT.Continuum.Line.sgn_mul_self, DFT.Continuum.Line.sgn_inv, DFT.Continuum.Line.sgn_one, DFT.Continuum.Line.sgn_swap, DFT.Continuum.Line.pm, DFT.Continuum.Line.pm_apply, DFT.Continuum.Line.pm_mul, DFT.Continuum.Line.pm_one, DFT.Continuum.Line.pm_inv_pm, DFT.Continuum.Line.pm_pm_inv, DFT.Continuum.Line.contDiff_pm, DFT.Continuum.Line.continuous_pm, DFT.Continuum.Line.pm_mem_cube, DFT.Continuum.Line.pmE, DFT.Continuum.Line.coe_pmE, DFT.Continuum.Line.mp_pm, DFT.Continuum.Line.integral_pm, DFT.Continuum.Line.Stat, DFT.Continuum.Line.ch, DFT.Continuum.Line.ch_bos, DFT.Continuum.Line.ch_fer, DFT.Continuum.Line.ch_mul, DFT.Continuum.Line.ch_mul_self, DFT.Continuum.Line.ch_inv, DFT.Continuum.Line.Dom, DFT.Continuum.Line.dk, DFT.Continuum.Line.diffF, DFT.Continuum.Line.cont_dk, DFT.Continuum.Line.contDiff_dk, DFT.Continuum.Line.dkk, DFT.Continuum.Line.lapN, DFT.Continuum.Line.continuous_dkk, DFT.Continuum.Line.continuous_lapN, DFT.Continuum.Line.hasDerivAt_slice, DFT.Continuum.Line.fderiv_eq_zero_of_dk, DFT.Continuum.Line.LN, DFT.Continuum.Line.continuous_LN, DFT.Continuum.Line.LN_pm, DFT.Continuum.Line.h0N, DFT.Continuum.Line.dk_add, DFT.Continuum.Line.dk_smul, DFT.Continuum.Line.cont_kin, DFT.Continuum.Line.setting, DFT.Continuum.Line.DomB, DFT.Continuum.Line.DomF, DFT.Continuum.Line.settingB, DFT.Continuum.Line.settingF, DFT.Continuum.Line.anti, DFT.Continuum.Line.alt, DFT.Continuum.Line.sym, DFT.Continuum.Line.alt_pm, DFT.Continuum.Line.sym_pm, DFT.Continuum.Line.contDiff_alt, DFT.Continuum.Line.contDiff_sym, DFT.Continuum.Line.pm_not_mem_cube, DFT.Continuum.Line.alt_mem, DFT.Continuum.Line.mul_sym_mem, DFT.Continuum.Line.eq_zero_of_integral_alt, DFT.Continuum.Line.rigidL_line, DFT.Continuum.Line.Cube', DFT.Continuum.Line.integral_cube_cons, DFT.Continuum.Line.sq_pm}
+  \lean{DFT.Continuum.Line.GroundState.Cfg, DFT.Continuum.Line.GroundState.Cube, DFT.Continuum.Line.GroundState.CubeC, DFT.Continuum.Line.GroundState.μN, DFT.Continuum.Line.GroundState.isOpen_cube, DFT.Continuum.Line.GroundState.measurableSet_cube, DFT.Continuum.Line.GroundState.isCompact_cubeC, DFT.Continuum.Line.GroundState.cube_subset, DFT.Continuum.Line.GroundState.integrableN, DFT.Continuum.Line.GroundState.sgn, DFT.Continuum.Line.GroundState.sgn_mul, DFT.Continuum.Line.GroundState.sgn_mul_self, DFT.Continuum.Line.GroundState.sgn_inv, DFT.Continuum.Line.GroundState.sgn_one, DFT.Continuum.Line.GroundState.sgn_swap, DFT.Continuum.Line.GroundState.pm, DFT.Continuum.Line.GroundState.pm_apply, DFT.Continuum.Line.GroundState.pm_mul, DFT.Continuum.Line.GroundState.pm_one, DFT.Continuum.Line.GroundState.pm_inv_pm, DFT.Continuum.Line.GroundState.pm_pm_inv, DFT.Continuum.Line.GroundState.contDiff_pm, DFT.Continuum.Line.GroundState.continuous_pm, DFT.Continuum.Line.GroundState.pm_mem_cube, DFT.Continuum.Line.GroundState.pmE, DFT.Continuum.Line.GroundState.coe_pmE, DFT.Continuum.Line.GroundState.mp_pm, DFT.Continuum.Line.GroundState.integral_pm, DFT.Continuum.Line.GroundState.Stat, DFT.Continuum.Line.GroundState.ch, DFT.Continuum.Line.GroundState.ch_bos, DFT.Continuum.Line.GroundState.ch_fer, DFT.Continuum.Line.GroundState.ch_mul, DFT.Continuum.Line.GroundState.ch_mul_self, DFT.Continuum.Line.GroundState.ch_inv, DFT.Continuum.Line.GroundState.Dom, DFT.Continuum.Line.GroundState.dk, DFT.Continuum.Line.GroundState.diffF, DFT.Continuum.Line.GroundState.cont_dk, DFT.Continuum.Line.GroundState.contDiff_dk, DFT.Continuum.Line.GroundState.dkk, DFT.Continuum.Line.GroundState.lapN, DFT.Continuum.Line.GroundState.continuous_dkk, DFT.Continuum.Line.GroundState.continuous_lapN, DFT.Continuum.Line.GroundState.hasDerivAt_slice, DFT.Continuum.Line.GroundState.fderiv_eq_zero_of_dk, DFT.Continuum.Line.GroundState.LN, DFT.Continuum.Line.GroundState.continuous_LN, DFT.Continuum.Line.GroundState.LN_pm, DFT.Continuum.Line.GroundState.h0N, DFT.Continuum.Line.GroundState.dk_add, DFT.Continuum.Line.GroundState.dk_smul, DFT.Continuum.Line.GroundState.cont_kin, DFT.Continuum.Line.GroundState.setting, DFT.Continuum.Line.GroundState.DomB, DFT.Continuum.Line.GroundState.DomF, DFT.Continuum.Line.GroundState.settingB, DFT.Continuum.Line.GroundState.settingF, DFT.Continuum.Line.GroundState.anti, DFT.Continuum.Line.GroundState.alt, DFT.Continuum.Line.GroundState.sym, DFT.Continuum.Line.GroundState.alt_pm, DFT.Continuum.Line.GroundState.sym_pm, DFT.Continuum.Line.GroundState.contDiff_alt, DFT.Continuum.Line.GroundState.contDiff_sym, DFT.Continuum.Line.GroundState.pm_not_mem_cube, DFT.Continuum.Line.GroundState.alt_mem, DFT.Continuum.Line.GroundState.mul_sym_mem, DFT.Continuum.Line.GroundState.eq_zero_of_integral_alt, DFT.Continuum.Line.GroundState.rigidL_line, DFT.Continuum.Line.GroundState.Cube', DFT.Continuum.Line.GroundState.integral_cube_cons, DFT.Continuum.Line.GroundState.sq_pm}
   \leanok
   \uses{thm:hk_continuum}
   Configurations, relabelling, the exchange character, the $C^2$ states and the energy form on the cube. A
@@ -22,7 +22,7 @@ walls; the interaction $w$ is continuous and invariant under relabelling, and $v
 
 \begin{lemma}[Calculus for $C^2$ states]
   \label{lem:line_strong}
-  \lean{DFT.Continuum.Line.integral_cube_insertNth, DFT.Continuum.Line.hasDerivAt_insertNth, DFT.Continuum.Line.integral_unit', DFT.Continuum.Line.ibpN, DFT.Continuum.Line.pmL, DFT.Continuum.Line.pmL_single, DFT.Continuum.Line.dk_comp_pm, DFT.Continuum.Line.dk_fun_comp_pm, DFT.Continuum.Line.lapN_comp_pm, DFT.Continuum.Line.lapN_pm}
+  \lean{DFT.Continuum.Line.GroundState.integral_cube_insertNth, DFT.Continuum.Line.GroundState.hasDerivAt_insertNth, DFT.Continuum.Line.GroundState.integral_unit', DFT.Continuum.Line.GroundState.ibpN, DFT.Continuum.Line.GroundState.pmL, DFT.Continuum.Line.GroundState.pmL_single, DFT.Continuum.Line.GroundState.dk_comp_pm, DFT.Continuum.Line.GroundState.dk_fun_comp_pm, DFT.Continuum.Line.GroundState.lapN_comp_pm, DFT.Continuum.Line.GroundState.lapN_pm}
   \leanok
   \uses{thm:hk_line_ucp}
   Fubini with one coordinate innermost, the chain rule for relabelling, and integration by parts along each
@@ -35,7 +35,7 @@ walls; the interaction $w$ is continuous and invariant under relabelling, and $v
 
 \begin{theorem}[$N$ free bosons: ground states exist]
   \label{thm:free_bosons_line}
-  \lean{DFT.Continuum.Line.freeS, DFT.Continuum.Line.insertNth_eq_add, DFT.Continuum.Line.contDiff_insertNth, DFT.Continuum.Line.slice_mem, DFT.Continuum.Line.deriv_slice, DFT.Continuum.Line.sk, DFT.Continuum.Line.continuous_sk, DFT.Continuum.Line.Q_slices, DFT.Continuum.Line.slice_energy, DFT.Continuum.Line.lower_bound_free, DFT.Continuum.Line.prodS, DFT.Continuum.Line.prodS_mem, DFT.Continuum.Line.prodS_insertNth, DFT.Continuum.Line.volume_cube, DFT.Continuum.Line.integral_pos_of_pos, DFT.Continuum.Line.prodS_isGS, DFT.Continuum.Line.exists_isNGS_free}
+  \lean{DFT.Continuum.Line.GroundState.freeS, DFT.Continuum.Line.GroundState.insertNth_eq_add, DFT.Continuum.Line.GroundState.contDiff_insertNth, DFT.Continuum.Line.GroundState.slice_mem, DFT.Continuum.Line.GroundState.deriv_slice, DFT.Continuum.Line.GroundState.sk, DFT.Continuum.Line.GroundState.continuous_sk, DFT.Continuum.Line.GroundState.Q_slices, DFT.Continuum.Line.GroundState.slice_energy, DFT.Continuum.Line.GroundState.lower_bound_free, DFT.Continuum.Line.GroundState.prodS, DFT.Continuum.Line.GroundState.prodS_mem, DFT.Continuum.Line.GroundState.prodS_insertNth, DFT.Continuum.Line.GroundState.volume_cube, DFT.Continuum.Line.GroundState.integral_pos_of_pos, DFT.Continuum.Line.GroundState.prodS_isGS, DFT.Continuum.Line.GroundState.exists_isNGS_free}
   \leanok
   \uses{thm:box_exists}
   For $N$ non-interacting bosons on $[0,1]$, every continuous potential has a $C^2$ ground state,
@@ -50,7 +50,7 @@ walls; the interaction $w$ is continuous and invariant under relabelling, and $v
 
 \begin{lemma}[The Pauli principle for one orbital]
   \label{lem:pauli}
-  \lean{DFT.Continuum.Line.avgK, DFT.Continuum.Line.continuous_avgK, DFT.Continuum.Line.avgK_update, DFT.Continuum.Line.mu1_real_univ, DFT.Continuum.Line.integral_avgK, DFT.Continuum.Line.integrable_prod_mu1, DFT.Continuum.Line.gK, DFT.Continuum.Line.gK_apply, DFT.Continuum.Line.continuous_gK, DFT.Continuum.Line.gK_update, DFT.Continuum.Line.pK, DFT.Continuum.Line.continuous_pK, DFT.Continuum.Line.inner_pK, DFT.Continuum.Line.pK_pK_self, DFT.Continuum.Line.double_zero, DFT.Continuum.Line.pK_pK_ne, DFT.Continuum.Line.pauli}
+  \lean{DFT.Continuum.Line.GroundState.avgK, DFT.Continuum.Line.GroundState.continuous_avgK, DFT.Continuum.Line.GroundState.avgK_update, DFT.Continuum.Line.GroundState.mu1_real_univ, DFT.Continuum.Line.GroundState.integral_avgK, DFT.Continuum.Line.GroundState.integrable_prod_mu1, DFT.Continuum.Line.GroundState.gK, DFT.Continuum.Line.GroundState.gK_apply, DFT.Continuum.Line.GroundState.continuous_gK, DFT.Continuum.Line.GroundState.gK_update, DFT.Continuum.Line.GroundState.pK, DFT.Continuum.Line.GroundState.continuous_pK, DFT.Continuum.Line.GroundState.inner_pK, DFT.Continuum.Line.GroundState.pK_pK_self, DFT.Continuum.Line.GroundState.double_zero, DFT.Continuum.Line.GroundState.pK_pK_ne, DFT.Continuum.Line.GroundState.pauli}
   \leanok
   Let $\Phi$ be a continuous function on $[0,1]^N$, antisymmetric under every permutation of the coordinates,
   and $f$ a continuous function with $\int_0^1f^2=1$. With
@@ -69,7 +69,7 @@ walls; the interaction $w$ is continuous and invariant under relabelling, and $v
 
 \begin{theorem}[$N$ free fermions: ground states exist, Hohenberg--Kohn unconditional]
   \label{thm:free_fermions_line}
-  \lean{DFT.Continuum.Line.exists_det_ne, DFT.Continuum.Line.slM, DFT.Continuum.Line.slater, DFT.Continuum.Line.slater_eq_alt, DFT.Continuum.Line.updateRow_slM, DFT.Continuum.Line.cof, DFT.Continuum.Line.slater_mem, DFT.Continuum.Line.slater_update, DFT.Continuum.Line.slater_eq_cof, DFT.Continuum.Line.dk_slater_update, DFT.Continuum.Line.dkk_slater, DFT.Continuum.Line.lapN_slater, DFT.Continuum.Line.Q_slater, DFT.Continuum.Line.integral_pos_of_pt, DFT.Continuum.Line.ip_slater_pos, DFT.Continuum.Line.slice_update_mem, DFT.Continuum.Line.slice_bound, DFT.Continuum.Line.lower_bound_fer, DFT.Continuum.Line.slater_isGS, DFT.Continuum.Line.exists_isNGS_free_fer}
+  \lean{DFT.Continuum.Line.GroundState.exists_det_ne, DFT.Continuum.Line.GroundState.slM, DFT.Continuum.Line.GroundState.slater, DFT.Continuum.Line.GroundState.slater_eq_alt, DFT.Continuum.Line.GroundState.updateRow_slM, DFT.Continuum.Line.GroundState.cof, DFT.Continuum.Line.GroundState.slater_mem, DFT.Continuum.Line.GroundState.slater_update, DFT.Continuum.Line.GroundState.slater_eq_cof, DFT.Continuum.Line.GroundState.dk_slater_update, DFT.Continuum.Line.GroundState.dkk_slater, DFT.Continuum.Line.GroundState.lapN_slater, DFT.Continuum.Line.GroundState.Q_slater, DFT.Continuum.Line.GroundState.integral_pos_of_pt, DFT.Continuum.Line.GroundState.ip_slater_pos, DFT.Continuum.Line.GroundState.slice_update_mem, DFT.Continuum.Line.GroundState.slice_bound, DFT.Continuum.Line.GroundState.lower_bound_fer, DFT.Continuum.Line.GroundState.slater_isGS, DFT.Continuum.Line.GroundState.exists_isNGS_free_fer}
   \leanok
   \uses{lem:spec_bound, lem:pauli, thm:free_bosons_line}
   For $N$ non-interacting fermions on $[0,1]$, every continuous potential has a ground state, the Slater determinant
@@ -92,7 +92,7 @@ walls; the interaction $w$ is continuous and invariant under relabelling, and $v
 
 \begin{lemma}[Orderings and collisions]
   \label{lem:line_chamber}
-  \lean{DFT.Continuum.Line.abs_sgn, DFT.Continuum.Line.Far, DFT.Continuum.Line.Far.injective, DFT.Continuum.Line.Far.pm, DFT.Continuum.Line.perm_eq_of_strictMono, DFT.Continuum.Line.exists_strictMono, DFT.Continuum.Line.eq_zero_of_collision, DFT.Continuum.Line.volume_cube', DFT.Continuum.Line.mu_strip_le, DFT.Continuum.Line.NearS, DFT.Continuum.Line.NearS_eq, DFT.Continuum.Line.measurableSet_pair, DFT.Continuum.Line.measurableSet_NearS}
+  \lean{DFT.Continuum.Line.GroundState.abs_sgn, DFT.Continuum.Line.GroundState.Far, DFT.Continuum.Line.GroundState.Far.injective, DFT.Continuum.Line.GroundState.Far.pm, DFT.Continuum.Line.GroundState.perm_eq_of_strictMono, DFT.Continuum.Line.GroundState.exists_strictMono, DFT.Continuum.Line.GroundState.eq_zero_of_collision, DFT.Continuum.Line.GroundState.volume_cube', DFT.Continuum.Line.GroundState.mu_strip_le, DFT.Continuum.Line.GroundState.NearS, DFT.Continuum.Line.GroundState.NearS_eq, DFT.Continuum.Line.GroundState.measurableSet_pair, DFT.Continuum.Line.GroundState.measurableSet_NearS}
   \leanok
   A configuration without collisions has a unique sorting relabelling, and an antisymmetric state vanishes where
   two particles meet. The set where some $|x_i-x_j|\le\eta$ has measure at most $N^2\cdot2\eta$ in the cube.
@@ -113,7 +113,7 @@ invariant under relabelling, and $V=\sum_k v(x_k)+w$ is the total potential.
 
 \begin{theorem}[$C^2$ states and states of finite kinetic energy]
   \label{thm:line_weak_hk}
-  \lean{DFT.Continuum.Line.DomW, DFT.Continuum.Line.settingW, DFT.Continuum.Line.gsE_W_eq, DFT.Continuum.Line.liebF_W_eq}
+  \lean{DFT.Continuum.Line.GroundState.DomW, DFT.Continuum.Line.GroundState.settingW, DFT.Continuum.Line.GroundState.gsE_W_eq, DFT.Continuum.Line.GroundState.liebF_W_eq}
   \leanok
   \uses{thm:line_nrep}
   For every continuous potential, the ground-state energy and the Lieb functional are the same over $H^1_0$ states as
@@ -126,7 +126,7 @@ invariant under relabelling, and $V=\sum_k v(x_k)+w$ is the total potential.
 
 \begin{lemma}[$C^2$ states approximate $H^1_0$ states]
   \label{lem:line_h1_approx}
-  \lean{DFT.Continuum.Line.tendsto_inner_of_basis, DFT.Continuum.Line.tendsto_integral_mul_of_L2, DFT.Continuum.Line.norm_dk_trunc_sq_le, DFT.Continuum.Line.integral_smd_dk, DFT.Continuum.Line.tendsto_trunc_dk}
+  \lean{DFT.Continuum.Line.GroundState.tendsto_inner_of_basis, DFT.Continuum.Line.GroundState.tendsto_integral_mul_of_L2, DFT.Continuum.Line.GroundState.norm_dk_trunc_sq_le, DFT.Continuum.Line.GroundState.integral_smd_dk, DFT.Continuum.Line.GroundState.tendsto_trunc_dk}
   \leanok
   \uses{thm:line_gs_cont}
   For $\Phi\in H^1_0$ the sine truncations $P_M$ are $C^2$ states with $P_M\to\Phi$ in $L^2$, $\|\partial_kP_M\|^2\le
@@ -141,7 +141,7 @@ invariant under relabelling, and $V=\sum_k v(x_k)+w$ is the total potential.
 
 \begin{lemma}[Chain rule in $H^1_0$]
   \label{lem:line_chain}
-  \lean{DFT.Continuum.Line.isWD_of_C1, DFT.Continuum.Line.abs_integral_mul_le, DFT.Continuum.Line.exists_ae_subseq, DFT.Continuum.Line.isWD_comp}
+  \lean{DFT.Continuum.Line.GroundState.isWD_of_C1, DFT.Continuum.Line.GroundState.abs_integral_mul_le, DFT.Continuum.Line.GroundState.exists_ae_subseq, DFT.Continuum.Line.GroundState.isWD_comp}
   \leanok
   \uses{lem:line_h1_approx}
   For $\Phi\in H^1_0$ and $G\in C^1(\mathbb R)$ with $|G'|\le L$ and $G(0)=0$, $G\circ\Phi$ has weak derivatives
@@ -156,7 +156,7 @@ invariant under relabelling, and $V=\sum_k v(x_k)+w$ is the total potential.
 
 \begin{theorem}[$N$-representability]
   \label{thm:line_nrep}
-  \lean{DFT.Continuum.Line.nrep_bos, DFT.Continuum.Line.slater_normalised, DFT.Continuum.Line.integral_prodS_sq, DFT.Continuum.Line.nrep_fer, DFT.Continuum.Line.liebF_ne_top, DFT.Continuum.Line.sqrt_dens_H1, DFT.Continuum.Line.nrepW_of_sqrt, DFT.Continuum.Line.h1_closure, DFT.Continuum.Line.parsevalW, DFT.Continuum.Line.sqrt_dens_H1W, DFT.Continuum.Line.lieb_characterisation}
+  \lean{DFT.Continuum.Line.GroundState.nrep_bos, DFT.Continuum.Line.GroundState.slater_normalised, DFT.Continuum.Line.GroundState.integral_prodS_sq, DFT.Continuum.Line.GroundState.nrep_fer, DFT.Continuum.Line.GroundState.liebF_ne_top, DFT.Continuum.Line.GroundState.sqrt_dens_H1, DFT.Continuum.Line.GroundState.nrepW_of_sqrt, DFT.Continuum.Line.GroundState.h1_closure, DFT.Continuum.Line.GroundState.parsevalW, DFT.Continuum.Line.GroundState.sqrt_dens_H1W, DFT.Continuum.Line.GroundState.lieb_characterisation}
   \leanok
   \uses{thm:lieb}
   Over the states of finite kinetic energy ($H^1_0$ of the cube, weak derivatives tested against all $C^1$
@@ -176,7 +176,7 @@ invariant under relabelling, and $V=\sum_k v(x_k)+w$ is the total potential.
 
 \begin{theorem}[The sine basis and the direct method]
   \label{thm:line_sine_exists}
-  \lean{DFT.Continuum.Sine.sn_complete, MeasureTheory.UnitCube.parseval_prod, MeasureTheory.UnitCube.hasSum_sq_prod, MeasureTheory.UnitCube.orthonormal_prod, DFT.Continuum.Line.eq_zero_of_parseval, DFT.Continuum.Sine.parseval1, DFT.Continuum.Sine.parseval, DFT.Continuum.Sine.hasSum_kin, DFT.Continuum.Sine.KBd.exists_min}
+  \lean{DFT.Continuum.Line.GroundState.Sine.sn_complete, MeasureTheory.UnitCube.parseval_prod, MeasureTheory.UnitCube.hasSum_sq_prod, MeasureTheory.UnitCube.orthonormal_prod, DFT.Continuum.Line.GroundState.eq_zero_of_parseval, DFT.Continuum.Line.GroundState.Sine.parseval1, DFT.Continuum.Line.GroundState.Sine.parseval, DFT.Continuum.Line.GroundState.Sine.hasSum_kin, DFT.Continuum.Line.GroundState.Sine.KBd.exists_min}
   \leanok
   Products of sines form a Hilbert basis of $L^2$ of the cube, and the kinetic energy is $\sum_m\pi^2|m+1|^2c_m^2$ in
   sine coefficients. If the matrix $K$ of the potential is bounded on $\ell^2$, the coefficient energy
@@ -192,7 +192,7 @@ invariant under relabelling, and $V=\sum_k v(x_k)+w$ is the total potential.
 
 \begin{lemma}[Coefficient minimisers for continuous potentials]
   \label{lem:line_min_cont}
-  \lean{DFT.Continuum.Sine.KBd, DFT.Continuum.Sine.KBd.exists_min, DFT.Continuum.Sine.Kc_fin_bound, DFT.Continuum.Sine.kBd_of_continuous, DFT.Continuum.Sine.exists_min_cont}
+  \lean{DFT.Continuum.Line.GroundState.Sine.KBd, DFT.Continuum.Line.GroundState.Sine.KBd.exists_min, DFT.Continuum.Line.GroundState.Sine.Kc_fin_bound, DFT.Continuum.Line.GroundState.Sine.kBd_of_continuous, DFT.Continuum.Line.GroundState.Sine.exists_min_cont}
   \leanok
   \uses{thm:line_sine_exists}
   If $V$ is continuous with $|V|\le B$ on the closed cube, the kernel satisfies $\sum_{m'}(Kc)_{m'}^2\le
@@ -208,7 +208,7 @@ invariant under relabelling, and $V=\sum_k v(x_k)+w$ is the total potential.
 
 \begin{theorem}[Ground states in $H^1_0$ for continuous potentials]
   \label{thm:line_gs_cont}
-  \lean{DFT.Continuum.Line.orth_series, DFT.Continuum.Line.isWD_of_C2, DFT.Continuum.Line.isWD_smd, DFT.Continuum.Line.serW, DFT.Continuum.Line.dserW, DFT.Continuum.Line.isWD_serW, DFT.Continuum.Line.serW_pm, DFT.Continuum.Line.serW_mem, DFT.Continuum.Line.kinW_serW, DFT.Continuum.Line.exists_isNGS_W_cont}
+  \lean{DFT.Continuum.Line.GroundState.orth_series, DFT.Continuum.Line.GroundState.isWD_of_C2, DFT.Continuum.Line.GroundState.isWD_smd, DFT.Continuum.Line.GroundState.serW, DFT.Continuum.Line.GroundState.dserW, DFT.Continuum.Line.GroundState.isWD_serW, DFT.Continuum.Line.GroundState.serW_pm, DFT.Continuum.Line.GroundState.serW_mem, DFT.Continuum.Line.GroundState.kinW_serW, DFT.Continuum.Line.GroundState.exists_isNGS_W_cont}
   \leanok
   \uses{lem:line_min_cont}
   For every continuous one-body potential $v$ and continuous interaction $w$, the $H^1_0$ Hamiltonian of $N$

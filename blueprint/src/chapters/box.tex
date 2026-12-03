@@ -10,7 +10,7 @@ $0$ and $1$, and continuous potentials on $[0,1]$. Every hypothesis of Theorem~\
 
 \begin{lemma}[The box setting]
   \label{lem:box_setting}
-  \lean{SturmLiouville.vol01, SturmLiouville.Dom, SturmLiouville.mem_Dom, SturmLiouville.C01, SturmLiouville.iccExt, SturmLiouville.continuous_iccExt, DFT.Continuum.Box.Lbox, SturmLiouville.integrable_of_continuous, DFT.Continuum.Box.kin, SturmLiouville.two_ge_one, SturmLiouville.diff_of_mem, SturmLiouville.cont_deriv_of_mem, DFT.Continuum.Box.setting, SturmLiouville.eq_zero_of_integral, DFT.Continuum.Box.sep_box, DFT.Continuum.Box.one, DFT.Continuum.Box.rigidL_box}
+  \lean{SturmLiouville.vol01, SturmLiouville.Dom, SturmLiouville.mem_Dom, SturmLiouville.C01, SturmLiouville.iccExt, SturmLiouville.continuous_iccExt, DFT.Continuum.Line.GroundState.Box.Lbox, SturmLiouville.integrable_of_continuous, DFT.Continuum.Line.GroundState.Box.kin, SturmLiouville.two_ge_one, SturmLiouville.diff_of_mem, SturmLiouville.cont_deriv_of_mem, DFT.Continuum.Line.GroundState.Box.setting, SturmLiouville.eq_zero_of_integral, DFT.Continuum.Line.GroundState.Box.sep_box, DFT.Continuum.Line.GroundState.Box.one, DFT.Continuum.Line.GroundState.Box.rigidL_box}
   \leanok
   \uses{def:continuum_setting}
   The box is a setting in which separation (fundamental lemma of the calculus of variations, with smooth test
@@ -23,7 +23,7 @@ $0$ and $1$, and continuous potentials on $[0,1]$. Every hypothesis of Theorem~\
 
 \begin{lemma}[Ground states solve the Schr\"odinger equation]
   \label{lem:box_ode}
-  \lean{DFT.Continuum.Box.energy, DFT.Continuum.Box.ode_of_isGS}
+  \lean{DFT.Continuum.Line.GroundState.Box.energy, DFT.Continuum.Line.GroundState.Box.ode_of_isGS}
   \leanok
   \uses{lem:box_setting, lem:euler_lagrange}
   A ground state satisfies $\psi''=(v-E)\psi$ on $(0,1)$.
@@ -35,7 +35,7 @@ $0$ and $1$, and continuous potentials on $[0,1]$. Every hypothesis of Theorem~\
 
 \begin{theorem}[Unique continuation in the box]
   \label{thm:box_ucp}
-  \lean{SturmLiouville.deriv_eq_zero_of_accPt, SturmLiouville.field, SturmLiouville.lipschitz_field, DFT.Continuum.Box.eq_zero_of_accPt, DFT.Continuum.Box.ucp_of_isGS}
+  \lean{SturmLiouville.deriv_eq_zero_of_accPt, SturmLiouville.field, SturmLiouville.lipschitz_field, DFT.Continuum.Line.GroundState.Box.eq_zero_of_accPt, DFT.Continuum.Line.GroundState.Box.ucp_of_isGS}
   \leanok
   \uses{lem:box_ode}
   A ground state vanishes only on a null set.
@@ -49,7 +49,7 @@ $0$ and $1$, and continuous potentials on $[0,1]$. Every hypothesis of Theorem~\
 
 \begin{theorem}[Hohenberg--Kohn for one particle in a box]
   \label{thm:hk_box}
-  \lean{DFT.Continuum.Box.hk_box}
+  \lean{DFT.Continuum.Line.GroundState.Box.hk_box}
   \leanok
   \uses{thm:hk_continuum, lem:box_setting, thm:box_ucp}
   If ground states of continuous potentials $v$ and $v'$ have the same density $\psi^2=\psi'^2$, then $v-v'$ is
@@ -93,7 +93,7 @@ $\psi''=(v-E)\psi$, $\psi(0)=0$, $\psi'(0)=1$, and take the largest $E$ for whic
 
 \begin{lemma}[Picone inequality]
   \label{lem:box_picone}
-  \lean{DFT.Continuum.Box.tendsto_zero_of_abs_le_mul, DFT.Continuum.Box.picone_interior, DFT.Continuum.Box.picone}
+  \lean{DFT.Continuum.Line.GroundState.Box.tendsto_zero_of_abs_le_mul, DFT.Continuum.Line.GroundState.Box.picone_interior, DFT.Continuum.Line.GroundState.Box.picone}
   \leanok
   If $\psi''=W\psi$, $\psi>0$ on $(0,1)$, $\psi(0)=\psi(1)=0$, $\psi'(0)>0>\psi'(1)$, then
   $\int_0^1(\varphi'^2+W\varphi^2)\ge0$ for every $\varphi$ in the form domain.
@@ -117,7 +117,7 @@ $\psi''=(v-E)\psi$, $\psi(0)=0$, $\psi'(0)=1$, and take the largest $E$ for whic
 
 \begin{theorem}[Ground states exist; Hohenberg--Kohn in the box, unconditional]
   \label{thm:box_exists}
-  \lean{DFT.Continuum.Box.Wof, DFT.Continuum.Box.continuous_Wof, DFT.Continuum.Box.sol, DFT.Continuum.Box.sol_zero, DFT.Continuum.Box.sol_deriv, DFT.Continuum.Box.abs_ext_le, SturmLiouville.Icc_sub_Ioo', DFT.Continuum.Box.continuousOn_sol, DFT.Continuum.Box.sol_close, DFT.Continuum.Box.Pos, DFT.Continuum.Box.pos_low, DFT.Continuum.Box.not_pos_high, DFT.Continuum.Box.bdd, DFT.Continuum.Box.Estar, DFT.Continuum.Box.fst_le_norm, DFT.Continuum.Box.snd_le_norm, DFT.Continuum.Box.star_nonneg, DFT.Continuum.Box.Icc01_mem, DFT.Continuum.Box.star_pos, DFT.Continuum.Box.star_one, DFT.Continuum.Box.star_d1, DFT.Continuum.Box.Q_sub_eq, DFT.Continuum.Box.exists_isGS, DFT.Continuum.Box.hk_box_complete}
+  \lean{DFT.Continuum.Line.GroundState.Box.Wof, DFT.Continuum.Line.GroundState.Box.continuous_Wof, DFT.Continuum.Line.GroundState.Box.sol, DFT.Continuum.Line.GroundState.Box.sol_zero, DFT.Continuum.Line.GroundState.Box.sol_deriv, DFT.Continuum.Line.GroundState.Box.abs_ext_le, SturmLiouville.Icc_sub_Ioo', DFT.Continuum.Line.GroundState.Box.continuousOn_sol, DFT.Continuum.Line.GroundState.Box.sol_close, DFT.Continuum.Line.GroundState.Box.Pos, DFT.Continuum.Line.GroundState.Box.pos_low, DFT.Continuum.Line.GroundState.Box.not_pos_high, DFT.Continuum.Line.GroundState.Box.bdd, DFT.Continuum.Line.GroundState.Box.Estar, DFT.Continuum.Line.GroundState.Box.fst_le_norm, DFT.Continuum.Line.GroundState.Box.snd_le_norm, DFT.Continuum.Line.GroundState.Box.star_nonneg, DFT.Continuum.Line.GroundState.Box.Icc01_mem, DFT.Continuum.Line.GroundState.Box.star_pos, DFT.Continuum.Line.GroundState.Box.star_one, DFT.Continuum.Line.GroundState.Box.star_d1, DFT.Continuum.Line.GroundState.Box.Q_sub_eq, DFT.Continuum.Line.GroundState.Box.exists_isGS, DFT.Continuum.Line.GroundState.Box.hk_box_complete}
   \leanok
   \uses{lem:box_solve, lem:box_sturm, lem:box_picone, lem:box_extend, thm:hk_box}
   Every continuous potential on $[0,1]$ has a ground state in the form domain, and ground states of two continuous
@@ -134,7 +134,7 @@ $\psi''=(v-E)\psi$, $\psi(0)=0$, $\psi'(0)=1$, and take the largest $E$ for whic
 
 \begin{lemma}[Equality in the Picone inequality]
   \label{lem:picone_eq}
-  \lean{DFT.Continuum.Box.picone_interior_eq, DFT.Continuum.Box.picone_tendsto, DFT.Continuum.Box.picone_eq}
+  \lean{DFT.Continuum.Line.GroundState.Box.picone_interior_eq, DFT.Continuum.Line.GroundState.Box.picone_tendsto, DFT.Continuum.Line.GroundState.Box.picone_eq}
   \leanok
   \uses{lem:box_picone}
   Under the hypotheses of the Picone inequality, $\int_0^1(\varphi'^2+W\varphi^2)=0$ forces $\varphi=c\,\psi$ on
@@ -150,7 +150,7 @@ $\psi''=(v-E)\psi$, $\psi(0)=0$, $\psi'(0)=1$, and take the largest $E$ for whic
 
 \begin{theorem}[The Lieb functional in the box]
   \label{thm:lieb_box}
-  \lean{DFT.Continuum.Box.kin_nonneg, DFT.Continuum.Box.exists_isNGS, DFT.Continuum.Box.lieb_box}
+  \lean{DFT.Continuum.Line.GroundState.Box.kin_nonneg, DFT.Continuum.Line.GroundState.Box.exists_isNGS, DFT.Continuum.Line.GroundState.Box.lieb_box}
   \leanok
   \uses{thm:lieb, thm:box_exists, thm:box_ucp}
   For one particle in a box, every continuous potential has a normalised ground state; at its density the Lieb
@@ -221,7 +221,7 @@ the lowest eigenvalue. The spectrum comes instead from the Green operator, which
 
 \begin{lemma}[The one-particle bound]
   \label{lem:spec_bound}
-  \lean{SturmLiouville.toHL, SturmLiouville.toHL_ae, SturmLiouville.inner_toHL_right, SturmLiouville.inner_toHL_toHL, SturmLiouville.dom_c2, SturmLiouville.continuous_src_dom, SturmLiouville.Gk_src, SturmLiouville.Gop_toHL_src, SturmLiouville.inner_src, SturmLiouville.Idx, SturmLiouville.eB, SturmLiouville.mu, SturmLiouville.Gop_eB, SturmLiouville.mu_ne_zero, SturmLiouville.eB_ne_zero, SturmLiouville.mu_pos, SturmLiouville.exists_rep, SturmLiouville.rep, SturmLiouville.rep_mem, SturmLiouville.rep_ae, SturmLiouville.rep_ode, SturmLiouville.inner_eB_toHL, SturmLiouville.rep_orthonormal, SturmLiouville.coef, SturmLiouville.hasSum_sq, SturmLiouville.hasSum_form, SturmLiouville.cell, SturmLiouville.cell_sub, SturmLiouville.measurableSet_cell, SturmLiouville.cell_disjoint, SturmLiouville.vol01_cell, SturmLiouville.cellV, SturmLiouville.linearIndependent_cellV, SturmLiouville.exists_injective_idx, SturmLiouville.exists_top, DFT.Continuum.Spectral.exists_orbitals}
+  \lean{SturmLiouville.toHL, SturmLiouville.toHL_ae, SturmLiouville.inner_toHL_right, SturmLiouville.inner_toHL_toHL, SturmLiouville.dom_c2, SturmLiouville.continuous_src_dom, SturmLiouville.Gk_src, SturmLiouville.Gop_toHL_src, SturmLiouville.inner_src, SturmLiouville.Idx, SturmLiouville.eB, SturmLiouville.mu, SturmLiouville.Gop_eB, SturmLiouville.mu_ne_zero, SturmLiouville.eB_ne_zero, SturmLiouville.mu_pos, SturmLiouville.exists_rep, SturmLiouville.rep, SturmLiouville.rep_mem, SturmLiouville.rep_ae, SturmLiouville.rep_ode, SturmLiouville.inner_eB_toHL, SturmLiouville.rep_orthonormal, SturmLiouville.coef, SturmLiouville.hasSum_sq, SturmLiouville.hasSum_form, SturmLiouville.cell, SturmLiouville.cell_sub, SturmLiouville.measurableSet_cell, SturmLiouville.cell_disjoint, SturmLiouville.vol01_cell, SturmLiouville.cellV, SturmLiouville.linearIndependent_cellV, SturmLiouville.exists_injective_idx, SturmLiouville.exists_top, DFT.Continuum.Line.GroundState.Spectral.exists_orbitals}
   \leanok
   \uses{lem:spec_basis}
   For every continuous potential $v$ on $[0,1]$ and $N=n+1$ there are $C^2$ functions $\varphi_0,\dots,\varphi_n$,
@@ -243,7 +243,7 @@ the lowest eigenvalue. The spectrum comes instead from the Green operator, which
 
 \begin{theorem}[$v$-representable densities of one particle, exactly]
   \label{thm:box_vrep}
-  \lean{DFT.Continuum.Box.BoxRep, DFT.Continuum.Box.gs_data', DFT.Continuum.Box.estar_eq_zero, DFT.Continuum.Box.isGS_of_boxRep, DFT.Continuum.Box.pureVRep_box_iff, DFT.Continuum.Box.quartG, DFT.Continuum.Box.quartDens, DFT.Continuum.Box.quartDens_not_vrep}
+  \lean{DFT.Continuum.Line.GroundState.Box.BoxRep, DFT.Continuum.Line.GroundState.Box.gs_data', DFT.Continuum.Line.GroundState.Box.estar_eq_zero, DFT.Continuum.Line.GroundState.Box.isGS_of_boxRep, DFT.Continuum.Line.GroundState.Box.pureVRep_box_iff, DFT.Continuum.Line.GroundState.Box.quartG, DFT.Continuum.Line.GroundState.Box.quartDens, DFT.Continuum.Line.GroundState.Box.quartDens_not_vrep}
   \leanok
   \uses{thm:box_exists, lem:picone_eq, thm:line_nondeg_cont}
   For one particle in the box, $\rho$ is the density of a normalised ground state of a continuous potential iff
@@ -261,7 +261,7 @@ the lowest eigenvalue. The spectrum comes instead from the Green operator, which
 
 \begin{theorem}[Supergradient densities are dense]
   \label{thm:box_dense}
-  \lean{DFT.Continuum.ekeland, DFT.Continuum.exists_minorant_of_ge_neg_norm, DFT.Continuum.exists_supergrad_near, DFT.Continuum.Box.gsEr, DFT.Continuum.Box.densL, DFT.Continuum.Box.gsEr_concave, DFT.Continuum.Box.gsEr_lipschitz, DFT.Continuum.Box.supergrad_of_isNGS, DFT.Continuum.Box.liebF_of_supergrad, DFT.Continuum.Box.dense_supergrad, DFT.Continuum.Box.dense_supergrad_of_nst}
+  \lean{DFT.Continuum.ekeland, DFT.Continuum.exists_minorant_of_ge_neg_norm, DFT.Continuum.exists_supergrad_near, DFT.Continuum.Line.GroundState.Box.gsEr, DFT.Continuum.Line.GroundState.Box.densL, DFT.Continuum.Line.GroundState.Box.gsEr_concave, DFT.Continuum.Line.GroundState.Box.gsEr_lipschitz, DFT.Continuum.Line.GroundState.Box.supergrad_of_isNGS, DFT.Continuum.Line.GroundState.Box.liebF_of_supergrad, DFT.Continuum.Line.GroundState.Box.dense_supergrad, DFT.Continuum.Line.GroundState.Box.dense_supergrad_of_nst}
   \leanok
   \uses{thm:box_exists}
   (Brøndsted--Rockafellar.) Let $E$ be concave and upper semicontinuous on a Banach space $P$ and $\rho\in P^*$ with
@@ -280,7 +280,7 @@ the lowest eigenvalue. The spectrum comes instead from the Green operator, which
 
 \begin{theorem}[$v$-representable densities are dense]
   \label{thm:box_vrep_dense}
-  \lean{DFT.Continuum.Box.fsh, DFT.Continuum.Box.Nsh, DFT.Continuum.Box.exists_gsN, DFT.Continuum.Box.estar_eq_gsEr, DFT.Continuum.Box.fsh_close, DFT.Continuum.Box.tendsto_Nsh, DFT.Continuum.Box.supergrad_eq, DFT.Continuum.Box.dense_pureVRep, DFT.Continuum.Box.dense_pureVRep_of_nst}
+  \lean{DFT.Continuum.Line.GroundState.Box.fsh, DFT.Continuum.Line.GroundState.Box.Nsh, DFT.Continuum.Line.GroundState.Box.exists_gsN, DFT.Continuum.Line.GroundState.Box.estar_eq_gsEr, DFT.Continuum.Line.GroundState.Box.fsh_close, DFT.Continuum.Line.GroundState.Box.tendsto_Nsh, DFT.Continuum.Line.GroundState.Box.supergrad_eq, DFT.Continuum.Line.GroundState.Box.dense_pureVRep, DFT.Continuum.Line.GroundState.Box.dense_pureVRep_of_nst}
   \leanok
   \uses{thm:box_dense, thm:box_vrep}
   For one particle in the box, every supergradient of $E$ at $v$ is the density of the ground state of $v$ ($E$ is

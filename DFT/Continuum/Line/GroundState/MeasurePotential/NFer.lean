@@ -1,0 +1,165 @@
+/-
+Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Miguel A. L. Marques
+-/
+import DFT.Continuum.Line.GroundState.MeasurePotential.NPos
+
+/-!
+# Unique continuation for fermionic ground states of measure potentials
+
+For `N` fermions with a measure potential `ν` and a continuous interaction `w`, every `H¹₀` ground
+state is nonzero almost everywhere (**`gsN_ne_zero_fer`**), and its density is positive on `(0, 1)`
+(**`rhoHat_pos_fer`**). With `Line/GroundState/MeasurePotential/NPos`: **`vrepMeasN_pos`**, ground-state densities of
+measure potentials are positive on `(0, 1)` for both statistics.
+
+As for continuous potentials (`Line/GroundState/HK/Dirichlet/UcpY`, with all particles in one Young group, `a = N`): the
+chamber state `Φ = Σ_σ sgn σ · (1_R |Ψ|) ∘ σ` is again a ground state (`isGSN_PhiY`), and its
+bosonic companion `B = Σ_σ (1_R |Ψ|) ∘ σ = |Ψ|` satisfies the weak equation against symmetric test
+functions vanishing on the diagonals (`eq_PhiBY_meas`). The potential term is `ν(p)` for a
+continuous `p` with the integrals of `B φ`; for Moser's test function `0 ≤ B φ ≤ sup η²`, which
+bounds `‖p‖` (`norm_pot_le_of_int`), and Moser's estimate holds on balls in the chamber
+(`logData_ballY_meas`).
+-/
+
+namespace DFT.Continuum.Line.GroundState
+
+open MeasureTheory Set SturmLiouville Real Filter Topology Metric
+
+variable {n : ℕ} {w : Cfg n → ℝ}
+
+/-- The fermionic states as Young states. -/
+lemma mem_fer_iff {Φ : Cfg n → ℝ} : Φ ∈ DomW .fer n ↔ Φ ∈ DomWS (ymix (n := n) (n + 1)) := by
+  rw [DomW_fer_eq]
+
+/-- **The chamber state of a fermionic ground state is a ground state.** -/
+theorem isGSN_PhiY (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ} (hΨ : IsGSN .fer w ν Ψ) :
+    IsGSN .fer w ν (PhiY (n + 1) Ψ) := by
+  have hY := mem_fer_iff.1 hΨ.1
+  have hD : PhiY (n + 1) Ψ ∈ DomW .fer n := mem_fer_iff.2 (PhiY_mem hY)
+  have hsq : ∀ᵐ x ∂μN n, PhiY (n + 1) Ψ x * PhiY (n + 1) Ψ x = Ψ x * Ψ x := by
+    filter_upwards [abs_PhiY hY] with x hx
+    rw [← abs_mul_abs_self, hx, abs_mul_abs_self]
+  have hn : ∫ x, PhiY (n + 1) Ψ x ^ 2 ∂μN n = 1 := by
+    rw [← hΨ.2.1]; exact integral_congr_ae (by filter_upwards [hsq] with x hx; rw [sq, sq, hx])
+  have hρ : rhoHat .fer (PhiY (n + 1) Ψ) = rhoHat .fer Ψ := pot_eq_of_integral fun v => by
+    rw [int_rhoHat (w := w) hw hD, int_rhoHat (w := w) hw hΨ.1]
+    exact integral_congr_ae (by filter_upwards [hsq] with x hx; rw [hx])
+  have hQ : QMN .fer w ν (PhiY (n + 1) Ψ) ≤ QMN .fer w ν Ψ := by
+    simp only [QMN, h0W_self, hρ]
+    have e : ∫ x, w x * (PhiY (n + 1) Ψ x * PhiY (n + 1) Ψ x) ∂μN n =
+        ∫ x, w x * (Ψ x * Ψ x) ∂μN n :=
+      integral_congr_ae (by filter_upwards [hsq] with x hx; rw [hx])
+    rw [e]; linarith [kinW_PhiY_le hY]
+  exact ⟨hD, hn, fun Φ hΦ hΦn => hQ.trans (hΨ.2.2 Φ hΦ hΦn)⟩
+
+/-- **The companion satisfies the weak equation** against symmetric test functions vanishing
+linearly on the diagonals, with a continuous `p` having the integrals of `B φ`. -/
+theorem eq_PhiBY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ} (hΨ : IsGSN .fer w ν Ψ)
+    {φ : Cfg n → ℝ} (hφ : H1W φ) (hφs : ∀ σ, YG (n + 1) σ → ∀ x, φ (pm σ x) = φ x)
+    (hL : ∀ p ∈ pY (n + 1) n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1|) :
+    ∃ p : C01, (∀ v : C01, ∫ t, iccExt v t * iccExt p t ∂vol01 =
+        ∫ x, LN n v x * (PhiBY (n + 1) Ψ x * φ x) ∂μN n) ∧
+      h0W n w (PhiBY (n + 1) Ψ) φ + ν p =
+        QMN .fer w ν (PhiY (n + 1) Ψ) * ∫ x, PhiBY (n + 1) Ψ x * φ x ∂μN n := by
+  have hY := mem_fer_iff.1 hΨ.1
+  have hG := isGSN_PhiY hw hΨ
+  have hφD : phiY (n + 1) φ ∈ DomW .fer n := mem_fer_iff.2 (phiY_mem hφ hL)
+  have hel := euler_lagrangeN hw hG hφD
+  obtain ⟨hp, e3⟩ := PhiY_phiY_transfer hY hφ hφs hL w
+  have e1 : ∫ x, PhiY (n + 1) Ψ x * phiY (n + 1) φ x ∂μN n =
+      ∫ x, PhiBY (n + 1) Ψ x * φ x ∂μN n := integral_congr_ae hp
+  refine ⟨rhoHat2 .fer (PhiY (n + 1) Ψ) (phiY (n + 1) φ), fun v => ?_, ?_⟩
+  · rw [int_rhoHat2 (w := w) hw hG.1 hφD]
+    exact integral_congr_ae (by filter_upwards [hp] with x hx; rw [hx]; rfl)
+  · rw [e1, e3] at hel; exact hel
+
+/-- A fermionic ground state of a measure potential gives the logarithmic data on closed balls in
+the chamber. -/
+theorem logData_ballY_meas (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
+    (hΨ : IsGSN .fer w ν Ψ) {x0 : Cfg n} {R : ℝ} (hR : 0 ≤ R)
+    (hsub : closedBall x0 R ⊆ RY (n + 1) n) : LogData (PhiBY (n + 1) Ψ) (closedBall x0 R) := by
+  have hY := mem_fer_iff.1 hΨ.1
+  set E := QMN .fer w ν (PhiY (n + 1) Ψ)
+  obtain ⟨B, hB⟩ := ae_bound_cont (n := n) hw
+  set K := |E| + max B 0 + ‖ν‖ * (n + 1)
+  have hK0 : 0 ≤ K := by positivity
+  set η := etaY (n := n) (n + 1)
+  have hη : ContDiff ℝ 1 η := contDiff_etaY
+  obtain ⟨xm, hxm, hmin⟩ := (isCompact_closedBall x0 R).exists_isMinOn
+    ⟨x0, mem_closedBall_self hR⟩ (continuous_abs.comp hη.continuous).continuousOn
+  set u := PhiBY (n + 1) Ψ
+  have hu0 : ∀ x, 0 ≤ u x := PhiBY_nonneg Ψ
+  -- `η² ≤ M` for a bound `M` of `η`
+  obtain ⟨Mη, hMη⟩ : ∃ M, ∀ x ∈ Cube n, |η x| ≤ M := by
+    obtain ⟨M, hM⟩ := (isCompact_univ_pi fun _ => isCompact_Icc :
+      IsCompact (CubeC n)).exists_bound_of_continuousOn hη.continuous.continuousOn
+    exact ⟨M, fun x hx => by simpa using hM x fun j _ => Ioo_subset_Icc_self (hx j trivial)⟩
+  set M2 := max Mη 0 ^ 2
+  refine LogData.of_H1W (h1W_PhiBY hY) (ae_of_all _ hu0) isClosed_closedBall.measurableSet
+    (fun x hx => (hsub hx).1) (convex_closedBall x0 R) (isCompact_closedBall x0 R)
+    ⟨η, hη.continuous, |η xm|, abs_pos.2 (etaY_ne_zero (hsub hxm)), fun x hx => hmin hx,
+      4 * ∑ k, ∫ x, dk k η x ^ 2 ∂μN n + 2 * (K * max M2 1), ?_, fun ε hε => ?_⟩
+  · have : 0 ≤ ∑ k, ∫ x, dk k η x ^ 2 ∂μN n :=
+      Finset.sum_nonneg fun k _ => integral_nonneg fun x => sq_nonneg _
+    have : 0 ≤ max M2 1 := le_max_of_le_right zero_le_one
+    positivity
+  refine log_estimate_core (h1W_PhiBY hY) (ae_of_all _ hu0) hη etaY_wall hε ?_
+  set φ := logTest η u ε
+  have hφs : ∀ σ, YG (n + 1) σ → ∀ x, φ (pm σ x) = φ x := fun σ hσ x => by
+    simp only [φ, logTest, η, etaY_pm hσ, u, PhiBY_pm Ψ hσ]
+  have hL : ∀ p ∈ pY (n + 1) n, ∃ L, 0 ≤ L ∧ ∀ᵐ x ∂μN n, |φ x| ≤ L * |x p.2 - x p.1| :=
+    fun p hp => logTest_le_plane hη (ae_of_all _ hu0) hε (Finset.mem_filter.1 hp).2.1.ne
+      fun x hx => etaY_diag x _ _ (Finset.mem_filter.1 hp).2.1.ne (Finset.mem_filter.1 hp).2.2 hx
+  have hφH := h1W_logTest (h1W_PhiBY hY) hη etaY_wall hε
+  obtain ⟨p, hpint, hel⟩ := eq_PhiBY_meas hw hΨ hφH hφs hL
+  -- `0 ≤ u φ ≤ η² ≤ M2`
+  have hb : ∀ᵐ x ∂μN n, 0 ≤ u x * φ x ∧ u x * φ x ≤ max M2 1 := by
+    filter_upwards [ae_cube] with x hxc
+    obtain ⟨h0, h1, -⟩ := logTest_bounds (η := η) hε (hu0 x)
+    refine ⟨h0, h1.trans ((?_ : η x ^ 2 ≤ M2).trans (le_max_left _ _))⟩
+    have h' : |η x| ≤ max Mη 0 := (hMη x hxc).trans (le_max_left _ _)
+    rw [← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) h' 2
+  exact neg_le_of_weak_eq_meas hB (le_max_of_le_right zero_le_one)
+    (int_mul_L2 (h1W_PhiBY hY).1 hφH.1) (hb.mono fun x hx => hx.1) (hb.mono fun x hx => hx.2)
+    hpint hel
+
+/-- **Fermionic ground states of measure potentials are nonzero almost everywhere.** -/
+theorem gsN_ne_zero_fer (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ}
+    (hΨ : IsGSN .fer w ν Ψ) : ∀ᵐ x ∂μN n, Ψ x ≠ 0 := by
+  have hY := mem_fer_iff.1 hΨ.1
+  have hne : ¬ ∀ᵐ x ∂μN n, PhiBY (n + 1) Ψ x = 0 := fun h => by
+    have hz : ∀ᵐ x ∂μN n, Ψ x ^ 2 = 0 := by
+      filter_upwards [h, PhiBY_ae_eq_abs hY] with x h1 h2
+      have : |Ψ x| = 0 := h2 ▸ h1
+      rw [abs_eq_zero.1 this]; ring
+    have := integral_eq_zero_of_ae hz
+    rw [hΨ.2.1] at this; exact one_ne_zero this
+  have hL : ∀ x0 ∈ RY (n + 1) n, ∃ r > 0, ∀ R, 0 < R → R ≤ r → ∃ u' : Cfg n → ℝ,
+      LogData u' (closedBall x0 R) ∧ EqOn u' (PhiBY (n + 1) Ψ) (closedBall x0 R) :=
+    fun x0 hx0 => by
+      obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 isOpen_RY x0 hx0
+      exact ⟨δ / 2, by positivity, fun R hR hRr => ⟨_, logData_ballY_meas hw hΨ hR.le
+        ((closedBall_subset_ball (by linarith)).trans hball), eqOn_refl _ _⟩⟩
+  filter_upwards [ae_ne_zero_of_logData_RY (h1W_PhiBY hY).1.aestronglyMeasurable
+    (fun σ hσ x => PhiBY_pm Ψ hσ x) hne hL, PhiBY_ae_eq_abs hY] with x h1 h2
+  have : |Ψ x| ≠ 0 := h2 ▸ h1
+  exact abs_ne_zero.1 this
+
+/-- **The density of a fermionic ground state of a measure potential is positive on `(0, 1)`.** -/
+theorem rhoHat_pos_fer (hw : Continuous w) {ν : PotM} {Ψ : Cfg n → ℝ} (hΨ : IsGSN .fer w ν Ψ)
+    {t0 : ℝ} (ht0 : t0 ∈ Ioo (0 : ℝ) 1) : 0 < iccExt (rhoHat .fer Ψ) t0 :=
+  rhoHat_pos_of_ucp hw (fun _ h => gsN_ne_zero_fer hw h) hΨ ht0
+
+/-- **Ground-state densities of measure potentials are positive on `(0, 1)`**, for bosons or
+fermions and any continuous interaction: a density with an interior zero is not `v`-representable
+even with measure potentials. -/
+theorem vrepMeasN_pos {τ : Stat} {ρ : C01} (hw : Continuous w) (h : VRepMeasN τ n w ρ) {t : ℝ}
+    (ht : t ∈ Ioo (0 : ℝ) 1) : 0 < iccExt ρ t := by
+  obtain ⟨μp, μm, _, _, Φ, hΦ, rfl⟩ := h
+  cases τ with
+  | bos => exact rhoHat_pos_bos hw hΦ ht
+  | fer => exact rhoHat_pos_fer hw hΦ ht
+
+end DFT.Continuum.Line.GroundState

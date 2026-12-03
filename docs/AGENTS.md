@@ -25,6 +25,9 @@ The architecture is described in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 - Namespaces of *new* code follow folders (`DFT.Lattice.HK`, `QM.ManyBody`, ...); new `ForMathlib` code uses the Mathlib
   namespace of the object. Files moved into `ForMathlib`/`QM` from `DFT` keep their `DFT.…` names until upstreamed
   (no cosmetic renames, §5).
+- For line ground states and time-dependent torus results, use the physical namespaces in
+  [the continuum architecture guide](ARCHITECTURE.md#dftcontinuum-folder-order). Proof-method folders share
+  their parent theory's namespace.
 - The folder order inside each library is in `ARCHITECTURE.md`.
 - Import only what you use (`lake exe shake` must not report your file).
 
@@ -78,4 +81,4 @@ was removed because the Actions token may not push tags whose history changes wo
 
 - One concern per commit: never mix restructuring with new mathematics.
 - The build, `checkdecls`, the axiom audit and the layering check must pass on every commit.
-- Commit messages: `<Area>: <what>` (e.g. `Line/Neumann: Hohenberg–Kohn for H⁻¹ potentials`).
+- Commit messages: `<Area>: <what>` (e.g. `Line/GroundState/Neumann: Hohenberg–Kohn for H⁻¹ potentials`).

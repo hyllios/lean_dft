@@ -7,7 +7,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[One particle with measure potentials: the kink is $v$-representable]
   \label{thm:line_measure_kink}
-  \lean{DFT.Continuum.Line.PotM, DFT.Continuum.Line.deltaM, DFT.Continuum.Line.sqP, DFT.Continuum.Line.QM, DFT.Continuum.Line.IsGSM, DFT.Continuum.Line.VRepM, DFT.Continuum.Line.sq_le_interval, DFT.Continuum.Line.four_sq_half_le, DFT.Continuum.Line.kinM_tentG, DFT.Continuum.Line.tent_isGSM, DFT.Continuum.Line.kink_vrepM_not_vrep}
+  \lean{DFT.Continuum.Line.GroundState.PotM, DFT.Continuum.Line.GroundState.deltaM, DFT.Continuum.Line.GroundState.sqP, DFT.Continuum.Line.GroundState.QM, DFT.Continuum.Line.GroundState.IsGSM, DFT.Continuum.Line.GroundState.VRepM, DFT.Continuum.Line.GroundState.sq_le_interval, DFT.Continuum.Line.GroundState.four_sq_half_le, DFT.Continuum.Line.GroundState.kinM_tentG, DFT.Continuum.Line.GroundState.tent_isGSM, DFT.Continuum.Line.GroundState.kink_vrepM_not_vrep}
   \leanok
   \uses{thm:line_kink}
   Take as potentials the continuous linear functionals on $C([0,1])$ (finite signed measures), acting by $\nu(\psi^2)$.
@@ -23,7 +23,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[One particle with measure potentials: ground states and Euler--Lagrange]
   \label{thm:line_measure_gs}
-  \lean{DFT.Continuum.Line.sq_le_H10, DFT.Continuum.Line.abs_nu_sq_le, DFT.Continuum.Line.QM_ge, DFT.Continuum.Line.dL, DFT.Continuum.Line.prim_dL, DFT.Continuum.Line.kinM_prim, DFT.Continuum.Line.abs_prim_sub_le_sqrt, DFT.Continuum.Line.exists_weak_subseq, DFT.Continuum.Line.tendsto_primP, DFT.Continuum.Line.EM, DFT.Continuum.Line.exists_min, DFT.Continuum.Line.EM_mul_le, DFT.Continuum.Line.isGSM_of_min, DFT.Continuum.Line.exists_isGSM, DFT.Continuum.Line.H10.add_const_mul, DFT.Continuum.Line.mulP, DFT.Continuum.Line.QM_add, DFT.Continuum.Line.euler_lagrange}
+  \lean{DFT.Continuum.Line.GroundState.sq_le_H10, DFT.Continuum.Line.GroundState.abs_nu_sq_le, DFT.Continuum.Line.GroundState.QM_ge, DFT.Continuum.Line.GroundState.dL, DFT.Continuum.Line.GroundState.prim_dL, DFT.Continuum.Line.GroundState.kinM_prim, DFT.Continuum.Line.GroundState.abs_prim_sub_le_sqrt, DFT.Continuum.Line.GroundState.exists_weak_subseq, DFT.Continuum.Line.GroundState.tendsto_primP, DFT.Continuum.Line.GroundState.EM, DFT.Continuum.Line.GroundState.exists_min, DFT.Continuum.Line.GroundState.EM_mul_le, DFT.Continuum.Line.GroundState.isGSM_of_min, DFT.Continuum.Line.GroundState.exists_isGSM, DFT.Continuum.Line.GroundState.H10.add_const_mul, DFT.Continuum.Line.GroundState.mulP, DFT.Continuum.Line.GroundState.QM_add, DFT.Continuum.Line.GroundState.euler_lagrange}
   \leanok
   \uses{thm:line_measure_kink}
   For every finite signed measure $\nu$ on $[0,1]$ (a continuous linear functional on $C([0,1])$), the energy
@@ -43,7 +43,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Positive weak solutions are ground states]
   \label{thm:line_measure_pos}
-  \lean{DFT.Continuum.Line.deriv_abs_sq_le, DFT.Continuum.Line.H10.abs, DFT.Continuum.Line.kinM_abs_le, DFT.Continuum.Line.QM_abs_le, DFT.Continuum.Line.exists_min_nonneg, DFT.Continuum.Line.integral_mul_pos, DFT.Continuum.Line.isGSM_of_pos_weak, DFT.Continuum.Line.vrepM_of_pos_weak}
+  \lean{DFT.Continuum.Line.GroundState.deriv_abs_sq_le, DFT.Continuum.Line.GroundState.H10.abs, DFT.Continuum.Line.GroundState.kinM_abs_le, DFT.Continuum.Line.GroundState.QM_abs_le, DFT.Continuum.Line.GroundState.exists_min_nonneg, DFT.Continuum.Line.GroundState.integral_mul_pos, DFT.Continuum.Line.GroundState.isGSM_of_pos_weak, DFT.Continuum.Line.GroundState.vrepM_of_pos_weak}
   \leanok
   \uses{thm:line_measure_gs}
   Let $\nu$ be a measure potential. If $g\in H^1_0(0,1)$ is positive on $(0,1)$ and $-g''+\nu g=Eg$ weakly, then
@@ -58,7 +58,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[A plateau density needs two $\delta$-functions]
   \label{thm:line_measure_trap}
-  \lean{DFT.Continuum.Line.trapG, DFT.Continuum.Line.h10_trapG, DFT.Continuum.Line.integral_dtrap, DFT.Continuum.Line.nuTrap, DFT.Continuum.Line.trap_isGSM, DFT.Continuum.Line.IsGSM.const_mul, DFT.Continuum.Line.trap_vrepM, DFT.Continuum.Line.trap_nrep_not_vrep}
+  \lean{DFT.Continuum.Line.GroundState.trapG, DFT.Continuum.Line.GroundState.h10_trapG, DFT.Continuum.Line.GroundState.integral_dtrap, DFT.Continuum.Line.GroundState.nuTrap, DFT.Continuum.Line.GroundState.trap_isGSM, DFT.Continuum.Line.GroundState.IsGSM.const_mul, DFT.Continuum.Line.GroundState.trap_vrepM, DFT.Continuum.Line.GroundState.trap_nrep_not_vrep}
   \leanok
   \uses{thm:line_measure_pos, thm:line_kink}
   The trapezoid $g=\min(3x,1,3(1-x))$ is the ground state of $-d^2/dx^2-3\delta_{1/3}-3\delta_{2/3}$, with energy $0$. So the
@@ -73,7 +73,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Measure potentials: no interior zeros, and the $N=1$ characterisation]
   \label{thm:line_measure_ucp}
-  \lean{DFT.Continuum.Line.IsMeas01, DFT.Continuum.Line.intCLM, DFT.Continuum.Line.nuOf, DFT.Continuum.Line.Gρ, DFT.Continuum.Line.integral_mul_eq_neg, DFT.Continuum.Line.ae_eq_const_of_orth, DFT.Continuum.Line.Rψ, DFT.Continuum.Line.deriv_ae_eq_R, DFT.Continuum.Line.LamM, DFT.Continuum.Line.R_sub_le, DFT.Continuum.Line.psi_sub, DFT.Continuum.Line.step_zero, DFT.Continuum.Line.eq_zero_of_R_zero, DFT.Continuum.Line.R_zero_of_min, DFT.Continuum.Line.QM_eq_EM_of_isGSM, DFT.Continuum.Line.gs_ne_zero, DFT.Continuum.Line.gs_pos_or_neg, DFT.Continuum.Line.VRepMeas, DFT.Continuum.Line.vrepMeas_iff}
+  \lean{DFT.Continuum.Line.GroundState.IsMeas01, DFT.Continuum.Line.GroundState.intCLM, DFT.Continuum.Line.GroundState.nuOf, DFT.Continuum.Line.GroundState.Gρ, DFT.Continuum.Line.GroundState.integral_mul_eq_neg, DFT.Continuum.Line.GroundState.ae_eq_const_of_orth, DFT.Continuum.Line.GroundState.Rψ, DFT.Continuum.Line.GroundState.deriv_ae_eq_R, DFT.Continuum.Line.GroundState.LamM, DFT.Continuum.Line.GroundState.R_sub_le, DFT.Continuum.Line.GroundState.psi_sub, DFT.Continuum.Line.GroundState.step_zero, DFT.Continuum.Line.GroundState.eq_zero_of_R_zero, DFT.Continuum.Line.GroundState.R_zero_of_min, DFT.Continuum.Line.GroundState.QM_eq_EM_of_isGSM, DFT.Continuum.Line.GroundState.gs_ne_zero, DFT.Continuum.Line.GroundState.gs_pos_or_neg, DFT.Continuum.Line.GroundState.VRepMeas, DFT.Continuum.Line.GroundState.vrepMeas_iff}
   \leanok
   \uses{thm:line_measure_pos}
   Let $\nu=\mu_+-\mu_-$ with $\mu_\pm$ finite measures on $[0,1]$. Every ground state of $-d^2/dx^2+\nu$ on $H^1_0(0,1)$ has no zero
@@ -93,7 +93,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Hohenberg--Kohn for measure potentials]
   \label{thm:line_measure_hk}
-  \lean{DFT.Continuum.Line.h10_of_lipschitz, DFT.Continuum.Line.cutF, DFT.Continuum.Line.dense_mulP, DFT.Continuum.Line.eq_zero_of_dense, DFT.Continuum.Line.hk_of_pos, DFT.Continuum.Line.isGSM_gauge, DFT.Continuum.Line.exists_pos_gs, DFT.Continuum.Line.hk_meas, DFT.Continuum.Line.isGSM_iff_gauge}
+  \lean{DFT.Continuum.Line.GroundState.h10_of_lipschitz, DFT.Continuum.Line.GroundState.cutF, DFT.Continuum.Line.GroundState.dense_mulP, DFT.Continuum.Line.GroundState.eq_zero_of_dense, DFT.Continuum.Line.GroundState.hk_of_pos, DFT.Continuum.Line.GroundState.isGSM_gauge, DFT.Continuum.Line.GroundState.exists_pos_gs, DFT.Continuum.Line.GroundState.hk_meas, DFT.Continuum.Line.GroundState.isGSM_iff_gauge}
   \leanok
   \uses{thm:line_measure_ucp}
   If $g\in H^1_0(0,1)$ is positive on $(0,1)$ and solves $-g''+\nu g=Eg$ and $-g''+\nu'g=E'g$ weakly ($\nu,\nu'\in C([0,1])^*$), then
@@ -111,7 +111,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Measure-$v$-representable densities, explicitly]
   \label{thm:line_measure_char}
-  \lean{DFT.Continuum.Line.Gρ_add, DFT.Continuum.Line.Gρ_smul, DFT.Continuum.Line.weak_of_deriv, DFT.Continuum.Line.vrepMeas_iff_explicit}
+  \lean{DFT.Continuum.Line.GroundState.Gρ_add, DFT.Continuum.Line.GroundState.Gρ_smul, DFT.Continuum.Line.GroundState.weak_of_deriv, DFT.Continuum.Line.GroundState.vrepMeas_iff_explicit}
   \leanok
   \uses{thm:line_measure_ucp}
   $\rho$ is the ground-state density of a measure potential iff $\rho=g^2$ with $g\in H^1_0$ continuous, $\int g^2=1$, $g>0$ on
@@ -127,7 +127,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Measure-$v$-representable densities are meagre]
   \label{thm:line_measure_meagre}
-  \lean{DFT.Continuum.Line.BsetL, DFT.Continuum.Line.Bset_eq, DFT.Continuum.Line.isClosed_BsetL, DFT.Continuum.Line.exists_not_BsetL, DFT.Continuum.Line.lipschitz_of_vrepMeas, DFT.Continuum.Line.MeasDensN, DFT.Continuum.Line.mem_BsetL_of_MeasDensN, DFT.Continuum.Line.BsetLS, DFT.Continuum.Line.isNowhereDense_BsetLS, DFT.Continuum.Line.vrepMeas_meagre, DFT.Continuum.Line.vrepMeas_nonrep_dense, DFT.Continuum.Line.vrepMeasN_bos_meagre}
+  \lean{DFT.Continuum.Line.GroundState.BsetL, DFT.Continuum.Line.GroundState.Bset_eq, DFT.Continuum.Line.GroundState.isClosed_BsetL, DFT.Continuum.Line.GroundState.exists_not_BsetL, DFT.Continuum.Line.GroundState.lipschitz_of_vrepMeas, DFT.Continuum.Line.GroundState.MeasDensN, DFT.Continuum.Line.GroundState.mem_BsetL_of_MeasDensN, DFT.Continuum.Line.GroundState.BsetLS, DFT.Continuum.Line.GroundState.isNowhereDense_BsetLS, DFT.Continuum.Line.GroundState.vrepMeas_meagre, DFT.Continuum.Line.GroundState.vrepMeas_nonrep_dense, DFT.Continuum.Line.GroundState.vrepMeasN_bos_meagre}
   \leanok
   \uses{thm:line_fer_meagre, thm:line_measure_char, thm:line_measureN_bos}
   In $S_N$, the densities $N\rho_1$ with $\rho_1$ the ground-state density of one particle in a measure potential
@@ -146,7 +146,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[$N$ particles in a measure potential: energy and form bound]
   \label{thm:line_measureN}
-  \lean{DFT.Continuum.Line.pot_eq_of_integral, DFT.Continuum.Line.gN, DFT.Continuum.Line.rhoHat, DFT.Continuum.Line.rhoHat_spec, DFT.Continuum.Line.rhoHat_unique, DFT.Continuum.Line.integral_gN_sq, DFT.Continuum.Line.kinM_gN_le, DFT.Continuum.Line.QMN, DFT.Continuum.Line.IsGSN, DFT.Continuum.Line.VRepMeasN, DFT.Continuum.Line.abs_nu_rhoHat_le, DFT.Continuum.Line.QMN_ge}
+  \lean{DFT.Continuum.Line.GroundState.pot_eq_of_integral, DFT.Continuum.Line.GroundState.gN, DFT.Continuum.Line.GroundState.rhoHat, DFT.Continuum.Line.GroundState.rhoHat_spec, DFT.Continuum.Line.GroundState.rhoHat_unique, DFT.Continuum.Line.GroundState.integral_gN_sq, DFT.Continuum.Line.GroundState.kinM_gN_le, DFT.Continuum.Line.GroundState.QMN, DFT.Continuum.Line.GroundState.IsGSN, DFT.Continuum.Line.GroundState.VRepMeasN, DFT.Continuum.Line.GroundState.abs_nu_rhoHat_le, DFT.Continuum.Line.GroundState.QMN_ge}
   \leanok
   \uses{thm:line_measure_gs}
   For $\Phi\in H^1_0$, the density has a unique continuous version $\hat\rho_\Phi=g^2$ with $g\in H^1_0$, $\int g'^2\le T(\Phi)$. A measure
@@ -160,7 +160,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[$N$-particle ground states for measure potentials]
   \label{thm:line_measureN_gs}
-  \lean{DFT.Continuum.Line.compact_statesW, DFT.Continuum.Sine.exists_subseq_l2, DFT.Continuum.Line.cN_sub, DFT.Continuum.Line.int_abs_sq_sub_le, DFT.Continuum.Line.tendsto_int_abs_sq_sub, DFT.Continuum.Line.tendsto_int_pot, DFT.Continuum.Line.exists_isGSN}
+  \lean{DFT.Continuum.Line.GroundState.compact_statesW, DFT.Continuum.Line.GroundState.Sine.exists_subseq_l2, DFT.Continuum.Line.GroundState.cN_sub, DFT.Continuum.Line.GroundState.int_abs_sq_sub_le, DFT.Continuum.Line.GroundState.tendsto_int_abs_sq_sub, DFT.Continuum.Line.GroundState.tendsto_int_pot, DFT.Continuum.Line.GroundState.exists_isGSN}
   \leanok
   \uses{thm:line_measureN}
   For every measure potential, every continuous interaction $w$, bosons or fermions, $T+w+\nu$ has a normalised ground
@@ -177,7 +177,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Non-interacting bosons in a measure potential]
   \label{thm:line_measureN_bos}
-  \lean{DFT.Continuum.Line.QMN_ge_EM, DFT.Continuum.Line.kinW_prodS, DFT.Continuum.Line.rhoHat_prodS, DFT.Continuum.Line.QMN_prodS, DFT.Continuum.Line.isGSN_prodS, DFT.Continuum.Line.exists_isGSN_bos, DFT.Continuum.Line.gs1_of_isGSN, DFT.Continuum.Line.vrepMeasN_bos_iff, DFT.Continuum.Line.trap_vrepMeasN}
+  \lean{DFT.Continuum.Line.GroundState.QMN_ge_EM, DFT.Continuum.Line.GroundState.kinW_prodS, DFT.Continuum.Line.GroundState.rhoHat_prodS, DFT.Continuum.Line.GroundState.QMN_prodS, DFT.Continuum.Line.GroundState.isGSN_prodS, DFT.Continuum.Line.GroundState.exists_isGSN_bos, DFT.Continuum.Line.GroundState.gs1_of_isGSN, DFT.Continuum.Line.GroundState.vrepMeasN_bos_iff, DFT.Continuum.Line.GroundState.trap_vrepMeasN}
   \leanok
   \uses{thm:line_measureN, thm:line_measure_char, thm:line_measure_trap}
   For $w=0$, $T(\Psi)+\nu(\hat\rho_\Psi)\ge N E_0(\nu)$ for all normalised states (bosons or fermions), with equality for the
@@ -193,7 +193,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Hohenberg--Kohn for $N$ particles in measure potentials: partial results]
   \label{thm:line_measureN_hk}
-  \lean{DFT.Continuum.Line.QMN_sub, DFT.Continuum.Line.isGSN_of_same_dens, DFT.Continuum.Line.gs1_of_isGSN', DFT.Continuum.Line.hk_bos0}
+  \lean{DFT.Continuum.Line.GroundState.QMN_sub, DFT.Continuum.Line.GroundState.isGSN_of_same_dens, DFT.Continuum.Line.GroundState.gs1_of_isGSN', DFT.Continuum.Line.GroundState.hk_bos0}
   \leanok
   \uses{thm:line_measureN_bos, thm:line_measure_hk}
   (i) For any statistics and continuous $w$: ground states of $\nu$ and $\nu'$ with the same density are ground states of
@@ -208,7 +208,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Euler--Lagrange, unique continuation and positivity for bosons in measure potentials]
   \label{thm:line_measureN_ucp}
-  \lean{DFT.Continuum.Line.sq_sub_le_kinM, DFT.Continuum.Line.int_rhoHat, DFT.Continuum.Line.rhoHat2, DFT.Continuum.Line.int_rhoHat2, DFT.Continuum.Line.rhoHat_expand, DFT.Continuum.Line.QMN_expand, DFT.Continuum.Line.rhoHat_smul, DFT.Continuum.Line.QMN_smul, DFT.Continuum.Line.QMN_null, DFT.Continuum.Line.EN_mul_le, DFT.Continuum.Line.euler_lagrangeN, DFT.Continuum.Line.rhoHat_abs, DFT.Continuum.Line.isGSN_abs, DFT.Continuum.Line.log_estimate_core, DFT.Continuum.Line.pot_le_of_int, DFT.Continuum.Line.pot_nonneg_of_int, DFT.Continuum.Line.norm_rhoHat2_le, DFT.Continuum.Line.logData_meas, DFT.Continuum.Line.gsN_ne_zero_bos, DFT.Continuum.Line.norm_pot_le_of_int, DFT.Continuum.Line.sq_sub_le_H10, DFT.Continuum.Line.rhoHat2_eq_zero, DFT.Continuum.Line.rhoHat_pos_of_ucp, DFT.Continuum.Line.rhoHat_pos_bos}
+  \lean{DFT.Continuum.Line.GroundState.sq_sub_le_kinM, DFT.Continuum.Line.GroundState.int_rhoHat, DFT.Continuum.Line.GroundState.rhoHat2, DFT.Continuum.Line.GroundState.int_rhoHat2, DFT.Continuum.Line.GroundState.rhoHat_expand, DFT.Continuum.Line.GroundState.QMN_expand, DFT.Continuum.Line.GroundState.rhoHat_smul, DFT.Continuum.Line.GroundState.QMN_smul, DFT.Continuum.Line.GroundState.QMN_null, DFT.Continuum.Line.GroundState.EN_mul_le, DFT.Continuum.Line.GroundState.euler_lagrangeN, DFT.Continuum.Line.GroundState.rhoHat_abs, DFT.Continuum.Line.GroundState.isGSN_abs, DFT.Continuum.Line.GroundState.log_estimate_core, DFT.Continuum.Line.GroundState.pot_le_of_int, DFT.Continuum.Line.GroundState.pot_nonneg_of_int, DFT.Continuum.Line.GroundState.norm_rhoHat2_le, DFT.Continuum.Line.GroundState.logData_meas, DFT.Continuum.Line.GroundState.gsN_ne_zero_bos, DFT.Continuum.Line.GroundState.norm_pot_le_of_int, DFT.Continuum.Line.GroundState.sq_sub_le_H10, DFT.Continuum.Line.GroundState.rhoHat2_eq_zero, DFT.Continuum.Line.GroundState.rhoHat_pos_of_ucp, DFT.Continuum.Line.GroundState.rhoHat_pos_bos}
   \leanok
   \uses{thm:line_measureN_gs}
   For $N$ bosons with a measure potential and a continuous interaction, a ground state $\Phi$ satisfies
@@ -227,7 +227,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Fermions in measure potentials: unique continuation and positive densities]
   \label{thm:line_measureN_fer}
-  \lean{DFT.Continuum.Line.mem_fer_iff, DFT.Continuum.Line.isGSN_PhiY, DFT.Continuum.Line.eq_PhiBY_meas, DFT.Continuum.Line.logData_ballY_meas, DFT.Continuum.Line.gsN_ne_zero_fer, DFT.Continuum.Line.rhoHat_pos_fer, DFT.Continuum.Line.vrepMeasN_pos}
+  \lean{DFT.Continuum.Line.GroundState.mem_fer_iff, DFT.Continuum.Line.GroundState.isGSN_PhiY, DFT.Continuum.Line.GroundState.eq_PhiBY_meas, DFT.Continuum.Line.GroundState.logData_ballY_meas, DFT.Continuum.Line.GroundState.gsN_ne_zero_fer, DFT.Continuum.Line.GroundState.rhoHat_pos_fer, DFT.Continuum.Line.GroundState.vrepMeasN_pos}
   \leanok
   \uses{thm:line_measureN_ucp}
   For $N$ fermions with a measure potential and a continuous interaction, every ground state is nonzero almost everywhere
@@ -246,7 +246,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Hohenberg--Kohn for interacting particles along continuous directions]
   \label{thm:line_measureN_hkc}
-  \lean{DFT.Continuum.Line.vCLM, DFT.Continuum.Line.gsN_ne_zero, DFT.Continuum.Line.hk_cont_dir, DFT.Continuum.Line.hk_cont_pert, DFT.Continuum.Line.rhoHat_nonneg, DFT.Continuum.Line.rhoHat2_sq_le, DFT.Continuum.Line.abs_rhoHat2_le, DFT.Continuum.Line.rhoHat_le, DFT.Continuum.Line.abs_rhoHat2_le_H1}
+  \lean{DFT.Continuum.Line.GroundState.vCLM, DFT.Continuum.Line.GroundState.gsN_ne_zero, DFT.Continuum.Line.GroundState.hk_cont_dir, DFT.Continuum.Line.GroundState.hk_cont_pert, DFT.Continuum.Line.GroundState.rhoHat_nonneg, DFT.Continuum.Line.GroundState.rhoHat2_sq_le, DFT.Continuum.Line.GroundState.abs_rhoHat2_le, DFT.Continuum.Line.GroundState.rhoHat_le, DFT.Continuum.Line.GroundState.abs_rhoHat2_le_H1}
   \leanok
   \uses{thm:line_measureN_fer, thm:line_measureN_hk}
   For $N$ interacting bosons or fermions (continuous $w$) and a measure potential $\nu$: if $\nu$ and $\nu+v\,dx$, $v$ continuous,
@@ -263,7 +263,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[The pair density against a measure is absolutely continuous]
   \label{thm:line_pair_density}
-  \lean{DFT.Continuum.Line.FF, DFT.Continuum.Line.mem_FF_mul, DFT.Continuum.Line.TX, DFT.Continuum.Line.rhoHat2_FF, DFT.Continuum.Line.rhoHat_eq_marg, DFT.Continuum.Line.rX, DFT.Continuum.Line.intCLM_TXP, DFT.Continuum.Line.integral_abs_rX_sub_le, DFT.Continuum.Line.kinW_eq_tsum, DFT.Continuum.Line.tendsto_kinW_sub_trunc, DFT.Continuum.Line.kinW_mul_le, DFT.Continuum.Line.SH, DFT.Continuum.Line.TG, DFT.Continuum.Line.norm_TG_sub_le, MeasureTheory.integral_abs_mul_le_sqrt, DFT.Continuum.Line.exists_pair_density}
+  \lean{DFT.Continuum.Line.GroundState.FF, DFT.Continuum.Line.GroundState.mem_FF_mul, DFT.Continuum.Line.GroundState.TX, DFT.Continuum.Line.GroundState.rhoHat2_FF, DFT.Continuum.Line.GroundState.rhoHat_eq_marg, DFT.Continuum.Line.GroundState.rX, DFT.Continuum.Line.GroundState.intCLM_TXP, DFT.Continuum.Line.GroundState.integral_abs_rX_sub_le, DFT.Continuum.Line.GroundState.kinW_eq_tsum, DFT.Continuum.Line.GroundState.tendsto_kinW_sub_trunc, DFT.Continuum.Line.GroundState.kinW_mul_le, DFT.Continuum.Line.GroundState.SH, DFT.Continuum.Line.GroundState.TG, DFT.Continuum.Line.GroundState.norm_TG_sub_le, MeasureTheory.integral_abs_mul_le_sqrt, DFT.Continuum.Line.GroundState.exists_pair_density}
   \leanok
   \uses{thm:line_measureN_hkc}
   Let $\Phi\in H^1_0$ ($N\ge2$) and $T_\Phi f=\hat\rho(\Phi,F_f\Phi)-f\hat\rho_\Phi$, $F_f(x)=\sum_kf(x_k)$ (the pair-density operator). For
@@ -279,7 +279,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Hohenberg--Kohn for interacting particles in measure potentials]
   \label{thm:line_measureN_hk_full}
-  \lean{DFT.Continuum.Line.intCLM_add, DFT.Continuum.Line.exists_pair_density', DFT.Continuum.Line.D_rhoHat2, DFT.Continuum.Line.bump01, DFT.Continuum.Line.D_rhoHat_ac, DFT.Continuum.Line.rhoHat_pos_gs, DFT.Continuum.Line.D_eq_integral, DFT.Continuum.Line.integrable_x0_sq, DFT.Continuum.Line.int_rhoHat2_L1, DFT.Continuum.Line.int_rhoHat2_sym, DFT.Continuum.Line.rhoHat2_vanish, DFT.Continuum.Line.sum_ae_zero, DFT.Continuum.Line.product_identity, DFT.Continuum.Line.D_vanish, DFT.Continuum.Line.D_vanish_walls, DFT.Continuum.Line.hk_meas_N, DFT.Continuum.Line.hk_meas_N_dens}
+  \lean{DFT.Continuum.Line.GroundState.intCLM_add, DFT.Continuum.Line.GroundState.exists_pair_density', DFT.Continuum.Line.GroundState.D_rhoHat2, DFT.Continuum.Line.GroundState.bump01, DFT.Continuum.Line.GroundState.D_rhoHat_ac, DFT.Continuum.Line.GroundState.rhoHat_pos_gs, DFT.Continuum.Line.GroundState.D_eq_integral, DFT.Continuum.Line.GroundState.integrable_x0_sq, DFT.Continuum.Line.GroundState.int_rhoHat2_L1, DFT.Continuum.Line.GroundState.int_rhoHat2_sym, DFT.Continuum.Line.GroundState.rhoHat2_vanish, DFT.Continuum.Line.GroundState.sum_ae_zero, DFT.Continuum.Line.GroundState.product_identity, DFT.Continuum.Line.GroundState.D_vanish, DFT.Continuum.Line.GroundState.D_vanish_walls, DFT.Continuum.Line.GroundState.hk_meas_N, DFT.Continuum.Line.GroundState.hk_meas_N_dens}
   \leanok
   \uses{thm:line_pair_density, thm:line_measureN_fer, thm:line_measureN_hk}
   For $N$ interacting bosons or fermions (continuous interaction) on $[0,1]$ with walls: if two measure potentials $\nu,\nu'$ have
@@ -300,7 +300,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Ground states in measure potentials are $H^{1+1/4}$ in each variable]
   \label{thm:line_measure_reg}
-  \lean{DFT.Continuum.Line.boxT, DFT.Continuum.Line.sum_box_cons, DFT.Continuum.Line.integral_sum_smd_sq, DFT.Continuum.Line.trace_le, DFT.Continuum.Line.sumS, DFT.Continuum.Line.sumS_cons, DFT.Continuum.Line.sumS_mem, DFT.Continuum.Line.integral_mul_sumS, DFT.Continuum.Line.h0W_sumS, DFT.Continuum.Line.rpow_le_lam, DFT.Continuum.Line.fW, DFT.Continuum.Line.rhoHat_sumS_le, DFT.Continuum.Line.summable_lam54}
+  \lean{DFT.Continuum.Line.GroundState.boxT, DFT.Continuum.Line.GroundState.sum_box_cons, DFT.Continuum.Line.GroundState.integral_sum_smd_sq, DFT.Continuum.Line.GroundState.trace_le, DFT.Continuum.Line.GroundState.sumS, DFT.Continuum.Line.GroundState.sumS_cons, DFT.Continuum.Line.GroundState.sumS_mem, DFT.Continuum.Line.GroundState.integral_mul_sumS, DFT.Continuum.Line.GroundState.h0W_sumS, DFT.Continuum.Line.GroundState.rpow_le_lam, DFT.Continuum.Line.GroundState.fW, DFT.Continuum.Line.GroundState.rhoHat_sumS_le, DFT.Continuum.Line.GroundState.summable_lam54}
   \leanok
   \uses{thm:line_measureN_hk_full}
   For $N$ interacting bosons or fermions (continuous $w$) in a measure potential $\nu$, the sine coefficients of a ground
@@ -317,7 +317,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Ground-state densities in measure potentials are $5/8$-H\"older]
   \label{thm:line_measure_holder}
-  \lean{DFT.Continuum.Line.sn_diff_sq_le, DFT.Continuum.Line.sum_sn_diff_le, DFT.Continuum.Line.rhoHat_sumS_holder, DFT.Continuum.Line.tendsto_rhoHat_trunc, DFT.Continuum.Line.rhoHat_holder}
+  \lean{DFT.Continuum.Line.GroundState.sn_diff_sq_le, DFT.Continuum.Line.GroundState.sum_sn_diff_le, DFT.Continuum.Line.GroundState.rhoHat_sumS_holder, DFT.Continuum.Line.GroundState.tendsto_rhoHat_trunc, DFT.Continuum.Line.GroundState.rhoHat_holder}
   \leanok
   \uses{thm:line_measure_reg}
   $|\hat\rho_\Phi(t')-\hat\rho_\Phi(t)|\le C|t'-t|^{5/8}$.
@@ -331,7 +331,7 @@ Dirichlet walls and one-body potentials that are finite signed measures on $[0,1
 
 \begin{theorem}[Interacting measure-$v$-representable densities are meagre]
   \label{thm:line_measureN_meagre}
-  \lean{DFT.Continuum.Line.BsetH, DFT.Continuum.Line.isClosed_BsetH, DFT.Continuum.Line.exists_not_BsetH, DFT.Continuum.Line.BsetHS, DFT.Continuum.Line.isNowhereDense_BsetHS, DFT.Continuum.Line.mem_BsetH_of_holder, DFT.Continuum.Line.vrepMeasN_meagre, DFT.Continuum.Line.vrepMeasN_nonrep_dense}
+  \lean{DFT.Continuum.Line.GroundState.BsetH, DFT.Continuum.Line.GroundState.isClosed_BsetH, DFT.Continuum.Line.GroundState.exists_not_BsetH, DFT.Continuum.Line.GroundState.BsetHS, DFT.Continuum.Line.GroundState.isNowhereDense_BsetHS, DFT.Continuum.Line.GroundState.mem_BsetH_of_holder, DFT.Continuum.Line.GroundState.vrepMeasN_meagre, DFT.Continuum.Line.GroundState.vrepMeasN_nonrep_dense}
   \leanok
   \uses{thm:line_measure_holder, thm:line_measure_meagre}
   For $N$ interacting bosons or fermions (continuous $w$), the ground-state densities of measure potentials form a meagre

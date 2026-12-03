@@ -9,7 +9,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{lemma}[States of mixed symmetry]
   \label{lem:line_mixed}
-  \lean{DFT.Continuum.Line.DomY}
+  \lean{DFT.Continuum.Line.GroundState.DomY}
   \leanok
   The $C^2$ states of type $(a,b)$, antisymmetric within the first $a$ and within the last $b$ particles.
 \end{lemma}
@@ -20,7 +20,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[The spin algebra and the multiplet bound]
   \label{thm:lieb_mattis_total}
-  \lean{DFT.Continuum.Line.SpinC, DFT.Continuum.Line.Sp, DFT.Continuum.Line.Sm, DFT.Continuum.Line.Sz, DFT.Continuum.Line.S2, DFT.Continuum.Line.S2_eq, DFT.Continuum.Line.S2_comm_Sp, DFT.Continuum.Line.adj_Sp, DFT.Continuum.Line.Pc, DFT.Continuum.Line.ladder_Sp_gen, DFT.Continuum.Line.ladder_Sm_gen, DFT.Continuum.Line.multiplet_lb}
+  \lean{DFT.Continuum.Line.SpinC, DFT.Continuum.Line.Sp, DFT.Continuum.Line.Sm, DFT.Continuum.Line.Sz, DFT.Continuum.Line.S2, DFT.Continuum.Line.S2_eq, DFT.Continuum.Line.S2_comm_Sp, DFT.Continuum.Line.adj_Sp, DFT.Continuum.Line.Pc, DFT.Continuum.Line.GroundState.ladder_Sp_gen, DFT.Continuum.Line.GroundState.ladder_Sm_gen, DFT.Continuum.Line.GroundState.multiplet_lb}
   \leanok
   On spin-orbital states $\Psi(s,x)$, $S^2=\tfrac12(S_+S_-+S_-S_+)+S_z^2$ acts on the spins. A fermionic state splits
   into $S_z$ sectors, each determined by one spatial function of mixed symmetry. For any pair of bilinear forms
@@ -35,7 +35,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[Spin-orbital states of finite kinetic energy]
   \label{thm:lieb_mattis_total_W}
-  \lean{DFT.Continuum.Line.W0, DFT.Continuum.Line.IsWD.comp_pm, DFT.Continuum.Line.BQW, DFT.Continuum.Line.BipW, DFT.Continuum.Line.FermW, DFT.Continuum.Line.EigW, DFT.Continuum.Line.sector_reduce_W, DFT.Continuum.Line.EspinW}
+  \lean{DFT.Continuum.Line.GroundState.W0, DFT.Continuum.Line.GroundState.IsWD.comp_pm, DFT.Continuum.Line.GroundState.BQW, DFT.Continuum.Line.GroundState.BipW, DFT.Continuum.Line.GroundState.FermW, DFT.Continuum.Line.GroundState.EigW, DFT.Continuum.Line.GroundState.sector_reduce_W, DFT.Continuum.Line.GroundState.EspinW}
   \leanok
   \uses{thm:lieb_mattis_total}
   Spin-orbital states with $H^1_0$ components, antisymmetric and with $S^2\Psi=S(S+1)\Psi$ almost everywhere; the
@@ -51,7 +51,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[Ground states of mixed symmetry exist in $H^1_0$]
   \label{thm:line_young_exists}
-  \lean{DFT.Continuum.Line.DomWS, DFT.Continuum.Line.settingWS, DFT.Continuum.Line.serW_mem, DFT.Continuum.Line.exists_isNGS_WS_cont, DFT.Continuum.Line.exists_isNGS_WY_cont}
+  \lean{DFT.Continuum.Line.GroundState.DomWS, DFT.Continuum.Line.GroundState.settingWS, DFT.Continuum.Line.GroundState.serW_mem, DFT.Continuum.Line.GroundState.exists_isNGS_WS_cont, DFT.Continuum.Line.GroundState.exists_isNGS_WY_cont}
   \leanok
   \uses{thm:line_gs_cont}
   For any symmetry type (a set of relabellings with a character) that admits a normalised coefficient sequence,
@@ -66,7 +66,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[Unique continuation for ground states of mixed symmetry]
   \label{thm:line_ucp_young}
-  \lean{DFT.Continuum.Line.H1W, DFT.Continuum.Line.h1W_of_mem, DFT.Continuum.Line.contDiff_trunc, DFT.Continuum.Line.trunc_wall, DFT.Continuum.Line.null_or_conull_of_local, DFT.Continuum.Line.isWD_pairs_of_bound, DFT.Continuum.Line.isWD_RY, DFT.Continuum.Line.YG_eq_of_mem_RY, DFT.Continuum.Line.sumY, DFT.Continuum.Line.PhiY, DFT.Continuum.Line.PhiBY, DFT.Continuum.Line.isGS_PhiY, DFT.Continuum.Line.PhiBY_ae_eq_abs, DFT.Continuum.Line.eq_PhiBY, DFT.Continuum.Line.log_estimate_Y, DFT.Continuum.Line.etaY, DFT.Continuum.Line.ae_of_ae_RY, DFT.Continuum.Line.gs_ne_zero_WY}
+  \lean{DFT.Continuum.Line.GroundState.H1W, DFT.Continuum.Line.GroundState.h1W_of_mem, DFT.Continuum.Line.GroundState.contDiff_trunc, DFT.Continuum.Line.GroundState.trunc_wall, DFT.Continuum.Line.GroundState.null_or_conull_of_local, DFT.Continuum.Line.GroundState.isWD_pairs_of_bound, DFT.Continuum.Line.GroundState.isWD_RY, DFT.Continuum.Line.GroundState.YG_eq_of_mem_RY, DFT.Continuum.Line.GroundState.sumY, DFT.Continuum.Line.GroundState.PhiY, DFT.Continuum.Line.GroundState.PhiBY, DFT.Continuum.Line.GroundState.isGS_PhiY, DFT.Continuum.Line.GroundState.PhiBY_ae_eq_abs, DFT.Continuum.Line.GroundState.eq_PhiBY, DFT.Continuum.Line.GroundState.log_estimate_Y, DFT.Continuum.Line.GroundState.etaY, DFT.Continuum.Line.GroundState.ae_of_ae_RY, DFT.Continuum.Line.GroundState.gs_ne_zero_WY}
   \leanok
   \uses{thm:line_young_exists, lem:line_halfspace, lem:line_absW, lem:line_logest, lem:line_zeroset, lem:line_invariant}
   For continuous $v$ and $w$, every $H^1_0$ ground state of Young symmetry $(a,N-a)$ is nonzero almost everywhere.
@@ -88,7 +88,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[HK and the Lieb functional in a spin sector]
   \label{thm:line_hk_young}
-  \lean{DFT.Continuum.Line.DomY_le_DomWS, DFT.Continuum.Line.ae_eq_zero_of_integral_altY_L1, DFT.Continuum.Line.sep_lineWY, DFT.Continuum.Line.rigidL_lineW, DFT.Continuum.Line.hk_line_WY, DFT.Continuum.Line.lieb_line_WY_of, DFT.Continuum.Line.lieb_line_WY}
+  \lean{DFT.Continuum.Line.GroundState.DomY_le_DomWS, DFT.Continuum.Line.GroundState.ae_eq_zero_of_integral_altY_L1, DFT.Continuum.Line.GroundState.sep_lineWY, DFT.Continuum.Line.GroundState.rigidL_lineW, DFT.Continuum.Line.GroundState.hk_line_WY, DFT.Continuum.Line.GroundState.lieb_line_WY_of, DFT.Continuum.Line.GroundState.lieb_line_WY}
   \leanok
   \uses{thm:line_ucp_young}
   In the sector with $a$ spins up, with continuous $v$ and $w$: ground states exist, equal densities force $v-v'$
@@ -102,7 +102,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[Spin-density functional theory on a line]
   \label{thm:line_sdft}
-  \lean{DFT.Continuum.L_ae_const_of_ucp, DFT.Continuum.Line.LS, DFT.Continuum.Line.settingSD, DFT.Continuum.Line.isGS_SD_iff, DFT.Continuum.Line.exists_isNGS_SD, DFT.Continuum.Line.gs_ne_zero_SD, DFT.Continuum.Line.gs_unique_SD, DFT.Continuum.Line.sep_SD, DFT.Continuum.Line.rigid_two, DFT.Continuum.Line.hk_SD, DFT.Continuum.Line.pvb, DFT.Continuum.Line.rhoSD, DFT.Continuum.Line.magSD, DFT.Continuum.Line.dens_SD_eq_of_rho_mag, DFT.Continuum.Line.sdft_hk_mixed, DFT.Continuum.Line.sdft_hk_polarised, DFT.Continuum.Line.sdft_nonunique}
+  \lean{DFT.Continuum.L_ae_const_of_ucp, DFT.Continuum.Line.GroundState.LS, DFT.Continuum.Line.GroundState.settingSD, DFT.Continuum.Line.GroundState.isGS_SD_iff, DFT.Continuum.Line.GroundState.exists_isNGS_SD, DFT.Continuum.Line.GroundState.gs_ne_zero_SD, DFT.Continuum.Line.GroundState.gs_unique_SD, DFT.Continuum.Line.GroundState.sep_SD, DFT.Continuum.Line.GroundState.rigid_two, DFT.Continuum.Line.GroundState.hk_SD, DFT.Continuum.Line.GroundState.pvb, DFT.Continuum.Line.GroundState.rhoSD, DFT.Continuum.Line.GroundState.magSD, DFT.Continuum.Line.GroundState.dens_SD_eq_of_rho_mag, DFT.Continuum.Line.GroundState.sdft_hk_mixed, DFT.Continuum.Line.GroundState.sdft_hk_polarised, DFT.Continuum.Line.GroundState.sdft_nonunique}
   \leanok
   \uses{thm:line_hk_young}
   Let $H=-\Delta+\sum_k\big(v(x_k)+\sigma_kb(x_k)\big)+w$ with continuous $v$, $b$, $w$, in the sector with $a$ spins up.
@@ -122,7 +122,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[Lieb--Mattis on $H^1_0$, continuous potentials]
   \label{thm:lieb_mattis_W_cont}
-  \lean{DFT.Continuum.Line.cardY, DFT.Continuum.Line.altY_altY, DFT.Continuum.Line.integral_altY_mul, DFT.Continuum.Line.integral_mul_altY_self_nonneg, DFT.Continuum.Line.AntiY, DFT.Continuum.Line.kin_mul_altY, DFT.Continuum.Line.h0W_altY, DFT.Continuum.Line.el_all, DFT.Continuum.Line.Q_altY_W, DFT.Continuum.Line.sum_YG_coset, DFT.Continuum.Line.tY, DFT.Continuum.Line.integral_mul_altY_lower_pos, DFT.Continuum.Line.altY_eq_zero_of_inv, DFT.Continuum.Line.bump, DFT.Continuum.Line.orb, DFT.Continuum.Line.Pst, DFT.Continuum.Line.phi0, DFT.Continuum.Line.altY_phi0, DFT.Continuum.Line.phi0_eq_Pst, DFT.Continuum.Line.boxB, DFT.Continuum.Line.lieb_mattis_W}
+  \lean{DFT.Continuum.Line.GroundState.cardY, DFT.Continuum.Line.GroundState.altY_altY, DFT.Continuum.Line.GroundState.integral_altY_mul, DFT.Continuum.Line.GroundState.integral_mul_altY_self_nonneg, DFT.Continuum.Line.GroundState.AntiY, DFT.Continuum.Line.GroundState.kin_mul_altY, DFT.Continuum.Line.GroundState.h0W_altY, DFT.Continuum.Line.GroundState.el_all, DFT.Continuum.Line.GroundState.Q_altY_W, DFT.Continuum.Line.GroundState.sum_YG_coset, DFT.Continuum.Line.GroundState.tY, DFT.Continuum.Line.GroundState.integral_mul_altY_lower_pos, DFT.Continuum.Line.GroundState.altY_eq_zero_of_inv, DFT.Continuum.Line.GroundState.bump, DFT.Continuum.Line.GroundState.orb, DFT.Continuum.Line.GroundState.Pst, DFT.Continuum.Line.GroundState.phi0, DFT.Continuum.Line.GroundState.altY_phi0, DFT.Continuum.Line.GroundState.phi0_eq_Pst, DFT.Continuum.Line.GroundState.boxB, DFT.Continuum.Line.GroundState.lieb_mattis_W}
   \leanok
   \uses{thm:line_young_exists, thm:line_ucp_young, thm:line_nondeg_cont}
   For $N$ spin-$\frac12$ particles on $[0,1]$ with continuous $v$ and a continuous relabelling-invariant $w$, the
@@ -143,7 +143,7 @@ $(a,b)$, Young subgroup $\mathrm{YG}_a$).
 
 \begin{theorem}[Lieb--Mattis for the total spin on $H^1_0$, continuous potentials]
   \label{thm:lieb_mattis_total_W_cont}
-  \lean{DFT.Continuum.Line.relW, DFT.Continuum.Line.BQW_rel, DFT.Continuum.Line.EigSp, DFT.Continuum.Line.mem_EigSp_of_GS, DFT.Continuum.Line.liftW, DFT.Continuum.Line.FermW_liftW, DFT.Continuum.Line.liftW_sc_ae, DFT.Continuum.Line.lower_bound_WC, DFT.Continuum.Line.upper_bound_WC, DFT.Continuum.Line.EspinW_eq_cont, DFT.Continuum.Line.lieb_mattis_total_W_cont}
+  \lean{DFT.Continuum.Line.GroundState.relW, DFT.Continuum.Line.GroundState.BQW_rel, DFT.Continuum.Line.GroundState.EigSp, DFT.Continuum.Line.GroundState.mem_EigSp_of_GS, DFT.Continuum.Line.GroundState.liftW, DFT.Continuum.Line.GroundState.FermW_liftW, DFT.Continuum.Line.GroundState.liftW_sc_ae, DFT.Continuum.Line.GroundState.lower_bound_WC, DFT.Continuum.Line.GroundState.upper_bound_WC, DFT.Continuum.Line.GroundState.EspinW_eq_cont, DFT.Continuum.Line.GroundState.lieb_mattis_total_W_cont}
   \leanok
   \uses{thm:lieb_mattis_W_cont, thm:lieb_mattis_total_W}
   For continuous $v$ and relabelling-invariant continuous $w$, the lowest energy $E(S)$ of a fermionic spin-orbital

@@ -14,8 +14,8 @@ import Mathlib.Algebra.BigOperators.Fin
 Algebra of the momentum functions `kSq`, `kDot` of `TorusSobolev.lean`, and combinatorics of
 `N`-tuples of momenta (`Fin N → ℤ^D`): relabellings by permutations, shifts `p⃗ - q e_j` and their
 injectivity, sums over slices. Used in the momentum-space proof of Theorem 2.6 of
-arXiv:2611.22942 (`DFT/Continuum/Torus/TDDFT`), from where it was moved; the names keep the
-namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`).
+The declarations retain the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
 
 ## Main definitions and results
 

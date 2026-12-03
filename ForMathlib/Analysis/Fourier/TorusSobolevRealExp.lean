@@ -19,7 +19,7 @@ Two weighted `ℓ²` classes of coefficient functions `f : Fn D` (Fourier coeffi
 * `MemHsB s f`, `normHsBSq s f`: the Bessel weight `⟨k⟩^{2s} = (1 + |k|²)^s`, for every real `s`,
   negative exponents included. This is the encoding of the negative Sobolev spaces (the paper does
   not define `H^s` for `s < 0`; its Lemma 3.2 uses `H^{-2}` implicitly, see
-  `DFT/Continuum/Torus/TDDFT/Literal/RealExponents.lean`). With this weight `H^{-s}` is the dual
+  `DFT/Continuum/Torus/TimeDependent/Density/Literal/RealExponents.lean`). With this weight `H^{-s}` is the dual
   of `H^s` under the pairing `∑ conj u · v` (`memHsB_pairing`), and `MemHsB 0 = MemL2`. For `s ≥ 0` the
   two classes coincide (`memHsR_iff_memHsB`) with equivalent norms (`hsR_weight_le`,
   `hsB_weight_le`).

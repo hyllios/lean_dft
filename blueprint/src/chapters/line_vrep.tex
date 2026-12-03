@@ -7,7 +7,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[$N$-representable densities that are not $v$-representable]
   \label{thm:line_not_vrep}
-  \lean{DFT.Continuum.Line.dens_pos_of_isGS, DFT.Continuum.Line.not_pureVRep_of_dens_zero, DFT.Continuum.Line.not_ensVRep_of_dens_zero, DFT.Continuum.Line.gHalf, DFT.Continuum.Line.h10_gHalf, DFT.Continuum.Line.rhoHalf, DFT.Continuum.Line.nrep_not_vrep}
+  \lean{DFT.Continuum.Line.GroundState.dens_pos_of_isGS, DFT.Continuum.Line.GroundState.not_pureVRep_of_dens_zero, DFT.Continuum.Line.GroundState.not_ensVRep_of_dens_zero, DFT.Continuum.Line.GroundState.gHalf, DFT.Continuum.Line.GroundState.h10_gHalf, DFT.Continuum.Line.GroundState.rhoHalf, DFT.Continuum.Line.GroundState.nrep_not_vrep}
   \leanok
   \uses{thm:line_ucp_bos, thm:line_ucp_fer, thm:line_nondeg_cont, thm:line_nrep}
   For bosons or fermions on $H^1_0$ with continuous $v$ and $w$, the density $\rho$ of a ground state has
@@ -25,7 +25,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[One particle on $H^1_0$: smooth densities that are not $v$-representable]
   \label{thm:one_W_vrep}
-  \lean{DFT.Continuum.Line.lift, DFT.Continuum.Line.integral_one, DFT.Continuum.Line.isGS_lift, DFT.Continuum.Line.wPot, DFT.Continuum.Line.isGS_shift, DFT.Continuum.Line.pureDens_one_iff, DFT.Continuum.Line.pureVRep_one_iff, DFT.Continuum.Line.pureVRep_one_iff_boxRep, DFT.Continuum.Line.ensVRep_one_iff_boxRep, DFT.Continuum.Line.not_vrep_one_of_zero, DFT.Continuum.Line.sinDens, DFT.Continuum.Line.sinDens_nrep_not_vrep, DFT.Continuum.Line.quartDens_nrep_not_vrep}
+  \lean{DFT.Continuum.Line.GroundState.lift, DFT.Continuum.Line.GroundState.integral_one, DFT.Continuum.Line.GroundState.isGS_lift, DFT.Continuum.Line.GroundState.wPot, DFT.Continuum.Line.GroundState.isGS_shift, DFT.Continuum.Line.GroundState.pureDens_one_iff, DFT.Continuum.Line.GroundState.pureVRep_one_iff, DFT.Continuum.Line.GroundState.pureVRep_one_iff_boxRep, DFT.Continuum.Line.GroundState.ensVRep_one_iff_boxRep, DFT.Continuum.Line.GroundState.not_vrep_one_of_zero, DFT.Continuum.Line.GroundState.sinDens, DFT.Continuum.Line.GroundState.sinDens_nrep_not_vrep, DFT.Continuum.Line.GroundState.quartDens_nrep_not_vrep}
   \leanok
   \uses{thm:box_vrep, thm:line_nondeg_cont, thm:tonks_W}
   For one particle on $H^1_0$ with continuous $v$ and $w$ ($w$ acts as a potential), the pure and the ensemble
@@ -42,7 +42,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[A kinked density is not $v$-representable, for any $N$]
   \label{thm:line_kink}
-  \lean{DFT.Continuum.Line.not_C1Dens_of_kink, DFT.Continuum.Line.tentG, DFT.Continuum.Line.h10_tentG, DFT.Continuum.Line.rhoKink, DFT.Continuum.Line.kink_nrep_not_vrep}
+  \lean{DFT.Continuum.Line.GroundState.not_C1Dens_of_kink, DFT.Continuum.Line.GroundState.tentG, DFT.Continuum.Line.GroundState.h10_tentG, DFT.Continuum.Line.GroundState.rhoKink, DFT.Continuum.Line.GroundState.kink_nrep_not_vrep}
   \leanok
   \uses{thm:line_vrep_meagre, thm:line_nrep}
   $\rho\propto(1-2|x-\tfrac12|)^2$, normalised to $N$, is $N$-representable but not (ensemble) $v$-representable, for
@@ -58,7 +58,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[Kohn--Sham theory on $H^1_0$, continuous potentials]
   \label{thm:line_ks}
-  \lean{DFT.Continuum.Line.ksS, DFT.Continuum.Line.KSRep, DFT.Continuum.Line.pureDens_hk, DFT.Continuum.Line.ks_unique, DFT.Continuum.Line.hxc_unique, DFT.Continuum.Line.ksDens_fer, DFT.Continuum.Line.prodS_isGS_of, DFT.Continuum.Line.ksDens_bos, DFT.Continuum.Line.ksRep_bos_iff, DFT.Continuum.Line.Ts, DFT.Continuum.Line.EHxc, DFT.Continuum.Line.ks_decomposition, DFT.Continuum.Line.ks_exists_one, DFT.Continuum.Line.ksRep_of_vrep_one}
+  \lean{DFT.Continuum.Line.GroundState.ksS, DFT.Continuum.Line.GroundState.KSRep, DFT.Continuum.Line.GroundState.pureDens_hk, DFT.Continuum.Line.GroundState.ks_unique, DFT.Continuum.Line.GroundState.hxc_unique, DFT.Continuum.Line.GroundState.ksDens_fer, DFT.Continuum.Line.GroundState.prodS_isGS_of, DFT.Continuum.Line.GroundState.ksDens_bos, DFT.Continuum.Line.GroundState.ksRep_bos_iff, DFT.Continuum.Line.GroundState.Ts, DFT.Continuum.Line.GroundState.EHxc, DFT.Continuum.Line.GroundState.ks_decomposition, DFT.Continuum.Line.GroundState.ks_exists_one, DFT.Continuum.Line.GroundState.ksRep_of_vrep_one}
   \leanok
   \uses{thm:line_lieb_cont, thm:line_nondeg_cont, thm:tonks_W, thm:box_vrep, thm:one_W_vrep}
   Let the Kohn--Sham system be the same particles on $H^1_0$ with no interaction.
@@ -86,7 +86,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[$v$-representable and Kohn--Sham densities are dense on $H^1_0$]
   \label{thm:line_dense}
-  \lean{DFT.Continuum.Line.exists_subseq_adm, DFT.Continuum.Line.gsErW, DFT.Continuum.Line.densLW, DFT.Continuum.Line.supergrad_of_isNGSW, DFT.Continuum.Line.gsErW_lipschitz, DFT.Continuum.Line.gsErW_concave, DFT.Continuum.Line.liebF_of_supergradW, DFT.Continuum.Line.dense_supergradW, DFT.Continuum.Line.tendsto_dens_line, DFT.Continuum.Line.supergrad_eqW, DFT.Continuum.Line.dense_pureVRepW, DFT.Continuum.Line.dense_pureVRepW_of_nst, DFT.Continuum.Line.ks_dense}
+  \lean{DFT.Continuum.Line.GroundState.exists_subseq_adm, DFT.Continuum.Line.GroundState.gsErW, DFT.Continuum.Line.GroundState.densLW, DFT.Continuum.Line.GroundState.supergrad_of_isNGSW, DFT.Continuum.Line.GroundState.gsErW_lipschitz, DFT.Continuum.Line.GroundState.gsErW_concave, DFT.Continuum.Line.GroundState.liebF_of_supergradW, DFT.Continuum.Line.GroundState.dense_supergradW, DFT.Continuum.Line.GroundState.tendsto_dens_line, DFT.Continuum.Line.GroundState.supergrad_eqW, DFT.Continuum.Line.GroundState.dense_pureVRepW, DFT.Continuum.Line.GroundState.dense_pureVRepW_of_nst, DFT.Continuum.Line.GroundState.ks_dense}
   \leanok
   \uses{thm:box_dense, thm:line_nondeg_cont, thm:line_ks}
   For $N$ bosons or fermions on $H^1_0$ with continuous $v$ and $w$, every supergradient of the ground-state energy
@@ -105,7 +105,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[Non-$v$-representable densities are dense too]
   \label{thm:line_nonvrep_dense}
-  \lean{DFT.Continuum.Line.cutoff, DFT.Continuum.Line.exists_nonvrep_near, DFT.Continuum.Line.nonvrep_dense, DFT.Continuum.Line.vrep_nonvrep_dense, DFT.Continuum.Line.ks_vrep_nonvrep_dense}
+  \lean{DFT.Continuum.Line.GroundState.cutoff, DFT.Continuum.Line.GroundState.exists_nonvrep_near, DFT.Continuum.Line.GroundState.nonvrep_dense, DFT.Continuum.Line.GroundState.vrep_nonvrep_dense, DFT.Continuum.Line.GroundState.ks_vrep_nonvrep_dense}
   \leanok
   \uses{thm:line_not_vrep, thm:line_dense, thm:line_nrep}
   For $N$ bosons or fermions on $H^1_0$ with continuous $v$ and $w$, both the $v$-representable and the
@@ -121,7 +121,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[Kohn--Sham $v$-representable densities are meagre]
   \label{thm:line_meagre}
-  \lean{DFT.Continuum.Line.L2I, DFT.Continuum.Line.prim, DFT.Continuum.Line.h10_prim, DFT.Continuum.Line.SN, DFT.Continuum.Line.isClosed_SN, DFT.Continuum.Line.rhoF, DFT.Continuum.Line.nrep_iff_SN, DFT.Continuum.Line.D2, DFT.Continuum.Line.D2_bound_of_C2, DFT.Continuum.Line.Cond, DFT.Continuum.Line.isClosed_Cond, DFT.Continuum.Line.sq_prim_sub_le, DFT.Continuum.Line.D2Set, DFT.Continuum.Line.isClosed_D2Set, DFT.Continuum.Line.exists_not_D2Set, DFT.Continuum.Line.isNowhereDense_D2Set, DFT.Continuum.Line.tendsto_mul_rpow_div_sqrt, DFT.Continuum.Line.prim_sq_eq_of_profile, DFT.Continuum.Line.exists_not_Cond, DFT.Continuum.Line.isNowhereDense_CondS, DFT.Continuum.Line.C2Dens, DFT.Continuum.Line.meagre_C2Dens, DFT.Continuum.Line.ks_meagre, DFT.Continuum.Line.ks_nonrep_dense, DFT.Continuum.Line.one_vrep_meagre}
+  \lean{DFT.Continuum.Line.GroundState.L2I, DFT.Continuum.Line.GroundState.prim, DFT.Continuum.Line.GroundState.h10_prim, DFT.Continuum.Line.GroundState.SN, DFT.Continuum.Line.GroundState.isClosed_SN, DFT.Continuum.Line.GroundState.rhoF, DFT.Continuum.Line.GroundState.nrep_iff_SN, DFT.Continuum.Line.GroundState.D2, DFT.Continuum.Line.GroundState.D2_bound_of_C2, DFT.Continuum.Line.GroundState.Cond, DFT.Continuum.Line.GroundState.isClosed_Cond, DFT.Continuum.Line.GroundState.sq_prim_sub_le, DFT.Continuum.Line.GroundState.D2Set, DFT.Continuum.Line.GroundState.isClosed_D2Set, DFT.Continuum.Line.GroundState.exists_not_D2Set, DFT.Continuum.Line.GroundState.isNowhereDense_D2Set, DFT.Continuum.Line.GroundState.tendsto_mul_rpow_div_sqrt, DFT.Continuum.Line.GroundState.prim_sq_eq_of_profile, DFT.Continuum.Line.GroundState.exists_not_Cond, DFT.Continuum.Line.GroundState.isNowhereDense_CondS, DFT.Continuum.Line.GroundState.C2Dens, DFT.Continuum.Line.GroundState.meagre_C2Dens, DFT.Continuum.Line.GroundState.ks_meagre, DFT.Continuum.Line.GroundState.ks_nonrep_dense, DFT.Continuum.Line.GroundState.one_vrep_meagre}
   \leanok
   \uses{thm:line_ks, thm:one_W_vrep, thm:line_nrep}
   Parametrise the $N$-representable densities by $f=(\sqrt\rho)'$ in the complete metric space
@@ -145,7 +145,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[Interacting $v$-representable densities of $N$ fermions are meagre]
   \label{thm:line_fer_meagre}
-  \lean{DFT.Continuum.Line.D2_perturb, DFT.Continuum.Line.exists_tent_L2', DFT.Continuum.Line.Bset, DFT.Continuum.Line.isClosed_Bset, DFT.Continuum.Line.exists_not_Bset, DFT.Continuum.Line.C1Dens, DFT.Continuum.Line.D2_le_of_C1, DFT.Continuum.Line.meagre_C1Dens, DFT.Continuum.Line.int_dW_smd, DFT.Continuum.Line.coef_EL, DFT.Continuum.Line.summable_lam_sq, DFT.Continuum.Line.uS, DFT.Continuum.Line.KS, DFT.Continuum.Line.KD, DFT.Continuum.Line.hasDerivAt_KS, DFT.Continuum.Line.continuous_KD, DFT.Continuum.Line.integral_KS, DFT.Continuum.Line.Ker_x0, DFT.Continuum.Line.Bf_x0, DFT.Continuum.Line.dens_eq_KS, DFT.Continuum.Line.gs_dens_C1, DFT.Continuum.Line.fer_vrep_meagre, DFT.Continuum.Line.fer_ensvrep_meagre, DFT.Continuum.Line.fer_nonvrep_dense}
+  \lean{DFT.Continuum.Line.GroundState.D2_perturb, DFT.Continuum.Line.GroundState.exists_tent_L2', DFT.Continuum.Line.GroundState.Bset, DFT.Continuum.Line.GroundState.isClosed_Bset, DFT.Continuum.Line.GroundState.exists_not_Bset, DFT.Continuum.Line.GroundState.C1Dens, DFT.Continuum.Line.GroundState.D2_le_of_C1, DFT.Continuum.Line.GroundState.meagre_C1Dens, DFT.Continuum.Line.GroundState.int_dW_smd, DFT.Continuum.Line.GroundState.coef_EL, DFT.Continuum.Line.GroundState.summable_lam_sq, DFT.Continuum.Line.GroundState.uS, DFT.Continuum.Line.GroundState.KS, DFT.Continuum.Line.GroundState.KD, DFT.Continuum.Line.GroundState.hasDerivAt_KS, DFT.Continuum.Line.GroundState.continuous_KD, DFT.Continuum.Line.GroundState.integral_KS, DFT.Continuum.Line.GroundState.Ker_x0, DFT.Continuum.Line.GroundState.Bf_x0, DFT.Continuum.Line.GroundState.dens_eq_KS, DFT.Continuum.Line.GroundState.gs_dens_C1, DFT.Continuum.Line.GroundState.fer_vrep_meagre, DFT.Continuum.Line.GroundState.fer_ensvrep_meagre, DFT.Continuum.Line.GroundState.fer_nonvrep_dense}
   \leanok
   \uses{thm:line_meagre, thm:line_nondeg_cont}
   Densities with a $C^1$ profile form a meagre subset of $S_N$. For $N$ fermions on $H^1_0$ with continuous $v$ and a
@@ -165,7 +165,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[Bosons, and both statistics]
   \label{thm:line_vrep_meagre}
-  \lean{DFT.Continuum.Line.smdSym, DFT.Continuum.Line.smdSym_mem, DFT.Continuum.Line.int_dW_smdSym, DFT.Continuum.Line.h0W_smdSym, DFT.Continuum.Line.cN_pmI_of_symm, DFT.Continuum.Line.coef_EL_bos, DFT.Continuum.Line.summable_lam_sq_bos, DFT.Continuum.Line.gs_dens_C1_stat, DFT.Continuum.Line.vrep_meagre, DFT.Continuum.Line.ensvrep_meagre, DFT.Continuum.Line.nonvrep_residual}
+  \lean{DFT.Continuum.Line.GroundState.smdSym, DFT.Continuum.Line.GroundState.smdSym_mem, DFT.Continuum.Line.GroundState.int_dW_smdSym, DFT.Continuum.Line.GroundState.h0W_smdSym, DFT.Continuum.Line.GroundState.cN_pmI_of_symm, DFT.Continuum.Line.GroundState.coef_EL_bos, DFT.Continuum.Line.GroundState.summable_lam_sq_bos, DFT.Continuum.Line.GroundState.gs_dens_C1_stat, DFT.Continuum.Line.GroundState.vrep_meagre, DFT.Continuum.Line.GroundState.ensvrep_meagre, DFT.Continuum.Line.GroundState.nonvrep_residual}
   \leanok
   \uses{thm:line_fer_meagre}
   The coefficient equation, $H^2$ regularity and the $C^1$ density profile hold for bosons as well. Hence, for $N$
@@ -183,7 +183,7 @@ Which densities on $[0,1]$ are ground-state densities of continuous potentials, 
 
 \begin{theorem}[Interacting ground-state densities are positive]
   \label{thm:line_positive}
-  \lean{DFT.Continuum.Line.cut_state, DFT.Continuum.Line.HalfT, DFT.Continuum.Line.cutT, DFT.Continuum.Line.slab, DFT.Continuum.Line.isWD_cut, DFT.Continuum.Line.bumpF, DFT.Continuum.Line.slab_small, DFT.Continuum.Line.Uset, DFT.Continuum.Line.isWD_cutAll, DFT.Continuum.Line.gs_profile_pos, DFT.Continuum.Line.not_vrep_of_zero, DFT.Continuum.Line.sin_nrep_not_vrep}
+  \lean{DFT.Continuum.Line.GroundState.cut_state, DFT.Continuum.Line.GroundState.HalfT, DFT.Continuum.Line.GroundState.cutT, DFT.Continuum.Line.GroundState.slab, DFT.Continuum.Line.GroundState.isWD_cut, DFT.Continuum.Line.GroundState.bumpF, DFT.Continuum.Line.GroundState.slab_small, DFT.Continuum.Line.GroundState.Uset, DFT.Continuum.Line.GroundState.isWD_cutAll, DFT.Continuum.Line.GroundState.gs_profile_pos, DFT.Continuum.Line.GroundState.not_vrep_of_zero, DFT.Continuum.Line.GroundState.sin_nrep_not_vrep}
   \leanok
   \uses{thm:line_vrep_meagre, thm:line_ucp_bos, thm:line_ucp_fer}
   For $N$ bosons or fermions on $H^1_0$ with continuous $v$ and continuous relabelling-invariant $w$, the density

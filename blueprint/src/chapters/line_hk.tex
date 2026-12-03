@@ -7,7 +7,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[HK on $H^1_0$ for continuous potentials, modulo unique continuation]
   \label{thm:line_hk_cont_ucp}
-  \lean{DFT.Continuum.Line.UcpW, DFT.Continuum.Line.h0W_null, DFT.Continuum.Line.isGS_W_of_isNGS_W, DFT.Continuum.Line.exists_isGS_W_cont, DFT.Continuum.Line.hk_line_W_cont}
+  \lean{DFT.Continuum.Line.GroundState.UcpW, DFT.Continuum.Line.GroundState.h0W_null, DFT.Continuum.Line.GroundState.isGS_W_of_isNGS_W, DFT.Continuum.Line.GroundState.exists_isGS_W_cont, DFT.Continuum.Line.GroundState.hk_line_W_cont}
   \leanok
   \uses{thm:line_gs_cont}
   Ground states exist on $H^1_0$ for every continuous $v$ and $w$. If every $H^1_0$ ground state of a continuous
@@ -24,7 +24,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{lemma}[$|\Phi|$ in $H^1_0$; Perron--Frobenius, first step]
   \label{lem:line_absW}
-  \lean{DFT.Continuum.Line.Geps, DFT.Continuum.Line.isWD_abs, DFT.Continuum.Line.abs_mem_DomW, DFT.Continuum.Line.kinW_abs_le, DFT.Continuum.Line.isGS_abs}
+  \lean{DFT.Continuum.Line.GroundState.Geps, DFT.Continuum.Line.GroundState.isWD_abs, DFT.Continuum.Line.GroundState.abs_mem_DomW, DFT.Continuum.Line.GroundState.kinW_abs_le, DFT.Continuum.Line.GroundState.isGS_abs}
   \leanok
   \uses{lem:line_chain}
   For $\Phi\in H^1_0$, $|\Phi|$ is a bosonic $H^1_0$ state with weak derivatives $\operatorname{sgn}(\Phi)\,\partial_k\Phi$,
@@ -38,7 +38,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{lemma}[Logarithmic estimate]
   \label{lem:line_logest}
-  \lean{DFT.Continuum.Line.dk_mul, DFT.Continuum.Line.IsWD.mul_C1, DFT.Continuum.Line.oddExt, DFT.Continuum.Line.hasDerivAt_oddExt, DFT.Continuum.Line.Gr, DFT.Continuum.Line.logTest, DFT.Continuum.Line.log_estimate_of_eq, DFT.Continuum.Line.h1W_logTest, DFT.Continuum.Line.log_estimate}
+  \lean{DFT.Continuum.Line.GroundState.dk_mul, DFT.Continuum.Line.GroundState.IsWD.mul_C1, DFT.Continuum.Line.GroundState.oddExt, DFT.Continuum.Line.GroundState.hasDerivAt_oddExt, DFT.Continuum.Line.GroundState.Gr, DFT.Continuum.Line.GroundState.logTest, DFT.Continuum.Line.GroundState.log_estimate_of_eq, DFT.Continuum.Line.GroundState.h1W_logTest, DFT.Continuum.Line.GroundState.log_estimate}
   \leanok
   \uses{lem:line_absW}
   Let $u\ge0$ be a bosonic $H^1_0$ ground state with energy $E$ and $|V-E|\le C$. For every symmetric $C^1$ cutoff
@@ -55,7 +55,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{lemma}[Translations of weakly differentiable functions]
   \label{lem:line_translate}
-  \lean{DFT.Continuum.Line.ek, DFT.Continuum.Line.hasDerivAt_translate, DFT.Continuum.Line.dk_translate, DFT.Continuum.Line.translate_identity}
+  \lean{DFT.Continuum.Line.GroundState.ek, DFT.Continuum.Line.GroundState.hasDerivAt_translate, DFT.Continuum.Line.GroundState.dk_translate, DFT.Continuum.Line.GroundState.translate_identity}
   \leanok
   If $H$ is the weak $k$-th derivative of $F$ on $\mathbb R^N$ (both integrable), then for $t\ge0$,
   $F(x+te_k)-F(x)=\int_0^tH(x+se_k)\,ds$ for almost every $x$.
@@ -68,7 +68,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{lemma}[The zero set of a nonnegative ground state is translation invariant]
   \label{lem:line_zeroset}
-  \lean{DFT.Continuum.Line.translate_lintegral_le, DFT.Continuum.Line.Lg, DFT.Continuum.Line.etaS, DFT.Continuum.Line.Qa, DFT.Continuum.Line.etaS_ge, DFT.Continuum.Line.Sa, DFT.Continuum.Line.SP, DFT.Continuum.Line.SP_segment, DFT.Continuum.Line.LogData, DFT.Continuum.Line.LogData.grad_L1_bound, DFT.Continuum.Line.LogData.bad_null, DFT.Continuum.Line.LogData.zero_set_translate, DFT.Continuum.Line.logData_Qa, DFT.Continuum.Line.grad_L1_bound, DFT.Continuum.Line.bad_null, DFT.Continuum.Line.zero_set_translate}
+  \lean{DFT.Continuum.Line.GroundState.translate_lintegral_le, DFT.Continuum.Line.GroundState.Lg, DFT.Continuum.Line.GroundState.etaS, DFT.Continuum.Line.GroundState.Qa, DFT.Continuum.Line.GroundState.etaS_ge, DFT.Continuum.Line.GroundState.Sa, DFT.Continuum.Line.GroundState.SP, DFT.Continuum.Line.GroundState.SP_segment, DFT.Continuum.Line.GroundState.LogData, DFT.Continuum.Line.GroundState.LogData.grad_L1_bound, DFT.Continuum.Line.GroundState.LogData.bad_null, DFT.Continuum.Line.GroundState.LogData.zero_set_translate, DFT.Continuum.Line.GroundState.logData_Qa, DFT.Continuum.Line.GroundState.grad_L1_bound, DFT.Continuum.Line.GroundState.bad_null, DFT.Continuum.Line.GroundState.zero_set_translate}
   \leanok
   \uses{lem:line_logest, lem:line_translate}
   Let $u\ge0$ be a bosonic $H^1_0$ ground state, $0<a\le1/2$ and $h\ge0$. For almost every $x$ with $x$ and $x+he_k$
@@ -90,7 +90,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{lemma}[Translation-invariant sets are null or conull]
   \label{lem:line_invariant}
-  \lean{DFT.Continuum.Line.invariant_all_gen, DFT.Continuum.Line.invariant_all, DFT.Continuum.Line.invariant_vec_gen, DFT.Continuum.Line.invariant_vec, DFT.Continuum.Line.tent, DFT.Continuum.Line.const_on_set, DFT.Continuum.Line.const_on_box, DFT.Continuum.Line.cube_sub_iUnion, DFT.Continuum.Line.null_or_conull}
+  \lean{DFT.Continuum.Line.GroundState.invariant_all_gen, DFT.Continuum.Line.GroundState.invariant_all, DFT.Continuum.Line.GroundState.invariant_vec_gen, DFT.Continuum.Line.GroundState.invariant_vec, DFT.Continuum.Line.GroundState.tent, DFT.Continuum.Line.GroundState.const_on_set, DFT.Continuum.Line.GroundState.const_on_box, DFT.Continuum.Line.GroundState.cube_sub_iUnion, DFT.Continuum.Line.GroundState.null_or_conull}
   \leanok
   A measurable set that is, up to null sets, invariant under small coordinate translations inside every
   $[a,1-a]^N$ is null or conull in the cube.
@@ -104,7 +104,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[Unique continuation on $H^1_0$ for bosons, continuous potentials]
   \label{thm:line_ucp_bos}
-  \lean{DFT.Continuum.Line.gs_ne_zero_W_bos, DFT.Continuum.Line.ucpW_bos}
+  \lean{DFT.Continuum.Line.GroundState.gs_ne_zero_W_bos, DFT.Continuum.Line.GroundState.ucpW_bos}
   \leanok
   \uses{lem:line_invariant, lem:line_zeroset, lem:line_absW, thm:line_hk_cont_ucp}
   For bosons on $[0,1]$ with continuous $v$ and $w$, every $H^1_0$ ground state is nonzero almost everywhere.
@@ -117,7 +117,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{lemma}[Restriction to a half-space]
   \label{lem:line_halfspace}
-  \lean{DFT.Continuum.Line.deriv_smoothTransition_bound, DFT.Continuum.Line.Hij, DFT.Continuum.Line.cutH, DFT.Continuum.Line.dk_cutH, DFT.Continuum.Line.abs_le_of_plane, DFT.Continuum.Line.abs_le_of_plane', DFT.Continuum.Line.isWD_half_C1, DFT.Continuum.Line.isWD_half_of_bound}
+  \lean{DFT.Continuum.Line.GroundState.deriv_smoothTransition_bound, DFT.Continuum.Line.GroundState.Hij, DFT.Continuum.Line.GroundState.cutH, DFT.Continuum.Line.GroundState.dk_cutH, DFT.Continuum.Line.GroundState.abs_le_of_plane, DFT.Continuum.Line.GroundState.abs_le_of_plane', DFT.Continuum.Line.GroundState.isWD_half_C1, DFT.Continuum.Line.GroundState.isWD_half_of_bound}
   \leanok
   \uses{lem:line_h1_approx}
   Let $F\in L^2$ have weak derivative $G=\partial_kF$, with $|F|\le L|x_j-x_i|$ a.e. Then $\mathbf 1_{x_i<x_j}F$ has weak
@@ -132,7 +132,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[Unique continuation on $H^1_0$ for fermions, continuous potentials]
   \label{thm:line_ucp_fer}
-  \lean{DFT.Continuum.Line.DomW_fer_eq, DFT.Continuum.Line.isGS_fer_Y, DFT.Continuum.Line.gs_ne_zero_W_fer, DFT.Continuum.Line.ucpW_fer}
+  \lean{DFT.Continuum.Line.GroundState.DomW_fer_eq, DFT.Continuum.Line.GroundState.isGS_fer_Y, DFT.Continuum.Line.GroundState.gs_ne_zero_W_fer, DFT.Continuum.Line.GroundState.ucpW_fer}
   \leanok
   \uses{thm:line_ucp_young}
   For fermions on $[0,1]$ with continuous $v$ and $w$, every $H^1_0$ ground state is nonzero almost everywhere.
@@ -147,7 +147,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[HK and the Lieb functional on $H^1_0$, continuous potentials]
   \label{thm:line_lieb_cont}
-  \lean{DFT.Continuum.Line.ucpW_cont, DFT.Continuum.Line.hk_line_W_cont_stat, DFT.Continuum.Line.lieb_line_W_cont_of, DFT.Continuum.Line.lieb_line_W_cont}
+  \lean{DFT.Continuum.Line.GroundState.ucpW_cont, DFT.Continuum.Line.GroundState.hk_line_W_cont_stat, DFT.Continuum.Line.GroundState.lieb_line_W_cont_of, DFT.Continuum.Line.GroundState.lieb_line_W_cont}
   \leanok
   \uses{thm:line_ucp_bos, thm:line_ucp_fer}
   For $N$ bosons or fermions on $[0,1]$ with continuous $v$ and continuous $w$, a normalised $H^1_0$ ground state $\psi$
@@ -163,7 +163,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[Nondegeneracy on $H^1_0$, continuous potentials]
   \label{thm:line_nondeg_cont}
-  \lean{DFT.Continuum.PureDens, DFT.Continuum.EnsDens, DFT.Continuum.PureVRep, DFT.Continuum.EnsVRep, DFT.Continuum.pureDens_of_ensDens, DFT.Continuum.dens_eq_of_ae_smul, DFT.Continuum.isGS_add_smul, DFT.Continuum.gs_eq_or_neg, DFT.Continuum.gs_unique_of_sign, DFT.Continuum.Line.gs_sign_W_bos, DFT.Continuum.Line.gs_unique_W_bos, DFT.Continuum.Line.gs_sign_WY, DFT.Continuum.Line.gs_unique_WY, DFT.Continuum.Line.gs_unique_W_fer, DFT.Continuum.Line.gs_unique_W, DFT.Continuum.Line.exists_unique_gs_W_cont, DFT.Continuum.Line.exists_unique_gs_WY, DFT.Continuum.Line.ensDens_iff_W_cont, DFT.Continuum.Line.ensVRep_iff_W_cont, DFT.Continuum.Line.ensDens_iff_WY}
+  \lean{DFT.Continuum.PureDens, DFT.Continuum.EnsDens, DFT.Continuum.PureVRep, DFT.Continuum.EnsVRep, DFT.Continuum.pureDens_of_ensDens, DFT.Continuum.dens_eq_of_ae_smul, DFT.Continuum.isGS_add_smul, DFT.Continuum.gs_eq_or_neg, DFT.Continuum.gs_unique_of_sign, DFT.Continuum.Line.GroundState.gs_sign_W_bos, DFT.Continuum.Line.GroundState.gs_unique_W_bos, DFT.Continuum.Line.GroundState.gs_sign_WY, DFT.Continuum.Line.GroundState.gs_unique_WY, DFT.Continuum.Line.GroundState.gs_unique_W_fer, DFT.Continuum.Line.GroundState.gs_unique_W, DFT.Continuum.Line.GroundState.exists_unique_gs_W_cont, DFT.Continuum.Line.GroundState.exists_unique_gs_WY, DFT.Continuum.Line.GroundState.ensDens_iff_W_cont, DFT.Continuum.Line.GroundState.ensVRep_iff_W_cont, DFT.Continuum.Line.GroundState.ensDens_iff_WY}
   \leanok
   \uses{thm:line_ucp_bos, thm:line_ucp_young, thm:line_ucp_fer}
   For bosons, fermions and every spin sector on $[0,1]$, with continuous $v$ and $w$, the $H^1_0$ ground state is
@@ -182,7 +182,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[Girardeau's map]
   \label{thm:line_hardcore}
-  \lean{DFT.Continuum.Line.vdm, DFT.Continuum.Line.gA, DFT.Continuum.Line.gA_pm, DFT.Continuum.Line.gA_mul_self, DFT.Continuum.Line.gA_eventually, DFT.Continuum.Line.mu_collision, DFT.Continuum.Line.ae_injective, DFT.Continuum.Line.mulA, DFT.Continuum.Line.sq_mulA}
+  \lean{DFT.Continuum.Line.GroundState.vdm, DFT.Continuum.Line.GroundState.gA, DFT.Continuum.Line.GroundState.gA_pm, DFT.Continuum.Line.GroundState.gA_mul_self, DFT.Continuum.Line.GroundState.gA_eventually, DFT.Continuum.Line.GroundState.mu_collision, DFT.Continuum.Line.GroundState.ae_injective, DFT.Continuum.Line.GroundState.mulA, DFT.Continuum.Line.GroundState.sq_mulA}
   \leanok
   \uses{lem:line_chamber}
   Let $A(x)$ be the sign of the Vandermonde product $\prod_{i<j}(x_j-x_i)$. It is $\pm1$ off the collision set, a
@@ -197,7 +197,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[Hard-core bosons on $H^1_0$, continuous potentials]
   \label{thm:line_hardcore_W}
-  \lean{DFT.Continuum.Line.gA_sort, DFT.Continuum.Line.isWD_mulA, DFT.Continuum.Line.mulA_memW, DFT.Continuum.Line.DomHCW, DFT.Continuum.Line.settingHCW, DFT.Continuum.Line.h0W_mulA, DFT.Continuum.Line.isGS_mulA_W_iff, DFT.Continuum.Line.gsE_hcW, DFT.Continuum.Line.liebF_hcW, DFT.Continuum.Line.gs_ne_zero_hcW, DFT.Continuum.Line.exists_unique_gs_hcW, DFT.Continuum.Line.hk_hardcore_W, DFT.Continuum.Line.lieb_hardcore_W_of}
+  \lean{DFT.Continuum.Line.GroundState.gA_sort, DFT.Continuum.Line.GroundState.isWD_mulA, DFT.Continuum.Line.GroundState.mulA_memW, DFT.Continuum.Line.GroundState.DomHCW, DFT.Continuum.Line.GroundState.settingHCW, DFT.Continuum.Line.GroundState.h0W_mulA, DFT.Continuum.Line.GroundState.isGS_mulA_W_iff, DFT.Continuum.Line.GroundState.gsE_hcW, DFT.Continuum.Line.GroundState.liebF_hcW, DFT.Continuum.Line.GroundState.gs_ne_zero_hcW, DFT.Continuum.Line.GroundState.exists_unique_gs_hcW, DFT.Continuum.Line.GroundState.hk_hardcore_W, DFT.Continuum.Line.GroundState.lieb_hardcore_W_of}
   \leanok
   \uses{thm:line_hardcore, thm:line_ucp_young, thm:line_nondeg_cont, thm:line_lieb_cont}
   For a fermionic $H^1_0$ state $\Psi$, $A\Psi$ is a bosonic $H^1_0$ state with $\partial_k(A\Psi)=A\,\partial_k\Psi$. Hard-core
@@ -213,7 +213,7 @@ Dirichlet walls, $N=n+1$ particles, a continuous interaction $w$ invariant under
 
 \begin{theorem}[Pairwise collision traces and the Girardeau image (statement pending approval)]
   \label{thm:line_girardeau_trace}
-  \lean{DFT.Continuum.Line.CollisionTrace.collisionTrace_iff, DFT.Continuum.Line.CollisionTrace.trace_smooth, DFT.Continuum.Line.CollisionTrace.trace_stability, DFT.Continuum.Line.CollisionTrace.restrictions_converge}
+  \lean{DFT.Continuum.Line.GroundState.CollisionTrace.collisionTrace_iff, DFT.Continuum.Line.GroundState.CollisionTrace.trace_smooth, DFT.Continuum.Line.GroundState.CollisionTrace.trace_stability, DFT.Continuum.Line.GroundState.CollisionTrace.restrictions_converge}
   \leanok
   \uses{thm:line_hardcore_W}
   Let $I=(0,1)$, $N\geq1$ and let $\Phi\in H^1_0(I^N;\mathbb R)$ be symmetric.
@@ -245,7 +245,7 @@ when both states satisfy periodic boundary conditions.
 
 \begin{theorem}[The Tonks--Girardeau gas on $H^1_0$]
   \label{thm:tonks_W}
-  \lean{DFT.Continuum.Line.isGS_W_of_isGS, DFT.Continuum.Line.tonks_girardeau_W}
+  \lean{DFT.Continuum.Line.GroundState.isGS_W_of_isGS, DFT.Continuum.Line.GroundState.tonks_girardeau_W}
   \leanok
   \uses{thm:line_hardcore_W, thm:free_fermions_line, thm:line_weak_hk}
   For every continuous $v$, $A\cdot\det\varphi_j(x_i)$, with $\varphi_j$ the $N$ lowest orbitals of $-d^2/dx^2+v$, is

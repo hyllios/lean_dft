@@ -151,14 +151,14 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
   (exact `F_p`, `F_e < F_p` at an interior point). Not covered: w-ensemble purification (§VII.C), Lie-algebra scopes and
   moment maps (§VIII), generalized Pauli constraints.
 - D5 ✅ Exact Kohn–Sham with Neumann walls and `H⁻¹` potentials (Corso's Theorems 2.12, 2.15, Lemma 6.2;
-  `DFT/Continuum/Line/Neumann{,KS}`).
+  `Line/GroundState/Neumann` and `Line/GroundState/KohnSham/Neumann`).
 - D6 ✅ TDDFT on the torus `[0, 1]^D`, `D ≤ 3`: the Sobolev inverse problem (Lauritsen–Lewin–Oldenburg, arXiv:2611.22942,
   Theorem 2.6 and Lemmas 3.2–3.13): local existence and uniqueness of the mean-zero potential for admissible density
-  trajectories (`DFT.Continuum.Torus.TDDFT.inverse_problem_position_weak_spectral`; blueprint chapter `tddft_sobolev`).
+  trajectories (`DFT.Continuum.Torus.TimeDependent.Density.inverse_problem_position_weak_spectral`; blueprint chapter `tddft_sobolev`).
   Contributed by Stefano Pittalis, who maintains D6 and D7.
 - D7 ✅ Current representability on an interacting quantum ring: a prescribed physical current is produced by a unique
-  temporal vector potential on a short time interval (`DFT.Continuum.Torus.TDDFT.RingCurrent.prescribedCurrent`,
-  `Torus/Ring/Representability.lean`; operators and gauge transformations in `QM/ManyBody/Torus`). Contributed by
+  temporal vector potential on a short time interval (`DFT.Continuum.Torus.TimeDependent.Current.Ring.prescribedCurrent`,
+  `Torus/TimeDependent/Current/Ring/Representability.lean`; operators and gauge transformations in `QM/ManyBody/Torus`). Contributed by
   Stefano Pittalis.
 
 ### E. Continuum operator theory (contributions to Physlib / Mathlib)

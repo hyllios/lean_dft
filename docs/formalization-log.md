@@ -7,6 +7,8 @@
 > `StrongPotential/PowerSums`; G8 → `StrongPotential/Resolvent`; F5+F9 → `PathSum/Assignment`;
 > F6+F7 → `PathSum/FreeFermions`; F8 → `PathSum/RouteSums`; F10+F11 → `PathSum/Resonance`;
 > F12+F13 → `PathSum/ResonantPoint`; F14 → `GenericHK/Main`.
+> The dated continuum entries use the module paths in effect at the time.
+> The [architecture guide](ARCHITECTURE.md#dftcontinuum-folder-order) maps the current line and torus folders.
 
 # Blueprint: formal proof of (H*) for spinless fermions on any connected graph (2026-11-06)
 

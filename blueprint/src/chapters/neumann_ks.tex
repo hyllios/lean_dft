@@ -4,7 +4,7 @@
 \section{The Lieb functional and the exact Kohn--Sham potential (Corso's Theorem 2.12)}
 
 % Statements in this section approved by Miguel 2026-11-27 (ROADMAP D5).
-% Lean: DFT/Continuum/Line/NeumannKS/{Lieb,Inverse,Diff,KohnSham,Hartree}.lean.
+% Lean: DFT/Continuum/Line/GroundState/KohnSham/Neumann/{Lieb,Inverse,Diff,Exact,Hartree}.lean.
 
 Throughout, $w$ is a continuous interaction, the statistics are bosonic or fermionic, $N=n+1$, and
 $\mathcal D_N=\{\rho\in H^1(0,1):\rho>0\text{ on }[0,1],\ \int\rho=N\}$ is the set of $v$-representable densities
@@ -14,7 +14,7 @@ $\delta\in X_0=\{\delta\in H^1(0,1):\int\delta=0\}$, the tangent space of $\math
 
 \begin{definition}[Lieb and Levy--Lieb functionals]
   \label{def:neu_lieb}
-  \lean{DFT.Continuum.Line.intEN, DFT.Continuum.Line.liebNH, DFT.Continuum.Line.levyNH}
+  \lean{DFT.Continuum.Line.GroundState.intEN, DFT.Continuum.Line.GroundState.liebNH, DFT.Continuum.Line.GroundState.levyNH}
   \leanok
   For $\rho\in H^1(0,1)$,
   $F_w(\rho)=\sup_{v\in H^{-1}}\bigl(E_w(v)-v(\rho)\bigr)\in(-\infty,+\infty]$ and
@@ -24,7 +24,7 @@ $\delta\in X_0=\{\delta\in H^1(0,1):\int\delta=0\}$, the tangent space of $\math
 
 \begin{theorem}[Lieb $=$ Levy--Lieb on $\mathcal D_N$]
   \label{thm:neu_lieb_eq}
-  \lean{DFT.Continuum.Line.QNH_eq_intEN, DFT.Continuum.Line.gsEH_sub_le_intEN, DFT.Continuum.Line.liebNH_le_levyNH, DFT.Continuum.Line.gsEH_sub_rhoE_eq, DFT.Continuum.Line.gsEH_sub_le_of_isGSNH, DFT.Continuum.Line.liebNH_eq_of_isGSNH, DFT.Continuum.Line.levyNH_eq_of_isGSNH, DFT.Continuum.Line.levyNH_attained_iff}
+  \lean{DFT.Continuum.Line.GroundState.QNH_eq_intEN, DFT.Continuum.Line.GroundState.gsEH_sub_le_intEN, DFT.Continuum.Line.GroundState.liebNH_le_levyNH, DFT.Continuum.Line.GroundState.gsEH_sub_rhoE_eq, DFT.Continuum.Line.GroundState.gsEH_sub_le_of_isGSNH, DFT.Continuum.Line.GroundState.liebNH_eq_of_isGSNH, DFT.Continuum.Line.GroundState.levyNH_eq_of_isGSNH, DFT.Continuum.Line.GroundState.levyNH_attained_iff}
   \leanok
   \uses{def:neu_lieb, thm:neu_corso, thm:neu_nondeg}
   Let $\rho\in\mathcal D_N$ and let $\Psi$ be the ground state of $v_\rho$. Then
@@ -40,7 +40,7 @@ $\delta\in X_0=\{\delta\in H^1(0,1):\int\delta=0\}$, the tangent space of $\math
 
 \begin{theorem}[Continuity of the inverse map]
   \label{thm:neu_inverse_cont}
-  \lean{DFT.Continuum.Line.gsEH_sub_shift, DFT.Continuum.Line.exists_subseq_tendsto_vrepNH, DFT.Continuum.Line.tendsto_vrepNH}
+  \lean{DFT.Continuum.Line.GroundState.gsEH_sub_shift, DFT.Continuum.Line.GroundState.exists_subseq_tendsto_vrepNH, DFT.Continuum.Line.GroundState.tendsto_vrepNH}
   \leanok
   \uses{thm:neu_corso, thm:neu_hk, thm:neu_chf}
   If $\rho_k\to\rho$ in $H^1$ within $\mathcal D_N$, then $v_{\rho_k}(\delta)\to v_\rho(\delta)$ for every $\delta\in X_0$; that is,
@@ -60,7 +60,7 @@ $\delta\in X_0=\{\delta\in H^1(0,1):\int\delta=0\}$, the tangent space of $\math
 
 \begin{theorem}[Differentiability of the Lieb functional; Corso's Lemma 6.1]
   \label{thm:neu_lieb_diff}
-  \lean{hasDerivAt_of_sandwich, DFT.Continuum.Line.eventually_vrepNH, DFT.Continuum.Line.hasDerivAt_liebNH, DFT.Continuum.Line.levyDerivativeAtDensity}
+  \lean{hasDerivAt_of_sandwich, DFT.Continuum.Line.GroundState.eventually_vrepNH, DFT.Continuum.Line.GroundState.hasDerivAt_liebNH, DFT.Continuum.Line.GroundState.levyDerivativeAtDensity}
   \leanok
   \uses{thm:neu_lieb_eq, thm:neu_inverse_cont}
   For $\rho\in\mathcal D_N$ and $\delta\in X_0$, $\varepsilon\mapsto F_w(\rho+\varepsilon\delta)$ is finite near $0$ and
@@ -80,7 +80,7 @@ $\delta\in X_0=\{\delta\in H^1(0,1):\int\delta=0\}$, the tangent space of $\math
 
 \begin{theorem}[Exact Kohn--Sham potential]
   \label{thm:neu_ks}
-  \lean{DFT.Continuum.Line.hxcNH, DFT.Continuum.Line.hasDerivAt_hxcNH, DFT.Continuum.Line.ks_exact}
+  \lean{DFT.Continuum.Line.GroundState.hxcNH, DFT.Continuum.Line.GroundState.hasDerivAt_hxcNH, DFT.Continuum.Line.GroundState.ks_exact}
   \leanok
   \uses{thm:neu_lieb_diff}
   Let $E_{\rm Hxc}(\rho)=F_w(\rho)-F_0(\rho)$ on $\mathcal D_N$ ($F_0$: the same statistics, no interaction). Then $E_{\rm Hxc}$ is
@@ -97,7 +97,7 @@ $\delta\in X_0=\{\delta\in H^1(0,1):\int\delta=0\}$, the tangent space of $\math
 
 \begin{theorem}[Hartree and exchange-correlation for pair interactions]
   \label{thm:neu_hartree}
-  \lean{DFT.Continuum.Line.sqExt, DFT.Continuum.Line.continuous_sqExt, DFT.Continuum.Line.abs_sqExt_le, DFT.Continuum.Line.pairW, DFT.Continuum.Line.continuous_pairW, DFT.Continuum.Line.hartreeInt, DFT.Continuum.Line.integrable_hartreeInt, SturmLiouville.iccExt_add, SturmLiouville.iccExt_smul, DFT.Continuum.Line.vol01_prod_real_univ, DFT.Continuum.Line.hartreeB, DFT.Continuum.Line.hartreeB_apply, DFT.Continuum.Line.hartreeBE, DFT.Continuum.Line.hartreeE, DFT.Continuum.Line.hartreePot, DFT.Continuum.Line.hasFDerivAt_hartreeE, DFT.Continuum.Line.orderedHartree, DFT.Continuum.Line.orderedPairSum, DFT.Continuum.Line.xcNH, DFT.Continuum.Line.hasDerivAt_xcNH}
+  \lean{DFT.Continuum.Line.GroundState.sqExt, DFT.Continuum.Line.GroundState.continuous_sqExt, DFT.Continuum.Line.GroundState.abs_sqExt_le, DFT.Continuum.Line.GroundState.pairW, DFT.Continuum.Line.GroundState.continuous_pairW, DFT.Continuum.Line.GroundState.hartreeInt, DFT.Continuum.Line.GroundState.integrable_hartreeInt, SturmLiouville.iccExt_add, SturmLiouville.iccExt_smul, DFT.Continuum.Line.GroundState.vol01_prod_real_univ, DFT.Continuum.Line.GroundState.hartreeB, DFT.Continuum.Line.GroundState.hartreeB_apply, DFT.Continuum.Line.GroundState.hartreeBE, DFT.Continuum.Line.GroundState.hartreeE, DFT.Continuum.Line.GroundState.hartreePot, DFT.Continuum.Line.GroundState.hasFDerivAt_hartreeE, DFT.Continuum.Line.GroundState.orderedHartree, DFT.Continuum.Line.GroundState.orderedPairSum, DFT.Continuum.Line.GroundState.xcNH, DFT.Continuum.Line.GroundState.hasDerivAt_xcNH}
   \leanok
   \uses{thm:neu_ks}
   Let $w(x)=\sum_{i<j}u(x_i,x_j)$ with $u$ continuous and symmetric. The Hartree energy
@@ -113,7 +113,7 @@ $\delta\in X_0=\{\delta\in H^1(0,1):\int\delta=0\}$, the tangent space of $\math
 
 % Statements in this section approved by Miguel 2026-11-27 (ROADMAP D5 phase 2).
 % Planned Lean: ForMathlib/Analysis/InnerProductSpace/FormEigenbasis.lean (P1, abstract);
-%   DFT/Continuum/Line/Neumann/{Spec,Slices,Slater,Free}.lean (P2–P3); DFT/Continuum/Line/NeumannKS/{Lieb,Kinetic,Aufbau}.lean (P4–P7).
+%   DFT/Continuum/Line/GroundState/Neumann/Orbitals/{Spec,Slices,Slater,Free}.lean (P2–P3); DFT/Continuum/Line/GroundState/KohnSham/Neumann/{Lieb,Kinetic,Aufbau}.lean (P4–P7).
 
 For $v\in H^{-1}$ let $q_v(f)=\int_0^1f'^2+v(f^2)$ on $H^1(0,1)$, the form of the one-body Neumann operator $h_v=-d^2/dx^2+v$.
 By the form bound (Theorem~\ref{thm:neu_form_bound}) $q_v(f)\ge\frac12\int f'^2-C_v\int f^2$.
@@ -137,7 +137,7 @@ By the form bound (Theorem~\ref{thm:neu_form_bound}) $q_v(f)\ge\frac12\int f'^2-
 
 \begin{theorem}[Neumann orbitals for $H^{-1}$ potentials]
   \label{thm:neu_orbitals}
-  \lean{DFT.Continuum.Line.bcfE, DFT.Continuum.Line.JE, DFT.Continuum.Line.JE_ae, DFT.Continuum.Line.norm_JE_sq, DFT.Continuum.Line.inner_JE, DFT.Continuum.Line.isCompactOperator_bcfE, DFT.Continuum.Line.isCompactOperator_JE, DFT.Continuum.Line.JE_injective, DFT.Continuum.Line.cnE, DFT.Continuum.Line.JE_cnE, DFT.Continuum.Line.denseRange_JE, DFT.Continuum.Line.not_finiteDimensional_HL, DFT.Continuum.Line.dE2_self, DFT.Continuum.Line.qvE, DFT.Continuum.Line.qvE_self, DFT.Continuum.Line.qvE_symm, DFT.Continuum.Line.qvE_coercive, DFT.Continuum.Line.exists_neuOrbitals}
+  \lean{DFT.Continuum.Line.GroundState.bcfE, DFT.Continuum.Line.GroundState.JE, DFT.Continuum.Line.GroundState.JE_ae, DFT.Continuum.Line.GroundState.norm_JE_sq, DFT.Continuum.Line.GroundState.inner_JE, DFT.Continuum.Line.GroundState.isCompactOperator_bcfE, DFT.Continuum.Line.GroundState.isCompactOperator_JE, DFT.Continuum.Line.GroundState.JE_injective, DFT.Continuum.Line.GroundState.cnE, DFT.Continuum.Line.GroundState.JE_cnE, DFT.Continuum.Line.GroundState.denseRange_JE, DFT.Continuum.Line.GroundState.not_finiteDimensional_HL, DFT.Continuum.Line.GroundState.dE2_self, DFT.Continuum.Line.GroundState.qvE, DFT.Continuum.Line.GroundState.qvE_self, DFT.Continuum.Line.GroundState.qvE_symm, DFT.Continuum.Line.GroundState.qvE_coercive, DFT.Continuum.Line.GroundState.exists_neuOrbitals}
   \leanok
   \uses{thm:form_eigenbasis, thm:neu_form_bound}
   For every $v\in H^{-1}$ there are $\varphi_k\in H^1(0,1)$, orthonormal and complete in $L^2(0,1)$, and
@@ -155,7 +155,7 @@ By the form bound (Theorem~\ref{thm:neu_form_bound}) $q_v(f)\ge\frac12\int f'^2-
 
 \begin{theorem}[Non-interacting ground states with Neumann walls]
   \label{thm:neu_free}
-  \lean{DFT.Continuum.Line.H1N.congr, DFT.Continuum.Line.H1N.deriv_eq_of_eqOn, DFT.Continuum.Line.jC, DFT.Continuum.Line.insC, DFT.Continuum.Line.sE, DFT.Continuum.Line.fnE_sE, DFT.Continuum.Line.sE_snd_ae, DFT.Continuum.Line.continuous_sE, DFT.Continuum.Line.kinN_eq_slices, DFT.Continuum.Line.integral_sq_eq_slices, DFT.Continuum.Line.mulE, DFT.Continuum.Line.intU, DFT.Continuum.Line.rhoE_eq_slices, DFT.Continuum.Line.v_rhoE_eq_slices, DFT.Continuum.Line.inner_pK_zero_eq, DFT.Continuum.Line.inner_pK_eq_zero, DFT.Continuum.Line.occ_le, DFT.Continuum.Line.lower_smooth_fer, DFT.Continuum.Line.lower_smooth_bos, DFT.Continuum.Line.tendsto_kinN_truncC, DFT.Continuum.Line.tendsto_sq_truncC, DFT.Continuum.Line.tendsto_v_truncC, DFT.Continuum.Line.lower_fer, DFT.Continuum.Line.lower_bos, DFT.Continuum.Line.orbF, DFT.Continuum.Line.h1N_orbF, DFT.Continuum.Line.kinM_orbF, DFT.Continuum.Line.integral_tens_mul, DFT.Continuum.Line.slN, DFT.Continuum.Line.integral_slN_sq, DFT.Continuum.Line.kinN_slater_orbs, DFT.Continuum.Line.kinN_slN, DFT.Continuum.Line.rhoE_slN, DFT.Continuum.Line.QNH_slN, DFT.Continuum.Line.prN, DFT.Continuum.Line.kinN_prN, DFT.Continuum.Line.rhoE_prN, DFT.Continuum.Line.QNH_prN, DFT.Continuum.Line.integral_slater_mul, DFT.Continuum.Line.gs_free_fer, DFT.Continuum.Line.gs_free_bos}
+  \lean{DFT.Continuum.Line.GroundState.H1N.congr, DFT.Continuum.Line.GroundState.H1N.deriv_eq_of_eqOn, DFT.Continuum.Line.GroundState.jC, DFT.Continuum.Line.GroundState.insC, DFT.Continuum.Line.GroundState.sE, DFT.Continuum.Line.GroundState.fnE_sE, DFT.Continuum.Line.GroundState.sE_snd_ae, DFT.Continuum.Line.GroundState.continuous_sE, DFT.Continuum.Line.GroundState.kinN_eq_slices, DFT.Continuum.Line.GroundState.integral_sq_eq_slices, DFT.Continuum.Line.GroundState.mulE, DFT.Continuum.Line.GroundState.intU, DFT.Continuum.Line.GroundState.rhoE_eq_slices, DFT.Continuum.Line.GroundState.v_rhoE_eq_slices, DFT.Continuum.Line.GroundState.inner_pK_zero_eq, DFT.Continuum.Line.GroundState.inner_pK_eq_zero, DFT.Continuum.Line.GroundState.occ_le, DFT.Continuum.Line.GroundState.lower_smooth_fer, DFT.Continuum.Line.GroundState.lower_smooth_bos, DFT.Continuum.Line.GroundState.tendsto_kinN_truncC, DFT.Continuum.Line.GroundState.tendsto_sq_truncC, DFT.Continuum.Line.GroundState.tendsto_v_truncC, DFT.Continuum.Line.GroundState.lower_fer, DFT.Continuum.Line.GroundState.lower_bos, DFT.Continuum.Line.GroundState.orbF, DFT.Continuum.Line.GroundState.h1N_orbF, DFT.Continuum.Line.GroundState.kinM_orbF, DFT.Continuum.Line.GroundState.integral_tens_mul, DFT.Continuum.Line.GroundState.slN, DFT.Continuum.Line.GroundState.integral_slN_sq, DFT.Continuum.Line.GroundState.kinN_slater_orbs, DFT.Continuum.Line.GroundState.kinN_slN, DFT.Continuum.Line.GroundState.rhoE_slN, DFT.Continuum.Line.GroundState.QNH_slN, DFT.Continuum.Line.GroundState.prN, DFT.Continuum.Line.GroundState.kinN_prN, DFT.Continuum.Line.GroundState.rhoE_prN, DFT.Continuum.Line.GroundState.QNH_prN, DFT.Continuum.Line.GroundState.integral_slater_mul, DFT.Continuum.Line.GroundState.gs_free_fer, DFT.Continuum.Line.GroundState.gs_free_bos}
   \leanok
   \uses{thm:neu_orbitals, thm:neu_nondeg, thm:neu_gs_N}
   Let $w=0$. For $N$ fermions, $E_0(v)=\sum_{j<N}\lambda_j$, the Slater determinant $\varphi_0\wedge\dots\wedge\varphi_{N-1}$ is the
@@ -174,7 +174,7 @@ By the form bound (Theorem~\ref{thm:neu_form_bound}) $q_v(f)\ge\frac12\int f'^2-
 
 \begin{theorem}[Kohn--Sham kinetic energy; Corso's Lemma 6.2]
   \label{thm:neu_tks}
-  \lean{DFT.Continuum.Line.IsOrthoE, DFT.Continuum.Line.tksNH, DFT.Continuum.Line.intEN_zero, DFT.Continuum.Line.liebNH_le_tksNH, DFT.Continuum.Line.tksNH_attained, DFT.Continuum.Line.tksNH_eq_liebNH, DFT.Continuum.Line.hasDerivAt_tksNH}
+  \lean{DFT.Continuum.Line.GroundState.IsOrthoE, DFT.Continuum.Line.GroundState.tksNH, DFT.Continuum.Line.GroundState.intEN_zero, DFT.Continuum.Line.GroundState.liebNH_le_tksNH, DFT.Continuum.Line.GroundState.tksNH_attained, DFT.Continuum.Line.GroundState.tksNH_eq_liebNH, DFT.Continuum.Line.GroundState.hasDerivAt_tksNH}
   \leanok
   \uses{thm:neu_free, thm:neu_lieb_eq, thm:neu_lieb_diff}
   Let $T_{\rm KS}(\rho)=\inf\{T(\Phi):\Phi=\varphi_0\wedge\dots\wedge\varphi_{N-1},\ \varphi_j\in H^1\text{ orthonormal},\ \rho_\Phi=\rho\}$.
@@ -191,7 +191,7 @@ By the form bound (Theorem~\ref{thm:neu_form_bound}) $q_v(f)\ge\frac12\int f'^2-
 
 \begin{corollary}[Bosons: the non-interacting functional is von Weizsäcker]
   \label{cor:neu_weizsacker}
-  \lean{DFT.Continuum.Line.const_sign_of_ne_zero, DFT.Continuum.Line.liebNH_bos_free}
+  \lean{DFT.Continuum.Line.GroundState.const_sign_of_ne_zero, DFT.Continuum.Line.GroundState.liebNH_bos_free}
   \leanok
   \uses{thm:neu_free, thm:neu_lieb_eq}
   For bosons and $\rho\in\mathcal D_N$, $F_0(\rho)=\int_0^1\bigl((\sqrt\rho)'\bigr)^2$, attained by $(\sqrt{\rho/N})^{\otimes N}$.
@@ -199,7 +199,7 @@ By the form bound (Theorem~\ref{thm:neu_form_bound}) $q_v(f)\ge\frac12\int f'^2-
 
 \begin{lemma}[The constrained search is attained]
   \label{lem:neu_levy_attained}
-  \lean{DFT.Continuum.Line.rhoE_eq_of_forall_pot, DFT.Continuum.Line.exists_levy_min, DFT.Continuum.Line.levyNH_eq_of_min}
+  \lean{DFT.Continuum.Line.GroundState.rhoE_eq_of_forall_pot, DFT.Continuum.Line.GroundState.exists_levy_min, DFT.Continuum.Line.GroundState.levyNH_eq_of_min}
   \leanok
   \uses{thm:neu_chf}
   If some normalised Neumann state has density $\rho$, the infimum in $F^{\rm LL}_w(\rho)$ is attained.
@@ -213,7 +213,7 @@ By the form bound (Theorem~\ref{thm:neu_form_bound}) $q_v(f)\ge\frac12\int f'^2-
 
 \begin{theorem}[Exact Kohn--Sham and the Aufbau principle; Corso's Theorem 2.15]
   \label{thm:neu_aufbau}
-  \lean{DFT.Continuum.Line.hxcLL, DFT.Continuum.Line.ksEnergy, DFT.Continuum.Line.tksNH_toReal_le, DFT.Continuum.Line.levy_slater, DFT.Continuum.Line.ks_aufbau}
+  \lean{DFT.Continuum.Line.GroundState.hxcLL, DFT.Continuum.Line.GroundState.ksEnergy, DFT.Continuum.Line.GroundState.tksNH_toReal_le, DFT.Continuum.Line.GroundState.levy_slater, DFT.Continuum.Line.GroundState.ks_aufbau}
   \leanok
   \uses{thm:neu_tks, lem:neu_levy_attained, thm:neu_ks, thm:neu_nondeg}
   Fermions, continuous $w$, $v\in H^{-1}$, $\rho_0$ the ground-state density of $T+w+v$. Let

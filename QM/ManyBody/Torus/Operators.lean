@@ -17,7 +17,7 @@ import ForMathlib.Analysis.Fourier.TorusMomenta
 
 The energy estimates for Lemmas 3.11 and 3.8 and the Galerkin construction for Lemma 3.9 of
 arXiv:2611.22942 use the same momentum-space identities. Their proofs in
-`DFT/Continuum/Torus/TDDFT/Momentum/{NLS,Regularity,Existence}/` use the `ne_` lemmas here.
+`DFT/Continuum/Torus/TimeDependent/Density/Momentum/{NLS,Regularity,Existence}/` use the `ne_` lemmas here.
 
 * Pairings `⟨a, b⟩ = ∑ conj â b̂` (`innerN`): additivity, Cauchy–Schwarz, conjugate symmetry.
 * The one-body product in the coordinate of particle `j`, for nonnegative sequences,

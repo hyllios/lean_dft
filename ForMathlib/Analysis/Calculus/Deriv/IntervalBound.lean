@@ -10,7 +10,7 @@ import Mathlib.Analysis.Complex.Basic
 # Bounds from one-sided derivatives on an interval
 
 Two facts about functions with derivatives within `[0, T]`, used in the momentum-space proof of
-Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TDDFT`), from where they were moved; the
+Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`), from where they were moved; the
 names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
 
 ## Main results

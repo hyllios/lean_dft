@@ -21,8 +21,8 @@ import ForMathlib.Analysis.Normed.WeightedL2
 Functions on the periodic box `Λ = [0,1]^D` given by their Fourier coefficients `f̂(k)` on
 `k = 2πm`, `m ∈ ℤ^D`, with `f(x) = ∑_k f̂(k) e^{ikx}`, and the Sobolev classes
 `‖f‖²_{H^s} = ∑_k (1 + |k|^{2s}) |f̂(k)|²` (integer `s`). This is the one-body setting of the
-momentum-space proof of Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TDDFT`), from where
-it was moved; the names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+momentum-space proof of Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`).
+The declarations retain the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
 
 All definitions and statements here are *pending approval* (repository rule `docs/AGENTS.md` §4).
 

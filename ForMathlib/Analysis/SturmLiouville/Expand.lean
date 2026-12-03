@@ -18,7 +18,7 @@ Let `(eᵢ)` be the eigenbasis of the Green operator `G` of `-d²/dx² + W` (`W 
 
 The eigenvalues `μᵢ` accumulate only at `0` and there are infinitely many of them, so the
 `N` largest exist (`exists_top`); the one-particle bound built from them is
-`DFT.Continuum.Spectral.exists_orbitals`.
+`DFT.Continuum.Line.GroundState.Spectral.exists_orbitals`.
 
 * `toHL`: continuous functions as elements of `L²(0, 1)`.
 * `Gop_toHL_src`: `G(-ψ'' + Wψ) = ψ` for `ψ` in the form domain.

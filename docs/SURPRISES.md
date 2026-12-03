@@ -92,7 +92,7 @@ into the open, drops one, or refutes a draft statement.
 - **An N-representable density that is not v-representable, for every N.** On a line,
   `ρ ∝ (1 − 2|x − ½|)²` (a squared tent, with a kink) is N-representable but not (ensemble) v-representable
   for continuous `v` and any continuous symmetric interaction, bosons or fermions. Ground-state densities
-  are C¹. `DFT.Continuum.Line.kink_nrep_not_vrep` (blueprint `thm:line_kink`).
+  are C¹. `DFT.Continuum.Line.GroundState.kink_nrep_not_vrep` (blueprint `thm:line_kink`).
 - **Positivity of fermionic Neumann ground-state densities needs no non-degeneracy.** Unique continuation
   alone suffices. `gsNH_ne_zero_fer`, `gsNH_ne_zero`.
 - **For Neumann walls, cosine completeness was not needed** for the H¹ approximation; a weak form suffices.
