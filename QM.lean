@@ -22,6 +22,7 @@ import QM.Finite.Gibbs
 import QM.Finite.GibbsVariational
 import QM.Finite.GroundState
 import QM.Finite.KMS
+import QM.Finite.Matsubara
 import QM.Finite.Propagator
 import QM.Finite.Qubit
 import QM.Finite.Riesz
@@ -38,6 +39,7 @@ import QM.Green.HubbardDimer
 import QM.Green.HubbardSigma2
 import QM.Green.Lehmann
 import QM.Green.LocalGreen
+import QM.Green.Matsubara
 import QM.Green.OneMode
 import QM.Green.Quasiparticle
 import QM.Green.RealTime

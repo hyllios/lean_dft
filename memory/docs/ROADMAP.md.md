@@ -10,9 +10,7 @@ tracks A–F, per-item status lines, next steps, working rhythm, plans for open 
 - Log entries are dated (absolute dates) one-liners.
 
 ## Decisions & Reasons
-- 2026-12-03 (Spec, lean_dft#1): the C4 line points to SPEC.md and the planned modules
-  `QM/Finite/Matsubara`, `QM/Green/Matsubara`; status stays ⬜ until the Builder's proofs merge (the Builder
-  flips it and adds the log line).
+- 2026-12-03: C4 is complete for M1–M8 in SPEC.md. Track C links to the finite-system proofs and the continuation theorem.
 
 ## Pitfalls
 - Several roles touch this file (Spec adds pointers, Builder updates status); edit lines in place rather

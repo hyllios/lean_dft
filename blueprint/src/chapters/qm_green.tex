@@ -805,6 +805,67 @@
   one-body Hamiltonian agree by fixed-interaction uniqueness, so the trial energy agrees as well.
 \end{proof}
 
+\section{Finite-dimensional Matsubara Green's functions}
+
+\begin{definition}[Imaginary-time ordering]\label{def:matsubara-green}
+  \lean{QM.heisIm,QM.matsubaraGreen,QM.matsubaraTransform,QM.fermionFreq,QM.bosonFreq}\leanok
+  Write $A(\tau)=e^{\tau K}Ae^{-\tau K}$ and
+  $\langle X\rangle=\operatorname{tr}(\rho_\beta X)$ for a Hermitian $K$.
+  Define $G(\tau)=-\langle A(\tau)B\rangle$ for $\tau\geq 0$ and
+  $G(\tau)=-\zeta\langle BA(\tau)\rangle$ for $\tau<0$.
+  Its Matsubara transform is
+  $G^{\mathrm M}(i\omega)=\int_0^\beta e^{i\omega\tau}G(\tau)\,d\tau$.
+\end{definition}
+
+\begin{theorem}[Thermal boundary values and spectral representation]\label{thm:matsubara-lehmann}
+  \lean{QM.matsubaraGreen_sub_beta,QM.tendsto_matsubaraGreen_nhdsLT_zero,QM.matsubaraTransform_eq_sum,QM.tendsto_mul_matsubaraTransform}\leanok
+  \uses{def:matsubara-green}
+  For $0<\tau<\beta$, $G(\tau-\beta)=\zeta G(\tau)$, with
+  $G(0^-)=-\zeta\langle BA\rangle$. Let $p_k=e^{-\beta E_k}/Z$ and use matrix
+  elements in any orthonormal energy eigenbasis. At each nonzero real frequency with
+  $e^{i\omega\beta}=\zeta$ and $\beta>0$,
+  \[
+    G^{\mathrm M}(i\omega)=\sum_{k,l}
+    \frac{(p_k-\zeta p_l)A_{kl}B_{lk}}{i\omega-(E_l-E_k)}.
+  \]
+  Along any such sequence with $|\omega|\to\infty$, the limit of
+  $i\omega G^{\mathrm M}(i\omega)$ is $\langle AB\rangle-\zeta\langle BA\rangle$.
+\end{theorem}
+\begin{proof}\leanok
+  Apply KMS at complex time $-i\tau$. Insert the spectral projections in the
+  positive-time branch, integrate each exponential and use
+  $p_k e^{\beta(E_k-E_l)}=p_l$. The high-frequency limit passes through the finite sum.
+\end{proof}
+
+\begin{theorem}[Symmetric fermionic sum]\label{thm:matsubara-sum}
+  \lean{QM.tendsto_sum_inv_fermionFreq,QM.tendsto_sum_matsubaraTransform}\leanok
+  \uses{thm:matsubara-lehmann}
+  For $\beta>0$, $\zeta=-1$ and $\omega_n=(2n+1)\pi/\beta$,
+  \[
+    \lim_{N\to\infty}\frac1\beta\sum_{n=-N}^{N-1}G^{\mathrm M}(i\omega_n)
+        =\frac{\langle BA\rangle-\langle AB\rangle}{2}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The partial fraction expansion of the cotangent evaluates a single pole at
+  $\varepsilon$ to $(e^{\beta\varepsilon}+1)^{-1}-1/2$ in this summation order.
+  Apply the pole formula to the finite spectral sum and use detailed balance.
+\end{proof}
+
+\begin{theorem}[Positive-frequency continuation]\label{thm:matsubara-retarded}
+  \lean{QM.Green.matsubaraTransform_eq_greenState}\leanok
+  \uses{thm:matsubara-lehmann}
+  For a number-conserving finite Fock Hamiltonian $H$, take
+  $K=H-\mu\widehat N$, $A=c_i$ and $B=c_j^\dagger$. At $\beta>0$ and $n\geq0$,
+  $G^{\mathrm M}_{ij}(i\omega_n)=G^{\mathrm R}_{ij}(\mu+i\omega_n)$,
+  where the retarded function uses the Gibbs state of $K$ and real-time evolution under $H$.
+\end{theorem}
+\begin{proof}\leanok
+  Use a joint energy and number eigenbasis in both spectral formulas.
+  An annihilation matrix element vanishes unless $N_l=N_k+1$.
+  For each surviving pair the grand-canonical energy difference is $E_l-E_k-\mu$.
+\end{proof}
+
 \section{Variational functionals of the Green's function and screened interaction}
 
 The Luttinger--Ward functional $\Phi[G]$ generates the self-energy at fixed bare interaction

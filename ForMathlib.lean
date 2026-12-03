@@ -88,6 +88,7 @@ import ForMathlib.Analysis.Sobolev.WeakRn
 import ForMathlib.Analysis.SpecialFunctions.Boltzmann
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.Legendre
+import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol
 import ForMathlib.Analysis.SphereIntegral

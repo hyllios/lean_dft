@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-125 modules, 25444 lines.
+126 modules, 25498 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -174,6 +174,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
 
+### `ForMathlib/Analysis/SpecialFunctions/Trigonometric/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent` | 54 | Symmetric integer sums of simple poles |
+
 ### `ForMathlib/Analysis/SturmLiouville/`
 
 | Module | Lines | Content |
@@ -269,7 +275,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-145 modules, 44807 lines.
+147 modules, 45233 lines.
 
 ### `QM/`
 
@@ -314,6 +320,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
 | `QM.Finite.KMS` | 163 | The KMS condition |
+| `QM.Finite.Matsubara` | 354 | Finite-dimensional Matsubara Green's functions |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 172 | A qubit |
 | `QM.Finite.Riesz` | 365 | Smooth eigenprojections |
@@ -335,6 +342,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
 | `QM.Green.Lehmann` | 280 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
+| `QM.Green.Matsubara` | 72 | Matsubara values of the retarded Green's function |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
 | `QM.Green.Quasiparticle` | 158 | Quasiparticle poles of the retarded Green's function |
 | `QM.Green.RealTime` | 418 | Greater, lesser, advanced and time-ordered Green's functions |
@@ -1209,4 +1217,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 170902 lines of Lean.
+Total: 171382 lines of Lean.
