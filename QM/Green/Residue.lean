@@ -100,6 +100,16 @@ lemma tendsto_residue_sum {ν : Type*} [Fintype ν] (ω : ν → ℝ)
       (𝓝 (res ω W x)) :=
   tendsto_finsetSum _ fun k _ => (tendsto_residue (ω k) x).smul_const (W k)
 
+/-- The upper-half-plane values of a finite Lehmann Green's function determine its residue. -/
+theorem tendsto_residue_of_lehmann {ι : Type*} [Fintype ι] {ω : ι → ℝ}
+    {W : ι → Matrix (Fin M) (Fin M) ℂ} {G : ℂ → Matrix (Fin M) (Fin M) ℂ}
+    (hG : ∀ z : ℂ, 0 < z.im → G z = ∑ k, (z - ω k)⁻¹ • W k) (x : ℝ) :
+    Tendsto (fun η : ℝ => (I * η) • G (x + I * η)) (𝓝[>] 0) (𝓝 (res ω W x)) := by
+  refine (tendsto_residue_sum ω W x).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with η (hη : 0 < η)
+  rw [hG _ (by simpa using hη), Finset.smul_sum]
+  simp only [smul_smul]
+
 /-- **Uniqueness of the residues of a Lehmann sum**: if two finite sums `Σ_k W_k/(z - ω_k)` agree
 on the upper half plane, then at every real `x` the weights of the poles at `x` add up to the same
 matrix. -/

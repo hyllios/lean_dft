@@ -267,7 +267,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-137 modules, 44170 lines.
+139 modules, 44399 lines.
 
 ### `QM/`
 
@@ -333,14 +333,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.Lehmann` | 280 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
+| `QM.Green.Quasiparticle` | 158 | Quasiparticle poles of the retarded Green's function |
 | `QM.Green.RealTime` | 418 | Greater, lesser, advanced and time-ordered Green's functions |
 | `QM.Green.Representability` | 552 | Representability of the one-body Green's function |
-| `QM.Green.Residue` | 184 | Residues of finite Lehmann sums |
+| `QM.Green.Residue` | 194 | Residues of finite Lehmann sums |
 | `QM.Green.SecondMoment` | 546 | The second moment of the self-energy |
 | `QM.Green.SelfEnergy` | 368 | The self-energy and its Herglotz property |
 | `QM.Green.Spectral` | 117 | The spectral function |
 | `QM.Green.Thermal` | 374 | Thermal Green's functions and a Mermin-type uniqueness theorem |
-| `QM.Green.TrialEnergy` | 167 | A fixed-interaction minimum principle for the exact Green's function |
+| `QM.Green.TrialEnergy` | 163 | A fixed-interaction minimum principle for the exact Green's function |
 | `QM.Green.TwoMode` | 1320 | Two modes: the Hubbard atom |
 | `QM.Green.TwoModeComplete` | 371 | The complete N-representable set of two modes |
 | `QM.Green.TwoModeEnsemble` | 241 | Two modes: what representability allows a self-energy to do |
@@ -358,6 +359,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
 | `QM.ManyBody.HartreeFock` | 427 | Hartree–Fock theory and Lieb's variational principle |
 | `QM.ManyBody.HartreeFockAufbau` | 436 | No unfilled shells in Hartree–Fock theory |
+| `QM.ManyBody.Koopmans` | 65 | Koopmans' theorem for frozen Hartree–Fock orbitals |
 | `QM.ManyBody.ModeRotation` | 505 | Mode rotations |
 | `QM.ManyBody.NaturalOrbitals` | 119 | Natural orbitals |
 | `QM.ManyBody.Number` | 109 | The number operator |
@@ -1107,4 +1109,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 170286 lines of Lean.
+Total: 170515 lines of Lean.

@@ -41,12 +41,8 @@ theorem spectralMoment_eq_sum {ι : Type*} [Fintype ι] {G : ℂ → Matrix (Fin
     spectralMoment G f = ∑ k, f (ω k) • W k := by
   classical
   have hr (x : ℝ) : limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => (I * η) • G (x + I * η)) =
-      res ω W x := by
-    apply Filter.Tendsto.limUnder_eq
-    refine (tendsto_residue_sum ω W x).congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with η (hη : 0 < η)
-    rw [hG _ (by simpa using hη), Finset.smul_sum]
-    simp only [smul_smul]
+      res ω W x :=
+    (tendsto_residue_of_lehmann hG x).limUnder_eq
   let T := Finset.univ.image ω
   rw [spectralMoment, sum_smul_eq_sum_res f ω W (T := T) (fun k => by simp [T])]
   simp_rw [hr]

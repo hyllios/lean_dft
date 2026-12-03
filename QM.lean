@@ -38,6 +38,7 @@ import QM.Green.HubbardSigma2
 import QM.Green.Lehmann
 import QM.Green.LocalGreen
 import QM.Green.OneMode
+import QM.Green.Quasiparticle
 import QM.Green.RealTime
 import QM.Green.Representability
 import QM.Green.Residue
@@ -58,6 +59,7 @@ import QM.ManyBody.Fock
 import QM.ManyBody.Girardeau
 import QM.ManyBody.HartreeFock
 import QM.ManyBody.HartreeFockAufbau
+import QM.ManyBody.Koopmans
 import QM.ManyBody.ModeRotation
 import QM.ManyBody.NaturalOrbitals
 import QM.ManyBody.Number

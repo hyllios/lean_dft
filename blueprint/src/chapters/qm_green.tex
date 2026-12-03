@@ -699,6 +699,45 @@
   Adding the two terms and dividing by two gives $E_0$.
 \end{proof}
 
+\begin{theorem}[Koopmans' frozen-orbital energy differences]\label{thm:green-koopmans}
+  \lean{QM.ManyBody.pairForm_rankOne_self, QM.ManyBody.hfEnergy_add_smul_rankOne,
+    QM.ManyBody.koopmans_removal, QM.ManyBody.koopmans_addition}\leanok
+  \uses{thm:hf-aufbau}
+  With the other orbitals fixed, removing an occupied Fock eigenorbital of energy
+  $\varepsilon$ changes the Hartree--Fock energy by $-\varepsilon$.
+  Adding an empty eigenorbital changes it by $+\varepsilon$.
+\end{theorem}
+\begin{proof}\leanok
+  Write $P$ for the Slater density and $Q_u$ for the one-orbital projection. In the
+  quadratic expansion of $E_{\rm HF}(P+tQ_u)$, the direct and exchange self-interactions
+  cancel. The linear coefficient is the Fock expectation in $u$, hence $\varepsilon$.
+  Taking $t=-1$ for an occupied orbital and $t=1$ for an empty one gives projections
+  with traces $\operatorname{tr}P-1$ and $\operatorname{tr}P+1$, respectively.
+\end{proof}
+
+\begin{theorem}[Quasiparticle poles]\label{thm:green-quasiparticle}
+  \lean{QM.Green.IsPole, QM.Green.tendsto_residue_of_lehmann, QM.Green.isPole_iff_exists_weight,
+    QM.Green.isPole_greenEns_iff, QM.Green.dyson_mul_residue, QM.Green.isPole_iff_det_dyson_eq_zero,
+    QM.Green.isPole_greenFree_iff}\leanok
+  \uses{thm:green-sector,def:self-energy}
+  In a finite system a real energy $x$ is a pole of the retarded one-particle Green's
+  function precisely when some addition or removal transition at $x$ has nonzero weight.
+  Its residue $R_x=\lim_{\eta\downarrow 0}i\eta G(x+i\eta)$ sums all the weights at $x$.
+  If $\Sigma(x+i\eta)$ has a finite limit $S$, then
+  $(xI-h-S)R_x=0$, and $x$ is a pole precisely when $\det(xI-h-S)=0$.
+  For a free propagator the poles are exactly the eigenvalues of $h$.
+\end{theorem}
+\begin{proof}\leanok
+  In the finite Lehmann sum, multiplication by $i\eta$ at $z=x+i\eta$ selects the
+  weights at $x$. These are positive semidefinite, so their sum is nonzero if any one is.
+  Dyson's equation gives $G^{-1}\to xI-h-S$. Taking limits in
+  $G^{-1}(i\eta G)=i\eta I$ gives the kernel identity. At a pole the residue has a
+  nonzero column, so the determinant vanishes. If there is no pole, every summand of
+  nonzero weight has a finite boundary value. Taking limits in $G^{-1}G=I$ then gives
+  a right inverse for $xI-h-S$. In the free case each normalized eigenvector supplies
+  a nonzero spectral projection at its eigenvalue.
+\end{proof}
+
 \begin{theorem}[Fixed-interaction minimum principle for the exact Green's function]
   \label{thm:green-trial-energy}
   % Approved by Miguel 2026-12-03.
