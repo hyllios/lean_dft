@@ -215,7 +215,7 @@ Statements for C1–C3 are in the blueprint (Part III), approved 2026-11-26.
 - **Morning (Miguel, ~15 min):** pick 1–3 blueprint nodes; write or approve the *statements* (the one step that cannot be
   delegated: proofs are machine-checked, definitions and statements are not).
 - **Day (agents):** prove. Parallel agents work on independent nodes (one folder each, registered in `docs/LOCKS.md`);
-  builds on the shared host run with `LEAN_NUM_THREADS=16`.
+  coordinate shared-host builds and run Lean checks in sequence (see the [build instructions](../README.md#building)).
 - **Evening (Miguel, ~15 min):** read the statement diff, not the proof diff. Merge.
 - **Weekly:** refactor and deduplicate; upstream candidates (`ForMathlib` → Mathlib, `QM` → PhyslibAlpha).
 - **On each Physlib release:** bump the tag, rebuild, run all checks (`AGENTS.md` §6).

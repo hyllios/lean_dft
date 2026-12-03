@@ -369,8 +369,9 @@ CI also checks that `ForMathlib.lean`, `QM.lean` and `DFT.lean` import every mod
 a file, run `lake exe mk_all`. `scripts/ci/check_generated.sh` needs `sympy`.
 
 Requires the Lean toolchain in `lean-toolchain` (currently `v4.36.0`). Mathlib is the one pinned by Physlib
-(`lake-manifest.json`). On a shared machine, cap the build's parallelism, e.g. `LEAN_NUM_THREADS=16 lake build …`
-(Lake has no `-j`; without the cap it starts one job per core).
+(`lake-manifest.json`). On the shared host, budget four to eight cores across the build and run
+the Lean checks in sequence. For example, one active compiler with `LEAN_NUM_THREADS=4` uses a
+four-thread budget. Allow for each additional compiler when running jobs concurrently.
 
 ## Open directions
 
