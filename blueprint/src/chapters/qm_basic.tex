@@ -320,3 +320,28 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   lies inside, where its energy tends to $(2\pi k)^2$. The summable bound
   $e^{-16\beta k^2}$ gives the result by dominated convergence.
 \end{proof}
+
+\section{Five free fermions on the unit square torus}
+
+\begin{theorem}[First filled shell on the square torus]\label{thm:square-first-shell}
+  \lean{QM.ManyBody.Torus.Square.firstShell_groundEnergy, QM.ManyBody.Torus.Square.firstShell_fourier_eigenstate, QM.ManyBody.Torus.Square.firstShell_density}\leanok
+  For five spinless free fermions on the unit square torus with kinetic operator
+  $-\Delta$, occupy $(0,0)$, $(1,0)$, $(-1,0)$, $(0,1)$, and $(0,-1)$.
+  The normalized Slater determinant of these plane waves attains the minimum
+  energy $16\pi^2$. Its one-particle density equals five at every point.
+\end{theorem}
+\begin{proof}\leanok
+  Every five-mode occupation contains at least four nonzero momenta. For each of these,
+  $k_1^2+k_2^2\ge 1$, so every configuration has energy at least $16\pi^2$.
+  Summing this bound against squared amplitudes proves it for any normalized
+  finite-energy superposition. The stated occupation attains it. The Fourier
+  expansion of its position determinant contains only permutations of the occupied
+  momenta, all with the same kinetic eigenvalue.
+
+  Fix one particle at $x$. In the determinant expansion the $5!$ permutations give
+  distinct Fourier modes for the other four particles, since four assignments
+  determine the fifth. These modes are orthonormal, and the coefficient from the
+  fixed particle has modulus one before normalization. The integral of the squared
+  normalized determinant over the other positions is therefore $5!/5!=1$.
+  Multiplying by the particle number gives $\rho(x)=5$.
+\end{proof}

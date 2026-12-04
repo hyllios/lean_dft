@@ -1,12 +1,12 @@
 # Proposal: periodic systems (D8–D10, F2, F5)
 
-Status: **F5 complete, D8, D9 and F2 partly proved.** D10 is proposed. Statements need approval before Lean work.
+Status: **F5 complete, D8–D10 and F2 partly proved.** Statements need approval before Lean work.
 
 ## Items
 
 - **D8 🟡 Ground-state DFT on the ring.** One-particle density inversion is proved. The many-particle ensemble and noninteracting Kohn–Sham milestones are open.
 - **D9 🟡 Finite-temperature DFT on the ring.** The free one-particle partition function is finite and positive for every β > 0, and the normalized Gibbs density is identically one. [Free heat trace and density](../../QM/ManyBody/Torus/Ring/Thermal.lean)
-- **D10 ⬜ Proposed · Free fermions on higher-dimensional tori.** Use plane-wave occupations to compute the ground energy and density of a filled shell.
+- **D10 🟡 Free fermions on higher-dimensional tori.** On the unit square torus the five-mode filled shell has ground energy 16π² and density five everywhere. [Filled-shell theorem](../../QM/ManyBody/Torus/Square/FilledShell.lean)
 - **F2 🟡 Limits.** On an M-site ring of circumference one, the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed integer mode k as the mesh is refined. At fixed β > 0 the sum of all M Boltzmann weights also tends to the continuum heat trace. The thermodynamic limit and the HK and Kohn–Sham limits remain open. [Fixed-mode theorem](../../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Partition-function limit](../../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean)
 - **F5 ✅ Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, the ground energy is `4π² minₘ (m − φ)²` and has period one. Between crossings the probability current is `−E₀′(φ)/(2π)`. At a half-integer flux the two minimizing plane waves have unit density and currents `−2π` and `2π`. [Ground energy and persistent current](../../QM/ManyBody/Torus/Ring/Flux.lean)
 
@@ -18,4 +18,4 @@ Status: **F5 complete, D8, D9 and F2 partly proved.** D10 is proposed. Statement
 
 **D9 · Positive temperature.** The free one-particle case is proved in the Fourier basis. For the interacting canonical N-particle problem, the next steps are trace-class control for the interacting Gibbs operator, the thermal variational principle and uniqueness of the scalar potential modulo constants. Sutter et al. give the target density class and differentiability result. B4 supplies the finite-dimensional benchmark. [Thermal ring theorem](https://arxiv.org/abs/2508.07784) · [Finite Gibbs variational principle](../../QM/Finite/GibbsVariational.lean)
 
-**D10 · A periodic benchmark in two and three dimensions.** For spinless noninteracting fermions on the unit torus with volume one and zero scalar potential, fill all plane waves through a complete kinetic shell. Prove that the Slater determinant minimizes energy, that its energy is the sum of the occupied `4π²|k|²`, and that its density is the constant N. Treat open-shell degeneracy separately. The existing spectral construction supplies ingredients for extensions to nonzero interaction. [Periodic spectral resolution](../../DFT/Continuum/Torus/TimeDependent/Density/Spectral/Pilot.lean) · [Free fermions on the interval](../../DFT/Continuum/Line/GroundState/Free/Fermions.lean)
+**D10 · A periodic benchmark in two and three dimensions.** The first nontrivial square-torus shell is proved. For the general result, fill all plane waves through any complete kinetic shell on a unit-volume torus with zero scalar potential. Prove that the Slater determinant minimizes energy, that its energy is the sum of the occupied `4π²|k|²`, and that its density is the constant N. Treat open-shell degeneracy separately. The existing spectral construction supplies ingredients for extensions to nonzero interaction. [Periodic spectral resolution](../../DFT/Continuum/Torus/TimeDependent/Density/Spectral/Pilot.lean) · [Free fermions on the interval](../../DFT/Continuum/Line/GroundState/Free/Fermions.lean)

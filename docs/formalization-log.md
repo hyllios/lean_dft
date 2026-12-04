@@ -1092,3 +1092,4 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-04: Completed D8a. Reconstructed the scalar potential from a positive C² one-particle density on the unit ring and proved uniqueness up to a constant using the periodic H¹ ground-state identity.
 - 2026-12-04: Proved the D9 free one-particle heat trace converges for every β > 0 and the normalized Gibbs density equals one everywhere on the unit ring.
 - 2026-12-04: Proved the F2 continuum limit of the free one-particle partition function on the unit ring at every fixed positive inverse temperature.
+- 2026-12-04: Proved the D10 five-fermion benchmark on the unit square torus. The first filled shell attains ground energy 16π² and its normalized determinant has one-particle density five everywhere.

@@ -135,6 +135,7 @@ import QM.ManyBody.Torus.Ring.Translation
 import QM.ManyBody.Torus.SobolevRealExp
 import QM.ManyBody.Torus.SpectralResolvent
 import QM.ManyBody.Torus.SpinComponents
+import QM.ManyBody.Torus.Square.FilledShell
 import QM.ManyBody.Torus.VeeOp
 import QM.ManyBody.Torus.VeeOpN
 import QM.Schrodinger.Coulomb

@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-170 modules, 49550 lines.
+171 modules, 49806 lines.
 
 ### `QM/`
 
@@ -493,6 +493,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 125 | Continuum limit of the free-ring partition function |
 | `QM.ManyBody.Torus.Ring.Thermal` | 68 | Free one-particle Gibbs ensemble on the unit ring |
 | `QM.ManyBody.Torus.Ring.Translation` | 143 | Simultaneous translation of an interacting ring |
+
+### `QM/ManyBody/Torus/Square/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Torus.Square.FilledShell` | 256 | The first filled shell on the square unit torus |
 
 ### `QM/Schrodinger/`
 
@@ -1309,4 +1315,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 180403 lines of Lean.
+Total: 180659 lines of Lean.
