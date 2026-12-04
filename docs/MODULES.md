@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-165 modules, 48991 lines.
+167 modules, 49178 lines.
 
 ### `QM/`
 
@@ -361,6 +361,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.Lehmann` | 280 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
 | `QM.Green.Matsubara` | 137 | Matsubara values of the retarded Green's function |
+| `QM.Green.MatsubaraSamples` | 90 | Recovering residues from finite Matsubara data |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
 | `QM.Green.QuarticMoments` | 187 | Even moments of the zero-dimensional quartic model |
 | `QM.Green.Quasiparticle` | 158 | Quasiparticle poles of the retarded Green's function |
@@ -386,6 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.TwoMode.Complete` | 371 | The complete N-representable set of two modes |
 | `QM.Green.TwoMode.Ensemble` | 241 | Two modes: what representability allows a self-energy to do |
 | `QM.Green.TwoMode.FixedU` | 559 | Two modes at fixed `U`: the complete V-representable sets |
+| `QM.Green.TwoMode.MatsubaraFit` | 97 | A five-sample test for a three-pole Hubbard-atom fit |
 | `QM.Green.TwoMode.Spectrum` | 760 | Green functions and self-energies of the Hubbard atom |
 
 ### `QM/ManyBody/`
@@ -1298,4 +1300,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 179566 lines of Lean.
+Total: 179753 lines of Lean.

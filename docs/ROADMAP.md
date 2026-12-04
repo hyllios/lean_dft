@@ -10,7 +10,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 |---|---|---|---|
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
-| [C · Green’s functions](#track-c) | C1–C4 | C5 perturbation theory, C7 representability | C6 two-particle response, C8 reconstruction from Matsubara data |
+| [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1–D3, D8–D10 periodic systems |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | F5 ring flux |
@@ -56,9 +56,6 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
   convexity of `E(N)`, which is false in general (`numerics/green/green_fixed_w_gap.py`).
   The numerical search has found no counterexample to gapless uniqueness.
   [Paper-to-Lean guide](papers/green-representability.md)
-- **C8 ⬜ Reconstruction from imaginary-frequency data.** For a scalar finite-pole Green’s function with known distinct
-  poles, show that enough Matsubara samples determine the residues. Then reject unphysical fits on the Hubbard atom
-  with C7’s tests. [Research ideas](proposals/new-paper-ideas-2026-11.md)
 
 <a id="track-d"></a>
 
@@ -114,6 +111,7 @@ Mermin–Wagner and Kohn–Luttinger. Start with G1. [Plan](proposals/supercondu
 | A | A1 states and Born rule (Physlib bridge) · A2 evolution, adiabatic theorem · A3 Schmidt · A4 spins, angular momentum, 3j/6j/9j, spherical harmonics · A5 Slater determinants · A6 Kato cusps, Kato’s theorem, Steiner’s density cusp · A7 Jacobi matrices, Sturm–Liouville, Courant | `QM/Finite`, `QM/AngularMomentum`, `QM/Schrodinger`, `ForMathlib/Analysis/SturmLiouville` |
 | B | B1 Fock space and CAR · B2 RDMs and N-representability · B3 Wick, Hartree–Fock, Lieb’s principle, no unfilled shells · B4 Gibbs states, KMS, Gibbs variational principle · B5 Borland–Dennis, pinning and quasipinning | `QM/ManyBody`, `QM/Finite`, `QM/Green/GibbsState` |
 | C | C1 retarded, advanced, greater, lesser and time-ordered functions · C2 self-energy and moments · C3 Galitskii–Migdal, Koopmans, quasiparticle poles · C4 Matsubara formalism · C7 parts: one- and two-mode representability, fixed-interaction uniqueness, thermal uniqueness, stability and round-trip test, quartic moments | `QM/Green`, [paper guide](papers/green-representability.md) |
+| C8 | Exact Matsubara samples determine residues at known poles. Five positive frequencies exclude a positive three-pole fit for either diagonal of the one-particle Hubbard atom. | [Residue uniqueness](../QM/Green/MatsubaraSamples.lean) · [Hubbard exclusion](../QM/Green/TwoMode/MatsubaraFit.lean) |
 | D | D0 lattice and line DFT · D4 unified scope framework (Schilling et al.) · D5 Neumann walls and H⁻¹ potentials (Corso) · D6 torus TDDFT inverse problem · D7 ring current representability (D6–D7: Stefano Pittalis) | `DFT` |
 | E | E1–E2 unbounded spectral theorem and Stone, upstream in PhyslibAlpha · E3 Hardy, Kato–Rellich, Coulomb and molecular self-adjointness | `ForMathlib/Analysis/Hardy`, `QM/Schrodinger` |
 | F | F3 ensemble-only densities: criteria and the triangle, four-site and cuboctahedron examples | `DFT/Lattice/Degeneracy`, blueprint `unified` |

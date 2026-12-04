@@ -141,6 +141,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.isPole_iff_det_dyson_eq_zero` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
 | `QM.Finite.tendsto_sum_matsubaraTransform` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
 | `QM.Green.matsubaraTransform_eq_greenState` | [QM/Green/Matsubara.lean](../QM/Green/Matsubara.lean) |
+| `QM.Green.residues_eq_of_fermionFreq_samples` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |
+| `QM.Green.exists_fermionFreq_diagonal_ne_three_pole_fit` | [QM/Green/TwoMode/MatsubaraFit.lean](../QM/Green/TwoMode/MatsubaraFit.lean) |
 | `QM.Green.thermal_round_trip` | [QM/Green/ThermalStability.lean](../QM/Green/ThermalStability.lean) |
 | `QM.Green.thermal_inverse_stability` | [QM/Green/ThermalStability.lean](../QM/Green/ThermalStability.lean) |
 | `QM.Green.isLeast_trialEnergy` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |

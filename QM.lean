@@ -40,6 +40,7 @@ import QM.Green.HubbardSigma2
 import QM.Green.Lehmann
 import QM.Green.LocalGreen
 import QM.Green.Matsubara
+import QM.Green.MatsubaraSamples
 import QM.Green.OneMode
 import QM.Green.QuarticMoments
 import QM.Green.Quasiparticle
@@ -57,6 +58,7 @@ import QM.Green.TwoMode.Branches
 import QM.Green.TwoMode.Complete
 import QM.Green.TwoMode.Ensemble
 import QM.Green.TwoMode.FixedU
+import QM.Green.TwoMode.MatsubaraFit
 import QM.Green.TwoMode.Spectrum
 import QM.Green.Uniqueness
 import QM.Green.Vacuum
