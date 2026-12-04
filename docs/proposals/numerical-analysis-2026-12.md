@@ -1,0 +1,49 @@
+# Proposal: numerical analysis of electronic structure (N1–N3)
+
+**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
+(AGENTS §4).
+
+Formal results about the algorithms that electronic-structure codes run are rare. These items bring the repository
+closer to code developers. N1–N2 are finite-dimensional (`QM/ManyBody/SCF` and `QM/Finite/Galerkin`, both new). N3 uses
+the Kato cusp results in `QM/Schrodinger/Kato`.
+
+| ID | Topic | First Lean milestone |
+|---|---|---|
+| N1 | SCF convergence | Roothaan iterations converge or oscillate between two states. ODA converges. |
+| N2 | Galerkin eigenvalue bounds | Monotone Ritz values, quadratic error, Temple and Kato lower bounds |
+| N3 ★ | Basis convergence from the cusp | Plane-wave coefficient decay and cutoff convergence rate |
+
+## Draft statements
+
+- **N1 · SCF convergence.** Work with Hartree–Fock in the density-matrix form of B3, `E(D) = tr(hD) + ½ tr(G(D)D)`
+  on rank-`N` orthogonal projectors `D`, with `V` positive semidefinite. The Roothaan map sends `D` to the aufbau
+  projector of the Fock matrix `F(D) = h + G(D)`, and needs a uniform gap between the `N`th and `(N+1)`th eigenvalues
+  along the iteration. Under that gap hypothesis, the functional `E(D, D') = tr(hD) + tr(hD') + tr(G(D)D')` decreases
+  along the sequence `(D_k, D_{k+1})`. Hence the even and odd subsequences each converge to critical points, and either
+  the sequence converges or it oscillates between two states (Cancès–Le Bris). The optimal damping algorithm (ODA),
+  which minimizes `E` on the segment between `D_k` and the Roothaan step, decreases `E` monotonically and its limit
+  points are Hartree–Fock critical points. The aufbau and no-unfilled-shell results of B3 supply the projector step.
+- **N2 · Galerkin bounds.** For a Hermitian `H` on a finite-dimensional space and subspaces `V₁ ⊆ V₂`, the `k`th Ritz
+  value on `V₂` is at most the one on `V₁` and at least the `k`th eigenvalue (Cauchy interlacing, of which the Jacobi
+  case is in `ForMathlib/LinearAlgebra/Matrix/Jacobi.lean`). If `ψ` is a normalized eigenvector with eigenvalue `λ`
+  and `V` a subspace, the Ritz value `λ_V` satisfies `0 ≤ λ_V - λ ≤ C dist(ψ, V)²`, with `C` explicit in the spread of
+  the spectrum. Temple's inequality gives the certified lower bound `λ₁ ≥ ⟨H⟩ - (⟨H²⟩ - ⟨H⟩²)/(λ₂' - ⟨H⟩)` for any
+  `λ₂'` with `⟨H⟩ < λ₂' ≤ λ₂`. Kato's bound gives the corresponding two-sided enclosure.
+- **N3 ★ · Cusp and basis convergence.** On a periodic cell with one nucleus, a density of the form
+  `ρ(r) = ρ(0)(1 - 2Z|r|) + O(|r|²)` near the nucleus, smooth elsewhere, has Fourier coefficients with
+  `ρ̂(k) = 16π Z ρ(0) |k|⁻⁴ + o(|k|⁻⁴)` (convention `ρ̂(k) = ∫ e^{-ik·r} ρ`). An orbital with the same cusp has
+  coefficients of order `|k|⁻⁴`, so truncating its plane-wave expansion at cutoff `K` leaves a kinetic-energy error of
+  order `K⁻³`. The hydrogen ground state `e^{-Zr}` gives the model computation. The norms and the error term need
+  checking before the statement is final. The longer-term target is Hill's partial-wave rate for the helium
+  second-order energy. It would give the first formal proof of a basis-set convergence rate that quantum chemists use for extrapolation.
+
+## Order of work
+
+N2 (short, useful for certified numerics) → N1 → N3. N1 could become a short paper.
+
+## References
+
+- E. Cancès and C. Le Bris, ESAIM M2AN 34, 749 (2000). Int. J. Quantum Chem. 79, 82 (2000).
+- A. Levitt, ESAIM M2AN 46, 1321 (2012).
+- G. Temple, Proc. R. Soc. A 119, 276 (1928). T. Kato, J. Phys. Soc. Jpn. 4, 334 (1949).
+- R. N. Hill, J. Chem. Phys. 83, 1173 (1985). W. Kutzelnigg, Theor. Chim. Acta 68, 445 (1985).

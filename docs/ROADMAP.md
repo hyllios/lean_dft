@@ -12,9 +12,16 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C6 two-particle response, C8 | C5 perturbation theory, C7 representability | |
 | [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D3 quasi-free states, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
-| [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5, E6 |
+| [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5 stability of matter, E6, E7 relativistic |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
+| [H · Wavefunction methods](#track-h) | | | H1–H6 |
+| [I · Exact constraints of DFT](#track-i) | | | I1–I5 |
+| [J · Bands and topology](#track-j) | | | J1–J4 |
+| [K · Exact lattice-model results](#track-k) | | | K1–K4 |
+| [L · Response and correlation energies](#track-l) | | | L1–L4 |
+| [M · Molecules and symmetry](#track-m) | | | M1–M4 |
+| [N · Numerical analysis](#track-n) | | | N1–N3 |
 
 ## Next
 
@@ -23,6 +30,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
 | 3 | **In parallel** | Derive the F1 screened coefficient from the polarization integrals and offer E3 to Physlib. |
+| 4 | **New tracks H–N** | Miguel approves draft statements, in the proposed order L1–L2, H1–H4, J1–J2, K1, then N1 and I1. Each track has a proposal with draft statements. |
 
 ## Open work by track
 
@@ -85,8 +93,9 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
   than $N-1$ gives strict binding and a normalized ground state with the density cusp at each
   distinct nucleus. Every min–max level gives the corresponding bound eigenvalue with multiplicity,
   or the sector ionization threshold once those levels are exhausted. [Fermionic HVZ](../QM/Schrodinger/HVZ/FermionicUpper.lean) · [Binding](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Min–max](../QM/Schrodinger/HVZ/MolecularMinMax.lean)
-- **E5 ⬜** Lieb–Thirring, Lieb–Oxford and Thomas–Fermi.
+- **E5 ⬜** Lieb–Thirring (Rumin's proof), Thomas–Fermi with Teller's theorem, and Lieb–Oxford. [Proposal](proposals/continuum-mean-field-2026-12.md)
 - **E6 ⬜** Integration on spheres in ℝ³ for semiclassical exchange. Upstream target: Mathlib.
+- **E7 ⬜** Dirac–Coulomb self-adjointness and the order-1/c² Pauli reduction. [Proposal](proposals/continuum-mean-field-2026-12.md)
 
 <a id="track-f"></a>
 
@@ -111,6 +120,55 @@ Keep at least one research-scale problem active.
 - **G3 ✅ Minimal coupling.** Local site phases unitarily conjugate the finite lattice Peierls Hamiltonian, preserving its spectrum and the phase around every closed walk. On the unit ring, a periodic real C¹ phase preserves the many-body H¹ domain and the magnetic kinetic form under the shift A ↦ A + χ′. [Lattice proof](../QM/Finite/Peierls.lean) · [Ring proof](../QM/ManyBody/Torus/Ring/MagneticForm.lean)
 - **G4 🟡 Adiabatic time scales.** Along a prescribed nuclear path with a uniformly gapped electronic eigenspace, the probability of leaving the band at the final time is at most `C/T²` for traversal time `T > 0`. The bound holds uniformly over normalized initial band states. The coupled Born–Oppenheimer dynamics remain open. [Leakage theorem](../QM/Finite/Adiabatic.lean)
 - **G5–G8 ⬜** Migdal, Eliashberg, Mermin–Wagner and Kohn–Luttinger. [Plan](proposals/superconductivity-2026-12.md)
+
+<a id="track-h"></a>
+
+### H. Wavefunction methods (proposed 2026-12-04)
+
+Slater–Condon rules, Brillouin's theorem, the coupled-cluster exponential ansatz and its equivalence with full CI, size
+consistency, MP2, and the Kohn–Luttinger anomaly at zero temperature (H6, research-scale). [Proposal](proposals/wavefunction-methods-2026-12.md)
+
+<a id="track-i"></a>
+
+### I. Exact constraints of DFT (proposed 2026-12-04)
+
+Janak's theorem and the derivative discontinuity, signs of the correlation components, spin scaling of exchange,
+uniform coordinate scaling, and the von Weizsäcker bound. [Proposal](proposals/exact-constraints-2026-12.md)
+
+<a id="track-j"></a>
+
+### J. Band theory, nearsightedness and topology (proposed 2026-12-04)
+
+Bloch's theorem and supercell–k-grid equivalence, size-independent exponential decay of gapped density matrices,
+integrality of the lattice Chern number, and the Berry-phase polarization. [Proposal](proposals/bands-topology-2026-12.md)
+
+<a id="track-k"></a>
+
+### K. Exact results for lattice models (proposed 2026-12-04)
+
+Lieb's theorem for the half-filled Hubbard model (K1, research-scale), Nagaoka's theorem, the Marshall sign rule and
+lattice Lieb–Mattis, and the exact functional of the Hubbard dimer. [Proposal](proposals/lattice-models-2026-12.md)
+
+<a id="track-l"></a>
+
+### L. Response theory and correlation energies (proposed 2026-12-04)
+
+The ACFD formula on the lattice, RPA as ring coupled cluster, Casida's equations with Thouless stability, and the open
+Sham–Schlüter (D2) and Luttinger–Ward (C5) items. [Proposal](proposals/response-correlation-2026-12.md)
+
+<a id="track-m"></a>
+
+### M. Molecules and symmetry (proposed 2026-12-04)
+
+Kramers degeneracy, the non-crossing rule and conical intersections, Hellmann–Feynman forces, and the virial
+theorem. [Proposal](proposals/molecules-2026-12.md)
+
+<a id="track-n"></a>
+
+### N. Numerical analysis of electronic structure (proposed 2026-12-04)
+
+Convergence of Roothaan and ODA iterations, Galerkin and Temple eigenvalue bounds, and basis-set convergence rates
+from the Kato cusp (N3, research-scale). [Proposal](proposals/numerical-analysis-2026-12.md)
 
 ## Completed
 
