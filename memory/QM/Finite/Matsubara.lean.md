@@ -1,7 +1,7 @@
 # memory: QM/Finite/Matsubara.lean
 
 ## Purpose
-Implements the finite-dimensional Matsubara (imaginary-time) formalism (roadmap C4, `SPEC.md` §2–§5) in namespace `QM` for any Hermitian matrix `K : Matrix d d ℂ`, inverse temperature `β : ℝ`, and arbitrary statistics factor `ζ : ℂ`.
+Implements the finite-dimensional Matsubara (imaginary-time) formalism (roadmap C4, `SPEC.md` §2–§5) in namespace `QM.Finite` for any Hermitian matrix `K : Matrix d d ℂ`, inverse temperature `β : ℝ`, and arbitrary statistics factor `ζ : ℂ`.
 - Verbatim definitions (checked by `rfl`): `heisIm`, `matsubaraGreen`, `matsubaraTransform`, `fermionFreq`, `bosonFreq`.
 - M1–M3: `heisIm_eq_exp`, `heisIm_zero`, `heisIm_add`, `matsubaraGreen_sub_beta`, `tendsto_matsubaraGreen_nhdsLT_zero`, `matsubaraGreen_zero`, `tendsto_matsubaraGreen_jump`, `cexp_fermionFreq`, `cexp_bosonFreq`, `fermionFreq_ne_zero`, `fermionFreq_neg_sub_one`, `bosonFreq_neg`.
 - M4–M5: `matsubaraTransform_eq_sum` (Lehmann form for `ω ≠ 0` with `e^{iωβ} = ζ`), `tendsto_mul_matsubaraTransform` (`iω G(iω) → ⟨AB⟩ - ζ⟨BA⟩`).
@@ -12,6 +12,7 @@ Implements the finite-dimensional Matsubara (imaginary-time) formalism (roadmap 
 - Equal-time convention: `G(0)` uses the `0 ≤ τ` branch (`-⟨AB⟩`), so `G(0) - G(0⁻) = -(⟨AB⟩ - ζ⟨BA⟩)`.
 - No `[Nonempty d]` hypothesis: `prob_balance` and detailed balance hold even when `Z = 0`.
 - Matsubara sums use symmetric partial sums `Finset.Ico (-(N : ℤ)) N` (pairing `ω_n` and `ω_{-n-1} = -ω_n`) without a convergence factor `e^{iω_n 0⁺}`, yielding `f(ε) - 1/2`.
+- Namespace follows the folder (`QM.Finite`, per `docs/ARCHITECTURE.md` and `docs/AGENTS.md` §5); no deprecation aliases exist under bare `QM`.
 - Layering: lives in `QM/Finite`; imports `ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent` and `QM.Finite.GibbsVariational`; must never import `QM/ManyBody` or `QM/Green`.
 
 ## Decisions & Reasons
