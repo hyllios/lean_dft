@@ -1108,3 +1108,4 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-04: Extended G2 to the full ordered-pair 2-RDM. Its normalized antisymmetric staggered mode has eigenvalue $2m(L-m+1)/L$ and a positive eigenvalue per site at interior filling.
 - 2026-12-04: Proved the lattice part of G3. Local phase rotations unitarily conjugate Peierls hopping, preserve its spectrum, and leave the product of link phases on every closed walk invariant.
 - 2026-12-04: Completed G3 on the unit ring. A periodic C¹ phase preserves the H¹ form domain, intertwines each particle’s magnetic momentum, and preserves the kinetic form for continuous real vector potentials.
+- 2026-12-04: Proved the first G4 milestone. For a prescribed nuclear path traversed in time T, the electronic transition probability out of a uniformly gapped band at the final time is bounded by C/T², uniformly over normalized initial band states.

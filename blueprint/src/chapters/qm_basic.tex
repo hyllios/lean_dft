@@ -157,6 +157,24 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   operators, so $X$ is $C^1$ near $[0,1]$ and $\sup\|X'\|$ is finite by compactness.
 \end{proof}
 
+\begin{corollary}[Electronic transition probability along a prescribed nuclear path]\label{cor:electronic-transition-probability}
+  \lean{QM.Finite.adiabatic_transition_probability}\leanok
+  \uses{thm:adiabatic}
+  Fix a nuclear trajectory $R(s)$ such that $s\mapsto H(R(s))$, its eigenvalue $E(s)$,
+  and its orthogonal eigenprojection $P(s)$ satisfy the smoothness and gap hypotheses of
+  Theorem~\ref{thm:adiabatic}. For traversal time $T>0$, let $V_T(0)=I$ and
+  $i\dot V_T(t)=H(R(t/T))V_T(t)$ on $[0,T]$. There is a constant $C\geq 0$ such that
+  for every $T>0$ and every unit vector $\psi$ with $P(0)\psi=\psi$,
+  \[
+    \|(I-P(1))V_T(T)\psi\|^2\leq C/T^2.
+  \]
+\end{corollary}
+\begin{proof}\leanok
+  Set $U(s)=V_T(Ts)$. The chain rule gives $iT^{-1}U'(s)=H(R(s))U(s)$.
+  The adiabatic theorem bounds $\|(I-P(1))U(1)P(0)\|$ by $K/T$ with $K$ fixed by
+  the path and band. Apply the operator to $\psi$ and square to take $C=K^2$.
+\end{proof}
+
 \begin{theorem}[Smooth eigenprojections]\label{thm:riesz}
   \lean{QM.Finite.ketbra, QM.Finite.ring_inverse_sub_eq_sum, QM.Finite.starProjection_ker_eq_sum, QM.Finite.integral_sub_inv_eq,
     QM.Finite.circleIntegral_resolvent, QM.Finite.riesz_formula, QM.Finite.eigenprojection_gap, QM.Finite.eigenproj,

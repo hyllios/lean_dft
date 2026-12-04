@@ -14,7 +14,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D3 quasi-free states, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
-| [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | | G4–G8 |
+| [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
 
 ## Next
 
@@ -98,7 +98,8 @@ Keep at least one research-scale problem active.
 ### G. Superconductivity and electron–phonon theory
 
 - **G3 ✅ Minimal coupling.** Local site phases unitarily conjugate the finite lattice Peierls Hamiltonian, preserving its spectrum and the phase around every closed walk. On the unit ring, a periodic real C¹ phase preserves the many-body H¹ domain and the magnetic kinetic form under the shift A ↦ A + χ′. [Lattice proof](../QM/Finite/Peierls.lean) · [Ring proof](../QM/ManyBody/Torus/Ring/MagneticForm.lean)
-- **G4–G8 ⬜** Adiabatic time scales, Migdal, Eliashberg, Mermin–Wagner and Kohn–Luttinger. [Plan](proposals/superconductivity-2026-12.md)
+- **G4 🟡 Adiabatic time scales.** Along a prescribed nuclear path with a uniformly gapped electronic eigenspace, the probability of leaving the band at the final time is at most `C/T²` for traversal time `T > 0`. The bound holds uniformly over normalized initial band states. The coupled Born–Oppenheimer dynamics remain open. [Leakage theorem](../QM/Finite/Adiabatic.lean)
+- **G5–G8 ⬜** Migdal, Eliashberg, Mermin–Wagner and Kohn–Luttinger. [Plan](proposals/superconductivity-2026-12.md)
 
 ## Completed
 

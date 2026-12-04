@@ -143,6 +143,12 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Klyachko.pureFermionCriterion_one_fermion` | [QM/ManyBody/Klyachko/OneFermionCriterion.lean](../QM/ManyBody/Klyachko/OneFermionCriterion.lean) |
 | `QM.ManyBody.Klyachko.pureFermionCriterion_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionNecessity.lean](../QM/ManyBody/Klyachko/TwoFermionNecessity.lean) |
 
+## Electronic transition probability along a prescribed nuclear path
+
+| Declaration | Source file |
+|---|---|
+| `QM.Finite.adiabatic_transition_probability` | [QM/Finite/Adiabatic.lean](../QM/Finite/Adiabatic.lean) |
+
 ## Minimal coupling on a lattice and on the ring
 
 | Declaration | Source file |

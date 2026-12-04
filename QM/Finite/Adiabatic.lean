@@ -20,6 +20,8 @@ eigenvalue `E(s)` with eigenprojection `P(s)` and a gap `g`, the reduced resolve
 * `adiabatic_estimate`, `adiabatic_leakage`: the estimate along the propagator.
 * `adiabatic` (**adiabatic theorem**): `‖(1 - P(1)) U_ε(1) P(0)‖ ≤ C ε` for a gapped eigenvalue with
   a `C²` eigenprojection.
+* `adiabatic_transition_probability`: the probability of leaving the electronic eigenspace at
+  the end of a prescribed nuclear path traversed in time `T` is bounded by `C / T²`.
 -/
 
 namespace QM.Finite
@@ -331,6 +333,47 @@ theorem adiabatic {H P : ℝ → E →L[ℂ] E} {Ev : ℝ → ℝ} (hH : ContDif
     (fun s _ => (hHP s).trans (hPH s).symm) hHX hKb (hproj 0)
   rw [mul_comm] at h
   exact h
+
+omit [CompleteSpace E] [FiniteDimensional ℂ E] in
+/-- Changing from physical time `t` to path parameter `s = t/T` gives the propagator
+with adiabatic parameter `1/T`. -/
+private theorem rescale_propagator {H V : ℝ → E →L[ℂ] E} {T : ℝ} (hT : 0 < T)
+    (hV0 : V 0 = 1) (hV : ∀ t ∈ Icc 0 T,
+      HasDerivWithinAt V (((-I) • H (t / T)) * V t) (Icc 0 T) t) :
+    IsPropagator H T⁻¹ (fun s => V (T * s)) := by
+  refine ⟨by simpa using hV0, fun s hs => ?_⟩
+  have maps : MapsTo (fun u => T * u) (Icc 0 1) (Icc 0 T) := fun u hu =>
+    ⟨mul_nonneg hT.le hu.1, by simpa using mul_le_mul_of_nonneg_left hu.2 hT.le⟩
+  have dtime : HasDerivAt (fun u : ℝ => T * u) T s := by
+    simpa using (hasDerivAt_id s).const_mul T
+  have hd := (hV _ (maps hs)).scomp s dtime.hasDerivWithinAt maps
+  change HasDerivWithinAt (fun u => V (T * u)) _ _ _ at hd
+  rw [mul_div_cancel_left₀ s hT.ne', ← Complex.coe_smul T, ← smul_mul_assoc,
+    smul_smul] at hd
+  simpa [div_eq_mul_inv, mul_comm, neg_smul] using hd
+
+/-- Along a prescribed nuclear trajectory `R`, every normalized state in the initial
+electronic eigenspace has probability at most `C / T²` of leaving the band at time `T`.
+The physical propagator evolves under `H (R (t / T))` on `[0,T]`. -/
+theorem adiabatic_transition_probability {Q : Type*} (R : ℝ → Q) (H : Q → E →L[ℂ] E)
+    {P : ℝ → E →L[ℂ] E} {Ev : ℝ → ℝ} (hH : ContDiff ℝ 1 (H ∘ R))
+    (hsa : ∀ s, IsSelfAdjoint (H (R s))) (hEv : ContDiff ℝ 1 Ev)
+    (hP : ContDiff ℝ 2 P) (hproj : ∀ s, IsStarProjection (P s))
+    (hHP : ∀ s, H (R s) * P s = (Ev s : ℂ) • P s) {g : ℝ} (hg : 0 < g)
+    (hgap : ∀ s ∈ Icc (0 : ℝ) 1, ∀ v, P s v = 0 →
+      g * ‖v‖ ≤ ‖(H (R s) - (Ev s : ℂ) • 1) v‖) :
+    ∃ C ≥ 0, ∀ T > 0, ∀ V : ℝ → E →L[ℂ] E, V 0 = 1 →
+      (∀ t ∈ Icc 0 T, HasDerivWithinAt V (((-I) • H (R (t / T))) * V t) (Icc 0 T) t) →
+      ∀ ψ : E, ‖ψ‖ = 1 → P 0 ψ = ψ → ‖(1 - P 1) (V T ψ)‖ ^ 2 ≤ C / T ^ 2 := by
+  obtain ⟨K, hK⟩ := adiabatic hH hsa hEv hP hproj hHP hg hgap
+  refine ⟨K ^ 2, sq_nonneg _, fun T hT V hV0 hV ψ hnorm hband => ?_⟩
+  have bound := hK T⁻¹ (inv_pos.mpr hT) _ (rescale_propagator (H := H ∘ R) hT hV0 hV)
+  rw [mul_one] at bound
+  have applied := ((1 - P 1) * V T * P 0).le_opNorm ψ
+  rw [hnorm, mul_one] at applied
+  change ‖(1 - P 1) (V T (P 0 ψ))‖ ≤ _ at applied
+  rw [hband] at applied
+  simpa [div_eq_mul_inv, mul_pow] using pow_le_pow_left₀ (norm_nonneg _) (applied.trans bound) 2
 
 end Estimate
 
