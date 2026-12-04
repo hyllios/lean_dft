@@ -3,6 +3,7 @@ import ForMathlib.Algebra.MvPolynomial.DividedDifferenceExpr
 import ForMathlib.Algebra.MvPolynomial.DominantSchubert
 import ForMathlib.Algebra.MvPolynomial.Fischer
 import ForMathlib.Algebra.MvPolynomial.Harmonic
+import ForMathlib.Algebra.MvPolynomial.OrthogonalSubstitution
 import ForMathlib.Algebra.MvPolynomial.PairShuffle
 import ForMathlib.Algebra.MvPolynomial.RationalFunctions
 import ForMathlib.Algebra.MvPolynomial.SchubertVanishing

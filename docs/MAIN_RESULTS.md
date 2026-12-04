@@ -166,6 +166,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `ForMathlib.assocLegendre_rodrigues` | [ForMathlib/Analysis/SpecialFunctions/Legendre.lean](../ForMathlib/Analysis/SpecialFunctions/Legendre.lean) |
 | `ForMathlib.integral_pow_xy_toSphere` | [ForMathlib/Analysis/SphereIntegral.lean](../ForMathlib/Analysis/SphereIntegral.lean) |
 | `ForMathlib.toSphere_univ_euclidean_fin_three` | [ForMathlib/Analysis/SphereIntegral.lean](../ForMathlib/Analysis/SphereIntegral.lean) |
+| `QM.AngularMomentum.SphericalHarmonics.Ylm_addition` | [QM/AngularMomentum/SphericalHarmonics/Addition.lean](../QM/AngularMomentum/SphericalHarmonics/Addition.lean) |
 | `QM.AngularMomentum.SphericalHarmonics.Ylm_hilbertBasis` | [QM/AngularMomentum/SphericalHarmonics/Completeness.lean](../QM/AngularMomentum/SphericalHarmonics/Completeness.lean) |
 | `QM.AngularMomentum.SphericalHarmonics.Ylm_orthonormal` | [QM/AngularMomentum/SphericalHarmonics/Explicit.lean](../QM/AngularMomentum/SphericalHarmonics/Explicit.lean) |
 | `QM.AngularMomentum.SphericalHarmonics.Ylm_spherical` | [QM/AngularMomentum/SphericalHarmonics/Explicit.lean](../QM/AngularMomentum/SphericalHarmonics/Explicit.lean) |

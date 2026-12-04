@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-136 modules, 27010 lines.
+137 modules, 27089 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -16,6 +16,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Algebra.MvPolynomial.DominantSchubert` | 256 | Monomial Schubert polynomials for dominant permutations |
 | `ForMathlib.Algebra.MvPolynomial.Fischer` | 273 | Fischer decomposition of homogeneous polynomials in three variables |
 | `ForMathlib.Algebra.MvPolynomial.Harmonic` | 198 | Harmonic polynomials |
+| `ForMathlib.Algebra.MvPolynomial.OrthogonalSubstitution` | 68 | Orthogonal changes of variables for harmonic polynomials |
 | `ForMathlib.Algebra.MvPolynomial.PairShuffle` | 267 | Divided differences for the staircase shuffle |
 | `ForMathlib.Algebra.MvPolynomial.RationalFunctions` | 148 | Rational functions on generic points and simultaneous non-vanishing |
 | `ForMathlib.Algebra.MvPolynomial.SchubertVanishing` | 108 | Vanishing of Schubert polynomials and their divided differences |
@@ -175,7 +176,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Analysis.SpecialFunctions.Boltzmann` | 155 | Boltzmann weights: the classical Gibbs inequality and the zero-temperature limit |
 | `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 675 | Elementary real and complex inequalities |
-| `ForMathlib.Analysis.SpecialFunctions.Legendre` | 301 | Associated Legendre functions (Rodrigues formula, Condon–Shortley phase) |
+| `ForMathlib.Analysis.SpecialFunctions.Legendre` | 312 | Associated Legendre functions (Rodrigues formula, Condon–Shortley phase) |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
 
@@ -290,7 +291,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-160 modules, 48184 lines.
+161 modules, 48373 lines.
 
 ### `QM/`
 
@@ -320,6 +321,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.AngularMomentum.SphericalHarmonics.Addition` | 189 | Addition theorem for spherical harmonics |
 | `QM.AngularMomentum.SphericalHarmonics.Completeness` | 289 | Completeness of the spherical harmonics in `L²(S², σ)` |
 | `QM.AngularMomentum.SphericalHarmonics.Explicit` | 980 | Explicit spherical harmonics `Y_{l,m}` (Condon–Shortley phase) |
 | `QM.AngularMomentum.SphericalHarmonics.Orthogonality` | 226 | `L²(S², σ)` orthogonality of spherical harmonics |
@@ -1250,4 +1252,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 175845 lines of Lean.
+Total: 176113 lines of Lean.

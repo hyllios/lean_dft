@@ -86,7 +86,7 @@ theorem orthonormal_YlmL2 : Orthonormal ℂ YlmL2 := by
 /-! ### Algebraic span via the Fischer decomposition -/
 
 /-- For each degree `l`, `{ Ylm l m | |m| ≤ l }` spans `harmonic l`. -/
-private lemma harmonic_le_span_Ylm (l : ℕ) :
+lemma harmonic_le_span_Ylm (l : ℕ) :
     harmonic l ≤ Submodule.span ℂ (Set.range fun m : { m : ℤ // |m| ≤ (l : ℤ) } => Ylm l m.1) := by
   let e : { m : ℤ // |m| ≤ (l : ℤ) } ≃ Fin (2 * l + 1) :=
     { toFun := fun m => ⟨(m.1 + l).toNat, by have := abs_le.mp m.2; omega⟩

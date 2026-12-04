@@ -403,3 +403,23 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
   form a point-separating $*$-subalgebra of $C(S^2,\mathbb C)$, hence dense by complex Stone--Weierstrass, and
   $C(S^2,\mathbb C)$ is dense in $L^2(S^2,\sigma)$.
 \end{proof}
+
+\begin{theorem}[Spherical harmonic addition theorem]\label{thm:ylm-addition}
+  \lean{QM.AngularMomentum.SphericalHarmonics.Ylm_addition}\leanok
+  \uses{thm:ylm-explicit, thm:ylm-completeness}
+  For every $l\geq0$ and all $u,v\in S^2$,
+  \[
+    \sum_{m=-l}^l Y_l^m(u)\overline{Y_l^m(v)}
+      = \frac{2l+1}{4\pi}\,P_l(u\cdot v),
+  \]
+  where $P_l=P_l^0$ is the Legendre polynomial with $P_l(1)=1$.
+\end{theorem}
+\begin{proof}\leanok
+  Write $K_l(u,v)$ for the sum on the left. Orthonormality and spanning in degree $l$ give
+  $\int_{S^2}\overline{K_l(w,v)}p(w)\,d\sigma(w)=p(v)$ for every degree-$l$ harmonic $p$.
+  Orthogonal substitutions preserve homogeneity and the Laplacian, and preserve surface measure
+  on the sphere. Changing variables in the reproducing identity gives $K_l(Tu,Tv)=K_l(u,v)$.
+  Choose an orthogonal map $T$ taking $v$ to the north pole. There all orders except $m=0$
+  vanish, and Rodrigues' formula gives $P_l(1)=1$. The order-zero formula at $Tu$ gives the
+  claimed factor and argument, since the third coordinate of $Tu$ equals $u\cdot v$.
+\end{proof}

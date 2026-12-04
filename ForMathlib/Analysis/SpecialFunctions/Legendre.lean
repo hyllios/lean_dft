@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.SumIteratedDerivative
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -53,6 +53,17 @@ noncomputable def assocLegendre (l : ℕ) (m : ℤ) (u : ℝ) : ℝ :=
     if 0 ≤ m then posVal
     else (-1 : ℝ) ^ k * ((Nat.factorial (l - k) : ℝ) / (Nat.factorial (l + k) : ℝ)) * posVal
   else 0
+
+/-- The order-zero associated Legendre function is normalized to one at the north pole. -/
+theorem assocLegendre_zero_one (l : ℕ) : assocLegendre l 0 1 = 1 := by
+  have fac : ((X ^ 2 - 1 : Polynomial ℝ) ^ l).map (algebraMap ℝ ℝ) =
+      (X - C 1) ^ l * (X + 1) ^ l := by
+    simp only [Algebra.algebraMap_self, map_id, map_one, ← mul_pow]
+    ring
+  have h := aeval_iterate_derivative_self _ l (1 : ℝ) fac
+  norm_num [aeval_def] at h
+  simp [assocLegendre, h]
+  field_simp
 
 /-- Algebraic polynomial-derivative Rodrigues form for `0 ≤ k ≤ l`. -/
 theorem assocLegendre_eq_polyDeriv (l k : ℕ) (hk : k ≤ l) (u : ℝ) :
