@@ -9,7 +9,8 @@ import QM.Schrodinger.DensityMarginal
 /-!
 # Steiner's density cusp for eigenfunctions (K6.1)
 
-Stage K6.1 of `docs/proposals/kato-regularity-2026-11.md` (blueprint `thm:steiner-cusp`). Every `H²`
+Stage K6.1 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`) (blueprint `thm:steiner-cusp`). Every `H²`
 eigenfunction of the molecular Hamiltonian (atomic units, distinct nuclei) has a continuous
 representative `ψ̃` whose one-electron density `ρ` is finite and continuous and satisfies
 `ρ̄_{R_k}'(0⁺) = -2 Z_k ρ(R_k)` at every nucleus (Steiner, J. Chem. Phys. 39 (1963) 2365). No decay

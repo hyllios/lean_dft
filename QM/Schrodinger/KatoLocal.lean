@@ -9,7 +9,8 @@ import ForMathlib.Analysis.WeightedBootstrap
 /-!
 # The uniform local estimate for the gauged eigenfunction (K6.0)
 
-Stage K6.0 of `docs/proposals/kato-regularity-2026-11.md` (blueprint `lem:kato-local`). The
+Stage K6.0 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`) (blueprint `lem:kato-local`). The
 `C¹` representative `φ` of `e^{-F_c} Re ψ` (or `Im ψ`) and its gradient are bounded near every
 point `x₀` by a weighted `L²` norm centred at `x₀`, with constants independent of `x₀`.
 

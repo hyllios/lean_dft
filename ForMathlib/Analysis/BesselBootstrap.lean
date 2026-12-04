@@ -13,7 +13,8 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 /-!
 # Bootstrap for convolution equations with integrable singular kernels
 
-Stage K4 of `docs/proposals/kato-regularity-2026-11.md`, stated abstractly. On a real inner
+Stage K4 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`), stated abstractly. On a real inner
 product space of dimension `n ≥ 2`, let `G` (scalar) and `K` (vector) be kernels in `L^q` for
 every `1 ≤ q < n/(n-1)` (the integrability of the Bessel kernel and its gradient). If
 `u = f ⋆ G`, `v = f ⋆ K`, `u, v ∈ L²` and `|f| ≤ A (|u| + |v|)`, then `u, v, f ∈ L^∞`, and

@@ -16,7 +16,7 @@ Let `H : E → Y → ℝ` be jointly continuous and dominated near `a` by an int
 Lipschitz-type bound `|H r y - H a y| ≤ ‖r - a‖ D y`. Suppose almost every `H · y` has a cusp at
 `a`, meaning its spherical average about `a` has right derivative `κ H a y` at `0`. Then so does
 `r ↦ ∫ H r y dμ(y)`. This is the exchange of limits behind Steiner's density cusp (K6.1 in
-`docs/proposals/kato-regularity-2026-11.md`).
+the Kato regularity proposal (`git show 8f005a9:docs/proposals/kato-regularity-2026-11.md`)).
 
 ## Main results
 

@@ -10,7 +10,8 @@ import ForMathlib.Analysis.Sobolev.WeakRn
 /-!
 # Kato regularity: the operator side (K2, K3.3)
 
-Stage K2/K3.3 of `docs/proposals/kato-regularity-2026-11.md`, operator side. In atomic units
+Stage K2/K3.3 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`), operator side. In atomic units
 (`m = ℏ²`) the kinetic energy of `SpaceDQuantumSystem` is `-½Δ`, so `T + λ` is the Fourier
 multiplier `besselOp λ` of `ForMathlib/Analysis/Sobolev/WeakRn.lean`, whose weak solutions are
 convolutions with the Bessel kernel (`ForMathlib.ae_eq_conv_besselKernel_of_weak`). An eigenvector

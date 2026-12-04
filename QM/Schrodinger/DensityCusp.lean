@@ -10,7 +10,8 @@ import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 /-!
 # The one-electron density and its cusp (K6.1, core)
 
-Stage K6.1 of `docs/proposals/kato-regularity-2026-11.md` (blueprint `def:one-density`,
+Stage K6.1 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`) (blueprint `def:one-density`,
 `thm:steiner-cusp`). A configuration is split as `(r, y)` with `r ∈ ℝ³` the position of electron `i`
 and `y` the remaining `3N - 3` coordinates (`embedPos`). The density of a continuous `ψ̃` is
 `ρ(r) = Σ_i ∫ |ψ̃(r, y)|² dy` (`oneDensity`).

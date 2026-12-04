@@ -10,7 +10,8 @@ import ForMathlib.Analysis.Sobolev.ContinuousWeakGrad
 /-!
 # Regularity from a Bessel-potential representation
 
-The analytic core of K5 in `docs/proposals/kato-regularity-2026-11.md`, stated abstractly. Let `u`
+The analytic core of K5 in the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`), stated abstractly. Let `u`
 and its weak gradient `v` be square integrable and represented as `u = f ⋆ G_λ`, `v = f ⋆ ∇G_λ`
 with `|f| ≤ A (|u| + |v|)`. Then `f ⋆ G_λ` is a `C¹` representative of `u` whose gradient
 `f ⋆ ∇G_λ` is Hölder continuous with every exponent `α < 1`.

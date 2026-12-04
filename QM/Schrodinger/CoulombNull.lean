@@ -9,7 +9,8 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²`
 
-Two measure-theoretic facts used in K2.2 of `docs/proposals/kato-regularity-2026-11.md`.
+Two measure-theoretic facts used in K2.2 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`).
 
 ## Main results
 

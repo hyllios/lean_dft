@@ -13,7 +13,8 @@ import QM.Schrodinger.KatoGaugeGradient
 The first-order identities are in `QM.Schrodinger.KatoGaugeGradient`. This module proves
 the weak second-order equation and applies Bessel regularity.
 
-Stage K2.2 of `docs/proposals/kato-regularity-2026-11.md`. Let `ψ` be an eigenfunction of the
+Stage K2.2 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`). Let `ψ` be an eigenfunction of the
 molecular Hamiltonian (atomic units). For `u = Re ψ` or `u = Im ψ` and the cut-off Jastrow
 factor `F = F_c`, the gauged function `φ = e^{-F} u` has weak gradient
 `v = e^{-F} (∇u - u ∇F)` and solves `(-½Δ + λ) φ = f₀` weakly, with

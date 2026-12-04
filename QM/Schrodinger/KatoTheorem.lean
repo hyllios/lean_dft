@@ -8,7 +8,8 @@ import QM.Schrodinger.KatoGauge
 /-!
 # Kato's theorem for molecular eigenfunctions (K5)
 
-Stage K5 of `docs/proposals/kato-regularity-2026-11.md` (blueprint `thm:kato-regularity`). For an
+Stage K5 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`) (blueprint `thm:kato-regularity`). For an
 eigenfunction `ψ ∈ H²` of the molecular Hamiltonian (atomic units), the real and imaginary parts of
 `ψ` are almost everywhere `e^F φ'` with `F` the Jastrow factor and `φ'` of class `C¹`
 (`kato_regularity`). The continuous representative `e^F φ'` satisfies Kato's nuclear and

@@ -9,7 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 /-!
 # The cut-off Jastrow factor (K1)
 
-Stage K1 of `docs/proposals/kato-regularity-2026-11.md`. Every Coulomb term of the Jastrow factor
+Stage K1 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`). Every Coulomb term of the Jastrow factor
 is `|y|` with `y = P x - v` (`P = pos i`, `v = R_k`, or `P = pos a - pos b`, `v = 0`). Replacing
 `|y|` by the cut profile `c(|y|) = |y| χ(|y|)` (`χ = 1` on `[0, 1]`, `0` on `[2, ∞)`) gives the
 cut-off factor `F_c`, which is bounded and Lipschitz, and `F_c - F` is smooth. Replacing it by

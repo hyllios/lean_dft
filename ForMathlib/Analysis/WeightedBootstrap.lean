@@ -8,7 +8,8 @@ import ForMathlib.Analysis.BesselBootstrap
 /-!
 # The weighted bootstrap (K6.0, abstract form)
 
-Stage K6.0 of `docs/proposals/kato-regularity-2026-11.md`. In the setting of
+Stage K6.0 of the Kato regularity proposal (`git show
+8f005a9:docs/proposals/kato-regularity-2026-11.md`). In the setting of
 `ForMathlib.bootstrap_convolution`, if the kernels stay in `L^q` after multiplication by
 `e^{c|z|}`, the bootstrap runs with the weight `e^{-c|y - x₀|}` and gives a bound on `f ⋆ G` and
 `f ⋆ K` near `x₀` by weighted `L²` norms of `u` and `v`, with a constant independent of `x₀`.

@@ -1,7 +1,7 @@
 \chapter{Kato's cusp conditions}
 \label{chap:qm_cusp}
 
-% A6 (docs/ROADMAP.md §6.2). Statements approved by Miguel 2026-11-30.
+% A6 (docs/ROADMAP.md). Statements approved by Miguel 2026-11-30.
 % Drafted 2026-11-30.
 % Planned Lean files and names are given in comments; \lean{} is added when the declarations exist (checkdecls).
 %   ForMathlib/Analysis/SphericalAverage.lean   sphericalAvg, sphericalAvg_zero, hasDerivWithinAt_sphericalAvg_zero,
@@ -172,7 +172,8 @@ $-\frac12\Delta\varphi-\nabla F\cdot\nabla\varphi+c\,\varphi=0$ with bounded $\n
 estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathlib.
 
 \subsection*{The route to Theorem~\ref{thm:kato-regularity}}
-% Stages K1–K6 of docs/proposals/kato-regularity-2026-11.md, approved by Miguel 2026-11-30.
+% Stages K1–K6 of the Kato regularity proposal (git show
+% 8f005a9:docs/proposals/kato-regularity-2026-11.md), approved by Miguel 2026-11-30.
 
 \begin{definition}[Cut-off and regularised Jastrow factors (K1.0)]\label{def:jastrow-cut}
   \lean{QuantumMechanics.SpaceDQuantumSystem.cutoff, QuantumMechanics.SpaceDQuantumSystem.cutProfile,

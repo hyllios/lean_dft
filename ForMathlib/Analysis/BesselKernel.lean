@@ -18,7 +18,7 @@ For `λ > 0` on a real inner product space `E` of dimension `n`, the Green funct
 the heat-kernel subordination integral
 `G_λ(x) = ∫₀^∞ (2π t)^{-n/2} e^{-|x|²/(2t)} e^{-λ t} dt`.
 This file proves the properties needed for the regularity bootstrap of Kato's theorem (stage K3 of
-`docs/proposals/kato-regularity-2026-11.md`).
+the Kato regularity proposal (`git show 8f005a9:docs/proposals/kato-regularity-2026-11.md`)).
 
 All bounds reduce to the inverse-Gamma integral `∫₀^∞ t^{-m} e^{-a/t} dt = a^{1-m} Γ(m-1)` and to
 the inequality `|x|²/(2t) + λ t ≥ |x|²/(4t) + c |x|`, `c = √(λ/2)`.
