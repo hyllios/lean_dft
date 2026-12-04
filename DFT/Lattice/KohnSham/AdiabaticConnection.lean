@@ -5,6 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import DFT.Lattice.KohnSham.Representability
 
 /-!
@@ -16,6 +17,9 @@ import DFT.Lattice.KohnSham.Representability
   functional for the internal Hamiltonian `T + t • W` is concave in the coupling on `[0, 1]`.
 * `deriv_lieb_coupling_eq_trv`: at an interior differentiability point, every minimizing
   ensemble has interaction energy equal to the coupling derivative.
+* `exists_lipschitzWith_lieb_coupling`: the fixed-density energy is Lipschitz in the coupling.
+* `integral_deriv_lieb_coupling`, `integral_trv_lieb_coupling`: integrating the derivative or the
+  interaction energy of any minimizing family gives the difference of the endpoint energies.
 -/
 
 namespace DFT.Lattice.KohnSham
@@ -34,27 +38,32 @@ private lemma lieb_le_ensemble_energy {H : Matrix C C ℝ} (hH : H.IsSymm) (n : 
   rw [← hd, lieb_eq_Fe hH n hρ]
   exact S.Fe_toReal_le hΓ
 
+private lemma exists_minimizing_ensemble {H : Matrix C C ℝ} (hH : H.IsSymm) (n : V → C → ℝ)
+    {ρ : V → ℝ} (hρ : ρ ∈ DensDomain n) :
+    ∃ Γ ∈ Scope.densMats, ensDens n Γ = ρ ∧ lieb H n ρ = Scope.trv H Γ := by
+  let S := latticeScope H hH n
+  have hmem : ρ ∈ S.Be := (latticeScope_Be hH n).symm ▸ hρ
+  obtain ⟨Γ, hΓ, hd, he⟩ := S.Fe_attained hmem
+  refine ⟨Γ, hΓ, (latticeScope_dens hH Γ).symm.trans hd, ?_⟩
+  rw [lieb_eq_Fe hH n hρ]
+  change (S.Fe ρ).toReal = _
+  rw [he, EReal.toReal_coe]
+  rfl
+
 /-- At fixed representable density, the constrained-search energy is concave in the
 interaction strength along the lattice adiabatic connection. -/
 theorem lieb_concaveOn_coupling {T W : Matrix C C ℝ} (hT : T.IsSymm) (hW : W.IsSymm)
     (n : V → C → ℝ) {ρ : V → ℝ} (hρ : ρ ∈ DensDomain n) :
     ConcaveOn ℝ (Set.Icc (0 : ℝ) 1) (fun t => lieb (T + t • W) n ρ) := by
-  let S (t : ℝ) := latticeScope (T + t • W) (hT.add (hW.smul t)) n
-  have energy (t : ℝ) : lieb (T + t • W) n ρ = ((S t).Fe ρ).toReal :=
-    lieb_eq_Fe (hT.add (hW.smul t)) n hρ
   refine ⟨convex_Icc _ _, ?_⟩
   intro x _ y _ a b ha hb hab
   let z := a • x + b • y
-  have hz : ρ ∈ (S z).Be := (latticeScope_Be _ n).symm ▸ hρ
-  obtain ⟨Γ, hΓ, hdens, hmin⟩ := (S z).Fe_attained hz
-  have hd : ensDens n Γ = ρ := (latticeScope_dens _ Γ).symm.trans hdens
+  obtain ⟨Γ, hΓ, hd, hmin⟩ := exists_minimizing_ensemble (hT.add (hW.smul z)) n hρ
   have bound (t : ℝ) : lieb (T + t • W) n ρ ≤ Scope.trv T Γ + t * Scope.trv W Γ := by
     simpa only [hd, Scope.trv_add, Scope.trv_smul] using
       lieb_le_ensemble_energy (hT.add (hW.smul t)) n hΓ
   change a * lieb (T + x • W) n ρ + b * lieb (T + y • W) n ρ ≤ lieb (T + z • W) n ρ
-  rw [energy z, hmin, EReal.toReal_coe]
-  change _ ≤ Scope.trv (T + z • W) Γ
-  rw [Scope.trv_add, Scope.trv_smul]
+  rw [hmin, Scope.trv_add, Scope.trv_smul]
   refine (add_le_add (mul_le_mul_of_nonneg_left (bound x) ha)
     (mul_le_mul_of_nonneg_left (bound y) hb)).trans_eq ?_
   dsimp [z]
@@ -83,5 +92,64 @@ theorem deriv_lieb_coupling_eq_trv {T W : Matrix C C ℝ} (hT : T.IsSymm) (hW : 
   have hA : HasDerivAt A (Scope.trv W Γ) t := by
     simpa [A] using ((hasDerivAt_id t).mul_const (Scope.trv W Γ)).const_add (Scope.trv T Γ)
   exact sub_eq_zero.mp (hmax.hasDerivAt_eq_zero (hF.sub hA))
+
+open MeasureTheory
+open scoped NNReal
+
+/-- The fixed-density energy is Lipschitz in the coupling. A uniform bound on the absolute
+interaction energy of density matrices is a Lipschitz constant. -/
+theorem exists_lipschitzWith_lieb_coupling {T W : Matrix C C ℝ} (hT : T.IsSymm) (hW : W.IsSymm)
+    (n : V → C → ℝ) {ρ : V → ℝ} (hρ : ρ ∈ DensDomain n) :
+    ∃ K : ℝ≥0, LipschitzWith K (fun t : ℝ => lieb (T + t • W) n ρ) := by
+  obtain ⟨K, hK⟩ := Scope.isCompact_densMats.exists_bound_of_continuousOn
+    (Scope.continuous_trv W).continuousOn
+  refine ⟨K.toNNReal, LipschitzWith.of_le_add_mul' K fun x y => ?_⟩
+  obtain ⟨Γ, hΓ, hd, hmin⟩ := exists_minimizing_ensemble (hT.add (hW.smul y)) n hρ
+  have htrial := lieb_le_ensemble_energy (hT.add (hW.smul x)) n hΓ
+  rw [hd, Scope.trv_add, Scope.trv_smul] at htrial
+  rw [hmin, Scope.trv_add, Scope.trv_smul, Real.dist_eq]
+  have hbound : |Scope.trv W Γ| ≤ K := hK Γ hΓ
+  have hstep : (x - y) * Scope.trv W Γ ≤ K * |x - y| := calc
+    _ ≤ |(x - y) * Scope.trv W Γ| := le_abs_self _
+    _ = |Scope.trv W Γ| * |x - y| := by rw [abs_mul, mul_comm]
+    _ ≤ _ := mul_le_mul_of_nonneg_right hbound (abs_nonneg _)
+  linarith only [htrial, hstep]
+
+/-- Integrating the coupling derivative gives the change in the fixed-density functional
+from the noninteracting to the fully interacting lattice. -/
+theorem integral_deriv_lieb_coupling {T W : Matrix C C ℝ} (hT : T.IsSymm) (hW : W.IsSymm)
+    (n : V → C → ℝ) {ρ : V → ℝ} (hρ : ρ ∈ DensDomain n) :
+    (∫ t in (0 : ℝ)..1, deriv (fun s => lieb (T + s • W) n ρ) t) =
+      lieb (T + W) n ρ - lieb T n ρ := by
+  obtain ⟨K, hK⟩ := exists_lipschitzWith_lieb_coupling hT hW n hρ
+  simpa using (hK.lipschitzOnWith (s := Set.uIcc 0 1)).absolutelyContinuousOnInterval
+    |>.integral_deriv_eq_sub
+
+/-- The interaction energy of a minimizing family agrees almost everywhere with the
+coupling derivative, independently of how the minimizers are selected. -/
+theorem trv_ae_eq_deriv_lieb_coupling {T W : Matrix C C ℝ} (hT : T.IsSymm) (hW : W.IsSymm)
+    (n : V → C → ℝ) {ρ : V → ℝ} (hρ : ρ ∈ DensDomain n) (Γ : ℝ → Matrix C C ℝ)
+    (hmin : ∀ t ∈ Set.Ioo (0 : ℝ) 1, Γ t ∈ Scope.densMats ∧ ensDens n (Γ t) = ρ ∧
+      lieb (T + t • W) n ρ = Scope.trv (T + t • W) (Γ t)) :
+    (fun t => Scope.trv W (Γ t)) =ᵐ[volume.restrict (Set.uIoc (0 : ℝ) 1)]
+      deriv (fun s => lieb (T + s • W) n ρ) := by
+  apply (ae_restrict_iff' measurableSet_uIoc).2
+  obtain ⟨K, hK⟩ := exists_lipschitzWith_lieb_coupling hT hW n hρ
+  filter_upwards [hK.ae_differentiableAt_real, volume.ae_ne (1 : ℝ)] with t hdiff hne ht
+  rw [Set.uIoc_of_le zero_le_one] at ht
+  have hi : t ∈ Set.Ioo (0 : ℝ) 1 := ⟨ht.1, lt_of_le_of_ne ht.2 hne⟩
+  obtain ⟨hΓ, hd, he⟩ := hmin t hi
+  exact (deriv_lieb_coupling_eq_trv hT hW n hi hdiff.differentiableWithinAt hΓ hd he).symm
+
+/-- Any choice of minimizing ensembles on the open coupling interval gives the same
+integrated interaction energy. -/
+theorem integral_trv_lieb_coupling {T W : Matrix C C ℝ} (hT : T.IsSymm) (hW : W.IsSymm)
+    (n : V → C → ℝ) {ρ : V → ℝ} (hρ : ρ ∈ DensDomain n) (Γ : ℝ → Matrix C C ℝ)
+    (hmin : ∀ t ∈ Set.Ioo (0 : ℝ) 1, Γ t ∈ Scope.densMats ∧ ensDens n (Γ t) = ρ ∧
+      lieb (T + t • W) n ρ = Scope.trv (T + t • W) (Γ t)) :
+    (∫ t in (0 : ℝ)..1, Scope.trv W (Γ t)) = lieb (T + W) n ρ - lieb T n ρ :=
+  (intervalIntegral.integral_congr_ae_restrict
+    (trv_ae_eq_deriv_lieb_coupling hT hW n hρ Γ hmin)).trans
+    (integral_deriv_lieb_coupling hT hW n hρ)
 
 end DFT.Lattice.KohnSham

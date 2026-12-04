@@ -11,7 +11,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
-| [D · Density-functional theory](#track-d) | D0, D4–D7, D10 free fermion shells | D1 lattice adiabatic connection, D8 ground-state and D9 finite-temperature DFT on the ring | D2–D3 |
+| [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D8 ground-state and D9 finite-temperature DFT on the ring | D2–D3 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | | | G1–G8 |
@@ -61,7 +61,6 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 
 ### D. Density-functional theory
 
-- **D1 🟡 Lattice adiabatic connection.** At fixed ensemble-representable density, the constrained-search energy is concave in the interaction strength on $[0,1]$. At every interior differentiability point its derivative equals the interaction energy of each minimizing ensemble. Coupling-constant integration for $E_{\mathrm{xc}}$ and ensemble piecewise linearity in particle number remain open. [Concavity and derivative theorems](../DFT/Lattice/KohnSham/AdiabaticConnection.lean)
 - **D2 ⬜** Sham–Schlüter equation on the lattice, relating Kohn–Sham and interacting response through f_xc.
 - **D3 ⬜** RDMFT and quasi-free states (B3).
 - **D4 follow-up ⬜** Parts of Schilling et al. not yet covered: w-ensemble purification (§VII.C) and Lie-algebra
@@ -110,6 +109,7 @@ Mermin–Wagner and Kohn–Luttinger. Start with G1. [Plan](proposals/supercondu
 | C | C1 retarded, advanced, greater, lesser and time-ordered functions · C2 self-energy and moments · C3 Galitskii–Migdal, Koopmans, quasiparticle poles · C4 Matsubara formalism · C7 parts: one- and two-mode representability, fixed-interaction uniqueness, thermal uniqueness, stability and round-trip test, quartic moments | `QM/Green`, [paper guide](papers/green-representability.md) |
 | C8 | Exact Matsubara samples determine residues at known poles. Five positive frequencies exclude a positive three-pole fit for either diagonal of the one-particle Hubbard atom. | [Residue uniqueness](../QM/Green/MatsubaraSamples.lean) · [Hubbard exclusion](../QM/Green/TwoMode/MatsubaraFit.lean) |
 | D | D0 lattice and line DFT · D4 unified scope framework (Schilling et al.) · D5 Neumann walls and H⁻¹ potentials (Corso) · D6 torus TDDFT inverse problem · D7 ring current representability (D6–D7: Stefano Pittalis) | `DFT` |
+| D1 | At fixed lattice density the energy is concave and Lipschitz in the coupling, and integrating the minimizing interaction energy gives $F_1-F_0$. Hartree subtraction yields the exchange–correlation formula for symmetric density–density interactions with zero diagonal. At fixed external potential the energy at fractional particle number is the lower convex envelope of the sector ground energies, attained by mixing at most two sectors. | [Coupling integral](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) · [Hartree subtraction](../DFT/Lattice/KohnSham/Hartree.lean) · [Fractional particle number](../DFT/Lattice/KohnSham/FractionalNumber.lean) |
 | D10 | Free spinless fermions on unit tori. At any complete Fourier cutoff, the occupied Slater determinant minimizes energy and has constant density equal to the particle number. With r of g boundary modes occupied, the ground space has dimension C(g,r). | [Filled shells](../QM/ManyBody/Torus/FilledShell.lean) · [Partial fillings](../QM/ManyBody/Torus/OpenShell.lean) |
 | E | E1–E2 unbounded spectral theorem and Stone, upstream in PhyslibAlpha · E3 Hardy, Kato–Rellich, Coulomb and molecular self-adjointness | `ForMathlib/Analysis/Hardy`, `QM/Schrodinger` |
 | F | F3 ensemble-only densities: criteria and the triangle, four-site and cuboctahedron examples | `DFT/Lattice/Degeneracy`, blueprint `unified` |

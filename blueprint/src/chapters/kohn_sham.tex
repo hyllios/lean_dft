@@ -184,6 +184,98 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   an interior maximum at $t$, where its derivative vanishes.
 \end{proof}
 
+\begin{theorem}[Fixed-density coupling-constant integral]
+  \label{thm:lieb-coupling-integral}
+  \lean{DFT.Lattice.KohnSham.exists_lipschitzWith_lieb_coupling,
+    DFT.Lattice.KohnSham.integral_deriv_lieb_coupling, DFT.Lattice.KohnSham.integral_trv_lieb_coupling}
+  \leanok
+  \uses{thm:lieb-coupling-derivative, thm:scope-functionals}
+  For every ensemble-representable lattice density $\rho$, the function
+  $\lambda\mapsto F_\lambda(\rho)$ is Lipschitz. For any choice of a minimizing
+  ensemble $\Gamma_\lambda$ at each interior coupling,
+  \[
+    F_1(\rho)-F_0(\rho)
+      = \int_0^1 \frac{d}{d\lambda}F_\lambda(\rho)\,d\lambda
+      = \int_0^1 \operatorname{tr}(\Gamma_\lambda W)\,d\lambda .
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Compactness of the density matrices and continuity of the trace give a uniform bound
+  $|\operatorname{tr}(\Gamma W)|\leq K$. Using a minimizer at $y$ as a trial ensemble at $x$
+  gives $F_x(\rho)-F_y(\rho)\leq K|x-y|$. Interchanging $x$ and $y$ gives the Lipschitz bound.
+  The fundamental theorem of calculus for absolutely continuous functions now gives the first
+  equality. Almost everywhere on $(0,1)$ the derivative exists, and
+  Theorem~\ref{thm:lieb-coupling-derivative} identifies it with the interaction energy of
+  every minimizing ensemble at that coupling.
+\end{proof}
+
+\begin{theorem}[Exchange--correlation energy from pair occupations]
+  \label{thm:lattice-xc-covariance}
+  \lean{DFT.Lattice.KohnSham.PairInteraction, DFT.Lattice.KohnSham.pairHamiltonian,
+    DFT.Lattice.KohnSham.pairOccupation, DFT.Lattice.KohnSham.hartreeEnergy,
+    DFT.Lattice.KohnSham.xcEnergy, DFT.Lattice.KohnSham.trv_pairHamiltonian,
+    DFT.Lattice.KohnSham.xcEnergy_eq_integral_covariance}
+  \leanok
+  \uses{thm:lieb-coupling-integral}
+  Let $U_{ij}=U_{ji}$ be a real interaction on the finite site set with $U_{ii}=0$,
+  and let $W=\tfrac12\sum_{i,j} U_{ij}n_i n_j$ act diagonally on configurations.
+  Define the Hartree energy $E_{\mathrm H}(\rho)=\tfrac12\sum_{i,j}U_{ij}\rho_i\rho_j$
+  and $E_{\mathrm{xc}}(\rho)=F_1(\rho)-F_0(\rho)-E_{\mathrm H}(\rho)$.
+  For any ensemble-representable $\rho$ and any choice of constrained-search minimizers
+  $\Gamma_\lambda$ at that density for $0<\lambda<1$,
+  \[
+    E_{\mathrm{xc}}(\rho)=\frac12\int_0^1\sum_{i,j}U_{ij}
+      \bigl(\langle n_i n_j\rangle_{\Gamma_\lambda}-\rho_i\rho_j\bigr)\,d\lambda .
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For each pair $(i,j)$, the occupation product acts on a configuration $c$ by multiplication
+  by $n_i(c)n_j(c)$. Taking the ensemble trace therefore gives
+  $\langle n_i n_j\rangle_\Gamma=\sum_c n_i(c)n_j(c)\Gamma_{cc}$.
+  The interaction energy is integrable since it agrees almost everywhere with the derivative
+  of the Lipschitz function $F_\lambda(\rho)$. Subtract the constant $E_{\mathrm H}(\rho)$
+  inside the unit-interval integral of Theorem~\ref{thm:lieb-coupling-integral}.
+  The fixed-density condition gives $\langle n_i\rangle_{\Gamma_\lambda}=\rho_i$ at every
+  interior coupling, so the resulting pair differences are covariances.
+\end{proof}
+
+\begin{theorem}[Ensembles at fractional particle number]
+  \label{thm:ensemble-fractional-number}
+  \lean{DFT.Lattice.KohnSham.numberEnsembleEnergy,
+    DFT.Lattice.KohnSham.exists_two_sector_minimizer,
+    DFT.Lattice.KohnSham.numberEnsembleEnergy_lowerConvexEnvelope,
+    DFT.Lattice.KohnSham.numberEnsembleEnergy_adjacent,
+    DFT.Lattice.KohnSham.numberEnsembleEnergy_isLeast_sectorHamiltonians}
+  \leanok
+  At fixed external potential let $E_k$ be the ground energies in sectors
+  $k=0,\ldots,M$. For $0\leq\nu\leq M$, minimize $\sum_k p_k E_k$ over probabilities
+  with $\sum_k k p_k=\nu$. The minimum is the lower convex envelope of the sector
+  energies. A mixture of at most two sector ground states attains it.
+  If the line through $(N,E_N)$ and $(N+1,E_{N+1})$ lies below every sector energy,
+  the minimum at $N+\theta$ is $(1-\theta)E_N+\theta E_{N+1}$ for $0\leq\theta\leq1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A line below all sector energies also bounds every mixture from below at its mean number.
+  Take the rightmost sector $i\leq\nu$ admitting such a line through $(i,E_i)$.
+  Sector zero always admits one because there are only finitely many slopes.
+  If $i=\nu$, its ground state attains the bound. Otherwise, among sectors $j>i$ choose
+  one minimizing $(E_j-E_i)/(j-i)$. This slope keeps the new line below all data to the
+  right and is at least the previous supporting slope at $i$, so the line stays below all
+  data to the left as well. It touches at $j$, hence $j>\nu$ by maximality of $i$.
+  Mixing the two endpoints attains the line throughout $[i,j]$. These supporting lines
+  give convexity, and the two-point convexity inequality bounds every convex minorant by
+  the attained energy. The argument applies to neighboring sectors whenever their chord
+  supports the table. For finite real symmetric sector Hamiltonians the variational principle
+  bounds the energy of each conditional density matrix below by the sector ground energy,
+  which is attained by a normalized ground-state projector.
+\end{proof}
+
 \section{Existence of the Kohn--Sham potential}
 
 Lattice DFT is a scope (Theorem~\ref{thm:scope-instance-lattice}), and the existence of a potential is the scope's ensemble

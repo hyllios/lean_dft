@@ -423,6 +423,8 @@ import DFT.Lattice.KohnSham.AdiabaticConnection
 import DFT.Lattice.KohnSham.Aufbau
 import DFT.Lattice.KohnSham.Duality
 import DFT.Lattice.KohnSham.Existence
+import DFT.Lattice.KohnSham.FractionalNumber
+import DFT.Lattice.KohnSham.Hartree
 import DFT.Lattice.KohnSham.Hypersimplex
 import DFT.Lattice.KohnSham.MyksodaEnsemble
 import DFT.Lattice.KohnSham.RegularizedKS

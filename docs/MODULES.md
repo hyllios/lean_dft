@@ -555,7 +555,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-486 modules, 103619 lines.
+488 modules, 104035 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1222,10 +1222,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.KohnSham.AdiabaticConnection` | 87 | The lattice adiabatic connection |
+| `DFT.Lattice.KohnSham.AdiabaticConnection` | 155 | The lattice adiabatic connection |
 | `DFT.Lattice.KohnSham.Aufbau` | 193 | The aufbau principle for non-interacting lattice fermions |
 | `DFT.Lattice.KohnSham.Duality` | 201 | Lieb's functional and convex duality |
 | `DFT.Lattice.KohnSham.Existence` | 43 | Existence of Kohn–Sham potentials for lattice fermions |
+| `DFT.Lattice.KohnSham.FractionalNumber` | 251 | Ensemble energy at fractional particle number |
+| `DFT.Lattice.KohnSham.Hartree` | 97 | Hartree subtraction for lattice density–density interactions |
 | `DFT.Lattice.KohnSham.Hypersimplex` | 263 | Interior densities are strictly positive mixtures of configurations |
 | `DFT.Lattice.KohnSham.MyksodaEnsemble` | 62 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
 | `DFT.Lattice.KohnSham.RegularizedKS` | 218 | The regularised Kohn–Sham iteration on a lattice |
@@ -1318,4 +1320,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 181108 lines of Lean.
+Total: 181524 lines of Lean.
