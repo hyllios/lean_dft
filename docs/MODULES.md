@@ -508,7 +508,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-479 modules, 100649 lines.
+484 modules, 101448 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1115,6 +1115,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Triangle` | 55 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
 | `DFT.Lattice.Bridge.TwoElectron` | 130 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
 
+### `DFT/Lattice/Degeneracy/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Degeneracy.Cuboctahedron` | 213 | Two spinless fermions on the cuboctahedron |
+| `DFT.Lattice.Degeneracy.CuboctahedronOrbitals` | 118 | Single-particle spectrum of the cuboctahedral graph Laplacian |
+| `DFT.Lattice.Degeneracy.FourSites` | 184 | Four sites with complex hopping |
+| `DFT.Lattice.Degeneracy.Triangle` | 112 | Ensemble-only densities on the two-fermion triangle |
+
 ### `DFT/Lattice/Fermions/`
 
 | Module | Lines | Content |
@@ -1243,6 +1252,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `DFT.Scope.Abelian` | 102 | The ranges of an abelian scope |
 | `DFT.Scope.Basic` | 331 | Scopes: the common structure of finite-dimensional functional theories |
+| `DFT.Scope.Degeneracy` | 172 | Pure-state representability in a degenerate ground space |
 | `DFT.Scope.Duality` | 118 | Lieb duality for a scope |
 | `DFT.Scope.Eigenstates` | 206 | Representability by eigenstates (stage 2) |
 | `DFT.Scope.Functionals` | 153 | The constrained-search functionals of a scope |
@@ -1254,4 +1264,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 176344 lines of Lean.
+Total: 177143 lines of Lean.

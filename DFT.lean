@@ -393,6 +393,10 @@ import DFT.Lattice.Bridge.Square
 import DFT.Lattice.Bridge.SquareHopping
 import DFT.Lattice.Bridge.Triangle
 import DFT.Lattice.Bridge.TwoElectron
+import DFT.Lattice.Degeneracy.Cuboctahedron
+import DFT.Lattice.Degeneracy.CuboctahedronOrbitals
+import DFT.Lattice.Degeneracy.FourSites
+import DFT.Lattice.Degeneracy.Triangle
 import DFT.Lattice.Fermions.CauchyBinet
 import DFT.Lattice.Fermions.FirstQuantization
 import DFT.Lattice.Fermions.FockBridge
@@ -467,6 +471,7 @@ import DFT.Lattice.TDDFT.Spin
 import DFT.Lattice.TDDFT.TwoElectron
 import DFT.Scope.Abelian
 import DFT.Scope.Basic
+import DFT.Scope.Degeneracy
 import DFT.Scope.Duality
 import DFT.Scope.Eigenstates
 import DFT.Scope.Functionals

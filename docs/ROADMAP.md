@@ -13,7 +13,7 @@
 | [C · Green’s functions](#track-c) | C1–C4, C7 thermal inverse stability and round-trip test | C5 exchange and GW derivatives, C7 representability | C6 two-particle response, C8 finite-pole reconstruction |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1 adiabatic connection, D2 Sham–Schlüter, D3 RDMFT, [D8–D10 periodic systems](#plan-periodic) |
 | [E · Continuum operator theory](#track-e) | E1–E2 upstream in PhyslibAlpha, E3 in this project | E4 HVZ and molecular ground states | E5 inequalities and Thomas–Fermi, E6 sphere integration |
-| [F · Research frontier](#track-f) | | F1 semiclassical exchange, F4 Wilson’s argument | F2 continuum and thermodynamic limits, F3 pure-state v-representability (postponed), F5 ring flux |
+| [F · Research frontier](#track-f) | F3 pure-state v-representability | F1 semiclassical exchange, F4 Wilson’s argument | F2 continuum and thermodynamic limits, F5 ring flux |
 | [G · Superconductivity and electron–phonon theory](#track-g) | | | G1–G4 pairing, order and coupling; G5–G8 vertex corrections, gap equations and infrared limits |
 
 [Priorities](#2-priorities) · [Detailed plans](#6-detailed-plans-and-proof-notes) · [Milestone log](#milestone-log) · [Main results in Lean](MAIN_RESULTS.md)
@@ -24,8 +24,7 @@
 |---|---|
 | 1 · C7 paper | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3). Decide between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 · F4 tier 2 | For the molecular ground states covered by E4, prove strict positivity of the density at each nucleus to apply Wilson’s reconstruction. [Ground-state density theorem](../QM/Schrodinger/HVZGround.lean) · [Wilson plan](#plan-f4) |
-| 3 · F3 | F3 has approved statements and is postponed. [F3 plan](#plan-f3) |
-| 4 · Parallel research | Formalize F1 tier 1, offer E3 to Physlib, and pursue min–max in E4. [HVZ and ground-state plan](proposals/hvz-ground-state-2026-12.md) |
+| 3 · Parallel research | Formalize F1 tier 1, offer E3 to Physlib, and pursue min–max in E4. [HVZ and ground-state plan](proposals/hvz-ground-state-2026-12.md) |
 
 ## 3. Research tracks
 
@@ -231,7 +230,7 @@ Keep at least one research-scale problem active.
 
 - **F1 🟡 Semiclassical exchange.** The numerics reproduce the known coefficients 7/81, 8/81 and 10/81. The project contributes the exact t-representation, shape universality and a rigorous proof. Next are tier 1 in Lean and the paper proof of tier 2 (`../semiclassical-xc/`).
 - **F2 ⬜ Limits.** First periodic benchmark: on an M-site ring of circumference one, prove that the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed mode k. The fixed-volume continuum limit and the thermodynamic limit are separate milestones. The longer-term targets are HK and Kohn–Sham limits.
-- **F3 ⬜ Pure-state v-representability.** Formalize the Penz–van Leeuwen criterion for open sets of non-pure-state v-representable densities in D4’s scope framework. Statements approved 2026-11-29, work postponed. [Criterion, examples and numerics](#plan-f3)
+- **F3 ✅ Pure-state v-representability.** The two-fermion triangle and complex four-site model have open sets of ensemble-only ground-state densities in the particle-number hyperplane. On the cuboctahedron the uniform density and a neighbourhood within the degeneracy region are ensemble-only. [Criteria and three lattice proofs](#plan-f3)
 - **F4 🟡 Wilson’s argument.** Tier 1 reconstructs the Coulomb Hamiltonian from a density satisfying the nuclear cusp and positivity hypotheses. Tier 2 would discharge the hypotheses for molecular ground states. [Conditional theorem](../DFT/Continuum/Coulomb/Wilson.lean) · [Tier 2 plan](#plan-f4)
 
 - **F5 ⬜ Proposed · Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, derive `E₀(φ) = 4π² minₘ (m − φ)²` over integer m. Prove unit flux periodicity and identify the ground-state current from the energy slope away from half-integer crossings, with the normalization fixed by H. The two crossing plane waves have equal density and opposite currents. [Ring gauge and kinetic energy](../QM/ManyBody/Torus/RingGaugeKinetic.lean)
@@ -389,21 +388,18 @@ real `H₀` with complex states needs `g ≥ 3`. Scripts and data of the numeric
 Statements (**approved 2026-11-29**, Lean names proposed), `S : Scope 𝕜 d m`, ground space of `S.ham v` with orthonormal
 basis `Φ : Fin g → (d → 𝕜)`, `gsDens Φ i k l = ⟨Φ k, B_i Φ l⟩`, `D(v) = dens '' {Γ | IsEnsGS v Γ}`:
 
-- F3.1 `IsPureVRep ρ := ∃ v ψ, IsGS v ψ ∧ densPure ψ = ρ`; `IsEnsVRep` with `IsEnsGS`, `dens`.
+- F3.1 ✅ `IsPureVRep ρ := ∃ v ψ, IsGS v ψ ∧ densPure ψ = ρ`; `IsEnsVRep` with `IsEnsGS`, `dens`.
 
-- F3.2 `IsEnsGS v Γ → IsGS v' ψ → densPure ψ = dens Γ → IsGS v ψ`.
+- F3.2 ✅ `IsEnsGS v Γ → IsGS v' ψ → densPure ψ = dens Γ → IsGS v ψ`.
 
-- F3.3 (any `𝕜`) `g ≥ 2` and `A ↦ (i ↦ Re tr(A · gsDens Φ i))` injective on Hermitian `g × g` matrices ⇒ the central
+- F3.3 ✅ (any `𝕜`) `g ≥ 2` and `A ↦ (i ↦ Re tr(A · gsDens Φ i))` injective on Hermitian `g × g` matrices ⇒ the central
   density `ρ̄ = (1/g) Σ_k densPure (Φ k)` is ensemble but not pure-state v-representable, and `∃ ε > 0` such that no
   `ρ ∈ D(v)` with `‖ρ − ρ̄‖ < ε` is pure-state v-representable.
 
-- F3.4 (`𝕜 = ℂ`, `B_i` and `Φ k` real) `g ≥ 3` and injective on real symmetric matrices ⇒ the same (Penz–van Leeuwen Cor. 7).
+- F3.4 ✅ (`𝕜 = ℂ`, `B_i` and `Φ k` real) `g ≥ 3` and injective on real symmetric matrices ⇒ the same (Penz–van Leeuwen Cor. 7).
 
-- F3.5 instances: (a) triangle, two fermions, `latticeScope` (real states), `ρ* = (2/3, 2/3, 2/3)` and an open set of the
-  density plane; (b) M = 4, N = 1, complex Gaussian-integer `H₀`, an open set; (c) the cuboctahedron (Penz–van Leeuwen 2021
-  Sec. VI.E) as an instance of F3.4.
-Note: Penz–van Leeuwen's neighbourhood is within `D(v)`; (a) and (b) have full-dimensional `D(0)`, so they give open sets
-of the density domain.
+- **F3.5 ✅ Lattice instances.** The real two-fermion triangle has an excluded neighbourhood of $(2/3,2/3,2/3)$ in the plane $\sum_i \rho_i=2$. The one-particle complex four-site model with Gaussian-integer hopping has an excluded neighbourhood of $(1/4,1/4,3/8,1/8)$ in $\sum_i \rho_i=1$. Every density in these neighbourhoods is ensemble v-representable. [Triangle](../DFT/Lattice/Degeneracy/Triangle.lean) · [Four sites](../DFT/Lattice/Degeneracy/FourSites.lean)
+- On the cuboctahedral graph Laplacian, two complex spinless fermions have a threefold ground space. The equal-weight ensemble has density $1/6$ on all twelve sites. F3.4 excludes pure representatives there and nearby within the zero-potential degeneracy region. [Graph spectrum](../DFT/Lattice/Degeneracy/CuboctahedronOrbitals.lean) · [Two-fermion theorem](../DFT/Lattice/Degeneracy/Cuboctahedron.lean) · [Penz and van Leeuwen, §VI.E](https://arxiv.org/pdf/2106.15370#page=21)
 
 
 <a id="plan-e3"></a>
@@ -539,5 +535,6 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-12-03: B5 complete. Proved single occupancy of complementary pairs, exact pinning and the quasipinning bound in strictly ordered natural orbitals.
 - 2026-12-03: Completed A4++ stage E with the normalized spherical harmonic addition theorem.
 - 2026-12-03: Completed A7 tier 3 and track A with Courant’s bound for weak Dirichlet eigenfunctions on the interval.
+- 2026-12-04: Completed F3 with both ground-space criteria and the triangle, four-site and cuboctahedron examples.
 
 </details>

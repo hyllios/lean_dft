@@ -59,6 +59,11 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.lieb_eq_Fe` | [DFT/Lattice/KohnSham/Duality.lean](../DFT/Lattice/KohnSham/Duality.lean) |
 | `DFT.Lattice.RDMFT.rdmftScope_Be` | [DFT/Lattice/RDMFT/Scope.lean](../DFT/Lattice/RDMFT/Scope.lean) |
 | `DFT.Scope.Bp_eq_Be_of_abelian` | [DFT/Scope/Abelian.lean](../DFT/Scope/Abelian.lean) |
+| `DFT.Lattice.Degeneracy.triangle_open` | [DFT/Lattice/Degeneracy/Triangle.lean](../DFT/Lattice/Degeneracy/Triangle.lean) |
+| `DFT.Lattice.Degeneracy.fourSites_open` | [DFT/Lattice/Degeneracy/FourSites.lean](../DFT/Lattice/Degeneracy/FourSites.lean) |
+| `DFT.Lattice.Degeneracy.Cuboctahedron.uniform_exclusion` | [DFT/Lattice/Degeneracy/Cuboctahedron.lean](../DFT/Lattice/Degeneracy/Cuboctahedron.lean) |
+| `DFT.Scope.centralDensity_not_isPureVRep` | [DFT/Scope/Degeneracy.lean](../DFT/Scope/Degeneracy.lean) |
+| `DFT.Scope.centralDensity_not_isPureVRep_of_real` | [DFT/Scope/Degeneracy.lean](../DFT/Scope/Degeneracy.lean) |
 | `DFT.Scope.Fe_eq_iSup` | [DFT/Scope/Duality.lean](../DFT/Scope/Duality.lean) |
 | `DFT.Scope.eigenstate_vrep` | [DFT/Scope/Eigenstates.lean](../DFT/Scope/Eigenstates.lean) |
 | `DFT.Scope.le_Fe_of_convexOn` | [DFT/Scope/Functionals.lean](../DFT/Scope/Functionals.lean) |

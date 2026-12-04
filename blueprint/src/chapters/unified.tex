@@ -244,3 +244,87 @@ pairing is the dot product.
   $(0,0,\tfrac12,0)$ and energy $-\sqrt2<-\sqrt3/2$. Product states give $(r,\pm1)$ for every unit Bloch vector $r$, so $B_e$ contains the
   Bloch ball times $[-1,1]$.
 \end{proof}
+
+\section{Pure-state representability in a degenerate ground space}
+% F3.1--F3.4 approved 2026-11-29, docs/ROADMAP.md.
+The real-observable criterion below is Corollary~7 of Penz and van~Leeuwen,
+\emph{Quantum} \textbf{7}, 918 (2023).
+\begin{theorem}[Ground-space criterion for pure-state representability]
+\label{thm:scope-degeneracy}
+  \lean{DFT.Scope.IsPureVRep, DFT.Scope.IsEnsVRep, DFT.Scope.isGS_of_same_ensemble_density,
+    DFT.Scope.exists_ball_not_isPureVRep, DFT.Scope.centralDensity_not_isPureVRep}\leanok
+  Let $U$ have orthonormal columns spanning the ground space of $H(v)$, of dimension
+  $g\ge2$, over $\mathbb R$ or $\mathbb C$. Suppose the compressed observables
+  $U^*B_i U$ distinguish Hermitian $g\times g$ matrices by their trace pairings.
+  Then the density of $UU^*/g$ is ensemble $v$-representable and cannot be realized
+  by a pure ground state at any potential. The same exclusion holds in a neighbourhood
+  of that density within the ensemble ground-state densities at $v$.
+\end{theorem}
+\begin{proof}\leanok
+  The ensemble $UU^*/g$ has trace one and ground energy. By weak Hohenberg--Kohn,
+  any pure ground state with its density also minimizes at $v$, so it has the form
+  $Uc$. Equality of the compressed trace pairings would force $cc^*=I/g$.
+  Their ranks are at most one and exactly $g$, respectively. The pure ground
+  states at $v$ form a closed subset of the unit sphere; their densities therefore
+  form a compact set. A ball about the central density misses this set. For ensemble
+  ground-state densities at $v$ in that ball, weak Hohenberg--Kohn again excludes
+  pure representatives at any potential.
+\end{proof}
+
+\begin{theorem}[Complex states with real compressed observables]
+\label{thm:scope-real-degeneracy}
+  \lean{DFT.Scope.centralDensity_not_isPureVRep_of_real}\leanok
+  With complex states, suppose $g\ge3$ and the compressed observables have real
+  entries and distinguish real symmetric matrices. The same central density and a
+  neighbourhood within the degeneracy region are excluded for pure ground states.
+\end{theorem}
+\begin{proof}\leanok
+  Write $c=x+iy$. The real observables pair with
+  $\operatorname{Re}(cc^*)=xx^\mathsf{T}+yy^\mathsf{T}$, of rank at most two.
+  Injectivity on real symmetric matrices would identify this matrix with $I/g$,
+  of rank $g\ge3$. The neighbourhood follows as in the preceding theorem.
+\end{proof}
+
+\begin{theorem}[Three lattice instances of the ground-space exclusion]
+\label{thm:scope-degeneracy-instances}
+  \lean{DFT.Lattice.Degeneracy.triangle_open, DFT.Lattice.Degeneracy.fourSites_open,
+    DFT.Lattice.Degeneracy.Cuboctahedron.spectral_resolution,
+    DFT.Lattice.Degeneracy.Cuboctahedron.site_number,
+    DFT.Lattice.Degeneracy.Cuboctahedron.uniform_exclusion}\leanok
+  On the real two-fermion triangle the uniform density $(2/3,2/3,2/3)$
+  lies in an open subset of the particle-number plane of ensemble-only ground-state
+  densities. The four-site one-particle complex projector model has such a neighbourhood
+  of $(1/4,1/4,3/8,1/8)$ in the unit-sum hyperplane. For two complex spinless fermions
+  on the cuboctahedron the uniform density $1/6$ and a neighbourhood within the
+  zero-potential degeneracy region are ensemble-only.
+\end{theorem}
+\begin{proof}\leanok
+  \uses{thm:scope-degeneracy, thm:scope-real-degeneracy}
+  For the triangle, take the three ground vectors $(1,1,0)$, $(1,0,-1)$
+  and $(0,1,1)$ as columns of $F$. For every density in the particle-number
+  plane with $\rho_i\ge 1/2$, the ensemble
+  $F\operatorname{diag}(\rho_i-1/2)F^\mathsf{T}$ has density $\rho$.
+  At the uniform density, a real ground vector would have three entries
+  of equal magnitude with its middle entry the sum of the other two.
+  This is impossible.
+
+  For the four-site model take $H_0=-K$, where $K=WW^*$ and the rows of $W$
+  are $(1,1),(1,i),(1,-1-i),(1,0)$. Since $W^*W=4I$, dividing $H_0$ by four
+  gives the negative orthogonal projector with the same ground space. The map from the weights $t$ in
+  $K\operatorname{diag}(t)K^*$ to the site densities has matrix
+  $(|K_{ij}|^2)_{ij}$. Its inverse gives $t_i=1/32$ at the stated center.
+  Hence the weights stay positive nearby, and unit-sum densities give trace-one
+  ensembles. A pure ground state $Wc$ at the center would require
+  $|c_1|^2=|c_2|^2=1/8$ and $c_1\overline{c_2}=0$.
+  In both examples, compactness and ground-state transfer give pure-state
+  exclusion throughout a neighbourhood of the center.
+
+  On the cuboctahedron, the constant orbital and the three coordinate orbitals
+  have one-particle energies zero and two, respectively. All other orbitals
+  have energy at least four. The lowest two-particle determinants pair the
+  constant orbital with one coordinate orbital. At a vertex $x$, the site
+  occupation $a_x^*a_x$ compresses to $I/12+xx^\mathsf{T}/8$. Pairings at six
+  vertices distinguish real symmetric $3\times3$ matrices. The equally weighted ground ensemble
+  has density $1/6$ at every site, so the real-observable criterion gives
+  the stated exclusion.
+\end{proof}
