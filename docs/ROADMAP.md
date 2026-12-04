@@ -90,8 +90,8 @@ Keep at least one research-scale problem active.
 
 - **F1 🟡 Semiclassical exchange.** The numerics reproduce the known coefficients 7/81, 8/81 and 10/81. Next: tier 1 in Lean
   and the paper proof of tier 2 (`../semiclassical-xc/`).
-- **F2 🟡 Limits.** On the unit ring, the discrete kinetic energy converges to `(2πk)²` for each fixed Fourier mode.
-  The Hohenberg–Kohn, Kohn–Sham and thermodynamic limits are open. [Ring proof](../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Plan](proposals/periodic-2026-12.md)
+- **F2 🟡 Limits.** Refining the unit-ring mesh gives the continuum kinetic energy for each fixed Fourier mode and the continuum free-particle partition function for every β > 0.
+  The Hohenberg–Kohn, Kohn–Sham and thermodynamic limits are open. [Fixed-mode limit](../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Heat-trace limit](../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean) · [Plan](proposals/periodic-2026-12.md)
 - **F4 🟡 Wilson’s argument.** Tier 1 is proved conditionally: a density satisfying the cusp and positivity hypotheses
   determines the Coulomb Hamiltonian. Tier 2 is item 2 under [Next](#next). Real analyticity of the density away from
   the nuclei is a stronger, later question.

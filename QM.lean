@@ -129,6 +129,7 @@ import QM.ManyBody.Torus.Ring.GaugeDomain
 import QM.ManyBody.Torus.Ring.GaugeKinetic
 import QM.ManyBody.Torus.Ring.GaugeSobolev
 import QM.ManyBody.Torus.Ring.GaugeTime
+import QM.ManyBody.Torus.Ring.HeatTraceLimit
 import QM.ManyBody.Torus.Ring.Thermal
 import QM.ManyBody.Torus.Ring.Translation
 import QM.ManyBody.Torus.SobolevRealExp

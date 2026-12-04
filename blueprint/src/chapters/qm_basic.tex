@@ -299,3 +299,24 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   and all terms are positive. Dividing by $Z(\beta)$ gives weights of total mass one.
   Each Fourier mode has squared modulus one at every point, hence the density sums to one.
 \end{proof}
+
+\begin{theorem}[Continuum limit of the free-ring partition function]\label{thm:ring-heat-trace-limit}
+  \lean{QM.ManyBody.Torus.Ring.tendsto_discreteHeatTrace}\leanok
+  \uses{thm:ring-kinetic-limit,thm:ring-free-gibbs}
+  Fix $\beta>0$. On a unit ring with $M$ equally spaced sites and the centered
+  second-difference kinetic operator,
+  \[
+    \lim_{M\to\infty}\sum_{j=0}^{M-1}
+      e^{-4\beta M^2\sin^2(\pi j/M)}
+    = \sum_{k\in\mathbb Z} e^{-\beta(2\pi k)^2}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Reindex by $-M/2<k\le M/2$, subtracting $M$ from the indices above $M/2$.
+  This preserves the squared sine and counts each mode once, including the endpoint
+  when $M$ is even. On this interval, $|\sin x|\ge 2|x|/\pi$ for $x=\pi k/M$,
+  so the lattice energy is at least $16k^2$.
+  Extend the Boltzmann weights by zero outside the interval. Each fixed $k$ eventually
+  lies inside, where its energy tends to $(2\pi k)^2$. The summable bound
+  $e^{-16\beta k^2}$ gives the result by dominated convergence.
+\end{proof}

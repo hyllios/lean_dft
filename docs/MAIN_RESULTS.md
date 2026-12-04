@@ -165,6 +165,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Torus.Ring.planeWave_current_eq_neg_deriv` | [QM/ManyBody/Torus/Ring/Flux.lean](../QM/ManyBody/Torus/Ring/Flux.lean) |
 | `QM.ManyBody.Torus.Ring.hasSum_freeHeatTrace` | [QM/ManyBody/Torus/Ring/Thermal.lean](../QM/ManyBody/Torus/Ring/Thermal.lean) |
 | `QM.ManyBody.Torus.Ring.freeGibbsDensity_eq_one` | [QM/ManyBody/Torus/Ring/Thermal.lean](../QM/ManyBody/Torus/Ring/Thermal.lean) |
+| `QM.ManyBody.Torus.Ring.tendsto_discreteHeatTrace` | [QM/ManyBody/Torus/Ring/HeatTraceLimit.lean](../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean) |
 | `SchwartzMap.hardy_inequality` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `SchwartzMap.hardy_inequality_partialSqOf` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `QM.Schrodinger.HVZ.hvz` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |

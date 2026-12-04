@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-169 modules, 49425 lines.
+170 modules, 49550 lines.
 
 ### `QM/`
 
@@ -490,6 +490,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.GaugeKinetic` | 129 | Weak spatial derivatives under a change of vector potential |
 | `QM.ManyBody.Torus.Ring.GaugeSobolev` | 194 | Spatial regularity under multiplication by one-particle ring fields |
 | `QM.ManyBody.Torus.Ring.GaugeTime` | 156 | Time differentiation of the periodic gauge phase |
+| `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 125 | Continuum limit of the free-ring partition function |
 | `QM.ManyBody.Torus.Ring.Thermal` | 68 | Free one-particle Gibbs ensemble on the unit ring |
 | `QM.ManyBody.Torus.Ring.Translation` | 143 | Simultaneous translation of an interacting ring |
 
@@ -1308,4 +1309,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 180278 lines of Lean.
+Total: 180403 lines of Lean.
