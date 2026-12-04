@@ -349,6 +349,40 @@
   follows from Theorem~\ref{thm:borland-dennis-inequality}.
 \end{proof}
 
+\begin{theorem}[Borland--Dennis pinning and quasipinning]
+  \label{thm:borland-dennis-pinning}
+  % Statement approved by Miguel on 2026-12-03.
+  \lean{QM.ManyBody.borlandDennis_paired_support, QM.ManyBody.borlandDennis_pinning, QM.ManyBody.borlandDennis_quasipinning}\leanok
+  \uses{thm:borland-dennis-necessity}
+  Let a normalized pure three-fermion state be expressed in six natural orbitals with
+  strictly decreasing occupations. Write $D=\lambda_5+\lambda_6-\lambda_4$ and
+  $g=\lambda_3-\lambda_4$. The total squared amplitude outside the determinants
+  $123,145,246$ is at most $D/g$. In particular, if $D=0$, only these three
+  determinants can have nonzero amplitudes.
+\end{theorem}
+\begin{proof}\leanok
+  For orbital 1, the common kernel vector in the proof of
+  Theorem~\ref{thm:borland-dennis-necessity} carries occupation $1-\lambda_1=\lambda_6$.
+  Simplicity forces it to lie on orbital 6. The zero columns of the two alternating
+  matrices eliminate determinants containing both orbitals and those containing neither.
+  Permuting orbitals gives the same conclusion for pairs $(2,5)$ and $(3,4)$.
+  This leaves eight determinants.
+
+  Write $c=\lambda_3$, $d=\lambda_4$, and let $a,b$ be the squared amplitudes of
+  $123,124$, respectively. The vectors obtained by annihilating orbitals 3 and 4
+  are orthogonal with squared norms $c,d$. Their coordinates at determinant $12$
+  have squared moduli $a,b$. Deleting that coordinate and applying Cauchy--Schwarz
+  gives $ab\le(c-a)(d-b)$, hence $da+cb\le cd$.
+
+  Each of the other six determinants contains orbital 5 or 6, so
+  $a+b\ge 1-\lambda_5-\lambda_6=c-D$. It follows that $(c-d)b\le dD$.
+  In the expansion of $D$, determinant $124$ has coefficient $-1$, the three
+  pinned determinants have coefficient zero, and each other determinant has
+  coefficient at least one. Thus the outside weight is at most
+  $D+2b\le D(c+d)/(c-d)=D/g$. This is the upper bound in Eq.~(47) of Schilling
+  (Phys.~Rev.~A \textbf{91}, 022105, 2015).
+\end{proof}
+
 \begin{theorem}[Four-determinant realization of the Borland--Dennis occupations]\label{thm:borland-dennis-realization}
   % B5 sufficiency, approved by Miguel 2026-12-03.
   \lean{QM.ManyBody.borlandDennisConfig, QM.ManyBody.exists_rdm1_of_borlandDennis}\leanok

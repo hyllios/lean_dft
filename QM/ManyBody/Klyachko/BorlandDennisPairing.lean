@@ -16,6 +16,7 @@ A common kernel vector then carries the complementary occupation.
 
 ## Main results
 
+* `borlandDennis_paired_support` gives single occupancy of every pair for simple spectra.
 * `borlandDennis_pair_equalities` pairs the six sorted natural occupations, with multiplicity.
 -/
 
@@ -112,9 +113,11 @@ private lemma trace_gram_ofCoeffs (a : Fin 10 → ℂ) :
   simp [trace, Matrix.mul_apply, ofCoeffs, mass, Fin.sum_univ_succ]
   ring
 
-private lemma first_occupation_partner {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
+private lemma first_partner_kernel {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
     {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) :
-    ∃ j : Fin 5, n 0 + n j.succ = 1 := by
+    ∃ x : Fin 5 → ℂ, x ≠ 0 ∧ ofCoeffs (occupiedCoeffs Ψ) *ᵥ x = 0 ∧
+      ofCoeffs (holeCoeffs Ψ) *ᵥ x = 0 ∧
+      ∀ j, x j ≠ 0 → n 0 + n j.succ = 1 := by
   let a := occupiedCoeffs Ψ
   let b := holeCoeffs Ψ
   have hc : pfaffianVector (a + b) = pfaffianVector a + pfaffianVector b := by
@@ -142,18 +145,66 @@ private lemma first_occupation_partner {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
   have hmul := congrArg (· *ᵥ x) ht
   simp only [sub_mulVec, add_mulVec, smul_mulVec, one_mulVec, ← mulVec_mulVec, hax, hbx,
     mulVec_zero, add_zero, sub_zero] at hmul
-  obtain ⟨j, hj⟩ : ∃ j, x j ≠ 0 := by simpa [funext_iff] using hx
+  refine ⟨x, hx, hax, hbx, fun j hj => ?_⟩
   have hj' := congrFun hmul j
   rw [mulVec_diagonal, Pi.smul_apply, smul_eq_mul] at hj'
   have he := mul_right_cancel₀ hj hj'
-  refine ⟨j, ?_⟩
   have hsum : (n 0 : ℂ) + n j.succ = 1 := by rw [he, hmass]; ring
   exact_mod_cast hsum
 
-private lemma occupation_partner {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
-    {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) (i : Fin 6) :
-    ∃ j ≠ i, n i + n j = 1 := by
-  let p := Equiv.swap (0 : Fin 6) i
+private lemma first_occupation_partner {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
+    {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) :
+    ∃ j : Fin 5, n 0 + n j.succ = 1 := by
+  obtain ⟨x, hx, _, _, h⟩ := first_partner_kernel hΨ hd
+  obtain ⟨j, hj⟩ : ∃ j, x j ≠ 0 := by simpa [funext_iff] using hx
+  exact ⟨j, h j hj⟩
+
+-- In a simple spectrum the common kernel vector is supported on the unique partner.
+-- The two zero columns exclude determinants with both or neither of these orbitals.
+private lemma first_last_number {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
+    {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ))
+    (hinj : Function.Injective n) (hp : n 0 + n 5 = 1) :
+    (num 0 + num 5) *ᵥ Ψ.ofLp = Ψ.ofLp := by
+  obtain ⟨x, hx, ha, hb, hs⟩ := first_partner_kernel hΨ hd
+  have hoff (j : Fin 5) (hj : j ≠ 4) : x j = 0 := by
+    by_contra hn
+    have he := hs j hn
+    have : j.succ = 5 := hinj (by linarith)
+    exact hj (Fin.succ_injective _ this)
+  have h4 : x 4 ≠ 0 := by
+    intro hz
+    exact hx (funext fun j => by by_cases h : j = 4 <;> simp [h, hz, hoff])
+  have col {a : Fin 10 → ℂ} (h : ofCoeffs a *ᵥ x = 0) (i : Fin 5) :
+      ofCoeffs a i 4 = 0 := by
+    have he := congrFun h i
+    rw [mulVec, dotProduct, Finset.sum_eq_single 4] at he
+    · exact (mul_eq_zero.mp he).resolve_right h4
+    · intro j _ hj
+      rw [hoff j hj, mul_zero]
+    · simp
+  have zeros (a : Fin 10 → ℂ) (h : ofCoeffs a *ᵥ x = 0) :
+      a 3 = 0 ∧ a 6 = 0 ∧ a 8 = 0 ∧ a 9 = 0 :=
+    ⟨col h 0, col h 1, col h 2, col h 3⟩
+  have ha' := zeros _ ha
+  have hb' := zeros _ hb
+  simp [occupiedCoeffs] at ha'
+  simp [holeCoeffs] at hb'
+  funext s
+  rw [add_mulVec, Pi.add_apply, num_mulVec, num_mulVec]
+  by_cases hc : s.card = 3
+  · have cases' : ∀ t : Finset (Fin 6), t.card = 3 → (0 ∈ t ↔ 5 ∈ t) →
+        t = {0, 1, 5} ∨ t = {0, 2, 5} ∨ t = {0, 3, 5} ∨ t = {0, 4, 5} ∨
+        t = {1, 2, 3} ∨ t = {1, 2, 4} ∨ t = {1, 3, 4} ∨ t = {2, 3, 4} := by decide
+    by_cases h : 0 ∈ s ↔ 5 ∈ s
+    · rcases cases' s hc h with h | h | h | h | h | h | h | h <;> subst s <;>
+        simp_all
+    · by_cases hi : 0 ∈ s <;> by_cases hj : 5 ∈ s <;> simp_all
+  · simp [isNState_apply_eq_zero hΨ hc]
+
+private lemma permute_diagonal_density {Ψ : Fock 6} {n : Fin 6 → ℝ}
+    (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) (p : Equiv.Perm (Fin 6)) :
+    let u := (1 : Matrix (Fin 6) (Fin 6) ℂ).submatrix p id
+    u ∈ unitaryGroup _ ℂ ∧ rdm1 (modeRotOp u Ψ) = diagonal fun j => (n (p j) : ℂ) := by
   let u := (1 : Matrix (Fin 6) (Fin 6) ℂ).submatrix p id
   have hu : u ∈ unitaryGroup _ ℂ := by
     rw [mem_unitaryGroup_iff]
@@ -164,6 +215,13 @@ private lemma occupation_partner {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
     change ((1 : Matrix (Fin 6) (Fin 6) ℂ).map star * rdm1 Ψ *
       (1 : Matrix _ _ ℂ)ᵀ).submatrix p p = _
     simp [hd, Function.comp_def]
+  exact ⟨hu, hd'⟩
+
+private lemma occupation_partner {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
+    {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) (i : Fin 6) :
+    ∃ j ≠ i, n i + n j = 1 := by
+  let p := Equiv.swap (0 : Fin 6) i
+  obtain ⟨hu, hd'⟩ := permute_diagonal_density hd p
   obtain ⟨j, hj⟩ := first_occupation_partner (hΨ.modeRotOp hu) hd'
   have hp : p 0 = i := Equiv.swap_apply_left _ _
   exact ⟨p j.succ, hp ▸ fun he => j.succ_ne_zero (p.injective he), hp ▸ hj⟩
@@ -227,6 +285,14 @@ private lemma paired_of_closed_occupations (n : Fin 6 → ℝ) (hn : Antitone n)
   simp [Fin.sum_univ_succ] at hs
   exact ⟨h0, by linarith, by linarith⟩
 
+private lemma pair_equalities_of_diagonal {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
+    {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) (hn : Antitone n) :
+    n 0 + n 5 = 1 ∧ n 1 + n 4 = 1 ∧ n 2 + n 3 = 1 := by
+  have ht := trace_rdm1 hΨ
+  rw [hd, trace_diagonal] at ht
+  exact paired_of_closed_occupations n hn (by exact_mod_cast ht)
+    (fun i => (occupation_partner hΨ hd i).imp fun _ h => h.2)
+
 /-- For a normalized pure three-fermion state on six modes, sorting the natural occupations
 with multiplicity pairs the largest with the smallest, the second with the fifth, and the
 third with the fourth. Each pair sums to one. -/
@@ -234,16 +300,45 @@ theorem borlandDennis_pair_equalities {Ψ : Fock 6} (hΨ : IsNState 3 Ψ) :
     let n := (rdm1_isHermitian Ψ).eigenvalues₀
     n 0 + n 5 = 1 ∧ n 1 + n 4 = 1 ∧ n 2 + n 3 = 1 := by
   obtain ⟨u, hu, hd⟩ := exists_sorted_natural_orbitals Ψ
-  let n (i : Fin 6) := (rdm1_isHermitian Ψ).eigenvalues₀
-    (Fin.cast (Fintype.card_fin 6).symm i)
-  have hN := hΨ.modeRotOp hu
-  have ht := trace_rdm1 hN
-  rw [hd, trace_diagonal] at ht
-  have hs : ∑ i, n i = 3 := by exact_mod_cast ht
-  apply paired_of_closed_occupations n (fun _ _ hij =>
-    (rdm1_isHermitian Ψ).eigenvalues₀_antitone hij) hs
-  intro i
-  obtain ⟨j, _, hj⟩ := occupation_partner hN hd i
-  exact ⟨j, hj⟩
+  exact pair_equalities_of_diagonal (hΨ.modeRotOp hu) hd
+    (fun _ _ hij => (rdm1_isHermitian Ψ).eigenvalues₀_antitone hij)
+
+/-- For distinct occupations in decreasing order, each determinant with nonzero amplitude
+contains exactly one orbital from each complementary pair. -/
+theorem borlandDennis_paired_support {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
+    {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) (hn : StrictAnti n)
+    {s : Finset (Fin 6)} (hs : Ψ s ≠ 0) :
+    (0 ∈ s ↔ 5 ∉ s) ∧ (1 ∈ s ↔ 4 ∉ s) ∧ (2 ∈ s ↔ 3 ∉ s) := by
+  obtain ⟨h0, h1, h2⟩ := pair_equalities_of_diagonal hΨ hd hn.antitone
+  have pair (p : Equiv.Perm (Fin 6)) (hp : n (p 0) + n (p 5) = 1) :
+      p 0 ∈ s ↔ p 5 ∉ s := by
+    let u := (1 : Matrix (Fin 6) (Fin 6) ℂ).submatrix p id
+    obtain ⟨hu, hd'⟩ := permute_diagonal_density hd p
+    have he := first_last_number (hΨ.modeRotOp hu) hd' (hn.injective.comp p.injective) hp
+    change (num 0 + num 5) *ᵥ (modeRot u *ᵥ Ψ.ofLp) = modeRot u *ᵥ Ψ.ofLp at he
+    have transport (k : Fin 6) : num k * modeRot u = modeRot u * num (p k) := by
+      have hc : u.col (p k) = Pi.single k 1 := by
+        funext j
+        change (1 : Matrix (Fin 6) (Fin 6) ℂ) (p j) (p k) = _
+        rw [Matrix.one_apply, Pi.single_apply]
+        simp [eq_comm]
+      have hcre := creV_mul_modeRot hu (p k)
+      have hann := annV_mul_modeRot hu (p k)
+      rw [hc] at hcre hann
+      have hsingle : creV (Pi.single k 1) = cre k := by simp [creV, Pi.single_apply, ite_smul]
+      rw [hsingle] at hcre
+      rw [annV, hsingle, ← ann] at hann
+      rw [num, num, mul_assoc, hann, ← mul_assoc, hcre, mul_assoc]
+    rw [mulVec_mulVec, add_mul, transport, transport, ← mul_add, ← mulVec_mulVec] at he
+    have hh := congrArg (fun v => (modeRot u)ᴴ *ᵥ v) he
+    have inv (v : Finset (Fin 6) → ℂ) : (modeRot u)ᴴ *ᵥ (modeRot u *ᵥ v) = v := by
+      rw [mulVec_mulVec, modeRot_conjTranspose_mul hu, one_mulVec]
+    simp only [inv] at hh
+    have h := congrFun hh s
+    rw [add_mulVec, Pi.add_apply, num_mulVec, num_mulVec] at h
+    by_cases hi : p 0 ∈ s <;> by_cases hj : p 5 ∈ s <;> simp_all
+  exact ⟨pair (Equiv.refl _) h0,
+    pair ((Equiv.swap 0 1).trans (Equiv.swap 5 4)) (by simpa [Equiv.swap_apply_def] using h1),
+    pair ((Equiv.swap 0 2).trans (Equiv.swap 5 3)) (by simpa [Equiv.swap_apply_def] using h2)⟩
 
 end QM.ManyBody

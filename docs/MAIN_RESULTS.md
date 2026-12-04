@@ -113,6 +113,8 @@ The declarations listed here are the main results of the repository. The [contri
 |---|---|
 | `QM.ManyBody.borlandDennis_necessary` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
 | `QM.ManyBody.exists_rdm1_of_borlandDennis` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.borlandDennis_pinning` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.borlandDennis_quasipinning` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
 | `QM.ManyBody.Klyachko.exists_finset_klyachko_inequalities` | [QM/ManyBody/Klyachko/FiniteTests.lean](../QM/ManyBody/Klyachko/FiniteTests.lean) |
 | `QM.ManyBody.Klyachko.exists_rdm1_of_rat_klyachko` | [QM/ManyBody/Klyachko/FiniteTests.lean](../QM/ManyBody/Klyachko/FiniteTests.lean) |
 | `QM.ManyBody.Klyachko.pureFermionCriterion_three_modes` | [QM/ManyBody/Klyachko/ThreeModes.lean](../QM/ManyBody/Klyachko/ThreeModes.lean) |

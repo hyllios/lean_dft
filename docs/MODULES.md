@@ -290,7 +290,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-160 modules, 47977 lines.
+160 modules, 48184 lines.
 
 ### `QM/`
 
@@ -407,8 +407,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.ManyBody.Klyachko.BorlandDennis` | 80 | Borland–Dennis constraints for pure three-fermion states |
-| `QM.ManyBody.Klyachko.BorlandDennisPairing` | 249 | Complementary pairs of Borland–Dennis occupations |
+| `QM.ManyBody.Klyachko.BorlandDennis` | 192 | Borland–Dennis constraints for pure three-fermion states |
+| `QM.ManyBody.Klyachko.BorlandDennisPairing` | 344 | Complementary pairs of Borland–Dennis occupations |
 | `QM.ManyBody.Klyachko.Criterion` | 330 | Altunbulak–Klyachko constraints for pure fermions |
 | `QM.ManyBody.Klyachko.FiniteTests` | 224 | Finite rational generalized Pauli inequalities |
 | `QM.ManyBody.Klyachko.Flags` | 198 | Orbital flags and Klyachko inequalities |
@@ -1250,4 +1250,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 175638 lines of Lean.
+Total: 175845 lines of Lean.
