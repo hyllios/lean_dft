@@ -65,6 +65,7 @@ import QM.Green.Uniqueness
 import QM.Green.Vacuum
 import QM.Green.Variational
 import QM.ManyBody.Configurations
+import QM.ManyBody.EtaPairing
 import QM.ManyBody.Fock
 import QM.ManyBody.Girardeau
 import QM.ManyBody.HartreeFock

@@ -14,7 +14,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D3 quasi-free states, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
-| [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory | | G2–G8 |
+| [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order | | G3–G8 |
 
 ## Next
 
@@ -97,7 +97,7 @@ Keep at least one research-scale problem active.
 
 ### G. Superconductivity and electron–phonon theory
 
-- **G2–G8 ⬜** ODLRO, minimal coupling, adiabatic time scales, Migdal, Eliashberg, Mermin–Wagner and Kohn–Luttinger. [Plan](proposals/superconductivity-2026-12.md)
+- **G3–G8 ⬜** Minimal coupling, adiabatic time scales, Migdal, Eliashberg, Mermin–Wagner and Kohn–Luttinger. [Plan](proposals/superconductivity-2026-12.md)
 
 ## Completed
 
@@ -114,6 +114,7 @@ Keep at least one research-scale problem active.
 | F | F3 ensemble-only densities: criteria and the triangle, four-site and cuboctahedron examples | `DFT/Lattice/Degeneracy`, blueprint `unified` |
 | F5 | Unit ring with flux. A nearest-integer plane wave minimizes the kinetic energy. The energy has period one, and the two crossing modes have opposite currents. | [Ground energy and persistent current](../QM/ManyBody/Torus/Ring/Flux.lean) |
 | G1 | For every finite-mode density matrix, the generalized one-body density matrix satisfies $0\leq\Gamma\leq I$. Its pairing block is antisymmetric and vanishes in number-conserving states. For a paired spinful orbital, the retarded Nambu Green matrix equals the BdG resolvent. | [Generalized density and pairing](../QM/ManyBody/Pairing.lean) · [Paired-orbital resolvent](../QM/Green/TwoMode/Nambu.lean) |
+| G2 | In the fixed-number η-pair state with $m$ pairs on $L$ sites, the normalized staggered mode has occupation $m(L-m+1)/L$ in the on-site pair density matrix. In the full ordered-pair 2-RDM the normalized antisymmetric mode has twice this eigenvalue, giving $2\nu(1-\nu)$ per site at filling $m/L\to\nu$. | [η-pair theorem](../QM/ManyBody/EtaPairing.lean) |
 
 ## How we work
 

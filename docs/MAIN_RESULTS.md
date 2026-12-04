@@ -168,6 +168,12 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.numberVariance_quasiFree` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
 | `QM.ManyBody.numberVariance_quasiFree_eigenvalues` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
 | `QM.ManyBody.quasiFree_fixedNumber_iff` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
+| `QM.ManyBody.etaPairState_isNState` | [QM/ManyBody/EtaPairing.lean](../QM/ManyBody/EtaPairing.lean) |
+| `QM.ManyBody.etaPairState_anomalous_eq_zero` | [QM/ManyBody/EtaPairing.lean](../QM/ManyBody/EtaPairing.lean) |
+| `QM.ManyBody.etaPairDensity_mulVec` | [QM/ManyBody/EtaPairing.lean](../QM/ManyBody/EtaPairing.lean) |
+| `QM.ManyBody.rdm2_etaPairState_mulVec` | [QM/ManyBody/EtaPairing.lean](../QM/ManyBody/EtaPairing.lean) |
+| `QM.ManyBody.tendsto_rdm2_etaPair_eigenvalue_per_site` | [QM/ManyBody/EtaPairing.lean](../QM/ManyBody/EtaPairing.lean) |
+| `QM.ManyBody.tendsto_etaPairOccupation_per_site` | [QM/ManyBody/EtaPairing.lean](../QM/ManyBody/EtaPairing.lean) |
 | `QM.ManyBody.pairingMatrix_transpose` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |
 | `QM.ManyBody.pairingMatrix_eq_zero_of_commute` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |
 | `QM.ManyBody.generalizedRDM_posSemidef` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |

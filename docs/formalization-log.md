@@ -1104,3 +1104,5 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-04: Proved the G1 pairing matrix is antisymmetric and vanishes whenever the state commutes with total particle number.
 - 2026-12-04: Identified the G1 retarded two-mode Nambu Green matrix with the BdG resolvent for a complex pairing source, including the anomalous entries and the zero-source particle and hole propagators.
 - 2026-12-04: Completed G1 by proving the generalized one-body density matrix and its complement are positive semidefinite for every finite-mode density matrix.
+- 2026-12-04: Completed G2. The normalized fixed-number η-pair state has staggered pair occupation $m(L-m+1)/L$ and vanishing anomalous expectation. At interior filling its pair occupation grows linearly with the number of sites.
+- 2026-12-04: Extended G2 to the full ordered-pair 2-RDM. Its normalized antisymmetric staggered mode has eigenvalue $2m(L-m+1)/L$ and a positive eigenvalue per site at interior filling.

@@ -869,6 +869,57 @@ $(N,d)=(1,2)$.
   hence is also positive semidefinite.
 \end{proof}
 
+\begin{theorem}[Pair occupation in a fixed-number $\eta$-pair state]\label{thm:eta-pair}
+  \lean{QM.ManyBody.etaPairState, QM.ManyBody.etaPairMode, QM.ManyBody.onSitePairDensity,
+    QM.ManyBody.etaPairOccupation, QM.ManyBody.etaPairState_isNState,
+    QM.ManyBody.etaPairState_anomalous_eq_zero, QM.ManyBody.norm_etaPairMode,
+    QM.ManyBody.etaPairDensity_mulVec, QM.ManyBody.tendsto_etaPairOccupation_per_site}\leanok
+  \uses{thm:number, thm:rdm2-basic}
+  For $0\le m\le L$ and $L>0$, set $\sigma_i=(-1)^i$ for $0\le i<L$ and
+  \[
+    \Psi_{L,m}=\binom{L}{m}^{-1/2}\sum_{|S|=m}
+       \Bigl(\prod_{i\in S}\sigma_i\Bigr)|S_\uparrow,S_\downarrow\rangle .
+  \]
+  This unit vector has exactly $2m$ particles and $\langle c_a c_b\rangle=0$ for all modes.
+  Write $b_i=c_{i\downarrow}c_{i\uparrow}$. In the on-site matrix
+  $D_{ij}=\langle b_i\Psi_{L,m},b_j\Psi_{L,m}\rangle$ each oriented up--down pair appears once.
+  The unit vector $v_i=\sigma_i/\sqrt L$ obeys
+  $Dv=\lambda_{L,m}v$ with $\lambda_{L,m}=m(L-m+1)/L$.
+  If $m/L\to\nu\in(0,1)$, then $\lambda_{L,m}/L\to\nu(1-\nu)>0$.
+\end{theorem}
+\begin{proof}\leanok
+  The $\binom{L}{m}$ configurations are orthogonal. Two annihilators lower their particle
+  number by two, hence their anomalous expectation vanishes.
+  For $m>0$ the vectors $b_i\Psi_{L,m}$ are supported on paired sets $U$ of size $m-1$
+  excluding $i$. On such a set their amplitude is $\sigma_i$ times a common amplitude of
+  squared modulus $\binom{L}{m}^{-1}$. In the staggered row sum there are
+  $\binom{L-1}{m-1}$ choices of $U$ and $L-m+1$ choices of $j$ outside $U$.
+  The two factors of $\sigma_j$ cancel, giving the stated eigenvalue.
+  For $m=0$ every $b_i$ annihilates the vacuum. Dividing the eigenvalue by $L$ gives
+  $(m/L)(1-m/L+1/L)$, which yields the limit.
+\end{proof}
+
+\begin{theorem}[Off-diagonal long-range order in the full two-particle density matrix]
+  \label{thm:eta-pair-full}
+  \lean{QM.ManyBody.etaTwoBodyMode, QM.ManyBody.norm_etaTwoBodyMode,
+    QM.ManyBody.rdm2_etaPairState_mulVec, QM.ManyBody.tendsto_rdm2_etaPair_eigenvalue_per_site}\leanok
+  \uses{thm:eta-pair, thm:rdm2-basic}
+  Let $D^{(2)}$ be the full two-particle matrix on ordered spin-orbital pairs, with trace
+  $N(N-1)$ for $N=2m$. In $\Psi_{L,m}$ it has a unit eigenvector with entries
+  $w_{i\uparrow,i\downarrow}=(-1)^i/\sqrt{2L}$,
+  $w_{i\downarrow,i\uparrow}=-(-1)^i/\sqrt{2L}$, and zero elsewhere.
+  Its eigenvalue is $2m(L-m+1)/L$. For $m/L\to\nu\in(0,1)$ the eigenvalue divided by $L$
+  tends to $2\nu(1-\nu)>0$.
+\end{theorem}
+\begin{proof}\leanok
+  Annihilating an on-site pair leaves a configuration of intact pairs. Removing fermions
+  at different sites leaves singly occupied sites, so the resulting vectors are orthogonal.
+  Removing the same spin orbital twice gives zero. Thus rows outside the two on-site
+  orientations give zero on $w$. Antisymmetry changes the sign of both a column and the
+  corresponding amplitude when the pair is reversed. The two orientations therefore
+  contribute equally, giving twice the eigenvalue in Theorem~\ref{thm:eta-pair}.
+\end{proof}
+
 \section{Hartree--Fock theory}
 
 \begin{definition}[Hamiltonian and Hartree--Fock functional]\label{def:hf}

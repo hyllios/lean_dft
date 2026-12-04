@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-176 modules, 50557 lines.
+177 modules, 50961 lines.
 
 ### `QM/`
 
@@ -396,6 +396,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
+| `QM.ManyBody.EtaPairing` | 404 | Off-diagonal long-range order in the η-pair state |
 | `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
 | `QM.ManyBody.HartreeFock` | 427 | Hartree–Fock theory and Lieb's variational principle |
@@ -1323,4 +1324,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 181913 lines of Lean.
+Total: 182317 lines of Lean.
