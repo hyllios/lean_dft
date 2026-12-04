@@ -44,7 +44,7 @@ theorem sum_test_le_of_support {Ψ : Fock d} (hΨ : ‖Ψ‖ = 1) (a : Fin d →
 
 /-- If two vectors have the same total, dominance on every initial interval compares
 their pairing with any decreasing real test, including negative test values. -/
-private lemma test_le_of_prefix {d : ℕ} {a x y : Fin d → ℝ} (ha : Antitone a)
+lemma test_le_of_prefix {d : ℕ} {a x y : Fin d → ℝ} (ha : Antitone a)
     (htotal : ∑ i, x i = ∑ i, y i)
     (hp : ∀ j, ∑ i ∈ Finset.Iic j, x i ≤ ∑ i ∈ Finset.Iic j, y i) :
     ∑ i, a i * x i ≤ ∑ i, a i * y i := by

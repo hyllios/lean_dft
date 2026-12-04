@@ -36,7 +36,7 @@ private lemma swap_adjacent_lt_iff {r : ℕ} (i j x y : Fin r) (hadj : i.val + 1
   split_ifs <;> simp only [Fin.lt_def, Fin.ext_iff] at * <;> omega
 
 /-- Swapping adjacent values whose preimages are inverted removes exactly one inversion. -/
-private lemma inversionCount_swap_of_lt {r : ℕ} (v : Equiv.Perm (Fin r))
+lemma inversionCount_swap_of_lt {r : ℕ} (v : Equiv.Perm (Fin r))
     (t : AdjacentPair r) (ht : v.symm t.val.2 < v.symm t.val.1) :
     inversionCount (Equiv.swap t.val.1 t.val.2 * v) + 1 = inversionCount v := by
   let i := t.val.1

@@ -56,6 +56,26 @@ The order of the determinant weights can vary with the one-body test vector. -/
 def SatisfiesKlyachko {d N : ℕ} (hNd : N ≤ d) (occ : Fin d → ℝ) : Prop :=
   ∀ a, SatisfiesKlyachkoAt hNd occ a
 
+/-- The Schubert tests are closed under convex combinations of occupation vectors. -/
+theorem convex_satisfiesKlyachko {d N : ℕ} (hNd : N ≤ d) :
+    Convex ℝ {n : Fin d → ℝ | SatisfiesKlyachko hNd n} := by
+  intro x hx y hy s t hs ht hst a ha o
+  dsimp only
+  intro ho v w hlen vw sw hv hw hc
+  change SatisfiesKlyachko hNd x at hx
+  change SatisfiesKlyachko hNd y at hy
+  have h₁ := hx a ha o ho v w hlen vw sw hv hw hc
+  have h₂ := hy a ha o ho v w hlen vw sw hv hw hc
+  let B := ∑ i ∈ (o (w.symm ⟨0, Nat.choose_pos hNd⟩)).val, a i
+  calc
+    ∑ i, a i * ((s • x + t • y) (v i)) =
+        s * (∑ i, a i * x (v i)) + t * (∑ i, a i * y (v i)) := by
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_add, Finset.sum_add_distrib,
+        Finset.mul_sum, mul_left_comm]
+    _ ≤ s * B + t * B :=
+      add_le_add (mul_le_mul_of_nonneg_left h₁ hs) (mul_le_mul_of_nonneg_left h₂ ht)
+    _ = B := by rw [← add_mul, hst, one_mul]
+
 /-- The general representability proposition, including degenerate occupations (open). -/
 def PureFermionCriterion : Prop :=
   ∀ (d N : ℕ) (_ : 0 < N) (hNd : N ≤ d) (occ : Fin d → ℝ),

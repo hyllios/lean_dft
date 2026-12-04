@@ -488,6 +488,40 @@ contains a rational vector. Each permutation has an adjacent-swap expression of 
 inversion length, so the reduced-word quantifiers cover all permutations.
 \lean{QM.ManyBody.Klyachko.satisfiesKlyachko_iff_rat_tests, Equiv.Perm.exists_isReducedWord}
 
+\begin{theorem}[Finite rational inequalities and rational occupations]\label{thm:klyachko-finite}
+  \lean{QM.ManyBody.Klyachko.exists_finset_klyachko_inequalities,
+    QM.ManyBody.Klyachko.mem_closure_rat_klyachko,
+    QM.ManyBody.Klyachko.exists_rdm1_of_rat_klyachko}\leanok
+  \uses{def:klyachko-inequalities}
+  For fixed $N,d$, there is a finite family of rational affine inequalities in
+  $\lambda$ equivalent to all the generalized Pauli tests. Every ordered spectrum
+  in $[0,1]^d$ of trace $N$ satisfying these tests is a limit of rational spectra
+  with the same properties. Hence pure realizations of all such rational spectra
+  suffice for the general sufficiency implication.
+\end{theorem}
+\begin{proof}\leanok
+  Fix a determinant ordering attained by a strict rational test $u$. Its closed
+  chamber is cut out by rational homogeneous halfspaces. Start with the vectors
+  $\pm e_i$. When imposing another halfspace $L\ge0$, keep the vectors in it and
+  add $L(p)n-L(n)p$ for every pair with $L(p)>0>L(n)$. To see why this works,
+  suppose $f$ is nonnegative on the new vectors. Choose $t$ as the maximum of
+  zero and the ratios $f(n)/L(n)$ for discarded vectors. Each new pair inequality
+  ensures $t\le f(p)/L(p)$, so $f-tL$ is nonnegative on all the old vectors.
+  Induction now gives $f\ge0$ throughout the new rational cone. For any wall
+  vector $g$, the strict tests $u+mg$ recover its inequality as $m$ tends to
+  infinity. The orderings and permutation pairs are finite, and the Schubert
+  coefficient selects pairs independently of the occupations.
+
+  To approximate a real spectrum, approximate the values of a rational basis of
+  $\mathbb R$ by rationals and extend each approximation $\mathbb Q$-linearly.
+  Each number has finite basis support, so the resulting maps converge pointwise
+  to the identity. Normalize by their value at one once it is nonzero. Rational
+  affine equalities, including the trace and saturated constraints, then hold
+  exactly. Each of the finitely many strict inequalities persists for all
+  sufficiently large indices. Compactness of the pure one-body matrices gives
+  the final assertion.
+\end{proof}
+
 \begin{theorem}[Pure realization on separated configurations]\label{thm:separated-configurations}
   \lean{QM.ManyBody.exists_rdm1_of_separated_configs}\leanok
   \uses{def:rdm12}
@@ -503,12 +537,136 @@ inversion length, so the reduced-word quantifiers cover all permutations.
 \end{proof}
 
 For sufficiency, the normalized $N$-particle sector is compact and its one-body
-matrix depends continuously on the state. Realizing a dense subset of the candidate
-spectra would therefore suffice, including for all boundary points.
+matrix depends continuously on the state. Theorem~\ref{thm:klyachko-finite} identifies the
+admissible rational spectra as such a dense subset.
 \lean{QM.ManyBody.Klyachko.isCompact_pure_rdm1, QM.ManyBody.Klyachko.exists_rdm1_of_mem_closure}
 Both directions of Theorem~\ref{thm:klyachko-pure} are proved for $N=d$ and for
 $(N,d)=(1,2)$.
 \lean{QM.ManyBody.Klyachko.pureFermionCriterion_full, QM.ManyBody.Klyachko.pureFermionCriterion_two_modes}
+
+\begin{theorem}[Three orbitals and two fermions in four orbitals]\label{thm:klyachko-small}
+  \lean{QM.ManyBody.Klyachko.pureFermionCriterion_three_modes,
+    QM.ManyBody.Klyachko.exists_rdm1_iff_paired_four_modes,
+    QM.ManyBody.Klyachko.exists_rdm1_of_klyachko_four_modes,
+    QM.ManyBody.Klyachko.four_mode_necessity_iff_endpoints}\leanok
+  \uses{def:klyachko-inequalities, thm:occupation-tail, thm:separated-configurations}
+  In three orbitals the full equivalence holds for every positive filling. For
+  two fermions in four orbitals, an ordered spectrum of trace two in $[0,1]^4$
+  has a pure realization precisely when $\lambda_1=\lambda_2$ and
+  $\lambda_3=\lambda_4$. The generalized Pauli tests imply both equalities.
+  Necessity of all the tests at this filling is equivalent to their validity at
+  the determinant spectrum $(1,1,0,0)$ and the uniform spectrum $(1/2,1/2,1/2,1/2)$.
+\end{theorem}
+\begin{proof}\leanok
+  In three orbitals the determinant weights order the singletons as $1,2,3$ and
+  the pairs as $12,13,23$. The two divided-difference words together have length
+  three. Applying the twisted product rule to $x_1^2x_2$ for all choices of the
+  adjacent swaps shows that a nonzero coefficient requires $v=w$ for one
+  particle and $v=w_0ww_0$ for one hole. Thus every selected inequality is an
+  equality on the respective determinant spectrum. Conversely, testing the
+  reversal at $a=(2,1,0)$ gives $2\lambda_3+\lambda_2\le0$ or
+  $2\lambda_3+\lambda_2\le1$, respectively. Ordering, trace and the Pauli bounds
+  force $(1,0,0)$ or $(1,1,0)$. The pure-state occupation bounds independently
+  force these same spectra.
+
+  For two fermions in four orbitals take $a=(m+4,m+2,1,0)$ for $m\ge0$.
+  The two largest determinant weights belong to $12$ and $13$. The Schubert
+  polynomial for the swap of the first two determinant weights is $x_1$.
+  Substitution sends it to $x_1+x_2$, whose divided difference at the orbital
+  swap $(2,3)$ is one. The resulting inequality is
+  \[
+    (m+4)\lambda_1+(m+2)\lambda_3+\lambda_2\le m+5 .
+  \]
+  Letting $m$ grow gives $\lambda_1+\lambda_3\le1$. For a pure state the same
+  inequality follows from the occupation bound with orbital $1$ as the core.
+  Trace two now gives
+  $(\lambda_1-\lambda_2)+(\lambda_3-\lambda_4)\le0$, so both differences vanish.
+  The state $\sqrt{\lambda_1}\lvert12\rangle+\sqrt{\lambda_3}\lvert34\rangle$
+  realizes the spectrum by Theorem~\ref{thm:separated-configurations}.
+  The ordered paired spectra form the segment between the two displayed endpoints,
+  with respective weights $\lambda_1-\lambda_3$ and $2\lambda_3$. Each Schubert
+  inequality is linear in the occupations, so it suffices to check these endpoints.
+\end{proof}
+
+\begin{theorem}[Two-fermion sufficiency in arbitrary orbital dimension]\label{thm:klyachko-two-fermions}
+  \lean{QM.ManyBody.Klyachko.oddOccupationSum_le_of_satisfiesKlyachko,
+    QM.ManyBody.Klyachko.exists_rdm1_of_klyachko_two_fermions}\leanok
+  \uses{def:klyachko-inequalities, thm:separated-configurations}
+  Let $d\ge 2$. The two-fermion Schubert tests imply
+  $\lambda_1+\lambda_3+\cdots\le 1$ (Altunbulak and Klyachko, equation~(54)).
+  Every nonincreasing, nonnegative spectrum of trace two satisfying these tests
+  is realized by a normalized pure two-fermion state with one-body density matrix $\operatorname{diag}(\lambda)$.
+\end{theorem}
+\begin{proof}\leanok
+  Put $p=\lceil d/2\rceil$. Give weight one to the first $p$ orbitals and zero
+  to the rest. A small perturbation by distinct decreasing powers of two orders
+  all determinants strictly while preserving strict comparisons of their original
+  weights. The test extends to the original weights by continuity.
+  The first $L=\binom p2$ determinants are precisely the pairs inside the first
+  $p$ orbitals. The next determinant has weight at most one.
+
+  On the determinant side the cycle of the first $L+1$ positions has Schubert
+  polynomial $y_1\cdots y_L$. Substituting pair sums gives
+  $P_p=\prod_{1\le i<j\le p}(x_i+x_j)$. On the orbital side use the shuffle
+  taking $1,\ldots,p$ to $1,3,\ldots,2p-1$. Its reduced word has length $L$.
+  At stage $j$ its $j-1$ adjacent divided differences extract the leading
+  coefficient in $x_j$ of $P_j=P_{j-1}\prod_{i<j}(x_i+x_j)$, giving $P_{j-1}$.
+  Iterating yields coefficient one, so this test bounds the odd-position sum.
+
+  The even-position sum is at least one by trace two. Ordering bounds it above
+  by the odd-position sum. Equality forces $\lambda_{2j-1}=\lambda_{2j}$ for
+  every complete pair and $\lambda_d=0$ when $d$ is odd. The state
+  $\sum_{j=1}^{\lfloor d/2\rfloor}\sqrt{\lambda_{2j}}\,\lvert 2j-1,2j\rangle$
+  has the required density matrix by Theorem~\ref{thm:separated-configurations}.
+\end{proof}
+
+\begin{theorem}[Two-fermion necessity and equivalence]\label{thm:klyachko-two-fermions-iff}
+  \lean{QM.ManyBody.Klyachko.even_card_occupation_superlevel,
+    QM.ManyBody.Klyachko.satisfiesKlyachko_of_two_fermions,
+    QM.ManyBody.Klyachko.satisfiesKlyachko_natural_occupations_two_fermions,
+    QM.ManyBody.Klyachko.pureFermionCriterion_two_fermions}\leanok
+  \uses{thm:klyachko-two-fermions, def:klyachko-inequalities}
+  For every $d\ge 2$, a nonincreasing, nonnegative spectrum of trace two
+  satisfies every Schubert test if and only if it is the spectrum of the one-body
+  density matrix of a normalized pure two-fermion state.
+\end{theorem}
+\begin{proof}\leanok
+  Work in natural orbitals and write $A_{ij}=(c_j\Psi)(\{i\})$.
+  Anticommutation gives $A^T=-A$, and contraction gives
+  $A^*A=AA^*=\operatorname{diag}(\lambda)$. Thus $A$ commutes with the
+  diagonal occupation matrix. On the orbitals with $\lambda_i\ge t>0$ its
+  restriction is an invertible skew-symmetric matrix. Its determinant forces
+  the dimension of this subspace to be even.
+
+  Fix a test with orbital permutation $v$, cutoff weight $B$, and nonzero
+  coefficient. Give the orbitals the distinct labels $1,-1,3,-3,\ldots$,
+  each multiplied by an indeterminate $T$. The orbital divided difference
+  remains nonzero under this substitution because its value at $T=0$ is
+  the test coefficient. Expanding one divided difference at a time gives
+  a subword of the reduced word for $v$ whose permutation $u$ yields a
+  nonzero evaluation of the substituted Schubert polynomial.
+  On the determinant side, the initial staircase monomial contains every
+  variable before the last position. Track that position through the reduced
+  word. Each swap either moves it one step left or leaves it fixed, since
+  moving it right would shorten the word. For each variable before the new
+  position, both terms in the divided-difference numerator contain that
+  variable, and the denominator is coprime to it. Thus every variable before
+  the final cutoff divides the Schubert polynomial. Consequently no determinant with
+  weight above $B$ has zero label sum after applying $u$.
+  In particular $a_{u^{-1}(2j-1)}+a_{u^{-1}(2j)}\le B$ for every complete pair.
+
+  Deleting swaps increases the number of permutation entries in every
+  northwest rectangle. Since $a$ is decreasing, summing these rank bounds
+  yields
+  \[
+    \sum_{i=1}^{2m}a_{v^{-1}(i)}
+    \le \sum_{i=1}^{2m}a_{u^{-1}(i)} \le mB .
+  \]
+  The positive superlevel sets of $\lambda$ are even prefixes. Summation
+  by parts over these prefixes and $\sum_i\lambda_i=2$ give
+  $\sum_i a_{v^{-1}(i)}\lambda_i\le B$. This proves necessity for every
+  selected test. Theorem~\ref{thm:klyachko-two-fermions} gives sufficiency.
+\end{proof}
 
 \section{Slater states and Wick's theorem}
 

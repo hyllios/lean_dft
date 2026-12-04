@@ -1,7 +1,11 @@
 import ForMathlib.Algebra.MvPolynomial.DividedDifference
+import ForMathlib.Algebra.MvPolynomial.DividedDifferenceExpr
+import ForMathlib.Algebra.MvPolynomial.DominantSchubert
 import ForMathlib.Algebra.MvPolynomial.Fischer
 import ForMathlib.Algebra.MvPolynomial.Harmonic
+import ForMathlib.Algebra.MvPolynomial.PairShuffle
 import ForMathlib.Algebra.MvPolynomial.RationalFunctions
+import ForMathlib.Algebra.MvPolynomial.SchubertVanishing
 import ForMathlib.Algebra.Order.Quadratic
 import ForMathlib.Analysis.BesselBootstrap
 import ForMathlib.Analysis.BesselKernel
@@ -110,7 +114,9 @@ import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
 import ForMathlib.Analysis.WeightedBootstrap
 import ForMathlib.Basic.Real.Sign
+import ForMathlib.Geometry.Convex.RationalHalfspaces
 import ForMathlib.GroupTheory.Perm.FinPairs
+import ForMathlib.GroupTheory.Perm.ReducedSubword
 import ForMathlib.GroupTheory.Perm.ReducedWord
 import ForMathlib.LinearAlgebra.Matrix.AlternatingFive
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet

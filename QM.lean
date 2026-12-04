@@ -67,7 +67,14 @@ import QM.ManyBody.HartreeFockAufbau
 import QM.ManyBody.Klyachko.BorlandDennis
 import QM.ManyBody.Klyachko.BorlandDennisPairing
 import QM.ManyBody.Klyachko.Criterion
+import QM.ManyBody.Klyachko.FiniteTests
 import QM.ManyBody.Klyachko.Flags
+import QM.ManyBody.Klyachko.FourModes
+import QM.ManyBody.Klyachko.ThreeModes
+import QM.ManyBody.Klyachko.TwoFermionCriterion
+import QM.ManyBody.Klyachko.TwoFermionMultiplicity
+import QM.ManyBody.Klyachko.TwoFermionNecessity
+import QM.ManyBody.Klyachko.TwoFermions
 import QM.ManyBody.Koopmans
 import QM.ManyBody.ModeRotation
 import QM.ManyBody.NaturalOrbitals

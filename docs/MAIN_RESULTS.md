@@ -113,6 +113,15 @@ The declarations listed here are the main results of the repository. The [contri
 |---|---|
 | `QM.ManyBody.borlandDennis_necessary` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
 | `QM.ManyBody.exists_rdm1_of_borlandDennis` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.Klyachko.exists_finset_klyachko_inequalities` | [QM/ManyBody/Klyachko/FiniteTests.lean](../QM/ManyBody/Klyachko/FiniteTests.lean) |
+| `QM.ManyBody.Klyachko.exists_rdm1_of_rat_klyachko` | [QM/ManyBody/Klyachko/FiniteTests.lean](../QM/ManyBody/Klyachko/FiniteTests.lean) |
+| `QM.ManyBody.Klyachko.pureFermionCriterion_three_modes` | [QM/ManyBody/Klyachko/ThreeModes.lean](../QM/ManyBody/Klyachko/ThreeModes.lean) |
+| `QM.ManyBody.Klyachko.exists_rdm1_iff_paired_four_modes` | [QM/ManyBody/Klyachko/FourModes.lean](../QM/ManyBody/Klyachko/FourModes.lean) |
+| `QM.ManyBody.Klyachko.exists_rdm1_of_klyachko_four_modes` | [QM/ManyBody/Klyachko/FourModes.lean](../QM/ManyBody/Klyachko/FourModes.lean) |
+| `QM.ManyBody.Klyachko.oddOccupationSum_le_of_satisfiesKlyachko` | [QM/ManyBody/Klyachko/TwoFermionCriterion.lean](../QM/ManyBody/Klyachko/TwoFermionCriterion.lean) |
+| `QM.ManyBody.Klyachko.exists_rdm1_of_klyachko_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionCriterion.lean](../QM/ManyBody/Klyachko/TwoFermionCriterion.lean) |
+| `QM.ManyBody.Klyachko.satisfiesKlyachko_of_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionNecessity.lean](../QM/ManyBody/Klyachko/TwoFermionNecessity.lean) |
+| `QM.ManyBody.Klyachko.pureFermionCriterion_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionNecessity.lean](../QM/ManyBody/Klyachko/TwoFermionNecessity.lean) |
 
 ## Green’s functions and many-body energies
 

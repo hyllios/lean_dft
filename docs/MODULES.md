@@ -5,16 +5,20 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-130 modules, 25920 lines.
+136 modules, 27010 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Algebra.MvPolynomial.DividedDifference` | 72 | Adjacent divided differences on multivariate polynomials |
+| `ForMathlib.Algebra.MvPolynomial.DividedDifferenceExpr` | 171 | Computing divided differences on polynomial expressions |
+| `ForMathlib.Algebra.MvPolynomial.DominantSchubert` | 256 | Monomial Schubert polynomials for dominant permutations |
 | `ForMathlib.Algebra.MvPolynomial.Fischer` | 273 | Fischer decomposition of homogeneous polynomials in three variables |
 | `ForMathlib.Algebra.MvPolynomial.Harmonic` | 198 | Harmonic polynomials |
+| `ForMathlib.Algebra.MvPolynomial.PairShuffle` | 267 | Divided differences for the staircase shuffle |
 | `ForMathlib.Algebra.MvPolynomial.RationalFunctions` | 148 | Rational functions on generic points and simultaneous non-vanishing |
+| `ForMathlib.Algebra.MvPolynomial.SchubertVanishing` | 108 | Vanishing of Schubert polynomials and their divided differences |
 
 ### `ForMathlib/Algebra/Order/`
 
@@ -204,11 +208,18 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Basic.Real.Sign` | 34 | The sign of a real number |
 
+### `ForMathlib/Geometry/Convex/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Geometry.Convex.RationalHalfspaces` | 130 | Finite tests for rational homogeneous halfspaces |
+
 ### `ForMathlib/GroupTheory/Perm/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.GroupTheory.Perm.FinPairs` | 166 | Pairs of indices in `Fin N` and relabellings |
+| `ForMathlib.GroupTheory.Perm.ReducedSubword` | 158 | Rank comparison for subwords of reduced words |
 | `ForMathlib.GroupTheory.Perm.ReducedWord` | 108 | Reduced words for finite permutations |
 
 ### `ForMathlib/LinearAlgebra/Matrix/`
@@ -279,7 +290,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-153 modules, 46620 lines.
+160 modules, 47927 lines.
 
 ### `QM/`
 
@@ -398,8 +409,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.ManyBody.Klyachko.BorlandDennis` | 80 | Borland–Dennis constraints for pure three-fermion states |
 | `QM.ManyBody.Klyachko.BorlandDennisPairing` | 249 | Complementary pairs of Borland–Dennis occupations |
-| `QM.ManyBody.Klyachko.Criterion` | 310 | Altunbulak–Klyachko constraints for pure fermions |
+| `QM.ManyBody.Klyachko.Criterion` | 330 | Altunbulak–Klyachko constraints for pure fermions |
+| `QM.ManyBody.Klyachko.FiniteTests` | 224 | Finite rational generalized Pauli inequalities |
 | `QM.ManyBody.Klyachko.Flags` | 198 | Orbital flags and Klyachko inequalities |
+| `QM.ManyBody.Klyachko.FourModes` | 173 | Two fermions in four orbitals |
+| `QM.ManyBody.Klyachko.ThreeModes` | 216 | Generalized Pauli constraints in three orbitals |
+| `QM.ManyBody.Klyachko.TwoFermionCriterion` | 219 | Klyachko sufficiency for two fermions in arbitrary dimension |
+| `QM.ManyBody.Klyachko.TwoFermionMultiplicity` | 119 | Even rank of positive spectral projections for a pure two-fermion state |
+| `QM.ManyBody.Klyachko.TwoFermionNecessity` | 234 | Necessity of all Schubert tests for two fermions |
+| `QM.ManyBody.Klyachko.TwoFermions` | 102 | The odd-occupation inequality for two fermions |
 
 ### `QM/ManyBody/Torus/`
 
@@ -1232,4 +1250,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 173191 lines of Lean.
+Total: 175588 lines of Lean.
