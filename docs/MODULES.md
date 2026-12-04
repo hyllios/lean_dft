@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-171 modules, 49806 lines.
+172 modules, 49944 lines.
 
 ### `QM/`
 
@@ -441,6 +441,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Bilinear` | 493 | Lemma 3.3 of Lauritsen–Lewin–Oldenburg: the asymmetric bilinear density bound |
 | `QM.ManyBody.Torus.ContinuityEq` | 441 | The continuity equation `∂ₜρ_Ψ = -∇·j_Ψ` |
 | `QM.ManyBody.Torus.Defs` | 194 | `N`-body quantum mechanics on the torus in momentum space |
+| `QM.ManyBody.Torus.FilledShell` | 280 | Filled Fourier shells for spinless free fermions on a unit torus |
 | `QM.ManyBody.Torus.ForceBalance` | 803 | Toward the force balance: uniqueness, exchange symmetry and the commutator with `H_W` |
 | `QM.ManyBody.Torus.MixedWeakContinuity` | 50 | Weak time continuity in the mixed many-body space |
 | `QM.ManyBody.Torus.OneBody` | 448 | Lemma 3.4 of Lauritsen–Lewin–Oldenburg: one-body products |
@@ -498,7 +499,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.ManyBody.Torus.Square.FilledShell` | 256 | The first filled shell on the square unit torus |
+| `QM.ManyBody.Torus.Square.FilledShell` | 114 | The first filled shell on the square unit torus |
 
 ### `QM/Schrodinger/`
 
@@ -1315,4 +1316,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 180659 lines of Lean.
+Total: 180797 lines of Lean.

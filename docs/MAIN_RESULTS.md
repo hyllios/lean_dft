@@ -166,6 +166,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Torus.Ring.hasSum_freeHeatTrace` | [QM/ManyBody/Torus/Ring/Thermal.lean](../QM/ManyBody/Torus/Ring/Thermal.lean) |
 | `QM.ManyBody.Torus.Ring.freeGibbsDensity_eq_one` | [QM/ManyBody/Torus/Ring/Thermal.lean](../QM/ManyBody/Torus/Ring/Thermal.lean) |
 | `QM.ManyBody.Torus.Ring.tendsto_discreteHeatTrace` | [QM/ManyBody/Torus/Ring/HeatTraceLimit.lean](../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean) |
+| `QM.ManyBody.Torus.FilledShell.groundEnergy` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
+| `QM.ManyBody.Torus.FilledShell.shell_density` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
+| `QM.ManyBody.Torus.FilledShell.first_square_and_cube` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
 | `QM.ManyBody.Torus.Square.firstShell_groundEnergy` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |
 | `QM.ManyBody.Torus.Square.firstShell_fourier_eigenstate` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |
 | `QM.ManyBody.Torus.Square.firstShell_density` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |

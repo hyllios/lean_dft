@@ -345,3 +345,28 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   normalized determinant over the other positions is therefore $5!/5!=1$.
   Multiplying by the particle number gives $\rho(x)=5$.
 \end{proof}
+
+\begin{theorem}[Filled shells on the square and cubic unit tori]\label{thm:torus-filled-shell}
+  \lean{QM.ManyBody.Torus.FilledShell.mem_shell, QM.ManyBody.Torus.FilledShell.groundEnergy, QM.ManyBody.Torus.FilledShell.slater_fourier_eigenstate, QM.ManyBody.Torus.FilledShell.map_shellModes, QM.ManyBody.Torus.FilledShell.shell_density, QM.ManyBody.Torus.FilledShell.first_square_and_cube}\leanok
+  For a nonnegative integer $q$, let $S_q=\{k\in\mathbb Z^d:|k|^2\le q\}$
+  and $N=|S_q|$. On the $d$-dimensional unit torus with kinetic operator $-\Delta$,
+  the Slater determinant occupying $S_q$ minimizes energy among normalized states
+  of $N$ spinless free fermions. Its energy is $4\pi^2\sum_{k\in S_q}|k|^2$
+  and its one-particle density equals $N$ everywhere.
+  For $q=1$ the square has $N=5$ and energy $16\pi^2$, and the cube has $N=7$
+  and energy $24\pi^2$.
+\end{theorem}
+\begin{proof}\leanok
+  For any other occupation $T$ of size $N$, the sets $S_q\setminus T$ and
+  $T\setminus S_q$ have the same size. Each squared momentum in the first
+  is at most $q$, while each in the second exceeds $q$. Cancelling the common
+  occupied modes gives the energy bound for $T$. Averaging with the squared
+  amplitudes gives the same bound for any normalized finite-energy state.
+  The basis state occupying $S_q$ attains it.
+
+  In position space, expand the determinant in plane waves. Every permutation
+  has the same kinetic eigenvalue. Fixing one particle leaves $N!$ distinct
+  Fourier modes of the other $N-1$ particles, since their assignments determine
+  the missing orbital. Orthogonality gives a squared integral of one after
+  normalization by $\sqrt{N!}$. Multiplication by $N$ yields the density.
+\end{proof}

@@ -100,6 +100,7 @@ import QM.ManyBody.Torus.Basic
 import QM.ManyBody.Torus.Bilinear
 import QM.ManyBody.Torus.ContinuityEq
 import QM.ManyBody.Torus.Defs
+import QM.ManyBody.Torus.FilledShell
 import QM.ManyBody.Torus.ForceBalance
 import QM.ManyBody.Torus.MixedWeakContinuity
 import QM.ManyBody.Torus.OneBody

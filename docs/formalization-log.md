@@ -1093,3 +1093,4 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-04: Proved the D9 free one-particle heat trace converges for every β > 0 and the normalized Gibbs density equals one everywhere on the unit ring.
 - 2026-12-04: Proved the F2 continuum limit of the free one-particle partition function on the unit ring at every fixed positive inverse temperature.
 - 2026-12-04: Proved the D10 five-fermion benchmark on the unit square torus. The first filled shell attains ground energy 16π² and its normalized determinant has one-particle density five everywhere.
+- 2026-12-04: Completed the D10 filled-shell benchmark. Every complete Fourier shell minimizes the free kinetic energy and has uniform particle density on a finite-dimensional unit torus. The first cubic shell has seven particles and energy 24π².

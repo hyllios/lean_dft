@@ -11,7 +11,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
-| [D · Density-functional theory](#track-d) | D0, D4–D7 | D8 ground-state and D9 finite-temperature DFT on the ring, D10 free fermions on tori | D1–D3 |
+| [D · Density-functional theory](#track-d) | D0, D4–D7, D10 filled shells | D8 ground-state and D9 finite-temperature DFT on the ring | D1–D3 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | | | G1–G8 |
@@ -69,7 +69,7 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
   scopes with moment maps (§VIII).
 - **D8 🟡 Ground-state DFT on the ring.** One-particle inversion for positive C² densities is proved. Many-particle ensemble representability and Kohn–Sham uniqueness remain open. [One-particle theorem](../DFT/Continuum/Torus/GroundState/Inversion.lean)
 - **D9 🟡 Finite-temperature DFT on the ring.** The free one-particle heat trace converges at every positive inverse temperature and the Gibbs density is one. The interacting canonical problem remains open. [Free-ring proof](../QM/ManyBody/Torus/Ring/Thermal.lean)
-- **D10 🟡 Free fermions on tori.** The first filled shell on the unit square torus has five particles, energy 16π², and constant density five. General filled shells and the three-dimensional case remain open. [Square-torus proof](../QM/ManyBody/Torus/Square/FilledShell.lean) · [Plan](proposals/periodic-2026-12.md)
+- **D10 follow-up ⬜** Ground-state degeneracy for partially filled shells on periodic tori. [Plan](proposals/periodic-2026-12.md)
 
 <a id="track-e"></a>
 
@@ -112,6 +112,7 @@ Mermin–Wagner and Kohn–Luttinger. Start with G1. [Plan](proposals/supercondu
 | C | C1 retarded, advanced, greater, lesser and time-ordered functions · C2 self-energy and moments · C3 Galitskii–Migdal, Koopmans, quasiparticle poles · C4 Matsubara formalism · C7 parts: one- and two-mode representability, fixed-interaction uniqueness, thermal uniqueness, stability and round-trip test, quartic moments | `QM/Green`, [paper guide](papers/green-representability.md) |
 | C8 | Exact Matsubara samples determine residues at known poles. Five positive frequencies exclude a positive three-pole fit for either diagonal of the one-particle Hubbard atom. | [Residue uniqueness](../QM/Green/MatsubaraSamples.lean) · [Hubbard exclusion](../QM/Green/TwoMode/MatsubaraFit.lean) |
 | D | D0 lattice and line DFT · D4 unified scope framework (Schilling et al.) · D5 Neumann walls and H⁻¹ potentials (Corso) · D6 torus TDDFT inverse problem · D7 ring current representability (D6–D7: Stefano Pittalis) | `DFT` |
+| D10 | Free spinless fermions on unit tori. At any complete Fourier cutoff, the occupied Slater determinant minimizes energy and has constant density equal to the particle number. | [Filled-shell theorem](../QM/ManyBody/Torus/FilledShell.lean) |
 | E | E1–E2 unbounded spectral theorem and Stone, upstream in PhyslibAlpha · E3 Hardy, Kato–Rellich, Coulomb and molecular self-adjointness | `ForMathlib/Analysis/Hardy`, `QM/Schrodinger` |
 | F | F3 ensemble-only densities: criteria and the triangle, four-site and cuboctahedron examples | `DFT/Lattice/Degeneracy`, blueprint `unified` |
 | F5 | Unit ring with flux. A nearest-integer plane wave minimizes the kinetic energy. The energy has period one, and the two crossing modes have opposite currents. | [Ground energy and persistent current](../QM/ManyBody/Torus/Ring/Flux.lean) |
