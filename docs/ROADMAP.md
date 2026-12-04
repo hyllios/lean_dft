@@ -13,7 +13,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1–D3, D8–D10 periodic systems |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
-| [F · Research frontier](#track-f) | F3 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | F5 ring flux |
+| [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | | | G1–G8 |
 
 ## Next
@@ -94,8 +94,6 @@ Keep at least one research-scale problem active.
 - **F4 🟡 Wilson’s argument.** Tier 1 is proved conditionally: a density satisfying the cusp and positivity hypotheses
   determines the Coulomb Hamiltonian. Tier 2 is item 2 under [Next](#next). Real analyticity of the density away from
   the nuclei is a stronger, later question.
-- **F5 ⬜ Persistent current.** One particle on the unit ring with flux φ. Show that `E₀(φ) = 4π² minₘ (m − φ)²`, prove
-  flux periodicity and compute the ground-state current. [Plan](proposals/periodic-2026-12.md)
 
 <a id="track-g"></a>
 
@@ -115,6 +113,7 @@ Mermin–Wagner and Kohn–Luttinger. Start with G1. [Plan](proposals/supercondu
 | D | D0 lattice and line DFT · D4 unified scope framework (Schilling et al.) · D5 Neumann walls and H⁻¹ potentials (Corso) · D6 torus TDDFT inverse problem · D7 ring current representability (D6–D7: Stefano Pittalis) | `DFT` |
 | E | E1–E2 unbounded spectral theorem and Stone, upstream in PhyslibAlpha · E3 Hardy, Kato–Rellich, Coulomb and molecular self-adjointness | `ForMathlib/Analysis/Hardy`, `QM/Schrodinger` |
 | F | F3 ensemble-only densities: criteria and the triangle, four-site and cuboctahedron examples | `DFT/Lattice/Degeneracy`, blueprint `unified` |
+| F5 | Unit ring with flux. A nearest-integer plane wave minimizes the kinetic energy. The energy has period one, and the two crossing modes have opposite currents. | [Ground energy and persistent current](../QM/ManyBody/Torus/Ring/Flux.lean) |
 
 ## How we work
 

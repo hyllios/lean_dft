@@ -246,3 +246,35 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   $\operatorname{sinc}(x)=\sin(x)/x$ for $x\ne0$ and $\operatorname{sinc}(0)=1$.
   Since $\pi k/M\to0$, continuity of $\operatorname{sinc}$ gives the limit.
 \end{proof}
+
+\section{A particle on the unit ring with flux}
+
+\begin{theorem}[Ground energy and flux crossings]\label{thm:ring-flux-ground}
+  \lean{QM.ManyBody.Torus.Ring.HasFluxEnergy, QM.ManyBody.Torus.Ring.planeWave_fluxMomentum,
+    QM.ManyBody.Torus.Ring.planeWave_hasFluxEnergy, QM.ManyBody.Torus.Ring.fluxGroundEnergy_le_mode,
+    QM.ManyBody.Torus.Ring.isLeast_fluxEnergy, QM.ManyBody.Torus.Ring.fluxModeEnergy_add_one,
+    QM.ManyBody.Torus.Ring.fluxGroundEnergy_periodic, QM.ManyBody.Torus.Ring.hasDerivAt_fluxGroundEnergy,
+    QM.ManyBody.Torus.Ring.fluxModeEnergy_eq_ground_half_iff, QM.ManyBody.Torus.Ring.fluxGroundEnergy_crossing_slopes,
+    QM.ManyBody.Torus.Ring.planeWave_density, QM.ManyBody.Torus.Ring.planeWave_current,
+    QM.ManyBody.Torus.Ring.planeWave_current_eq_neg_deriv}\leanok
+  For one spinless particle on the unit ring with kinetic Hamiltonian
+  $H_\phi=(-i\partial_x-2\pi\phi)^2$, the minimum over normalized finite-energy
+  states is $E_0(\phi)=4\pi^2\min_{m\in\mathbb Z}(m-\phi)^2$.
+  A nearest-integer plane wave attains the minimum, and $E_0(\phi+1)=E_0(\phi)$.
+  On $|\phi-m|<1/2$, the ground-energy slope is $8\pi^2(\phi-m)$ and the probability
+  current of the minimizing mode is $j=4\pi(m-\phi)=-E_0'(\phi)/(2\pi)$.
+  At $\phi=k+1/2$, exactly the modes $k$ and $k+1$ minimize. Their densities are
+  both one, and their probability currents are respectively $-2\pi$ and $2\pi$.
+\end{theorem}
+\begin{proof}\leanok
+  On $e_m(x)=e^{2\pi i m x}$ the covariant momentum acts by $2\pi(m-\phi)$.
+  The Fourier form of the kinetic energy is therefore
+  $\sum_m 4\pi^2(m-\phi)^2|\widehat\psi_m|^2$.
+  By Parseval the weights sum to one for a normalized state, so the energy is bounded below
+  by its smallest mode energy. A nearest-integer plane wave attains the bound.
+  Simultaneously shifting $\phi$ and $m$ by one preserves every mode energy.
+  Between crossings the minimizing branch is a single quadratic. At $k+1/2$ the two
+  neighboring branches give left and right derivatives $4\pi^2$ and $-4\pi^2$.
+  Substituting $e_m$ in $2\operatorname{Re}(\overline{e_m}(-i\partial_x-2\pi\phi)e_m)$
+  gives $4\pi(m-\phi)$ pointwise since $|e_m(x)|=1$.
+\end{proof}

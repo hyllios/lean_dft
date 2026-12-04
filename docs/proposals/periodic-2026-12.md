@@ -1,6 +1,6 @@
 # Proposal: periodic systems (D8–D10, F2, F5)
 
-Status: **F2 partly proved.** D8–D10 and F5 are proposed. Statements need approval before Lean work.
+Status: **F5 complete, F2 partly proved.** D8–D10 are proposed. Statements need approval before Lean work.
 
 ## Items
 
@@ -8,7 +8,7 @@ Status: **F2 partly proved.** D8–D10 and F5 are proposed. Statements need appr
 - **D9 ⬜ Proposed · Finite-temperature DFT on the ring.** At fixed particle number, relate the Gibbs density to the external potential modulo constants.
 - **D10 ⬜ Proposed · Free fermions on higher-dimensional tori.** Use plane-wave occupations to compute the ground energy and density of a filled shell.
 - **F2 🟡 Limits.** On an M-site ring of circumference one, the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed integer mode k as the mesh is refined. The thermodynamic limit and the HK and Kohn–Sham limits remain open. [Fixed-mode theorem](../../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean)
-- **F5 ⬜ Proposed · Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, derive `E₀(φ) = 4π² minₘ (m − φ)²` over integer m. Prove unit flux periodicity and identify the ground-state current from the energy slope away from half-integer crossings, with the normalization fixed by H. The two crossing plane waves have equal density and opposite currents. [Ring gauge and kinetic energy](../../QM/ManyBody/Torus/Ring/GaugeKinetic.lean)
+- **F5 ✅ Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, the ground energy is `4π² minₘ (m − φ)²` and has period one. Between crossings the probability current is `−E₀′(φ)/(2π)`. At a half-integer flux the two minimizing plane waves have unit density and currents `−2π` and `2π`. [Ground energy and persistent current](../../QM/ManyBody/Torus/Ring/Flux.lean)
 
 ## Milestones and hypotheses
 
