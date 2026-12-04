@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Green.HighFrequency
-import QM.Green.TwoMode
+import QM.Green.TwoMode.Basic
 
 /-!
 # Two modes: what representability allows a self-energy to do

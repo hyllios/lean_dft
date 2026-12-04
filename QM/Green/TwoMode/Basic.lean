@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import QM.Green.TwoModeSpectrum
+import QM.Green.TwoMode.Spectrum
 
 /-!
 # Two modes: the Hubbard atom
 
-The pole and self-energy formulas are in `QM.Green.TwoModeSpectrum`. This module uses them
+The pole and self-energy formulas are in `QM.Green.TwoMode.Spectrum`. This module uses them
 to prove uniqueness of the self-consistent Dyson equation.
 
 Two modes (spin up and down on one site, or two spinless sites) with one particle. The `0`- and

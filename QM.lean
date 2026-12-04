@@ -29,7 +29,6 @@ import QM.Finite.Qubit
 import QM.Finite.Riesz
 import QM.Finite.Schmidt
 import QM.Finite.States
-import QM.Green.Branches
 import QM.Green.Explicit
 import QM.Green.FixedInteraction
 import QM.Green.Free
@@ -53,11 +52,12 @@ import QM.Green.Spectral
 import QM.Green.Thermal
 import QM.Green.ThermalStability
 import QM.Green.TrialEnergy
-import QM.Green.TwoMode
-import QM.Green.TwoModeComplete
-import QM.Green.TwoModeEnsemble
-import QM.Green.TwoModeFixedU
-import QM.Green.TwoModeSpectrum
+import QM.Green.TwoMode.Basic
+import QM.Green.TwoMode.Branches
+import QM.Green.TwoMode.Complete
+import QM.Green.TwoMode.Ensemble
+import QM.Green.TwoMode.FixedU
+import QM.Green.TwoMode.Spectrum
 import QM.Green.Uniqueness
 import QM.Green.Vacuum
 import QM.Green.Variational

@@ -15,7 +15,7 @@ eigenstate (or ensemble of eigenstates of one `H`) is the Fock matrix `F(γ) = h
 Hence `h = M₁[G] - Σ_HF[γ]`: the pair `(G, γ)` determines `h`, with no ground-state or genericity
 assumption. The occupations `γ` are the equal-time value of the lesser Green's function `G^<`.
 They are needed: on two modes an excited state of one `h` and the ground state of another `h'` can
-have the same retarded `G` (`hubH_green_not_injective`, in `QM.Green.TwoModeFixedU`). In a chemical-potential gap (`E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0`),
+have the same retarded `G` (`hubH_green_not_injective`, in `QM.Green.TwoMode.FixedU`). In a chemical-potential gap (`E_{N+1}^0 + E_{N-1}^0 > 2 E_N^0`),
 however, `γᵀ` is the total weight of the poles below the gap, so the retarded `G` alone
 determines `h`.
 

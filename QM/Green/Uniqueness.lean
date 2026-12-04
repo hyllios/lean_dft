@@ -32,7 +32,7 @@ residues have trace `N` (**U.3(b)**, a condition on `G`).
   `eq_of_pole_separated_unique` (**U.3**).
 * `hk_green`, `eq_of_hk_green` (**U.5**): the Hohenberg–Kohn inequality for `G` and uniqueness
   against a strictly unique ground state (the two-mode case **U.6** is in
-  `QM.Green.TwoModeFixedU`).
+  `QM.Green.TwoMode.FixedU`).
 -/
 
 namespace QM.Green

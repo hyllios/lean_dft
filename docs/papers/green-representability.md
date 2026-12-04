@@ -17,22 +17,22 @@ modules. The proofs were checked against revision `726367b` of the library.
 | N1–N2. Hole and particle weights sum to γᵀ and 1 − γᵀ. The adjacent particle-number sectors bound the number of poles of an eigenstate Green’s function. | `sum_hole_weight`, `sum_particle_weight`, `greenMat_eq_sector` | [Representability.lean](../../QM/Green/Representability.lean) |
 | S3. The high-frequency limit of the eigenstate self-energy is the Hartree–Fock self-energy. | `tendsto_selfEnergy` | [HighFrequency.lean](../../QM/Green/HighFrequency.lean) |
 | D.1–D.2. The second-moment correction Σ₂ is positive semidefinite and is determined by the interaction and the one- and two-body density matrices. | `posSemidef_sigma2`, `sigma2_eq_kV` | [SecondMoment.lean](../../QM/Green/SecondMoment.lean) |
-| R5.1–R5.2. A two-mode G is one-particle N-representable exactly when it has a Lehmann representation with a common pole-pair sum and complementary weights in one orthonormal basis. A four-pole example satisfies the weight and pole-count bounds but admits no such representation. | `isNRepGreen_two_mode_one_iff`, `quarterG_lehmann_not_isNRepGreen` | [TwoModeComplete.lean](../../QM/Green/TwoModeComplete.lean) |
+| R5.1–R5.2. A two-mode G is one-particle N-representable exactly when it has a Lehmann representation with a common pole-pair sum and complementary weights in one orthonormal basis. A four-pole example satisfies the weight and pole-count bounds but admits no such representation. | `isNRepGreen_two_mode_one_iff`, `quarterG_lehmann_not_isNRepGreen` | [TwoMode/Complete.lean](../../QM/Green/TwoMode/Complete.lean) |
 | A.4. In the vacuum and fully occupied sectors the N-representable Green’s functions are exactly the free ones. | `isNRepGreen_zero_iff`, `isNRepGreen_full_iff` | [Vacuum.lean](../../QM/Green/Vacuum.lean) |
-| T3. For a Hubbard atom with degenerate one-body levels and nonzero U, the ensemble self-energy equals its static Hartree–Fock value exactly when γ is a projector. | `selfEnergy_hubH_eps`, `selfEnergy_hubH_eps_static_iff` | [TwoModeSpectrum.lean](../../QM/Green/TwoModeSpectrum.lean) |
-| R3.1–R3.2. A pure one-particle state on two modes has a static self-energy. An ensemble has at most four poles. | `selfEnergy_static_of_pure`, `isNRepGreen_two_mode_four_poles` | [TwoModeEnsemble.lean](../../QM/Green/TwoModeEnsemble.lean) |
+| T3. For a Hubbard atom with degenerate one-body levels and nonzero U, the ensemble self-energy equals its static Hartree–Fock value exactly when γ is a projector. | `selfEnergy_hubH_eps`, `selfEnergy_hubH_eps_static_iff` | [TwoMode/Spectrum.lean](../../QM/Green/TwoMode/Spectrum.lean) |
+| R3.1–R3.2. A pure one-particle state on two modes has a static self-energy. An ensemble has at most four poles. | `selfEnergy_static_of_pure`, `isNRepGreen_two_mode_four_poles` | [TwoMode/Ensemble.lean](../../QM/Green/TwoMode/Ensemble.lean) |
 
 ## Recovering the one-body Hamiltonian
 
 | Paper statement | Lean declaration | Source file |
 |---|---|---|
 | B.1–B.2. The first moment and γ recover h at fixed V for eigenstate ensembles. | `eq_of_hasFirstMoment`, `eq_of_greenEns_eq` | [FixedInteraction.lean](../../QM/Green/FixedInteraction.lean) |
-| B.3. On two modes with nonzero U, an excited state and a ground state can have equal G and different h. | `hubH_green_not_injective` | [TwoModeFixedU.lean](../../QM/Green/TwoModeFixedU.lean) |
+| B.3. On two modes with nonzero U, an excited state and a ground state can have equal G and different h. | `hubH_green_not_injective` | [TwoMode/FixedU.lean](../../QM/Green/TwoMode/FixedU.lean) |
 | C.1. With chemical-potential gaps in both ensembles, equal G implies equal γ and, at fixed V, equal h. | `rdm1Ens_eq_of_gap`, `eq_of_greenEns_eq_of_gap` | [FixedInteraction.lean](../../QM/Green/FixedInteraction.lean) |
-| T2. At fixed U ≥ 0, the Green’s function determines h among nondegenerate one-particle ground states on two modes. | `hubH_green_injective` | [TwoModeSpectrum.lean](../../QM/Green/TwoModeSpectrum.lean) |
+| T2. At fixed U ≥ 0, the Green’s function determines h among nondegenerate one-particle ground states on two modes. | `hubH_green_injective` | [TwoMode/Spectrum.lean](../../QM/Green/TwoMode/Spectrum.lean) |
 | U.1–U.3. For pole-separated ensembles, classifying hole poles gives finitely many candidate h. Nested hole sets or a unique subset with the required residue trace give uniqueness. | `eq_of_pole_separated`, `mem_candidates`, `eq_of_pole_separated_nested`, `eq_of_pole_separated_unique` | [Uniqueness.lean](../../QM/Green/Uniqueness.lean) |
 | U.5. For a strictly unique ground state, the HK inequality gives uniqueness if the interaction pair form on the density-matrix difference has nonpositive real part. | `hk_green`, `eq_of_hk_green` | [Uniqueness.lean](../../QM/Green/Uniqueness.lean) |
-| U.6. For the two-mode Hubbard atom with U ≥ 0, a strictly unique ground state determines h against all ground-state ensemble competitors. | `hubbard_green_determines_h_all` | [TwoModeFixedU.lean](../../QM/Green/TwoModeFixedU.lean) |
+| U.6. For the two-mode Hubbard atom with U ≥ 0, a strictly unique ground state determines h against all ground-state ensemble competitors. | `hubbard_green_determines_h_all` | [TwoMode/FixedU.lean](../../QM/Green/TwoMode/FixedU.lean) |
 | U.7. For on-site Hubbard interactions, equal G constrains each occupation through the diagonal of Σ₂. | `sigma2_onsite_diag`, `density_of_greenMat_eq_onsite` | [HubbardSigma2.lean](../../QM/Green/HubbardSigma2.lean) |
 
 ## Thermal and local Green’s functions
@@ -51,9 +51,9 @@ modules. The proofs were checked against revision `726367b` of the library.
 
 | Paper statement | Lean declaration | Source file |
 |---|---|---|
-| R1. At half filling the Hubbard-atom skeleton relation has two roots. The spurious root is causal, fails the high-frequency limit and gives a nonfree bare propagator. The principal branch switches roots on the imaginary axis. | `skeleton_relation`, `skeleton_roots`, `posDef_neg_imPart_spurious`, `not_tendsto_spurious`, `spurious_G0_not_free`, `closedForm_of_le`, `closedForm_of_lt` | [Branches.lean](../../QM/Green/Branches.lean) |
-| A.1, A.3′. One-particle ground-state representability at fixed U on two modes, including the pure two-pole criterion, exclusion of three distinct poles and the degenerate-level case. | `isVRepGreen_hubbard_iff`, `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff` | [TwoModeFixedU.lean](../../QM/Green/TwoModeFixedU.lean) |
-| T4. At fixed U ≥ 0 the one-particle Dyson equation has a unique solution among equal-weight ground-state representable Green’s functions on two modes. | `hubbard_dyson_unique` | [TwoMode.lean](../../QM/Green/TwoMode.lean) |
+| R1. At half filling the Hubbard-atom skeleton relation has two roots. The spurious root is causal, fails the high-frequency limit and gives a nonfree bare propagator. The principal branch switches roots on the imaginary axis. | `skeleton_relation`, `skeleton_roots`, `posDef_neg_imPart_spurious`, `not_tendsto_spurious`, `spurious_G0_not_free`, `closedForm_of_le`, `closedForm_of_lt` | [TwoMode/Branches.lean](../../QM/Green/TwoMode/Branches.lean) |
+| A.1, A.3′. One-particle ground-state representability at fixed U on two modes, including the pure two-pole criterion, exclusion of three distinct poles and the degenerate-level case. | `isVRepGreen_hubbard_iff`, `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff` | [TwoMode/FixedU.lean](../../QM/Green/TwoMode/FixedU.lean) |
+| T4. At fixed U ≥ 0 the one-particle Dyson equation has a unique solution among equal-weight ground-state representable Green’s functions on two modes. | `hubbard_dyson_unique` | [TwoMode/Basic.lean](../../QM/Green/TwoMode/Basic.lean) |
 | R4. The half-filled Hubbard dimer has an explicit Green’s function, self-energy and charge gap. Its ground-state Green’s function determines h under the gap hypotheses. | `Dimer.greenMat_hubbardDimer`, `Dimer.selfEnergy_hubbardDimer`, `Dimer.selfEnergy_hubbardDimer_not_static`, `Dimer.isChemGap_hubbardDimer`, `Dimer.hubbardDimer_green_determines_h` | [HubbardDimer.lean](../../QM/Green/HubbardDimer.lean) |
 
 ## Even bosonic quartic moments (R6)

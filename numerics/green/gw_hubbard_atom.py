@@ -1,6 +1,6 @@
 """Self-consistent GW for the half-filled Hubbard atom on the Matsubara axis (exploration, not a CI check).
 
-Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`), item R3, and QM/Green/TwoModeEnsemble.lean.
+Context: docs/proposals/green-representability-2026-11.md (deleted; `git show d152c4d:docs/proposals/green-representability-2026-11.md`), item R3, and QM/Green/TwoMode/Ensemble.lean.
 The exact Green's function is G = 1/2 [1/(iw + U/2) + 1/(iw - U/2)] at every temperature (two poles).
 
 Conventions (particle-hole symmetry, Hartree cancels the chemical potential, G0 = 1/(iw)):
