@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-164 modules, 48945 lines.
+165 modules, 48991 lines.
 
 ### `QM/`
 
@@ -480,6 +480,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.Torus.Ring.DiscreteKinetic` | 46 | Continuum limit of the discrete ring kinetic energy |
 | `QM.ManyBody.Torus.Ring.Gauge` | 110 | Spatial gauge transformations on the many-body ring |
 | `QM.ManyBody.Torus.Ring.GaugeCurrent` | 154 | The physical current under a spatial gauge transformation |
 | `QM.ManyBody.Torus.Ring.GaugeDomain` | 111 | Strong H² continuity of the many-body temporal-gauge trajectory |
@@ -1297,4 +1298,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 179520 lines of Lean.
+Total: 179566 lines of Lean.

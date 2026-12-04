@@ -230,3 +230,19 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   =\operatorname{diag}(n)$. The rotated state is again an $N$-particle state, and the necessary conditions $0\le\gamma\le1$,
   $\operatorname{tr}\gamma=N$ for it give the bounds on the diagonal.
 \end{proof}
+
+\section{Continuum limit of the discrete ring}
+
+\begin{theorem}[Fixed-mode kinetic energy on the unit ring]\label{thm:ring-kinetic-limit}
+  \lean{QM.ManyBody.Torus.Ring.tendsto_discreteKineticEnergy}\leanok
+  For each fixed $k\in\mathbb Z$, the kinetic energy of Fourier mode $k$ on the $M$-site
+  ring of circumference one satisfies
+  \[
+    \lim_{M\to\infty}4M^2\sin^2(\pi k/M)=(2\pi k)^2.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  For $M>0$ the energy equals $(2\pi k)^2\operatorname{sinc}^2(\pi k/M)$, where
+  $\operatorname{sinc}(x)=\sin(x)/x$ for $x\ne0$ and $\operatorname{sinc}(0)=1$.
+  Since $\pi k/M\to0$, continuity of $\operatorname{sinc}$ gives the limit.
+\end{proof}

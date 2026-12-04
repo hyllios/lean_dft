@@ -119,6 +119,7 @@ import QM.ManyBody.Torus.Position.SobolevTime
 import QM.ManyBody.Torus.Position.Solution
 import QM.ManyBody.Torus.Position.SpinMarginal
 import QM.ManyBody.Torus.Position.Vee
+import QM.ManyBody.Torus.Ring.DiscreteKinetic
 import QM.ManyBody.Torus.Ring.Gauge
 import QM.ManyBody.Torus.Ring.GaugeCurrent
 import QM.ManyBody.Torus.Ring.GaugeDomain

@@ -13,7 +13,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [C · Green’s functions](#track-c) | C1–C4 | C5 perturbation theory, C7 representability | C6 two-particle response, C8 reconstruction from Matsubara data |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1–D3, D8–D10 periodic systems |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
-| [F · Research frontier](#track-f) | F3 | F1 semiclassical exchange, F4 Wilson’s argument | F2 limits, F5 ring flux |
+| [F · Research frontier](#track-f) | F3 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | F5 ring flux |
 | [G · Superconductivity](#track-g) | | | G1–G8 |
 
 ## Next
@@ -92,8 +92,8 @@ Keep at least one research-scale problem active.
 
 - **F1 🟡 Semiclassical exchange.** The numerics reproduce the known coefficients 7/81, 8/81 and 10/81. Next: tier 1 in Lean
   and the paper proof of tier 2 (`../semiclassical-xc/`).
-- **F2 ⬜ Limits.** Lattice → continuum and thermodynamic limits. The first benchmark is the discrete ring kinetic energy
-  `4M² sin²(πk/M) → (2πk)²`. [Plan](proposals/periodic-2026-12.md)
+- **F2 🟡 Limits.** On the unit ring, the discrete kinetic energy converges to `(2πk)²` for each fixed Fourier mode.
+  The Hohenberg–Kohn, Kohn–Sham and thermodynamic limits are open. [Ring proof](../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Plan](proposals/periodic-2026-12.md)
 - **F4 🟡 Wilson’s argument.** Tier 1 is proved conditionally: a density satisfying the cusp and positivity hypotheses
   determines the Coulomb Hamiltonian. Tier 2 is item 2 under [Next](#next). Real analyticity of the density away from
   the nuclei is a stronger, later question.
