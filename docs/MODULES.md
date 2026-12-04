@@ -290,7 +290,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-160 modules, 47927 lines.
+160 modules, 47977 lines.
 
 ### `QM/`
 
@@ -351,7 +351,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.FixedInteraction` | 442 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
 | `QM.Green.Free` | 251 | The free Green's function |
 | `QM.Green.GalitskiiMigdal` | 139 | The Galitskii–Migdal energy formula |
-| `QM.Green.GibbsState` | 349 | Gibbs states on the Fock space and their Green's functions |
+| `QM.Green.GibbsState` | 399 | Gibbs states on the Fock space and their Green's functions |
 | `QM.Green.HighFrequency` | 511 | The high-frequency limit of the self-energy |
 | `QM.Green.HubbardDimer` | 888 | The Hubbard dimer |
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
@@ -1250,4 +1250,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 175588 lines of Lean.
+Total: 175638 lines of Lean.

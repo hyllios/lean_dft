@@ -506,6 +506,24 @@
   oscillations, so the transforms are integrable and the integral is linear.
 \end{proof}
 
+\begin{theorem}[The canonical Gibbs density matrix]\label{thm:canonical-gibbs-state}
+  % B4.1(d), approved by Miguel 2026-11-29.
+  \lean{QM.Green.commute_gibbsN, QM.Green.gibbsN_posSemidef, QM.Green.gibbsNState,
+    QM.Green.gibbsNState_mat}\leanok
+  \uses{thm:green-gibbs-state}
+  Let $H$ be a Hermitian, number-conserving Hamiltonian on $M$ fermion modes.
+  For $0\leq N\leq M$ and $\beta\in\mathbb R$, the canonical Gibbs matrix
+  $\rho_{N,\beta}=P_N e^{-\beta H}/\operatorname{Tr}(P_N e^{-\beta H})$ commutes with $H$
+  and defines a Physlib mixed state on Fock space with density matrix $\rho_{N,\beta}$.
+\end{theorem}
+\begin{proof}\leanok
+  Number conservation makes $H$ block diagonal in particle number, so $P_N$ commutes with $H$.
+  The Boltzmann operator also commutes with $H$ by functional calculus.
+  The canonical ensemble expansion in Theorem~\ref{thm:green-gibbs-state} is a sum of
+  positive semidefinite rank-one projectors with nonnegative weights. Since the sector
+  contains at least one configuration, the weights sum to one and the matrix has trace one.
+\end{proof}
+
 \begin{theorem}[Thermal representability by a round trip]\label{thm:green-thermal-round-trip}
   \lean{QM.Green.isThermalVRepBy_iff_greenState_gibbs, QM.Green.thermal_round_trip}\leanok
   \uses{thm:green-thermal-stability, thm:green-gibbs-state}

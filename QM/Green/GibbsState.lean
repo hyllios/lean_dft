@@ -16,11 +16,13 @@ Green's functions of the Gibbs density matrix.
 
 ## Main definitions
 
+* `gibbsNState`: the canonical Gibbs matrix as a Physlib mixed state for `N ≤ M`.
 * `greenRetState H ρ`, `greenState H ρ z`: the retarded Green's function
   `-i θ(t) Tr(ρ {c_i(t), c_j†})` of a density matrix `ρ`, and its transform.
 
 ## Main results
 
+* `commute_gibbsN`, `gibbsN_posSemidef`: stationarity and positivity of the canonical state.
 * `gibbs_eq_sum_gibbsWeight` (**B4.2** on the Fock space): `gibbs (H - μ N̂) β` is the ensemble
   `Σ_k w_k |φ_k⟩⟨φ_k|` with `w = gibbsWeight β μ E N`.
 * `greenState_eq_greenEns` (**B4.8(a)**): if `ρ = Σ_k w_k |φ_k⟩⟨φ_k|` with eigenvectors `φ_k` of
@@ -345,5 +347,53 @@ theorem tendsto_greenEns_canonWeight [Nonempty {k // N k = N₀}] (H : FockOp M)
   exact (Complex.continuous_ofReal.tendsto _).comp (tendsto_canonWeight_atTop N₀ E k)
 
 end Canonical
+
+/-! ### The canonical Gibbs matrix as a mixed state -/
+
+variable {H : FockOp M}
+
+private lemma commute_numProj (hc : IsNumConserving H) (N : ℕ) :
+    Commute (numProj N) H := by
+  ext s t
+  rw [numProj, diagonal_mul, mul_diagonal]
+  by_cases h : s.card = t.card
+  · rw [h]
+    split_ifs <;> simp
+  · simp [apply_eq_zero_of_card_ne hc h]
+
+/-- The canonical Gibbs matrix of a number-conserving Hamiltonian commutes with it. -/
+theorem commute_gibbsN (hc : IsNumConserving H) (N : ℕ) (β : ℝ) :
+    Commute (gibbsN H N β) H :=
+  ((commute_numProj hc N).mul_left ((Commute.refl H).cfc_real _)).smul_left _
+
+open scoped ComplexOrder
+
+/-- The canonical Gibbs matrix is positive semidefinite on the full Fock space. -/
+theorem gibbsN_posSemidef (hH : H.IsHermitian) (hc : IsNumConserving H) (N : ℕ) (β : ℝ) :
+    (gibbsN H N β).PosSemidef := by
+  rw [gibbsN_eq_sum (numBasis hH) N hH (fun s => (numBasis_eigen hH hc s).1)
+    (fun s => (numBasis_eigen hH hc s).2)]
+  refine posSemidef_sum _ fun k _ => (posSemidef_vecMulVec_self_star _).smul ?_
+  exact_mod_cast (show 0 ≤ canonWeight β (numBasisEnergy hH) Finset.card N k by
+    unfold canonWeight
+    positivity)
+
+/-- **B4.1(d)**: the canonical Gibbs state as a Physlib mixed state in a nonempty sector. -/
+noncomputable def gibbsNState (hH : H.IsHermitian) (hc : IsNumConserving H)
+    {N : ℕ} (hN : N ≤ M) (β : ℝ) : MState (Finset (Fin M)) where
+  M := ⟨gibbsN H N β, (gibbsN_posSemidef hH hc N β).isHermitian⟩
+  nonneg := HermitianMat.zero_le_iff.mpr (gibbsN_posSemidef hH hc N β)
+  tr := by
+    obtain ⟨s, _, hs⟩ := Finset.exists_subset_card_eq
+      (show N ≤ (Finset.univ : Finset (Fin M)).card by simpa using hN)
+    have : Nonempty {s : Finset (Fin M) // s.card = N} := ⟨s, hs⟩
+    have ht := trace_gibbsN (numBasis hH) N hH (fun t => (numBasis_eigen hH hc t).1)
+      (fun t => (numBasis_eigen hH hc t).2) β
+    change (trace (gibbsN H N β)).re = 1
+    simp [ht]
+
+@[simp] lemma gibbsNState_mat (hH : H.IsHermitian) (hc : IsNumConserving H)
+    {N : ℕ} (hN : N ≤ M) (β : ℝ) :
+    (gibbsNState hH hc hN β).m = gibbsN H N β := rfl
 
 end QM.Green
