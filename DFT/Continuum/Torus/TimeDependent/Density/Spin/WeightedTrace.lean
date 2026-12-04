@@ -17,9 +17,11 @@ and momentum. Its sign cancels between the two orbitals in the inner product.
 * `spin_rgD_tagged` reduces the weighted derivative to first-particle pairings.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex
 open scoped ComplexConjugate

@@ -25,7 +25,9 @@ bound of Assumption 2.1:
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open Filter Set Topology Complex
 open scoped ComplexConjugate
@@ -243,4 +245,4 @@ theorem von_sym {a c : Wf N D} (ha : Summable fun r => (1 + kSq (r 0)) * ‖a r�
 
 end Bounds
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

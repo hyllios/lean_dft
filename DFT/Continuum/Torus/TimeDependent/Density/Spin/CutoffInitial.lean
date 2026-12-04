@@ -13,9 +13,11 @@ Truncation commutes with simultaneous exchange. The common Hilbert norm tends
 to one and division by it converges in both Sobolev spaces of the initial datum.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Filter Topology
 variable {N D : ℕ} {σ : Type*} [Fintype σ]

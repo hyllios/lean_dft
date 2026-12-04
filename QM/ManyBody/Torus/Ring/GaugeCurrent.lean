@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import ForMathlib.Analysis.Fourier.CircleProfile
-import QM.ManyBody.Torus.RingGauge
+import QM.ManyBody.Torus.Ring.Gauge
 import ForMathlib.Analysis.Fourier.TorusWeakProduct
-import QM.ManyBody.Torus.RealCurrent
+import QM.ManyBody.Torus.Position.Current
 
 /-!
 # The physical current under a spatial gauge transformation
@@ -15,7 +15,9 @@ Differentiating the many-body phase gives a one-particle contribution to the
 paramagnetic current. It is canceled by the change of the vector potential.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+
+namespace QM.ManyBody.Torus.Ring
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set
 open scoped ComplexConjugate
@@ -149,4 +151,4 @@ theorem gaugeState_paramagnetic [NeZero N] (χ β : C(UnitAddTorus (Fin 1), ℝ)
   rw [den]
   ring
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end QM.ManyBody.Torus.Ring

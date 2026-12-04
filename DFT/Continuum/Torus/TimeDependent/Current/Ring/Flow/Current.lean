@@ -14,9 +14,11 @@ equality in the torus Lebesgue space. The target density is specified by its ini
 and the continuity equation. Statement pending approval, as in the companion blueprint.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open MeasureTheory UnitAddTorus ForMathlib Set

@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.PositionPhys
+import QM.ManyBody.Torus.Position.Phys
 import ForMathlib.Analysis.Fourier.TorusL1
 import ForMathlib.Analysis.Fourier.TorusSobolevWeakGen
 
@@ -33,7 +33,9 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   `density_eq_iff_ae` (coefficients ⇔ functions a.e.).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 
@@ -246,4 +248,4 @@ theorem density_eq_iff_ae (Ψ : Wf N D) (hΨ : MemL2N Ψ) (ρ : Fn D) (hρ : Mem
     funext m
     rw [← mFourierCoeff_densityFn Ψ hΨ m, mFourierCoeff_congr_ae h, mFourierCoeff_fnToL2]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

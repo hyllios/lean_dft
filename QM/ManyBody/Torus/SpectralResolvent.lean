@@ -22,7 +22,7 @@ All statements and definitions are (statement pending approval).
 
 namespace QM.ManyBody.Torus
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 variable {N D : ℕ}
 

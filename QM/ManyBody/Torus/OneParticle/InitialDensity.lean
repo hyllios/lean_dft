@@ -3,9 +3,9 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.OneParticleRegularity
+import QM.ManyBody.Torus.OneParticle.Regularity
 import QM.ManyBody.Torus.ContinuityEq
-import QM.ManyBody.Torus.RealSobolev
+import QM.ManyBody.Torus.Position.Sobolev
 
 /-!
 # A normalized initial state whose density is outside H⁴
@@ -16,7 +16,9 @@ import QM.ManyBody.Torus.RealSobolev
 Remark 2.8 on the one-dimensional unit torus. Statements pending approval.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open scoped ComplexConjugate
 
@@ -250,4 +252,4 @@ theorem exists_initial_density_current_not_regular :
   change (√A)⁻¹ ^ 2 * A = 1
   rw [inv_pow,Real.sq_sqrt hA.le,inv_mul_cancel₀ hA.ne']
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

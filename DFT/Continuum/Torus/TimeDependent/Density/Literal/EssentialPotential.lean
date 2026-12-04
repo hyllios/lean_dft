@@ -16,9 +16,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Literal.Section3
 * `paper_lemma_3_12_ae` proves the printed regularity conclusion for the given state.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open MeasureTheory Filter Set Topology
 open scoped ComplexConjugate

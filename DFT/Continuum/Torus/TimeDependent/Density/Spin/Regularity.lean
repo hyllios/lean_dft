@@ -16,9 +16,11 @@ current, summed over spin. Energy propagation and strong continuity therefore
 use the finite sum of energies before extracting the result for each component.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]

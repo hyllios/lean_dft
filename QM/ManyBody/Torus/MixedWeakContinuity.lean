@@ -15,7 +15,9 @@ import ForMathlib.Analysis.Normed.WeightedWeakContinuity
   only L² continuity and a uniform bound in the mixed space.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open Set Filter Topology
 open scoped lp
@@ -45,4 +47,4 @@ theorem weak_continuous_h12 {N D : ℕ} {T B : ℝ} {f : ℝ → Wf N D}
     simpa [MemL2N] using h
   exact Real.le_sqrt_of_sq_le (hm.le_tsum p (fun _ _ => sq_nonneg _))
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

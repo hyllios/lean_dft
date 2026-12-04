@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import QM.ManyBody.Torus.RealDensity
-import QM.ManyBody.Torus.RealSolution
+import QM.ManyBody.Torus.Position.Density
+import QM.ManyBody.Torus.Position.Solution
 
 /-!
 # Spatial gauge transformations on the many-body ring
@@ -14,7 +14,9 @@ exponential of its sum over particles. The transformation preserves the physical
 density, normalization and exchange symmetry.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus.Ring
 
 open Complex UnitAddTorus ForMathlib Set MeasureTheory Filter
 
@@ -105,4 +107,4 @@ theorem gaugeState_exchange (χ : C(UnitAddTorus (Fin 1), ℝ)) (ψ : TorusL2 (F
     Equiv.sum_comp σ (fun r => χ (proj r y))
   rw [e]
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end QM.ManyBody.Torus.Ring

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TimeDependent.Current.Ring.TemporalCurrent
-import QM.ManyBody.Torus.RingGaugeTime
+import QM.ManyBody.Torus.Ring.GaugeTime
 
 /-!
 # Laboratory Schrödinger equation in position space
@@ -13,10 +13,12 @@ A spatially uniform vector potential contributes a total first derivative
 and a constant term to the scalar Hamiltonian on the many-body ring.
 -/
 
+open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set

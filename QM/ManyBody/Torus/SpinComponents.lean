@@ -16,7 +16,9 @@ import QM.ManyBody.Torus.ForceBalance
   Statements pending approval.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open scoped ComplexConjugate
 open Filter Topology Set
@@ -80,4 +82,4 @@ theorem IsSolution.smul_const {v : Fn D} {V : ℝ → Fn D} {T : ℝ}
   · simpa only [← smul_sub, hLnorm, mul_zero] using (hc' t ht).const_mul (‖z‖ ^ 2)
   · rw [smul_comm, he t ht, hamAct_smul]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

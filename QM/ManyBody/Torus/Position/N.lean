@@ -27,7 +27,9 @@ almost everywhere, with `ε(σ) = sgn σ` for fermions and `1` for bosons.
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 open scoped ComplexConjugate
@@ -122,4 +124,4 @@ theorem isSymm_iff (fermionic : Bool) (Ψ : Wf N D) (hΨ : MemL2N Ψ) :
       Function.curry_uncurry] at hc
     exact hc
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

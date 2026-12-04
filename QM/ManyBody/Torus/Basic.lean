@@ -23,7 +23,9 @@ All statements here are *pending approval* (`docs/AGENTS.md` §4).
   density and the divergence of the current are real.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate
@@ -78,4 +80,4 @@ theorem isReal_divCurrent (Ψ : Wf N D) : IsReal (divCurrent Ψ) := by
 
 end NeZero
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

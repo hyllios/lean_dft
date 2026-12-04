@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.CurrentFlux
-import QM.ManyBody.Torus.RealSolution
+import QM.ManyBody.Torus.Position.CurrentFlux
+import QM.ManyBody.Torus.Position.Solution
 import QM.ManyBody.Torus.Operators
 
 /-!
@@ -18,7 +18,9 @@ Lemma 3.11 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 * `paper_mixed_flux_zero` gives the integration by parts and cancellation at TeX 1241–1253.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open ForMathlib Complex MeasureTheory UnitAddTorus
 open scoped ComplexConjugate
@@ -92,4 +94,4 @@ theorem paper_mixed_flux_zero (hD : D ≤ 3) {Ψ Φ : Wf N D}
   push_cast at hp' ⊢
   linear_combination (G a x) * hp'
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

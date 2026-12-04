@@ -39,9 +39,11 @@ limit and `H²` continuity are in `Momentum/Existence/`.
   bounded in `H²` and `H¹₂` (with the same bounds) and with the same `L²` modulus.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Filter Set Topology
 

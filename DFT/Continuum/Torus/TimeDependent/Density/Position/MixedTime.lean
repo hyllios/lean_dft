@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Regularity.H12
-import QM.ManyBody.Torus.SobolevTime
+import QM.ManyBody.Torus.Position.SobolevTime
 
 /-!
 # Continuity in the physical mixed Sobolev norm
@@ -16,9 +16,11 @@ import QM.ManyBody.Torus.SobolevTime
   Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open ForMathlib UnitAddTorus Set Filter Topology
 variable {N D : ℕ}

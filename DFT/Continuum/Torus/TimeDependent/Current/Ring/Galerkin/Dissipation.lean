@@ -15,10 +15,12 @@ the energy of the trial state and the circulating vector potential. The constant
 in the rate bound do not depend on the spectral cutoff.
 -/
 
+open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex Set ForMathlib

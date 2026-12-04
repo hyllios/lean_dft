@@ -32,9 +32,11 @@ otherwise), and `nxU T t Φ = V_Φ(t) - ∇·j_Φ - ∂ₜρ(t)` with the time c
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate

@@ -14,10 +14,12 @@ integrate the scalar potential in time. The spatial derivative of this phase,
 added to the uniform component, is the temporal-gauge vector field.
 -/
 
+open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex Filter Set MeasureTheory Topology ForMathlib UnitAddTorus

@@ -14,9 +14,11 @@ An integrable majorant on the spatial H² norm gives an integrable graph represe
 for a continuous L² forcing. The statement is (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 

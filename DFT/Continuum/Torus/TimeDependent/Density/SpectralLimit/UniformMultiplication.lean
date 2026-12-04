@@ -16,9 +16,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.UniformFields
   multiplication terms at TeX line 1116.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology
 open scoped lp

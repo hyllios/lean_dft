@@ -15,9 +15,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Existence.ODE
   field on the entire data interval. Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology
 open scoped InnerProductSpace

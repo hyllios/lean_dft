@@ -17,9 +17,11 @@ Lemma 3.9 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
   the limiting strong solution. The statement is (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 

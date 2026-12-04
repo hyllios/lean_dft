@@ -15,9 +15,11 @@ the ring approximation. Identifying the primitive with the physical momentum bal
 including its zero mode, is a separate dynamical assertion.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 open DFT.Continuum.Torus.TDDFT.RingCurrent
 open DFT.Continuum.Torus.TimeDependent.Density
 

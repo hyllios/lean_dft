@@ -6,7 +6,7 @@ Authors: Stefano Pittalis
 import DFT.Continuum.Torus.TimeDependent.Density.Spin.InverseUpgrade
 import DFT.Continuum.Torus.TimeDependent.Density.Position.DensityTime
 import DFT.Continuum.Torus.TimeDependent.Density.Position.Main
-import QM.ManyBody.Torus.SpinPosition
+import QM.ManyBody.Torus.Position.SpinMarginal
 
 /-!
 # Finite-spin data in position space
@@ -18,9 +18,11 @@ import QM.ManyBody.Torus.SpinPosition
   Statements pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set ForMathlib UnitAddTorus MeasureTheory
 open scoped ComplexOrder lp

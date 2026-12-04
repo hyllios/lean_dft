@@ -33,7 +33,9 @@ The proof has three steps.
 * `continuity_equation`: the continuity equation (2.3), coefficientwise.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate
@@ -370,7 +372,7 @@ theorem kSqN_add_single (pv : Fin N → Mom D) (m : Mom D) :
 
 theorem MemHsN.lapOne {Ψ : Wf N D} (h : MemHsN 2 Ψ) : MemL2N (lapOne Ψ) := by
   refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun p => ?_) h
-  simp only [TDDFT.lapOne, norm_mul, norm_neg, Complex.norm_real, Real.norm_eq_abs, mul_pow,
+  simp only [QM.ManyBody.Torus.lapOne, norm_mul, norm_neg, Complex.norm_real, Real.norm_eq_abs, mul_pow,
     sq_abs]
   have h0 := kSq_nonneg (p 0)
   have h1 := kSq_le_kSqN p 0
@@ -402,7 +404,7 @@ theorem neg_divCurrent_eq_pairS (hD : D ≤ 3) {Vee : Fn D} (hVee : VeeAssumptio
   have hval : pairS s Φ' Φ + pairS s Φ Φ' = I * (K + 0) := by
     refine H₁.unique (H₂.congr_fun fun p => ?_)
     have hk := kSqN_add_single p m
-    simp only [hΦ'p, hamAct, kinAct, TDDFT.lapOne, Pi.add_apply, map_mul, map_add, map_neg,
+    simp only [hΦ'p, hamAct, kinAct, QM.ManyBody.Torus.lapOne, Pi.add_apply, map_mul, map_add, map_neg,
       Complex.conj_I, Complex.conj_ofReal]
     have hk' : ((kSqN (p + s) : ℝ) : ℂ) = (kSqN p : ℂ) + ((kSq (p 0 + m) : ℂ) - kSq (p 0)) := by
       rw [hs, hk]; push_cast; ring
@@ -436,4 +438,4 @@ theorem continuity_equation [NeZero N] (hD : D ≤ 3) {Vee : Fn D} (hVee : VeeAs
   exact (hasDerivWithinAt_pairS (Pi.single 0 m) (fun u hu => (hH2 u hu).memL2N) ht
     (hΨ'L2 t ht) (hderiv t ht)).const_mul (N : ℂ)
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

@@ -5,8 +5,8 @@ Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.NLS.QPsiBound
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Krho.Unique
-import QM.ManyBody.Torus.PositionBilinear
-import QM.ManyBody.Torus.RealCurrent
+import QM.ManyBody.Torus.Position.Marginal
+import QM.ManyBody.Torus.Position.Current
 
 /-!
 # The kinetic stress in position space
@@ -20,9 +20,11 @@ import QM.ManyBody.Torus.RealCurrent
 All public statements are pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 open MeasureTheory UnitAddTorus ForMathlib Complex
 open scoped ComplexConjugate
 variable {D N : ℕ} [NeZero N]

@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.PositionN
+import QM.ManyBody.Torus.Position.N
 import ForMathlib.Analysis.Fourier.TorusSobolevWeakGen
 
 /-!
@@ -30,7 +30,9 @@ coordinate `(j, a)` being the `a`-th Cartesian coordinate of particle `j`. This 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 
@@ -292,4 +294,4 @@ theorem memH12Pos_iff (Ψ : Wf N D) (hΨ : MemL2N Ψ) : MemH12Pos (wfToL2 Ψ hΨ
     exact ⟨wfToL2 _ hP, (hcoef _).2 fun n => mFourierCoeff_wfToL2_apply _ _ n,
       (memHsN_iff_memWs 1 _ hP).1 h2⟩
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

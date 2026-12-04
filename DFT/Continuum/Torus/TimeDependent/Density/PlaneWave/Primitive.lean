@@ -13,9 +13,11 @@ projection eventually acts as the identity. The uniform state and field bounds
 dominate that coefficient of every projected Hamiltonian on the common interval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 open scoped lp

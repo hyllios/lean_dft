@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.RealSolution
+import QM.ManyBody.Torus.Position.Solution
 import QM.ManyBody.Torus.OneBody
 
 /-!
@@ -23,7 +23,9 @@ Fourier coefficients of this physical product.
 Statements pending approval.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 open scoped ComplexConjugate
@@ -103,4 +105,4 @@ theorem mulOne_ae_eq_product (f : Fn D) (hf : MemL2 f) (Ψ : Wf N D) (hΨ : MemL
       fun y => fnToL2 f hf (proj 0 y) * wfToL2 Ψ hΨ y :=
   ((mulOne_eq_iff_ae _ _ _ _ _).mp (toWf_wfToL2 _ _).symm).symm
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

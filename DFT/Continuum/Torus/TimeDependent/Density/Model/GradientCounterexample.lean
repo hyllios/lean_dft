@@ -4,16 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Model.Gradient
-import QM.ManyBody.Torus.OneParticleKinetic
+import QM.ManyBody.Torus.OneParticle.Kinetic
 import ForMathlib.Analysis.Fourier.TorusReflect
 import Mathlib.Data.Int.Interval
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Failure of the kinetic-energy bound for the squared gradient in TeX 546 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 open MeasureTheory ForMathlib UnitAddTorus Complex
 open scoped ComplexConjugate
 

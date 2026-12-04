@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Position.Elliptic
-import QM.ManyBody.Torus.RealCurrent
+import QM.ManyBody.Torus.Position.Current
 import ForMathlib.Analysis.Fourier.TorusSobolevWeak
 
 /-!
@@ -22,9 +22,11 @@ import ForMathlib.Analysis.Fourier.TorusSobolevWeak
 All public statements are pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 open MeasureTheory UnitAddTorus ForMathlib Complex
 open scoped ComplexConjugate
 variable {D N : ℕ} [NeZero N]

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import ForMathlib.Analysis.Fourier.TorusSobolevTime
-import QM.ManyBody.Torus.RealSolution
+import QM.ManyBody.Torus.Position.Solution
 
 /-!
 # Continuity in the many-body weak-derivative norm
@@ -16,7 +16,9 @@ spatial distributional derivatives on the full configuration torus.
 Statement pending approval.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open ForMathlib Filter Topology Set UnitAddTorus
 
@@ -71,4 +73,4 @@ theorem contHsN_iff_wsNormSq (s : ℕ) (f : ℝ → TorusL2 (Fin N × Fin D)) (T
   rw [toWf_sub]
   exact ne_memHsN_sub (hm r hr) (hm t ht)
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

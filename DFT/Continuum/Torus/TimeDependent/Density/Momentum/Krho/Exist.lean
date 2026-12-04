@@ -32,9 +32,11 @@ the pairings of `K_ρ V` with `V` and `ΔV`, which for `V_M` are those of `F` (`
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Filter Set Topology Complex
 open scoped ComplexConjugate

@@ -14,10 +14,12 @@ floor. A single bound works for all times in the data interval and all displacem
 parameters, including the displacement integrated along a Galerkin trajectory.
 -/
 
+open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex Set MeasureTheory ForMathlib UnitAddTorus

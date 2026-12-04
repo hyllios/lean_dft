@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.RealDensity
-import QM.ManyBody.Torus.RealSobolev
+import QM.ManyBody.Torus.Position.Density
+import QM.ManyBody.Torus.Position.Sobolev
 import QM.ManyBody.Torus.ForceBalance
 import ForMathlib.Analysis.Fourier.TorusTestCoeff
 
@@ -34,7 +34,9 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   distributions, `∫_Λ ρ' φ = ∫_Λ j_Ψ·∇φ` for all smooth periodic `φ`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 open scoped ComplexConjugate
@@ -319,4 +321,4 @@ theorem neg_divCurrent_iff_weak {Ψ : Wf N D} (hΨ : MemHsN 2 Ψ)
     simp only [Pi.neg_apply, Int.cast_neg]
     ring
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

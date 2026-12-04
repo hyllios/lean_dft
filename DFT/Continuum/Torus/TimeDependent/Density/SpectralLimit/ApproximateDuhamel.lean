@@ -15,9 +15,11 @@ Each projected trajectory satisfies the full-sector Duhamel formula with the pro
 one-body forcing. The statement is (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology MeasureTheory
 open scoped lp

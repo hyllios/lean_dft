@@ -14,9 +14,11 @@ equation gives reality and boundedness of each field. After the density
 reproduction theorem, energy comparison identifies both spinor solutions.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set MeasureTheory
 

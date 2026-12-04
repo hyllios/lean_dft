@@ -16,9 +16,11 @@ import ForMathlib.Analysis.ODE.ZeroIntegralEnergy
   force equation and the two Lions–Magenes identities. Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 open scoped ComplexConjugate Interval

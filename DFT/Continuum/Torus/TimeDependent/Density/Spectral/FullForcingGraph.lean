@@ -11,9 +11,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.FullHamiltonian
 Difference quotients of the full unitary group give measurability of the shifted Hamiltonian image.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology MeasureTheory
 open scoped lp

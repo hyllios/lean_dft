@@ -15,9 +15,11 @@ Multiplication by a continuous H² external potential is a uniformly bounded per
 of the shifted Hamiltonian domain. The statement is (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped lp NNReal

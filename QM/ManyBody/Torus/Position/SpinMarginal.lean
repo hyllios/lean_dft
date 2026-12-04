@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import QM.ManyBody.Torus.SpinComponents
-import QM.ManyBody.Torus.RealSolution
-import QM.ManyBody.Torus.RealDensity
+import QM.ManyBody.Torus.Position.Solution
+import QM.ManyBody.Torus.Position.Density
 
 /-!
 # The physical spin-summed marginal
@@ -16,7 +16,9 @@ import QM.ManyBody.Torus.RealDensity
   against any integrable target. Statement pending approval.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]
@@ -52,4 +54,4 @@ theorem spin_density_iff_ae (ψ : (Fin N → σ) → TorusL2 (Fin N × Fin D))
     funext m
     rw [← mFourierCoeff_spinDensityFn, mFourierCoeff_congr_ae h]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

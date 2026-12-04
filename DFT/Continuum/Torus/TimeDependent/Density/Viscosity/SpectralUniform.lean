@@ -18,9 +18,11 @@ import ForMathlib.Analysis.ODE.IntegratedEnergy
   independent of the spectral energy cutoff, for every ν>0.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set MeasureTheory Filter Topology
 

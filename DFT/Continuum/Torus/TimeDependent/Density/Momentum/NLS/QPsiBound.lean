@@ -37,9 +37,11 @@ using the symmetry of the two-body operator `𝒱` (`von_sym`) and its bound
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Filter Set Topology Complex
 open scoped ComplexConjugate
@@ -524,7 +526,7 @@ end Vee
 /-! ## Additivity -/
 
 omit [NeZero N] in
-theorem _root_.DFT.Continuum.Torus.TDDFT.MemH12.sub {a b : Wf N D} (ha : MemH12 a) (hb : MemH12 b) : MemH12 (a - b) :=
+theorem _root_.QM.ManyBody.Torus.MemH12.sub {a b : Wf N D} (ha : MemH12 a) (hb : MemH12 b) : MemH12 (a - b) :=
   summable_weighted_sub (w := fun pv => (1 + kSq (totalMom pv) ^ 2) * (1 + kSqN pv))
     (fun pv => mul_nonneg (by have := kSq_nonneg (totalMom pv); positivity)
       (by linarith [kSqN_nonneg pv])) ha hb

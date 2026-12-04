@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Krho.Unique
-import QM.ManyBody.Torus.RealCurrent
+import QM.ManyBody.Torus.Position.Current
 
 /-!
 # The full interaction expression for the bilinear force
@@ -15,9 +15,11 @@ import QM.ManyBody.Torus.RealCurrent
   differentiated marginals on lines 721–726 of the paper.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 variable {D N : ℕ} [NeZero N]
 

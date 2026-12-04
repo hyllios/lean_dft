@@ -14,9 +14,11 @@ The prescribed density controls the physical current divergence, so Lemma 3.12
 puts both direct competitors in the class of Lemma 3.11.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set MeasureTheory
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]

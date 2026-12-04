@@ -19,9 +19,11 @@ for `D ≤ 3`, `g ∈ L²` and `⟨𝒫⟩² Ψ ∈ L²`.
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open scoped ComplexConjugate
 

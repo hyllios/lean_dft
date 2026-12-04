@@ -26,7 +26,8 @@ exists, e.g. `SturmLiouville`, `CompactEigenbasis`, `MeasureTheory.UnitCube`); c
 commit, without deprecation aliases (`AGENTS.md` §5). Some earlier moves still carry `DFT.…` names (e.g.
 `ForMathlib/Analysis/Convex`, `QM/ManyBody`); they are renamed when touched or upstreamed. File names do not repeat
 their folder (`Neumann/Pot`, not `Neumann/NeuPot`). The torus TDDFT modules moved into
-`ForMathlib` and `QM/ManyBody/Torus` retain the namespace `DFT.Continuum.Torus.TDDFT`.
+`ForMathlib` still carry the namespace `DFT.Continuum.Torus.TDDFT`; those in `QM/ManyBody/Torus` now use
+`QM.ManyBody.Torus`.
 
 The blueprint (`blueprint/src/content.tex`) follows the same layering in three parts: quantum mechanics (`QM`),
 lattices (`DFT/Lattice`, `DFT/Scope`), continuum (`DFT/Continuum`).
@@ -66,6 +67,10 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
    Gibbs states, the KMS condition and the Gibbs variational principle for any Hermitian matrix (`Gibbs` → `KMS` →
    `GibbsVariational`).
 5. `ManyBody`: configurations, Fock space, Slater determinants, quasi-free states and Wick, RDMs, Hartree–Fock, spin-½ fermions.
+   `ManyBody/Klyachko`: Borland–Dennis and the generalized Pauli constraints. `ManyBody/Torus` (namespace
+   `QM.ManyBody.Torus`): `N`-body states and operators on the torus in momentum space; `Position` (position-space
+   densities, currents and solutions), `OneParticle` (the one-particle model) and `Ring` (gauge transformations and
+   translations on the ring, namespace `QM.ManyBody.Torus.Ring`) build on it in that order.
 6. `Green` (imports `ManyBody`): the Lehmann representation and the spectral function; retarded, advanced, greater,
    lesser and time-ordered functions of a density matrix (`RealTime`).
 7. `Schrodinger` (namespace `QM.Schrodinger`): Schrödinger operators in the continuum, built on Physlib's

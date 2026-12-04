@@ -15,10 +15,12 @@ coordinates identify the projected scalar multipliers in L² and the circulating
 drive as a real-valued function, uniformly up to both endpoints of the interval.
 -/
 
+open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Set Metric Filter Topology ForMathlib

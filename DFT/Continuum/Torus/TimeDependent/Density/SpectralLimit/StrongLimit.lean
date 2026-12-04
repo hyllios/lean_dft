@@ -5,7 +5,7 @@ Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.MildLimit
 import DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.StrongDuhamel
-import QM.ManyBody.Torus.SobolevTime
+import QM.ManyBody.Torus.Position.SobolevTime
 
 /-!
 # Strong regularity of the spectral limit
@@ -16,9 +16,11 @@ The limiting Duhamel equation yields continuity in H² and a continuous strong L
 derivative up to both endpoints. The statement is (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 

@@ -13,9 +13,11 @@ The orbital defect in the difference energy vanishes after tracing over spin.
 Particle symmetry is required only for the joint spin and position variables.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology
 open scoped ComplexConjugate

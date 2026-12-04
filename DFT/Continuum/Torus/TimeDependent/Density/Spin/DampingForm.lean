@@ -14,9 +14,11 @@ import QM.ManyBody.Torus.SpinComponents
 * `spin_damping_form` gives absolute summability and positivity on the H¹ test domain.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex
 open scoped ComplexConjugate

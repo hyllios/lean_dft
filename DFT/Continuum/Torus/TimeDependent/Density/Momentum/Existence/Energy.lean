@@ -22,9 +22,11 @@ All sums over `S` are finite, so the derivatives are those of quadratic forms on
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology Metric
 open scoped ComplexConjugate

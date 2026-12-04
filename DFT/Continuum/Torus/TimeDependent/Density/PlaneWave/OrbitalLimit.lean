@@ -7,7 +7,7 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.FullSpacePrimitive
 import DFT.Continuum.Torus.TimeDependent.Density.Spectral.FullForcingGraph
 import DFT.Continuum.Torus.TimeDependent.Density.Spectral.Multiplication
 import DFT.Continuum.Torus.TimeDependent.Density.Position.Main
-import QM.ManyBody.Torus.SobolevTime
+import QM.ManyBody.Torus.Position.SobolevTime
 
 /-!
 # Strong spatial-orbital limits from the full primitive equation
@@ -17,9 +17,11 @@ integrable graph representative. The full-space primitive upgrade
 then gives the strong Schrödinger equation on the closed interval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology MeasureTheory
 open scoped lp NNReal

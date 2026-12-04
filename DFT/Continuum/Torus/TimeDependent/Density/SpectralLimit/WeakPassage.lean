@@ -20,9 +20,11 @@ test curve before the limit. The endpoint traces and the force then converge
 in the sector norm. Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 open scoped lp

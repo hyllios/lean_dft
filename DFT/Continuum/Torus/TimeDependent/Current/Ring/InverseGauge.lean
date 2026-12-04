@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import QM.ManyBody.Torus.RingGaugeDomain
+import QM.ManyBody.Torus.Ring.GaugeDomain
 import DFT.Continuum.Torus.TimeDependent.Current.Ring.TemporalEquation
 
 /-!
@@ -14,10 +14,12 @@ recovers the scalar potential and its spatial derivative removes the periodic
 part of the vector potential from the kinetic operator.
 -/
 
+open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set

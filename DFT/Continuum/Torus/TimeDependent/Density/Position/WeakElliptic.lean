@@ -15,9 +15,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Literal.Section3
   Lemma 3.2 with a transposed equation against every H² test. Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 open scoped ComplexConjugate

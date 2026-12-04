@@ -35,9 +35,11 @@ coefficients; for `ρ ∈ H²` and `D ≤ 3` by `summable_of_memHs_two`), whose 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib Set Complex
 open scoped ComplexConjugate

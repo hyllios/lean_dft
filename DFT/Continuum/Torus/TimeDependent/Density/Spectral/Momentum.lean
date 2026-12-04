@@ -15,9 +15,11 @@ total-momentum support, and the corresponding current has bounded momentum suppo
 All declarations are (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped lp InnerProductSpace ComplexConjugate

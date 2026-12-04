@@ -14,9 +14,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Literal.Differences
   energy production with half the viscosity-weighted current as dissipation.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Complex
 open scoped ComplexConjugate

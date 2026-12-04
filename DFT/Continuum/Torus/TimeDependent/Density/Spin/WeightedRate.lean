@@ -16,9 +16,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spin.WeightedTrace
 * `spin_rgD_bound` controls the rate using just the H² norm of that divergence.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex
 open scoped ComplexConjugate

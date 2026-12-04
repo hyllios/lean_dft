@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Regularity.H12
-import QM.ManyBody.Torus.RealSolution
+import QM.ManyBody.Torus.Position.Solution
 import ForMathlib.Analysis.Fourier.TorusSobolevTime
 
 /-!
@@ -13,14 +13,16 @@ import ForMathlib.Analysis.Fourier.TorusSobolevTime
 ## Main results
 
 The plane waves diagonalize the distributional total momentum squared
-(see `totalMomSqTest_mFourier` in `QM.ManyBody.Torus.RealSobolev`). Their spectral synthesis in position L² gives
+(see `totalMomSqTest_mFourier` in `QM.ManyBody.Torus.Position.Sobolev`). Their spectral synthesis in position L² gives
 the maximal domain of each multiplier and the exact total-momentum bracket norm.
 See Definition 2.5 and Lemmas 3.3, 3.6 and 3.8. Statements pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open ForMathlib UnitAddTorus
 

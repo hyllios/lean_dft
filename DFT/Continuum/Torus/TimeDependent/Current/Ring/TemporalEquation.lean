@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
 import DFT.Continuum.Torus.TimeDependent.Current.Ring.LaboratoryEquation
-import QM.ManyBody.Torus.RingGaugeKinetic
+import QM.ManyBody.Torus.Ring.GaugeKinetic
 
 /-!
 # The minimally coupled Schrödinger equation in temporal gauge
@@ -14,10 +14,12 @@ potential in the time derivative and shifts the vector potential in the kinetic
 energy. The equation holds almost everywhere in space at every time.
 -/
 
+open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set

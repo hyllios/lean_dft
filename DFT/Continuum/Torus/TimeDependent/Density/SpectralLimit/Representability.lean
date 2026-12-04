@@ -20,9 +20,11 @@ Theorem 2.6 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
   forms of Theorem 2.6 by the printed existence route. Statements pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set ForMathlib
 open scoped lp

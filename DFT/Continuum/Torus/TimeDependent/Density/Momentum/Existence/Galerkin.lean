@@ -23,9 +23,11 @@ potential `G(t, x) = U_{ext x}(t)` is real, in `H²`, locally Lipschitz in `x` a
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology Metric
 open scoped ComplexConjugate

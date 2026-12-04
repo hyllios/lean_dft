@@ -35,9 +35,11 @@ with truncated data (`paper_lemma_3_2_a`) and passing to the limit (the solution
 * `paper_lemma_3_2_c_zero_full`: the `s = 0` difference bound for every `F ∈ L^{2,⊥}`.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter Topology
 open scoped ComplexConjugate

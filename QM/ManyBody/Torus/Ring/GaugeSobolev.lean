@@ -3,9 +3,9 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import QM.ManyBody.Torus.PositionProduct
-import QM.ManyBody.Torus.RingGauge
-import QM.ManyBody.Torus.RingTranslation
+import QM.ManyBody.Torus.Position.Product
+import QM.ManyBody.Torus.Ring.Gauge
+import QM.ManyBody.Torus.Ring.Translation
 
 /-!
 # Spatial regularity under multiplication by one-particle ring fields
@@ -15,7 +15,9 @@ space Hˢ for positive integer s. For the mixed initial domain two commutations
 with the total momentum account for the third derivative of the gauge multiplier.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+
+namespace QM.ManyBody.Torus.Ring
 
 open Complex Set ForMathlib UnitAddTorus MeasureTheory
 
@@ -190,4 +192,4 @@ theorem gaugeState_domain (χ : C(UnitAddTorus (Fin 1), ℝ)) (F : C(UnitAddToru
     simp [ef]
   exact e ▸ hv
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end QM.ManyBody.Torus.Ring

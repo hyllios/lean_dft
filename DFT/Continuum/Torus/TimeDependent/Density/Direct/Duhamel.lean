@@ -5,7 +5,7 @@ Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Direct.Perturbation
 import ForMathlib.Analysis.ODE.InteractionEvolution
-import QM.ManyBody.Torus.SobolevTime
+import QM.ManyBody.Torus.Position.SobolevTime
 
 /-!
 # Direct Schrödinger evolution for a prescribed potential
@@ -16,9 +16,11 @@ The solution of the linear direct problem satisfies Duhamel's formula and belong
 strong solution class on the entire interval. The statement is (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology MeasureTheory
 open scoped lp NNReal

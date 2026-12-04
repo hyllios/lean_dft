@@ -17,9 +17,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spin.FieldBounds
   Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set
 open scoped ComplexConjugate

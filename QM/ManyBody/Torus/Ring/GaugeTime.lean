@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import QM.ManyBody.Torus.RingGauge
+import QM.ManyBody.Torus.Ring.Gauge
 import ForMathlib.Analysis.Fourier.CircleProfile
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -16,7 +16,9 @@ multiplication operators on position-space states. The time derivative recovers
 the scalar-potential term that is removed by the change to temporal gauge.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+
+namespace QM.ManyBody.Torus.Ring
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
 
@@ -151,4 +153,4 @@ theorem temporalState_time {χ V : ℝ → Fn 1} {u q : ℝ → Wf N 1} {T : ℝ
   rw [phaseGenerator_apply]
   ring
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end QM.ManyBody.Torus.Ring

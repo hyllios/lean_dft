@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import ForMathlib.Analysis.Fourier.TorusDivergenceParts
-import QM.ManyBody.Torus.PositionBilinear
+import QM.ManyBody.Torus.Position.Marginal
 
 /-!
 # Current flux and its mixed marginal in position space
@@ -16,7 +16,9 @@ import QM.ManyBody.Torus.PositionBilinear
 * `equal_current_flux` tests equal current divergences with an arbitrary H¹ potential difference.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open ForMathlib Complex MeasureTheory UnitAddTorus
 open scoped ComplexConjugate
@@ -80,4 +82,4 @@ theorem polarized_current (ψ φ : X) (g h : Fin D → X) (a : Fin D) :
     Complex.sub_im, Complex.conj_im]
   ring
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

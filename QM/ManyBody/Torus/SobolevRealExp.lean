@@ -25,7 +25,9 @@ All definitions and statements here are *pending approval* (repository rule `doc
 * `memHsRN_natCast_iff`, `normHsRSqN_natCast`: agreement with `MemHsN`, `normHsSqN` for `s ∈ ℕ`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 variable {D N : ℕ}
 
@@ -44,4 +46,4 @@ theorem memHsRN_natCast_iff (n : ℕ) (Ψ : Wf N D) : MemHsRN (n : ℝ) Ψ ↔ M
 theorem normHsRSqN_natCast (n : ℕ) (Ψ : Wf N D) : normHsRSqN (n : ℝ) Ψ = normHsSqN n Ψ := by
   simp only [normHsRSqN, normHsSqN, Real.rpow_natCast]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

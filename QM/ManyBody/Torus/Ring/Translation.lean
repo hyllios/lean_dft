@@ -15,7 +15,9 @@ vector potential. The kinetic and pair parts commute with this transformation; a
 one-body potential and the density undergo the same spatial translation.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+
+namespace QM.ManyBody.Torus.Ring
 
 open Complex Set MeasureTheory
 open scoped ComplexConjugate
@@ -138,4 +140,4 @@ theorem moving_frame_strong {T : ℝ} {a b θ : ℝ → ℝ} (w : Fn 1) (V : ℝ
   have val s (hs : s ∈ Icc 0 T) := congrFun (hφ s hs) p
   exact (h.congr val (val u hu)).congr_deriv (congrFun (hG u hu) p).symm
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end QM.ManyBody.Torus.Ring

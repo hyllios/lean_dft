@@ -18,9 +18,11 @@ real field on the torus. The solution allows entanglement of spin and space.
   uniqueness among all admissible competitors on the local interval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set
 

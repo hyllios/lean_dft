@@ -15,9 +15,11 @@ Strong convergence of the states and one-body potentials gives strong L² conver
 of the many-body forcing along the physical cutoff sequence. Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 

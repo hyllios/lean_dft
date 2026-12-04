@@ -17,9 +17,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Existence.Pot
   density products in the printed formula.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 open MeasureTheory UnitAddTorus ForMathlib Complex
 open scoped ComplexConjugate
 variable {D N : ℕ} [NeZero N]

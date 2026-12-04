@@ -18,7 +18,7 @@ import Mathlib.Tactic.FieldSimp
 * `polar_schrodinger_iff` gives the two real equations on the positive-amplitude chart.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace QM.ManyBody.Torus
 
 open Complex Filter Topology
 open scoped ComplexConjugate
@@ -200,4 +200,4 @@ theorem polarLine_model_iff {D : ℕ} {R Θ : ℝ → ℝ} {rt pt : ℝ}
   polarLine_model_iff_germ hR hΘ hpos r θ a p b q V hr₀ hθ₀
     (fun j => Eventually.of_forall (hr j)) (fun j => Eventually.of_forall (hθ j)) ha hp
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

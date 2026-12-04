@@ -29,7 +29,9 @@ are used for the two-body operator `𝒱₀₁` in `Q_Ψ` (Lemma 3.5).
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open Filter Set Topology Complex
 open scoped ComplexConjugate
@@ -337,4 +339,4 @@ theorem vo_sym {g f : Fn D} (hg : MemHs 1 g) (hf : MemL2 f) :
 
 end Dual
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

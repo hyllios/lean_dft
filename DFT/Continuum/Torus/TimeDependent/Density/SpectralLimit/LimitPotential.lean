@@ -17,9 +17,11 @@ Schrödinger potential is continuous in L², bounded in H¹ and square integrabl
 Statements are (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 

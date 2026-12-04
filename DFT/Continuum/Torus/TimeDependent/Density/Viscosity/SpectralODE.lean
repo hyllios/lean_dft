@@ -15,9 +15,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Viscosity.Feedback
   norm and uniqueness in the projected exchange subspace.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Topology
 open scoped InnerProductSpace

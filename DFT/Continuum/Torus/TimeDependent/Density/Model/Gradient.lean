@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Damped.Bounds
-import QM.ManyBody.Torus.RealCurrent
+import QM.ManyBody.Torus.Position.Current
 import QM.ManyBody.Torus.Operators
 
 /-!
@@ -16,9 +16,11 @@ import QM.ManyBody.Torus.Operators
   the square of the H³ wavefunction norm in dimension at most three.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 variable {D : ℕ}
 

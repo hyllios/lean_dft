@@ -17,9 +17,11 @@ using the kinetic current identity. A common external field is fixed by the
 spin-summed elliptic equation on the reproduced density.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology MeasureTheory
 open scoped ComplexConjugate

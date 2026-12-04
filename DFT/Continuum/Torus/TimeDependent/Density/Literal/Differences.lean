@@ -38,9 +38,11 @@ Lemma 3.8 and its energy estimates are in `CutoffEnergyError.lean`.
 * `paper_lemma_3_8`: regularized energy propagation with the paper's error term (for `Ψ ∈ H²`).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter Topology
 open scoped ComplexConjugate

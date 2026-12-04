@@ -16,9 +16,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spin.WeightedRate
   divergence, including the plane-wave projection error and graph derivative.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Complex
 

@@ -13,9 +13,11 @@ The derivative of the spin trace has a uniform bound from the mixed
 commutator. Grönwall and coercivity upgrade each component of the spinor.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter Topology
 

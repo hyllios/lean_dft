@@ -15,9 +15,11 @@ import ForMathlib.Analysis.ODE.UnitaryDuhamel
   operator domain. The statement is (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set MeasureTheory
 

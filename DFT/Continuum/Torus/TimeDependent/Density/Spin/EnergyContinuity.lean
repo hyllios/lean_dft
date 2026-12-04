@@ -15,9 +15,11 @@ norm. Radon–Riesz on the direct sum then gives strong continuity of every
 component, including at the endpoints.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter Topology
 

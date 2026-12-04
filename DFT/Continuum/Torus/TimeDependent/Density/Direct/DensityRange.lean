@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.InitialDensityRegularity
+import QM.ManyBody.Torus.OneParticle.InitialDensity
 import DFT.Continuum.Torus.TimeDependent.Density.Direct.ExistenceUniqueness
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Basic.Defs
 
@@ -16,9 +16,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Basic.Defs
   the initial marginal of an actual free evolution. Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set
 open Filter

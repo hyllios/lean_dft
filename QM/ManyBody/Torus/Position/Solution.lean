@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.RealVee
+import QM.ManyBody.Torus.Position.Vee
 import QM.ManyBody.Torus.ForceBalance
 
 /-!
@@ -34,7 +34,9 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   `IsPosSolution.unique`: uniqueness for real potentials in `H²`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib Set Filter Topology
 
@@ -303,4 +305,4 @@ theorem ContHsN.congr_Icc {s : ℕ} {f g : ℝ → Wf N D} {T : ℝ} (hf : ContH
 
 end
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

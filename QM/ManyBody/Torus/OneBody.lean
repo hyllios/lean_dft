@@ -40,7 +40,9 @@ All statements here are *pending approval* (repository rule `docs/AGENTS.md` §4
   `potAct V Ψ`, and all of it for `N = 1`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 variable {D N : ℕ}
 
@@ -443,4 +445,4 @@ theorem potAct_eq_mulOne (V : Fn D) (Ψ : Wf 1 D) : potAct V Ψ = mulOne V Ψ :=
   funext pv
   simp only [potAct, mulOne, Fin.sum_univ_one]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

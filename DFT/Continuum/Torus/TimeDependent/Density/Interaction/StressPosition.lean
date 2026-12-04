@@ -18,9 +18,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Interaction.SpectatorCancellati
 * `bracketPower_form_energy_bound` supplies the comparison to Definition 2.5.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open ForMathlib UnitAddTorus
 

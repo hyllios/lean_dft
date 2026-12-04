@@ -5,8 +5,8 @@ Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Position.Momentum
 import DFT.Continuum.Torus.TimeDependent.Density.Literal.RealExponents
-import QM.ManyBody.Torus.PositionProduct
-import QM.ManyBody.Torus.PositionBilinear
+import QM.ManyBody.Torus.Position.Product
+import QM.ManyBody.Torus.Position.Marginal
 
 /-!
 # The position-space bounds of Lemmas 3.3 and 3.4
@@ -18,9 +18,11 @@ import QM.ManyBody.Torus.PositionBilinear
   Statements pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 

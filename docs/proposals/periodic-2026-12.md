@@ -8,7 +8,7 @@ Status: **proposed 2026-12-03, not started.** Moved verbatim from the roadmap on
 - **D9 ⬜ Proposed · Finite-temperature DFT on the ring.** At fixed particle number, relate the Gibbs density to the external potential modulo constants.
 - **D10 ⬜ Proposed · Free fermions on higher-dimensional tori.** Use plane-wave occupations to compute the ground energy and density of a filled shell.
 - **F2 ⬜ Limits.** First periodic benchmark: on an M-site ring of circumference one, prove that the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed mode k. The fixed-volume continuum limit and the thermodynamic limit are separate milestones. The longer-term targets are HK and Kohn–Sham limits.
-- **F5 ⬜ Proposed · Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, derive `E₀(φ) = 4π² minₘ (m − φ)²` over integer m. Prove unit flux periodicity and identify the ground-state current from the energy slope away from half-integer crossings, with the normalization fixed by H. The two crossing plane waves have equal density and opposite currents. [Ring gauge and kinetic energy](../../QM/ManyBody/Torus/RingGaugeKinetic.lean)
+- **F5 ⬜ Proposed · Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, derive `E₀(φ) = 4π² minₘ (m − φ)²` over integer m. Prove unit flux periodicity and identify the ground-state current from the energy slope away from half-integer crossings, with the normalization fixed by H. The two crossing plane waves have equal density and opposite currents. [Ring gauge and kinetic energy](../../QM/ManyBody/Torus/Ring/GaugeKinetic.lean)
 
 ## Milestones and hypotheses
 

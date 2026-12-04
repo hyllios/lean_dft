@@ -15,7 +15,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 * `model_damping_bound` gives the negative current square and the two error terms.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace QM.ManyBody.Torus
 
 open ForMathlib Complex MeasureTheory
 open scoped ComplexConjugate
@@ -114,4 +114,4 @@ theorem norm_gradSq_eq_lpNorm_four_sq (G : R) (m : UnitAddTorus (Fin D) → ℝ)
   norm_num
   rfl
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

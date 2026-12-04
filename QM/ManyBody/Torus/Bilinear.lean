@@ -38,7 +38,9 @@ All statements here are *pending approval* (repository rule `docs/AGENTS.md` §4
 * `divCurrent_memHs_zero`: `Ψ ∈ H¹₂` gives `∇·j_Ψ ∈ L²` (`D ≤ 3`).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open scoped ComplexConjugate
 
@@ -488,4 +490,4 @@ theorem divCurrent_memHs_zero (hD : D ≤ 3) {Ψ : Wf N D} (hΨ : MemH12 Ψ) :
     _ ≤ 4 * ((1 + kSq m ^ 1) * R₁ ^ 2 + (1 + kSq m ^ 1) * R₂ ^ 2) := by
         rw [pow_one]; gcongr <;> linarith
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

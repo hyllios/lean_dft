@@ -187,13 +187,13 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{definition}[Coefficients, Sobolev classes, curves]
   \label{def:tddft_sob_setting}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.Mom, DFT.Continuum.Torus.TDDFT.Fn, DFT.Continuum.Torus.TDDFT.Wf,
-    DFT.Continuum.Torus.TDDFT.kSq, DFT.Continuum.Torus.TDDFT.kDot, DFT.Continuum.Torus.TDDFT.kSqN,
-    DFT.Continuum.Torus.TDDFT.totalMom, DFT.Continuum.Torus.TDDFT.MemHs, DFT.Continuum.Torus.TDDFT.normHsSq,
-    DFT.Continuum.Torus.TDDFT.MemHsN, DFT.Continuum.Torus.TDDFT.normHsSqN, DFT.Continuum.Torus.TDDFT.MemL2N,
-    DFT.Continuum.Torus.TDDFT.normL2SqN, DFT.Continuum.Torus.TDDFT.MemH12, DFT.Continuum.Torus.TDDFT.ContHs,
-    DFT.Continuum.Torus.TDDFT.HasDerivHs, DFT.Continuum.Torus.TDDFT.ContHsN, DFT.Continuum.Torus.TDDFT.ContL2N,
-    DFT.Continuum.Torus.TDDFT.HasDerivL2N, DFT.Continuum.Torus.TimeDependent.Density.InD, DFT.Continuum.Torus.TDDFT.IsReal,
+  \lean{DFT.Continuum.Torus.TDDFT.Mom, DFT.Continuum.Torus.TDDFT.Fn, QM.ManyBody.Torus.Wf,
+    DFT.Continuum.Torus.TDDFT.kSq, DFT.Continuum.Torus.TDDFT.kDot, QM.ManyBody.Torus.kSqN,
+    QM.ManyBody.Torus.totalMom, DFT.Continuum.Torus.TDDFT.MemHs, DFT.Continuum.Torus.TDDFT.normHsSq,
+    QM.ManyBody.Torus.MemHsN, QM.ManyBody.Torus.normHsSqN, QM.ManyBody.Torus.MemL2N,
+    QM.ManyBody.Torus.normL2SqN, QM.ManyBody.Torus.MemH12, DFT.Continuum.Torus.TDDFT.ContHs,
+    DFT.Continuum.Torus.TDDFT.HasDerivHs, QM.ManyBody.Torus.ContHsN, QM.ManyBody.Torus.ContL2N,
+    QM.ManyBody.Torus.HasDerivL2N, DFT.Continuum.Torus.TimeDependent.Density.InD, DFT.Continuum.Torus.TDDFT.IsReal,
     DFT.Continuum.Torus.TDDFT.pointValue}
   \leanok
   Momenta are labelled by $m\in\mathbb Z^D$ ($k=2\pi m$); one- and $N$-body functions are their Fourier
@@ -207,10 +207,10 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{definition}[Hamiltonian, solutions, density, current]
   \label{def:tddft_sob_dynamics}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.potAct, DFT.Continuum.Torus.TDDFT.veeAct, DFT.Continuum.Torus.TDDFT.kinAct,
-    DFT.Continuum.Torus.TDDFT.hamAct, DFT.Continuum.Torus.TDDFT.IsSymm, DFT.Continuum.Torus.TDDFT.innerN,
-    DFT.Continuum.Torus.TDDFT.IsSolution, DFT.Continuum.Torus.TDDFT.rhoBil, DFT.Continuum.Torus.TDDFT.density,
-    DFT.Continuum.Torus.TDDFT.lapOne, DFT.Continuum.Torus.TDDFT.divCurrent}
+  \lean{QM.ManyBody.Torus.potAct, QM.ManyBody.Torus.veeAct, QM.ManyBody.Torus.kinAct,
+    QM.ManyBody.Torus.hamAct, QM.ManyBody.Torus.IsSymm, QM.ManyBody.Torus.innerN,
+    QM.ManyBody.Torus.IsSolution, QM.ManyBody.Torus.rhoBil, QM.ManyBody.Torus.density,
+    QM.ManyBody.Torus.lapOne, QM.ManyBody.Torus.divCurrent}
   \leanok
   \uses{def:tddft_sob_setting}
   $\widehat{V(x_j)\Psi}(\vec p)=\sum_q\hat V(q)\hat\Psi(\vec p-qe_j)$,
@@ -225,7 +225,7 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{definition}[Assumption 2.1 and the statement of Theorem 2.6]
   \label{def:tddft_sob_statement}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.VeeAssumption, DFT.Continuum.Torus.TimeDependent.Density.AdmissiblePot,
+  \lean{QM.ManyBody.Torus.VeeAssumption, DFT.Continuum.Torus.TimeDependent.Density.AdmissiblePot,
     DFT.Continuum.Torus.TimeDependent.Density.Reproduces, DFT.Continuum.Torus.TimeDependent.Density.DensityData,
     DFT.Continuum.Torus.TimeDependent.Density.InverseProblem}
   \leanok
@@ -271,10 +271,10 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.3]
   \label{thm:tddft_sob_bilinear}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.totWeight, DFT.Continuum.Torus.TDDFT.totNormSq,
-    DFT.Continuum.Torus.TDDFT.rhoAbs, DFT.Continuum.Torus.TDDFT.rhoAbs_bound,
-    DFT.Continuum.Torus.TDDFT.rhoBil_bound, DFT.Continuum.Torus.TDDFT.divCurrent_eq,
-    DFT.Continuum.Torus.TDDFT.density_memHs_two, DFT.Continuum.Torus.TDDFT.divCurrent_memHs_zero,
+  \lean{QM.ManyBody.Torus.totWeight, QM.ManyBody.Torus.totNormSq,
+    QM.ManyBody.Torus.rhoAbs, QM.ManyBody.Torus.rhoAbs_bound,
+    QM.ManyBody.Torus.rhoBil_bound, QM.ManyBody.Torus.divCurrent_eq,
+    QM.ManyBody.Torus.density_memHs_two, QM.ManyBody.Torus.divCurrent_memHs_zero,
     ForMathlib.summable_mul_and_tsum_mul_sq_le, ForMathlib.summable_tsum_mul_add_and_eq}
   \leanok
   \uses{def:tddft_sob_dynamics, lem:tddft_sob_weights}
@@ -293,9 +293,9 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.4]
   \label{thm:tddft_sob_one_body}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.mulOne, DFT.Continuum.Torus.TDDFT.mulAbs_bound,
-    DFT.Continuum.Torus.TDDFT.mulOne_bound, DFT.Continuum.Torus.TDDFT.mulOne_bound_L2,
-    DFT.Continuum.Torus.TDDFT.mulOne_bound_Hs, DFT.Continuum.Torus.TDDFT.potAct_eq_mulOne_add}
+  \lean{QM.ManyBody.Torus.mulOne, QM.ManyBody.Torus.mulAbs_bound,
+    QM.ManyBody.Torus.mulOne_bound, QM.ManyBody.Torus.mulOne_bound_L2,
+    QM.ManyBody.Torus.mulOne_bound_Hs, QM.ManyBody.Torus.potAct_eq_mulOne_add}
   \leanok
   \uses{def:tddft_sob_dynamics, lem:tddft_sob_weights}
   Let $(f\Psi)\hat{}(\vec p)=\sum_q\hat f(q)\hat\Psi(\vec p-qe_1)$ (multiplication by $f(x_1)$). For $s\in\mathbb N$,
@@ -318,7 +318,7 @@ coefficient by coefficient (the distributional derivative on the torus).
   (statement pending approval)
   \lean{DFT.Continuum.Torus.TDDFT.bilap, DFT.Continuum.Torus.TimeDependent.Density.kAct, DFT.Continuum.Torus.TimeDependent.Density.qPsi,
     DFT.Continuum.Torus.TimeDependent.Density.IsVPsi, DFT.Continuum.Torus.TimeDependent.Density.nlsPot, DFT.Continuum.Torus.TDDFT.BddHs,
-    DFT.Continuum.Torus.TDDFT.normH12Sq, DFT.Continuum.Torus.TDDFT.ContH12, DFT.Continuum.Torus.TDDFT.InClass,
+    QM.ManyBody.Torus.normH12Sq, QM.ManyBody.Torus.ContH12, QM.ManyBody.Torus.InClass,
     DFT.Continuum.Torus.TimeDependent.Density.IsNLS, DFT.Continuum.Torus.TimeDependent.Density.IsNLSV}
   \leanok
   \uses{def:tddft_sob_dynamics}
@@ -337,10 +337,10 @@ coefficient by coefficient (the distributional derivative on the torus).
   (statement pending approval)
   \lean{DFT.Continuum.Torus.TDDFT.memHs_mono, DFT.Continuum.Torus.TDDFT.MemHs.sub,
     DFT.Continuum.Torus.TDDFT.MemHs.add, DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_coeff,
-    DFT.Continuum.Torus.TDDFT.ContHs.bdd, DFT.Continuum.Torus.TDDFT.ContH12.bdd,
+    DFT.Continuum.Torus.TDDFT.ContHs.bdd, QM.ManyBody.Torus.ContH12.bdd,
     DFT.Continuum.Torus.TimeDependent.Density.InD.isReal_deriv, DFT.Continuum.Torus.TimeDependent.Density.kAct_add_right,
-    DFT.Continuum.Torus.TimeDependent.Density.kAct_sub_left, DFT.Continuum.Torus.TDDFT.IsSolution.congr,
-    DFT.Continuum.Torus.TDDFT.isReal_density, DFT.Continuum.Torus.TDDFT.isReal_divCurrent}
+    DFT.Continuum.Torus.TimeDependent.Density.kAct_sub_left, QM.ManyBody.Torus.IsSolution.congr,
+    QM.ManyBody.Torus.isReal_density, QM.ManyBody.Torus.isReal_divCurrent}
   \leanok
   \uses{def:tddft_sob_nonlinear}
   Sobolev classes are nested and linear; $H^s$-derivatives give coefficientwise derivatives; continuous curves on
@@ -407,8 +407,8 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.5, (3.3)--(3.4): continuity of $V_\Psi$]
   \label{thm:tddft_sob_vpsi}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.vo_form_ext, DFT.Continuum.Torus.TDDFT.vo_dual_bound,
-    DFT.Continuum.Torus.TDDFT.von_bound, DFT.Continuum.Torus.TimeDependent.Density.qKin_bound,
+  \lean{QM.ManyBody.Torus.vo_form_ext, QM.ManyBody.Torus.vo_dual_bound,
+    QM.ManyBody.Torus.von_bound, DFT.Continuum.Torus.TimeDependent.Density.qKin_bound,
     DFT.Continuum.Torus.TimeDependent.Density.qVee_bound, DFT.Continuum.Torus.TimeDependent.Density.qPsi_lipschitz,
     DFT.Continuum.Torus.TimeDependent.Density.contHs_zero_qPsi, DFT.Continuum.Torus.TimeDependent.Density.DensityData.contHs_two_of_contHs_qPsi,
     DFT.Continuum.Torus.TimeDependent.Density.DensityData.vpsi_continuous}
@@ -457,9 +457,9 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Lemma 3.11, the energy step]
   \label{thm:tddft_sob_nls_energy}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TimeDependent.Density.ne_mulJ_bound, DFT.Continuum.Torus.TDDFT.ne_rhoJ_bound,
-    DFT.Continuum.Torus.TDDFT.ne_veeAct_bound, DFT.Continuum.Torus.TDDFT.ne_ham0_sym,
-    DFT.Continuum.Torus.TDDFT.ne_ham0_bound, DFT.Continuum.Torus.TDDFT.ne_quad_deriv,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.ne_mulJ_bound, QM.ManyBody.Torus.ne_rhoJ_bound,
+    QM.ManyBody.Torus.ne_veeAct_bound, QM.ManyBody.Torus.ne_ham0_sym,
+    QM.ManyBody.Torus.ne_ham0_bound, QM.ManyBody.Torus.ne_quad_deriv,
     DFT.Continuum.Torus.TimeDependent.Density.ne_comm_identity, DFT.Continuum.Torus.TimeDependent.Density.ne_im_potAct_kin,
     DFT.Continuum.Torus.TimeDependent.Density.ne_kAct_sym, DFT.Continuum.Torus.TimeDependent.Density.ne_dual_bound,
     DFT.Continuum.Torus.TimeDependent.Density.ne_qPsi_dual, DFT.Continuum.Torus.TimeDependent.Density.DensityData.ne_vpsi_lip,
@@ -515,10 +515,10 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Continuity equation]
   \label{thm:tddft_sob_continuity}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.continuity_equation, DFT.Continuum.Torus.TDDFT.pairS,
-    DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_pairS, DFT.Continuum.Torus.TDDFT.ShiftSymm,
-    DFT.Continuum.Torus.TDDFT.summable_convTriple, DFT.Continuum.Torus.TDDFT.shiftSymm_conv,
-    DFT.Continuum.Torus.TDDFT.shiftSymm_pot_vee, DFT.Continuum.Torus.TDDFT.neg_divCurrent_eq_pairS}
+  \lean{QM.ManyBody.Torus.continuity_equation, QM.ManyBody.Torus.pairS,
+    QM.ManyBody.Torus.hasDerivWithinAt_pairS, QM.ManyBody.Torus.ShiftSymm,
+    QM.ManyBody.Torus.summable_convTriple, QM.ManyBody.Torus.shiftSymm_conv,
+    QM.ManyBody.Torus.shiftSymm_pot_vee, QM.ManyBody.Torus.neg_divCurrent_eq_pairS}
   \leanok
   \uses{def:tddft_sob_dynamics}
   Let $D\le3$, $V_{ee}$ satisfy Assumption~2.1, $W(t)$ be real and in $L^2$ for $t\in[0,T]$, and
@@ -538,12 +538,12 @@ coefficient by coefficient (the distributional derivative on the torus).
 \begin{theorem}[Force balance, {[LLO26a, Prop.~5.1]}]
   \label{thm:tddft_sob_force_balance}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TimeDependent.Density.force_balance_eq, DFT.Continuum.Torus.TDDFT.IsSolution.unique,
-    DFT.Continuum.Torus.TDDFT.IsSolution.isSymm, DFT.Continuum.Torus.TDDFT.hamAct_sub,
-    DFT.Continuum.Torus.TDDFT.hamAct_permWf, DFT.Continuum.Torus.TDDFT.pairG,
-    DFT.Continuum.Torus.TDDFT.neg_divCurrent_eq_pairG, DFT.Continuum.Torus.TDDFT.hasDerivWithinAt_pairG,
-    DFT.Continuum.Torus.TDDFT.commG, DFT.Continuum.Torus.TDDFT.hasSum_commG_kin,
-    DFT.Continuum.Torus.TDDFT.fb_summable_triple, DFT.Continuum.Torus.TDDFT.hasSum_commG_mul,
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.force_balance_eq, QM.ManyBody.Torus.IsSolution.unique,
+    QM.ManyBody.Torus.IsSolution.isSymm, QM.ManyBody.Torus.hamAct_sub,
+    QM.ManyBody.Torus.hamAct_permWf, QM.ManyBody.Torus.pairG,
+    QM.ManyBody.Torus.neg_divCurrent_eq_pairG, QM.ManyBody.Torus.hasDerivWithinAt_pairG,
+    QM.ManyBody.Torus.commG, QM.ManyBody.Torus.hasSum_commG_kin,
+    QM.ManyBody.Torus.fb_summable_triple, QM.ManyBody.Torus.hasSum_commG_mul,
     DFT.Continuum.Torus.TimeDependent.Density.hasSum_commG_ham}
   \leanok
   \uses{def:tddft_sob_dynamics, def:tddft_sob_nonlinear, thm:tddft_sob_continuity}
@@ -1067,11 +1067,11 @@ the unit box, so no constants appear.
   \label{thm:tddft_sob_nbody}
   (statement pending approval)
   \lean{ForMathlib.measurePreserving_comp_equiv, ForMathlib.mFourierCoeff_comp_equiv,
-    ForMathlib.compMeasurePreserving_ofCoeff, DFT.Continuum.Torus.TDDFT.wfCoeff,
-    DFT.Continuum.Torus.TDDFT.wfToL2, DFT.Continuum.Torus.TDDFT.mFourierCoeff_wfToL2,
-    DFT.Continuum.Torus.TDDFT.exists_wfToL2_eq, DFT.Continuum.Torus.TDDFT.normL2SqN_eq_integral,
-    DFT.Continuum.Torus.TDDFT.innerN_eq_integral, DFT.Continuum.Torus.TDDFT.particlePerm,
-    DFT.Continuum.Torus.TDDFT.isSymm_iff}
+    ForMathlib.compMeasurePreserving_ofCoeff, QM.ManyBody.Torus.wfCoeff,
+    QM.ManyBody.Torus.wfToL2, QM.ManyBody.Torus.mFourierCoeff_wfToL2,
+    QM.ManyBody.Torus.exists_wfToL2_eq, QM.ManyBody.Torus.normL2SqN_eq_integral,
+    QM.ManyBody.Torus.innerN_eq_integral, QM.ManyBody.Torus.particlePerm,
+    QM.ManyBody.Torus.isSymm_iff}
   \leanok
   \uses{thm:tddft_sob_torus_l2, def:tddft_sob_dynamics}
   $N$-body coefficient functions in $L^2$ are functions on $\Lambda^N$ (coordinate $(j,a)$: the $a$-th coordinate of
@@ -1089,8 +1089,8 @@ the unit box, so no constants appear.
   \label{thm:tddft_sob_phys}
   (statement pending approval)
   \lean{ForMathlib.mFourierCoeff_mFourier_mul, ForMathlib.mFourierCoeff_contOfCoeff_mul,
-    DFT.Continuum.Torus.TDDFT.proj, DFT.Continuum.Torus.TDDFT.density_eq_integral,
-    DFT.Continuum.Torus.TDDFT.potAct_eq_mFourierCoeff}
+    QM.ManyBody.Torus.proj, QM.ManyBody.Torus.density_eq_integral,
+    QM.ManyBody.Torus.potAct_eq_mFourierCoeff}
   \leanok
   \uses{thm:tddft_sob_nbody, thm:tddft_sob_point}
   For $\Psi\in L^2(\Lambda^N)$, $\hat\rho_\Psi(k)=N\int_{\Lambda^N}e^{-ik\cdot y_1}|\Psi(y)|^2\,dy$, i.e.\ (by Fubini) the
@@ -1208,10 +1208,10 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   (statement pending approval)
   \lean{DFT.Continuum.Torus.TimeDependent.Density.hasWeakDeriv_kGradCoeff,
     DFT.Continuum.Torus.TimeDependent.Density.hasSum_kAct_weakForm,DFT.Continuum.Torus.TimeDependent.Density.kAct_eq_iff_weakForm,
-    DFT.Continuum.Torus.TimeDependent.Density.hasSum_kAct_transpose,DFT.Continuum.Torus.TDDFT.rhoBilFn,
-    DFT.Continuum.Torus.TDDFT.integrable_rhoBilFn,DFT.Continuum.Torus.TDDFT.mFourierCoeff_rhoBilFn,
-    DFT.Continuum.Torus.TDDFT.rhoBil_eq_iff_ae,DFT.Continuum.Torus.TDDFT.mFourierCoeff_proj_mul,
-    DFT.Continuum.Torus.TDDFT.mulOne_eq_iff_ae,DFT.Continuum.Torus.TDDFT.mulOne_ae_eq_product}
+    DFT.Continuum.Torus.TimeDependent.Density.hasSum_kAct_transpose,QM.ManyBody.Torus.rhoBilFn,
+    QM.ManyBody.Torus.integrable_rhoBilFn,QM.ManyBody.Torus.mFourierCoeff_rhoBilFn,
+    QM.ManyBody.Torus.rhoBil_eq_iff_ae,QM.ManyBody.Torus.mFourierCoeff_proj_mul,
+    QM.ManyBody.Torus.mulOne_eq_iff_ae,QM.ManyBody.Torus.mulOne_ae_eq_product}
   \leanok
   For $u,v\in H^1$, the pairing of $\widehat v$ with $K_\rho\widehat u$ equals
   $\int\rho\nabla u\cdot\overline{\nabla v}$ when $\widehat\rho\in\ell^1$.
@@ -1228,7 +1228,7 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   (statement pending approval)
   \lean{ForMathlib.wsNormSq,ForMathlib.tendsto_sobolev_iff_wsNormSq,
     DFT.Continuum.Torus.TDDFT.contHs_iff_wsNormSq,DFT.Continuum.Torus.TDDFT.hasDerivHs_iff_wsNormSq,
-    DFT.Continuum.Torus.TDDFT.contHsN_iff_wsNormSq}
+    QM.ManyBody.Torus.contHsN_iff_wsNormSq}
   \leanok
   For integral $s\geq0$, continuity in $H^s$ is equivalent to continuity in the sum
   of the squared $L^2$ norms of spatial weak derivatives through order $s$.
@@ -1239,7 +1239,7 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
 \begin{theorem}[The force, momentum and trajectory in position space]
   \label{thm:tddft_position_force}
   (statement pending approval)
-  \lean{DFT.Continuum.Torus.TDDFT.memH12_one_iff_memHsN_three,
+  \lean{QM.ManyBody.Torus.memH12_one_iff_memHsN_three,
     DFT.Continuum.Torus.TimeDependent.Density.qKin_eq_marginal_symbol,
     DFT.Continuum.Torus.TimeDependent.Density.qVee_eq_marginal_symbol,
     DFT.Continuum.Torus.TimeDependent.Density.memLp_pairDiff_mul_of_posVee,
@@ -1325,7 +1325,7 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
     ForMathlib.weighted_series_interpolation,
     ForMathlib.weighted_lp_interpolation,
     DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_2_interpolation,
-    DFT.Continuum.Torus.TDDFT.exists_initial_density_not_H4,
+    QM.ManyBody.Torus.exists_initial_density_not_H4,
     DFT.Continuum.Torus.TimeDependent.Density.exists_free_density_outside_D}
   \leanok
   The three-lines theorem interpolates the inverse elliptic estimates, including the
@@ -1417,24 +1417,24 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
     DFT.Continuum.Torus.TimeDependent.Density.SpinReproduces,
     DFT.Continuum.Torus.TimeDependent.Density.spin_product_reproduces_iff,
     DFT.Continuum.Torus.TimeDependent.Density.spin_product_inverse,
-    DFT.Continuum.Torus.TDDFT.currentLine_hasDerivAt,
-    DFT.Continuum.Torus.TDDFT.oneParticle_kinetic_rate,
-    DFT.Continuum.Torus.TDDFT.model_damping_bound,
-    DFT.Continuum.Torus.TDDFT.norm_gradSq_eq_lpNorm_four_sq,
-    DFT.Continuum.Torus.TDDFT.polarLine,
-    DFT.Continuum.Torus.TDDFT.polarLine_hasDerivAt,
-    DFT.Continuum.Torus.TDDFT.polarLine_second,
-    DFT.Continuum.Torus.TDDFT.polarLine_current,
-    DFT.Continuum.Torus.TDDFT.polar_schrodinger_iff,
-    DFT.Continuum.Torus.TDDFT.polarLine_current_deriv,
-    DFT.Continuum.Torus.TDDFT.polarLine_model_iff_germ,
-    DFT.Continuum.Torus.TDDFT.polarLine_model_iff,
-    DFT.Continuum.Torus.TDDFT.spinSummedDensity,
-    DFT.Continuum.Torus.TDDFT.SpinExchange,
-    DFT.Continuum.Torus.TDDFT.spinExchange_product,
-    DFT.Continuum.Torus.TDDFT.spinSummedDensity_product,
-    DFT.Continuum.Torus.TDDFT.IsSolution.smul_const,
-    DFT.Continuum.Torus.TDDFT.exists_initial_density_current_not_regular}
+    QM.ManyBody.Torus.currentLine_hasDerivAt,
+    QM.ManyBody.Torus.oneParticle_kinetic_rate,
+    QM.ManyBody.Torus.model_damping_bound,
+    QM.ManyBody.Torus.norm_gradSq_eq_lpNorm_four_sq,
+    QM.ManyBody.Torus.polarLine,
+    QM.ManyBody.Torus.polarLine_hasDerivAt,
+    QM.ManyBody.Torus.polarLine_second,
+    QM.ManyBody.Torus.polarLine_current,
+    QM.ManyBody.Torus.polar_schrodinger_iff,
+    QM.ManyBody.Torus.polarLine_current_deriv,
+    QM.ManyBody.Torus.polarLine_model_iff_germ,
+    QM.ManyBody.Torus.polarLine_model_iff,
+    QM.ManyBody.Torus.spinSummedDensity,
+    QM.ManyBody.Torus.SpinExchange,
+    QM.ManyBody.Torus.spinExchange_product,
+    QM.ManyBody.Torus.spinSummedDensity_product,
+    QM.ManyBody.Torus.IsSolution.smul_const,
+    QM.ManyBody.Torus.exists_initial_density_current_not_regular}
   \leanok
   The sector Hamiltonian has the physical adjoint graph. Its positive square
   root after the total-momentum multiplier has the specified form domain.
@@ -1455,11 +1455,11 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
   \label{thm:tddft_summed_current}
   (statement pending approval)
   \lean{ForMathlib.weak_divergence_parts,
-    DFT.Continuum.Torus.TDDFT.current_flux_parts,
-    DFT.Continuum.Torus.TDDFT.equal_current_flux,
-    DFT.Continuum.Torus.TDDFT.polarized_current,
-    DFT.Continuum.Torus.TDDFT.paper_current_memLp,
-    DFT.Continuum.Torus.TDDFT.paper_mixed_flux_zero,
+    QM.ManyBody.Torus.current_flux_parts,
+    QM.ManyBody.Torus.equal_current_flux,
+    QM.ManyBody.Torus.polarized_current,
+    QM.ManyBody.Torus.paper_current_memLp,
+    QM.ManyBody.Torus.paper_mixed_flux_zero,
     DFT.Continuum.Torus.TimeDependent.Density.boundedH12_iff_ae,
     DFT.Continuum.Torus.TimeDependent.Density.boundedH12_iff_bochner,
     DFT.Continuum.Torus.TimeDependent.Density.paper_lemma_3_10_essential_state,
@@ -1600,10 +1600,10 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
     DFT.Continuum.Torus.TimeDependent.Density.SpinFieldData.restrict,
     DFT.Continuum.Torus.TimeDependent.Density.SpinInverseData,
     DFT.Continuum.Torus.TimeDependent.Density.spin_inverse_of_damped,
-    DFT.Continuum.Torus.TDDFT.spinDensityFn,
-    DFT.Continuum.Torus.TDDFT.integrable_spinDensityFn,
-    DFT.Continuum.Torus.TDDFT.mFourierCoeff_spinDensityFn,
-    DFT.Continuum.Torus.TDDFT.spin_density_iff_ae,
+    QM.ManyBody.Torus.spinDensityFn,
+    QM.ManyBody.Torus.integrable_spinDensityFn,
+    QM.ManyBody.Torus.mFourierCoeff_spinDensityFn,
+    QM.ManyBody.Torus.spin_density_iff_ae,
     DFT.Continuum.Torus.TimeDependent.Density.rg_tagged_D_eq,
     DFT.Continuum.Torus.TimeDependent.Density.paper_aux_tagged_rgD_split,
     DFT.Continuum.Torus.TimeDependent.Density.spin_current_difference,
@@ -1687,7 +1687,7 @@ $\mathbb R^D$ that are periodic under each unit vector; integrals are over the u
     ForMathlib.weightedCoordinates_spec,
     ForMathlib.weighted_tendsto_weak,
     ForMathlib.weighted_tendsto_strong_of_norm,
-    DFT.Continuum.Torus.TDDFT.weak_continuous_h12,
+    QM.ManyBody.Torus.weak_continuous_h12,
     DFT.Continuum.Torus.TimeDependent.Density.rgTaggedD}
   \leanok
   On the interval of Lemma 3.9 the elliptic fields, current divergences,
@@ -1877,13 +1877,13 @@ The ring here is a continuum and its kinetic operator is unbounded.
 
 \begin{lemma}[Spatial phase and physical initial data (statement pending approval)]
   \lean{ForMathlib.boxCoeff_pderiv_of_contDiff_one,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.gaugeState_exchange,
+    QM.ManyBody.Torus.Ring.gaugeState_exchange,
     DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_dx,
     DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_H3,
     DFT.Continuum.Torus.TDDFT.RingCurrent.weak_product,
     DFT.Continuum.Torus.TimeDependent.Current.Ring.HasCurrent.gauge,
     DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.initial_uniform_current,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.tagged_multiplier_mixed,
+    QM.ManyBody.Torus.Ring.tagged_multiplier_mixed,
     DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.uniform_solution}
   \leanok
   Multiplication by $\exp(i\sum_r\eta(x_r))$ preserves normalization,
@@ -1913,10 +1913,10 @@ The ring here is a continuum and its kinetic operator is unbounded.
 \begin{proposition}[Existence of a representing current potential on a ring (statement pending approval)]
   \lean{DFT.Continuum.Torus.TimeDependent.Current.Ring.Data.representing_field,
     DFT.Continuum.Torus.TimeDependent.Current.Ring.temporal_evolution,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.temporalState_domain,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.temporalState_time,
+    QM.ManyBody.Torus.Ring.temporalState_domain,
+    QM.ManyBody.Torus.Ring.temporalState_time,
     DFT.Continuum.Torus.TDDFT.RingCurrent.exponential_contHs,
-    DFT.Continuum.Torus.TDDFT.RingCurrent.gauge_kinetic_coordinate,
+    QM.ManyBody.Torus.Ring.gauge_kinetic_coordinate,
     DFT.Continuum.Torus.TimeDependent.Current.Ring.laboratory_position_equation}
   \leanok
   Under the original ring data and interaction hypotheses there are a time

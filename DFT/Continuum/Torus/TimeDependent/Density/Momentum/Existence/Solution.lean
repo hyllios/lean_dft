@@ -27,9 +27,11 @@ solutions converge coefficientwise, uniformly in time, to `g = -i H_U Ψ`, which
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology Metric
 open scoped ComplexConjugate

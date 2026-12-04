@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.RealCurrent
-import QM.ManyBody.Torus.RealSolution
+import QM.ManyBody.Torus.Position.Current
+import QM.ManyBody.Torus.Position.Solution
 
 /-!
 # The complex one-particle marginal
@@ -22,7 +22,9 @@ arXiv:2611.22942, lines 586–591 and Lemma 3.3.
 Statements pending approval.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 open scoped ComplexConjugate
@@ -70,4 +72,4 @@ theorem rhoBil_eq_iff_ae (Ψ Φ : Wf N D) (hΨ : MemL2N Ψ) (hΦ : MemL2N Φ)
     funext m
     rw [← mFourierCoeff_rhoBilFn Ψ Φ hΨ hΦ m, mFourierCoeff_congr_ae h]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Main
-import QM.ManyBody.Torus.RealSolution
-import QM.ManyBody.Torus.RealCurrent
+import QM.ManyBody.Torus.Position.Solution
+import QM.ManyBody.Torus.Position.Current
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Regularity.H12
 
 /-!
@@ -40,9 +40,11 @@ derived from the momentum-space `inverse_problem` through the bridges of
 All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib Set
 open scoped ComplexOrder
@@ -183,7 +185,7 @@ theorem _root_.DFT.Continuum.Torus.TDDFT.ContHs.congr_Icc {s : ℕ} {f g : ℝ �
 
 omit [NeZero N] in
 /-- `IsSolution` depends only on the values of the potential and the solution on `[0,T]`. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.IsSolution.congr_Icc {Vee : Fn D} {W W' : ℝ → Fn D} {Ψ₀ : Wf N D} {T : ℝ} (hT : 0 ≤ T)
+theorem _root_.QM.ManyBody.Torus.IsSolution.congr_Icc {Vee : Fn D} {W W' : ℝ → Fn D} {Ψ₀ : Wf N D} {T : ℝ} (hT : 0 ≤ T)
     {Ψ Ψ' : ℝ → Wf N D} (h : IsSolution Vee W Ψ₀ T Ψ) (hW : ∀ t ∈ Icc 0 T, W' t = W t)
     (hΨ : ∀ t ∈ Icc 0 T, Ψ' t = Ψ t) : IsSolution Vee W' Ψ₀ T Ψ' := by
   obtain ⟨hC, h0, Ψd, hd, hc, heq⟩ := h

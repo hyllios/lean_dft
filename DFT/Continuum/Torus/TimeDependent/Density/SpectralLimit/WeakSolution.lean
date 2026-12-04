@@ -18,9 +18,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakDuhamel
   free orbits. Statement pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 open scoped lp

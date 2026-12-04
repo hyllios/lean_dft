@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
 import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Regularity.Energy
-import QM.ManyBody.Torus.RealSobolev
+import QM.ManyBody.Torus.Position.Sobolev
 import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
@@ -50,9 +50,11 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   (c) `E_{2,K}(Π_M Ψ) → E_{2,K}(Ψ)` on `H¹₂`; (d) `E_{2,K} ≍ normH12Sq` on `H¹₂`.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Filter Topology
 

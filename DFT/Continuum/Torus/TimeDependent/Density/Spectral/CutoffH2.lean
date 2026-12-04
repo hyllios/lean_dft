@@ -14,9 +14,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.HamiltonianGraph
   identity in H² on the exchange sector. (statement pending approval)
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped lp

@@ -15,7 +15,9 @@ one particle, as in the discussion following equation (2.9).
 Statement pending approval.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 /-- At N=1 the weighted energy space is H³ (paper, line 549). -/
 theorem memH12_one_iff_memHsN_three {D : ℕ} (f : Wf 1 D) :
@@ -42,4 +44,4 @@ theorem memH12_one_iff_memHsN_three {D : ℕ} (f : Wf 1 D) :
       change (1 + x ^ 2) * (1 + x) ≤ 4 * (1 + x ^ 3)
       nlinarith [sq_nonneg (x - 1), mul_nonneg hx (sq_nonneg (x - 1))]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

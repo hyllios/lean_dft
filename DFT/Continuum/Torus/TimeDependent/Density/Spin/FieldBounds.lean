@@ -16,9 +16,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Damped.Sobolev
   trajectory and the bounded states. Statements pending approval.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]

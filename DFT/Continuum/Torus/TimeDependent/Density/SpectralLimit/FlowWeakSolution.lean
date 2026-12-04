@@ -14,9 +14,11 @@ The feedback enters only through its finite equations and spatial/time convergen
 Testing the finite Schrödinger equations precedes the Duhamel and strong conclusions.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 open scoped lp

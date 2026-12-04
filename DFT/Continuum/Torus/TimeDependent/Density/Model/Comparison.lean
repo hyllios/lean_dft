@@ -15,9 +15,11 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
   comparison as long as its tangent is finite (paper, line 552).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Real Complex
 open scoped lp

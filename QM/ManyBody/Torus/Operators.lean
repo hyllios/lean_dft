@@ -39,7 +39,9 @@ arXiv:2611.22942 use the same momentum-space identities. Their proofs in
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 section
 variable {N D : ℕ}
@@ -807,4 +809,4 @@ theorem ne_memL2N_sum {ι : Type*} (s : Finset ι) {Φ : ι → Wf N D} (h : ∀
 
 end NeZero
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

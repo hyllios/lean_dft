@@ -40,7 +40,9 @@ All definitions here are *pending approval* (repository rule `docs/AGENTS.md` §
 * `VeeAssumption`: Assumption 2.1.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate
@@ -190,4 +192,4 @@ def shiftFirst (m : Mom D) : (Fin N → Mom D) ≃ (Fin N → Mom D) where
     funext j
     by_cases hj : j = 0 <;> simp [hj]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

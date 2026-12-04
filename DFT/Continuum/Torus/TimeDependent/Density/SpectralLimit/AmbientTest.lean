@@ -16,9 +16,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.HamiltonianGraph
   full-space time-dependent test, including both endpoint traces.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 open scoped lp

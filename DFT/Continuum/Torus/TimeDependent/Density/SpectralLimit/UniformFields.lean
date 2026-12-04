@@ -12,9 +12,11 @@ The constants in the three difference estimates are independent of time
 and of the physical spectral cutoff.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 

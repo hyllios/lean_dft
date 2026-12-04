@@ -16,9 +16,11 @@ physical feedback. The full-space primitive and graph argument applies to
 arbitrary component states, including jointly exchanging entangled spinors.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]

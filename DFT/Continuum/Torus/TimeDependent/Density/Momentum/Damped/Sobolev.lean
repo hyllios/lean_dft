@@ -16,9 +16,11 @@ import ForMathlib.Analysis.Fourier.TorusSobolevRealExp
 Both statements are (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 variable {D N : ℕ}
 

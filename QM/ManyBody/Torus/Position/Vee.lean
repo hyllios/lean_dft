@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.RealSobolev
-import QM.ManyBody.Torus.PositionPhys
+import QM.ManyBody.Torus.Position.Sobolev
+import QM.ManyBody.Torus.Position.Phys
 import QM.ManyBody.Torus.Operators
 import QM.ManyBody.Torus.ContinuityEq
 import ForMathlib.Analysis.Fourier.TorusL1
@@ -30,7 +30,9 @@ agree.
 All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib Set Filter
 open scoped ComplexConjugate
@@ -473,4 +475,4 @@ theorem wfToL2_veeAct_posVee [NeZero N] {v : UnitAddTorus (Fin D) → ℂ} (hv :
   rw [Function.uncurry_curry] at h
   rw [mFourierCoeff_wfToL2_apply, h]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

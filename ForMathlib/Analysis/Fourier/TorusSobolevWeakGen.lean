@@ -13,7 +13,7 @@ space `H^s` (`∑ (1 + |k|^{2s}) |f̂(k)|² < ∞`, paper Notation 2.2) is the s
 whose weak derivatives `∂^α f`, `|α| ≤ s`, lie in `L²`, with equivalent norms. Here the same
 statements are made for the torus indexed by any finite type `d`; the case
 `d = Fin N × Fin D` is the configuration space `Λ^N` of `N` particles
-(`QM/ManyBody/Torus/RealSobolev.lean`).
+(`QM/ManyBody/Torus/Position/Sobolev.lean`).
 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 

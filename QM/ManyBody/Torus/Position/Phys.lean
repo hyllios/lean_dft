@@ -3,7 +3,7 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis
 -/
-import QM.ManyBody.Torus.PositionN
+import QM.ManyBody.Torus.Position.N
 import ForMathlib.Analysis.Fourier.TorusMul
 import ForMathlib.Analysis.Normed.WeightedL2
 
@@ -26,7 +26,9 @@ The interaction and kinetic terms are not treated here (`V_ee` may be unbounded,
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 open scoped ComplexConjugate
@@ -125,4 +127,4 @@ theorem potAct_eq_mFourierCoeff (V : Fn D) (hV : Summable V) (Ψ : Wf N D) (hΨ 
   refine tsum_congr fun q => ?_
   rw [wfToL2, mFourierCoeff_ofCoeff, wfCoeff, curry_sub_blockMom]
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

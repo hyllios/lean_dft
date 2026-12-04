@@ -47,7 +47,9 @@ In `DFT/Continuum/Torus/TimeDependent/Density/Momentum/Basic/`, `NonlinearPotent
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+
+namespace QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate
@@ -471,7 +473,7 @@ theorem neg_divCurrent_eq_pairG (m : Mom D) {Φ : Wf N D} (hΦ : MemHsN 2 Φ) :
   have hval : pairS (Pi.single 0 m) Φ (lapOne Φ) - pairS (Pi.single 0 m) (lapOne Φ) Φ
       = pairG m Φ Φ := by
     refine hK.tsum_eq.symm.trans (tsum_congr fun p => ?_)
-    simp only [TDDFT.lapOne, fbG, Pi.add_apply, Pi.single_eq_same, map_mul, map_neg,
+    simp only [QM.ManyBody.Torus.lapOne, fbG, Pi.add_apply, Pi.single_eq_same, map_mul, map_neg,
       Complex.conj_ofReal, Complex.ofReal_sub]
     ring
   simp only [divCurrent, rhoBil, update_zero_add, ← hval, pairS]
@@ -798,4 +800,4 @@ theorem fb_Vee_eq {Ψ : Wf N D} (m : Mom D) (Vee : Fn D) (h01 : (1 : Fin N) ≠ 
 
 end ForceBalance
 
-end DFT.Continuum.Torus.TDDFT
+end QM.ManyBody.Torus

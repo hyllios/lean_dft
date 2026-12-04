@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import QM.ManyBody.Torus.RingGaugeSobolev
-import QM.ManyBody.Torus.RingGaugeTime
+import QM.ManyBody.Torus.Ring.GaugeSobolev
+import QM.ManyBody.Torus.Ring.GaugeTime
 import ForMathlib.Analysis.Fourier.CircleExponentialContinuity
 
 /-!
@@ -14,7 +14,9 @@ Each coordinate contributes one exponential factor. The tagged Sobolev
 multiplication estimate controls its effect on the evolving state.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+
+namespace QM.ManyBody.Torus.Ring
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
 
@@ -106,4 +108,4 @@ theorem temporalState_domain {f : ℝ → Fn 1} {u : ℝ → Wf N 1} {T : ℝ}
   change cexp (I * contOfCoeff (f t) s _) = cexp (_ * I)
   rw [coe_realProfile s (rf t ht),mul_comm]
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end QM.ManyBody.Torus.Ring

@@ -3,8 +3,8 @@ Copyright (c) 2026 Stefano Pittalis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stefano Pittalis, Codex
 -/
-import QM.ManyBody.Torus.RingGaugeCurrent
-import QM.ManyBody.Torus.PositionProduct
+import QM.ManyBody.Torus.Ring.GaugeCurrent
+import QM.ManyBody.Torus.Position.Product
 
 /-!
 # Weak spatial derivatives under a change of vector potential
@@ -14,7 +14,9 @@ kinetic energy. Their Fourier coefficients can be differentiated in L¹ even
 when the derivative of the multiplying field is only square-integrable.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+
+namespace QM.ManyBody.Torus.Ring
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set
 
@@ -124,4 +126,4 @@ theorem gauge_kinetic_coordinate (χ β : C(UnitAddTorus (Fin 1), ℝ))
   simp [I_sq]
   ring
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end QM.ManyBody.Torus.Ring

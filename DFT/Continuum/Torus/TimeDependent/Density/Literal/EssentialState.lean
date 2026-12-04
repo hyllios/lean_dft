@@ -15,9 +15,11 @@ H¹₂ bound as its almost-everywhere representative. This identifies the Bochne
 class used in Lemmas 3.9–3.11.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Filter MeasureTheory Set Topology
 open scoped lp ENNReal

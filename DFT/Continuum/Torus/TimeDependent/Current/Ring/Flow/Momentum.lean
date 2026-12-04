@@ -14,9 +14,11 @@ derivative. On every nonconstant mode, the scalar force balance yields the first
 current equation with the density gradient, stress and applied scalar force resolved.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 open DFT.Continuum.Torus.TDDFT.RingCurrent
 open DFT.Continuum.Torus.TimeDependent.Density
 

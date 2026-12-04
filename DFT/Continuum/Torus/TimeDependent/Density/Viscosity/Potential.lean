@@ -14,9 +14,11 @@ import DFT.Continuum.Torus.TimeDependent.Density.Literal.Section3
   and time estimates for the nonlinear potential at an arbitrary viscosity.
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter Topology
 variable {D N : ℕ} [NeZero N] {fermionic : Bool} {Vee : Fn D} {Ψ₀ : Wf N D}

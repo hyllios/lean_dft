@@ -14,9 +14,11 @@ A cofinal sequence of normalized spectral solutions converges on the time interv
 by Lemma 3.7, uniformly in the mixed H¹₁ norm. Statements are (statement pending approval).
 -/
 
+open QM.ManyBody.Torus
+
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT
+open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
 
 open Set Filter Topology MeasureTheory
 open scoped lp
