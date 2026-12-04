@@ -1074,3 +1074,35 @@ $(N,d)=(1,2)$.
 \begin{proof}\leanok
   The variational principle for $K$ with the trial state $\rho_0$, and its equality case for $K_0$.
 \end{proof}
+
+\section{The random-phase approximation as ring coupled cluster}
+
+\begin{theorem}[RPA equals ring-CCD]
+\label{thm:rpa-ring-ccd}
+  \lean{QM.ManyBody.existsUnique_ringRiccati, QM.ManyBody.ringCCD_energy}\leanok
+  Let $A$ and $B$ be real symmetric matrices with $A+B$ and $A-B$ positive definite.
+  Let $\Omega_1,\dots,\Omega_m>0$ be the square roots of the eigenvalues of
+  $(A-B)^{1/2}(A+B)(A-B)^{1/2}$, i.e.\ the eigenvalues of
+  $N=\bigl((A-B)^{1/2}(A+B)(A-B)^{1/2}\bigr)^{1/2}$.
+  Then the Riccati equation $B+AT+TA+TBT=0$ has exactly one symmetric solution $T$ with
+  $1-T^2$ positive definite (equivalently $\|T\|<1$), and for this solution
+  \[
+    \tfrac12\operatorname{tr}(BT)=\tfrac12\Bigl(\sum_k\Omega_k-\operatorname{tr}A\Bigr).
+  \]
+  With $A,B$ the direct-ring matrices of a closed-shell reference, the left side is the ring
+  coupled-cluster doubles correlation energy and the right side the RPA plasmon formula.
+\end{theorem}
+\begin{proof}\leanok
+  Put $S=A-B$, $J=S^{1/2}$, $X=J+J^{-1}N$ and $Y=J-J^{-1}N$ (twice the RPA eigenvector
+  blocks). From $N^2=J(A+B)J$ one gets $AX+BY=XN$ and $BX+AY=-YN$. Since $X=J^{-1}(S+N)$ is
+  invertible, $T=YX^{-1}$ satisfies the Riccati equation (multiply it by $X$). The identities
+  $X^{\mathsf T}Y=Y^{\mathsf T}X$ and $X^{\mathsf T}X-Y^{\mathsf T}Y=4N$ make $T$ symmetric
+  with $1-T^2=X^{-\mathsf T}(4N)X^{-1}$ positive definite. Moreover $A+BT=XNX^{-1}$, so
+  $\operatorname{tr}(A+BT)=\operatorname{tr}N$, which is the energy identity.
+  For uniqueness, any admissible solution satisfies $(1-T^2)(A+BT)=K$ with
+  $2K=(1+T)(A+B)(1+T)+(1-T)(A-B)(1-T)$ positive definite. The difference $D$ of two solutions
+  solves $K_1M_1D+DM_2K_2=0$ with $M_i=(1-T_i^2)^{-1}$. Conjugating with $M_i^{1/2}$ turns this
+  into $C_1E+EC_2=0$ with $C_i$ positive definite, and taking the trace against $E^{\mathsf T}$
+  forces $E=0$.
+\end{proof}
+

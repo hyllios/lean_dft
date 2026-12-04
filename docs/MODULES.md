@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-205 modules, 55219 lines.
+206 modules, 55532 lines.
 
 ### `QM/`
 
@@ -445,6 +445,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Klyachko.TwoFermionMultiplicity` | 119 | Even rank of positive spectral projections for a pure two-fermion state |
 | `QM.ManyBody.Klyachko.TwoFermionNecessity` | 176 | Necessity of all Schubert tests for two fermions |
 | `QM.ManyBody.Klyachko.TwoFermions` | 102 | The odd-occupation inequality for two fermions |
+
+### `QM/ManyBody/Response/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Response.RingRiccati` | 313 | The random-phase approximation as ring coupled cluster |
 
 ### `QM/ManyBody/Torus/`
 
@@ -1360,4 +1366,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 186997 lines of Lean.
+Total: 187310 lines of Lean.

@@ -19,7 +19,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [I · Exact constraints of DFT](#track-i) | | | I1–I5 |
 | [J · Bands and topology](#track-j) | | | J1–J4 |
 | [K · Exact lattice-model results](#track-k) | | | K1–K4 |
-| [L · Response and correlation energies](#track-l) | | | L1–L4 |
+| [L · Response and correlation energies](#track-l) | L1 ACFD, L2 RPA = ring-CCD | | L3–L4 |
 | [M · Molecules and symmetry](#track-m) | | | M1–M4 |
 | [N · Numerical analysis](#track-n) | | | N1–N3 |
 
@@ -30,7 +30,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
 | 3 | **In parallel** | Derive the F1 screened coefficient from the polarization integrals and offer E3 to Physlib. |
-| 4 | **New tracks H–N** | Miguel approves draft statements, in the proposed order L1–L2, H1–H4, J1–J2, K1, then N1 and I1. Each track has a proposal with draft statements. |
+| 4 | **New tracks H–N** | L1–L2 are done. Miguel approves the next draft statements, in the proposed order H1–H4, J1–J2, K1, then N1 and I1. Each track has a proposal with draft statements. |
 
 ## Open work by track
 
@@ -153,8 +153,14 @@ lattice Lieb–Mattis, and the exact functional of the Hubbard dimer. [Proposal]
 
 ### L. Response theory and correlation energies (proposed 2026-12-04)
 
-The ACFD formula on the lattice, RPA as ring coupled cluster, Casida's equations with Thouless stability, and the open
-Sham–Schlüter (D2) and Luttinger–Ward (C5) items. [Proposal](proposals/response-correlation-2026-12.md)
+- **L1 ✅ ACFD.** On the lattice, if each coupling has a nondegenerate ground state at the fixed density, the correlation
+  energy is the coupling and imaginary-frequency integral of the interaction-weighted change in the density response.
+  It rests on a zero-temperature fluctuation–dissipation theorem in imaginary frequency.
+  [ACFD](../DFT/Lattice/KohnSham/ACFD.lean) · [Fluctuation–dissipation](../QM/Finite/ImaginaryResponse.lean)
+- **L2 ✅ RPA = ring-CCD.** For a stable RPA problem the ring-CCD Riccati equation has exactly one symmetric solution
+  with ‖T‖ < 1, and its energy ½ tr(BT) equals the plasmon formula ½(Σ Ω − tr A). [Proof](../QM/ManyBody/Response/RingRiccati.lean)
+- **Open.** Casida's equations with Thouless stability (L3), and the Sham–Schlüter (D2) and Luttinger–Ward (C5) items
+  (L4). [Proposal](proposals/response-correlation-2026-12.md)
 
 <a id="track-m"></a>
 

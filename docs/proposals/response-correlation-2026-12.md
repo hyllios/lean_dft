@@ -1,7 +1,11 @@
 # Proposal: response theory and correlation energies (L1–L4)
 
-**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
-(AGENTS §4).
+**Status.** Proposed on 2026-12-04. Miguel approved L1 and L2 on 2026-12-04, and both are proved
+([ACFD](../../DFT/Lattice/KohnSham/ACFD.lean), [fluctuation–dissipation](../../QM/Finite/ImaginaryResponse.lean),
+[RPA = ring-CCD](../../QM/ManyBody/Response/RingRiccati.lean)). L1 is proved at zero temperature with nondegenerate
+ground states. The thermal version remains open. In L2 the condition `‖T‖ < 1` is stated as `1 - T²` positive
+definite, which is equivalent for symmetric `T`, and the uniqueness flagged "to be checked" holds. L3 and L4 still need
+approval.
 
 These items connect results that are already proved. They use D1's adiabatic connection and Hartree subtraction, C6's
 fluctuation–dissipation and Kubo theorems, and C5's coupling expansion. Everything is finite-dimensional. L1 goes in
