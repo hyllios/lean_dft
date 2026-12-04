@@ -124,7 +124,8 @@ that use another lattice folder `open` its namespace.
 ## `DFT/Continuum`: folder order
 
 Within a domain the first folder identifies the physical problem. The interval theory is in
-`Line/GroundState`. The time-dependent torus theory has two observables, `Torus/TimeDependent/Density`
+`Line/GroundState`. One-particle density inversion on the ring lives in `Torus/GroundState`.
+The time-dependent torus theory has two observables, `Torus/TimeDependent/Density`
 and `Torus/TimeDependent/Current/Ring`. Domain-independent Hohenberg–Kohn, Lieb-functional and
 v-representability results live in `General` (namespace `DFT.Continuum.General`). Its `FromLattice` module
 imports `DFT/Lattice`.

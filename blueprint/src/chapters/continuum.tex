@@ -101,3 +101,30 @@ transform).
   Uniqueness by the fundamental lemma; the classical case by integration by parts; the chain rule by smoothing
   $|f|$ as $\sqrt{f^2+\varepsilon^2}$ and dominated convergence.
 \end{proof}
+
+\section{One-particle density inversion on the unit ring}
+
+\begin{theorem}[Ground state from a positive periodic density]\label{thm:ring-density-inversion}
+  \lean{DFT.Continuum.Torus.GroundState.groundStateTransform, DFT.Continuum.Torus.GroundState.ringEnergy_eq_zero_iff, DFT.Continuum.Torus.GroundState.density_inversion, DFT.Continuum.Torus.GroundState.density_of_zero_energy, DFT.Continuum.Torus.GroundState.potential_eq_of_ground_density}
+  \leanok
+  Let $\rho$ be a strictly positive $C^2$ function of period one with $\int_0^1\rho=1$.
+  Put $u=\sqrt\rho$ and $v=u''/u$. Then $-u''+vu=0$, and for every complex
+  periodic $H^1$ trial state $f$,
+  \[
+    \int_0^1 (|f'|^2+v|f|^2)\,dx
+      =\int_0^1 u^2 |(f/u)'|^2\,dx.
+  \]
+  The ground energy is zero and the energy vanishes exactly for the complex multiples of $u$.
+  In particular every normalized ground state has density $\rho$. If a continuous potential $w$
+  has a periodic classical ground eigenstate of that density with eigenvalue $E$, then $w=v+E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $g=f/u$, the energy integrand equals $u^2|g'|^2+(uu'|g|^2)'$ almost everywhere.
+  The boundary term vanishes since $u$, $u'$ and $g$ have matching endpoint values.
+  Zero energy forces $g'=0$ almost everywhere, so absolute continuity makes $g$ constant.
+  Since $\int_0^1u^2=1$, the normalized minimizers have the form $cu$ with $|c|=1$.
+  If $f$ minimizes the energy for $w$ with density $\rho$, the potential terms for $f$ and $u$
+  coincide for both $w$ and $v$. Thus $f$ also minimizes the energy for $v$ and equals $cu$.
+  Substitution into the eigenvalue equation for $w$ gives $w=u''/u+E$.
+\end{proof}

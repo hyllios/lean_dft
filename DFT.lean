@@ -144,6 +144,7 @@ import DFT.Continuum.Line.GroundState.UCP.Invariant
 import DFT.Continuum.Line.GroundState.UCP.LogEst
 import DFT.Continuum.Line.GroundState.UCP.Translate
 import DFT.Continuum.Line.GroundState.UCP.ZeroSet
+import DFT.Continuum.Torus.GroundState.Inversion
 import DFT.Continuum.Torus.TimeDependent.Current.Ring.CompatibleState
 import DFT.Continuum.Torus.TimeDependent.Current.Ring.Existence
 import DFT.Continuum.Torus.TimeDependent.Current.Ring.Flow.Circulation

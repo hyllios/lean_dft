@@ -545,7 +545,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-484 modules, 103254 lines.
+485 modules, 103532 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -792,6 +792,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.GroundState.UCP.LogEst` | 354 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.GroundState.UCP.Translate` | 169 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.GroundState.UCP.ZeroSet` | 570 | The zero set of a nonnegative ground state is translation invariant |
+
+### `DFT/Continuum/Torus/GroundState/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.GroundState.Inversion` | 278 | One-particle density inversion on the unit ring |
 
 ### `DFT/Continuum/Torus/TimeDependent/Current/Ring/`
 
@@ -1301,4 +1307,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 179928 lines of Lean.
+Total: 180206 lines of Lean.

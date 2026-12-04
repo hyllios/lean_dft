@@ -11,7 +11,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
-| [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1–D3, D8–D10 periodic systems |
+| [D · Density-functional theory](#track-d) | D0, D4–D7 | D8 ground-state DFT on the ring | D1–D3, D9–D10 periodic systems |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | | | G1–G8 |
@@ -67,8 +67,8 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 - **D3 ⬜** RDMFT and quasi-free states (B3).
 - **D4 follow-up ⬜** Parts of Schilling et al. not yet covered: w-ensemble purification (§VII.C) and Lie-algebra
   scopes with moment maps (§VIII).
-- **D8–D10 ⬜ Periodic systems.** Ground-state DFT on the ring (start with one-particle inversion), finite-temperature
-  DFT on the ring, and free fermions on higher-dimensional tori. [Plan](proposals/periodic-2026-12.md)
+- **D8 🟡 Ground-state DFT on the ring.** One-particle inversion for positive C² densities is proved. Many-particle ensemble representability and Kohn–Sham uniqueness remain open. [One-particle theorem](../DFT/Continuum/Torus/GroundState/Inversion.lean)
+- **D9–D10 ⬜ Periodic systems.** Finite-temperature DFT on the ring and free fermions on higher-dimensional tori. [Plan](proposals/periodic-2026-12.md)
 
 <a id="track-e"></a>
 

@@ -82,6 +82,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.General.lattice_hk_of_hstar` | [DFT/Continuum/General/FromLattice.lean](../DFT/Continuum/General/FromLattice.lean) |
 | `DFT.Continuum.General.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
 | `DFT.Continuum.General.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |
+| `DFT.Continuum.Torus.GroundState.density_inversion` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
+| `DFT.Continuum.Torus.GroundState.potential_eq_of_ground_density` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
 
 ## Particles on a line and in a box
 

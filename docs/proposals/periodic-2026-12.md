@@ -1,10 +1,10 @@
 # Proposal: periodic systems (D8–D10, F2, F5)
 
-Status: **F5 complete, F2 partly proved.** D8–D10 are proposed. Statements need approval before Lean work.
+Status: **F5 complete, D8 and F2 partly proved.** D9–D10 are proposed. Statements need approval before Lean work.
 
 ## Items
 
-- **D8 ⬜ Proposed · Ground-state DFT on the ring.** Start with one-particle density inversion, then tackle many-particle ensemble v-representability and the noninteracting Kohn–Sham potential.
+- **D8 🟡 Ground-state DFT on the ring.** One-particle density inversion is proved. The many-particle ensemble and noninteracting Kohn–Sham milestones are open.
 - **D9 ⬜ Proposed · Finite-temperature DFT on the ring.** At fixed particle number, relate the Gibbs density to the external potential modulo constants.
 - **D10 ⬜ Proposed · Free fermions on higher-dimensional tori.** Use plane-wave occupations to compute the ground energy and density of a filled shell.
 - **F2 🟡 Limits.** On an M-site ring of circumference one, the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed integer mode k as the mesh is refined. The thermodynamic limit and the HK and Kohn–Sham limits remain open. [Fixed-mode theorem](../../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean)
@@ -12,10 +12,7 @@ Status: **F5 complete, F2 partly proved.** D8–D10 are proposed. Statements nee
 
 ## Milestones and hypotheses
 
-
-**Start with D8 on the unit ring.** It uses the project’s periodic derivatives and gives an explicit potential and a ground-state certificate in one theorem. The static results would live under `DFT/Continuum/Torus/GroundState`. The many-particle milestones below use different hypotheses from time-dependent density reconstruction.
-
-1. **D8a · One particle, smooth positive density.** Take periodic `ρ ∈ C²`, `ρ > 0` and `∫ρ = 1`. In the project convention `H = −Δ + v`, set `u = √ρ` and `v = Δu/u`. Prove the ground-state identity `⟨f,Hf⟩ = ∫ u² |∇(f/u)|²` for smooth periodic f, extend to the form domain, and identify equality with scalar multiples of u. This gives the minimizing density, energy zero in this gauge and uniqueness of the scalar potential up to an additive constant. The same calculation suggests a later extension to higher-dimensional tori. [Interval Picone proof](../../DFT/Continuum/Line/GroundState/Box/Picone.lean) · [Periodic weak derivatives](../../ForMathlib/Analysis/Fourier/TorusDeriv.lean)
+1. **D8a ✅ One particle, smooth positive density.** For a strictly positive period-one C² density with unit integral, `u = √ρ` and `v = u″/u` give a normalized ground state at energy zero. On the complex periodic H¹ form domain the energy is `∫ u² |(f/u)′|²`. It vanishes exactly for complex multiples of `u`. Any continuous potential with a periodic classical ground eigenstate of this density equals `v + E`, where `E` is its ground eigenvalue. [Lean proof](../../DFT/Continuum/Torus/GroundState/Inversion.lean)
 2. **D8b · Many-particle ensemble representability.** For Sutter et al.’s spin-½ fermions on the one-dimensional torus, target `ρ ∈ H¹` bounded away from zero with `∫ρ = N`. Under the paper’s interaction form bound, construct a representing scalar potential in `H⁻¹/ℝ` and a ground-state ensemble. First formalize the distributional pairing with the density and the form bound. Reuse the general Lieb variational inequalities where their hypotheses apply. The current continuum setting uses real wavefunctions and multiplication potentials, so the ensemble and distributional pairing need an explicit bridge. [Sutter et al.](https://arxiv.org/abs/2312.07225) · [General Lieb functional](../../DFT/Continuum/General/Lieb.lean)
 3. **D8c · Noninteracting Kohn–Sham uniqueness.** For Corso’s periodic noninteracting Hamiltonian with distributional scalar potentials, prove positivity of ground-state densities and uniqueness of the potential modulo constants. Match the spinless sector and the circumference and kinetic conventions before specializing the D8b existence argument to zero interaction. Combine existence and uniqueness to characterize representable densities and recover the derivative of the noninteracting Lieb functional along fixed-mass variations. Interacting uniqueness for the same rough potentials is a separate question. [Corso](https://arxiv.org/abs/2501.13513) · [Neumann interval counterpart](../../DFT/Continuum/Line/GroundState/KohnSham/Neumann/Exact.lean)
 
