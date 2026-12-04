@@ -1020,3 +1020,70 @@ walls. User choices: full H⁻¹ potentials; continuous w; bosons and fermions (
   qqScope with H₀ = X₁X₂ + Y₁Y₂ (qq_Fp: F_p(0,0,z,0) = −√(1−z²); qq_Fe_le: F_e(0,0,½,0) ≤ −√2; **qq_Fe_lt_Fp**
   (Prop A.1); qq_mem_interior). Shared lemmas moved to `Scope/Basic`: pot_sum, expv_pot, trv_pot.
 
+## Roadmap milestones (2026-11-25 – 2026-12-04)
+
+Moved from `docs/ROADMAP.md` on 2026-12-04.
+
+- 2026-11-25: roadmap written; Physlib inspected. Decisions (Miguel): depend on Physlib; QM inside lean_dft as a second
+  library. Reorganization: libraries ForMathlib ← QM ← DFT, layered folders, CI checks, ARCHITECTURE, AGENTS, MODULES,
+  MAIN_RESULTS.
+- 2026-11-26: roadmap moved into the repository. A1–A5, A4+, B1, B2 done; C1 for eigenstates. B3 statements approved and B3
+  done. Items A4++ (approved), A6, B3+, B5, C7, D4 (approved), F3 added.
+- 2026-11-27: B3+ done; A7 added (statements pending approval). D5 done (Corso). D4 stages 1–2 done in `DFT/Scope`, with
+  lattice, RDMFT and spin-chain instances; the lattice Kohn–Sham existence proofs rebuilt on the framework (−480 lines,
+  weaker hypotheses; `ks_potential_exists(_interior)` generalised with approval). Roadmap reorganised. D4 stage 3 done
+  (reduction, purification, Bloch, double qubit): D4 complete.
+- 2026-11-29: C7 made concrete: representability of G in one- and two-mode models (one-point model, Hubbard atom),
+  `docs/proposals/green-representability-2026-11.md`, statements approved (now deleted, see C7). B4 moved first; its statements are in
+  `docs/proposals/b4-gibbs-2026-11.md` (pending approval; deleted when done, see B4).
+- 2026-11-29: A7 statements approved. A7 Tier 1 done: Jacobi matrices have simple spectrum, nonzero end entries, and the
+  `k`-th eigenvector has `k` sign changes (`Matrix.IsJacobi`); the open-chain Hamiltonian is Jacobi.
+- 2026-11-29: A7 Tier 2 done (Sturm–Liouville on `[0, 1]` via the Prüfer angle). F3 rewritten (the conjecture is false),
+  statements approved, postponed. C2 done (Herglotz, high-frequency limit, second moment). C7: the whole
+  Green's-function proposal done (two modes, branches, fixed interaction, Hubbard dimer, uniqueness beyond the gap,
+  numerics). B4 statements approved; B4 in ensemble form done with the thermal uniqueness theorem (B4.9–B4.10) and the
+  local Green's function (L.1–L.3), both self-approved under Miguel's instruction. Consolidation proposal complete
+  (deleted 2026-11-30; `git show d152c4d:docs/proposals/consolidation-2026-11.md`).
+  D6 done: the Sobolev inverse problem of TDDFT on the torus (arXiv:2611.22942, Theorem 2.6; Stefano Pittalis).
+- 2026-11-30: Green's-function work merged into `main`; paper plan written (`green-paper-plan-2026-11.md`); `QM/Green`
+  cleaned up (shared `Residue` and `Vacuum` modules); the finished Green's-function and consolidation proposals deleted. D7 done: current representability on an interacting quantum ring
+  (Stefano Pittalis); torus modules renamed by result and reusable parts moved to `ForMathlib` and `QM/ManyBody/Torus`.
+- 2026-11-30: B4 done (Gibbs states, T → 0 limit, KMS, variational principle, Peierls–Bogoliubov; the Green's function of
+  a Gibbs state and its T → 0 limit); B4 proposal deleted. C1 done: greater, lesser, advanced and time-ordered
+  Green's functions (`QM/Green/RealTime`).
+- 2026-11-30: E1 and E2 found proved in PhyslibAlpha (unbounded spectral theorem, Stone); marked done upstream. E3
+  statements proposed and approved (`qm_continuum.tex`: Hardy, kinetic energy, Kato–Rellich, Coulomb, hydrogen, Kato's theorem).
+- 2026-11-30: E3 done: Hardy (any finite-dimensional space, partial coordinates), the kinetic energy is essentially
+  self-adjoint with domain `H²`, Kato–Rellich (i)–(ii), hydrogen-like atoms, Kato's theorem for molecules
+  (`QM/Schrodinger`). Kato–Rellich (iii) postponed.
+- 2026-11-30: F4 added (E. Bright Wilson's argument; tiers in §6.8). Hardy and Kato's theorem added to the main results.
+- 2026-11-30: A6 done (Tiers 1–3; regularity theorem stated, not proved) and F4 Tier 1 done (Wilson's argument, with the
+  hydrogen density as example). Radial cusp corrected to `u'(0) = μ q u(0)`. Kato (1957) read: Theorem IIb, eq. (2.13).
+- 2026-12-01: Kato regularity K1–K5 done: cut-off Jastrow gauge, Bessel kernel, Young/bootstrap/Hölder, weak solutions,
+  C¹ from continuous weak gradients, and Kato's theorem (regularity and cusp conditions) for every molecular eigenfunction.
+  K6 (Steiner's density cusp) not started.
+- 2026-12-01: K6 done (approved by Miguel, K6.0 in weighted form). Weighted Young bootstrap gives a uniform local bound
+  for the gauged eigenfunction; cusps survive integration over the other electrons; `steiner_cusp` for every `H²`
+  eigenfunction with distinct nuclei, with no decay hypothesis. The density is the marginal of `|ψ|²`
+  (`integral_mul_oneDensity`, `∫ρ = N∫|ψ|²`).
+- 2026-12-01: density-regularity step D1 done (approved by Miguel): `ρ` is differentiable off the nuclei (`steiner_density`). Positivity of
+  `ρ(R_k)` is false for general eigenfunctions (hydrogen 2p) and is deferred to the ground-state work (HVZ/Zhislin).
+- 2026-12-02: HVZ done without symmetry (H1–H7, F1–F3): variational lower bound with a geometric partition, local
+  compactness via the integrable Bessel kernel (no Rellich–Kondrachov), ground states from approximate eigenvectors
+  (no lower semicontinuity), Zhislin by induction, wave packets for the upper inclusion. The fermionic version
+  (antisymmetric subspace, antisymmetrised Zhislin trial function) stays on the roadmap, to be picked up later.
+- 2026-12-03: C3 Galitskii–Migdal formula proved for finite one- and two-body Hamiltonians from the occupied Lehmann weights.
+- 2026-12-03: C5 exchange and GW functional derivatives proved on a finite grid with the complex bilinear trace pairing.
+- 2026-12-03: C7 exact fixed-interaction minimum principle proved for gapped pure ground-state Green's functions.
+- 2026-12-03: C3 complete. Koopmans’ theorem and the quasiparticle pole criterion proved, including degenerate transitions.
+- 2026-12-03: Verified the merged A4++ spherical-harmonics proofs against stages A–D and marked the track complete.
+- 2026-12-03: C7 thermal inverse stability proved for finite Lehmann spectra at fixed interaction, temperature and chemical potential.
+- 2026-12-03: C4 complete. Proved the eight specified Matsubara results, including the symmetric fermionic sum and the positive-frequency retarded identity.
+- 2026-12-03: C7 thermal round-trip criterion proved for normalized finite spectral data.
+- 2026-12-03: Proved both directions of the Borland–Dennis occupation characterization, with a four-determinant realization and independent proofs of the pair equalities and inequality.
+- 2026-12-03: B5 complete. Proved single occupancy of complementary pairs, exact pinning and the quasipinning bound in strictly ordered natural orbitals.
+- 2026-12-03: Completed A4++ stage E with the normalized spherical harmonic addition theorem.
+- 2026-12-03: Completed A7 tier 3 and track A with Courant’s bound for weak Dirichlet eigenfunctions on the interval.
+- 2026-12-04: Completed F3 with both ground-space criteria and the triangle, four-site and cuboctahedron examples.
+- 2026-12-04: B6 one-fermion criterion and the Schubert tests for Slater determinants proved; C7 R6: uniqueness of the even bosonic quartic moments proved.
+- 2026-12-04: roadmap condensed; detailed open plans moved to `docs/proposals/{pauli-constraints,periodic,superconductivity}-2026-12.md`, the quartic notes to `docs/papers/green-representability.md`, and this log here.

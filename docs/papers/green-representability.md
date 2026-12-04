@@ -55,3 +55,28 @@ modules. The proofs were checked against revision `726367b` of the library.
 | A.1, A.3′. One-particle ground-state representability at fixed U on two modes, including the pure two-pole criterion, exclusion of three distinct poles and the degenerate-level case. | `isVRepGreen_hubbard_iff`, `isVRepGreen_pure_iff`, `not_isVRepGreen_of_three_poles`, `isVRepGreen_deg_iff` | [TwoModeFixedU.lean](../../QM/Green/TwoModeFixedU.lean) |
 | T4. At fixed U ≥ 0 the one-particle Dyson equation has a unique solution among equal-weight ground-state representable Green’s functions on two modes. | `hubbard_dyson_unique` | [TwoMode.lean](../../QM/Green/TwoMode.lean) |
 | R4. The half-filled Hubbard dimer has an explicit Green’s function, self-energy and charge gap. Its ground-state Green’s function determines h under the gap hypotheses. | `Dimer.greenMat_hubbardDimer`, `Dimer.selfEnergy_hubbardDimer`, `Dimer.selfEnergy_hubbardDimer_not_static`, `Dimer.isChemGap_hubbardDimer`, `Dimer.hubbardDimer_green_determines_h` | [HubbardDimer.lean](../../QM/Green/HubbardDimer.lean) |
+
+## Even bosonic quartic moments (R6)
+
+For the real-line weight proportional to
+$\exp(-a x^2/2-gx^4/4)$ with $a,g>0$, set $u_k=\langle x^{2k}\rangle$.
+Integrating the derivative of $x^{2k+1}\exp(-a x^2/2-gx^4/4)$ gives
+$g u_{k+2}+a u_{k+1}=(2k+1)u_k$. With $u_0=1$, every moment is affine in
+$s=u_1$. Each condition $u_k\geq0$ therefore bounds $s$. At $a=g=1$, intersecting
+these bounds through $k=256$ puts $s$ between 0.4679199165 and 0.4679199175
+(rounded outwards). Independent integration gives 0.467919916974.
+
+Testing $\langle p(x)^2\rangle\geq0$ gives shorter certificates for two nearby
+candidate branches. Both evaluations below use the recurrence in exact arithmetic.
+
+| Candidate $s$ | Polynomial $p(x)$ | $\langle p^2\rangle$ at $a=g=1$ |
+|---|---|---|
+| 0.467 | $x^7-10x^5+23x^3-11x$ | $16248s-7595=-898/125$ |
+| 0.469 | $x^6-5x^4+5x^2-1$ | $495-1056s=-33/125$ |
+
+Run `python3 numerics/green/quartic_moments.py` to reproduce the bounds, witnesses
+and three quadrature comparisons. For every $a,g>0$, Lean proves that the normalized
+real-line moments satisfy the recurrence and give its unique nonnegative solution.
+Two distinct candidates would bound every partial sum of the harmonic series.
+The fermionic integral remains open. [Lean proof](../../QM/Green/QuarticMoments.lean) ·
+[Exact certificates](../../numerics/green/quartic_moments.py) · [Blueprint proof](../../blueprint/src/chapters/qm_green.tex)
