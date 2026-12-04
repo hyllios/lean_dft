@@ -24,6 +24,7 @@ import QM.Finite.GibbsVariational
 import QM.Finite.GroundState
 import QM.Finite.KMS
 import QM.Finite.Matsubara
+import QM.Finite.Peierls
 import QM.Finite.Propagator
 import QM.Finite.Qubit
 import QM.Finite.Riesz
@@ -136,6 +137,7 @@ import QM.ManyBody.Torus.Ring.GaugeKinetic
 import QM.ManyBody.Torus.Ring.GaugeSobolev
 import QM.ManyBody.Torus.Ring.GaugeTime
 import QM.ManyBody.Torus.Ring.HeatTraceLimit
+import QM.ManyBody.Torus.Ring.MagneticForm
 import QM.ManyBody.Torus.Ring.Thermal
 import QM.ManyBody.Torus.Ring.Translation
 import QM.ManyBody.Torus.SobolevRealExp

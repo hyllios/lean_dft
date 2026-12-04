@@ -143,6 +143,18 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Klyachko.pureFermionCriterion_one_fermion` | [QM/ManyBody/Klyachko/OneFermionCriterion.lean](../QM/ManyBody/Klyachko/OneFermionCriterion.lean) |
 | `QM.ManyBody.Klyachko.pureFermionCriterion_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionNecessity.lean](../QM/ManyBody/Klyachko/TwoFermionNecessity.lean) |
 
+## Minimal coupling on a lattice and on the ring
+
+| Declaration | Source file |
+|---|---|
+| `QM.Finite.peierlsHopping_gauge` | [QM/Finite/Peierls.lean](../QM/Finite/Peierls.lean) |
+| `QM.Finite.spectrum_peierlsHopping_gauge` | [QM/Finite/Peierls.lean](../QM/Finite/Peierls.lean) |
+| `QM.Finite.peierlsLoopPhase_gauge` | [QM/Finite/Peierls.lean](../QM/Finite/Peierls.lean) |
+| `QM.Finite.peierlsPhase_eq_iff` | [QM/Finite/Peierls.lean](../QM/Finite/Peierls.lean) |
+| `QM.ManyBody.Torus.Ring.gaugeState_memWs_one` | [QM/ManyBody/Torus/Ring/MagneticForm.lean](../QM/ManyBody/Torus/Ring/MagneticForm.lean) |
+| `QM.ManyBody.Torus.Ring.magneticMomentum_gauge` | [QM/ManyBody/Torus/Ring/MagneticForm.lean](../QM/ManyBody/Torus/Ring/MagneticForm.lean) |
+| `QM.ManyBody.Torus.Ring.magneticKineticForm_gauge` | [QM/ManyBody/Torus/Ring/MagneticForm.lean](../QM/ManyBody/Torus/Ring/MagneticForm.lean) |
+
 ## Green’s functions and many-body energies
 
 | Declaration | Source file |

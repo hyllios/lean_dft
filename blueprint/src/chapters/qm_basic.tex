@@ -231,6 +231,52 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   $\operatorname{tr}\gamma=N$ for it give the bounds on the diagonal.
 \end{proof}
 
+\section{Minimal coupling on a lattice and on the ring}
+
+\begin{theorem}[Peierls hopping and loop flux]\label{thm:peierls-gauge}
+  \lean{QM.Finite.gaugeShift, QM.Finite.peierlsHopping, QM.Finite.sitePhaseUnitary,
+    QM.Finite.peierlsHopping_isHermitian, QM.Finite.peierlsHopping_gauge,
+    QM.Finite.spectrum_peierlsHopping_gauge, QM.Finite.peierlsWalkAngle,
+    QM.Finite.peierlsWalkPhase, QM.Finite.peierlsWalkPhase_eq_exp, QM.Finite.peierlsWalkAngle_gauge,
+    QM.Finite.peierlsLoopPhase_gauge, QM.Finite.peierlsPhase_eq_iff}\leanok
+  On a finite lattice let $A_{ij}$ be the dimensionless angle for the hop from $j$ to $i$,
+  with the charge divided by $\hbar$ absorbed into $A$. Put $H(A)_{ij}=t_{ij}e^{iA_{ij}}$.
+  If $t$ is Hermitian and $A_{ji}=-A_{ij}$, then $H(A)$ is Hermitian. For any site phases
+  $\chi_i$, set $A'_{ij}=A_{ij}+\chi_i-\chi_j$ and $U_\chi=\operatorname{diag}(e^{i\chi_i})$.
+  Then $U_\chi$ is unitary, $H(A')=U_\chi H(A)U_\chi^\dagger$, and the spectra coincide.
+
+  On a directed walk from $s$ to $t$, the sum of the link angles changes by $\chi_t-\chi_s$.
+  The product of link phases on every closed walk is therefore gauge invariant.
+  Two angle sums yield the same phase exactly when they differ by an integer multiple of $2\pi$.
+\end{theorem}
+\begin{proof}\leanok
+  Left multiplication by $U_\chi$ multiplies row $i$ by $e^{i\chi_i}$, and right
+  multiplication by its adjoint multiplies column $j$ by $e^{-i\chi_j}$.
+  For a walk, the phase differences telescope and the product is the exponential of
+  the angle sum. The integer ambiguity follows from the kernel of $x\mapsto e^{ix}$.
+\end{proof}
+
+\begin{theorem}[Gauge invariance of the ring kinetic form]\label{thm:ring-magnetic-form}
+  \lean{QM.ManyBody.Torus.Ring.gaugeState_memWs_one, QM.ManyBody.Torus.Ring.magneticMomentum_gauge,
+    QM.ManyBody.Torus.Ring.magneticKineticForm_gauge}\leanok
+  Let $A$ be a continuous real vector potential on the unit ring $\mathbb T=\mathbb R/\mathbb Z$,
+  with charge absorbed into $A$. For $\psi\in H^1(\mathbb T^N)$ set
+  \[
+    D_{A,j}\psi=(-i\partial_j-A(x_j))\psi,\qquad
+    Q_A[\psi]=\tfrac12\sum_j\|D_{A,j}\psi\|_2^2.
+  \]
+  For every periodic real $C^1$ phase $\chi$, the state
+  $U_\chi\psi=e^{i\sum_j\chi(x_j)}\psi$ belongs to $H^1(\mathbb T^N)$, and
+  $Q_{A+\chi'}[U_\chi\psi]=Q_A[\psi]$.
+\end{theorem}
+\begin{proof}\leanok
+  The weak product rule gives
+  $\partial_j(U_\chi\psi)=U_\chi(\partial_j\psi+i\chi'(x_j)\psi)$ in $L^2$.
+  Thus all first derivatives exist, and the term from differentiating the phase cancels
+  the shift of the vector potential in $D_{A+\chi',j}U_\chi\psi=U_\chi D_{A,j}\psi$.
+  Taking squared norms and summing proves the claim since the phase has modulus one.
+\end{proof}
+
 \section{Continuum limit of the discrete ring}
 
 \begin{theorem}[Fixed-mode kinetic energy on the unit ring]\label{thm:ring-kinetic-limit}

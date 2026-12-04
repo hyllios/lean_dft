@@ -1,6 +1,6 @@
 # Proposal: superconductivity and electron–phonon theory (G1–G8)
 
-**G1 and G2 are complete. G3–G8 are proposed.** New statements need approval before Lean work.
+**G1–G3 are complete. G4–G8 are proposed.** New statements need approval before Lean work.
 
 ## Overview
 
@@ -10,7 +10,7 @@ For G1, antisymmetry of the equal-time pairing matrix and its vanishing in numbe
 |---|---|---|
 | G1 ✅ | Nambu–Gor’kov space | Proved the generalized density bounds and identified the normal and anomalous entries of the paired-orbital Green matrix. |
 | G2 ✅ | Off-diagonal long-range order (ODLRO) | Proved the staggered pair occupation and its scaling at fixed filling. |
-| G3 | Minimal coupling | Prove local gauge covariance of a finite lattice hopping Hamiltonian with Peierls phases. |
+| G3 ✅ | Minimal coupling | Proved gauge covariance for lattice Peierls hopping, closed-walk flux invariance, and gauge invariance of the H¹ magnetic kinetic form on the unit ring. |
 | G4 | Adiabatic approximation | Apply A2’s leakage bound to a slowly varying, gapped electronic Hamiltonian along a nuclear path. |
 | G5 | Migdal’s theorem | Define the first electron–phonon vertex correction and specify the metallic scaling regime for a quantitative bound. |
 | G6 | Eliashberg equations | Formulate the finite Matsubara gap and renormalization equations and derive the linearized pairing criterion. |
@@ -25,7 +25,7 @@ For G1, antisymmetry of the equal-time pairing matrix and its vanishing in numbe
 
 - **G1 ✅ Nambu–Gor’kov and Bogoliubov–de Gennes (BdG).** With field order `(c, c†)`, the generalized one-body density matrix satisfies `0 ≤ Γ ≤ I`. Its lower-left block is the antisymmetric pairing matrix, which vanishes when the state commutes with total number. For one spinful orbital with a complex pairing source, the retarded Fock-space Green matrix equals the BdG resolvent and reduces to the diagonal particle and hole propagators at zero source. [Generalized one-body density matrix](../../QM/ManyBody/Pairing.lean) · [Paired-orbital Green matrix](../../QM/Green/TwoMode/Nambu.lean) · [Nambu](https://doi.org/10.1103/PhysRev.117.648)
 - **G2 ✅ Yang’s pair ODLRO.** In the normalized state of `m` on-site pairs on `L > 0` sites, the site amplitudes `(-1)^i/√L` form an eigenvector of the on-site two-particle density matrix with occupation `m(L−m+1)/L`. Each up–down pair appears once in the on-site matrix. The full ordered-pair 2-RDM has the normalized antisymmetric staggered mode as an exact eigenvector with twice this occupation. The on-site occupation per site converges to `ν(1−ν)` at filling `m/L → ν`, and the anomalous expectation vanishes at every size. [Lean proof](../../QM/ManyBody/EtaPairing.lean) · [Yang’s criterion](https://doi.org/10.1103/RevModPhys.34.694) · [η-pairing construction](https://doi.org/10.1103/PhysRevLett.63.2144)
-- **G3 · Minimal coupling.** Fix charge, orientation and units. On a lattice, show that adding a site-phase difference to the link phases gives unitary conjugation of the Hamiltonian and leaves the loop flux invariant modulo a flux quantum. On a torus, target the corresponding quadratic-form identity for `−i∇ − qA`. Reuse D7’s gauge-action lemmas and F5’s one-particle flux spectrum. [Gauge action on kinetic energy](../../QM/ManyBody/Torus/Ring/GaugeKinetic.lean)
+- **G3 ✅ Minimal coupling.** On a finite lattice, a hop from site j to i acquires the phase exp(iAᵢⱼ), with charge divided by ℏ included in the angle. A site phase difference gives unitary conjugation of the Hamiltonian and preserves the spectrum. On a closed walk the link phases determine the flux modulo 2π. On the unit ring with charge absorbed into A, a periodic real C¹ phase maps H¹ states into H¹ and preserves the quadratic form for `−i∂ − A` when A is shifted by χ′. [Lattice theorem](../../QM/Finite/Peierls.lean) · [Ring kinetic form](../../QM/ManyBody/Torus/Ring/MagneticForm.lean)
 - **G4 · Electronic and nuclear time scales.** Start with a prescribed slow nuclear trajectory and a smooth electronic band separated by a uniform gap. Specialize A2’s `O(ε)` leakage estimate. The Born–Oppenheimer extension introduces nuclear kinetic energy, an effective nuclear Hamiltonian with Berry connection, and a dynamical error bound in a specified mass-ratio limit. [Existing adiabatic theorem](../../QM/Finite/Adiabatic.lean) · [Spohn and Teufel](https://arxiv.org/abs/math-ph/0104024)
 
 **Electron–phonon and correlation effects**

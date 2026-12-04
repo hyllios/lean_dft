@@ -1106,3 +1106,5 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-04: Completed G1 by proving the generalized one-body density matrix and its complement are positive semidefinite for every finite-mode density matrix.
 - 2026-12-04: Completed G2. The normalized fixed-number η-pair state has staggered pair occupation $m(L-m+1)/L$ and vanishing anomalous expectation. At interior filling its pair occupation grows linearly with the number of sites.
 - 2026-12-04: Extended G2 to the full ordered-pair 2-RDM. Its normalized antisymmetric staggered mode has eigenvalue $2m(L-m+1)/L$ and a positive eigenvalue per site at interior filling.
+- 2026-12-04: Proved the lattice part of G3. Local phase rotations unitarily conjugate Peierls hopping, preserve its spectrum, and leave the product of link phases on every closed walk invariant.
+- 2026-12-04: Completed G3 on the unit ring. A periodic C¹ phase preserves the H¹ form domain, intertwines each particle’s magnetic momentum, and preserves the kinetic form for continuous real vector potentials.
