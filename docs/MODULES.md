@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-139 modules, 27322 lines.
+139 modules, 27325 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -31,7 +31,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `ForMathlib.Analysis.BesselBootstrap` | 389 | Bootstrap for convolution equations with integrable singular kernels |
+| `ForMathlib.Analysis.BesselBootstrap` | 390 | Bootstrap for convolution equations with integrable singular kernels |
 | `ForMathlib.Analysis.BesselKernel` | 832 | The Bessel kernel of `-½Δ + λ` |
 | `ForMathlib.Analysis.Hardy` | 533 | Hardy's inequality |
 | `ForMathlib.Analysis.LaplacianCalculus` | 322 | Calculus rules for the Laplacian |
@@ -42,7 +42,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
 | `ForMathlib.Analysis.SphericalAvgIntegral` | 201 | Spherical averages of parametric integrals |
 | `ForMathlib.Analysis.SphericalLaplacian` | 489 | The Laplacian commutes with spherical averages |
-| `ForMathlib.Analysis.WeightedBootstrap` | 263 | The weighted bootstrap (K6.0, abstract form) |
+| `ForMathlib.Analysis.WeightedBootstrap` | 264 | The weighted bootstrap (K6.0, abstract form) |
 
 ### `ForMathlib/Analysis/Calculus/`
 
@@ -163,7 +163,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `ForMathlib.Analysis.Sobolev.BesselRegularity` | 166 | Regularity from a Bessel-potential representation |
+| `ForMathlib.Analysis.Sobolev.BesselRegularity` | 167 | Regularity from a Bessel-potential representation |
 | `ForMathlib.Analysis.Sobolev.ContinuousWeakGrad` | 166 | A continuous function with a continuous weak derivative is `C¹` |
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
 | `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-164 modules, 48811 lines.
+164 modules, 48819 lines.
 
 ### `QM/`
 
@@ -473,9 +473,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Schrodinger.Coulomb` | 166 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
-| `QM.Schrodinger.CoulombNull` | 130 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
+| `QM.Schrodinger.CoulombNull` | 131 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
 | `QM.Schrodinger.Cusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
-| `QM.Schrodinger.DensityCusp` | 784 | The one-electron density and its cusp (K6.1, core) |
+| `QM.Schrodinger.DensityCusp` | 785 | The one-electron density and its cusp (K6.1, core) |
 | `QM.Schrodinger.DensityMarginal` | 151 | The one-electron density is the marginal of `\|ψ̃\|²` |
 | `QM.Schrodinger.HVZEnergy` | 128 | The variational ground-state energy (H1) |
 | `QM.Schrodinger.HVZEss` | 332 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
@@ -489,17 +489,17 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZWavePackets` | 590 | Compact approximate eigenvectors and escaping electron wave packets |
 | `QM.Schrodinger.HVZZhislin` | 385 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
-| `QM.Schrodinger.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
+| `QM.Schrodinger.JastrowCut` | 656 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
-| `QM.Schrodinger.KatoGauge` | 779 | The weak gauge equation (K2.2) |
+| `QM.Schrodinger.KatoGauge` | 780 | The weak gauge equation (K2.2) |
 | `QM.Schrodinger.KatoGaugeGradient` | 553 | Weak gradient of the Jastrow-gauged eigenfunction |
-| `QM.Schrodinger.KatoLocal` | 150 | The uniform local estimate for the gauged eigenfunction (K6.0) |
-| `QM.Schrodinger.KatoRegularity` | 270 | Kato regularity: the operator side (K2, K3.3) |
+| `QM.Schrodinger.KatoLocal` | 151 | The uniform local estimate for the gauged eigenfunction (K6.0) |
+| `QM.Schrodinger.KatoRegularity` | 271 | Kato regularity: the operator side (K2, K3.3) |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
-| `QM.Schrodinger.KatoTheorem` | 102 | Kato's theorem for molecular eigenfunctions (K5) |
+| `QM.Schrodinger.KatoTheorem` | 103 | Kato's theorem for molecular eigenfunctions (K5) |
 | `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
-| `QM.Schrodinger.SteinerCusp` | 131 | Steiner's density cusp for eigenfunctions (K6.1) |
+| `QM.Schrodinger.SteinerCusp` | 132 | Steiner's density cusp for eigenfunctions (K6.1) |
 | `QM.Schrodinger.ZhislinTrial` | 764 | Separated-electron trial functions for Zhislin’s inequality |
 
 ### `QM/Spin/`
@@ -1267,4 +1267,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 177581 lines of Lean.
+Total: 177592 lines of Lean.
