@@ -28,7 +28,7 @@ The elementary inequalities behind it, for `k ∈ ℝ^D`:
 * `normHsSq_equiv`: the norm equivalence.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open MeasureTheory UnitAddTorus ForMathlib
 
@@ -261,4 +261,4 @@ theorem normHsSq_equiv (D s : ℕ) : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right (weightLe_le s m) (by positivity)
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

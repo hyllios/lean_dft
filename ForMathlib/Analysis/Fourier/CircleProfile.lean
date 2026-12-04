@@ -12,7 +12,7 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 Reconstruction commutes with spatial differentiation of absolutely convergent series and with strong time derivatives in H².
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open Complex UnitAddTorus ForMathlib Set MeasureTheory Filter Topology
 
@@ -159,4 +159,4 @@ noncomputable def spatialExponential (f : Fn 1) (hs : Summable f) :
   ⟨fun y => exp (I * contOfCoeff f hs y),
     continuous_exp.comp (continuous_const.mul (contOfCoeff f hs).continuous)⟩
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

@@ -13,7 +13,7 @@ absolutely convergent Fourier series. Differentiating their periodic lift
 allows the ordinary chain rule to be used for the phase exponential.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open Complex UnitAddTorus ForMathlib Set MeasureTheory
 
@@ -81,4 +81,4 @@ theorem exponential_H3 {f : Fn 1} (hf : MemHs 3 f) :
   simp only [dx, norm_mul, mul_pow, symbol_norm_sq]
   nlinarith only [mul_nonneg (kSq_nonneg k) (sq_nonneg ‖E k‖)]
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

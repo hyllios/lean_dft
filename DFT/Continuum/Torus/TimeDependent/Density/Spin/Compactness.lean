@@ -14,11 +14,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Basic.Compactness
   its own original bounds. Statement pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Filter Set Topology
 

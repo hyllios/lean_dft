@@ -33,7 +33,7 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   `density_eq_iff_ae` (coefficients ⇔ functions a.e.).
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

@@ -39,7 +39,7 @@ arXiv:2611.22942 use the same momentum-space identities. Their proofs in
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

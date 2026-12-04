@@ -22,7 +22,7 @@ Functions on the periodic box `Λ = [0,1]^D` given by their Fourier coefficients
 `k = 2πm`, `m ∈ ℤ^D`, with `f(x) = ∑_k f̂(k) e^{ikx}`, and the Sobolev classes
 `‖f‖²_{H^s} = ∑_k (1 + |k|^{2s}) |f̂(k)|²` (integer `s`). This is the one-body setting of the
 momentum-space proof of Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`).
-The declarations retain the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+The names are in the namespace `ForMathlib`.
 
 All definitions and statements here are *pending approval* (repository rule `docs/AGENTS.md` §4).
 
@@ -45,7 +45,7 @@ All definitions and statements here are *pending approval* (repository rule `doc
 * `ContHs.bdd`: continuous curves on `[0,T]` are bounded.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 variable {D N : ℕ}
 
@@ -497,4 +497,4 @@ theorem update_update_eq (pv : Fin N → Mom D) {j k : Fin N} (hjk : j ≠ k) (q
 
 end Equivs
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

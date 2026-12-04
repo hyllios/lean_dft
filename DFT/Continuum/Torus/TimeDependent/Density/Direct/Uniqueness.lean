@@ -15,11 +15,13 @@ A continuous spatial H² potential gives uniqueness among strong solutions for c
 as real-valued potentials. The statement is (statement pending approval).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Complex Topology
 open scoped ComplexConjugate

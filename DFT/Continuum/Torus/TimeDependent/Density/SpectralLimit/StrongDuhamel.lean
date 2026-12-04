@@ -15,11 +15,13 @@ the mild formula is equivalent to the strong equation with a continuous L² deri
 All declarations are (statement pending approval).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set MeasureTheory Topology
 

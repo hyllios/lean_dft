@@ -15,11 +15,13 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
   trajectory and gives the dissipative estimate of line 550.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Topology
 open scoped ComplexConjugate lp

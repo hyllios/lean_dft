@@ -15,11 +15,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Model.Gradient
   representative whenever the output is square integrable.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib
 variable {D : ℕ}

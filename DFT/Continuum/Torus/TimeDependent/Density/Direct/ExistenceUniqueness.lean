@@ -17,11 +17,13 @@ Remark 2.4 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
   arbitrary many-body H² initial data. The statement is (statement pending approval).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set
 open scoped lp

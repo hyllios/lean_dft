@@ -16,7 +16,7 @@ multiplication operators on position-space states. The time derivative recovers
 the scalar-potential term that is removed by the change to temporal gauge.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+open ForMathlib
 
 namespace QM.ManyBody.Torus.Ring
 

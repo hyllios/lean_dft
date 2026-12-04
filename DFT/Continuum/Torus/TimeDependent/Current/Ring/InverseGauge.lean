@@ -14,12 +14,14 @@ recovers the scalar potential and its spatial derivative removes the periodic
 part of the vector potential from the kinetic operator.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
 
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
-open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
+open ForMathlib QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set

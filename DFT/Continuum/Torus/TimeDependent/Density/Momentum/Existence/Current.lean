@@ -28,11 +28,13 @@ from the pointwise bound `|∇·j_a(k) - ∇·j_b(k)| ≤ |k| ∑ ρ_{|·|,|·|}
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate

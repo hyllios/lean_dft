@@ -16,11 +16,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.HamiltonianGraph
   full-space time-dependent test, including both endpoint traces.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 open scoped lp
@@ -32,7 +34,6 @@ variable (hv : VeeAssumption Vee)
 local notation "X" => ℓ²(Fin N → Mom D, ℂ)
 local notation3 "S" => ↥(exchangeSector N D fermionic)
 local notation3 "Q" => (exchangeSector N D fermionic).toSubmodule.orthogonalProjectionOnto
-
 
 include he hv in
 /-- The exchange projection preserves the ambient H² graph and commutes there with

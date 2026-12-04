@@ -15,11 +15,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.NLS.VPsiCont
   mixed wavefunction domain. Statement pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Filter Set Topology
 
@@ -39,7 +41,7 @@ private theorem cont_add {s : ℕ} {T : ℝ} {f g : ℝ → Fn D}
   convert h using 1 <;> congr 1 <;> abel
 
 /-- A difference of Sobolev-continuous curves is Sobolev-continuous. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.ContHs.sub {s : ℕ} {T : ℝ} {f g : ℝ → Fn D}
+theorem _root_.ForMathlib.ContHs.sub {s : ℕ} {T : ℝ} {f g : ℝ → Fn D}
     (hf : ContHs s f T) (hg : ContHs s g T) : ContHs s (fun t => f t - g t) T := by
   have hn : ContHs s (fun t => -g t) T := by
     refine ⟨fun t ht => (hg.1 t ht).neg,fun t ht => ?_⟩
@@ -48,7 +50,7 @@ theorem _root_.DFT.Continuum.Torus.TDDFT.ContHs.sub {s : ℕ} {T : ℝ} {f g : �
   simpa only [sub_eq_add_neg] using cont_add hf hn
 
 /-- Continuity in the Fourier Sobolev norm is closed under finite sums. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.ContHs.finite_sum {ι : Type*} [Fintype ι] {s : ℕ} {T : ℝ}
+theorem _root_.ForMathlib.ContHs.finite_sum {ι : Type*} [Fintype ι] {s : ℕ} {T : ℝ}
     (f : ι → ℝ → Fn D) (hf : ∀ i, ContHs s (f i) T) : ContHs s (fun t => ∑ i, f i t) T := by
   classical
   suffices h : ∀ A : Finset ι, ContHs s (fun t => ∑ i ∈ A, f i t) T from h _

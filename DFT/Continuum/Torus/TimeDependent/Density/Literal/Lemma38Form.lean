@@ -44,11 +44,13 @@ helpers.
 * `paper_lemma_3_8_of_full`: the full lemma contains the `H²` statement of `paper_lemma_3_8`.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Filter Topology
 open scoped ComplexConjugate

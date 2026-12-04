@@ -16,7 +16,7 @@ import QM.ManyBody.Torus.Position.Sobolev
 Remark 2.8 on the one-dimensional unit torus. Statements pending approval.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

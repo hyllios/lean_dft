@@ -35,11 +35,13 @@ with truncated data (`paper_lemma_3_2_a`) and passing to the limit (the solution
 * `paper_lemma_3_2_c_zero_full`: the `s = 0` difference bound for every `F ∈ L^{2,⊥}`.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology
 open scoped ComplexConjugate
@@ -351,7 +353,6 @@ theorem paper_aux_kAct_L2_estimate (hD : D ≤ 3) {ρ ρ' ρ'' : ℝ → Fn D} {
 theorem paper_aux_normHsBSq_oneSubLap (F : Fn D) :
     normHsBSq (-2) (fun m => ((1 + kSq m : ℝ) : ℂ) * F m) = normL2Sq F :=
   tsum_congr (paper_aux_oneSubLap_B F)
-
 
 /-- **Lemma 3.2 (b) (paper l.598–607, case `s = 0`; proof l.617–625; labels ours), on all of
 `L^{2,⊥}`.** Let `ρ ∈ 𝒟` be real-valued with `ρ ≥ c > 0`. Then, for every `t ∈ [0,T]`,

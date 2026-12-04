@@ -34,7 +34,7 @@ the `L²` norm of `PiLp 2`. All constants depend only on `card ι`.
 All statements here are *pending approval* (repository rule `docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open ForMathlib Real
 
@@ -404,4 +404,4 @@ theorem abs_tnorm_sq_sub_le : ∃ C > 0, ∀ M > 0, ∀ P p : E,
   have h3 := pow_le_pow_left₀ hB0 hBb 2
   nlinarith [mul_le_mul_of_nonneg_left hA hs0, sq_nonneg (tnorm M p - tnorm M (P - p))]
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

@@ -15,11 +15,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Literal.Differences
   the homogeneous order-two pairing of the potential and current divergence.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter Topology
 open scoped ComplexConjugate

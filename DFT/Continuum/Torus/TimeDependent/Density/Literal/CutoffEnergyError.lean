@@ -14,11 +14,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Existence.EnergyBound
 separates the commutator and current terms in the derivative of the energy.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology
 open scoped ComplexConjugate

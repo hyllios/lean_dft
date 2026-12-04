@@ -16,7 +16,7 @@ spatial derivative of the phase exponential continuous in the supremum norm.
 Its Fourier product rule then gives strong H² continuity of the exponential.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
 
@@ -143,4 +143,4 @@ theorem exponential_contHs {f : ℝ → Fn 1} {T : ℝ} (hf : ContHs 2 f T) :
   simp only [Pi.add_apply,dx,norm_mul,mul_pow,symbol_norm_sq,pow_one]
   nlinarith only [mul_nonneg (kSq_nonneg k) (sq_nonneg ‖z k‖)]
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

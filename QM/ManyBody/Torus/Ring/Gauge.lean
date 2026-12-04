@@ -14,7 +14,7 @@ exponential of its sum over particles. The transformation preserves the physical
 density, normalization and exchange symmetry.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus.Ring
 

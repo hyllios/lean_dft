@@ -26,7 +26,7 @@ The interaction and kinetic terms are not treated here (`V_ee` may be unbounded,
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

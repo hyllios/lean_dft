@@ -65,11 +65,13 @@ All statements here are *pending approval* (repository rule `docs/AGENTS.md` §4
 * `paper_lemma_3_13`: upgraded continuity of the solution of (2.8).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set
 open scoped ComplexConjugate

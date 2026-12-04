@@ -35,11 +35,13 @@ coefficients; for `ρ ∈ H²` and `D ≤ 3` by `summable_of_memHs_two`), whose 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib Set Complex
 open scoped ComplexConjugate
@@ -63,7 +65,7 @@ theorem norm_kGradCoeff_sq (a : Fin D) (f : Fn D) (m : Mom D) :
     mul_pow, sq_abs]
 
 /-- For `f ∈ H¹`, each `∂ₐ f` is in `L²`. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.MemHs.memL2_kGradCoeff {f : Fn D} (hf : MemHs 1 f) (a : Fin D) :
+theorem _root_.ForMathlib.MemHs.memL2_kGradCoeff {f : Fn D} (hf : MemHs 1 f) (a : Fin D) :
     MemL2 (kGradCoeff a f) := by
   refine Summable.of_nonneg_of_le (fun m => sq_nonneg _) (fun m => ?_) hf
   have hle : kComp m a ^ 2 ≤ kSq m := by

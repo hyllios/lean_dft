@@ -14,12 +14,14 @@ potential in the time derivative and shifts the vector potential in the kinetic
 energy. The equation holds almost everywhere in space at every time.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
 
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
-open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
+open ForMathlib QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set
@@ -157,7 +159,6 @@ theorem temporal_equation_at {w : UnitAddTorus (Fin 1) → ℂ} (hw : PosVee w)
           (I*dA (proj j y) + A (proj j y)^2)*ψ y)) + pairPotFn w y * ψ y := by
   obtain ⟨b,g,gg,hb,hg,hgg,law⟩ := temporal_equation_iff_at hw hf rf hV hA hu hq dr
   exact ⟨b,g,gg,hb,hg,hgg,law.mp eqn⟩
-
 
 /-- A uniform-gauge evolution gives a C¹ temporal-gauge trajectory obeying
 the pointwise-in-time many-body equation, including the weak derivatives in

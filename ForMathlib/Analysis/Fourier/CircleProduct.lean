@@ -12,7 +12,7 @@ import ForMathlib.Analysis.Fourier.TorusConvolution
 Fourier convolution represents pointwise multiplication. Absolute summability of H¹ coefficients and Young’s inequality control the product and its weak derivative.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open Complex ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
 
@@ -203,4 +203,4 @@ theorem gaugeProfile_cont_one {f : ℝ → Fn 1} {T : ℝ} (hf : ContHs 1 f T) :
   rw [← gaugeProfile_sub (summable_norm_H1 (hf.1 u hu)).of_norm (summable_norm_H1 (hf.1 t ht)).of_norm]
   exact b _ ((hf.1 u hu).sub (hf.1 t ht))
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

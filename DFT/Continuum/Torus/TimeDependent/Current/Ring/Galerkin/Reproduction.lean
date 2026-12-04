@@ -15,12 +15,14 @@ balance then shows that every coefficient of the paramagnetic current has the
 prescribed derivative, including the constant coefficient.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
 
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
-open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
+open ForMathlib QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Complex Set Filter Topology UnitAddTorus ForMathlib

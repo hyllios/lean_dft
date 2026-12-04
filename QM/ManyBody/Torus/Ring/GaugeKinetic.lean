@@ -14,7 +14,7 @@ kinetic energy. Their Fourier coefficients can be differentiated in L¹ even
 when the derivative of the multiplying field is only square-integrable.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+open ForMathlib
 
 namespace QM.ManyBody.Torus.Ring
 

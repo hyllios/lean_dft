@@ -15,7 +15,7 @@ vector potential. The kinetic and pair parts commute with this transformation; a
 one-body potential and the density undergo the same spatial translation.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+open ForMathlib
 
 namespace QM.ManyBody.Torus.Ring
 

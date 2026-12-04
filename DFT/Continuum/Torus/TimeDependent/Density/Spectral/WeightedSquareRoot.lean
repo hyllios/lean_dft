@@ -17,11 +17,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Literal.Section3
   `(1+|P|)^s` on every exchange-sector vector.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 variable {N D : ℕ} [NeZero N] {fermionic : Bool} {Vee : Fn D}
 section Sector

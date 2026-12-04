@@ -15,7 +15,7 @@ every Fourier coefficient suffices to obtain the strong derivative. Translation
 by a continuous time-dependent displacement preserves strong Sobolev continuity.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open Complex Set Filter Topology
 open scoped lp
@@ -228,4 +228,4 @@ theorem time_integral_contHs {s : ℕ} {T : ℝ} {f : ℝ → Fn D} (hT : 0 ≤ 
   exact step.congr (fun r hr => by simp only [coeff r hr k, inv_mul_cancel_left₀ wn])
     (by simp only [coeff t ht k, inv_mul_cancel_left₀ wn])
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

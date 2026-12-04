@@ -12,7 +12,7 @@ import Mathlib.Algebra.BigOperators.Fin
 
 Combinatorial facts about `Fin N` and its permutations, used in the momentum-space proof of
 Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`) to move a particle pair `(j, k)` to
-`(0, 1)`; the names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+`(0, 1)`; the names are in the namespace `ForMathlib`.
 
 ## Main results
 
@@ -22,7 +22,7 @@ Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`) to
 * `qb_eq_one_of_one_eq_zero`, `ne_one_ne_zero_of_lt`: `1 = 0` in `Fin N` only for `N = 1`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 variable {D N : ℕ}
 
@@ -163,4 +163,4 @@ theorem rg_conj_sign_mul (fermionic : Bool) (σ : Equiv.Perm (Fin N)) :
 
 end
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

@@ -15,11 +15,13 @@ intersection of their existence intervals. The potentials agree in the mean-zero
 Statements are (statement pending approval).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology
 

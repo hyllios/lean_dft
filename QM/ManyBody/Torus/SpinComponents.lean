@@ -16,7 +16,7 @@ import QM.ManyBody.Torus.ForceBalance
   Statements pending approval.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

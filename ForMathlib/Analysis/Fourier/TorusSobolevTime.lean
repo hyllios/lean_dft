@@ -60,7 +60,7 @@ theorem tendsto_sobolev_iff_wsNormSq {ι : Type*} {l : Filter ι} (s : ℕ) (f :
 
 end ForMathlib
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open ForMathlib
 
@@ -114,4 +114,4 @@ theorem hasDerivHs_iff_wsNormSq (s : ℕ) (f g : ℝ → TorusL2 (Fin D)) (T : �
   exact (((memHs_coeff_iff_ws _ _).mpr (hf r hr.1)).sub
     ((memHs_coeff_iff_ws _ _).mpr (hf t ht)) |>.smul _).sub (hm t ht)
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

@@ -20,9 +20,11 @@ All statements and definitions are (statement pending approval).
 * `shiftedHamiltonian_inverse_isSymm`: uniqueness preserves either particle exchange statistic.
 -/
 
+open ForMathlib
+
 namespace QM.ManyBody.Torus
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 variable {N D : ℕ}
 

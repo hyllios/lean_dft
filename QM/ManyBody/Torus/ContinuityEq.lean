@@ -33,7 +33,7 @@ The proof has three steps.
 * `continuity_equation`: the continuity equation (2.3), coefficientwise.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

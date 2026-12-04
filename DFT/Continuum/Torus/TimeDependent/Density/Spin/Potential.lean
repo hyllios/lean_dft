@@ -15,11 +15,13 @@ and the one shared external potential of the spin remark. Cauchy–Schwarz
 over spin configurations preserves the orbital constants.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set
 open scoped lp

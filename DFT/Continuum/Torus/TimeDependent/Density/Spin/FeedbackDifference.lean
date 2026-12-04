@@ -13,11 +13,13 @@ data interval. The same current and elliptic fields enter the cutoff and
 the limiting orbital equations.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]

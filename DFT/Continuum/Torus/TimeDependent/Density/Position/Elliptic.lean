@@ -21,11 +21,13 @@ import ForMathlib.Analysis.Fourier.TorusDeriv
 All public statements are pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib Complex
 open scoped ComplexConjugate

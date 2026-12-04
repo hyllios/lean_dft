@@ -15,9 +15,9 @@ import ForMathlib.Analysis.SpecialFunctions.Inequalities
   clipped order-two energy, including its explicit dependence on viscosity.
 -/
 
-namespace DFT.Continuum.Torus.TimeDependent.Density
+open ForMathlib
 
-open DFT.Continuum.Torus.TDDFT
+namespace DFT.Continuum.Torus.TimeDependent.Density
 
 open scoped ComplexConjugate
 variable {D : ℕ}

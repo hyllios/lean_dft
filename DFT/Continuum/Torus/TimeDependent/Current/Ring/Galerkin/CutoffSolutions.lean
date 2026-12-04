@@ -14,12 +14,14 @@ laboratory time derivative of the current. The initial state in the translating
 frame can be chosen independently of the cutoff.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
 
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
-open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
+open ForMathlib QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Set Filter ForMathlib UnitAddTorus

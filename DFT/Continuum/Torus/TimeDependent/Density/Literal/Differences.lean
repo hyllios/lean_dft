@@ -38,11 +38,13 @@ Lemma 3.8 and its energy estimates are in `CutoffEnergyError.lean`.
 * `paper_lemma_3_8`: regularized energy propagation with the paper's error term (for `Ψ ∈ H²`).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology
 open scoped ComplexConjugate
@@ -729,7 +731,6 @@ theorem paper_aux_qVee_dual_pair (hD : D ≤ 3) {Vee : Fn D} (hVee : VeeAssumpti
     ring
   rw [hfin]
   linarith
-
 
 /-- **Lemma 3.5, (3.3) (paper l.699–703), literal form.** For `V_Ψ` as defined in (2.4),
 uniformly in `t ∈ [0,T]`,

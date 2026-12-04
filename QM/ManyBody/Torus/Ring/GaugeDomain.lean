@@ -14,7 +14,7 @@ Each coordinate contributes one exponential factor. The tagged Sobolev
 multiplication estimate controls its effect on the evolving state.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+open ForMathlib
 
 namespace QM.ManyBody.Torus.Ring
 

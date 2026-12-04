@@ -15,11 +15,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.HamiltonianGraph
   square-root domain with H¹ and the squared norm with the Hamiltonian form.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter Topology
 open scoped lp

@@ -31,7 +31,7 @@ All statements here are *pending approval* (`docs/AGENTS.md` §4).
 * `du_tsum_eq_zero_of_deriv`: the Grönwall argument for a series of mode energies.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open MeasureTheory Set Filter Topology
 open scoped Interval
@@ -182,4 +182,4 @@ theorem du_tsum_eq_zero_of_deriv {ι : Type*} [Countable ι] {e φ : ι → ℝ 
   rw [hFz t₀ ht₀, mul_zero] at hfin
   exact le_antisymm hfin (hE0 t₀ ht₀)
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

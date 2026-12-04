@@ -12,7 +12,7 @@ import ForMathlib.Analysis.Fourier.TorusPrimitive
 Translation acts by a unit complex phase on each Fourier coefficient and preserves every Sobolev norm.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open Complex
 
@@ -114,4 +114,4 @@ theorem pointValue_translate (b : ℝ) (n : Fn 1) (x : Fin 1 → ℝ) :
   push_cast
   ring
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

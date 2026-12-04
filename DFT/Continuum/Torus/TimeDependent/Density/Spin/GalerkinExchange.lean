@@ -14,11 +14,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spin.GalerkinField
   the actual common time-dependent field. Statement pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]

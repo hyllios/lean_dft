@@ -17,11 +17,13 @@ using the kinetic current identity. A common external field is fixed by the
 spin-summed elliptic equation on the reproduced density.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set Topology MeasureTheory
 open scoped ComplexConjugate
@@ -193,7 +195,6 @@ theorem SpinSolution.unique_of_spinVPsi (hD : D ≤ 3) (hv : VeeAssumption v) (h
   have hm0 : ‖(V t - W t) m‖ ^ 2 ≤ 0 := h1.trans h
   exact sub_eq_zero.mp (norm_eq_zero.mp (show ‖(V t - W t) m‖ = 0 by
     nlinarith [norm_nonneg ((V t - W t) m)]))
-
 
 omit [NeZero N] in
 /-- Each componentwise uniform state bound yields one common bound over the finite spin labels. -/

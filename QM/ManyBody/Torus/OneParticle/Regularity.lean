@@ -15,7 +15,7 @@ one particle, as in the discussion following equation (2.9).
 Statement pending approval.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

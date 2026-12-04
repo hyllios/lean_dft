@@ -18,11 +18,13 @@ H² and sector convergence of their projected values at almost every time.
 Statements pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 open scoped lp

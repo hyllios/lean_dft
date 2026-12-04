@@ -16,17 +16,19 @@ import DFT.Continuum.Torus.TimeDependent.Density.Momentum.Damped.Sobolev
   trajectory and the bounded states. Statements pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]
 
 /-- Uniform time bounds respect subtraction in the paper's squared Fourier norm. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.BddHs.sub {s : ℕ} {T : ℝ} {f g : ℝ → Fn D} (hf : BddHs s f T) (hg : BddHs s g T) :
+theorem _root_.ForMathlib.BddHs.sub {s : ℕ} {T : ℝ} {f g : ℝ → Fn D} (hf : BddHs s f T) (hg : BddHs s g T) :
     BddHs s (fun t => f t - g t) T := by
   obtain ⟨A, ha⟩ := hf
   obtain ⟨B, hb⟩ := hg
@@ -43,7 +45,7 @@ private theorem bounded_add {s : ℕ} {T : ℝ} {f g : ℝ → Fn D} (hf : BddHs
   simpa only [sub_neg_eq_add] using hf.sub (bounded_neg hg)
 
 /-- A finite spin sum preserves uniform Sobolev bounds. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.BddHs.finite_sum {ι : Type*} [Fintype ι] {s : ℕ} {T : ℝ} (f : ι → ℝ → Fn D)
+theorem _root_.ForMathlib.BddHs.finite_sum {ι : Type*} [Fintype ι] {s : ℕ} {T : ℝ} (f : ι → ℝ → Fn D)
     (hf : ∀ i, BddHs s (f i) T) : BddHs s (fun t => ∑ i, f i t) T := by
   classical
   suffices hs : ∀ S : Finset ι, BddHs s (fun t => ∑ i ∈ S, f i t) T from hs _
@@ -53,7 +55,7 @@ theorem _root_.DFT.Continuum.Torus.TDDFT.BddHs.finite_sum {ι : Type*} [Fintype 
   | insert i S hi ih => simpa only [Finset.sum_insert hi] using bounded_add (hf i) ih
 
 /-- Monotonicity in the spatial Sobolev order for bounded time curves. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.BddHs.lower {s k : ℕ} {T : ℝ} {f : ℝ → Fn D} (hf : BddHs s f T) (hk : k ≤ s) :
+theorem _root_.ForMathlib.BddHs.lower {s k : ℕ} {T : ℝ} {f : ℝ → Fn D} (hf : BddHs s f T) (hk : k ≤ s) :
     BddHs k f T := by
   obtain ⟨B, hb⟩ := hf
   exact ⟨2*B, fun t ht => ⟨memHs_mono hk (hb t ht).1,

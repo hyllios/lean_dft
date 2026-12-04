@@ -38,11 +38,13 @@ the continuity equation (2.3), `continuity_equation`, the force balance [LLO26a,
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set
 

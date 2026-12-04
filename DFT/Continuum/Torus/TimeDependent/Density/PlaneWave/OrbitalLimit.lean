@@ -17,11 +17,13 @@ integrable graph representative. The full-space primitive upgrade
 then gives the strong Schrödinger equation on the closed interval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter Topology MeasureTheory
 open scoped lp NNReal

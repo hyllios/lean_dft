@@ -15,7 +15,7 @@ Dividing each nonconstant Fourier mode by its physical wave number gains one ful
 Sobolev derivative. The mean gives the constant term in the decomposition.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open ForMathlib UnitAddTorus MeasureTheory Filter Set Topology
 open scoped ComplexConjugate
@@ -240,4 +240,4 @@ theorem existsUnique_primitive {s : ℕ} (f : TorusL2 (Fin 1)) (hf : MemHs s (mF
   exact ⟨V, ⟨by rwa [funext hV], hm, hd⟩, fun W hW =>
     eq_of_derivative_and_mean hW.2.2 hd (hW.2.1.trans hm.symm)⟩
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

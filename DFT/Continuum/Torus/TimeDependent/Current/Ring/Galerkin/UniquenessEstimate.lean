@@ -13,12 +13,14 @@ circulation rates and the scalar potentials is controlled by the ordinary H¹
 distance between the states and the difference of the circulations.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus QM.ManyBody.Torus.Ring
 
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
-open DFT.Continuum.Torus.TDDFT.RingCurrent QM.ManyBody.Torus.Ring
+open ForMathlib QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus.Ring
 open DFT.Continuum.Torus.TimeDependent.Density
 
 variable {N : ℕ} [NeZero N]

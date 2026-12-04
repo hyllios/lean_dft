@@ -10,11 +10,13 @@ import ForMathlib.Analysis.Fourier.CubicLatticeConvolution
 
 /-! # The periodic three-dimensional Coulomb interaction satisfies Assumption 2.1 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 private noncomputable def radius (m : Mom 3) := 1 + ‖m‖
 

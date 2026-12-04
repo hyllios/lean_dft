@@ -15,11 +15,13 @@ import QM.ManyBody.Torus.Position.Current
   differentiated marginals on lines 721–726 of the paper.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 variable {D N : ℕ} [NeZero N]
 

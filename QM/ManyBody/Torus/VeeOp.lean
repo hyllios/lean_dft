@@ -29,7 +29,7 @@ are used for the two-body operator `𝒱₀₁` in `Q_Ψ` (Lemma 3.5).
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

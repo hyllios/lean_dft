@@ -30,7 +30,7 @@ coordinate `(j, a)` being the `a`-th Cartesian coordinate of particle `j`. This 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 
@@ -64,7 +64,6 @@ theorem sobolev_weight_wfToL2 (s : ℕ) (Ψ : Wf N D) (hΨ : MemL2N Ψ) :
   funext n
   simp only [Function.comp_apply, mFourierCoeff_wfToL2_apply, ← kSqN_curry]
   rfl
-
 
 /-- **`N`-body `H^s` is the Sobolev space of weak derivatives**: for `Ψ ∈ L²(Λ^N)`,
 `∑_{p⃗} (1 + |p⃗|^{2s}) |Ψ̂(p⃗)|² < ∞` iff every weak derivative `∂^α ψ` (`α` a multi-index over

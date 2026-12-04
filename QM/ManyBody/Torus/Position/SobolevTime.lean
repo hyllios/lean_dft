@@ -16,7 +16,7 @@ spatial distributional derivatives on the full configuration torus.
 Statement pending approval.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

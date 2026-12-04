@@ -13,11 +13,13 @@ Truncation commutes with simultaneous exchange. The common Hilbert norm tends
 to one and division by it converges in both Sobolev spaces of the initial datum.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Filter Topology
 variable {N D : ℕ} {σ : Type*} [Fintype σ]
@@ -107,7 +109,6 @@ private theorem weighted_limit {w : (Fin N → Mom D) → ℝ} (hw : ∀ p, 0 �
     have h1 := (norm_sub_le _ _).trans (add_le_add_left (initial_coeff_bound f hhalf.le i p) (‖f i p‖))
     have h2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
     nlinarith [mul_le_mul_of_nonneg_left h2 (hw p)]
-
 
 /-- On a cofinal tail, the denominator is at least one half. The normalized
 extension has exactly unit spin norm, preserves joint exchange and satisfies

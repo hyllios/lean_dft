@@ -15,7 +15,7 @@ Differentiating the many-body phase gives a one-particle contribution to the
 paramagnetic current. It is canceled by the change of the vector potential.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+open ForMathlib
 
 namespace QM.ManyBody.Torus.Ring
 

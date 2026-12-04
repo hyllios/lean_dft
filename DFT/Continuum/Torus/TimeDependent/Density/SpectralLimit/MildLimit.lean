@@ -16,11 +16,13 @@ Limit passage in the spectral Duhamel integrals identifies the limiting state. T
 is continuous in L² and integrable in the graph domain. Statements are (statement pending approval).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 
@@ -82,7 +84,6 @@ theorem SpectralLimitData.forcing_of_H2
   have hu := Real.sq_sqrt (ne_normHsSqN_nonneg 2 (potAct (W t) (Φ t)))
   dsimp only [M]
   nlinarith [sq_nonneg (√(normHsSqN 2 (potAct (W t) (Φ t))) - 1)]
-
 
 include he hD hv data d hτ in
 /-- The physical limiting forcing has continuous L² values and an integrable graph image. -/

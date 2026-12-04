@@ -9,8 +9,7 @@ import QM.ManyBody.Torus.Bilinear
 # Elementary facts about the `N`-body objects on the torus
 
 Facts about the objects of `QM/ManyBody/Torus/Defs.lean`, used in
-`DFT/Continuum/Torus/TimeDependent/Density/Momentum/Basic/NonlinearPotential.lean`. The declarations retain the namespace
-`DFT.Continuum.Torus.TDDFT` until upstreamed.
+`DFT/Continuum/Torus/TimeDependent/Density/Momentum/Basic/NonlinearPotential.lean`. The names are in the namespace `QM.ManyBody.Torus`.
 
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 
@@ -23,7 +22,7 @@ All statements here are *pending approval* (`docs/AGENTS.md` §4).
   density and the divergence of the current are real.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

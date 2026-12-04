@@ -32,7 +32,7 @@ Fourier theory on `UnitAddTorus` (`ForMathlib.TorusCoeff`). Mathlib's coefficien
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open MeasureTheory UnitAddTorus ForMathlib
 
@@ -139,4 +139,4 @@ theorem isReal_iff_ae (f : Fn D) (hf2 : MemL2 f) :
 
 end PointValue
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

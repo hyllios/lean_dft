@@ -18,7 +18,7 @@ Lemma 3.11 of Lauritsen–Lewin–Oldenburg (arXiv:2611.22942).
 * `paper_mixed_flux_zero` gives the integration by parts and cancellation at TeX 1241–1253.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

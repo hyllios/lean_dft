@@ -15,7 +15,7 @@ import ForMathlib.Analysis.Normed.WeightedWeakContinuity
   only L² continuity and a uniform bound in the mixed space.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

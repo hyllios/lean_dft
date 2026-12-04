@@ -17,11 +17,13 @@ differentiated Fourier series and uniform bounds for the wavefunction and
 its strong velocity. Endpoint derivatives are taken within the interval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology MeasureTheory ForMathlib UnitAddTorus Complex
 

@@ -9,8 +9,7 @@ import ForMathlib.Analysis.Fourier.TorusSobolevBounds
 # The truncated symbol `b_M(P) = min(|P|², M²)`
 
 The truncated kinetic symbol of the regularized energy of Lemma 3.8 of arXiv:2611.22942
-(`DFT/Continuum/Torus/TimeDependent/Density/Momentum/Regularity/`), with its elementary bounds. The names
-keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+(`DFT/Continuum/Torus/TimeDependent/Density/Momentum/Regularity/`), with its elementary bounds. The names are in the namespace `ForMathlib`.
 
 ## Main definitions and results
 
@@ -19,7 +18,7 @@ keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
 * `rg_current_bound`: the bound on the current term weighted by `1 + b_M²`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 variable {D N : ℕ}
 
@@ -152,4 +151,4 @@ theorem rg_b_comm (M : ℝ) (P q : Mom D) :
 
 end
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

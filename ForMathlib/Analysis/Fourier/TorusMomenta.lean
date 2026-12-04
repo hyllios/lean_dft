@@ -15,7 +15,7 @@ Algebra of the momentum functions `kSq`, `kDot` of `TorusSobolev.lean`, and comb
 `N`-tuples of momenta (`Fin N → ℤ^D`): relabellings by permutations, shifts `p⃗ - q e_j` and their
 injectivity, sums over slices. Used in the momentum-space proof of Theorem 2.6 of
 arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`).
-The declarations retain the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+The names are in the namespace `ForMathlib`.
 
 ## Main definitions and results
 
@@ -26,7 +26,7 @@ The declarations retain the namespace `DFT.Continuum.Torus.TDDFT` until upstream
 * `kSq_add_le`, `ne_kSq_sub_diff_le`, `nx_abs_kSq_sub_le`, `nx_abs_w_le`: bounds on `|k|²`, `k·k'`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 variable {D N : ℕ}
 
@@ -401,4 +401,4 @@ theorem von_sum_update (f : Fin N → Mom D) (i : Fin N) (b : Mom D) :
 
 end
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

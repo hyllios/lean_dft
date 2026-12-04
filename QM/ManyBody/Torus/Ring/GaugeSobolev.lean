@@ -15,7 +15,7 @@ space Hˢ for positive integer s. For the mixed initial domain two commutations
 with the total momentum account for the third derivative of the gauge multiplier.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT DFT.Continuum.Torus.TDDFT.RingCurrent
+open ForMathlib
 
 namespace QM.ManyBody.Torus.Ring
 
@@ -112,7 +112,6 @@ private theorem tagged_commute (j : Fin N) {f : Fn 1} {ψ : Wf N 1}
   simp only [freq,kComp,Pi.sub_apply,Int.cast_sub,ofReal_mul,ofReal_ofNat,ofReal_intCast,ofReal_sub]
   dsimp only [g]
   ring
-
 
 private theorem commute_h1 (j : Fin N) (f : Fn 1) (ψ : Wf N 1)
     (hf : MemHs 1 f) (hdf : MemHs 1 (freq f)) (hψ : MemHsN 1 ψ) (hp : MemHsN 1 (momentum ψ)) :

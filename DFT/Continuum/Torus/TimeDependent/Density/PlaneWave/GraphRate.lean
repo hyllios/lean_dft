@@ -17,11 +17,13 @@ Neither bound requires a spatial exchange condition on the orbital.
 * `plane_projection_rates` is uniform in the plane-wave and momentum cutoffs.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set
 open scoped InnerProductSpace

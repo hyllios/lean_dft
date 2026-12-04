@@ -34,7 +34,7 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   distributions, `∫_Λ ρ' φ = ∫_Λ j_Ψ·∇φ` for all smooth periodic `φ`.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

@@ -14,7 +14,7 @@ Leibniz rule whenever the product and its formal derivative have L² representat
 This permits derivatives of a spatial gauge multiplier to be applied to a state.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT.RingCurrent
+namespace ForMathlib
 
 open Complex MeasureTheory UnitAddTorus ForMathlib Filter
 open scoped ComplexConjugate
@@ -67,4 +67,4 @@ theorem weak_product [DecidableEq d] (a : d) {f df g dg u du : TorusL2 d}
   simp only [Pi.add_apply, hf, hg, Pi.sub_apply, Int.cast_sub]
   ring
 
-end DFT.Continuum.Torus.TDDFT.RingCurrent
+end ForMathlib

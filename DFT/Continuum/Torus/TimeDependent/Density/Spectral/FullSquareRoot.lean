@@ -18,11 +18,13 @@ import ForMathlib.Analysis.Normed.WeightedCompact
   imposing any exchange restriction.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter Topology
 open scoped lp

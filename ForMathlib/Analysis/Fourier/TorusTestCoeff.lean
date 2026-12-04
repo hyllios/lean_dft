@@ -124,7 +124,7 @@ theorem integral_box_mul_eq_tsum_of_integrable {f : UnitAddTorus d → ℂ}
 
 end ForMathlib
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open MeasureTheory UnitAddTorus ForMathlib Complex
 
@@ -187,4 +187,4 @@ theorem summable_norm_boxCoeff {φ : (Fin D → ℝ) → ℂ} (hφ : IsTorusTest
   exact Summable.of_nonneg_of_le (fun n => norm_nonneg _) hbound
     ((summable_bracket_rpow_neg hD).mul_left C)
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

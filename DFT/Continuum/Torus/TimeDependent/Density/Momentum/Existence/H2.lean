@@ -22,11 +22,13 @@ Hence `|G'| ≤ 2C ‖W‖_{H²} √G (‖Φ‖_{H²} + ‖Φ‖_{H¹})` (`nx_GR
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate

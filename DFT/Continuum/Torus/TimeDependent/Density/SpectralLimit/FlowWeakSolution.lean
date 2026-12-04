@@ -14,11 +14,13 @@ The feedback enters only through its finite equations and spatial/time convergen
 Testing the finite Schrödinger equations precedes the Duhamel and strong conclusions.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 open scoped lp
@@ -49,7 +51,6 @@ structure SpectralIndexedFlowLimitData (b : HilbertBasis ι ℂ S) (E : ι → �
   approx_h12 : ∀ n, ∀ t ∈ Icc 0 τ, MemH12 (ψ n t).val.val ∧ normH12Sq (ψ n t).val.val ≤ B
   limit_h2 : ∀ t ∈ Icc 0 τ, MemHsN 2 (x t).val ∧ normHsSqN 2 (x t).val ≤ B
   limit_h12 : ∀ t ∈ Icc 0 τ, MemH12 (x t).val ∧ normH12Sq (x t).val ≤ B
-
 
 omit [NeZero N] in
 /-- A common wavefunction feedback is a particular family of cutoff-dependent potentials. -/
@@ -353,7 +354,6 @@ theorem spectral_indexed_flow_weak_solution
   change I • (-I • (((A t).val : Wf N D) + ((F t).val : Wf N D))) = hamAct Vee (W t) (x t).val
   rw [smul_smul, mul_neg, I_mul_I, neg_neg, one_smul, ← hA t ht, show ⇑(F t).val = _ from hF]
   simp only [rg_hamAct_eq Vee (W t) 0, hamK, ofReal_zero, zero_smul, add_zero, sub_zero]
-
 
 set_option maxHeartbeats 1000000 in -- Projection, graph-domain and generator identities elaborate on nested subspaces.
 /-- The projected equation yields a weak solution, its Duhamel formula, and full strong regularity. -/

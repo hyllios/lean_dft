@@ -15,11 +15,13 @@ the density and the smooth test. These formulas apply before density reproductio
 in Lemma 3.10.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 open MeasureTheory UnitAddTorus ForMathlib Complex Filter Set
 open scoped ComplexConjugate
 

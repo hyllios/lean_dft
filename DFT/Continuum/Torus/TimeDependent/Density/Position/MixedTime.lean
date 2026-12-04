@@ -16,11 +16,13 @@ import QM.ManyBody.Torus.Position.SobolevTime
   Statement pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open ForMathlib UnitAddTorus Set Filter Topology
 variable {N D : ℕ}

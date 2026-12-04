@@ -38,7 +38,7 @@ All statements here are *pending approval* (repository rule `docs/AGENTS.md` §4
 * `divCurrent_memHs_zero`: `Ψ ∈ H¹₂` gives `∇·j_Ψ ∈ L²` (`D ≤ 3`).
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

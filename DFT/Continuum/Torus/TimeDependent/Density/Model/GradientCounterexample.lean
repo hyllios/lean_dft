@@ -11,11 +11,13 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Failure of the kinetic-energy bound for the squared gradient in TeX 546 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 open MeasureTheory ForMathlib UnitAddTorus Complex
 open scoped ComplexConjugate
 

@@ -34,7 +34,7 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   `IsPosSolution.unique`: uniqueness for real potentials in `H²`.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

@@ -40,11 +40,13 @@ derived from the momentum-space `inverse_problem` through the bridges of
 All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open MeasureTheory UnitAddTorus ForMathlib Set
 open scoped ComplexOrder
@@ -176,7 +178,7 @@ theorem posData_densityData (hD : D ≤ 3) {fermionic : Bool} {ψ₀ : TorusL2 (
 
 omit [NeZero N] in
 /-- `ContHs` depends only on the values on `[0,T]`. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.ContHs.congr_Icc {s : ℕ} {f g : ℝ → Fn D} {T : ℝ} (hf : ContHs s f T)
+theorem _root_.ForMathlib.ContHs.congr_Icc {s : ℕ} {f g : ℝ → Fn D} {T : ℝ} (hf : ContHs s f T)
     (hfg : ∀ t ∈ Icc 0 T, g t = f t) : ContHs s g T := by
   refine ⟨fun t ht => by rw [hfg t ht]; exact hf.1 t ht, fun t ht => ?_⟩
   refine (hf.2 t ht).congr' ?_

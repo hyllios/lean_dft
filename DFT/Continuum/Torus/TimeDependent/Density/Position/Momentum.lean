@@ -18,11 +18,13 @@ the maximal domain of each multiplier and the exact total-momentum bracket norm.
 See Definition 2.5 and Lemmas 3.3, 3.6 and 3.8. Statements pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open ForMathlib UnitAddTorus
 

@@ -17,11 +17,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Interaction.CoulombRegularity
   Statements pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Complex
 open scoped Topology

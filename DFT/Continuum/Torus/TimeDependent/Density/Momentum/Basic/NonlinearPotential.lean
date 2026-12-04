@@ -44,11 +44,13 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
 * `kAct_add_right`, `kAct_sub_left`: linearity of `K_ρ f` in `f` and in `ρ`.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate

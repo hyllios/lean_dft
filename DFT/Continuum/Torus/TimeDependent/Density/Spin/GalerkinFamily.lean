@@ -18,11 +18,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spin.Compactness
   shared field equation and time-integrated H² bound.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology MeasureTheory
 

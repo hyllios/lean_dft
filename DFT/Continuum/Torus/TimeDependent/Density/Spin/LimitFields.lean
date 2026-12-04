@@ -16,11 +16,13 @@ The shared field is an elliptic solution of the summed source. Its L²
 stability identifies the Bochner weak H² limit of the genuine cutoff fields.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter MeasureTheory Topology
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]

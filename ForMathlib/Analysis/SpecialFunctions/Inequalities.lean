@@ -11,8 +11,7 @@ import Mathlib.Analysis.Complex.Basic
 # Elementary real and complex inequalities
 
 Scalar inequalities and identities used in the momentum-space proof of Theorem 2.6 of
-arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`), from where they were moved; the names keep the
-namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`), from where they were moved; the names are in the namespace `ForMathlib`.
 
 ## Main results
 
@@ -24,7 +23,7 @@ namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
   `vc_norm_sq_le`, ...).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 variable {D N : ℕ}
 
@@ -672,4 +671,4 @@ theorem tendsto_sq_zero_iff {α : Type*} {l : Filter α} {f : α → ℝ} (hf : 
   · intro h
     simpa using h.pow 2
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

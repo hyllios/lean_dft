@@ -37,11 +37,13 @@ using the symmetry of the two-body operator `𝒱` (`von_sym`) and its bound
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Filter Set Topology Complex
 open scoped ComplexConjugate

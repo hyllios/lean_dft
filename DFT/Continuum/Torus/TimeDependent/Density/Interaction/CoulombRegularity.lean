@@ -22,11 +22,13 @@ import Mathlib.Analysis.Calculus.Deriv.Abs
   Statements pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open MeasureTheory Filter ForMathlib Complex UnitAddTorus
 open scoped Topology

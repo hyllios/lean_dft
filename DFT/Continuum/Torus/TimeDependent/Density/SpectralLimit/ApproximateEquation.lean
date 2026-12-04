@@ -6,7 +6,6 @@ Authors: Stefano Pittalis
 import DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.Compactness
 import DFT.Continuum.Torus.TimeDependent.Density.Spectral.Multiplication
 
-
 /-!
 # The regularized differential equation in the exchange sector
 
@@ -16,11 +15,13 @@ Each projected trajectory solves the full-sector ODE with projected one-body for
 Statement pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter Topology MeasureTheory
 open scoped lp

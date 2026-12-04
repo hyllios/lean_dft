@@ -13,11 +13,13 @@ spin configurations. This component estimate keeps their difference and allows
 the common upper bound on the total H¹ norm of the difference.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate

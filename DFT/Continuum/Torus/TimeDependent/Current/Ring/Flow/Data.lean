@@ -12,12 +12,13 @@ import DFT.Continuum.Torus.TimeDependent.Current.Ring.Flow.Current
 Integrating the continuity equation determines each Fourier coefficient of the density. In particular the total mass stays fixed.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Current.Ring
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
-open DFT.Continuum.Torus.TDDFT.RingCurrent
+open ForMathlib QM.ManyBody.Torus
 open DFT.Continuum.Torus.TimeDependent.Density
 
 open Set Filter UnitAddTorus MeasureTheory ForMathlib

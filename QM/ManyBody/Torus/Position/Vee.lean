@@ -30,7 +30,7 @@ agree.
 All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 
@@ -113,7 +113,6 @@ theorem posVee_veeAssumption {v : UnitAddTorus (Fin D) → ℂ} (h : PosVee v) :
   have hsum := summable_sq_mFourierCoeff P
   simp only [hconv] at hsum hpars
   exact ⟨hsum, hpars ▸ hPb⟩
-
 
 /-- Converse of `posVee_veeAssumption`: the function on `Λ` with coefficients `V̂_ee` satisfies the
 position-space Assumption 2.1. So the two formulations are equivalent. -/

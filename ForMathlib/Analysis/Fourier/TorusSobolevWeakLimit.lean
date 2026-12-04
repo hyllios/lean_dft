@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
   the weak limit, with the original squared norm bound. (statement pending approval)
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open Filter Set Topology MeasureTheory
 open scoped lp ComplexConjugate
@@ -219,4 +219,4 @@ theorem weak_potential_H2_bound {D : ℕ} {τ B : ℝ} (hτ : 0 ≤ τ) {W : ℝ
   rw [Lp.toLp_coeFn] at hn
   exact hn.ge.trans hb
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

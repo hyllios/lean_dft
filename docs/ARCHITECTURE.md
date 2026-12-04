@@ -25,9 +25,9 @@ Code moved into `ForMathlib`/`QM` from `DFT` takes the namespace of the object i
 exists, e.g. `SturmLiouville`, `CompactEigenbasis`, `MeasureTheory.UnitCube`); call sites are updated in the same
 commit, without deprecation aliases (`AGENTS.md` §5). Some earlier moves into `ForMathlib` still carry `DFT.…` names
 (e.g. `ForMathlib/Analysis/Convex`); they are renamed when touched or upstreamed. File names do not repeat
-their folder (`Neumann/Pot`, not `Neumann/NeuPot`). The torus TDDFT modules moved into
-`ForMathlib` still carry the namespace `DFT.Continuum.Torus.TDDFT`; those in `QM/ManyBody/Torus` now use
-`QM.ManyBody.Torus`.
+their folder (`Neumann/Pot`, not `Neumann/NeuPot`). The torus modules moved into `ForMathlib`
+(Fourier analysis and Sobolev spaces on the torus and the circle, and their scalar helpers) use the namespace
+`ForMathlib`; those in `QM/ManyBody/Torus` use `QM.ManyBody.Torus`.
 
 The blueprint (`blueprint/src/content.tex`) follows the same layering in three parts: quantum mechanics (`QM`),
 lattices (`DFT/Lattice`, `DFT/Scope`), continuum (`DFT/Continuum`).

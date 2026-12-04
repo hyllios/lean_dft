@@ -114,9 +114,9 @@ theorem weighted_tendsto_strong_of_norm (hw : ∀ i, 0 ≤ w i) {f : α → ι �
     ext i
     change weightedCoordinates w (f n) i - weightedCoordinates w g i = _
     rw [(weightedCoordinates_spec hw hh.1).1,(weightedCoordinates_spec hw hg).1,
-      (weightedCoordinates_spec hw (DFT.Continuum.Torus.TDDFT.summable_weighted_sub hw hh.1 hg)).1]
+      (weightedCoordinates_spec hw (ForMathlib.summable_weighted_sub hw hh.1 hg)).1]
     exact (mul_sub _ _ _).symm
-  rw [eqn,(weightedCoordinates_spec hw (DFT.Continuum.Torus.TDDFT.summable_weighted_sub hw hh.1 hg)).2]
+  rw [eqn,(weightedCoordinates_spec hw (ForMathlib.summable_weighted_sub hw hh.1 hg)).2]
   rfl
 
 end ForMathlib

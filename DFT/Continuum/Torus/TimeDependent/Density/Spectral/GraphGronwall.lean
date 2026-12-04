@@ -16,11 +16,13 @@ import ForMathlib.Analysis.ODE.PositiveLogGronwall
   initial data, projected equation and integrated H² potential estimate.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set MeasureTheory ForMathlib
 open scoped lp InnerProductSpace

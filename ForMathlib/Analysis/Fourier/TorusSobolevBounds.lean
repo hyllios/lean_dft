@@ -13,7 +13,7 @@ import ForMathlib.Analysis.Normed.WeightedCompact
 Inequalities between the norms of `TorusSobolev.lean` (`‖f‖²_{H^s}`, `‖f‖²_{L²}`), `H² ⊂ ℓ¹` for
 `D ≤ 3`, closure properties and convolution sums on `ℤ^D`, used in the
 momentum-space proof of Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`).
-The declarations retain the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+The names are in the namespace `ForMathlib`.
 
 ## Main results
 
@@ -24,7 +24,7 @@ The declarations retain the namespace `DFT.Continuum.Torus.TDDFT` until upstream
 * `du_conv_sum`, `ne_summable_conv_prod`: convolution sums of summable sequences.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 variable {D N : ℕ}
 
@@ -417,4 +417,4 @@ theorem ke_l1_le_H4 (hD : D ≤ 3) :
   refine tsum_congr fun m => ?_
   rw [mul_pow, Real.sq_sqrt (by positivity)]
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

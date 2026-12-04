@@ -15,11 +15,13 @@ The weak equation, Duhamel representation and strong regularity are obtained
 before identifying the resulting solution with the unit-viscosity class.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter MeasureTheory Topology
 open scoped lp

@@ -31,11 +31,13 @@ inactive on `S_n`: `b_M(P) = |P|²` there, hence `Ē = ‖Φ‖²_{H¹₂}` (`nx
 All statements here are *pending approval* (`docs/AGENTS.md` §4).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate

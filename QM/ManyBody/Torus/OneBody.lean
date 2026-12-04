@@ -40,7 +40,7 @@ All statements here are *pending approval* (repository rule `docs/AGENTS.md` §4
   `potAct V Ψ`, and all of it for `N = 1`.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

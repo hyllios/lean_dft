@@ -50,11 +50,13 @@ All definitions and statements here are *pending approval* (`docs/AGENTS.md` §4
   (c) `E_{2,K}(Π_M Ψ) → E_{2,K}(Ψ)` on `H¹₂`; (d) `E_{2,K} ≍ normH12Sq` on `H¹₂`.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Filter Topology
 

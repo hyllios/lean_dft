@@ -18,11 +18,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Interaction.SpectatorCancellati
 * `bracketPower_form_energy_bound` supplies the comparison to Definition 2.5.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open ForMathlib UnitAddTorus
 
@@ -121,7 +123,6 @@ theorem bracketPower_form_energy_bound {V : Fn D} (hV : VeeAssumption V)
   rw [← mul_add] at hf
   exact (mul_le_mul_of_nonneg_left hf (Real.rpow_nonneg (by norm_num) s)).trans_eq
     (mul_assoc ..).symm
-
 
 /-- Combining the kinetic marginal identity with spectator-pair cancellation
 recovers the mixed force in (2.5) under the exchange symmetry of both states. -/

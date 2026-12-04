@@ -16,11 +16,13 @@ The solution of the linear direct problem satisfies Duhamel's formula and belong
 strong solution class on the entire interval. The statement is (statement pending approval).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set Filter Topology MeasureTheory
 open scoped lp NNReal

@@ -15,11 +15,13 @@ import ForMathlib.Analysis.Fourier.TorusSobolevTime
 on the whole closed time interval. Statements pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open ForMathlib Set Filter Topology UnitAddTorus
 

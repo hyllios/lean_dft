@@ -26,11 +26,13 @@ All definitions here are *pending approval* (repository rule `docs/AGENTS.md` §
 * `InverseProblem`: the statement of Theorem 2.6.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Filter Set Topology
 open scoped ComplexConjugate

@@ -20,7 +20,7 @@ namespace ForMathlib
 
 open MeasureTheory Filter Set Topology
 open scoped ComplexConjugate
-open DFT.Continuum.Torus.TDDFT (du_aestronglyMeasurable_tsum du_ae_mem_Ioo)
+open ForMathlib (du_aestronglyMeasurable_tsum du_ae_mem_Ioo)
 
 /-- Apply the weak energy identity on every subinterval to bounded V and V* trajectories
 whose Fourier coefficients have classical time derivatives. -/

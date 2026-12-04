@@ -15,11 +15,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.TimeControl
   finite-dimensional projected ODE, including nonpositive viscosity.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology
 variable {N D : ℕ} [NeZero N] {fermionic : Bool} {Vee : Fn D}

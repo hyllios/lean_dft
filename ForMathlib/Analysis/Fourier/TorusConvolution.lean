@@ -13,7 +13,7 @@ The coefficients of a product of two functions on the torus are the convolution
 `(f̂ ⋆ ĝ)(n) = ∑_q f̂(q) ĝ(n - q)` (`keConv`), and `‖f̂ ⋆ ĝ‖₂ ≤ ‖f̂‖₁ ‖ĝ‖₂` (`ke_young`, Young's
 inequality, through Parseval for the product). Moved from
 `DFT/Continuum/Torus/TimeDependent/Density/Momentum/Krho/Estimate.lean` (decision D27);
-the names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed.
+the names are in the namespace `ForMathlib`.
 
 All definitions and statements here are *pending approval* (repository rule `docs/AGENTS.md` §4).
 
@@ -24,7 +24,7 @@ All definitions and statements here are *pending approval* (repository rule `doc
 * `ke_young`: `‖f̂ ⋆ ĝ‖₂ ≤ ‖f̂‖₁ ‖ĝ‖₂`.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open MeasureTheory UnitAddTorus ForMathlib Set Complex
 open scoped ComplexConjugate
@@ -89,4 +89,4 @@ theorem ke_young {ρ : Fn D} (hρ : Summable ρ) {g : Fn D} (hg : MemL2 g) :
   have h1 := ke_norm_contOfCoeff_le hρ t
   gcongr
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

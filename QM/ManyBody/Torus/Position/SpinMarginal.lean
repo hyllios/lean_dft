@@ -16,7 +16,7 @@ import QM.ManyBody.Torus.Position.Density
   against any integrable target. Statement pending approval.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

@@ -25,7 +25,7 @@ All definitions and statements here are *pending approval* (repository rule `doc
 * `memHsRN_natCast_iff`, `normHsRSqN_natCast`: agreement with `MemHsN`, `normHsSqN` for `s ∈ ℕ`.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

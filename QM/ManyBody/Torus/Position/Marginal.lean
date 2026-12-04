@@ -22,7 +22,7 @@ arXiv:2611.22942, lines 586–591 and Lemma 3.3.
 Statements pending approval.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

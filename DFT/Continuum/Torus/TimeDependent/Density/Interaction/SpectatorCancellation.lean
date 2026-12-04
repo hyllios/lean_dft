@@ -8,11 +8,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Interaction.Stress
 
 /-! # Cancellation of spectator pairs in the full interaction stress (TeX 721–726) -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 open Complex
 open scoped ComplexConjugate
 variable {D N : ℕ} [NeZero N]

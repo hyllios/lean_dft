@@ -16,7 +16,7 @@ import QM.ManyBody.Torus.Position.Marginal
 * `equal_current_flux` tests equal current divergences with an arbitrary H¹ potential difference.
 -/
 
-open DFT DFT.Continuum DFT.Continuum.Torus DFT.Continuum.Torus.TDDFT
+open ForMathlib
 
 namespace QM.ManyBody.Torus
 

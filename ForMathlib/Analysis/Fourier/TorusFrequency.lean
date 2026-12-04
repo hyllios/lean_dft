@@ -11,7 +11,7 @@ import ForMathlib.Analysis.Fourier.TorusPosition
 The zero Fourier coefficient is the spatial integral. Every nonzero frequency has squared length at least 4π².
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open MeasureTheory UnitAddTorus ForMathlib
 
@@ -68,4 +68,4 @@ theorem mFourierCoeff_zero_eq_integral (f : TorusL2 (Fin D)) :
   simp only [mFourierCoeff, neg_zero, mFourier_zero, ContinuousMap.one_apply, one_smul]
   rfl
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

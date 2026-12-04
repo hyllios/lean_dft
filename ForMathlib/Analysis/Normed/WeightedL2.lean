@@ -13,8 +13,7 @@ import ForMathlib.Analysis.SpecialFunctions.Inequalities
 # Weighted `ℓ²` series
 
 Facts about series `∑ w i ‖a i‖²` with a nonnegative weight, used in the momentum-space proof of
-Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`), from where they were moved; the
-names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed. They complement
+Theorem 2.6 of arXiv:2611.22942 (`DFT/Continuum/Torus/TimeDependent/Density`), from where they were moved; the names are in the namespace `ForMathlib`. They complement
 `ForMathlib/Analysis/Normed/NonnegSeries.lean` and `WeightedCompact.lean`.
 
 ## Main results
@@ -26,7 +25,7 @@ names keep the namespace `DFT.Continuum.Torus.TDDFT` until upstreamed. They comp
 * `ne_norm_dtsum_le`, `ne_sum_le_of_le`: comparison of (double) series.
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 variable {D N : ℕ}
 
@@ -315,4 +314,4 @@ theorem vo_cs {ι : Type*} {w : ι → ℝ} (hw : ∀ i, 0 < w i) {u v : ι → 
 
 end
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

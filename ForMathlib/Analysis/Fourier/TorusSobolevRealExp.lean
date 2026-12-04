@@ -24,7 +24,7 @@ Two weighted `ℓ²` classes of coefficient functions `f : Fn D` (Fourier coeffi
   two classes coincide (`memHsR_iff_memHsB`) with equivalent norms (`hsR_weight_le`,
   `hsB_weight_le`).
 
-The definitions keep the namespace `DFT.Continuum.Torus.TDDFT` of `MemHs` (this file extends
+The definitions share the namespace `ForMathlib` with `MemHs` (this file extends
 `TorusSobolev.lean`, D28). As there, a `tsum` (`normHsRSq`, `normHsBSq`) is only meaningful
 under the matching summability predicate (D14).
 
@@ -43,7 +43,7 @@ All definitions and statements here are *pending approval* (repository rule `doc
 * `memHsB_pairing`: `|∑ conj u · v|² ≤ ‖u‖²_{H^s} ‖v‖²_{H^{-s}}` (Bessel weights).
 -/
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open scoped ComplexConjugate
 
@@ -133,4 +133,4 @@ theorem memHsB_pairing {s : ℝ} {u v : Fn D} (hu : MemHsB s u) (hv : MemHsB (-s
   congr 1
   exact tsum_congr fun m => by rw [hinv]
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

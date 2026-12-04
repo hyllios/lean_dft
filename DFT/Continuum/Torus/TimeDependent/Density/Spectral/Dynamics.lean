@@ -15,11 +15,13 @@ The unitary group preserves H², commutes with the physical Hamiltonian, is stro
 in H², and has generator −iH₀ there. Statements are (statement pending approval).
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set
 open scoped lp InnerProductSpace

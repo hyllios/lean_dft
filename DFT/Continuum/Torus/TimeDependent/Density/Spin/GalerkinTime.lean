@@ -15,11 +15,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Position.Main
   divergence and potential. Statement pending approval.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Set Filter Topology MeasureTheory
 open scoped ComplexConjugate
@@ -27,7 +29,7 @@ open scoped ComplexConjugate
 variable {N D : ℕ} [NeZero N] {σ : Type*} [Fintype σ]
 
 /-- Squared spatial Sobolev norm is integrable on a compact time interval of strong continuity. -/
-theorem _root_.DFT.Continuum.Torus.TDDFT.ContHs.integrable_sq {s : ℕ} {T : ℝ} (hT : 0 ≤ T) {f : ℝ → Fn D} (h : ContHs s f T) :
+theorem _root_.ForMathlib.ContHs.integrable_sq {s : ℕ} {T : ℝ} (hT : 0 ≤ T) {f : ℝ → Fn D} (h : ContHs s f T) :
     IntervalIntegrable (fun t => normHsSq s (f t)) volume 0 T := by
   have hc q : ContinuousOn (fun t => f t q) (Icc 0 T) := fun t ht =>
     tendsto_coeff (by filter_upwards [self_mem_nhdsWithin] with u hu; exact (h.1 u hu).sub (h.1 t ht)) (h.2 t ht) q

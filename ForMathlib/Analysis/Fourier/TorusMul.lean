@@ -138,7 +138,7 @@ theorem mFourierCoeff_sum_mul {ι : Type*} (s : Finset ι) (g : ι → UnitAddTo
 
 end ForMathlib
 
-namespace DFT.Continuum.Torus.TDDFT
+namespace ForMathlib
 
 open ForMathlib UnitAddTorus MeasureTheory
 
@@ -160,4 +160,4 @@ theorem mFourierCoeff_const_mul' {d : Type*} [Fintype d] (c : ℂ) (f : UnitAddT
   funext y
   ring
 
-end DFT.Continuum.Torus.TDDFT
+end ForMathlib

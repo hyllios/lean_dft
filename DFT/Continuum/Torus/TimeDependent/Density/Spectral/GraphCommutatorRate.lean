@@ -14,11 +14,13 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.Multiplication
 * `spectral_graph_commutator_rate` gives the displayed graph derivative of the cutoff equation.
 -/
 
+open ForMathlib
+
 open QM.ManyBody.Torus
 
 namespace DFT.Continuum.Torus.TimeDependent.Density
 
-open DFT.Continuum.Torus.TDDFT QM.ManyBody.Torus
+open ForMathlib QM.ManyBody.Torus
 
 open Complex Set
 open scoped lp InnerProductSpace
