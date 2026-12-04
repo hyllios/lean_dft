@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-168 modules, 49353 lines.
+169 modules, 49425 lines.
 
 ### `QM/`
 
@@ -483,13 +483,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Torus.Ring.DiscreteKinetic` | 46 | Continuum limit of the discrete ring kinetic energy |
-| `QM.ManyBody.Torus.Ring.Flux` | 175 | Ground energy and persistent current on the unit ring |
+| `QM.ManyBody.Torus.Ring.Flux` | 179 | Ground energy and persistent current on the unit ring |
 | `QM.ManyBody.Torus.Ring.Gauge` | 110 | Spatial gauge transformations on the many-body ring |
 | `QM.ManyBody.Torus.Ring.GaugeCurrent` | 154 | The physical current under a spatial gauge transformation |
 | `QM.ManyBody.Torus.Ring.GaugeDomain` | 111 | Strong H² continuity of the many-body temporal-gauge trajectory |
 | `QM.ManyBody.Torus.Ring.GaugeKinetic` | 129 | Weak spatial derivatives under a change of vector potential |
 | `QM.ManyBody.Torus.Ring.GaugeSobolev` | 194 | Spatial regularity under multiplication by one-particle ring fields |
 | `QM.ManyBody.Torus.Ring.GaugeTime` | 156 | Time differentiation of the periodic gauge phase |
+| `QM.ManyBody.Torus.Ring.Thermal` | 68 | Free one-particle Gibbs ensemble on the unit ring |
 | `QM.ManyBody.Torus.Ring.Translation` | 143 | Simultaneous translation of an interacting ring |
 
 ### `QM/Schrodinger/`
@@ -1307,4 +1308,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 180206 lines of Lean.
+Total: 180278 lines of Lean.

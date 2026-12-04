@@ -1090,3 +1090,4 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-04: Completed C8. Exact Matsubara samples determine the residues at known poles, and five positive frequencies suffice to reject a positive three-pole fit on the one-particle Hubbard atom.
 - 2026-12-04: Completed F5. Proved the one-particle variational ground energy on the unit ring, unit flux periodicity, the probability current between crossings, and the two one-sided energy slopes at half-integer flux.
 - 2026-12-04: Completed D8a. Reconstructed the scalar potential from a positive C² one-particle density on the unit ring and proved uniqueness up to a constant using the periodic H¹ ground-state identity.
+- 2026-12-04: Proved the D9 free one-particle heat trace converges for every β > 0 and the normalized Gibbs density equals one everywhere on the unit ring.

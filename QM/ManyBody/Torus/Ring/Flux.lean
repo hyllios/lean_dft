@@ -6,7 +6,6 @@ Authors: Codex
 module
 
 public import Mathlib.Analysis.Fourier.AddCircle
-public import Mathlib.Algebra.Order.Round
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
@@ -31,6 +30,11 @@ open scoped Topology ComplexConjugate
 
 /-- Kinetic energy of Fourier mode `m` at flux `φ`. -/
 noncomputable def fluxModeEnergy (φ : ℝ) (m : ℤ) := 4 * π ^ 2 * (φ - m) ^ 2
+
+/-- At zero flux the Fourier mode has the free kinetic energy. -/
+theorem fluxModeEnergy_zero_flux (k : ℤ) : fluxModeEnergy 0 k = (2 * π * k) ^ 2 := by
+  simp only [fluxModeEnergy, zero_sub, neg_sq]
+  ring
 
 /-- The value of the lowest Fourier branch, evaluated at a nearest integer. -/
 noncomputable def fluxGroundEnergy (φ : ℝ) := fluxModeEnergy φ (round φ)

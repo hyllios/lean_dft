@@ -278,3 +278,24 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   Substituting $e_m$ in $2\operatorname{Re}(\overline{e_m}(-i\partial_x-2\pi\phi)e_m)$
   gives $4\pi(m-\phi)$ pointwise since $|e_m(x)|=1$.
 \end{proof}
+
+\section{The free particle at positive temperature}
+
+\begin{theorem}[Heat trace and Gibbs density on the unit ring]\label{thm:ring-free-gibbs}
+  \lean{QM.ManyBody.Torus.Ring.fluxModeEnergy_zero_flux, QM.ManyBody.Torus.Ring.freeHeatTrace,
+    QM.ManyBody.Torus.Ring.hasSum_freeHeatTrace, QM.ManyBody.Torus.Ring.freeHeatTrace_pos,
+    QM.ManyBody.Torus.Ring.freeGibbsWeight, QM.ManyBody.Torus.Ring.freeGibbsWeight_pos,
+    QM.ManyBody.Torus.Ring.hasSum_freeGibbsWeight, QM.ManyBody.Torus.Ring.freeGibbsDensity_eq_one}\leanok
+  For one free spinless particle on the unit ring with $H=-\partial_x^2$, put
+  $E_k=(2\pi k)^2$ for $k\in\mathbb Z$. For every $\beta>0$, the partition function
+  $Z(\beta)=\sum_k e^{-\beta E_k}$ is finite and strictly positive.
+  The Gibbs weights $p_k=e^{-\beta E_k}/Z(\beta)$ are positive and sum to one.
+  For every $x$ on the ring, the Gibbs density $\sum_k p_k|e^{2\pi i kx}|^2$ equals one.
+\end{theorem}
+\begin{proof}\leanok
+  Write $a=4\pi^2\beta>0$. For $n\geq 0$ the inequality $n^2\geq n$ bounds
+  $e^{-a n^2}$ by the summable geometric sequence $e^{-a n}$. The summands for $k=n$
+  and $k=-n$ agree, so the series over $\mathbb Z$ converges. Its zero mode contributes one
+  and all terms are positive. Dividing by $Z(\beta)$ gives weights of total mass one.
+  Each Fourier mode has squared modulus one at every point, hence the density sums to one.
+\end{proof}
