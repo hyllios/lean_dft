@@ -26,6 +26,19 @@ into the open, drops one, or refutes a draft statement.
 
 ## Green's functions and self-energies
 
+- **The thermal inverse map is Lipschitz, and its constant grows with `β`** (2026-12-04). At fixed `V`, `β` and `μ`,
+  compare two finite Lehmann spectra on the union of their pole sets (the poles may differ) by the integrated
+  discrepancy of their cumulative residues. Then the density matrices differ by at most `β D / 4` and the one-body
+  Hamiltonians by at most `(1 + β C_V / 4) D`. The bound degrades as `β → ∞`, which matches the zero-temperature
+  picture, where a charge gap is needed. The same moments give an exact round-trip test: they select the only possible
+  `h`, so computing the Gibbs `G` of that one Hamiltonian decides representability for all `h`.
+  `QM.Green.thermal_inverse_stability`, `QM.Green.thermal_round_trip`.
+- **For the zero-dimensional quartic model, positivity alone fixes the moments.** The integration-by-parts recurrence
+  `g u_{k+2} + a u_{k+1} = (2k+1) u_k` with `u_0 = 1` leaves `u_1` free. Nonnegativity at every order (no Hankel or
+  determinacy condition) already selects one solution, through a harmonic-series growth argument, and that solution
+  is the sequence of normalized moments of `exp(-a x²/2 - g x⁴/4)`.
+  `QM.Green.quarticMoments_unique`, `QM.Green.quarticMoments_iff_eq_integral`.
+
 - **The Herglotz property does not select the physical branch of `Σ[G]`; representability does.** For the
   Hubbard atom with `n = ½` the skeleton relation `Σ_c² + Σ_c G⁻¹ = (U/2)²` has the physical root `(U/2)²/w`
   and the spurious root `-w` (`w = z - ε - U/2`, Kozik–Ferrero–Georges at `T = 0`). The spurious self-energy is
@@ -82,6 +95,19 @@ into the open, drops one, or refutes a draft statement.
 
 ## Densities and representability
 
+- **The cuboctahedron gives an ensemble-only uniform density** (2026-12-04). For two spinless fermions on the
+  12-site cuboctahedron, `ρ = 1/6` on every site is ensemble v-representable but not pure-state v-representable. The
+  same holds on a whole neighbourhood inside the zero-potential degeneracy region. It is a concrete, symmetric instance
+  of the open-set failure below. `DFT.Lattice.Degeneracy.Cuboctahedron.uniform_exclusion`.
+- **Two-fermion natural occupations pair up even when they are degenerate.** For any pure two-fermion state, the
+  number of natural occupations at or above any positive threshold is even. The statement allows degenerate occupations
+  and zero modes, which is what the flag (Schubert-type) tests of the Klyachko programme need for `N = 2`.
+  `QM.ManyBody.Klyachko.even_card_occupation_superlevel`.
+- **Borland–Dennis comes with a quantitative quasipinning bound.** For three fermions in six orbitals with strictly
+  ordered natural occupations, the weight outside the three pinned determinants is at most
+  `(λ₅ + λ₆ − λ₄)/(λ₃ − λ₄)`: the Borland–Dennis deficit divided by the middle gap. Saturation forces pinning exactly.
+  `QM.ManyBody.Klyachko.borlandDennis_quasipinning`, `QM.ManyBody.Klyachko.borlandDennis_pinning`.
+
 - **Pure-state v-representability fails on open sets of densities** (lattice, 2026-11-29). Densities of degenerate
   ground ensembles fill regions of full dimension, and pure states reach only part of each. How much degeneracy is needed
   depends on the field: our `latticeScope` uses real states, and then two fermions on the triangle already fail
@@ -98,6 +124,18 @@ into the open, drops one, or refutes a draft statement.
 - **For Neumann walls, cosine completeness was not needed** for the H¹ approximation; a weak form suffices.
 
 ## Hypotheses that turned out unnecessary
+
+- **Steiner's density cusp needs no decay hypothesis** (2026-12). Every `H²` eigenfunction of the molecular Hamiltonian
+  (distinct nuclei, atomic units) has a continuous representative whose density is finite, continuous,
+  differentiable off the nuclei, and satisfies `ρ̄_{R_k}'(0⁺) = −2 Z_k ρ(R_k)`. The textbook proofs assume exponential
+  decay; a local estimate is enough. `QuantumMechanics.SpaceDQuantumSystem.steiner_cusp`,
+  `QuantumMechanics.SpaceDQuantumSystem.steiner_density` (blueprint `thm:steiner-cusp`).
+- **Kato regularity and HVZ needed neither Calderón–Zygmund nor Rellich–Kondrachov** (2026-12). Local compactness
+  in the kinetic domain comes from writing `ψ = G_λ ⋆ (T + λ)ψ` with the Bessel kernel `G_λ ∈ L¹`. The ground state
+  comes from approximate eigenvectors at the bottom of the form: their weak limit is nonzero, since otherwise `E_{n+1}`
+  would lie in the essential spectrum. No lower semicontinuity of the energy is needed.
+  `QuantumMechanics.SpaceDQuantumSystem.tendsto_eLpNorm_indicator_of_weaklyNull_molecular`,
+  `QM.Schrodinger.HVZ.exists_ground_state`, `QM.Schrodinger.HVZ.molecule_ground_state`.
 
 - **The Gibbs variational principle does not need the strict Klein inequality.** Uniqueness of the minimizer
   is usually derived from `D(ρ‖σ) = 0 ⇒ ρ = σ`, which Physlib does not have. In an eigenbasis `ψ_i` of `ρ`, the
@@ -146,6 +184,14 @@ into the open, drops one, or refutes a draft statement.
 
 ## Hypotheses that turned out necessary
 
+- **Wilson's argument needs ground states, not just eigenfunctions.** The cusp holds for every eigenfunction, but the
+  positivity `ρ(R_k) > 0` that turns it into `Z_k = −ρ̄'(0⁺)/(2ρ(R_k))` does not: a one-electron 2p state of hydrogen has
+  `ρ(R) = 0`, and the cusp then reads `0 = 0`. So F4 Tier 2 has to go through molecular ground states.
+  `DFT.Continuum.Coulomb.IsCoulombicDensity` (the hypothesis), `QM.Schrodinger.HVZ.molecule_ground_state_density`.
+- **The Borland–Dennis quasipinning bound needs `λ₃ > λ₄`.** At `λ₃ = λ₄` the natural orbitals, and with them the
+  three "pinned" determinants, are not unique, and the weight outside them depends on the choice of basis.
+  `QM.ManyBody.Klyachko.borlandDennis_quasipinning` (hypothesis `StrictAnti n`).
+
 - **The |·| chain rule does not follow from the abstract test-class axioms.** A class of test functions closed
   under C¹ multiplication and relabelling, containing all C¹ functions supported in the open cube, is enough
   for linearity, uniqueness, product rule and restriction lemmas, but the chain rule for `|Φ|` needs a
@@ -175,3 +221,6 @@ into the open, drops one, or refutes a draft statement.
   (stage D of A4++); the textbook "single-valuedness" argument is not a proof.
 - **Hartree–Fock energy** is defined with `Re(…)`; it matches the usual definition only for Hermitian
   `h` and `V`.
+- **A namespace move can silently change elaboration** (2026-12-04 reorganization). After the torus lemma `MemH12.sub`
+  moved away from the namespace of `MemH12`, dot notation `h.sub` resolved to `Summable.sub` and the proof timed out
+  instead of failing with a clear error. A move must carry every dot-notation lemma along with its type.
