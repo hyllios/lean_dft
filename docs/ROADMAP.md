@@ -48,8 +48,9 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 
 - **C5 🟡 Perturbation theory.** Exchange and GW derivatives are proved on a finite grid. The finite-system Matsubara
   Green's function has an absolutely convergent coupling expansion on a common disc for all imaginary times, with
-  normalization proved through second order. The first- and second-order Feynman rules and Luttinger–Ward stationarity
-  remain open. [Coupling expansion](../QM/Finite/MatsubaraCoupling.lean) · [Variational derivatives](../QM/Green/Variational.lean)
+  normalization proved through second order. The first-order coefficient is the imaginary-time integral of the
+  connected correlation ⟨T V(u) A(τ) B⟩₀ − ⟨V⟩₀⟨A(τ)B⟩₀. Open: the second-order term, Wick evaluation of these
+  terms into Feynman diagrams, and Luttinger–Ward stationarity. [Coupling expansion](../QM/Finite/MatsubaraCoupling.lean) · [Variational derivatives](../QM/Green/Variational.lean)
 - **C6 ✅ Two-particle response.** The four-time fermionic Green’s function has exchange antisymmetry, a stationary
   Lehmann expansion, and equal-time value given by the negative two-body density matrix. The thermal f-sum rule is proved.
   Kubo linear response is proved for continuous drives, including the retarded convolution in stationary states.

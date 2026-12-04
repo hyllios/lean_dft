@@ -1053,6 +1053,34 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   $Z G_\tau=N_\tau$ yields the three coefficient identities.
 \end{proof}
 
+\begin{theorem}[First-order coupling coefficient (statement pending approval)]
+\label{thm:green-matsubara-first-order}
+  \lean{QM.Finite.matsubaraCoupling_coeff_one}\leanok
+  \uses{thm:green-matsubara-coupling}
+  In the setting of Theorem~\ref{thm:green-matsubara-coupling}, write
+  $X(u)=e^{uH_0}Xe^{-uH_0}$ and $\langle X\rangle_0=\operatorname{tr}(\rho_0X)$
+  with $\rho_0=e^{-\beta H_0}/Z(0)$. For every real $\tau$,
+  \[
+    G_1=\int_\tau^\beta\langle V(u)A(\tau)B\rangle_0\,du
+       +\int_0^\tau\langle A(\tau)V(u)B\rangle_0\,du
+       -\beta\langle V\rangle_0\langle A(\tau)B\rangle_0 .
+  \]
+  For $0\le\tau\le\beta$ this is
+  $G_1=\int_0^\beta\bigl(\langle\mathcal T\,V(u)A(\tau)B\rangle_0
+  -\langle V\rangle_0\langle A(\tau)B\rangle_0\bigr)\,du$,
+  the connected first-order term with the imaginary-time ordering $\mathcal T$.
+\end{theorem}
+\begin{proof}\leanok
+  Duhamel's formula
+  $e^{-s(H_0+zV)}-e^{-sH_0}=-z\int_0^s e^{-(s-u)H_0}Ve^{-u(H_0+zV)}\,du$
+  follows by differentiating $u\mapsto e^{-(s-u)H_0}e^{-u(H_0+zV)}$.
+  Dividing by $z$ and letting $z\to0$ gives the derivative
+  $-\int_0^s e^{-(s-u)H_0}Ve^{-uH_0}\,du$, since the integrand is jointly continuous.
+  The product rule then gives $N_1$ as the two stated integrals times $Z(0)$, after the shift
+  $u\mapsto\tau+u$ in the first. Cyclicity of the trace gives $Z_1=-\beta Z(0)\langle V\rangle_0$.
+  Substituting into $G_1=(N_1-Z_1G_0)/Z_0$ with $G_0=-\langle A(\tau)B\rangle_0$ finishes the proof.
+\end{proof}
+
 \section{Positivity for the zero-dimensional quartic integral (C7, R6)}
 
 \begin{theorem}[Selection of the even quartic moment branch]
