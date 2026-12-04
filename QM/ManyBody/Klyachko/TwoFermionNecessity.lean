@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import ForMathlib.Algebra.MvPolynomial.SchubertVanishing
+import QM.ManyBody.Klyachko.SlaterTests
 import QM.ManyBody.Klyachko.TwoFermionCriterion
 import QM.ManyBody.Klyachko.TwoFermionMultiplicity
 
@@ -29,45 +29,6 @@ private lemma injective_label (d : ℕ) : Function.Injective (label (d := d)) :=
   unfold label at h
   split_ifs at h <;> omega
 
-/-- For at least one subword, every determinant above the Schubert cutoff has
-nonzero label sum. The integer labels can be chosen independently of the test. -/
-private lemma exists_subword_nonzero {d N : ℕ} (hNd : N ≤ d)
-    (o : Fin (d.choose N) ≃ DFT.Conf d N) (w : Equiv.Perm (Fin (d.choose N)))
-    (vw sw) (hw : IsReducedWord sw (w⁻¹ * Fin.revPerm))
-    (hc : schubertCoefficient o vw sw ≠ 0) :
-    ∃ q, q.Sublist vw ∧ ∀ k < w.symm ⟨0, Nat.choose_pos hNd⟩,
-      (∑ i ∈ (o k).val, label (wordPermutation q i)) ≠ 0 := by
-  let D := d.choose N
-  let first : Fin D := ⟨0, Nat.choose_pos hNd⟩
-  let last := first.rev
-  let top := ∏ k : Fin D, (X k : MvPolynomial (Fin D) ℤ) ^ (D - 1 - k.val)
-  let P := sw.foldr adjacentDividedDifference top
-  let F := bind₁ (fun k => ∑ i ∈ (o k).val, X i) P
-  let x (i : Fin d) := Polynomial.C (label i) * Polynomial.X
-  have hx : Function.Injective x := by
-    intro i j h
-    apply injective_label d
-    simpa [x, Polynomial.coeff_C_mul_X] using congrArg (fun p : Polynomial ℤ => p.coeff 1) h
-  obtain ⟨q, hq, hne⟩ := exists_sublist_eval_ne_zero Polynomial.C F vw x hx
-    (eval_line_ne_zero label _ hc)
-  refine ⟨q, hq, ?_⟩
-  intro k hk hz
-  have ht (i : Fin D) (hi : i < last) : (X i : MvPolynomial (Fin D) ℤ) ∣ top := by
-    have H : D - 1 - i.val ≠ 0 := by
-      have := last.isLt
-      change i.val < last.val at hi
-      omega
-    exact (dvd_pow_self _ H).trans (Finset.dvd_prod_of_mem _ (Finset.mem_univ _))
-  have hdvd : X k ∣ P := X_dvd_foldr_of_lt_last_image top last
-    (fun i => by change i.val ≤ D - (first.val + 1); dsimp [first]; omega) ht hw k
-    (by simpa [last, first] using hk)
-  obtain ⟨G, hG⟩ := hdvd
-  apply hne
-  change eval₂Hom Polynomial.C (x ∘ wordPermutation q) (bind₁ _ P) = 0
-  rw [eval₂Hom_bind₁, hG, map_mul, eval₂Hom_X', map_sum]
-  simp only [eval₂Hom_X', Function.comp_apply, x, ← Finset.sum_mul, ← map_sum, hz, map_zero,
-    zero_mul]
-
 private def prefixSum {d : ℕ} (f : Fin d → ℝ) (m : ℕ) :=
   ∑ i ∈ orbitalPrefix d m, f i
 
@@ -81,33 +42,14 @@ private lemma prefixSum_succ {d : ℕ} (f : Fin d → ℝ) (i : Fin d) :
 private lemma prefixSum_full {d : ℕ} (f : Fin d → ℝ) : prefixSum f d = ∑ i, f i := by
   simp [prefixSum, orbitalPrefix]
 
-private lemma subword_weight {d : ℕ} (a : Fin d → ℝ) (ha : Antitone a)
-    {l q : List (AdjacentPair d)} {v : Equiv.Perm (Fin d)}
-    (hr : IsReducedWord l v) (hq : q.Sublist l) (m : ℕ) :
-    prefixSum (a ∘ v.symm) m ≤ prefixSum (a ∘ (wordPermutation q).symm) m := by
-  let b (u : Equiv.Perm (Fin d)) (k : Fin d) : ℝ := if (u k).val < m then 1 else 0
-  have hs (u : Equiv.Perm (Fin d)) : ∑ i, b u i = (orbitalPrefix d m).card := by
-    rw [← Equiv.sum_comp u.symm (b u)]
-    simp [b, orbitalPrefix]
-  have hw (u : Equiv.Perm (Fin d)) : ∑ i, a i * b u i = prefixSum (a ∘ u.symm) m := by
-    rw [← Equiv.sum_comp u.symm (fun i => a i * b u i)]
-    simp [b, prefixSum, orbitalPrefix, Finset.sum_filter, mul_ite]
-  rw [← hw, ← hw]
-  apply test_le_of_prefix ha ((hs _).trans (hs _).symm)
-  intro j
-  simpa only [b, Finset.sum_boole, Nat.cast_le] using
-    (show (((Finset.Iic j).filter (fun k => (v k).val < m)).card : ℝ) ≤
-      (((Finset.Iic j).filter (fun k => (wordPermutation q k).val < m)).card : ℝ) by
-      exact_mod_cast subword_prefix_count hr hq j m)
-
 private lemma paired_prefix_bound {d : ℕ} (hNd : 2 ≤ d) (a : Fin d → ℝ) (ha : Antitone a)
     (o : Fin (d.choose 2) ≃ DFT.Conf d 2) (hb : StrictAnti fun k => ∑ i ∈ (o k).val, a i)
     (v : Equiv.Perm (Fin d)) (w : Equiv.Perm (Fin (d.choose 2))) (vw sw)
     (hv : IsReducedWord vw v) (hw : IsReducedWord sw (w⁻¹ * Fin.revPerm))
     (hc : schubertCoefficient o vw sw ≠ 0) (m : ℕ) (hm : 2 * m ≤ d) :
     prefixSum (a ∘ v.symm) (2 * m) ≤ m * ∑ i ∈ (o (w.symm ⟨0, Nat.choose_pos hNd⟩)).val, a i := by
-  obtain ⟨q, hq, hlabel⟩ := exists_subword_nonzero hNd o w vw sw hw hc
-  apply (subword_weight a ha hv hq _).trans
+  obtain ⟨q, hq, hlabel⟩ := exists_subword_nonzero hNd label (injective_label d) o w vw sw hw hc
+  apply (subword_prefixWeight_le a ha hv hq _).trans
   let u := wordPermutation q
   let cut := w.symm ⟨0, Nat.choose_pos hNd⟩
   let B := ∑ i ∈ (o cut).val, a i

@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-162 modules, 48560 lines.
+164 modules, 48811 lines.
 
 ### `QM/`
 
@@ -418,10 +418,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Klyachko.FiniteTests` | 224 | Finite rational generalized Pauli inequalities |
 | `QM.ManyBody.Klyachko.Flags` | 198 | Orbital flags and Klyachko inequalities |
 | `QM.ManyBody.Klyachko.FourModes` | 173 | Two fermions in four orbitals |
+| `QM.ManyBody.Klyachko.OneFermionCriterion` | 111 | Klyachko's criterion for one fermion |
+| `QM.ManyBody.Klyachko.SlaterTests` | 198 | Schubert tests for Slater determinant occupations |
 | `QM.ManyBody.Klyachko.ThreeModes` | 216 | Generalized Pauli constraints in three orbitals |
 | `QM.ManyBody.Klyachko.TwoFermionCriterion` | 219 | Klyachko sufficiency for two fermions in arbitrary dimension |
 | `QM.ManyBody.Klyachko.TwoFermionMultiplicity` | 119 | Even rank of positive spectral projections for a pure two-fermion state |
-| `QM.ManyBody.Klyachko.TwoFermionNecessity` | 234 | Necessity of all Schubert tests for two fermions |
+| `QM.ManyBody.Klyachko.TwoFermionNecessity` | 176 | Necessity of all Schubert tests for two fermions |
 | `QM.ManyBody.Klyachko.TwoFermions` | 102 | The odd-occupation inequality for two fermions |
 
 ### `QM/ManyBody/Torus/`
@@ -1265,4 +1267,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 177330 lines of Lean.
+Total: 177581 lines of Lean.

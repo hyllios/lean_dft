@@ -702,6 +702,46 @@ $(N,d)=(1,2)$.
   selected test. Theorem~\ref{thm:klyachko-two-fermions} gives sufficiency.
 \end{proof}
 
+\begin{theorem}[Schubert tests for Slater determinants]\label{thm:klyachko-slater}
+  \lean{QM.ManyBody.Klyachko.satisfiesKlyachko_slater,
+    QM.ManyBody.Klyachko.satisfiesKlyachko_slaterState}\leanok
+  \uses{def:klyachko-inequalities, def:slater-state}
+  For every $0\le N\le d$, the ordered spectrum consisting of $N$ ones and
+  $d-N$ zeros satisfies every generalized Pauli test. This applies to the
+  natural occupations of every unitarily rotated Slater determinant.
+\end{theorem}
+\begin{proof}\leanok
+  Number the orbitals from zero and let $A=\{0,\ldots,N-1\}$.
+  For $N>0$, assign orbital $i$ the integer $Ni-\sum_{j\in A}j$.
+  These labels are distinct and sum to zero on $A$. For $N=0$, use the
+  orbital indices as labels. For a test with nonzero coefficient, the
+  subword argument of Theorem~\ref{thm:klyachko-two-fermions-iff} yields a
+  permutation $u$ for which every determinant above the cutoff has nonzero
+  label sum. The determinant $u^{-1}A$ has label sum zero after permutation,
+  so its weight is at most the cutoff. The prefix inequality for the subword
+  bounds the weight of $v^{-1}A$ by that of $u^{-1}A$, proving the test.
+  The one-body matrix of a rotated Slater determinant is a projection of
+  trace $N$, so its sorted eigenvalues give precisely this occupation vector.
+\end{proof}
+
+\begin{theorem}[One-fermion equivalence in arbitrary dimension]\label{thm:klyachko-one-fermion}
+  \lean{QM.ManyBody.Klyachko.pureFermionCriterion_one_fermion}\leanok
+  \uses{thm:klyachko-slater}
+  In $d\ge1$ orbitals, a nonincreasing nonnegative vector of trace one passes
+  all Schubert tests if and only if it is the one-body spectrum of a pure
+  one-fermion state.
+\end{theorem}
+\begin{proof}\leanok
+  One-particle configurations are singletons. Give orbital $i$ weight
+  $d-1-i$ and take both permutations to be reversal. The orbital divided
+  differences for reversal send the staircase monomial to one. The determinant
+  word is empty and the selected determinant has weight zero. This test gives
+  $\sum_{i=0}^{d-1}i\,n_i\le0$. Nonnegativity and normalization force
+  $(1,0,\ldots,0)$, realized by occupying the first orbital. Conversely,
+  the one-body matrix of a normalized pure one-particle state has rank one,
+  so its spectrum satisfies Theorem~\ref{thm:klyachko-slater}.
+\end{proof}
+
 \section{Slater states and Wick's theorem}
 
 \begin{definition}[Slater states]\label{def:slater-state}
