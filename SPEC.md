@@ -21,13 +21,13 @@ bosonic frequencies, tail, both Matsubara sums) and an interacting 3-mode Fock-s
 
 | Module | Namespace | Imports (minimum) | Content |
 |---|---|---|---|
-| `QM/Finite/Matsubara.lean` | `QM` | `QM.Finite.KMS`, Mathlib's cotangent series | §2–§5 (M1–M7) |
+| `QM/Finite/Matsubara.lean` | `QM.Finite` | `QM.Finite.KMS`, Mathlib's cotangent series | §2–§5 (M1–M7) |
 | `QM/Green/Matsubara.lean` | `QM.Green` | `QM.Finite.Matsubara`, `QM.Green.GibbsState` | §6 (M8) |
 
 - `QM/Finite` must not import `QM/ManyBody` or `QM/Green` (`scripts/ci/check_layers.py`).
 - A pure-mathematics helper (e.g. the symmetric partial sums of `π cot πx`) may go to `ForMathlib`
   under its Mathlib namespace (for example `ForMathlib/Analysis/SpecialFunctions/Trigonometric/…`,
-  namespace `Complex`); the names in §5 must still exist in namespace `QM`.
+  namespace `Complex`); the names in §5 must still exist in namespace `QM.Finite`.
 - Register every new module in `QM.lean` (and `ForMathlib.lean`). `lake build` only builds modules
   reachable from these roots; the acceptance tests import `QM.Finite.Matsubara` and
   `QM.Green.Matsubara` and fail if the oleans are missing.
@@ -40,7 +40,7 @@ bosonic frequencies, tail, both Matsubara sums) and an interacting 3-mode Fock-s
 ## 2. Definitions (copy verbatim)
 
 The acceptance tests check these by `rfl`. Write them as plain `noncomputable def`s with exactly
-these bodies (no `irreducible_def`, no pattern matching), in namespace `QM`, with
+these bodies (no `irreducible_def`, no pattern matching), in namespace `QM.Finite`, with
 `variable {d : Type*} [Fintype d] [DecidableEq d]` as in `QM/Finite/KMS.lean`.
 
 ```lean
@@ -75,7 +75,7 @@ requires `ζ = ±1`; M4 and M5 only use `e^{iωβ} = ζ`.
 
 ## 3. Imaginary time, (anti)periodicity, frequencies (M1–M3)
 
-In namespace `QM`, `{K : Matrix d d ℂ}` implicit where it is not explicit below.
+In namespace `QM.Finite`, `{K : Matrix d d ℂ}` implicit where it is not explicit below.
 
 ```lean
 -- M1
@@ -189,7 +189,7 @@ Detailed balance `(p_k + p_l) f(Δ_kl) = p_l` (`f(Δ) = (e^{βΔ} + 1)⁻¹`) tu
 
 ## 6. Analytic continuation to the retarded Green's function (M8)
 
-In namespace `QM.Green` (file `QM/Green/Matsubara.lean`), `open QM.ManyBody`, `{M : ℕ}`:
+In namespace `QM.Green` (file `QM/Green/Matsubara.lean`), `open QM.Finite QM.ManyBody`, `{M : ℕ}`:
 
 ```lean
 -- M8
