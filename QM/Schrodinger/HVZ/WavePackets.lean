@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZEss
+import QM.Schrodinger.HVZ.Ess
 import ForMathlib.Analysis.RadialLaplacian
 import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 
@@ -19,7 +19,9 @@ translated, dilated wave packet for the escaping electron.
 * `integral_norm_packet_sq` and `laplacian_packet` give the packet norm and kinetic term.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Constants Filter Topology Metric
 open scoped InnerProductSpace Laplacian ComplexConjugate
@@ -102,7 +104,7 @@ lemma norm_sq_eq_integral (h : SpaceDHilbertSpace d) : ‖h‖ ^ 2 = ∫ x, ‖h
   exact Complex.ofReal_injective (by push_cast; exact h1)
 
 /-- **The Hamiltonian on Schwartz functions** is `-½Δf + V f` pointwise, in atomic units. -/
-lemma hamiltonian_schwartz_ae (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.hamiltonian_schwartz_ae (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
     (f : 𝓢(Space d, ℂ)) :
     (Q.hamiltonianOperator (Q.schwartzDom T hQ f) : Space d → ℂ) =ᵐ[volume]
       fun x => -(1 / 2 : ℂ) * (Δ (⇑f : Space d → ℂ)) x + (Q.potential x : ℂ) * f x := by
@@ -122,7 +124,7 @@ lemma hamiltonian_schwartz_ae (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = c
   simp
 
 /-- `‖H f‖ ≤ (3/2) ‖T f‖ + (κ²/2) ‖f‖` on Schwartz functions. -/
-lemma norm_hamiltonian_schwartz_le (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.norm_hamiltonian_schwartz_le (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
     ‖Q.hamiltonianOperator (Q.schwartzDom T hQ f)‖ ≤
       3 / 2 * ‖schwartzIncl volume (Q.kineticCLM f)‖ +
         sumKappa T Q ^ 2 / 2 * ‖schwartzIncl volume f‖ := by
@@ -139,7 +141,7 @@ lemma norm_hamiltonian_schwartz_le (hQ : Q.potential = coulombSum T) (f : 𝓢(S
   change _ + ‖Q.potentialOperator ⟨schwartzIncl volume f, _⟩‖ ≤ _
   linarith
 
-lemma schwartzDom_sub (hQ : Q.potential = coulombSum T) (f g : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.schwartzDom_sub (hQ : Q.potential = coulombSum T) (f g : 𝓢(Space d, ℂ)) :
     Q.schwartzDom T hQ (f - g) = Q.schwartzDom T hQ f - Q.schwartzDom T hQ g :=
   Subtype.ext (map_sub (schwartzIncl volume) f g)
 
@@ -587,4 +589,4 @@ lemma integral_kinDefect_le (k a : R3) {L : ℝ} (hL : 1 ≤ L) :
 
 end Packet
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

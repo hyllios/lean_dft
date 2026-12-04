@@ -3,9 +3,9 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZEnergy
-import QM.Schrodinger.HVZSplit
-import QM.Schrodinger.KatoRegularity
+import QM.Schrodinger.HVZ.Energy
+import QM.Schrodinger.HVZ.Split
+import QM.Schrodinger.Kato.Regularity
 
 /-!
 # The quadratic form on Schwartz functions and the IMS localisation formula (H2)
@@ -22,7 +22,9 @@ units, every Schwartz `f` is in the domain of the Hamiltonian, and
 * `ims_formula`.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Constants Filter Topology
 open scoped InnerProductSpace Laplacian LineDeriv
@@ -30,14 +32,14 @@ open scoped InnerProductSpace Laplacian LineDeriv
 variable {d : ℕ} (Q : SpaceDQuantumSystem d) {τ : Type*} [Fintype τ] (T : τ → CoulombTerm d)
 
 /-- Every Schwartz function is in the domain of the Hamiltonian with a Coulomb-sum potential. -/
-lemma mem_hamiltonian_domain_schwartz (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_hamiltonian_domain_schwartz (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
     schwartzIncl volume f ∈ Q.hamiltonianOperator.domain := by
   have hT : schwartzIncl volume f ∈ (kineticOperator (Q := Q)).domain := by
     rw [kineticOperator_domain]; exact ⟨_, rfl⟩
   exact ⟨hT, Q.kineticOperator_domain_le_potentialOperator_domain_sum T hQ hT⟩
 
 /-- A Schwartz function as an element of the domain of the Hamiltonian. -/
-noncomputable def schwartzDom (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.schwartzDom (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
     Q.hamiltonianOperator.domain :=
   ⟨schwartzIncl volume f, Q.mem_hamiltonian_domain_schwartz T hQ f⟩
 
@@ -82,7 +84,7 @@ lemma integrable_inner_schwartz (f g : 𝓢(Space d, ℂ)) :
     (Eventually.of_forall fun x => by simp only [bilinLeftCLM_apply]; rfl)
 
 /-- `Re ∫ conj f · T f = ½ Σ_b ∫ |∂_b f|²` for Schwartz `f`, in atomic units. -/
-lemma re_integral_conj_mul_kinetic (hm : Q.m = (ℏ : ℝ) ^ 2) (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.re_integral_conj_mul_kinetic (hm : Q.m = (ℏ : ℝ) ^ 2) (f : 𝓢(Space d, ℂ)) :
     (∫ x, (starRingEnd ℂ) (f x) * Q.kineticCLM f x).re = kinForm f := by
   have hpt : ∀ x, ((starRingEnd ℂ) (f x) * Q.kineticCLM f x).re =
       -(1 / 2) * ∑ b, inner ℝ (f x) (dB b (dB b f) x) := by
@@ -113,7 +115,7 @@ lemma re_integral_conj_mul_kinetic (hm : Q.m = (ℏ : ℝ) ^ 2) (f : 𝓢(Space 
 
 /-- **The quadratic form on Schwartz functions**: `Re⟨f, H f⟩ = ½ Σ_b ∫ |∂_b f|² + ∫ V |f|²` for a
 Coulomb-sum potential, in atomic units. -/
-theorem form_schwartz (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.form_schwartz (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
     (f : 𝓢(Space d, ℂ)) :
     (inner ℂ (schwartzIncl volume f) (Q.hamiltonianOperator (Q.schwartzDom T hQ f))).re =
       kinForm f + potForm Q.potential f := by
@@ -149,7 +151,7 @@ lemma integrable_norm_sq_schwartz (g : 𝓢(Space d, ℂ)) : Integrable fun x =>
   (memLp_two_iff_integrable_sq_norm (g.memLp 2).aestronglyMeasurable).mp (g.memLp 2)
 
 /-- `V |f|²` is integrable for a Coulomb-sum potential and Schwartz `f`. -/
-lemma integrable_potential_mul_sq (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.integrable_potential_mul_sq (hQ : Q.potential = coulombSum T) (f : 𝓢(Space d, ℂ)) :
     Integrable fun x => Q.potential x * ‖f x‖ ^ 2 := by
   have hV : MemLp ((Complex.ofReal ∘ coulombSum T) • ⇑(schwartzIncl volume f)) 2 volume :=
     memHS_coulombSum_smul T f
@@ -239,7 +241,7 @@ noncomputable def imsError (J : ι → Space d → ℝ) (f : 𝓢(Space d, ℂ))
 
 /-- **The IMS localisation formula** (H2): for `Σ_a J_a² = 1` with temperate growth,
 `Σ_a q(J_a f) = q(f) + ½ Σ_a ∫ |∇J_a|² |f|²` on Schwartz functions. -/
-theorem ims_formula (hQ : Q.potential = coulombSum T) (J : ι → Space d → ℝ)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.ims_formula (hQ : Q.potential = coulombSum T) (J : ι → Space d → ℝ)
     (hJ : ∀ a, (J a).HasTemperateGrowth) (hsum : ∀ x, ∑ a, J a x ^ 2 = 1) (f : 𝓢(Space d, ℂ)) :
     ∑ a, (kinForm (cutMul (J a) f) + potForm Q.potential (cutMul (J a) f)) =
       kinForm f + potForm Q.potential f + imsError J f := by
@@ -271,4 +273,4 @@ theorem ims_formula (hQ : Q.potential = coulombSum T) (J : ι → Space d → �
   rw [hpot, hkin]
   ring
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

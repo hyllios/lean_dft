@@ -17,13 +17,15 @@ hence `‖(c/|x|) f‖ ≤ a ‖T f‖ + c² K / (4a) ‖f‖` for every `a > 0`
 
 ## Main results
 
-* `SpaceDQuantumSystem.integral_norm_sq_div_norm_sq_le`: Hardy's inequality on `Space d`.
+* `QM.Schrodinger.integral_norm_sq_div_norm_sq_le`: Hardy's inequality on `Space d`.
 * `SpaceDQuantumSystem.sum_norm_deriv_sq_le`: `Σ_i ‖∂_i f‖² ≤ (2m/ℏ²) ‖f‖ ‖T f‖`.
 * `SpaceDQuantumSystem.integral_coulomb_sq_le`: `∫ |f|²/|x|² ≤ K ‖f‖ ‖T f‖`.
 * `SpaceDQuantumSystem.norm_coulomb_le`: `‖(c/|x|) f‖ ≤ a ‖T f‖ + c² K/(4a) ‖f‖` for every `a > 0`.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Complex Constants
 
@@ -56,12 +58,12 @@ theorem integral_norm_sq_div_norm_sq_le (hd : 3 ≤ d) (f : 𝓢(Space d, ℂ)) 
   simp_rw [norm_schwartzIncl_sq]
   exact h
 
-lemma schwartzIncl_mem_kineticOperator_domain (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.schwartzIncl_mem_kineticOperator_domain (f : 𝓢(Space d, ℂ)) :
     schwartzIncl volume f ∈ (kineticOperator (Q := Q)).domain := by
   rw [kineticOperator_domain]; exact ⟨f, rfl⟩
 
 /-- `Σ_i ‖∂_i f‖² ≤ (2m/ℏ²) ‖f‖ ‖T f‖`. -/
-theorem sum_norm_deriv_sq_le (f : 𝓢(Space d, ℂ)) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.sum_norm_deriv_sq_le (f : 𝓢(Space d, ℂ)) :
     ∑ i, ‖schwartzIncl volume (LineDeriv.lineDerivOp (Space.basis (d := d) i) f)‖ ^ 2 ≤
       2 * Q.m / (ℏ : ℝ) ^ 2 * (‖schwartzIncl volume f‖ *
         ‖kineticOperator (Q := Q) ⟨_, Q.schwartzIncl_mem_kineticOperator_domain f⟩‖) := by
@@ -80,13 +82,13 @@ theorem sum_norm_deriv_sq_le (f : 𝓢(Space d, ℂ)) :
   nlinarith
 
 /-- The constant `K = (2/(d-2))² · 2m/ℏ²`. -/
-noncomputable def coulombConst : ℝ := (2 / ((d : ℝ) - 2)) ^ 2 * (2 * Q.m / (ℏ : ℝ) ^ 2)
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.coulombConst : ℝ := (2 / ((d : ℝ) - 2)) ^ 2 * (2 * Q.m / (ℏ : ℝ) ^ 2)
 
-lemma coulombConst_nonneg : 0 ≤ Q.coulombConst := by
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.coulombConst_nonneg : 0 ≤ Q.coulombConst := by
   have := Q.m_pos; unfold coulombConst; positivity
 
 /-- **The Coulomb bound**: `∫ |f|²/|x|² ≤ K ‖f‖ ‖T f‖` on `Space d`, `d ≥ 3`. -/
-theorem integral_coulomb_sq_le (hd : 3 ≤ d) (f : 𝓢(Space d, ℂ)) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_coulomb_sq_le (hd : 3 ≤ d) (f : 𝓢(Space d, ℂ)) :
     ∫ x, ‖f x‖ ^ 2 / ‖x‖ ^ 2 ≤ Q.coulombConst * (‖schwartzIncl volume f‖ *
       ‖kineticOperator (Q := Q) ⟨_, Q.schwartzIncl_mem_kineticOperator_domain f⟩‖) := by
   refine (integral_norm_sq_div_norm_sq_le hd f).trans ?_
@@ -128,7 +130,7 @@ lemma memHS_coulomb_smul (hd : 3 ≤ d) (c : ℝ) (f : 𝓢(Space d, ℂ)) :
   have hi := (SchwartzMap.integrable_norm_sq_div_norm_sq_of_orthonormalBasis Space.basis hd
     f).const_mul (c ^ 2)
   refine hi.congr ?_
-  filter_upwards [SpaceDQuantumSystem.schwartzIncl_coe_ae f] with x hx
+  filter_upwards [QM.Schrodinger.schwartzIncl_coe_ae f] with x hx
   rw [norm_coulomb_smul_sq, hx]
 
 /-- `‖(c/|x|) f‖² = c² ∫ |f|²/|x|²`. -/
@@ -136,11 +138,11 @@ lemma norm_coulomb_sq_eq (hd : 3 ≤ d) (c : ℝ) (f : 𝓢(Space d, ℂ)) :
     ‖SpaceDHilbertSpace.mk (memHS_coulomb_smul hd c f)‖ ^ 2 = c ^ 2 * ∫ x, ‖f x‖ ^ 2 / ‖x‖ ^ 2 := by
   rw [norm_mk_sq, ← integral_const_mul]
   refine integral_congr_ae ?_
-  filter_upwards [SpaceDQuantumSystem.schwartzIncl_coe_ae f] with x hx
+  filter_upwards [QM.Schrodinger.schwartzIncl_coe_ae f] with x hx
   rw [norm_coulomb_smul_sq, hx]
 
 /-- `‖(c/|x|) f‖² ≤ c² K ‖f‖ ‖T f‖`. -/
-lemma norm_coulomb_sq_le (hd : 3 ≤ d) (c : ℝ) (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.norm_coulomb_sq_le (hd : 3 ≤ d) (c : ℝ) (f : 𝓢(Space d, ℂ)) :
     ‖SpaceDHilbertSpace.mk (memHS_coulomb_smul hd c f)‖ ^ 2 ≤ c ^ 2 * Q.coulombConst *
       (‖schwartzIncl volume f‖ *
         ‖kineticOperator (Q := Q) ⟨_, Q.schwartzIncl_mem_kineticOperator_domain f⟩‖) := by
@@ -149,7 +151,7 @@ lemma norm_coulomb_sq_le (hd : 3 ≤ d) (c : ℝ) (f : 𝓢(Space d, ℂ)) :
 
 /-- **The Coulomb potential is infinitesimally small with respect to the kinetic energy**: for every
 `a > 0`, `‖(c/|x|) f‖ ≤ a ‖T f‖ + c² K / (4a) ‖f‖`. -/
-theorem norm_coulomb_le (hd : 3 ≤ d) (c : ℝ) {a : ℝ} (ha : 0 < a) (f : 𝓢(Space d, ℂ)) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.norm_coulomb_le (hd : 3 ≤ d) (c : ℝ) {a : ℝ} (ha : 0 < a) (f : 𝓢(Space d, ℂ)) :
     ‖SpaceDHilbertSpace.mk (memHS_coulomb_smul hd c f)‖ ≤
       a * ‖kineticOperator (Q := Q) ⟨_, Q.schwartzIncl_mem_kineticOperator_domain f⟩‖ +
         c ^ 2 * Q.coulombConst / (4 * a) * ‖schwartzIncl volume f‖ := by
@@ -163,4 +165,4 @@ theorem norm_coulomb_le (hd : 3 ≤ d) (c : ℝ) {a : ℝ} (ha : 0 < a) (f : �
     field_simp; ring
   nlinarith [sq_nonneg (a * v - k / (4 * a) * u)]
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger

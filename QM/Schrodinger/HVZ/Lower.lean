@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZForm
+import QM.Schrodinger.HVZ.Form
 
 /-!
 # The variational HVZ lower bound (H3)
@@ -23,7 +23,9 @@ the fibers obey the `n`-electron variational bound. Hence
 * `form_ge_split`.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Constants Filter Topology
 open scoped InnerProductSpace
@@ -318,4 +320,4 @@ theorem form_ge_split (i : Fin (n + 1)) (φ : 𝓢(Space ((n + 1) * 3), ℂ)) :
   rw [integral_add hki hPint] at hfib
   linarith
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

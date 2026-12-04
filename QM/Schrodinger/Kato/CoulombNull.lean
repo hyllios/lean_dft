@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.JastrowCut
+import QM.Schrodinger.Kato.JastrowCut
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
@@ -18,9 +18,11 @@ Two measure-theoretic facts used in K2.2 of the Kato regularity proposal (`git s
 * `memLp_coulombSize_smul`: for a Schwartz `f`, `(Σ_q 1/r_q) f ∈ L²` (Hardy's inequality).
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 variable {N K : ℕ}
 
@@ -128,4 +130,4 @@ theorem memLp_coulombSize_smul (R : Fin K → R3) (Z : Fin K → ℝ)
   · exact memLp_inv_dist_smul_inl R Z q f
   · exact memLp_inv_dist_smul_inr R Z p f
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

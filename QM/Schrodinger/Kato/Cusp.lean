@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Schrodinger.Molecular
-import QM.Schrodinger.Cusp
+import QM.Schrodinger.Kato.HydrogenCusp
 import ForMathlib.Analysis.LaplacianCalculus
 
 /-!
@@ -32,6 +32,8 @@ carries the whole Coulomb singularity of a molecular eigenfunction: `ψ = e^F φ
 * `kato_nuclear_cusp`, `kato_electron_cusp`: Kato's cusp conditions from the factorisation
   (blueprint `thm:kato-cusp-factor`).
 -/
+
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
 
 open MeasureTheory Set Filter Topology Real Metric
 
@@ -73,7 +75,7 @@ theorem hasDerivWithinAt_sphericalAvg_exp_mul [Nontrivial E] (c : ℝ) {g : E �
 
 end ForMathlib
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 open ForMathlib
 
@@ -551,4 +553,4 @@ theorem jastrow_gauge (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K → 
   · intro h
     linear_combination exp (jastrow R Z x) * h
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

@@ -4,15 +4,15 @@ Plan: \texttt{docs/proposals/hvz-ground-state-2026-12.md}. Molecular Hamiltonian
 atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatorname{Re}\langle\psi,H_N\psi\rangle$.
 
 \begin{definition}[Variational energy (H1)]\label{def:form-energy}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.molecule, QuantumMechanics.SpaceDQuantumSystem.formEnergy,
-    QuantumMechanics.SpaceDQuantumSystem.molEnergy, QuantumMechanics.SpaceDQuantumSystem.formEnergy_mul_le}\leanok
+  \lean{QM.Schrodinger.HVZ.molecule, QuantumMechanics.SpaceDQuantumSystem.formEnergy,
+    QM.Schrodinger.HVZ.molEnergy, QM.Schrodinger.HVZ.formEnergy_mul_le}\leanok
   $E_N=\inf\{q_N(\psi):\psi\in D(\bar H_N),\ \|\psi\|=1\}$, so that $E_N\|\psi\|^2\le q_N(\psi)$ on the domain.
 \end{definition}
 
 \begin{lemma}[Splitting off one electron]\label{lem:hvz-split}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.splitEquiv,
-    QuantumMechanics.SpaceDQuantumSystem.measurePreserving_splitPos,
-    QuantumMechanics.SpaceDQuantumSystem.molecularPotential_splitPos}\leanok
+  \lean{QM.Schrodinger.HVZ.splitEquiv,
+    QM.Schrodinger.HVZ.measurePreserving_splitPos,
+    QM.Schrodinger.HVZ.molecularPotential_splitPos}\leanok
   \uses{def:form-energy}
   $\mathbb R^3\times\mathbb R^{3(N-1)}\to\mathbb R^{3N}$, placing electron $i$ at $r$, is a volume-preserving linear
   isometry, and $V_N(r,z)=V_{N-1}(z)-\sum_kZ_k/|r-R_k|+\sum_j1/|r-z_j|$.
@@ -32,8 +32,8 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{lemma}[Removing one electron, fibrewise]\label{lem:hvz-fibre}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.form_ge_molEnergy,
-    QuantumMechanics.SpaceDQuantumSystem.form_ge_split}\leanok
+  \lean{QM.Schrodinger.HVZ.form_ge_molEnergy,
+    QM.Schrodinger.HVZ.form_ge_split}\leanok
   \uses{lem:hvz-split, lem:ims}
   For Schwartz $\varphi$, $E_{N-1}\|\varphi\|^2+\int\bigl(-\sum_kZ_k/|x_i-R_k|\bigr)|\varphi|^2\le q_N(\varphi)$.
 \end{lemma}
@@ -67,8 +67,8 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{theorem}[Variational HVZ lower bound (H3)]\label{thm:hvz-lower}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.partJ, QuantumMechanics.SpaceDQuantumSystem.sum_partJ_sq,
-    QuantumMechanics.SpaceDQuantumSystem.hvz_lower_bound}\leanok
+  \lean{QM.Schrodinger.HVZ.partJ, QM.Schrodinger.HVZ.sum_partJ_sq,
+    QM.Schrodinger.HVZ.hvz_lower_bound}\leanok
   \uses{lem:ims, lem:hvz-fibre}
   For every $\varepsilon>0$ there is a smooth compactly supported $J_0$ with $0\le J_0\le1$ such that for every
   Schwartz $\psi$, $q_N(\psi)\ge q_N(J_0\psi)+E_{N-1}\int(1-J_0^2)|\psi|^2-\varepsilon\|\psi\|^2$.
@@ -82,8 +82,8 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{theorem}[HVZ, lower inclusion (F1)]\label{thm:hvz-f1}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.isSelfAdjoint_molecule,
-    QuantumMechanics.SpaceDQuantumSystem.essSpectrum_subset_Ici}\leanok
+  \lean{QM.Schrodinger.HVZ.isSelfAdjoint_molecule,
+    QM.Schrodinger.HVZ.essSpectrum_subset_Ici}\leanok
   \uses{thm:hvz-lower, lem:local-compact}
   $\sigma_{\mathrm{ess}}(\bar H_N)\subseteq[E_{N-1},\infty)$, with $\sigma_{\mathrm{ess}}$ defined by singular sequences.
 \end{theorem}
@@ -93,7 +93,7 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{theorem}[Existence of a ground state (H5)]\label{thm:ground-state}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.exists_ground_state}\leanok
+  \lean{QM.Schrodinger.HVZ.exists_ground_state}\leanok
   \uses{thm:hvz-f1, lem:bottom-spectrum}
   If $E_N<E_{N-1}$, there is a normalised $\psi\in D(\bar H_N)$ with $\bar H_N\psi=E_N\psi$.
 \end{theorem}
@@ -103,9 +103,9 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{theorem}[Zhislin's theorem (H6)]\label{thm:zhislin}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.molEnergy_succ_lt_of_minimizer,
-    QuantumMechanics.SpaceDQuantumSystem.molEnergy_one_lt_zero,
-    QuantumMechanics.SpaceDQuantumSystem.zhislin}\leanok
+  \lean{QM.Schrodinger.HVZ.molEnergy_succ_lt_of_minimizer,
+    QM.Schrodinger.HVZ.molEnergy_one_lt_zero,
+    QM.Schrodinger.HVZ.zhislin}\leanok
   \uses{lem:hvz-split, lem:ims, thm:ground-state}
   If $\sum_kZ_k>N-1$, then $E_N<E_{N-1}$.
 \end{theorem}
@@ -117,8 +117,8 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{theorem}[Ground states of molecules (H7)]\label{thm:molecule-ground-state}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state,
-    QuantumMechanics.SpaceDQuantumSystem.molecule_ground_state_density}\leanok
+  \lean{QM.Schrodinger.HVZ.molecule_ground_state,
+    QM.Schrodinger.HVZ.molecule_ground_state_density}\leanok
   \uses{thm:zhislin, thm:ground-state, thm:steiner-cusp, lem:density-diff}
   A molecule with $N$ electrons and $\sum_kZ_k>N-1$ has a normalised ground state with eigenvalue $E_N$. For distinct
   nuclei its density is continuous, differentiable off the nuclei, integrates to $N$ and satisfies Steiner's cusp at
@@ -129,8 +129,8 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{theorem}[HVZ, upper inclusion (F2)]\label{thm:hvz-f2}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.exists_weyl_vector,
-    QuantumMechanics.SpaceDQuantumSystem.hvz_upper}\leanok
+  \lean{QM.Schrodinger.HVZ.exists_weyl_vector,
+    QM.Schrodinger.HVZ.hvz_upper}\leanok
   \uses{lem:hvz-split, lem:bottom-spectrum}
   $[E_{N-1},\infty)\subseteq\sigma_{\mathrm{ess}}(\bar H_N)$.
 \end{theorem}
@@ -141,7 +141,7 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{proof}
 
 \begin{theorem}[The HVZ theorem (F3)]\label{thm:hvz}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.hvz}\leanok
+  \lean{QM.Schrodinger.HVZ.hvz}\leanok
   \uses{thm:hvz-f1, thm:hvz-f2}
   For the molecular Hamiltonian with $N\ge1$ electrons and fixed nuclei, without symmetry constraint,
   $\sigma_{\mathrm{ess}}(\bar H_N)=[E_{N-1},\infty)$.

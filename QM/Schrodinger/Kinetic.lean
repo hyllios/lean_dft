@@ -30,7 +30,9 @@ For a particle of mass `m` in `ℝ^d`, Physlib's `kineticOperator` is `T = (2m)�
 * `inner_kineticOperator_eq_sum`, `kineticOperator_nonneg`: `⟨ψ, Tψ⟩ = (2m)⁻¹ Σ_i ‖p_i ψ‖² ≥ 0`.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Complex Constants
 open scoped FourierTransform
@@ -40,10 +42,10 @@ variable {d : ℕ} (Q : SpaceDQuantumSystem d)
 /-! ### The symbol -/
 
 /-- The symbol of the kinetic energy, `k(ξ) = (2πℏ)² ‖ξ‖² / 2m`. -/
-noncomputable def kineticSymbol (ξ : Space d) : ℂ :=
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSymbol (ξ : Space d) : ℂ :=
   (((2 * Real.pi * ℏ) ^ 2 / (2 * Q.m) * ‖ξ‖ ^ 2 : ℝ) : ℂ)
 
-lemma kineticSymbol_hasTemperateGrowth : Q.kineticSymbol.HasTemperateGrowth := by
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSymbol_hasTemperateGrowth : Q.kineticSymbol.HasTemperateGrowth := by
   unfold kineticSymbol; fun_prop
 
 /-- The symbol of `p_i`, `2πℏ ξ_i`. -/
@@ -90,7 +92,7 @@ lemma sum_momentumSymbol_sq (ξ : Space d) :
   push_cast; ring
 
 /-- `𝓕 (T f) = k · 𝓕 f` for Schwartz `f`. -/
-lemma fourier_kineticCLM (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.fourier_kineticCLM (f : 𝓢(Space d, ℂ)) :
     𝓕 (Q.kineticCLM f) = smulLeftCLM ℂ Q.kineticSymbol (𝓕 f) := by
   have h1 : Q.kineticCLM f = ((2 * Q.m)⁻¹ : ℝ) • ∑ i, 𝐩 i (𝐩 i f) := by
     simp [kineticCLM, dotProduct]
@@ -109,13 +111,13 @@ lemma fourier_kineticCLM (f : 𝓢(Space d, ℂ)) :
 /-! ### The self-adjoint realization `𝓕⁻¹ M_k 𝓕` -/
 
 /-- The self-adjoint kinetic operator `𝓕⁻¹ M_k 𝓕`, with maximal domain. -/
-noncomputable def kineticSA : SpaceDHilbertSpace d →ₗ.[ℂ] SpaceDHilbertSpace d :=
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA : SpaceDHilbertSpace d →ₗ.[ℂ] SpaceDHilbertSpace d :=
   (𝓜 volume Q.kineticSymbol).unitaryConj (fourierUnitary d).symm
 
-lemma kineticSymbol_continuous : Continuous Q.kineticSymbol := by
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSymbol_continuous : Continuous Q.kineticSymbol := by
   unfold kineticSymbol; fun_prop
 
-lemma kineticSA_isSelfAdjoint : IsSelfAdjoint Q.kineticSA :=
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_isSelfAdjoint : IsSelfAdjoint Q.kineticSA :=
   LinearPMap.unitaryConj_isSelfAdjoint _ <|
     mulOperator_isSelfAdjoint_ofReal Q.kineticSymbol_continuous.aestronglyMeasurable
       (by funext ξ; simp only [Function.comp_apply, kineticSymbol, Complex.conj_ofReal])
@@ -124,7 +126,7 @@ lemma schwartzIncl_coe_ae (g : 𝓢(Space d, ℂ)) :
     (schwartzIncl volume g : Space d → ℂ) =ᵐ[volume] g :=
   coeFn_toLp g 2 volume
 
-lemma mem_mulOperator_domain_schwartz (g : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_mulOperator_domain_schwartz (g : 𝓢(Space d, ℂ)) :
     schwartzIncl volume g ∈ (𝓜 volume Q.kineticSymbol).domain := by
   rw [mem_mulOperator_domain_iff]
   refine (memHS_coe (ψ := schwartzIncl volume (smulLeftCLM ℂ Q.kineticSymbol g))).ae_eq ?_
@@ -132,7 +134,7 @@ lemma mem_mulOperator_domain_schwartz (g : 𝓢(Space d, ℂ)) :
     with ξ h1 h2
   rw [h2, Pi.smul_apply', h1, smulLeftCLM_apply_apply Q.kineticSymbol_hasTemperateGrowth]
 
-lemma mulOperator_schwartz (g : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mulOperator_schwartz (g : 𝓢(Space d, ℂ)) :
     𝓜 volume Q.kineticSymbol ⟨schwartzIncl volume g, Q.mem_mulOperator_domain_schwartz g⟩ =
       schwartzIncl volume (smulLeftCLM ℂ Q.kineticSymbol g) := by
   rw [SpaceDHilbertSpace.ext_iff]
@@ -141,14 +143,14 @@ lemma mulOperator_schwartz (g : 𝓢(Space d, ℂ)) :
     schwartzIncl_coe_ae g, schwartzIncl_coe_ae (smulLeftCLM ℂ Q.kineticSymbol g)] with ξ h0 h1 h2
   rw [h0, h2, Pi.smul_apply', h1, smulLeftCLM_apply_apply Q.kineticSymbol_hasTemperateGrowth]
 
-lemma mem_kineticSA_domain_schwartz (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_kineticSA_domain_schwartz (f : 𝓢(Space d, ℂ)) :
     schwartzIncl volume f ∈ Q.kineticSA.domain := by
   change _ ∈ ((𝓜 volume Q.kineticSymbol).unitaryConj (fourierUnitary d).symm).domain
   rw [mem_unitaryConj_domain_iff, LinearIsometryEquiv.symm_symm, fourierUnitary_apply,
     schwartzIncl_fourier_eq]
   exact Q.mem_mulOperator_domain_schwartz _
 
-lemma kineticSA_schwartz (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_schwartz (f : 𝓢(Space d, ℂ)) :
     Q.kineticSA ⟨schwartzIncl volume f, Q.mem_kineticSA_domain_schwartz f⟩ =
       schwartzIncl volume (Q.kineticCLM f) := by
   refine (unitaryConj_apply (fourierUnitary d).symm (𝓜 volume Q.kineticSymbol)
@@ -161,11 +163,11 @@ lemma kineticSA_schwartz (f : 𝓢(Space d, ℂ)) :
 
 /-! ### `T ⊆ 𝓕⁻¹ M_k 𝓕` -/
 
-lemma kineticOperator_domain : (kineticOperator (Q := Q)).domain = SchwartzSubmodule d := by
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_domain : (kineticOperator (Q := Q)).domain = SchwartzSubmodule d := by
   rw [kineticOperator_eq]
   exact momentumSqOperator_domain_eq
 
-lemma kineticOperator_schwartz (f : 𝓢(Space d, ℂ)) (hf : schwartzIncl volume f ∈
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_schwartz (f : 𝓢(Space d, ℂ)) (hf : schwartzIncl volume f ∈
     (kineticOperator (Q := Q)).domain) :
     kineticOperator (Q := Q) ⟨schwartzIncl volume f, hf⟩ =
       schwartzIncl volume (Q.kineticCLM f) := by
@@ -188,7 +190,7 @@ lemma kineticOperator_schwartz (f : 𝓢(Space d, ℂ)) (hf : schwartzIncl volum
   rfl
 
 /-- `T ⊆ 𝓕⁻¹ M_k 𝓕`. -/
-lemma kineticOperator_le_kineticSA : kineticOperator (Q := Q) ≤ Q.kineticSA := by
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_le_kineticSA : kineticOperator (Q := Q) ≤ Q.kineticSA := by
   refine ⟨fun x hx => ?_, fun x y hxy => ?_⟩
   · rw [kineticOperator_domain] at hx
     obtain ⟨f, rfl⟩ := hx
@@ -216,7 +218,7 @@ lemma norm_invWeight_le (ξ : Space d) : ‖invWeight ξ‖ ≤ 1 := by
   rw [invWeight_eq, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
   exact inv_le_one_of_one_le₀ (by nlinarith [norm_nonneg ξ])
 
-lemma norm_kineticSymbol_mul_invWeight_le (ξ : Space d) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.norm_kineticSymbol_mul_invWeight_le (ξ : Space d) :
     ‖Q.kineticSymbol ξ * invWeight ξ‖ ≤ (2 * Real.pi * ℏ) ^ 2 / (2 * Q.m) := by
   have hc : 0 ≤ (2 * Real.pi * ℏ) ^ 2 / (2 * Q.m) := by have := Q.m_pos; positivity
   rw [kineticSymbol, invWeight_eq, ← Complex.ofReal_inv, ← Complex.ofReal_mul, Complex.norm_real,
@@ -229,18 +231,18 @@ lemma invWeight_mul_weight' (ξ : Space d) : invWeight ξ * ((1 + ‖ξ‖ ^ 2 :
   rw [invWeight_eq, inv_mul_cancel₀]
   exact_mod_cast (by positivity : (0 : ℝ) < 1 + ‖ξ‖ ^ 2).ne'
 
-lemma mem_mulOperator_of_mem_kineticSA {χ : SpaceDHilbertSpace d} (hχ : χ ∈ Q.kineticSA.domain) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_mulOperator_of_mem_kineticSA {χ : SpaceDHilbertSpace d} (hχ : χ ∈ Q.kineticSA.domain) :
     fourierUnitary d χ ∈ (𝓜 volume Q.kineticSymbol).domain := by
   have := (mem_unitaryConj_domain_iff (fourierUnitary d).symm (𝓜 volume Q.kineticSymbol)).mp hχ
   rwa [LinearIsometryEquiv.symm_symm] at this
 
-lemma kineticSA_apply (χ : Q.kineticSA.domain) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_apply (χ : Q.kineticSA.domain) :
     Q.kineticSA χ = (fourierUnitary d).symm
       (𝓜 volume Q.kineticSymbol ⟨fourierUnitary d χ, Q.mem_mulOperator_of_mem_kineticSA χ.2⟩) :=
   unitaryConj_apply (fourierUnitary d).symm (𝓜 volume Q.kineticSymbol) χ
 
 /-- If `𝓕 χ = (1 + ‖ξ‖²)⁻¹ y`, then `‖K χ‖ ≤ (2πℏ)²/2m ‖y‖`. -/
-lemma norm_kineticSA_le (χ : Q.kineticSA.domain) {y : SpaceDHilbertSpace d}
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.norm_kineticSA_le (χ : Q.kineticSA.domain) {y : SpaceDHilbertSpace d}
     (h : (fourierUnitary d (χ : SpaceDHilbertSpace d) : Space d → ℂ) =ᵐ[volume]
       invWeight (d := d) • ⇑y) :
     ‖Q.kineticSA χ‖ ≤ (2 * Real.pi * ℏ) ^ 2 / (2 * Q.m) * ‖y‖ := by
@@ -266,7 +268,7 @@ noncomputable def weight (ξ : Space d) : ℂ := ((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ
 lemma invWeight_mul_weight (ξ : Space d) : invWeight ξ * weight ξ = 1 := invWeight_mul_weight' ξ
 
 /-- If `k a ∈ L²` for `a ∈ L²`, then `(1 + ‖ξ‖²) a ∈ L²`. -/
-lemma memHS_weight_smul (a : SpaceDHilbertSpace d) (hK : MemHS (Q.kineticSymbol • ⇑a) volume) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.memHS_weight_smul (a : SpaceDHilbertSpace d) (hK : MemHS (Q.kineticSymbol • ⇑a) volume) :
     MemHS (weight (d := d) • ⇑a) volume := by
   set c : ℂ := ((2 * Q.m / (2 * Real.pi * ℏ) ^ 2 : ℝ) : ℂ)
   have hcc : ∀ ξ, c * Q.kineticSymbol ξ = ((‖ξ‖ ^ 2 : ℝ) : ℂ) := by
@@ -286,7 +288,7 @@ lemma memHS_weight_smul (a : SpaceDHilbertSpace d) (hK : MemHS (Q.kineticSymbol 
 open Filter Topology in
 /-- **Schwartz functions are a core**: every `φ` in the domain of `K = 𝓕⁻¹ M_k 𝓕` is the limit of
 Schwartz functions `g_n` with `T g_n → K φ`. -/
-lemma exists_schwartz_tendsto (φ : Q.kineticSA.domain) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.exists_schwartz_tendsto (φ : Q.kineticSA.domain) :
     ∃ g : ℕ → 𝓢(Space d, ℂ), Tendsto (fun n => schwartzIncl volume (g n)) atTop (𝓝 φ) ∧
       Tendsto (fun n => schwartzIncl volume (Q.kineticCLM (g n))) atTop (𝓝 (Q.kineticSA φ)) := by
   set u := fourierUnitary d
@@ -331,12 +333,12 @@ lemma exists_schwartz_tendsto (φ : Q.kineticSA.domain) :
 
 /-! ### Essential self-adjointness -/
 
-lemma kineticOperator_isClosable : (kineticOperator (Q := Q)).IsClosable :=
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_isClosable : (kineticOperator (Q := Q)).IsClosable :=
   Q.kineticSA_isSelfAdjoint.isClosed.isClosable.leIsClosable Q.kineticOperator_le_kineticSA
 
 open Filter Topology in
 /-- **The closure of `T` is `𝓕⁻¹ M_k 𝓕`.** -/
-theorem kineticOperator_closure_eq : (kineticOperator (Q := Q)).closure = Q.kineticSA := by
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_closure_eq : (kineticOperator (Q := Q)).closure = Q.kineticSA := by
   have hcl := Q.kineticSA_isSelfAdjoint.isClosed
   refine le_antisymm ?_ ?_
   · exact hcl.closure_eq ▸ hcl.isClosable.closure_mono Q.kineticOperator_le_kineticSA
@@ -354,7 +356,7 @@ theorem kineticOperator_closure_eq : (kineticOperator (Q := Q)).closure = Q.kine
     exact (mem_graph_iff _).mpr ⟨⟨_, hn⟩, rfl, Q.kineticOperator_schwartz (g n) hn⟩
 
 /-- **The kinetic energy is essentially self-adjoint** on the Schwartz functions. -/
-theorem kineticOperator_isEssentiallySelfAdjoint :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_isEssentiallySelfAdjoint :
     (kineticOperator (Q := Q)).IsEssentiallySelfAdjoint := by
   rw [isEssentiallySelfAdjoint_def, kineticOperator_closure_eq]
   exact Q.kineticSA_isSelfAdjoint
@@ -389,7 +391,7 @@ lemma sobolev_weight_eq :
   funext x; simp [weight]
 
 /-- **The domain of `𝓕⁻¹ M_k 𝓕` is the Sobolev space `H²`.** -/
-theorem kineticSA_domain : Q.kineticSA.domain = SobolevSubmodule d 2 := by
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSA_domain : Q.kineticSA.domain = SobolevSubmodule d 2 := by
   ext ψ
   have hdom : ψ ∈ Q.kineticSA.domain ↔ MemHS (Q.kineticSymbol • ⇑(fourierUnitary d ψ)) volume :=
     ⟨Q.mem_mulOperator_of_mem_kineticSA, fun h =>
@@ -440,13 +442,13 @@ theorem kineticSA_domain : Q.kineticSA.domain = SobolevSubmodule d 2 := by
     exact le_abs_self _
 
 /-- The domain of the closure of the kinetic energy is `H²`. -/
-theorem kineticOperator_closure_domain :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_closure_domain :
     (kineticOperator (Q := Q)).closure.domain = SobolevSubmodule d 2 := by
   rw [kineticOperator_closure_eq, kineticSA_domain]
 
 /-! ### The quadratic form -/
 
-lemma kineticCLM_eq_sum (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticCLM_eq_sum (f : 𝓢(Space d, ℂ)) :
     Q.kineticCLM f = ((2 * Q.m)⁻¹ : ℝ) • ∑ i, 𝐩 i (𝐩 i f) := by
   simp [kineticCLM, dotProduct]
 
@@ -459,7 +461,7 @@ lemma norm_schwartzIncl_momentumCLM (i : Fin d) (f : 𝓢(Space d, ℂ)) :
 
 /-- `⟨f, T f⟩ = (2m)⁻¹ Σ_i ‖p_i f‖² = ℏ²/2m Σ_i ‖∂_i f‖²` for Schwartz `f`
 (see `norm_schwartzIncl_momentumCLM`). -/
-theorem inner_kineticOperator_eq_sum (f : 𝓢(Space d, ℂ))
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.inner_kineticOperator_eq_sum (f : 𝓢(Space d, ℂ))
     (hf : schwartzIncl volume f ∈ (kineticOperator (Q := Q)).domain) :
     inner ℂ (schwartzIncl volume f) (kineticOperator (Q := Q) ⟨schwartzIncl volume f, hf⟩) =
       (((2 * Q.m)⁻¹ * ∑ i, ‖schwartzIncl volume (𝐩 i f)‖ ^ 2 : ℝ) : ℂ) := by
@@ -477,7 +479,7 @@ theorem inner_kineticOperator_eq_sum (f : 𝓢(Space d, ℂ))
   rfl
 
 /-- **The kinetic energy is nonnegative**: `re ⟨ψ, T ψ⟩ ≥ 0`. -/
-theorem kineticOperator_nonneg (ψ : (kineticOperator (Q := Q)).domain) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_nonneg (ψ : (kineticOperator (Q := Q)).domain) :
     0 ≤ (inner ℂ (ψ : SpaceDHilbertSpace d) (kineticOperator (Q := Q) ψ)).re := by
   have hψ : (ψ : SpaceDHilbertSpace d) ∈ SchwartzSubmodule d := by
     rw [← kineticOperator_domain (Q := Q)]; exact ψ.2
@@ -487,4 +489,4 @@ theorem kineticOperator_nonneg (ψ : (kineticOperator (Q := Q)).domain) :
   have := Q.m_pos
   positivity
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger

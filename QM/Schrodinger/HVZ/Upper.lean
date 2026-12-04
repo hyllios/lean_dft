@@ -3,12 +3,12 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZWavePackets
+import QM.Schrodinger.HVZ.WavePackets
 
 /-!
 # The HVZ theorem, upper inclusion (F2)
 
-`QM.Schrodinger.HVZWavePackets` supplies the compact approximants and one-electron packets.
+`QM.Schrodinger.HVZ.WavePackets` supplies the compact approximants and one-electron packets.
 This module combines them into Weyl vectors and proves the upper inclusion.
 
 Stage F2 of `docs/proposals/hvz-ground-state-2026-12.md`. For the molecule with `n + 1` electrons
@@ -33,7 +33,9 @@ so they are weakly null.
 * `hvz_upper`: **`[E_n, ∞) ⊆ σ_ess(H̄_{n+1})`**.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Constants Filter Topology Metric
 open scoped InnerProductSpace Laplacian ComplexConjugate
@@ -467,4 +469,4 @@ theorem hvz_upper (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam) :
 
 end Main
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

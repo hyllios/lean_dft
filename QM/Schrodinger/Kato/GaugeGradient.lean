@@ -3,8 +3,8 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.KatoRegularity
-import QM.Schrodinger.CoulombNull
+import QM.Schrodinger.Kato.Regularity
+import QM.Schrodinger.Kato.CoulombNull
 
 /-!
 # Weak gradient of the Jastrow-gauged eigenfunction
@@ -18,7 +18,9 @@ cut-off Jastrow factor to test its weak derivative.
 * `integral_gauge_fderiv` identifies the weak gradient after removing the regularization.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.Kato
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace Complex Constants Filter Topology
 open scoped FourierTransform InnerProductSpace Laplacian Convolution ComplexConjugate
@@ -62,7 +64,7 @@ variable {τ : Type*} [Fintype τ] (T : τ → CoulombTerm d)
 
 /-- **The eigenvalue equation for `u = P ∘ ψ`**: `∫ (-½Δg + V g) u = E ∫ g u` for real
 Schwartz `g`. -/
-theorem integral_eigen_part (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_eigen_part (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
     {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψ⟩ = (E : ℂ) • ψ) (P : PartMap)
     (g : 𝓢(Space d, ℝ)) :
@@ -76,7 +78,7 @@ theorem integral_eigen_part (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = cou
 
 /-- **Integration by parts for `u = P ∘ ψ`**: `∫ (∂_w g) u = -∫ g (P ∘ ∂_w ψ)` for real
 Schwartz `g`, with `∂_w ψ = sobolevGrad`. -/
-theorem integral_fderiv_mul_part {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticSA.domain)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_fderiv_mul_part {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticSA.domain)
     (P : PartMap) (w : Space d) (g : 𝓢(Space d, ℝ)) :
     ∫ x, fderiv ℝ (⇑g) x w * P.P (ψ x) = -∫ x, g x * P.P (Q.sobolevGrad hψ w x) := by
   set gc := SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM g
@@ -186,7 +188,7 @@ noncomputable def gPart (P : PartMap) (ψ : SpaceDHilbertSpace d) (x : Space d) 
   P.P (ψ x)
 
 /-- The weak gradient of `u`, `Σ_i P(∂_i ψ) e_i`. -/
-noncomputable def gGrad (x : Space d) : Space d :=
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.gGrad (x : Space d) : Space d :=
   ∑ i, P.P (Q.sobolevGrad hψ (Space.basis i) x) • Space.basis i
 
 lemma memLp_gPart : MemLp (gPart P ψ) 2 volume := P.P.comp_memLp' (Lp.memLp ψ)
@@ -195,7 +197,7 @@ lemma memLp_smul_const {f : Space d → ℝ} (hf : MemLp f 2 volume) (c : Space 
     MemLp (fun x => f x • c) 2 volume :=
   (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) c).comp_memLp' hf
 
-lemma memLp_gGrad : MemLp (Q.gGrad hψ P) 2 volume := by
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.memLp_gGrad : MemLp (Q.gGrad hψ P) 2 volume := by
   have h : ∀ i, MemLp (fun x => P.P (Q.sobolevGrad hψ (Space.basis i) x) • Space.basis i) 2
       volume := fun i => memLp_smul_const (P.P.comp_memLp' (Lp.memLp _)) _
   have := memLp_finsetSum' Finset.univ fun i _ => h i
@@ -210,7 +212,7 @@ lemma memLp_fderiv_schwartz (g : 𝓢(Space d, ℝ)) (v : Space d) :
       (Eventually.of_forall fun x => lineDerivOp_apply_eq_fderiv v g x))
     (Eventually.of_forall fun x => by rw [lineDerivOp_apply_eq_fderiv])
 
-lemma inner_gGrad (x w : Space d) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.inner_gGrad (x w : Space d) :
     ⟪Q.gGrad hψ P x, w⟫_ℝ =
       ∑ i, P.P (Q.sobolevGrad hψ (Space.basis i) x) * ⟪Space.basis i, w⟫_ℝ := by
   simp [gGrad, sum_inner, inner_smul_left]
@@ -221,7 +223,7 @@ lemma fderiv_apply_eq_sum (g : Space d → ℝ) (x w : Space d) :
   simp [map_sum, map_smul]
 
 /-- **Integration by parts in any direction**: `∫ (∂_w g) u = -∫ g ⟪∇u, w⟫`. -/
-theorem integral_fderiv_mul_gPart (w : Space d) (g : 𝓢(Space d, ℝ)) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_fderiv_mul_gPart (w : Space d) (g : 𝓢(Space d, ℝ)) :
     ∫ x, fderiv ℝ (⇑g) x w * gPart P ψ x = -∫ x, g x * ⟪Q.gGrad hψ P x, w⟫_ℝ := by
   have hu := memLp_gPart (ψ := ψ) P
   have hG : ∀ i, MemLp (fun x => P.P (Q.sobolevGrad hψ (Space.basis i) x)) 2 volume :=
@@ -295,7 +297,7 @@ lemma memLp_laplacian_schwartz (g : 𝓢(Space d, ℝ)) :
 /-! ### `-½Δ + λ` on complex Schwartz functions via real and imaginary parts -/
 
 /-- In atomic units, `(-½Δ + λ) η = (-½Δ + λ) Re η + i (-½Δ + λ) Im η`. -/
-lemma besselOp_apply_eq_re_im (hm : Q.m = (ℏ : ℝ) ^ 2) (lam : ℝ) (η : 𝓢(Space d, ℂ))
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.besselOp_apply_eq_re_im (hm : Q.m = (ℏ : ℝ) ^ 2) (lam : ℝ) (η : 𝓢(Space d, ℂ))
     (x : Space d) :
     ForMathlib.besselOp lam η x =
       ((-(1 / 2) * (Δ (⇑(SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.reCLM η) : Space d → ℝ)) x +
@@ -338,7 +340,7 @@ lemma fderiv_exp_neg_jastrowReg_apply {ε : ℝ} (hε : 0 < ε) (x w : Space (N 
 
 /-- **The weak gradient at level `ε`**: for smooth compactly supported `ζ`,
 `∫ e^{-F_ε} u ∂_w ζ = -∫ ζ e^{-F_ε} (⟪∇u, w⟫ - u ∂_w F_ε)`. -/
-theorem integral_gauge_eps_fderiv {ε : ℝ} (hε : 0 < ε) {ζ : Space (N * 3) → ℝ}
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_gauge_eps_fderiv {ε : ℝ} (hε : 0 < ε) {ζ : Space (N * 3) → ℝ}
     (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ) (hζc : HasCompactSupport ζ) (w : Space (N * 3)) :
     ∫ x, Real.exp (-jastrowReg R Z ε x) * gPart P ψ x * fderiv ℝ ζ x w =
       -∫ x, ζ x * (Real.exp (-jastrowReg R Z ε x) *
@@ -454,7 +456,7 @@ lemma fderiv_eq_inner_gradient (f : Space (N * 3) → ℝ) (x w : Space (N * 3))
 
 /-- **The weak gradient of `φ = e^{-F_c} u`**: for smooth compactly supported `ζ`,
 `∫ φ ∂_w ζ = -∫ ζ e^{-F_c} (⟪∇u, w⟫ - u ⟪∇F_c, w⟫)`. -/
-theorem integral_gauge_fderiv {ζ : Space (N * 3) → ℝ} (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_gauge_fderiv {ζ : Space (N * 3) → ℝ} (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ)
     (hζc : HasCompactSupport ζ) (w : Space (N * 3)) :
     ∫ x, Real.exp (-jastrowCut R Z x) * gPart P ψ x * fderiv ℝ ζ x w =
       -∫ x, ζ x * (Real.exp (-jastrowCut R Z x) *
@@ -550,4 +552,4 @@ theorem integral_gauge_fderiv {ζ : Space (N * 3) → ℝ} (hζ : ContDiff ℝ (
 
 end Gauge
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

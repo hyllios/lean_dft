@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.KatoCusp
+import QM.Schrodinger.Kato.Cusp
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-!
@@ -22,9 +22,11 @@ cut-off factor `F_c`, which is bounded and Lipschitz, and `F_c - F` is smooth. R
 * `RTerm`, `termSum`: a sum of radial profiles of `‖P x - v‖`, with its gradient and Laplacian.
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology Real Metric InnerProductSpace Laplacian
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 /-! ### The cut-off and the profiles -/
 
@@ -284,9 +286,6 @@ lemma exists_lipschitz_regProfile :
     exact sq_le_sq.mp (by nlinarith [hu2, hw2, huw])
 
 /-! ### Sums of radial terms -/
-
-/-- Three-dimensional space. -/
-abbrev R3 := EuclideanSpace ℝ (Fin 3)
 
 /-- A radial Coulomb-type term `a g(‖P x - v‖)` on `Space n`, with `‖P† w‖² = λ ‖w‖²`. -/
 structure RTerm (n : ℕ) where
@@ -653,4 +652,4 @@ theorem exists_abs_half_laplacian_jastrowCut_sub_le (R : Fin K → R3) (Z : Fin 
         have := mul_nonneg (abs_nonneg (molTerms R Z q).coef) (molTerms R Z q).lam_nonneg
         nlinarith [hC0]
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

@@ -5,12 +5,12 @@ Authors: Miguel A. L. Marques
 -/
 import ForMathlib.Analysis.Sobolev.BesselRegularity
 import ForMathlib.Analysis.LaplacianCalculus
-import QM.Schrodinger.KatoGaugeGradient
+import QM.Schrodinger.Kato.GaugeGradient
 
 /-!
 # The weak gauge equation (K2.2)
 
-The first-order identities are in `QM.Schrodinger.KatoGaugeGradient`. This module proves
+The first-order identities are in `QM.Schrodinger.Kato.GaugeGradient`. This module proves
 the weak second-order equation and applies Bessel regularity.
 
 Stage K2.2 of the Kato regularity proposal (`git show
@@ -37,7 +37,9 @@ compute with test functions, and let `ε → 0⁺` by dominated convergence.
   gradient Hölder continuous of every order `α < 1` (K5).
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.Kato
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace Complex Constants Filter Topology
 open scoped FourierTransform InnerProductSpace Laplacian Convolution ComplexConjugate
@@ -77,7 +79,7 @@ lemma laplacian_exp_neg_jastrowReg {ε : ℝ} (hε : 0 < ε) (x : Space (N * 3))
   ring
 
 /-- `Σ_i ∂_i F · P(∂_i ψ) = ⟪∇F, ∇u⟫`. -/
-lemma sum_fderiv_mul_gGrad (f : Space (N * 3) → ℝ) (x : Space (N * 3)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.sum_fderiv_mul_gGrad (f : Space (N * 3) → ℝ) (x : Space (N * 3)) :
     ∑ i, fderiv ℝ f x (Space.basis i) * P.P (Q.sobolevGrad hψ (Space.basis i) x) =
       ⟪gradient f x, Q.gGrad hψ P x⟫_ℝ := by
   rw [real_inner_comm, inner_gGrad]
@@ -132,7 +134,7 @@ lemma integrable_coulombWeight (g : 𝓢(Space (N * 3), ℝ)) {h : Space (N * 3)
 /-- **The weak gauge equation at level `ε`**: for real Schwartz `g`,
 `∫ (-½Δg + λg) e^{-F_ε} u = ∫ g e^{-F_ε} ((E + λ - V) u + ⟪∇F_ε, ∇u⟫ - ½ ‖∇F_ε‖² u
 + ½ ΔF_ε u)`. -/
-theorem integral_gauge_eps_eq (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_gauge_eps_eq (hm : Q.m = (ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) (lam : ℝ) {ε : ℝ} (hε : 0 < ε)
@@ -327,7 +329,7 @@ theorem integral_gauge_eps_eq (hm : Q.m = (ℏ : ℝ) ^ 2)
 /-- **The weak gauge equation**: for real Schwartz `g`,
 `∫ (-½Δg + λg) e^{-F_c} u = ∫ g e^{-F_c} ((E + λ - V) u + ⟪∇F_c, ∇u⟫ - ½ ‖∇F_c‖² u
 + ½ ΔF_c u)`. -/
-theorem integral_gauge_eq (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_gauge_eq (hm : Q.m = (ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) (lam : ℝ)
@@ -503,11 +505,11 @@ noncomputable def gaugePhi (x : Space (N * 3)) : ℝ :=
   Real.exp (-jastrowCut R Z x) * gPart P ψ x
 
 /-- `v = e^{-F_c} (∇u - u ∇F_c)`, the weak gradient of `φ`. -/
-noncomputable def gaugeV (x : Space (N * 3)) : Space (N * 3) :=
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.gaugeV (x : Space (N * 3)) : Space (N * 3) :=
   Real.exp (-jastrowCut R Z x) • (Q.gGrad hψ P x - gPart P ψ x • gradient (jastrowCut R Z) x)
 
 /-- The source `f₀ = e^{-F_c} ((E + λ - V) u + ⟪∇F_c, ∇u⟫ - ½ ‖∇F_c‖² u + ½ ΔF_c u)`. -/
-noncomputable def gaugeSource (E lam : ℝ) (x : Space (N * 3)) : ℝ :=
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.gaugeSource (E lam : ℝ) (x : Space (N * 3)) : ℝ :=
   Real.exp (-jastrowCut R Z x) * ((E + lam - Q.potential x) * gPart P ψ x +
     ⟪gradient (jastrowCut R Z) x, Q.gGrad hψ P x⟫_ℝ -
     (1 / 2) * ‖gradient (jastrowCut R Z) x‖ ^ 2 * gPart P ψ x +
@@ -547,7 +549,7 @@ lemma memLp_gaugePhi : MemLp (gaugePhi R Z P (ψ := ψ)) 2 volume := by
   simp only [gaugePhi, norm_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
   exact mul_le_mul_of_nonneg_right (exp_neg_jastrowCut_le R Z x) (abs_nonneg _)
 
-lemma memLp_gaugeV : MemLp (Q.gaugeV R Z hψ P) 2 volume := by
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.memLp_gaugeV : MemLp (Q.gaugeV R Z hψ P) 2 volume := by
   obtain ⟨Cg, hCg⟩ := exists_bound_gradient_jastrowCut (N := N) R Z
   have hu := memLp_gPart (ψ := ψ) P
   have hD := Q.memLp_gGrad hψ P
@@ -572,7 +574,7 @@ lemma memLp_gaugeV : MemLp (Q.gaugeV R Z hψ P) 2 volume := by
     _ = ‖eB * (‖Q.gGrad hψ P x‖ + |Cg| * ‖gPart P ψ x‖)‖ :=
         (Real.norm_of_nonneg hrhs).symm
 
-lemma gaugeSource_eq (E lam : ℝ) (x : Space (N * 3)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.gaugeSource_eq (E lam : ℝ) (x : Space (N * 3)) :
     Q.gaugeSource R Z hψ P E lam x = ⟪gradient (jastrowCut R Z) x, Q.gaugeV R Z hψ P x⟫_ℝ +
       (E + lam + (1 / 2) * ‖gradient (jastrowCut R Z) x‖ ^ 2 +
         ((1 / 2) * (Δ (jastrowCut R Z) : Space (N * 3) → ℝ) x - Q.potential x)) *
@@ -581,7 +583,7 @@ lemma gaugeSource_eq (E lam : ℝ) (x : Space (N * 3)) :
     real_inner_self_eq_norm_sq]
   ring
 
-lemma aestronglyMeasurable_gaugeSource
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.aestronglyMeasurable_gaugeSource
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (E lam : ℝ) : AEStronglyMeasurable (Q.gaugeSource R Z hψ P E lam) volume := by
   have hVm : Measurable Q.potential := by
@@ -596,7 +598,7 @@ lemma aestronglyMeasurable_gaugeSource
       ((aestronglyMeasurable_const.mul hL).mul hu))
 
 /-- **The source is bounded by the data**, `|f₀| ≤ A (|φ| + ‖v‖)` a.e. -/
-lemma exists_ae_abs_gaugeSource_le
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.exists_ae_abs_gaugeSource_le
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (E lam : ℝ) : ∃ A, ∀ᵐ x, ‖Q.gaugeSource R Z hψ P E lam x‖ ≤
       A * (‖gaugePhi R Z P (ψ := ψ) x‖ + ‖Q.gaugeV R Z hψ P x‖) := by
@@ -640,7 +642,7 @@ lemma exists_ae_abs_gaugeSource_le
         have : 0 ≤ |E| + |lam| + (1 / 2) * Cg ^ 2 + |Cb| := by positivity
         nlinarith
 
-lemma memLp_gaugeSource
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.memLp_gaugeSource
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (E lam : ℝ) : MemLp (Q.gaugeSource R Z hψ P E lam) 2 volume := by
   obtain ⟨A, hA⟩ := Q.exists_ae_abs_gaugeSource_le R Z hψ P hQ E lam
@@ -651,7 +653,7 @@ lemma memLp_gaugeSource
   exact hx.trans ((le_abs_self _).trans (Real.norm_eq_abs _).symm.le)
 
 /-- **Weak gradient of `φ`** in the form used by `ForMathlib.bessel_regularity`. -/
-theorem integral_gaugePhi_fderiv {ζ : Space (N * 3) → ℝ} (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_gaugePhi_fderiv {ζ : Space (N * 3) → ℝ} (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ)
     (hζc : HasCompactSupport ζ) (w : Space (N * 3)) :
     ∫ x, gaugePhi R Z P (ψ := ψ) x * fderiv ℝ ζ x w =
       -∫ x, ζ x * ⟪Q.gaugeV R Z hψ P x, w⟫_ℝ := by
@@ -661,7 +663,7 @@ theorem integral_gaugePhi_fderiv {ζ : Space (N * 3) → ℝ} (hζ : ContDiff �
   simp only [gaugeV, real_inner_smul_left, inner_sub_left]
 
 /-- **The weak equation** `(-½Δ + λ) φ = f₀`, tested against complex Schwartz functions. -/
-theorem integral_besselOp_gaugePhi (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_besselOp_gaugePhi (hm : Q.m = (ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) (lam : ℝ)
@@ -715,7 +717,7 @@ section Final
 variable {N K : ℕ} (Q : SpaceDQuantumSystem (N * 3)) (R : Fin K → R3) (Z : Fin K → ℝ)
   {ψ : SpaceDHilbertSpace (N * 3)} (P : PartMap)
 
-lemma mem_kineticSA_domain_of_closure
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_kineticSA_domain_of_closure
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) : ψ ∈ Q.kineticSA.domain := by
   rw [Q.kineticSA_domain]
@@ -723,7 +725,7 @@ lemma mem_kineticSA_domain_of_closure
 
 /-- **K3.3, integral representation.** The gauged eigenfunction `φ = e^{-F_c} (P ∘ ψ)` and its
 weak gradient `v` are Bessel potentials `φ = f₀ ⋆ G_λ`, `v = f₀ ⋆ ∇G_λ` of the source `f₀`. -/
-theorem gauge_ae_eq_conv (hN : 1 ≤ N) (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.gauge_ae_eq_conv (hN : 1 ≤ N) (hm : Q.m = (ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψ : ψ ∈ Q.kineticSA.domain) (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) {lam : ℝ} (hlam : 0 < lam) :
@@ -754,7 +756,7 @@ theorem gauge_ae_eq_conv (hN : 1 ≤ N) (hm : Q.m = (ℏ : ℝ) ^ 2)
 /-- **K3.3/K5.** For an eigenfunction `ψ` of the molecular Hamiltonian (atomic units) and
 `P = Re` or `Im`, the gauged function `e^{-F_c} (P ∘ ψ)` has a `C¹` representative whose
 gradient is Hölder continuous of every order `α < 1`. -/
-theorem exists_contDiff_gaugePhi (hN : 1 ≤ N) (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.exists_contDiff_gaugePhi (hN : 1 ≤ N) (hm : Q.m = (ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -777,4 +779,4 @@ theorem exists_contDiff_gaugePhi (hN : 1 ≤ N) (hm : Q.m = (ℏ : ℝ) ^ 2)
 
 end Final
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

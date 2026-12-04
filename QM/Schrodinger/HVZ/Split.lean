@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.DensityMarginal
+import QM.Schrodinger.Kato.DensityMarginal
 
 /-!
 # Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}`
@@ -23,9 +23,11 @@ molecular potential splits as the `n`-electron potential plus the interactions o
 * `molecularPotential_splitPos`.
 -/
 
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.HVZ
 
 variable {N : ℕ}
 
@@ -224,4 +226,4 @@ theorem molecularPotential_splitPos {K : ℕ} (R : Fin K → R3) (Z : Fin K → 
   simp only [pos_splitPos_self, pos_splitPos_succAbove]
   ring
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZLower
+import QM.Schrodinger.HVZ.Lower
 
 /-!
 # The geometric partition of unity and the variational HVZ lower bound (H3)
@@ -23,7 +23,9 @@ variational HVZ lower bound
 * `hvz_lower_bound`.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap Filter Topology Set Real
 
@@ -479,4 +481,4 @@ theorem hvz_lower_bound (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
   change qf (cutMul (partJ R₀ ∅) ψ) + _ - _ ≤ qf ψ
   nlinarith
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

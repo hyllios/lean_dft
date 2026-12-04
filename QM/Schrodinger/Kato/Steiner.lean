@@ -3,8 +3,8 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.KatoLocal
-import QM.Schrodinger.DensityMarginal
+import QM.Schrodinger.Kato.Local
+import QM.Schrodinger.Kato.DensityMarginal
 
 /-!
 # Steiner's density cusp for eigenfunctions (K6.1)
@@ -26,9 +26,11 @@ The same representative has a density that is differentiable off the nuclei (D1)
 * `steiner_density`.
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 open ForMathlib
 
@@ -60,7 +62,7 @@ lemma localBound_of_bound {φ : Space (N * 3) → ℝ} (hφ : ContDiff ℝ 1 φ)
 
 /-- The real and imaginary parts of an eigenfunction, gauged, satisfy `LocalBound` with common
 constants, and `cutState` of them is a representative of `ψ`. -/
-lemma exists_localBound_pair (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.exists_localBound_pair (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -91,7 +93,7 @@ lemma exists_localBound_pair (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 
 molecular Hamiltonian in atomic units, with distinct nuclei, has a continuous representative `ψ̃`
 whose one-electron density `ρ(r) = Σ_i ∫ |ψ̃(r, y)|² dy` is finite and continuous, with
 `ρ̄_{R_k}'(0⁺) = -2 Z_k ρ(R_k)` at every nucleus `k`. -/
-theorem steiner_cusp (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.steiner_cusp (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hR : Function.Injective R) (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -108,7 +110,7 @@ theorem steiner_cusp (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
 /-- **The density of an eigenfunction** (blueprint `thm:steiner-cusp`, `lem:density-diff`). The
 representative of `steiner_cusp` also has a density that is differentiable at every point other
 than a nucleus (D1) and satisfies `∫ ρ = N ∫ |ψ|²`. -/
-theorem steiner_density (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.steiner_density (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hR : Function.Injective R) (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -129,4 +131,4 @@ theorem steiner_density (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     fun r hr₀ => differentiableAt_oneDensity_core hc hC hr hi hr₀, ?_, hcusp⟩
   rw [integral_oneDensity (hψ2.congr hsq), integral_congr_ae hsq.symm]
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

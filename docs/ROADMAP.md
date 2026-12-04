@@ -21,7 +21,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | # | Item | Next action |
 |---|---|---|
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
-| 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Ground-state density](../QM/Schrodinger/HVZGround.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
+| 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Ground-state density](../QM/Schrodinger/HVZ/Ground.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
 | 3 | **In parallel** | F1 tier 1 in Lean; offer E3 to Physlib; min–max for E4. [HVZ plan](proposals/hvz-ground-state-2026-12.md) |
 
 ## Open work by track

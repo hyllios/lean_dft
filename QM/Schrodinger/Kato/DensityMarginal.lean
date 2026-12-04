@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.DensityCusp
+import QM.Schrodinger.Kato.DensityCusp
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
@@ -21,9 +21,11 @@ The map `(r, y) ↦ embedPos i r y` is a linear isometry `ℝ³ × ℝ^{3N-3} �
 * `integral_mul_oneDensity`, `integral_oneDensity`.
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 variable {N : ℕ}
 
@@ -148,4 +150,4 @@ theorem integral_oneDensity {ψt : Space (N * 3) → ℂ} (hψ : Integrable fun 
   simp only [one_mul, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
   exact h
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

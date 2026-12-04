@@ -7,7 +7,7 @@
 %   ForMathlib/Analysis/SphericalAverage.lean   sphericalAvg, sphericalAvg_zero, hasDerivWithinAt_sphericalAvg_zero,
 %                                               sphericalAvg_laplacian (A6.3 only)
 %   ForMathlib/Analysis/ODE/RadialCusp.lean     radial_cusp
-%   QM/Schrodinger/Cusp.lean                    hydrogen-like sanity theorem, cusp_of_schrodinger
+%   QM/Schrodinger/Kato/HydrogenCusp.lean                    hydrogen-like sanity theorem, cusp_of_schrodinger
 
 Near a Coulomb centre a wavefunction cannot be smooth. Its spherical average has a kink whose slope is fixed by the
 charge. The mechanism is one-dimensional. The radial equation has a $1/r$ term, and multiplying by $r$ and letting
@@ -59,7 +59,7 @@ theorem for $N$-electron eigenfunctions (Tier~3 in the roadmap) is not proposed 
 \end{proof}
 
 \begin{theorem}[Hydrogen-like atoms satisfy the cusp condition]\label{thm:cusp-hydrogen}
-  \lean{ForMathlib.laplacian_comp_norm, QuantumMechanics.Cusp.hydrogen_eigen, QuantumMechanics.Cusp.hasDerivWithinAt_sphericalAvg_hydrogen, QuantumMechanics.Cusp.not_differentiableAt_hydrogen, QuantumMechanics.Cusp.integral_exp_neg_mul_norm, QuantumMechanics.Cusp.integral_hydrogenDensity, QuantumMechanics.Cusp.hasDerivWithinAt_sphericalAvg_hydrogenDensity}\leanok
+  \lean{ForMathlib.laplacian_comp_norm, QM.Schrodinger.Kato.hydrogen_eigen, QM.Schrodinger.Kato.hasDerivWithinAt_sphericalAvg_hydrogen, QM.Schrodinger.Kato.not_differentiableAt_hydrogen, QM.Schrodinger.Kato.integral_exp_neg_mul_norm, QM.Schrodinger.Kato.integral_hydrogenDensity, QM.Schrodinger.Kato.hasDerivWithinAt_sphericalAvg_hydrogenDensity}\leanok
   \uses{thm:radial-cusp, lem:avg-flat}
   Let $Z\neq0$ and $\psi(x)=e^{-Z|x|}$ on $\mathbb R^3$. Then $\psi$ is smooth on $\mathbb R^3\setminus\{0\}$ and
   satisfies $-\frac12\Delta\psi-\frac Z{|x|}\psi=-\frac{Z^2}2\psi$ there. Its spherical average about $0$ is
@@ -69,7 +69,7 @@ theorem for $N$-electron eigenfunctions (Tier~3 in the roadmap) is not proposed 
 \end{theorem}
 
 \begin{theorem}[Cusp condition at a Coulomb centre]\label{thm:cusp-3d}
-  \lean{ForMathlib.contDiffOn_sphericalAvg, ForMathlib.sphericalAvg_laplacian, ForMathlib.continuousWithinAt_sphericalAvg_zero, QuantumMechanics.Cusp.continuousOn_laplacian, QuantumMechanics.Cusp.cusp_of_schrodinger}\leanok
+  \lean{ForMathlib.contDiffOn_sphericalAvg, ForMathlib.sphericalAvg_laplacian, ForMathlib.continuousWithinAt_sphericalAvg_zero, QM.Schrodinger.Kato.continuousOn_laplacian, QM.Schrodinger.Kato.cusp_of_schrodinger}\leanok
   % cusp_of_schrodinger; needs sphericalAvg_laplacian: (Δψ)‾ = ψ̄'' + (2/r) ψ̄' for ψ ∈ C² on a punctured ball.
   \uses{def:spherical-avg, thm:radial-cusp}
   Let $a>0$, $\mu,q\in\mathbb R$ and $x_0\in\mathbb R^3$. Let $\psi$ be continuous on the ball $B_a(x_0)$ and twice
@@ -99,7 +99,7 @@ theorem for $N$-electron eigenfunctions (Tier~3 in the roadmap) is not proposed 
 % H = -Δ + Σ e_i/r the sphere average has (∂φ̄/∂r)_{r=0} = ½ e_i φ, except on a set of lower dimension), the
 % electron pair in the coordinate 2^{-1/2}(r_1 - r_2) (p. 160), the example e^{-r_1-r_2} (eq. (2.16), p. 160).
 % Steiner, J. Chem. Phys. 39 (1963) 2365, eq. (1) restates (2.13); his corollary is the density cusp.
-% Planned Lean file: QM/Schrodinger/KatoCusp.lean.
+% Planned Lean file: QM/Schrodinger/Kato/Cusp.lean.
 
 Throughout, $N$ electrons move in the field of distinct nuclei $R_1,\dots,R_K$ with charges $Z_k>0$. The potential is
 $V(x)=-\sum_{i,k}Z_k|x_i-R_k|^{-1}+\sum_{i<j}|x_i-x_j|^{-1}$ on $\mathbb R^{3N}$, and $\Sigma$ is the set where some
@@ -108,12 +108,12 @@ follows Fournais, Hoffmann-Ostenhof and S{\o}rensen. A universal factor $e^F$ ca
 remaining factor solves an equation without a singular potential.
 
 \begin{definition}[Jastrow factor]\label{def:jastrow}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.jastrow}\leanok
+  \lean{QM.Schrodinger.Kato.jastrow}\leanok
   $F(x)=-\sum_{i=1}^N\sum_{k=1}^KZ_k|x_i-R_k|+\frac12\sum_{1\le i<j\le N}|x_i-x_j|$.
 \end{definition}
 
 \begin{lemma}[The Jastrow factor inverts the Coulomb potential]\label{lem:jastrow-laplacian}
-  \lean{ForMathlib.laplacian_norm_clm_sub, QuantumMechanics.SpaceDQuantumSystem.contDiffAt_jastrow, QuantumMechanics.SpaceDQuantumSystem.norm_gradient_jastrow_le, QuantumMechanics.SpaceDQuantumSystem.laplacian_jastrow}\leanok
+  \lean{ForMathlib.laplacian_norm_clm_sub, QM.Schrodinger.Kato.contDiffAt_jastrow, QM.Schrodinger.Kato.norm_gradient_jastrow_le, QM.Schrodinger.Kato.laplacian_jastrow}\leanok
   \uses{def:jastrow}
   $F$ is smooth on $\mathbb R^{3N}\setminus\Sigma$, $|\nabla F|$ is bounded there, and $\frac12\Delta F=V$ there.
 \end{lemma}
@@ -123,7 +123,7 @@ remaining factor solves an equation without a singular potential.
 \end{proof}
 
 \begin{theorem}[The factor $e^F$ removes the Coulomb singularity]\label{thm:jastrow-gauge}
-  \lean{ForMathlib.laplacian_mul, ForMathlib.laplacian_exp_comp, QuantumMechanics.SpaceDQuantumSystem.jastrow_gauge}\leanok
+  \lean{ForMathlib.laplacian_mul, ForMathlib.laplacian_exp_comp, QM.Schrodinger.Kato.jastrow_gauge}\leanok
   \uses{lem:jastrow-laplacian}
   Let $\Omega\subseteq\mathbb R^{3N}\setminus\Sigma$ be open, and let $\psi=e^F\varphi$ with $\varphi$ of class $C^2$ on
   $\Omega$. Then $-\frac12\Delta\psi+V\psi=E\psi$ on $\Omega$ if and only if
@@ -132,7 +132,7 @@ remaining factor solves an equation without a singular potential.
 \end{theorem}
 
 \begin{theorem}[Kato's cusp conditions from the factorisation]\label{thm:kato-cusp-factor}
-  \lean{ForMathlib.hasDerivWithinAt_sphericalAvg_exp_mul, QuantumMechanics.SpaceDQuantumSystem.cusp_of_split, QuantumMechanics.SpaceDQuantumSystem.kato_nuclear_cusp, QuantumMechanics.SpaceDQuantumSystem.kato_electron_cusp}\leanok
+  \lean{ForMathlib.hasDerivWithinAt_sphericalAvg_exp_mul, QM.Schrodinger.Kato.cusp_of_split, QM.Schrodinger.Kato.kato_nuclear_cusp, QM.Schrodinger.Kato.kato_electron_cusp}\leanok
   \uses{def:jastrow, lem:avg-flat}
   Let $X$ be a two-particle coalescence point, and let $\psi=e^F\varphi$ near $X$ with $\varphi$ continuous near $X$
   and differentiable at $X$.
@@ -176,9 +176,9 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
 % 8f005a9:docs/proposals/kato-regularity-2026-11.md), approved by Miguel 2026-11-30.
 
 \begin{definition}[Cut-off and regularised Jastrow factors (K1.0)]\label{def:jastrow-cut}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.cutoff, QuantumMechanics.SpaceDQuantumSystem.cutProfile,
-    QuantumMechanics.SpaceDQuantumSystem.regProfile, QuantumMechanics.SpaceDQuantumSystem.molTerms,
-    QuantumMechanics.SpaceDQuantumSystem.jastrowCut, QuantumMechanics.SpaceDQuantumSystem.jastrowReg}\leanok
+  \lean{QM.Schrodinger.Kato.cutoff, QM.Schrodinger.Kato.cutProfile,
+    QM.Schrodinger.Kato.regProfile, QM.Schrodinger.Kato.molTerms,
+    QM.Schrodinger.Kato.jastrowCut, QM.Schrodinger.Kato.jastrowReg}\leanok
   \uses{def:jastrow}
   Let $\chi$ be smooth, equal to $1$ on $(-\infty,1]$ and to $0$ on $[2,\infty)$, and let $c(s)=s\chi(s)$. The cut-off
   factor $F_c$ is $F$ with every $|y|$ replaced by $c(|y|)$. For $\varepsilon>0$ the regularised factor $F_\varepsilon$
@@ -186,15 +186,15 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
 \end{definition}
 
 \begin{lemma}[Properties of $F_c$ and $F_\varepsilon$ (K1.1, K1.2)]\label{lem:jastrow-cut}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.contDiff_jastrowCut_sub,
-    QuantumMechanics.SpaceDQuantumSystem.abs_jastrowCut_le,
-    QuantumMechanics.SpaceDQuantumSystem.exists_bound_gradient_jastrowCut,
-    QuantumMechanics.SpaceDQuantumSystem.exists_abs_half_laplacian_jastrowCut_sub_le,
-    QuantumMechanics.SpaceDQuantumSystem.contDiff_jastrowReg,
-    QuantumMechanics.SpaceDQuantumSystem.exists_abs_jastrowReg_sub_le,
-    QuantumMechanics.SpaceDQuantumSystem.tendsto_gradient_jastrowReg,
-    QuantumMechanics.SpaceDQuantumSystem.tendsto_laplacian_jastrowReg,
-    QuantumMechanics.SpaceDQuantumSystem.exists_abs_laplacian_jastrowReg_le}\leanok
+  \lean{QM.Schrodinger.Kato.contDiff_jastrowCut_sub,
+    QM.Schrodinger.Kato.abs_jastrowCut_le,
+    QM.Schrodinger.Kato.exists_bound_gradient_jastrowCut,
+    QM.Schrodinger.Kato.exists_abs_half_laplacian_jastrowCut_sub_le,
+    QM.Schrodinger.Kato.contDiff_jastrowReg,
+    QM.Schrodinger.Kato.exists_abs_jastrowReg_sub_le,
+    QM.Schrodinger.Kato.tendsto_gradient_jastrowReg,
+    QM.Schrodinger.Kato.tendsto_laplacian_jastrowReg,
+    QM.Schrodinger.Kato.exists_abs_laplacian_jastrowReg_le}\leanok
   \uses{def:jastrow-cut, lem:jastrow-laplacian}
   $F_c-F$ is smooth, $F_c$ is bounded, and $|\nabla F_c|$ and $|\nabla F_\varepsilon|$ are bounded uniformly in
   $\varepsilon$. Off $\Sigma$, $\frac12\Delta F_c-V$ is bounded. $F_\varepsilon$ is smooth, $|F_\varepsilon-F_c|\le
@@ -283,8 +283,8 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
 \end{proof}
 
 \begin{lemma}[The coalescence set is null; Hardy integrability (K2.2 inputs)]\label{lem:coulomb-null}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.ae_regPt_molTerms,
-    QuantumMechanics.SpaceDQuantumSystem.memLp_coulombSize_smul}\leanok
+  \lean{QM.Schrodinger.Kato.ae_regPt_molTerms,
+    QM.Schrodinger.Kato.memLp_coulombSize_smul}\leanok
   \uses{def:jastrow-cut, thm:hardy}
   $\Sigma$ has measure zero, and $(\sum_q 1/r_q)\,f\in L^2$ for every Schwartz function $f$.
 \end{lemma}
@@ -352,16 +352,16 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
 \end{proof}
 
 \begin{definition}[One-electron density]\label{def:one-density}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.embedPos, QuantumMechanics.SpaceDQuantumSystem.oneDensity}\leanok
+  \lean{QM.Schrodinger.Kato.embedPos, QM.Schrodinger.Kato.oneDensity}\leanok
   For electron $i$, write a configuration as $(r,y)$ with $r\in\mathbb R^3$ the position of electron $i$ and
   $y\in\mathbb R^{3N-3}$ the remaining coordinates. For a continuous $\tilde\psi$,
   $\rho(r)=\sum_i\int|\tilde\psi(r,y)|^2\,dy$.
 \end{definition}
 
 \begin{lemma}[The density is the marginal of $|\tilde\psi|^2$]\label{lem:one-density-marginal}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.measurePreserving_embedPos,
-    QuantumMechanics.SpaceDQuantumSystem.integral_mul_oneDensity,
-    QuantumMechanics.SpaceDQuantumSystem.integral_oneDensity}\leanok
+  \lean{QM.Schrodinger.Kato.measurePreserving_embedPos,
+    QM.Schrodinger.Kato.integral_mul_oneDensity,
+    QM.Schrodinger.Kato.integral_oneDensity}\leanok
   \uses{def:one-density}
   If $|\tilde\psi|^2$ is integrable and $g$ is bounded and measurable on $\mathbb R^3$, then
   $\int g\rho=\sum_i\int g(x_i)|\tilde\psi(x)|^2\,dx$. In particular $\int\rho=N\int|\tilde\psi|^2$.
@@ -387,7 +387,7 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
 
 \begin{theorem}[Steiner's density cusp (K6.1)]\label{thm:steiner-cusp}
   \lean{QuantumMechanics.SpaceDQuantumSystem.steiner_cusp,
-    QuantumMechanics.SpaceDQuantumSystem.density_cusp_core}\leanok
+    QM.Schrodinger.Kato.density_cusp_core}\leanok
   \uses{lem:kato-local, def:one-density, thm:kato-cusp-eigen, lem:cusp-integral}
   Let $\psi\in H^2$ be an eigenfunction of the molecular Hamiltonian in atomic units, with distinct nuclear positions,
   and let $\tilde\psi$ be its continuous representative. Then $\rho$ is finite and continuous, and
@@ -405,7 +405,7 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
 
 \begin{theorem}[The density is differentiable off the nuclei (D1)]\label{lem:density-diff}
   \lean{QuantumMechanics.SpaceDQuantumSystem.steiner_density,
-    QuantumMechanics.SpaceDQuantumSystem.differentiableAt_oneDensity_core,
+    QM.Schrodinger.Kato.differentiableAt_oneDensity_core,
     ForMathlib.differentiableAt_integral_of_dominated}\leanok
   \uses{thm:steiner-cusp, lem:one-density-marginal, lem:cusp-integral}
   In the setting of Theorem~\ref{thm:steiner-cusp}, $\rho$ is differentiable at every $r\ne R_k$, and

@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-164 modules, 48819 lines.
+164 modules, 48870 lines.
 
 ### `QM/`
 
@@ -477,35 +477,45 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.Schrodinger.Coulomb` | 166 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
-| `QM.Schrodinger.CoulombNull` | 131 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
-| `QM.Schrodinger.Cusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
-| `QM.Schrodinger.DensityCusp` | 785 | The one-electron density and its cusp (K6.1, core) |
-| `QM.Schrodinger.DensityMarginal` | 151 | The one-electron density is the marginal of `\|ψ̃\|²` |
-| `QM.Schrodinger.HVZEnergy` | 128 | The variational ground-state energy (H1) |
-| `QM.Schrodinger.HVZEss` | 332 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
-| `QM.Schrodinger.HVZForm` | 274 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
-| `QM.Schrodinger.HVZGround` | 90 | The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7) |
-| `QM.Schrodinger.HVZLocal` | 242 | Local compactness in the domain of the kinetic energy (H4) |
-| `QM.Schrodinger.HVZLower` | 321 | The variational HVZ lower bound (H3) |
-| `QM.Schrodinger.HVZPartition` | 482 | The geometric partition of unity and the variational HVZ lower bound (H3) |
-| `QM.Schrodinger.HVZSplit` | 227 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
-| `QM.Schrodinger.HVZUpper` | 470 | The HVZ theorem, upper inclusion (F2) |
-| `QM.Schrodinger.HVZWavePackets` | 590 | Compact approximate eigenvectors and escaping electron wave packets |
-| `QM.Schrodinger.HVZZhislin` | 385 | Zhislin's binding inequality (H6) |
-| `QM.Schrodinger.Hydrogen` | 172 | Hydrogen-like atoms are self-adjoint |
-| `QM.Schrodinger.JastrowCut` | 656 | The cut-off Jastrow factor (K1) |
-| `QM.Schrodinger.KatoCusp` | 554 | Kato's cusp conditions for molecules |
-| `QM.Schrodinger.KatoGauge` | 780 | The weak gauge equation (K2.2) |
-| `QM.Schrodinger.KatoGaugeGradient` | 553 | Weak gradient of the Jastrow-gauged eigenfunction |
-| `QM.Schrodinger.KatoLocal` | 151 | The uniform local estimate for the gauged eigenfunction (K6.0) |
-| `QM.Schrodinger.KatoRegularity` | 271 | Kato regularity: the operator side (K2, K3.3) |
+| `QM.Schrodinger.Coulomb` | 168 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
+| `QM.Schrodinger.Hydrogen` | 174 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
-| `QM.Schrodinger.KatoTheorem` | 103 | Kato's theorem for molecular eigenfunctions (K5) |
-| `QM.Schrodinger.Kinetic` | 490 | The kinetic energy is essentially self-adjoint |
-| `QM.Schrodinger.Molecular` | 523 | Kato's theorem: atoms and molecules |
-| `QM.Schrodinger.SteinerCusp` | 132 | Steiner's density cusp for eigenfunctions (K6.1) |
-| `QM.Schrodinger.ZhislinTrial` | 764 | Separated-electron trial functions for Zhislin’s inequality |
+| `QM.Schrodinger.Kinetic` | 492 | The kinetic energy is essentially self-adjoint |
+| `QM.Schrodinger.Molecular` | 525 | Kato's theorem: atoms and molecules |
+
+### `QM/Schrodinger/HVZ/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.HVZ.Energy` | 130 | The variational ground-state energy (H1) |
+| `QM.Schrodinger.HVZ.Ess` | 334 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
+| `QM.Schrodinger.HVZ.Form` | 276 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
+| `QM.Schrodinger.HVZ.Ground` | 92 | The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7) |
+| `QM.Schrodinger.HVZ.Local` | 244 | Local compactness in the domain of the kinetic energy (H4) |
+| `QM.Schrodinger.HVZ.Lower` | 323 | The variational HVZ lower bound (H3) |
+| `QM.Schrodinger.HVZ.Partition` | 484 | The geometric partition of unity and the variational HVZ lower bound (H3) |
+| `QM.Schrodinger.HVZ.Split` | 229 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
+| `QM.Schrodinger.HVZ.Upper` | 472 | The HVZ theorem, upper inclusion (F2) |
+| `QM.Schrodinger.HVZ.WavePackets` | 592 | Compact approximate eigenvectors and escaping electron wave packets |
+| `QM.Schrodinger.HVZ.Zhislin` | 387 | Zhislin's binding inequality (H6) |
+| `QM.Schrodinger.HVZ.ZhislinTrial` | 766 | Separated-electron trial functions for Zhislin’s inequality |
+
+### `QM/Schrodinger/Kato/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Kato.CoulombNull` | 133 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
+| `QM.Schrodinger.Kato.Cusp` | 556 | Kato's cusp conditions for molecules |
+| `QM.Schrodinger.Kato.DensityCusp` | 787 | The one-electron density and its cusp (K6.1, core) |
+| `QM.Schrodinger.Kato.DensityMarginal` | 153 | The one-electron density is the marginal of `\|ψ̃\|²` |
+| `QM.Schrodinger.Kato.Gauge` | 782 | The weak gauge equation (K2.2) |
+| `QM.Schrodinger.Kato.GaugeGradient` | 555 | Weak gradient of the Jastrow-gauged eigenfunction |
+| `QM.Schrodinger.Kato.HydrogenCusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
+| `QM.Schrodinger.Kato.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
+| `QM.Schrodinger.Kato.Local` | 153 | The uniform local estimate for the gauged eigenfunction (K6.0) |
+| `QM.Schrodinger.Kato.Regularity` | 273 | Kato regularity: the operator side (K2, K3.3) |
+| `QM.Schrodinger.Kato.Steiner` | 134 | Steiner's density cusp for eigenfunctions (K6.1) |
+| `QM.Schrodinger.Kato.Theorem` | 105 | Kato's theorem for molecular eigenfunctions (K5) |
 
 ### `QM/Spin/`
 
@@ -516,13 +526,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-484 modules, 101448 lines.
+484 modules, 101450 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Coulomb.Wilson` | 203 | Wilson's argument: the potential from a Coulombic density |
+| `DFT.Continuum.Coulomb.Wilson` | 205 | Wilson's argument: the potential from a Coulombic density |
 
 ### `DFT/Continuum/General/`
 
@@ -1272,4 +1282,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 177592 lines of Lean.
+Total: 177645 lines of Lean.

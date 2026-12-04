@@ -21,9 +21,11 @@ charges
 * `exists_form_lt`: near-minimisers exist.
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Filter Topology Constants
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.HVZ
 
 variable {d : ℕ}
 
@@ -36,13 +38,13 @@ noncomputable def molecule (N : ℕ) {K : ℕ} (R : Fin K → EuclideanSpace ℝ
   potential := molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ))
 
 /-- The values `Re⟨ψ, H̄ψ⟩` of the quadratic form on unit vectors of the domain of the closure. -/
-def formValues (Q : SpaceDQuantumSystem d) : Set ℝ :=
+def _root_.QuantumMechanics.SpaceDQuantumSystem.formValues (Q : SpaceDQuantumSystem d) : Set ℝ :=
   {e | ∃ ψ : Q.hamiltonianOperator.closure.domain, ‖(ψ : Q.HS)‖ = 1 ∧
     e = (inner ℂ (ψ : Q.HS) (Q.hamiltonianOperator.closure ψ)).re}
 
 /-- **The variational ground-state energy** `inf {Re⟨ψ, H̄ψ⟩ : ‖ψ‖ = 1}`
 (blueprint `def:form-energy`). -/
-noncomputable def formEnergy (Q : SpaceDQuantumSystem d) : ℝ := sInf Q.formValues
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.formEnergy (Q : SpaceDQuantumSystem d) : ℝ := sInf Q.formValues
 
 /-- `E_N` for the molecule with `N` electrons (no symmetry constraint). -/
 noncomputable def molEnergy (N : ℕ) {K : ℕ} (R : Fin K → EuclideanSpace ℝ (Fin 3))
@@ -53,7 +55,7 @@ section General
 
 variable (Q : SpaceDQuantumSystem d)
 
-lemma form_smul (ψ : Q.hamiltonianOperator.closure.domain) (c : ℂ) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.form_smul (ψ : Q.hamiltonianOperator.closure.domain) (c : ℂ) :
     (inner ℂ ((c • ψ : Q.hamiltonianOperator.closure.domain) : Q.HS)
       (Q.hamiltonianOperator.closure (c • ψ))).re =
       ‖c‖ ^ 2 * (inner ℂ (ψ : Q.HS) (Q.hamiltonianOperator.closure ψ)).re := by
@@ -62,7 +64,7 @@ lemma form_smul (ψ : Q.hamiltonianOperator.closure.domain) (c : ℂ) :
   rw [Complex.mul_conj, Complex.re_ofReal_mul, Complex.normSq_eq_norm_sq]
 
 /-- A dense submodule of a space with a nonzero vector has a unit vector. -/
-lemma exists_unit_of_dense {S : Submodule ℂ Q.HS} (hS : Dense (S : Set Q.HS)) {v : Q.HS}
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.exists_unit_of_dense {S : Submodule ℂ Q.HS} (hS : Dense (S : Set Q.HS)) {v : Q.HS}
     (hv : v ≠ 0) : ∃ ψ : S, ‖(ψ : Q.HS)‖ = 1 := by
   have hv0 : 0 < ‖v‖ := norm_pos_iff.mpr hv
   obtain ⟨w, hwS, hw⟩ := hS.exists_mem_open (Metric.isOpen_ball (x := v) (ε := ‖v‖))
@@ -125,4 +127,4 @@ theorem exists_form_lt (hne : Q.formValues.Nonempty) {ε : ℝ} (hε : 0 < ε) :
 
 end General
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

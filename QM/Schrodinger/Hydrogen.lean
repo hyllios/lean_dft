@@ -20,7 +20,9 @@ has domain `H²`, and it is bounded below.
 * `coulombHamiltonian_bddBelow`: `re ⟨ψ, H̄ ψ⟩ ≥ -(c² K / 4) ‖ψ‖²` on the domain of the closure.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Complex Constants Filter Topology
 
@@ -28,7 +30,7 @@ variable {d : ℕ} (Q : SpaceDQuantumSystem d) {c : ℝ} (hQ : Q.potential = cou
 
 include hQ hd
 
-lemma kineticOperator_domain_le_potentialOperator_domain :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_domain_le_potentialOperator_domain :
     (kineticOperator (Q := Q)).domain ≤ Q.potentialOperator.domain := by
   intro x hx
   rw [kineticOperator_domain] at hx
@@ -36,7 +38,7 @@ lemma kineticOperator_domain_le_potentialOperator_domain :
   rw [potentialOperator_eq, mem_mulOperator_domain_iff, hQ]
   exact memHS_coulomb_smul hd c f
 
-lemma potentialOperator_schwartz (f : 𝓢(Space d, ℂ)) (h) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.potentialOperator_schwartz (f : 𝓢(Space d, ℂ)) (h) :
     Q.potentialOperator ⟨schwartzIncl volume f, h⟩ =
       SpaceDHilbertSpace.mk (memHS_coulomb_smul hd c f) := by
   rw [SpaceDHilbertSpace.ext_iff]
@@ -46,7 +48,7 @@ lemma potentialOperator_schwartz (f : 𝓢(Space d, ℂ)) (h) :
   exact h1.trans (by rw [hQ])
 
 /-- **The Kato–Rellich bound for the Coulomb potential.** -/
-theorem coulomb_relBound (x : (kineticOperator (Q := Q)).domain) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulomb_relBound (x : (kineticOperator (Q := Q)).domain) :
     ‖Q.potentialOperator ⟨x, Q.kineticOperator_domain_le_potentialOperator_domain hQ hd x.2⟩‖ ≤
       1 / 2 * ‖kineticOperator (Q := Q) x‖ +
         c ^ 2 * Q.coulombConst / (4 * (1 / 2)) * ‖(x : Q.HS)‖ := by
@@ -60,11 +62,11 @@ theorem coulomb_relBound (x : (kineticOperator (Q := Q)).domain) :
   exact Q.norm_coulomb_le hd c (by norm_num) f
 
 omit hd in
-lemma potentialOperator_isSymmetric_coulomb : Q.potentialOperator.IsSymmetric :=
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.potentialOperator_isSymmetric_coulomb : Q.potentialOperator.IsSymmetric :=
   LinearPMap.IsSelfAdjoint.isSymmetric (Q.potentialOperator_isSelfAdjoint
     (by rw [hQ]; exact (measurable_coulomb c).aestronglyMeasurable))
 
-lemma coulombHamiltonian_kato :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_kato :
     Q.hamiltonianOperator.IsEssentiallySelfAdjoint ∧
       Q.hamiltonianOperator.closure.domain = (kineticOperator (Q := Q)).closure.domain := by
   rw [hamiltonianOperator_eq]
@@ -77,18 +79,18 @@ lemma coulombHamiltonian_kato :
 
 /-- **Hydrogen-like atoms**: `-ℏ²Δ/2m + c/|x|` on the Schwartz functions is essentially
 self-adjoint. -/
-theorem coulombHamiltonian_isEssentiallySelfAdjoint :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_isEssentiallySelfAdjoint :
     Q.hamiltonianOperator.IsEssentiallySelfAdjoint :=
   (Q.coulombHamiltonian_kato hQ hd).1
 
 /-- The closure of the Coulomb Hamiltonian has domain `H²`. -/
-theorem coulombHamiltonian_closure_domain :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_closure_domain :
     Q.hamiltonianOperator.closure.domain = SobolevSubmodule d 2 := by
   rw [(Q.coulombHamiltonian_kato hQ hd).2, kineticOperator_closure_domain]
 
 omit hQ hd in
 /-- `re ⟨f, T f⟩ = ℏ²/2m Σ_i ‖∂_i f‖²`. -/
-lemma re_inner_kineticOperator (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.re_inner_kineticOperator (f : 𝓢(Space d, ℂ)) :
     (inner ℂ (schwartzIncl volume f)
       (kineticOperator (Q := Q) ⟨_, Q.schwartzIncl_mem_kineticOperator_domain f⟩)).re =
       (ℏ : ℝ) ^ 2 / (2 * Q.m) *
@@ -98,7 +100,7 @@ lemma re_inner_kineticOperator (f : 𝓢(Space d, ℂ)) :
   ring
 
 /-- The lower bound on the Schwartz functions. -/
-lemma coulombHamiltonian_bddBelow_schwartz (x : Q.hamiltonianOperator.domain) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_bddBelow_schwartz (x : Q.hamiltonianOperator.domain) :
     -(c ^ 2 * Q.coulombConst / 4) * ‖(x : Q.HS)‖ ^ 2 ≤
       (inner ℂ (x : Q.HS) (Q.hamiltonianOperator x)).re := by
   have hx : (x : Q.HS) ∈ SchwartzSubmodule d := by
@@ -154,7 +156,7 @@ lemma coulombHamiltonian_bddBelow_schwartz (x : Q.hamiltonianOperator.domain) :
 
 /-- **Hydrogen-like atoms are bounded below**: `re ⟨ψ, H̄ ψ⟩ ≥ -(c² K / 4) ‖ψ‖²` on the domain of
 the closure, with `K = (2/(d-2))² · 2m/ℏ²`. -/
-theorem coulombHamiltonian_bddBelow (ψ : Q.hamiltonianOperator.closure.domain) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_bddBelow (ψ : Q.hamiltonianOperator.closure.domain) :
     -(c ^ 2 * Q.coulombConst / 4) * ‖(ψ : Q.HS)‖ ^ 2 ≤
       (inner ℂ (ψ : Q.HS) (Q.hamiltonianOperator.closure ψ)).re := by
   have hcl : Q.hamiltonianOperator.IsClosable :=
@@ -169,4 +171,4 @@ theorem coulombHamiltonian_bddBelow (ψ : Q.hamiltonianOperator.closure.domain) 
     (Complex.continuous_re.tendsto _).comp (h1.inner h2)
   exact le_of_tendsto_of_tendsto' hl hr fun n => Q.coulombHamiltonian_bddBelow_schwartz hQ hd (u n)
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger

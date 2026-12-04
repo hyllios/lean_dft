@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.KatoRegularity
+import QM.Schrodinger.Kato.Regularity
 import ForMathlib.Analysis.LocalCompact
 import QM.Schrodinger.Molecular
 
@@ -29,6 +29,8 @@ applies.
   molecular Hamiltonian, `D(H̄) ⊆ D(T)` with `‖T ψ‖ ≤ 2 ‖H̄ ψ‖ + κ² ‖ψ‖`.
 * `tendsto_eLpNorm_indicator_of_weaklyNull_molecular`: H4 for sequences in `D(H̄)`.
 -/
+
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
 
 namespace LinearPMap
 
@@ -65,7 +67,7 @@ theorem closure_norm_le_of_relBound (hdom : A.domain ≤ B.domain) {a b : ℝ}
 
 end LinearPMap
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory Filter Topology SchwartzMap SpaceDHilbertSpace Complex Constants
 open scoped InnerProductSpace ComplexConjugate
@@ -86,7 +88,7 @@ lemma inner_schwartzIncl_eq_integral (η : 𝓢(Space d, ℂ)) (h : SpaceDHilber
 
 /-- **`H²` functions are weak solutions**: for `ψ ∈ D(T)` (atomic units) and Schwartz `η`,
 `∫ conj((-½Δ + λ) η) ψ = ∫ conj η · (T + λ) ψ`. -/
-theorem integral_besselOp_eq_of_mem_kineticSA (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_besselOp_eq_of_mem_kineticSA (hm : Q.m = (ℏ : ℝ) ^ 2)
     {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticSA.domain) (lam : ℝ) (η : 𝓢(Space d, ℂ)) :
     ∫ x, conj (ForMathlib.besselOp lam η x) * ψ x =
       ∫ x, conj (η x) * (Q.kineticSA ⟨ψ, hψ⟩ + (lam : ℂ) • ψ) x := by
@@ -128,7 +130,7 @@ lemma tendsto_inner_of_schwartz {f : ℕ → SpaceDHilbertSpace d} {C : ℝ} (hC
 /-- **Local compactness in `H²`** (H4, weakly-null form). In atomic units, if `ψ_n ∈ D(T)` are
 bounded in the graph norm of `T` and weakly null, then `‖1_B ψ_n‖₂ → 0` for every measurable `B`
 of finite measure. -/
-theorem tendsto_eLpNorm_indicator_of_weaklyNull (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.tendsto_eLpNorm_indicator_of_weaklyNull (hm : Q.m = (ℏ : ℝ) ^ 2)
     {ψ : ℕ → SpaceDHilbertSpace d} (hψ : ∀ n, ψ n ∈ Q.kineticSA.domain) {C : ℝ}
     (hC : ∀ n, ‖ψ n‖ ≤ C ∧ ‖Q.kineticSA ⟨ψ n, hψ n⟩‖ ≤ C)
     (hweak : ∀ g : SpaceDHilbertSpace d, Tendsto (fun n => ⟪g, ψ n⟫_ℂ) atTop (𝓝 0))
@@ -175,7 +177,7 @@ include hQ
 
 /-- **`D(H̄) ⊆ D(T)` with a graph-norm bound** for a Coulomb-sum Hamiltonian:
 `‖T ψ‖ ≤ 2 ‖H̄ ψ‖ + κ² ‖ψ‖`. -/
-theorem mem_kineticSA_domain_of_coulombSum {ψ : SpaceDHilbertSpace d}
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.mem_kineticSA_domain_of_coulombSum {ψ : SpaceDHilbertSpace d}
     (hψ : ψ ∈ Q.hamiltonianOperator.closure.domain) :
     ∃ hT : ψ ∈ Q.kineticSA.domain, ‖Q.kineticSA ⟨ψ, hT⟩‖ ≤
       2 * ‖Q.hamiltonianOperator.closure ⟨ψ, hψ⟩‖ + sumKappa T Q ^ 2 * ‖ψ‖ := by
@@ -210,7 +212,7 @@ variable {N K : ℕ} (Q : SpaceDQuantumSystem (N * 3)) {R : Fin K → EuclideanS
 include hQ
 
 /-- **`D(H̄) ⊆ D(T)` for the molecular Hamiltonian**, with `‖T ψ‖ ≤ 2 ‖H̄ ψ‖ + b ‖ψ‖`. -/
-theorem mem_kineticSA_domain_of_molecular : ∃ b : ℝ, 0 ≤ b ∧
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.mem_kineticSA_domain_of_molecular : ∃ b : ℝ, 0 ≤ b ∧
     ∀ (ψ : SpaceDHilbertSpace (N * 3)) (hψ : ψ ∈ Q.hamiltonianOperator.closure.domain),
       ∃ hT : ψ ∈ Q.kineticSA.domain, ‖Q.kineticSA ⟨ψ, hT⟩‖ ≤
         2 * ‖Q.hamiltonianOperator.closure ⟨ψ, hψ⟩‖ + b * ‖ψ‖ := by
@@ -222,7 +224,7 @@ theorem mem_kineticSA_domain_of_molecular : ∃ b : ℝ, 0 ≤ b ∧
 /-- **Local compactness for the molecular Hamiltonian** (H4). In atomic units, if `ψ_n ∈ D(H̄)` with
 `‖ψ_n‖, ‖H̄ ψ_n‖ ≤ C` are weakly null, then `‖1_B ψ_n‖₂ → 0` for every measurable `B` of finite
 measure. -/
-theorem tendsto_eLpNorm_indicator_of_weaklyNull_molecular (hm : Q.m = (ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.tendsto_eLpNorm_indicator_of_weaklyNull_molecular (hm : Q.m = (ℏ : ℝ) ^ 2)
     {ψ : ℕ → SpaceDHilbertSpace (N * 3)} (hψ : ∀ n, ψ n ∈ Q.hamiltonianOperator.closure.domain)
     {C : ℝ} (hC : ∀ n, ‖ψ n‖ ≤ C ∧ ‖Q.hamiltonianOperator.closure ⟨ψ n, hψ n⟩‖ ≤ C)
     (hweak : ∀ g : SpaceDHilbertSpace (N * 3), Tendsto (fun n => ⟪g, ψ n⟫_ℂ) atTop (𝓝 0))
@@ -239,4 +241,4 @@ theorem tendsto_eLpNorm_indicator_of_weaklyNull_molecular (hm : Q.m = (ℏ : ℝ
 
 end Molecular
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

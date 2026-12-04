@@ -33,7 +33,9 @@ weakly, tested against Schwartz functions.
   `∫ (-½Δg + V g) ψ = E ∫ g ψ` for every real Schwartz `g`.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.Kato
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Complex Constants
 open scoped FourierTransform InnerProductSpace Laplacian
@@ -41,7 +43,7 @@ open scoped FourierTransform InnerProductSpace Laplacian
 variable {d : ℕ} (Q : SpaceDQuantumSystem d)
 
 /-- In atomic units `m = ℏ²` the kinetic symbol is `2π² ‖ξ‖²`. -/
-lemma kineticSymbol_atomic (hm : Q.m = (ℏ : ℝ) ^ 2) (ξ : Space d) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticSymbol_atomic (hm : Q.m = (ℏ : ℝ) ^ 2) (ξ : Space d) :
     Q.kineticSymbol ξ = ((2 * Real.pi ^ 2 * ‖ξ‖ ^ 2 : ℝ) : ℂ) := by
   simp only [kineticSymbol, hm]
   congr 1
@@ -49,7 +51,7 @@ lemma kineticSymbol_atomic (hm : Q.m = (ℏ : ℝ) ^ 2) (ξ : Space d) :
   field_simp
 
 /-- **`T + λ` is the Bessel multiplier**: in atomic units, `besselOp λ η = T η + λ η`. -/
-theorem besselOp_eq_kineticCLM (hm : Q.m = (ℏ : ℝ) ^ 2) (lam : ℝ) (η : 𝓢(Space d, ℂ)) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.besselOp_eq_kineticCLM (hm : Q.m = (ℏ : ℝ) ^ 2) (lam : ℝ) (η : 𝓢(Space d, ℂ)) :
     ForMathlib.besselOp lam η = Q.kineticCLM η + (lam : ℂ) • η := by
   have h : 𝓕 (ForMathlib.besselOp lam η) = 𝓕 (Q.kineticCLM η + (lam : ℂ) • η) := by
     rw [ForMathlib.besselOp, FourierInvPair.fourier_fourierInv_eq]
@@ -66,7 +68,7 @@ theorem besselOp_eq_kineticCLM (hm : Q.m = (ℏ : ℝ) ^ 2) (lam : ℝ) (η : �
 
 /-- **The weak eigenvalue equation**: if `H` is essentially self-adjoint and `H̄ ψ = E ψ`, then
 `⟪H η, ψ⟫ = E ⟪η, ψ⟫` for every `η` in the domain of `H`. -/
-theorem inner_hamiltonian_eq_of_eigen (hsa : Q.hamiltonianOperator.IsEssentiallySelfAdjoint)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.inner_hamiltonian_eq_of_eigen (hsa : Q.hamiltonianOperator.IsEssentiallySelfAdjoint)
     {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψ⟩ = (E : ℂ) • ψ)
     (η : Q.hamiltonianOperator.domain) :
@@ -105,7 +107,7 @@ lemma momentumCLM_momentumCLM_apply (i : Fin d) (f : 𝓢(Space d, ℂ)) (x : Sp
   ring
 
 /-- **`T η = -½ Δη`** pointwise for Schwartz `η`, in atomic units `m = ℏ²`. -/
-theorem kineticCLM_apply_eq_laplacian (hm : Q.m = (ℏ : ℝ) ^ 2) (f : 𝓢(Space d, ℂ)) (x : Space d) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticCLM_apply_eq_laplacian (hm : Q.m = (ℏ : ℝ) ^ 2) (f : 𝓢(Space d, ℂ)) (x : Space d) :
     Q.kineticCLM f x = -(1 / 2 : ℂ) * (Δ (⇑f : Space d → ℂ)) x := by
   have h1 : Q.kineticCLM f = ((2 * Q.m)⁻¹ : ℝ) • ∑ i, 𝐩 i (𝐩 i f) := by
     simp [kineticCLM, dotProduct]
@@ -119,7 +121,7 @@ theorem kineticCLM_apply_eq_laplacian (hm : Q.m = (ℏ : ℝ) ^ 2) (f : 𝓢(Spa
   field_simp
 
 /-- **`T g = -½ Δg`** for a real Schwartz function `g` (embedded in `ℂ`), in atomic units. -/
-theorem kineticCLM_ofReal_apply (hm : Q.m = (ℏ : ℝ) ^ 2) (g : 𝓢(Space d, ℝ)) (x : Space d) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kineticCLM_ofReal_apply (hm : Q.m = (ℏ : ℝ) ^ 2) (g : 𝓢(Space d, ℝ)) (x : Space d) :
     Q.kineticCLM (SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM g) x =
       ((-(1 / 2) * (Δ (⇑g : Space d → ℝ)) x : ℝ) : ℂ) := by
   rw [kineticCLM_apply_eq_laplacian Q hm]
@@ -136,7 +138,7 @@ noncomputable def gradSymbol (w ξ : Space d) : ℂ := 2 * Real.pi * I * (inner 
 lemma continuous_gradSymbol (w : Space d) : Continuous (gradSymbol w) := by
   unfold gradSymbol; fun_prop
 
-lemma memHS_gradSymbol_smul {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticSA.domain)
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.memHS_gradSymbol_smul {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticSA.domain)
     (w : Space d) : MemHS (gradSymbol w • ⇑(fourierUnitary d ψ)) volume := by
   set a := fourierUnitary d ψ
   have hb := Q.memHS_weight_smul a (Q.mem_mulOperator_of_mem_kineticSA hψ)
@@ -159,12 +161,12 @@ lemma memHS_gradSymbol_smul {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticS
     _ = _ := by ring
 
 /-- **The weak derivative `∂_w ψ`** of `ψ ∈ H²`: `𝓕⁻¹ (2πi ⟪ξ, w⟫ 𝓕ψ)`. -/
-noncomputable def sobolevGrad {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticSA.domain)
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.sobolevGrad {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.kineticSA.domain)
     (w : Space d) : SpaceDHilbertSpace d :=
   (fourierUnitary d).symm (SpaceDHilbertSpace.mk (Q.memHS_gradSymbol_smul hψ w))
 
 /-- **Integration by parts against Schwartz functions**: `⟪∂_w θ, ψ⟫ = -⟪θ, ∂_w ψ⟫`. -/
-theorem inner_lineDerivOp_eq_neg_inner_sobolevGrad {ψ : SpaceDHilbertSpace d}
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.inner_lineDerivOp_eq_neg_inner_sobolevGrad {ψ : SpaceDHilbertSpace d}
     (hψ : ψ ∈ Q.kineticSA.domain) (w : Space d) (θ : 𝓢(Space d, ℂ)) :
     ⟪schwartzIncl volume (LineDeriv.lineDerivOp w θ), ψ⟫_ℂ =
       -⟪schwartzIncl volume θ, Q.sobolevGrad hψ w⟫_ℂ := by
@@ -202,7 +204,7 @@ section CoulombSum
 variable {τ : Type*} [Fintype τ] (T : τ → CoulombTerm d)
 
 /-- The Hamiltonian applied to a real Schwartz function `g` is `-½Δg + V g` pointwise. -/
-lemma hamiltonian_ofReal_ae (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.hamiltonian_ofReal_ae (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
     (g : 𝓢(Space d, ℝ)) (hη : schwartzIncl volume
       (SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM g) ∈ Q.hamiltonianOperator.domain) :
     (Q.hamiltonianOperator ⟨_, hη⟩ : Space d → ℂ) =ᵐ[volume]
@@ -222,7 +224,7 @@ lemma hamiltonian_ofReal_ae (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = cou
   rw [h1, Pi.add_apply, h2, h3, Pi.smul_apply', h4, Q.kineticCLM_ofReal_apply hm g x, ← hQ]
   simp
 
-lemma mem_hamiltonian_domain_ofReal (hQ : Q.potential = coulombSum T) (g : 𝓢(Space d, ℝ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.mem_hamiltonian_domain_ofReal (hQ : Q.potential = coulombSum T) (g : 𝓢(Space d, ℝ)) :
     schwartzIncl volume (SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM g) ∈
       Q.hamiltonianOperator.domain := by
   have hT : schwartzIncl volume (SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM g) ∈
@@ -231,7 +233,7 @@ lemma mem_hamiltonian_domain_ofReal (hQ : Q.potential = coulombSum T) (g : 𝓢(
   exact ⟨hT, Q.kineticOperator_domain_le_potentialOperator_domain_sum T hQ hT⟩
 
 /-- `-½Δg + V g ∈ L²` for real Schwartz `g`. -/
-lemma memLp_eigenTest (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.memLp_eigenTest (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
     (g : 𝓢(Space d, ℝ)) :
     MemLp (fun x => (((-(1 / 2) * (Δ (⇑g : Space d → ℝ)) x + Q.potential x * g x : ℝ)) : ℂ))
       2 volume :=
@@ -239,7 +241,7 @@ lemma memLp_eigenTest (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSu
 
 /-- **The weak eigenvalue equation, pointwise form**: for a Coulomb-sum potential, `m = ℏ²` and
 `H̄ ψ = E ψ`, `∫ (-½Δg + V g) ψ = E ∫ g ψ` for every real Schwartz `g`. -/
-theorem integral_eigen_ofReal (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.integral_eigen_ofReal (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = coulombSum T)
     {ψ : SpaceDHilbertSpace d} (hψ : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψ⟩ = (E : ℂ) • ψ) (g : 𝓢(Space d, ℝ)) :
     ∫ x, (((-(1 / 2) * (Δ (⇑g : Space d → ℝ)) x + Q.potential x * g x : ℝ)) : ℂ) * ψ x =
@@ -268,4 +270,4 @@ theorem integral_eigen_ofReal (hm : Q.m = (ℏ : ℝ) ^ 2) (hQ : Q.potential = c
 
 end CoulombSum
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

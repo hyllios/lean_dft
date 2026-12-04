@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.JastrowCut
+import QM.Schrodinger.Kato.JastrowCut
 import ForMathlib.Analysis.SphericalAvgIntegral
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 
@@ -27,9 +27,11 @@ The application to eigenfunctions is `steiner_cusp`.
 * `density_cusp_core`.
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology Metric
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 open ForMathlib
 
@@ -782,4 +784,4 @@ theorem differentiableAt_oneDensity_core (hc : 0 < c) (hC : 0 ≤ C) (hr : Local
 
 end Core
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

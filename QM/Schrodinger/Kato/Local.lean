@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.KatoGauge
+import QM.Schrodinger.Kato.Gauge
 import ForMathlib.Analysis.WeightedBootstrap
 
 /-!
@@ -19,10 +19,12 @@ point `x₀` by a weighted `L²` norm centred at `x₀`, with constants independ
 * `exists_local_bound_gaugePhi`.
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology
 open scoped Convolution
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 variable {N K : ℕ} (Q : SpaceDQuantumSystem (N * 3)) (R : Fin K → R3) (Z : Fin K → ℝ)
   {ψ : SpaceDHilbertSpace (N * 3)} (P : PartMap)
@@ -38,7 +40,7 @@ lemma sq_eLpNorm_two {d : ℕ} {F : Type*} [NormedAddCommGroup F] {g : Space d �
   rw [← ofReal_norm, ENNReal.ofReal_pow (norm_nonneg _)]
 
 /-- **The uniform local estimate** (K6.0, weighted form). -/
-theorem exists_local_bound_gaugePhi (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.exists_local_bound_gaugePhi (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -148,4 +150,4 @@ theorem exists_local_bound_gaugePhi (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : 
         mul_le_mul_of_nonneg_left h3 (Real.exp_pos _).le
     _ = _ := by simp only [W]; ring
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

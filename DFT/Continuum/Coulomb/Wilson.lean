@@ -5,7 +5,7 @@ Authors: Miguel A. L. Marques
 -/
 import ForMathlib.Analysis.SphericalAverage
 import QM.Schrodinger.Molecular
-import QM.Schrodinger.Cusp
+import QM.Schrodinger.Kato.HydrogenCusp
 
 /-!
 # Wilson's argument: the potential from a Coulombic density
@@ -30,6 +30,8 @@ This file proves the argument for every density with these features (F4 Tier 1, 
 * `isCoulombicDensity_hydrogen`, `wilsonPotential_hydrogen`: the hypotheses are not vacuous
   (blueprint `thm:wilson-hydrogen`).
 -/
+
+open QM.Schrodinger QM.Schrodinger.Kato
 
 namespace DFT.Continuum.Coulomb
 
@@ -133,16 +135,16 @@ theorem unique (hρ : IsCoulombicDensity ρ N R Z) {N' K' : ℕ} {R' : Fin K' �
   refine ⟨σ, fun k => ⟨hσ k, ?_⟩⟩
   rw [← hρ'.cuspCharge_eq, hσ k, hρ.cuspCharge_eq]
 
-open QuantumMechanics.SpaceDQuantumSystem in
+open QuantumMechanics.SpaceDQuantumSystem QM.Schrodinger QM.Schrodinger.Kato in
 /-- **Wilson, the Hamiltonian**: the potential of the `N`-electron molecular Hamiltonian
 (`c_{ik} = -Z_k`, `c_{ij} = 1`) is `Σ_i v[ρ](x_i) + Σ_{i<j} |x_i - x_j|⁻¹`, so it is determined
 by `ρ`. -/
 theorem molecularPotential_eq (hρ : IsCoulombicDensity ρ N R Z) (x : Space (N * 3)) :
     molecularPotential R (fun _ k => -Z k) (fun _ _ => 1) x =
-      (∑ i, wilsonPotential ρ (QuantumMechanics.SpaceDQuantumSystem.pos i x)) +
+      (∑ i, wilsonPotential ρ (QM.Schrodinger.pos i x)) +
         ∑ p : {p : Fin N × Fin N // p.1 < p.2},
-          1 / ‖QuantumMechanics.SpaceDQuantumSystem.pos p.1.1 x -
-            QuantumMechanics.SpaceDQuantumSystem.pos p.1.2 x‖ := by
+          1 / ‖QM.Schrodinger.pos p.1.1 x -
+            QM.Schrodinger.pos p.1.2 x‖ := by
   simp only [molecularPotential, hρ.wilsonPotential_eq, neg_div, Finset.sum_neg_distrib]
 
 /-- **Wilson, the nuclear repulsion**: `Σ_{k<l} Z_k Z_l / |R_k - R_l|` is determined by `ρ`. If
@@ -179,7 +181,7 @@ theorem nuclearRepulsion_eq (hρ : IsCoulombicDensity ρ N R Z) {N' K' : ℕ} {R
 
 end IsCoulombicDensity
 
-open QuantumMechanics.Cusp in
+open QM.Schrodinger.Kato in
 /-- **The hypotheses are not vacuous** (blueprint `thm:wilson-hydrogen`): the hydrogen-like density
 `(Z³/π) e^{-2Z|x - R|}` is a Coulombic density for one electron and one nucleus of charge `Z`. -/
 theorem isCoulombicDensity_hydrogen {Z : ℝ} (hZ : 0 < Z) (R : R3) :
@@ -193,7 +195,7 @@ theorem isCoulombicDensity_hydrogen {Z : ℝ} (hZ : 0 < Z) (R : R3) :
   pos _ := hydrogenDensity_pos hZ R R
   cusp _ := hasDerivWithinAt_sphericalAvg_hydrogenDensity Z R
 
-open QuantumMechanics.Cusp in
+open QM.Schrodinger.Kato in
 /-- Wilson's construction recovers the hydrogen-like potential `-Z / |x - R|`. -/
 theorem wilsonPotential_hydrogen {Z : ℝ} (hZ : 0 < Z) (R x : R3) :
     wilsonPotential (hydrogenDensity Z R) x = -Z / ‖x - R‖ := by

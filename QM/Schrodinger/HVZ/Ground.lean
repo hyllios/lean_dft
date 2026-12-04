@@ -3,10 +3,10 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZEss
-import QM.Schrodinger.HVZUpper
-import QM.Schrodinger.HVZZhislin
-import QM.Schrodinger.SteinerCusp
+import QM.Schrodinger.HVZ.Ess
+import QM.Schrodinger.HVZ.Upper
+import QM.Schrodinger.HVZ.Zhislin
+import QM.Schrodinger.Kato.Steiner
 
 /-!
 # The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7)
@@ -25,9 +25,11 @@ earlier. Induction on the number of electrons removes the hypothesis.
   off the nuclei and integrates to `N`.
 -/
 
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Constants
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.HVZ
 
 variable {K : ℕ} (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K → ℝ)
 
@@ -87,4 +89,4 @@ theorem molecule_ground_state_density (n : ℕ) (hZ : (n : ℝ) < ∑ k, Z k)
     exact (congrArg (· ^ 2) hψ1).trans (one_pow 2)
   rw [h2, mul_one]
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

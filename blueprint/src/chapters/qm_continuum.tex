@@ -18,7 +18,7 @@ respect to the Laplacian, and the Kato--Rellich theorem.
     SchwartzMap.hardy_inequality_partial_regularized, SchwartzMap.hardy_inequality_partial,
     SchwartzMap.hardy_inequality_partialSqOf, SchwartzMap.hardy_inequality_of_orthonormalBasis,
     SchwartzMap.integrable_norm_sq_div_norm_sq_of_orthonormalBasis,
-    QuantumMechanics.SpaceDQuantumSystem.integral_norm_sq_div_norm_sq_le}\leanok
+    QM.Schrodinger.integral_norm_sq_div_norm_sq_le}\leanok
   % Proved for Schwartz functions with values in any real inner product space F (F = ℂ is the case approved).
   Let $d\ge3$ and let $f$ be a Schwartz function on $\mathbb R^d$ with values in $\mathbb C$. Then $|f(x)|^2/|x|^2$ is
   integrable and
@@ -47,7 +47,7 @@ respect to the Laplacian, and the Kato--Rellich theorem.
     QuantumMechanics.SpaceDQuantumSystem.kineticSA_domain,
     QuantumMechanics.SpaceDQuantumSystem.kineticOperator_closure_domain,
     QuantumMechanics.SpaceDQuantumSystem.inner_kineticOperator_eq_sum,
-    QuantumMechanics.SpaceDQuantumSystem.norm_schwartzIncl_momentumCLM,
+    QM.Schrodinger.norm_schwartzIncl_momentumCLM,
     QuantumMechanics.SpaceDQuantumSystem.kineticOperator_nonneg}\leanok
   For a particle of mass $m>0$ in $\mathbb R^d$, the kinetic operator $T=-\frac{\hbar^2}{2m}\Delta$ on Schwartz
   functions (Physlib's \texttt{kineticOperator}) is essentially self-adjoint. Its closure is
@@ -92,11 +92,11 @@ respect to the Laplacian, and the Kato--Rellich theorem.
   \lean{QuantumMechanics.SpaceDQuantumSystem.sum_norm_deriv_sq_le,
     QuantumMechanics.SpaceDQuantumSystem.integral_coulomb_sq_le,
     QuantumMechanics.SpaceDQuantumSystem.norm_coulomb_le, SchwartzMap.hardy_inequality_partialSqOf,
-    QuantumMechanics.SpaceDQuantumSystem.sum_norm_apply_sq_eq,
-    QuantumMechanics.SpaceDQuantumSystem.CoulombTerm.norm_sq_le,
+    QM.Schrodinger.sum_norm_apply_sq_eq,
+    QM.Schrodinger.CoulombTerm.norm_sq_le,
     QuantumMechanics.SpaceDQuantumSystem.norm_coulombSum_le,
-    QuantumMechanics.SpaceDQuantumSystem.nucleusTerm_toFun,
-    QuantumMechanics.SpaceDQuantumSystem.pairTerm_toFun}\leanok
+    QM.Schrodinger.nucleusTerm_toFun,
+    QM.Schrodinger.pairTerm_toFun}\leanok
   % Formalized in terms of the kinetic operator T = -ℏ²Δ/2m (Space d, d ≥ 3): ‖(c/|x|) f‖ ≤ a‖Tf‖ + c²K/(4a)‖f‖ for
   % every a > 0 (QM/Schrodinger/Coulomb.lean); in R^{3N} every term c/|x_i - R| and c/|x_i - x_j| satisfies
   % ‖(term) f‖² ≤ κ ⟨f, Tf⟩ (QM/Schrodinger/Molecular.lean), which implies the stated bound.
@@ -108,7 +108,7 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 \end{theorem}
 
 \begin{theorem}[Hydrogen-like atoms]\label{thm:hydrogen-sa}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.coulomb, QuantumMechanics.SpaceDQuantumSystem.coulomb_relBound,
+  \lean{QM.Schrodinger.coulomb, QuantumMechanics.SpaceDQuantumSystem.coulomb_relBound,
     QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_isEssentiallySelfAdjoint,
     QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_closure_domain,
     QuantumMechanics.SpaceDQuantumSystem.coulombHamiltonian_bddBelow}\leanok
@@ -127,8 +127,8 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 \end{proof}
 
 \begin{theorem}[Kato's theorem: atoms and molecules]\label{thm:kato-atoms}
-  \lean{QuantumMechanics.SpaceDQuantumSystem.molecularPotential,
-    QuantumMechanics.SpaceDQuantumSystem.molecularPotential_eq,
+  \lean{QM.Schrodinger.molecularPotential,
+    QM.Schrodinger.molecularPotential_eq,
     QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_isEssentiallySelfAdjoint,
     QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_closure_domain,
     QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_bddBelow,

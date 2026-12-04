@@ -3,12 +3,12 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.ZhislinTrial
+import QM.Schrodinger.HVZ.ZhislinTrial
 
 /-!
 # Zhislin's binding inequality (H6)
 
-`QM.Schrodinger.ZhislinTrial` constructs the trial functions and bounds their energies.
+`QM.Schrodinger.HVZ.ZhislinTrial` constructs the trial functions and bounds their energies.
 This module applies those estimates to Schwartz approximants of a ground state.
 
 Stage H6 of `docs/proposals/hvz-ground-state-2026-12.md`, no symmetry constraint. If the
@@ -29,7 +29,9 @@ repulsion from the part of `Φ` near the far electron is bounded through Hardy's
   state.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Constants Filter Topology
 open scoped InnerProductSpace
@@ -382,4 +384,4 @@ theorem exists_minimizer_zero :
 theorem molEnergy_one_lt_zero (hZ : 0 < ∑ k, Z k) : molEnergy 1 R Z < molEnergy 0 R Z :=
   molEnergy_succ_lt_of_minimizer (n := 0) R Z (by simpa using hZ) (exists_minimizer_zero R Z)
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

@@ -3,8 +3,8 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZLower
-import QM.Schrodinger.HVZLocal
+import QM.Schrodinger.HVZ.Lower
+import QM.Schrodinger.HVZ.Local
 import ForMathlib.Analysis.Hardy
 
 /-!
@@ -18,7 +18,9 @@ One electron occupies a dilated annular bump, with the others in a Schwartz stat
 * The product-form estimates bound its nuclear attraction and electron repulsion.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Constants Filter Topology
 open scoped InnerProductSpace
@@ -761,4 +763,4 @@ theorem form_tensorS_le (hc : 0 < netCharge Z n) (g : 𝓢(R3, ℂ)) {L : ℝ} (
 
 end Trial
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ

@@ -68,9 +68,18 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
 5. `ManyBody`: configurations, Fock space, Slater determinants, quasi-free states and Wick, RDMs, Hartree–Fock, spin-½ fermions.
 6. `Green` (imports `ManyBody`): the Lehmann representation and the spectral function; retarded, advanced, greater,
    lesser and time-ordered functions of a density matrix (`RealTime`).
-7. `Schrodinger`: Schrödinger operators in the continuum, built on Physlib's `SpaceDQuantumSystem`: the kinetic energy
-   is essentially self-adjoint with domain `H²` (`Kinetic`); Kato–Rellich (`KatoRellich`); the Coulomb
-   bound and hydrogen-like atoms (`Coulomb`, `Hydrogen`); Kato's theorem for molecules (`Molecular`).
+7. `Schrodinger` (namespace `QM.Schrodinger`): Schrödinger operators in the continuum, built on Physlib's
+   `SpaceDQuantumSystem`: the kinetic energy is essentially self-adjoint with domain `H²` (`Kinetic`); Kato–Rellich
+   (`KatoRellich`); the Coulomb bound and hydrogen-like atoms (`Coulomb`, `Hydrogen`); self-adjointness of
+   molecular Hamiltonians (`Molecular`). Then two subfolders:
+   - `Kato` (`QM.Schrodinger.Kato`): cusp conditions, the cut-off Jastrow gauge, Kato regularity and Kato's theorem,
+     the one-electron density and Steiner's cusp.
+   - `HVZ` (`QM.Schrodinger.HVZ`, imports `Kato`): the HVZ theorem, Zhislin's theorem and molecular ground states.
+
+   Declarations that take a system `Q : SpaceDQuantumSystem d` as an explicit argument (`Q.kineticSA`,
+   `Q.kato_regularity`, ...) stay in Physlib's namespace `QuantumMechanics.SpaceDQuantumSystem`, so that dot notation
+   works; they are declared with `_root_.QuantumMechanics.SpaceDQuantumSystem.` in their files. Likewise the abstract
+   Kato–Rellich theorem lives in `LinearPMap`.
 
 ## `DFT/Scope`
 

@@ -12,7 +12,7 @@ mechanics it rests on.
 | Scope framework for finite-dimensional functional theories | [States, densities and potentials](DFT/Scope/Basic.lean) · [Hohenberg–Kohn theorem](DFT/Scope/HK.lean) |
 | Time-dependent DFT | [Lattice](DFT/Lattice/TDDFT/) · [Position-space inverse theorem on the torus](DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean) · [Prescribed current on a ring](DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean) |
 | Green's functions | [Lehmann representation](QM/Green/Lehmann.lean) · [Representability paper and Lean proofs](docs/papers/green-representability.md) |
-| Schrödinger operators | [Molecular Hamiltonian](QM/Schrodinger/Molecular.lean) · [HVZ, Zhislin and molecular ground states](QM/Schrodinger/HVZGround.lean) |
+| Schrödinger operators | [Molecular Hamiltonian](QM/Schrodinger/Molecular.lean) · [HVZ, Zhislin and molecular ground states](QM/Schrodinger/HVZ/Ground.lean) |
 
 <details>
 <summary>Folder tree (two levels)</summary>

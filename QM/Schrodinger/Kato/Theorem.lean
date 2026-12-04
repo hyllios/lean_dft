@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.KatoGauge
+import QM.Schrodinger.Kato.Gauge
 
 /-!
 # Kato's theorem for molecular eigenfunctions (K5)
@@ -25,16 +25,18 @@ The cut-off gauge `e^{-F_c} ψ` has a `C¹` representative with Hölder gradient
 * `kato_cusp_nuclear`, `kato_cusp_electron`: **Kato's cusp conditions** for every eigenfunction.
 -/
 
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
 open MeasureTheory Set Filter Topology Real
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+namespace QM.Schrodinger.Kato
 
 variable {N K : ℕ} (Q : SpaceDQuantumSystem (N * 3)) (R : Fin K → R3) (Z : Fin K → ℝ)
   {ψ : SpaceDHilbertSpace (N * 3)} (P : PartMap)
 
 /-- **Kato's theorem, regularity** (blueprint `thm:kato-regularity`): the real and imaginary parts
 of an eigenfunction are almost everywhere `e^F φ'` with `φ'` of class `C¹`. -/
-theorem kato_regularity (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kato_regularity (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -53,7 +55,7 @@ imaginary) part of an eigenfunction has a continuous representative `ψ̃ = e^F 
 other coalescence, the average of `ψ̃` over electron `i` on spheres about `R_k` has right
 derivative `-Z_k ψ̃` at radius `0`; and likewise at electron–electron coalescences
 (`kato_cusp_electron`). -/
-theorem kato_cusp_nuclear (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kato_cusp_nuclear (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -78,7 +80,7 @@ theorem kato_cusp_nuclear (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
 p. 160). Averaging the continuous representative over `x_i - x_j` on spheres of radius `r`, with the
 midpoint and the other electrons fixed, gives right derivative `½ ψ̃` at `r = 0` at every
 configuration where only electrons `i < j` coincide. -/
-theorem kato_cusp_electron (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.kato_cusp_electron (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
     (hQ : Q.potential = molecularPotential R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ)))
     (hψH : ψ ∈ Q.hamiltonianOperator.closure.domain) {E : ℝ}
     (hE : Q.hamiltonianOperator.closure ⟨ψ, hψH⟩ = (E : ℂ) • ψ) :
@@ -100,4 +102,4 @@ theorem kato_cusp_electron (hN : 1 ≤ N) (hm : Q.m = (Constants.ℏ : ℝ) ^ 2)
   exact kato_electron_cusp R Z p₀ hX hN' hE' (hφ'.differentiable (by simp) X)
     (Eventually.of_forall fun x => hφ'.continuous.continuousAt)
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.Kato

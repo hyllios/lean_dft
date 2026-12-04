@@ -27,7 +27,9 @@ potential is essentially self-adjoint with domain `H²` and bounded below. The e
   `molecularHamiltonian_bddBelow`: **Kato's theorem**.
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Complex Constants Filter Topology
 
@@ -124,7 +126,7 @@ lemma memHS_smul (f : 𝓢(Space d, ℂ)) :
   have hi := (SchwartzMap.integrable_norm_sq_div_partialSqOf t.basis t.dirs t.center t.three_le
     f).const_mul (t.coeff ^ 2 / t.scale)
   refine hi.congr ?_
-  filter_upwards [SpaceDQuantumSystem.schwartzIncl_coe_ae f] with x hx
+  filter_upwards [QM.Schrodinger.schwartzIncl_coe_ae f] with x hx
   change _ = ‖(t.toFun x : ℂ) * (schwartzIncl volume f) x‖ ^ 2
   rw [norm_toFun_smul_sq, hx]; rfl
 
@@ -133,7 +135,7 @@ lemma integral_norm_toFun_smul_sq (f : 𝓢(Space d, ℂ)) :
       t.coeff ^ 2 / t.scale * ∫ x, ‖f x‖ ^ 2 / t.weight x := by
   rw [norm_mk_sq, ← integral_const_mul]
   refine integral_congr_ae ?_
-  filter_upwards [SpaceDQuantumSystem.schwartzIncl_coe_ae f] with x hx
+  filter_upwards [QM.Schrodinger.schwartzIncl_coe_ae f] with x hx
   change ‖(t.toFun x : ℂ) * (schwartzIncl volume f) x‖ ^ 2 = _
   rw [norm_toFun_smul_sq, hx]
 
@@ -185,9 +187,9 @@ variable {τ : Type*} [Fintype τ] (T : τ → CoulombTerm d)
 noncomputable def coulombSum (x : Space d) : ℝ := ∑ t, (T t).toFun x
 
 /-- The constant `κ = Σ_t √κ_t`. -/
-noncomputable def sumKappa (Q : SpaceDQuantumSystem d) : ℝ := ∑ t, Real.sqrt ((T t).kappa Q)
+noncomputable def _root_.QuantumMechanics.SpaceDQuantumSystem.sumKappa (Q : SpaceDQuantumSystem d) : ℝ := ∑ t, Real.sqrt ((T t).kappa Q)
 
-lemma sumKappa_nonneg (Q : SpaceDQuantumSystem d) : 0 ≤ sumKappa T Q :=
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.sumKappa_nonneg (Q : SpaceDQuantumSystem d) : 0 ≤ sumKappa T Q :=
   Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
 
 lemma measurable_coulombSum : Measurable (coulombSum T) :=
@@ -214,7 +216,7 @@ lemma mk_coulombSum_eq (f : 𝓢(Space d, ℂ)) :
   simp only [Finset.sum_apply, h3]
 
 /-- `‖V f‖ ≤ κ √(re ⟨f, T f⟩)`. -/
-lemma norm_coulombSum_le (Q : SpaceDQuantumSystem d) (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.norm_coulombSum_le (Q : SpaceDQuantumSystem d) (f : 𝓢(Space d, ℂ)) :
     ‖SpaceDHilbertSpace.mk (memHS_coulombSum_smul T f)‖ ≤ sumKappa T Q * Real.sqrt
       (inner ℂ (schwartzIncl volume f)
         (kineticOperator (Q := Q) ⟨_, Q.schwartzIncl_mem_kineticOperator_domain f⟩)).re := by
@@ -229,7 +231,7 @@ variable (Q : SpaceDQuantumSystem d) (hQ : Q.potential = coulombSum T)
 
 include hQ
 
-lemma kineticOperator_domain_le_potentialOperator_domain_sum :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.kineticOperator_domain_le_potentialOperator_domain_sum :
     (kineticOperator (Q := Q)).domain ≤ Q.potentialOperator.domain := by
   intro x hx
   rw [kineticOperator_domain] at hx
@@ -237,7 +239,7 @@ lemma kineticOperator_domain_le_potentialOperator_domain_sum :
   rw [potentialOperator_eq, mem_mulOperator_domain_iff, hQ]
   exact memHS_coulombSum_smul T f
 
-lemma potentialOperator_schwartz_sum (f : 𝓢(Space d, ℂ)) (h) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.potentialOperator_schwartz_sum (f : 𝓢(Space d, ℂ)) (h) :
     Q.potentialOperator ⟨schwartzIncl volume f, h⟩ =
       SpaceDHilbertSpace.mk (memHS_coulombSum_smul T f) := by
   rw [SpaceDHilbertSpace.ext_iff]
@@ -247,7 +249,7 @@ lemma potentialOperator_schwartz_sum (f : 𝓢(Space d, ℂ)) (h) :
   exact h1.trans (by rw [hQ])
 
 omit hQ in
-lemma re_inner_kineticOperator_nonneg (f : 𝓢(Space d, ℂ)) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.re_inner_kineticOperator_nonneg (f : 𝓢(Space d, ℂ)) :
     0 ≤ (inner ℂ (schwartzIncl volume f)
       (kineticOperator (Q := Q) ⟨_, Q.schwartzIncl_mem_kineticOperator_domain f⟩)).re := by
   rw [Q.re_inner_kineticOperator f]
@@ -255,7 +257,7 @@ lemma re_inner_kineticOperator_nonneg (f : 𝓢(Space d, ℂ)) :
   positivity
 
 /-- **The Kato–Rellich bound for a sum of Coulomb-type terms**: relative bound `½`. -/
-theorem coulombSum_relBound (x : (kineticOperator (Q := Q)).domain) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulombSum_relBound (x : (kineticOperator (Q := Q)).domain) :
     ‖Q.potentialOperator ⟨x, Q.kineticOperator_domain_le_potentialOperator_domain_sum T hQ x.2⟩‖ ≤
       1 / 2 * ‖kineticOperator (Q := Q) x‖ + sumKappa T Q ^ 2 / 2 * ‖(x : Q.HS)‖ := by
   have hx : (x : Q.HS) ∈ SchwartzSubmodule d := by
@@ -287,12 +289,12 @@ theorem coulombSum_relBound (x : (kineticOperator (Q := Q)).domain) :
   nlinarith [sq_nonneg (v / 2 - κ ^ 2 / 2 * u)]
 
 omit hQ in
-lemma potentialOperator_isSymmetric_sum (hQ : Q.potential = coulombSum T) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.potentialOperator_isSymmetric_sum (hQ : Q.potential = coulombSum T) :
     Q.potentialOperator.IsSymmetric :=
   LinearPMap.IsSelfAdjoint.isSymmetric (Q.potentialOperator_isSelfAdjoint
     (by rw [hQ]; exact (measurable_coulombSum T).aestronglyMeasurable))
 
-lemma coulombSumHamiltonian_kato :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_kato :
     Q.hamiltonianOperator.IsEssentiallySelfAdjoint ∧
       Q.hamiltonianOperator.closure.domain = (kineticOperator (Q := Q)).closure.domain := by
   rw [hamiltonianOperator_eq]
@@ -302,16 +304,16 @@ lemma coulombSumHamiltonian_kato :
     (by norm_num) (by norm_num) (by have := sumKappa_nonneg T Q; positivity)
 
 /-- **A Hamiltonian with a finite sum of Coulomb-type terms is essentially self-adjoint.** -/
-theorem coulombSumHamiltonian_isEssentiallySelfAdjoint :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_isEssentiallySelfAdjoint :
     Q.hamiltonianOperator.IsEssentiallySelfAdjoint :=
   (Q.coulombSumHamiltonian_kato T hQ).1
 
 /-- Its closure has domain `H²`. -/
-theorem coulombSumHamiltonian_closure_domain :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_closure_domain :
     Q.hamiltonianOperator.closure.domain = SobolevSubmodule d 2 := by
   rw [(Q.coulombSumHamiltonian_kato T hQ).2, kineticOperator_closure_domain]
 
-lemma coulombSumHamiltonian_bddBelow_schwartz (x : Q.hamiltonianOperator.domain) :
+lemma _root_.QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_bddBelow_schwartz (x : Q.hamiltonianOperator.domain) :
     -(sumKappa T Q ^ 2 / 4) * ‖(x : Q.HS)‖ ^ 2 ≤
       (inner ℂ (x : Q.HS) (Q.hamiltonianOperator x)).re := by
   have hx : (x : Q.HS) ∈ SchwartzSubmodule d := by
@@ -348,7 +350,7 @@ lemma coulombSumHamiltonian_bddBelow_schwartz (x : Q.hamiltonianOperator.domain)
 
 /-- **A Hamiltonian with a finite sum of Coulomb-type terms is bounded below**:
 `re ⟨ψ, H̄ ψ⟩ ≥ -(κ²/4) ‖ψ‖²` on the domain of the closure, `κ = Σ_t √κ_t`. -/
-theorem coulombSumHamiltonian_bddBelow (ψ : Q.hamiltonianOperator.closure.domain) :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.coulombSumHamiltonian_bddBelow (ψ : Q.hamiltonianOperator.closure.domain) :
     -(sumKappa T Q ^ 2 / 4) * ‖(ψ : Q.HS)‖ ^ 2 ≤
       (inner ℂ (ψ : Q.HS) (Q.hamiltonianOperator.closure ψ)).re := by
   have hcl : Q.hamiltonianOperator.IsClosable :=
@@ -504,20 +506,20 @@ include hQ
 /-- **Kato's theorem**: the Hamiltonian of `N` particles of mass `m` in `ℝ³` with the potential
 `Σ_{i,k} c_ik / |x_i - R_k| + Σ_{i<j} c_ij / |x_i - x_j|` (fixed nuclei `R_k`, any real couplings)
 is essentially self-adjoint on the Schwartz functions. -/
-theorem molecularHamiltonian_isEssentiallySelfAdjoint :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_isEssentiallySelfAdjoint :
     Q.hamiltonianOperator.IsEssentiallySelfAdjoint :=
   Q.coulombSumHamiltonian_isEssentiallySelfAdjoint _ (hQ.trans (molecularPotential_eq R cN cE))
 
 /-- The closure of the molecular Hamiltonian has domain `H²(ℝ^{3N})`. -/
-theorem molecularHamiltonian_closure_domain :
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_closure_domain :
     Q.hamiltonianOperator.closure.domain = SobolevSubmodule (N * 3) 2 :=
   Q.coulombSumHamiltonian_closure_domain _ (hQ.trans (molecularPotential_eq R cN cE))
 
 /-- The molecular Hamiltonian is bounded below. -/
-theorem molecularHamiltonian_bddBelow : ∃ C : ℝ, ∀ ψ : Q.hamiltonianOperator.closure.domain,
+theorem _root_.QuantumMechanics.SpaceDQuantumSystem.molecularHamiltonian_bddBelow : ∃ C : ℝ, ∀ ψ : Q.hamiltonianOperator.closure.domain,
     -C * ‖(ψ : Q.HS)‖ ^ 2 ≤ (inner ℂ (ψ : Q.HS) (Q.hamiltonianOperator.closure ψ)).re :=
   ⟨_, Q.coulombSumHamiltonian_bddBelow _ (hQ.trans (molecularPotential_eq R cN cE))⟩
 
 end Molecular
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger

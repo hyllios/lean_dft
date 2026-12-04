@@ -33,7 +33,7 @@ density cusp `ρ̄'(0⁺) = -2Z ρ(R)`.
   derivative `μ q ψ(x₀)` at `0`.
 -/
 
-namespace QuantumMechanics.Cusp
+namespace QM.Schrodinger.Kato
 
 open MeasureTheory Set Filter Topology Real ForMathlib Module Laplacian Metric
 
@@ -267,4 +267,4 @@ theorem cusp_of_schrodinger {a μ q : ℝ} (ha : 0 < a) (hμ : μ ≠ 0) {x₀ :
     (contDiffOn_sphericalAvg hψ) (by simpa [smul_eq_mul] using h2) ⟨_, hbound⟩
   simpa [smul_eq_mul, sphericalAvg_zero] using h
 
-end QuantumMechanics.Cusp
+end QM.Schrodinger.Kato

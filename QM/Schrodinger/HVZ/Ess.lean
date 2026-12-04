@@ -3,8 +3,8 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Schrodinger.HVZPartition
-import QM.Schrodinger.HVZLocal
+import QM.Schrodinger.HVZ.Partition
+import QM.Schrodinger.HVZ.Local
 import ForMathlib.Analysis.InnerProductSpace.BottomSpectrum
 import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.EssentialSpectrum.Defs
 
@@ -32,7 +32,9 @@ The essential spectrum is PhyslibAlpha's `essSpectrum`, defined by singular (Wey
 * `exists_ground_state` (H5).
 -/
 
-namespace QuantumMechanics.SpaceDQuantumSystem
+open QM.Schrodinger.Kato QuantumMechanics QuantumMechanics.SpaceDQuantumSystem
+
+namespace QM.Schrodinger.HVZ
 
 open MeasureTheory SchwartzMap SpaceDHilbertSpace LinearPMap Constants Filter Topology
 open scoped InnerProductSpace
@@ -329,4 +331,4 @@ theorem exists_ground_state (n : ℕ) (hbind : molEnergy (n + 1) R Z < molEnergy
     exact inv_mul_cancel₀ hvn.ne'
   · rw [LinearPMap.map_smul, hHv, Submodule.coe_smul, smul_comm]
 
-end QuantumMechanics.SpaceDQuantumSystem
+end QM.Schrodinger.HVZ
