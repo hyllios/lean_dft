@@ -25,6 +25,8 @@ the walls because `G(0) = 0`). Along a subsequence `P_M → Φ` a.e. (`exists_ae
 * **`isWD_comp`**: the chain rule; `TestFam.hasChain_all`: the same as a property of the test class.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Sine

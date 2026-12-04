@@ -13,6 +13,8 @@ Layer-recursive route sums `Gr`, `alphaExp` (defined for every potential), with
 `alphaRep_eq_alphaExp` and the explicit Slater-type sum `DExp` (`D_eq_DExp`).
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

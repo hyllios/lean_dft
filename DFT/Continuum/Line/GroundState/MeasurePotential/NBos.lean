@@ -25,6 +25,8 @@ For `w = 0` the `N`-particle problem in a measure potential reduces to one parti
   potentials, `trap_nrep_not_vrep`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

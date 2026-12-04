@@ -25,6 +25,8 @@ at `c` for every configuration-diagonal interaction.
 * `hstar_sqHop_one`, `hstar_sqHop_two`, `hstar_sqHop_three`: (H*) at every configuration.
 -/
 
+open QM.Finite QM.ManyBody
+
 set_option linter.style.longLine false
 set_option linter.unusedSimpArgs false
 

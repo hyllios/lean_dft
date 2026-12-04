@@ -116,10 +116,10 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
-| `QM.ManyBody.borlandDennis_necessary` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
-| `QM.ManyBody.exists_rdm1_of_borlandDennis` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
-| `QM.ManyBody.borlandDennis_pinning` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
-| `QM.ManyBody.borlandDennis_quasipinning` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.Klyachko.borlandDennis_necessary` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.Klyachko.exists_rdm1_of_borlandDennis` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.Klyachko.borlandDennis_pinning` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
+| `QM.ManyBody.Klyachko.borlandDennis_quasipinning` | [QM/ManyBody/Klyachko/BorlandDennis.lean](../QM/ManyBody/Klyachko/BorlandDennis.lean) |
 | `QM.ManyBody.Klyachko.exists_finset_klyachko_inequalities` | [QM/ManyBody/Klyachko/FiniteTests.lean](../QM/ManyBody/Klyachko/FiniteTests.lean) |
 | `QM.ManyBody.Klyachko.exists_rdm1_of_rat_klyachko` | [QM/ManyBody/Klyachko/FiniteTests.lean](../QM/ManyBody/Klyachko/FiniteTests.lean) |
 | `QM.ManyBody.Klyachko.pureFermionCriterion_three_modes` | [QM/ManyBody/Klyachko/ThreeModes.lean](../QM/ManyBody/Klyachko/ThreeModes.lean) |
@@ -139,7 +139,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.galitskii_migdal` | [QM/Green/GalitskiiMigdal.lean](../QM/Green/GalitskiiMigdal.lean) |
 | `QM.Green.isPole_greenEns_iff` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
 | `QM.Green.isPole_iff_det_dyson_eq_zero` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
-| `QM.tendsto_sum_matsubaraTransform` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
+| `QM.Finite.tendsto_sum_matsubaraTransform` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
 | `QM.Green.matsubaraTransform_eq_greenState` | [QM/Green/Matsubara.lean](../QM/Green/Matsubara.lean) |
 | `QM.Green.thermal_round_trip` | [QM/Green/ThermalStability.lean](../QM/Green/ThermalStability.lean) |
 | `QM.Green.thermal_inverse_stability` | [QM/Green/ThermalStability.lean](../QM/Green/ThermalStability.lean) |

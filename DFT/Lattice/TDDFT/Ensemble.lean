@@ -27,6 +27,8 @@ state of an enlarged system on configurations `C × κ`: the Hamiltonian is bloc
   `ks_potential_exists`).
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix Set Filter Topology MeasureTheory

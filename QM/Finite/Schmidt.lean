@@ -21,7 +21,7 @@ A unit vector `ψ ∈ ℂ^{d₁} ⊗ ℂ^{d₂}` (QuantumInfo's `Ket (d₁ × d�
   product if and only if `ρ₁` is pure, if and only if exactly one Schmidt weight is nonzero.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Matrix ComplexConjugate
 open scoped ComplexOrder
@@ -304,4 +304,4 @@ theorem traceRight_pure_iff_rank_one (ψ : Ket (d₁ × d₂)) :
       exact hi1
     · rw [hk k h]; simp [ProbDistribution.constant, Ne.symm h]
 
-end QM
+end QM.Finite

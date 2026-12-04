@@ -26,6 +26,8 @@ form `q_v(e, h) = ⟪e', h'⟫ + v(e h)`.
 * `qvE`: the form; `qvE_self`, `qvE_symm`, `qvE_coercive` (`abs_v_sq_le`, `sq_le_H1N`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

@@ -13,7 +13,7 @@ self-contained.
 2. R. Kubo, "Statistical-Mechanical Theory of Irreversible Processes. I. General Theory and Simple
    Applications to Magnetic and Conduction Problems", *J. Phys. Soc. Jpn.* **12**, 570 (1957).
    doi:[10.1143/JPSJ.12.570](https://doi.org/10.1143/JPSJ.12.570). The KMS relation
-   `⟨A(t) B⟩ = ⟨B A(t + iβ)⟩` (formalized as `QM.kms`).
+   `⟨A(t) B⟩ = ⟨B A(t + iβ)⟩` (formalized as `QM.Finite.kms`).
 3. P. C. Martin and J. Schwinger, "Theory of Many-Particle Systems. I", *Phys. Rev.* **115**, 1342
    (1959). doi:[10.1103/PhysRev.115.1342](https://doi.org/10.1103/PhysRev.115.1342). The boundary
    condition in imaginary time, i.e. the (anti)periodicity `G(τ - β) = ζ G(τ)` (M2).
@@ -50,8 +50,8 @@ self-contained.
 
 ## Repository results the work builds on
 
-- `QM.kms`, `QM.heisC`, `QM.gibbs_eq_exp` (`QM/Finite/KMS.lean`, B4.4); `QM.gibbs_eq_sum`,
-  `QM.trace_gibbs` (`QM/Finite/Gibbs.lean`, B4.1–B4.2).
+- `QM.Finite.kms`, `QM.Finite.heisC`, `QM.Finite.gibbs_eq_exp` (`QM/Finite/KMS.lean`, B4.4); `QM.Finite.gibbs_eq_sum`,
+  `QM.Finite.trace_gibbs` (`QM/Finite/Gibbs.lean`, B4.1–B4.2).
 - `Matrix.IsHermitian.exp_smul_eq_sum`, `cfc_eq_sum` (`ForMathlib/Analysis/Matrix/HermitianCFC.lean`).
 - `QM.Green.greenState`, `greenState_gibbs`, `gibbs_eq_sum_gibbsWeight`
   (`QM/Green/GibbsState.lean`, B4.8); `greenEns_eq_pairs`, `pairWeight_eq_zero_of_num`, `numBasis`,

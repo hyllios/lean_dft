@@ -26,6 +26,8 @@ walls (which `g` cannot see, since `g(0) = g(1) = 0`).
   `ν' - ν` is such a gauge term.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

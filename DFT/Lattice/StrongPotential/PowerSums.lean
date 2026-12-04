@@ -16,6 +16,8 @@ import DFT.Lattice.StrongPotential.LeadingCoefficient
 * `ps_unique`: uniqueness of power-sum coefficients (Lagrange basis; nodes may repeat).
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

@@ -18,6 +18,8 @@ configurations (two species that do not hop into each other).
   `α_{(y₁,y₂)}(y₁,y₂) = α¹_{y₁}(y₁) α²_{y₂}(y₂)`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

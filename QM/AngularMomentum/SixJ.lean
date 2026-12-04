@@ -26,7 +26,7 @@ explicit sum `recoup3` of products of four Clebsch–Gordan coefficients (`dotp_
 * `sixJ_orthogonal`: the orthogonality relation of the 6j symbols.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Finset
 
@@ -910,4 +910,4 @@ theorem sixJ_orthogonal {n₁ n₂ n₄ n₅ n₆ n₆' : ℕ} (h₁ : Triad n�
     exact div_self (by positivity)
   · rw [ite_eq_right (fun h' => h (hbb.mp h')), ite_eq_right h, mul_zero]
 
-end QM
+end QM.AngularMomentum

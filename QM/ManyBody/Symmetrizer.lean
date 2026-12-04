@@ -283,9 +283,9 @@ theorem anti_prod (φ : Fin N → X → 𝕜) (x : Fin N → X) :
   rw [Units.smul_def, zsmul_eq_mul]
 
 /-- For real orbitals on `Fin M` the antisymmetrized product is the lattice Slater determinant
-`DFT.slater` divided by `N!`. -/
+`QM.ManyBody.slater` divided by `N!`. -/
 theorem anti_prod_eq_slater {M : ℕ} (φ : Fin N → Fin M → ℝ) (x : Fin N → Fin M) :
-    anti (fun y : Fin N → Fin M => ∏ j, φ j (y j)) x = DFT.slater φ x / N.factorial := by
-  rw [anti_prod, DFT.slater, div_eq_inv_mul]
+    anti (fun y : Fin N → Fin M => ∏ j, φ j (y j)) x = QM.ManyBody.slater φ x / N.factorial := by
+  rw [anti_prod, QM.ManyBody.slater, div_eq_inv_mul]
 
 end QM.ManyBody

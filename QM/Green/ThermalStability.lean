@@ -26,6 +26,8 @@ recovers the transpose of the one-body density matrix.
   by this cumulative spectral distance at fixed interaction, temperature and chemical potential.
 -/
 
+open QM.Finite
+
 namespace QM.Green
 
 open Matrix QM.ManyBody Finset

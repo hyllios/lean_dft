@@ -9,7 +9,7 @@ import QM.Green.Thermal
 /-!
 # Gibbs states on the Fock space and their Green's functions
 
-The grand-canonical Gibbs state of a number-conserving `H` is `QM.gibbs (H - μ N̂) β`. In an
+The grand-canonical Gibbs state of a number-conserving `H` is `QM.Finite.gibbs (H - μ N̂) β`. In an
 eigenbasis of `H` with definite particle numbers it is the ensemble with the weights
 `gibbsWeight β μ E N` of `QM.Green.Thermal`, so the thermal Green's functions used there are the
 Green's functions of the Gibbs density matrix.
@@ -33,6 +33,8 @@ Green's functions of the Gibbs density matrix.
 * `tendsto_greenEns_gibbsWeight` (**B4.3** for `G`): as `β → ∞`, the thermal Green's function tends
   to the Green's function of the equal-weight ensemble over the minimizers of `E_k - μ N_k`.
 -/
+
+open QM.Finite
 
 namespace QM.Green
 

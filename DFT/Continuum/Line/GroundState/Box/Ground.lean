@@ -32,6 +32,8 @@ cutoff (`SturmLiouville/Extend`) makes `ψ_{E*}` a `C²` function on `ℝ`.
 * `exists_isGS`: every continuous potential has a ground state.
 * `hk_box_complete`: **Hohenberg–Kohn for one particle in a box, unconditional.**
 -/
+
+open QM.Finite
 namespace DFT.Continuum.Line.GroundState.Box
 
 open MeasureTheory Set Filter Topology SturmLiouville

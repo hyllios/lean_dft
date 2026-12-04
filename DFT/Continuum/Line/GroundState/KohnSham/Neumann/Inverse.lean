@@ -24,6 +24,8 @@ depend on the subsequence.
 * **`tendsto_vrepNH`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

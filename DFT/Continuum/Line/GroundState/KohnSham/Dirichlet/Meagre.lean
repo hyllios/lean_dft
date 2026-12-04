@@ -27,6 +27,8 @@ The proof:
 * `meagre_C2Dens`, **`ks_meagre`**, **`ks_nonrep_dense`**, **`one_vrep_meagre`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

@@ -30,6 +30,8 @@ Results:
   continuation, the subgradients of `F` at a ground-state density are `-v` up to constants.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 namespace Continuum

@@ -18,6 +18,8 @@ import DFT.Lattice.KohnSham.Existence
   Kohn–Sham existence.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 variable {M N : ℕ}

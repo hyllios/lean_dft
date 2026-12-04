@@ -16,6 +16,8 @@ whole plane of potentials (`square_wall`) at which the Kohn–Sham potential is 
 density.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 variable {M N : ℕ}

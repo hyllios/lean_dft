@@ -25,6 +25,8 @@ and the dot product with `w` gives `|w|² = 0`.
 * `square_not_mem_omega`: `(ψ₀, 0) ∉ Ω`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix Filter Topology

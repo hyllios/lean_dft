@@ -28,24 +28,26 @@ from the exchange symmetry of the states.
   `S_z = 1/2`.
 -/
 
-namespace QM
+open QM.AngularMomentum
 
-open DFT.Continuum.Line Function Module
+namespace QM.Spin
+
+open Function Module
 
 /-! ### Spin-½ particles satisfy su(2) -/
 
 /-- **The spin operators of `N` spin-½ particles satisfy the su(2) relations.** -/
 theorem isSU2_spin {n : ℕ} {W : Type*} [AddCommGroup W] [Module ℝ W] :
-    IsSU2 (DFT.Continuum.Line.Sp : End ℝ (DFT.Continuum.Line.SpinC n → W))
-      DFT.Continuum.Line.Sm DFT.Continuum.Line.Sz where
-  comm_pm := DFT.Continuum.Line.comm_Sp_Sm'
-  comm_zp := DFT.Continuum.Line.comm_Sz_Sp'
-  comm_zm := LinearMap.ext DFT.Continuum.Line.comm_Sz_Sm
+    IsSU2 (QM.Spin.Sp : End ℝ (QM.Spin.SpinC n → W))
+      QM.Spin.Sm QM.Spin.Sz where
+  comm_pm := QM.Spin.comm_Sp_Sm'
+  comm_zp := QM.Spin.comm_Sz_Sp'
+  comm_zm := LinearMap.ext QM.Spin.comm_Sz_Sm
 
 /-- The total spin of `IsSU2` is the `S2` of `QM.Spin.Algebra`. -/
 theorem isSU2_spin_S2 {n : ℕ} {W : Type*} [AddCommGroup W] [Module ℝ W] :
-    (isSU2_spin (n := n) (W := W)).S2 = DFT.Continuum.Line.S2 :=
-  DFT.Continuum.Line.S2_eq.symm
+    (isSU2_spin (n := n) (W := W)).S2 = QM.Spin.S2 :=
+  QM.Spin.S2_eq.symm
 
 /-! ### Two spins -/
 
@@ -220,4 +222,4 @@ theorem doublet_highest :
     have h2 := congrFun hxy ![false, true, true]
     exact ⟨by simpa [doublet, ket3_apply] using h1, by simpa [doublet, ket3_apply] using h2⟩
 
-end QM
+end QM.Spin

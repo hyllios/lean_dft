@@ -21,6 +21,8 @@ set `Ω`.
 * `td_global`: the same for the TDDFT problem, with the potential and the density `n(t)`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix Set Filter Topology Metric

@@ -9,7 +9,7 @@ import QM.Finite.Propagator
 # The adiabatic theorem
 
 Kato's argument in finite dimension. Let `U` be the propagator of `i ε U' = H(s) U`
-(`QM.IsPropagator`). If `[H, P] = 0` and `X` solves the commutator equation `[H, X] = P'`, then
+(`QM.Finite.IsPropagator`). If `[H, P] = 0` and `X` solves the commutator equation `[H, X] = P'`, then
 `G = U† P U + iε U† X U` has derivative `iε U† X' U`, so `U(1)† P(1) U(1) - P(0) = O(ε)`. For an
 eigenvalue `E(s)` with eigenprojection `P(s)` and a gap `g`, the reduced resolvent
 `R = (H - E + P)⁻¹ (1 - P)` gives the solution `X = R P' P - P P' R`.
@@ -22,7 +22,7 @@ eigenvalue `E(s)` with eigenprojection `P(s)` and a gap `g`, the reduced resolve
   a `C²` eigenprojection.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Set Complex
 
@@ -334,4 +334,4 @@ theorem adiabatic {H P : ℝ → E →L[ℂ] E} {Ev : ℝ → ℝ} (hH : ContDif
 
 end Estimate
 
-end QM
+end QM.Finite

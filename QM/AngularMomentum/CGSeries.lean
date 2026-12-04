@@ -25,7 +25,7 @@ weights form a basis: `V_{j₁} ⊗ V_{j₂} ≅ ⊕_{J = |j₁ - j₂|}^{j₁ +
 * `spin_orbit`: for `V_l ⊗ V_{1/2}`, `L·S = l/2` on `J = l + ½` and `-(l+1)/2` on `J = l - ½`.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Module
 
@@ -397,4 +397,4 @@ theorem spin_orbit {n : ℕ} (hn : 1 ≤ n) {p : ℕ} (hp : p ≤ 1) (k : ℕ) :
 
 end CG
 
-end QM
+end QM.AngularMomentum

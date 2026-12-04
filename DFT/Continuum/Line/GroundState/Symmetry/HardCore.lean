@@ -24,6 +24,8 @@ preserves `|ψ|²` and the gradient almost everywhere. Hard-core bosons are buil
 * `mulA`: the map; `mulA_mulA`, `sq_mulA`, `dk_mulA` on fermionic `C²` states.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Filter Topology SturmLiouville

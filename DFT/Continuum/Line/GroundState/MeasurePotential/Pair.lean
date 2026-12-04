@@ -23,6 +23,8 @@ continuous symmetric `X`). This is step (C) of the general interacting Hohenberg
 * `TX`, `TXP`; **`rhoHat2_FF`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

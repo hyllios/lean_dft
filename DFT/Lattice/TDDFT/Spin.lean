@@ -27,6 +27,8 @@ existence and uniqueness, global continuation, van Leeuwen) then applies verbati
   densities `(ρ↑, ρ↓)(t)` determine the spin-dependent potential up to one constant per spin.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

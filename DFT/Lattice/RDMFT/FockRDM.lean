@@ -25,6 +25,8 @@ the Fock space (`DFT.Lattice.Fermions.oneBody_apply_conf`) this is the textbook 
   Hilbert space.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT.Lattice.RDMFT
 
 open Matrix QM.ManyBody DFT.Lattice.Fermions

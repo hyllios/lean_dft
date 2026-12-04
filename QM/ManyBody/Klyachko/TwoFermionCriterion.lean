@@ -34,17 +34,17 @@ private lemma order_by_key {X : Type*} [Fintype X] {D : ℕ} (hD : Fintype.card 
 /-- Refine natural orbital weights to a strict rational chamber by assigning distinct
 binary digits to the orbitals, below the scale of a unit weight difference. -/
 private lemma refine_weights {d N : ℕ} (a : Fin d → ℕ) (ha : Antitone a) :
-    ∃ (o : Fin (d.choose N) ≃ DFT.Conf d N) (u : Fin d → ℚ), StrictAnti u ∧
+    ∃ (o : Fin (d.choose N) ≃ QM.ManyBody.Conf d N) (u : Fin d → ℚ), StrictAnti u ∧
       StrictAnti (fun k => ∑ i ∈ (o k).val, u i) ∧
       Antitone (fun k => ∑ i ∈ (o k).val, a i) := by
   classical
   let e : Fin d ↪ ℕ := Fin.revPerm.toEmbedding.trans Fin.valEmbedding
   let b (i : Fin d) : ℕ := 2 ^ e i
-  let code (s : DFT.Conf d N) := ∑ i ∈ s.val, b i
-  let rank (s : DFT.Conf d N) := ∑ i ∈ s.val, a i
+  let code (s : QM.ManyBody.Conf d N) := ∑ i ∈ s.val, b i
+  let rank (s : QM.ManyBody.Conf d N) := ∑ i ∈ s.val, a i
   let M := (∑ i, b i) + 1
-  let key (s : DFT.Conf d N) := M * rank s + code s
-  have hb (s : DFT.Conf d N) : code s < M :=
+  let key (s : QM.ManyBody.Conf d N) := M * rank s + code s
+  have hb (s : QM.ManyBody.Conf d N) : code s < M :=
     Nat.lt_succ_of_le (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by simp))
   have hinj : Function.Injective code := by
     intro s t h
@@ -59,7 +59,7 @@ private lemma refine_weights {d N : ℕ} (a : Fin d → ℕ) (ha : Antitone a) :
     simpa [key, Nat.mul_add_mod, Nat.mod_eq_of_lt (hb _)] using H
   obtain ⟨o, ho⟩ := order_by_key (by rw [Fintype.card_finset_len, Fintype.card_fin]) key hk
   let u (i : Fin d) : ℚ := ((M * a i + b i : ℕ) : ℚ)
-  have hu (s : DFT.Conf d N) : ∑ i ∈ s.val, u i = (key s : ℚ) := by
+  have hu (s : QM.ManyBody.Conf d N) : ∑ i ∈ s.val, u i = (key s : ℚ) := by
     simp [u, key, rank, code, Finset.sum_add_distrib, Finset.mul_sum]
   refine ⟨o, u, ?_, ?_, ?_⟩
   · intro i j hij
@@ -91,7 +91,7 @@ private lemma prefix_sum {d p : ℕ} (s : Finset (Fin d)) :
   simp [prefixWeight]
 
 private lemma prefix_block {d p : ℕ} (hp : p ≤ d) (cut : Fin (d.choose 2))
-    (hcut : cut.val = p.choose 2) (o : Fin (d.choose 2) ≃ DFT.Conf d 2)
+    (hcut : cut.val = p.choose 2) (o : Fin (d.choose 2) ≃ QM.ManyBody.Conf d 2)
     (ho : Antitone (fun k => ∑ i ∈ (o k).val, prefixWeight d p i)) :
     ((Finset.Iio cut).map (o.toEmbedding.trans (Function.Embedding.subtype _)) =
       (orbitalPrefix d p).powersetCard 2) ∧
@@ -108,7 +108,7 @@ private lemma prefix_block {d p : ℕ} (hp : p ≤ d) (cut : Fin (d.choose 2))
     · rintro ⟨k, hk, rfl⟩
       exact ⟨hk, (o k).property⟩
     · rintro ⟨hs, hc⟩
-      let c : DFT.Conf d 2 := ⟨s, hc⟩
+      let c : QM.ManyBody.Conf d 2 := ⟨s, hc⟩
       exact ⟨o.symm c, by simpa [c] using hs, by simp [emb, c]⟩
   have hcard : G.card = cut.val := by
     simpa [A, card_orbitalPrefix hp, hcut] using congrArg Finset.card hm

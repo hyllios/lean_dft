@@ -49,7 +49,7 @@ private def coefficient (hole : Bool) (vw sw : Word) : ℤ :=
   (vw.foldr DividedDifferenceExpr.diff
     ((sw.foldr DividedDifferenceExpr.diff top).subst (subsetExpr hole))).atZero
 
-private lemma coefficient_eq {N : ℕ} (hole : Bool) (order : Fin 3 ≃ DFT.Conf 3 N)
+private lemma coefficient_eq {N : ℕ} (hole : Bool) (order : Fin 3 ≃ QM.ManyBody.Conf 3 N)
     (h : ∀ k, (subsetExpr hole k).denote = ∑ i ∈ (order k).val, X i) (vw sw : Word) :
     coefficient hole vw sw = schubertCoefficient order vw sw := by
   have htop : top.denote = ∏ k : Fin 3, X k ^ (3 - 1 - k.val) := by
@@ -87,10 +87,10 @@ private def filling (hole : Bool) : ℕ := if hole then 2 else 1
 private def configs (hole : Bool) : Fin 3 → Finset (Fin 3) :=
   if hole then ![{0, 1}, {0, 2}, {1, 2}] else fun k => {k}
 
-private def config (hole : Bool) (k : Fin 3) : DFT.Conf 3 (filling hole) :=
+private def config (hole : Bool) (k : Fin 3) : QM.ManyBody.Conf 3 (filling hole) :=
   ⟨configs hole k, by revert hole k; decide⟩
 
-private noncomputable def canonicalOrder (hole : Bool) : Fin 3 ≃ DFT.Conf 3 (filling hole) :=
+private noncomputable def canonicalOrder (hole : Bool) : Fin 3 ≃ QM.ManyBody.Conf 3 (filling hole) :=
   Equiv.ofBijective (config hole) (by
     simp only [Function.Bijective, Function.Injective, Function.Surjective]
     revert hole
@@ -170,7 +170,7 @@ private lemma all_tests (b : Bool) (hNd : filling b ≤ 3) {n : Fin 3 → ℝ}
     (hn : ∀ i, n i = if i ∈ configs b 0 then 1 else 0) : SatisfiesKlyachko hNd n := by
   have mem : ∀ (b : Bool) (w : Perm) (i : Fin 3),
       orbitPerm b w i ∈ configs b 0 ↔ i ∈ configs b (w.symm 0) := by decide
-  have ht (a : Fin 3 → ℝ) (ha : StrictAnti a) (o : Fin 3 ≃ DFT.Conf 3 (filling b))
+  have ht (a : Fin 3 → ℝ) (ha : StrictAnti a) (o : Fin 3 ≃ QM.ManyBody.Conf 3 (filling b))
       (ho : StrictAnti (fun k => ∑ i ∈ (o k).val, a i)) (v w : Perm)
       (hlen : inversionCount v = inversionCount w) (vw sw : Word) (hv : IsReducedWord vw v)
       (hw : IsReducedWord sw (w⁻¹ * Fin.revPerm)) (hc : schubertCoefficient o vw sw ≠ 0) :

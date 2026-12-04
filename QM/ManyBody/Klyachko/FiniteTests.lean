@@ -22,10 +22,10 @@ open Equiv.Perm
 
 private abbrev WeightForm (d : ℕ) := (Fin d → ℚ) →ₗ[ℚ] ℚ
 
-private noncomputable def subsetWeight {d N : ℕ} (s : DFT.Conf d N) : WeightForm d :=
+private noncomputable def subsetWeight {d N : ℕ} (s : QM.ManyBody.Conf d N) : WeightForm d :=
   ∑ i ∈ s.val, LinearMap.proj i
 
-private lemma subsetWeight_apply {d N : ℕ} (s : DFT.Conf d N) (a : Fin d → ℚ) :
+private lemma subsetWeight_apply {d N : ℕ} (s : QM.ManyBody.Conf d N) (a : Fin d → ℚ) :
     subsetWeight s a = ∑ i ∈ s.val, a i := by
   simp [subsetWeight, LinearMap.sum_apply]
 
@@ -46,13 +46,13 @@ private lemma differences_pos {ι : Type*} [Fintype ι] [LinearOrder ι]
     obtain ⟨p, _, rfl⟩ := Finset.mem_image.mp hL
     exact sub_pos.mpr (h p.property)
 
-private noncomputable def chamberRows {d N D : ℕ} (order : Fin D ≃ DFT.Conf d N) :
+private noncomputable def chamberRows {d N D : ℕ} (order : Fin D ≃ QM.ManyBody.Conf d N) :
     Finset (WeightForm d) := by
   classical
   exact differences (fun i : Fin d => (LinearMap.proj i : WeightForm d)) ∪
     differences (fun k => subsetWeight (order k))
 
-private lemma chamberRows_pos {d N D : ℕ} (order : Fin D ≃ DFT.Conf d N) (q : Fin d → ℚ) :
+private lemma chamberRows_pos {d N D : ℕ} (order : Fin D ≃ QM.ManyBody.Conf d N) (q : Fin d → ℚ) :
     (∀ L ∈ chamberRows order, 0 < L q) ↔ StrictAnti (fun i => (q i : ℝ)) ∧
       StrictAnti (fun k => ∑ i ∈ (order k).val, (q i : ℝ)) := by
   classical
@@ -74,12 +74,12 @@ private lemma nonneg_on_walls {d : ℕ} {R : Finset (WeightForm d)}
   rw [map_add, map_nsmul, nsmul_eq_mul] at H
   linarith
 
-private noncomputable def slack {d N : ℕ} (s : DFT.Conf d N) (v : Equiv.Perm (Fin d))
+private noncomputable def slack {d N : ℕ} (s : QM.ManyBody.Conf d N) (v : Equiv.Perm (Fin d))
     (n : Fin d → ℝ) : (Fin d → ℚ) →ₗ[ℚ] ℝ :=
   (Algebra.linearMap ℚ ℝ).comp (subsetWeight s) -
     ∑ i, (LinearMap.proj i : WeightForm d).smulRight (n (v i))
 
-private lemma slack_nonneg {d N : ℕ} (s : DFT.Conf d N) (v : Equiv.Perm (Fin d))
+private lemma slack_nonneg {d N : ℕ} (s : QM.ManyBody.Conf d N) (v : Equiv.Perm (Fin d))
     (n : Fin d → ℝ) (q : Fin d → ℚ) :
     0 ≤ slack s v n q ↔ ∑ i, (q i : ℝ) * n (v i) ≤ ∑ i ∈ s.val, (q i : ℝ) := by
   simp [slack, subsetWeight_apply, LinearMap.sum_apply, Rat.smul_def]
@@ -87,7 +87,7 @@ private lemma slack_nonneg {d N : ℕ} (s : DFT.Conf d N) (v : Equiv.Perm (Fin d
 /-- A nonzero Schubert coefficient gives the same inequality at a rational wall of
 an attained chamber. Ties in either the orbital or the determinant weights are allowed. -/
 theorem test_le_on_chamber_wall {d N : ℕ} (hNd : N ≤ d) {n : Fin d → ℝ}
-    (hn : SatisfiesKlyachko hNd n) (o : Fin (d.choose N) ≃ DFT.Conf d N)
+    (hn : SatisfiesKlyachko hNd n) (o : Fin (d.choose N) ≃ QM.ManyBody.Conf d N)
     (u a : Fin d → ℚ) (hu : StrictAnti u)
     (hou : StrictAnti (fun k => ∑ i ∈ (o k).val, u i))
     (ha : Antitone a) (hoa : Antitone (fun k => ∑ i ∈ (o k).val, a i))
@@ -113,7 +113,7 @@ theorem test_le_on_chamber_wall {d N : ℕ} (hNd : N ≤ d) {n : Fin d → ℝ}
     obtain ⟨h₁,h₂⟩ := (chamberRows_pos o q).mp hq
     exact (slack_nonneg ..).mpr (hn _ h₁ o h₂ v w hlen vw sw hv hw hc)
 
-private def activeTest {d N : ℕ} (order : Fin (d.choose N) ≃ DFT.Conf d N)
+private def activeTest {d N : ℕ} (order : Fin (d.choose N) ≃ QM.ManyBody.Conf d N)
     (v : Equiv.Perm (Fin d)) (w : Equiv.Perm (Fin (d.choose N))) : Prop :=
   (∃ q, ∀ L ∈ chamberRows order, 0 < L q) ∧ inversionCount v = inversionCount w ∧
     ∃ vw sw, IsReducedWord vw v ∧ IsReducedWord sw (w⁻¹ * Fin.revPerm) ∧
@@ -128,8 +128,8 @@ theorem exists_finset_klyachko_inequalities {d N : ℕ} (hNd : N ≤ d) :
   classical
   let D := d.choose N
   let first : Fin D := ⟨0, Nat.choose_pos hNd⟩
-  let T := (Fin D ≃ DFT.Conf d N) × Equiv.Perm (Fin d) × Equiv.Perm (Fin D)
-  choose G hG htest using fun o : Fin D ≃ DFT.Conf d N =>
+  let T := (Fin D ≃ QM.ManyBody.Conf d N) × Equiv.Perm (Fin d) × Equiv.Perm (Fin D)
+  choose G hG htest using fun o : Fin D ≃ QM.ManyBody.Conf d N =>
     LinearMap.exists_finset_nonneg_tests (chamberRows o)
   let tests : Finset T := Finset.univ.filter (fun t => activeTest t.1 t.2.1 t.2.2)
   let row (t : T) (q : Fin d → ℚ) : (Fin d → ℚ) × ℚ :=

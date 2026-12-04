@@ -42,6 +42,8 @@ The class, `ShortestPathSigned.ne_zero`, `Lval_ne_zero_of_shortestPathSigned` an
   `square_not_shortestPathSigned`).
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix Filter Topology MvPolynomial

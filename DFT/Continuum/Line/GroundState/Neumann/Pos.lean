@@ -29,6 +29,8 @@ everywhere by unique continuation.
   `VRepNH`, **`vrepNH_nec`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Metric

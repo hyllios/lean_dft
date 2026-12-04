@@ -25,6 +25,8 @@ diagonal in the indices of the other particles. If moreover `Σ λ² c² < ∞` 
   `N`-representable densities.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

@@ -23,6 +23,8 @@ Each `Pₖ` is a projection and `⟨Pₖ Φ, Pₗ Φ⟩ = 0` for `k ≠ l`, beca
 * `pauli`: the bound.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Filter Topology Box SturmLiouville

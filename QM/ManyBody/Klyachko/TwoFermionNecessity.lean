@@ -43,7 +43,7 @@ private lemma prefixSum_full {d : ℕ} (f : Fin d → ℝ) : prefixSum f d = ∑
   simp [prefixSum, orbitalPrefix]
 
 private lemma paired_prefix_bound {d : ℕ} (hNd : 2 ≤ d) (a : Fin d → ℝ) (ha : Antitone a)
-    (o : Fin (d.choose 2) ≃ DFT.Conf d 2) (hb : StrictAnti fun k => ∑ i ∈ (o k).val, a i)
+    (o : Fin (d.choose 2) ≃ QM.ManyBody.Conf d 2) (hb : StrictAnti fun k => ∑ i ∈ (o k).val, a i)
     (v : Equiv.Perm (Fin d)) (w : Equiv.Perm (Fin (d.choose 2))) (vw sw)
     (hv : IsReducedWord vw v) (hw : IsReducedWord sw (w⁻¹ * Fin.revPerm))
     (hc : schubertCoefficient o vw sw ≠ 0) (m : ℕ) (hm : 2 * m ≤ d) :
@@ -61,7 +61,7 @@ private lemma paired_prefix_bound {d : ℕ} (hNd : 2 ≤ d) (a : Fin d → ℝ) 
     let j : Fin d := ⟨2 * m + 1, by omega⟩
     have hij : u.symm i ≠ u.symm j := u.symm.injective.ne (by
       intro e; have H := congrArg Fin.val e; dsimp [i, j] at H; omega)
-    let c : DFT.Conf d 2 := ⟨{u.symm i, u.symm j}, by simp [hij]⟩
+    let c : QM.ManyBody.Conf d 2 := ⟨{u.symm i, u.symm j}, by simp [hij]⟩
     have hcut : cut ≤ o.symm c := le_of_not_gt (fun H => hlabel _ H (by
       rw [o.apply_symm_apply]
       simp [c, hij, u, i, j, label, Nat.add_mod]))

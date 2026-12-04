@@ -31,7 +31,7 @@ This removes the smoothness assumption on `P` from the adiabatic theorem.
 * `adiabatic_of_gap` (**adiabatic theorem for a gapped eigenvalue**).
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Complex Module Set
 open scoped Real
@@ -362,4 +362,4 @@ theorem adiabatic_of_gap {H : ℝ → E →L[ℂ] E} (hH : ContDiff ℝ 2 H)
     (fun s => isStarProjection_starProjection) (mul_eigenproj H Ev) hg
     (fun s _ v hv => eigenprojection_gap (hsa s) hg.le (hgapk s) hv)
 
-end QM
+end QM.Finite

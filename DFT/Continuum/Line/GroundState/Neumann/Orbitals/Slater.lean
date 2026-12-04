@@ -22,6 +22,8 @@ The kinetic energy of the determinant: `∂ₖ det = Σ_σ sgn σ ⊗_i u^σ_i` 
 `∫ ⊗_i a_i ⊗_i c_i = Π_i ∫ a_i c_i`; orthonormality leaves only `σ = τ` (`perm_eq_of_agree`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

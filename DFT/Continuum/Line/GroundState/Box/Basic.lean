@@ -28,6 +28,8 @@ proved:
   density `ψ²` differ by a constant.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState.Box
 
 open MeasureTheory Set Filter Topology SturmLiouville

@@ -30,6 +30,8 @@ the particles, and it contains the `C¹` functions with compact support in the o
   `continuous_dk_of_C1`, `dk_mul`.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set

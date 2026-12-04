@@ -20,6 +20,8 @@ Hence the direct method in coefficient space (`KBd.exists_min`) applies to
 every continuous potential: `exists_min_cont`.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState.Sine
 
 open MeasureTheory Set Filter Topology SturmLiouville Real

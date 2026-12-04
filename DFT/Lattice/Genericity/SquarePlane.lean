@@ -53,6 +53,8 @@ Also `sq_plane_sos`, `ground_sq_plus`, `ground_sq_minus`, `support_const_of_shar
 `ensDensC_eq_ensDens`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

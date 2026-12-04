@@ -22,6 +22,8 @@ that vanishes on an interval is therefore never a ground-state density, although
   `N`-representable but not `v`-representable, for every continuous interaction `w`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real

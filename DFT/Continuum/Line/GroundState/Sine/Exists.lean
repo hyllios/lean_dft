@@ -15,6 +15,8 @@ import DFT.Continuum.Line.GroundState.Sine.Min
   statistics (from the free-particle ground states).
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState.Sine
 
 open MeasureTheory Set Filter Topology Box SturmLiouville Real

@@ -14,7 +14,7 @@ satisfies `Σ_k Σ_b h(τ_k, b) Ψ(τ with τ_k := b) = (Σ_j ε_j) Ψ(τ)`; sig
 from the determinant.
 -/
 
-namespace DFT
+namespace QM.ManyBody
 
 section
 
@@ -81,4 +81,4 @@ theorem slater_eigen (h : Matrix (Fin M) (Fin M) ℝ) (φ : Fin N → Fin M → 
 
 end
 
-end DFT
+end QM.ManyBody

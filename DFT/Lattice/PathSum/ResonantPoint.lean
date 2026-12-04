@@ -16,6 +16,8 @@ between two sites have hopping products of one sign (`ShortestPathSigned`,
 potential has `DExp ≠ 0` (`exists_DExp_ne_of_Lval`: the same from nonzero partner route sums).
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

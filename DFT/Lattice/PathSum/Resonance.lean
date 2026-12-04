@@ -13,6 +13,8 @@ partner: plain and resonant limits of the route sums (`gr_tendsto_plain`, `gr_te
 `Λ_supp`) and `DExp_eventually_ne`: the Slater-type sum is nonzero for all small `ε ≠ 0`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

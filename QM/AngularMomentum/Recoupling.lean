@@ -27,7 +27,7 @@ of the coefficients obtained from `J₊` (`cg_raise`, `cg_raise_top`).
 * `IsLadder.couple`: coupling two ladders gives a ladder.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 /-- `c_k = √((k + 1)(n - k))`, the matrix element of `J₋` from `|j, j - k⟩` to `|j, j - k - 1⟩`
 for `n = 2j`. It vanishes for `k ≥ n`. -/
@@ -508,11 +508,11 @@ theorem IsLadder.couple (hf : IsLadder S n f) (hg : IsLadder T m g) {p : ℕ}
     (hp : p ≤ min n m) : IsLadder (prodSys S T) (n + m - 2 * p) (couple n m p f g) where
   lower K := by
     funext ⟨x, y⟩
-    change S.L (fun x' => QM.couple n m p f g K (x', y)) x +
-      T.L (fun y' => QM.couple n m p f g K (x, y')) y =
-        lc (n + m - 2 * p) K * QM.couple n m p f g (K + 1) (x, y)
+    change S.L (fun x' => QM.AngularMomentum.couple n m p f g K (x', y)) x +
+      T.L (fun y' => QM.AngularMomentum.couple n m p f g K (x, y')) y =
+        lc (n + m - 2 * p) K * QM.AngularMomentum.couple n m p f g (K + 1) (x, y)
     rw [couple_fst, couple_snd, apply_sum_sum, apply_sum_sum]
-    simp only [hf.lower, hg.lower, Pi.smul_apply, smul_eq_mul, QM.couple, Finset.mul_sum]
+    simp only [hf.lower, hg.lower, Pi.smul_apply, smul_eq_mul, QM.AngularMomentum.couple, Finset.mul_sum]
     have key : ∀ t s, lc (n + m - 2 * p) K * (cgCoeff n m p (K + 1) t s * (f t x * g s y)) =
         (if t = 0 then 0 else lc n (t - 1) * cgCoeff n m p K (t - 1) s) * (f t x * g s y) +
         (if s = 0 then 0 else lc m (s - 1) * cgCoeff n m p K t (s - 1)) * (f t x * g s y) := by
@@ -538,11 +538,11 @@ theorem IsLadder.couple (hf : IsLadder S n f) (hg : IsLadder T m g) {p : ℕ}
       split_ifs <;> ring
   raise K := by
     funext ⟨x, y⟩
-    change S.R (fun x' => QM.couple n m p f g (K + 1) (x', y)) x +
-      T.R (fun y' => QM.couple n m p f g (K + 1) (x, y')) y =
-        lc (n + m - 2 * p) K * QM.couple n m p f g K (x, y)
+    change S.R (fun x' => QM.AngularMomentum.couple n m p f g (K + 1) (x', y)) x +
+      T.R (fun y' => QM.AngularMomentum.couple n m p f g (K + 1) (x, y')) y =
+        lc (n + m - 2 * p) K * QM.AngularMomentum.couple n m p f g K (x, y)
     rw [couple_fst, couple_snd, apply_sum_sum, apply_sum_sum]
-    simp only [hf.R_eq, hg.R_eq, QM.couple, Finset.mul_sum]
+    simp only [hf.R_eq, hg.R_eq, QM.AngularMomentum.couple, Finset.mul_sum]
     have key : ∀ t s, lc (n + m - 2 * p) K * (cgCoeff n m p K t s * (f t x * g s y)) =
         lc n t * cgCoeff n m p (K + 1) (t + 1) s * (f t x * g s y) +
         lc m s * cgCoeff n m p (K + 1) t (s + 1) * (f t x * g s y) := by
@@ -568,8 +568,8 @@ theorem IsLadder.couple (hf : IsLadder S n f) (hg : IsLadder T m g) {p : ℕ}
       split_ifs <;> simp; ring
   top := by
     funext ⟨x, y⟩
-    change S.R (fun x' => QM.couple n m p f g 0 (x', y)) x +
-      T.R (fun y' => QM.couple n m p f g 0 (x, y')) y = 0
+    change S.R (fun x' => QM.AngularMomentum.couple n m p f g 0 (x', y)) x +
+      T.R (fun y' => QM.AngularMomentum.couple n m p f g 0 (x, y')) y = 0
     rw [couple_fst, couple_snd, apply_sum_sum, apply_sum_sum]
     simp only [hf.R_eq, hg.R_eq]
     have h1 : ∀ s, ∑ t ∈ Finset.range (n + 1), cgCoeff n m p 0 t s * g s y *
@@ -602,7 +602,7 @@ theorem IsLadder.couple (hf : IsLadder S n f) (hg : IsLadder T m g) {p : ℕ}
     rw [← add_mul, cgCoeff_raise_top hp, zero_mul]
   vanish K hK := by
     funext ⟨x, y⟩
-    simp only [QM.couple, cgCoeff_eq_zero_of_lt hp hK, zero_mul, Finset.sum_const_zero]
+    simp only [QM.AngularMomentum.couple, cgCoeff_eq_zero_of_lt hp hK, zero_mul, Finset.sum_const_zero]
     rfl
 
 end Couple
@@ -693,4 +693,4 @@ lemma dotp_tensor3 (f : ℕ → X → ℝ) (g : ℕ → Y → ℝ) (h : ℕ → 
 
 end Assoc
 
-end QM
+end QM.AngularMomentum

@@ -32,6 +32,8 @@ filling (by SU(2) symmetry, hopping cannot create double occupancy in it), but t
 here.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix Set Filter Topology

@@ -27,6 +27,8 @@ The proof is that of `Line/GroundState/MeasurePotential/NUcp`, with two changes.
   **`gsNH_ne_zero_bos`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

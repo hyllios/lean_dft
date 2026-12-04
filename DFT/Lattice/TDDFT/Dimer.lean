@@ -27,6 +27,8 @@ between two sites (`H = -T σₓ`), occupations `n_i(c) = δ_ic`. For `ψ = x + 
   `n₀ = cos²(Tt)`, never enters `Ω`: it moves at the speed limit at all times.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 namespace Dimer

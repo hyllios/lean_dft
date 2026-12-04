@@ -23,6 +23,8 @@ corresponding spin-dependent potential.
   ground state forces `v - v'` and `B - B'` to be constant.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix MeasureTheory

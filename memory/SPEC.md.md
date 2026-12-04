@@ -2,7 +2,7 @@
 
 ## Purpose
 Specification of the current arena work item, lean_dft#1: roadmap C4, the Matsubara formalism in finite
-dimensions. Fixes verbatim Lean definitions (`QM.heisIm`, `matsubaraGreen`, `matsubaraTransform`,
+dimensions. Fixes verbatim Lean definitions (`QM.Finite.heisIm`, `matsubaraGreen`, `matsubaraTransform`,
 `fermionFreq`, `bosonFreq`) and the statements M1–M8:
 - M1 `heisIm_eq_exp`, `heisIm_zero`, `heisIm_add`; M2 `matsubaraGreen_sub_beta` (G(τ-β) = ζG(τ), 0<τ<β),
   `tendsto_matsubaraGreen_nhdsLT_zero` (G(0⁻) = -ζ⟨BA⟩); M3 `cexp_fermionFreq`, `cexp_bosonFreq`;

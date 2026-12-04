@@ -38,6 +38,8 @@ The retarded function `greenRetState` and its transform `greenState` are in
   of the eigenstate functions.
 -/
 
+open QM.Finite
+
 namespace QM.Green
 
 open Matrix Complex QM.ManyBody MeasureTheory

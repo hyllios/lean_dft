@@ -21,6 +21,8 @@ Hohenberg–Kohn at every potential satisfying (H*).
 * `lattice_hk_of_hstar`: Hohenberg–Kohn at (H*) potentials, derived from the general theorem.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 namespace Continuum

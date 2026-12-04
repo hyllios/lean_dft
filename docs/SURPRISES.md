@@ -103,8 +103,8 @@ into the open, drops one, or refutes a draft statement.
   is usually derived from `D(ρ‖σ) = 0 ⇒ ρ = σ`, which Physlib does not have. In an eigenbasis `ψ_i` of `ρ`, the
   classical Gibbs inequality and the Peierls–Jensen inequality `e^{-β⟨ψ,Kψ⟩} ≤ ⟨ψ, e^{-βK} ψ⟩` both have elementary
   equality cases (Boltzmann weights; `ψ` an eigenvector, by strict convexity), and together they force `ρ = ρ_β`.
-  The strict Klein inequality for Gibbs states then follows instead of being needed. `QM.freeEnergy_eq_iff`,
-  `QM.qRelativeEnt_gibbsState_eq_zero_iff` (blueprint `thm:gibbs-variational`).
+  The strict Klein inequality for Gibbs states then follows instead of being needed. `QM.Finite.freeEnergy_eq_iff`,
+  `QM.Finite.qRelativeEnt_gibbsState_eq_zero_iff` (blueprint `thm:gibbs-variational`).
 - **Wick's theorem for quasi-free states holds for every Hermitian γ**, not only `0 ≤ γ ≤ 1`. The identity
   `tr(ρ_γ c†⋯c† c⋯c) = det γ` is pure algebra; the bounds only make `ρ_γ` a state.
 - **Lieb's variational principle does not need h Hermitian.** The only input is that the interaction is

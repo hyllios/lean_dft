@@ -22,6 +22,8 @@ is a complete metric space, and `f ↦ ρ_f = (∫₀ᵗ f)²` maps it onto the 
 * `rhoF`; **`nrep_iff_SN`**: `ρ` is `N`-representable iff `ρ = ρ_f` for some `f ∈ SN n`.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

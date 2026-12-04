@@ -17,8 +17,8 @@ the two on `ℂ^d = EuclideanSpace ℂ d`.
 
 ## Main definitions
 
-* `QM.obs T`: the Physlib observable of a Hermitian matrix, with domain `ℂ^d`.
-* `QM.ketVec ψ`, `QM.ketDom T ψ`: a ket as a vector and as an element of the domain of `obs T`.
+* `QM.Finite.obs T`: the Physlib observable of a Hermitian matrix, with domain `ℂ^d`.
+* `QM.Finite.ketVec ψ`, `QM.Finite.ketDom T ψ`: a ket as a vector and as an element of the domain of `obs T`.
 
 ## Main results
 
@@ -30,7 +30,7 @@ the two on `ℂ^d = EuclideanSpace ℂ d`.
   over any decomposition into pure states, in particular over its spectral decomposition.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Matrix ComplexConjugate
 
@@ -160,4 +160,4 @@ theorem exists_exp_val_eq_sum (ρ : MState d) :
   refine ⟨fun k => ρ.spectrum k, φ, fun k => (ρ.spectrum k).2.1, ρ.spectrum.normalized, hφ,
     fun T => exp_val_eq_sum ρ _ φ hφ T⟩
 
-end QM
+end QM.Finite

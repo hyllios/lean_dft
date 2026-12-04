@@ -16,6 +16,8 @@ non-degenerate; this is stated and proved in `HK.Nondegenerate` (`hk_fails_trian
 `hk_fails_square_nondeg`; gaps in `square_gap₀`, `square_gap₁`, `triangle_gap₁`, `triangle_gap₂`).
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

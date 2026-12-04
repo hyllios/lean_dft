@@ -20,6 +20,8 @@ import DFT.Continuum.Line.GroundState.UCP.Translate
   `LogData.zero_set_translate`.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

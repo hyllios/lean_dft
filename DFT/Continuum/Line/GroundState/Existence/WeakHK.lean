@@ -23,6 +23,8 @@ Existence, uniqueness, Hohenberg–Kohn and the Lieb functional on `H¹₀` hold
 potentials (`Line/GroundState/Existence/Realize`, `Line/GroundState/HK/Dirichlet/Nondeg`, `Line/GroundState/HK/Dirichlet/LiebCont`).
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

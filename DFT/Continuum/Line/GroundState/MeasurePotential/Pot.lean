@@ -27,6 +27,8 @@ For one particle with walls at `0` and `1`:
   measure potential, but not with any continuous potential.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

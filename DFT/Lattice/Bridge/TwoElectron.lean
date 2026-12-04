@@ -25,6 +25,8 @@ fermion sign.
   graph).
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

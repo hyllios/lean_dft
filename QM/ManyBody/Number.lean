@@ -12,7 +12,7 @@ import QM.ManyBody.Fock
 The occupation operator of mode `i` is `n̂_i = c_i† c_i` (`num i`); the total number operator is
 `N̂ = Σ_i n̂_i` (`numTot`). On a configuration `s`, `n̂_i` multiplies by the occupation of `i` and `N̂`
 by the number of occupied modes `|s|`. On `N`-particle configurations `s : Conf M N`, the eigenvalue of
-`n̂_i` is the occupation `DFT.occF i s` of the lattice code.
+`n̂_i` is the occupation `QM.ManyBody.occF i s` of the lattice code.
 
 ## Main definitions
 
@@ -59,9 +59,9 @@ theorem num_mulVec_single (i : Fin M) (s : Finset (Fin M)) :
 
 /-- On `N`-particle configurations, the eigenvalue of `n̂_i` is the occupation `occF i s` of the
 lattice code. -/
-theorem num_mulVec_single_conf {N : ℕ} (i : Fin M) (s : DFT.Conf M N) :
-    num i *ᵥ Pi.single s.1 1 = (DFT.occF i s : ℂ) • Pi.single s.1 1 := by
-  rw [num_mulVec_single, DFT.occF]
+theorem num_mulVec_single_conf {N : ℕ} (i : Fin M) (s : QM.ManyBody.Conf M N) :
+    num i *ᵥ Pi.single s.1 1 = (QM.ManyBody.occF i s : ℂ) • Pi.single s.1 1 := by
+  rw [num_mulVec_single, QM.ManyBody.occF]
   split_ifs <;> simp
 
 /-- `N̂` multiplies a function of configurations by the number of occupied modes. -/

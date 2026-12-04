@@ -22,6 +22,8 @@ Slater determinant of the Harriman orbitals `g · e_j(∫₀ˣ g²)` for fermion
   `vrepNH_suff`, `vrepNH_iff` (Corso's Theorem 2.3).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

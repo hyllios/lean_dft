@@ -21,6 +21,8 @@ with energy `0`. Its square has kinks at `⅓` and `⅔`.
   (ensemble) `v`-representable with continuous potentials.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

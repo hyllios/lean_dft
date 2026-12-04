@@ -16,6 +16,8 @@ import DFT.Lattice.StrongPotential.PowerSums
   optimal assignments.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

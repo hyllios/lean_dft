@@ -16,6 +16,8 @@ import DFT.Lattice.StrongPotential.LeadingCoefficient
 * `opt_unique_of_through`: only that assignment routes every moving particle through its partner.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

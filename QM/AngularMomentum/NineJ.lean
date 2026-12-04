@@ -23,7 +23,7 @@ and `|j₁, ((j₂ j₄) j₃) x; J M⟩`.
 * `recoup4_eq_nineJ`: the overlap is `√((2j₁₂+1)(2j₃₄+1)(2j₁₃+1)(2j₂₄+1))` times the 9j symbol.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Finset
 
@@ -652,4 +652,4 @@ theorem recoup4_eq_nineJ {n₁ n₂ n₃ n₄ a c d e P Q K : ℕ} (ha : a ≤ m
     nine_term ha hc hd he hP hQ hN hK (Nat.lt_succ_iff.mp (Finset.mem_range.mp hb)),
     ← Finset.mul_sum, hsum]
 
-end QM
+end QM.AngularMomentum

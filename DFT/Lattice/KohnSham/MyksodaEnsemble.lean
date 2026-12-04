@@ -19,6 +19,8 @@ ground-state ensemble (`ens_of_maximiser`, from the scope framework).
   ground-state ensemble of the interacting `H(v)` and `ρ_KS = z + εv_KS` of the reference `H(v_KS)`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix Filter Topology RealInnerProductSpace

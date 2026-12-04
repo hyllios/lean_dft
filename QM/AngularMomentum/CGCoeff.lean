@@ -15,7 +15,7 @@ This module derives Racah’s formula from that recursion.
 On `V_j` the unnormalized ladder vectors satisfy `‖e_k‖² = N_k = Π_{i<k} (i + 1)(n - i)` for the
 inner product in which `S₊† = S₋` (`spinIp`, `spinIp_Sp`). The normalized states are
 `|j, j - k⟩ = e_k / √N_k`. On the product, the coupled states `|J, M⟩` are the normalized ladder
-vectors `(J₋)^k hw_p / ‖(J₋)^k hw_p‖` of the highest weights of `QM.cg_series`, and the
+vectors `(J₋)^k hw_p / ‖(J₋)^k hw_p‖` of the highest weights of `QM.AngularMomentum.cg_series`, and the
 Clebsch–Gordan coefficients are their coordinates along the normalized product states (`cgCoeff`,
 `cgCoeff_eq_pairIp`). They are real by construction. The labels are `J = j₁ + j₂ - p`, `M = J - k`,
 `m₁ = j₁ - x` and `m₂ = j₂ - y` with `j₁ = n₁/2` and `j₂ = n₂/2`.
@@ -40,7 +40,7 @@ components of `(J₋)^k hw_p` satisfy the same recursion, and induction on `k` g
 the Vandermonde-type identity `sum_choose_mul_choose`.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Module
 
@@ -546,4 +546,4 @@ theorem cg_racah {p k x y : ℕ} (hp : p ≤ min n₁ n₂) (hk : k ≤ n₁ + n
 
 end RacahFinal
 
-end QM
+end QM.AngularMomentum

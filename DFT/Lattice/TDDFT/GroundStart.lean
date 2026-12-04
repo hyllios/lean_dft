@@ -20,6 +20,8 @@ dynamics is minus the static one: `wᵀ K(ψ0, 0) w = -wᵀ kMat(ψ0) w` (`kfb_q
   corrected Theorem 2 of Farzanehpour & Tokatly).
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix MeasureTheory

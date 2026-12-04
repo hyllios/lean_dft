@@ -100,7 +100,7 @@ theorem cexp_bosonFreq {β : ℝ} (hβ : β ≠ 0) (n : ℤ) :
     Complex.exp (I * bosonFreq β n * β) = 1
 ```
 
-Mathematics. `heisIm K τ A = heisC K (-(iτ)) A` and `i·(-iτ) = τ` give M1. KMS (`QM.kms`) at
+Mathematics. `heisIm K τ A = heisC K (-(iτ)) A` and `i·(-iτ) = τ` give M1. KMS (`QM.Finite.kms`) at
 `t = -iτ` reads `⟨A(τ) B⟩ = ⟨B A(τ - β)⟩` because `-iτ + iβ = -i(τ - β)`. For `0 < τ < β`,
 `τ - β < 0` and `τ ≥ 0`, so
 `G(τ - β) = -ζ ⟨B A(τ - β)⟩ = -ζ ⟨A(τ) B⟩ = ζ G(τ)`. At `τ = β` the identity fails in general
@@ -134,7 +134,7 @@ theorem tendsto_mul_matsubaraTransform (hK : K.IsHermitian) {β : ℝ} (hβ : 0 
 ```
 
 Mathematics (M4). With `p_k = e^{-βE_k}/Z`, `Z = Σ_m e^{-βE_m}`, `A_kl = ⟨φ_k|A|φ_l⟩`:
-`ρ_β = Σ_k p_k |φ_k⟩⟨φ_k|` (`QM.gibbs_eq_sum`), and inserting `Σ_l |φ_l⟩⟨φ_l| = 1`,
+`ρ_β = Σ_k p_k |φ_k⟩⟨φ_k|` (`QM.Finite.gibbs_eq_sum`), and inserting `Σ_l |φ_l⟩⟨φ_l| = 1`,
 `G(τ) = -Σ_{k,l} p_k e^{τ(E_k - E_l)} A_kl B_lk` for `0 ≤ τ`. With `c = iω + E_k - E_l ≠ 0`
 (because `ω ≠ 0`), `∫_0^β e^{cτ} dτ = (e^{cβ} - 1)/c` (Mathlib `integral_exp_mul_complex`), and
 `e^{iωβ} = ζ`, `p_k e^{β(E_k - E_l)} = p_l` give the term `(p_k - ζ p_l) A_kl B_lk / (iω - (E_l - E_k))`.

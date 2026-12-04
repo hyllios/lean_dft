@@ -20,6 +20,8 @@ with `∫ g'² ≤ T(Φ)` (**`sqrt_dens_H1N`**), the Neumann version of Hoffmann
 * Then `u_M = √(ρ_M + ε_M) - √ε_M` (`Line/GroundState/H1/WeakNec`, on `DomC`) and the closure lemma.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine Spectral

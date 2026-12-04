@@ -29,6 +29,8 @@ These are necessary conditions on the hopping; nothing here says they are suffic
 Also `hamN_H0Fw_row`, `hamN_H0Fw_entry`, `sq_eq_sq_of_block`, `shift_sq_cfg`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

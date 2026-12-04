@@ -14,6 +14,8 @@ The symmetric zero-trace states are exactly the images, up to equality almost ev
 of antisymmetric Dirichlet Sobolev states for any positive finite particle count.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState.CollisionTrace
 
 open MeasureTheory MeasureTheory.UnitCube Set SturmLiouville Filter Topology

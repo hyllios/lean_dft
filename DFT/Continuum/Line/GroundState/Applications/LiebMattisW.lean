@@ -26,6 +26,8 @@ positive on a box, for the highest-weight reference state `φ₀` (`Line/GroundS
 by Fock's condition.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

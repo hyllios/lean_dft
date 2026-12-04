@@ -16,6 +16,8 @@ share an eigenvalue, `φ − (φ_c / ψ_c) ψ` is an eigenvector vanishing at `c
 * `excited_no_zero_and_simple`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix MeasureTheory

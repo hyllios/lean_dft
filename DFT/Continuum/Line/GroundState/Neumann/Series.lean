@@ -15,6 +15,8 @@ import DFT.Continuum.Line.GroundState.Neumann.Weak
 * `lamC m = π² Σ_j m_j²`; **`sum_lamC_le`**: `Σ_{m ∈ T} λᶜ_m ⟨c_m, Φ⟩² ≤ T(Φ)`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine Spectral

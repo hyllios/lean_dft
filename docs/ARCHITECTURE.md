@@ -60,6 +60,11 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
 
 ## `QM`: folder order
 
+Each folder has the namespace `QM.<Folder>` (`QM.Finite`, `QM.ManyBody`, `QM.Green`, ...); a subfolder that holds a
+theory of its own gets `QM.<Folder>.<Subfolder>` (`QM.ManyBody.Klyachko`, `QM.Schrodinger.HVZ`). Lemmas about objects
+of Mathlib or Physlib keep the object's namespace (dot notation), e.g. `LinearPMap` or
+`QuantumMechanics.SpaceDQuantumSystem`.
+
 1. `QM/Basic.lean`: re-export of Physlib's basic quantum mechanics.
 2. `AngularMomentum`: su(2) ladders, coupling, Clebsch–Gordan, 3j/6j/9j, Biedenharn–Elliott, orbital angular momentum.
 3. `Spin` (imports `AngularMomentum`): the spin algebra of `N` spin-½ particles.
@@ -72,7 +77,8 @@ Folders follow Mathlib; there is no internal order beyond the import graph.
    densities, currents and solutions), `OneParticle` (the one-particle model) and `Ring` (gauge transformations and
    translations on the ring, namespace `QM.ManyBody.Torus.Ring`) build on it in that order.
 6. `Green` (imports `ManyBody`): the Lehmann representation and the spectral function; retarded, advanced, greater,
-   lesser and time-ordered functions of a density matrix (`RealTime`).
+   lesser and time-ordered functions of a density matrix (`RealTime`). `Green/TwoMode`: the two-mode (Hubbard atom) model, its
+   representable sets and the branches of the self-energy functional (namespace `QM.Green`).
 7. `Schrodinger` (namespace `QM.Schrodinger`): Schrödinger operators in the continuum, built on Physlib's
    `SpaceDQuantumSystem`: the kinetic energy is essentially self-adjoint with domain `H²` (`Kinetic`); Kato–Rellich
    (`KatoRellich`); the Coulomb bound and hydrogen-like atoms (`Coulomb`, `Hydrogen`); self-adjointness of

@@ -19,6 +19,8 @@ For a symmetric single-particle Hamiltonian `h` with an orthonormal eigenbasis `
   the Slater determinant of a minimising set of orbitals is a ground state.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

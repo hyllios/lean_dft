@@ -16,7 +16,7 @@ irreducible, and
 
 ## Main definitions
 
-* `QM.spinSz n`, `QM.spinSm n`, `QM.spinSp n`: the operators on `Fin (n + 1) → K`.
+* `QM.AngularMomentum.spinSz n`, `QM.AngularMomentum.spinSm n`, `QM.AngularMomentum.spinSp n`: the operators on `Fin (n + 1) → K`.
 
 ## Main results
 
@@ -26,7 +26,7 @@ irreducible, and
 * `IsSU2.exists_spinRep_iso`: a ladder that stops at `v_n` spans a copy of `V_{n/2}`.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Module
 
@@ -353,4 +353,4 @@ theorem IsSU2.exists_spinRep_iso {V : Type*} [AddCommGroup V] [Module K V] {Sp S
     rw [spinSz_spinE, map_smul, hφ, h.Sz_ladder hz, show (N : K) / 2 = m by
       rw [← hm]; ring]
 
-end QM
+end QM.AngularMomentum

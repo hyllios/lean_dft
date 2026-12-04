@@ -19,7 +19,7 @@ import Mathlib.Tactic
   which its quadratic form vanishes.
 -/
 
-namespace DFT
+namespace QM.Finite
 
 section
 open Matrix Finset
@@ -116,4 +116,4 @@ lemma mulVec_eq_zero_of_psd {K : Matrix V V ℝ} (hS : Kᵀ = K)
 
 end
 
-end DFT
+end QM.Finite

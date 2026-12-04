@@ -28,6 +28,8 @@ density `ρ`, because `c_i† c_i` is diagonal on configurations.
   configurations.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT.Lattice.RDMFT
 
 open Matrix QM.ManyBody DFT.Lattice.Fermions

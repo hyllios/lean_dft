@@ -18,6 +18,8 @@ states. Varying the potential along a wall preserves the corresponding ground st
 * `square_plane_exceptional` and `square_exceptional_not_closed` describe the exceptional set.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

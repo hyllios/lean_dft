@@ -17,6 +17,8 @@ import QM.Finite.GroundState
   expectation values; `qf_groundState_eq`: it is attained by every normalised ground state.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

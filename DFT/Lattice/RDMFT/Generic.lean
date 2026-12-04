@@ -27,6 +27,8 @@ with `γ² = γ` (`eval_idemP_eq_zero_of_idem`). The abstract machinery is `gene
 * `generic_nonidem`: **generic non-idempotency, conditional on a nonzero elimination polynomial**.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

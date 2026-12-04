@@ -30,7 +30,7 @@ open MvPolynomial Equiv.Perm
 
 /-- Coefficient from equation (44). The two words represent `v` and `w⁻¹ w₀`,
 respectively. Equal permutation lengths make the result a constant polynomial. -/
-noncomputable def schubertCoefficient {d N D : ℕ} (order : Fin D ≃ DFT.Conf d N)
+noncomputable def schubertCoefficient {d N D : ℕ} (order : Fin D ≃ QM.ManyBody.Conf d N)
     (vWord : List (AdjacentPair d)) (schubertWord : List (AdjacentPair D)) : ℤ :=
   let top : MvPolynomial (Fin D) ℤ := ∏ k, X k ^ (D - 1 - k.val)
   let schubert := schubertWord.foldr adjacentDividedDifference top
@@ -42,7 +42,7 @@ def SatisfiesKlyachkoAt {d N : ℕ} (hNd : N ≤ d) (occ a : Fin d → ℝ) : Pr
   let D := d.choose N
   let first : Fin D := ⟨0, Nat.choose_pos hNd⟩
   StrictAnti a →
-    ∀ order : Fin D ≃ DFT.Conf d N,
+    ∀ order : Fin D ≃ QM.ManyBody.Conf d N,
     let b (k : Fin D) := ∑ i ∈ (order k).val, a i
     StrictAnti b →
     ∀ (v : Equiv.Perm (Fin d)) (w : Equiv.Perm (Fin D)),
@@ -124,7 +124,7 @@ theorem satisfiesKlyachko_of_exists_flag {d N : ℕ} (hNd : N ≤ d) {Ψ : Fock 
     (hΨ : IsNState N Ψ) {n : Fin d → ℝ} (hd : rdm1 Ψ = Matrix.diagonal fun i => (n i : ℂ))
     (hn : Antitone n)
     (hflag : ∀ (a : Fin d → ℚ), StrictAnti (fun i => (a i : ℝ)) →
-      ∀ order : Fin (d.choose N) ≃ DFT.Conf d N,
+      ∀ order : Fin (d.choose N) ≃ QM.ManyBody.Conf d N,
       StrictAnti (fun k => ∑ i ∈ (order k).val, (a i : ℝ)) →
       ∀ (v : Equiv.Perm (Fin d)) (w : Equiv.Perm (Fin (d.choose N))),
       inversionCount v = inversionCount w →
@@ -252,8 +252,8 @@ theorem pureFermionCriterion_full {d : ℕ} {occ : Fin d → ℝ} (hle : ∀ i, 
 theorem secondOccupation_eq_zero_of_two_modes (occ : Fin 2 → ℝ)
     (h : SatisfiesKlyachko (by decide : 1 ≤ 2) occ)
     (hpos : 0 ≤ occ 1) : occ 1 = 0 := by
-  let order : Fin 2 ≃ DFT.Conf 2 1 := Equiv.ofBijective
-    (fun i => (⟨{i}, Finset.card_singleton i⟩ : DFT.Conf 2 1))
+  let order : Fin 2 ≃ QM.ManyBody.Conf 2 1 := Equiv.ofBijective
+    (fun i => (⟨{i}, Finset.card_singleton i⟩ : QM.ManyBody.Conf 2 1))
     ⟨fun _ _ he => Finset.singleton_injective (congrArg Subtype.val he), by
       rintro ⟨s, hs⟩
       obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hs
@@ -302,7 +302,7 @@ theorem pureFermionCriterion_two_modes (n : Fin 2 → ℝ) (hn : Antitone n)
     have hzero : n 1 = 0 := le_antisymm (by simpa [min_eq_right hn01] using h) hpos
     dsimp only [SatisfiesKlyachko, SatisfiesKlyachkoAt]
     intro a ha order hb v w hlen _ _ _ _ _
-    change Fin 2 ≃ DFT.Conf 2 1 at order
+    change Fin 2 ≃ QM.ManyBody.Conf 2 1 at order
     change Equiv.Perm (Fin 2) at w
     have heq : ∀ u v : Equiv.Perm (Fin 2), inversionCount u = inversionCount v → u = v := by
       decide

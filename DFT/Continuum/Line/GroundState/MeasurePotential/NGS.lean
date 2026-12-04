@@ -23,6 +23,8 @@ has the integrals of `ρ_Φ`, so it is `ρ̂_Φ` (`rhoHat_unique`), and `ν(ρ̂
 * `cN_sub`, `int_abs_sq_sub_le`, `tendsto_int_abs_sq_sub`, `tendsto_int_pot`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

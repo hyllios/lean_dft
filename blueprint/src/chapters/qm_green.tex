@@ -845,7 +845,7 @@
 \section{Finite-dimensional Matsubara Green's functions}
 
 \begin{definition}[Imaginary-time ordering]\label{def:matsubara-green}
-  \lean{QM.heisIm,QM.matsubaraGreen,QM.matsubaraTransform,QM.fermionFreq,QM.bosonFreq}\leanok
+  \lean{QM.Finite.heisIm,QM.Finite.matsubaraGreen,QM.Finite.matsubaraTransform,QM.Finite.fermionFreq,QM.Finite.bosonFreq}\leanok
   Write $A(\tau)=e^{\tau K}Ae^{-\tau K}$ and
   $\langle X\rangle=\operatorname{tr}(\rho_\beta X)$ for a Hermitian $K$.
   Define $G(\tau)=-\langle A(\tau)B\rangle$ for $\tau\geq 0$ and
@@ -855,7 +855,7 @@
 \end{definition}
 
 \begin{theorem}[Thermal boundary values and spectral representation]\label{thm:matsubara-lehmann}
-  \lean{QM.heisIm_eq_exp,QM.heisIm_zero,QM.heisIm_add,QM.matsubaraGreen_sub_beta,QM.tendsto_matsubaraGreen_nhdsLT_zero,QM.matsubaraGreen_zero,QM.tendsto_matsubaraGreen_jump,QM.cexp_fermionFreq,QM.cexp_bosonFreq,QM.fermionFreq_ne_zero,QM.fermionFreq_neg_sub_one,QM.bosonFreq_neg,QM.matsubaraTransform_eq_sum,QM.tendsto_mul_matsubaraTransform}\leanok
+  \lean{QM.Finite.heisIm_eq_exp,QM.Finite.heisIm_zero,QM.Finite.heisIm_add,QM.Finite.matsubaraGreen_sub_beta,QM.Finite.tendsto_matsubaraGreen_nhdsLT_zero,QM.Finite.matsubaraGreen_zero,QM.Finite.tendsto_matsubaraGreen_jump,QM.Finite.cexp_fermionFreq,QM.Finite.cexp_bosonFreq,QM.Finite.fermionFreq_ne_zero,QM.Finite.fermionFreq_neg_sub_one,QM.Finite.bosonFreq_neg,QM.Finite.matsubaraTransform_eq_sum,QM.Finite.tendsto_mul_matsubaraTransform}\leanok
   \uses{def:matsubara-green}
   For $0<\tau<\beta$, $G(\tau-\beta)=\zeta G(\tau)$, with
   $G(0^-)=-\zeta\langle BA\rangle$ and jump $G(0)-G(0^-)=-(\langle AB\rangle-\zeta\langle BA\rangle)$. Let $p_k=e^{-\beta E_k}/Z$ and use matrix
@@ -875,7 +875,7 @@
 \end{proof}
 
 \begin{theorem}[Symmetric fermionic sum]\label{thm:matsubara-sum}
-  \lean{QM.tendsto_sum_inv_fermionFreq,QM.tendsto_sum_matsubaraTransform}\leanok
+  \lean{QM.Finite.tendsto_sum_inv_fermionFreq,QM.Finite.tendsto_sum_matsubaraTransform}\leanok
   \uses{thm:matsubara-lehmann}
   For $\beta>0$, $\zeta=-1$ and $\omega_n=(2n+1)\pi/\beta$,
   \[

@@ -29,6 +29,8 @@ the first Hohenberg–Kohn step goes through verbatim. Two Hamiltonians with gro
 * `gilbert_weak`: **Gilbert's theorem**, weak form.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

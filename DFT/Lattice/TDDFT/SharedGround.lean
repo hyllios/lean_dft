@@ -25,6 +25,8 @@ import DFT.Lattice.TDDFT.GroundStart
   density determines the potential up to a constant.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix MeasureTheory

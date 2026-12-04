@@ -7,14 +7,14 @@ Throughout, $V$ is a finite set and $M\in\R^{V\times V}$ a real matrix; vectors 
 
 \begin{definition}[Quadratic form]
   \label{def:qf}
-  \lean{DFT.qf}
+  \lean{QM.Finite.qf}
   \leanok
   $\qf(M,\psi) = \ip{\psi}{M\psi}$.
 \end{definition}
 
 \begin{definition}[Ground state]
   \label{def:IsGroundState}
-  \lean{DFT.IsGroundState}
+  \lean{QM.Finite.IsGroundState}
   \leanok
   \uses{def:qf}
   $\psi$ is a ground state of $M$ if $\psi\neq 0$ and
@@ -24,7 +24,7 @@ Throughout, $V$ is a finite set and $M\in\R^{V\times V}$ a real matrix; vectors 
 
 \begin{lemma}
   \label{lem:lin_coeff_zero}
-  \lean{DFT.lin_coeff_zero}
+  \lean{QM.Finite.lin_coeff_zero}
   \leanok
   If $a s + b s^2\ge 0$ for all $s\in\R$, then $a=0$.
 \end{lemma}
@@ -35,7 +35,7 @@ Throughout, $V$ is a finite set and $M\in\R^{V\times V}$ a real matrix; vectors 
 
 \begin{theorem}[Ground states are eigenvectors]
   \label{thm:isGroundState_eigen}
-  \lean{DFT.isGroundState_eigen}
+  \lean{QM.Finite.isGroundState_eigen}
   \leanok
   \uses{def:IsGroundState, lem:lin_coeff_zero}
   If $M$ is symmetric and $\psi$ is a ground state, then $M\psi = E\psi$ with

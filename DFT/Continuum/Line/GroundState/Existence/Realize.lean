@@ -25,6 +25,8 @@ With the coefficient-space minimiser for continuous potentials (`Line/GroundStat
 Hamiltonian has a normalised ground state, with no smoothness assumption.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

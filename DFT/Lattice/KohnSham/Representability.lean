@@ -19,6 +19,8 @@ import DFT.Lattice.KohnSham.Duality
   `H0` non-interacting this is the existence of a Kohn–Sham potential.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

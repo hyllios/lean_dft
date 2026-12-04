@@ -14,6 +14,8 @@ Lean evaluates the six Krylov determinants at `v = (−3, −3, −2, 0)` (value
 Lebesgue-almost every potential.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

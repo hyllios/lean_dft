@@ -25,6 +25,8 @@ Orbitals are tent functions `h_k` with disjoint supports `I_0 < I_1 < ⋯` insid
 * `boxB`, `boxB_sub_RY`, `P_pos_boxB`, `measure_boxB_pos`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

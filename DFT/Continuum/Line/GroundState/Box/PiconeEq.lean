@@ -20,6 +20,8 @@ On `[a, b] ⊂ (0, 1)`, `∫_a^b (φ'² + W φ²) = F(b) - F(a) + ∫_a^b R` wit
 * `picone_eq`: the equality case.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState.Box
 
 open MeasureTheory Set Filter Topology SturmLiouville

@@ -22,6 +22,8 @@ Hence `UcpW .bos` holds (`ucpW_bos`), with no smoothness assumption; Hohenbergâ€
 `Line/GroundState/HK/Dirichlet/LiebCont` (`hk_line_W_cont_stat`).
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

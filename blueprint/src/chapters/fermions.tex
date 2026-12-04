@@ -5,7 +5,7 @@
 
 \begin{definition}[Configurations]
   \label{def:Conf}
-  \lean{DFT.Conf, DFT.occF}
+  \lean{QM.ManyBody.Conf, QM.ManyBody.occF}
   \leanok
   $\Conf_{M,N}$ is the set of $N$-element subsets of $\{0,\dots,M-1\}$. The occupation $n_i(s)$ is $1$ if
   $i\in s$ and $0$ otherwise.
@@ -13,7 +13,7 @@
 
 \begin{definition}[Slater amplitude]
   \label{def:slater}
-  \lean{DFT.slater, DFT.slater_eq_sum}
+  \lean{QM.ManyBody.slater, QM.ManyBody.slater_eq_sum}
   \leanok
   For orbitals $\varphi_1,\dots,\varphi_N$ and a position tuple $\tau$,
   $\Psi(\tau)=\det[\varphi_j(\tau_k)]=\sum_\sigma\sgn\sigma\prod_j\varphi_j(\tau_{\sigma j})$.
@@ -21,7 +21,7 @@
 
 \begin{theorem}[Slater determinants solve the first-quantised equation]
   \label{thm:slater_eigen}
-  \lean{DFT.sum_update_prod, DFT.slater_eigen}
+  \lean{QM.ManyBody.sum_update_prod, QM.ManyBody.slater_eigen}
   \leanok
   \uses{def:slater}
   If $h\varphi_j=\varepsilon_j\varphi_j$, then

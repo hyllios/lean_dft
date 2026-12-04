@@ -31,6 +31,8 @@ same square as `Ψ`, and nonnegative on the cube, resp. on the Young chamber `RY
   are pure densities (every ground-state ensemble has the density of the ground state).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum
 
 open MeasureTheory Set

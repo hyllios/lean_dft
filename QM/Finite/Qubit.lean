@@ -21,7 +21,7 @@ matrices. The Bloch vector of a density matrix is `r_a = tr ρσ_a`.
 * `pauli_uncertainty`: Physlib's Robertson inequality gives `Δσ_x Δσ_y ≥ |⟨σ_z⟩|` in a pure state.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Matrix Complex ComplexConjugate
 
@@ -169,4 +169,4 @@ theorem pauli_uncertainty (ψ : Ket (Fin 2)) :
   rw [← hc]
   exact h
 
-end QM
+end QM.Finite

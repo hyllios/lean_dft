@@ -21,6 +21,8 @@ under exchanges between the two groups.
   `H¹₀` ground states of mixed symmetry exist for continuous potentials, `exists_isNGS_WY_cont`).
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Sine

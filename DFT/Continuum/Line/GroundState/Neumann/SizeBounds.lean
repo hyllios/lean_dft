@@ -16,6 +16,8 @@ import DFT.Continuum.Line.GroundState.Neumann.EL
   density (`rhoE2_add_left`, `rhoE2_smul_left`, ...).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

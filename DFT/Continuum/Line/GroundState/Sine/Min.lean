@@ -23,6 +23,8 @@ energy is lower semicontinuous.
 * `exists_min`: **the minimiser**.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState.Sine
 
 open MeasureTheory Set Filter Topology Box SturmLiouville Real

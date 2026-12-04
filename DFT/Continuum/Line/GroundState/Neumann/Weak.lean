@@ -23,6 +23,8 @@ builds in the Dirichlet condition.
   (`H1NW`, `DomNS`, `kinN` are `H1T`, `DomTS`, `kinT` of `Line/GroundState/H1/Test` for `TestFam.face`).
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

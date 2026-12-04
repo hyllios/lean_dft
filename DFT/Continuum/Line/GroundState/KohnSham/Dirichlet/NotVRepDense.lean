@@ -23,6 +23,8 @@ are dense; with `w = 0` the same for Kohn–Sham.
 * **`nonvrep_dense`**, **`vrep_nonvrep_dense`**, **`ks_vrep_nonvrep_dense`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

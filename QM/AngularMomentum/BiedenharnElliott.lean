@@ -14,7 +14,7 @@ coefficients. Through `|(j₁ (j₂ j₃) j₂₃) j₁₂₃, j₄; J M⟩` and
 is a sum over `j₂₃` of three. In terms of 6j symbols this is the Biedenharn–Elliott identity.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Finset
 
@@ -666,4 +666,4 @@ theorem biedenharn_elliott (a b c d e f p q r : ℕ) :
   rw [be_sign (b₂₃ := b₂₃) hA hSl hRl hcL hbL hR'l]
   exact be_alg3 _ _ _ _ _ _ _ hσ
 
-end QM
+end QM.AngularMomentum

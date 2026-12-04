@@ -16,6 +16,8 @@ and `occ3` is `occF` (`occ3_eq_occF`), so the triangle examples are statements a
 model.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

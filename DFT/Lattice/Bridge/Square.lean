@@ -25,6 +25,8 @@ that the exceptional sets of the generic Hohenberg–Kohn theorem, of the densit
 `ground_mem_omega_square_nonvacuous`): the general theorems are not vacuous there.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

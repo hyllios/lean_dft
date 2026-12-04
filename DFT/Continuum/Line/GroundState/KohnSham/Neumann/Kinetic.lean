@@ -21,6 +21,8 @@ For bosons the non-interacting functional is explicit (**`liebNH_bos_free`**): i
 Weizsäcker functional `∫ ((√ρ)')²`, attained by the product of `√(ρ/N)`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

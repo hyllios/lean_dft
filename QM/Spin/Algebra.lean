@@ -24,7 +24,7 @@ spin up), with values in a real vector space `V` (later: spatial wave functions)
 * `rel σ s = s ∘ σ`: relabelling of configurations; `Sp_rel`.
 -/
 
-namespace DFT.Continuum.Line
+namespace QM.Spin
 
 open Function
 
@@ -396,4 +396,4 @@ lemma Sp_rel (σ : Equiv.Perm (Fin (n + 1))) (u : SpinC n → V) (s : SpinC n) :
   simp only [Sp_apply, rel_update]
   exact Equiv.sum_comp σ (fun j => if s j = true then u (rel σ (update s j false)) else 0)
 
-end DFT.Continuum.Line
+end QM.Spin

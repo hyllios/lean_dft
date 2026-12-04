@@ -17,6 +17,8 @@ functions, and the cosine truncations of a fermionic state vanish on the planes 
 * `IsWDN.comp_pm`: weak derivatives after relabelling the particles.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Sine

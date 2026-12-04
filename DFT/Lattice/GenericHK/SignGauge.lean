@@ -25,6 +25,8 @@ here, except for the triangle and the 4-cycle.
 * `generic_hk_lattice_fermions_gauge`, `triangle_common_sign`, `cycle4_no_common_sign`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

@@ -11,21 +11,21 @@ of [`SPEC.md`](SPEC.md). They agree with the existing code (`QM/Finite/{Gibbs,KM
   inverse unit.
 - `K` is any Hermitian matrix on a finite-dimensional space `ℂ^d`. Grand-canonical use:
   `K = H - μN̂`, written `H - (μ : ℂ) • numTot` on the Fock space (`QM.ManyBody.numTot`).
-- Gibbs state `ρ_β = e^{-βK} / Z`, `Z = Tr e^{-βK}` (`QM.gibbs K β`, `QM.partitionFn`).
-  Thermal average `⟨X⟩ = Tr(ρ_β X)` (`QM.expect`), written `trace (gibbs K β * X)` in statements.
+- Gibbs state `ρ_β = e^{-βK} / Z`, `Z = Tr e^{-βK}` (`QM.Finite.gibbs K β`, `QM.Finite.partitionFn`).
+  Thermal average `⟨X⟩ = Tr(ρ_β X)` (`QM.Finite.expect`), written `trace (gibbs K β * X)` in statements.
 - Eigenbases: `b : OrthonormalBasis ι ℂ (EuclideanSpace ℂ d)` with
   `K *ᵥ WithLp.ofLp (b k) = (E k : ℂ) • WithLp.ofLp (b k)`; weights `p_k = e^{-βE_k} / Σ_m e^{-βE_m}`
-  (the form of `QM.gibbs_eq_sum`). Matrix elements
+  (the form of `QM.Finite.gibbs_eq_sum`). Matrix elements
   `⟨φ_k|A|φ_l⟩ = star (WithLp.ofLp (b k)) ⬝ᵥ (A *ᵥ WithLp.ofLp (b l))` (antilinear in the left slot).
 
 ## 2. Imaginary time
 
-- Heisenberg picture at complex time `A(t) = e^{iKt} A e^{-iKt}` (`QM.heisC`). Imaginary time:
-  `A(τ) = A(t = -iτ) = e^{τK} A e^{-τK}` (`QM.heisIm`). `A(τ)†` is not `A†(τ)` for real `τ ≠ 0`.
-- KMS (`QM.kms`): `⟨A(t) B⟩ = ⟨B A(t + iβ)⟩`; in imaginary time `⟨A(τ) B⟩ = ⟨B A(τ - β)⟩`.
+- Heisenberg picture at complex time `A(t) = e^{iKt} A e^{-iKt}` (`QM.Finite.heisC`). Imaginary time:
+  `A(τ) = A(t = -iτ) = e^{τK} A e^{-τK}` (`QM.Finite.heisIm`). `A(τ)†` is not `A†(τ)` for real `τ ≠ 0`.
+- KMS (`QM.Finite.kms`): `⟨A(t) B⟩ = ⟨B A(t + iβ)⟩`; in imaginary time `⟨A(τ) B⟩ = ⟨B A(τ - β)⟩`.
 - Matsubara Green's function with statistics factor `ζ` (`ζ = -1` fermions, `ζ = +1` bosons):
   `G(τ) = -⟨T_τ A(τ) B⟩ = -θ(τ) ⟨A(τ) B⟩ - ζ θ(-τ) ⟨B A(τ)⟩`.
-- **Equal time:** `G(0) := -⟨A B⟩`, the `τ ≥ 0` branch (`if 0 ≤ τ` in `QM.matsubaraGreen`).
+- **Equal time:** `G(0) := -⟨A B⟩`, the `τ ≥ 0` branch (`if 0 ≤ τ` in `QM.Finite.matsubaraGreen`).
   `G(0⁻) = -ζ⟨B A⟩`; the jump `G(0) - G(0⁻) = -⟨AB - ζBA⟩` is `-⟨{A, B}⟩` for fermions
   (`-δ_ij` for `A = c_i`, `B = c_j†`). Texts that need `G(0⁻)` for densities
   (`⟨c_j† c_i⟩ = G_ij(0⁻)` for fermions) use the one-sided limit, which is a theorem here (M2).
@@ -33,8 +33,8 @@ of [`SPEC.md`](SPEC.md). They agree with the existing code (`QM/Finite/{Gibbs,KM
 
 ## 3. Matsubara frequencies and transform
 
-- `G(iω) = ∫_0^β e^{iωτ} G(τ) dτ` (`QM.matsubaraTransform`), sign `+iωτ` in the exponent.
-- Fermionic `ω_n = (2n + 1)π/β` (`QM.fermionFreq`), bosonic `ν_n = 2nπ/β` (`QM.bosonFreq`),
+- `G(iω) = ∫_0^β e^{iωτ} G(τ) dτ` (`QM.Finite.matsubaraTransform`), sign `+iωτ` in the exponent.
+- Fermionic `ω_n = (2n + 1)π/β` (`QM.Finite.fermionFreq`), bosonic `ν_n = 2nπ/β` (`QM.Finite.bosonFreq`),
   `n ∈ ℤ`; `e^{iω_nβ} = -1`, `e^{iν_nβ} = +1`. In general a frequency is "of statistics `ζ`" when
   `e^{iωβ} = ζ`.
 - Free fermionic mode (`K = ε c†c`, `A = c`, `B = c†`): `G(iω_n) = 1/(iω_n - ε)`.
@@ -64,8 +64,8 @@ of [`SPEC.md`](SPEC.md). They agree with the existing code (`QM/Finite/{Gibbs,KM
 - `Complex.exp` for scalars, `NormedSpace.exp` for matrices (as in `QM/Finite/KMS`). Write
   `Complex.exp` (not the `cexp` notation) in statements.
 - Casts: real quantities enter complex expressions as `((x : ℝ) : ℂ)`; real weights are computed in
-  `ℝ` and cast once, as in `QM.gibbs_eq_sum`.
-- Products are left-associated as in `QM.kms`: `gibbs K β * heisIm K τ A * B` means
+  `ℝ` and cast once, as in `QM.Finite.gibbs_eq_sum`.
+- Products are left-associated as in `QM.Finite.kms`: `gibbs K β * heisIm K τ A * B` means
   `(ρ * A(τ)) * B`. Limits are stated with `gibbs K β * (A * B)`.
 - Division by zero is `0` in Lean: every formula with a denominator carries a hypothesis that makes
   the denominator nonzero (`ω ≠ 0` in M4/M5).

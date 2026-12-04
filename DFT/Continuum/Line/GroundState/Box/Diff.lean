@@ -27,6 +27,8 @@ continuously on `v`, and `E` is Gâteaux differentiable with derivative the grou
   v-representable densities; `dense_pureVRep_of_nst` for N-representable ones.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState.Box
 
 open MeasureTheory Set Filter Topology SturmLiouville

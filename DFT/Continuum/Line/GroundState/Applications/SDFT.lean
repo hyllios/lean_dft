@@ -29,6 +29,8 @@ equivalent to `(ρ↑, ρ↓)`, the density functional on pairs `(v↑, v↓)`.
   `d`, so nothing more can be determined.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

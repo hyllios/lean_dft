@@ -21,6 +21,8 @@ import DFT.Continuum.Line.GroundState.UCP.LogEst
   the plane.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

@@ -15,6 +15,8 @@ import DFT.Continuum.General.HK
 * `dens_eq_of_ae_smul`: normalised states that are a.e. proportional have the same density.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum
 
 open MeasureTheory

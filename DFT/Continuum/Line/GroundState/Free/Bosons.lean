@@ -21,6 +21,8 @@ one-particle ground state (energy `E₀`, from `Continuum/Line/GroundState/Box/G
 * `exists_isNGS_free`: normalised ground states exist.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Filter Topology Box SturmLiouville

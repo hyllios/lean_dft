@@ -15,6 +15,8 @@ import DFT.Continuum.Line.GroundState.Symmetry.SpinStates
   invariant bilinear form `B`, `S₊` multiplies `B` by `λ - M(M+1)` and `S₋` by `λ - M(M-1)`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Sine Function

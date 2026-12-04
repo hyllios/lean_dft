@@ -20,6 +20,8 @@ import QM.Green.OneMode
   `G(iω_n) = (iω_n - (ε - μ))⁻¹` for every `n : ℤ`.
 -/
 
+open QM.Finite
+
 namespace QM.Green
 
 open QM.ManyBody Matrix Complex

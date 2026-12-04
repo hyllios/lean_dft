@@ -22,7 +22,7 @@ import QM.ManyBody.SeparatedConfigurations
   orbitals, so their relative phases do not enter the one-body density matrix.
 -/
 
-namespace QM.ManyBody
+namespace QM.ManyBody.Klyachko
 
 open Matrix
 
@@ -189,4 +189,4 @@ theorem borlandDennis_pinning {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
     (Finset.mem_compl.mpr hs)
   exact norm_eq_zero.mp (by nlinarith [hsing.trans h, norm_nonneg (Ψ s)])
 
-end QM.ManyBody
+end QM.ManyBody.Klyachko

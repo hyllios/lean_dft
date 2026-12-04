@@ -7,7 +7,9 @@ Specification: `SPEC.md` §2–§3. The definitions must be exactly the ones of 
 `rfl`); every theorem must be provided under the given name with the given explicit arguments.
 -/
 
-open QM Matrix Complex Filter Topology
+open QM.Finite
+
+open QM QM.Finite Matrix Complex Filter Topology
 
 variable {d : Type*} [Fintype d] [DecidableEq d]
 

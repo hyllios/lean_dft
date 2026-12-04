@@ -19,6 +19,8 @@ potentials (`log_estimate_gen`) applies with the cutoff `η = η_a · Π_{i≠j}
 `[a, 1 - a]ᴺ` (`logData_fer`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Metric

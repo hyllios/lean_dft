@@ -12,6 +12,8 @@ For positive densities the constrained-search and Lieb functionals agree locally
 on each mass-zero line (Corso, Lemma 6.1).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open Set MeasureTheory SturmLiouville Filter Topology

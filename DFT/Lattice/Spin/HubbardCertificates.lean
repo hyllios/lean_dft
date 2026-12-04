@@ -21,6 +21,8 @@ configurations, so the plain Krylov condition (H*) fails, and `generic_hk_sym` i
 Each sector Krylov determinant is evaluated exactly at one integer potential.
 -/
 
+open QM.Finite
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false

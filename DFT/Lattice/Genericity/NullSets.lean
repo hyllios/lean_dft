@@ -17,6 +17,8 @@ import DFT.Lattice.Genericity.Krylov
   dense, Lebesgue-null set.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

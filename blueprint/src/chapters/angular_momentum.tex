@@ -7,10 +7,10 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 
 % A4 and A5 statements written and approved by Miguel 2026-11-26.
 \begin{theorem}[Ladder theorem for su(2)]\label{thm:su2-ladder}
-  \lean{QM.IsSU2, QM.IsSU2.S2, QM.IsSU2.ladder, QM.IsSU2.Sz_ladder, QM.IsSU2.Sp_ladder_succ,
-    QM.IsSU2.S2_ladder, QM.IsSU2.two_m_eq, QM.IsSU2.ladder_linearIndependent,
-    QM.IsSU2.finrank_span_ladder, QM.IsSU2.span_ladder_invariant, QM.IsSU2.exists_ladder_stop,
-    QM.isSU2_spin, QM.isSU2_spin_S2}\leanok
+  \lean{QM.AngularMomentum.IsSU2, QM.AngularMomentum.IsSU2.S2, QM.AngularMomentum.IsSU2.ladder, QM.AngularMomentum.IsSU2.Sz_ladder, QM.AngularMomentum.IsSU2.Sp_ladder_succ,
+    QM.AngularMomentum.IsSU2.S2_ladder, QM.AngularMomentum.IsSU2.two_m_eq, QM.AngularMomentum.IsSU2.ladder_linearIndependent,
+    QM.AngularMomentum.IsSU2.finrank_span_ladder, QM.AngularMomentum.IsSU2.span_ladder_invariant, QM.AngularMomentum.IsSU2.exists_ladder_stop,
+    QM.Spin.isSU2_spin, QM.Spin.isSU2_spin_S2}\leanok
   Let $S_+,S_-,S_z$ be linear operators on a vector space over a field of characteristic $0$ with $[S_+,S_-]=2S_z$,
   $[S_z,S_+]=S_+$ and $[S_z,S_-]=-S_-$, as for $N$ spin-$\tfrac12$ particles (\texttt{QM.Spin.Algebra}, \texttt{QM/Spin/ClebschGordan}), and let
   $S^2=S_-S_++S_z^2+S_z$. Let $v$ be a highest-weight vector, $S_+v=0$ and $S_zv=mv$, and put $v_k=S_-^kv$. Then
@@ -26,8 +26,8 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{proof}
 
 \begin{theorem}[Clebsch--Gordan for two and three spins]\label{thm:clebsch-gordan}
-  \lean{QM.S2_two, QM.twoSpin, QM.triplet_singlet, QM.triplet_singlet_basis, QM.S2_three,
-    QM.S2_three_poly, QM.quartet_highest, QM.doublet, QM.doublet_highest}\leanok
+  \lean{QM.Spin.S2_two, QM.Spin.twoSpin, QM.Spin.triplet_singlet, QM.Spin.triplet_singlet_basis, QM.Spin.S2_three,
+    QM.Spin.S2_three_poly, QM.Spin.quartet_highest, QM.Spin.doublet, QM.Spin.doublet_highest}\leanok
   \uses{thm:su2-ladder}
   For two spin-$\tfrac12$ particles the vectors $|{\uparrow\uparrow}\rangle$, $|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle$,
   $|{\downarrow\downarrow}\rangle$ (triplet, $S^2=2$, $S_z=1,0,-1$) and $|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle$
@@ -48,15 +48,15 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 
 % A4+ statements (stages 1 and 2) written and approved by Miguel 2026-11-26.
 \begin{definition}[The spin-$j$ representation]\label{def:spin-rep}
-  \lean{QM.spinSz, QM.spinSm, QM.spinSp, QM.spinE}\leanok
+  \lean{QM.AngularMomentum.spinSz, QM.AngularMomentum.spinSm, QM.AngularMomentum.spinSp, QM.AngularMomentum.spinE}\leanok
   \uses{thm:su2-ladder}
   For $n\in\mathbb N$ and $j=n/2$, the spin-$j$ representation is $V_j=\mathbb C^{n+1}$ with basis $e_0,\dots,e_n$ (the
   unnormalized ladder) and $S_ze_k=(j-k)e_k$, $S_-e_k=e_{k+1}$ ($e_{n+1}=0$), $S_+e_0=0$, $S_+e_{k+1}=(k+1)(n-k)e_k$.
 \end{definition}
 
 \begin{theorem}[Irreducible representations]\label{thm:spin-rep}
-  \lean{QM.isSU2_spinRep, QM.spinRep_S2, QM.spinRep_irreducible,
-    QM.IsSU2.exists_spinRep_iso}\leanok
+  \lean{QM.AngularMomentum.isSU2_spinRep, QM.AngularMomentum.spinRep_S2, QM.AngularMomentum.spinRep_irreducible,
+    QM.AngularMomentum.IsSU2.exists_spinRep_iso}\leanok
   \uses{def:spin-rep}
   $V_j$ satisfies the su(2) relations, it is irreducible, and $S^2=j(j+1)$ on it. Conversely, if $v\ne0$ is a highest-weight
   vector of a representation and its ladder stops at $v_{n}$, the span of the ladder is isomorphic to $V_{n/2}$ by an
@@ -70,8 +70,8 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{proof}
 
 \begin{theorem}[Coupling of two angular momenta]\label{thm:coupling}
-  \lean{QM.Commutes, QM.IsSU2.add, QM.spinOrbit, QM.IsSU2.add_S2, QM.IsSU2.rTensor,
-    QM.IsSU2.lTensor, QM.IsSU2.tensor, QM.IsSU2.tensor_S2}\leanok
+  \lean{QM.AngularMomentum.Commutes, QM.AngularMomentum.IsSU2.add, QM.AngularMomentum.spinOrbit, QM.AngularMomentum.IsSU2.add_S2, QM.AngularMomentum.IsSU2.rTensor,
+    QM.AngularMomentum.IsSU2.lTensor, QM.AngularMomentum.IsSU2.tensor, QM.AngularMomentum.IsSU2.tensor_S2}\leanok
   \uses{thm:su2-ladder}
   If $L_\pm,L_z$ on $V$ and $S_\pm,S_z$ on $W$ satisfy the su(2) relations, so does $J=L\otimes1+1\otimes S$ on $V\otimes W$, and
   $J^2=L^2\otimes1+1\otimes S^2+2\,L\cdot S$ with $L\cdot S=\tfrac12(L_+\otimes S_-+L_-\otimes S_+)+L_z\otimes S_z$.
@@ -82,8 +82,8 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{proof}
 
 \begin{theorem}[Clebsch--Gordan series]\label{thm:cg-series}
-  \lean{QM.onFst, QM.onSnd, QM.isSU2_pair, QM.cgc, QM.hw, QM.pairJp_hw, QM.pairJz_hw,
-    QM.hw_ladder_stop, QM.cgVec, QM.linearIndependent_of_joint_eigen, QM.sum_cg_dims, QM.cg_series}\leanok
+  \lean{QM.AngularMomentum.onFst, QM.AngularMomentum.onSnd, QM.AngularMomentum.isSU2_pair, QM.AngularMomentum.cgc, QM.AngularMomentum.hw, QM.AngularMomentum.pairJp_hw, QM.AngularMomentum.pairJz_hw,
+    QM.AngularMomentum.hw_ladder_stop, QM.AngularMomentum.cgVec, QM.AngularMomentum.linearIndependent_of_joint_eigen, QM.AngularMomentum.sum_cg_dims, QM.AngularMomentum.cg_series}\leanok
   \uses{thm:coupling, def:spin-rep}
   $V_{j_1}\otimes V_{j_2}\cong\bigoplus_{J=|j_1-j_2|}^{j_1+j_2}V_J$ (in integer steps): for each such $J$ there is an explicit
   highest-weight vector of weight $J$, and the ladder vectors $|J,M\rangle$, $M=-J,\dots,J$, of all these $J$ form a basis of
@@ -98,7 +98,7 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{proof}
 
 \begin{corollary}[Spin--orbit coupling]\label{cor:spin-orbit}
-  \lean{QM.IsSU2.map_S2, QM.spin_orbit}\leanok
+  \lean{QM.AngularMomentum.IsSU2.map_S2, QM.AngularMomentum.spin_orbit}\leanok
   \uses{thm:cg-series}
   $V_l\otimes V_{1/2}\cong V_{l+1/2}\oplus V_{l-1/2}$ for $l\ge\tfrac12$, and $L\cdot S=\tfrac l2$ on $V_{l+1/2}$ and
   $L\cdot S=-\tfrac{l+1}2$ on $V_{l-1/2}$.
@@ -108,7 +108,7 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{proof}
 
 \begin{definition}[Clebsch--Gordan coefficients]\label{def:cg-coeff}
-  \lean{QM.spinIp, QM.pairIp, QM.cgState, QM.prodState, QM.cgCoeff}\leanok
+  \lean{QM.AngularMomentum.spinIp, QM.AngularMomentum.pairIp, QM.AngularMomentum.cgState, QM.AngularMomentum.prodState, QM.AngularMomentum.cgCoeff}\leanok
   \uses{thm:cg-series}
   Give $V_j$ the inner product in which $|j,m\rangle$, the normalized ladder vectors, are orthonormal. The Clebsch--Gordan
   coefficients $\langle j_1m_1;j_2m_2|JM\rangle$ are the coefficients of the normalized $|J,M\rangle$ in the product basis, with the
@@ -116,9 +116,9 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{definition}
 
 \begin{theorem}[Properties of the Clebsch--Gordan coefficients]\label{thm:cg-coeff}
-  \lean{QM.spinIp_Sp, QM.pairIp_Jp, QM.pairIp_prodState, QM.pairIp_cgState, QM.cgCoeff_eq_pairIp,
-    QM.cgCoeff_eq_zero, QM.cgCoeff_phase, QM.cg_orthogonal_left, QM.cg_orthogonal_right,
-    QM.cg_recursion, QM.cg_racah}\leanok
+  \lean{QM.AngularMomentum.spinIp_Sp, QM.AngularMomentum.pairIp_Jp, QM.AngularMomentum.pairIp_prodState, QM.AngularMomentum.pairIp_cgState, QM.AngularMomentum.cgCoeff_eq_pairIp,
+    QM.AngularMomentum.cgCoeff_eq_zero, QM.AngularMomentum.cgCoeff_phase, QM.AngularMomentum.cg_orthogonal_left, QM.AngularMomentum.cg_orthogonal_right,
+    QM.AngularMomentum.cg_recursion, QM.AngularMomentum.cg_racah}\leanok
   \uses{def:cg-coeff}
   The coefficients are real and vanish unless $M=m_1+m_2$. They satisfy the two orthogonality relations, the recursion
   obtained from $J_-$, and Racah's closed formula.
@@ -138,15 +138,15 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 
 % A4+ stage 3 statements written and approved by Miguel 2026-11-26.
 \begin{definition}[Wigner $3j$ symbols]\label{def:3j}
-  \lean{QM.Triad, QM.threeJ}\leanok
+  \lean{QM.AngularMomentum.Triad, QM.AngularMomentum.threeJ}\leanok
   \uses{def:cg-coeff}
   $\begin{pmatrix}j_1&j_2&j_3\\m_1&m_2&m_3\end{pmatrix}=\frac{(-1)^{j_1-j_2-m_3}}{\sqrt{2j_3+1}}\,
   \langle j_1m_1;j_2m_2|j_3,-m_3\rangle$, and $0$ when the triangle condition fails or $m_1+m_2+m_3\neq0$.
 \end{definition}
 
 \begin{theorem}[Symmetries of the $3j$ symbols]\label{thm:3j-symmetry}
-  \lean{QM.threeJ_eq_zero, QM.threeJ_closed, QM.threeJ_cyclic, QM.threeJ_swap12, QM.threeJ_swap23,
-    QM.threeJ_swap13, QM.threeJ_reverse, QM.threeJ_orthogonal}\leanok
+  \lean{QM.AngularMomentum.threeJ_eq_zero, QM.AngularMomentum.threeJ_closed, QM.AngularMomentum.threeJ_cyclic, QM.AngularMomentum.threeJ_swap12, QM.AngularMomentum.threeJ_swap23,
+    QM.AngularMomentum.threeJ_swap13, QM.AngularMomentum.threeJ_reverse, QM.AngularMomentum.threeJ_orthogonal}\leanok
   \uses{def:3j, thm:cg-coeff}
   The $3j$ symbol is invariant under cyclic permutations of its columns. An odd permutation of the columns, and the
   reversal $m_i\mapsto-m_i$ of all three projections, each multiply it by $(-1)^{j_1+j_2+j_3}$. It satisfies
@@ -164,7 +164,7 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{proof}
 
 \begin{definition}[Wigner $6j$ symbols]\label{def:6j}
-  \lean{QM.sixJ, QM.sixJTerm}\leanok
+  \lean{QM.AngularMomentum.sixJ, QM.AngularMomentum.sixJTerm}\leanok
   \uses{def:3j}
   $\begin{Bmatrix}j_1&j_2&j_3\\j_4&j_5&j_6\end{Bmatrix}=\sum_{m_1,\dots,m_6}(-1)^{\sum_{i=1}^6(j_i-m_i)}
   \begin{pmatrix}j_1&j_2&j_3\\-m_1&-m_2&-m_3\end{pmatrix}\begin{pmatrix}j_1&j_5&j_6\\m_1&-m_5&m_6\end{pmatrix}
@@ -172,10 +172,10 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{definition}
 
 \begin{theorem}[Recoupling of three angular momenta]\label{thm:6j}
-  \lean{QM.IsLadder.couple, QM.IsLadder.assoc, QM.IsLadder.dotp_eq_zero, QM.IsLadder.dotp_const,
-    QM.dotp_recouple, QM.recoup3_const, QM.dotp_stU_stV_eq_zero, QM.recoup3_eq_sixJ,
-    QM.cU_complete, QM.cV_ortho, QM.sixJ_swap12, QM.sixJ_swap23, QM.sixJ_flip,
-    QM.sixJ_orthogonal}
+  \lean{QM.AngularMomentum.IsLadder.couple, QM.AngularMomentum.IsLadder.assoc, QM.AngularMomentum.IsLadder.dotp_eq_zero, QM.AngularMomentum.IsLadder.dotp_const,
+    QM.AngularMomentum.dotp_recouple, QM.AngularMomentum.recoup3_const, QM.AngularMomentum.dotp_stU_stV_eq_zero, QM.AngularMomentum.recoup3_eq_sixJ,
+    QM.AngularMomentum.cU_complete, QM.AngularMomentum.cV_ortho, QM.AngularMomentum.sixJ_swap12, QM.AngularMomentum.sixJ_swap23, QM.AngularMomentum.sixJ_flip,
+    QM.AngularMomentum.sixJ_orthogonal}
   \uses{def:6j, thm:cg-series}
   In $V_{j_1}\otimes V_{j_2}\otimes V_{j_3}$ the states $|(j_1j_2)j_{12},j_3;JM\rangle$ and $|j_1,(j_2j_3)j_{23};JM\rangle$ obtained by
   coupling in the two orders are orthonormal bases of each $(J,M)$ space, and
@@ -187,7 +187,7 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{theorem}
 
 \begin{definition}[Wigner $9j$ symbols]\label{def:9j}
-  \lean{QM.nineJ, QM.nineJTerm}\leanok
+  \lean{QM.AngularMomentum.nineJ, QM.AngularMomentum.nineJTerm}\leanok
   \uses{def:6j}
   $\begin{Bmatrix}j_1&j_2&j_{12}\\j_3&j_4&j_{34}\\j_{13}&j_{24}&J\end{Bmatrix}=\sum_x(-1)^{2x}(2x+1)
   \begin{Bmatrix}j_1&j_3&j_{13}\\j_{24}&J&x\end{Bmatrix}\begin{Bmatrix}j_2&j_4&j_{24}\\j_3&x&j_{34}\end{Bmatrix}
@@ -195,8 +195,8 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{definition}
 
 \begin{theorem}[Recoupling of four angular momenta]\label{thm:9j}
-  \lean{QM.cg_exchange, QM.cV_complete, QM.cU_expand, QM.recoup4, QM.recoup4_chain,
-    QM.recoup4_eq_nineJ}
+  \lean{QM.AngularMomentum.cg_exchange, QM.AngularMomentum.cV_complete, QM.AngularMomentum.cU_expand, QM.AngularMomentum.recoup4, QM.AngularMomentum.recoup4_chain,
+    QM.AngularMomentum.recoup4_eq_nineJ}
   \uses{def:9j, thm:6j}
   The overlap $\langle(j_1j_2)j_{12},(j_3j_4)j_{34};J|(j_1j_3)j_{13},(j_2j_4)j_{24};J\rangle$ equals
   $\sqrt{(2j_{12}+1)(2j_{34}+1)(2j_{13}+1)(2j_{24}+1)}$ times the $9j$ symbol. The $9j$ symbol satisfies the corresponding
@@ -204,7 +204,7 @@ Spin-$\tfrac12$ and spin-$j$ representations of su(2), the coupling of angular m
 \end{theorem}
 
 \begin{theorem}[Biedenharn--Elliott identity]\label{thm:biedenharn-elliott}
-  \lean{QM.path_D, QM.path_FG, QM.be_paths, QM.biedenharn_elliott}\leanok
+  \lean{QM.AngularMomentum.path_D, QM.AngularMomentum.path_FG, QM.AngularMomentum.be_paths, QM.AngularMomentum.biedenharn_elliott}\leanok
   \uses{thm:6j, thm:9j}
   $\sum_x(-1)^{S+x}(2x+1)\begin{Bmatrix}a&b&x\\c&d&p\end{Bmatrix}\begin{Bmatrix}c&d&x\\e&f&q\end{Bmatrix}
   \begin{Bmatrix}e&f&x\\b&a&r\end{Bmatrix}=\begin{Bmatrix}p&q&r\\e&a&d\end{Bmatrix}\begin{Bmatrix}p&q&r\\f&b&c\end{Bmatrix}$

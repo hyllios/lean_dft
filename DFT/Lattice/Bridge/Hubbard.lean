@@ -23,6 +23,8 @@ So the theorems proved for the hand-typed matrices are theorems about the physic
   `hubD t U` for every `t` and `U`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

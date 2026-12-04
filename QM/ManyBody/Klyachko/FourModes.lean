@@ -25,10 +25,10 @@ open MvPolynomial Equiv.Perm
 private def pairs : Fin 6 → Finset (Fin 4) :=
   ![{0, 1}, {0, 2}, {0, 3}, {1, 2}, {1, 3}, {2, 3}]
 
-private def pairConfig (k : Fin 6) : DFT.Conf 4 2 :=
+private def pairConfig (k : Fin 6) : QM.ManyBody.Conf 4 2 :=
   ⟨pairs k, (by decide : ∀ i, (pairs i).card = 2) k⟩
 
-private noncomputable def pairOrder : Fin 6 ≃ DFT.Conf 4 2 := Equiv.ofBijective pairConfig (by
+private noncomputable def pairOrder : Fin 6 ≃ QM.ManyBody.Conf 4 2 := Equiv.ofBijective pairConfig (by
   simp only [Function.Bijective, Function.Injective, Function.Surjective]
   decide)
 

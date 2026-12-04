@@ -1,8 +1,8 @@
 # memory: tests/acceptance/MatsubaraSum.lean
 
 ## Purpose
-Acceptance test (lean_dft#1, SPEC §5): M6 `QM.tendsto_sum_inv_fermionFreq`
-(β⁻¹ Σ_{n∈[-N,N)} (iω_n - ε)⁻¹ → (e^{βε}+1)⁻¹ - 1/2) and M7 `QM.tendsto_sum_matsubaraTransform`
+Acceptance test (lean_dft#1, SPEC §5): M6 `QM.Finite.tendsto_sum_inv_fermionFreq`
+(β⁻¹ Σ_{n∈[-N,N)} (iω_n - ε)⁻¹ → (e^{βε}+1)⁻¹ - 1/2) and M7 `QM.Finite.tendsto_sum_matsubaraTransform`
 (β⁻¹ Σ_{n∈[-N,N)} G(iω_n) → (Tr(ρBA) - Tr(ρAB))/2 for ζ = -1).
 
 ## Invariants & Conventions

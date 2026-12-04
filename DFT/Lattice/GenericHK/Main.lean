@@ -16,6 +16,8 @@ Lebesgue-null set. `generic_hk_lattice_fermions_w`: the same for edge-dependent 
 of a common sign.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

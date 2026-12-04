@@ -27,6 +27,8 @@ spinless fermions), and `lieb_eq_Fe` (Lieb's functional is the scope's ensemble 
 `lieb_convexOn` is derived from the scope's `convexOn_Fe`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

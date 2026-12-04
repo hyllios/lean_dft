@@ -18,7 +18,7 @@ product and coupled bases gives their change-of-basis matrix.
 * `cg_orthogonal_left`, `cg_orthogonal_right` and `cg_recursion` give orthogonality and recursion.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Module
 
@@ -521,4 +521,4 @@ theorem cg_recursion {p : ℕ} (hp : p ≤ min n₁ n₂) (k x y : ℕ) :
 
 end CG
 
-end QM
+end QM.AngularMomentum

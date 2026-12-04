@@ -14,6 +14,8 @@ import DFT.Continuum.Line.GroundState.Symmetry.Young
 * `exists_rel_sc`: every configuration with `c` spins up is a relabelling of `sc c`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Sine Function

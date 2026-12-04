@@ -19,6 +19,8 @@ Lipschitz and its second differences are `O(h)`; such densities lie in the close
 sets `BsetL L 0` (`Line/GroundState/KohnSham/Dirichlet/MeagreC1`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

@@ -38,6 +38,8 @@ fractional occupations at the Fermi level enter.
   defeats RDMFT-HK.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

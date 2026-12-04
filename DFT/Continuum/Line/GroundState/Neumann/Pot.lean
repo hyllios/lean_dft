@@ -24,6 +24,8 @@ with Neumann walls, in potentials from the dual of `H¹(0, 1)`.
   bounded on `H¹(0, 1)`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology Interval

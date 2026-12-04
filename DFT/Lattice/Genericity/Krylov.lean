@@ -21,6 +21,8 @@ import DFT.Lattice.HK.Basic
   non-uniquely-v-representable potentials lie in a closed set with empty interior.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

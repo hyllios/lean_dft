@@ -22,6 +22,8 @@ import DFT.Lattice.TDDFT.GroundStart
   reproduces the interacting density near `t₀`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix Set Filter Topology MeasureTheory

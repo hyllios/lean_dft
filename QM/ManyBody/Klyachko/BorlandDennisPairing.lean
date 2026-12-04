@@ -20,7 +20,7 @@ A common kernel vector then carries the complementary occupation.
 * `borlandDennis_pair_equalities` pairs the six sorted natural occupations, with multiplicity.
 -/
 
-namespace QM.ManyBody
+namespace QM.ManyBody.Klyachko
 
 open Matrix Matrix.AlternatingFive
 
@@ -341,4 +341,4 @@ theorem borlandDennis_paired_support {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
     pair ((Equiv.swap 0 1).trans (Equiv.swap 5 4)) (by simpa [Equiv.swap_apply_def] using h1),
     pair ((Equiv.swap 0 2).trans (Equiv.swap 5 3)) (by simpa [Equiv.swap_apply_def] using h2)⟩
 
-end QM.ManyBody
+end QM.ManyBody.Klyachko

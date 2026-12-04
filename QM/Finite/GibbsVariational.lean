@@ -28,7 +28,7 @@ Gibbs state; this is where the strict form of Klein's inequality would otherwise
   `K₀`; equivalently `log Tr e^{A+B} ≥ log Tr e^{A} + Tr(B e^{A}) / Tr e^{A}`.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Matrix
 open scoped ComplexOrder
@@ -406,4 +406,4 @@ theorem qRelativeEnt_gibbsState_eq_zero_iff [Nonempty d] {β : ℝ} (hβ : 0 < �
     rw [h, sub_self, mul_zero] at h0
     exact (ENNReal.toReal_eq_zero_iff _).mp h0 |>.resolve_right hne
 
-end QM
+end QM.Finite

@@ -16,11 +16,11 @@ inverse temperature `β`, the **Gibbs state** is `ρ_β = e^{-βK} / Z` with par
 
 ## Main definitions
 
-* `QM.boltzmann K β = e^{-βK}`, `QM.partitionFn K β = Tr e^{-βK}`, `QM.gibbs K β = e^{-βK} / Z`
+* `QM.Finite.boltzmann K β = e^{-βK}`, `QM.Finite.partitionFn K β = Tr e^{-βK}`, `QM.Finite.gibbs K β = e^{-βK} / Z`
   (**G-D1**).
-* `QM.freeEnergy K β = -β⁻¹ log Z`, `QM.expect ρ A = Tr(ρ A)` (**G-D4**).
-* `QM.groundEnergy K`, `QM.groundProj K`: the lowest eigenvalue and its spectral projector.
-* `QM.gibbsState`: the Gibbs state as a Physlib `MState`.
+* `QM.Finite.freeEnergy K β = -β⁻¹ log Z`, `QM.Finite.expect ρ A = Tr(ρ A)` (**G-D4**).
+* `QM.Finite.groundEnergy K`, `QM.Finite.groundProj K`: the lowest eigenvalue and its spectral projector.
+* `QM.Finite.gibbsState`: the Gibbs state as a Physlib `MState`.
 
 ## Main results
 
@@ -32,7 +32,7 @@ inverse temperature `β`, the **Gibbs state** is `ρ_β = e^{-βK} / Z` with par
   of the lowest eigenvalue of `K` (the equal-weight ensemble over the ground space).
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Matrix Filter Topology
 open scoped ComplexOrder
@@ -236,4 +236,4 @@ theorem tendsto_gibbs_atTop [Nonempty d] :
   rw [← hE] at this
   exact this
 
-end QM
+end QM.Finite

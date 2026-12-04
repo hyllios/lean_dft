@@ -18,7 +18,7 @@ exists and is unique (`ForMathlib.exists_linear_ode`, `ForMathlib.linear_ode_uni
 
 ## Main definitions
 
-* `QM.IsPropagator H ε U`: `U(0) = 1` and `U' = -(i/ε) H U` on `[0, 1]`.
+* `QM.Finite.IsPropagator H ε U`: `U(0) = 1` and `U' = -(i/ε) H U` on `[0, 1]`.
 
 ## Main results
 
@@ -26,7 +26,7 @@ exists and is unique (`ForMathlib.exists_linear_ode`, `ForMathlib.linear_ode_uni
 * `propagator_mem_unitary`: `U_ε(s)` is unitary for `s ∈ [0, 1]`.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Set Complex
 
@@ -81,4 +81,4 @@ theorem propagator_mem_unitary [FiniteDimensional ℂ E] {H : ℝ → E →L[ℂ
   rw [zero_mul, norm_le_zero_iff, sub_eq_zero, hU.1, star_one, mul_one] at hc
   exact Unitary.mem_iff.mpr ⟨hc, mul_eq_one_comm_clm hc⟩
 
-end QM
+end QM.Finite

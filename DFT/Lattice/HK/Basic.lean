@@ -18,6 +18,8 @@ Many-body Hamiltonian `hamN H0 n v = H0 + diag(Σ_i v_i n_i)` on configurations 
   by the whole half-line `v + ε w`, `ε ≥ 0` (spin-DFT non-uniqueness mechanism).
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

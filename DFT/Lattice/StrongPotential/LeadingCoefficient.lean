@@ -14,6 +14,8 @@ hop (`entry_bound`), with interaction-independent top coefficient (`entry_top`).
 configuration-diagonal interaction.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

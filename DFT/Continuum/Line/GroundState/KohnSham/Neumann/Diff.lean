@@ -20,6 +20,8 @@ gives `-ε v(δ) ≤ F(ρ_ε) - F(ρ) ≤ -ε v_ε(δ)`, and `v_ε(δ) → v(δ)
 `hasDerivAt_of_sandwich` applies.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

@@ -23,6 +23,8 @@ energy:
   type `a` with the same energy (for a relabelling-invariant interaction).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

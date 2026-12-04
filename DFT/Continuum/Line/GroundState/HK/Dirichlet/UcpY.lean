@@ -26,6 +26,8 @@ constancy of the zero set spreads through the convex chamber (`null_or_conull_of
 * `logData_ballY`: the logarithmic data for the companion `B = |Ψ|` on closed balls in `RY`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Metric

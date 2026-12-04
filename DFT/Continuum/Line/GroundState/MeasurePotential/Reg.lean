@@ -21,6 +21,8 @@ potential (`Line/GroundState/MeasurePotential/Holder`):
   symmetry (`sumS_mem`), and its pairings `∫ Φ sumS` and `h0W Φ sumS` (`h0W_sumS`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

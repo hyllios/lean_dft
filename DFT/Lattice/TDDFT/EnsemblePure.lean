@@ -33,6 +33,8 @@ that projector is written as a sum of rank-one terms.
   ground-state ensemble is pure, and every decomposition of it has the same Kohn–Sham potential.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix Set Filter Topology MeasureTheory

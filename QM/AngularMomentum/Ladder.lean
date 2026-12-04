@@ -31,7 +31,7 @@ representation. In finite dimension every ladder stops.
 * `IsSU2.exists_ladder_stop`: in finite dimension every ladder stops.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Module
 
@@ -208,4 +208,4 @@ theorem exists_ladder_stop [CharZero K] [FiniteDimensional K V] (hz : Sz v = m â
 
 end IsSU2
 
-end QM
+end QM.AngularMomentum

@@ -15,7 +15,7 @@ does.
 
 ## Main definitions
 
-* `QM.heisC K t A = e^{iKt} A e^{-iKt}` for complex `t` (**G-D3**).
+* `QM.Finite.heisC K t A = e^{iKt} A e^{-iKt}` for complex `t` (**G-D3**).
 
 ## Main results
 
@@ -26,7 +26,7 @@ does.
   `A`, `B` is the Gibbs state.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Matrix Complex
 
@@ -160,4 +160,4 @@ theorem eq_gibbs_of_kms [Nonempty d] (hK : K.IsHermitian) (β : ℝ) {ρ : Matri
   push_cast
   rfl
 
-end QM
+end QM.Finite

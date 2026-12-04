@@ -26,6 +26,8 @@ force-balance equation: on `Ω = {ψ : det(K(ψ) + 𝟙𝟙ᵀ) ≠ 0}`, `v(ψ, 
   starting from the same state coincides with it near `t₀`, and `v' = v(ψ, n̈)`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix Set Filter Topology Metric

@@ -19,6 +19,8 @@ import DFT.Lattice.HK.Gap
   theory by Rayleigh quotients, Davis–Kahan style).
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

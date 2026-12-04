@@ -27,6 +27,8 @@ of one sign (`Bridge.FrustratedSquareCertificates`), and this gives (H*) for eve
   `dimH_nonUVDens_square_of_ne_zero`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix MvPolynomial

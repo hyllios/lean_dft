@@ -20,6 +20,8 @@ The proof tests the weak equation of `g` with a nonnegative ground state `ψ₀`
 Euler–Lagrange equation of `ψ₀` with `g`: `(E - E₀) ∫ g ψ₀ = 0`, and `∫ g ψ₀ > 0`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

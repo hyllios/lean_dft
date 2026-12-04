@@ -28,6 +28,8 @@ solutions has zero derivative.
 * `hubbard_triplet_frozen_unique`: the Hubbard-dimer triplet.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix Set Filter Topology

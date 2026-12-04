@@ -27,6 +27,8 @@ commuting with `H0` and with every occupation `diag(n_i)`, hence with `H(v)` for
   Lebesgue-null set.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix MvPolynomial MeasureTheory

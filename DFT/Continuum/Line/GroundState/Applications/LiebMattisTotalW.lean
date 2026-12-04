@@ -22,6 +22,8 @@ components and total spin `S = a - N/2`. For continuous `v` and continuous relab
 * **`EspinW_eq_cont`**: `E(S) = E(a, b)`; **`lieb_mattis_total_W_cont`**: `E(S) < E(S + 1)`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

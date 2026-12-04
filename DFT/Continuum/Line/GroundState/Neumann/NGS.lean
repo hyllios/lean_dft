@@ -28,6 +28,8 @@ with `∫ g'² ≤ T(Φ)` (`sqrt_dens_H1N`), so `ρ_Φ = g²` is an element of `
   fermions (direct method, `exists_isMinOn_of_subseq`, with `compact_states`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

@@ -26,6 +26,8 @@ estimate, obtained by testing the weak Schrödinger equation with `η²/(u + ε)
 * `h1W_logTest`, `log_estimate_of_eq`, **`log_estimate`**.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

@@ -18,6 +18,8 @@ unconditionally:
   subgradient (modulo constants) at every ground-state density.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState.Box
 
 open MeasureTheory Set SturmLiouville

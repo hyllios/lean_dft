@@ -24,6 +24,8 @@ vanish on the walls `x_k ∈ {0, 1}`, is where the zero boundary values of `Φ` 
 boxes, shared by the sine and cosine truncations.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

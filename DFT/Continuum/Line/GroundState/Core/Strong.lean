@@ -14,6 +14,8 @@ import DFT.Continuum.Line.GroundState.Core.Basic
 * `ibpN`: integration by parts along each coordinate.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Filter Topology SturmLiouville

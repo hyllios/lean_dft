@@ -10,7 +10,9 @@ Specification: `SPEC.md` §5. Symmetric partial sums over `n ∈ [-N, N)`, so th
 * `(1/β) Σ_n G(iω_n) → (G(0⁺) + G(0⁻)) / 2 = (⟨B A⟩ - ⟨A B⟩) / 2` for `ζ = -1`.
 -/
 
-open QM Matrix Complex Filter Topology
+open QM.Finite
+
+open QM QM.Finite Matrix Complex Filter Topology
 
 variable {d : Type*} [Fintype d] [DecidableEq d]
 

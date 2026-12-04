@@ -16,6 +16,8 @@ import DFT.Lattice.HK.Basic
   `ε`).
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

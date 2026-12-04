@@ -10,7 +10,9 @@ the existing retarded Green's function `greenState` of the same Gibbs density ma
 evolution with `H`) evaluated at `z = μ + iω_n`.
 -/
 
-open QM QM.ManyBody QM.Green Matrix Complex
+open QM.Finite
+
+open QM QM.Finite QM.ManyBody QM.Green Matrix Complex
 
 /-- **Analytic continuation** (M8): `G^M_ij(iω_n) = G^R_ij(μ + iω_n)` for `ω_n > 0`. -/
 example {M : ℕ} {H : FockOp M} (hH : H.IsHermitian) (hc : IsNumConserving H) {β : ℝ}

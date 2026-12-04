@@ -27,6 +27,8 @@ Main results:
 * `lattice_myksoda_exists`: the iteration is well defined from any starting point.
 -/
 
+open QM.Finite
+
 open Filter Topology RealInnerProductSpace Matrix
 
 namespace DFT

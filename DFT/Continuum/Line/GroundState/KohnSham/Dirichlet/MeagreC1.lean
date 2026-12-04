@@ -18,6 +18,8 @@ condition `Bset k` for `h ≤ 1/(k+1)`. Its interior is empty since
 * `C1Dens`; **`meagre_C1Dens`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

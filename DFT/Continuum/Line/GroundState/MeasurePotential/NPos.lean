@@ -19,6 +19,8 @@ slab estimate needs. So `Ψ_U = 1_U Ψ`, `U = {xᵢ < t₀ ∀ i}`, is an `H¹�
 vanishing on a set of positive measure, contradicting unique continuation (`gsN_ne_zero_bos`).
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

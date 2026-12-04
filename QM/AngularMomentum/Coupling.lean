@@ -19,7 +19,7 @@ too, and `J² = L² + S² + 2 L·S` with `L·S = ½ (L₊S₋ + L₋S₊) + L_z 
 * `IsSU2.rTensor`, `IsSU2.lTensor`, `IsSU2.tensor`, `IsSU2.tensor_S2`: the tensor product.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 open Module TensorProduct
 
@@ -144,4 +144,4 @@ theorem IsSU2.tensor_S2 [CharZero K] {Lp Lm Lz : End K V} {Sp Sm Sz : End K W} (
 
 end Tensor
 
-end QM
+end QM.AngularMomentum

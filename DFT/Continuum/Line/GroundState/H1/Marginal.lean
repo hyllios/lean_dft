@@ -31,6 +31,8 @@ measure-potential and the Neumann developments.
   extends to `L¹` weights.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

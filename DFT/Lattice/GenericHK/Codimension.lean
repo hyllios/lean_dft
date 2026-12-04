@@ -17,6 +17,8 @@ the `(M-1)`-dimensional space of densities. `dimH_nonUVDens_lattice_fermions`: t
 uniform hopping `t ≠ 0`. The `Nonempty` variants give the form `dimH + 3 ≤ M`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open MvPolynomial

@@ -12,6 +12,8 @@ import DFT.Lattice.StrongPotential.PowerSums
 diagonal coefficient `alpha_diag : α_y(y) = [y = c] + Σ_{p pred y} A_{yp} Fres_p(w_y)`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

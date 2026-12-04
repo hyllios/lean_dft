@@ -21,9 +21,9 @@ namespace QM.ManyBody.Klyachko
 
 open Equiv.Perm MvPolynomial
 
-private def singletonConfig {d : ℕ} (i : Fin d) : DFT.Conf d 1 := ⟨{i}, by simp⟩
+private def singletonConfig {d : ℕ} (i : Fin d) : QM.ManyBody.Conf d 1 := ⟨{i}, by simp⟩
 
-private noncomputable def singletonOrder (d : ℕ) : Fin d ≃ DFT.Conf d 1 :=
+private noncomputable def singletonOrder (d : ℕ) : Fin d ≃ QM.ManyBody.Conf d 1 :=
   Equiv.ofBijective singletonConfig (by
     constructor
     · intro i j h

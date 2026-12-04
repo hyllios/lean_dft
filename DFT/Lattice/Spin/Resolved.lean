@@ -20,6 +20,8 @@ Shifting `v↑` and `v↓` by separate constants changes no ground state (both p
 fixed). `generic_hk_spin`: for almost every potential this is the only non-uniqueness.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix MvPolynomial

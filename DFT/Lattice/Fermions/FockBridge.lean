@@ -30,6 +30,8 @@ row against the Jordan–Wigner sign).
   restrictions of `Σ_ij h_ij c_i† c_j + (configuration-diagonal interaction)`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT.Lattice.Fermions
 
 open Matrix Finset QM.ManyBody

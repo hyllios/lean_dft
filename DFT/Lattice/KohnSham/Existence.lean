@@ -15,6 +15,8 @@ configuration densities is the density of a ground-state ensemble of `H(v)` for 
 With `Vint = 0` this is the existence of a Kohn–Sham potential (`ks_potential_exists`).
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 variable {M N : ℕ}

@@ -18,6 +18,8 @@ state is a ground state (`isGroundState_smul`, in `HK.SquarePlane`), and `K` at 
 at `ψsq` (`kfb_smul_real`), so `w` stays its zero mode.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix Filter Topology

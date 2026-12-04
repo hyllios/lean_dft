@@ -23,6 +23,8 @@ have the one-body matrix `diag(λ)`, and the mode rotation `U(W̄)` turns it int
 * `coleman`: **Coleman's theorem**, the ensemble `N`-representability of the one-body matrix.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT.Lattice.RDMFT
 
 open Matrix QM.ManyBody

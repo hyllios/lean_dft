@@ -21,6 +21,8 @@ state whenever `Ψ` is (`isGS_abs`).
   `kinW_abs_le`, **`isGS_abs`**.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

@@ -20,7 +20,7 @@ import QM.Finite.GibbsVariational
   symmetric fermionic sums of a pole and of the full transform.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Matrix Complex Filter Topology
 
@@ -380,4 +380,4 @@ theorem tendsto_sum_matsubaraTransform (hK : K.IsHermitian) {β : ℝ} (hβ : 0 
   field_simp
   ring
 
-end QM
+end QM.Finite

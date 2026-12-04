@@ -29,7 +29,7 @@ open Equiv.Perm MvPolynomial
 nonzero label sum. The orbital labels may be any distinct integers. -/
 theorem exists_subword_nonzero {d N : ℕ} (hNd : N ≤ d)
     (label : Fin d → ℤ) (hinj : Function.Injective label)
-    (o : Fin (d.choose N) ≃ DFT.Conf d N) (w : Equiv.Perm (Fin (d.choose N)))
+    (o : Fin (d.choose N) ≃ QM.ManyBody.Conf d N) (w : Equiv.Perm (Fin (d.choose N)))
     (vw sw) (hw : IsReducedWord sw (w⁻¹ * Fin.revPerm))
     (hc : schubertCoefficient o vw sw ≠ 0) :
     ∃ q, q.Sublist vw ∧ ∀ k < w.symm ⟨0, Nat.choose_pos hNd⟩,
@@ -113,7 +113,7 @@ theorem satisfiesKlyachko_slater {d N : ℕ} (hNd : N ≤ d) :
   intro ho v w _ vw sw hv hw hc
   obtain ⟨q, hq, hnz⟩ := exists_subword_nonzero hNd label hinj o w vw sw hw hc
   let u := wordPermutation q
-  let c : DFT.Conf d N := ⟨A.map u.symm.toEmbedding, by simpa using hcA⟩
+  let c : QM.ManyBody.Conf d N := ⟨A.map u.symm.toEmbedding, by simpa using hcA⟩
   let cut := w.symm ⟨0, Nat.choose_pos hNd⟩
   have hcut : cut ≤ o.symm c := by
     apply le_of_not_gt

@@ -14,6 +14,8 @@ import DFT.Lattice.Fermions.SecondQuantization
 * `gamma_pow_formula`: `(Γ h ^ k)_{s c} = Σ_σ sign σ Σ_ι Π_l (h ^ cnt ι l)_{s_l, c_{σ⁻¹ l}}`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

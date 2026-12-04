@@ -18,6 +18,8 @@ of a non-interacting `T + v_KS`, unique up to a constant, and along every `δ` o
 `v_KS(δ) = v(δ) + dE_Hxc(ρ)(δ)`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

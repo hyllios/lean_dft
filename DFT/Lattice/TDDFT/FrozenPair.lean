@@ -26,6 +26,8 @@ equation with constant density (`frozenPath₂_hasDerivAt`, `tdens_frozenPath₂
   `K + 𝟙𝟙ᵀ = 𝟙𝟙ᵀ` is singular with two or more sites.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix Set Filter Topology

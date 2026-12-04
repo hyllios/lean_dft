@@ -24,7 +24,7 @@ sum.
 * `threeJ_orthogonal`: `Σ_{m₁ m₂} (2j₃ + 1) (j₁ j₂ j₃; m₁ m₂ m₃) (j₁ j₂ j₃'; m₁ m₂ m₃') = δ δ`.
 -/
 
-namespace QM
+namespace QM.AngularMomentum
 
 /-- The triangle and parity conditions on `(j₁ j₂ j₃)`, with `nᵢ = 2jᵢ`. -/
 abbrev Triad (n₁ n₂ n₃ : ℕ) : Prop :=
@@ -361,4 +361,4 @@ theorem threeJ_swap13 (n₁ n₂ n₃ x₁ x₂ x₃ : ℕ) :
     threeJ n₃ n₂ n₁ x₃ x₂ x₁ = (-1) ^ ((n₁ + n₂ + n₃) / 2) * threeJ n₁ n₂ n₃ x₁ x₂ x₃ := by
   rw [threeJ_cyclic n₁ n₃ n₂ x₁ x₃ x₂, threeJ_swap23]
 
-end QM
+end QM.AngularMomentum

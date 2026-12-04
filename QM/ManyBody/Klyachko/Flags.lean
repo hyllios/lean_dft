@@ -131,7 +131,7 @@ initial one-body traces must dominate the specified permutation of occupations, 
 all determinants strictly preceding the many-body cutoff must have zero amplitude. -/
 theorem test_le_of_flag {d N D : ℕ} {Φ : Fock d} (hΦ : IsNState N Φ)
     {a n : Fin d → ℝ} (ha : Antitone a) (hn : ∑ i, n i = N)
-    (order : Fin D ≃ DFT.Conf d N) (hb : Antitone (fun k => ∑ i ∈ (order k).val, a i))
+    (order : Fin D ≃ QM.ManyBody.Conf d N) (hb : Antitone (fun k => ∑ i ∈ (order k).val, a i))
     (v : Equiv.Perm (Fin d)) (cut : Fin D)
     (hflag : ∀ j, ∑ i ∈ Finset.Iic j, n (v i) ≤ ∑ i ∈ Finset.Iic j, (rdm1 Φ i i).re)
     (hvanish : ∀ k < cut, Φ (order k).val = 0) :
@@ -140,7 +140,7 @@ theorem test_le_of_flag {d N D : ℕ} {Φ : Fock d} (hΦ : IsNState N Φ)
   · apply sum_test_le_of_support hΦ.1
     intro s hs
     have hcard : s.card = N := by_contra fun h => hs (isNState_apply_eq_zero hΦ h)
-    let k := order.symm (⟨s, hcard⟩ : DFT.Conf d N)
+    let k := order.symm (⟨s, hcard⟩ : QM.ManyBody.Conf d N)
     have he : (order k).val = s := by simp [k]
     have hk : cut ≤ k := le_of_not_gt fun h => hs (he ▸ hvanish k h)
     simpa only [he] using hb hk
@@ -149,7 +149,7 @@ theorem test_le_of_flag {d N D : ℕ} {Φ : Fock d} (hΦ : IsNState N Φ)
 
 /-- A common orbital basis meeting the prefix rank conditions and the many-body
 support cutoff. Both conditions refer to the same unitary. -/
-def HasSchubertFlag {d N D : ℕ} (Ψ : Fock d) (order : Fin D ≃ DFT.Conf d N)
+def HasSchubertFlag {d N D : ℕ} (Ψ : Fock d) (order : Fin D ≃ QM.ManyBody.Conf d N)
     (v : Equiv.Perm (Fin d)) (cut : Fin D) : Prop :=
   ∃ u ∈ Matrix.unitaryGroup (Fin d) ℂ,
     (∀ j l : Fin d, (u.submatrix ((↑) : ↥(Finset.Iic j) → Fin d)
@@ -162,7 +162,7 @@ the one-body rank bounds, while its induced determinant basis annihilates all we
 above the many-body cutoff. -/
 theorem test_le_of_rank_and_vanishing {d N D : ℕ} {Ψ : Fock d} (hΨ : IsNState N Ψ)
     {n a : Fin d → ℝ} (hd : rdm1 Ψ = Matrix.diagonal fun i => (n i : ℂ))
-    (hn : Antitone n) (ha : Antitone a) (order : Fin D ≃ DFT.Conf d N)
+    (hn : Antitone n) (ha : Antitone a) (order : Fin D ≃ QM.ManyBody.Conf d N)
     (hb : Antitone (fun k => ∑ i ∈ (order k).val, a i)) (v : Equiv.Perm (Fin d)) (cut : Fin D)
     (hflag : HasSchubertFlag Ψ order v cut) :
     ∑ i, a i * n (v i) ≤ ∑ i ∈ (order cut).val, a i := by
@@ -175,7 +175,7 @@ theorem test_le_of_rank_and_vanishing {d N D : ℕ} {Ψ : Fock d} (hΨ : IsNStat
 /-- Every Klyachko test whose many-body permutation fixes the first position is necessary,
 for arbitrary particle number, dimension and one-body permutation. -/
 theorem test_le_first_weight {d N : ℕ} (hNd : N ≤ d) {Ψ : Fock d} (hΨ : IsNState N Ψ)
-    {a : Fin d → ℝ} (ha : Antitone a) (order : Fin (d.choose N) ≃ DFT.Conf d N)
+    {a : Fin d → ℝ} (ha : Antitone a) (order : Fin (d.choose N) ≃ QM.ManyBody.Conf d N)
     (hb : Antitone (fun k => ∑ i ∈ (order k).val, a i)) (v : Equiv.Perm (Fin d)) :
     let n (i : Fin d) := (rdm1_isHermitian Ψ).eigenvalues₀ (Fin.cast (Fintype.card_fin d).symm i)
     ∑ i, a i * n (v i) ≤ ∑ i ∈ (order ⟨0, Nat.choose_pos hNd⟩).val, a i := by
@@ -188,7 +188,7 @@ theorem test_le_first_weight {d N : ℕ} (hNd : N ≤ d) {Ψ : Fock d} (hΨ : Is
   have hdiag (i : Fin d) : (rdm1 Φ i i).re = n i := by simp [Φ, hd, n]
   have hw (s : Finset (Fin d)) (hs : Φ s ≠ 0) : ∑ i ∈ s, a i ≤ b := by
     have hc : s.card = N := by_contra fun hn => hs (isNState_apply_eq_zero hΦ hn)
-    let k := order.symm (⟨s, hc⟩ : DFT.Conf d N)
+    let k := order.symm (⟨s, hc⟩ : QM.ManyBody.Conf d N)
     simpa [k, b] using hb (show first ≤ k from Nat.zero_le _)
   have hn : Antitone n := fun _ _ hij => (rdm1_isHermitian Ψ).eigenvalues₀_antitone hij
   calc

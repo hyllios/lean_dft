@@ -22,6 +22,8 @@ logarithmic estimate, through a lower bound on `Σ_k ∫ ∂ₖu ∂ₖφ` for t
   `logData_meas`; **`gsN_ne_zero_bos`**.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

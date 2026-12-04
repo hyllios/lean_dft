@@ -13,7 +13,7 @@ import Mathlib.Data.Fintype.Fin
 `Conf M N`: `N`-element subsets of the sites `Fin M`; `occF i s`: occupation of site `i`.
 -/
 
-namespace DFT
+namespace QM.ManyBody
 
 section
 
@@ -32,4 +32,4 @@ lemma sum_occF (s : Conf M N) : ∑ i, occF i s = (N : ℝ) := by
 
 end
 
-end DFT
+end QM.ManyBody

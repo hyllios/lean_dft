@@ -20,6 +20,8 @@ import DFT.Continuum.Line.GroundState.Neumann.NGS
 * `mul_memN`: `ζ X` is a Neumann state for symmetric `C¹` `ζ`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

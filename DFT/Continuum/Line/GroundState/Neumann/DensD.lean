@@ -21,6 +21,8 @@ norm of the derivative of `p`, the input of Moser's estimate for `H⁻¹` potent
 * `int_mF`: `∫ u N mF F = ∫ Σ_k u(x_k) F` for symmetric `F`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

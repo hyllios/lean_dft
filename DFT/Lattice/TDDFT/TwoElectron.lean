@@ -22,6 +22,8 @@ such interaction (not only outside a null set).
   entry (basis `k = 2a + b ↦ (a, b)`).
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

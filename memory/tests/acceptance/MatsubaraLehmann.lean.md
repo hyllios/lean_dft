@@ -1,12 +1,12 @@
 # memory: tests/acceptance/MatsubaraLehmann.lean
 
 ## Purpose
-Acceptance test (lean_dft#1, SPEC §4): M4 `QM.matsubaraTransform_eq_sum` (Lehmann form at any frequency
-with e^{iωβ} = ζ, ω ≠ 0, in any orthonormal eigenbasis) and M5 `QM.tendsto_mul_matsubaraTransform`
+Acceptance test (lean_dft#1, SPEC §4): M4 `QM.Finite.matsubaraTransform_eq_sum` (Lehmann form at any frequency
+with e^{iωβ} = ζ, ω ≠ 0, in any orthonormal eigenbasis) and M5 `QM.Finite.tendsto_mul_matsubaraTransform`
 (iωG(iω) → Tr(ρAB) - ζTr(ρBA) along any sequence of such frequencies with |ω_n| → ∞).
 
 ## Invariants & Conventions
-- Weights written as real `exp(-βE_k)/Σ_m exp(-βE_m)` cast to ℂ (form of `QM.gibbs_eq_sum`).
+- Weights written as real `exp(-βE_k)/Σ_m exp(-βE_m)` cast to ℂ (form of `QM.Finite.gibbs_eq_sum`).
 - Denominator `I * ω - ((E l : ℂ) - E k)`; matrix elements `star (ofLp (b k)) ⬝ᵥ (A *ᵥ ofLp (b l))`.
 
 ## Decisions & Reasons

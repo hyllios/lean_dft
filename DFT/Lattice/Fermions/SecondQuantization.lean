@@ -21,6 +21,8 @@ import DFT.Lattice.HK.Basic
   `Γ(−tA + diag v) + diag Vint`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

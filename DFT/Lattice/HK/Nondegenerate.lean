@@ -39,6 +39,8 @@ For the square the gap is pinned down: exactly `1/2` at `v = (3/4, −3/4, −3/
   counterexamples with the non-degeneracy of the shared ground state in the statement.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

@@ -20,6 +20,8 @@ tent is Lipschitz and vanishes at the walls.
   `w`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology

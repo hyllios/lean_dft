@@ -25,6 +25,8 @@ translation differences of `F` by the local `L²` norm of `H`.
 * **`translate_identity`**.
 -/
 
+open QM.Finite
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set SturmLiouville Real Filter Topology

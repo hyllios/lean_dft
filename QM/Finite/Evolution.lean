@@ -16,7 +16,7 @@ Schrödinger equation with uniqueness, the Heisenberg picture and the Ehrenfest 
 
 ## Main definitions
 
-* `QM.evolution hH t = e^{-itH}`, `QM.heisenberg hH A t = U(t)† A U(t)`.
+* `QM.Finite.evolution hH t = e^{-itH}`, `QM.Finite.heisenberg hH A t = U(t)† A U(t)`.
 
 ## Main results
 
@@ -30,7 +30,7 @@ Schrödinger equation with uniqueness, the Heisenberg picture and the Ehrenfest 
   in particular `norm_evolution_apply` and `energy_const`.
 -/
 
-namespace QM
+namespace QM.Finite
 
 open Complex
 
@@ -187,4 +187,4 @@ theorem energy_const (ψ₀ : E) (t : ℝ) :
     inner ℂ (evolution hH t ψ₀) (H (evolution hH t ψ₀)) = inner ℂ ψ₀ (H ψ₀) :=
   expectation_const hH rfl ψ₀ t
 
-end QM
+end QM.Finite

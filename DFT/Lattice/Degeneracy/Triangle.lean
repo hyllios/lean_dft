@@ -19,6 +19,8 @@ ensemble throughout the triangle where every site density exceeds one half.
 * `triangle_open` gives a neighbourhood of the uniform density in the particle-number plane.
 -/
 
+open QM.Finite
+
 namespace DFT.Lattice.Degeneracy
 
 open Matrix Set DFT.Scope

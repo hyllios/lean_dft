@@ -20,6 +20,8 @@ exactly `k` sign changes.
 * `DFT.isJacobi_ham_pathGraph`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

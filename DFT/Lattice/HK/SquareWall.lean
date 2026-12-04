@@ -16,6 +16,8 @@ non-constant potential direction leaves the ground state unchanged. Mechanism: a
 bound `|ε| ≤ g/2`.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

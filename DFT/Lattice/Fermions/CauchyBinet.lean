@@ -17,6 +17,8 @@ import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
   orthonormal.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix

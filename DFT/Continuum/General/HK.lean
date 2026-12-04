@@ -31,6 +31,8 @@ Main results:
   and one of them satisfies unique continuation, then `v - v'` is constant.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 namespace Continuum

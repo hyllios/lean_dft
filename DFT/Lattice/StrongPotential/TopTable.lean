@@ -21,6 +21,8 @@ condition on the hopping enters; `d` is any function with `d c = 0` that grows b
 the nonzero off-diagonal entries.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

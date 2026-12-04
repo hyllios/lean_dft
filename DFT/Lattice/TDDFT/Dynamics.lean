@@ -28,6 +28,8 @@ determines the potential through `K(ψ) v = q(ψ) - ρ̈` (Farzanehpour & Tokatl
 (`kfb_sum_right`), its column sums vanish (`kfb_sum_left`), and `Σ_i q_i = 0` (`qsrc_sum`).
 -/
 
+open QM.Finite
+
 namespace DFT
 
 open Matrix

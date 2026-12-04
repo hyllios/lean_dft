@@ -16,6 +16,8 @@ Setting: finite vertex set `V`, simple graph `G`, hopping `t`, potential `v`,
 * `hk_fails_frustrated`: for frustrated hopping (`t < 0` on a triangle) the theorem fails.
 -/
 
+open QM.Finite
+
 namespace DFT
 
 section

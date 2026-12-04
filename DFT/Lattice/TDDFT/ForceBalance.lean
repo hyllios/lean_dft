@@ -31,6 +31,8 @@ parts of `H0`, such as the interaction, drop out).
   `kMat(ψ)` negative definite modulo constants, so lattice TDDFT exists starting from it.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 open Matrix MvPolynomial MeasureTheory

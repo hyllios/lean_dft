@@ -13,6 +13,8 @@ import ForMathlib.Analysis.Sobolev.CubeChamber
 Dirichlet and collision traces remove both boundary terms on almost every coordinate line.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState.CollisionTrace
 
 open MeasureTheory MeasureTheory.UnitCube Set SturmLiouville Filter Topology

@@ -11,7 +11,9 @@ and `e^{iωβ} = ζ`, `ω ≠ 0`:
 and `iω G(iω) → ⟨A B⟩ - ζ ⟨B A⟩` as `|ω| → ∞` along frequencies with `e^{iωβ} = ζ`.
 -/
 
-open QM Matrix Complex Filter Topology
+open QM.Finite
+
+open QM QM.Finite Matrix Complex Filter Topology
 
 variable {d : Type*} [Fintype d] [DecidableEq d]
 

@@ -15,6 +15,8 @@ import DFT.Continuum.Line.GroundState.Neumann.ND
   which is unique, so `u(ρ_GS) ≤ u(ρ)` for every `u`.
 -/
 
+open QM.Finite QM.Spin
+
 namespace DFT.Continuum.Line.GroundState
 
 open MeasureTheory Set Box SturmLiouville Real Filter Topology Sine

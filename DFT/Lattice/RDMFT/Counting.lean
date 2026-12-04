@@ -33,6 +33,8 @@ Mathlib knows (`Sym2.card`).
   `N ∈ {1, 2, M - 2, M - 1}` and `(M, N) = (6, 3)`.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 section

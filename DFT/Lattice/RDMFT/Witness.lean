@@ -29,6 +29,8 @@ nonzero overlap with `u = (1, …, 1)`.
 * `generic_nonidem_W42`: **the unconditional generic statement for this `W`**.
 -/
 
+open QM.Finite QM.ManyBody
+
 namespace DFT
 
 namespace Ex42
