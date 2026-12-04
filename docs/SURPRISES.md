@@ -26,6 +26,12 @@ into the open, drops one, or refutes a draft statement.
 
 ## Green's functions and self-energies
 
+- **Five exact Matsubara samples rule out a three-pole fit to the one-particle Hubbard atom** (2026-12-04).
+  Choose either diagonal entry of the ground-state ensemble Green's function and any five distinct positive
+  fermionic Matsubara frequencies. Every fit with three distinct real poles and strictly positive weights
+  misses at least one sample. The exact entry has at most two poles. Clearing denominators in the difference
+  gives a polynomial of degree at most four, so agreement at five points would force identical residues,
+  including a zero residue at the extra pole. `QM.Green.exists_fermionFreq_diagonal_ne_three_pole_fit`.
 - **The thermal inverse map is Lipschitz, and its constant grows with `β`** (2026-12-04). At fixed `V`, `β` and `μ`,
   compare two finite Lehmann spectra on the union of their pole sets (the poles may differ) by the integrated
   discrepancy of their cumulative residues. Then the density matrices differ by at most `β D / 4` and the one-body
@@ -95,6 +101,18 @@ into the open, drops one, or refutes a draft statement.
 
 ## Densities and representability
 
+- **The η-pair state has pair long-range order even though every anomalous pair expectation vanishes** (2026-12-04).
+  Removing a pair changes the particle number, so `⟨cᵢcⱼ⟩ = 0` in the fixed-number state. The two-particle
+  reduced density matrix measures the coherence of moving a pair between sites. For `m` pairs on `L > 0` sites,
+  its normalized staggered mode has eigenvalue `2m(L−m+1)/L`. The factor of two comes from counting both
+  orderings of each pair. At half pair filling on an even lattice, the eigenvalue is exactly `L/2 + 1`.
+  `QM.ManyBody.etaPairState_anomalous_eq_zero`, `QM.ManyBody.rdm2_etaPairState_mulVec`.
+- **A minimizing ensemble can skip a particle-number sector** (2026-12-04). At fixed mean particle number,
+  two sectors suffice to attain the lower convex envelope of a finite table of sector ground energies.
+  For `(E₀, E₁, E₂) = (0, 1, 0)`, an equal mixture of the empty and two-particle sectors has mean number one
+  and energy zero. A state confined to the one-particle sector costs one. Interpolation between adjacent
+  sectors gives the ensemble energy when the line through their energies supports the whole table from below.
+  `DFT.Lattice.KohnSham.exists_two_sector_minimizer`, `DFT.Lattice.KohnSham.numberEnsembleEnergy_adjacent`.
 - **The cuboctahedron gives an ensemble-only uniform density** (2026-12-04). For two spinless fermions on the
   12-site cuboctahedron, `ρ = 1/6` on every site is ensemble v-representable but not pure-state v-representable. The
   same holds on a whole neighbourhood inside the zero-potential degeneracy region. It is a concrete, symmetric instance
