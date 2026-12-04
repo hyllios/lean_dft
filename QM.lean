@@ -59,6 +59,7 @@ import QM.Green.TwoMode.Complete
 import QM.Green.TwoMode.Ensemble
 import QM.Green.TwoMode.FixedU
 import QM.Green.TwoMode.MatsubaraFit
+import QM.Green.TwoMode.Nambu
 import QM.Green.TwoMode.Spectrum
 import QM.Green.Uniqueness
 import QM.Green.Vacuum
@@ -87,6 +88,7 @@ import QM.ManyBody.NaturalOrbitals
 import QM.ManyBody.Number
 import QM.ManyBody.OccupationTail
 import QM.ManyBody.OneBody
+import QM.ManyBody.Pairing
 import QM.ManyBody.ParticleHole
 import QM.ManyBody.QuasiFree
 import QM.ManyBody.QuasiFreeMixed

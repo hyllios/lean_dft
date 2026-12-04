@@ -154,6 +154,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.matsubaraTransform_eq_greenState` | [QM/Green/Matsubara.lean](../QM/Green/Matsubara.lean) |
 | `QM.Green.residues_eq_of_fermionFreq_samples` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |
 | `QM.Green.exists_fermionFreq_diagonal_ne_three_pole_fit` | [QM/Green/TwoMode/MatsubaraFit.lean](../QM/Green/TwoMode/MatsubaraFit.lean) |
+| `QM.Green.nambuGreen_eq_resolvent` | [QM/Green/TwoMode/Nambu.lean](../QM/Green/TwoMode/Nambu.lean) |
+| `QM.Green.nambuGreen_entries` | [QM/Green/TwoMode/Nambu.lean](../QM/Green/TwoMode/Nambu.lean) |
+| `QM.Green.nambuGreen_zero_pairing` | [QM/Green/TwoMode/Nambu.lean](../QM/Green/TwoMode/Nambu.lean) |
 | `QM.Green.thermal_round_trip` | [QM/Green/ThermalStability.lean](../QM/Green/ThermalStability.lean) |
 | `QM.Green.thermal_inverse_stability` | [QM/Green/ThermalStability.lean](../QM/Green/ThermalStability.lean) |
 | `QM.Green.isLeast_trialEnergy` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
@@ -165,6 +168,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.numberVariance_quasiFree` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
 | `QM.ManyBody.numberVariance_quasiFree_eigenvalues` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
 | `QM.ManyBody.quasiFree_fixedNumber_iff` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
+| `QM.ManyBody.pairingMatrix_transpose` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |
+| `QM.ManyBody.pairingMatrix_eq_zero_of_commute` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |
+| `QM.ManyBody.generalizedRDM_posSemidef` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |
+| `QM.ManyBody.one_sub_generalizedRDM_posSemidef` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |
 | `QM.ManyBody.koopmans_addition` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
 | `QM.ManyBody.koopmans_removal` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
 

@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-174 modules, 50298 lines.
+176 modules, 50557 lines.
 
 ### `QM/`
 
@@ -388,6 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.TwoMode.Ensemble` | 241 | Two modes: what representability allows a self-energy to do |
 | `QM.Green.TwoMode.FixedU` | 559 | Two modes at fixed `U`: the complete V-representable sets |
 | `QM.Green.TwoMode.MatsubaraFit` | 97 | A five-sample test for a three-pole Hubbard-atom fit |
+| `QM.Green.TwoMode.Nambu` | 146 | Retarded Nambu Green function of a paired orbital |
 | `QM.Green.TwoMode.Spectrum` | 760 | Green functions and self-energies of the Hubbard atom |
 
 ### `QM/ManyBody/`
@@ -405,6 +406,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Number` | 109 | The number operator |
 | `QM.ManyBody.OccupationTail` | 269 | A pure-state bound on the tail of the occupation spectrum |
 | `QM.ManyBody.OneBody` | 125 | Second-quantized one-body operators |
+| `QM.ManyBody.Pairing` | 113 | The fermionic pairing matrix and generalized one-body density matrix |
 | `QM.ManyBody.ParticleHole` | 223 | The particle–hole transformation |
 | `QM.ManyBody.QuasiFree` | 379 | Slater states and Wick's theorem |
 | `QM.ManyBody.QuasiFreeMixed` | 263 | Mixed quasi-free states |
@@ -1321,4 +1323,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 181654 lines of Lean.
+Total: 181913 lines of Lean.

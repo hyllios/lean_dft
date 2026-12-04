@@ -119,6 +119,31 @@
   The Fourier--Laplace transform of each oscillation is $1/(z-\lambda_k)$.
 \end{proof}
 
+\begin{theorem}[Retarded Nambu Green function of a paired orbital]\label{thm:nambu-resolvent}
+  \lean{QM.Green.nambuField, QM.Green.bdgMatrix, QM.Green.pairedHamiltonian,
+    QM.Green.nambuGreen, QM.Green.nambuGreen_eq_resolvent, QM.Green.nambuGreen_entries, QM.Green.nambuGreen_zero_pairing}\leanok
+  \uses{thm:green-free}
+  Let $d=(c_\uparrow,c_\downarrow^\dagger)^T$ and take
+  $H=\xi(\widehat N-1)+\Delta c_\uparrow^\dagger c_\downarrow^\dagger+
+  \overline\Delta c_\downarrow c_\uparrow$, where $\xi\in\mathbb R$ and $\Delta\in\mathbb C$.
+  In every normalized vector state $\Psi$, for $\operatorname{Im} z>0$ the retarded matrix obeys
+  \[
+    G_{ij}(z)=-i\int_0^\infty e^{izt}
+    \langle\Psi,\{d_i(t),d_j^\dagger\}\Psi\rangle\,dt,\qquad
+    G(z)=\left(zI-\begin{pmatrix}\xi&\Delta\\\overline\Delta&-\xi\end{pmatrix}\right)^{-1}.
+  \]
+  Its diagonal numerators are $z+\xi$ and $z-\xi$, and its off-diagonal numerators are
+  $\Delta$ and $\overline\Delta$, respectively, over $z^2-\xi^2-|\Delta|^2$.
+  At $\Delta=0$, $G(z)=\operatorname{diag}((z-\xi)^{-1},(z+\xi)^{-1})$.
+\end{theorem}
+\begin{proof}\leanok
+  Toggling the down-spin occupation in the Fock basis sends the two annihilators to the
+  components of $d$. It sends the one-body Hamiltonian of the displayed BdG matrix to $H$.
+  Conjugation preserves Heisenberg evolution and fixes the scalar anticommutator in
+  Theorem~\ref{thm:green-free}, so their retarded transforms agree entry by entry.
+  At zero pairing the inverse is diagonal.
+\end{proof}
+
 \begin{definition}[Self-energy]\label{def:self-energy}
   \lean{QM.Green.selfEnergy, QM.Green.greenEns}\leanok
   \uses{thm:lehmann, def:green-free}

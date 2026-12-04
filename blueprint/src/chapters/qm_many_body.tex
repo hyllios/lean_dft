@@ -836,6 +836,39 @@ $(N,d)=(1,2)$.
   Its trace vanishes exactly when the product itself vanishes, or equivalently $\gamma^2=\gamma$.
 \end{proof}
 
+\begin{theorem}[Pairing matrix and particle-number conservation]\label{thm:pairing-matrix}
+  \lean{QM.ManyBody.pairingMatrix, QM.ManyBody.pairingMatrix_transpose,
+    QM.ManyBody.pairingMatrix_eq_zero_of_commute}\leanok
+  \uses{thm:car, thm:rdm2-basic}
+  For a finite-mode Fock-space density matrix $\rho$, define
+  $\alpha_{ij}=\operatorname{tr}(\rho c_i c_j)$. Then $\alpha^T=-\alpha$.
+  If $\rho$ commutes with the total number operator $\widehat N$, then $\alpha=0$.
+\end{theorem}
+\begin{proof}\leanok
+  Anticommutation gives $c_j c_i=-c_i c_j$. For $P=c_i c_j$, the single-mode relation
+  $[\widehat N,c_i]=-c_i$ gives $[\widehat N,P]=-2P$. Cyclicity of the trace gives
+  $\operatorname{tr}(\rho[\widehat N,P])=\operatorname{tr}((\rho\widehat N-\widehat N\rho)P)$,
+  which vanishes when $\rho$ commutes with $\widehat N$. Hence $-2\alpha_{ij}=0$.
+\end{proof}
+
+\begin{theorem}[Pauli bounds for the generalized one-body density matrix]\label{thm:generalized-rdm}
+  \lean{QM.ManyBody.doubledField, QM.ManyBody.generalizedRDM, QM.ManyBody.generalizedRDM_inr_inl,
+    QM.ManyBody.generalizedRDM_posSemidef, QM.ManyBody.one_sub_generalizedRDM_posSemidef}\leanok
+  \uses{thm:car, thm:pairing-matrix}
+  For the doubled field $d=(c,c^\dagger)$, define
+  $\Gamma_{ab}=\operatorname{tr}(\rho\,d_a^\dagger d_b)$. Its lower-left block is the
+  pairing matrix $\alpha$. Every positive $\rho$ gives $\Gamma\succeq 0$.
+  If $\operatorname{tr}\rho=1$, then also $I-\Gamma\succeq 0$.
+\end{theorem}
+\begin{proof}\leanok
+  Factor $\rho=BB^\dagger$. Cyclicity of the trace identifies $\Gamma$ with the Gram
+  matrix of the operators $d_a B$ in the Hilbert--Schmidt inner product.
+  Since $\{d_a^\dagger,d_b\}=\delta_{ab}I$, normalization gives
+  $(I-\Gamma)_{ab}=\operatorname{tr}(\rho\,d_b d_a^\dagger)$.
+  This is the transpose of the Gram matrix of the operators $d_a^\dagger B$,
+  hence is also positive semidefinite.
+\end{proof}
+
 \section{Hartree--Fock theory}
 
 \begin{definition}[Hamiltonian and Hartree--Fock functional]\label{def:hf}
