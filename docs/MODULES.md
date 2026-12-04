@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-204 modules, 54985 lines.
+205 modules, 55219 lines.
 
 ### `QM/`
 
@@ -340,6 +340,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
+| `QM.Finite.ImaginaryResponse` | 234 | Zero-temperature fluctuation–dissipation in imaginary frequency |
 | `QM.Finite.KMS` | 163 | The KMS condition |
 | `QM.Finite.Kubo` | 268 | Kubo linear response to a continuous drive |
 | `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
@@ -587,7 +588,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-489 modules, 104088 lines.
+490 modules, 104269 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1260,6 +1261,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Lattice.KohnSham.ACFD` | 181 | The adiabatic-connection fluctuation–dissipation formula on a lattice |
 | `DFT.Lattice.KohnSham.AdiabaticConnection` | 155 | The lattice adiabatic connection |
 | `DFT.Lattice.KohnSham.Aufbau` | 193 | The aufbau principle for non-interacting lattice fermions |
 | `DFT.Lattice.KohnSham.Duality` | 201 | Lieb's functional and convex duality |
@@ -1358,4 +1360,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 186582 lines of Lean.
+Total: 186997 lines of Lean.

@@ -420,6 +420,7 @@ import DFT.Lattice.HK.Examples
 import DFT.Lattice.HK.Gap
 import DFT.Lattice.HK.Nondegenerate
 import DFT.Lattice.HK.SquareWall
+import DFT.Lattice.KohnSham.ACFD
 import DFT.Lattice.KohnSham.AdiabaticConnection
 import DFT.Lattice.KohnSham.Aufbau
 import DFT.Lattice.KohnSham.Duality

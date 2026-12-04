@@ -1304,3 +1304,34 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   detailed balance gives exact cancellation in the commutator. For the
   identity observable on a single level the ordered weight there is one.
 \end{proof}
+
+\begin{theorem}[Zero-temperature fluctuation--dissipation in imaginary frequency]
+\label{thm:green-imaginary-fd}
+  \lean{QM.Finite.imagResponse, QM.Finite.integral_imagResponse}\leanok
+  Let $H$, $A$ and $B$ be real symmetric matrices and let $\psi$ be a normalized ground state
+  of $H$ that spans the ground eigenspace. Put $E=\langle\psi,H\psi\rangle$, $K=H-E$ and
+  $\delta X=X-\langle\psi,X\psi\rangle$. For $\omega\neq0$ define the imaginary-frequency
+  response
+  \[
+    \chi_{AB}(i\omega)=-2\,\bigl\langle\delta A\,\psi,\;K(K^2+\omega^2)^{-1}\,\delta B\,\psi\bigr\rangle ,
+  \]
+  which in an eigenbasis with excitation energies $\Omega_n>0$ is the Lehmann sum
+  $-\sum_n 2\Omega_n\langle0|A|n\rangle\langle n|B|0\rangle/(\Omega_n^2+\omega^2)$.
+  Then $\chi_{AB}$ is integrable on $(0,\infty)$ and
+  \[
+    \int_0^\infty\chi_{AB}(i\omega)\,d\omega
+      =-\pi\bigl(\langle\psi,AB\psi\rangle-\langle\psi,A\psi\rangle\langle\psi,B\psi\rangle\bigr).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  $K$ is positive semidefinite because $\psi$ minimizes the energy. Expand in an orthonormal
+  eigenbasis $u_k$ of $K$ with eigenvalues $\lambda_k\ge0$. Since $K^2+\omega^2$ has trivial
+  kernel for $\omega\ne0$, the integrand is
+  $-2\sum_k\lambda_k(\lambda_k^2+\omega^2)^{-1}\langle u_k,\delta A\psi\rangle\langle u_k,\delta B\psi\rangle$.
+  For $\lambda_k>0$, the substitution $\omega=\lambda_k x$ gives
+  $\int_0^\infty\lambda_k/(\lambda_k^2+\omega^2)\,d\omega=\pi/2$. If $\lambda_k=0$ then $u_k$ is a
+  ground state, hence a multiple of $\psi$, and $\langle\psi,\delta A\psi\rangle=0$ kills the term.
+  Parseval's identity then gives $-\pi\langle\delta A\psi,\delta B\psi\rangle$, which is the covariance
+  because $A$ is symmetric.
+\end{proof}
+

@@ -19,6 +19,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.KohnSham.ks_potential_exists_interior` | [DFT/Lattice/KohnSham/Hypersimplex.lean](../DFT/Lattice/KohnSham/Hypersimplex.lean) |
 | `DFT.Lattice.KohnSham.lattice_myksoda` | [DFT/Lattice/KohnSham/RegularizedKS.lean](../DFT/Lattice/KohnSham/RegularizedKS.lean) |
 | `DFT.Lattice.KohnSham.ks_potential_generic_unique` | [DFT/Lattice/KohnSham/Uniqueness.lean](../DFT/Lattice/KohnSham/Uniqueness.lean) |
+| `DFT.Lattice.KohnSham.xcEnergy_sub_exchange_eq_acfd` | [DFT/Lattice/KohnSham/ACFD.lean](../DFT/Lattice/KohnSham/ACFD.lean) |
 | `DFT.Lattice.Spin.generic_hk_spin_field` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
 | `DFT.Lattice.Spin.groundState_field_shift` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
 | `DFT.Lattice.Spin.generic_hk_spin` | [DFT/Lattice/Spin/Resolved.lean](../DFT/Lattice/Spin/Resolved.lean) |
@@ -199,6 +200,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.matsubaraCoupling_eq_real` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
 | `QM.Finite.matsubaraCoupling_coefficients` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
 | `QM.Finite.matsubaraCoupling_coeff_one` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
+| `QM.Finite.integral_imagResponse` | [QM/Finite/ImaginaryResponse.lean](../QM/Finite/ImaginaryResponse.lean) |
 | `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
 | `QM.Green.quarticMoments_unique` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
 | `QM.Green.quarticMoments_iff_eq_integral` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |

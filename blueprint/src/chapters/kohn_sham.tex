@@ -243,6 +243,33 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   interior coupling, so the resulting pair differences are covariances.
 \end{proof}
 
+\begin{theorem}[Adiabatic-connection fluctuation--dissipation formula]
+\label{thm:lattice-acfd}
+  \lean{DFT.Lattice.KohnSham.densityResponse, DFT.Lattice.KohnSham.pairOccupation_sub_eq_integral,
+    DFT.Lattice.KohnSham.xcEnergy_sub_exchange_eq_acfd}\leanok
+  \uses{thm:lattice-xc-covariance, thm:green-imaginary-fd}
+  In the setting of Theorem~\ref{thm:lattice-xc-covariance}, suppose that for every
+  $\lambda\in[0,1]$ there are a potential $v_\lambda$ and a normalized ground state $\psi_\lambda$
+  of $T+\lambda W+\sum_i v_{\lambda,i}n_i$ that spans its ground eigenspace and has density $\rho$.
+  Let $\chi_\lambda(i\omega)_{ij}$ be the response of Theorem~\ref{thm:green-imaginary-fd} for this
+  Hamiltonian with $A=n_i$ and $B=n_j$. Define the exchange energy of the noninteracting ground
+  state by $E_{\mathrm x}=\tfrac12\sum_{i,j}U_{ij}(\langle n_in_j\rangle_{\psi_0}-\rho_i\rho_j)$
+  and $E_{\mathrm c}=E_{\mathrm{xc}}(\rho)-E_{\mathrm x}$. Then
+  \[
+    E_{\mathrm c}=-\frac1{2\pi}\int_0^1 d\lambda\int_0^\infty d\omega\,
+      \sum_{i,j}U_{ij}\bigl(\chi_\lambda(i\omega)-\chi_0(i\omega)\bigr)_{ij}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Each $\psi_\lambda\psi_\lambda^{\mathsf T}$ is a constrained-search minimizer at coupling
+  $\lambda$, because Lieb duality gives $F_\lambda(\rho)=\langle\psi_\lambda,(T+\lambda W)\psi_\lambda\rangle$.
+  Theorem~\ref{thm:lattice-xc-covariance} writes $E_{\mathrm{xc}}$ as one half the coupling
+  integral of the weighted covariances, which is integrable as in that proof. By
+  Theorem~\ref{thm:green-imaginary-fd} each covariance equals $-\pi^{-1}\int_0^\infty\chi_\lambda(i\omega)_{ij}\,d\omega$.
+  Subtracting the $\lambda=0$ term gives the formula.
+\end{proof}
+
+
 \begin{theorem}[Ensembles at fractional particle number]
   \label{thm:ensemble-fractional-number}
   \lean{DFT.Lattice.KohnSham.numberEnsembleEnergy,
