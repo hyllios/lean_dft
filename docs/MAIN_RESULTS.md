@@ -147,6 +147,7 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `SturmLiouville.exists_eigenvalues_courant` | [ForMathlib/Analysis/SturmLiouville/Courant.lean](../ForMathlib/Analysis/SturmLiouville/Courant.lean) |
 | `SchwartzMap.hardy_inequality` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `SchwartzMap.hardy_inequality_partialSqOf` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `QuantumMechanics.SpaceDQuantumSystem.hvz` | [QM/Schrodinger/HVZGround.lean](../QM/Schrodinger/HVZGround.lean) |

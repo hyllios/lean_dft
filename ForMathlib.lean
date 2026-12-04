@@ -102,9 +102,11 @@ import ForMathlib.Analysis.SphericalAverage
 import ForMathlib.Analysis.SphericalAvgIntegral
 import ForMathlib.Analysis.SphericalLaplacian
 import ForMathlib.Analysis.SturmLiouville.Basic
+import ForMathlib.Analysis.SturmLiouville.Courant
 import ForMathlib.Analysis.SturmLiouville.Eigen
 import ForMathlib.Analysis.SturmLiouville.Expand
 import ForMathlib.Analysis.SturmLiouville.Extend
+import ForMathlib.Analysis.SturmLiouville.FormDomain
 import ForMathlib.Analysis.SturmLiouville.Green
 import ForMathlib.Analysis.SturmLiouville.Injective
 import ForMathlib.Analysis.SturmLiouville.Kernel

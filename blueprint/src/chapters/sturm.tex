@@ -1,8 +1,7 @@
 \chapter{Sturm oscillation}
 \label{chap:sturm}
 
-% ROADMAP A7. Statements approved by Miguel 2026-11-29 (docs/AGENTS.md §4). Jacobi section formalized;
-% for the Sturm--Liouville section the planned Lean names are given in comments.
+% ROADMAP A7. Jacobi and Sturm--Liouville statements approved by Miguel 2026-11-29.
 
 In one dimension the eigenvalues of a Schrödinger operator are simple and the $n$-th eigenfunction (counting from
 $0$) has exactly $n$ nodes. This is specific to 1D: in higher dimensions only Courant's upper bound survives. We prove
@@ -151,5 +150,28 @@ Fix $W\in C([0,1])$ (\texttt{C01}, extended to $\mathbb R$ by \texttt{iccExt}).
   $\varphi=(m+1)\pi$, i.e.\ $z=0$, somewhere in $(a,b)$.
 \end{proof}
 
-Courant's nodal theorem (the $n$-th eigenfunction has at most $n+1$ nodal domains, by the variational principle on
-$H^1_0$) is the part that survives in higher dimensions; it is optional (Tier 3 of ROADMAP A7) and not drafted here.
+\begin{theorem}[Courant's nodal domain theorem on the interval]\label{thm:sl_courant}
+  \lean{Sobolev.MemH10, SturmLiouville.IsWeakDirichletEigen,
+    SturmLiouville.IsDirichletEigen.weak, SturmLiouville.IsWeakDirichletEigen.exists_classical,
+    SturmLiouville.nodalDomains, SturmLiouville.exists_eigenvalues_courant}\leanok
+  \uses{thm:sl_oscillation}
+  For continuous real $W$ on $[0,1]$, enumerate the weak Dirichlet eigenvalues in increasing order
+  $E_0<E_1<\cdots$. If $0\ne y\in H^1_0(0,1)$ satisfies
+  \[
+    \int_0^1 y'\varphi' = \int_0^1 (E_n-W)y\varphi
+    \qquad \text{for every }\varphi\in H^1_0(0,1),
+  \]
+  then $\{x\in(0,1): y(x)\ne0\}$ has at most $n+1$ connected components. Here $y$ denotes its
+  absolutely continuous representative.
+\end{theorem}
+\begin{proof}\leanok
+  Solve $z''=(W-E_n)y$ with zero boundary values by integrating twice. Integration by parts in
+  the weak equation gives $\int_0^1(y-z)v''=0$ for every $C^2$ Dirichlet test $v$.
+  Any smooth test is the second derivative of such a $v$, so the fundamental lemma gives $y=z$
+  in the interior, and both functions vanish at the endpoints. Conversely, integration by parts
+  gives the weak equation for each classical eigenfunction. Thus the two spectra agree, and
+  Theorem~\ref{thm:sl_oscillation} gives $n$ interior zeros.
+  Choose a point in each nodal domain and count the zeros to its left. Points with the same
+  count have a zero-free segment between them and belong to the same component. The possible
+  counts are $0,\ldots,n$, giving the bound.
+\end{proof}

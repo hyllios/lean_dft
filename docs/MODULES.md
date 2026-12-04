@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-137 modules, 27089 lines.
+139 modules, 27322 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -191,9 +191,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.SturmLiouville.Basic` | 123 | The Dirichlet problem on `[0, 1]`: basic definitions |
+| `ForMathlib.Analysis.SturmLiouville.Courant` | 207 | Courant's nodal domain theorem for the Dirichlet form on the unit interval |
 | `ForMathlib.Analysis.SturmLiouville.Eigen` | 198 | Eigenvectors of the Green operator are classical eigenfunctions |
 | `ForMathlib.Analysis.SturmLiouville.Expand` | 312 | The energy in the eigenbasis |
 | `ForMathlib.Analysis.SturmLiouville.Extend` | 78 | Regularity of ODE solutions and cutoff extension |
+| `ForMathlib.Analysis.SturmLiouville.FormDomain` | 26 | The real Dirichlet form domain on the unit interval |
 | `ForMathlib.Analysis.SturmLiouville.Green` | 259 | The Green function of `-d²/dx² + W` on `[0, 1]` |
 | `ForMathlib.Analysis.SturmLiouville.Injective` | 132 | The Green operator is injective |
 | `ForMathlib.Analysis.SturmLiouville.Kernel` | 177 | The Green kernel |
@@ -506,7 +508,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-479 modules, 100651 lines.
+479 modules, 100649 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -584,7 +586,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.GroundState.H1.Test` | 283 | Weak derivatives against a class of test functions |
 | `DFT.Continuum.Line.GroundState.H1.Weak` | 340 | The finite-kinetic-energy state space `H¹₀` on a line |
 | `DFT.Continuum.Line.GroundState.H1.WeakNec` | 426 | Lieb's characterisation of `N`-representable densities on a line |
-| `DFT.Continuum.Line.GroundState.H1.WeakRep` | 438 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
+| `DFT.Continuum.Line.GroundState.H1.WeakRep` | 436 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
 
 ### `DFT/Continuum/Line/GroundState/HK/`
 
@@ -1252,4 +1254,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 176113 lines of Lean.
+Total: 176344 lines of Lean.

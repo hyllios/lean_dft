@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import ForMathlib.Analysis.SturmLiouville.FormDomain
 import DFT.Continuum.Line.GroundState.H1.Represent
 import DFT.Continuum.Line.GroundState.H1.Weak
 
@@ -42,9 +42,7 @@ variable {n : ℕ}
 /-! ### `H¹₀` on the unit interval -/
 
 /-- `g ∈ H¹₀(0, 1)`: absolutely continuous on `[0, 1]`, zero at both ends, `g' ∈ L²`. -/
-def H10 (g : ℝ → ℝ) : Prop :=
-  AbsolutelyContinuousOnInterval g 0 1 ∧ g 0 = 0 ∧ g 1 = 0 ∧
-    IntegrableOn (fun t => deriv g t ^ 2) (Ioo (0 : ℝ) 1)
+abbrev H10 (g : ℝ → ℝ) : Prop := Sobolev.MemH10 g
 
 lemma uIcc01 : uIcc (0 : ℝ) 1 = Icc 0 1 := uIcc_of_le zero_le_one
 
