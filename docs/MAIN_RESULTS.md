@@ -168,6 +168,14 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.galitskii_migdal` | [QM/Green/GalitskiiMigdal.lean](../QM/Green/GalitskiiMigdal.lean) |
 | `QM.Green.isPole_greenEns_iff` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
 | `QM.Green.isPole_iff_det_dyson_eq_zero` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
+| `QM.Green.greenTwoState_eq_lehmann` | [QM/Green/TwoParticle.lean](../QM/Green/TwoParticle.lean) |
+| `QM.Finite.hasDerivAt_kubo` | [QM/Finite/Kubo.lean](../QM/Finite/Kubo.lean) |
+| `QM.Finite.hasDerivAt_kubo_stationary` | [QM/Finite/Kubo.lean](../QM/Finite/Kubo.lean) |
+| `QM.Finite.orderedWeight_detailedBalance` | [QM/Finite/FluctuationDissipation.lean](../QM/Finite/FluctuationDissipation.lean) |
+| `QM.Finite.commutatorWeight_eq_thermalFactor` | [QM/Finite/FluctuationDissipation.lean](../QM/Finite/FluctuationDissipation.lean) |
+| `QM.Finite.symmetrizedWeight_eq_coth` | [QM/Finite/FluctuationDissipation.lean](../QM/Finite/FluctuationDissipation.lean) |
+| `QM.Finite.retardedSusceptibility_eq_gapSum` | [QM/Finite/FluctuationDissipation.lean](../QM/Finite/FluctuationDissipation.lean) |
+| `QM.Finite.thermal_f_sum_rule` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
 | `QM.Finite.tendsto_sum_matsubaraTransform` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
 | `QM.Green.matsubaraTransform_eq_greenState` | [QM/Green/Matsubara.lean](../QM/Green/Matsubara.lean) |
 | `QM.Green.residues_eq_of_fermionFreq_samples` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |

@@ -1045,3 +1045,191 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   gives the recurrence. The normalized even moments are nonnegative and
   their zeroth moment equals one.
 \end{proof}
+
+\section{Two-particle response (C6)}
+
+\begin{theorem}[Finite-temperature f-sum rule]
+\label{thm:green-thermal-f-sum}
+  \lean{QM.Finite.thermal_f_sum_rule}\leanok
+  \uses{thm:gibbs-basic}
+  Let $H$ and $A$ be Hermitian operators on a nonzero finite-dimensional
+  complex Hilbert space. Choose any orthonormal energy eigenbasis
+  $Hu_i=E_i u_i$. For $\beta>0$, set
+  $Z=\sum_i e^{-\beta E_i}$, $p_i=e^{-\beta E_i}/Z$, and
+  $\rho_\beta=e^{-\beta H}/Z$. With $[X,Y]=XY-YX$, the positive-frequency
+  first moment of the commutator spectrum is
+  \[
+    \sum_{E_i<E_j} (p_i-p_j)(E_j-E_i)
+       |\langle u_i,A u_j\rangle|^2
+       =\tfrac12\operatorname{tr}\!\left(\rho_\beta [A,[H,A]]\right).
+  \]
+  The strict inequality counts each positive-frequency transition once.
+  Equal-energy pairs contribute zero, so the formula includes degenerate
+  spectra. A Hermitian lattice density observable is a special case.
+\end{theorem}
+\begin{proof}\leanok
+  Write $A_{ij}=\langle u_i,A u_j\rangle$ and $B=[H,A]$, so that
+  $B_{ji}=(E_j-E_i)A_{ji}$. Expanding both products in the Gibbs trace and
+  exchanging $i$ and $j$ in the second gives
+  \[
+    \operatorname{tr}(\rho_\beta[A,B])
+      =\sum_{i,j}(p_i-p_j)A_{ij}B_{ji}
+      =\sum_{i,j}(p_i-p_j)(E_j-E_i)|A_{ij}|^2 .
+  \]
+  Hermiticity gives $A_{ji}=\overline{A_{ij}}$. The summand is therefore
+  invariant under exchanging the indices and vanishes when $E_i=E_j$.
+  The full sum is twice the sum over $E_i<E_j$.
+\end{proof}
+
+\begin{definition}[Time-ordered two-particle Green's function]
+\label{def:green-two-particle}
+  \lean{QM.Green.timeOrderFour, QM.Green.greenTwoState}\leanok
+  \uses{def:green-gtr-adv-to}
+  On finite fermionic Fock space, let $H$ be Hermitian and $\rho$ a density
+  matrix. Write $X(t)=e^{iHt}Xe^{-iHt}$. For four independent real times define
+  \[
+    G^{(2)}_{ij;kl}(t_1,t_2;s_1,s_2)
+    =(-i)^2\operatorname{tr}\!\left(\rho\,\mathcal T
+        [c_i(t_1)c_j(t_2)c_l^\dagger(s_2)c_k^\dagger(s_1)]\right).
+  \]
+  The time-ordering operator sorts the fields from latest to earliest time
+  and multiplies by the sign of that permutation. At a tie it places creation
+  operators first and preserves the displayed order within each kind.
+\end{definition}
+
+\begin{theorem}[Four-point spectral expansion and equal-time value]
+\label{thm:green-two-particle}
+  \lean{QM.Green.greenTwoState_swap_ann, QM.Green.greenTwoState_swap_cre,
+    QM.Green.greenTwoState_zero, QM.Green.greenTwoState_eq_lehmann}\leanok
+  \uses{def:green-two-particle, def:rdm12, thm:lehmann}
+  Exchanging the two incoming mode--time pairs changes the sign of $G^{(2)}$,
+  as does exchanging the two outgoing pairs. At four zero times, for an
+  ensemble $\rho=\sum_a w_a |\Psi_a\rangle\langle\Psi_a|$,
+  \[
+    G^{(2)}_{ij;kl}(0,0;0,0)=-D_{kl,ij},
+    \qquad D_{kl,ij}=\sum_a w_a
+      \langle\Psi_a,c_k^\dagger c_l^\dagger c_j c_i\Psi_a\rangle .
+  \]
+  If $Hu_a=E_a u_a$ in an orthonormal basis and
+  $\rho=\sum_a p_a |u_a\rangle\langle u_a|$, let
+  $(X_r,\tau_r)_{r=1}^4$ be the bare fields and their times in sorted order
+  and let $\epsilon$ be the sorting sign. Then
+  \[
+    G^{(2)}=-\epsilon\!
+    \sum_{a_0,a_1,a_2,a_3}p_{a_0}
+    \prod_{r=1}^4
+      e^{i(E_{a_{r-1}}-E_{a_r})\tau_r}
+      \langle u_{a_{r-1}},X_r u_{a_r}\rangle ,
+    \qquad a_4=a_0 .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  For unequal times, exchanging two incoming or two outgoing arguments
+  reverses the sorting sign and leaves the ordered product unchanged.
+  At equal times the fields of the exchanged pair occur next to one another.
+  Heisenberg evolution preserves multiplication, so the equal-time
+  anticommutation relations give the same minus sign.
+  At four zero times, moving both creators past both annihilators gives
+  an even permutation. Reversing the two creator indices and the two
+  annihilator indices gives two further minus signs, yielding $-D_{kl,ij}$.
+  For the spectral expansion, write the trace as a weighted sum of diagonal
+  matrix elements and insert a resolution of the identity in each of the
+  three gaps between successive fields. Each matrix element of $X(t)$ equals
+  $e^{i(E_a-E_b)t}\langle u_a,Xu_b\rangle$.
+\end{proof}
+
+\begin{theorem}[Kubo linear response]
+\label{thm:green-kubo}
+  \lean{QM.Finite.IsDrivenPropagator, QM.Finite.exists_drivenPropagator,
+    QM.Finite.retardedSusceptibility, QM.Finite.hasDerivAt_kubo,
+    QM.Finite.hasDerivAt_kubo_stationary}\leanok
+  \uses{thm:propagator, thm:heisenberg}
+  Work in finite dimension with $\hbar=1$. Let $H,A,B$ be Hermitian,
+  $\rho$ an initial density matrix, and $f:[0,T]\to\mathbb R$ continuous,
+  with $T>0$. For real $\lambda$ let $U_\lambda(0)=1$ and
+  $i\dot U_\lambda(s)=(H+\lambda f(s)B)U_\lambda(s)$.
+  Write $X_H(s)=e^{iHs}Xe^{-iHs}$ and $[X,Y]=XY-YX$.
+  For every $0\le t\le T$, the expectation is differentiable in the
+  coupling at zero, with
+  \[
+    \left.\frac{d}{d\lambda}
+      \operatorname{tr}\!\left(\rho U_\lambda(t)^\dagger A U_\lambda(t)\right)
+    \right|_{\lambda=0}
+      =-i\int_0^t f(s)\operatorname{tr}\!\left(\rho[A_H(t),B_H(s)]\right)\,ds .
+  \]
+  If $[\rho,H]=0$, define the retarded susceptibility by
+  $\chi^R_{AB}(u)=-i\operatorname{tr}(\rho[A_H(u),B])$ for $u>0$ and zero
+  for $u\le0$. In this case the derivative equals
+  $\int_0^t f(s)\chi^R_{AB}(t-s)\,ds$. This includes Gibbs states and
+  permits degenerate energies.
+\end{theorem}
+\begin{proof}\leanok
+  Write $V(s)=e^{-iHs}$, $W_\lambda(s)=V(s)^\dagger U_\lambda(s)$, and
+  $K(s)=-if(s)B_H(s)$. Then $W_\lambda(0)=1$ and
+  $W'_\lambda=\lambda KW_\lambda$. Since $K^\dagger=-K$,
+  $W_\lambda^\dagger W_\lambda=1$. If $\|K(s)\|\le C$ on $[0,T]$,
+  integration gives $\|W_\lambda(s)-1\|\le |\lambda|Cs$.
+  Subtracting $\lambda K$ from the differential equation and integrating
+  again bounds the remainder after $1+\lambda\int_0^t K(s)\,ds$ by
+  $\lambda^2 C^2 Tt$. Thus the coupling derivative of $W_\lambda(t)$ at
+  zero is $J=\int_0^t K(s)\,ds$. Differentiating the measured observable
+  gives $J^\dagger A_H(t)+A_H(t)J$. Taking its expectation gives the
+  stated commutator with the minus sign. If $[\rho,H]=0$, cyclicity makes
+  the trace invariant under the free evolution, so shifting both field
+  times by $-s$ leaves only the delay $t-s$. The endpoint $s=t$ has
+  measure zero.
+\end{proof}
+
+\begin{theorem}[Equilibrium fluctuation--dissipation relation]
+\label{thm:green-fluctuation-dissipation}
+  \lean{QM.Finite.energyGaps, QM.Finite.orderedWeight, QM.Finite.commutatorWeight,
+    QM.Finite.orderedCorrelation_eq_gapSum, QM.Finite.orderedWeight_detailedBalance,
+    QM.Finite.commutatorWeight_eq_thermalFactor, QM.Finite.commutatorWeight_zero,
+    QM.Finite.orderedWeight_zero_singleLevel, QM.Finite.symmetrizedWeight_eq_coth,
+    QM.Finite.retardedSusceptibility_eq_gapSum}\leanok
+  \uses{thm:green-kubo, thm:kms}
+  Let $H,A,B$ be Hermitian matrices on a nonzero finite-dimensional
+  Hilbert space, and let $\rho_\beta=e^{-\beta H}/Z$ with $\beta>0$.
+  In any orthonormal energy eigenbasis, write $p_m=e^{-\beta E_m}/Z$
+  and $A_{mn}=\langle m|A|n\rangle$. For every real $\omega$ define
+  the ordered correlation weight
+  \[
+    S_{AB}(\omega)=\sum_{m,n:\,E_n-E_m=\omega}p_m A_{mn}B_{nm}.
+  \]
+  With $\Omega=\{E_n-E_m\}_{m,n}$ the set of distinct gaps, the ordered
+  correlation is
+  $\operatorname{tr}(\rho_\beta A_H(t) B)
+    =\sum_{\omega\in\Omega}e^{-i\omega t}S_{AB}(\omega)$.
+  Detailed balance gives
+  $S_{BA}(-\omega)=e^{-\beta\omega}S_{AB}(\omega)$.
+  Hence the commutator weight
+  $D_{AB}(\omega)=S_{AB}(\omega)-S_{BA}(-\omega)$ obeys
+  \[
+    D_{AB}(\omega)=(1-e^{-\beta\omega})S_{AB}(\omega),\qquad
+    \chi^R_{AB}(t)=-i\sum_{\omega\in\Omega}e^{-i\omega t}D_{AB}(\omega)
+    \quad(t>0),
+  \]
+  where $\chi^R$ is the susceptibility of Theorem~\ref{thm:green-kubo}.
+  For $\omega\ne0$, the symmetrized correlation weight is
+  \[
+    \frac{S_{AB}(\omega)+S_{BA}(-\omega)}{2}
+      =\frac12\coth\!\left(\frac{\beta\omega}{2}\right)D_{AB}(\omega).
+  \]
+  At $\omega=0$, $D_{AB}(0)=0$ even when $S_{AB}(0)$ is nonzero.
+\end{theorem}
+\begin{proof}\leanok
+  Insert the energy eigenbasis into the Gibbs trace. Each pair $(m,n)$
+  contributes $p_m A_{mn}B_{nm}e^{-i(E_n-E_m)t}$. Grouping pairs with
+  the same gap gives the ordered correlation, also at complex time.
+  Exchanging $m$ and $n$ changes the sign of the gap and replaces $p_m$
+  by $p_n=e^{-\beta\omega}p_m$. This gives detailed balance and the
+  commutator weight. By the KMS condition the reversed correlation equals
+  the ordered correlation at $t-i\beta$, which multiplies each term by
+  $e^{-\beta\omega}$. Subtracting these correlations in the Kubo formula
+  gives the stated susceptibility. For $\omega\ne0$, multiplying the
+  commutator weight by
+  $(1+e^{-\beta\omega})/(1-e^{-\beta\omega})=\coth(\beta\omega/2)$
+  gives the sum of the ordered and reversed weights. At zero gap
+  detailed balance gives exact cancellation in the commutator. For the
+  identity observable on a single level the ordered weight there is one.
+\end{proof}

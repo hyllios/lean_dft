@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-import QM.Finite.GibbsVariational
+import QM.Finite.ThermalSpectrum
 
 /-!
 # Finite-dimensional Matsubara Green's functions
@@ -16,13 +16,14 @@ import QM.Finite.GibbsVariational
   equal-time jump `G(0) - G(0⁻) = -(⟨AB⟩ - ζ⟨BA⟩)`.
 * `matsubaraTransform_eq_sum` gives the Lehmann formula at nonzero Matsubara frequencies.
   Its leading moment is `tendsto_mul_matsubaraTransform`.
+* `thermal_f_sum_rule` gives the positive-frequency first moment for a Hermitian observable.
 * `tendsto_sum_inv_fermionFreq` and `tendsto_sum_matsubaraTransform` evaluate the
   symmetric fermionic sums of a pole and of the full transform.
 -/
 
 namespace QM.Finite
 
-open Matrix Complex Filter Topology
+open Matrix Complex Filter Topology ThermalSpectrum
 
 variable {d : Type*} [Fintype d] [DecidableEq d] {K : Matrix d d ℂ}
 
@@ -144,49 +145,12 @@ section Spectral
 variable {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℂ (EuclideanSpace ℂ d))
   {E : ι → ℝ} (hb : ∀ k, K *ᵥ WithLp.ofLp (b k) = (E k : ℂ) • WithLp.ofLp (b k))
 
-private noncomputable def prob (β : ℝ) (E : ι → ℝ) (k : ι) : ℂ :=
-  ((Real.exp (-β * E k) / ∑ m, Real.exp (-β * E m) : ℝ) : ℂ)
-
-private noncomputable abbrev elem (A : Matrix d d ℂ) (k l : ι) : ℂ :=
-  star (WithLp.ofLp (b k)) ⬝ᵥ (A *ᵥ WithLp.ofLp (b l))
-
-omit [DecidableEq d] in
-private lemma trace_pair (A B : Matrix d d ℂ) (k l : ι) :
-    trace (proj (b k) * (A * (proj (b l) * B))) = elem b A k l * elem b B l k := by
-  rw [trace_proj_mul]
-  simp only [← mulVec_mulVec, proj, vecMulVec_mulVec, op_smul_eq_smul, mulVec_smul,
-    dotProduct_smul, smul_eq_mul, elem, mul_comm]
-
 include hb in
 private lemma trace_heisIm (hK : K.IsHermitian) (β τ : ℝ) (A B : Matrix d d ℂ) :
     trace (gibbs K β * heisIm K τ A * B) =
       ∑ k, ∑ l, prob β E k * Complex.exp (((E k : ℂ) - E l) * τ) *
         (elem b A k l * elem b B l k) := by
-  let X := NormedSpace.exp ((τ : ℂ) • K)
-  have hc : gibbs K β * X = X * gibbs K β := by
-    rw [gibbs_eq_exp hK, Matrix.smul_mul, Matrix.mul_smul, (exp_smul_commute K _ _).eq]
-  have hX (k : ι) : X * proj (b k) = Complex.exp (τ * (E k : ℂ)) • proj (b k) := by
-    rw [proj, mul_vecMulVec, hK.exp_smul_mulVec_of_mulVec_eq (hb k), ← Complex.exp_eq_exp_ℂ,
-      smul_vecMulVec]
-    rfl
-  rw [heisIm_eq_exp, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hc, gibbs_eq_sum hK b hb,
-    Matrix.mul_sum, hK.exp_smul_eq_sum b hb]
-  simp only [Matrix.mul_smul, hX, ← Complex.exp_eq_exp_ℂ, Matrix.sum_mul, Matrix.mul_sum,
-    Matrix.smul_mul, Matrix.mul_smul, trace_sum, trace_smul, smul_eq_mul]
-  simp only [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [show ((E k : ℂ) - E l) * τ = τ * E k + -(τ : ℂ) * E l by ring, exp_add]
-  simp only [Matrix.mul_assoc, trace_pair, prob, neg_mul]
-  ac_rfl
-
-private lemma prob_balance (β : ℝ) (k l : ι) :
-    prob β E k * Complex.exp (((E k : ℂ) - E l) * β) = prob β E l := by
-  unfold prob
-  push_cast
-  rw [div_mul_eq_mul_div, ← exp_add]
-  ring_nf
+  simpa [heisIm, ← mul_assoc] using trace_heisC b hb hK β (-(I * τ)) A B
 
 private lemma pole_ne {ω : ℝ} (hω : ω ≠ 0) (e : ℝ) : I * ω - (e : ℂ) ≠ 0 := by
   intro h
@@ -205,6 +169,58 @@ private lemma trace_combination (hK : K.IsHermitian) (β : ℝ) (A B : Matrix d 
   exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by ring
 
 end Spectral
+
+/-- For a Hermitian observable, the positive-frequency first moment of the commutator
+spectrum equals half the Gibbs expectation of the double commutator. The sum uses
+strict energy order in an arbitrary eigenbasis, including in degenerate eigenspaces. -/
+theorem thermal_f_sum_rule (hK : K.IsHermitian) {A : Matrix d d ℂ} (hA : A.IsHermitian)
+    {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℂ (EuclideanSpace ℂ d)) {E : ι → ℝ}
+    (hb : ∀ i, K *ᵥ (b i).ofLp = (E i : ℂ) • (b i).ofLp) (β : ℝ) :
+    let p (i : ι) := Real.exp (-β * E i) / ∑ j, Real.exp (-β * E j)
+    ((∑ i, ∑ j, if E i < E j then
+      (p i - p j) * (E j - E i) * ‖star (b i).ofLp ⬝ᵥ (A *ᵥ (b j).ofLp)‖ ^ 2
+      else 0 : ℝ) : ℂ) = expect (gibbs K β) ⁅A, ⁅K, A⁆⁆ / 2 := by
+  let B := K * A - A * K
+  have hleft (i : ι) (x : d → ℂ) :
+      star (b i).ofLp ⬝ᵥ (K *ᵥ x) = (E i : ℂ) * (star (b i).ofLp ⬝ᵥ x) := by
+    rw [dotProduct_mulVec, ← hK.eq, ← star_mulVec, hb i, star_smul, smul_dotProduct]
+    simp
+  have hB (j i : ι) : elem b B j i = ((E j : ℂ) - E i) * elem b A j i := by
+    simp only [elem, B, sub_mulVec, ← mulVec_mulVec, dotProduct_sub, hleft, hb,
+      mulVec_smul, dotProduct_smul, smul_eq_mul, sub_mul]
+  let term (i j : ι) := (prob β E i - prob β E j) * ((E j : ℂ) - E i) *
+    ((‖elem b A i j‖ ^ 2 : ℝ) : ℂ)
+  have herm (i j : ι) : star (elem b A i j) = elem b A j i :=
+    hA.star_dotProduct_mulVec_comm _ _
+  have full : expect (gibbs K β) ⁅A, ⁅K, A⁆⁆ = ∑ i, ∑ j, term i j := by
+    have H := trace_combination b hb hK β A B 1 (-1)
+    simp only [one_mul, neg_one_mul, ← sub_eq_add_neg] at H
+    change trace (gibbs K β * (A * B - B * A)) = _
+    rw [Matrix.mul_sub, trace_sub, H]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    have hnorm : elem b A i j * elem b A j i = ((‖elem b A i j‖ ^ 2 : ℝ) : ℂ) := by
+      rw [← herm i j]
+      rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+    rw [hB, mul_left_comm (elem b A i j), hnorm]
+    dsimp only [term]
+    ring
+  have symm (i j : ι) : term j i = term i j := by
+    simp only [term, ← herm i j, norm_star]
+    ring
+  let up (i j : ι) := if E i < E j then term i j else 0
+  have splitTerm (i j : ι) : term i j = up i j + up j i := by
+    rcases lt_trichotomy (E i) (E j) with h | h | h
+    · simp [up, h, h.asymm]
+    · simp [up, term, h]
+    · simp [up, h, h.asymm, symm i j]
+  have twice : expect (gibbs K β) ⁅A, ⁅K, A⁆⁆ = (∑ i, ∑ j, up i j) * 2 := by
+    rw [full]
+    simp_rw [splitTerm, Finset.sum_add_distrib]
+    rw [Finset.sum_comm (f := fun i j => up j i), mul_two]
+  rw [twice, mul_div_cancel_right₀ _ (by norm_num)]
+  push_cast
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  by_cases hij : E i < E j <;> simp [up, term, prob, elem, hij]
 
 /-- The nonzero-frequency Lehmann formula in any energy eigenbasis, for either statistics. -/
 theorem matsubaraTransform_eq_sum (hK : K.IsHermitian) {ι : Type*} [Fintype ι]

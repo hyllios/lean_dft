@@ -10,7 +10,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 |---|---|---|---|
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
-| [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
+| [C · Green’s functions](#track-c) | C1–C4, C6 two-particle response, C8 | C5 perturbation theory, C7 representability | |
 | [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D3 quasi-free states, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
@@ -49,8 +49,12 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 - **C5 🟡 Perturbation theory.** Exchange and GW derivatives are proved on a finite grid. Next: a convergent
   small-coupling expansion and the first- and second-order Feynman rules. Later: Luttinger–Ward stationarity.
   [Variational derivatives](../QM/Green/Variational.lean)
-- **C6 ⬜ Two-particle response.** Two-particle Green’s functions, the Kubo formula, the f-sum rule and
-  fluctuation–dissipation.
+- **C6 ✅ Two-particle response.** The four-time fermionic Green’s function has exchange antisymmetry, a stationary
+  Lehmann expansion, and equal-time value given by the negative two-body density matrix. The thermal f-sum rule is proved.
+  Kubo linear response is proved for continuous drives, including the retarded convolution in stationary states.
+  At thermal equilibrium, detailed balance relates the ordered correlation to the susceptibility at each energy gap. [Four-time function](../QM/Green/TwoParticle.lean) ·
+  [Thermal f-sum rule](../QM/Finite/Matsubara.lean) · [Kubo formula](../QM/Finite/Kubo.lean) ·
+  [Fluctuation–dissipation](../QM/Finite/FluctuationDissipation.lean)
 - **C7 🟡 Representability.** Open questions: uniqueness at zero temperature without a gap, sufficient conditions
   beyond two modes, and the fermionic integral of R6. Do not require removal poles below addition poles: that amounts to
   convexity of `E(N)`, which is false in general (`numerics/green/green_fixed_w_gap.py`).

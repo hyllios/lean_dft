@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-198 modules, 53770 lines.
+202 modules, 54450 lines.
 
 ### `QM/`
 
@@ -336,17 +336,20 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.Finite.Adiabatic` | 380 | The adiabatic theorem |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
+| `QM.Finite.FluctuationDissipation` | 145 | Equilibrium fluctuation–dissipation relation |
 | `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
 | `QM.Finite.KMS` | 163 | The KMS condition |
-| `QM.Finite.Matsubara` | 383 | Finite-dimensional Matsubara Green's functions |
+| `QM.Finite.Kubo` | 268 | Kubo linear response to a continuous drive |
+| `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
 | `QM.Finite.Peierls` | 119 | Peierls phases on a finite lattice |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 172 | A qubit |
 | `QM.Finite.Riesz` | 365 | Smooth eigenprojections |
 | `QM.Finite.Schmidt` | 307 | The Schmidt decomposition |
 | `QM.Finite.States` | 163 | States and observables: Physlib and QuantumInfo |
+| `QM.Finite.ThermalSpectrum` | 72 | Thermal correlations in an energy eigenbasis |
 
 ### `QM/Green/`
 
@@ -376,6 +379,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.Thermal` | 374 | Thermal Green's functions and a Mermin-type uniqueness theorem |
 | `QM.Green.ThermalStability` | 223 | Reconstruction and stability of the inverse thermal Green-function map |
 | `QM.Green.TrialEnergy` | 163 | A fixed-interaction minimum principle for the exact Green's function |
+| `QM.Green.TwoParticle` | 179 | The time-ordered two-particle Green's function |
 | `QM.Green.Uniqueness` | 471 | Uniqueness beyond the gap |
 | `QM.Green.Vacuum` | 256 | The empty and the filled state |
 | `QM.Green.Variational` | 95 | Exchange and GW functional derivatives on a finite grid |
@@ -1346,4 +1350,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 185314 lines of Lean.
+Total: 185994 lines of Lean.
