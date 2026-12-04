@@ -3,6 +3,7 @@ import DFT.Continuum.General.FromLattice
 import DFT.Continuum.General.HK
 import DFT.Continuum.General.Lieb
 import DFT.Continuum.General.VRep
+import DFT.Continuum.HEG.ExchangeGradient.Yukawa
 import DFT.Continuum.Line.GroundState.Applications.GirardeauTrace
 import DFT.Continuum.Line.GroundState.Applications.HardCoreW
 import DFT.Continuum.Line.GroundState.Applications.LiebMattisTotalW

@@ -1,0 +1,36 @@
+\chapter{Semiclassical exchange}
+\label{chap:exchange-gradient}
+
+\section{Weak screening after the long-wavelength limit}
+
+Write $a=\kappa/k_F>0$ for the dimensionless Yukawa screening wave number.
+In units $k_F=1$, the coefficient $\mu$ is normalized so that the $q^2$
+term of the static exchange kernel is $-(9\pi/8)\mu q^2$.
+In Sham's order of limits one extracts this term at fixed $a$, then takes
+$a\downarrow0$. The theorem below takes the closed form of the
+coefficient as input, with $\mu(a)=4Z_x(0,a)$ in the notation of
+\href{https://doi.org/10.1103/PhysRevB.37.4634}{Kleinman and Lee,
+Phys.\ Rev.\ B \textbf{37}, 4634 (1988), Eq.~(13)}. Deriving it from the
+polarization integrals is a separate step.
+
+\begin{theorem}[Weak-screening limit of the explicit Yukawa coefficient]
+  \label{thm:yukawa-exchange-weak-screening}
+  \lean{DFT.Continuum.HEG.ExchangeGradient.yukawaCoefficient,
+    DFT.Continuum.HEG.ExchangeGradient.tendsto_yukawaCoefficient}\leanok
+  For $a>0$, set
+  \[
+    \mu(a)=\frac{2}{27}\left(
+      2-\frac{3a^2}{4}\log\!\left(1+\frac{4}{a^2}\right)
+      -\frac{40-6a^2-3a^4}{3(4+a^2)^2}
+    \right).
+  \]
+  Then $\displaystyle\lim_{a\downarrow0}\mu(a)=\frac{7}{81}$.
+\end{theorem}
+\begin{proof}\leanok
+  Put $x=a^2$. For $x>0$ the logarithmic factor satisfies
+  \[
+    x\log(1+4/x)=x\log(x+4)-x\log x .
+  \]
+  Both terms tend to zero as $x\downarrow0$. The rational term tends to
+  $40/48$, so the limit is $(2/27)(2-40/48)=7/81$.
+\end{proof}

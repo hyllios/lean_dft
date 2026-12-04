@@ -94,6 +94,12 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.Torus.GroundState.density_inversion` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
 | `DFT.Continuum.Torus.GroundState.potential_eq_of_ground_density` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
 
+## Semiclassical exchange
+
+| Declaration | Source file |
+|---|---|
+| `DFT.Continuum.HEG.ExchangeGradient.tendsto_yukawaCoefficient` | [DFT/Continuum/HEG/ExchangeGradient/Yukawa.lean](../DFT/Continuum/HEG/ExchangeGradient/Yukawa.lean) |
+
 ## Particles on a line and in a box
 
 | Declaration | Source file |

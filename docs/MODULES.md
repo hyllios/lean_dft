@@ -586,7 +586,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-488 modules, 104035 lines.
+489 modules, 104088 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -602,6 +602,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.HK` | 275 | Hohenberg–Kohn on a general configuration space (conditional form) |
 | `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
+
+### `DFT/Continuum/HEG/ExchangeGradient/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.HEG.ExchangeGradient.Yukawa` | 53 | Weak-screening limit of the Yukawa exchange gradient coefficient |
 
 ### `DFT/Continuum/Line/GroundState/Applications/`
 
@@ -1351,4 +1357,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 186189 lines of Lean.
+Total: 186242 lines of Lean.

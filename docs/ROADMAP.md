@@ -22,7 +22,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 |---|---|---|
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
-| 3 | **In parallel** | F1 tier 1 in Lean; offer E3 to Physlib. |
+| 3 | **In parallel** | Derive the F1 screened coefficient from the polarization integrals and offer E3 to Physlib. |
 
 ## Open work by track
 
@@ -92,8 +92,10 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 
 Keep at least one research-scale problem active.
 
-- **F1 🟡 Semiclassical exchange.** The numerics reproduce the known coefficients 7/81, 8/81 and 10/81. Next: tier 1 in Lean
-  and the paper proof of tier 2 (`../semiclassical-xc/`).
+- **F1 🟡 Semiclassical exchange.** The explicit Yukawa exchange coefficient tends to 7/81 when screening vanishes
+  after the long-wavelength limit. Deriving that coefficient from the polarization integrals remains open.
+  The numerics also reproduce 8/81 and 10/81. The tier 2 paper proof is planned in `../semiclassical-xc/`.
+  [Weak-screening proof](../DFT/Continuum/HEG/ExchangeGradient/Yukawa.lean)
 - **F2 🟡 Limits.** Refining the unit-ring mesh gives the continuum kinetic energy for each fixed Fourier mode and the continuum free-particle partition function for every β > 0.
   The Hohenberg–Kohn, Kohn–Sham and thermodynamic limits are open. [Fixed-mode limit](../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Heat-trace limit](../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean) · [Plan](proposals/periodic-2026-12.md)
 - **F4 🟡 Wilson’s argument.** Tier 1 is proved conditionally: a density satisfying the cusp and positivity hypotheses
