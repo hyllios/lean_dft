@@ -108,6 +108,7 @@ import QM.ManyBody.Torus.OneParticle.InitialDensity
 import QM.ManyBody.Torus.OneParticle.Kinetic
 import QM.ManyBody.Torus.OneParticle.Polar
 import QM.ManyBody.Torus.OneParticle.Regularity
+import QM.ManyBody.Torus.OpenShell
 import QM.ManyBody.Torus.Operators
 import QM.ManyBody.Torus.Position.Current
 import QM.ManyBody.Torus.Position.CurrentFlux

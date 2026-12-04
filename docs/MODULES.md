@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-172 modules, 49944 lines.
+173 modules, 50168 lines.
 
 ### `QM/`
 
@@ -445,6 +445,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.ForceBalance` | 803 | Toward the force balance: uniqueness, exchange symmetry and the commutator with `H_W` |
 | `QM.ManyBody.Torus.MixedWeakContinuity` | 50 | Weak time continuity in the mixed many-body space |
 | `QM.ManyBody.Torus.OneBody` | 448 | Lemma 3.4 of Lauritsen–Lewin–Oldenburg: one-body products |
+| `QM.ManyBody.Torus.OpenShell` | 224 | Degeneracy of partially filled Fourier shells |
 | `QM.ManyBody.Torus.Operators` | 812 | Operator facts shared by the energy steps: pairings, one-body products, `V_ee`, `H₀` |
 | `QM.ManyBody.Torus.SobolevRealExp` | 49 | `N`-body Sobolev classes with real exponents |
 | `QM.ManyBody.Torus.SpectralResolvent` | 241 | A large real shift of the interacting Hamiltonian on the torus |
@@ -1316,4 +1317,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 180797 lines of Lean.
+Total: 181021 lines of Lean.

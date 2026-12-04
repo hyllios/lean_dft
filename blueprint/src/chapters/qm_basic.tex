@@ -370,3 +370,28 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   the missing orbital. Orthogonality gives a squared integral of one after
   normalization by $\sqrt{N!}$. Multiplication by $N$ yields the density.
 \end{proof}
+
+\begin{theorem}[Ground space of a partially filled Fourier shell]\label{thm:torus-open-shell}
+  \lean{QM.ManyBody.Torus.OpenShell.mem_range_occupation, QM.ManyBody.Torus.OpenShell.groundEnergy, QM.ManyBody.Torus.OpenShell.hasEnergy_iff_mem_groundSpace, QM.ManyBody.Torus.OpenShell.groundSpace_finrank, QM.ManyBody.Torus.OpenShell.three_fermions_square}\leanok
+  For spinless free fermions on a unit torus, let $L$ be the modes with $|k|^2<q$
+  and let $g$ count the modes with $|k|^2=q$. With $N=|L|+r$ and $0<r<g$,
+  the ground energy is $4\pi^2(\sum_{k\in L}|k|^2+rq)$. Its ground space
+  is the span of the determinants filling $L$ and any $r$ of the $g$ boundary modes,
+  and has complex dimension $\binom{g}{r}$. Three fermions on the unit square
+  torus have ground energy $8\pi^2$ and ground-space dimension six.
+\end{theorem}
+\begin{proof}\leanok
+  For an occupation $T$ of size $|L|+r$, subtract the proposed ground energy.
+  In units of $4\pi^2$ the difference is
+  \[
+    \sum_{k\in T\setminus L}(|k|^2-q)
+    +\sum_{k\in L\setminus T}(q-|k|^2).
+  \]
+  Both sums are nonnegative. They vanish together exactly when every core mode
+  is occupied and every other occupied mode lies on the boundary.
+  Averaging this difference with squared amplitudes shows that a normalized
+  superposition minimizes energy exactly when its coefficients vanish outside
+  these configurations. The remaining determinants are distinct occupation
+  basis vectors, one for each $r$-element subset of the boundary. On the square
+  at $q=1$ the core consists of the zero mode and the boundary has four modes.
+\end{proof}

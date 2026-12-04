@@ -169,6 +169,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Torus.FilledShell.groundEnergy` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
 | `QM.ManyBody.Torus.FilledShell.shell_density` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
 | `QM.ManyBody.Torus.FilledShell.first_square_and_cube` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
+| `QM.ManyBody.Torus.OpenShell.groundEnergy` | [QM/ManyBody/Torus/OpenShell.lean](../QM/ManyBody/Torus/OpenShell.lean) |
+| `QM.ManyBody.Torus.OpenShell.hasEnergy_iff_mem_groundSpace` | [QM/ManyBody/Torus/OpenShell.lean](../QM/ManyBody/Torus/OpenShell.lean) |
+| `QM.ManyBody.Torus.OpenShell.groundSpace_finrank` | [QM/ManyBody/Torus/OpenShell.lean](../QM/ManyBody/Torus/OpenShell.lean) |
+| `QM.ManyBody.Torus.OpenShell.three_fermions_square` | [QM/ManyBody/Torus/OpenShell.lean](../QM/ManyBody/Torus/OpenShell.lean) |
 | `QM.ManyBody.Torus.Square.firstShell_groundEnergy` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |
 | `QM.ManyBody.Torus.Square.firstShell_fourier_eigenstate` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |
 | `QM.ManyBody.Torus.Square.firstShell_density` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |
