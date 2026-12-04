@@ -42,6 +42,7 @@ import QM.Green.Lehmann
 import QM.Green.LocalGreen
 import QM.Green.Matsubara
 import QM.Green.OneMode
+import QM.Green.QuarticMoments
 import QM.Green.Quasiparticle
 import QM.Green.RealTime
 import QM.Green.Representability

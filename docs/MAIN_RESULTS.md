@@ -145,6 +145,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.trialEnergy_eq_expectation` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
 | `QM.Green.fderiv_phiExchange` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
 | `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
+| `QM.Green.quarticMoments_unique` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
+| `QM.Green.quarticMoments_iff_eq_integral` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
 | `QM.ManyBody.koopmans_addition` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
 | `QM.ManyBody.koopmans_removal` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
 

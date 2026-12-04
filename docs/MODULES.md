@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-161 modules, 48373 lines.
+162 modules, 48560 lines.
 
 ### `QM/`
 
@@ -363,6 +363,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
 | `QM.Green.Matsubara` | 135 | Matsubara values of the retarded Green's function |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
+| `QM.Green.QuarticMoments` | 187 | Even moments of the zero-dimensional quartic model |
 | `QM.Green.Quasiparticle` | 158 | Quasiparticle poles of the retarded Green's function |
 | `QM.Green.RealTime` | 418 | Greater, lesser, advanced and time-ordered Green's functions |
 | `QM.Green.Representability` | 521 | Representability of the one-body Green's function |
@@ -1264,4 +1265,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 177143 lines of Lean.
+Total: 177330 lines of Lean.

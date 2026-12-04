@@ -106,7 +106,7 @@ C1–C3 have approved statements (2026-11-26) and proofs for finite systems. [Gr
 - **C4 ✅ Finite-dimensional Matsubara formalism.** KMS gives the thermal boundary condition and equal-time jump. The nonzero-frequency Lehmann formula gives the high-frequency tail and the symmetric fermionic sum. For a number-conserving Fock Hamiltonian, the positive fermionic frequencies satisfy `Gᴹ(iωₙ) = Gᴿ(μ + iωₙ)`. [Finite-system proofs](../QM/Finite/Matsubara.lean) · [Retarded-function identity](../QM/Green/Matsubara.lean) · [Specification](../SPEC.md)
 - **C5 🟡 Perturbation theory.** Finite-grid derivatives of exchange Φ[G] and GW Ψ[G,W] give the exchange and GW self-energies and bubble polarization. The next step is a convergent small-coupling expansion and first- and second-order Feynman rules. Luttinger–Ward / Baym–Kadanoff stationarity of the two-variable grand potential at self-consistency comes later. [Proved variational derivatives](../QM/Green/Variational.lean)
 - **C6 ⬜ Two-particle response.** Two-particle Green’s functions, the Kubo formula, the f-sum rule and fluctuation–dissipation.
-- **C7 🟡 Representability.** Open questions are zero-temperature uniqueness without a gap, sufficient conditions beyond two modes and R6 (zero-dimensional integrals). Numerics have found no counterexample to gapless uniqueness. [Paper-to-Lean guide](papers/green-representability.md) · [Representability plan](#plan-c7)
+- **C7 🟡 Representability.** In the even bosonic quartic model with positive quadratic and quartic coefficients, normalization and nonnegative moments select a unique solution of the recurrence. Zero-temperature uniqueness without a gap, sufficient conditions beyond two modes and the fermionic part of R6 remain open. [Paper-to-Lean guide](papers/green-representability.md) · [Representability plan and quartic results](#plan-c7)
 
   - **✅ Thermal round-trip test.** On a normalized finite Lehmann spectrum, the candidate is representable exactly when the reconstructed many-body Hamiltonian is Hermitian and its Gibbs Green’s function reproduces the candidate throughout the upper half-plane. A discrepancy at one frequency rules out every one-body Hamiltonian at the specified V, β and μ. [Round-trip theorem](../QM/Green/ThermalStability.lean)
   - **✅ Thermal inverse stability.** At fixed interaction, inverse temperature β and chemical potential, the integrated difference of the cumulative Lehmann residues bounds the recovered density and one-body Hamiltonian. For spectral distance $D$, the density bound is $\beta D/4$ and the Hamiltonian bound is $(1+\beta C_V/4)D$, where $C_V$ is the maximum absolute row sum of the Hartree–Fock map. The two spectra may have different poles. Recovery of the spectra from noisy frequency samples is a separate inverse problem. [Thermal stability theorem](../QM/Green/ThermalStability.lean)
@@ -366,6 +366,30 @@ With occupations ordered as λ₁ ≥ ⋯ ≥ λ₆, every pure three-fermion st
 Plan, statements and approval log: `git show d152c4d:docs/proposals/green-representability-2026-11.md` (done; deleted). Open items are
 listed in [Track C](#track-c). Trap that remains relevant: do not impose removal poles below addition poles (that is convexity
 of `E(N)`, false in general; the 4-site Hubbard ring with pair binding is a counterexample, `numerics/green/green_fixed_w_gap.py`).
+The numerical search has found no counterexample to gapless uniqueness.
+
+**R6, even bosonic quartic case ✅** For the real-line weight proportional to
+$\exp(-a x^2/2-gx^4/4)$ with $a,g>0$, set $u_k=\langle x^{2k}\rangle$.
+Integrating the derivative of $x^{2k+1}\exp(-a x^2/2-gx^4/4)$ gives
+$g u_{k+2}+a u_{k+1}=(2k+1)u_k$. With $u_0=1$, every moment is affine in
+$s=u_1$. Each condition $u_k\geq0$ therefore bounds $s$. At $a=g=1$, intersecting
+these bounds through $k=256$ puts $s$ between 0.4679199165 and 0.4679199175
+(rounded outwards). Independent integration gives 0.467919916974.
+
+Testing $\langle p(x)^2\rangle\geq0$ gives shorter certificates for two nearby
+candidate branches. Both evaluations below use the recurrence in exact arithmetic.
+
+| Candidate $s$ | Polynomial $p(x)$ | $\langle p^2\rangle$ at $a=g=1$ |
+|---|---|---|
+| 0.467 | $x^7-10x^5+23x^3-11x$ | $16248s-7595=-898/125$ |
+| 0.469 | $x^6-5x^4+5x^2-1$ | $495-1056s=-33/125$ |
+
+Run `python3 numerics/green/quartic_moments.py` to reproduce the bounds, witnesses
+and three quadrature comparisons. For every $a,g>0$, Lean proves that the normalized
+real-line moments satisfy the recurrence and give its unique nonnegative solution.
+Two distinct candidates would bound every partial sum of the harmonic series.
+The fermionic integral remains open. [Lean proof](../QM/Green/QuarticMoments.lean) ·
+[Exact certificates](../numerics/green/quartic_moments.py) · [Blueprint proof](../blueprint/src/chapters/qm_green.tex)
 
 <a id="plan-f3"></a>
 

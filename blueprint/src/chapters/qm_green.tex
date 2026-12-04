@@ -945,3 +945,39 @@ diagram for $\Psi$. We use imaginary-time signs and keep the Hartree term separa
 \end{proof}
 Here $P$ has the sign used in $W^{-1}=v^{-1}-P$. The single-spin bubble
 $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
+
+\section{Positivity for the zero-dimensional quartic integral (C7, R6)}
+
+\begin{theorem}[Selection of the even quartic moment branch]
+\label{thm:green-quartic-even-branch}
+  \lean{QM.Green.quarticMoments_unique, QM.Green.quarticMoments_iff_eq_integral}\leanok
+  Fix $a,g>0$. There is at most one sequence of nonnegative real numbers
+  $u_k$ with $u_0=1$ satisfying
+  \[
+    g u_{k+2}+a u_{k+1}=(2k+1)u_k \qquad(k\geq 0).
+  \]
+  The normalized even moments of $\exp(-a x^2/2-gx^4/4)$ on the real line
+  give a solution.
+\end{theorem}
+\begin{proof}\leanok
+  Suppose two solutions satisfy $\delta=u_1-v_1>0$. Set $P_0=1$ and
+  $gP_{j+1}=(4j+1)P_j$. Subtracting the two recurrences at consecutive
+  indices gives, by induction, $u_{2j}\le v_{2j}$ and
+  $u_{2j+1}-v_{2j+1}\ge\delta P_j$. In particular $u_{2j+1}\ge\delta P_j$.
+  The recurrence for $u$ at $2j$ now gives
+  \[
+    \frac{u_{2j+2}}{P_{j+1}}+\frac{a\delta}{4j+1}
+    \le \frac{u_{2j}}{P_j}.
+  \]
+  Summing and using $u_{2n}\ge0$ bounds the first $n$ terms of the harmonic
+  series by $4/(a\delta)$ for every $n$, a contradiction. Swapping the
+  solutions also rules out $v_1>u_1$. With $u_0=v_0$ and $u_1=v_1$, the
+  recurrence determines every subsequent moment.
+
+  For existence, write $w(x)=\exp(-a x^2/2-gx^4/4)$. A Gaussian bounds
+  $w$, so $x^n w(x)$ is integrable for every $n$ and $\int w>0$.
+  The derivative of $x^{2k+1}w(x)$ is integrable and its integral over
+  the real line is zero. Expanding this derivative and dividing by $\int w$
+  gives the recurrence. The normalized even moments are nonnegative and
+  their zeroth moment equals one.
+\end{proof}
