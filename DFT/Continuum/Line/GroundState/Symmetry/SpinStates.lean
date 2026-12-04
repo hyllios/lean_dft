@@ -14,6 +14,8 @@ import DFT.Continuum.Line.GroundState.Symmetry.Young
 * `exists_rel_sc`: every configuration with `c` spins up is a relabelling of `sc c`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

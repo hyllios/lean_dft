@@ -19,6 +19,8 @@ The second half for interacting particles needs unique continuation and positivi
 for ground states of measure potentials; see the log.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

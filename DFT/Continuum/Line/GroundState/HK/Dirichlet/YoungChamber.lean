@@ -25,6 +25,8 @@ ordered.
   cube, the relabelling of `YG a` that sorts each group is unique.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

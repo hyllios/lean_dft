@@ -18,9 +18,11 @@ import DFT.Lattice.KohnSham.Existence
   Kohn–Sham existence.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 variable {M N : ℕ}
 
@@ -258,4 +260,4 @@ theorem ks_potential_exists_interior [Nonempty (Conf M N)] (G : SimpleGraph (Fin
     ∃ vs : Fin M → ℝ, ∃ Γ ∈ Ens (H0F G t (0 : Conf M N → ℝ)) occF vs, ensDens occF Γ = ρ :=
   v_representable_interior G t 0 hρ hsum
 
-end DFT
+end DFT.Lattice.KohnSham

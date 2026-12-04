@@ -30,6 +30,8 @@ The interaction term: `abs_int_w_le` (a bound on `∫ w Φ²` for normalised `Φ
 (`L¹` convergence of `Φ_k²` gives convergence of `∫ w Φ_k²`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

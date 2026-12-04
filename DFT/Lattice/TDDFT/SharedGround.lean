@@ -25,9 +25,11 @@ import DFT.Lattice.TDDFT.GroundStart
   density determines the potential up to a constant.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix MeasureTheory
 
@@ -250,4 +252,4 @@ theorem density_determines_potential {G : SimpleGraph (Fin M)} [DecidableRel G.A
   by_contra hne
   exact hv (hZ ⟨ψ, v', h, (weak_hk h h' hn hn' hd).1, hne⟩)
 
-end DFT
+end DFT.Lattice.TDDFT

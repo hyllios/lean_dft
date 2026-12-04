@@ -30,9 +30,11 @@ operator is allowed, which is why failures are much more frequent (`RDMFT/Counti
 * `not_rdmDetermines_of_stab`: **nontrivial stabilizer of a gapped ground state ⇒ no HK**.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.HK
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.RDMFT
 
 section
 
@@ -148,4 +150,4 @@ theorem not_rdmDetermines_of_stab {W : Matrix (Conf M N) (Conf M N) ℝ} (hW : W
 
 end
 
-end DFT
+end DFT.Lattice.RDMFT

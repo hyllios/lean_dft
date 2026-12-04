@@ -18,6 +18,8 @@ eigenbasis, `ForMathlib/Analysis/SturmLiouville/Expand`) give the one-particle b
 * `exists_orbitals`: **the one-particle bound**, with `N` orthonormal `C²` eigenfunctions.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Spectral

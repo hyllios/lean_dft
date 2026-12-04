@@ -26,6 +26,8 @@ positive on a box, for the highest-weight reference state `φ₀` (`Line/GroundS
 by Fock's condition.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

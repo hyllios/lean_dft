@@ -20,6 +20,8 @@ import DFT.Continuum.Line.GroundState.Neumann.NGS
 * `mul_memN`: `ζ X` is a Neumann state for symmetric `C¹` `ζ`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

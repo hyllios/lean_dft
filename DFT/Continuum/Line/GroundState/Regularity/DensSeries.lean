@@ -23,6 +23,8 @@ If `Σ_m λ_m² c_m² < ∞` (`H²`), then `K` is `C¹` on `ℝ`, with derivativ
 * `integral_KS`: `∫ v K = N Σ_μ Σ_{k'} c_{(k',μ)} Σ_k c_{(k,μ)} ∫ v s_{k'+1} s_{k+1}`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

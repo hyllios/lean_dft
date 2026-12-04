@@ -28,6 +28,8 @@ every mixed density `ρ̂(Φ, Ψ)` (Euler–Lagrange).
   measure potentials on a line.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

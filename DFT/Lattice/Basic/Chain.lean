@@ -17,12 +17,12 @@ exactly `k` sign changes.
 
 ## Main results
 
-* `DFT.isJacobi_ham_pathGraph`.
+* `DFT.Lattice.isJacobi_ham_pathGraph`.
 -/
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice
 
 open Matrix
 
@@ -43,4 +43,4 @@ theorem isJacobi_ham_pathGraph {n : ℕ} {t : ℝ} (ht : 0 < t) (v : Fin n → �
       SimpleGraph.adjMatrix_apply, ite_eq_left (by rw [SimpleGraph.pathGraph_adj]; omega)]
     simpa using ht
 
-end DFT
+end DFT.Lattice

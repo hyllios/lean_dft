@@ -10,19 +10,19 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
-| `DFT.dimH_nonUVDens_lattice_fermions_w` | [DFT/Lattice/GenericHK/Codimension.lean](../DFT/Lattice/GenericHK/Codimension.lean) |
-| `DFT.generic_hk_lattice_fermions_w` | [DFT/Lattice/GenericHK/Main.lean](../DFT/Lattice/GenericHK/Main.lean) |
-| `DFT.NonUVDens` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
-| `DFT.dimH_nonUVDens_le` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
-| `DFT.aufbau_lowest` | [DFT/Lattice/KohnSham/Aufbau.lean](../DFT/Lattice/KohnSham/Aufbau.lean) |
-| `DFT.ks_potential_exists` | [DFT/Lattice/KohnSham/Existence.lean](../DFT/Lattice/KohnSham/Existence.lean) |
-| `DFT.ks_potential_exists_interior` | [DFT/Lattice/KohnSham/Hypersimplex.lean](../DFT/Lattice/KohnSham/Hypersimplex.lean) |
-| `DFT.lattice_myksoda` | [DFT/Lattice/KohnSham/RegularizedKS.lean](../DFT/Lattice/KohnSham/RegularizedKS.lean) |
-| `DFT.ks_potential_generic_unique` | [DFT/Lattice/KohnSham/Uniqueness.lean](../DFT/Lattice/KohnSham/Uniqueness.lean) |
-| `DFT.generic_hk_spin_field` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
-| `DFT.groundState_field_shift` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
-| `DFT.generic_hk_spin` | [DFT/Lattice/Spin/Resolved.lean](../DFT/Lattice/Spin/Resolved.lean) |
-| `DFT.T` | [DFT/Lattice/StrongPotential/PowerSums.lean](../DFT/Lattice/StrongPotential/PowerSums.lean) |
+| `DFT.Lattice.GenericHK.dimH_nonUVDens_lattice_fermions_w` | [DFT/Lattice/GenericHK/Codimension.lean](../DFT/Lattice/GenericHK/Codimension.lean) |
+| `DFT.Lattice.GenericHK.generic_hk_lattice_fermions_w` | [DFT/Lattice/GenericHK/Main.lean](../DFT/Lattice/GenericHK/Main.lean) |
+| `DFT.Lattice.Genericity.NonUVDens` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
+| `DFT.Lattice.Genericity.dimH_nonUVDens_le` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
+| `DFT.Lattice.KohnSham.aufbau_lowest` | [DFT/Lattice/KohnSham/Aufbau.lean](../DFT/Lattice/KohnSham/Aufbau.lean) |
+| `DFT.Lattice.KohnSham.ks_potential_exists` | [DFT/Lattice/KohnSham/Existence.lean](../DFT/Lattice/KohnSham/Existence.lean) |
+| `DFT.Lattice.KohnSham.ks_potential_exists_interior` | [DFT/Lattice/KohnSham/Hypersimplex.lean](../DFT/Lattice/KohnSham/Hypersimplex.lean) |
+| `DFT.Lattice.KohnSham.lattice_myksoda` | [DFT/Lattice/KohnSham/RegularizedKS.lean](../DFT/Lattice/KohnSham/RegularizedKS.lean) |
+| `DFT.Lattice.KohnSham.ks_potential_generic_unique` | [DFT/Lattice/KohnSham/Uniqueness.lean](../DFT/Lattice/KohnSham/Uniqueness.lean) |
+| `DFT.Lattice.Spin.generic_hk_spin_field` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
+| `DFT.Lattice.Spin.groundState_field_shift` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
+| `DFT.Lattice.Spin.generic_hk_spin` | [DFT/Lattice/Spin/Resolved.lean](../DFT/Lattice/Spin/Resolved.lean) |
+| `DFT.Lattice.StrongPotential.T` | [DFT/Lattice/StrongPotential/PowerSums.lean](../DFT/Lattice/StrongPotential/PowerSums.lean) |
 | `DFT.dimH_image_le_of_pointwise_lipschitz` | [ForMathlib/MeasureTheory/ZeroSetDim.lean](../ForMathlib/MeasureTheory/ZeroSetDim.lean) |
 | `DFT.dimH_zeroSet_add_one_le` | [ForMathlib/MeasureTheory/ZeroSetDim.lean](../ForMathlib/MeasureTheory/ZeroSetDim.lean) |
 
@@ -30,33 +30,33 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
-| `DFT.ft_theorem2_counterexample` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
-| `DFT.kfb_sq_w` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
-| `DFT.square_not_mem_omega` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
-| `DFT.ens_purify` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
-| `DFT.td_kohn_sham_ensemble` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
-| `DFT.van_leeuwen_ens` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
-| `DFT.td_existence` | [DFT/Lattice/TDDFT/Existence.lean](../DFT/Lattice/TDDFT/Existence.lean) |
-| `DFT.td_uniqueness` | [DFT/Lattice/TDDFT/Existence.lean](../DFT/Lattice/TDDFT/Existence.lean) |
-| `DFT.square_kMat_degenerate` | [DFT/Lattice/TDDFT/ForceBalance.lean](../DFT/Lattice/TDDFT/ForceBalance.lean) |
-| `DFT.hubbard_triplet_frozen` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
-| `DFT.hubbard_triplet_not_mem_omega` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
-| `DFT.not_mem_omega_of_frozen` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
-| `DFT.goodOn_unique` | [DFT/Lattice/TDDFT/Global.lean](../DFT/Lattice/TDDFT/Global.lean) |
-| `DFT.td_global` | [DFT/Lattice/TDDFT/Global.lean](../DFT/Lattice/TDDFT/Global.lean) |
-| `DFT.generic_ground_mem_omega` | [DFT/Lattice/TDDFT/GroundStart.lean](../DFT/Lattice/TDDFT/GroundStart.lean) |
-| `DFT.td_kohn_sham` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
-| `DFT.van_leeuwen` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
-| `DFT.van_leeuwen_unique` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
-| `DFT.generic_ground_mem_omega_spin` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
-| `DFT.td_spin_existence` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
-| `DFT.td_spin_uniqueness` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
+| `DFT.Lattice.TDDFT.ft_theorem2_counterexample` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
+| `DFT.Lattice.TDDFT.kfb_sq_w` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
+| `DFT.Lattice.TDDFT.square_not_mem_omega` | [DFT/Lattice/TDDFT/Counterexample.lean](../DFT/Lattice/TDDFT/Counterexample.lean) |
+| `DFT.Lattice.TDDFT.ens_purify` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
+| `DFT.Lattice.TDDFT.td_kohn_sham_ensemble` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
+| `DFT.Lattice.TDDFT.van_leeuwen_ens` | [DFT/Lattice/TDDFT/Ensemble.lean](../DFT/Lattice/TDDFT/Ensemble.lean) |
+| `DFT.Lattice.TDDFT.td_existence` | [DFT/Lattice/TDDFT/Existence.lean](../DFT/Lattice/TDDFT/Existence.lean) |
+| `DFT.Lattice.TDDFT.td_uniqueness` | [DFT/Lattice/TDDFT/Existence.lean](../DFT/Lattice/TDDFT/Existence.lean) |
+| `DFT.Lattice.TDDFT.square_kMat_degenerate` | [DFT/Lattice/TDDFT/ForceBalance.lean](../DFT/Lattice/TDDFT/ForceBalance.lean) |
+| `DFT.Lattice.TDDFT.hubbard_triplet_frozen` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
+| `DFT.Lattice.TDDFT.hubbard_triplet_not_mem_omega` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
+| `DFT.Lattice.TDDFT.not_mem_omega_of_frozen` | [DFT/Lattice/TDDFT/Frozen.lean](../DFT/Lattice/TDDFT/Frozen.lean) |
+| `DFT.Lattice.TDDFT.goodOn_unique` | [DFT/Lattice/TDDFT/Global.lean](../DFT/Lattice/TDDFT/Global.lean) |
+| `DFT.Lattice.TDDFT.td_global` | [DFT/Lattice/TDDFT/Global.lean](../DFT/Lattice/TDDFT/Global.lean) |
+| `DFT.Lattice.TDDFT.generic_ground_mem_omega` | [DFT/Lattice/TDDFT/GroundStart.lean](../DFT/Lattice/TDDFT/GroundStart.lean) |
+| `DFT.Lattice.TDDFT.td_kohn_sham` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
+| `DFT.Lattice.TDDFT.van_leeuwen` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
+| `DFT.Lattice.TDDFT.van_leeuwen_unique` | [DFT/Lattice/TDDFT/KohnSham.lean](../DFT/Lattice/TDDFT/KohnSham.lean) |
+| `DFT.Lattice.TDDFT.generic_ground_mem_omega_spin` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
+| `DFT.Lattice.TDDFT.td_spin_existence` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
+| `DFT.Lattice.TDDFT.td_spin_uniqueness` | [DFT/Lattice/TDDFT/Spin.lean](../DFT/Lattice/TDDFT/Spin.lean) |
 
 ## Scope and its lattice instances
 
 | Declaration | Source file |
 |---|---|
-| `DFT.lieb_eq_Fe` | [DFT/Lattice/KohnSham/Duality.lean](../DFT/Lattice/KohnSham/Duality.lean) |
+| `DFT.Lattice.KohnSham.lieb_eq_Fe` | [DFT/Lattice/KohnSham/Duality.lean](../DFT/Lattice/KohnSham/Duality.lean) |
 | `DFT.Lattice.RDMFT.rdmftScope_Be` | [DFT/Lattice/RDMFT/Scope.lean](../DFT/Lattice/RDMFT/Scope.lean) |
 | `DFT.Scope.Bp_eq_Be_of_abelian` | [DFT/Scope/Abelian.lean](../DFT/Scope/Abelian.lean) |
 | `DFT.Lattice.Degeneracy.triangle_open` | [DFT/Lattice/Degeneracy/Triangle.lean](../DFT/Lattice/Degeneracy/Triangle.lean) |
@@ -79,9 +79,9 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
-| `DFT.Continuum.lattice_hk_of_hstar` | [DFT/Continuum/General/FromLattice.lean](../DFT/Continuum/General/FromLattice.lean) |
-| `DFT.Continuum.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
-| `DFT.Continuum.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |
+| `DFT.Continuum.General.lattice_hk_of_hstar` | [DFT/Continuum/General/FromLattice.lean](../DFT/Continuum/General/FromLattice.lean) |
+| `DFT.Continuum.General.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
+| `DFT.Continuum.General.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |
 
 ## Particles on a line and in a box
 
@@ -187,11 +187,11 @@ The declarations listed here are the main results of the repository. The [contri
 ## History
 
 **Status (2026-11-25): seeded automatically** from the declarations named in the README section "Main results".
-2026-11-26: `DFT.generic_hk_hubbard` removed by Miguel (it is a corollary of `DFT.generic_hk_spin`). Every listed
+2026-11-26: `DFT.Lattice.Spin.generic_hk_hubbard` removed by Miguel (it is a corollary of `DFT.Lattice.Spin.generic_hk_spin`). Every listed
 result is now in the blueprint, and CI runs the blueprint check with `--strict`.
 2026-11-30: Hardy's inequality and Kato's theorem (E3) added by Miguel; results in the Mathlib/Physlib namespaces
 `SchwartzMap`, `QuantumMechanics` and `LinearPMap` are now recognized by the check.
-2026-11-27: `DFT.ks_potential_exists` and `DFT.ks_potential_exists_interior` generalised by Miguel's approval: the
+2026-11-27: `DFT.Lattice.KohnSham.ks_potential_exists` and `DFT.Lattice.KohnSham.ks_potential_exists_interior` generalised by Miguel's approval: the
 hypotheses `0 < N < M` were dropped (no longer used since the proof goes through the scope framework).
 2026-12-01: Kato's cusp theorem added by Miguel (`kato_regularity`, `kato_cusp_nuclear`, `kato_cusp_electron`). Every
 H² eigenfunction of the molecular Hamiltonian satisfies the nuclear and electron–electron cusp conditions.

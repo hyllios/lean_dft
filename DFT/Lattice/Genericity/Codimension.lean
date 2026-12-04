@@ -31,9 +31,11 @@ zero set within the slice has dimension `≤ dim W - 1 ≤ M - 3`, and the densi
 Lipschitz function of the potential near gapped ground states (`dens_lipschitz_of_gap`).
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 open Matrix MvPolynomial Module
 
@@ -399,4 +401,4 @@ theorem dimH_nonUVDens {H0 : Matrix C C ℝ} (hH0 : H0.IsSymm) {n : V → C → 
 
 end
 
-end DFT
+end DFT.Lattice.Genericity

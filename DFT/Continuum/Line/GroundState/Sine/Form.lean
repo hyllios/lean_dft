@@ -17,6 +17,8 @@ import DFT.Continuum.Line.GroundState.Sine.Kernel
 * `InS`, `Kc_InS`, `cN_InS`: sequences of a symmetry type.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Sine

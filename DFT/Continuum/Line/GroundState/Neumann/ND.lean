@@ -20,6 +20,8 @@ ground state is unique up to sign (**`gsNH_unique`**), so its density is unique
   equal. Since both are normalised, that is impossible.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

@@ -15,7 +15,7 @@ for almost every potential, this is the only non-uniqueness.
 
 \begin{definition}[Rigidity and non-uniqueness modulo trivial shifts]
   \label{def:RigidMod}
-  \lean{DFT.RigidMod, DFT.NonUVMod}
+  \lean{DFT.Lattice.Genericity.RigidMod, DFT.Lattice.Genericity.NonUVMod}
   \leanok
   \uses{def:NonUV}
   Let $T$ be a set of potentials (the trivial shifts). The occupations are \emph{rigid modulo $T$} if
@@ -26,7 +26,7 @@ for almost every potential, this is the only non-uniqueness.
 
 \begin{theorem}[Generic HK modulo trivial shifts]
   \label{thm:generic_hk_ae_mod}
-  \lean{DFT.nonUVMod_imp_krylov_zero, DFT.generic_hk_mod, DFT.generic_hk_ae_mod}
+  \lean{DFT.Lattice.Genericity.nonUVMod_imp_krylov_zero, DFT.Lattice.Genericity.generic_hk_mod, DFT.Lattice.Genericity.generic_hk_ae_mod}
   \leanok
   \uses{def:RigidMod, thm:nonUV_imp_krylov_zero, thm:generic_hk_ae}
   If the occupations are rigid modulo $T$ and (H$^*$) holds, the potentials that are non-uniquely
@@ -42,7 +42,7 @@ for almost every potential, this is the only non-uniqueness.
 
 \begin{definition}[Spinful configurations and Hamiltonian]
   \label{def:H0S}
-  \lean{DFT.occS, DFT.kronSum, DFT.H0S}
+  \lean{DFT.Lattice.Spin.occS, DFT.Lattice.Spin.kronSum, DFT.Lattice.Spin.H0S}
   \leanok
   \uses{def:Conf, def:H0Fw}
   A configuration is a pair $(x_\uparrow,x_\downarrow)$ of an $N_\uparrow$- and an $N_\downarrow$-particle
@@ -54,7 +54,7 @@ for almost every potential, this is the only non-uniqueness.
 
 \begin{theorem}[Rigidity for two species]
   \label{thm:rigid_occS}
-  \lean{DFT.rigid_occS}
+  \lean{DFT.Lattice.Spin.rigid_occS}
   \leanok
   \uses{def:H0S, def:RigidMod, thm:rigid_occF}
   For $0<N_\sigma<M$, the spin occupations are rigid modulo the shifts $(k_\uparrow,k_\downarrow)$, constant
@@ -70,7 +70,7 @@ for almost every potential, this is the only non-uniqueness.
 
 \begin{lemma}[Hop distance for two species]
   \label{lem:lip_kronSum}
-  \lean{DFT.lip_kronSum}
+  \lean{DFT.Lattice.Spin.lip_kronSum}
   \leanok
   \uses{def:Hl, def:H0S}
   If $d_\uparrow,d_\downarrow$ grow by at most one along the off-diagonal entries of $A_\uparrow,A_\downarrow$,
@@ -83,7 +83,7 @@ for almost every potential, this is the only non-uniqueness.
 
 \begin{theorem}[Top coefficients of a Kronecker sum]
   \label{thm:T_kronSum}
-  \lean{DFT.layerMat, DFT.T_eq_layer_pow, DFT.kronSum_pow_apply, DFT.T_kronSum}
+  \lean{DFT.Lattice.Spin.layerMat, DFT.Lattice.Spin.T_eq_layer_pow, DFT.Lattice.Spin.kronSum_pow_apply, DFT.Lattice.Spin.T_kronSum}
   \leanok
   \uses{def:T, lem:lip_kronSum}
   With $w(y_\uparrow,y_\downarrow)=w_\uparrow(y_\uparrow)+w_\downarrow(y_\downarrow)$,
@@ -102,7 +102,7 @@ for almost every potential, this is the only non-uniqueness.
 
 \begin{theorem}[The leading coefficient factorises]
   \label{thm:alpha_kronSum}
-  \lean{DFT.alpha_kronSum}
+  \lean{DFT.Lattice.Spin.alpha_kronSum}
   \leanok
   \uses{thm:T_kronSum, thm:power_sum, thm:ps_unique}
   If $w_\uparrow$, $w_\downarrow$ and $w$ are injective, then
@@ -125,7 +125,7 @@ amplitude for moving both of them is the product of the two separate amplitudes.
 
 \begin{lemma}[Generic single-species potentials]
   \label{lem:exists_good_u}
-  \lean{DFT.exists_good_u}
+  \lean{DFT.Lattice.GenericHK.exists_good_u}
   \leanok
   \uses{thm:exists_common_ne, thm:exists_DExp_ne, lem:forms, thm:alpha_eq_D, thm:alphaRep_eq_alphaExp}
   For spinless fermions with hopping of a common sign, and any finite family of nonzero polynomials $R_k$,
@@ -138,7 +138,7 @@ amplitude for moving both of them is the product of the two separate amplitudes.
 
 \begin{theorem}[(H$^*$) for two spin species]
   \label{thm:hstar_spin}
-  \lean{DFT.hstar_spin}
+  \lean{DFT.Lattice.Spin.hstar_spin}
   \leanok
   \uses{lem:exists_good_u, thm:alpha_kronSum, lem:lip_kronSum, thm:hstar_of_alpha, def:H0S}
   On a connected graph with hopping of a common sign and any diagonal interaction, every Krylov polynomial of
@@ -155,7 +155,7 @@ amplitude for moving both of them is the product of the two separate amplitudes.
 
 \begin{theorem}[Spin-resolved generic Hohenberg--Kohn theorem]
   \label{thm:generic_hk_spin}
-  \lean{DFT.generic_hk_spin}
+  \lean{DFT.Lattice.Spin.generic_hk_spin}
   \leanok
   \uses{thm:generic_hk_ae_mod, thm:rigid_occS, thm:hstar_spin}
   Take $N_\uparrow$ spin-up and $N_\downarrow$ spin-down electrons ($0<N_\sigma<M$) on a connected graph,
@@ -176,7 +176,7 @@ Write $v_\uparrow=v-B$, $v_\downarrow=v+B$: a scalar potential $v$ and a colline
 
 \begin{theorem}[A uniform field is not determined by the ground state]
   \label{thm:groundState_field_shift}
-  \lean{DFT.isGroundState_add_const, DFT.groundState_field_shift}
+  \lean{DFT.Lattice.Spin.isGroundState_add_const, DFT.Lattice.Spin.groundState_field_shift}
   \leanok
   \uses{def:H0S, def:IsGroundState}
   A potential change that is constant on every configuration does not change the ground states. In
@@ -190,7 +190,7 @@ Write $v_\uparrow=v-B$, $v_\downarrow=v+B$: a scalar potential $v$ and a colline
 
 \begin{theorem}[Generic Hohenberg--Kohn theorem in spin-DFT language]
   \label{thm:generic_hk_spin_field}
-  \lean{DFT.zeeman, DFT.zeemanEquiv, DFT.NonUVField, DFT.generic_hk_spin_field}
+  \lean{DFT.Lattice.Spin.zeeman, DFT.Lattice.Spin.zeemanEquiv, DFT.Lattice.Spin.NonUVField, DFT.Lattice.Spin.generic_hk_spin_field}
   \leanok
   \uses{thm:generic_hk_spin, thm:groundState_field_shift}
   Under the hypotheses of Theorem~\ref{thm:generic_hk_spin}, for almost every $(v,B)$ a ground state
@@ -217,7 +217,7 @@ applied sector by sector.
 
 \begin{definition}[Sectors]
   \label{def:RigidOn}
-  \lean{DFT.RigidOn, DFT.NoGS}
+  \lean{DFT.Lattice.Spin.RigidOn, DFT.Lattice.Spin.NoGS}
   \leanok
   \uses{def:NonUV}
   The symmetry is a family of orthogonal projections $P_s$ (symmetric, idempotent, $\sum_sP_s=1$), each
@@ -228,7 +228,7 @@ applied sector by sector.
 
 \begin{definition}[Sector Krylov polynomial]
   \label{def:symKrylovPoly}
-  \lean{DFT.symKry, DFT.symKrylovPoly, DFT.eval_symKrylovPoly}
+  \lean{DFT.Lattice.Spin.symKry, DFT.Lattice.Spin.symKrylovPoly, DFT.Lattice.Spin.eval_symKrylovPoly}
   \leanok
   \uses{def:RigidOn, def:krylovPoly}
   Let the columns of $B_s$ span sector $s$, $P_s=B_sG_sB_s^T$, with $d_s$ columns. For a configuration $c$, the
@@ -237,7 +237,7 @@ applied sector by sector.
 
 \begin{lemma}
   \label{lem:det_symKry_eq_zero}
-  \lean{DFT.det_symKry_eq_zero, DFT.hamN_comm}
+  \lean{DFT.Lattice.Spin.det_symKry_eq_zero, DFT.Lattice.Spin.hamN_comm}
   \leanok
   \uses{def:symKrylovPoly}
   If a nonzero $\varphi$ with $P_s\varphi=\varphi$ is orthogonal to every column of $K_c$, then
@@ -251,7 +251,7 @@ applied sector by sector.
 
 \begin{theorem}[Generic HK with a symmetry]
   \label{thm:generic_hk_sym}
-  \lean{DFT.nonUV_sym_imp, DFT.generic_hk_sym}
+  \lean{DFT.Lattice.Spin.nonUV_sym_imp, DFT.Lattice.Spin.generic_hk_sym}
   \leanok
   \uses{lem:det_symKry_eq_zero, def:RigidOn, thm:zeroSet_closed_nowhere, thm:volume_zeroSet}
   Assume every sector is rigid or never carries a ground state, and every sector Krylov polynomial (for
@@ -268,7 +268,7 @@ applied sector by sector.
 
 \begin{theorem}[Small Hubbard models, exact certificates]
   \label{thm:hubbard_certificates}
-  \lean{DFT.noGS_D, DFT.hubbard_dimer_generic_hk_ae, DFT.hubbard_triangle_generic_hk_ae}
+  \lean{DFT.Lattice.Spin.noGS_D, DFT.Lattice.Spin.hubbard_dimer_generic_hk_ae, DFT.Lattice.Spin.hubbard_triangle_generic_hk_ae}
   \leanok
   \uses{thm:generic_hk_sym}
   One spin-up and one spin-down electron, $t=1$, $U=4$, spin-independent potential. On the dimer (half
@@ -291,11 +291,11 @@ configurations of each occupation pattern stay degenerate, and are split only at
 
 \begin{theorem}[Hubbard dimer and triangle]
   \label{thm:bridge_hubbard}
-  \lean{DFT.Bridge.Hubbard.cfgD, DFT.Bridge.Hubbard.cfgTr, DFT.Bridge.Hubbard.cfgD_bijective,
-    DFT.Bridge.Hubbard.cfgTr_bijective, DFT.Bridge.Hubbard.H0S_dimer,
-    DFT.Bridge.Hubbard.H0S_triangle, DFT.Bridge.Hubbard.occD_eq_occF, DFT.Bridge.Hubbard.occTr_eq_occF,
-    DFT.Bridge.Hubbard.hubD_eq_H0S, DFT.Bridge.Hubbard.hubD_1_4, DFT.Bridge.Hubbard.hubD_tripD,
-    DFT.Bridge.Hubbard.tripD_triplet, DFT.Bridge.Hubbard.tripD_not_singlet}
+  \lean{DFT.Lattice.Bridge.Hubbard.cfgD, DFT.Lattice.Bridge.Hubbard.cfgTr, DFT.Lattice.Bridge.Hubbard.cfgD_bijective,
+    DFT.Lattice.Bridge.Hubbard.cfgTr_bijective, DFT.Lattice.Bridge.Hubbard.H0S_dimer,
+    DFT.Lattice.Bridge.Hubbard.H0S_triangle, DFT.Lattice.Bridge.Hubbard.occD_eq_occF, DFT.Lattice.Bridge.Hubbard.occTr_eq_occF,
+    DFT.Lattice.Bridge.Hubbard.hubD_eq_H0S, DFT.Lattice.Bridge.Hubbard.hubD_1_4, DFT.Lattice.Bridge.Hubbard.hubD_tripD,
+    DFT.Lattice.Bridge.Hubbard.tripD_triplet, DFT.Lattice.Bridge.Hubbard.tripD_not_singlet}
   \leanok
   \uses{def:H0S, thm:hubbard_certificates, thm:frozen_triplet}
   The hand-typed Hubbard dimer (hopping $t$, on-site interaction $U$) and triangle ($t=1$, $U=4$) at one electron
@@ -310,7 +310,7 @@ configurations of each occupation pattern stay degenerate, and are split only at
 
 \begin{theorem}[One up and one down electron: total-density Hohenberg--Kohn for every potential]
   \label{thm:two_electron_hk}
-  \lean{DFT.ham2, DFT.two_electron_hk, DFT.hubD_eq_ham_box}
+  \lean{DFT.Lattice.TDDFT.ham2, DFT.Lattice.TDDFT.two_electron_hk, DFT.Lattice.TDDFT.hubD_eq_ham_box}
   \leanok
   \uses{thm:hk_single_particle, def:ham, thm:frozen_triplet}
   One up and one down electron on a connected graph $G$, with hopping $t>0$ and any configuration-diagonal
@@ -326,13 +326,13 @@ configurations of each occupation pattern stay degenerate, and are split only at
 
 \begin{theorem}[One up and one down electron of the spinful Hamiltonian]
   \label{thm:two_electron_bridge}
-  \lean{DFT.Bridge.TwoElectron.one_surjective, DFT.Bridge.TwoElectron.oneEquiv, DFT.Bridge.TwoElectron.oneEquiv_apply,
-    DFT.Bridge.TwoElectron.Γ_one,
-    DFT.Bridge.TwoElectron.nTot, DFT.Bridge.TwoElectron.sum_nTot_one, DFT.Bridge.TwoElectron.hamN_H0S_eq_ham2,
-    DFT.Bridge.TwoElectron.hamN_H0S_submatrix, DFT.Bridge.TwoElectron.two_electron_hk_H0S,
-    DFT.Bridge.TwoElectron.two_electron_density_determines_potential,
-    DFT.Bridge.TwoElectron.two_electron_ground_ne_zero, DFT.Bridge.Hubbard.one, DFT.Bridge.Hubbard.one_inj,
-    DFT.Bridge.Hubbard.occF_one, DFT.Bridge.Hubbard.τs_one}
+  \lean{DFT.Lattice.Bridge.TwoElectron.one_surjective, DFT.Lattice.Bridge.TwoElectron.oneEquiv, DFT.Lattice.Bridge.TwoElectron.oneEquiv_apply,
+    DFT.Lattice.Bridge.TwoElectron.Γ_one,
+    DFT.Lattice.Bridge.TwoElectron.nTot, DFT.Lattice.Bridge.TwoElectron.sum_nTot_one, DFT.Lattice.Bridge.TwoElectron.hamN_H0S_eq_ham2,
+    DFT.Lattice.Bridge.TwoElectron.hamN_H0S_submatrix, DFT.Lattice.Bridge.TwoElectron.two_electron_hk_H0S,
+    DFT.Lattice.Bridge.TwoElectron.two_electron_density_determines_potential,
+    DFT.Lattice.Bridge.TwoElectron.two_electron_ground_ne_zero, DFT.Lattice.Bridge.Hubbard.one, DFT.Lattice.Bridge.Hubbard.one_inj,
+    DFT.Lattice.Bridge.Hubbard.occF_one, DFT.Lattice.Bridge.Hubbard.τs_one}
   \leanok
   \uses{def:H0S, thm:two_electron_hk, thm:bridge_hubbard, thm:bridge_square, thm:weak_hk, thm:abs_isGroundState,
     thm:pos_of_nonneg}

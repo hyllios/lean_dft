@@ -41,7 +41,7 @@ For the square the gap is pinned down: exactly `1/2` at `v = (3/4, −3/4, −3/
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.HK
 
 section
 open Matrix
@@ -325,4 +325,4 @@ theorem hk_fails_frustrated_nondeg :
 
 end
 
-end DFT
+end DFT.Lattice.HK

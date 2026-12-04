@@ -24,6 +24,8 @@ the boundary terms vanish as `a → 0`, `b = 1 - a → 1`.
 * `picone`: the inequality on `(0, 1)`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Box

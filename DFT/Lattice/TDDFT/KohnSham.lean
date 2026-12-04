@@ -22,9 +22,11 @@ import DFT.Lattice.TDDFT.GroundStart
   reproduces the interacting density near `t₀`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology MeasureTheory
 
@@ -193,4 +195,4 @@ theorem td_kohn_sham [NeZero M] {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (
   exact van_leeuwen_unique' hH0 hN hψ hv (H0Fw_isSymm G htsym 0) sum_occF (hZ vs0 hvs0 φ0 hφ0)
     hρ0 hj0
 
-end DFT
+end DFT.Lattice.TDDFT

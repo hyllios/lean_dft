@@ -21,6 +21,8 @@ configurations, so the plain Krylov condition (H*) fails, and `generic_hk_sym` i
 Each sector Krylov determinant is evaluated exactly at one integer potential.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK
+
 open QM.Finite
 
 set_option linter.unusedSimpArgs false
@@ -29,7 +31,7 @@ set_option linter.unreachableTactic false
 set_option linter.style.longLine false
 set_option linter.unnecessarySeqFocus false
 
-namespace DFT
+namespace DFT.Lattice.Spin
 
 open Matrix MvPolynomial MeasureTheory
 
@@ -560,4 +562,4 @@ theorem hubbard_triangle_generic_hk_ae :
 
 end
 
-end DFT
+end DFT.Lattice.Spin

@@ -541,7 +541,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-484 modules, 102378 lines.
+484 modules, 102792 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -553,241 +553,241 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.General.FromLattice` | 143 | The lattice as an instance of the general Hohenberg–Kohn setting |
-| `DFT.Continuum.General.HK` | 279 | Hohenberg–Kohn on a general configuration space (conditional form) |
-| `DFT.Continuum.General.Lieb` | 248 | The Lieb functional on a general configuration space |
+| `DFT.Continuum.General.FromLattice` | 141 | The lattice as an instance of the general Hohenberg–Kohn setting |
+| `DFT.Continuum.General.HK` | 275 | Hohenberg–Kohn on a general configuration space (conditional form) |
+| `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
 
 ### `DFT/Continuum/Line/GroundState/Applications/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Applications.GirardeauTrace` | 81 | Girardeau image criterion on the Dirichlet interval |
-| `DFT.Continuum.Line.GroundState.Applications.HardCoreW` | 282 | Hard-core bosons on `H¹₀` for continuous potentials |
-| `DFT.Continuum.Line.GroundState.Applications.LiebMattisTotalW` | 327 | The Lieb–Mattis theorem for the total spin, continuous potentials |
-| `DFT.Continuum.Line.GroundState.Applications.LiebMattisW` | 163 | The Lieb–Mattis theorem on `H¹₀` for continuous potentials |
-| `DFT.Continuum.Line.GroundState.Applications.OneBody` | 296 | One particle on `H¹₀`: `v`-representability is that of the `C²` box |
-| `DFT.Continuum.Line.GroundState.Applications.SDFT` | 327 | Spin-density functional theory on a line |
-| `DFT.Continuum.Line.GroundState.Applications.TonksW` | 95 | The Tonks–Girardeau gas on `H¹₀` |
+| `DFT.Continuum.Line.GroundState.Applications.GirardeauTrace` | 83 | Girardeau image criterion on the Dirichlet interval |
+| `DFT.Continuum.Line.GroundState.Applications.HardCoreW` | 284 | Hard-core bosons on `H¹₀` for continuous potentials |
+| `DFT.Continuum.Line.GroundState.Applications.LiebMattisTotalW` | 329 | The Lieb–Mattis theorem for the total spin, continuous potentials |
+| `DFT.Continuum.Line.GroundState.Applications.LiebMattisW` | 165 | The Lieb–Mattis theorem on `H¹₀` for continuous potentials |
+| `DFT.Continuum.Line.GroundState.Applications.OneBody` | 298 | One particle on `H¹₀`: `v`-representability is that of the `C²` box |
+| `DFT.Continuum.Line.GroundState.Applications.SDFT` | 329 | Spin-density functional theory on a line |
+| `DFT.Continuum.Line.GroundState.Applications.TonksW` | 97 | The Tonks–Girardeau gas on `H¹₀` |
 
 ### `DFT/Continuum/Line/GroundState/Box/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Box.Basic` | 251 | An unconditional continuum Hohenberg–Kohn theorem: one particle in a box |
-| `DFT.Continuum.Line.GroundState.Box.Dense` | 177 | Supergradient densities are dense (one particle in a box) |
-| `DFT.Continuum.Line.GroundState.Box.Diff` | 240 | v-representable densities are dense (one particle in a box) |
-| `DFT.Continuum.Line.GroundState.Box.Ground` | 389 | Ground states in the box exist |
-| `DFT.Continuum.Line.GroundState.Box.Lieb` | 62 | The Lieb functional for one particle in a box |
-| `DFT.Continuum.Line.GroundState.Box.Picone` | 262 | The Picone inequality in the box |
-| `DFT.Continuum.Line.GroundState.Box.PiconeEq` | 111 | The equality case of the Picone inequality |
-| `DFT.Continuum.Line.GroundState.Box.VRep` | 337 | `v`-representable densities of one particle in a box, exactly |
+| `DFT.Continuum.Line.GroundState.Box.Basic` | 253 | An unconditional continuum Hohenberg–Kohn theorem: one particle in a box |
+| `DFT.Continuum.Line.GroundState.Box.Dense` | 179 | Supergradient densities are dense (one particle in a box) |
+| `DFT.Continuum.Line.GroundState.Box.Diff` | 242 | v-representable densities are dense (one particle in a box) |
+| `DFT.Continuum.Line.GroundState.Box.Ground` | 391 | Ground states in the box exist |
+| `DFT.Continuum.Line.GroundState.Box.Lieb` | 64 | The Lieb functional for one particle in a box |
+| `DFT.Continuum.Line.GroundState.Box.Picone` | 264 | The Picone inequality in the box |
+| `DFT.Continuum.Line.GroundState.Box.PiconeEq` | 113 | The equality case of the Picone inequality |
+| `DFT.Continuum.Line.GroundState.Box.VRep` | 339 | `v`-representable densities of one particle in a box, exactly |
 
 ### `DFT/Continuum/Line/GroundState/Core/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Core.Basic` | 494 | `N` particles on a line |
-| `DFT.Continuum.Line.GroundState.Core.Chamber` | 154 | Orderings and collisions |
-| `DFT.Continuum.Line.GroundState.Core.Pauli` | 230 | The Pauli principle for one orbital |
-| `DFT.Continuum.Line.GroundState.Core.Strong` | 144 | Calculus for `C²` states on the cube |
+| `DFT.Continuum.Line.GroundState.Core.Basic` | 496 | `N` particles on a line |
+| `DFT.Continuum.Line.GroundState.Core.Chamber` | 156 | Orderings and collisions |
+| `DFT.Continuum.Line.GroundState.Core.Pauli` | 232 | The Pauli principle for one orbital |
+| `DFT.Continuum.Line.GroundState.Core.Strong` | 146 | Calculus for `C²` states on the cube |
 
 ### `DFT/Continuum/Line/GroundState/Existence/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Existence.ContHK` | 72 | Hohenberg–Kohn on `H¹₀` for continuous potentials, modulo unique continuation |
-| `DFT.Continuum.Line.GroundState.Existence.Realize` | 272 | Ground states in `H¹₀` for continuous potentials |
-| `DFT.Continuum.Line.GroundState.Existence.WeakHK` | 303 | Hohenberg–Kohn and the Lieb functional on `H¹₀` |
+| `DFT.Continuum.Line.GroundState.Existence.ContHK` | 74 | Hohenberg–Kohn on `H¹₀` for continuous potentials, modulo unique continuation |
+| `DFT.Continuum.Line.GroundState.Existence.Realize` | 274 | Ground states in `H¹₀` for continuous potentials |
+| `DFT.Continuum.Line.GroundState.Existence.WeakHK` | 305 | Hohenberg–Kohn and the Lieb functional on `H¹₀` |
 
 ### `DFT/Continuum/Line/GroundState/Free/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Free.Bosons` | 214 | Free bosons on a line: ground states exist |
-| `DFT.Continuum.Line.GroundState.Free.Fermions` | 411 | Free fermions on a line: ground states exist |
+| `DFT.Continuum.Line.GroundState.Free.Bosons` | 216 | Free bosons on a line: ground states exist |
+| `DFT.Continuum.Line.GroundState.Free.Fermions` | 413 | Free fermions on a line: ground states exist |
 
 ### `DFT/Continuum/Line/GroundState/H1/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.H1.Closure` | 227 | A closure property of `H¹₀(0, 1)` |
-| `DFT.Continuum.Line.GroundState.H1.Complete` | 413 | Sine truncations of `H¹₀` states |
-| `DFT.Continuum.Line.GroundState.H1.Density` | 306 | Densities of states on a line have `√ρ ∈ H¹` |
-| `DFT.Continuum.Line.GroundState.H1.Marginal` | 465 | Marginals on the cube |
-| `DFT.Continuum.Line.GroundState.H1.Represent` | 458 | Which densities come from states on a line (`N`-representability) |
-| `DFT.Continuum.Line.GroundState.H1.Test` | 285 | Weak derivatives against a class of test functions |
-| `DFT.Continuum.Line.GroundState.H1.Weak` | 342 | The finite-kinetic-energy state space `H¹₀` on a line |
-| `DFT.Continuum.Line.GroundState.H1.WeakNec` | 428 | Lieb's characterisation of `N`-representable densities on a line |
-| `DFT.Continuum.Line.GroundState.H1.WeakRep` | 438 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
+| `DFT.Continuum.Line.GroundState.H1.Closure` | 229 | A closure property of `H¹₀(0, 1)` |
+| `DFT.Continuum.Line.GroundState.H1.Complete` | 415 | Sine truncations of `H¹₀` states |
+| `DFT.Continuum.Line.GroundState.H1.Density` | 308 | Densities of states on a line have `√ρ ∈ H¹` |
+| `DFT.Continuum.Line.GroundState.H1.Marginal` | 467 | Marginals on the cube |
+| `DFT.Continuum.Line.GroundState.H1.Represent` | 460 | Which densities come from states on a line (`N`-representability) |
+| `DFT.Continuum.Line.GroundState.H1.Test` | 287 | Weak derivatives against a class of test functions |
+| `DFT.Continuum.Line.GroundState.H1.Weak` | 344 | The finite-kinetic-energy state space `H¹₀` on a line |
+| `DFT.Continuum.Line.GroundState.H1.WeakNec` | 430 | Lieb's characterisation of `N`-representable densities on a line |
+| `DFT.Continuum.Line.GroundState.H1.WeakRep` | 440 | Every density with `√ρ ∈ H¹₀` is `N`-representable |
 
 ### `DFT/Continuum/Line/GroundState/HK/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.HK.Neumann` | 686 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
+| `DFT.Continuum.Line.GroundState.HK.Neumann` | 688 | Hohenberg–Kohn with Neumann walls and `H⁻¹` potentials: the pair-density identity |
 
 ### `DFT/Continuum/Line/GroundState/HK/Dirichlet/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.ChamberTrace` | 117 | Weak derivatives on an ordering chamber |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.HKY` | 154 | Hohenberg–Kohn and the Lieb functional in a spin sector |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.LiebCont` | 79 | Hohenberg–Kohn and the Lieb functional on `H¹₀` for continuous potentials |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.Nondeg` | 259 | Nondegeneracy of `H¹₀` ground states for continuous potentials |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.RefState` | 263 | A highest-weight reference state of mixed symmetry |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.UcpBos` | 50 | Unique continuation for bosonic `H¹₀` ground states |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.UcpY` | 260 | Unique continuation for `H¹₀` ground states of mixed symmetry |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungChamber` | 273 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungGS` | 536 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungInj` | 289 | Lowering is injective |
-| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungL2` | 310 | The Young antisymmetrisation on `L²` and `H¹₀` |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.ChamberTrace` | 119 | Weak derivatives on an ordering chamber |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.HKY` | 156 | Hohenberg–Kohn and the Lieb functional in a spin sector |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.LiebCont` | 81 | Hohenberg–Kohn and the Lieb functional on `H¹₀` for continuous potentials |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.Nondeg` | 261 | Nondegeneracy of `H¹₀` ground states for continuous potentials |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.RefState` | 265 | A highest-weight reference state of mixed symmetry |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.UcpBos` | 52 | Unique continuation for bosonic `H¹₀` ground states |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.UcpY` | 262 | Unique continuation for `H¹₀` ground states of mixed symmetry |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungChamber` | 275 | `H¹₀` states of mixed symmetry restricted to the Young chamber |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungGS` | 538 | Ground states of mixed symmetry: the chamber state and the logarithmic estimate |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungInj` | 291 | Lowering is injective |
+| `DFT.Continuum.Line.GroundState.HK.Dirichlet.YoungL2` | 312 | The Young antisymmetrisation on `L²` and `H¹₀` |
 
 ### `DFT/Continuum/Line/GroundState/KohnSham/Dirichlet/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Baire` | 548 | Second differences of densities and tents |
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Basic` | 267 | Kohn–Sham theory on the line (`H¹₀`, continuous potentials) |
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Dense` | 381 | `v`-representable densities are dense (`N` particles on `H¹₀`) |
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Meagre` | 160 | Kohn–Sham `v`-representable densities are meagre |
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.MeagreC1` | 135 | Densities with a `C¹` profile are meagre |
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.NotVRep` | 173 | `N`-representable densities that are not `v`-representable |
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.NotVRepDense` | 212 | Non-`v`-representable densities are dense too |
-| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Prim` | 226 | The space of `N`-representable densities as a complete metric space |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Baire` | 550 | Second differences of densities and tents |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Basic` | 269 | Kohn–Sham theory on the line (`H¹₀`, continuous potentials) |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Dense` | 383 | `v`-representable densities are dense (`N` particles on `H¹₀`) |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Meagre` | 162 | Kohn–Sham `v`-representable densities are meagre |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.MeagreC1` | 137 | Densities with a `C¹` profile are meagre |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.NotVRep` | 175 | `N`-representable densities that are not `v`-representable |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.NotVRepDense` | 214 | Non-`v`-representable densities are dense too |
+| `DFT.Continuum.Line.GroundState.KohnSham.Dirichlet.Prim` | 228 | The space of `N`-representable densities as a complete metric space |
 
 ### `DFT/Continuum/Line/GroundState/KohnSham/Neumann/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Aufbau` | 123 | The exact Kohn–Sham scheme and the Aufbau principle with Neumann walls (Corso's Theorem 2.15) |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Diff` | 95 | Differentiability of the Lieb functional with Neumann walls (Corso's Lemma 6.1) |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Exact` | 62 | The exact Kohn–Sham potential with Neumann walls |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Hartree` | 146 | Hartree and exchange-correlation for pair interactions (Neumann walls) |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Inverse` | 135 | Continuity of the inverse map `ρ ↦ v_ρ` with Neumann walls |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Kinetic` | 158 | The Kohn–Sham kinetic energy with Neumann walls (Corso's Lemma 6.2) |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.LevyDerivative` | 43 | The constrained-search derivative on the fixed-mass space |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Lieb` | 175 | The Lieb and Levy–Lieb functionals with Neumann walls |
-| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.OrderedHartree` | 68 | Ordered pair interactions and the Hartree derivative |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Aufbau` | 125 | The exact Kohn–Sham scheme and the Aufbau principle with Neumann walls (Corso's Theorem 2.15) |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Diff` | 97 | Differentiability of the Lieb functional with Neumann walls (Corso's Lemma 6.1) |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Exact` | 64 | The exact Kohn–Sham potential with Neumann walls |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Hartree` | 148 | Hartree and exchange-correlation for pair interactions (Neumann walls) |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Inverse` | 137 | Continuity of the inverse map `ρ ↦ v_ρ` with Neumann walls |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Kinetic` | 160 | The Kohn–Sham kinetic energy with Neumann walls (Corso's Lemma 6.2) |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.LevyDerivative` | 45 | The constrained-search derivative on the fixed-mass space |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.Lieb` | 177 | The Lieb and Levy–Lieb functionals with Neumann walls |
+| `DFT.Continuum.Line.GroundState.KohnSham.Neumann.OrderedHartree` | 70 | Ordered pair interactions and the Hartree derivative |
 
 ### `DFT/Continuum/Line/GroundState/MeasurePotential/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Char` | 120 | Measure-`v`-representable densities, explicitly (one particle) |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.ContinuousHK` | 145 | Hohenberg–Kohn for interacting particles in measure potentials, along continuous directions |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.GS` | 493 | Ground states for measure potentials |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.HK` | 308 | Hohenberg–Kohn for measure potentials (one particle) |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Holder` | 278 | Ground-state densities in measure potentials are Hölder continuous of order `5/8` |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.InteractingHK` | 855 | Hohenberg–Kohn for interacting particles in measure potentials |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Meagre` | 145 | Measure potentials do not help much: measure-`v`-representable densities are meagre |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.MeagreN` | 90 | Interacting `v`-representable densities in measure potentials are meagre |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NBos` | 205 | Non-interacting bosons in a measure potential |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NEL` | 166 | The Euler–Lagrange equation for `N` particles in a measure potential |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NEnergy` | 149 | `N` particles in a measure potential: the energy |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NFer` | 167 | Unique continuation for fermionic ground states of measure potentials |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NGS` | 258 | `N`-particle ground states in a measure potential |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NHK` | 81 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NPos` | 110 | Bosonic ground-state densities of measure potentials are positive |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.NUcp` | 254 | Unique continuation for bosonic ground states of measure potentials |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Pair` | 348 | The pair-density operator for smooth states |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.PairLimit` | 468 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Pos` | 152 | Positive solutions are ground states (measure potentials, one particle) |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Pot` | 226 | One particle with measure potentials |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Reg` | 389 | Regularity of interacting ground states in measure potentials: finite sine sums |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.Trap` | 228 | A plateau density: two δ-functions |
-| `DFT.Continuum.Line.GroundState.MeasurePotential.UCP` | 626 | Ground states of measure potentials have no interior zeros |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Char` | 122 | Measure-`v`-representable densities, explicitly (one particle) |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.ContinuousHK` | 147 | Hohenberg–Kohn for interacting particles in measure potentials, along continuous directions |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.GS` | 495 | Ground states for measure potentials |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.HK` | 310 | Hohenberg–Kohn for measure potentials (one particle) |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Holder` | 280 | Ground-state densities in measure potentials are Hölder continuous of order `5/8` |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.InteractingHK` | 857 | Hohenberg–Kohn for interacting particles in measure potentials |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Meagre` | 147 | Measure potentials do not help much: measure-`v`-representable densities are meagre |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.MeagreN` | 92 | Interacting `v`-representable densities in measure potentials are meagre |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NBos` | 207 | Non-interacting bosons in a measure potential |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NEL` | 168 | The Euler–Lagrange equation for `N` particles in a measure potential |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NEnergy` | 151 | `N` particles in a measure potential: the energy |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NFer` | 169 | Unique continuation for fermionic ground states of measure potentials |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NGS` | 260 | `N`-particle ground states in a measure potential |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NHK` | 83 | Hohenberg–Kohn for `N` particles in measure potentials: what holds in general |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NPos` | 112 | Bosonic ground-state densities of measure potentials are positive |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.NUcp` | 256 | Unique continuation for bosonic ground states of measure potentials |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Pair` | 350 | The pair-density operator for smooth states |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.PairLimit` | 470 | Toward the general interacting Hohenberg–Kohn theorem: limits of truncations |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Pos` | 154 | Positive solutions are ground states (measure potentials, one particle) |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Pot` | 228 | One particle with measure potentials |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Reg` | 391 | Regularity of interacting ground states in measure potentials: finite sine sums |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.Trap` | 230 | A plateau density: two δ-functions |
+| `DFT.Continuum.Line.GroundState.MeasurePotential.UCP` | 628 | Ground states of measure potentials have no interior zeros |
 
 ### `DFT/Continuum/Line/GroundState/Neumann/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Neumann.Basis` | 240 | The cosine basis: Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Chain` | 178 | The chain rule with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Cpt` | 160 | The ground-state energy and the converse of Hellmann–Feynman |
-| `DFT.Continuum.Line.GroundState.Neumann.Dens` | 358 | `√ρ ∈ H¹` for Neumann states |
-| `DFT.Continuum.Line.GroundState.Neumann.DensD` | 259 | The derivative of a marginal |
-| `DFT.Continuum.Line.GroundState.Neumann.EL` | 260 | The Euler–Lagrange equation with Neumann walls and `H⁻¹` potentials |
-| `DFT.Continuum.Line.GroundState.Neumann.Fer` | 202 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
-| `DFT.Continuum.Line.GroundState.Neumann.GS` | 526 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
-| `DFT.Continuum.Line.GroundState.Neumann.Half` | 80 | Fermionic Neumann states restricted to the chamber |
-| `DFT.Continuum.Line.GroundState.Neumann.ND` | 289 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
-| `DFT.Continuum.Line.GroundState.Neumann.NGS` | 343 | `N` particles with Neumann walls in an `H⁻¹` potential |
-| `DFT.Continuum.Line.GroundState.Neumann.PairSmooth` | 657 | The pair-density term for smooth states |
-| `DFT.Continuum.Line.GroundState.Neumann.Pos` | 820 | Ground-state densities with Neumann walls are positive on `[0, 1]` |
-| `DFT.Continuum.Line.GroundState.Neumann.Pot` | 276 | Neumann walls and `H⁻¹` potentials: one particle, the form bound |
-| `DFT.Continuum.Line.GroundState.Neumann.Rep` | 505 | Local `N`-representability with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Series` | 419 | Cosine series and the kinetic energy with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.SizeBounds` | 214 | Estimates for the Hohenberg–Kohn theorem with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Suff` | 259 | Sufficiency: `v`-representability from local `N`-representability |
-| `DFT.Continuum.Line.GroundState.Neumann.Ucp` | 357 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
-| `DFT.Continuum.Line.GroundState.Neumann.Weak` | 166 | The `N`-particle state space with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Young` | 187 | The fermionic chamber state with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Basis` | 242 | The cosine basis: Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Chain` | 180 | The chain rule with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Cpt` | 162 | The ground-state energy and the converse of Hellmann–Feynman |
+| `DFT.Continuum.Line.GroundState.Neumann.Dens` | 360 | `√ρ ∈ H¹` for Neumann states |
+| `DFT.Continuum.Line.GroundState.Neumann.DensD` | 261 | The derivative of a marginal |
+| `DFT.Continuum.Line.GroundState.Neumann.EL` | 262 | The Euler–Lagrange equation with Neumann walls and `H⁻¹` potentials |
+| `DFT.Continuum.Line.GroundState.Neumann.Fer` | 204 | Unique continuation for fermionic Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.GroundState.Neumann.GS` | 528 | Neumann walls and `H⁻¹` potentials: one-particle ground states |
+| `DFT.Continuum.Line.GroundState.Neumann.Half` | 82 | Fermionic Neumann states restricted to the chamber |
+| `DFT.Continuum.Line.GroundState.Neumann.ND` | 291 | Nondegeneracy of Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.GroundState.Neumann.NGS` | 345 | `N` particles with Neumann walls in an `H⁻¹` potential |
+| `DFT.Continuum.Line.GroundState.Neumann.PairSmooth` | 659 | The pair-density term for smooth states |
+| `DFT.Continuum.Line.GroundState.Neumann.Pos` | 822 | Ground-state densities with Neumann walls are positive on `[0, 1]` |
+| `DFT.Continuum.Line.GroundState.Neumann.Pot` | 278 | Neumann walls and `H⁻¹` potentials: one particle, the form bound |
+| `DFT.Continuum.Line.GroundState.Neumann.Rep` | 507 | Local `N`-representability with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Series` | 421 | Cosine series and the kinetic energy with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.SizeBounds` | 216 | Estimates for the Hohenberg–Kohn theorem with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Suff` | 261 | Sufficiency: `v`-representability from local `N`-representability |
+| `DFT.Continuum.Line.GroundState.Neumann.Ucp` | 359 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
+| `DFT.Continuum.Line.GroundState.Neumann.Weak` | 168 | The `N`-particle state space with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Young` | 189 | The fermionic chamber state with Neumann walls |
 
 ### `DFT/Continuum/Line/GroundState/Neumann/Orbitals/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Free` | 438 | Non-interacting ground states with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Slater` | 251 | Slater determinants and product states of `H¹` orbitals (Neumann walls) |
-| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Slices` | 304 | Slices of smooth states with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Spec` | 227 | Neumann orbitals for `H⁻¹` potentials |
+| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Free` | 440 | Non-interacting ground states with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Slater` | 253 | Slater determinants and product states of `H¹` orbitals (Neumann walls) |
+| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Slices` | 306 | Slices of smooth states with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Spec` | 229 | Neumann orbitals for `H⁻¹` potentials |
 
 ### `DFT/Continuum/Line/GroundState/Regularity/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Regularity.DensC1` | 152 | Interacting ground-state densities have a `C¹` profile, and are meagre |
-| `DFT.Continuum.Line.GroundState.Regularity.DensSeries` | 374 | The density profile of a coefficient sequence |
-| `DFT.Continuum.Line.GroundState.Regularity.H2` | 111 | `H²` regularity of fermionic ground states, in sine coefficients |
-| `DFT.Continuum.Line.GroundState.Regularity.H2Bos` | 218 | Bosons: `H²` regularity, `C¹` densities, meagreness |
-| `DFT.Continuum.Line.GroundState.Regularity.Kink` | 164 | A kinked density is not `v`-representable, for any number of particles |
-| `DFT.Continuum.Line.GroundState.Regularity.Positive` | 508 | Interacting ground-state densities are positive |
+| `DFT.Continuum.Line.GroundState.Regularity.DensC1` | 154 | Interacting ground-state densities have a `C¹` profile, and are meagre |
+| `DFT.Continuum.Line.GroundState.Regularity.DensSeries` | 376 | The density profile of a coefficient sequence |
+| `DFT.Continuum.Line.GroundState.Regularity.H2` | 113 | `H²` regularity of fermionic ground states, in sine coefficients |
+| `DFT.Continuum.Line.GroundState.Regularity.H2Bos` | 220 | Bosons: `H²` regularity, `C¹` densities, meagreness |
+| `DFT.Continuum.Line.GroundState.Regularity.Kink` | 166 | A kinked density is not `v`-representable, for any number of particles |
+| `DFT.Continuum.Line.GroundState.Regularity.Positive` | 510 | Interacting ground-state densities are positive |
 
 ### `DFT/Continuum/Line/GroundState/Sine/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Sine.Coeff` | 216 | States of `N` particles in the sine basis |
-| `DFT.Continuum.Line.GroundState.Sine.Cont` | 166 | Continuous potentials act boundedly on coefficient sequences |
+| `DFT.Continuum.Line.GroundState.Sine.Coeff` | 218 | States of `N` particles in the sine basis |
+| `DFT.Continuum.Line.GroundState.Sine.Cont` | 168 | Continuous potentials act boundedly on coefficient sequences |
 | `DFT.Continuum.Line.GroundState.Sine.Cube` | 88 | The sine basis of the cube |
-| `DFT.Continuum.Line.GroundState.Sine.Exists` | 79 | Energies and norms in sine coefficients |
-| `DFT.Continuum.Line.GroundState.Sine.Form` | 228 | The potential acting on coefficient sequences |
-| `DFT.Continuum.Line.GroundState.Sine.Kernel` | 34 | The potential in the sine basis |
-| `DFT.Continuum.Line.GroundState.Sine.Min` | 335 | A minimiser in coefficient space |
+| `DFT.Continuum.Line.GroundState.Sine.Exists` | 81 | Energies and norms in sine coefficients |
+| `DFT.Continuum.Line.GroundState.Sine.Form` | 230 | The potential acting on coefficient sequences |
+| `DFT.Continuum.Line.GroundState.Sine.Kernel` | 36 | The potential in the sine basis |
+| `DFT.Continuum.Line.GroundState.Sine.Min` | 337 | A minimiser in coefficient space |
 | `DFT.Continuum.Line.GroundState.Sine.OneD` | 227 | The sine basis of `L²(0, 1)` |
 
 ### `DFT/Continuum/Line/GroundState/Spectral/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Spectral.Orbitals` | 89 | Orthonormal eigenfunctions and the one-particle bound in the box |
+| `DFT.Continuum.Line.GroundState.Spectral.Orbitals` | 91 | Orthonormal eigenfunctions and the one-particle bound in the box |
 
 ### `DFT/Continuum/Line/GroundState/Symmetry/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Symmetry.HardCore` | 140 | Girardeau's map |
-| `DFT.Continuum.Line.GroundState.Symmetry.SpinBridge` | 128 | Spin operators and linear maps |
-| `DFT.Continuum.Line.GroundState.Symmetry.SpinStates` | 75 | Spin sectors of `N` spin-½ particles |
-| `DFT.Continuum.Line.GroundState.Symmetry.SpinWeak` | 515 | Spin-orbital states of finite kinetic energy |
-| `DFT.Continuum.Line.GroundState.Symmetry.Young` | 164 | States of mixed exchange symmetry |
-| `DFT.Continuum.Line.GroundState.Symmetry.YoungStrong` | 285 | Mixed symmetry: the ordered region and collisions |
+| `DFT.Continuum.Line.GroundState.Symmetry.HardCore` | 142 | Girardeau's map |
+| `DFT.Continuum.Line.GroundState.Symmetry.SpinBridge` | 130 | Spin operators and linear maps |
+| `DFT.Continuum.Line.GroundState.Symmetry.SpinStates` | 77 | Spin sectors of `N` spin-½ particles |
+| `DFT.Continuum.Line.GroundState.Symmetry.SpinWeak` | 517 | Spin-orbital states of finite kinetic energy |
+| `DFT.Continuum.Line.GroundState.Symmetry.Young` | 166 | States of mixed exchange symmetry |
+| `DFT.Continuum.Line.GroundState.Symmetry.YoungStrong` | 287 | Mixed symmetry: the ordered region and collisions |
 
 ### `DFT/Continuum/Line/GroundState/UCP/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.UCP.AbsW` | 207 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
-| `DFT.Continuum.Line.GroundState.UCP.Chain` | 222 | The chain rule in `H¹₀` |
-| `DFT.Continuum.Line.GroundState.UCP.CollisionTrace` | 194 | Coordinate collision traces for weak Dirichlet states |
-| `DFT.Continuum.Line.GroundState.UCP.Cut` | 66 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
-| `DFT.Continuum.Line.GroundState.UCP.H1Approx` | 151 | Approximation of `H¹₀` states by `C²` states |
-| `DFT.Continuum.Line.GroundState.UCP.HalfSpace` | 439 | Restricting `H¹₀` functions to a half-space |
-| `DFT.Continuum.Line.GroundState.UCP.Invariant` | 453 | Translation-invariant sets are null or conull |
-| `DFT.Continuum.Line.GroundState.UCP.LogEst` | 352 | The logarithmic estimate for nonnegative ground states |
-| `DFT.Continuum.Line.GroundState.UCP.Translate` | 167 | Translations of weakly differentiable functions |
-| `DFT.Continuum.Line.GroundState.UCP.ZeroSet` | 568 | The zero set of a nonnegative ground state is translation invariant |
+| `DFT.Continuum.Line.GroundState.UCP.AbsW` | 209 | `\|Φ\|` in `H¹₀` and the first Perron–Frobenius step |
+| `DFT.Continuum.Line.GroundState.UCP.Chain` | 224 | The chain rule in `H¹₀` |
+| `DFT.Continuum.Line.GroundState.UCP.CollisionTrace` | 196 | Coordinate collision traces for weak Dirichlet states |
+| `DFT.Continuum.Line.GroundState.UCP.Cut` | 68 | Restricting `H¹₀` functions to `{xᵢ < t₀}` |
+| `DFT.Continuum.Line.GroundState.UCP.H1Approx` | 153 | Approximation of `H¹₀` states by `C²` states |
+| `DFT.Continuum.Line.GroundState.UCP.HalfSpace` | 441 | Restricting `H¹₀` functions to a half-space |
+| `DFT.Continuum.Line.GroundState.UCP.Invariant` | 455 | Translation-invariant sets are null or conull |
+| `DFT.Continuum.Line.GroundState.UCP.LogEst` | 354 | The logarithmic estimate for nonnegative ground states |
+| `DFT.Continuum.Line.GroundState.UCP.Translate` | 169 | Translations of weakly differentiable functions |
+| `DFT.Continuum.Line.GroundState.UCP.ZeroSet` | 570 | The zero set of a nonnegative ground state is translation invariant |
 
 ### `DFT/Continuum/Torus/TimeDependent/Current/Ring/`
 
@@ -1140,13 +1140,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.Bridge.FrustratedSquare` | 283 | Generic Hohenberg–Kohn on the square with one negative bond |
-| `DFT.Lattice.Bridge.FrustratedSquareCertificates` | 659 | The square with one negative bond: exact leading-coefficient certificates |
-| `DFT.Lattice.Bridge.Hubbard` | 117 | Bridge: the hand-typed Hubbard matrices are the general two-species Hamiltonian |
-| `DFT.Lattice.Bridge.Square` | 281 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
-| `DFT.Lattice.Bridge.SquareHopping` | 263 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
-| `DFT.Lattice.Bridge.Triangle` | 57 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
-| `DFT.Lattice.Bridge.TwoElectron` | 132 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
+| `DFT.Lattice.Bridge.FrustratedSquare` | 285 | Generic Hohenberg–Kohn on the square with one negative bond |
+| `DFT.Lattice.Bridge.FrustratedSquareCertificates` | 661 | The square with one negative bond: exact leading-coefficient certificates |
+| `DFT.Lattice.Bridge.Hubbard` | 119 | Bridge: the hand-typed Hubbard matrices are the general two-species Hamiltonian |
+| `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
+| `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
+| `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
+| `DFT.Lattice.Bridge.TwoElectron` | 134 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
 
 ### `DFT/Lattice/Degeneracy/`
 
@@ -1155,38 +1155,38 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Degeneracy.Cuboctahedron` | 213 | Two spinless fermions on the cuboctahedron |
 | `DFT.Lattice.Degeneracy.CuboctahedronOrbitals` | 118 | Single-particle spectrum of the cuboctahedral graph Laplacian |
 | `DFT.Lattice.Degeneracy.FourSites` | 184 | Four sites with complex hopping |
-| `DFT.Lattice.Degeneracy.Triangle` | 114 | Ensemble-only densities on the two-fermion triangle |
+| `DFT.Lattice.Degeneracy.Triangle` | 116 | Ensemble-only densities on the two-fermion triangle |
 
 ### `DFT/Lattice/Fermions/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.Fermions.CauchyBinet` | 78 | Cauchy–Binet for Slater determinants |
-| `DFT.Lattice.Fermions.FirstQuantization` | 198 | Powers of the many-body Hamiltonian via first quantisation |
-| `DFT.Lattice.Fermions.FockBridge` | 172 | The lattice second quantization is the Fock-space one |
-| `DFT.Lattice.Fermions.SecondQuantization` | 368 | Second quantisation via determinants |
+| `DFT.Lattice.Fermions.CauchyBinet` | 80 | Cauchy–Binet for Slater determinants |
+| `DFT.Lattice.Fermions.FirstQuantization` | 200 | Powers of the many-body Hamiltonian via first quantisation |
+| `DFT.Lattice.Fermions.FockBridge` | 174 | The lattice second quantization is the Fock-space one |
+| `DFT.Lattice.Fermions.SecondQuantization` | 370 | Second quantisation via determinants |
 
 ### `DFT/Lattice/GenericHK/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.GenericHK.Codimension` | 89 | Non-uv densities of spinless lattice fermions have codimension at least two |
-| `DFT.Lattice.GenericHK.Main` | 231 | Generic Hohenberg–Kohn theorem for spinless lattice fermions |
-| `DFT.Lattice.GenericHK.ShortestPathSign` | 269 | Generic HK when all shortest paths between two sites have hopping products of one sign |
-| `DFT.Lattice.GenericHK.SignGauge` | 291 | Orbital sign changes: hopping signs up to gauge |
+| `DFT.Lattice.GenericHK.Codimension` | 91 | Non-uv densities of spinless lattice fermions have codimension at least two |
+| `DFT.Lattice.GenericHK.Main` | 233 | Generic Hohenberg–Kohn theorem for spinless lattice fermions |
+| `DFT.Lattice.GenericHK.ShortestPathSign` | 271 | Generic HK when all shortest paths between two sites have hopping products of one sign |
+| `DFT.Lattice.GenericHK.SignGauge` | 293 | Orbital sign changes: hopping signs up to gauge |
 
 ### `DFT/Lattice/Genericity/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.Genericity.Codimension` | 402 | Non-uniquely v-representable densities have codimension at least two |
-| `DFT.Lattice.Genericity.Eliminate` | 331 | Generic avoidance of a polynomial condition on gapped ground states |
-| `DFT.Lattice.Genericity.GapLipschitz` | 318 | Spectral gaps of non-degenerate ground states and Lipschitz densities |
-| `DFT.Lattice.Genericity.Krylov` | 199 | The Krylov criterion and generic Hohenberg–Kohn (topological version) |
-| `DFT.Lattice.Genericity.NullSets` | 147 | Zero sets of polynomials are null; generic Hohenberg–Kohn (measure version) |
-| `DFT.Lattice.Genericity.SquareCertificate` | 169 | Two fermions on the square: (H*) by exact computation |
-| `DFT.Lattice.Genericity.SquarePlane` | 523 | The plane of the two-fermion square, without a gap |
-| `DFT.Lattice.Genericity.SquareSectors` | 573 | Ground states and exceptional potentials of the two-fermion square |
+| `DFT.Lattice.Genericity.Codimension` | 404 | Non-uniquely v-representable densities have codimension at least two |
+| `DFT.Lattice.Genericity.Eliminate` | 333 | Generic avoidance of a polynomial condition on gapped ground states |
+| `DFT.Lattice.Genericity.GapLipschitz` | 320 | Spectral gaps of non-degenerate ground states and Lipschitz densities |
+| `DFT.Lattice.Genericity.Krylov` | 201 | The Krylov criterion and generic Hohenberg–Kohn (topological version) |
+| `DFT.Lattice.Genericity.NullSets` | 149 | Zero sets of polynomials are null; generic Hohenberg–Kohn (measure version) |
+| `DFT.Lattice.Genericity.SquareCertificate` | 171 | Two fermions on the square: (H*) by exact computation |
+| `DFT.Lattice.Genericity.SquarePlane` | 525 | The plane of the two-fermion square, without a gap |
+| `DFT.Lattice.Genericity.SquareSectors` | 575 | Ground states and exceptional potentials of the two-fermion square |
 
 ### `DFT/Lattice/HK/`
 
@@ -1202,82 +1202,82 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.KohnSham.Aufbau` | 191 | The aufbau principle for non-interacting lattice fermions |
-| `DFT.Lattice.KohnSham.Duality` | 199 | Lieb's functional and convex duality |
-| `DFT.Lattice.KohnSham.Existence` | 41 | Existence of Kohn–Sham potentials for lattice fermions |
-| `DFT.Lattice.KohnSham.Hypersimplex` | 261 | Interior densities are strictly positive mixtures of configurations |
-| `DFT.Lattice.KohnSham.MyksodaEnsemble` | 60 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
-| `DFT.Lattice.KohnSham.RegularizedKS` | 216 | The regularised Kohn–Sham iteration on a lattice |
-| `DFT.Lattice.KohnSham.Representability` | 112 | Ensemble v-representability |
-| `DFT.Lattice.KohnSham.Uniqueness` | 45 | Generic uniqueness of the Kohn–Sham potential |
+| `DFT.Lattice.KohnSham.Aufbau` | 193 | The aufbau principle for non-interacting lattice fermions |
+| `DFT.Lattice.KohnSham.Duality` | 201 | Lieb's functional and convex duality |
+| `DFT.Lattice.KohnSham.Existence` | 43 | Existence of Kohn–Sham potentials for lattice fermions |
+| `DFT.Lattice.KohnSham.Hypersimplex` | 263 | Interior densities are strictly positive mixtures of configurations |
+| `DFT.Lattice.KohnSham.MyksodaEnsemble` | 62 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
+| `DFT.Lattice.KohnSham.RegularizedKS` | 218 | The regularised Kohn–Sham iteration on a lattice |
+| `DFT.Lattice.KohnSham.Representability` | 114 | Ensemble v-representability |
+| `DFT.Lattice.KohnSham.Uniqueness` | 47 | Generic uniqueness of the Kohn–Sham potential |
 
 ### `DFT/Lattice/PathSum/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.PathSum.Assignment` | 224 | Optimal particle assignments |
-| `DFT.Lattice.PathSum.FreeFermions` | 310 | Leading coefficients of free fermions |
-| `DFT.Lattice.PathSum.Resonance` | 350 | The resonance argument |
-| `DFT.Lattice.PathSum.ResonantPoint` | 364 | Construction of the resonant point |
-| `DFT.Lattice.PathSum.RouteSums` | 132 | Explicit single-particle route sums |
+| `DFT.Lattice.PathSum.Assignment` | 226 | Optimal particle assignments |
+| `DFT.Lattice.PathSum.FreeFermions` | 312 | Leading coefficients of free fermions |
+| `DFT.Lattice.PathSum.Resonance` | 352 | The resonance argument |
+| `DFT.Lattice.PathSum.ResonantPoint` | 366 | Construction of the resonant point |
+| `DFT.Lattice.PathSum.RouteSums` | 134 | Explicit single-particle route sums |
 
 ### `DFT/Lattice/RDMFT/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.RDMFT.Basic` | 130 | Density-matrix functional theory on a lattice |
-| `DFT.Lattice.RDMFT.Coleman` | 120 | Coleman's theorem |
-| `DFT.Lattice.RDMFT.Counting` | 152 | Universal failure of the RDMFT Hohenberg–Kohn theorem by dimension counting |
-| `DFT.Lattice.RDMFT.DensityRep` | 133 | N-representability of the density |
-| `DFT.Lattice.RDMFT.FockRDM` | 79 | The lattice one-body reduced density matrix is `⟨Ψ, c_i† c_j Ψ⟩` |
-| `DFT.Lattice.RDMFT.Generic` | 123 | Interacting ground states are generically not Slater determinants (conditional) |
-| `DFT.Lattice.RDMFT.KohnSham` | 472 | No Kohn–Sham scheme for RDMFT |
-| `DFT.Lattice.RDMFT.Scope` | 206 | RDMFT as a scope |
-| `DFT.Lattice.RDMFT.Stabilizer` | 151 | The one-body stabilizer decides the RDMFT Hohenberg–Kohn theorem |
-| `DFT.Lattice.RDMFT.Witness` | 251 | An unconditional instance: two fermions on four sites with pair hopping |
+| `DFT.Lattice.RDMFT.Basic` | 132 | Density-matrix functional theory on a lattice |
+| `DFT.Lattice.RDMFT.Coleman` | 122 | Coleman's theorem |
+| `DFT.Lattice.RDMFT.Counting` | 154 | Universal failure of the RDMFT Hohenberg–Kohn theorem by dimension counting |
+| `DFT.Lattice.RDMFT.DensityRep` | 135 | N-representability of the density |
+| `DFT.Lattice.RDMFT.FockRDM` | 81 | The lattice one-body reduced density matrix is `⟨Ψ, c_i† c_j Ψ⟩` |
+| `DFT.Lattice.RDMFT.Generic` | 125 | Interacting ground states are generically not Slater determinants (conditional) |
+| `DFT.Lattice.RDMFT.KohnSham` | 474 | No Kohn–Sham scheme for RDMFT |
+| `DFT.Lattice.RDMFT.Scope` | 208 | RDMFT as a scope |
+| `DFT.Lattice.RDMFT.Stabilizer` | 153 | The one-body stabilizer decides the RDMFT Hohenberg–Kohn theorem |
+| `DFT.Lattice.RDMFT.Witness` | 253 | An unconditional instance: two fermions on four sites with pair hopping |
 
 ### `DFT/Lattice/Spin/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.Spin.Field` | 140 | Spin-DFT language: scalar potential and magnetic field |
-| `DFT.Lattice.Spin.FockBridge` | 173 | The spin bridge |
-| `DFT.Lattice.Spin.HubbardCertificates` | 563 | Total-density Hohenberg–Kohn for small Hubbard models (exact certificates) |
-| `DFT.Lattice.Spin.KronSum` | 194 | Strong-potential coefficients of a Kronecker sum |
-| `DFT.Lattice.Spin.Resolved` | 154 | The spin-resolved generic Hohenberg–Kohn theorem |
-| `DFT.Lattice.Spin.Symmetric` | 190 | Generic Hohenberg–Kohn with a symmetry |
+| `DFT.Lattice.Spin.Field` | 142 | Spin-DFT language: scalar potential and magnetic field |
+| `DFT.Lattice.Spin.FockBridge` | 175 | The spin bridge |
+| `DFT.Lattice.Spin.HubbardCertificates` | 565 | Total-density Hohenberg–Kohn for small Hubbard models (exact certificates) |
+| `DFT.Lattice.Spin.KronSum` | 196 | Strong-potential coefficients of a Kronecker sum |
+| `DFT.Lattice.Spin.Resolved` | 156 | The spin-resolved generic Hohenberg–Kohn theorem |
+| `DFT.Lattice.Spin.Symmetric` | 192 | Generic Hohenberg–Kohn with a symmetry |
 
 ### `DFT/Lattice/StrongPotential/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.StrongPotential.LeadingCoefficient` | 230 | Strong-potential limit: the interaction drops out of the leading coefficient |
-| `DFT.Lattice.StrongPotential.PowerSums` | 319 | Leading coefficients as power sums |
-| `DFT.Lattice.StrongPotential.Resolvent` | 140 | Explicit divided-difference coefficients |
-| `DFT.Lattice.StrongPotential.TopTable` | 120 | Leading coefficients from a finite table |
+| `DFT.Lattice.StrongPotential.LeadingCoefficient` | 232 | Strong-potential limit: the interaction drops out of the leading coefficient |
+| `DFT.Lattice.StrongPotential.PowerSums` | 321 | Leading coefficients as power sums |
+| `DFT.Lattice.StrongPotential.Resolvent` | 142 | Explicit divided-difference coefficients |
+| `DFT.Lattice.StrongPotential.TopTable` | 122 | Leading coefficients from a finite table |
 
 ### `DFT/Lattice/TDDFT/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Lattice.TDDFT.Counterexample` | 184 | Counterexample to Theorem 2 of Farzanehpour–Tokatly |
-| `DFT.Lattice.TDDFT.Dimer` | 235 | A reality check: one particle on two sites |
-| `DFT.Lattice.TDDFT.Dynamics` | 295 | Lattice quantum dynamics: continuity and force balance |
-| `DFT.Lattice.TDDFT.Ensemble` | 371 | Ensembles in lattice TDDFT (purification) |
-| `DFT.Lattice.TDDFT.EnsemblePure` | 390 | Ground-state ensembles of a generic Hamiltonian are pure |
-| `DFT.Lattice.TDDFT.Excited` | 57 | Excited states outside the exceptional set |
-| `DFT.Lattice.TDDFT.Existence` | 413 | Existence and uniqueness of lattice TDDFT (Farzanehpour–Tokatly Theorem 1) |
-| `DFT.Lattice.TDDFT.ForceBalance` | 310 | The force-balance matrix of lattice TDDFT at a ground state |
-| `DFT.Lattice.TDDFT.Frozen` | 214 | Frozen densities: a total failure of TDDFT uniqueness |
-| `DFT.Lattice.TDDFT.FrozenPair` | 114 | Frozen densities for complex eigenstates |
-| `DFT.Lattice.TDDFT.FrozenUnique` | 160 | Uniqueness for the linear Schrödinger equation; frozen densities never change |
-| `DFT.Lattice.TDDFT.Global` | 509 | Lattice TDDFT: continuation in time (blow-up alternative) |
-| `DFT.Lattice.TDDFT.GroundStart` | 125 | Lattice TDDFT starting from a ground state |
-| `DFT.Lattice.TDDFT.KohnSham` | 196 | Time-dependent Kohn–Sham on the lattice (van Leeuwen's theorem) |
-| `DFT.Lattice.TDDFT.Prop9General` | 161 | The force-balance counterexample in its general and normalized forms |
-| `DFT.Lattice.TDDFT.SharedGround` | 253 | Shared ground states lie outside Ω; the density determines the potential |
-| `DFT.Lattice.TDDFT.Spin` | 483 | Spin-resolved lattice TDDFT |
-| `DFT.Lattice.TDDFT.TwoElectron` | 71 | One up and one down electron: total-density HK for every potential |
+| `DFT.Lattice.TDDFT.Counterexample` | 186 | Counterexample to Theorem 2 of Farzanehpour–Tokatly |
+| `DFT.Lattice.TDDFT.Dimer` | 233 | A reality check: one particle on two sites |
+| `DFT.Lattice.TDDFT.Dynamics` | 297 | Lattice quantum dynamics: continuity and force balance |
+| `DFT.Lattice.TDDFT.Ensemble` | 373 | Ensembles in lattice TDDFT (purification) |
+| `DFT.Lattice.TDDFT.EnsemblePure` | 392 | Ground-state ensembles of a generic Hamiltonian are pure |
+| `DFT.Lattice.TDDFT.Excited` | 59 | Excited states outside the exceptional set |
+| `DFT.Lattice.TDDFT.Existence` | 415 | Existence and uniqueness of lattice TDDFT (Farzanehpour–Tokatly Theorem 1) |
+| `DFT.Lattice.TDDFT.ForceBalance` | 312 | The force-balance matrix of lattice TDDFT at a ground state |
+| `DFT.Lattice.TDDFT.Frozen` | 216 | Frozen densities: a total failure of TDDFT uniqueness |
+| `DFT.Lattice.TDDFT.FrozenPair` | 116 | Frozen densities for complex eigenstates |
+| `DFT.Lattice.TDDFT.FrozenUnique` | 162 | Uniqueness for the linear Schrödinger equation; frozen densities never change |
+| `DFT.Lattice.TDDFT.Global` | 511 | Lattice TDDFT: continuation in time (blow-up alternative) |
+| `DFT.Lattice.TDDFT.GroundStart` | 127 | Lattice TDDFT starting from a ground state |
+| `DFT.Lattice.TDDFT.KohnSham` | 198 | Time-dependent Kohn–Sham on the lattice (van Leeuwen's theorem) |
+| `DFT.Lattice.TDDFT.Prop9General` | 163 | The force-balance counterexample in its general and normalized forms |
+| `DFT.Lattice.TDDFT.SharedGround` | 255 | Shared ground states lie outside Ω; the density determines the potential |
+| `DFT.Lattice.TDDFT.Spin` | 485 | Spin-resolved lattice TDDFT |
+| `DFT.Lattice.TDDFT.TwoElectron` | 73 | One up and one down electron: total-density HK for every potential |
 
 ### `DFT/Scope/`
 
@@ -1297,4 +1297,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 178651 lines of Lean.
+Total: 179065 lines of Lean.

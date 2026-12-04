@@ -26,6 +26,8 @@ walls (which `g` cannot see, since `g(0) = g(1) = 0`).
   `ν' - ν` is such a gauge term.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

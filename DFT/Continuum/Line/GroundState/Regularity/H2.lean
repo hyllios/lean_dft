@@ -23,6 +23,8 @@ the ground state is in `H²` with Dirichlet conditions, with no smoothness of `v
 * **`summable_lam_sq`**: `Σ_m λ_m² c_m² < ∞`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

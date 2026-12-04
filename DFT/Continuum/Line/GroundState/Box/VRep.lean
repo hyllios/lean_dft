@@ -40,6 +40,8 @@ unbounded, so it is not `v`-representable (`quartDens_not_vrep`).
 * `quartDens_not_vrep`: the example.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Box

@@ -25,13 +25,15 @@ that the exceptional sets of the generic Hohenberg–Kohn theorem, of the densit
 `ground_mem_omega_square_nonvacuous`): the general theorems are not vacuous there.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.Spin DFT.Lattice.StrongPotential DFT.Lattice.TDDFT
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Bridge
 
 open Matrix
 
-namespace Bridge.Square
+namespace Square
 
 /-! ### The square and its basis -/
 
@@ -276,6 +278,6 @@ theorem ground_mem_omega_square_nonvacuous : (∃ Z : Set (Fin 4 → ℝ), IsClo
   ⟨generic_ground_mem_omega sqG_connected (fun _ _ => rfl) (s := 1) (fun _ _ _ => by norm_num)
     (by norm_num) (by norm_num) _, _, _, ground_not_mem_omega_H0Fw⟩
 
-end Bridge.Square
+end Square
 
-end DFT
+end DFT.Lattice.Bridge

@@ -14,7 +14,7 @@ A complex `M × M` matrix `γ` is the one-body reduced density matrix of an `N`-
 and only if it is Hermitian, `0 ≤ γ ≤ 1` and `tr γ = N`. Necessity is the Pauli principle
 (`QM.ManyBody.rdm1Ens_posSemidef`, `QM.ManyBody.one_sub_rdm1Ens_posSemidef`). For sufficiency,
 diagonalize `γ = W diag(λ) W†`. The eigenvalues lie in the hypersimplex, so
-`λ = Σ_s μ_s occ(s)` (`DFT.hypersimplex_mixture`). The configurations `|s⟩` with weights `μ_s`
+`λ = Σ_s μ_s occ(s)` (`DFT.Lattice.KohnSham.hypersimplex_mixture`). The configurations `|s⟩` with weights `μ_s`
 have the one-body matrix `diag(λ)`, and the mode rotation `U(W̄)` turns it into `γ`
 (`QM.ManyBody.rdm1_modeRotOp`).
 
@@ -22,6 +22,8 @@ have the one-body matrix `diag(λ)`, and the mode rotation `U(W̄)` turns it int
 
 * `coleman`: **Coleman's theorem**, the ensemble `N`-representability of the one-body matrix.
 -/
+
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
 
 open QM.Finite QM.ManyBody
 

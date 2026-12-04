@@ -21,9 +21,11 @@ condition on the hopping enters; `d` is any function with `d c = 0` that grows b
 the nonzero off-diagonal entries.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.StrongPotential
 
 section
 
@@ -117,4 +119,4 @@ theorem krylovPoly_ne_zero_of_table {n : ℕ} (e : Fin n ≃ C) {A : Matrix C C 
 
 end
 
-end DFT
+end DFT.Lattice.StrongPotential

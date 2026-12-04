@@ -37,9 +37,11 @@ as, at one parameter point, there is an orthonormal eigenbasis `v_j` with distin
 * `elimPoly_ne_zero_of_eigenbasis`: **a witness criterion for `R_u ≠ 0`**.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 section
 
@@ -328,4 +330,4 @@ end Witness
 
 end
 
-end DFT
+end DFT.Lattice.Genericity

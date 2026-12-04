@@ -16,9 +16,11 @@ between two sites have hopping products of one sign (`ShortestPathSigned`,
 potential has `DExp ≠ 0` (`exists_DExp_ne_of_Lval`: the same from nonzero partner route sums).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.PathSum
 
 section
 
@@ -361,4 +363,4 @@ theorem exists_DExp_ne {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Co
 
 end
 
-end DFT
+end DFT.Lattice.PathSum

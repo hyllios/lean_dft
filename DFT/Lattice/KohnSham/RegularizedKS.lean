@@ -27,11 +27,13 @@ Main results:
 * `lattice_myksoda_exists`: the iteration is well defined from any starting point.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
 open Filter Topology RealInnerProductSpace Matrix
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 variable {C V : Type*} [Fintype C] [DecidableEq C] [Fintype V] [Nonempty C]
 
@@ -213,4 +215,4 @@ theorem lattice_myksoda_exists (hε : 0 < ε) (hH0' : H0'.IsSymm) (v x0 : Euclid
         (liebE_lsc hH0' n) hε w c)
     v x0
 
-end DFT
+end DFT.Lattice.KohnSham

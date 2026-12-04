@@ -18,6 +18,8 @@ import DFT.Continuum.Line.GroundState.Core.Basic
   near-collision set `NearS η` is measurable.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

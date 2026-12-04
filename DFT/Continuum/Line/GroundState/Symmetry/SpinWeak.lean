@@ -24,6 +24,8 @@ symmetry).
   `Line/GroundState/Applications/LiebMattisTotalW`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

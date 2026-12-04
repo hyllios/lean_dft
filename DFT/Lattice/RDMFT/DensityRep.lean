@@ -14,7 +14,7 @@ For spinless fermions on `M` modes the densities of `N`-particle states are exac
 `0 ≤ ρ_i ≤ 1` and `Σ_i ρ_i = N`, for pure states as well as for ensembles. Necessity is the Pauli
 principle in the form `0 ≤ γ ≤ 1` (`QM.ManyBody.rdm1Ens_posSemidef`,
 `QM.ManyBody.one_sub_rdm1Ens_posSemidef`). Sufficiency comes from the vertex description of the
-hypersimplex (`DFT.hypersimplex_mixture`): if `ρ = Σ_s μ_s occ(s)`, the state `Σ_s √μ_s |s⟩` has
+hypersimplex (`DFT.Lattice.KohnSham.hypersimplex_mixture`): if `ρ = Σ_s μ_s occ(s)`, the state `Σ_s √μ_s |s⟩` has
 density `ρ`, because `c_i† c_i` is diagonal on configurations.
 
 ## Main results
@@ -27,6 +27,8 @@ density `ρ`, because `c_i† c_i` is diagonal on configurations.
 * `density_nrep_nonneg`: the state can be chosen with nonnegative real coefficients on
   configurations.
 -/
+
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
 
 open QM.Finite QM.ManyBody
 

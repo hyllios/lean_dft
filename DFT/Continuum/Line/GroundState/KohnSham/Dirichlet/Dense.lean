@@ -31,6 +31,8 @@ ground state of `v`, which is unique, so the densities converge.
 * **`ks_dense`**: Kohn–Sham `v`-representable densities are dense among `N`-representable ones.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

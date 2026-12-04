@@ -27,6 +27,8 @@ the `2M` spin modes, ordered with all spin-up modes first (`QM.ManyBody.Spin`). 
   `hamN (H0S G t (hubbard U)) occS v` are restrictions of second-quantized Hamiltonians.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
 namespace DFT.Lattice.Spin

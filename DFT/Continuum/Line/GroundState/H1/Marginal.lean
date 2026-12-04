@@ -31,6 +31,8 @@ measure-potential and the Neumann developments.
   extends to `L¹` weights.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

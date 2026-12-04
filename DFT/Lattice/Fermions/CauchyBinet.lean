@@ -17,9 +17,11 @@ import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
   orthonormal.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Fermions
 
 open Matrix
 
@@ -75,4 +77,4 @@ theorem slater_orthonormal {φ : Fin M → Fin M → ℝ}
   rw [this, ← amp_tau_eq]
   rfl
 
-end DFT
+end DFT.Lattice.Fermions

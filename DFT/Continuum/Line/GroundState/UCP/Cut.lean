@@ -16,6 +16,8 @@ A weakly differentiable `F` restricts to the half-space `{xᵢ < t₀}` with wea
 * **`isWD_cut`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

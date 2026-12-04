@@ -33,9 +33,11 @@ that projector is written as a sum of rank-one terms.
   ground-state ensemble is pure, and every decomposition of it has the same Kohn–Sham potential.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology MeasureTheory
 
@@ -387,4 +389,4 @@ theorem td_kohn_sham_ensemble_pure [NeZero M] [Nonempty (Conf M N)] {G : SimpleG
     huniq φ' vs' (fun k => (h0' k).trans (congrArg (fun x => (x, (0 : Conf M N → ℝ))) (hbα k)))
       h'⟩
 
-end DFT
+end DFT.Lattice.TDDFT

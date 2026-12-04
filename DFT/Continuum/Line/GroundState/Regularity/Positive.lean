@@ -29,6 +29,8 @@ positive measure, contradicting unique continuation.
   `N`-representable but not `v`-representable, for any `N`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

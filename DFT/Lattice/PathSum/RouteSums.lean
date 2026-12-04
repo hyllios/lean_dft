@@ -13,9 +13,11 @@ Layer-recursive route sums `Gr`, `alphaExp` (defined for every potential), with
 `alphaRep_eq_alphaExp` and the explicit Slater-type sum `DExp` (`D_eq_DExp`).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.PathSum
 
 section
 
@@ -129,4 +131,4 @@ theorem D_eq_DExp {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connect
 
 end
 
-end DFT
+end DFT.Lattice.PathSum

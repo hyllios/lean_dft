@@ -21,6 +21,8 @@ with energy `0`. Its square has kinks at `⅓` and `⅔`.
   (ensemble) `v`-representable with continuous potentials.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

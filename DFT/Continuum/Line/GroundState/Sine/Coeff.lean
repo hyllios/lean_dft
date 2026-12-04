@@ -24,6 +24,8 @@ Parseval for the pair `(-Δφ, φ)`. Relabelling the particles relabels the coef
 * `cf_pm`: the coefficients of a state of exchange symmetry `τ`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Sine

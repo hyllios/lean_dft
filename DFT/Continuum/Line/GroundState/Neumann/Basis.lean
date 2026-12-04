@@ -21,6 +21,8 @@ the role the sines play for Dirichlet walls.
   functions; `eC`, `eC_complete`, `bC`, **`parsevalCW`**: Parseval for `L²` functions on the cube.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

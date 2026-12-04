@@ -18,7 +18,7 @@ import DFT.Lattice.HK.Basic
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.HK
 
 section
 
@@ -141,4 +141,4 @@ theorem persist_of_gap {H0 : Matrix C C ℝ} (hH0 : H0.IsSymm) {n : V → C → 
 
 end
 
-end DFT
+end DFT.Lattice.HK

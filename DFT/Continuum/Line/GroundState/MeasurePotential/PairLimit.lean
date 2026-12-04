@@ -18,6 +18,8 @@ Step (D) of the argument in the formalization log.
 * `kinW_mul_le`: `T(ζ Y) ≤ 2 sup ζ² T(Y) + 2 N sup |∇ζ|² ∫ Y²`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

@@ -32,9 +32,7 @@ Results:
 
 open QM.Finite
 
-namespace DFT
-
-namespace Continuum
+namespace DFT.Continuum.General
 
 open MeasureTheory
 
@@ -243,6 +241,4 @@ theorem subgrad_unique (hsep : Sep S) {one : P} (hrig : RigidL S one)
   strong_hk_of_ucp hsep hrig (isGS_of_isNGS hnull h)
     (isGS_of_isNGS hnull (isNGS_of_subgrad h.1 hsub)) hucp
 
-end Continuum
-
-end DFT
+end DFT.Continuum.General

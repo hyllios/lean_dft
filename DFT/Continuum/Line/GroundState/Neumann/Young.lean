@@ -24,6 +24,8 @@ pointwise bounds and the test functions are instances of the generic ones of `Li
   for an `e ∈ H1E` having the integrals of `B φ`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

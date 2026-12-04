@@ -27,13 +27,15 @@ of one sign (`Bridge.FrustratedSquareCertificates`), and this gives (H*) for eve
   `dimH_nonUVDens_square_of_ne_zero`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.Spin DFT.Lattice.StrongPotential DFT.Lattice.TDDFT
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Bridge
 
 open Matrix MvPolynomial
 
-namespace Bridge.Square
+namespace Square
 
 /-- On the edges of the square, symmetric hopping is `sqHop t₀₁ t₁₂ t₂₃ t₃₀`. -/
 lemma hopM_sqHop {t : Fin 4 → Fin 4 → ℝ} (htsym : ∀ a b, t a b = t b a) :
@@ -278,6 +280,6 @@ theorem dimH_nonUVDens_square_of_ne_zero {N : ℕ} {t : Fin 4 → Fin 4 → ℝ}
   obtain ⟨P, hP, hPZ⟩ := exists_poly_square_of_ne_zero htsym h01 h12 h23 h30 hN0 hN4 Vint
   simpa using dimH_nonUVDens_le (H0Fw_isSymm sqG htsym Vint) ⟨N, sum_occF⟩ hP hPZ
 
-end Bridge.Square
+end Square
 
-end DFT
+end DFT.Lattice.Bridge

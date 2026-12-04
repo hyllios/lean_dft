@@ -14,9 +14,11 @@ Lean evaluates the six Krylov determinants at `v = (−3, −3, −2, 0)` (value
 Lebesgue-almost every potential.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 section
 
@@ -166,4 +168,4 @@ theorem square_generic_hk_ae :
 
 end
 
-end DFT
+end DFT.Lattice.Genericity

@@ -21,9 +21,11 @@ import DFT.Lattice.HK.Basic
   non-uniquely-v-representable potentials lie in a closed set with empty interior.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 section
 
@@ -196,4 +198,4 @@ theorem generic_hk {H0 : Matrix C C ℝ} (hH0 : H0.IsSymm) {n : V → C → ℝ}
 
 end
 
-end DFT
+end DFT.Lattice.Genericity

@@ -5,7 +5,7 @@
 
 \begin{definition}[Krylov matrix]
   \label{def:kry}
-  \lean{DFT.kry}
+  \lean{DFT.Lattice.Genericity.kry}
   \leanok
   For a matrix $H$ on $\Conf$, a configuration $c$ and an enumeration $\mathrm{ord}:\Conf\to\N$, the matrix
   $\Kry(H,c)$ has columns $H^{\mathrm{ord}(j)}e_c$.
@@ -13,7 +13,7 @@
 
 \begin{lemma}[Vanishing amplitudes make the Krylov matrix singular]
   \label{lem:det_kry_eq_zero}
-  \lean{DFT.det_kry_eq_zero}
+  \lean{DFT.Lattice.Genericity.det_kry_eq_zero}
   \leanok
   \uses{def:kry}
   If $H$ is symmetric, $H\psi=E\psi$, $\psi\neq0$ and $\psi_c=0$, then $\det\Kry(H,c)=0$.
@@ -25,7 +25,7 @@
 
 \begin{definition}[Krylov polynomial]
   \label{def:krylovPoly}
-  \lean{DFT.hamP, DFT.krylovPoly}
+  \lean{DFT.Lattice.Genericity.hamP, DFT.Lattice.Genericity.krylovPoly}
   \leanok
   \uses{def:kry, def:hamN}
   Treating the potential as polynomial variables,
@@ -34,7 +34,7 @@
 
 \begin{lemma}
   \label{lem:eval_krylovPoly}
-  \lean{DFT.hamP_eval, DFT.eval_krylovPoly}
+  \lean{DFT.Lattice.Genericity.hamP_eval, DFT.Lattice.Genericity.eval_krylovPoly}
   \leanok
   \uses{def:krylovPoly}
   Evaluating $P_c$ at $v$ gives $\det\Kry(H(v),c)$.
@@ -46,7 +46,7 @@
 
 \begin{definition}[Rigidity and non-unique $v$-representability]
   \label{def:NonUV}
-  \lean{DFT.Rigid, DFT.NonUV}
+  \lean{DFT.Lattice.Genericity.Rigid, DFT.Lattice.Genericity.NonUV}
   \leanok
   \uses{def:hamN, def:IsGroundState}
   The occupations are \emph{rigid} if $\sum_iw_in_i(c)$ constant in $c$ forces $w$ constant.
@@ -56,7 +56,7 @@
 
 \begin{theorem}
   \label{thm:nonUV_imp_krylov_zero}
-  \lean{DFT.nonUV_imp_krylov_zero}
+  \lean{DFT.Lattice.Genericity.nonUV_imp_krylov_zero}
   \leanok
   \uses{def:NonUV, lem:det_kry_eq_zero, lem:eval_krylovPoly, thm:isGroundState_eigen}
   With rigid occupations, a non-uniquely $v$-representable $v$ is a zero of some Krylov polynomial $P_c$.
@@ -71,7 +71,7 @@
 
 \begin{theorem}[Identity theorem for polynomials]
   \label{thm:zeroSet_closed_nowhere}
-  \lean{DFT.eq_zero_of_vanish_on_open, DFT.zeroSet_closed_nowhere}
+  \lean{DFT.Lattice.Genericity.eq_zero_of_vanish_on_open, DFT.Lattice.Genericity.zeroSet_closed_nowhere}
   \leanok
   A real polynomial vanishing on a nonempty open set is zero. Hence the zero set of a nonzero polynomial is
   closed with empty interior.
@@ -83,7 +83,7 @@
 
 \begin{theorem}[Generic HK, topological form]
   \label{thm:generic_hk}
-  \lean{DFT.generic_hk}
+  \lean{DFT.Lattice.Genericity.generic_hk}
   \leanok
   \uses{thm:nonUV_imp_krylov_zero, thm:zeroSet_closed_nowhere}
   Assume (H$^*$): every Krylov polynomial $P_c$ is nonzero. Then the non-uniquely $v$-representable
@@ -96,7 +96,7 @@
 
 \begin{theorem}[Zero sets are null]
   \label{thm:volume_zeroSet}
-  \lean{DFT.volume_zeroSet_fin, DFT.volume_zeroSet}
+  \lean{DFT.Lattice.Genericity.volume_zeroSet_fin, DFT.Lattice.Genericity.volume_zeroSet}
   \leanok
   The zero set of a nonzero real polynomial in finitely many variables has Lebesgue measure zero.
 \end{theorem}
@@ -109,7 +109,7 @@
 
 \begin{theorem}[Generic HK, measure form]
   \label{thm:generic_hk_ae}
-  \lean{DFT.generic_hk_ae}
+  \lean{DFT.Lattice.Genericity.generic_hk_ae}
   \leanok
   \uses{thm:generic_hk, thm:volume_zeroSet}
   Under (H$^*$), the non-uniquely $v$-representable potentials lie in a closed, nowhere dense, Lebesgue-null set.
@@ -172,7 +172,7 @@
 
 \begin{theorem}[(H$^*$) for the square]
   \label{thm:square_generic_hk}
-  \lean{DFT.vsq, DFT.Hsq1, DFT.hamN_vsq, DFT.Hsq2, DFT.Hsq_pow2, DFT.Hsq3, DFT.Hsq_pow3, DFT.Hsq4, DFT.Hsq_pow4, DFT.Hsq5, DFT.Hsq_pow5, DFT.pow_cases, DFT.Ksq0, DFT.kry_sq0, DFT.det_Ksq0, DFT.Ksq1, DFT.kry_sq1, DFT.det_Ksq1, DFT.Ksq2, DFT.kry_sq2, DFT.det_Ksq2, DFT.Ksq3, DFT.kry_sq3, DFT.det_Ksq3, DFT.Ksq4, DFT.kry_sq4, DFT.det_Ksq4, DFT.Ksq5, DFT.kry_sq5, DFT.det_Ksq5, DFT.rigid_occ4, DFT.hstar_sq, DFT.square_generic_hk, DFT.square_generic_hk_ae}
+  \lean{DFT.Lattice.Genericity.vsq, DFT.Lattice.Genericity.Hsq1, DFT.Lattice.Genericity.hamN_vsq, DFT.Lattice.Genericity.Hsq2, DFT.Lattice.Genericity.Hsq_pow2, DFT.Lattice.Genericity.Hsq3, DFT.Lattice.Genericity.Hsq_pow3, DFT.Lattice.Genericity.Hsq4, DFT.Lattice.Genericity.Hsq_pow4, DFT.Lattice.Genericity.Hsq5, DFT.Lattice.Genericity.Hsq_pow5, DFT.Lattice.Genericity.pow_cases, DFT.Lattice.Genericity.Ksq0, DFT.Lattice.Genericity.kry_sq0, DFT.Lattice.Genericity.det_Ksq0, DFT.Lattice.Genericity.Ksq1, DFT.Lattice.Genericity.kry_sq1, DFT.Lattice.Genericity.det_Ksq1, DFT.Lattice.Genericity.Ksq2, DFT.Lattice.Genericity.kry_sq2, DFT.Lattice.Genericity.det_Ksq2, DFT.Lattice.Genericity.Ksq3, DFT.Lattice.Genericity.kry_sq3, DFT.Lattice.Genericity.det_Ksq3, DFT.Lattice.Genericity.Ksq4, DFT.Lattice.Genericity.kry_sq4, DFT.Lattice.Genericity.det_Ksq4, DFT.Lattice.Genericity.Ksq5, DFT.Lattice.Genericity.kry_sq5, DFT.Lattice.Genericity.det_Ksq5, DFT.Lattice.Genericity.rigid_occ4, DFT.Lattice.Genericity.hstar_sq, DFT.Lattice.Genericity.square_generic_hk, DFT.Lattice.Genericity.square_generic_hk_ae}
   \leanok
   \uses{thm:generic_hk_ae, thm:hk_fails_square, lem:Qsq}
   For two fermions on the square, every Krylov polynomial is nonzero. Hence HK holds for Lebesgue-almost

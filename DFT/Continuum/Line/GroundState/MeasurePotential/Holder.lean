@@ -19,6 +19,8 @@ the trace inequality with `β_k = s_k(t') - s_k(t)`, `|β_k|² ≲ ((k+1)|t' - t
 uniformly bounded `Σ λ^{5/4} c²`, and their densities converge pointwise.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

@@ -22,6 +22,8 @@ of the particles and vanish on the walls. The kinetic energy is `∫ |∇ψ|²`.
 * `rigidL_line`: a continuous `v` with `Σₖ v(xₖ)` a.e. constant on the cube is constant.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

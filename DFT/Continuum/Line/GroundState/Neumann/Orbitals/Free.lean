@@ -24,6 +24,8 @@ lowest Neumann eigenvalues `λ_j` of `-d²/dx² + v` (`Neumann/Orbitals/Spec`), 
 * **`gs_free_bos`**: `E₀ = N λ₀`, and the product state `φ₀^{⊗N}` is a ground state.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

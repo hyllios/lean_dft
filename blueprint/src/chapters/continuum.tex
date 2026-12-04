@@ -13,14 +13,14 @@ continuation ($\psi\neq0$ almost everywhere).
 
 \begin{definition}[Setting]
   \label{def:continuum_setting}
-  \lean{DFT.Continuum.Setting, DFT.Continuum.ip, DFT.Continuum.pf, DFT.Continuum.Q, DFT.Continuum.dens, DFT.Continuum.IsGS, DFT.Continuum.Sep, DFT.Continuum.RigidL}
+  \lean{DFT.Continuum.General.Setting, DFT.Continuum.General.ip, DFT.Continuum.General.pf, DFT.Continuum.General.Q, DFT.Continuum.General.dens, DFT.Continuum.General.IsGS, DFT.Continuum.General.Sep, DFT.Continuum.General.RigidL}
   \leanok
   Form domain, energy form, coupling, ground states as minimisers of the Rayleigh quotient, separation and rigidity.
 \end{definition}
 
 \begin{lemma}[Euler--Lagrange equation]
   \label{lem:euler_lagrange}
-  \lean{DFT.Continuum.integral_expand, DFT.Continuum.ip_comm, DFT.Continuum.pf_comm, DFT.Continuum.ip_expand, DFT.Continuum.pf_expand, DFT.Continuum.h0_expand, DFT.Continuum.euler_lagrange}
+  \lean{DFT.Continuum.General.integral_expand, DFT.Continuum.General.ip_comm, DFT.Continuum.General.pf_comm, DFT.Continuum.General.ip_expand, DFT.Continuum.General.pf_expand, DFT.Continuum.General.h0_expand, DFT.Continuum.General.euler_lagrange}
   \leanok
   \uses{def:continuum_setting}
   A ground state satisfies the weak Schr\"odinger equation $h_0(\psi,\varphi)+\langle w\psi,\varphi\rangle
@@ -33,7 +33,7 @@ continuation ($\psi\neq0$ almost everywhere).
 
 \begin{theorem}[Hohenberg--Kohn, conditional on unique continuation]
   \label{thm:hk_continuum}
-  \lean{DFT.Continuum.weak_hk, DFT.Continuum.strong_hk_of_ucp, DFT.Continuum.hk_of_ucp}
+  \lean{DFT.Continuum.General.weak_hk, DFT.Continuum.General.strong_hk_of_ucp, DFT.Continuum.General.hk_of_ucp}
   \leanok
   \uses{lem:euler_lagrange}
   If ground states of $v$ and $v'$ have the same norm and density, they are ground states of both potentials; if one
@@ -48,7 +48,7 @@ continuation ($\psi\neq0$ almost everywhere).
 
 \begin{theorem}[The lattice as an instance]
   \label{thm:hk_lattice_instance}
-  \lean{DFT.Continuum.matForm, DFT.Continuum.latticeL, DFT.Continuum.latticeSetting, DFT.Continuum.ip_lattice, DFT.Continuum.Q_lattice, DFT.Continuum.isGS_lattice_iff, DFT.Continuum.sep_lattice, DFT.Continuum.rigidL_lattice, DFT.Continuum.ucp_lattice_iff, DFT.Continuum.lattice_hk_of_hstar}
+  \lean{DFT.Continuum.General.matForm, DFT.Continuum.General.latticeL, DFT.Continuum.General.latticeSetting, DFT.Continuum.General.ip_lattice, DFT.Continuum.General.Q_lattice, DFT.Continuum.General.isGS_lattice_iff, DFT.Continuum.General.sep_lattice, DFT.Continuum.General.rigidL_lattice, DFT.Continuum.General.ucp_lattice_iff, DFT.Continuum.General.lattice_hk_of_hstar}
   \leanok
   \uses{thm:hk_continuum}
   With counting measure on the configurations, separation is automatic, rigidity of the coupling is lattice rigidity,
@@ -67,7 +67,7 @@ reals, $E(v)=\inf\{\langle\psi,H(v)\psi\rangle:\|\psi\|=1\}$ and $F(\rho)=\sup_v
 
 \begin{theorem}[Lieb's formulation]
   \label{thm:lieb}
-  \lean{DFT.Continuum.Nst, DFT.Continuum.IsNGS, DFT.Continuum.gsE, DFT.Continuum.liebF, DFT.Continuum.sub_coe_le, DFT.Continuum.coe_le_sub_coe, DFT.Continuum.le_add_coe_of_sub_le, DFT.Continuum.Q_eq, DFT.Continuum.gsE_le, DFT.Continuum.gsE_of_isNGS, DFT.Continuum.le_liebF, DFT.Continuum.liebF_le_h0, DFT.Continuum.gsE_le_liebF_add, DFT.Continuum.gsE_eq_iInf, DFT.Continuum.liebF_convex, DFT.Continuum.liebF_of_isNGS, DFT.Continuum.subgrad_of_isNGS, DFT.Continuum.isNGS_of_subgrad, DFT.Continuum.ip_smul_self, DFT.Continuum.Q_smul_self, DFT.Continuum.isGS_of_isNGS, DFT.Continuum.subgrad_unique}
+  \lean{DFT.Continuum.General.Nst, DFT.Continuum.General.IsNGS, DFT.Continuum.General.gsE, DFT.Continuum.General.liebF, DFT.Continuum.General.sub_coe_le, DFT.Continuum.General.coe_le_sub_coe, DFT.Continuum.General.le_add_coe_of_sub_le, DFT.Continuum.General.Q_eq, DFT.Continuum.General.gsE_le, DFT.Continuum.General.gsE_of_isNGS, DFT.Continuum.General.le_liebF, DFT.Continuum.General.liebF_le_h0, DFT.Continuum.General.gsE_le_liebF_add, DFT.Continuum.General.gsE_eq_iInf, DFT.Continuum.General.liebF_convex, DFT.Continuum.General.liebF_of_isNGS, DFT.Continuum.General.subgrad_of_isNGS, DFT.Continuum.General.isNGS_of_subgrad, DFT.Continuum.General.ip_smul_self, DFT.Continuum.General.Q_smul_self, DFT.Continuum.General.isGS_of_isNGS, DFT.Continuum.General.subgrad_unique}
   \leanok
   \uses{thm:hk_continuum}
   $F(\rho_\psi)\le h_0(\psi,\psi)$; $E(v)=\inf_\psi(F(\rho_\psi)+\rho_\psi(v))$; $F$ is convex. At the density of a

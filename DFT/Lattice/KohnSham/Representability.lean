@@ -19,9 +19,11 @@ import DFT.Lattice.KohnSham.Duality
   `H0` non-interacting this is the existence of a Kohn–Sham potential.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 open Matrix
 
@@ -109,4 +111,4 @@ theorem ensemble_v_representable {ρ : V → ℝ} {lam : C → ℝ} (hlam : ∀ 
   obtain ⟨v, Γ, hΓ, hρΓ, -⟩ := (latticeScope H0 hH0 n).ensemble_vrep_of_extend hext
   exact ⟨v, Γ, mem_Ens_of_isEnsGS hH0 hΓ, (latticeScope_dens hH0 Γ).symm.trans hρΓ⟩
 
-end DFT
+end DFT.Lattice.KohnSham

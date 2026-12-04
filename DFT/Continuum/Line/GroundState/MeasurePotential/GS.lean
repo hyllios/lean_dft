@@ -30,6 +30,8 @@ continuous functional) and are uniformly `½`-Hölder, hence converge uniformly 
 `ν(ψ²)` converges; `‖f‖` is weakly lower semicontinuous.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

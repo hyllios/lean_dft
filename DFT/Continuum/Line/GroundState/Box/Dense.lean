@@ -26,6 +26,8 @@ What remains for the density of v-representable densities is the converse of Hel
 every supergradient of `E` at `v` is the density of the ground state of `v`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Box

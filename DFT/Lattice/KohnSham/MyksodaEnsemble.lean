@@ -19,9 +19,11 @@ ground-state ensemble (`ens_of_maximiser`, from the scope framework).
   ground-state ensemble of the interacting `H(v)` and `ρ_KS = z + εv_KS` of the reference `H(v_KS)`.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 open Matrix Filter Topology RealInnerProductSpace
 
@@ -57,4 +59,4 @@ theorem lattice_myksoda_ensemble {ε : ℝ} {H0 H0' : Matrix C C ℝ} {n : V →
   obtain ⟨-, -, ⟨hdom, heq⟩, vKS, hvKS, hdom', heq'⟩ := hlim z φ hφ hz
   exact ⟨ens_of_lieb_eq hH0 hdom heq, vKS, hvKS, ens_of_lieb_eq hH0' hdom' heq'⟩
 
-end DFT
+end DFT.Lattice.KohnSham

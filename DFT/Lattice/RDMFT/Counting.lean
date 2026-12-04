@@ -33,9 +33,11 @@ Mathlib knows (`Sym2.card`).
   `N ∈ {1, 2, M - 2, M - 1}` and `(M, N) = (6, 3)`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.HK
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.RDMFT
 
 section
 
@@ -149,4 +151,4 @@ theorem not_rdmDetermines_of_cases (h0 : 0 < N) (hNM : N < M)
 
 end
 
-end DFT
+end DFT.Lattice.RDMFT

@@ -20,6 +20,8 @@ continuous interaction `w` (no smoothness, no relabelling symmetry of `w`):
 * **`lieb_line_W_cont`**: such a ground state exists for every continuous `v`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

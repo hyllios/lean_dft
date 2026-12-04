@@ -23,9 +23,11 @@ corresponding spin-dependent potential.
   ground state forces `v - v'` and `B - B'` to be constant.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Spin
 
 open Matrix MeasureTheory
 
@@ -137,4 +139,4 @@ theorem generic_hk_spin_field {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG
     exact this.symm
   · rw [Measure.addHaar_preimage_continuousLinearEquiv, hvol, mul_zero]
 
-end DFT
+end DFT.Lattice.Spin

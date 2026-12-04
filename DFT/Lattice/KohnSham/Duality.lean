@@ -27,9 +27,11 @@ spinless fermions), and `lieb_eq_Fe` (Lieb's functional is the scope's ensemble 
 `lieb_convexOn` is derived from the scope's `convexOn_Fe`.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 open Matrix
 
@@ -196,4 +198,4 @@ theorem lieb_convexOn : ConvexOn ℝ (DensDomain n) (lieb H0 n) := by
   rw [latticeScope_Be] at h
   exact h.congr fun ρ hρ => (lieb_eq_Fe hH0 n hρ).symm
 
-end DFT
+end DFT.Lattice.KohnSham

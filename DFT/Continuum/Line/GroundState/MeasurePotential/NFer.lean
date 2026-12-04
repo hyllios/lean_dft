@@ -22,6 +22,8 @@ bounds `‖p‖` (`norm_pot_le_of_int`), and Moser's estimate holds on balls in 
 (`logData_ballY_meas`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

@@ -15,6 +15,8 @@ import DFT.Continuum.Line.GroundState.Neumann.ND
   which is unique, so `u(ρ_GS) ≤ u(ρ)` for every `u`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

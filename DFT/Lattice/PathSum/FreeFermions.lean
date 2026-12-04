@@ -16,9 +16,11 @@ import DFT.Lattice.StrongPotential.PowerSums
   optimal assignments.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.PathSum
 
 section
 
@@ -307,4 +309,4 @@ theorem alpha_eq_D {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connec
 
 end
 
-end DFT
+end DFT.Lattice.PathSum

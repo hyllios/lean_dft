@@ -25,6 +25,8 @@ The Slater determinant `Φ(x) = det [φⱼ(xᵢ)]` is an `(n + 1)`-fermion groun
 * `slater_isGS`, `exists_isNGS_free_fer`: the determinant is a ground state.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

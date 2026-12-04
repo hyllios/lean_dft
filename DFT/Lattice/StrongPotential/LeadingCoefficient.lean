@@ -14,9 +14,11 @@ hop (`entry_bound`), with interaction-independent top coefficient (`entry_top`).
 configuration-diagonal interaction.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.StrongPotential
 
 section
 
@@ -227,4 +229,4 @@ theorem krylovPoly_ne_zero_of_top {A : Matrix C C ℝ} {d : C → ℕ} (hL : Lip
 
 end
 
-end DFT
+end DFT.Lattice.StrongPotential

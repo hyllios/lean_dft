@@ -30,6 +30,8 @@ below on small mass-zero perturbations is bounded) and `le_gsEH_of_tendsto` (wea
 semicontinuity of `E`). `LocRepNH` is the hypothesis of local `N`-representability.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

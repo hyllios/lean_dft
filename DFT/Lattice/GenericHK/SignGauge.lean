@@ -25,9 +25,11 @@ here, except for the triangle and the 4-cycle.
 * `generic_hk_lattice_fermions_gauge`, `triangle_common_sign`, `cycle4_no_common_sign`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.GenericHK
 
 open Matrix
 
@@ -288,4 +290,4 @@ theorem triangle_common_sign {t : Fin 3 → Fin 3 → ℝ} (htsym : ∀ a b, t a
 
 end fermions
 
-end DFT
+end DFT.Lattice.GenericHK

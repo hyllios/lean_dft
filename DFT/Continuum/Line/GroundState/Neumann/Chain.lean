@@ -20,6 +20,8 @@ Neumann test functions.
 * **`isWDN_abs`**, `abs_mem_DomN`, `kinN_abs_le` (Kato's inequality with Neumann walls).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

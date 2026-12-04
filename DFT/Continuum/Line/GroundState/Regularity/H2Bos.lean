@@ -21,6 +21,8 @@ relabelling-invariant potential all `N!` terms agree, so again `λ_m c_m + ⟨s_
   `v`-representable densities are meagre and the non-`v`-representable ones residual.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

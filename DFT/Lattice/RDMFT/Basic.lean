@@ -29,9 +29,11 @@ the first Hohenberg–Kohn step goes through verbatim. Two Hamiltonians with gro
 * `gilbert_weak`: **Gilbert's theorem**, weak form.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.HK
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.RDMFT
 
 section
 
@@ -127,4 +129,4 @@ theorem gilbert_weak {W : Matrix (Conf M N) (Conf M N) ℝ} {h h' : Matrix (Fin 
 
 end
 
-end DFT
+end DFT.Lattice.RDMFT

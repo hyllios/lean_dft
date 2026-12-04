@@ -23,6 +23,8 @@ the Lieb functional is finite at every such density.
 * `nrep_bos`, `nrep_fer`: **`N`-representability**; `liebF_lt_top_bos`, `liebF_lt_top_fer`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

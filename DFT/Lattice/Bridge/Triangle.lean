@@ -16,13 +16,15 @@ and `occ3` is `occF` (`occ3_eq_occF`), so the triangle examples are statements a
 model.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.HK
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Bridge
 
 open Matrix
 
-namespace Bridge.Triangle
+namespace Triangle
 
 /-- The three configurations, in the order of `H0tri`. -/
 def cfg : Fin 3 → Conf 3 2 := ![⟨{0, 1}, by decide⟩, ⟨{0, 2}, by decide⟩, ⟨{1, 2}, by decide⟩]
@@ -52,6 +54,6 @@ theorem H0F_triangle (i j : Fin 3) :
 theorem occ3_eq_occF (i : Fin 3) (c : Fin 3) : occ3 i c = occF i (cfg c) := by
   fin_cases i <;> fin_cases c <;> simp [occ3, occF, cfg]
 
-end Bridge.Triangle
+end Triangle
 
-end DFT
+end DFT.Lattice.Bridge

@@ -20,6 +20,8 @@ equation. Here the condition is made explicit, without test functions: `g''/g` i
   `g'' = g (μ₊ - μ₋)`: `g''/g` is a finite signed measure (`∫ d|g''|/g < ∞`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

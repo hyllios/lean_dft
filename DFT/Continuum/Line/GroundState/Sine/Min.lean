@@ -23,6 +23,8 @@ energy is lower semicontinuous.
 * `exists_min`: **the minimiser**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Sine

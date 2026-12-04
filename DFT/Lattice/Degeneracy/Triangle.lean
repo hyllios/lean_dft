@@ -19,6 +19,8 @@ ensemble throughout the triangle where every site density exceeds one half.
 * `triangle_open` gives a neighbourhood of the uniform density in the particle-number plane.
 -/
 
+open DFT.Lattice.HK DFT.Lattice.KohnSham
+
 open QM.Finite
 
 namespace DFT.Lattice.Degeneracy
@@ -96,7 +98,7 @@ theorem triangle_open :
     have h0 := congrFun he 0
     have h1 := congrFun he 1
     have h2 := congrFun he 2
-    simp [dens, occ3, Fin.sum_univ_three, r] at h0 h1 h2
+    simp [DFT.Lattice.HK.dens, occ3, Fin.sum_univ_three, r] at h0 h1 h2
     have hsq : ψ 0 ^ 2 = ψ 2 ^ 2 := by linarith
     have hlin : ψ 1 = ψ 0 + ψ 2 := by linarith
     rw [hlin] at h0

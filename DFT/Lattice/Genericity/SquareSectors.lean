@@ -18,9 +18,11 @@ states. Varying the potential along a wall preserves the corresponding ground st
 * `square_plane_exceptional` and `square_exceptional_not_closed` describe the exceptional set.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 open Matrix
 
@@ -570,4 +572,4 @@ theorem square_exceptional_not_closed :
     simpa using this
   exact square_const_not_exceptional 0 (hcl.mem_of_tendsto hlim (Filter.Eventually.of_forall hmem))
 
-end DFT
+end DFT.Lattice.Genericity

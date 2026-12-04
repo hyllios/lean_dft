@@ -20,6 +20,8 @@ The marginals `mF`, `hQ` and their calculus are in `Line/GroundState/H1/Marginal
 * `integrable_hQ_beta`, `integrable_abs_mul_abs_hQ_sub`: Fubini helpers for the `β` part.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

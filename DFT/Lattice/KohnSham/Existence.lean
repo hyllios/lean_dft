@@ -15,9 +15,11 @@ configuration densities is the density of a ground-state ensemble of `H(v)` for 
 With `Vint = 0` this is the existence of a Kohn–Sham potential (`ks_potential_exists`).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 variable {M N : ℕ}
 
@@ -38,4 +40,4 @@ theorem ks_potential_exists [Nonempty (Conf M N)] (G : SimpleGraph (Fin M)) [Dec
     ∃ vs : Fin M → ℝ, ∃ Γ ∈ Ens (H0F G t (0 : Conf M N → ℝ)) occF vs, ensDens occF Γ = ρ :=
   v_representable_lattice_fermions G t 0 hlam hsum hρ
 
-end DFT
+end DFT.Lattice.KohnSham

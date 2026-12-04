@@ -18,9 +18,11 @@ configurations (two species that do not hop into each other).
   `α_{(y₁,y₂)}(y₁,y₂) = α¹_{y₁}(y₁) α²_{y₂}(y₂)`.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.StrongPotential
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Spin
 
 open Matrix
 open scoped Kronecker
@@ -191,4 +193,4 @@ theorem alpha_kronSum (hw₁ : Function.Injective w₁) (hw₂ : Function.Inject
 
 end
 
-end DFT
+end DFT.Lattice.Spin

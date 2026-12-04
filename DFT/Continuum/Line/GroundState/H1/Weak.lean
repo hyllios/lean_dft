@@ -40,6 +40,8 @@ the boundary term of the integration by parts is `∫_{walls} Φ φ`. Equivalent
   `∂ₖ(ζ Y) = ζ ∂ₖY + ∂ₖζ Y`, independent of the boundary condition.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

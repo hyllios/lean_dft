@@ -53,9 +53,11 @@ Also `sq_plane_sos`, `ground_sq_plus`, `ground_sq_minus`, `support_const_of_shar
 `ensDensC_eq_ensDens`.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 open Matrix
 
@@ -520,4 +522,4 @@ theorem square_uvDensC_not_relOpen :
   simp only [ensDensC_eq_ensDens, sharedEnsDensC_eq_sharedEnsDens]
   exact square_uvDens_not_relOpen
 
-end DFT
+end DFT.Lattice.Genericity

@@ -21,6 +21,8 @@ import DFT.Continuum.Line.GroundState.UCP.LogEst
   the plane.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

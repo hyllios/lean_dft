@@ -14,6 +14,8 @@ import DFT.Continuum.Line.GroundState.Core.Basic
 * `ibpN`: integration by parts along each coordinate.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

@@ -15,10 +15,10 @@ into the open, drops one, or refutes a draft statement.
   `w = (1, 1, −1, −1)` is consistent (smooth, conserves particles, right initial density and current), yet no
   potential produces it. The published proof assumes that `ŵψ₀ = λψ₀` forces `w` constant; that holds only if
   `ψ₀` has no zero amplitudes, and the zeros of `ψ₀` are exactly where Hohenberg–Kohn fails.
-  `DFT.ft_theorem2_counterexample`, `DFT.square_not_mem_omega` (blueprint `thm:ft_theorem2_counterexample`).
+  `DFT.Lattice.TDDFT.ft_theorem2_counterexample`, `DFT.Lattice.TDDFT.square_not_mem_omega` (blueprint `thm:ft_theorem2_counterexample`).
 - **Hohenberg–Kohn fails on a connected lattice.** On the square, `(3/4, −3/4, −3/4, 3/4)` and
   `(5/4, −1/4, −5/4, 1/4)` share a ground state (two spinless fermions). HK holds only generically
-  (Lebesgue-a.e. potential). `DFT.hk_fails_square`, `DFT.generic_hk_lattice_fermions`.
+  (Lebesgue-a.e. potential). `DFT.Lattice.HK.hk_fails_square`, `DFT.Lattice.GenericHK.generic_hk_lattice_fermions`.
 - **Convergence of MYKSODA (Penz et al., PRL 123, 037401 (2019)) is overstated.** `‖x_{i+1} − x_i‖ → 0`
   does not give a Cauchy sequence (erratum with P. E. Lammert). What is true and formalized: energies decrease,
   accumulation points exist and are regularized ground-state quasi-densities, energies converge to the

@@ -20,6 +20,8 @@ splitting of `YG (a + 2)` along particle `a + 1` gives
 `0 ≤ ⟨g, altY (a+2) g⟩ = m' (‖g‖² + (a + 1) T)`, and `b - 1 < a + 1`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

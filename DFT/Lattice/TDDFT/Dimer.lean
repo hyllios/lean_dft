@@ -27,11 +27,11 @@ between two sites (`H = -T σₓ`), occupations `n_i(c) = δ_ic`. For `ψ = x + 
   `n₀ = cos²(Tt)`, never enters `Ω`: it moves at the speed limit at all times.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
-
-namespace Dimer
+namespace DFT.Lattice.TDDFT.Dimer
 
 open Matrix
 
@@ -230,6 +230,4 @@ theorem rabi_not_mem_omega (T t : ℝ) : rabi T t ∉ omega (H T) occ := by
   rintro ⟨-, hb⟩
   exact hb (by simp [bond, rabi])
 
-end Dimer
-
-end DFT
+end DFT.Lattice.TDDFT.Dimer

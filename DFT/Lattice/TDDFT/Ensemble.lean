@@ -27,9 +27,11 @@ state of an enlarged system on configurations `C × κ`: the Hamiltonian is bloc
   `ks_potential_exists`).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology MeasureTheory
 
@@ -368,4 +370,4 @@ theorem td_kohn_sham_ensemble [NeZero M] [Nonempty (Conf M N)] {G : SimpleGraph 
   rw [hreal', tcur_real]
   simp [tcur_real]
 
-end DFT
+end DFT.Lattice.TDDFT

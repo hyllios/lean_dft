@@ -27,9 +27,11 @@ commuting with `H0` and with every occupation `diag(n_i)`, hence with `H(v)` for
   Lebesgue-null set.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Spin
 
 open Matrix MvPolynomial MeasureTheory
 
@@ -187,4 +189,4 @@ theorem generic_hk_sym (hH0 : H0.IsSymm) (hS : ∀ s, (P s).IsSymm) (hI : ∀ s,
   rw [map_prod]
   exact Finset.prod_eq_zero (Finset.mem_filter.mpr ⟨Finset.mem_univ c, hc⟩) hz
 
-end DFT
+end DFT.Lattice.Spin

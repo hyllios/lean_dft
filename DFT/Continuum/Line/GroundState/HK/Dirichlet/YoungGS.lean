@@ -30,6 +30,8 @@ The chamber construction for the Young symmetry. For `Ψ ∈ DomWS (ymix a)` let
   vanishing on the walls and on the same-group diagonals.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

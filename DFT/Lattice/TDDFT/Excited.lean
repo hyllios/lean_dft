@@ -16,9 +16,11 @@ share an eigenvalue, `φ − (φ_c / ψ_c) ψ` is an eigenvector vanishing at `c
 * `excited_no_zero_and_simple`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix MeasureTheory
 
@@ -54,4 +56,4 @@ theorem excited_no_zero_and_simple {G : SimpleGraph (Fin M)} [DecidableRel G.Adj
   exact ⟨(eigen_unique_of_hstar (hS v) hv' hψ hE hE).1,
     fun φ hφ => (eigen_unique_of_hstar (hS v) hv' hψ hE hφ).2⟩
 
-end DFT
+end DFT.Lattice.TDDFT

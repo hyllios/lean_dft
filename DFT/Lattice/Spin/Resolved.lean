@@ -20,9 +20,11 @@ Shifting `v↑` and `v↓` by separate constants changes no ground state (both p
 fixed). `generic_hk_spin`: for almost every potential this is the only non-uniqueness.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Spin
 
 open Matrix MvPolynomial
 
@@ -151,4 +153,4 @@ theorem generic_hk_hubbard {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : 
   generic_hk_spin hG (fun _ _ => rfl) (s := t) (fun _ _ _ => mul_self_pos.mpr ht) hNu0 hNuM hNd0
     hNdM (hubbard (Nu := Nu) (Nd := Nd) U)
 
-end DFT
+end DFT.Lattice.Spin

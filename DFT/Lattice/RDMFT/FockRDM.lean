@@ -10,7 +10,7 @@ import DFT.Lattice.RDMFT.Basic
 # The lattice one-body reduced density matrix is `⟨Ψ, c_i† c_j Ψ⟩`
 
 The lattice RDMFT code defines the one-body reduced density matrix of an `N`-particle state `ψ`
-through the second-quantized matrix units, `γ_ij = ⟨ψ, Γ(E_ij) ψ⟩` (`DFT.rdm`). Through the bridge to
+through the second-quantized matrix units, `γ_ij = ⟨ψ, Γ(E_ij) ψ⟩` (`DFT.Lattice.RDMFT.rdm`). Through the bridge to
 the Fock space (`DFT.Lattice.Fermions.oneBody_apply_conf`) this is the textbook definition
 `γ_ij = ⟨Ψ, c_i† c_j Ψ⟩`, with `Ψ` the state extended by zero to the whole Fock space.
 
@@ -24,6 +24,8 @@ the Fock space (`DFT.Lattice.Fermions.oneBody_apply_conf`) this is the textbook 
 * `rdm_eq_inner`: `γ_ij = ⟨Ψ, c_i† c_j Ψ⟩`, with `c_i†`, `c_j` bounded operators on the Fock
   Hilbert space.
 -/
+
+open DFT.Lattice.Fermions DFT.Lattice.HK
 
 open QM.Finite QM.ManyBody
 

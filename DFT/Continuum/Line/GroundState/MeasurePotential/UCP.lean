@@ -26,6 +26,8 @@ Here the potential is a signed measure `ν = μ₊ - μ₋`, with `μ±` finite 
   for some measure `ν` and some `E`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

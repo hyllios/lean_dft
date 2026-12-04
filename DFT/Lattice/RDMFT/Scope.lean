@@ -23,6 +23,8 @@ density of the scope is the one-body reduced density matrix `γ` in real coordin
   theorem).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
 namespace DFT.Lattice.RDMFT

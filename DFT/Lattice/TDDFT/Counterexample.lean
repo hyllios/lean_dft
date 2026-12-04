@@ -25,9 +25,11 @@ and the dot product with `w` gives `|w|² = 0`.
 * `square_not_mem_omega`: `(ψ₀, 0) ∉ Ω`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Filter Topology
 
@@ -181,4 +183,4 @@ theorem square_not_mem_omega : ((ψsq, 0) : (Fin 6 → ℝ) × (Fin 6 → ℝ)) 
   funext i
   simp [wsq, Fin.sum_univ_four]
 
-end DFT
+end DFT.Lattice.TDDFT

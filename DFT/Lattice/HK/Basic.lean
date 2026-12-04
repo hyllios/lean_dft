@@ -20,7 +20,7 @@ Many-body Hamiltonian `hamN H0 n v = H0 + diag(Σ_i v_i n_i)` on configurations 
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.HK
 
 section
 
@@ -147,4 +147,4 @@ theorem nonunique_of_minimiser {H0 : Matrix C C ℝ} {n : V → C → ℝ} {v w 
 
 end
 
-end DFT
+end DFT.Lattice.HK

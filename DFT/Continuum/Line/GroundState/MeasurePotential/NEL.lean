@@ -17,6 +17,8 @@ import DFT.Continuum.Line.GroundState.MeasurePotential.NEnergy
 * `rhoHat_abs`, **`isGSN_abs`**: for bosons, `|Φ|` is a ground state whenever `Φ` is.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

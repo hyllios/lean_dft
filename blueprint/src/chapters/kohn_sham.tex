@@ -10,14 +10,14 @@ uniqueness. Statements without a check mark are open targets of the formalizatio
 
 \begin{definition}[Orbital energies]
   \label{def:orbEnergy}
-  \lean{DFT.orbEnergy}
+  \lean{DFT.Lattice.KohnSham.orbEnergy}
   \leanok
   For orbital energies $\varepsilon_a$ and an orbital subset $S$ of size $N$, $E_S=\sum_{a\in S}\varepsilon_a$.
 \end{definition}
 
 \begin{lemma}[Slater determinants of eigen-orbitals]
   \label{lem:slaterSub_eigen}
-  \lean{DFT.slaterSub_eigen}
+  \lean{DFT.Lattice.KohnSham.slaterSub_eigen}
   \leanok
   \uses{thm:gamma_slater, def:orbEnergy}
   If $h\varphi_a=\varepsilon_a\varphi_a$, then $\Gamma(h)\Psi_S=E_S\Psi_S$.
@@ -29,7 +29,7 @@ uniqueness. Statements without a check mark are open targets of the formalizatio
 
 \begin{theorem}[Variational lower bound]
   \label{thm:qf_gamma_ge}
-  \lean{DFT.slaterMat, DFT.slaterMat_orth, DFT.dot_slaterMat, DFT.qf_gamma_ge}
+  \lean{DFT.Lattice.KohnSham.slaterMat, DFT.Lattice.KohnSham.slaterMat_orth, DFT.Lattice.KohnSham.dot_slaterMat, DFT.Lattice.KohnSham.qf_gamma_ge}
   \leanok
   \uses{thm:slater_orthonormal, lem:slaterSub_eigen}
   For an orthonormal eigenbasis of $h$ and every many-body state $\Psi$,
@@ -43,7 +43,7 @@ uniqueness. Statements without a check mark are open targets of the formalizatio
 
 \begin{theorem}[Aufbau]
   \label{thm:aufbau}
-  \lean{DFT.exists_eigenbasis, DFT.conf_nonempty, DFT.aufbau}
+  \lean{DFT.Lattice.KohnSham.exists_eigenbasis, DFT.Lattice.KohnSham.conf_nonempty, DFT.Lattice.KohnSham.aufbau}
   \leanok
   \uses{thm:qf_gamma_ge, def:IsGroundState}
   For a symmetric $h$ and $N\le M$, the ground-state energy of $\Gamma(h)$ is the smallest sum of $N$
@@ -56,7 +56,7 @@ uniqueness. Statements without a check mark are open targets of the formalizatio
 
 \begin{theorem}[Lowest orbitals]
   \label{thm:aufbau_lowest}
-  \lean{DFT.orbEnergy_eq_sum, DFT.sum_le_sum_of_forall_le, DFT.aufbau_lowest}
+  \lean{DFT.Lattice.KohnSham.orbEnergy_eq_sum, DFT.Lattice.KohnSham.sum_le_sum_of_forall_le, DFT.Lattice.KohnSham.aufbau_lowest}
   \leanok
   \uses{thm:aufbau}
   A set $S$ minimises $E_S$ if and only if it consists of $N$ orbitals of lowest energy (with arbitrary
@@ -73,7 +73,7 @@ uniqueness. Statements without a check mark are open targets of the formalizatio
 
 \begin{theorem}[Generic uniqueness]
   \label{thm:ks_potential_generic_unique}
-  \lean{DFT.ks_potential_generic_unique_w, DFT.ks_potential_generic_unique}
+  \lean{DFT.Lattice.KohnSham.ks_potential_generic_unique_w, DFT.Lattice.KohnSham.ks_potential_generic_unique}
   \leanok
   \uses{thm:generic_hk_lattice_fermions}
   For spinless fermions on a connected graph, with symmetric hopping amplitudes of a common sign (in
@@ -95,7 +95,7 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
 
 \begin{definition}[Lieb's functional]
   \label{def:lieb}
-  \lean{DFT.Egs, DFT.DensDomain, DFT.lieb}
+  \lean{DFT.Lattice.KohnSham.Egs, DFT.Lattice.KohnSham.DensDomain, DFT.Lattice.KohnSham.lieb}
   \leanok
   \uses{def:hamN, thm:exists_groundState}
   $F(\rho)=\sup_v\,[E(v)-v\cdot\rho]$, the Legendre transform of $E$.
@@ -103,7 +103,7 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
 
 \begin{lemma}
   \label{lem:lieb_basic}
-  \lean{DFT.Egs_le_config, DFT.lieb_bdd, DFT.le_lieb, DFT.dens_mem_domain}
+  \lean{DFT.Lattice.KohnSham.Egs_le_config, DFT.Lattice.KohnSham.lieb_bdd, DFT.Lattice.KohnSham.le_lieb, DFT.Lattice.KohnSham.dens_mem_domain}
   \leanok
   \uses{def:lieb}
   $E(v)\le (H_0)_{cc}+\sum_iv_in_i(c)$ for every configuration $c$. Hence $F$ is finite on $\mathcal{D}$, and
@@ -116,7 +116,7 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
 
 \begin{theorem}[Lieb duality]
   \label{thm:lieb_duality}
-  \lean{DFT.lieb_duality}
+  \lean{DFT.Lattice.KohnSham.lieb_duality}
   \leanok
   \uses{lem:lieb_basic, thm:exists_groundState}
   $E(v)=\min_{\rho\in\mathcal{D}}\,[F(\rho)+v\cdot\rho]$, the minimum being attained at the density of any
@@ -130,7 +130,7 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
 
 \begin{theorem}[Convexity]
   \label{thm:lieb_convexOn}
-  \lean{DFT.lieb_convexOn}
+  \lean{DFT.Lattice.KohnSham.lieb_convexOn}
   \leanok
   \uses{lem:lieb_basic}
   $F$ is convex on the (convex) density domain.
@@ -147,7 +147,7 @@ $v$-representability (Theorem~\ref{thm:scope-ens-vrep}). No assumption on the oc
 
 \begin{definition}[Ground-state ensembles]
   \label{def:Ens}
-  \lean{DFT.Ens, DFT.ensDens, DFT.ensDens_vecMulVec, DFT.pure_mem_Ens, DFT.latticeScope_dens, DFT.mem_Ens_of_isEnsGS}
+  \lean{DFT.Lattice.KohnSham.Ens, DFT.Lattice.KohnSham.ensDens, DFT.Lattice.KohnSham.ensDens_vecMulVec, DFT.Lattice.KohnSham.pure_mem_Ens, DFT.Lattice.KohnSham.latticeScope_dens, DFT.Lattice.KohnSham.mem_Ens_of_isEnsGS}
   \leanok
   \uses{thm:exists_groundState, thm:scope-instance-lattice}
   $\mathrm{Ens}(v)$ is the set of density matrices $\Gamma$ (symmetric, positive semidefinite, trace one)
@@ -158,7 +158,7 @@ $v$-representability (Theorem~\ref{thm:scope-ens-vrep}). No assumption on the oc
 
 \begin{theorem}[Ensemble $v$-representability]
   \label{thm:ensemble_vrep}
-  \lean{DFT.ens_of_maximiser, DFT.ensemble_v_representable}
+  \lean{DFT.Lattice.KohnSham.ens_of_maximiser, DFT.Lattice.KohnSham.ensemble_v_representable}
   \leanok
   \uses{def:Ens, thm:scope-ens-vrep}
   A maximiser $v$ of $E(\cdot)-(\cdot)\cdot\rho$ makes $\rho$ the density of a ground-state ensemble of $H(v)$. Every strictly
@@ -175,7 +175,7 @@ $v$-representability (Theorem~\ref{thm:scope-ens-vrep}). No assumption on the oc
 
 \begin{theorem}[Kohn--Sham potentials exist]
   \label{thm:ks_potential_exists}
-  \lean{QM.ManyBody.sum_occF, DFT.v_representable_lattice_fermions, DFT.ks_potential_exists}
+  \lean{QM.ManyBody.sum_occF, DFT.Lattice.KohnSham.v_representable_lattice_fermions, DFT.Lattice.KohnSham.ks_potential_exists}
   \leanok
   \uses{thm:ensemble_vrep, def:H0F}
   For $N$ spinless fermions on any graph and any density--density interaction, every strictly
@@ -189,7 +189,7 @@ $v$-representability (Theorem~\ref{thm:scope-ens-vrep}). No assumption on the oc
 
 \begin{lemma}[Vertex description of the hypersimplex]
   \label{lem:hypersimplex_mixture}
-  \lean{DFT.IsMixture, DFT.nfrac, DFT.mixture_combo, DFT.hypersimplex_mixture}
+  \lean{DFT.Lattice.KohnSham.IsMixture, DFT.Lattice.KohnSham.nfrac, DFT.Lattice.KohnSham.mixture_combo, DFT.Lattice.KohnSham.hypersimplex_mixture}
   \leanok
   Every $\rho\in[0,1]^M$ with $\sum_i\rho_i=N$ is a mixture (convex combination) of $N$-particle
   configuration densities.
@@ -205,7 +205,7 @@ $v$-representability (Theorem~\ref{thm:scope-ens-vrep}). No assumption on the oc
 
 \begin{theorem}[Interior densities]
   \label{thm:interior_positive_mixture}
-  \lean{DFT.interior_positive_mixture}
+  \lean{DFT.Lattice.KohnSham.interior_positive_mixture}
   \leanok
   \uses{lem:hypersimplex_mixture}
   A density with $0<\rho_i<1$ and $\sum_i\rho_i=N$ is a strictly positive mixture of the $N$-particle
@@ -221,7 +221,7 @@ $v$-representability (Theorem~\ref{thm:scope-ens-vrep}). No assumption on the oc
 
 \begin{theorem}[Existence of Kohn--Sham potentials, textbook form]
   \label{thm:ks_potential_exists_interior}
-  \lean{DFT.v_representable_interior, DFT.ks_potential_exists_interior}
+  \lean{DFT.Lattice.KohnSham.v_representable_interior, DFT.Lattice.KohnSham.ks_potential_exists_interior}
   \leanok
   \uses{thm:interior_positive_mixture, thm:ks_potential_exists}
   For $N$ spinless fermions on any graph, any hopping $t$ and any configuration-diagonal
@@ -380,7 +380,7 @@ the regularisation parameter.
 
 \begin{lemma}[Lieb's functional on $\ell^2$]
   \label{lem:liebE}
-  \lean{DFT.densDomE, DFT.liebE, DFT.Freg, DFT.gFreg, DFT.inner_eq_dot, DFT.densDomain_eq, DFT.isCompact_densDomain, DFT.isCompact_densDomE, DFT.densDomE_nonempty, DFT.convexOn_liebE, DFT.convex_densDomE, DFT.liebE_lsc, DFT.isMYSmooth_Freg}
+  \lean{DFT.Lattice.KohnSham.densDomE, DFT.Lattice.KohnSham.liebE, DFT.Lattice.KohnSham.Freg, DFT.Lattice.KohnSham.gFreg, DFT.Lattice.KohnSham.inner_eq_dot, DFT.Lattice.KohnSham.densDomain_eq, DFT.Lattice.KohnSham.isCompact_densDomain, DFT.Lattice.KohnSham.isCompact_densDomE, DFT.Lattice.KohnSham.densDomE_nonempty, DFT.Lattice.KohnSham.convexOn_liebE, DFT.Lattice.KohnSham.convex_densDomE, DFT.Lattice.KohnSham.liebE_lsc, DFT.Lattice.KohnSham.isMYSmooth_Freg}
   \leanok
   \uses{thm:lieb_duality, thm:isMYSmooth_myEnv}
   The density domain is a nonempty compact convex set: the image of the standard simplex. Lieb's functional
@@ -394,7 +394,7 @@ the regularisation parameter.
 
 \begin{theorem}[Back to densities]
   \label{thm:density_of_quasi}
-  \lean{DFT.density_of_quasi}
+  \lean{DFT.Lattice.KohnSham.density_of_quasi}
   \leanok
   \uses{lem:liebE, lem:prox}
   If $\nabla F_\varepsilon(z)=-v$, then $\rho=z+\varepsilon v$ is an ensemble density and
@@ -409,7 +409,7 @@ the regularisation parameter.
 
 \begin{theorem}[Convergence of the regularised Kohn--Sham iteration on a lattice]
   \label{thm:ks_iteration}
-  \lean{DFT.lattice_myksoda, DFT.lattice_myksoda_exists}
+  \lean{DFT.Lattice.KohnSham.lattice_myksoda, DFT.Lattice.KohnSham.lattice_myksoda_exists}
   \leanok
   \uses{thm:myksoda_converges, thm:density_of_quasi, lem:liebE}
   Let $H_0$ (interacting) and $H_0'$ (reference) be symmetric, $v\in\ell^2(V)$ and $\varepsilon>0$. The
@@ -433,7 +433,7 @@ the regularisation parameter.
 
 \begin{theorem}[The regularized Kohn--Sham iteration with ensembles]
   \label{thm:lattice_myksoda_ensemble}
-  \lean{DFT.maximiser_of_lieb_eq, DFT.ens_of_lieb_eq, DFT.lattice_myksoda_ensemble}
+  \lean{DFT.Lattice.KohnSham.maximiser_of_lieb_eq, DFT.Lattice.KohnSham.ens_of_lieb_eq, DFT.Lattice.KohnSham.lattice_myksoda_ensemble}
   \leanok
   \uses{thm:ks_iteration, thm:ensemble_vrep, lem:lieb_basic}
   In the regularized Kohn--Sham scheme, for every accumulation point $z$, $\rho=z+\varepsilon v$ is the density of a

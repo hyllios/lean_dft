@@ -20,9 +20,11 @@ dynamics is minus the static one: `wᵀ K(ψ0, 0) w = -wᵀ kMat(ψ0) w` (`kfb_q
   corrected Theorem 2 of Farzanehpour & Tokatly).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix MeasureTheory
 
@@ -122,4 +124,4 @@ theorem generic_ground_mem_omega [NeZero M] {G : SimpleGraph (Fin M)} [Decidable
   have hH0 := H0Fw_isSymm G htsym Vint
   exact mem_omega_of_definite hH0 (kMat_nonpos hH0 hψ0) (hZ v0 hv0 ψ0 hψ0)
 
-end DFT
+end DFT.Lattice.TDDFT

@@ -21,6 +21,8 @@ density.
 * **`abs_nu_rhoHat_le`** (form bound): `|ν(ρ̂_Φ)| ≤ ½ T(Φ) + C_ν N ∫ Φ²`; `QMN_ge`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

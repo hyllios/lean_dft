@@ -33,6 +33,8 @@ cutoff (`SturmLiouville/Extend`) makes `ψ_{E*}` a `C²` function on `ℝ`.
 * `hk_box_complete`: **Hohenberg–Kohn for one particle in a box, unconditional.**
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 namespace DFT.Continuum.Line.GroundState.Box
 

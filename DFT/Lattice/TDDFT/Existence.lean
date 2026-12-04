@@ -26,9 +26,11 @@ force-balance equation: on `Ω = {ψ : det(K(ψ) + 𝟙𝟙ᵀ) ≠ 0}`, `v(ψ, 
   starting from the same state coincides with it near `t₀`, and `v' = v(ψ, n̈)`.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology Metric
 
@@ -410,4 +412,4 @@ theorem td_uniqueness {t0 : ℝ} {ψ0 : (C → ℝ) × (C → ℝ)} (hψ0 : ψ0 
 
 end main
 
-end DFT
+end DFT.Lattice.TDDFT

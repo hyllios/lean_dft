@@ -32,9 +32,11 @@ filling (by SU(2) symmetry, hopping cannot create double occupancy in it), but t
 here.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.Spin
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology
 
@@ -211,4 +213,4 @@ theorem hubbard_triplet_not_mem_omega (t U : ℝ) :
 
 end hubbard
 
-end DFT
+end DFT.Lattice.TDDFT

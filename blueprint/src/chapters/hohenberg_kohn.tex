@@ -8,7 +8,7 @@ matrix on $\Conf$ (kinetic energy and interaction) and $n_i(c)$ the occupation o
 
 \begin{definition}[Many-body Hamiltonian and density]
   \label{def:hamN}
-  \lean{DFT.hamN, DFT.dens}
+  \lean{DFT.Lattice.HK.hamN, DFT.Lattice.HK.dens}
   \leanok
   $H(v) = H_0 + \diag\big(c\mapsto \sum_i v_i n_i(c)\big)$ and
   $\dens(\psi)_i = \sum_c n_i(c)\,\psi_c^2$.
@@ -16,7 +16,7 @@ matrix on $\Conf$ (kinetic energy and interaction) and $n_i(c)$ the occupation o
 
 \begin{lemma}
   \label{lem:hamN_basic}
-  \lean{DFT.qf_hamN, DFT.hamN_mulVec_apply, DFT.hamN_isSymm, DFT.dens_weighted}
+  \lean{DFT.Lattice.HK.qf_hamN, DFT.Lattice.HK.hamN_mulVec_apply, DFT.Lattice.HK.hamN_isSymm, DFT.Lattice.HK.dens_weighted}
   \leanok
   \uses{def:hamN, def:qf}
   $\qf(H(v),\varphi) = \qf(H_0,\varphi) + \sum_i v_i\,\dens(\varphi)_i$;
@@ -30,7 +30,7 @@ matrix on $\Conf$ (kinetic energy and interaction) and $n_i(c)$ the occupation o
 
 \begin{theorem}[Weak Hohenberg--Kohn]
   \label{thm:weak_hk}
-  \lean{DFT.weak_hk}
+  \lean{DFT.Lattice.HK.weak_hk}
   \leanok
   \uses{lem:hamN_basic, def:IsGroundState}
   If normalised ground states $\psi$ of $H(v)$ and $\psi'$ of $H(v')$ have the same density, then $\psi$ is
@@ -44,7 +44,7 @@ matrix on $\Conf$ (kinetic energy and interaction) and $n_i(c)$ the occupation o
 
 \begin{theorem}[Strong Hohenberg--Kohn criterion]
   \label{thm:strong_hk}
-  \lean{DFT.strong_hk}
+  \lean{DFT.Lattice.HK.strong_hk}
   \leanok
   \uses{thm:weak_hk, thm:isGroundState_eigen, lem:hamN_basic}
   Assume $H_0$ symmetric, ground states $\psi,\psi'$ of $H(v),H(v')$ with equal densities, and assume that every
@@ -59,7 +59,7 @@ matrix on $\Conf$ (kinetic energy and interaction) and $n_i(c)$ the occupation o
 
 \begin{theorem}[Non-uniqueness from a minimising observable]
   \label{thm:nonunique_of_minimiser}
-  \lean{DFT.nonunique_of_minimiser}
+  \lean{DFT.Lattice.HK.nonunique_of_minimiser}
   \leanok
   \uses{lem:hamN_basic}
   Let $W(c)=\sum_iw_in_i(c)\ge\kappa$ for all $c$, with equality on the support of a ground state $\psi$ of
@@ -76,7 +76,7 @@ matrix on $\Conf$ (kinetic energy and interaction) and $n_i(c)$ the occupation o
 
 \begin{theorem}[Two fermions on a triangle]
   \label{thm:hk_fails_triangle}
-  \lean{DFT.occ3, DFT.H0tri, DFT.qf_tri, DFT.ground_tri, DFT.hk_fails_triangle}
+  \lean{DFT.Lattice.HK.occ3, DFT.Lattice.HK.H0tri, DFT.Lattice.HK.qf_tri, DFT.Lattice.HK.ground_tri, DFT.Lattice.HK.hk_fails_triangle}
   \leanok
   \uses{def:hamN, def:IsGroundState}
   For two spinless fermions on a triangle, the potentials $(0,-1,0)$ and $(0,-2,0)$ share the ground state
@@ -91,7 +91,7 @@ The shared ground state is non-degenerate (Theorem~\ref{thm:triangle_nondeg}).
 
 \begin{theorem}[Two fermions on a square]
   \label{thm:hk_fails_square}
-  \lean{DFT.occ4, DFT.H0sq, DFT.qf_sq, DFT.ground_sq0, DFT.ground_sq1, DFT.hk_fails_square}
+  \lean{DFT.Lattice.HK.occ4, DFT.Lattice.HK.H0sq, DFT.Lattice.HK.qf_sq, DFT.Lattice.HK.ground_sq0, DFT.Lattice.HK.ground_sq1, DFT.Lattice.HK.hk_fails_square}
   \leanok
   \uses{def:hamN, def:IsGroundState}
   For two spinless fermions on a square, the potentials $(\tfrac34,-\tfrac34,-\tfrac34,\tfrac34)$ and
@@ -108,7 +108,7 @@ $(1,4,4,1)/5$; it is non-degenerate (Theorem~\ref{thm:square_nondeg}).
 
 \begin{lemma}[Orthogonal decomposition]
   \label{lem:decomp}
-  \lean{DFT.decomp, DFT.dot_self_nonneg}
+  \lean{DFT.Lattice.HK.decomp, DFT.Lattice.HK.dot_self_nonneg}
   \leanok
   \uses{def:qf}
   If $H$ is symmetric, $\|\psi\|=1$ and $H\psi=E\psi$, then every $\varphi$ splits as
@@ -122,7 +122,7 @@ $(1,4,4,1)/5$; it is non-degenerate (Theorem~\ref{thm:square_nondeg}).
 
 \begin{theorem}[Uniqueness of gapped ground states]
   \label{thm:unique_of_gap}
-  \lean{DFT.unique_of_gap}
+  \lean{DFT.Lattice.HK.unique_of_gap}
   \leanok
   \uses{lem:decomp, thm:isGroundState_eigen}
   If $\qf(H,\chi)\ge(E+g)\|\chi\|^2$ for all $\chi\perp\psi$ with $g>0$, every ground state is a multiple of
@@ -135,7 +135,7 @@ $(1,4,4,1)/5$; it is non-degenerate (Theorem~\ref{thm:square_nondeg}).
 
 \begin{theorem}[Invisible potential directions]
   \label{thm:persist_of_gap}
-  \lean{DFT.persist_of_gap}
+  \lean{DFT.Lattice.HK.persist_of_gap}
   \leanok
   \uses{lem:decomp, lem:hamN_basic}
   Let $\psi$ be a normalised ground state of $H(v)$ with gap $g$, and let $W(c)=\sum_iw_in_i(c)$ equal
@@ -161,7 +161,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{theorem}[Gapped ground states without normalisation]
   \label{thm:eq_smul_of_gap}
-  \lean{DFT.eq_smul_of_gap}
+  \lean{DFT.Lattice.HK.eq_smul_of_gap}
   \leanok
   \uses{thm:isGroundState_eigen, lem:decomp}
   Let $\psi\ne0$ be a ground state of a symmetric $H$, with energy $E=\qf(H,\psi)/\|\psi\|^2$, and suppose
@@ -177,8 +177,8 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{theorem}[The square counterexample is non-degenerate]
   \label{thm:square_nondeg}
-  \lean{DFT.square_energy₀, DFT.square_energy₁, DFT.square_gap₀, DFT.square_gap₀_sharp, DFT.square_gap₁,
-    DFT.square_gap₁_lt, DFT.hk_fails_square_nondeg}
+  \lean{DFT.Lattice.HK.square_energy₀, DFT.Lattice.HK.square_energy₁, DFT.Lattice.HK.square_gap₀, DFT.Lattice.HK.square_gap₀_sharp, DFT.Lattice.HK.square_gap₁,
+    DFT.Lattice.HK.square_gap₁_lt, DFT.Lattice.HK.hk_fails_square_nondeg}
   \leanok
   \uses{thm:hk_fails_square, thm:eq_smul_of_gap, lem:hamN_basic, lem:Qsq}
   For two fermions on the square (Penz--van~Leeuwen), the shared ground state $\psi=(0,2,1,4,2,0)$ of
@@ -199,7 +199,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{theorem}[The triangle counterexample is non-degenerate]
   \label{thm:triangle_nondeg}
-  \lean{DFT.H0tri_isSymm, DFT.triangle_gap₁, DFT.triangle_gap₂, DFT.hk_fails_triangle_nondeg}
+  \lean{DFT.Lattice.HK.H0tri_isSymm, DFT.Lattice.HK.triangle_gap₁, DFT.Lattice.HK.triangle_gap₂, DFT.Lattice.HK.hk_fails_triangle_nondeg}
   \leanok
   \uses{thm:hk_fails_triangle, thm:eq_smul_of_gap, lem:hamN_basic}
   For two fermions on the triangle (Penz--van~Leeuwen), the shared ground state $(1,0,-1)$ of
@@ -214,8 +214,8 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{theorem}[The frustrated counterexample is non-degenerate]
   \label{thm:frustrated_nondeg}
-  \lean{DFT.frustrated_ground₀, DFT.frustrated_ground₁, DFT.frustrated_gap₀, DFT.frustrated_gap₁,
-    DFT.hk_fails_frustrated_nondeg}
+  \lean{DFT.Lattice.HK.frustrated_ground₀, DFT.Lattice.HK.frustrated_ground₁, DFT.Lattice.HK.frustrated_gap₀, DFT.Lattice.HK.frustrated_gap₁,
+    DFT.Lattice.HK.hk_fails_frustrated_nondeg}
   \leanok
   \uses{thm:hk_fails_frustrated, thm:eq_smul_of_gap, lem:ham_basic}
   One particle on the triangle with $t=-1$: the shared ground state $(1,-1,0)$ of
@@ -232,7 +232,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{lemma}[Hidden involution]
   \label{lem:Qsq}
-  \lean{DFT.Qsq, DFT.H0sq_isSymm, DFT.qf_Qsq, DFT.dot_Qsq}
+  \lean{DFT.Lattice.HK.Qsq, DFT.Lattice.HK.H0sq_isSymm, DFT.Lattice.HK.qf_Qsq, DFT.Lattice.HK.dot_Qsq}
   \leanok
   \uses{thm:hk_fails_square}
   Let $Q$ swap the configurations $02\leftrightarrow13$, act as $+1$ on $\{03,12\}$ and as $-1$ on
@@ -246,7 +246,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{theorem}[HK fails on a whole plane]
   \label{thm:square_wall}
-  \lean{DFT.square_wall}
+  \lean{DFT.Lattice.HK.square_wall}
   \leanok
   \uses{lem:Qsq, thm:unique_of_gap, thm:persist_of_gap}
   For every potential with $v_0+v_2=v_1+v_3$ and a gapped ground state $\psi$, there is a non-constant $w$
@@ -261,7 +261,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{theorem}[The wall with a fixed direction]
   \label{thm:square_wall_unit}
-  \lean{DFT.square_wall_unit}
+  \lean{DFT.Lattice.HK.square_wall_unit}
   \leanok
   \uses{lem:Qsq, thm:unique_of_gap, thm:persist_of_gap, lem:hamN_basic}
   In Theorem~\ref{thm:square_wall} the direction can be taken to be $w=(1,1,-1,-1)$ or $w=(1,-1,-1,1)$. (Without
@@ -274,7 +274,7 @@ square's $\tfrac32$ becomes $-\tfrac52$); gaps and non-degeneracy are unaffected
 
 \begin{theorem}[Which direction]
   \label{thm:square_wall_dir}
-  \lean{DFT.square_wall_plus, DFT.square_wall_minus}
+  \lean{DFT.Lattice.Genericity.square_wall_plus, DFT.Lattice.Genericity.square_wall_minus}
   \leanok
   \uses{thm:square_wall_unit, lem:ground_sq_plane, thm:unique_of_gap, thm:persist_of_gap}
   Under the hypotheses of Theorem~\ref{thm:square_wall}, $w=(1,1,-1,-1)$ if $(v_0-v_3)^2\le(v_0-v_1)^2$ and
@@ -300,7 +300,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{lemma}[Explicit ground states on the plane]
   \label{lem:ground_sq_plane}
-  \lean{DFT.sq_plane_sos, DFT.ground_sq_plus, DFT.ground_sq_minus}
+  \lean{DFT.Lattice.Genericity.sq_plane_sos, DFT.Lattice.Genericity.ground_sq_plus, DFT.Lattice.Genericity.ground_sq_minus}
   \leanok
   \uses{thm:hk_fails_square, def:hamN, def:IsGroundState}
   Let $v_0+v_2=v_1+v_3$. If $\sigma^2\le\delta^2$, then $(0,2,r-\delta,r+\delta,2,0)$ with $r=\sqrt{\delta^2+4}$ is a
@@ -314,7 +314,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{lemma}[Shared ground states and the support]
   \label{lem:support_const_of_shared}
-  \lean{DFT.support_const_of_shared}
+  \lean{DFT.Lattice.Genericity.support_const_of_shared}
   \leanok
   \uses{thm:isGroundState_eigen, lem:hamN_basic}
   If $\psi$ is a ground state of $H(v)$ and of $H(v')$ ($H_0$ symmetric), then $\sum_i(v_i-v'_i)n_i(c)$ takes one value
@@ -327,8 +327,8 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{theorem}[The plane: exactly the non-constant potentials are exceptional]
   \label{thm:square_plane}
-  \lean{DFT.square_plane_shared, DFT.square_plane_exceptional, DFT.square_const_shared,
-    DFT.square_const_not_exceptional, DFT.square_exceptional_not_closed}
+  \lean{DFT.Lattice.Genericity.square_plane_shared, DFT.Lattice.Genericity.square_plane_exceptional, DFT.Lattice.Genericity.square_const_shared,
+    DFT.Lattice.Genericity.square_const_not_exceptional, DFT.Lattice.Genericity.square_exceptional_not_closed}
   \leanok
   \uses{lem:ground_sq_plane, lem:support_const_of_shared, thm:hk_fails_square, lem:Qsq, def:NonUV}
   Every non-constant potential of the plane $v_0+v_2=v_1+v_3$ is exceptional: some ground state of $H(v)$ is also a
@@ -347,7 +347,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{lemma}[The $Q=+1$ state is always an eigenvector on the plane]
   \label{lem:eigen_sq_plus}
-  \lean{DFT.eigen_sq_plus}
+  \lean{DFT.Lattice.Genericity.eigen_sq_plus}
   \leanok
   \uses{def:hamN}
   Let $v_0+v_2=v_1+v_3$, $\delta=v_0-v_1$ and $r^2=\delta^2+4$. Then $(0,2,r-\delta,r+\delta,2,0)$ is an eigenvector
@@ -360,7 +360,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{theorem}[The exact segment along a fixed direction]
   \label{thm:square_segment}
-  \lean{DFT.square_segment_plus, DFT.square_segment_minus, DFT.square_example_segment}
+  \lean{DFT.Lattice.Genericity.square_segment_plus, DFT.Lattice.Genericity.square_segment_minus, DFT.Lattice.Genericity.square_example_segment}
   \leanok
   \uses{lem:ground_sq_plane, lem:eigen_sq_plus, def:IsGroundState}
   Let $v_0+v_2=v_1+v_3$, $\delta=v_0-v_1$, $\sigma=v_0-v_3$. The state $(0,2,r-\delta,r+\delta,2,0)$, $r^2=\delta^2+4$,
@@ -382,7 +382,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{definition}[Densities produced by more than one potential]
   \label{def:SharedDens}
-  \lean{DFT.SharedDens, DFT.EnsDens, DFT.SharedEnsDens}
+  \lean{DFT.Lattice.Genericity.SharedDens, DFT.Lattice.Genericity.EnsDens, DFT.Lattice.Genericity.SharedEnsDens}
   \leanok
   \uses{def:hamN, def:IsGroundState}
   The densities $\rho$ for which there are $v$, $v'$ differing by more than a constant and normalized ground states
@@ -394,7 +394,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{lemma}[Weak Hohenberg--Kohn for ensembles]
   \label{lem:weak_hk_ens}
-  \lean{DFT.weak_hk_ens, DFT.dens_mem_ensDens, DFT.sharedDens_subset_sharedEnsDens}
+  \lean{DFT.Lattice.Genericity.weak_hk_ens, DFT.Lattice.Genericity.dens_mem_ensDens, DFT.Lattice.Genericity.sharedDens_subset_sharedEnsDens}
   \leanok
   \uses{def:SharedDens, lem:hamN_basic}
   If a normalized ground state $\chi$ of $H(v)$ has the density of a ground-state ensemble of $H(v')$, then $\chi$ is a
@@ -408,7 +408,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{lemma}[A nonzero multiple of a ground state is a ground state]
   \label{lem:isGroundState_smul}
-  \lean{DFT.isGroundState_smul}
+  \lean{DFT.Lattice.Genericity.isGroundState_smul}
   \leanok
   \uses{def:IsGroundState}
   If $\psi$ is a ground state of $M$ and $a\neq0$, then $a\psi$ is a ground state of $M$.
@@ -420,10 +420,10 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{theorem}[The densities produced by more than one potential do not form a closed set]
   \label{thm:square_shared_dens}
-  \lean{DFT.psiSq, DFT.psiSq_norm, DFT.psiSq_ground, DFT.continuous_dens_psiSq,
-    DFT.psiSq_mem_sharedDens, DFT.psiSq_zero_not_mem_sharedDens, DFT.square_sharedDens_not_closed,
-    DFT.dens_psiSq_zero, DFT.psiSq_zero_not_mem_sharedEnsDens, DFT.square_sharedEnsDens_not_closed,
-    DFT.square_uv_in_closure_nonuv, DFT.square_uvDens_not_relOpen}
+  \lean{DFT.Lattice.Genericity.psiSq, DFT.Lattice.Genericity.psiSq_norm, DFT.Lattice.Genericity.psiSq_ground, DFT.Lattice.Genericity.continuous_dens_psiSq,
+    DFT.Lattice.Genericity.psiSq_mem_sharedDens, DFT.Lattice.Genericity.psiSq_zero_not_mem_sharedDens, DFT.Lattice.Genericity.square_sharedDens_not_closed,
+    DFT.Lattice.Genericity.dens_psiSq_zero, DFT.Lattice.Genericity.psiSq_zero_not_mem_sharedEnsDens, DFT.Lattice.Genericity.square_sharedEnsDens_not_closed,
+    DFT.Lattice.Genericity.square_uv_in_closure_nonuv, DFT.Lattice.Genericity.square_uvDens_not_relOpen}
   \leanok
   \uses{def:SharedDens, lem:ground_sq_plane, thm:square_plane, thm:weak_hk, lem:weak_hk_ens, lem:isGroundState_smul}
   For two fermions on the square, the set of densities produced by two potentials that differ by more than a constant
@@ -446,7 +446,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{definition}[Complex ground states and ensembles]
   \label{def:EnsDensC}
-  \lean{DFT.qfC, DFT.normSqC, DFT.IsGroundStateC, DFT.densC, DFT.EnsDensC, DFT.SharedEnsDensC}
+  \lean{DFT.Lattice.Genericity.qfC, DFT.Lattice.Genericity.normSqC, DFT.Lattice.Genericity.IsGroundStateC, DFT.Lattice.Genericity.densC, DFT.Lattice.Genericity.EnsDensC, DFT.Lattice.Genericity.SharedEnsDensC}
   \leanok
   \uses{def:SharedDens}
   For a complex vector $\psi$ and a complex matrix $M$: $\qf_{\mathbb{C}}(\psi)=\mathrm{Re}\,\langle\psi,M\psi\rangle$,
@@ -460,9 +460,9 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{lemma}[Complex states give no new ensemble densities]
   \label{lem:ensDensC_eq}
-  \lean{DFT.qfC_map_ofReal, DFT.normSqC_eq, DFT.densC_eq, DFT.qfC_ofReal, DFT.normSqC_ofReal, DFT.densC_ofReal,
-    DFT.dotProduct_self_pos, DFT.isGroundStateC_ofReal, DFT.isGroundState_of_C, DFT.dens_smul,
-    DFT.exists_normalized, DFT.densC_eq_two_real, DFT.ensDensC_eq_ensDens, DFT.sharedEnsDensC_eq_sharedEnsDens}
+  \lean{DFT.Lattice.Genericity.qfC_map_ofReal, DFT.Lattice.Genericity.normSqC_eq, DFT.Lattice.Genericity.densC_eq, DFT.Lattice.Genericity.qfC_ofReal, DFT.Lattice.Genericity.normSqC_ofReal, DFT.Lattice.Genericity.densC_ofReal,
+    DFT.Lattice.Genericity.dotProduct_self_pos, DFT.Lattice.Genericity.isGroundStateC_ofReal, DFT.Lattice.Genericity.isGroundState_of_C, DFT.Lattice.Genericity.dens_smul,
+    DFT.Lattice.Genericity.exists_normalized, DFT.Lattice.Genericity.densC_eq_two_real, DFT.Lattice.Genericity.ensDensC_eq_ensDens, DFT.Lattice.Genericity.sharedEnsDensC_eq_sharedEnsDens}
   \leanok
   \uses{def:EnsDensC, def:IsGroundState, lem:isGroundState_smul}
   For a real $H_0$, the complex ensemble densities of $H(v)$ are exactly the real ensemble densities; hence the two
@@ -481,7 +481,7 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
 
 \begin{theorem}[Penz--van~Leeuwen setting: complex states]
   \label{thm:square_shared_dens_complex}
-  \lean{DFT.square_sharedEnsDensC_not_closed, DFT.square_uvDensC_not_relOpen}
+  \lean{DFT.Lattice.Genericity.square_sharedEnsDensC_not_closed, DFT.Lattice.Genericity.square_uvDensC_not_relOpen}
   \leanok
   \uses{thm:square_shared_dens, lem:ensDensC_eq}
   For two fermions on the square, with complex states and ensembles, the non-uniquely $v$-representable densities do

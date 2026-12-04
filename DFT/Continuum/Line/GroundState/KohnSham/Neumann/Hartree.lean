@@ -22,6 +22,8 @@ the `v`-representable densities, and the Kohn–Sham potential splits as
 * `xcNH`, **`hasDerivAt_xcNH`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

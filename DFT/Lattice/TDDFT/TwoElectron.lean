@@ -22,9 +22,11 @@ such interaction (not only outside a null set).
   entry (basis `k = 2a + b ↦ (a, b)`).
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.Spin
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix
 
@@ -68,4 +70,4 @@ theorem hubD_eq_ham_box (t U : ℝ) (v : Fin 2 → ℝ) (k l : Fin 4) :
     simp [hamN, hubD, occD, ham2, ham, SimpleGraph.adjMatrix_apply,
       SimpleGraph.boxProd_adj, Fin.sum_univ_two] <;> ring
 
-end DFT
+end DFT.Lattice.TDDFT

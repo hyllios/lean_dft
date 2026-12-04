@@ -20,6 +20,8 @@ tent is Lipschitz and vanishes at the walls.
   `w`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

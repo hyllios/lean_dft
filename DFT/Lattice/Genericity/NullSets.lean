@@ -17,9 +17,11 @@ import DFT.Lattice.Genericity.Krylov
   dense, Lebesgue-null set.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 section
 
@@ -144,4 +146,4 @@ theorem generic_hk_ae {H0 : Matrix C C ℝ} (hH0 : H0.IsSymm) {n : V → C → �
 
 end
 
-end DFT
+end DFT.Lattice.Genericity

@@ -118,7 +118,7 @@ theory and Green's functions):
 #### Generic Hohenberg–Kohn theorem
 
 ```lean
-theorem DFT.generic_hk_lattice_fermions
+theorem DFT.Lattice.GenericHK.generic_hk_lattice_fermions
     {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connected)
     {t : ℝ} (ht : t ≠ 0) (hN0 : 0 < N) (hNM : N < M) (Vint : Conf M N → ℝ) :
     ∃ Z : Set (Fin M → ℝ), IsClosed Z ∧ interior Z = ∅ ∧ MeasureTheory.volume Z = 0 ∧
@@ -138,7 +138,7 @@ that all have the same sign.
 #### Non-uniquely v-representable densities have codimension ≥ 2
 
 ```lean
-theorem DFT.dimH_nonUVDens_lattice_fermions {G : SimpleGraph (Fin M)} [DecidableRel G.Adj]
+theorem DFT.Lattice.GenericHK.dimH_nonUVDens_lattice_fermions {G : SimpleGraph (Fin M)} [DecidableRel G.Adj]
     (hG : G.Connected) {t : ℝ} (ht : t ≠ 0) (hN0 : 0 < N) (hNM : N < M) (Vint : Conf M N → ℝ) :
     dimH (NonUVDens (H0F G t Vint) occF) ≤ (M : ENNReal) - 3
 ```

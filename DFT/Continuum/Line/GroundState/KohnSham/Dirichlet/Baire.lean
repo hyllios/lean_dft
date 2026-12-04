@@ -23,6 +23,8 @@ The tools for the Baire-category arguments of `Line/GroundState/KohnSham/Dirichl
 * `prim_sq_eq_of_profile`: a density with a continuous profile `K` has `(prim x)² = K`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

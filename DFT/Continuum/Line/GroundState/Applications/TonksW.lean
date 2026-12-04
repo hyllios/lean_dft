@@ -16,6 +16,8 @@ import DFT.Continuum.Line.GroundState.Applications.HardCoreW
   `N!` times the free-fermion density `Σ_j φ_j²`, and every other ground state is a multiple of it.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

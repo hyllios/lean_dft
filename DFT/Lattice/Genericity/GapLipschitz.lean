@@ -19,9 +19,11 @@ import DFT.Lattice.HK.Gap
   theory by Rayleigh quotients, Davis–Kahan style).
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.Genericity
 
 section
 
@@ -315,4 +317,4 @@ theorem dens_lipschitz_of_gap [DecidableEq C] {H0 : Matrix C C ℝ} (hH0 : H0.Is
 
 end
 
-end DFT
+end DFT.Lattice.Genericity

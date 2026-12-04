@@ -42,9 +42,11 @@ The class, `ShortestPathSigned.ne_zero`, `Lval_ne_zero_of_shortestPathSigned` an
   `square_not_shortestPathSigned`).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.GenericHK
 
 open Matrix Filter Topology MvPolynomial
 
@@ -266,4 +268,4 @@ theorem square_not_shortestPathSigned {G : SimpleGraph (Fin 4)} {t : Fin 4 → F
   rw [htsym 2 1, htsym 1 0]
   linarith [hneg, show t 0 1 * t 1 2 * t 2 3 * t 3 0 = t 1 2 * t 0 1 * (t 2 3 * t 3 0) by ring]
 
-end DFT
+end DFT.Lattice.GenericHK

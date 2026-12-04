@@ -25,6 +25,8 @@ Girardeau's map `Ψ ↦ A Ψ`, `A = sign ∏_{i<j}(x_j - x_i)`, on states of fin
   hard-core bosons, with continuous `v` and `w`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

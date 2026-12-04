@@ -16,9 +16,11 @@ Lebesgue-null set. `generic_hk_lattice_fermions_w`: the same for edge-dependent 
 of a common sign.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.GenericHK
 
 section
 
@@ -228,4 +230,4 @@ theorem generic_hk_lattice_fermions {G : SimpleGraph (Fin M)} [DecidableRel G.Ad
 
 end
 
-end DFT
+end DFT.Lattice.GenericHK

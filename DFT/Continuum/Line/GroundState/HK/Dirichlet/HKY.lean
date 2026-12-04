@@ -19,6 +19,8 @@ the sector `S_z = a - N/2`), with continuous `v` and continuous `w`:
   normalised ground state: value, subgradient, uniqueness of the subgradient up to constants.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

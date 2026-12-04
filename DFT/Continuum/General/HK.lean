@@ -33,9 +33,7 @@ Main results:
 
 open QM.Finite
 
-namespace DFT
-
-namespace Continuum
+namespace DFT.Continuum.General
 
 open MeasureTheory
 
@@ -274,6 +272,4 @@ theorem isGS_add_smul {v : P} {ψ φ : X → ℝ} (hψ : IsGS S v ψ) (hφ : IsG
 
 end linear
 
-end Continuum
-
-end DFT
+end DFT.Continuum.General

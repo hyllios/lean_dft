@@ -23,8 +23,8 @@ module of their library; they are maintained with `lake exe mk_all` and checked 
 
 Code moved into `ForMathlib`/`QM` from `DFT` takes the namespace of the object it is about (Mathlib's where one
 exists, e.g. `SturmLiouville`, `CompactEigenbasis`, `MeasureTheory.UnitCube`); call sites are updated in the same
-commit, without deprecation aliases (`AGENTS.md` §5). Some earlier moves still carry `DFT.…` names (e.g.
-`ForMathlib/Analysis/Convex`, `QM/ManyBody`); they are renamed when touched or upstreamed. File names do not repeat
+commit, without deprecation aliases (`AGENTS.md` §5). Some earlier moves into `ForMathlib` still carry `DFT.…` names
+(e.g. `ForMathlib/Analysis/Convex`); they are renamed when touched or upstreamed. File names do not repeat
 their folder (`Neumann/Pot`, not `Neumann/NeuPot`). The torus TDDFT modules moved into
 `ForMathlib` still carry the namespace `DFT.Continuum.Torus.TDDFT`; those in `QM/ManyBody/Torus` now use
 `QM.ManyBody.Torus`.
@@ -104,6 +104,10 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 
 ## `DFT/Lattice`: folder order (each folder may only import folders above it in this list)
 
+Namespaces: `Basic` is in `DFT.Lattice`; every other folder `F` is in `DFT.Lattice.F` (`DFT.Lattice.HK`,
+`DFT.Lattice.GenericHK`, `DFT.Lattice.KohnSham`, ...; the worked examples in `DFT.Lattice.Bridge.<Example>`). Files
+that use another lattice folder `open` its namespace.
+
 1. `Basic`: single-particle Hamiltonians, spectral facts
 2. `HK`: many-body Hamiltonian and density on a configuration space (`HK/Basic`), Hohenberg–Kohn and its failures, gaps
 3. `Fermions`: first and second quantization on lattices, Cauchy–Binet, the bridge to `QM/ManyBody/Fock`
@@ -122,7 +126,8 @@ Internal order: `Basic` → `Ranges` → `Functionals` → `Duality` → `Repres
 Within a domain the first folder identifies the physical problem. The interval theory is in
 `Line/GroundState`. The time-dependent torus theory has two observables, `Torus/TimeDependent/Density`
 and `Torus/TimeDependent/Current/Ring`. Domain-independent Hohenberg–Kohn, Lieb-functional and
-v-representability results live in `General`. Its `FromLattice` module imports `DFT/Lattice`.
+v-representability results live in `General` (namespace `DFT.Continuum.General`). Its `FromLattice` module
+imports `DFT/Lattice`.
 
 The public Lean namespaces follow the physical problem. For example:
 

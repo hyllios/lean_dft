@@ -16,9 +16,11 @@ import DFT.Lattice.StrongPotential.LeadingCoefficient
 * `ps_unique`: uniqueness of power-sum coefficients (Lagrange basis; nodes may repeat).
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.StrongPotential
 
 section
 
@@ -316,4 +318,4 @@ theorem ps_unique {I J : Type*} [Fintype I] [Fintype J] (a x : I → ℝ) (b y :
 
 end
 
-end DFT
+end DFT.Lattice.StrongPotential

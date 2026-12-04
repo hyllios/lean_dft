@@ -12,6 +12,8 @@ Corso uses the ordered-pair convention in Eq. (2.2). Doubling the unordered kern
 gives the corresponding Hartree energy and derivative in Lemma 6.3.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

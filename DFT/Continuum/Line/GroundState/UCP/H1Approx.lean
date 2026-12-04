@@ -24,6 +24,8 @@ on both sides), and a bounded sequence converging on a Hilbert basis converges w
 * **`tendsto_trunc_dk`**: `∫ g ∂ₖ P_M → ∫ g ∂ₖ Φ` for every `g ∈ L²`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

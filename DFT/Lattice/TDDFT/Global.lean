@@ -21,9 +21,11 @@ set `Ω`.
 * `td_global`: the same for the TDDFT problem, with the potential and the density `n(t)`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology Metric
 open scoped NNReal
@@ -506,4 +508,4 @@ theorem td_global (hcont : Continuous ndd) {t0 T : ℝ} (hT : t0 ≤ T)
 
 end tddft
 
-end DFT
+end DFT.Lattice.TDDFT

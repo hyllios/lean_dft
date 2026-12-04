@@ -19,6 +19,8 @@ whose pair densities `R_X` form an `L¹` Cauchy sequence. For `N = 1` it holds w
 * `SHN_mul_le`, `rhoE2_sub_left`, `rhoE_sub_eq`, `integrable_RfD`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

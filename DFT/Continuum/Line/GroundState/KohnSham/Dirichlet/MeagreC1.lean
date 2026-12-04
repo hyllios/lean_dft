@@ -18,6 +18,8 @@ condition `Bset k` for `h ≤ 1/(k+1)`. Its interior is empty since
 * `C1Dens`; **`meagre_C1Dens`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

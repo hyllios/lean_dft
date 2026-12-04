@@ -21,6 +21,8 @@ state whenever `Ψ` is (`isGS_abs`).
   `kinW_abs_le`, **`isGS_abs`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

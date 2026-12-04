@@ -23,6 +23,8 @@ Results:
   (`hk_line_W_cont_stat` in `Line/GroundState/HK/Dirichlet/LiebCont`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

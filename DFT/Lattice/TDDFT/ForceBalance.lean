@@ -31,9 +31,11 @@ parts of `H0`, such as the interaction, drop out).
   `kMat(ψ)` negative definite modulo constants, so lattice TDDFT exists starting from it.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix MvPolynomial MeasureTheory
 
@@ -307,4 +309,4 @@ theorem generic_td_vrep {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.C
 
 end
 
-end DFT
+end DFT.Lattice.TDDFT

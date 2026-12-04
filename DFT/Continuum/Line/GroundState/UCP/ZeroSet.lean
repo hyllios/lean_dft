@@ -20,6 +20,8 @@ import DFT.Continuum.Line.GroundState.UCP.Translate
   `LogData.zero_set_translate`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

@@ -28,6 +28,8 @@ proved:
   density `ψ²` differ by a constant.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Box

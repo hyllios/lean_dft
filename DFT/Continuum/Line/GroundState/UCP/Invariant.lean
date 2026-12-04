@@ -20,6 +20,8 @@ inside every sub-cube `[a, 1 - a]ᴺ` is null or conull in the cube (`null_or_co
 * `null_or_conull`: exhaust the cube by boxes.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

@@ -13,6 +13,8 @@ Sine truncations identify the continuous coordinate-line representatives and giv
 strong L² convergence of the classical restrictions to each collision trace.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.CollisionTrace

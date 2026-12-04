@@ -12,6 +12,8 @@ import DFT.Continuum.Line.GroundState.Sine.Cube
 * `Ker V m' m = ⟨s_{m'}, V s_m⟩`, the matrix of the potential in the sine basis; `Ker_symm`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Sine

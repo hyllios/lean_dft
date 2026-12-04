@@ -21,6 +21,8 @@ potential (`Line/GroundState/MeasurePotential/Holder`):
   symmetry (`sumS_mem`), and its pairings `∫ Φ sumS` and `h0W Φ sumS` (`h0W_sumS`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

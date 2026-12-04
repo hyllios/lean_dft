@@ -21,6 +21,8 @@ element of `H1E` it depends continuously on `y` (`continuous_sE`), and:
 These identities turn one-particle bounds into `N`-particle bounds (`Neumann/Orbitals/Free`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

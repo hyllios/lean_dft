@@ -19,6 +19,8 @@ with `g' = h` a.e. (Lebesgue differentiation), vanishes at `1` because `h ⊥ 1`
 sine coefficients as `f`, so `g = f` a.e. by completeness of the sines.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

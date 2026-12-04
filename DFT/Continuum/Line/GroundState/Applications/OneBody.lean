@@ -29,6 +29,8 @@ the lift of the `C²` box ground state is one, so the exact `C²` characterisati
   the walls) are `N`-representable but not `v`-representable on `H¹₀`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

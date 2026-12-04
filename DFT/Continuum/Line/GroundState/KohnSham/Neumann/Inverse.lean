@@ -24,6 +24,8 @@ depend on the subsequence.
 * **`tendsto_vrepNH`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

@@ -25,13 +25,15 @@ fermion sign.
   graph).
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.Spin DFT.Lattice.StrongPotential DFT.Lattice.TDDFT
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Bridge
 
 open Matrix
 
-namespace Bridge.TwoElectron
+namespace TwoElectron
 
 open Bridge.Hubbard Bridge.Square
 
@@ -127,6 +129,6 @@ theorem two_electron_ground_ne_zero (G : SimpleGraph (Fin M)) [DecidableRel G.Ad
   have := hpos (e.symm x)
   simp only [Function.comp_apply, Equiv.apply_symm_apply, hx, abs_zero, lt_self_iff_false] at this
 
-end Bridge.TwoElectron
+end TwoElectron
 
-end DFT
+end DFT.Lattice.Bridge

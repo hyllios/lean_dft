@@ -18,6 +18,8 @@ The densities are `5/8`-Hölder (`rhoHat_holder`), so their second differences a
 densities are only `1/2`-Hölder.)
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

@@ -28,6 +28,8 @@ For `ρ ∈ H¹(0, 1)`, with Neumann walls, `H⁻¹` potentials and a continuous
   constrained search has a minimiser (compactness, `compact_states`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

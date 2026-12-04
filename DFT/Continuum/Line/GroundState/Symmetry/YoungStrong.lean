@@ -20,6 +20,8 @@ For states antisymmetric within the first `a` particles and within the last `N -
   the Young subgroup.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

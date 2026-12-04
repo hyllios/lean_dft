@@ -29,9 +29,11 @@ nonzero overlap with `u = (1, …, 1)`.
 * `generic_nonidem_W42`: **the unconditional generic statement for this `W`**.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.RDMFT
 
 namespace Ex42
 
@@ -248,4 +250,4 @@ theorem generic_nonidem_W42 :
     apply pf_ev_ne_zero b
     rw [hψ, pf_smul, pf_slaterSub, mul_zero]
 
-end DFT
+end DFT.Lattice.RDMFT

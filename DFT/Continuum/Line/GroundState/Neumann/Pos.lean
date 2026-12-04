@@ -29,6 +29,8 @@ everywhere by unique continuation.
   `VRepNH`, **`vrepNH_nec`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

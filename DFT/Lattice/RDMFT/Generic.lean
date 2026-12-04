@@ -27,9 +27,11 @@ with `γ² = γ` (`eval_idemP_eq_zero_of_idem`). The abstract machinery is `gene
 * `generic_nonidem`: **generic non-idempotency, conditional on a nonzero elimination polynomial**.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.RDMFT
 
 section
 
@@ -120,4 +122,4 @@ theorem generic_nonidem {W : Matrix (Conf M N) (Conf M N) ℝ} (hW : W.IsSymm) {
 
 end
 
-end DFT
+end DFT.Lattice.RDMFT

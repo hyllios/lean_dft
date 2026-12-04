@@ -16,9 +16,11 @@ import DFT.Lattice.StrongPotential.LeadingCoefficient
 * `opt_unique_of_through`: only that assignment routes every moving particle through its partner.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.PathSum
 
 section
 
@@ -221,4 +223,4 @@ theorem opt_unique_of_through {G : SimpleGraph (Fin M)} (hG : G.Connected) (c y 
 
 end
 
-end DFT
+end DFT.Lattice.PathSum

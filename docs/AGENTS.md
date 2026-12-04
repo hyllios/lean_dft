@@ -22,9 +22,10 @@ The architecture is described in [`ARCHITECTURE.md`](ARCHITECTURE.md).
   `PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py`.
 - Folders inside a library must not import each other in a cycle. If you need something from a "later" folder, the
   thing you need is in the wrong place: move it down.
-- Namespaces of *new* code follow folders (`DFT.Lattice.HK`, `QM.ManyBody`, ...); new `ForMathlib` code uses the Mathlib
-  namespace of the object. Files moved into `ForMathlib`/`QM` from `DFT` keep their `DFT.…` names until upstreamed
-  (no cosmetic renames, §5).
+- In `QM` and `DFT`, namespaces follow folders (`DFT.Lattice.HK`, `QM.ManyBody`, `QM.Schrodinger.HVZ`, ...); a
+  subfolder that only holds proof steps shares its parent's namespace (see `ARCHITECTURE.md`). Lemmas about an object
+  of Mathlib or Physlib use that object's namespace, for dot notation. `ForMathlib` code uses the Mathlib namespace of
+  the object; files moved into `ForMathlib` from `DFT` still carry `DFT.…` names until upstreamed.
 - For line ground states and time-dependent torus results, use the physical namespaces in
   [the continuum architecture guide](ARCHITECTURE.md#dftcontinuum-folder-order). Proof-method folders share
   their parent theory's namespace.

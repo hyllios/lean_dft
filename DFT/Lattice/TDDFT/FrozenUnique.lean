@@ -28,9 +28,11 @@ solutions has zero derivative.
 * `hubbard_triplet_frozen_unique`: the Hubbard-dimer triplet.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.Spin
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology
 
@@ -157,4 +159,4 @@ theorem hubbard_triplet_frozen_unique (t U : ℝ) {v : ℝ → Fin 2 → ℝ} (h
 
 end hubbard
 
-end DFT
+end DFT.Lattice.TDDFT

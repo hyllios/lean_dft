@@ -18,7 +18,7 @@ non-degenerate; this is stated and proved in `HK.Nondegenerate` (`hk_fails_trian
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.HK
 
 section
 open Matrix Finset
@@ -124,4 +124,4 @@ theorem hk_fails_square :
 
 end
 
-end DFT
+end DFT.Lattice.HK

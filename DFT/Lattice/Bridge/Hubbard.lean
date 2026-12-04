@@ -23,13 +23,15 @@ So the theorems proved for the hand-typed matrices are theorems about the physic
   `hubD t U` for every `t` and `U`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.Spin DFT.Lattice.StrongPotential DFT.Lattice.TDDFT
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Bridge
 
 open Matrix
 
-namespace Bridge.Hubbard
+namespace Hubbard
 
 /-- One electron on site `a`. -/
 def one (M : ℕ) (a : Fin M) : Conf M 1 := ⟨{a}, by simp⟩
@@ -112,6 +114,6 @@ theorem tripD_triplet : PTD *ᵥ tripD = tripD := by
 theorem tripD_not_singlet : PSD *ᵥ tripD = 0 := by
   ext i; fin_cases i <;> simp [PSD, tripD, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
 
-end Bridge.Hubbard
+end Hubbard
 
-end DFT
+end DFT.Lattice.Bridge

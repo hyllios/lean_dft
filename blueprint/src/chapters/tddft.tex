@@ -17,7 +17,7 @@ Theorem~2 for almost every static potential.
 
 \begin{definition}[Force-balance matrix]
   \label{def:kMat}
-  \lean{DFT.potW, DFT.kMat, DFT.kMat_mulVec, DFT.kMat_form, DFT.kMat_hamN}
+  \lean{DFT.Lattice.TDDFT.potW, DFT.Lattice.TDDFT.kMat, DFT.Lattice.TDDFT.kMat_mulVec, DFT.Lattice.TDDFT.kMat_form, DFT.Lattice.TDDFT.kMat_hamN}
   \leanok
   \uses{def:hamN}
   For a real state $\psi$ and a potential $w$ with $d_c=\sum_iw_in_i(c)$,
@@ -29,7 +29,7 @@ Theorem~2 for almost every static potential.
 
 \begin{theorem}[f-sum rule; ground states give $K\le0$]
   \label{thm:kMat_nonpos}
-  \lean{DFT.sum_sq_eigen, DFT.kMat_form_eigen, DFT.kMat_nonpos}
+  \lean{DFT.Lattice.TDDFT.sum_sq_eigen, DFT.Lattice.TDDFT.kMat_form_eigen, DFT.Lattice.TDDFT.kMat_nonpos}
   \leanok
   \uses{def:kMat, thm:isGroundState_eigen}
   For an eigenvector $H(v)\psi=E\psi$, $w^TK(\psi)w=2\big(E\,|d\psi|^2-\langle d\psi,H(v)\,d\psi\rangle\big)$.
@@ -43,7 +43,7 @@ Theorem~2 for almost every static potential.
 
 \begin{theorem}[Shared ground states are outside $\Omega$]
   \label{thm:kMat_shared}
-  \lean{DFT.kMat_mulVec_eq_zero, DFT.kMat_shared, DFT.kMat_degenerate_of_nonUV}
+  \lean{DFT.Lattice.TDDFT.kMat_mulVec_eq_zero, DFT.Lattice.TDDFT.kMat_shared, DFT.Lattice.TDDFT.kMat_degenerate_of_nonUV}
   \leanok
   \uses{def:kMat, def:NonUV}
   If $d$ is constant on the support of $\psi$, then $K(\psi)w=0$. In particular a ground state shared by $v$
@@ -57,7 +57,7 @@ Theorem~2 for almost every static potential.
 
 \begin{theorem}[Counterexample to Theorem~2 of Farzanehpour--Tokatly]
   \label{thm:square_kMat_degenerate}
-  \lean{DFT.square_kMat_degenerate}
+  \lean{DFT.Lattice.TDDFT.square_kMat_degenerate}
   \leanok
   \uses{thm:kMat_shared, thm:hk_fails_square}
   Two fermions on the square at $v=(3/4,-3/4,-3/4,3/4)$: the ground state $(0,2,1,4,2,0)$ has a non-constant
@@ -71,9 +71,9 @@ Theorem~2 for almost every static potential.
 
 \begin{theorem}[Counterexample to Theorem~2 of Farzanehpour--Tokatly: a consistent density no potential produces]
   \label{thm:ft_theorem2_counterexample}
-  \lean{DFT.kfb_transpose, QM.Finite.mulVec_eq_zero_of_psd, DFT.ψsq, DFT.vsq0, DFT.wsq, DFT.sum_occ4, DFT.ground_sq,
-    DFT.kMat_sq_w, DFT.kfb_sq_w, DFT.ftAcc, DFT.ftDens, DFT.sum_ftAcc, DFT.hasDerivAt_ftDens,
-    DFT.hasDerivAt_ftVel, DFT.ft_theorem2_counterexample, DFT.square_not_mem_omega}
+  \lean{DFT.Lattice.TDDFT.kfb_transpose, QM.Finite.mulVec_eq_zero_of_psd, DFT.Lattice.TDDFT.ψsq, DFT.Lattice.TDDFT.vsq0, DFT.Lattice.TDDFT.wsq, DFT.Lattice.TDDFT.sum_occ4, DFT.Lattice.TDDFT.ground_sq,
+    DFT.Lattice.TDDFT.kMat_sq_w, DFT.Lattice.TDDFT.kfb_sq_w, DFT.Lattice.TDDFT.ftAcc, DFT.Lattice.TDDFT.ftDens, DFT.Lattice.TDDFT.sum_ftAcc, DFT.Lattice.TDDFT.hasDerivAt_ftDens,
+    DFT.Lattice.TDDFT.hasDerivAt_ftVel, DFT.Lattice.TDDFT.ft_theorem2_counterexample, DFT.Lattice.TDDFT.square_not_mem_omega}
   \leanok
   \uses{thm:square_kMat_degenerate}
   For the ground state $\psi_0$ of Theorem~\ref{thm:square_kMat_degenerate} and $w=(1,1,-1,-1)$, the density
@@ -95,7 +95,7 @@ fails.
 
 \begin{theorem}[Corrected Theorem~2, conditional form]
   \label{thm:kMat_definite_of_hstar}
-  \lean{DFT.eigen_unique_of_hstar, DFT.kMat_definite_of_hstar}
+  \lean{DFT.Lattice.TDDFT.eigen_unique_of_hstar, DFT.Lattice.TDDFT.kMat_definite_of_hstar}
   \leanok
   \uses{thm:kMat_nonpos, lem:det_kry_eq_zero, def:NonUV}
   If every Krylov determinant is nonzero at $v$ and the occupations are rigid, then every ground state of
@@ -110,7 +110,7 @@ fails.
 
 \begin{theorem}[Lattice TDDFT from the ground state, for almost every potential]
   \label{thm:generic_td_vrep}
-  \lean{DFT.generic_td_vrep}
+  \lean{DFT.Lattice.TDDFT.generic_td_vrep}
   \leanok
   \uses{thm:kMat_definite_of_hstar, thm:hstar_lattice_fermions, thm:rigid_occF, thm:volume_zeroSet}
   For spinless lattice fermions on a connected graph with hopping of a common sign and any interaction,
@@ -130,7 +130,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{definition}[Density, current, force balance]
   \label{def:schr}
-  \lean{DFT.Nmat, DFT.Qf, DFT.Wf, DFT.schr, DFT.tdens, DFT.tcur, DFT.qsrc, DFT.kfb}
+  \lean{DFT.Lattice.TDDFT.Nmat, DFT.Lattice.TDDFT.Qf, DFT.Lattice.TDDFT.Wf, DFT.Lattice.TDDFT.schr, DFT.Lattice.TDDFT.tdens, DFT.Lattice.TDDFT.tcur, DFT.Lattice.TDDFT.qsrc, DFT.Lattice.TDDFT.kfb}
   \leanok
   \uses{def:hamN}
   $\rho_i=Q(N_i)$, $j_i=2\,W(H_0N_i)$, $q_i=2\,Q(H_0N_iH_0-H_0H_0N_i)$ and
@@ -139,7 +139,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{theorem}[Continuity and force balance]
   \label{thm:force_balance}
-  \lean{DFT.Qf_hasDerivAt, DFT.Wf_hasDerivAt, DFT.tdens_hasDerivAt, DFT.tcur_hasDerivAt}
+  \lean{DFT.Lattice.TDDFT.Qf_hasDerivAt, DFT.Lattice.TDDFT.Wf_hasDerivAt, DFT.Lattice.TDDFT.tdens_hasDerivAt, DFT.Lattice.TDDFT.tcur_hasDerivAt}
   \leanok
   \uses{def:schr}
   Along any trajectory, $\frac{d}{dt}Q(A)=W(HA-AH)$ and $\frac{d}{dt}W(M)=Q(MH-HM)$. Hence $\dot\rho_i=j_i$
@@ -153,7 +153,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{lemma}[Gauge identities]
   \label{lem:gauge}
-  \lean{DFT.sum_Nmat, DFT.kfb_sum_right, DFT.kfb_sum_left, DFT.qsrc_sum}
+  \lean{DFT.Lattice.TDDFT.sum_Nmat, DFT.Lattice.TDDFT.kfb_sum_right, DFT.Lattice.TDDFT.kfb_sum_left, DFT.Lattice.TDDFT.qsrc_sum}
   \leanok
   \uses{def:schr}
   If every configuration has the same particle number, $K$ annihilates constants, the column sums of $K$
@@ -166,7 +166,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{theorem}[The force balance determines the potential]
   \label{thm:vfb}
-  \lean{DFT.onesM, DFT.kJ, DFT.vfb, DFT.vfb_spec, DFT.vfb_unique}
+  \lean{DFT.Lattice.TDDFT.onesM, DFT.Lattice.TDDFT.kJ, DFT.Lattice.TDDFT.vfb, DFT.Lattice.TDDFT.vfb_spec, DFT.Lattice.TDDFT.vfb_unique}
   \leanok
   \uses{lem:gauge}
   If $\det(K(\psi)+\mathbf 1\mathbf 1^T)\ne0$ and $\sum_is_i=0$, then $v=(K+\mathbf 1\mathbf 1^T)^{-1}(q-s)$
@@ -180,7 +180,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{theorem}[The NLSE vector field is smooth on $\Omega$]
   \label{thm:smooth_field}
-  \lean{DFT.vfb_cramer, DFT.contDiffAt_vfb, DFT.field, DFT.contDiffAt_field, DFT.omega, DFT.isOpen_omega}
+  \lean{DFT.Lattice.TDDFT.vfb_cramer, DFT.Lattice.TDDFT.contDiffAt_vfb, DFT.Lattice.TDDFT.field, DFT.Lattice.TDDFT.contDiffAt_field, DFT.Lattice.TDDFT.omega, DFT.Lattice.TDDFT.isOpen_omega}
   \leanok
   \uses{thm:vfb}
   $\Omega=\{\psi:\det(K(\psi)+\mathbf 1\mathbf 1^T)\ne0\}$ is open, and
@@ -194,7 +194,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{theorem}[Local solution of the NLSE]
   \label{thm:exists_local}
-  \lean{DFT.nlse, DFT.exists_local}
+  \lean{DFT.Lattice.TDDFT.nlse, DFT.Lattice.TDDFT.exists_local}
   \leanok
   \uses{thm:smooth_field}
   For continuous $\ddot n$ and $\psi_0\in\Omega$ the NLSE has a solution on an interval around $t_0$, and its
@@ -208,7 +208,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{theorem}[Lattice TDDFT: existence]
   \label{thm:td_existence}
-  \lean{DFT.const_of_hasDerivAt_zero, DFT.td_existence}
+  \lean{DFT.Lattice.TDDFT.const_of_hasDerivAt_zero, DFT.Lattice.TDDFT.td_existence}
   \leanok
   \uses{thm:exists_local, thm:force_balance, thm:vfb}
   Let $n(t)$ have continuous $\ddot n$ with $\sum_i\ddot n_i=0$, and let $\psi_0\in\Omega$ reproduce $n(t_0)$ and
@@ -223,7 +223,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{theorem}[Lattice TDDFT: uniqueness]
   \label{thm:td_uniqueness}
-  \lean{DFT.pot_eq_vfb, DFT.td_uniqueness}
+  \lean{DFT.Lattice.TDDFT.pot_eq_vfb, DFT.Lattice.TDDFT.td_uniqueness}
   \leanok
   \uses{thm:exists_local, thm:force_balance, thm:vfb}
   Two trajectories from the same $\psi_0\in\Omega$ with the same density $n(t)$ (potentials with
@@ -237,7 +237,7 @@ $Q(A)=x^TAx+y^TAy$, $W(M)=y^TMx-x^TMy$:
 
 \begin{theorem}[TDDFT from the ground state, almost every potential]
   \label{thm:generic_ground_mem_omega}
-  \lean{DFT.kfb_quad_real, DFT.mem_omega_of_definite, DFT.generic_ground_mem_omega}
+  \lean{DFT.Lattice.TDDFT.kfb_quad_real, DFT.Lattice.TDDFT.mem_omega_of_definite, DFT.Lattice.TDDFT.generic_ground_mem_omega}
   \leanok
   \uses{thm:generic_td_vrep, thm:kMat_nonpos, thm:td_existence, thm:td_uniqueness}
   For a real state, $w^TK(\psi_0,0)w=-w^T\mathrm{kMat}(\psi_0)w$. Hence, for spinless lattice fermions,
@@ -257,8 +257,8 @@ to continuing a solution is the boundary $\det(K+\mathbf 1\mathbf 1^T)=0$ of $\O
 
 \begin{lemma}[Uniform local solutions]
   \label{lem:exists_unif_step}
-  \lean{DFT.exists_mem_closedBall_of_isPicardLindelof, DFT.exists_local_unif,
-    DFT.exists_unif_step}
+  \lean{DFT.Lattice.TDDFT.exists_mem_closedBall_of_isPicardLindelof, DFT.Lattice.TDDFT.exists_local_unif,
+    DFT.Lattice.TDDFT.exists_unif_step}
   \leanok
   \uses{thm:exists_local}
   For a compact set $S\subseteq\Omega$ and a compact time interval $[a,b]$ there is $\varepsilon>0$ such that from
@@ -273,9 +273,9 @@ to continuing a solution is the boundary $\det(K+\mathbf 1\mathbf 1^T)=0$ of $\O
 
 \begin{lemma}[Norm conservation, compactness, gluing]
   \label{lem:march_tools}
-  \lean{DFT.continuous_det_kJ, DFT.detSet, DFT.detSet_subset, DFT.Qf_one_eq,
-    DFT.isCompact_detSet, DFT.Qf_one_hasDerivAt, DFT.const_on_Icc, DFT.GoodOn,
-    DFT.goodOn_glue}
+  \lean{DFT.Lattice.TDDFT.continuous_det_kJ, DFT.Lattice.TDDFT.detSet, DFT.Lattice.TDDFT.detSet_subset, DFT.Lattice.TDDFT.Qf_one_eq,
+    DFT.Lattice.TDDFT.isCompact_detSet, DFT.Lattice.TDDFT.Qf_one_hasDerivAt, DFT.Lattice.TDDFT.const_on_Icc, DFT.Lattice.TDDFT.GoodOn,
+    DFT.Lattice.TDDFT.goodOn_glue}
   \leanok
   \uses{thm:force_balance}
   The norm is constant along the NLSE; for $\delta>0$ the states of a given norm with $|\det(K+\mathbf 1\mathbf 1^T)|
@@ -289,7 +289,7 @@ to continuing a solution is the boundary $\det(K+\mathbf 1\mathbf 1^T)=0$ of $\O
 
 \begin{theorem}[Blow-up alternative for the NLSE]
   \label{thm:nlse_global}
-  \lean{DFT.nlse_march, DFT.nlse_global, DFT.goodOn_unique}
+  \lean{DFT.Lattice.TDDFT.nlse_march, DFT.Lattice.TDDFT.nlse_global, DFT.Lattice.TDDFT.goodOn_unique}
   \leanok
   \uses{lem:exists_unif_step, lem:march_tools}
   The NLSE solution from $\psi_0\in\Omega$ either exists, inside $\Omega$, on all of $[t_0,T]$, or for every $\delta>0$
@@ -305,7 +305,7 @@ to continuing a solution is the boundary $\det(K+\mathbf 1\mathbf 1^T)=0$ of $\O
 
 \begin{theorem}[Lattice TDDFT: blow-up alternative]
   \label{thm:td_global}
-  \lean{DFT.tdsol_of_goodOn, DFT.td_global}
+  \lean{DFT.Lattice.TDDFT.tdsol_of_goodOn, DFT.Lattice.TDDFT.td_global}
   \leanok
   \uses{thm:nlse_global, thm:td_existence}
   Under the hypotheses of Theorem~\ref{thm:td_existence}, for every $T\ge t_0$: either the potential exists on all of
@@ -326,9 +326,9 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{lemma}[Reduced spin observables]
   \label{lem:spin_obs}
-  \lean{DFT.SpinIdx, DFT.SConf, DFT.occR, DFT.spinPot, DFT.potW_occR,
-    DFT.sum_occR, DFT.rigid_occR, DFT.hamN_occR, DFT.exists_spinPot,
-    DFT.hamN_occS_shift, DFT.exists_spinPot_gauge}
+  \lean{DFT.Lattice.TDDFT.SpinIdx, DFT.Lattice.TDDFT.SConf, DFT.Lattice.TDDFT.occR, DFT.Lattice.TDDFT.spinPot, DFT.Lattice.TDDFT.potW_occR,
+    DFT.Lattice.TDDFT.sum_occR, DFT.Lattice.TDDFT.rigid_occR, DFT.Lattice.TDDFT.hamN_occR, DFT.Lattice.TDDFT.exists_spinPot,
+    DFT.Lattice.TDDFT.hamN_occS_shift, DFT.Lattice.TDDFT.exists_spinPot_gauge}
   \leanok
   \uses{thm:generic_hk_spin}
   A reduced potential $w$ couples as the spin potential $v_\uparrow=w$, $v_{0\downarrow}=0$,
@@ -343,8 +343,8 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{lemma}[Constant energy shifts]
   \label{lem:kry_shift}
-  \lean{DFT.binU, DFT.det_binU, DFT.add_smul_one_pow_apply, DFT.det_kry_add_smul_one,
-    DFT.isGroundState_add_smul_one}
+  \lean{DFT.Lattice.TDDFT.binU, DFT.Lattice.TDDFT.det_binU, DFT.Lattice.TDDFT.add_smul_one_pow_apply, DFT.Lattice.TDDFT.det_kry_add_smul_one,
+    DFT.Lattice.TDDFT.isGroundState_add_smul_one}
   \leanok
   Krylov determinants and ground states are unchanged by $H\mapsto H+\lambda$.
 \end{lemma}
@@ -356,7 +356,7 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{theorem}[Spin-resolved TDDFT from the ground state]
   \label{thm:generic_ground_spin}
-  \lean{DFT.generic_ground_mem_omega_spin}
+  \lean{DFT.Lattice.TDDFT.generic_ground_mem_omega_spin}
   \leanok
   \uses{lem:spin_obs, lem:kry_shift, thm:generic_td_vrep}
   Two spin species on a connected graph, spin-conserving hopping of a common sign, any diagonal interaction: outside
@@ -371,11 +371,11 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{theorem}[Spin-resolved TDDFT]
   \label{thm:td_spin}
-  \lean{DFT.tdens_eq_sum, DFT.tcur_eq_sum, DFT.tdens_lin, DFT.tcur_lin, DFT.Lr,
-    DFT.redDens, DFT.redDens_inl, DFT.redDens_inr, DFT.occR_eq, DFT.tdens_occR,
-    DFT.tcur_occR, DFT.sum_redDens, DFT.hasDerivAt_redDens, DFT.continuous_redDens,
-    DFT.schr_occR, DFT.sum_tdens_dn, DFT.spin_of_red, DFT.td_spin_existence,
-    DFT.td_spin_uniqueness}
+  \lean{DFT.Lattice.TDDFT.tdens_eq_sum, DFT.Lattice.TDDFT.tcur_eq_sum, DFT.Lattice.TDDFT.tdens_lin, DFT.Lattice.TDDFT.tcur_lin, DFT.Lattice.TDDFT.Lr,
+    DFT.Lattice.TDDFT.redDens, DFT.Lattice.TDDFT.redDens_inl, DFT.Lattice.TDDFT.redDens_inr, DFT.Lattice.TDDFT.occR_eq, DFT.Lattice.TDDFT.tdens_occR,
+    DFT.Lattice.TDDFT.tcur_occR, DFT.Lattice.TDDFT.sum_redDens, DFT.Lattice.TDDFT.hasDerivAt_redDens, DFT.Lattice.TDDFT.continuous_redDens,
+    DFT.Lattice.TDDFT.schr_occR, DFT.Lattice.TDDFT.sum_tdens_dn, DFT.Lattice.TDDFT.spin_of_red, DFT.Lattice.TDDFT.td_spin_existence,
+    DFT.Lattice.TDDFT.td_spin_uniqueness}
   \leanok
   \uses{lem:spin_obs, thm:td_existence, thm:td_uniqueness}
   Let the target spin densities have continuous second derivatives with conserved particle numbers, and let
@@ -392,9 +392,9 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{theorem}[Frozen states]
   \label{thm:frozen}
-  \lean{DFT.hamN_mulVec_frozen, DFT.frozenPhase, DFT.frozenPath,
-    DFT.frozenPath_hasDerivAt, DFT.tdens_frozenPath, DFT.frozenPath_zero,
-    DFT.frozenPhase_self, DFT.not_mem_omega_of_frozen}
+  \lean{DFT.Lattice.TDDFT.hamN_mulVec_frozen, DFT.Lattice.TDDFT.frozenPhase, DFT.Lattice.TDDFT.frozenPath,
+    DFT.Lattice.TDDFT.frozenPath_hasDerivAt, DFT.Lattice.TDDFT.tdens_frozenPath, DFT.Lattice.TDDFT.frozenPath_zero,
+    DFT.Lattice.TDDFT.frozenPhase_self, DFT.Lattice.TDDFT.not_mem_omega_of_frozen}
   \leanok
   \uses{thm:td_uniqueness}
   Let $H_0x=Ex$ and let every configuration in the support of $x$ have the same occupations $\nu$. Then for every
@@ -409,8 +409,8 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{theorem}[The frozen Hubbard triplet]
   \label{thm:frozen_triplet}
-  \lean{DFT.hubD, DFT.tripD, DFT.hubD_isSymm, DFT.hubD_triplet, DFT.triplet_occ,
-    DFT.hubbard_triplet_frozen, DFT.hubbard_triplet_not_mem_omega}
+  \lean{DFT.Lattice.TDDFT.hubD, DFT.Lattice.TDDFT.tripD, DFT.Lattice.TDDFT.hubD_isSymm, DFT.Lattice.TDDFT.hubD_triplet, DFT.Lattice.TDDFT.triplet_occ,
+    DFT.Lattice.TDDFT.hubbard_triplet_frozen, DFT.Lattice.TDDFT.hubbard_triplet_not_mem_omega}
   \leanok
   \uses{thm:frozen}
   For the Hubbard dimer with one up and one down electron, any $t$ and $U$, the $S_z=0$ triplet has density $(1,1)$
@@ -423,8 +423,8 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{theorem}[Uniqueness for the linear Schr\"odinger equation]
   \label{thm:schr_unique}
-  \lean{DFT.schr_sub, DFT.Qf_one_hasDerivAt_schr, DFT.eq_zero_of_Qf_one_eq_zero, DFT.schr_unique_Ioo,
-    DFT.schr_unique, DFT.schr_unique_eventually}
+  \lean{DFT.Lattice.TDDFT.schr_sub, DFT.Lattice.TDDFT.Qf_one_hasDerivAt_schr, DFT.Lattice.TDDFT.eq_zero_of_Qf_one_eq_zero, DFT.Lattice.TDDFT.schr_unique_Ioo,
+    DFT.Lattice.TDDFT.schr_unique, DFT.Lattice.TDDFT.schr_unique_eventually}
   \leanok
   \uses{def:schr, thm:force_balance, thm:td_existence}
   Let $H_0$ be symmetric and $v(t)$ any potential path (no regularity of $v$ assumed; solutions are classical,
@@ -442,8 +442,8 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
 
 \begin{theorem}[Frozen densities never change]
   \label{thm:frozen_unique}
-  \lean{DFT.frozenPath_unique, DFT.tdens_of_frozen, DFT.tdens_of_frozen_Ioo,
-    DFT.hubbard_triplet_frozen_unique}
+  \lean{DFT.Lattice.TDDFT.frozenPath_unique, DFT.Lattice.TDDFT.tdens_of_frozen, DFT.Lattice.TDDFT.tdens_of_frozen_Ioo,
+    DFT.Lattice.TDDFT.hubbard_triplet_frozen_unique}
   \leanok
   \uses{thm:frozen, thm:frozen_triplet, thm:schr_unique}
   Under the hypotheses of Theorem~\ref{thm:frozen}, with $H_0$ symmetric, every solution on $\mathbb R$ through
@@ -464,11 +464,11 @@ $f=-\mathrm{Im}(\bar\psi_0\psi_1)$.
 
 \begin{lemma}[The dimer force balance]
   \label{lem:dimer_fb}
-  \lean{DFT.Dimer.H, DFT.Dimer.occ, DFT.Dimer.bond, DFT.Dimer.flow,
-    DFT.Dimer.H_apply, DFT.Dimer.H_mulVec, DFT.Dimer.hamN_zero_dimer, DFT.Dimer.H_isSymm,
-    DFT.Dimer.tdens_dimer, DFT.Dimer.tcur_dimer, DFT.Dimer.kfb_dimer,
-    DFT.Dimer.qsrc_dimer, DFT.Dimer.det_kJ_dimer, DFT.Dimer.bond_sq_add_flow_sq,
-    DFT.Dimer.mem_omega_dimer_iff}
+  \lean{DFT.Lattice.TDDFT.Dimer.H, DFT.Lattice.TDDFT.Dimer.occ, DFT.Lattice.TDDFT.Dimer.bond, DFT.Lattice.TDDFT.Dimer.flow,
+    DFT.Lattice.TDDFT.Dimer.H_apply, DFT.Lattice.TDDFT.Dimer.H_mulVec, DFT.Lattice.TDDFT.Dimer.hamN_zero_dimer, DFT.Lattice.TDDFT.Dimer.H_isSymm,
+    DFT.Lattice.TDDFT.Dimer.tdens_dimer, DFT.Lattice.TDDFT.Dimer.tcur_dimer, DFT.Lattice.TDDFT.Dimer.kfb_dimer,
+    DFT.Lattice.TDDFT.Dimer.qsrc_dimer, DFT.Lattice.TDDFT.Dimer.det_kJ_dimer, DFT.Lattice.TDDFT.Dimer.bond_sq_add_flow_sq,
+    DFT.Lattice.TDDFT.Dimer.mem_omega_dimer_iff}
   \leanok
   \uses{thm:force_balance}
   $\dot n_0=2Tf$, $K=2Tb\begin{psmallmatrix}1&-1\\-1&1\end{psmallmatrix}$, $q_0=2T^2(n_1-n_0)$,
@@ -481,10 +481,10 @@ $f=-\mathrm{Im}(\bar\psi_0\psi_1)$.
 
 \begin{theorem}[Speed limit and closed-form potential]
   \label{thm:dimer}
-  \lean{DFT.Dimer.speed_limit, DFT.Dimer.speed_limit_eq_iff, DFT.Dimer.ddens_dimer,
-    DFT.Dimer.dimer_td_potential, DFT.Dimer.vfb_dimer, DFT.Dimer.dimer_eigen_mem_omega,
-    DFT.Dimer.rabi, DFT.Dimer.rabi_hasDerivAt, DFT.Dimer.tdens_rabi,
-    DFT.Dimer.rabi_not_mem_omega}
+  \lean{DFT.Lattice.TDDFT.Dimer.speed_limit, DFT.Lattice.TDDFT.Dimer.speed_limit_eq_iff, DFT.Lattice.TDDFT.Dimer.ddens_dimer,
+    DFT.Lattice.TDDFT.Dimer.dimer_td_potential, DFT.Lattice.TDDFT.Dimer.vfb_dimer, DFT.Lattice.TDDFT.Dimer.dimer_eigen_mem_omega,
+    DFT.Lattice.TDDFT.Dimer.rabi, DFT.Lattice.TDDFT.Dimer.rabi_hasDerivAt, DFT.Lattice.TDDFT.Dimer.tdens_rabi,
+    DFT.Lattice.TDDFT.Dimer.rabi_not_mem_omega}
   \leanok
   \uses{lem:dimer_fb}
   Every state obeys $\dot n_0^2\le 4T^2n_0n_1$, with equality exactly outside $\Omega$. Along any trajectory
@@ -503,8 +503,8 @@ $f=-\mathrm{Im}(\bar\psi_0\psi_1)$.
 
 \begin{lemma}[The density of a trajectory is $C^2$]
   \label{lem:density_c2}
-  \lean{DFT.tcur_real, DFT.ddens, DFT.dens_hasDerivAt, DFT.ddens_hasDerivAt,
-    DFT.continuous_ddens, DFT.ddens_sum}
+  \lean{DFT.Lattice.TDDFT.tcur_real, DFT.Lattice.TDDFT.ddens, DFT.Lattice.TDDFT.dens_hasDerivAt, DFT.Lattice.TDDFT.ddens_hasDerivAt,
+    DFT.Lattice.TDDFT.continuous_ddens, DFT.Lattice.TDDFT.ddens_sum}
   \leanok
   \uses{thm:force_balance}
   Along a trajectory driven by a continuous potential $v(t)$ the density has $\dot\rho=j$ and
@@ -517,7 +517,7 @@ $f=-\mathrm{Im}(\bar\psi_0\psi_1)$.
 
 \begin{theorem}[van Leeuwen's theorem on the lattice]
   \label{thm:van_leeuwen}
-  \lean{DFT.van_leeuwen, DFT.van_leeuwen_unique, DFT.van_leeuwen_unique'}
+  \lean{DFT.Lattice.TDDFT.van_leeuwen, DFT.Lattice.TDDFT.van_leeuwen_unique, DFT.Lattice.TDDFT.van_leeuwen_unique'}
   \leanok
   \uses{lem:density_c2, thm:td_existence, thm:td_uniqueness}
   Let $\psi(t)$ be a trajectory of one system (any interaction) driven by a continuous potential. Let
@@ -533,7 +533,7 @@ $f=-\mathrm{Im}(\bar\psi_0\psi_1)$.
 
 \begin{theorem}[Time-dependent Kohn--Sham]
   \label{thm:td_kohn_sham}
-  \lean{DFT.td_kohn_sham}
+  \lean{DFT.Lattice.TDDFT.td_kohn_sham}
   \leanok
   \uses{thm:van_leeuwen, thm:generic_ground_mem_omega}
   Spinless lattice fermions on a connected graph. Outside a closed, nowhere dense, null set of potentials $v_s$:
@@ -555,10 +555,10 @@ and densities and currents add up over $k$.
 
 \begin{lemma}[Purification of the dynamics]
   \label{lem:lift}
-  \lean{DFT.liftM, DFT.liftN, DFT.slice, DFT.glue, DFT.liftM_isSymm,
-    DFT.liftM_mulVec, DFT.dot_lift, DFT.liftM_mul, DFT.liftM_diagonal,
-    DFT.Nmat_lift, DFT.hamN_lift, DFT.Qf_lift, DFT.schr_slice, DFT.schr_glue,
-    DFT.tdens_lift, DFT.tcur_lift, DFT.slice_hasDerivAt, DFT.glue_hasDerivAt}
+  \lean{DFT.Lattice.TDDFT.liftM, DFT.Lattice.TDDFT.liftN, DFT.Lattice.TDDFT.slice, DFT.Lattice.TDDFT.glue, DFT.Lattice.TDDFT.liftM_isSymm,
+    DFT.Lattice.TDDFT.liftM_mulVec, DFT.Lattice.TDDFT.dot_lift, DFT.Lattice.TDDFT.liftM_mul, DFT.Lattice.TDDFT.liftM_diagonal,
+    DFT.Lattice.TDDFT.Nmat_lift, DFT.Lattice.TDDFT.hamN_lift, DFT.Lattice.TDDFT.Qf_lift, DFT.Lattice.TDDFT.schr_slice, DFT.Lattice.TDDFT.schr_glue,
+    DFT.Lattice.TDDFT.tdens_lift, DFT.Lattice.TDDFT.tcur_lift, DFT.Lattice.TDDFT.slice_hasDerivAt, DFT.Lattice.TDDFT.glue_hasDerivAt}
   \leanok
   A trajectory of the enlarged system is the same as a family of trajectories $\varphi_k(t)$ driven by the same
   potential; its density and current are $\sum_k\rho[\varphi_k]$ and $\sum_kj[\varphi_k]$.
@@ -570,7 +570,7 @@ and densities and currents add up over $k$.
 
 \begin{lemma}[$\Omega$ for real ensembles]
   \label{lem:mem_omega_glue}
-  \lean{DFT.form_lift, DFT.mem_omega_glue}
+  \lean{DFT.Lattice.TDDFT.form_lift, DFT.Lattice.TDDFT.mem_omega_glue}
   \leanok
   \uses{lem:lift, thm:generic_ground_mem_omega}
   For a real ensemble, $w^T\mathrm{kMat}\,w=\sum_kw^T\mathrm{kMat}(b_k)\,w$. If every member's form is negative
@@ -584,7 +584,7 @@ and densities and currents add up over $k$.
 
 \begin{theorem}[van Leeuwen's theorem for ensembles]
   \label{thm:van_leeuwen_ens}
-  \lean{DFT.van_leeuwen_ens}
+  \lean{DFT.Lattice.TDDFT.van_leeuwen_ens}
   \leanok
   \uses{lem:lift, thm:van_leeuwen}
   The density of a trajectory $\psi(t)$ of any system is reproduced near $t_0$ by an ensemble $\{\varphi_k(t)\}$ of a
@@ -598,8 +598,8 @@ and densities and currents add up over $k$.
 
 \begin{lemma}[Purification of a ground-state ensemble]
   \label{lem:ens_purify}
-  \lean{DFT.exists_eq_mul_transpose, DFT.gsEnergy_mul_le, DFT.isGroundState_of_eigen_gs,
-    DFT.ens_purify}
+  \lean{DFT.Lattice.TDDFT.exists_eq_mul_transpose, DFT.Lattice.TDDFT.gsEnergy_mul_le, DFT.Lattice.TDDFT.isGroundState_of_eigen_gs,
+    DFT.Lattice.TDDFT.ens_purify}
   \leanok
   A ground-state density matrix is $\Gamma=\sum_kb_kb_k^T$ with every $b_k$ zero or a ground state and not all zero;
   the densities add up to that of $\Gamma$.
@@ -612,7 +612,7 @@ and densities and currents add up over $k$.
 
 \begin{theorem}[Time-dependent Kohn--Sham from a ground-state ensemble]
   \label{thm:td_kohn_sham_ensemble}
-  \lean{DFT.td_kohn_sham_ensemble}
+  \lean{DFT.Lattice.TDDFT.td_kohn_sham_ensemble}
   \leanok
   \uses{lem:ens_purify, lem:mem_omega_glue, thm:van_leeuwen_ens, thm:generic_td_vrep}
   Spinless lattice fermions on a connected graph. Outside a closed, nowhere dense, null set of potentials $v_s$:
@@ -632,7 +632,7 @@ and densities and currents add up over $k$.
 
 \begin{lemma}[The force-balance matrix of a pair splits]
   \label{lem:kfb_split}
-  \lean{DFT.Qf_split, DFT.kfb_split}
+  \lean{DFT.Lattice.TDDFT.Qf_split, DFT.Lattice.TDDFT.kfb_split}
   \leanok
   \uses{def:schr}
   For real states $x$, $y$: $Q(A)(x,y)=Q(A)(x,0)+Q(A)(y,0)$, hence $K(x,y)=K(x,0)+K(y,0)$.
@@ -644,8 +644,8 @@ and densities and currents add up over $k$.
 
 \begin{theorem}[Shared ground states lie outside $\Omega$]
   \label{thm:shared_ground_state_not_mem_omega}
-  \lean{DFT.kfb_real_mulVec, DFT.kfb_real_mulVec_eq_zero, DFT.shared_ground_state_not_mem_omega,
-    DFT.rayleigh_eq_of_ground, DFT.shared_ground_state_pair_not_mem_omega}
+  \lean{DFT.Lattice.TDDFT.kfb_real_mulVec, DFT.Lattice.TDDFT.kfb_real_mulVec_eq_zero, DFT.Lattice.TDDFT.shared_ground_state_not_mem_omega,
+    DFT.Lattice.TDDFT.rayleigh_eq_of_ground, DFT.Lattice.TDDFT.shared_ground_state_pair_not_mem_omega}
   \leanok
   \uses{def:schr, thm:smooth_field, lem:support_const_of_shared, thm:isGroundState_eigen, lem:hamN_basic,
     thm:vfb, lem:kfb_split}
@@ -663,7 +663,7 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{lemma}[Pairs with negative semidefinite static forms lie in $\Omega$]
   \label{lem:mem_omega_of_definite_pair}
-  \lean{DFT.mem_omega_of_definite_pair}
+  \lean{DFT.Lattice.TDDFT.mem_omega_of_definite_pair}
   \leanok
   \uses{lem:kfb_split, def:kMat, thm:smooth_field, thm:vfb, thm:generic_ground_mem_omega}
   For a real symmetric $H$ and real states $x$, $y$ with $w^T\mathrm{kMat}(x)w\le0$ and $w^T\mathrm{kMat}(y)w\le0$
@@ -679,9 +679,9 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{theorem}[The force-balance counterexample, general form and normalized state]
   \label{thm:prop9_general}
-  \lean{DFT.ftAccU, DFT.ftDensU, DFT.kfb_smul_real, DFT.kfb_scaled_w, DFT.hasDerivAt_ftDensU, DFT.hasDerivAt_ftVelU,
-    DFT.sum_ftAccU, DFT.prop9_general, DFT.prop9_paper,
-    DFT.orthogonal_u_in_range}
+  \lean{DFT.Lattice.TDDFT.ftAccU, DFT.Lattice.TDDFT.ftDensU, DFT.Lattice.TDDFT.kfb_smul_real, DFT.Lattice.TDDFT.kfb_scaled_w, DFT.Lattice.TDDFT.hasDerivAt_ftDensU, DFT.Lattice.TDDFT.hasDerivAt_ftVelU,
+    DFT.Lattice.TDDFT.sum_ftAccU, DFT.Lattice.TDDFT.prop9_general, DFT.Lattice.TDDFT.prop9_paper,
+    DFT.Lattice.TDDFT.orthogonal_u_in_range}
   \leanok
   \uses{thm:ft_theorem2_counterexample, thm:square_shared_dens, thm:force_balance, lem:gauge, lem:density_c2}
   The counterexample of Theorem~\ref{thm:ft_theorem2_counterexample} holds for any rescaled ground state $a\psi_{sq}$, $a\ne0$,
@@ -698,8 +698,8 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{lemma}[Purity from a simple eigenvalue]
   \label{lem:eq_vecMulVec_of_simple}
-  \lean{DFT.mulVec_col_of_mul_eq, DFT.eq_vecMulVec_of_simple, DFT.Ens_eq_singleton_of_simple,
-    DFT.Ens_eq_singleton_of_hstar}
+  \lean{DFT.Lattice.TDDFT.mulVec_col_of_mul_eq, DFT.Lattice.TDDFT.eq_vecMulVec_of_simple, DFT.Lattice.TDDFT.Ens_eq_singleton_of_simple,
+    DFT.Lattice.TDDFT.Ens_eq_singleton_of_hstar}
   \leanok
   \uses{def:Ens, thm:exists_groundState, thm:isGroundState_eigen, lem:eval_krylovPoly, thm:kMat_definite_of_hstar,
     lem:hamN_basic}
@@ -715,7 +715,7 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{theorem}[Generic ensembles are pure]
   \label{thm:generic_Ens_pure}
-  \lean{DFT.generic_Ens_pure}
+  \lean{DFT.Lattice.TDDFT.generic_Ens_pure}
   \leanok
   \uses{lem:eq_vecMulVec_of_simple, def:H0Fw, thm:hstar_lattice_fermions, thm:zeroSet_closed_nowhere,
     thm:volume_zeroSet}
@@ -730,7 +730,7 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{lemma}[Decompositions of a pure state]
   \label{lem:decomp_pure}
-  \lean{DFT.decomp_pure, DFT.schr_smul, DFT.tdens_smul, DFT.kMat_smul}
+  \lean{DFT.Lattice.TDDFT.decomp_pure, DFT.Lattice.TDDFT.schr_smul, DFT.Lattice.TDDFT.tdens_smul, DFT.Lattice.TDDFT.kMat_smul}
   \leanok
   \uses{def:schr, def:kMat}
   If $\psi_0\psi_0^T=\sum_kb_kb_k^T$ with $\psi_0\cdot\psi_0=1$, then $b_k=\alpha_k\psi_0$ with $\alpha_k=b_k\cdot\psi_0$
@@ -744,7 +744,7 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{theorem}[Time-dependent Kohn--Sham for ensembles, independent of the decomposition]
   \label{thm:td_kohn_sham_ensemble_pure}
-  \lean{DFT.van_leeuwen_ens_of_pure, DFT.td_kohn_sham_ensemble_pure}
+  \lean{DFT.Lattice.TDDFT.van_leeuwen_ens_of_pure, DFT.Lattice.TDDFT.td_kohn_sham_ensemble_pure}
   \leanok
   \uses{lem:decomp_pure, lem:eq_vecMulVec_of_simple, thm:van_leeuwen_ens, lem:mem_omega_glue, thm:van_leeuwen,
     thm:kMat_nonpos, thm:kMat_definite_of_hstar, thm:rigid_occF, thm:generic_ground_mem_omega,
@@ -769,8 +769,8 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{theorem}[Complex frozen eigenstates]
   \label{thm:frozen_pair}
-  \lean{DFT.frozenPath₂, DFT.frozenPath₂_zero_right, DFT.frozenPath₂_zero, DFT.frozenPath₂_hasDerivAt,
-    DFT.tdens_frozenPath₂, DFT.frozenPath₂_unique, DFT.tdens_of_frozen₂}
+  \lean{DFT.Lattice.TDDFT.frozenPath₂, DFT.Lattice.TDDFT.frozenPath₂_zero_right, DFT.Lattice.TDDFT.frozenPath₂_zero, DFT.Lattice.TDDFT.frozenPath₂_hasDerivAt,
+    DFT.Lattice.TDDFT.tdens_frozenPath₂, DFT.Lattice.TDDFT.frozenPath₂_unique, DFT.Lattice.TDDFT.tdens_of_frozen₂}
   \leanok
   \uses{thm:frozen, thm:schr_unique}
   Let $H_0$ be real symmetric and $x+iy$ an eigenstate ($H_0x=Ex$, $H_0y=Ey$) all of whose configurations have the
@@ -786,7 +786,7 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 
 \begin{theorem}[Equal occupations force $K=0$]
   \label{thm:kfb_eq_zero_of_occ_const}
-  \lean{DFT.dotProduct_comm_occ_const, DFT.kfb_eq_zero_of_occ_const, DFT.not_mem_omega_of_occ_const}
+  \lean{DFT.Lattice.TDDFT.dotProduct_comm_occ_const, DFT.Lattice.TDDFT.kfb_eq_zero_of_occ_const, DFT.Lattice.TDDFT.not_mem_omega_of_occ_const}
   \leanok
   \uses{def:schr, thm:smooth_field, thm:vfb}
   If all configurations of $(x,y)$ have the same occupations, then $K(x,y)=0$, with no eigenstate condition and no

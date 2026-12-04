@@ -19,9 +19,11 @@ For a symmetric single-particle Hamiltonian `h` with an orthonormal eigenbasis `
   the Slater determinant of a minimising set of orbitals is a ground state.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.HK
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 open Matrix
 
@@ -127,9 +129,9 @@ theorem aufbau (h : Matrix (Fin M) (Fin M) ℝ) (hS : h.IsSymm) (hN : N ≤ M) :
     rw [hq, hnorm, mul_one]
     exact hlow w
 
-end DFT
+end DFT.Lattice.KohnSham
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 variable {M N : ℕ}
 
@@ -188,4 +190,4 @@ theorem aufbau_lowest (ε : Fin M → ℝ) (S : Conf M N) :
       hlow a (Finset.mem_sdiff.mp ha).1 b (Finset.mem_sdiff.mp hb).2
     linarith
 
-end DFT
+end DFT.Lattice.KohnSham

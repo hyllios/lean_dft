@@ -24,6 +24,8 @@ States are parametrised by `e ∈ H1E = ℝ × L²` through `fnE e = e.1 + ∫�
 * **`euler_lagrangeH`**: `∫ ψ'φ' + v(ψφ) = E₀ ∫ ψφ` for all `φ ∈ H¹(0, 1)`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

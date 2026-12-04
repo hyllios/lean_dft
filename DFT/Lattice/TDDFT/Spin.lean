@@ -27,9 +27,11 @@ existence and uniqueness, global continuation, van Leeuwen) then applies verbati
   densities `(ρ↑, ρ↓)(t)` determine the spin-dependent potential up to one constant per spin.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.Spin DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix
 
@@ -480,4 +482,4 @@ end td
 
 end spin
 
-end DFT
+end DFT.Lattice.TDDFT

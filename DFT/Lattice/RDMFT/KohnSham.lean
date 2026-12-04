@@ -38,9 +38,11 @@ fractional occupations at the Fermi level enter.
   defeats RDMFT-HK.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.HK DFT.Lattice.KohnSham
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.RDMFT
 
 section
 
@@ -469,4 +471,4 @@ theorem exists_slater_of_idem {ψ : Conf M N → ℝ} (hN : ψ ⬝ᵥ ψ = 1)
 
 end
 
-end DFT
+end DFT.Lattice.RDMFT

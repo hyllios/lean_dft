@@ -16,9 +16,11 @@ whole plane of potentials (`square_wall`) at which the Kohn–Sham potential is 
 density.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.KohnSham
 
 variable {M N : ℕ}
 
@@ -42,4 +44,4 @@ theorem ks_potential_generic_unique {G : SimpleGraph (Fin M)} [DecidableRel G.Ad
   exact ks_potential_generic_unique_w hG (fun _ _ => rfl) (s := t)
     (fun _ _ _ => mul_self_pos.mpr ht) hN0 hNM
 
-end DFT
+end DFT.Lattice.KohnSham

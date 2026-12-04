@@ -24,6 +24,8 @@ The general case, `ν - ν'` an arbitrary measure, needs in addition that `ν - 
 continuous; see the formalization log.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

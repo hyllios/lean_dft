@@ -18,7 +18,7 @@ Setting: finite vertex set `V`, simple graph `G`, hopping `t`, potential `v`,
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice
 
 section
 open Matrix Finset
@@ -173,4 +173,4 @@ theorem hk_fails_frustrated :
 
 end
 
-end DFT
+end DFT.Lattice

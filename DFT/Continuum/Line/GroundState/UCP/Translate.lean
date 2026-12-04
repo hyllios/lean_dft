@@ -25,6 +25,8 @@ translation differences of `F` by the local `L²` norm of `H`.
 * **`translate_identity`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

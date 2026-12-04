@@ -26,9 +26,11 @@ equation with constant density (`frozenPath₂_hasDerivAt`, `tdens_frozenPath₂
   `K + 𝟙𝟙ᵀ = 𝟙𝟙ᵀ` is singular with two or more sites.
 -/
 
+open DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.Spin
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Set Filter Topology
 
@@ -111,4 +113,4 @@ theorem not_mem_omega_of_occ_const (hν : ∀ c, (x c ≠ 0 ∨ y c ≠ 0) → �
 
 end occ
 
-end DFT
+end DFT.Lattice.TDDFT

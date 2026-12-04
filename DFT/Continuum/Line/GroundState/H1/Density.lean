@@ -26,6 +26,8 @@ inequality in `y` (`ρ'² ≤ 4 ρ · N ∫ |∂₀Φ|² dy`, via a discriminant
 * `sqrt_dens_H1`: **`√ρ ∈ H¹` with `∫ ((√ρ)')² ≤ T`**.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

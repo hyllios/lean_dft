@@ -27,6 +27,8 @@ Kohn–Sham `v`-representable (`KSRep`) if it is the density of a ground state o
   `v`-representable, with `v_s = v + w`.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

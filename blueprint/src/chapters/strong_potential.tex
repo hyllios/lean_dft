@@ -9,14 +9,14 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{definition}
   \label{def:Hl}
-  \lean{DFT.Hl, DFT.Lip, DFT.Hl_apply}
+  \lean{DFT.Lattice.StrongPotential.Hl, DFT.Lattice.StrongPotential.Lip, DFT.Lattice.StrongPotential.Hl_apply}
   \leanok
   $H_\lambda=A+\diag(V+\lambda w)$ as a polynomial matrix; $\mathrm{Lip}(A,d)$ is the growth condition above.
 \end{definition}
 
 \begin{theorem}[Degree bound and leading coefficient]
   \label{thm:entry_top}
-  \lean{DFT.pow_succ_coeff, DFT.entry_bound, DFT.entry_top, DFT.entry_natDegree, DFT.entry_zero}
+  \lean{DFT.Lattice.StrongPotential.pow_succ_coeff, DFT.Lattice.StrongPotential.entry_bound, DFT.Lattice.StrongPotential.entry_top, DFT.Lattice.StrongPotential.entry_natDegree, DFT.Lattice.StrongPotential.entry_zero}
   \leanok
   \uses{def:Hl}
   $(H_\lambda^k)_{yc}$ has degree at most $k-d(y)$, and vanishes if $k<d(y)$. Its coefficient of degree
@@ -30,7 +30,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[Interaction independence of the Krylov determinant]
   \label{thm:det_top}
-  \lean{DFT.prod_top, DFT.det_top}
+  \lean{DFT.Lattice.StrongPotential.prod_top, DFT.Lattice.StrongPotential.det_top}
   \leanok
   \uses{thm:entry_top, def:kry}
   The coefficient of degree $\sum_j\mathrm{ord}(j)-\sum_yd(y)$ of $\det\Kry(H_\lambda,c)$ does not depend on $V$.
@@ -42,7 +42,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[Reduction to free fermions]
   \label{thm:krylovPoly_ne_zero_of_top}
-  \lean{DFT.Hl_eval, DFT.det_kry_eval, DFT.krylovPoly_ne_zero_of_top}
+  \lean{DFT.Lattice.StrongPotential.Hl_eval, DFT.Lattice.StrongPotential.det_kry_eval, DFT.Lattice.StrongPotential.krylovPoly_ne_zero_of_top}
   \leanok
   \uses{thm:det_top, lem:eval_krylovPoly}
   If that coefficient is nonzero for $V=0$, then $P_c\neq0$ for every interaction $V$.
@@ -57,7 +57,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{definition}[Leading coefficients]
   \label{def:T}
-  \lean{DFT.T, DFT.T_zero, DFT.T_succ}
+  \lean{DFT.Lattice.StrongPotential.T, DFT.Lattice.StrongPotential.T_zero, DFT.Lattice.StrongPotential.T_succ}
   \leanok
   \uses{thm:entry_top}
   $T_k(y)$ is the coefficient of degree $k-d(y)$ of $(H_\lambda^k)_{yc}$ at $V=0$. It obeys
@@ -66,7 +66,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[Divided-difference representation]
   \label{thm:power_sum}
-  \lean{DFT.power_sum, DFT.alphaRep, DFT.alphaRep_supp, DFT.alphaRep_rep}
+  \lean{DFT.Lattice.StrongPotential.power_sum, DFT.Lattice.StrongPotential.alphaRep, DFT.Lattice.StrongPotential.alphaRep_supp, DFT.Lattice.StrongPotential.alphaRep_rep}
   \leanok
   \uses{def:T}
   If the energies $w$ are pairwise distinct, then $T_k(y)=\sum_z\alpha_y(z)w_z^k$ for all $k$, with
@@ -80,7 +80,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[Factorisation]
   \label{thm:top_coeff_factor}
-  \lean{DFT.det_triangular_d, DFT.prod_coeff_top, DFT.top_coeff_factor, DFT.vandermonde_factor_ne_zero}
+  \lean{DFT.Lattice.StrongPotential.det_triangular_d, DFT.Lattice.StrongPotential.prod_coeff_top, DFT.Lattice.StrongPotential.top_coeff_factor, DFT.Lattice.StrongPotential.vandermonde_factor_ne_zero}
   \leanok
   \uses{thm:power_sum, thm:det_top}
   The leading coefficient of the free Krylov determinant equals $\big(\prod_y\alpha_y(y)\big)\det[w_z^{\mathrm{ord}(j)}]$.
@@ -94,7 +94,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[(H$^*$) from the diagonal coefficients]
   \label{thm:hstar_of_alpha}
-  \lean{DFT.hstar_of_alpha}
+  \lean{DFT.Lattice.StrongPotential.hstar_of_alpha}
   \leanok
   \uses{thm:top_coeff_factor, thm:krylovPoly_ne_zero_of_top}
   If along some $u$ the energies are distinct and all $\alpha_y(y)\ne0$, then $P_c\neq0$ for every interaction.
@@ -106,7 +106,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[(H$^*$) from a table of leading coefficients]
   \label{thm:krylovPoly_ne_zero_of_table}
-  \lean{DFT.top_coeff_eq_det, DFT.det_equivFin_ne_zero, DFT.T_eq_of_table, DFT.krylovPoly_ne_zero_of_table}
+  \lean{DFT.Lattice.StrongPotential.top_coeff_eq_det, DFT.Lattice.StrongPotential.det_equivFin_ne_zero, DFT.Lattice.StrongPotential.T_eq_of_table, DFT.Lattice.StrongPotential.krylovPoly_ne_zero_of_table}
   \leanok
   \uses{def:T, thm:det_top, thm:krylovPoly_ne_zero_of_top}
   The leading coefficient of the free Krylov determinant equals $\det[T_{\mathrm{ord}(j)}(y)]_{y,j}$, and putting
@@ -124,7 +124,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[Uniqueness of power-sum coefficients]
   \label{thm:ps_unique}
-  \lean{DFT.eval_weighted_sum, DFT.ps_unique}
+  \lean{DFT.Lattice.StrongPotential.eval_weighted_sum, DFT.Lattice.StrongPotential.ps_unique}
   \leanok
   If $\sum_ia_ix_i^k=\sum_jb_jy_j^k$ for all $k$, then for every value $v$,
   $\sum_{x_i=v}a_i=\sum_{y_j=v}b_j$. Repeated nodes are allowed.
@@ -138,7 +138,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[Recursion for the coefficients]
   \label{thm:alpha_rec}
-  \lean{DFT.Ssrc, DFT.alpha_rec, DFT.alpha_sum, DFT.Ssrc_self}
+  \lean{DFT.Lattice.StrongPotential.Ssrc, DFT.Lattice.StrongPotential.alpha_rec, DFT.Lattice.StrongPotential.alpha_sum, DFT.Lattice.StrongPotential.Ssrc_self}
   \leanok
   \uses{thm:power_sum, thm:ps_unique}
   $\alpha_y(z)(w_z-w_y)=\sum_{p:\,d(p)+1=d(y)}A_{yp}\alpha_p(z)$ and $\sum_z\alpha_y(z)=[y=c]$.
@@ -150,7 +150,7 @@ $d(y)\le d(z)+1$ whenever $A_{yz}\neq0$, $y\ne z$ (a ``distance from $c$'').
 
 \begin{theorem}[Explicit diagonal coefficient]
   \label{thm:alpha_diag}
-  \lean{DFT.Fres, DFT.alpha_diag, DFT.Fres_rec}
+  \lean{DFT.Lattice.StrongPotential.Fres, DFT.Lattice.StrongPotential.alpha_diag, DFT.Lattice.StrongPotential.Fres_rec}
   \leanok
   \uses{thm:alpha_rec}
   With the resolvent route sum $F_y(x)=\sum_z\alpha_y(z)/(x-w_z)$:

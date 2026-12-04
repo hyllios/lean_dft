@@ -17,7 +17,7 @@ import DFT.Continuum.General.HK
 
 open QM.Finite
 
-namespace DFT.Continuum
+namespace DFT.Continuum.General
 
 open MeasureTheory
 
@@ -83,4 +83,4 @@ lemma dens_eq_of_ae_smul {ψ φ : X → ℝ} {c : ℝ} (h : ψ =ᵐ[μ] c • φ
 
 end general
 
-end DFT.Continuum
+end DFT.Continuum.General

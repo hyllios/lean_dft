@@ -17,9 +17,11 @@ the `(M-1)`-dimensional space of densities. `dimH_nonUVDens_lattice_fermions`: t
 uniform hopping `t ≠ 0`. The `Nonempty` variants give the form `dimH + 3 ≤ M`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.GenericHK
 
 open MvPolynomial
 
@@ -86,4 +88,4 @@ theorem dimH_nonUVDens_lattice_fermions' {G : SimpleGraph (Fin M)} [DecidableRel
   exact dimH_nonUVDens_lattice_fermions_w' hG (fun _ _ => rfl) (s := t)
     (fun _ _ _ => mul_self_pos.mpr ht) hN0 hNM Vint hne
 
-end DFT
+end DFT.Lattice.GenericHK

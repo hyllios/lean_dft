@@ -24,6 +24,8 @@ ground state, so `ρ_Φ = ρ₀` (nondegeneracy), and `T(Φ) = T_KS(ρ₀)`, so 
 of the lowest orbitals of `v_KS` (`tksNH_attained`).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite QM.Spin
 
 namespace DFT.Continuum.Line.GroundState

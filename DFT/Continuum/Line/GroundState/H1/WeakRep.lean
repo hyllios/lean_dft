@@ -32,6 +32,8 @@ The key step is `isWDT_tens`: a product `Π_j f_j(x_j)` of `H1N` functions has w
 integration by parts for absolutely continuous functions.
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState

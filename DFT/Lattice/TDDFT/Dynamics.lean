@@ -28,9 +28,11 @@ determines the potential through `K(ψ) v = q(ψ) - ρ̈` (Farzanehpour & Tokatl
 (`kfb_sum_right`), its column sums vanish (`kfb_sum_left`), and `Σ_i q_i = 0` (`qsrc_sum`).
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix
 
@@ -292,4 +294,4 @@ theorem tcur_hasDerivAt (i : V) :
 
 end trajectory
 
-end DFT
+end DFT.Lattice.TDDFT

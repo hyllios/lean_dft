@@ -18,7 +18,7 @@ bound `|ε| ≤ g/2`.
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice.HK
 
 section
 open Matrix
@@ -112,4 +112,4 @@ theorem square_wall {v : Fin 4 → ℝ} (hv : v 0 + v 2 = v 1 + v 3) {ψ : Fin 6
 
 end
 
-end DFT
+end DFT.Lattice.HK

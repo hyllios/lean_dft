@@ -15,6 +15,8 @@ import DFT.Continuum.Line.GroundState.Sine.Min
   statistics (from the free-particle ground states).
 -/
 
+open DFT.Continuum.General
+
 open QM.Finite
 
 namespace DFT.Continuum.Line.GroundState.Sine

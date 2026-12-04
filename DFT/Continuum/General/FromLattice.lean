@@ -21,11 +21,11 @@ Hohenberg–Kohn at every potential satisfying (H*).
 * `lattice_hk_of_hstar`: Hohenberg–Kohn at (H*) potentials, derived from the general theorem.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.PathSum DFT.Lattice.StrongPotential DFT.Lattice.TDDFT
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
-
-namespace Continuum
+namespace DFT.Continuum.General
 
 open MeasureTheory Matrix
 
@@ -138,6 +138,4 @@ theorem lattice_hk_of_hstar (hR : Rigid n) {v v' : V → ℝ} {ord : C → ℕ}
     (by rw [ip_lattice, ip_lattice, hn]) hdens ((ucp_lattice_iff ψ).2 hfull)
   exact ⟨k, fun i => by simpa using congrFun hk i⟩
 
-end Continuum
-
-end DFT
+end DFT.Continuum.General

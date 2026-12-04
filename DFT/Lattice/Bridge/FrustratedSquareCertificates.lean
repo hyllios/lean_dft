@@ -25,16 +25,18 @@ at `c` for every configuration-diagonal interaction.
 * `hstar_sqHop_one`, `hstar_sqHop_two`, `hstar_sqHop_three`: (H*) at every configuration.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.Spin DFT.Lattice.StrongPotential DFT.Lattice.TDDFT
+
 open QM.Finite QM.ManyBody
 
 set_option linter.style.longLine false
 set_option linter.unusedSimpArgs false
 
-namespace DFT
+namespace DFT.Lattice.Bridge
 
 open Matrix
 
-namespace Bridge.Square
+namespace Square
 
 /-- Symmetric hopping on the square with `t₀₁ = a`, `t₁₂ = b`, `t₂₃ = c`, `t₃₀ = d` (zero on the
 diagonals `0 2`, `1 3` and on the sites). -/
@@ -654,6 +656,6 @@ theorem hstar_sqHop_three {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
     hstar_sqHop_3_2 hp hq hr hs Vint,
     hstar_sqHop_3_3 hp hq hr hs Vint]
 
-end Bridge.Square
+end Square
 
-end DFT
+end DFT.Lattice.Bridge

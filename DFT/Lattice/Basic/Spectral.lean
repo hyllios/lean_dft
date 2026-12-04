@@ -19,7 +19,7 @@ import QM.Finite.GroundState
 
 open QM.Finite
 
-namespace DFT
+namespace DFT.Lattice
 
 open Matrix
 
@@ -136,4 +136,4 @@ theorem isGroundState_of_qf_eq [Nonempty C] {H : Matrix C C ℝ} (hS : H.IsSymm)
         _ = φ ⬝ᵥ (H *ᵥ φ) := by field_simp
     rw [← hrr]; linarith
 
-end DFT
+end DFT.Lattice

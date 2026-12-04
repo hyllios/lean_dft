@@ -18,9 +18,11 @@ state is a ground state (`isGroundState_smul`, in `HK.SquarePlane`), and `K` at 
 at `ψsq` (`kfb_smul_real`), so `w` stays its zero mode.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.StrongPotential
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.TDDFT
 
 open Matrix Filter Topology
 
@@ -158,4 +160,4 @@ theorem orthogonal_u_in_range :
     simp [kfb, Qf, Nmat, H0sq, occ4, ψsq, Matrix.mulVec, Matrix.vecMul, dotProduct,
       Matrix.mul_apply, Matrix.diagonal_apply, Fin.sum_univ_succ] <;> norm_num
 
-end DFT
+end DFT.Lattice.TDDFT

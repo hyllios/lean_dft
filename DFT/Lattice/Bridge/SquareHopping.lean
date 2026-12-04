@@ -29,13 +29,15 @@ These are necessary conditions on the hopping; nothing here says they are suffic
 Also `hamN_H0Fw_row`, `hamN_H0Fw_entry`, `sq_eq_sq_of_block`, `shift_sq_cfg`.
 -/
 
+open DFT.Lattice.Fermions DFT.Lattice.GenericHK DFT.Lattice.Genericity DFT.Lattice.HK DFT.Lattice.KohnSham DFT.Lattice.PathSum DFT.Lattice.Spin DFT.Lattice.StrongPotential DFT.Lattice.TDDFT
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Bridge
 
 open Matrix
 
-namespace Bridge.Square
+namespace Square
 
 /-- The hopping part of `H0Fw sqG t 0` in the basis `cfg`. -/
 def hopSq (t : Fin 4 → Fin 4 → ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
@@ -258,6 +260,6 @@ theorem square_shared_hopping {t : Fin 4 → Fin 4 → ℝ} (ht : ∀ a b, t a b
     t 1 2 ^ 2 = t 3 0 ^ 2 ∨ t 0 1 ^ 2 = t 2 3 ^ 2 :=
   (square_shared_hopping_sharp ht Vint v hε hA hB).imp id fun h => by rw [h.1, h.2]
 
-end Bridge.Square
+end Square
 
-end DFT
+end DFT.Lattice.Bridge

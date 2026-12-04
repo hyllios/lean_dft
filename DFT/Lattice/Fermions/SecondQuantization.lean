@@ -21,9 +21,11 @@ import DFT.Lattice.HK.Basic
   `Γ(−tA + diag v) + diag Vint`.
 -/
 
+open DFT.Lattice.HK
+
 open QM.Finite QM.ManyBody
 
-namespace DFT
+namespace DFT.Lattice.Fermions
 
 section
 
@@ -365,4 +367,4 @@ theorem hamN_H0Fw (G : SimpleGraph (Fin M)) [DecidableRel G.Adj] (t : Fin M → 
 
 end
 
-end DFT
+end DFT.Lattice.Fermions
