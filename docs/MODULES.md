@@ -293,7 +293,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-173 modules, 50168 lines.
+174 modules, 50298 lines.
 
 ### `QM/`
 
@@ -408,6 +408,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.ParticleHole` | 223 | The particle–hole transformation |
 | `QM.ManyBody.QuasiFree` | 379 | Slater states and Wick's theorem |
 | `QM.ManyBody.QuasiFreeMixed` | 263 | Mixed quasi-free states |
+| `QM.ManyBody.QuasiFreeNumber` | 130 | Particle-number fluctuations in mixed quasi-free states |
 | `QM.ManyBody.RDM` | 260 | Reduced density matrices on the Fock space |
 | `QM.ManyBody.RDM2` | 322 | The two-body reduced density matrix |
 | `QM.ManyBody.SeparatedConfigurations` | 97 | Pure-state realization on separated configurations |
@@ -1320,4 +1321,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 181524 lines of Lean.
+Total: 181654 lines of Lean.

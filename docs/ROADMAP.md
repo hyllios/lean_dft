@@ -11,7 +11,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
-| [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D8 ground-state and D9 finite-temperature DFT on the ring | D2–D3 |
+| [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D3 quasi-free states, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | | | G1–G8 |
@@ -62,7 +62,7 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 ### D. Density-functional theory
 
 - **D2 ⬜** Sham–Schlüter equation on the lattice, relating Kohn–Sham and interacting response through f_xc.
-- **D3 ⬜** RDMFT and quasi-free states (B3).
+- **D3 🟡 RDMFT and quasi-free states.** For $0\leq\gamma\leq I$ with trace $N$, the gauge-invariant quasi-free state has particle-number variance $\sum_k n_k(1-n_k)$ in its natural occupations. It is supported in the $N$-particle sector exactly when $\gamma^2=\gamma$. Coleman's theorem gives a fixed-$N$ ensemble for every such $\gamma$. [Quasi-free number theorem](../QM/ManyBody/QuasiFreeNumber.lean) · [Coleman's theorem](../DFT/Lattice/RDMFT/Coleman.lean)
 - **D4 follow-up ⬜** Parts of Schilling et al. not yet covered: w-ensemble purification (§VII.C) and Lie-algebra
   scopes with moment maps (§VIII).
 - **D8 🟡 Ground-state DFT on the ring.** One-particle inversion for positive C² densities is proved. Many-particle ensemble representability and Kohn–Sham uniqueness remain open. [One-particle theorem](../DFT/Continuum/Torus/GroundState/Inversion.lean)

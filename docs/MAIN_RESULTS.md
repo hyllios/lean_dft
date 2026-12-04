@@ -162,6 +162,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
 | `QM.Green.quarticMoments_unique` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
 | `QM.Green.quarticMoments_iff_eq_integral` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
+| `QM.ManyBody.numberVariance_quasiFree` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
+| `QM.ManyBody.numberVariance_quasiFree_eigenvalues` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
+| `QM.ManyBody.quasiFree_fixedNumber_iff` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |
 | `QM.ManyBody.koopmans_addition` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
 | `QM.ManyBody.koopmans_removal` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
 

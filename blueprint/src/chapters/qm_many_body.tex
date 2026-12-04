@@ -805,6 +805,37 @@ $(N,d)=(1,2)$.
   (the weights are a product measure). The weights are nonnegative for $0\le n\le1$ and sum to $\prod_k(n_k+1-n_k)=1$.
 \end{proof}
 
+\begin{theorem}[Number fluctuations and fixed-sector quasi-free states]
+  \label{thm:quasi-free-number}
+  \lean{QM.ManyBody.numberVariance, QM.ManyBody.trace_quasiFree_numTot,
+    QM.ManyBody.numberVariance_quasiFree, QM.ManyBody.numberVariance_quasiFree_eigenvalues,
+    QM.ManyBody.quasiFree_fixedNumber_iff}\leanok
+  \uses{thm:wick-quasi-free}
+  Let $0\leq\gamma\leq I$ have natural occupations $n_k$, and let $\rho_\gamma$ be its
+  gauge-invariant quasi-free state. The mean particle number is $\operatorname{tr}\gamma$, and
+  \[
+    \operatorname{Var}_{\rho_\gamma}(\widehat N)
+      =\operatorname{tr}\bigl(\gamma(I-\gamma)\bigr)=\sum_k n_k(1-n_k).
+  \]
+  If $\operatorname{tr}\gamma=N$ is an integer, the range of $\rho_\gamma$ lies entirely
+  in the $N$-particle sector if and only if $\gamma^2=\gamma$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Write $\widehat N=\sum_i\widehat n_i$. Each $\widehat n_i$ is a projection, while for
+  $i\ne j$ Wick's theorem gives
+  $\langle\widehat n_i\widehat n_j\rangle=\gamma_{ii}\gamma_{jj}-\gamma_{ij}\gamma_{ji}$.
+  Summing and subtracting the squared mean leaves $\operatorname{tr}(\gamma-\gamma^2)$.
+  Diagonalization gives the stated sum over natural occupations.
+
+  For $A=\widehat N-NI$ write $\rho_\gamma=BB^\dagger$.
+  Then $\operatorname{tr}(\rho_\gamma A^2)=\operatorname{tr}((AB)^\dagger AB)$ vanishes exactly
+  when $A\rho_\gamma=0$, which means its range lies in the $N$-particle sector.
+  Since $\gamma$ and $I-\gamma$ are commuting positive matrices, their product is positive.
+  Its trace vanishes exactly when the product itself vanishes, or equivalently $\gamma^2=\gamma$.
+\end{proof}
+
 \section{Hartree--Fock theory}
 
 \begin{definition}[Hamiltonian and Hartree--Fock functional]\label{def:hf}
