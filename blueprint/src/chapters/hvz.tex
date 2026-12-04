@@ -9,6 +9,21 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   $E_N=\inf\{q_N(\psi):\psi\in D(\bar H_N),\ \|\psi\|=1\}$, so that $E_N\|\psi\|^2\le q_N(\psi)$ on the domain.
 \end{definition}
 
+\begin{theorem}[Variational energy on the Schwartz core (H1)]\label{thm:hvz-schwartz-core}
+  \lean{QM.Schrodinger.HVZ.molEnergy_eq_sInf_schwartz}\leanok
+  \uses{def:form-energy, lem:ims}
+  For every $N\geq0$, $E_N$ is the infimum of
+  $\tfrac12\int|\nabla f|^2+\int V_N|f|^2$ over Schwartz functions
+  $f$ on $\mathbb R^{3N}$ with $\int|f|^2=1$.
+\end{theorem}
+\begin{proof}\leanok
+  Every normalized Schwartz function satisfies the variational lower bound.
+  For $b>E_N$, take a unit vector $\psi$ in the closed Hamiltonian domain with
+  $q_N(\psi)<b$. Approximate $\psi$ in graph norm by Schwartz functions.
+  Their norms tend to one, so normalizing them preserves both graph limits.
+  Their energy expectations therefore tend to $q_N(\psi)$ and eventually lie below $b$.
+\end{proof}
+
 \begin{lemma}[Splitting off one electron]\label{lem:hvz-split}
   \lean{QM.Schrodinger.HVZ.splitEquiv,
     QM.Schrodinger.HVZ.measurePreserving_splitPos,
@@ -148,4 +163,115 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
 \end{theorem}
 \begin{proof}\leanok
   Theorems~\ref{thm:hvz-f1} and~\ref{thm:hvz-f2}.
+\end{proof}
+
+\section{Spinless fermionic sector}
+
+\begin{theorem}[Fermionic Hamiltonian and Schwartz core]\label{thm:fermionic-core}
+  \lean{QM.Schrodinger.HVZ.fermionicHamiltonian,
+    QM.Schrodinger.HVZ.isSelfAdjoint_fermionicHamiltonian,
+    QM.Schrodinger.HVZ.exists_nonzero_fermionic_schwartz,
+    QM.Schrodinger.HVZ.exists_fermionic_schwartz_graph_approx,
+    QM.Schrodinger.HVZ.fermionicEnergy_eq_sInf_schwartz,
+    QM.Schrodinger.HVZ.fermionicEnergy_zero}\leanok
+  \uses{def:form-energy}
+  The restriction of $\bar H_N$ to the closed space of antisymmetric wavefunctions is
+  self-adjoint. Antisymmetric Schwartz functions form a graph core for this operator.
+  Its ground energy $E_N^{\mathrm F}$ is the infimum of $q_N$ over normalized
+  antisymmetric Schwartz functions for every $N\geq0$, with $E_0^{\mathrm F}=0$.
+\end{theorem}
+\begin{proof}\leanok
+  Electron permutations preserve the kinetic and potential terms on the Schwartz core,
+  hence also the closed graph. Uniqueness of the resolvent at $\pm i$ keeps antisymmetric
+  right-hand sides in that sector. The signed permutation average sends every approximating
+  graph pair into the sector and fixes the limiting pair. A smooth bump supported away
+  from all nonidentity images of a configuration of distinct particles gives a nonzero
+  antisymmetric trial. Normalizing the approximants gives the variational formula.
+\end{proof}
+
+\begin{lemma}[Removing an electron from an antisymmetric fibre]\label{lem:fermionic-fibre}
+  \lean{QM.Schrodinger.HVZ.form_ge_split_fermionic}\leanok
+  \uses{thm:fermionic-core,lem:hvz-fibre}
+  If a Schwartz function changes by the sign under permutations fixing electron $i$,
+  its form is bounded below by $E_{N-1}^{\mathrm F}\|\psi\|^2$ plus the expectation
+  of the attraction of electron $i$ to the nuclei.
+\end{lemma}
+\begin{proof}\leanok
+  Fix the position of electron $i$. Every permutation of the remaining coordinates
+  extends to a permutation fixing $i$ with the same sign. Apply the fermionic
+  variational bound on each fibre and integrate.
+\end{proof}
+
+\begin{theorem}[The fermionic HVZ theorem]\label{thm:fermionic-hvz}
+  \lean{QM.Schrodinger.HVZ.fermionic_hvz_lower_bound,
+    QM.Schrodinger.HVZ.fermionic_essSpectrum_subset_Ici, QM.Schrodinger.HVZ.fermionic_hvz}\leanok
+  \uses{lem:fermionic-fibre,thm:fermionic-core,lem:local-compact,lem:bottom-spectrum}
+  For every $N\geq1$ the essential spectrum of the spinless fermionic molecular Hamiltonian is
+  $[E_{N-1}^{\mathrm F},\infty)$.
+\end{theorem}
+\begin{proof}\leanok
+  Use one interior cutoff and one exterior cutoff for each escaping electron. Normalize
+  their squares to sum to one. The exterior cutoff for electron $i$ is invariant under
+  permutations fixing $i$, so the bound on each fibre uses $E_{N-1}^{\mathrm F}$.
+  The gradients are $O(1/L)$, and local compactness removes the interior contribution
+  for a singular sequence. For the upper inclusion, take a compact antisymmetric trial
+  at the residual energy and put the extra electron in a wave packet far outside its
+  support. On its original placement the signed permutation average equals $1/N$ times
+  the trial. Its norm therefore stays bounded below when the Hamiltonian defect tends
+  to zero. The normalized projected packets escape every ball.
+\end{proof}
+
+\begin{theorem}[Binding and fermionic ground states]\label{thm:fermionic-zhislin}
+  \lean{QM.Schrodinger.HVZ.exists_fermionic_ground_state, QM.Schrodinger.HVZ.fermionic_zhislin,
+    QM.Schrodinger.HVZ.fermionic_molecule_ground_state, QM.Schrodinger.HVZ.fermionic_molecule_ground_state_density}\leanok
+  \uses{thm:fermionic-hvz,lem:bottom-spectrum,thm:steiner-cusp}
+  If the total nuclear charge exceeds $N-1$, then $E_N^{\mathrm F}<E_{N-1}^{\mathrm F}$
+  and the fermionic Hamiltonian has a normalized ground eigenfunction. For distinct
+  nuclei its density is continuous, integrates to $N$, is differentiable away from
+  the nuclei and satisfies the spherical cusp condition at every nucleus.
+\end{theorem}
+\begin{proof}\leanok
+  Induct on the electron count. A binding gap at the preceding step lets one truncate
+  a near-minimizing ion to a ball of radius $O(L)$ with excess energy $O(L^{-2})$:
+  the loss of attraction is proportional to the exterior mass and is absorbed by
+  the ion's binding gap. Add an electron in a shell separated from this ball.
+  The signed average multiplies the squared norm and the energy expectation by the
+  same factor. The attractive contribution of order $L^{-1}$ dominates both the
+  truncation and the packet kinetic costs. The lower HVZ inclusion gives a ground state,
+  and the density theorem for molecular eigenfunctions supplies the stated regularity.
+\end{proof}
+
+
+\section{Min--max levels below ionization}
+
+% Statement approved for both spatial sectors on 2026-12-04.
+\begin{theorem}[Molecular min--max levels]
+  \label{thm:hvz-minmax}
+  \lean{QM.Schrodinger.HVZ.molecular_minMax, QM.Schrodinger.HVZ.fermionic_minMax}\leanok
+  \uses{thm:hvz,thm:fermionic-hvz,lem:bottom-spectrum}
+  Fix $N\geq1$. Let $S$ be the full spatial Hilbert space or its spinless
+  antisymmetric subspace. Write $H_N^S$ for the self-adjoint Hamiltonian in
+  that sector and $\Sigma$ for the ground energy of the $(N-1)$-electron
+  system with the same symmetry. For $k\geq1$, set
+  \[
+    \lambda_k=\inf_{\substack{L\subset D(H_N^S)\\\dim_{\mathbb C} L=k}}
+      \ \sup_{\substack{\psi\in L\\\|\psi\|=1}}
+      \operatorname{Re}\langle\psi,H_N^S\psi\rangle .
+  \]
+  If there are at least $k$ eigenvalues below $\Sigma$, counted with
+  multiplicity, then $\lambda_k$ is the $k$th such eigenvalue in
+  nondecreasing order. Otherwise $\lambda_k=\Sigma$.
+\end{theorem}
+\begin{proof}\leanok
+  Shift one normalized ground eigenvector below $\Sigma$ to energy $\Sigma$
+  by adding a rank-one operator. This preserves the essential spectrum because
+  the correction tends to zero on every weakly null sequence. Repeat on the
+  remaining eigendirections, counting one dimension at each step. A trial space
+  of dimension $k$ meets the orthogonal complement of any $k-1$ selected
+  directions, which gives the lower variational bound. The span of the first
+  $k$ eigenvectors gives the matching upper bound when those eigenvectors exist.
+  At $\Sigma$, project a singular sequence away from each previously chosen
+  vector and normalize. This produces $k$ orthonormal approximate eigenvectors
+  with arbitrarily small defects, giving the threshold as the upper bound after
+  the discrete levels are exhausted.
 \end{proof}

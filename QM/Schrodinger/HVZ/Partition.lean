@@ -324,38 +324,44 @@ lemma norm_cutMul_sq {d : ℕ} {J : Space d → ℝ} (hJ : J.HasTemperateGrowth)
     (x : Space d) : ‖cutMul J f x‖ ^ 2 = J x ^ 2 * ‖f x‖ ^ 2 := by
   rw [cutMul_apply' hJ, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
 
-/-- The IMS error of the partition is `O(1/R₀²)`. -/
-lemma imsError_partJ_le {C : ℝ} (hC : ∀ {R₀ : ℝ}, 0 < R₀ → ∀ (S : Finset (Fin N))
-    (x : Space (N * 3)), ‖fderiv ℝ (partJ R₀ S) x‖ ≤ C / R₀) {R₀ : ℝ} (hR₀ : 0 < R₀)
-    (f : 𝓢(Space (N * 3), ℂ)) :
-    imsError (partJ R₀) f ≤ (1 / 2) * ((N * 3 : ℕ) : ℝ) * (Fintype.card (Finset (Fin N)) : ℝ) *
-      (C / R₀) ^ 2 * ∫ x, ‖f x‖ ^ 2 := by
+/-- A pointwise gradient bound controls the integrated IMS error of any finite family. -/
+lemma imsError_le_of_fderiv {ι : Type*} [Fintype ι] {d : ℕ} (J : ι → Space d → ℝ)
+    {B : ℝ} (hB : ∀ i x, ‖fderiv ℝ (J i) x‖ ≤ B) (f : 𝓢(Space d, ℂ)) :
+    imsError J f ≤ (1 / 2) * (d : ℝ) * (Fintype.card ι : ℝ) * B ^ 2 * ∫ x, ‖f x‖ ^ 2 := by
   unfold imsError
-  have hb : ∀ b : Fin (N * 3), ∫ x, (∑ S, (fderiv ℝ (partJ R₀ S) x (Space.basis b)) ^ 2) *
-      ‖f x‖ ^ 2 ≤ ∫ x, ((Fintype.card (Finset (Fin N)) : ℝ) * (C / R₀) ^ 2) * ‖f x‖ ^ 2 := by
+  have hb : ∀ b : Fin d, ∫ x, (∑ S, (fderiv ℝ (J S) x (Space.basis b)) ^ 2) *
+      ‖f x‖ ^ 2 ≤ ∫ x, ((Fintype.card ι : ℝ) * B ^ 2) * ‖f x‖ ^ 2 := by
     intro b
     refine integral_mono_of_nonneg (Eventually.of_forall fun x => by positivity)
       ((integrable_norm_sq_schwartz f).const_mul _) (Eventually.of_forall fun x => ?_)
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-    calc ∑ S, (fderiv ℝ (partJ R₀ S) x (Space.basis b)) ^ 2 ≤ ∑ _S : Finset (Fin N),
-          (C / R₀) ^ 2 := by
+    calc ∑ S, (fderiv ℝ (J S) x (Space.basis b)) ^ 2 ≤ ∑ _S : ι,
+          B ^ 2 := by
           refine Finset.sum_le_sum fun S _ => ?_
-          have h1 : |fderiv ℝ (partJ R₀ S) x (Space.basis b)| ≤ C / R₀ := by
-            refine ((fderiv ℝ (partJ R₀ S) x).le_opNorm _).trans ?_
+          have h1 : |fderiv ℝ (J S) x (Space.basis b)| ≤ B := by
+            refine ((fderiv ℝ (J S) x).le_opNorm _).trans ?_
             rw [Space.basis.orthonormal.1 b, mul_one]
-            exact hC hR₀ S x
+            exact hB S x
           rw [← sq_abs]
           exact pow_le_pow_left₀ (abs_nonneg _) h1 2
       _ = _ := by simp
-  calc (1 / 2) * ∑ b : Fin (N * 3), ∫ x, (∑ S, (fderiv ℝ (partJ R₀ S) x (Space.basis b)) ^ 2) *
+  calc (1 / 2) * ∑ b : Fin d, ∫ x, (∑ S, (fderiv ℝ (J S) x (Space.basis b)) ^ 2) *
         ‖f x‖ ^ 2
-      ≤ (1 / 2) * ∑ _b : Fin (N * 3), ∫ x, ((Fintype.card (Finset (Fin N)) : ℝ) * (C / R₀) ^ 2)
+      ≤ (1 / 2) * ∑ _b : Fin d, ∫ x, ((Fintype.card ι : ℝ) * B ^ 2)
         * ‖f x‖ ^ 2 :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun b _ => hb b) (by norm_num)
     _ = _ := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
           integral_const_mul]
         ring
+
+/-- The IMS error of the partition is `O(1/R₀²)`. -/
+lemma imsError_partJ_le {C : ℝ} (hC : ∀ {R₀ : ℝ}, 0 < R₀ → ∀ (S : Finset (Fin N))
+    (x : Space (N * 3)), ‖fderiv ℝ (partJ R₀ S) x‖ ≤ C / R₀) {R₀ : ℝ} (hR₀ : 0 < R₀)
+    (f : 𝓢(Space (N * 3), ℂ)) :
+    imsError (partJ R₀) f ≤ (1 / 2) * ((N * 3 : ℕ) : ℝ) * (Fintype.card (Finset (Fin N)) : ℝ) *
+      (C / R₀) ^ 2 * ∫ x, ‖f x‖ ^ 2 :=
+  imsError_le_of_fderiv _ (hC hR₀) f
 
 variable {K : ℕ} (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K → ℝ)
 
@@ -375,19 +381,110 @@ lemma nucOf_ge {n : ℕ} {t : ℝ} (ht : 0 < t) (i : Fin (n + 1)) {x : Space ((n
         div_le_div_of_nonneg_right (le_abs_self _) hdpos.le
     _ ≤ |Z k| / t := div_le_div_of_nonneg_left (abs_nonneg _) ht hd
 
-/-- **The variational HVZ lower bound** (H3, modified form approved by Miguel 2026-12-01). For
-`n + 1` electrons and every `ε > 0` there is a smooth `J₀` with compact support, `0 ≤ J₀ ≤ 1`, such
-that for every Schwartz `ψ`,
-`q(ψ) ≥ q(J₀ ψ) + E_n ∫ (1 - J₀²) |ψ|² - ε ‖ψ‖²`. -/
-theorem hvz_lower_bound (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ J₀ : Space ((n + 1) * 3) → ℝ, J₀.HasTemperateGrowth ∧ HasCompactSupport J₀ ∧
-      (∀ x, 0 ≤ J₀ x ∧ J₀ x ≤ 1) ∧ ∀ ψ : 𝓢(Space ((n + 1) * 3), ℂ),
-        kinForm (cutMul J₀ ψ) + potForm (molecule (n + 1) R Z).potential (cutMul J₀ ψ) +
-            molEnergy n R Z * (∫ x, (1 - J₀ x ^ 2) * ‖ψ x‖ ^ 2) - ε * ∫ x, ‖ψ x‖ ^ 2 ≤
-          kinForm ψ + potForm (molecule (n + 1) R Z).potential ψ := by
-  obtain ⟨C, hC0, hC⟩ := exists_bound_fderiv_partJ (N := n + 1)
+/-- The attraction costs at most an inverse radius on the exterior mass,
+while the IMS cost on the total mass is quadratic in the inverse radius. -/
+theorem exterior_form_estimate (n : ℕ) {ι : Type*} [Fintype ι]
+    (o : ι) (J : ℝ → ι → Space ((n + 1) * 3) → ℝ) (E : ℝ)
+    (P : 𝓢(Space ((n + 1) * 3), ℂ) → Prop)
+    (hJt : ∀ L a, (J L a).HasTemperateGrowth)
+    (hJsum : ∀ L x, ∑ a, J L a x ^ 2 = 1)
+    {C : ℝ} (hC : ∀ {L}, 0 < L → ∀ a x, ‖fderiv ℝ (J L a) x‖ ≤ C / L)
+    (hout : ∀ L > 0, ∀ a ≠ o, ∃ i : Fin (n + 1),
+      (∀ x, J L a x ≠ 0 → L < ‖pos i x‖) ∧ ∀ ψ, P ψ →
+      E * (∫ x, ‖cutMul (J L a) ψ x‖ ^ 2) +
+        ∫ x, nucOf R Z i x * ‖cutMul (J L a) ψ x‖ ^ 2 ≤
+        kinForm (cutMul (J L a) ψ) + potForm (molecule (n + 1) R Z).potential (cutMul (J L a) ψ))
+    {t : ℝ} (ht : 0 < t) (ψ : 𝓢(Space ((n + 1) * 3), ℂ)) (hψ : P ψ) :
+    let L := (∑ k, ‖R k‖) + t
+    let J₀ := J L o
+    let G := (1 / 2) * (((n + 1) * 3 : ℕ) : ℝ) * (Fintype.card ι : ℝ) * C ^ 2
+    kinForm (cutMul J₀ ψ) + potForm (molecule (n + 1) R Z).potential (cutMul J₀ ψ) +
+        (E - (∑ k, |Z k|) / t) * (∫ x, (1 - J₀ x ^ 2) * ‖ψ x‖ ^ 2) -
+        G / L ^ 2 * (∫ x, ‖ψ x‖ ^ 2) ≤ kinForm ψ + potForm (molecule (n + 1) R Z).potential ψ := by
+  classical
   set A := ∑ k, |Z k|
-  set G := (1 / 2) * (((n + 1) * 3 : ℕ) : ℝ) * (Fintype.card (Finset (Fin (n + 1))) : ℝ) * C ^ 2
+  set G := (1 / 2) * (((n + 1) * 3 : ℕ) : ℝ) * (Fintype.card ι : ℝ) * C ^ 2
+  set R₀ := (∑ k, ‖R k‖) + t
+  have hRm : 0 ≤ ∑ k, ‖R k‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
+  have hR₀ : 0 < R₀ := by linarith
+  have hQ := molecule_potential R Z (n + 1)
+  set Q := molecule (n + 1) R Z
+  set qf : 𝓢(Space ((n + 1) * 3), ℂ) → ℝ := fun g => kinForm g + potForm Q.potential g
+  have hims := Q.ims_formula _ hQ (J R₀) (hJt R₀) (hJsum R₀) ψ
+  have herr := imsError_le_of_fderiv _ (hC hR₀) ψ
+  -- the far pieces
+  have hfar : ∀ S ∈ (Finset.univ : Finset ι).erase o,
+      (E - A / t) * ∫ x, J R₀ S x ^ 2 * ‖ψ x‖ ^ 2 ≤
+        qf (cutMul (J R₀ S) ψ) := by
+    intro S hS
+    obtain ⟨i, hi, hform⟩ := hout R₀ hR₀ S (Finset.ne_of_mem_erase hS)
+    have hsplit := hform ψ hψ
+    simp_rw [norm_cutMul_sq (hJt R₀ S)] at hsplit
+    have hnuc : -(A / t) * ∫ x, J R₀ S x ^ 2 * ‖ψ x‖ ^ 2 ≤
+        ∫ x, nucOf R Z i x * (J R₀ S x ^ 2 * ‖ψ x‖ ^ 2) := by
+      rw [← integral_const_mul]
+      refine integral_mono (((integrable_norm_sq_schwartz (cutMul (J R₀ S) ψ)).congr
+        (Eventually.of_forall fun x => norm_cutMul_sq (hJt R₀ S) ψ x)
+        ).const_mul _) ?_ fun x => ?_
+      · refine (integrable_nucOf_mul R Z i (cutMul (J R₀ S) ψ)).congr
+          (Eventually.of_forall fun x => ?_)
+        simp only [norm_cutMul_sq (hJt R₀ S)]
+      · by_cases hx : J R₀ S x = 0
+        · simp [hx]
+        · have hfar := hi x hx
+          exact mul_le_mul_of_nonneg_right (nucOf_ge R Z ht i hfar) (by positivity)
+    have : E * (∫ x, J R₀ S x ^ 2 * ‖ψ x‖ ^ 2) - A / t *
+        ∫ x, J R₀ S x ^ 2 * ‖ψ x‖ ^ 2 ≤ qf (cutMul (J R₀ S) ψ) := by
+      simp only [qf]; linarith
+    linarith
+  have hsum_far : ∑ S ∈ (Finset.univ : Finset ι).erase o,
+      ∫ x, J R₀ S x ^ 2 * ‖ψ x‖ ^ 2 = ∫ x, (1 - J R₀ o x ^ 2) * ‖ψ x‖ ^ 2 := by
+    rw [← integral_finsetSum _ fun S _ => ((integrable_norm_sq_schwartz
+      (cutMul (J R₀ S) ψ)).congr (Eventually.of_forall fun x =>
+        norm_cutMul_sq (hJt R₀ S) ψ x))]
+    congr 1
+    funext x
+    rw [← Finset.sum_mul]
+    congr 1
+    have h := hJsum R₀ x
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ o)] at h
+    linarith
+  have hfar_sum := Finset.sum_le_sum hfar
+  rw [← Finset.mul_sum, hsum_far] at hfar_sum
+  have hsplit_sum : ∑ S, qf (cutMul (J R₀ S) ψ) = qf (cutMul (J R₀ o) ψ) +
+      ∑ S ∈ (Finset.univ : Finset ι).erase o, qf (cutMul (J R₀ S) ψ) :=
+    (Finset.add_sum_erase _ _ (Finset.mem_univ o)).symm
+  have hims' : ∑ S, qf (cutMul (J R₀ S) ψ) = qf ψ + imsError (J R₀) ψ := hims
+  have herr' : imsError (J R₀) ψ ≤ G / R₀ ^ 2 * ∫ x, ‖ψ x‖ ^ 2 := by
+    refine herr.trans (le_of_eq ?_)
+    simp only [G]
+    field_simp
+  change qf (cutMul (J R₀ o) ψ) + _ - _ ≤ qf ψ
+  linarith
+
+/-- IMS localization from a finite partition whose exterior terms each admit an ion energy bound.
+The predicate on trial functions allows the residual symmetry to enter only in the exterior bound. -/
+theorem hvz_lower_bound_of_partition (n : ℕ) {ι : Type*} [Fintype ι]
+    (o : ι) (J : ℝ → ι → Space ((n + 1) * 3) → ℝ) (E : ℝ)
+    (P : 𝓢(Space ((n + 1) * 3), ℂ) → Prop)
+    (hJt : ∀ L a, (J L a).HasTemperateGrowth)
+    (hJsum : ∀ L x, ∑ a, J L a x ^ 2 = 1)
+    (hinner : ∀ L > 0, HasCompactSupport (J L o) ∧ ∀ x, 0 ≤ J L o x ∧ J L o x ≤ 1)
+    (hgrad : ∃ C : ℝ, 0 ≤ C ∧ ∀ {L}, 0 < L → ∀ a x, ‖fderiv ℝ (J L a) x‖ ≤ C / L)
+    (hout : ∀ L > 0, ∀ a ≠ o, ∃ i : Fin (n + 1),
+      (∀ x, J L a x ≠ 0 → L < ‖pos i x‖) ∧ ∀ ψ, P ψ →
+      E * (∫ x, ‖cutMul (J L a) ψ x‖ ^ 2) +
+        ∫ x, nucOf R Z i x * ‖cutMul (J L a) ψ x‖ ^ 2 ≤
+        kinForm (cutMul (J L a) ψ) + potForm (molecule (n + 1) R Z).potential (cutMul (J L a) ψ))
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ J₀ : Space ((n + 1) * 3) → ℝ, J₀.HasTemperateGrowth ∧ HasCompactSupport J₀ ∧
+      (∀ x, 0 ≤ J₀ x ∧ J₀ x ≤ 1) ∧ ∀ ψ : 𝓢(Space ((n + 1) * 3), ℂ), P ψ →
+        kinForm (cutMul J₀ ψ) + potForm (molecule (n + 1) R Z).potential (cutMul J₀ ψ) +
+            E * (∫ x, (1 - J₀ x ^ 2) * ‖ψ x‖ ^ 2) - ε * ∫ x, ‖ψ x‖ ^ 2 ≤
+          kinForm ψ + potForm (molecule (n + 1) R Z).potential ψ := by
+  obtain ⟨C, hC0, hC⟩ := hgrad
+  set A := ∑ k, |Z k|
+  set G := (1 / 2) * (((n + 1) * 3 : ℕ) : ℝ) * (Fintype.card ι : ℝ) * C ^ 2
   have hA : 0 ≤ A := Finset.sum_nonneg fun k _ => abs_nonneg _
   have hG : 0 ≤ G := by positivity
   set t := (A + G + 1) / ε + 1
@@ -408,77 +505,46 @@ theorem hvz_lower_bound (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
     calc A / t + G / R₀ ^ 2 ≤ A / t + G / t := by linarith
       _ = (A + G) / t := by ring
       _ ≤ ε := h2
-  have hQ := molecule_potential R Z (n + 1)
-  refine ⟨partJ R₀ ∅, hasTemperateGrowth_partJ R₀ ∅, hasCompactSupport_partJ_empty hR₀,
-    fun x => ⟨partJ_empty_nonneg R₀ x, partJ_empty_le_one R₀ x⟩, fun ψ => ?_⟩
-  set Q := molecule (n + 1) R Z
-  set qf : 𝓢(Space ((n + 1) * 3), ℂ) → ℝ := fun g => kinForm g + potForm Q.potential g
-  have hims := Q.ims_formula _ hQ (partJ R₀) (hasTemperateGrowth_partJ R₀) (sum_partJ_sq R₀) ψ
-  have herr := imsError_partJ_le hC hR₀ ψ
-  have hI0 : 0 ≤ ∫ x, ‖ψ x‖ ^ 2 := integral_nonneg fun x => by positivity
-  -- the far pieces
-  have hfar : ∀ S ∈ (Finset.univ : Finset (Finset (Fin (n + 1)))).erase ∅,
-      (molEnergy n R Z - A / t) * ∫ x, partJ R₀ S x ^ 2 * ‖ψ x‖ ^ 2 ≤
-        qf (cutMul (partJ R₀ S) ψ) := by
-    intro S hS
-    obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase hS)
-    have hsplit := form_ge_split R Z i (cutMul (partJ R₀ S) ψ)
-    simp_rw [norm_cutMul_sq (hasTemperateGrowth_partJ R₀ S)] at hsplit
-    have hnuc : -(A / t) * ∫ x, partJ R₀ S x ^ 2 * ‖ψ x‖ ^ 2 ≤
-        ∫ x, nucOf R Z i x * (partJ R₀ S x ^ 2 * ‖ψ x‖ ^ 2) := by
-      rw [← integral_const_mul]
-      refine integral_mono (((integrable_norm_sq_schwartz (cutMul (partJ R₀ S) ψ)).congr
-        (Eventually.of_forall fun x => norm_cutMul_sq (hasTemperateGrowth_partJ R₀ S) ψ x)
-        ).const_mul _) ?_ fun x => ?_
-      · refine (integrable_nucOf_mul R Z i (cutMul (partJ R₀ S) ψ)).congr
-          (Eventually.of_forall fun x => ?_)
-        simp only [norm_cutMul_sq (hasTemperateGrowth_partJ R₀ S)]
-      · by_cases hx : partJ R₀ S x = 0
-        · simp [hx]
-        · have hfar := far_of_partJ_ne_zero hR₀ hi hx
-          exact mul_le_mul_of_nonneg_right (nucOf_ge R Z ht i hfar) (by positivity)
-    have : molEnergy n R Z * (∫ x, partJ R₀ S x ^ 2 * ‖ψ x‖ ^ 2) - A / t *
-        ∫ x, partJ R₀ S x ^ 2 * ‖ψ x‖ ^ 2 ≤ qf (cutMul (partJ R₀ S) ψ) := by
-      simp only [qf]; linarith
-    linarith
-  have hsum_far : ∑ S ∈ (Finset.univ : Finset (Finset (Fin (n + 1)))).erase ∅,
-      ∫ x, partJ R₀ S x ^ 2 * ‖ψ x‖ ^ 2 = ∫ x, (1 - partJ R₀ ∅ x ^ 2) * ‖ψ x‖ ^ 2 := by
-    rw [← integral_finsetSum _ fun S _ => ((integrable_norm_sq_schwartz
-      (cutMul (partJ R₀ S) ψ)).congr (Eventually.of_forall fun x =>
-        norm_cutMul_sq (hasTemperateGrowth_partJ R₀ S) ψ x))]
-    congr 1
-    funext x
-    rw [← Finset.sum_mul]
-    congr 1
-    have h := sum_partJ_sq (N := n + 1) R₀ x
-    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ ∅)] at h
-    linarith
-  have hfar_sum := Finset.sum_le_sum hfar
-  rw [← Finset.mul_sum, hsum_far] at hfar_sum
-  have hsplit_sum : ∑ S, qf (cutMul (partJ R₀ S) ψ) = qf (cutMul (partJ R₀ ∅) ψ) +
-      ∑ S ∈ (Finset.univ : Finset (Finset (Fin (n + 1)))).erase ∅, qf (cutMul (partJ R₀ S) ψ) :=
-    (Finset.add_sum_erase _ _ (Finset.mem_univ ∅)).symm
-  have hims' : ∑ S, qf (cutMul (partJ R₀ S) ψ) = qf ψ + imsError (partJ R₀) ψ := hims
-  have hJ1 : ∫ x, (1 - partJ R₀ ∅ x ^ 2) * ‖ψ x‖ ^ 2 ≤ ∫ x, ‖ψ x‖ ^ 2 := by
+  refine ⟨J R₀ o, hJt R₀ o, (hinner _ hR₀).1, (hinner _ hR₀).2, fun ψ hψ => ?_⟩
+  have hbound := exterior_form_estimate R Z n o J E P hJt hJsum hC hout ht ψ hψ
+  change kinForm (cutMul (J R₀ o) ψ) + potForm _ (cutMul (J R₀ o) ψ) +
+    (E - A / t) * (∫ x, (1 - J R₀ o x ^ 2) * ‖ψ x‖ ^ 2) -
+    G / R₀ ^ 2 * (∫ x, ‖ψ x‖ ^ 2) ≤ _ at hbound
+  have hJ1 : ∫ x, (1 - J R₀ o x ^ 2) * ‖ψ x‖ ^ 2 ≤ ∫ x, ‖ψ x‖ ^ 2 := by
     refine integral_mono_of_nonneg (Eventually.of_forall fun x => ?_)
       (integrable_norm_sq_schwartz ψ) (Eventually.of_forall fun x => ?_)
-    · have h1 := partJ_empty_le_one R₀ x
-      have h0 := partJ_empty_nonneg R₀ x
-      have : 0 ≤ 1 - partJ R₀ ∅ x ^ 2 := by nlinarith
+    · have h1 := ((hinner _ hR₀).2 x).2
+      have h0 := ((hinner _ hR₀).2 x).1
+      have : 0 ≤ 1 - J R₀ o x ^ 2 := by nlinarith
       positivity
-    · have h0 := partJ_empty_nonneg R₀ x
-      have : (1 - partJ R₀ ∅ x ^ 2) ≤ 1 := by nlinarith
+    · have h0 := ((hinner _ hR₀).2 x).1
+      have : (1 - J R₀ o x ^ 2) ≤ 1 := by nlinarith
       exact mul_le_of_le_one_left (by positivity) this
   have hAt : 0 ≤ A / t := div_nonneg hA ht.le
-  have herr' : imsError (partJ R₀) ψ ≤ G / R₀ ^ 2 * ∫ x, ‖ψ x‖ ^ 2 := by
-    refine herr.trans (le_of_eq ?_)
-    simp only [G]
-    field_simp
+  have hI0 : 0 ≤ ∫ x, ‖ψ x‖ ^ 2 := integral_nonneg fun x => by positivity
   have hfinal : (A / t + G / R₀ ^ 2) * ∫ x, ‖ψ x‖ ^ 2 ≤ ε * ∫ x, ‖ψ x‖ ^ 2 :=
     mul_le_mul_of_nonneg_right hsmall hI0
-  have hJ1' : A / t * ∫ x, (1 - partJ R₀ ∅ x ^ 2) * ‖ψ x‖ ^ 2 ≤ A / t * ∫ x, ‖ψ x‖ ^ 2 :=
+  have hJ1' : A / t * ∫ x, (1 - J R₀ o x ^ 2) * ‖ψ x‖ ^ 2 ≤ A / t * ∫ x, ‖ψ x‖ ^ 2 :=
     mul_le_mul_of_nonneg_left hJ1 hAt
-  change qf (cutMul (partJ R₀ ∅) ψ) + _ - _ ≤ qf ψ
   nlinarith
+
+/-- **The variational HVZ lower bound** (H3, modified form approved by Miguel 2026-12-01). For
+`n + 1` electrons and every `ε > 0` there is a smooth `J₀` with compact support, `0 ≤ J₀ ≤ 1`, such
+that for every Schwartz `ψ`,
+`q(ψ) ≥ q(J₀ ψ) + E_n ∫ (1 - J₀²) |ψ|² - ε ‖ψ‖²`. -/
+theorem hvz_lower_bound (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ J₀ : Space ((n + 1) * 3) → ℝ, J₀.HasTemperateGrowth ∧ HasCompactSupport J₀ ∧
+      (∀ x, 0 ≤ J₀ x ∧ J₀ x ≤ 1) ∧ ∀ ψ : 𝓢(Space ((n + 1) * 3), ℂ),
+        kinForm (cutMul J₀ ψ) + potForm (molecule (n + 1) R Z).potential (cutMul J₀ ψ) +
+            molEnergy n R Z * (∫ x, (1 - J₀ x ^ 2) * ‖ψ x‖ ^ 2) - ε * ∫ x, ‖ψ x‖ ^ 2 ≤
+          kinForm ψ + potForm (molecule (n + 1) R Z).potential ψ := by
+  obtain ⟨J, hJt, hJc, hJ01, hloc⟩ := hvz_lower_bound_of_partition R Z n ∅ partJ
+    (molEnergy n R Z) (fun _ ↦ True) hasTemperateGrowth_partJ sum_partJ_sq
+    (fun L hL ↦ ⟨hasCompactSupport_partJ_empty hL,
+      fun x ↦ ⟨partJ_empty_nonneg L x, partJ_empty_le_one L x⟩⟩) exists_bound_fderiv_partJ
+    (fun _ hL S hS ↦ by
+      obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hS
+      exact ⟨i, fun _ ↦ far_of_partJ_ne_zero hL hi, fun ψ _ ↦ form_ge_split R Z i _⟩) hε
+  exact ⟨J, hJt, hJc, hJ01, fun ψ ↦ hloc ψ trivial⟩
 
 end QM.Schrodinger.HVZ

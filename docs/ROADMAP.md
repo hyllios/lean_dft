@@ -12,7 +12,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
 | [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D3 quasi-free states, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
-| [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
+| [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
 
@@ -21,8 +21,8 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | # | Item | Next action |
 |---|---|---|
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
-| 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Ground-state density](../QM/Schrodinger/HVZ/Ground.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
-| 3 | **In parallel** | F1 tier 1 in Lean; offer E3 to Physlib; min–max for E4. [HVZ plan](proposals/hvz-ground-state-2026-12.md) |
+| 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
+| 3 | **In parallel** | F1 tier 1 in Lean; offer E3 to Physlib. |
 
 ## Open work by track
 
@@ -74,8 +74,11 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 
 - **E3 follow-up.** Kato–Rellich part (iii), the abstract lower bound, is postponed until spectral calculus is
   available. Hardy’s inequality supplies the lower bounds in use.
-- **E4 🟡 HVZ and molecular ground states.** Proved without exchange symmetry. Open: the fermionic version and
-  min–max. [Plan](proposals/hvz-ground-state-2026-12.md)
+- **E4 ✅ HVZ and molecular ground states.** In the unrestricted and spinless fermionic sectors,
+  the essential spectrum starts at the residual ion’s ground energy. Total nuclear charge greater
+  than $N-1$ gives strict binding and a normalized ground state with the density cusp at each
+  distinct nucleus. Every min–max level gives the corresponding bound eigenvalue with multiplicity,
+  or the sector ionization threshold once those levels are exhausted. [Fermionic HVZ](../QM/Schrodinger/HVZ/FermionicUpper.lean) · [Binding](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Min–max](../QM/Schrodinger/HVZ/MolecularMinMax.lean)
 - **E5 ⬜** Lieb–Thirring, Lieb–Oxford and Thomas–Fermi.
 - **E6 ⬜** Integration on spheres in ℝ³ for semiclassical exchange. Upstream target: Mathlib.
 

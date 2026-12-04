@@ -1,9 +1,8 @@
 # Proposal: variational HVZ and existence of molecular ground states (2026-12-01)
 
-Status: **done without symmetry 2026-12-02** (H1–H7, F1–F3, see `blueprint/src/chapters/hvz.tex`). The fermionic
-version is next. **H1–H7 approved by Miguel 2026-12-01** (no symmetry first, then fermionic). Miguel also chose the full HVZ
-theorem now. Its statements F1–F3 (§1b) were
-**approved by Miguel 2026-12-01**, using PhyslibAlpha's `essSpectrum` by importing that one file.
+**Status.** The full HVZ theorem, Zhislin binding, ground-state existence and the density cusp hold for both the unrestricted and spinless fermionic Hamiltonians. The unrestricted proof was completed on 2026-12-02 and the fermionic proof on 2026-12-04. Miguel approved H1–H7 and F1–F3 on 2026-12-01, including the use of PhyslibAlpha’s singular-sequence definition of the essential spectrum. [Blueprint](../../blueprint/src/chapters/hvz.tex) · [Fermionic HVZ](../../QM/Schrodinger/HVZ/FermionicUpper.lean) · [Fermionic binding](../../QM/Schrodinger/HVZ/FermionicBinding.lean)
+
+The min–max statement approved on 2026-12-04 is proved for both sectors and every positive level index, including multiplicity and saturation at ionization. [Molecular min–max theorem](../../QM/Schrodinger/HVZ/MolecularMinMax.lean)
 
 ## 0. Goal and why not the full HVZ theorem
 
@@ -26,13 +25,18 @@ Notation. `H_N` is the closure of the molecular Hamiltonian (atomic units), `q_N
 
 **H1 (variational energy).** `E_N^S = inf {q_N(ψ) : ψ ∈ 𝓢 ∩ S, ‖ψ‖ = 1}`. It is finite (`molecularHamiltonian_bddBelow`)
 and equal to the same infimum over `D(H_N) ∩ S`. For `N = 0` it is `0`.
+The [Schwartz-core equality](../../QM/Schrodinger/HVZ/SchwartzCore.lean) and its [fermionic counterpart](../../QM/Schrodinger/HVZ/FermionicEnergy.lean) hold for all `N`.
 
 **H2 (IMS localisation).** If `J_a` are smooth with bounded derivatives and `Σ_a J_a² = 1`, then for Schwartz `ψ`,
 `q_N(ψ) = Σ_a q_N(J_a ψ) - ½ Σ_a ‖ |∇J_a| ψ ‖²`.
 
 **H3 (variational HVZ lower bound).** For every `ε > 0` there are `R` and a smooth `J_0` supported in
-`{|x_j| ≤ 2R for all j}` with `0 ≤ J_0 ≤ 1` such that for every `ψ ∈ D(H_N) ∩ S`,
-`q_N(ψ) ≥ q_N(J_0 ψ) + (E_{N-1}^S - ε) ‖√(1 - J_0²) ψ‖²`.
+`{|x_j| ≤ 2R for all j}` with `0 ≤ J_0 ≤ 1` such that on the Schwartz core in the sector,
+`q_N(ψ) ≥ q_N(J_0 ψ) + E_{N-1}^S ‖√(1 - J_0²) ψ‖² - ε ‖ψ‖²`.
+The [approved H3 statement](../../blueprint/src/chapters/hvz.tex) charges the localization error to the full norm.
+For a bound eigenstate of energy `E`, integration by parts gives
+`q_N(J_0 ψ) = E ‖J_0 ψ‖² + ½ ∫ |∇J_0|² |ψ|²`. Charging the error only to the exterior mass would
+contradict this identity whenever that mass is positive and `ε < E_{N-1}^S - E`.
 
 Proof idea. Partition `1 - J_0² = Σ_i J_i²` with `J_i` supported where electron `i` is farther than `R` from every
 nucleus. On the support of `J_i` the attraction of electron `i` is at most `Σ_k Z_k / (R/2)`, its repulsion is
@@ -83,7 +87,7 @@ Notation as in §1, no symmetry, `N ≥ 1`, `H_N` self-adjoint (closure of the e
 **F1 (HVZ, lower inclusion).** `σ_ess(H_N) ⊆ [E_{N-1}, ∞)`.
 
 Proof idea. Let `ψ_n` be a singular sequence for `λ`. Then `q_N(ψ_n) → λ` and the kinetic energy of `ψ_n` is bounded
-(Hardy). H3 gives `q_N(ψ_n) ≥ q_N(J_0 ψ_n) + (E_{N-1} - ε)‖√(1 - J_0²) ψ_n‖²`. By H4, `J_0 ψ_n → 0` in `L²` because
+(Hardy). On Schwartz approximants H3 gives `q_N(ψ_n) ≥ q_N(J_0 ψ_n) + E_{N-1}‖√(1 - J_0²) ψ_n‖² - ε ‖ψ_n‖²`. By H4, `J_0 ψ_n → 0` in `L²` because
 `ψ_n ⇀ 0`, so `q_N(J_0 ψ_n) ≥ E_N ‖J_0 ψ_n‖² → 0` and `‖√(1 - J_0²) ψ_n‖ → 1`. Hence `λ ≥ E_{N-1} - ε` for every `ε`.
 
 **F2 (HVZ, upper inclusion).** `[E_{N-1}, ∞) ⊆ σ_ess(H_N)`.

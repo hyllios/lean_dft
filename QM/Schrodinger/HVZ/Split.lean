@@ -178,29 +178,29 @@ lemma sum_elecPair_eq {N : ℕ} (g : Fin N → Fin N → ℝ) :
   exact (Finset.sum_subtype (Finset.univ.filter fun p : Fin N × Fin N => p.1 < p.2)
     (fun p => by simp) (fun p => g p.1 p.2)).symm
 
+/-- An unordered symmetric pair sum is half the sum over distinct ordered pairs. -/
+lemma sum_elecPair_half {M : ℕ} (h : Fin M → Fin M → ℝ) (hh : ∀ l m, h l m = h m l) :
+    ∑ p : ElecPair M, h p.1.1 p.1.2 =
+      (1 / 2) * ∑ l, ∑ m, (if l = m then 0 else h l m) := by
+  rw [sum_elecPair_eq]
+  have hsplit : ∀ l m : Fin M, (if l = m then 0 else h l m) =
+      (if l < m then h l m else 0) + (if m < l then h m l else 0) := by
+    intro l m
+    rcases lt_trichotomy l m with hlm | rfl | hlm
+    · simp [hlm, hlm.ne, not_lt.mpr hlm.le]
+    · simp
+    · simp [hlm, hlm.ne', not_lt.mpr hlm.le, hh l m]
+  simp_rw [hsplit, Finset.sum_add_distrib]
+  rw [Finset.sum_comm (f := fun l m => if m < l then h m l else 0)]
+  ring
+
 /-- For symmetric `g`, the pair sum over `n + 1` electrons is the pair sum over the electrons other
 than `i` plus the pairs containing `i`. -/
 lemma sum_elecPair_succAbove (i : Fin (n + 1)) (g : Fin (n + 1) → Fin (n + 1) → ℝ)
     (hg : ∀ l m, g l m = g m l) :
     ∑ p : ElecPair (n + 1), g p.1.1 p.1.2 =
       ∑ p : ElecPair n, g (i.succAbove p.1.1) (i.succAbove p.1.2) + ∑ j, g i (i.succAbove j) := by
-  rw [sum_elecPair_eq, sum_elecPair_eq (fun l m => g (i.succAbove l) (i.succAbove m))]
-  -- write each `l < m` sum as half the `l ≠ m` sum
-  have half : ∀ {M : ℕ} (h : Fin M → Fin M → ℝ), (∀ l m, h l m = h m l) →
-      ∑ l, ∑ m, (if l < m then h l m else 0) =
-        (1 / 2) * ∑ l, ∑ m, (if l = m then 0 else h l m) := by
-    intro M h hh
-    have hsplit : ∀ l m : Fin M, (if l = m then 0 else h l m) =
-        (if l < m then h l m else 0) + (if m < l then h m l else 0) := by
-      intro l m
-      rcases lt_trichotomy l m with hlm | rfl | hlm
-      · simp [hlm, hlm.ne, not_lt.mpr hlm.le]
-      · simp
-      · simp [hlm, hlm.ne', not_lt.mpr hlm.le, hh l m]
-    simp_rw [hsplit, Finset.sum_add_distrib]
-    rw [Finset.sum_comm (f := fun l m => if m < l then h m l else 0)]
-    ring
-  rw [half g hg, half (fun l m => g (i.succAbove l) (i.succAbove m)) (fun l m => hg _ _)]
+  rw [sum_elecPair_half g hg, sum_elecPair_half (fun l m => g (i.succAbove l) (i.succAbove m)) (fun l m => hg _ _)]
   rw [Fin.sum_univ_succAbove _ i]
   simp_rw [Fin.sum_univ_succAbove _ i]
   simp only [(Fin.succAbove_ne i _).symm, Fin.succAbove_ne, ite_false,

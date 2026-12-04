@@ -138,32 +138,25 @@ variable (n : ℕ)
 local notation "Hn" => SpaceDQuantumSystem.hamiltonianOperator (Q := molecule (n + 1) R Z)
 local notation "HSn" => SpaceDHilbertSpace ((n + 1) * 3)
 
-/-- **F1: the lower HVZ inclusion.** The essential spectrum of the molecular Hamiltonian with
-`n + 1` electrons lies in `[E_n, ∞)`. -/
-theorem essSpectrum_subset_Ici :
-    PhyslibAlpha.ProbabilisticTheory.QuantumMechanics.Essential.essSpectrum
-        (isSelfAdjoint_molecule R Z (n + 1)) ⊆ Set.Ici (molEnergy n R Z) := by
-  intro lam hlam
-  obtain ⟨ψ, hnorm, hweak, heig⟩ := hlam
+/-- Local compactness transfers an exterior form bound on a Schwartz core to any singular
+sequence admitting approximants in that core. -/
+theorem threshold_le_of_singular {E lam : ℝ} (P : 𝓢(Space ((n + 1) * 3), ℂ) → Prop)
+    (hlocal : ∀ {ε : ℝ}, 0 < ε →
+      ∃ J : Space ((n + 1) * 3) → ℝ, J.HasTemperateGrowth ∧ HasCompactSupport J ∧
+        (∀ x, 0 ≤ J x ∧ J x ≤ 1) ∧ ∀ f : 𝓢(Space ((n + 1) * 3), ℂ), P f →
+          kinForm (cutMul J f) + potForm (molecule (n + 1) R Z).potential (cutMul J f) +
+            E * (∫ x, (1 - J x ^ 2) * ‖f x‖ ^ 2) - ε * ∫ x, ‖f x‖ ^ 2 ≤
+            kinForm f + potForm (molecule (n + 1) R Z).potential f)
+    (ψ : ℕ → (Hn).closure.domain)
+    (hnorm : Tendsto (fun k ↦ ‖(ψ k : HSn)‖) atTop (𝓝 1))
+    (hweak : ∀ g : HSn, Tendsto (fun k ↦ ⟪g, (ψ k : HSn)⟫_ℂ) atTop (𝓝 0))
+    (heig : Tendsto (fun k ↦ ‖(Hn).closure (ψ k) - (lam : ℂ) • (ψ k : HSn)‖) atTop (𝓝 0))
+    (hap : ∀ k : ℕ, ∃ (x : (Hn).domain) (f : 𝓢(Space ((n + 1) * 3), ℂ)),
+      (x : HSn) = schwartzIncl volume f ∧ P f ∧ ‖(x : HSn) - ψ k‖ < 1 / ((k : ℝ) + 1) ∧
+      ‖Hn x - (Hn).closure (ψ k)‖ < 1 / ((k : ℝ) + 1)) : E ≤ lam := by
+  by_contra! hlt
   have hQ := molecule_potential R Z (n + 1)
-  have hcl : (Hn).IsClosable :=
-    (molecularHamiltonian_isEssentiallySelfAdjoint (molecule (n + 1) R Z) (R := R)
-    (cN := fun (_ : Fin (n + 1)) k => -Z k) (cE := fun _ _ => (1 : ℝ)) rfl).isClosable
-  by_contra hlt
-  simp only [Set.mem_Ici, not_le] at hlt
-  -- Schwartz approximants in graph norm
-  have hap : ∀ k : ℕ, ∃ x : (Hn).domain, ‖(x : HSn) - ψ k‖ < 1 / ((k : ℝ) + 1) ∧
-      ‖Hn x - (Hn).closure (ψ k)‖ < 1 / ((k : ℝ) + 1) := by
-    intro k
-    obtain ⟨u, h1, h2⟩ := (mem_graph_closure_iff hcl).mp
-      ((mem_graph_iff _).mpr ⟨ψ k, rfl, rfl⟩ : (((ψ k : HSn)), (Hn).closure (ψ k)) ∈ _)
-    have hδ : (0 : ℝ) < 1 / ((k : ℝ) + 1) := by positivity
-    obtain ⟨m, hm1, hm2⟩ := ((h1.eventually (Metric.ball_mem_nhds _ hδ)).and
-      (h2.eventually (Metric.ball_mem_nhds _ hδ))).exists
-    exact ⟨u m, by rwa [dist_eq_norm] at hm1,
-      by rwa [dist_eq_norm] at hm2⟩
-  choose x hx1 hx2 using hap
-  choose f hf using fun k => exists_schwartz_of_mem_domain R Z (x k)
+  choose x f hf hP hx1 hx2 using hap
   have hδ0 : Tendsto (fun k : ℕ => 1 / ((k : ℝ) + 1)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
   set φ : ℕ → HSn := fun k => (x k : HSn)
@@ -214,9 +207,9 @@ theorem essSpectrum_subset_Ici :
           rw [norm_smul, Complex.norm_real, Real.norm_eq_abs]
   have hnb : ∀ k, ‖φ k‖ ≤ C1 := fun k => hC1 ⟨k, rfl⟩
   -- the cut-off from H3
-  set ε := (molEnergy n R Z - lam) / 2
+  set ε := (E - lam) / 2
   have hε : 0 < ε := by simp only [ε]; linarith
-  obtain ⟨J, hJt, hJc, hJ01, hH3⟩ := hvz_lower_bound R Z n hε
+  obtain ⟨J, hJt, hJc, hJ01, hH3⟩ := hlocal hε
   obtain ⟨rr, hrr⟩ := hJc.isCompact.isBounded.subset_closedBall 0
   set B := Metric.closedBall (0 : Space ((n + 1) * 3)) rr
   have hB : MeasurableSet B := Metric.isClosed_closedBall.measurableSet
@@ -264,10 +257,10 @@ theorem essSpectrum_subset_Ici :
     rw [ha_def]
     exact tendsto_integral_cut hJ01 hrr (f := f) (φ := φ) (fun k => hf k) hloc
   -- the bound for each `k`
-  have hkey : ∀ k, molEnergy (n + 1) R Z * a k + molEnergy n R Z * (b k - a k) - ε * b k ≤
+  have hkey : ∀ k, molEnergy (n + 1) R Z * a k + E * (b k - a k) - ε * b k ≤
       q k := by
     intro k
-    have h3 := hH3 (f k)
+    have h3 := hH3 (f k) (hP k)
     have h1 := form_ge_molEnergy R Z (n + 1) (cutMul J (f k))
     have hcm : ∫ y, ‖cutMul J (f k) y‖ ^ 2 = a k := by
       simp only [ha_def, norm_cutMul_sq hJt]
@@ -283,16 +276,64 @@ theorem essSpectrum_subset_Ici :
     rw [hsplit, hbk] at h3
     simp only [hq_def]
     linarith
-  have hlim : Tendsto (fun k => molEnergy (n + 1) R Z * a k + molEnergy n R Z * (b k - a k) -
-      ε * b k) atTop (𝓝 (molEnergy n R Z - ε)) := by
+  have hlim : Tendsto (fun k => molEnergy (n + 1) R Z * a k + E * (b k - a k) -
+      ε * b k) atTop (𝓝 (E - ε)) := by
     have := ((ha.const_mul (molEnergy (n + 1) R Z)).add
-      ((hb1.sub ha).const_mul (molEnergy n R Z))).sub (hb1.const_mul ε)
+      ((hb1.sub ha).const_mul (E))).sub (hb1.const_mul ε)
     simpa using this
   have := le_of_tendsto_of_tendsto' hlim hq hkey
   simp only [ε] at this
   linarith
 
+/-- **F1: the lower HVZ inclusion.** The essential spectrum of the molecular Hamiltonian with
+`n + 1` electrons lies in `[E_n, ∞)`. -/
+theorem essSpectrum_subset_Ici :
+    PhyslibAlpha.ProbabilisticTheory.QuantumMechanics.Essential.essSpectrum
+        (isSelfAdjoint_molecule R Z (n + 1)) ⊆ Set.Ici (molEnergy n R Z) := by
+  intro lam hlam
+  obtain ⟨ψ, hnorm, hweak, heig⟩ := hlam
+  have hcl : (Hn).IsClosable :=
+    (molecularHamiltonian_isEssentiallySelfAdjoint (molecule (n + 1) R Z) (R := R)
+    (cN := fun (_ : Fin (n + 1)) k => -Z k) (cE := fun _ _ => (1 : ℝ)) rfl).isClosable
+  apply threshold_le_of_singular R Z n (fun _ ↦ True) _ ψ hnorm hweak heig
+  · intro k
+    obtain ⟨u, h1, h2⟩ := (mem_graph_closure_iff hcl).mp ((Hn).closure.mem_graph (ψ k))
+    have hδ : (0 : ℝ) < 1 / ((k : ℝ) + 1) := by positivity
+    obtain ⟨m, hm1, hm2⟩ := ((h1.eventually (Metric.ball_mem_nhds _ hδ)).and
+      (h2.eventually (Metric.ball_mem_nhds _ hδ))).exists
+    obtain ⟨f, hf⟩ := exists_schwartz_of_mem_domain R Z (u m)
+    exact ⟨u m, f, hf, trivial, by rwa [dist_eq_norm] at hm1, by rwa [dist_eq_norm] at hm2⟩
+  · intro ε hε
+    obtain ⟨J, h1, h2, h3, h4⟩ := hvz_lower_bound R Z n hε
+    exact ⟨J, h1, h2, h3, fun f _ ↦ h4 f⟩
+
 end F1
+
+/-- A variational bottom outside the Weyl essential spectrum is a normalized eigenvalue. -/
+theorem exists_eigenvector_of_bottom_notMem_essSpectrum
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {A : H →ₗ.[ℂ] H} (hSA : IsSelfAdjoint A) {E : ℝ}
+    (hlower : ∀ u : A.domain, E * ‖(u : H)‖ ^ 2 ≤ (inner ℂ (u : H) (A u)).re)
+    (hinf : ∀ ε > 0, ∃ u : A.domain, ‖(u : H)‖ = 1 ∧ (inner ℂ (u : H) (A u)).re < E + ε)
+    (hout : E ∉ PhyslibAlpha.ProbabilisticTheory.QuantumMechanics.Essential.essSpectrum hSA) :
+    ∃ u : A.domain, ‖(u : H)‖ = 1 ∧ A u = (E : ℂ) • (u : H) := by
+  obtain ⟨φ, hφ1, hφe⟩ := ForMathlib.exists_approx_eigen_bottom hSA hlower hinf
+  obtain ⟨sg, v, hsg, hconv, -⟩ := ForMathlib.exists_subseq_weak_tendsto
+    (fun k => (φ k : H)) (R := 1) (fun k => (hφ1 k).le)
+  have hφe' : Tendsto (fun k => ‖A (φ (sg k)) -
+      (E : ℂ) • (φ (sg k) : H)‖) atTop (𝓝 0) := hφe.comp hsg.tendsto_atTop
+  obtain ⟨hv, hHv⟩ := ForMathlib.mem_domain_of_weak_approx_eigen hSA (ψ := fun k => φ (sg k))
+    hconv hφe'
+  have hv0 : v ≠ 0 := by
+    rintro rfl
+    apply hout
+    exact ⟨fun k ↦ φ (sg k), by simp [hφ1], fun g ↦ by simpa using hconv g, hφe'⟩
+  have hvn : 0 < ‖v‖ := norm_pos_iff.mpr hv0
+  refine ⟨((‖v‖⁻¹ : ℝ) : ℂ) • ⟨v, hv⟩, ?_, ?_⟩
+  · simp only [Submodule.coe_smul, norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_inv,
+      abs_norm]
+    exact inv_mul_cancel₀ hvn.ne'
+  · rw [LinearPMap.map_smul, hHv, Submodule.coe_smul, smul_comm]
 
 /-- **H5: existence of a ground state.** If `E_{n+1} < E_n`, the closure of the molecular
 Hamiltonian with `n + 1` electrons has a normalised eigenfunction with eigenvalue `E_{n+1}`. -/
@@ -301,34 +342,9 @@ theorem exists_ground_state (n : ℕ) (hbind : molEnergy (n + 1) R Z < molEnergy
       ‖(ψ : SpaceDHilbertSpace ((n + 1) * 3))‖ = 1 ∧
       (molecule (n + 1) R Z).hamiltonianOperator.closure ψ =
         (molEnergy (n + 1) R Z : ℂ) • (ψ : SpaceDHilbertSpace ((n + 1) * 3)) := by
-  set Q := molecule (n + 1) R Z
-  set E := molEnergy (n + 1) R Z
-  have hSA := isSelfAdjoint_molecule R Z (n + 1)
-  have hbdd := molecule_formValues_bddBelow R Z (n + 1)
-  have hne := formValues_nonempty_molecule R Z (n + 1)
-  obtain ⟨φ, hφ1, hφe⟩ := ForMathlib.exists_approx_eigen_bottom hSA (E := E)
-    (fun y => formEnergy_mul_le hbdd y) (fun ε hε => exists_form_lt hne hε)
-  obtain ⟨sg, v, hsg, hconv, -⟩ := ForMathlib.exists_subseq_weak_tendsto
-    (fun k => (φ k : Q.HS)) (R := 1) (fun k => (hφ1 k).le)
-  have hφe' : Tendsto (fun k => ‖Q.hamiltonianOperator.closure (φ (sg k)) -
-      (E : ℂ) • (φ (sg k) : Q.HS)‖) atTop (𝓝 0) := hφe.comp hsg.tendsto_atTop
-  obtain ⟨hv, hHv⟩ := ForMathlib.mem_domain_of_weak_approx_eigen hSA (ψ := fun k => φ (sg k))
-    hconv hφe'
-  have hv0 : v ≠ 0 := by
-    rintro rfl
-    have hmem : E ∈ PhyslibAlpha.ProbabilisticTheory.QuantumMechanics.Essential.essSpectrum
-        hSA := by
-      refine ⟨fun k => φ (sg k), ?_, fun g => ?_, hφe'⟩
-      · simp [hφ1]
-      · simpa using hconv g
-    have := essSpectrum_subset_Ici R Z n hmem
-    simp only [Set.mem_Ici] at this
-    linarith
-  have hvn : 0 < ‖v‖ := norm_pos_iff.mpr hv0
-  refine ⟨((‖v‖⁻¹ : ℝ) : ℂ) • ⟨v, hv⟩, ?_, ?_⟩
-  · simp only [Submodule.coe_smul, norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_inv,
-      abs_norm]
-    exact inv_mul_cancel₀ hvn.ne'
-  · rw [LinearPMap.map_smul, hHv, Submodule.coe_smul, smul_comm]
+  apply exists_eigenvector_of_bottom_notMem_essSpectrum (isSelfAdjoint_molecule R Z (n + 1))
+    (formEnergy_mul_le (molecule_formValues_bddBelow R Z (n + 1)))
+    (fun _ hε ↦ exists_form_lt (formValues_nonempty_molecule R Z (n + 1)) hε)
+  exact fun h ↦ hbind.not_ge (essSpectrum_subset_Ici R Z n h)
 
 end QM.Schrodinger.HVZ

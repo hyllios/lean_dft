@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-139 modules, 27321 lines.
+140 modules, 27509 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -109,6 +109,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 207 | Eigenvectors and energy cutoffs for a compact positive inverse |
 | `ForMathlib.Analysis.InnerProductSpace.FormEigenbasis` | 301 | The eigenbasis of a semibounded form with compact domain |
+| `ForMathlib.Analysis.InnerProductSpace.MinMax` | 188 | Min–max levels on an operator domain |
 | `ForMathlib.Analysis.InnerProductSpace.SpectralEvolution` | 228 | Unitary evolution in a Hilbert basis |
 | `ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit` | 41 | Weak subsequences in a Hilbert ball |
 | `ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes` | 96 | The Lions–Magenes energy identity for a diagonal Hilbert triple |
@@ -293,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-179 modules, 51224 lines.
+198 modules, 53770 lines.
 
 ### `QM/`
 
@@ -522,15 +523,34 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.Schrodinger.HVZ.Antisymmetrizer` | 120 | Antisymmetrizing Schwartz trial functions and molecular graph pairs |
 | `QM.Schrodinger.HVZ.Energy` | 130 | The variational ground-state energy (H1) |
-| `QM.Schrodinger.HVZ.Ess` | 334 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
+| `QM.Schrodinger.HVZ.Ess` | 350 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
+| `QM.Schrodinger.HVZ.Exchange` | 148 | Electron exchange for the molecular Hamiltonian |
+| `QM.Schrodinger.HVZ.FermionicBinding` | 241 | Zhislin binding and ground states in the fermionic sector |
+| `QM.Schrodinger.HVZ.FermionicCompact` | 150 | Compactly supported fermionic approximate eigenvectors |
+| `QM.Schrodinger.HVZ.FermionicCore` | 126 | Antisymmetric Schwartz functions in the molecular operator domain |
+| `QM.Schrodinger.HVZ.FermionicEnergy` | 154 | Variational energy in the spinless fermionic sector |
+| `QM.Schrodinger.HVZ.FermionicFiber` | 74 | Removing one electron in the fermionic quadratic form |
+| `QM.Schrodinger.HVZ.FermionicHamiltonian` | 133 | The molecular Hamiltonian on the fermionic Hilbert space |
+| `QM.Schrodinger.HVZ.FermionicLower` | 91 | Lower HVZ inclusion in the antisymmetric sector |
+| `QM.Schrodinger.HVZ.FermionicPacket` | 134 | Antisymmetrizing a separated electron |
+| `QM.Schrodinger.HVZ.FermionicPartition` | 239 | An IMS partition distinguishing one escaping electron |
+| `QM.Schrodinger.HVZ.FermionicSpectrum` | 41 | Essential-spectrum bounds for the fermionic Hamiltonian |
+| `QM.Schrodinger.HVZ.FermionicThreshold` | 92 | Fermionic ground states below ionization |
+| `QM.Schrodinger.HVZ.FermionicUpper` | 127 | The fermionic HVZ theorem |
 | `QM.Schrodinger.HVZ.Form` | 276 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
 | `QM.Schrodinger.HVZ.Ground` | 92 | The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7) |
 | `QM.Schrodinger.HVZ.Local` | 244 | Local compactness in the domain of the kinetic energy (H4) |
-| `QM.Schrodinger.HVZ.Lower` | 323 | The variational HVZ lower bound (H3) |
-| `QM.Schrodinger.HVZ.Partition` | 484 | The geometric partition of unity and the variational HVZ lower bound (H3) |
+| `QM.Schrodinger.HVZ.Lower` | 332 | The variational HVZ lower bound (H3) |
+| `QM.Schrodinger.HVZ.MinMaxEigen` | 156 | Successive eigenvalues below a Weyl threshold |
+| `QM.Schrodinger.HVZ.MinMaxShift` | 73 | Rank-one shifts in the variational principle |
+| `QM.Schrodinger.HVZ.MinMaxWeyl` | 83 | Finite-dimensional trials at a Weyl threshold |
+| `QM.Schrodinger.HVZ.MolecularMinMax` | 139 | Molecular min–max levels |
+| `QM.Schrodinger.HVZ.Partition` | 550 | The geometric partition of unity and the variational HVZ lower bound (H3) |
+| `QM.Schrodinger.HVZ.SchwartzCore` | 76 | Molecular ground energy on the Schwartz core |
 | `QM.Schrodinger.HVZ.Split` | 229 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
-| `QM.Schrodinger.HVZ.Upper` | 472 | The HVZ theorem, upper inclusion (F2) |
+| `QM.Schrodinger.HVZ.Upper` | 530 | The HVZ theorem, upper inclusion (F2) |
 | `QM.Schrodinger.HVZ.WavePackets` | 592 | Compact approximate eigenvectors and escaping electron wave packets |
 | `QM.Schrodinger.HVZ.Zhislin` | 387 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.HVZ.ZhislinTrial` | 766 | Separated-electron trial functions for Zhislin’s inequality |
@@ -1326,4 +1346,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 182580 lines of Lean.
+Total: 185314 lines of Lean.

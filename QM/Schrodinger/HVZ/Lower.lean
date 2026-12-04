@@ -265,11 +265,12 @@ lemma integrable_molecule_potential_mul (N : ℕ) (φ : 𝓢(Space (N * 3), ℂ)
   rw [molecule_potential]
   exact integrable_coulombSum_mul_sq _ φ
 
-/-- **Removing electron `i`**: `q_{n+1}(φ) ≥ E_n ‖φ‖² + ∫ (Σ_k -Z_k/|x_i - R_k|) |φ|²`. The kinetic
-energy and the repulsion of electron `i` are dropped, and the other electrons are bounded fiberwise
-by the `n`-electron ground-state energy. -/
-theorem form_ge_split (i : Fin (n + 1)) (φ : 𝓢(Space ((n + 1) * 3), ℂ)) :
-    molEnergy n R Z * (∫ x, ‖φ x‖ ^ 2) + ∫ x, nucOf R Z i x * ‖φ x‖ ^ 2 ≤
+/-- A common lower bound for the residual forms on every fibre gives the molecular form
+bound after dropping the kinetic energy and repulsions of the distinguished electron. -/
+theorem form_ge_split_of_fib (i : Fin (n + 1)) (φ : 𝓢(Space ((n + 1) * 3), ℂ)) {E : ℝ}
+    (hE : ∀ r, E * (∫ z, ‖fib i r φ z‖ ^ 2) ≤
+      kinForm (fib i r φ) + potForm (molecule n R Z).potential (fib i r φ)) :
+    E * (∫ x, ‖φ x‖ ^ 2) + ∫ x, nucOf R Z i x * ‖φ x‖ ^ 2 ≤
       kinForm φ + potForm (molecule (n + 1) R Z).potential φ := by
   obtain ⟨hki, hkle⟩ := integral_kinForm_fib_le i φ
   obtain ⟨P, hPdef⟩ : ∃ P : Space ((n + 1) * 3) → ℝ,
@@ -313,11 +314,19 @@ theorem form_ge_split (i : Fin (n + 1)) (φ : 𝓢(Space ((n + 1) * 3), ℂ)) :
   have hnormi : Integrable fun r => ∫ z, ‖fib i r φ z‖ ^ 2 := by
     rw [← hfibfun]
     exact integrable_comp_splitPos i (f := fun x => ‖φ x‖ ^ 2) (integrable_norm_sq_schwartz φ)
-  have hfib : ∫ r, molEnergy n R Z * ∫ z, ‖fib i r φ z‖ ^ 2 ≤
+  have hfib : ∫ r, E * ∫ z, ‖fib i r φ z‖ ^ 2 ≤
       ∫ r, (kinForm (fib i r φ) + potForm (molecule n R Z).potential (fib i r φ)) :=
-    integral_mono (hnormi.const_mul _) (hki.add hPint) fun r => form_ge_molEnergy R Z n _
+    integral_mono (hnormi.const_mul _) (hki.add hPint) hE
   rw [hnorm, ← integral_const_mul]
   rw [integral_add hki hPint] at hfib
   linarith
+
+/-- **Removing electron `i`**: `q_{n+1}(φ) ≥ E_n ‖φ‖² + ∫ (Σ_k -Z_k/|x_i - R_k|) |φ|²`. The kinetic
+energy and the repulsion of electron `i` are dropped, and the other electrons are bounded fiberwise
+by the `n`-electron ground-state energy. -/
+theorem form_ge_split (i : Fin (n + 1)) (φ : 𝓢(Space ((n + 1) * 3), ℂ)) :
+    molEnergy n R Z * (∫ x, ‖φ x‖ ^ 2) + ∫ x, nucOf R Z i x * ‖φ x‖ ^ 2 ≤
+      kinForm φ + potForm (molecule (n + 1) R Z).potential φ :=
+  form_ge_split_of_fib R Z i φ fun _ ↦ form_ge_molEnergy R Z n _
 
 end QM.Schrodinger.HVZ

@@ -222,6 +222,14 @@ The declarations listed here are the main results of the repository. The [contri
 | `SchwartzMap.hardy_inequality` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `SchwartzMap.hardy_inequality_partialSqOf` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `QM.Schrodinger.HVZ.hvz` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |
+| `QM.Schrodinger.HVZ.molEnergy_eq_sInf_schwartz` | [QM/Schrodinger/HVZ/SchwartzCore.lean](../QM/Schrodinger/HVZ/SchwartzCore.lean) |
+| `QM.Schrodinger.HVZ.isSelfAdjoint_fermionicHamiltonian` | [QM/Schrodinger/HVZ/FermionicHamiltonian.lean](../QM/Schrodinger/HVZ/FermionicHamiltonian.lean) |
+| `QM.Schrodinger.HVZ.fermionicEnergy_eq_sInf_schwartz` | [QM/Schrodinger/HVZ/FermionicEnergy.lean](../QM/Schrodinger/HVZ/FermionicEnergy.lean) |
+| `QM.Schrodinger.HVZ.fermionic_hvz` | [QM/Schrodinger/HVZ/FermionicUpper.lean](../QM/Schrodinger/HVZ/FermionicUpper.lean) |
+| `QM.Schrodinger.HVZ.fermionic_zhislin` | [QM/Schrodinger/HVZ/FermionicBinding.lean](../QM/Schrodinger/HVZ/FermionicBinding.lean) |
+| `QM.Schrodinger.HVZ.fermionic_molecule_ground_state_density` | [QM/Schrodinger/HVZ/FermionicBinding.lean](../QM/Schrodinger/HVZ/FermionicBinding.lean) |
+| `QM.Schrodinger.HVZ.molecular_minMax` | [QM/Schrodinger/HVZ/MolecularMinMax.lean](../QM/Schrodinger/HVZ/MolecularMinMax.lean) |
+| `QM.Schrodinger.HVZ.fermionic_minMax` | [QM/Schrodinger/HVZ/MolecularMinMax.lean](../QM/Schrodinger/HVZ/MolecularMinMax.lean) |
 | `QM.Schrodinger.HVZ.molecule_ground_state` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |
 | `QM.Schrodinger.HVZ.zhislin` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |
 | `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_electron` | [QM/Schrodinger/Kato/Theorem.lean](../QM/Schrodinger/Kato/Theorem.lean) |

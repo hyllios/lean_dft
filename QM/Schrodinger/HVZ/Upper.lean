@@ -127,8 +127,24 @@ section Defect
 variable {K : ℕ} (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K → ℝ) {n : ℕ}
 
 /-- The `n`-electron eigenvalue defect `-½ΔΦ + V_n Φ - E_n Φ`. -/
-noncomputable def eigDefect (Φ : Space (n * 3) → ℂ) (z : Space (n * 3)) : ℂ :=
-  -(1 / 2 : ℂ) * (Δ Φ) z + ((molecule n R Z).potential z : ℂ) * Φ z - (molEnergy n R Z : ℂ) * Φ z
+noncomputable def eigDefect (Φ : Space (n * 3) → ℂ) (z : Space (n * 3))
+    (E : ℝ := molEnergy n R Z) : ℂ :=
+  -(1 / 2 : ℂ) * (Δ Φ) z + ((molecule n R Z).potential z : ℂ) * Φ z - (E : ℂ) * Φ z
+
+/-- **The defect of the Weyl vector** splits into the kinetic defect of the packet, the eigenvalue
+defect of `Φ` and the cross potential. -/
+lemma weyl_defect_eq_at (E : ℝ) (k a : R3) (L : ℝ) {Φ : Space (n * 3) → ℂ} (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ)
+    (x : Space ((n + 1) * 3)) :
+    -(1 / 2 : ℂ) * (Δ (weylFun k a L Φ)) x +
+        ((molecule (n + 1) R Z).potential x : ℂ) * weylFun k a L Φ x -
+        ((E + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L Φ x =
+      kinDefect k a L (pos 0 x) * Φ (restPos 0 x) +
+        packet k a L (pos 0 x) * eigDefect R Z Φ (restPos 0 x) E +
+        ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L Φ x := by
+  rw [laplacian_weylFun k a L hΦ, molecule_potential_split R Z 0 x]
+  simp only [weylFun, kinDefect, eigDefect]
+  push_cast
+  ring
 
 /-- **The defect of the Weyl vector** splits into the kinetic defect of the packet, the eigenvalue
 defect of `Φ` and the cross potential. -/
@@ -139,11 +155,8 @@ lemma weyl_defect_eq (k a : R3) (L : ℝ) {Φ : Space (n * 3) → ℂ} (hΦ : Co
         ((molEnergy n R Z + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L Φ x =
       kinDefect k a L (pos 0 x) * Φ (restPos 0 x) +
         packet k a L (pos 0 x) * eigDefect R Z Φ (restPos 0 x) +
-        ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L Φ x := by
-  rw [laplacian_weylFun k a L hΦ, molecule_potential_split R Z 0 x]
-  simp only [weylFun, kinDefect, eigDefect]
-  push_cast
-  ring
+        ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L Φ x :=
+  weyl_defect_eq_at R Z (molEnergy n R Z) k a L hΦ x
 
 /-- **The cross potential is small on the support** of a far-away Weyl vector. -/
 lemma abs_cross_le {k a : R3} {L rad D : ℝ} (hL : 0 < L) (hrad : 0 ≤ rad)
@@ -219,6 +232,83 @@ lemma sq_add₃_le (a b c : ℝ) : (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 
   nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c)]
 
 /-- **The `L²` defect of the Weyl vector.** -/
+lemma integral_weyl_defect_le_at (E : ℝ) (k a : R3) {L rad D : ℝ} (hL : 1 ≤ L) (hrad : 0 ≤ rad)
+    {Φ : 𝓢(Space (n * 3), ℂ)} (hρ : ∀ z, Φ z ≠ 0 → ‖z‖ ≤ rad) (hΦ1 : ∫ z, ‖Φ z‖ ^ 2 = 1)
+    (hΦe : Integrable fun z => ‖eigDefect R Z (⇑Φ) z E‖ ^ 2) (hD : 0 < D)
+    (hDle : D ≤ ‖a‖ - L - (rad + ∑ k, ‖R k‖)) :
+    ∫ x, ‖-(1 / 2 : ℂ) * (Δ (weylFun k a L ⇑Φ)) x +
+        ((molecule (n + 1) R Z).potential x : ℂ) * weylFun k a L ⇑Φ x -
+        ((E + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ^ 2 ≤
+      3 * ((∫ r, ‖kinDefect k a L r‖ ^ 2) + (∫ z, ‖eigDefect R Z (⇑Φ) z E‖ ^ 2) +
+        ((∑ k, |Z k| + n) / D) ^ 2) := by
+  have hL0 : 0 < L := by linarith
+  set S := (∑ k, |Z k| + n) / D
+  have hS : 0 ≤ S := by positivity
+  have hΦs := integrable_norm_sq_schwartz Φ
+  obtain ⟨g, hg⟩ : ∃ g : Space ((n + 1) * 3) → ℝ, g = fun x =>
+      3 * (‖kinDefect k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2 +
+        ‖packet k a L (pos 0 x)‖ ^ 2 * ‖eigDefect R Z (⇑Φ) (restPos 0 x) E‖ ^ 2 +
+        S ^ 2 * (‖packet k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2)) := ⟨_, rfl⟩
+  have hA : Integrable fun x : Space ((n + 1) * 3) =>
+      ‖kinDefect k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2 :=
+    integrable_tensor (f := fun r => ‖kinDefect k a L r‖ ^ 2) (g := fun z => ‖Φ z‖ ^ 2)
+      (integrable_kinDefect_sq k a hL) hΦs
+  have hB : Integrable fun x : Space ((n + 1) * 3) =>
+      ‖packet k a L (pos 0 x)‖ ^ 2 * ‖eigDefect R Z (⇑Φ) (restPos 0 x) E‖ ^ 2 :=
+    integrable_tensor (f := fun r => ‖packet k a L r‖ ^ 2)
+      (g := fun z => ‖eigDefect R Z (⇑Φ) z E‖ ^ 2) (integrable_packet_sq k a hL0) hΦe
+  have hC : Integrable fun x : Space ((n + 1) * 3) =>
+      S ^ 2 * (‖packet k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2) :=
+    (integrable_tensor (f := fun r => ‖packet k a L r‖ ^ 2) (g := fun z => ‖Φ z‖ ^ 2)
+      (integrable_packet_sq k a hL0) hΦs).const_mul _
+  have hAB : Integrable fun x : Space ((n + 1) * 3) =>
+      ‖kinDefect k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2 +
+        ‖packet k a L (pos 0 x)‖ ^ 2 * ‖eigDefect R Z (⇑Φ) (restPos 0 x) E‖ ^ 2 := hA.add hB
+  have hgi : Integrable g := by rw [hg]; exact (hAB.add hC).const_mul 3
+  have hpt : ∀ x, ‖-(1 / 2 : ℂ) * (Δ (weylFun k a L ⇑Φ)) x +
+      ((molecule (n + 1) R Z).potential x : ℂ) * weylFun k a L ⇑Φ x -
+      ((E + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ^ 2 ≤ g x := fun x => by
+    rw [weyl_defect_eq_at R Z E k a L (Φ.smooth ⊤) x]
+    have hC : ‖((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ≤
+        S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖) := by
+      by_cases h0 : weylFun k a L ⇑Φ x = 0
+      · rw [h0, mul_zero, norm_zero]; positivity
+      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, weylFun, norm_mul]
+      exact mul_le_mul_of_nonneg_right (abs_cross_le R Z hL0 hrad hρ hD hDle h0) (by positivity)
+    have h3 := norm_add₃_le (a := kinDefect k a L (pos 0 x) * Φ (restPos 0 x))
+      (b := packet k a L (pos 0 x) * eigDefect R Z (⇑Φ) (restPos 0 x) E)
+      (c := ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x)
+    rw [norm_mul, norm_mul] at h3
+    have hsq := sq_add₃_le (‖kinDefect k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖)
+      (‖packet k a L (pos 0 x)‖ * ‖eigDefect R Z (⇑Φ) (restPos 0 x) E‖)
+      (S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖))
+    have h0 := norm_nonneg (kinDefect k a L (pos 0 x) * Φ (restPos 0 x) +
+      packet k a L (pos 0 x) * eigDefect R Z (⇑Φ) (restPos 0 x) E +
+      ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x)
+    have hC0 := norm_nonneg (((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x)
+    have hle : ‖kinDefect k a L (pos 0 x) * Φ (restPos 0 x) +
+        packet k a L (pos 0 x) * eigDefect R Z (⇑Φ) (restPos 0 x) E +
+        ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ≤
+        ‖kinDefect k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖ +
+          ‖packet k a L (pos 0 x)‖ * ‖eigDefect R Z (⇑Φ) (restPos 0 x) E‖ +
+          S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖) := by linarith
+    calc _ ≤ (‖kinDefect k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖ +
+          ‖packet k a L (pos 0 x)‖ * ‖eigDefect R Z (⇑Φ) (restPos 0 x) E‖ +
+          S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖)) ^ 2 := pow_le_pow_left₀ h0 hle 2
+      _ ≤ _ := hsq
+      _ = g x := by rw [hg]; ring
+  refine (integral_mono_of_nonneg (Eventually.of_forall fun x => by positivity) hgi
+    (Eventually.of_forall hpt)).trans (le_of_eq ?_)
+  have e1 := integral_tensor (n := n) (fun r => ‖kinDefect k a L r‖ ^ 2) (fun z => ‖Φ z‖ ^ 2)
+  have e2 := integral_tensor (n := n) (fun r => ‖packet k a L r‖ ^ 2)
+    (fun z => ‖eigDefect R Z (⇑Φ) z E‖ ^ 2)
+  have eT := integral_tensor (n := n) (fun r => ‖packet k a L r‖ ^ 2) (fun z => ‖Φ z‖ ^ 2)
+  rw [hg, integral_const_mul, integral_add hAB hC, integral_add hA hB, integral_const_mul, e1, e2,
+    eT,
+    integral_norm_packet_sq k a hL0, hΦ1]
+  ring
+
+/-- **The `L²` defect of the Weyl vector.** -/
 lemma integral_weyl_defect_le (k a : R3) {L rad D : ℝ} (hL : 1 ≤ L) (hrad : 0 ≤ rad)
     {Φ : 𝓢(Space (n * 3), ℂ)} (hρ : ∀ z, Φ z ≠ 0 → ‖z‖ ≤ rad) (hΦ1 : ∫ z, ‖Φ z‖ ^ 2 = 1)
     (hΦe : Integrable fun z => ‖eigDefect R Z (⇑Φ) z‖ ^ 2) (hD : 0 < D)
@@ -227,73 +317,8 @@ lemma integral_weyl_defect_le (k a : R3) {L rad D : ℝ} (hL : 1 ≤ L) (hrad : 
         ((molecule (n + 1) R Z).potential x : ℂ) * weylFun k a L ⇑Φ x -
         ((molEnergy n R Z + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ^ 2 ≤
       3 * ((∫ r, ‖kinDefect k a L r‖ ^ 2) + (∫ z, ‖eigDefect R Z (⇑Φ) z‖ ^ 2) +
-        ((∑ k, |Z k| + n) / D) ^ 2) := by
-  have hL0 : 0 < L := by linarith
-  set S := (∑ k, |Z k| + n) / D
-  have hS : 0 ≤ S := by positivity
-  have hΦs := integrable_norm_sq_schwartz Φ
-  obtain ⟨g, hg⟩ : ∃ g : Space ((n + 1) * 3) → ℝ, g = fun x =>
-      3 * (‖kinDefect k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2 +
-        ‖packet k a L (pos 0 x)‖ ^ 2 * ‖eigDefect R Z (⇑Φ) (restPos 0 x)‖ ^ 2 +
-        S ^ 2 * (‖packet k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2)) := ⟨_, rfl⟩
-  have hA : Integrable fun x : Space ((n + 1) * 3) =>
-      ‖kinDefect k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2 :=
-    integrable_tensor (f := fun r => ‖kinDefect k a L r‖ ^ 2) (g := fun z => ‖Φ z‖ ^ 2)
-      (integrable_kinDefect_sq k a hL) hΦs
-  have hB : Integrable fun x : Space ((n + 1) * 3) =>
-      ‖packet k a L (pos 0 x)‖ ^ 2 * ‖eigDefect R Z (⇑Φ) (restPos 0 x)‖ ^ 2 :=
-    integrable_tensor (f := fun r => ‖packet k a L r‖ ^ 2)
-      (g := fun z => ‖eigDefect R Z (⇑Φ) z‖ ^ 2) (integrable_packet_sq k a hL0) hΦe
-  have hC : Integrable fun x : Space ((n + 1) * 3) =>
-      S ^ 2 * (‖packet k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2) :=
-    (integrable_tensor (f := fun r => ‖packet k a L r‖ ^ 2) (g := fun z => ‖Φ z‖ ^ 2)
-      (integrable_packet_sq k a hL0) hΦs).const_mul _
-  have hAB : Integrable fun x : Space ((n + 1) * 3) =>
-      ‖kinDefect k a L (pos 0 x)‖ ^ 2 * ‖Φ (restPos 0 x)‖ ^ 2 +
-        ‖packet k a L (pos 0 x)‖ ^ 2 * ‖eigDefect R Z (⇑Φ) (restPos 0 x)‖ ^ 2 := hA.add hB
-  have hgi : Integrable g := by rw [hg]; exact (hAB.add hC).const_mul 3
-  have hpt : ∀ x, ‖-(1 / 2 : ℂ) * (Δ (weylFun k a L ⇑Φ)) x +
-      ((molecule (n + 1) R Z).potential x : ℂ) * weylFun k a L ⇑Φ x -
-      ((molEnergy n R Z + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ^ 2 ≤ g x := fun x => by
-    rw [weyl_defect_eq R Z k a L (Φ.smooth ⊤) x]
-    have hC : ‖((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ≤
-        S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖) := by
-      by_cases h0 : weylFun k a L ⇑Φ x = 0
-      · rw [h0, mul_zero, norm_zero]; positivity
-      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, weylFun, norm_mul]
-      exact mul_le_mul_of_nonneg_right (abs_cross_le R Z hL0 hrad hρ hD hDle h0) (by positivity)
-    have h3 := norm_add₃_le (a := kinDefect k a L (pos 0 x) * Φ (restPos 0 x))
-      (b := packet k a L (pos 0 x) * eigDefect R Z (⇑Φ) (restPos 0 x))
-      (c := ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x)
-    rw [norm_mul, norm_mul] at h3
-    have hsq := sq_add₃_le (‖kinDefect k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖)
-      (‖packet k a L (pos 0 x)‖ * ‖eigDefect R Z (⇑Φ) (restPos 0 x)‖)
-      (S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖))
-    have h0 := norm_nonneg (kinDefect k a L (pos 0 x) * Φ (restPos 0 x) +
-      packet k a L (pos 0 x) * eigDefect R Z (⇑Φ) (restPos 0 x) +
-      ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x)
-    have hC0 := norm_nonneg (((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x)
-    have hle : ‖kinDefect k a L (pos 0 x) * Φ (restPos 0 x) +
-        packet k a L (pos 0 x) * eigDefect R Z (⇑Φ) (restPos 0 x) +
-        ((nucOf R Z 0 x + repOf 0 x : ℝ) : ℂ) * weylFun k a L ⇑Φ x‖ ≤
-        ‖kinDefect k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖ +
-          ‖packet k a L (pos 0 x)‖ * ‖eigDefect R Z (⇑Φ) (restPos 0 x)‖ +
-          S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖) := by linarith
-    calc _ ≤ (‖kinDefect k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖ +
-          ‖packet k a L (pos 0 x)‖ * ‖eigDefect R Z (⇑Φ) (restPos 0 x)‖ +
-          S * (‖packet k a L (pos 0 x)‖ * ‖Φ (restPos 0 x)‖)) ^ 2 := pow_le_pow_left₀ h0 hle 2
-      _ ≤ _ := hsq
-      _ = g x := by rw [hg]; ring
-  refine (integral_mono_of_nonneg (Eventually.of_forall fun x => by positivity) hgi
-    (Eventually.of_forall hpt)).trans (le_of_eq ?_)
-  have e1 := integral_tensor (n := n) (fun r => ‖kinDefect k a L r‖ ^ 2) (fun z => ‖Φ z‖ ^ 2)
-  have e2 := integral_tensor (n := n) (fun r => ‖packet k a L r‖ ^ 2)
-    (fun z => ‖eigDefect R Z (⇑Φ) z‖ ^ 2)
-  have eT := integral_tensor (n := n) (fun r => ‖packet k a L r‖ ^ 2) (fun z => ‖Φ z‖ ^ 2)
-  rw [hg, integral_const_mul, integral_add hAB hC, integral_add hA hB, integral_const_mul, e1, e2,
-    eT,
-    integral_norm_packet_sq k a hL0, hΦ1]
-  ring
+        ((∑ k, |Z k| + n) / D) ^ 2) :=
+  integral_weyl_defect_le_at R Z (molEnergy n R Z) k a hL hrad hρ hΦ1 hΦe hD hDle
 
 end Defect
 
@@ -305,12 +330,16 @@ variable {K : ℕ} (R : Fin K → EuclideanSpace ℝ (Fin 3)) (Z : Fin K → ℝ
 
 /-- **One Weyl vector.** For `λ ≥ E_n` and every `m` there is a normalised Schwartz `Ψ` of `n + 1`
 electrons with `‖(H - λ) Ψ‖ ≤ 3/(m + 1)`, supported in `‖x‖ > m`. -/
-theorem exists_weyl_vector (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam) (m : ℕ) :
+theorem exists_separated_weyl_vector (n : ℕ) {E lam : ℝ} (hlam : E ≤ lam) (m : ℕ)
+    (Φ : 𝓢(Space (n * 3), ℂ)) (hΦc : HasCompactSupport (⇑Φ)) (hΦ1 : ∫ z, ‖Φ z‖ ^ 2 = 1)
+    (hΦei : Integrable fun z ↦ ‖eigDefect R Z Φ z E‖ ^ 2)
+    (hΦe : (∫ z, ‖eigDefect R Z Φ z E‖ ^ 2) ≤ (1 / ((m : ℝ) + 1)) ^ 2) :
     ∃ Ψ : 𝓢(Space ((n + 1) * 3), ℂ), ∫ x, ‖Ψ x‖ ^ 2 = 1 ∧
       ‖(molecule (n + 1) R Z).hamiltonianOperator ((molecule (n + 1) R Z).schwartzDom _
         (molecule_potential R Z (n + 1)) Ψ) - (lam : ℂ) • schwartzIncl volume Ψ‖ ≤
-        3 / ((m : ℝ) + 1) ∧ ∀ x, Ψ x ≠ 0 → (m : ℝ) < ‖x‖ := by
-  set E := molEnergy n R Z
+        3 / ((m : ℝ) + 1) ∧ (∀ x, Ψ x ≠ 0 → (m : ℝ) < ‖x‖) ∧
+        (∀ x, Ψ x ≠ 0 → ∀ j : Fin n, ‖pos j.succ x‖ < ‖pos (0 : Fin (n + 1)) x‖) ∧
+        ∃ (k a : R3) (L : ℝ), ∀ x, Ψ x = weylFun k a L (⇑Φ) x := by
   set Q := molecule (n + 1) R Z
   have hQ := molecule_potential R Z (n + 1)
   have hm := molecule_m R Z (n + 1)
@@ -327,7 +356,6 @@ theorem exists_weyl_vector (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam
   -- the bound state of `n` electrons
   set δ : ℝ := 1 / ((m : ℝ) + 1)
   have hδ : 0 < δ := by positivity
-  obtain ⟨Φ, hΦc, hΦ1, hΦei, hΦe⟩ := exists_compact_approx_eigen R Z n hδ
   obtain ⟨rad0, hrad0⟩ := hΦc.isCompact.isBounded.subset_closedBall 0
   set rad := max rad0 0
   have hrad : 0 ≤ rad := le_max_right _ _
@@ -367,7 +395,7 @@ theorem exists_weyl_vector (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam
   have hsm := contDiff_weylFun k a L (Φ.smooth ⊤)
   set Ψ : 𝓢(Space ((n + 1) * 3), ℂ) := hcs.toSchwartzMap hsm
   have hΨ : ∀ x, Ψ x = weylFun k a L (⇑Φ) x := fun x => rfl
-  refine ⟨Ψ, ?_, ?_, ?_⟩
+  refine ⟨Ψ, ?_, ?_, ?_, ?_, k, a, L, hΨ⟩
   · simp_rw [hΨ, weylFun, norm_mul, mul_pow]
     rw [integral_tensor (fun r => ‖packet k a L r‖ ^ 2) (fun z => ‖Φ z‖ ^ 2),
       integral_norm_packet_sq k a hL0, hΦ1, one_mul]
@@ -375,7 +403,7 @@ theorem exists_weyl_vector (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam
         : Space ((n + 1) * 3) → ℂ) =ᵐ[volume] fun x =>
         -(1 / 2 : ℂ) * (Δ (weylFun k a L ⇑Φ)) x +
           ((molecule (n + 1) R Z).potential x : ℂ) * weylFun k a L ⇑Φ x -
-          ((molEnergy n R Z + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L ⇑Φ x := by
+          ((E + ‖k‖ ^ 2 / 2 : ℝ) : ℂ) * weylFun k a L ⇑Φ x := by
       filter_upwards [Lp.coeFn_sub (Q.hamiltonianOperator (Q.schwartzDom _ hQ Ψ))
         ((lam : ℂ) • schwartzIncl volume Ψ), Lp.coeFn_smul (lam : ℂ) (schwartzIncl volume Ψ),
         Q.hamiltonian_schwartz_ae _ hm hQ Ψ, schwartzIncl_coe_ae Ψ] with x h1 h2 h3 h4
@@ -385,10 +413,10 @@ theorem exists_weyl_vector (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam
         (lam : ℂ) • schwartzIncl volume Ψ‖ ^ 2 ≤ (3 * δ) ^ 2 := by
       rw [norm_sq_eq_integral,
         integral_congr_ae (hae.mono fun x hx => by simp only at hx; rw [hx])]
-      refine (integral_weyl_defect_le R Z k a hL1 hrad hρ hΦ1 hΦei hD0 hDle).trans ?_
+      refine (integral_weyl_defect_le_at R Z E k a hL1 hrad hρ hΦ1 hΦei hD0 hDle).trans ?_
       have h1 := (integral_kinDefect_le k a hL1).trans hLC.le
       have h2 : ((∑ k, |Z k| + n) / D) ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (by positivity) hS 2
-      have h4 : ∫ z, ‖eigDefect R Z (⇑Φ) z‖ ^ 2 ≤ δ ^ 2 := hΦe
+      have h4 : ∫ z, ‖eigDefect R Z (⇑Φ) z E‖ ^ 2 ≤ δ ^ 2 := hΦe
       have h5 : (3 * δ) ^ 2 = 9 * δ ^ 2 := by ring
       rw [h5]
       linarith
@@ -405,6 +433,68 @@ theorem exists_weyl_vector (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam
       simp only [B, M]
       linarith [Finset.sum_nonneg fun k (_ : k ∈ Finset.univ) => norm_nonneg (R k)]
     linarith
+
+  · intro x hx j
+    obtain ⟨hp, hrest⟩ := weylFun_ne_zero hL0 hρ hx
+    have hj := norm_pos_le j (restPos (0 : Fin (n + 1)) x)
+    simp only [pos_restPos, Fin.succAbove_zero] at hj
+    have hat := norm_le_norm_add_norm_sub' a (pos 0 x)
+    rw [ha, norm_sub_rev] at hat
+    have hRn : 0 ≤ ∑ k, ‖R k‖ := Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
+    dsimp [D, M] at hD0
+    linarith
+
+/-- **One Weyl vector.** For `λ ≥ E_n` and every `m` there is a normalised Schwartz `Ψ` of `n + 1`
+electrons with `‖(H - λ) Ψ‖ ≤ 3/(m + 1)`, supported in `‖x‖ > m`. -/
+theorem exists_weyl_vector (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam) (m : ℕ) :
+    ∃ Ψ : 𝓢(Space ((n + 1) * 3), ℂ), ∫ x, ‖Ψ x‖ ^ 2 = 1 ∧
+      ‖(molecule (n + 1) R Z).hamiltonianOperator ((molecule (n + 1) R Z).schwartzDom _
+        (molecule_potential R Z (n + 1)) Ψ) - (lam : ℂ) • schwartzIncl volume Ψ‖ ≤
+        3 / ((m : ℝ) + 1) ∧ ∀ x, Ψ x ≠ 0 → (m : ℝ) < ‖x‖ := by
+  obtain ⟨Φ, hc, h1, hi, he⟩ := exists_compact_approx_eigen R Z n
+    (by positivity : 0 < 1 / ((m : ℝ) + 1))
+  obtain ⟨Ψ, hn, hd, hs, -⟩ := exists_separated_weyl_vector R Z n hlam m Φ hc h1 hi he
+  exact ⟨Ψ, hn, hd, hs⟩
+
+/-- A normalized sequence of Schwartz functions whose supports escape every ball is weakly null. -/
+theorem weaklyNull_of_escaping_support {d : ℕ} (Ψ : ℕ → 𝓢(Space d, ℂ))
+    (hnorm : ∀ m, ‖schwartzIncl volume (Ψ m)‖ = 1)
+    (hΨs : ∀ m x, Ψ m x ≠ 0 → (m : ℝ) < ‖x‖) :
+    ∀ g : SpaceDHilbertSpace d, Tendsto (fun m ↦ ⟪g, schwartzIncl volume (Ψ m)⟫_ℂ)
+      atTop (𝓝 0) := by
+  refine tendsto_inner_of_schwartz (C := 1) (fun m => (hnorm m).le) fun η => ?_
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨η', hη'c, hη'U⟩ := (SchwartzMap.dense_hasCompactSupport (E := Space d)
+    (F := ℂ)).exists_mem_open (isOpen_ball.preimage (schwartzIncl volume).continuous)
+    ⟨η, (mem_ball_self hε : schwartzIncl volume η ∈ ball (schwartzIncl volume η) ε)⟩
+  have hη'U' : ‖schwartzIncl volume η' - schwartzIncl volume η‖ < ε := by
+    have : dist (schwartzIncl volume η') (schwartzIncl volume η) < ε := hη'U
+    rwa [dist_eq_norm] at this
+  obtain ⟨R0, hR0⟩ := hη'c.isCompact.isBounded.subset_closedBall 0
+  refine ⟨⌈R0⌉₊, fun m hm => ?_⟩
+  have hzero : ⟪schwartzIncl volume η', schwartzIncl volume (Ψ m)⟫_ℂ = 0 := by
+    rw [inner_schwartzIncl_eq_integral]
+    refine integral_eq_zero_of_ae ?_
+    filter_upwards [schwartzIncl_coe_ae (Ψ m)] with x hx
+    rw [hx]
+    by_cases h0 : Ψ m x = 0
+    · simp [h0]
+    have hx1 := hΨs m x h0
+    have hx2 : η' x = 0 := by
+      refine image_eq_zero_of_notMem_tsupport fun h => ?_
+      have := hR0 h
+      rw [mem_closedBall, dist_zero_right] at this
+      have : (⌈R0⌉₊ : ℝ) ≤ m := by exact_mod_cast hm
+      linarith [Nat.le_ceil R0]
+    simp [hx2]
+  have e : ⟪schwartzIncl volume η, schwartzIncl volume (Ψ m)⟫_ℂ =
+      ⟪schwartzIncl volume η - schwartzIncl volume η', schwartzIncl volume (Ψ m)⟫_ℂ := by
+    rw [inner_sub_left, hzero, sub_zero]
+  rw [dist_zero_right, e]
+  refine (norm_inner_le_norm _ _).trans_lt ?_
+  rw [hnorm, mul_one, norm_sub_rev]
+  exact hη'U'
 
 /-- **F2: the upper HVZ inclusion.** For the molecule with `n + 1` electrons, every `λ ≥ E_n` is
 in the essential spectrum of the Hamiltonian. -/
@@ -423,39 +513,7 @@ theorem hvz_upper (n : ℕ) {lam : ℝ} (hlam : molEnergy n R Z ≤ lam) :
   refine PhyslibAlpha.ProbabilisticTheory.QuantumMechanics.Essential.mem_essSpectrum_of_seq _ lam
     (fun m => schwartzIncl volume (Ψ m)) hmem ?_ ?_ ?_
   · simp_rw [hnorm]; exact tendsto_const_nhds
-  · refine tendsto_inner_of_schwartz (C := 1) (fun m => (hnorm m).le) fun η => ?_
-    rw [Metric.tendsto_atTop]
-    intro ε hε
-    obtain ⟨η', hη'c, hη'U⟩ := (SchwartzMap.dense_hasCompactSupport (E := Space ((n + 1) * 3))
-      (F := ℂ)).exists_mem_open (isOpen_ball.preimage (schwartzIncl volume).continuous)
-      ⟨η, (mem_ball_self hε : schwartzIncl volume η ∈ ball (schwartzIncl volume η) ε)⟩
-    have hη'U' : ‖schwartzIncl volume η' - schwartzIncl volume η‖ < ε := by
-      have : dist (schwartzIncl volume η') (schwartzIncl volume η) < ε := hη'U
-      rwa [dist_eq_norm] at this
-    obtain ⟨R0, hR0⟩ := hη'c.isCompact.isBounded.subset_closedBall 0
-    refine ⟨⌈R0⌉₊, fun m hm => ?_⟩
-    have hzero : ⟪schwartzIncl volume η', schwartzIncl volume (Ψ m)⟫_ℂ = 0 := by
-      rw [inner_schwartzIncl_eq_integral]
-      refine integral_eq_zero_of_ae ?_
-      filter_upwards [schwartzIncl_coe_ae (Ψ m)] with x hx
-      rw [hx]
-      by_cases h0 : Ψ m x = 0
-      · simp [h0]
-      have hx1 := hΨs m x h0
-      have hx2 : η' x = 0 := by
-        refine image_eq_zero_of_notMem_tsupport fun h => ?_
-        have := hR0 h
-        rw [mem_closedBall, dist_zero_right] at this
-        have : (⌈R0⌉₊ : ℝ) ≤ m := by exact_mod_cast hm
-        linarith [Nat.le_ceil R0]
-      simp [hx2]
-    have e : ⟪schwartzIncl volume η, schwartzIncl volume (Ψ m)⟫_ℂ =
-        ⟪schwartzIncl volume η - schwartzIncl volume η', schwartzIncl volume (Ψ m)⟫_ℂ := by
-      rw [inner_sub_left, hzero, sub_zero]
-    rw [dist_zero_right, e]
-    refine (norm_inner_le_norm _ _).trans_lt ?_
-    rw [hnorm, mul_one, norm_sub_rev]
-    exact hη'U'
+  · exact weaklyNull_of_escaping_support Ψ hnorm hΨs
   · have hcl : ∀ m, (molecule (n + 1) R Z).hamiltonianOperator.closure
         ⟨schwartzIncl volume (Ψ m), hmem m⟩ = (molecule (n + 1) R Z).hamiltonianOperator
           ((molecule (n + 1) R Z).schwartzDom _ hQ (Ψ m)) := fun m =>
