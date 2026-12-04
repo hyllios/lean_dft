@@ -1095,3 +1095,5 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-04: Proved the D10 five-fermion benchmark on the unit square torus. The first filled shell attains ground energy 16π² and its normalized determinant has one-particle density five everywhere.
 - 2026-12-04: Completed the D10 filled-shell benchmark. Every complete Fourier shell minimizes the free kinetic energy and has uniform particle density on a finite-dimensional unit torus. The first cubic shell has seven particles and energy 24π².
 - 2026-12-04: Completed the D10 partial-filling follow-up. For r of g boundary modes the ground space has dimension C(g,r). Three spinless fermions on the unit square torus have ground energy 8π² and six independent ground states.
+- 2026-12-04: Proved the first D1 lattice adiabatic-connection result. At each ensemble-representable density the Lieb functional for $T+\lambda W$ is concave in $\lambda$ on $[0,1]$.
+- 2026-12-04: Proved the D1 fixed-density coupling derivative formula at interior differentiability points. All minimizing ensembles have the same interaction energy there.

@@ -56,6 +56,8 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `DFT.Lattice.KohnSham.lieb_concaveOn_coupling` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
+| `DFT.Lattice.KohnSham.deriv_lieb_coupling_eq_trv` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
 | `DFT.Lattice.KohnSham.lieb_eq_Fe` | [DFT/Lattice/KohnSham/Duality.lean](../DFT/Lattice/KohnSham/Duality.lean) |
 | `DFT.Lattice.RDMFT.rdmftScope_Be` | [DFT/Lattice/RDMFT/Scope.lean](../DFT/Lattice/RDMFT/Scope.lean) |
 | `DFT.Scope.Bp_eq_Be_of_abelian` | [DFT/Scope/Abelian.lean](../DFT/Scope/Abelian.lean) |

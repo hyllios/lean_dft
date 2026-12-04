@@ -11,7 +11,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C8 | C5 perturbation theory, C7 representability | C6 two-particle response |
-| [D · Density-functional theory](#track-d) | D0, D4–D7, D10 free fermion shells | D8 ground-state and D9 finite-temperature DFT on the ring | D1–D3 |
+| [D · Density-functional theory](#track-d) | D0, D4–D7, D10 free fermion shells | D1 lattice adiabatic connection, D8 ground-state and D9 finite-temperature DFT on the ring | D2–D3 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3 | E4 HVZ and molecular ground states | E5, E6 |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | | | G1–G8 |
@@ -61,8 +61,7 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 
 ### D. Density-functional theory
 
-- **D1 ⬜** Adiabatic connection and coupling-constant integration of E_xc on the lattice, and exact conditions
-  (concavity, piecewise linearity in N for ensembles).
+- **D1 🟡 Lattice adiabatic connection.** At fixed ensemble-representable density, the constrained-search energy is concave in the interaction strength on $[0,1]$. At every interior differentiability point its derivative equals the interaction energy of each minimizing ensemble. Coupling-constant integration for $E_{\mathrm{xc}}$ and ensemble piecewise linearity in particle number remain open. [Concavity and derivative theorems](../DFT/Lattice/KohnSham/AdiabaticConnection.lean)
 - **D2 ⬜** Sham–Schlüter equation on the lattice, relating Kohn–Sham and interacting response through f_xc.
 - **D3 ⬜** RDMFT and quasi-free states (B3).
 - **D4 follow-up ⬜** Parts of Schilling et al. not yet covered: w-ensemble purification (§VII.C) and Lie-algebra

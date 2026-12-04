@@ -140,6 +140,50 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   A supremum of affine functions.
 \end{proof}
 
+\begin{theorem}[Concavity in the interaction strength]
+  \label{thm:lieb-coupling-concavity}
+  \lean{DFT.Lattice.KohnSham.lieb_concaveOn_coupling}
+  \leanok
+  \uses{thm:scope-instance-lattice, thm:scope-functionals}
+  Fix an ensemble-representable lattice density $\rho$ and real symmetric kinetic and
+  interaction matrices $T,W$. For $0\leq\lambda\leq1$, let $F_\lambda(\rho)$ be the lattice
+  Lieb functional with internal Hamiltonian $T+\lambda W$. Then $\lambda\mapsto F_\lambda(\rho)$
+  is concave on $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Take a minimizing ensemble $\Gamma$ at $z=ax+by$, with $a,b\geq0$ and $a+b=1$.
+  It has density $\rho$ at both endpoint couplings. Hence
+  \[
+    a F_x(\rho)+b F_y(\rho)
+      \leq a\operatorname{tr}(\Gamma(T+xW))+b\operatorname{tr}(\Gamma(T+yW))
+      = \operatorname{tr}(\Gamma(T+zW))=F_z(\rho).
+  \]
+\end{proof}
+
+\begin{theorem}[Interaction energy at a differentiable coupling]
+  \label{thm:lieb-coupling-derivative}
+  \lean{DFT.Lattice.KohnSham.deriv_lieb_coupling_eq_trv}
+  \leanok
+  \uses{thm:scope-instance-lattice, thm:scope-functionals}
+  Fix an ensemble-representable lattice density $\rho$. Suppose $F_\lambda(\rho)$ is
+  differentiable in $\lambda$ at $t\in(0,1)$. Every minimizing ensemble $\Gamma$ at
+  density $\rho$ and coupling $t$ satisfies
+  \[
+    \left.\frac{d}{d\lambda}F_\lambda(\rho)\right|_{\lambda=t}
+      = \operatorname{tr}(\Gamma W).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Keep $\Gamma$ fixed as the coupling varies. Its energy
+  $A(s)=\operatorname{tr}(\Gamma T)+s\operatorname{tr}(\Gamma W)$ bounds
+  $F_s(\rho)$ from above, with equality at $s=t$. Thus $F_s(\rho)-A(s)$ has
+  an interior maximum at $t$, where its derivative vanishes.
+\end{proof}
+
 \section{Existence of the Kohn--Sham potential}
 
 Lattice DFT is a scope (Theorem~\ref{thm:scope-instance-lattice}), and the existence of a potential is the scope's ensemble

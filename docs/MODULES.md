@@ -555,7 +555,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-485 modules, 103532 lines.
+486 modules, 103619 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1222,6 +1222,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Lattice.KohnSham.AdiabaticConnection` | 87 | The lattice adiabatic connection |
 | `DFT.Lattice.KohnSham.Aufbau` | 193 | The aufbau principle for non-interacting lattice fermions |
 | `DFT.Lattice.KohnSham.Duality` | 201 | Lieb's functional and convex duality |
 | `DFT.Lattice.KohnSham.Existence` | 43 | Existence of Kohn–Sham potentials for lattice fermions |
@@ -1317,4 +1318,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 181021 lines of Lean.
+Total: 181108 lines of Lean.
