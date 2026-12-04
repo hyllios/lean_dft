@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-203 modules, 54645 lines.
+204 modules, 54792 lines.
 
 ### `QM/`
 
@@ -343,6 +343,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.KMS` | 163 | The KMS condition |
 | `QM.Finite.Kubo` | 268 | Kubo linear response to a continuous drive |
 | `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
+| `QM.Finite.MatsubaraCoupling` | 147 | Small-coupling expansion of the Matsubara Green's function |
 | `QM.Finite.Peierls` | 119 | Peierls phases on a finite lattice |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 172 | A qubit |
@@ -1357,4 +1358,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 186242 lines of Lean.
+Total: 186389 lines of Lean.

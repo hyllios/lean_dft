@@ -26,6 +26,7 @@ import QM.Finite.GroundState
 import QM.Finite.KMS
 import QM.Finite.Kubo
 import QM.Finite.Matsubara
+import QM.Finite.MatsubaraCoupling
 import QM.Finite.Peierls
 import QM.Finite.Propagator
 import QM.Finite.Qubit

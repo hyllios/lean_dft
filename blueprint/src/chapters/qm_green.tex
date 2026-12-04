@@ -1010,6 +1010,49 @@ diagram for $\Psi$. We use imaginary-time signs and keep the Hartree term separa
 Here $P$ has the sign used in $W^{-1}=v^{-1}-P$. The single-spin bubble
 $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
 
+\section{Small-coupling expansion of the thermal Green's function}
+
+\begin{theorem}[Convergent Matsubara coupling expansion]
+\label{thm:green-matsubara-coupling}
+  \lean{QM.Finite.couplingPartition, QM.Finite.couplingNumerator,
+    QM.Finite.matsubaraCoupling, QM.Finite.couplingCoeff,
+    QM.Finite.exists_matsubaraCoupling_radius, QM.Finite.matsubaraCoupling_eq_real,
+    QM.Finite.matsubaraCoupling_coefficients}\leanok
+  \uses{def:matsubara-green}
+  On a nonzero finite-dimensional Hilbert space let $H_0,V$ be Hermitian,
+  let $\beta>0$, and put $H_z=H_0+zV$ for $z\in\mathbb C$. For matrices
+  $A,B$ and $0\le\tau\le\beta$, set
+  \[
+    Z(z)=\operatorname{tr} e^{-\beta H_z},\qquad
+    N_\tau(z)=-\operatorname{tr}\!\left(
+       e^{-(\beta-\tau)H_z}A e^{-\tau H_z}B\right).
+  \]
+  There is an $r>0$ depending only on $H_0,V,\beta$ such that $Z(z)\ne0$
+  for $|z|<r$. On this disc the Taylor series at zero of
+  $G_\tau(z)=N_\tau(z)/Z(z)$ converges absolutely to $G_\tau(z)$.
+  At real coupling it gives the nonnegative-time branch of
+  Definition~\ref{def:matsubara-green} for the Hamiltonian $H_z$.
+  Write $Z_n,N_n,G_n$ for the coefficients of $z^n$ at zero in
+  $Z,N_\tau,G_\tau$, respectively. Then
+  \[
+    G_0=N_0/Z_0,\qquad
+    G_1=(N_1-Z_1G_0)/Z_0,\qquad
+    G_2=(N_2-Z_1G_1-Z_2G_0)/Z_0.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The matrix exponential is entire. Since $H_z$ is affine in $z$, products
+  and traces of its exponentials make both $N_\tau$ and $Z$ entire.
+  At zero coupling $Z(0)=\operatorname{tr}e^{-\beta H_0}>0$, so continuity
+  gives a disc on which $Z$ never vanishes. The same disc works for all
+  $A,B,\tau$ because only $Z$ determines it. There the quotient is
+  holomorphic and its Taylor series converges absolutely to it.
+  For real coupling the two adjacent factors $e^{-\beta H_z}e^{\tau H_z}$
+  in the Gibbs expectation combine to $e^{-(\beta-\tau)H_z}$, giving the
+  stated numerator. Equating the constant, linear and quadratic terms of
+  $Z G_\tau=N_\tau$ yields the three coefficient identities.
+\end{proof}
+
 \section{Positivity for the zero-dimensional quartic integral (C7, R6)}
 
 \begin{theorem}[Selection of the even quartic moment branch]

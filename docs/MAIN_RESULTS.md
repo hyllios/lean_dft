@@ -195,6 +195,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.isLeast_trialEnergy` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
 | `QM.Green.trialEnergy_eq_expectation` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
 | `QM.Green.fderiv_phiExchange` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
+| `QM.Finite.exists_matsubaraCoupling_radius` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
+| `QM.Finite.matsubaraCoupling_eq_real` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
+| `QM.Finite.matsubaraCoupling_coefficients` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
 | `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
 | `QM.Green.quarticMoments_unique` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
 | `QM.Green.quarticMoments_iff_eq_integral` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
