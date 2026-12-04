@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Updated 2026-12-03.** C4 is complete for finite systems. The next continuum priority is F4 tier 2, strict positivity of the molecular density at a nucleus. The first paper-review item is C7, representability of the one-body Green’s function. [C4 specification](../SPEC.md) · [C7 paper plan](proposals/green-paper-plan-2026-11.md)
+**Updated 2026-12-03.** Track A is complete through Courant’s nodal domain theorem on the interval. B5 is complete, including pinning and quasipinning for strictly ordered natural occupations. C4 is complete for finite systems. The next continuum priority is F4 tier 2, strict positivity of the molecular density at a nucleus. The first paper-review item is C7, representability of the one-body Green’s function. [C4 specification](../SPEC.md) · [C7 paper plan](proposals/green-paper-plan-2026-11.md)
 
 ## 1. Track overview
 
@@ -8,8 +8,8 @@
 
 | Track | ✅ Complete | 🟡 Partly proved | ⬜ Open or proposed |
 |---|---|---|---|
-| [A · Quantum mechanics](#track-a) | A1–A6, including A4+ and A4++ stages A–D. A7 tiers 1–2. | | A4++ addition theorem (proposed), A7 tier 3 (optional) |
-| [B · Finite-mode many-body theory](#track-b) | B1–B4, including B3+. B5 occupation characterization. | B5 pinning, B6 generalized Pauli constraints | |
+| [A · Quantum mechanics](#track-a) | A1–A7, including A4+, all five stages of A4++ and all three tiers of A7. | | |
+| [B · Finite-mode many-body theory](#track-b) | B1–B5, including B3+, the Borland–Dennis occupation characterization and pinning. | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C7 thermal inverse stability and round-trip test | C5 exchange and GW derivatives, C7 representability | C6 two-particle response, C8 finite-pole reconstruction |
 | [D · Density-functional theory](#track-d) | D0, D4–D7 | | D1 adiabatic connection, D2 Sham–Schlüter, D3 RDMFT, [D8–D10 periodic systems](#plan-periodic) |
 | [E · Continuum operator theory](#track-e) | E1–E2 upstream in PhyslibAlpha, E3 in this project | E4 HVZ and molecular ground states | E5 inequalities and Thomas–Fermi, E6 sphere integration |
@@ -24,7 +24,7 @@
 |---|---|
 | 1 · C7 paper | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3). Decide between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 · F4 tier 2 | For the molecular ground states covered by E4, prove strict positivity of the density at each nucleus to apply Wilson’s reconstruction. [Ground-state density theorem](../QM/Schrodinger/HVZGround.lean) · [Wilson plan](#plan-f4) |
-| 3 · F3 and B5 | F3 has approved statements and is postponed. For B5, formalize the paired natural-orbital normal form and derive the occupation inequality. [F3 plan](#plan-f3) · [B5 plan](#plan-b5) |
+| 3 · F3 | F3 has approved statements and is postponed. [F3 plan](#plan-f3) |
 | 4 · Parallel research | Formalize F1 tier 1, offer E3 to Physlib, and pursue min–max in E4. [HVZ and ground-state plan](proposals/hvz-ground-state-2026-12.md) |
 
 ## 3. Research tracks
@@ -35,8 +35,7 @@
 
 The finite-dimensional theory covers states, evolution, spin and angular momentum. A6 and A7 extend to continuum cusp and oscillation results.
 
-- **A4++ · Proposed.** The addition theorem is stage E. Stages A–D establish a Hilbert basis of spherical harmonics. [Stage table](#plan-a4)
-- **A7 · Optional.** Courant’s nodal theorem is tier 3. The Jacobi-matrix and interval Sturm–Liouville theorems are complete. [Oscillation plan](#plan-a7)
+**A7 is complete.** For the weak Dirichlet problem on the unit interval, the eigenfunction at index n has at most n + 1 nodal domains. [Oscillation plan](#plan-a7)
 
 <details>
 <summary>Completed results and sources · A1–A7</summary>
@@ -46,8 +45,8 @@ The finite-dimensional theory covers states, evolution, spin and angular momentu
 - **A3** ✅ Schmidt decomposition, natural orbitals.
 - **A4** ✅ N spins ½, su(2) ladder theorem. A4+ ✅ angular momentum: spin-j, coupling, Clebsch–Gordan, Racah, 3j/6j/9j,
   Biedenharn–Elliott, orbital `L` on harmonic polynomials, bridge to Physlib's `𝐋` (`QM/AngularMomentum`).
-- **A4++** ✅ Spherical harmonics. Stages A–D give restriction to the sphere, orthogonality, explicit normalized
-  harmonics and their completeness in L²(S²) (`QM/AngularMomentum/SphericalHarmonics`, §6.1).
+- **A4++** ✅ Spherical harmonics. Stages A–E give restriction to the sphere, orthogonality, explicit normalized
+  harmonics, completeness in L²(S²) and the two-point addition theorem (`QM/AngularMomentum/SphericalHarmonics`, §6.1).
 - **A5** ✅ Ground states, configurations, Slater determinants, (anti)symmetrizers.
 - **A6** ✅ Kato cusp conditions (plan in §6.2; blueprint `qm_cusp.tex`). Tier 1 radial cusp `u'(0) = μ q u(0)`
   (`ForMathlib/Analysis/ODE/RadialCusp`); Tier 2 spherical averages, `(Δψ)‾ = ψ̄'' + (d-1)/r ψ̄'`, the 3D cusp at a
@@ -62,7 +61,7 @@ The finite-dimensional theory covers states, evolution, spin and angular momentu
 - **A7** ✅ Sturm oscillation theorem (statements in `blueprint/src/chapters/sturm.tex`, **approved 2026-11-29**; plan in §6.3).
   Tier 1 ✅ Jacobi matrices (`ForMathlib/LinearAlgebra/Matrix/Jacobi`) and the open chain (`DFT/Lattice/Basic/Chain`).
   Tier 2 ✅ Sturm–Liouville on `[0, 1]` via the Prüfer angle (`ForMathlib/Analysis/SturmLiouville/{Prufer,Oscillation}`).
-  Tier 3 (Courant's nodal theorem) optional, not started.
+  Tier 3 ✅ Courant’s nodal domain bound for every weak eigenfunction in H¹₀(0, 1). [Lean proof](../ForMathlib/Analysis/SturmLiouville/Courant.lean)
 
 </details>
 
@@ -72,11 +71,10 @@ The finite-dimensional theory covers states, evolution, spin and angular momentu
 
 Finite Fock space, reduced density matrices, Hartree–Fock and Gibbs states.
 
-- **B5 🟡 Borland–Dennis and pinning.** ✅ Complete occupation characterization for pure three-fermion states in six modes, including degeneracies. Pinning and quasipinning remain open. [Necessity and realization](../QM/ManyBody/Klyachko/BorlandDennis.lean) · [Proofs and pinning plan](#plan-b5)
+- **B5 ✅ Borland–Dennis and pinning.** The occupation characterization includes degeneracies. In strictly ordered natural orbitals, equality forces support on `123, 145, 246`. Away from equality, the occupation deficit divided by the middle gap bounds the weight outside those determinants. [Lean theorems](../QM/ManyBody/Klyachko/BorlandDennis.lean) · [Proof and degeneracy example](#plan-b5)
 - **B6 🟡 Generalized Pauli constraints.** For each particle and orbital count, finitely many rational inequalities describe the candidate spectra. The full equivalence holds at full filling and for every positive filling in up to three orbitals. Both directions also hold for two fermions in every orbital dimension. [Two-fermion equivalence](../QM/ManyBody/Klyachko/TwoFermionNecessity.lean) · [Three-orbital theorem](../QM/ManyBody/Klyachko/ThreeModes.lean) · [Finite inequalities](../QM/ManyBody/Klyachko/FiniteTests.lean) · [Lean criterion](../QM/ManyBody/Klyachko/Criterion.lean) · [Altunbulak–Klyachko, Theorems 2 and 5](https://arxiv.org/pdf/0802.0918#page=10)
   - **Necessity.** The flag rank and support conditions imply each inequality. The largest-weight bound holds for every one-body permutation, and the second-weight bound is proved for the swap of orbitals N and N+1. For two fermions, a nonzero Schubert coefficient bounds the weight of each consecutive orbital pair after a permutation obtained by deleting swaps. Every positive occupation level has even multiplicity, so these pair bounds imply the test for the full spectrum. [Multiplicity proof](../QM/ManyBody/Klyachko/TwoFermionMultiplicity.lean) In general, flag existence from a nonzero Schubert coefficient remains open. [Flag inequalities](../QM/ManyBody/Klyachko/Flags.lean) · [Occupation bounds](../QM/ManyBody/OccupationTail.lean)
   - **Sufficiency.** Every admissible real spectrum is a limit of admissible rational spectra at the same filling. Compactness reduces the open construction to those rational spectra. For two fermions and any number of orbitals, the Schubert tests bound the sum of the odd-position occupations by one. Ordering and trace two then force equal adjacent pairs and a zero last occupation in odd dimension. A superposition of disjoint orbital pairs realizes the spectrum. [Two-fermion Schubert bound](../QM/ManyBody/Klyachko/TwoFermionCriterion.lean) · [Realizing state](../QM/ManyBody/Klyachko/TwoFermions.lean) · [Pure-state construction](../QM/ManyBody/SeparatedConfigurations.lean)
-- **B4 · Optional follow-up.** The Gibbs-state task is complete. A commutation lemma and a Physlib `MState` for the canonical `gibbsN` remain available if needed.
 
 <details>
 <summary>Completed results and sources · B1–B4</summary>
@@ -94,7 +92,9 @@ Finite Fock space, reduced density matrices, Hartree–Fock and Gibbs states.
   `Tr(ρK) − S/β − F = D(ρ‖ρ_β)/β` with Physlib's entropies, Peierls–Bogoliubov). The uniqueness uses Peierls–Jensen with
   its equality case instead of the strict Klein inequality, which Physlib lacks (the strict Klein inequality for Gibbs
   states follows). Fock space (`QM/Green/GibbsState`): the Gibbs state of `H − μN` is the `gibbsWeight` ensemble of
-  `QM/Green/Thermal`; the canonical state `gibbsN`; B4.9–B4.10 (thermal uniqueness) in `QM/Green/Thermal`.
+  `QM/Green/Thermal`, which also proves B4.9–B4.10 (thermal uniqueness). For Hermitian, number-conserving `H`,
+  the canonical matrix `gibbsN` commutes with `H`, and `gibbsNState` gives the corresponding Physlib mixed state
+  for every `N ≤ M`. [Canonical Gibbs proofs](../QM/Green/GibbsState.lean)
 
 </details>
 
@@ -317,8 +317,7 @@ Stages A–D were approved on 2026-11-26 and merged in `1ba5656`. The
 | B ✅ | Orthogonality for different ℓ or magnetic quantum numbers m | [Orthogonality](../QM/AngularMomentum/SphericalHarmonics/Orthogonality.lean) |
 | C ✅ | Normalized Condon–Shortley harmonics, ladder identities, spherical-coordinate formula and orthonormality | [Explicit](../QM/AngularMomentum/SphericalHarmonics/Explicit.lean) |
 | D ✅ | Fischer decomposition and the explicit harmonics as a Hilbert basis of L²(S²) | [Fischer](../ForMathlib/Algebra/MvPolynomial/Fischer.lean), [Completeness](../QM/AngularMomentum/SphericalHarmonics/Completeness.lean) |
-
-Stage E, the addition theorem, is a proposed follow-up awaiting approval.
+| E ✅ | Addition theorem for every degree and pair of unit directions, with factor (2ℓ + 1)/(4π) | [Addition](../QM/AngularMomentum/SphericalHarmonics/Addition.lean) |
 
 <a id="plan-a6"></a>
 
@@ -347,7 +346,7 @@ In 1D the eigenvalues are simple and the n-th eigenfunction has exactly n nodes 
   afterwards, so no argument lifting is needed. Positivity of the ground state is the case n = 0 (no zero in `(0, 1)`) and
   is not stated separately.
 
-- Tier 3 (optional): Courant's nodal theorem on `H¹₀(0, 1)`.
+- Tier 3 ✅ Courant’s theorem on H¹₀(0, 1) for every continuous real potential. The weak equation gives a classical representative with the same values. Sturm oscillation counts its interior zeros, which separate the connected components of the nonzero set. With eigenvalues numbered from zero, the bound is n + 1. [Courant](../ForMathlib/Analysis/SturmLiouville/Courant.lean)
 
 <a id="plan-b5"></a>
 
@@ -358,7 +357,8 @@ With occupations ordered as λ₁ ≥ ⋯ ≥ λ₆, every pure three-fermion st
 - **Realization.** Ruskai gives a state on `123, 145, 246, 356` for every admissible spectrum. Any two of these determinants differ by two substitutions, so one-body interference terms vanish. The construction also works on the boundary of the occupation polytope. [Ruskai, §5](https://arxiv.org/pdf/0706.1855#page=6)
 - **Occupation inequality (proved).** Project the state onto configurations drawn from the first four natural orbitals. Some nonzero orbital in their span annihilates this projection. Its occupation is at least λ₄, and the discarded weight is at most λ₅ + λ₆. This proof includes repeated eigenvalues. [Lean proof](../QM/ManyBody/Klyachko/BorlandDennis.lean)
 - **Pair equalities (proved).** For a natural occupation λ, split the state according to whether its orbital is occupied. The two alternating matrices on the other five modes have a common kernel vector carrying occupation 1 − λ. Ordering and trace three give all three complementary pairs with multiplicity. [Lean proof](../QM/ManyBody/Klyachko/BorlandDennisPairing.lean) · [Ruskai’s natural-orbital proof, §3](https://arxiv.org/pdf/0706.1855#page=3)
-- **Pinning.** With nondegenerate occupations, equality restricts the expansion in ordered natural orbitals to `123, 145, 246`. At λ₃ = λ₄ the basis choice matters. For example, take these three determinants with squared amplitudes 1/2, 1/3 and 1/6. Swapping orbitals 3 and 4 preserves the ordered diagonal density and moves all three amplitudes outside that list. A quantitative fixed-basis bound must account for the middle occupation gap. [Schilling, §V B and Theorems 3–4](https://arxiv.org/pdf/1409.0019#page=8)
+- **Pinning and quasipinning (proved).** With strictly decreasing occupations, each determinant with nonzero amplitude contains one orbital from each complementary pair. The total squared amplitude outside `123, 145, 246` is at most $(\lambda_5+\lambda_6-\lambda_4)/(\lambda_3-\lambda_4)$, so equality in the occupation inequality forces all other amplitudes to vanish. [Lean proof](../QM/ManyBody/Klyachko/BorlandDennis.lean)
+- **Degenerate middle occupations.** At λ₃ = λ₄ the basis choice matters. For example, take these three determinants with squared amplitudes 1/2, 1/3 and 1/6. Swapping orbitals 3 and 4 preserves the ordered diagonal density and moves all three amplitudes outside that list. [Schilling, §V B and Theorems 3–4](https://arxiv.org/pdf/1409.0019#page=8)
 
 <a id="plan-c7"></a>
 
@@ -536,5 +536,8 @@ Statements go into the blueprint (pending approval) before any Lean work.
 - 2026-12-03: C4 complete. Proved the eight specified Matsubara results, including the symmetric fermionic sum and the positive-frequency retarded identity.
 - 2026-12-03: C7 thermal round-trip criterion proved for normalized finite spectral data.
 - 2026-12-03: Proved both directions of the Borland–Dennis occupation characterization, with a four-determinant realization and independent proofs of the pair equalities and inequality.
+- 2026-12-03: B5 complete. Proved single occupancy of complementary pairs, exact pinning and the quasipinning bound in strictly ordered natural orbitals.
+- 2026-12-03: Completed A4++ stage E with the normalized spherical harmonic addition theorem.
+- 2026-12-03: Completed A7 tier 3 and track A with Courant’s bound for weak Dirichlet eigenfunctions on the interval.
 
 </details>
