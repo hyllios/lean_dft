@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-202 modules, 54450 lines.
+203 modules, 54645 lines.
 
 ### `QM/`
 
@@ -436,6 +436,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Klyachko.Flags` | 198 | Orbital flags and Klyachko inequalities |
 | `QM.ManyBody.Klyachko.FourModes` | 173 | Two fermions in four orbitals |
 | `QM.ManyBody.Klyachko.OneFermionCriterion` | 111 | Klyachko's criterion for one fermion |
+| `QM.ManyBody.Klyachko.OneHoleCriterion` | 195 | Klyachko's criterion for one hole |
 | `QM.ManyBody.Klyachko.SlaterTests` | 198 | Schubert tests for Slater determinant occupations |
 | `QM.ManyBody.Klyachko.ThreeModes` | 216 | Generalized Pauli constraints in three orbitals |
 | `QM.ManyBody.Klyachko.TwoFermionCriterion` | 219 | Klyachko sufficiency for two fermions in arbitrary dimension |
@@ -1350,4 +1351,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 185994 lines of Lean.
+Total: 186189 lines of Lean.

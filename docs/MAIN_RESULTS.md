@@ -140,6 +140,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Klyachko.exists_rdm1_of_klyachko_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionCriterion.lean](../QM/ManyBody/Klyachko/TwoFermionCriterion.lean) |
 | `QM.ManyBody.Klyachko.satisfiesKlyachko_of_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionNecessity.lean](../QM/ManyBody/Klyachko/TwoFermionNecessity.lean) |
 | `QM.ManyBody.Klyachko.satisfiesKlyachko_slaterState` | [QM/ManyBody/Klyachko/SlaterTests.lean](../QM/ManyBody/Klyachko/SlaterTests.lean) |
+| `QM.ManyBody.Klyachko.pureFermionCriterion_one_hole` | [QM/ManyBody/Klyachko/OneHoleCriterion.lean](../QM/ManyBody/Klyachko/OneHoleCriterion.lean) |
 | `QM.ManyBody.Klyachko.pureFermionCriterion_one_fermion` | [QM/ManyBody/Klyachko/OneFermionCriterion.lean](../QM/ManyBody/Klyachko/OneFermionCriterion.lean) |
 | `QM.ManyBody.Klyachko.pureFermionCriterion_two_fermions` | [QM/ManyBody/Klyachko/TwoFermionNecessity.lean](../QM/ManyBody/Klyachko/TwoFermionNecessity.lean) |
 

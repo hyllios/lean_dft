@@ -37,8 +37,8 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 
 ### B. Finite-mode many-body theory
 
-- **B6 🟡 Generalized Pauli constraints.** The criterion is proved at full filling, for every filling in up to three
-  orbitals, and for one or two fermions in any dimension. Slater determinants satisfy every Schubert test.
+- **B6 🟡 Generalized Pauli constraints.** The criterion is proved at full filling, with one hole, and for one or two fermions
+  in any dimension that accommodates them. Together these cases cover every positive filling in up to four orbitals. Slater determinants satisfy every Schubert test.
   Open: for general fillings, a nonzero Schubert coefficient should imply the existence of a flag.
   [Status notes](proposals/pauli-constraints-2026-12.md) · [Lean criterion](../QM/ManyBody/Klyachko/Criterion.lean)
 

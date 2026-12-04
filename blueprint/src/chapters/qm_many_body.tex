@@ -742,6 +742,31 @@ $(N,d)=(1,2)$.
   so its spectrum satisfies Theorem~\ref{thm:klyachko-slater}.
 \end{proof}
 
+\begin{theorem}[One-hole equivalence in arbitrary dimension]\label{thm:klyachko-one-hole}
+  \lean{QM.ManyBody.Klyachko.pureFermionCriterion_one_hole}\leanok
+  \uses{def:klyachko-inequalities, thm:occupation-tail, thm:klyachko-slater}
+  Let $0\le n_N\le\cdots\le n_0\le1$ with $\sum_{i=0}^N n_i=N$.
+  These occupations pass every Schubert test if and only if they are the
+  one-body spectrum of a pure state of $N$ fermions in $N+1$ orbitals.
+  The unique such spectrum consists of $N$ ones followed by a zero.
+\end{theorem}
+\begin{proof}\leanok
+  Give orbital $i$ weight $N-i$. Determinant $k$ omits orbital $N-k$,
+  so its weight decreases with $k$. The substitution for its variable is
+  $X_k\mapsto\sum_j X_j-X_{N-k}$. It takes the difference of adjacent
+  variables to the corresponding difference in the reflected pair and
+  intertwines their swaps. Hence it also intertwines their divided differences.
+  Reflecting a reduced word for reversal gives another reduced word for
+  reversal. Its divided differences take the substituted staircase monomial
+  to one. The resulting Schubert test gives
+  $\sum_i i n_i\le\sum_i i-N$. Since $\sum_i(1-n_i)=1$, this says
+  $\sum_i (N-i)(1-n_i)\le0$. Every term is nonnegative, so $n_i=1$ for
+  $i<N$. The trace gives $n_N=0$. Occupying the first $N$ orbitals realizes
+  this spectrum. Conversely, for a pure state the occupation bound applied
+  to all $N+1$ orbitals gives $n_N\le0$. The trace and upper bounds force
+  the same spectrum, which passes every test by Theorem~\ref{thm:klyachko-slater}.
+\end{proof}
+
 \section{Slater states and Wick's theorem}
 
 \begin{definition}[Slater states]\label{def:slater-state}

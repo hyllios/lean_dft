@@ -82,6 +82,7 @@ import QM.ManyBody.Klyachko.FiniteTests
 import QM.ManyBody.Klyachko.Flags
 import QM.ManyBody.Klyachko.FourModes
 import QM.ManyBody.Klyachko.OneFermionCriterion
+import QM.ManyBody.Klyachko.OneHoleCriterion
 import QM.ManyBody.Klyachko.SlaterTests
 import QM.ManyBody.Klyachko.ThreeModes
 import QM.ManyBody.Klyachko.TwoFermionCriterion
