@@ -10,9 +10,11 @@ dimensions. Fixes verbatim Lean definitions (`QM.Finite.heisIm`, `matsubaraGreen
   M5 `tendsto_mul_matsubaraTransform` (iωG → ⟨AB⟩-ζ⟨BA⟩ along any Matsubara sequence, |ω_n|→∞);
 - M6 `tendsto_sum_inv_fermionFreq` (β⁻¹Σ_{[-N,N)} 1/(iω_n-ε) → f(ε)-1/2); M7 `tendsto_sum_matsubaraTransform`;
 - M8 `QM.Green.matsubaraTransform_eq_greenState` (G^M(iω_n) = greenState at μ+iω_n, n : ℕ, H number-conserving).
-Modules: `QM/Finite/Matsubara.lean` (ns `QM`), `QM/Green/Matsubara.lean` (ns `QM.Green`).
+Modules: `QM/Finite/Matsubara.lean` (ns `QM.Finite`), `QM/Green/Matsubara.lean` (ns `QM.Green`).
 
 ## Invariants & Conventions
+- lean_dft#4: the M1–M7 API lives in namespace `QM.Finite` (as merged in lean_dft#1); SPEC.md now says so
+  everywhere (§1 table and layering note, §2, §3, §6 `open QM.Finite QM.ManyBody`).
 - ζ is an arbitrary complex number in the definitions; physical cases ±1. G(0) is the τ ≥ 0 branch.
 - Statements must stay byte-identical to `tests/acceptance/*.lean` and to the held-out restatements
   (held-out files restate M4/M5 with the exact text and prove them by the Builder's names).
