@@ -9,7 +9,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | Track | ✅ Complete | 🟡 Partly proved | ⬜ Open |
 |---|---|---|---|
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
-| [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
+| [B · Finite-mode many-body theory](#track-b) | B1–B6 | | B7 general generalized Pauli theorem |
 | [C · Green’s functions](#track-c) | C1–C4, C6 two-particle response, C8 | C5 perturbation theory, C7 representability | |
 | [D · Density-functional theory](#track-d) | D0–D1, D3–D7, D10 free fermion shells | D4 follow-up, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5 stability of matter, E6, E7 relativistic |
@@ -45,13 +45,14 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 
 ### B. Finite-mode many-body theory
 
-- **B6 🟡 Generalized Pauli constraints.** The equivalence between the Schubert tests and pure spectra holds
-  for every positive filling through six orbitals, and for one or two particles or holes and full filling
-  in arbitrary dimension whenever the sector exists. Four explicit Schubert coefficients recover the Borland–Dennis constraints.
-  For three particles in five or six orbitals, every rational admissible spectrum has a polynomial witness.
-  For one fermion, flag incidence holds at every cutoff. At any filling, it holds with at most one forbidden
-  determinant. Simultaneous vanishing for longer prefixes and vertex polynomials at general fillings remain open. The first unresolved filling is
-  three particles in seven orbitals. [Six-orbital criterion](../QM/ManyBody/Klyachko/SixOrbitalCriterion.lean) · [Quartic witnesses](../QM/ManyBody/Klyachko/SixOrbitalQuartics.lean) · [Status notes](proposals/pauli-constraints-2026-12.md)
+- **B7 ⬜ General generalized Pauli theorem.** The equivalence between the Schubert tests and pure spectra for
+  every particle number and dimension (`PureFermionCriterion`) remains open. Particle–hole duality reduces it to
+  $3\leq N$ and $2N\leq d$, and every filling through seven orbitals is proved (B6). Both directions need a theorem
+  that Mathlib lacks. Necessity needs the identification of the divided-difference coefficient with a pairing in the
+  cohomology of the flag variety, together with nonempty intersection of Schubert varieties. Sufficiency needs the
+  relative moment-polytope theorem and its branching multiplicities (Hilbert–Mumford, Kempf–Ness and highest-weight
+  theory). Each is a library-scale project. The reductions to vertex polynomials and to generic flags are already
+  proved. [Status notes](proposals/pauli-constraints-2026-12.md)
 
 <a id="track-c"></a>
 
@@ -232,7 +233,7 @@ Keep at least one research-scale problem active.
 | Track | Results | Where |
 |---|---|---|
 | A | A1 states and Born rule (Physlib bridge) · A2 evolution, adiabatic theorem · A3 Schmidt · A4 spins, angular momentum, 3j/6j/9j, spherical harmonics · A5 Slater determinants · A6 Kato cusps, Kato’s theorem, Steiner’s density cusp · A7 Jacobi matrices, Sturm–Liouville, Courant | `QM/Finite`, `QM/AngularMomentum`, `QM/Schrodinger`, `ForMathlib/Analysis/SturmLiouville` |
-| B | B1 Fock space and CAR · B2 RDMs and N-representability · B3 Wick, Hartree–Fock, Lieb’s principle, no unfilled shells · B4 Gibbs states, KMS, Gibbs variational principle · B5 Borland–Dennis, pinning and quasipinning | `QM/ManyBody`, `QM/Finite`, `QM/Green/GibbsState` |
+| B | B1 Fock space and CAR · B2 RDMs and N-representability · B3 Wick, Hartree–Fock, Lieb’s principle, no unfilled shells · B4 Gibbs states, KMS, Gibbs variational principle · B5 Borland–Dennis, pinning and quasipinning · B6 generalized Pauli constraints at every filling through seven orbitals and with at most two particles or holes in any dimension ([criterion](../QM/ManyBody/Klyachko/SmallDimensions.lean)) | `QM/ManyBody`, `QM/Finite`, `QM/Green/GibbsState` |
 | C | C1 retarded, advanced, greater, lesser and time-ordered functions · C2 self-energy and moments · C3 Galitskii–Migdal, Koopmans, quasiparticle poles · C4 Matsubara formalism · C7 parts: one- and two-mode representability, fixed-interaction uniqueness, thermal uniqueness, stability and round-trip test, quartic moments | `QM/Green`, [paper guide](papers/green-representability.md) |
 | C8 | Exact Matsubara samples determine residues at known poles. Five positive frequencies exclude a positive three-pole fit for either diagonal of the one-particle Hubbard atom. | [Residue uniqueness](../QM/Green/MatsubaraSamples.lean) · [Hubbard exclusion](../QM/Green/TwoMode/MatsubaraFit.lean) |
 | D | D0 lattice and line DFT · D4 unified scope framework (Schilling et al.) · D5 Neumann walls and H⁻¹ potentials (Corso) · D6 torus TDDFT inverse problem · D7 ring current representability (D6–D7: Stefano Pittalis) | `DFT` |

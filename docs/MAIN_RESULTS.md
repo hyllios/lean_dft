@@ -161,6 +161,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Klyachko.borlandDennis_of_satisfiesKlyachko` | [QM/ManyBody/Klyachko/SixOrbitalTests.lean](../QM/ManyBody/Klyachko/SixOrbitalTests.lean) |
 | `QM.ManyBody.Klyachko.pureFermionCriterion_three_six` | [QM/ManyBody/Klyachko/SixOrbitalCriterion.lean](../QM/ManyBody/Klyachko/SixOrbitalCriterion.lean) |
 | `QM.ManyBody.Klyachko.sixOrbital_extremePoints` | [QM/ManyBody/Klyachko/SixOrbitalCriterion.lean](../QM/ManyBody/Klyachko/SixOrbitalCriterion.lean) |
+| `QM.ManyBody.Klyachko.SevenOrbital.klyachko_seven_inequalities` | [QM/ManyBody/Klyachko/SevenOrbitalFlags.lean](../QM/ManyBody/Klyachko/SevenOrbitalFlags.lean) |
+| `QM.ManyBody.Klyachko.klyachko_seven_of_satisfiesKlyachko` | [QM/ManyBody/Klyachko/SevenOrbitalTests.lean](../QM/ManyBody/Klyachko/SevenOrbitalTests.lean) |
+| `QM.ManyBody.Klyachko.pureFermionCriterion_three_seven` | [QM/ManyBody/Klyachko/SevenOrbitalCriterion.lean](../QM/ManyBody/Klyachko/SevenOrbitalCriterion.lean) |
+| `QM.ManyBody.Klyachko.pureFermionCriterion_of_le_seven` | [QM/ManyBody/Klyachko/SmallDimensions.lean](../QM/ManyBody/Klyachko/SmallDimensions.lean) |
 | `QM.ManyBody.Klyachko.sixOrbital_quartics_spec` | [QM/ManyBody/Klyachko/SixOrbitalQuartics.lean](../QM/ManyBody/Klyachko/SixOrbitalQuartics.lean) |
 | `QM.ManyBody.Klyachko.sixOrbital_quartic_weights` | [QM/ManyBody/Klyachko/SixOrbitalQuartics.lean](../QM/ManyBody/Klyachko/SixOrbitalQuartics.lean) |
 | `QM.ManyBody.Klyachko.threeParticle_six_weights` | [QM/ManyBody/Klyachko/SixOrbitalQuartics.lean](../QM/ManyBody/Klyachko/SixOrbitalQuartics.lean) |

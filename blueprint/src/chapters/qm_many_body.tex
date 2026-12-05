@@ -817,6 +817,79 @@ $(N,d)=(1,2)$.
   label and hence admit the required permutation flags. Convexity gives necessity.
 \end{proof}
 
+\begin{theorem}[The generalized Pauli criterion for three particles in seven orbitals]
+  \label{thm:klyachko-three-seven}
+  \lean{QM.ManyBody.Klyachko.SevenOrbital.hasSchubertFlag_of_polynomial_rows,
+    QM.ManyBody.Klyachko.SevenOrbital.klyachko_seven_inequalities,
+    QM.ManyBody.Klyachko.klyachko_seven_of_satisfiesKlyachko,
+    QM.ManyBody.Klyachko.satisfiesKlyachko_of_polytope,
+    QM.ManyBody.Klyachko.exists_rdm1_of_klyachko_seven,
+    QM.ManyBody.Klyachko.pureFermionCriterion_three_seven}\leanok
+  \uses{def:klyachko-inequalities, thm:klyachko-label-flags, thm:separated-configurations}
+  At $(N,d)=(3,7)$, the ordered trace-three spectra in the Pauli bounds satisfying
+  all Schubert tests are exactly the pure spectra. With zero-based indices they are
+  cut out by
+  \[
+    n_0+n_1+n_3+n_6\leq 2,\quad n_0+n_1+n_4+n_5\leq 2,\quad
+    n_1+n_2+n_3+n_4\leq 2,\quad n_0+n_2+n_3+n_5\leq 2.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Order the thirty-five determinants by the strict weight
+  $(1064,1032,1016,1008,4,2,1)$, so the four leading triples lie in the first four
+  orbitals. Each inequality is the wall test of the indicator of these four orbitals
+  with cutoff at the fifth triple. The one-body permutation is Grassmannian and sends the
+  first four positions to the four indices of the inequality. Its Schubert coefficient
+  is the constant term of four divided differences of the product of the four leading
+  determinant weights. In each case this coefficient is one.
+
+  For necessity, a flag for one of these tests is a four-dimensional orbital subspace $W$
+  with no three-particle amplitude in $\bigwedge^3 W$ and an echelon basis whose
+  pivots lie at or before the four indices. Write $\psi(u,v,w)$ for the amplitude
+  trilinear form. For the first inequality take $e_0$, $e_1$, the vector
+  $\psi(e_0,e_1,e_3)e_2-\psi(e_0,e_1,e_2)e_3$, and the cross product of the three
+  remaining linear conditions on $e_3,\ldots,e_6$. For the second take $e_0$, $e_1$ and
+  two vectors of the kernel of $\psi(e_0,e_1,\cdot)$ in $\langle e_2,\ldots,e_5\rangle$.
+  One is the kernel vector of the skew form $\psi(e_0,\cdot,\cdot)$ on a three-dimensional
+  subspace of it. The other is orthogonal to the first for $\psi(e_1,\cdot,\cdot)$.
+  For the third, the five quadratic Pfaffians of the dual skew matrix give a hyperplane
+  of $\langle e_0,\ldots,e_4\rangle$ annihilating $\psi$. For the fourth, take $e_0$ and
+  the kernel vector $c$ of $\psi(e_0,\cdot,\cdot)$ on $\langle e_1,e_2,e_3\rangle$.
+  Along $pe_1+qe_2$ the determinant of the three remaining linear conditions is
+  $p(Ap+Bq)$, so take $(p,q)=(B,-A)$ and a cross product for the last vector.
+  All entries are polynomials in the amplitudes and the vanishing holds identically.
+  Unit rows at the remaining pivot columns complete an invertible matrix wherever the
+  pivots are nonzero. An integer sample shows that the pivot product is a nonzero
+  polynomial. Its nonvanishing set is dense, and flag incidence is closed.
+
+  For the converse direction of the tests, the polytope has ten vertices. The first is
+  the Slater spectrum, the second $(1,\tfrac12,\tfrac12,\tfrac12,\tfrac12,0,0)$ and the
+  last is uniform at $\tfrac37$. Each vertex is realized by separated configurations
+  carrying distinct integer labels with zero sum on every supported triple. Hence each
+  passes all tests. The hyperplanes $n_0-n_1-n_4+n_5=0$, $n_0+n_1+n_3+n_5=2$ and
+  $n_0-n_2-n_4+n_5=0$ split the polytope into five simplices on these vertices, with
+  explicit affine barycentric coordinates. Convexity gives every test on the polytope.
+
+  For sufficiency, put weight $\tfrac12(n_a+n_b+n_c-1)$ on each line $abc$ of the Fano
+  plane $012,034,056,135,146,236,245$. The four inequalities, ordering, the box and the
+  trace make every weight nonnegative, and the weights sum to one. Any two lines differ in
+  two orbitals, so the superposition has diagonal one-body matrix $\operatorname{diag}(n)$.
+\end{proof}
+
+\begin{theorem}[The generalized Pauli criterion through seven orbitals]
+  \label{thm:klyachko-le-seven}
+  \lean{QM.ManyBody.Klyachko.pureFermionCriterion_four_seven,
+    QM.ManyBody.Klyachko.pureFermionCriterion_of_le_seven}\leanok
+  \uses{thm:klyachko-three-six, thm:klyachko-three-seven}
+  For $0<N\leq d\leq 7$, the ordered spectra in the Pauli bounds with trace $N$ satisfying
+  all Schubert tests are exactly the pure spectra.
+\end{theorem}
+\begin{proof}\leanok
+  At most two particles or at most two holes are settled in every dimension. The
+  remaining fillings are $(3,6)$, $(3,7)$ and $(4,7)$. Particle--hole duality maps both
+  the pure spectra and the tests at $(4,7)$ to those at $(3,7)$.
+\end{proof}
+
 \begin{theorem}[Polynomial witnesses throughout the six-orbital polytope]
   \label{thm:klyachko-six-weights}
   \lean{QM.ManyBody.Klyachko.hasOrbitalWeight_of_rows,
