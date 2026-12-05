@@ -77,10 +77,14 @@ lemma norm_orbital (hb1 : ∀ k, ‖b k‖ = 1) (k : ℕ) :
   refine (setIntegral_congr_fun measurableSet_Ioo fun t ht => ?_).trans h.symm
   simp only [ext_evE (Ioo_subset_Icc_self ht), sq]
 
-include hJ hbd in
-/-- **Lower bound for smooth fermionic states**: `Σ_{j ≤ n} λ_j ∫ X² ≤ T(X) + v(ρ_X)`. -/
-theorem lower_smooth_fer (hmono : Monotone lam) {X : Cfg n → ℝ} (hX : X ∈ DomC .fer n)
-    (hXN : X ∈ DomN .fer n) :
+include hJ in
+/-- **Lower bound from the one-body inequality on the slices of a smooth fermion**: `Σ_{j ≤ n} λ_j ∫ X² ≤ T(X) + v(ρ_X)`. -/
+theorem lower_smooth_fer_of_slice_bound (hmono : Monotone lam) {X : Cfg n → ℝ} (hX : X ∈ DomC .fer n)
+    (hXN : X ∈ DomN .fer n)
+    (hslice : ∀ y, let ψ := sE hX y
+      ∑ j ∈ Finset.range (n + 1), lam j * ⟪b j, JE ψ⟫_ℝ ^ 2 +
+        lam (n + 1) * (‖JE ψ‖ ^ 2 - ∑ j ∈ Finset.range (n + 1), ⟪b j, JE ψ⟫_ℝ ^ 2)
+        ≤ ‖ψ.snd‖ ^ 2 + v (dE ψ)) :
     (∑ j ∈ Finset.range (n + 1), lam j) * ∫ x, X x * X x ∂μN n ≤ kinN X + v (rhoE .fer X) := by
   set Λ := lam (n + 1)
   set c : ℕ → (Fin n → ℝ) → ℝ := fun j y => ⟪b j, JE (sE hX y)⟫_ℝ
@@ -91,7 +95,7 @@ theorem lower_smooth_fer (hmono : Monotone lam) {X : Cfg n → ℝ} (hX : X ∈ 
   -- the one-particle bound on each slice, rearranged
   have hpt : ∀ y, ∑ j ∈ Finset.range (n + 1), (lam j - Λ) * c j y ^ 2 + Λ * ‖JE (sE hX y)‖ ^ 2 ≤
       ‖(sE hX y).snd‖ ^ 2 + v (dE (sE hX y)) := fun y => by
-    have h := hbd (n + 1) (sE hX y)
+    have h := hslice y
     have e : ∑ j ∈ Finset.range (n + 1), (lam j - Λ) * c j y ^ 2 + Λ * ‖JE (sE hX y)‖ ^ 2 =
         ∑ j ∈ Finset.range (n + 1), lam j * c j y ^ 2 +
           Λ * (‖JE (sE hX y)‖ ^ 2 - ∑ j ∈ Finset.range (n + 1), c j y ^ 2) := by
@@ -133,6 +137,13 @@ theorem lower_smooth_fer (hmono : Monotone lam) {X : Cfg n → ℝ} (hX : X ∈ 
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
   rw [hΛ] at hsum
   nlinarith [hsum, hN, hexp]
+
+include hJ hbd in
+/-- **Lower bound for smooth fermionic states**: `Σ_{j ≤ n} λ_j ∫ X² ≤ T(X) + v(ρ_X)`. -/
+theorem lower_smooth_fer (hmono : Monotone lam) {X : Cfg n → ℝ} (hX : X ∈ DomC .fer n)
+    (hXN : X ∈ DomN .fer n) :
+    (∑ j ∈ Finset.range (n + 1), lam j) * ∫ x, X x * X x ∂μN n ≤ kinN X + v (rhoE .fer X) :=
+  lower_smooth_fer_of_slice_bound v hJ hmono hX hXN (fun y => hbd (n + 1) (sE hX y))
 
 include hbd in
 /-- **Lower bound for smooth bosonic states**: `N λ₀ ∫ X² ≤ T(X) + v(ρ_X)`. -/

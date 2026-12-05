@@ -3,6 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
+import ForMathlib.Analysis.Convex.DualAttainment
 import DFT.Continuum.Line.GroundState.Neumann.Cpt
 import DFT.Continuum.Line.GroundState.Neumann.Pos
 
@@ -124,45 +125,8 @@ some `ρ₁` of mass `m > 0`, and `-A ≤ v(h)` for every `h` with `∫ h = 0` a
 `‖v‖ ≤ A / r · (1 + ‖ℓ‖ ‖ρ₁‖ / m)`. -/
 lemma norm_le_of_lower {v : PotH} {ρ1 : H1E} {m r A : ℝ} (hm : 0 < m) (hr : 0 < r)
     (hρ1 : ellE ρ1 = m) (hv1 : v ρ1 = 0) (hA : ∀ h : H1E, ellE h = 0 → ‖h‖ ≤ r → -A ≤ v h) :
-    ‖v‖ ≤ A / r * (1 + ‖ellE‖ * ‖ρ1‖ / m) := by
-  have hA0 : 0 ≤ A := by simpa using hA 0 (map_zero _) (by rw [norm_zero]; exact hr.le)
-  have hX0 : ∀ h : H1E, ellE h = 0 → |v h| ≤ A / r * ‖h‖ := by
-    intro h hh
-    rcases eq_or_ne h 0 with rfl | hne
-    · simp
-    · have hnp : 0 < ‖h‖ := norm_pos_iff.2 hne
-      set h1 := (r / ‖h‖) • h
-      have hh1 : ellE h1 = 0 := by simp [h1, hh]
-      have hn1 : ‖h1‖ ≤ r := by
-        rw [norm_smul, Real.norm_of_nonneg (by positivity), div_mul_cancel₀ _ hnp.ne']
-      have e1 := hA h1 hh1 hn1
-      have e2 := hA (-h1) (by simp [hh1]) (by rw [norm_neg]; exact hn1)
-      have hv1 : v h1 = r / ‖h‖ * v h := by simp [h1]
-      rw [map_neg, hv1] at e2
-      rw [hv1] at e1
-      have hb : |r / ‖h‖ * v h| ≤ A := by rw [abs_le]; constructor <;> linarith
-      rw [abs_mul, abs_of_pos (by positivity : 0 < r / ‖h‖)] at hb
-      rw [div_mul_eq_mul_div, le_div_iff₀ hr]
-      calc |v h| * r = r / ‖h‖ * |v h| * ‖h‖ := by field_simp
-        _ ≤ A * ‖h‖ := mul_le_mul_of_nonneg_right hb hnp.le
-  set κ := 1 + ‖ellE‖ * ‖ρ1‖ / m
-  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun e => ?_
-  set h0 := e - (ellE e / m) • ρ1
-  have hh0 : ellE h0 = 0 := by
-    simp only [h0, map_sub, map_smul, smul_eq_mul, hρ1]; field_simp; ring
-  have hve : v e = v h0 := by
-    simp only [h0, map_sub, map_smul, smul_eq_mul, hv1, mul_zero, sub_zero]
-  have hn0 : ‖h0‖ ≤ κ * ‖e‖ := by
-    calc ‖h0‖ ≤ ‖e‖ + ‖(ellE e / m) • ρ1‖ := norm_sub_le _ _
-      _ = ‖e‖ + |ellE e| / m * ‖ρ1‖ := by
-          rw [norm_smul, Real.norm_eq_abs, abs_div, abs_of_pos hm]
-      _ ≤ ‖e‖ + ‖ellE‖ * ‖e‖ / m * ‖ρ1‖ := by
-          gcongr; rw [← Real.norm_eq_abs]; exact ellE.le_opNorm e
-      _ = κ * ‖e‖ := by simp only [κ]; ring
-  rw [Real.norm_eq_abs, hve]
-  calc |v h0| ≤ A / r * ‖h0‖ := hX0 h0 hh0
-    _ ≤ A / r * (κ * ‖e‖) := mul_le_mul_of_nonneg_left hn0 (by positivity)
-    _ = A / r * κ * ‖e‖ := by ring
+    ‖v‖ ≤ A / r * (1 + ‖ellE‖ * ‖ρ1‖ / m) :=
+  ForMathlib.dual_norm_le_of_lower_on_ker ellE hm hr hρ1 hv1 hA
 
 /-- **`E` is weakly upper semicontinuous.** If `v_k → v` weakly, `a_k → a` and `a_k ≤ E(v_k)`,
 then `a ≤ E(v)`: `E` is an infimum of weakly continuous affine functions. -/

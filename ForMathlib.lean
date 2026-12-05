@@ -13,7 +13,9 @@ import ForMathlib.Analysis.BesselKernel
 import ForMathlib.Analysis.Calculus.Deriv.IntervalBound
 import ForMathlib.Analysis.Calculus.Deriv.Sandwich
 import ForMathlib.Analysis.Calculus.UniformDerivWithin
+import ForMathlib.Analysis.Convex.CompactHull
 import ForMathlib.Analysis.Convex.DualAttained
+import ForMathlib.Analysis.Convex.DualAttainment
 import ForMathlib.Analysis.Convex.Ekeland
 import ForMathlib.Analysis.Convex.Iteration
 import ForMathlib.Analysis.Convex.MoreauYosida
@@ -26,6 +28,7 @@ import ForMathlib.Analysis.Fourier.CubicLatticeConvolution
 import ForMathlib.Analysis.Fourier.TorusCoeff
 import ForMathlib.Analysis.Fourier.TorusContinuous
 import ForMathlib.Analysis.Fourier.TorusConvolution
+import ForMathlib.Analysis.Fourier.TorusCoordinateTranslation
 import ForMathlib.Analysis.Fourier.TorusDeriv
 import ForMathlib.Analysis.Fourier.TorusDivergenceParts
 import ForMathlib.Analysis.Fourier.TorusFrequency
@@ -36,6 +39,7 @@ import ForMathlib.Analysis.Fourier.TorusPerm
 import ForMathlib.Analysis.Fourier.TorusPosition
 import ForMathlib.Analysis.Fourier.TorusPrimitive
 import ForMathlib.Analysis.Fourier.TorusReflect
+import ForMathlib.Analysis.Fourier.TorusRellich
 import ForMathlib.Analysis.Fourier.TorusSobolev
 import ForMathlib.Analysis.Fourier.TorusSobolevBounds
 import ForMathlib.Analysis.Fourier.TorusSobolevCurves

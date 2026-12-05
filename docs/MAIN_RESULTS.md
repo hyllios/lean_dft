@@ -107,6 +107,26 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.General.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |
 | `DFT.Continuum.Torus.GroundState.density_inversion` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
 | `DFT.Continuum.Torus.GroundState.potential_eq_of_ground_density` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
+| `DFT.Continuum.Torus.GroundState.periodic_dual_form_bound` | [DFT/Continuum/Torus/GroundState/DualForm.lean](../DFT/Continuum/Torus/GroundState/DualForm.lean) |
+| `DFT.Continuum.Torus.GroundState.sobolevPotential_apply` | [DFT/Continuum/Torus/GroundState/SobolevInversion.lean](../DFT/Continuum/Torus/GroundState/SobolevInversion.lean) |
+| `DFT.Continuum.Torus.GroundState.sobolev_groundStateTransform` | [DFT/Continuum/Torus/GroundState/SobolevInversion.lean](../DFT/Continuum/Torus/GroundState/SobolevInversion.lean) |
+| `DFT.Continuum.Torus.GroundState.sobolev_minimizer_iff` | [DFT/Continuum/Torus/GroundState/SobolevGroundState.lean](../DFT/Continuum/Torus/GroundState/SobolevGroundState.lean) |
+| `DFT.Continuum.Torus.GroundState.sobolev_density_inversion` | [DFT/Continuum/Torus/GroundState/SobolevGroundState.lean](../DFT/Continuum/Torus/GroundState/SobolevGroundState.lean) |
+| `DFT.Continuum.Torus.GroundState.sobolev_potential_unique` | [DFT/Continuum/Torus/GroundState/SobolevGroundState.lean](../DFT/Continuum/Torus/GroundState/SobolevGroundState.lean) |
+| `QM.ManyBody.Torus.Ring.integral_totalDensity` | [QM/ManyBody/Torus/Ring/DensityIncrements.lean](../QM/ManyBody/Torus/Ring/DensityIncrements.lean) |
+| `DFT.Continuum.Torus.GroundState.periodic_hoffmann_ostenhof` | [DFT/Continuum/Torus/GroundState/ManyParticleForm.lean](../DFT/Continuum/Torus/GroundState/ManyParticleForm.lean) |
+| `DFT.Continuum.Torus.GroundState.many_particle_form_bound` | [DFT/Continuum/Torus/GroundState/ManyParticleForm.lean](../DFT/Continuum/Torus/GroundState/ManyParticleForm.lean) |
+| `DFT.Continuum.Torus.GroundState.fermionic_density_realization` | [DFT/Continuum/Torus/GroundState/FermionicTrial.lean](../DFT/Continuum/Torus/GroundState/FermionicTrial.lean) |
+| `DFT.Continuum.Torus.GroundState.ring_dual_attainment` | [DFT/Continuum/Torus/GroundState/DualAttainment.lean](../DFT/Continuum/Torus/GroundState/DualAttainment.lean) |
+| `DFT.Continuum.Torus.GroundState.ring_ground_ensemble_realization` | [DFT/Continuum/Torus/GroundState/Ensemble.lean](../DFT/Continuum/Torus/GroundState/Ensemble.lean) |
+| `DFT.Continuum.Torus.GroundState.ring_ensemble_v_representability` | [DFT/Continuum/Torus/GroundState/Ensemble.lean](../DFT/Continuum/Torus/GroundState/Ensemble.lean) |
+| `DFT.Continuum.Torus.GroundState.spinless_ks_potential_unique` | [DFT/Continuum/Torus/GroundState/KohnShamUniqueness.lean](../DFT/Continuum/Torus/GroundState/KohnShamUniqueness.lean) |
+| `DFT.Continuum.Torus.GroundState.spinless_ks_mean_zero_unique` | [DFT/Continuum/Torus/GroundState/KohnShamUniqueness.lean](../DFT/Continuum/Torus/GroundState/KohnShamUniqueness.lean) |
+| `DFT.Continuum.Torus.GroundState.spinless_ground_density_positive` | [DFT/Continuum/Torus/GroundState/PositiveDensity.lean](../DFT/Continuum/Torus/GroundState/PositiveDensity.lean) |
+| `DFT.Continuum.Torus.GroundState.spinless_ensemble_density_positive` | [DFT/Continuum/Torus/GroundState/PositiveDensity.lean](../DFT/Continuum/Torus/GroundState/PositiveDensity.lean) |
+| `DFT.Continuum.Torus.GroundState.spinless_representable_iff` | [DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean](../DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean) |
+| `DFT.Continuum.Torus.GroundState.spinless_ensemble_characterization` | [DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean](../DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean) |
+| `DFT.Continuum.Torus.GroundState.spinless_kinetic_derivative` | [DFT/Continuum/Torus/GroundState/KineticDerivative.lean](../DFT/Continuum/Torus/GroundState/KineticDerivative.lean) |
 
 ## Semiclassical exchange
 

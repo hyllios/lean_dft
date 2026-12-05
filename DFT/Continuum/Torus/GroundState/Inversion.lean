@@ -52,7 +52,8 @@ private theorem periodic_deriv {u : ℝ → ℝ} (h : Periodic u 1) : Periodic (
   intro x
   rw [← deriv_comp_add_const, show (fun t ↦ u (t + 1)) = u from funext h]
 
-private theorem ac_ae_deriv {g : ℝ → ℂ} (hg : AbsolutelyContinuousOnInterval g 0 1) :
+/-- Complex absolutely continuous paths have their classical derivative almost everywhere. -/
+theorem ac_ae_deriv {g : ℝ → ℂ} (hg : AbsolutelyContinuousOnInterval g 0 1) :
     ∀ᵐ x, x ∈ uIcc (0 : ℝ) 1 → HasDerivAt g (deriv g x) x := by
   have hr := Complex.reCLM.lipschitzWith.comp_absolutelyContinuousOnInterval hg
   have hi := Complex.imCLM.lipschitzWith.comp_absolutelyContinuousOnInterval hg

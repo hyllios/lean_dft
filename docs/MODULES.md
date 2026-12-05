@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-143 modules, 27695 lines.
+147 modules, 28049 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -61,7 +61,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Convex.CompactHull` | 59 | Compact convex hulls in finite-dimensional subspaces |
 | `ForMathlib.Analysis.Convex.DualAttained` | 146 | Attainment of a dual problem at relative-interior points |
+| `ForMathlib.Analysis.Convex.DualAttainment` | 115 | Attainment of a dual variational problem |
 | `ForMathlib.Analysis.Convex.Ekeland` | 250 | Ekeland's variational principle and the Brøndsted–Rockafellar theorem |
 | `ForMathlib.Analysis.Convex.Iteration` | 379 | Convergence of the regularised Kohn–Sham iteration (MYKSODA), abstract form |
 | `ForMathlib.Analysis.Convex.MoreauYosida` | 188 | Moreau–Yosida envelopes of functionals on a compact convex domain |
@@ -79,6 +81,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.TorusCoeff` | 138 | Square-summable coefficient sequences are `L²` functions on the torus |
 | `ForMathlib.Analysis.Fourier.TorusContinuous` | 178 | Continuous functions on the torus with summable Fourier coefficients |
 | `ForMathlib.Analysis.Fourier.TorusConvolution` | 92 | Convolution of Fourier coefficients on the torus and Young's inequality |
+| `ForMathlib.Analysis.Fourier.TorusCoordinateTranslation` | 93 | Kinetic control of translations on the unit torus |
 | `ForMathlib.Analysis.Fourier.TorusDeriv` | 566 | Weak derivatives on the torus |
 | `ForMathlib.Analysis.Fourier.TorusDivergenceParts` | 44 | The torus divergence paired with an H¹ test |
 | `ForMathlib.Analysis.Fourier.TorusFrequency` | 71 | Frequencies on the unit torus |
@@ -89,6 +92,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.TorusPosition` | 142 | From Fourier coefficients to functions on the torus |
 | `ForMathlib.Analysis.Fourier.TorusPrimitive` | 243 | The mean-zero periodic primitive on the unit circle |
 | `ForMathlib.Analysis.Fourier.TorusReflect` | 55 | Reflection `y ↦ -y` on the torus, and finitely supported coefficients |
+| `ForMathlib.Analysis.Fourier.TorusRellich` | 87 | Compact Sobolev balls in the configuration-space L² of a torus |
 | `ForMathlib.Analysis.Fourier.TorusSobolev` | 500 | Sobolev spaces on the torus in Fourier coefficients |
 | `ForMathlib.Analysis.Fourier.TorusSobolevBounds` | 420 | Bounds in the torus Sobolev spaces |
 | `ForMathlib.Analysis.Fourier.TorusSobolevCurves` | 231 | Sobolev regularity of moving coordinate changes |
@@ -297,7 +301,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-278 modules, 68451 lines.
+282 modules, 68951 lines.
 
 ### `QM/`
 
@@ -614,6 +618,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.Torus.Ring.DensityIncrements` | 167 | Kinetic estimates for the total spin-summed marginal on the ring |
+| `QM.ManyBody.Torus.Ring.DensityPairing` | 90 | Bilinear representation of the spin-summed ring density in L¹ |
 | `QM.ManyBody.Torus.Ring.DiscreteKinetic` | 46 | Continuum limit of the discrete ring kinetic energy |
 | `QM.ManyBody.Torus.Ring.Flux` | 179 | Ground energy and persistent current on the unit ring |
 | `QM.ManyBody.Torus.Ring.Gauge` | 110 | Spatial gauge transformations on the many-body ring |
@@ -624,6 +630,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.GaugeTime` | 156 | Time differentiation of the periodic gauge phase |
 | `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 125 | Continuum limit of the free-ring partition function |
 | `QM.ManyBody.Torus.Ring.MagneticForm` | 101 | Magnetic kinetic form on the unit ring |
+| `QM.ManyBody.Torus.Ring.OrbitalProducts` | 111 | Products of one-particle orbitals on the ring |
+| `QM.ManyBody.Torus.Ring.SlaterForm` | 132 | Position-space Slater trial states on the ring |
 | `QM.ManyBody.Torus.Ring.Thermal` | 68 | Free one-particle Gibbs ensemble on the unit ring |
 | `QM.ManyBody.Torus.Ring.Translation` | 143 | Simultaneous translation of an interacting ring |
 
@@ -714,7 +722,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-497 modules, 105075 lines.
+534 modules, 109498 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -898,7 +906,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.GroundState.Neumann.Rep` | 507 | Local `N`-representability with Neumann walls |
 | `DFT.Continuum.Line.GroundState.Neumann.Series` | 421 | Cosine series and the kinetic energy with Neumann walls |
 | `DFT.Continuum.Line.GroundState.Neumann.SizeBounds` | 216 | Estimates for the Hohenberg–Kohn theorem with Neumann walls |
-| `DFT.Continuum.Line.GroundState.Neumann.Suff` | 261 | Sufficiency: `v`-representability from local `N`-representability |
+| `DFT.Continuum.Line.GroundState.Neumann.Suff` | 225 | Sufficiency: `v`-representability from local `N`-representability |
 | `DFT.Continuum.Line.GroundState.Neumann.Ucp` | 359 | Unique continuation for bosonic Neumann ground states of `H⁻¹` potentials |
 | `DFT.Continuum.Line.GroundState.Neumann.Weak` | 168 | The `N`-particle state space with Neumann walls |
 | `DFT.Continuum.Line.GroundState.Neumann.Young` | 189 | The fermionic chamber state with Neumann walls |
@@ -907,7 +915,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Free` | 440 | Non-interacting ground states with Neumann walls |
+| `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Free` | 451 | Non-interacting ground states with Neumann walls |
 | `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Slater` | 253 | Slater determinants and product states of `H¹` orbitals (Neumann walls) |
 | `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Slices` | 306 | Slices of smooth states with Neumann walls |
 | `DFT.Continuum.Line.GroundState.Neumann.Orbitals.Spec` | 229 | Neumann orbitals for `H⁻¹` potentials |
@@ -972,7 +980,44 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `DFT.Continuum.Torus.GroundState.Inversion` | 278 | One-particle density inversion on the unit ring |
+| `DFT.Continuum.Torus.GroundState.CellFilling` | 183 | Real and imaginary components on the period cell |
+| `DFT.Continuum.Torus.GroundState.DensityFormLimit` | 89 | Limits of periodic distributional potential energies |
+| `DFT.Continuum.Torus.GroundState.DifferenceQuotient` | 128 | Periodic Sobolev regularity from translation estimates |
+| `DFT.Continuum.Torus.GroundState.DualAttainment` | 162 | Dual attainment for the many-particle ground-state energy on the ring |
+| `DFT.Continuum.Torus.GroundState.DualDerivative` | 158 | Differentiating a fixed-mass periodic Lieb supremum |
+| `DFT.Continuum.Torus.GroundState.DualForm` | 135 | Distributional potentials on the unit ring |
+| `DFT.Continuum.Torus.GroundState.EnergyCompactness` | 67 | Compactness for normalized fermions on the ring |
+| `DFT.Continuum.Torus.GroundState.EnergyForms` | 163 | Bilinear forms for the variational energy on the full ring form domain |
+| `DFT.Continuum.Torus.GroundState.Ensemble` | 162 | Ground-state ensembles at a maximizing ring potential |
+| `DFT.Continuum.Torus.GroundState.ExcessBounds` | 95 | Bounds for the nonnegative excess energy of ring fermions |
+| `DFT.Continuum.Torus.GroundState.FermionicDomain` | 101 | The periodic antisymmetric spinor form domain |
+| `DFT.Continuum.Torus.GroundState.FermionicTrial` | 125 | Fermionic trial states for prescribed densities on the unit ring |
+| `DFT.Continuum.Torus.GroundState.GroundDensityHull` | 125 | Compact convex hull of densities in the degenerate ring ground space |
+| `DFT.Continuum.Torus.GroundState.HarrimanFamily` | 73 | Harriman orbitals in the circle Fourier form domain |
+| `DFT.Continuum.Torus.GroundState.HarrimanOrbitals` | 119 | Periodic Harriman orbitals |
+| `DFT.Continuum.Torus.GroundState.Inversion` | 279 | One-particle density inversion on the unit ring |
+| `DFT.Continuum.Torus.GroundState.KineticDerivative` | 51 | Fixed-mass derivative of the spinless kinetic functional on the ring |
+| `DFT.Continuum.Torus.GroundState.KohnShamUniqueness` | 118 | Periodic spinless Kohn–Sham potential uniqueness |
+| `DFT.Continuum.Torus.GroundState.LocalTrials` | 141 | Uniform local trial energies at a positive periodic density |
+| `DFT.Continuum.Torus.GroundState.ManyParticleForm` | 86 | Many-particle distributional potential energy on the unit ring |
+| `DFT.Continuum.Torus.GroundState.MinimizingLimit` | 118 | Attainment and compactness of minimizing sequences for ring fermions |
+| `DFT.Continuum.Torus.GroundState.OccupiedOrbitals` | 165 | Stationarity with respect to changes of occupied orbitals |
+| `DFT.Continuum.Torus.GroundState.OrbitalFourier` | 101 | Periodic orbitals and their weak Fourier derivatives |
+| `DFT.Continuum.Torus.GroundState.OrbitalMultiplier` | 127 | Distributional multipliers on finite orbital spaces |
+| `DFT.Continuum.Torus.GroundState.OrbitalPositivity` | 213 | Absence of nodes for a lowest periodic orbital |
+| `DFT.Continuum.Torus.GroundState.OrbitalSpectrum` | 72 | Periodic orbitals for real distributional potentials |
+| `DFT.Continuum.Torus.GroundState.PeriodicFilling` | 47 | Fermionic filling inequality on smooth periodic configurations |
+| `DFT.Continuum.Torus.GroundState.PositiveDensity` | 96 | Strict positivity of spinless ground-state densities |
+| `DFT.Continuum.Torus.GroundState.SlaterKinetic` | 70 | Exact kinetic energy of a periodic Slater determinant |
+| `DFT.Continuum.Torus.GroundState.SlaterMarginal` | 103 | Marginals of a normalized periodic Slater determinant |
+| `DFT.Continuum.Torus.GroundState.SobolevGroundState` | 187 | Ground states and uniqueness for distributional inversion on the ring |
+| `DFT.Continuum.Torus.GroundState.SobolevInversion` | 149 | Inversion of positive Sobolev densities on the ring |
+| `DFT.Continuum.Torus.GroundState.SpinSlater` | 102 | Fully spin-polarized periodic Slater states |
+| `DFT.Continuum.Torus.GroundState.SpinlessEnsemble` | 115 | Common ground states of spinless ensembles on the ring |
+| `DFT.Continuum.Torus.GroundState.SpinlessFourier` | 134 | Smooth antisymmetric Fourier approximation on the period cell |
+| `DFT.Continuum.Torus.GroundState.SpinlessRepresentability` | 170 | Ensemble representability for spinless particles on the ring |
+| `DFT.Continuum.Torus.GroundState.SpinlessSlater` | 125 | Real occupied orbitals as complex spinless many-particle states |
+| `DFT.Continuum.Torus.GroundState.SpinlessUniqueness` | 72 | Kohn–Sham uniqueness from the spinless fermionic energy bound |
 
 ### `DFT/Continuum/Torus/TimeDependent/Current/Ring/`
 
@@ -1493,4 +1538,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 201221 lines of Lean.
+Total: 206498 lines of Lean.

@@ -128,3 +128,398 @@ transform).
   coincide for both $w$ and $v$. Thus $f$ also minimizes the energy for $v$ and equals $cu$.
   Substitution into the eigenvalue equation for $w$ gives $w=u''/u+E$.
 \end{proof}
+
+\section{Distributional potentials on the unit ring}
+
+\begin{theorem}[Periodic potential form bound]
+  \label{thm:ring-dual-form-bound}
+  \lean{DFT.Continuum.Torus.GroundState.periodic_dual_form_bound}
+  \leanok
+  Write $H^1_{\rm per}$ for absolutely continuous representatives on $[0,1]$ with
+  equal endpoint values and square-integrable derivative. Let $V$ be any continuous
+  real linear functional on the real $H^1_{\rm per}$ with its Sobolev norm.
+  For every complex $f\in H^1_{\rm per}$, the density $|f|^2$ belongs to the real
+  $H^1_{\rm per}$, so $\langle V,|f|^2\rangle$ is defined. For every $\varepsilon>0$
+  there is $C_{V,\varepsilon}\geq0$, independent of $f$, such that
+  \[
+    |\langle V,|f|^2\rangle|
+      \leq \varepsilon\int_0^1 |f'|^2 + C_{V,\varepsilon}\int_0^1 |f|^2 .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The equal endpoint traces define the kernel of a continuous linear functional on
+  interval $H^1$. Extend $V$ from this subspace by Hahn--Banach. The modulus $|f|$
+  is absolutely continuous and satisfies $|(|f|)'|\leq |f'|$ almost everywhere.
+  Apply the interval form estimate to $|f|$ with potential $V/(2\varepsilon)$
+  extended to the interval and multiply by $2\varepsilon$.
+\end{proof}
+
+\begin{theorem}[Inversion for positive periodic Sobolev densities]
+  \label{thm:ring-sobolev-density-inversion}
+  \lean{DFT.Continuum.Torus.GroundState.sobolevPotential_apply, DFT.Continuum.Torus.GroundState.sobolev_groundStateTransform, DFT.Continuum.Torus.GroundState.sobolev_minimizer_iff, DFT.Continuum.Torus.GroundState.sobolev_density_inversion, DFT.Continuum.Torus.GroundState.sobolev_potential_unique}
+  \leanok
+  Use the kinetic convention $-\partial_x^2$. Let $\rho\in H^1_{\rm per}$ be real
+  with $\int_0^1\rho=1$ and $\rho\geq c>0$. Put $u=\sqrt\rho$ and $b=u'/u$.
+  The functional on real periodic $H^1$ test densities
+  \[
+    \langle V_\rho,q\rangle=-\int_0^1 bq'+\int_0^1 b^2q
+  \]
+  belongs to $H^{-1}_{\rm per}$. For every complex $f\in H^1_{\rm per}$,
+  \[
+    \int_0^1 |f'|^2+\langle V_\rho,|f|^2\rangle
+       =\int_0^1 u^2 |(f/u)'|^2 .
+  \]
+  The minimum over normalized states is zero, attained precisely by $e^{i\theta}u$.
+  If a real $W\in H^{-1}_{\rm per}$ admits a normalized minimizing state of density
+  $\rho$, with energy $E$, then for every real $q\in H^1_{\rm per}$,
+  $\langle W,q\rangle=\langle V_\rho,q\rangle+E\int_0^1q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $u$ is bounded away from zero, $1/u\in H^1_{\rm per}$.
+  Multiplication in $H^1$ makes $q\mapsto-\int u'(q/u)'$ continuous.
+  The product rule gives the displayed formula for $V_\rho$. Applying it to
+  $q=|f|^2$ gives the weighted kinetic integral. This integral vanishes exactly
+  when the absolutely continuous function $f/u$ is constant. Normalization
+  forces that constant to have unit modulus.
+
+  Suppose $f$ minimizes the energy for $W$ and $|f|^2=\rho=u^2$.
+  The potential terms of $f$ and $u$ agree for both $W$ and $V_\rho$.
+  Minimality of $f$ for $W$ and of $u$ for $V_\rho$ gives equality of their
+  kinetic energies, so $u$ also minimizes for $W$ with energy $E$.
+  Taking the first variation in the real periodic direction $q/u$ gives
+  $\int u'(q/u)' + \langle W,q\rangle=E\int q$.
+\end{proof}
+
+\begin{theorem}[Many-particle density and potential form bound on the ring]
+  \label{thm:ring-many-particle-density-form-bound}
+  \lean{ForMathlib.coordinate_translation_bound, QM.ManyBody.Torus.Ring.integral_totalDensity, QM.ManyBody.Torus.Ring.sqrt_density_increments, DFT.Continuum.Torus.GroundState.periodic_rep_of_increments, DFT.Continuum.Torus.GroundState.periodic_hoffmann_ostenhof, DFT.Continuum.Torus.GroundState.totalDensityRep_ae, DFT.Continuum.Torus.GroundState.many_particle_form_bound}
+  \leanok
+  Let $\mathbb T=\mathbb R/\mathbb Z$ with unit Haar measure, let $N\geq 1$, and let
+  $\Psi=(\Psi_\sigma)_{\sigma\in\{\uparrow,\downarrow\}^N}$ have complex components
+  in $H^1(\mathbb T^N)$. Set
+  \[
+    M=\sum_\sigma\|\Psi_\sigma\|_2^2,\qquad
+    T=\sum_{j=1}^N\sum_\sigma\|\partial_j\Psi_\sigma\|_2^2 .
+  \]
+  Define the total one-body density almost everywhere by summing the marginal
+  over each particle coordinate and each spin configuration,
+  \[
+    \rho_\Psi(x)=\sum_{j=1}^N\sum_\sigma
+      \int_{\mathbb T^{N-1}}
+      |\Psi_\sigma(x_1,\ldots,x_{j-1},x,x_{j+1},\ldots,x_N)|^2\,d x_{\ne j}.
+  \]
+  Then $\int_{\mathbb T}\rho_\Psi=NM$ and $\sqrt{\rho_\Psi}$ has a real periodic
+  $H^1$ representative satisfying
+  \[
+    \int_{\mathbb T}|(\sqrt{\rho_\Psi})'|^2\leq T .
+  \]
+  In particular $\rho_\Psi\in H^1_{\rm per}$. For every real
+  $V\in H^{-1}_{\rm per}$ and $\varepsilon>0$ there is $C_{V,\varepsilon}\geq 0$,
+  independent of $N$ and $\Psi$, such that
+  \[
+    |\langle V,\rho_\Psi\rangle|
+       \leq \varepsilon T+C_{V,\varepsilon} N M .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ring-dual-form-bound}
+  Fubini gives mass $M$ for each coordinate marginal after summing over spin.
+  At almost every $x$, place all the sections
+  $\Psi_\sigma(\ldots,x,\ldots)$ in the finite Hilbert direct sum of their
+  $L^2(\mathbb T^{N-1})$ spaces. The norm of this vector is $\sqrt{\rho_\Psi(x)}$.
+  The reverse triangle inequality bounds its squared norm increment by the sum of
+  squared section increments. In coordinate $j$, translation through $h$ multiplies
+  Fourier mode $k$ by $e^{2\pi i k_j h}$. Parseval and
+  $|e^{2\pi i k_j h}-1|\leq 2\pi |k_j h|$ therefore give
+  $\|\sqrt{\rho_\Psi}(\cdot+h)-\sqrt{\rho_\Psi}\|_2^2\leq h^2 T$.
+
+  The difference quotients have a weakly convergent subsequence in $L^2$.
+  Their primitives converge uniformly and vanish at both ends of a period.
+  At Lebesgue points the local averages recover $\sqrt{\rho_\Psi}$, so, after
+  adding a constant, the limiting primitive represents the square root.
+  Weak lower semicontinuity gives the kinetic estimate. Applying the one-particle
+  form bound to this representative gives the claim with the same $C_{V,\varepsilon}$.
+\end{proof}
+
+\begin{theorem}[Fermionic trial states for prescribed ring densities]
+  \label{thm:ring-fermionic-density-realization}
+  \lean{DFT.Continuum.Torus.GroundState.trialPhase_eq, DFT.Continuum.Torus.GroundState.harriman_regular, DFT.Continuum.Torus.GroundState.harriman_inner, DFT.Continuum.Torus.GroundState.slater_coord_density, DFT.Continuum.Torus.GroundState.fermionic_density_realization}
+  \leanok
+  Fix $N\geq 1$ on the unit ring $\mathbb T$ with unit Haar measure. There are finite
+  constants $A_N,B_N\geq0$ such that the following holds for every
+  $\rho\geq0$ with $\int_{\mathbb T}\rho=N$ and $u=\sqrt\rho\in H^1_{\rm per}$.
+  On $[0,1]$ set $F(x)=N^{-1}\int_0^x\rho(t)\,dt$ and take
+  \[
+     \phi_k(x)=N^{-1/2}u(x)e^{2\pi i k F(x)},\qquad k=0,\ldots,N-1 .
+  \]
+  These orbitals are periodic, belong to $H^1(\mathbb T)$, and are orthonormal
+  in $L^2(\mathbb T)$. Their Slater determinant, divided by $\sqrt{N!}$ and assigned
+  to the all-spin-up component with every other spin component zero, defines
+  a normalized antisymmetric state $\Psi\in H^1(\mathbb T^N;\mathbb C^{2^N})$.
+  Its total spin-summed density equals $\rho$ almost everywhere. With kinetic
+  convention $-\sum_j\partial_j^2$, its kinetic energy satisfies
+  \[
+      T(\Psi)\leq A_N+B_N\int_{\mathbb T}|u'(x)|^2\,dx .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $g=u/\sqrt N$ and $K=\int_0^1 |g'|^2$. The endpoint values $F(0)=0$
+  and $F(1)=1$ give matching orbital traces. Substitution with $F'=g^2$
+  reduces each orbital overlap to the overlap of two Fourier characters on the
+  unit circle. This substitution also holds on intervals where $g$ vanishes.
+
+  The one-dimensional Sobolev estimate gives
+  $g(x)^2\leq 1+a+K/a$ for every $a>0$. Taking $a=1+\sqrt K$ gives
+  $g(x)^4\leq 8(1+K)$. The product rule then bounds the squared derivative of
+  $\phi_k$ by $2|g'|^2+2(2\pi k)^2g^6$. Since $\int g^2=1$, the integrated
+  bound is affine in $K$. In the determinant expansion each coordinate derivative
+  differentiates one orbital. The triangle inequality gives constants depending only on $N$.
+
+  Fix one particle coordinate. The tensor products on the other $N-1$ coordinates
+  indexed by distinct permutations are orthogonal, since permutations agreeing
+  off one coordinate agree everywhere. The squared coefficients therefore add.
+  Each contributes $g(x)^2/N!$, giving marginal $g(x)^2$. Summing over the $N$
+  coordinates gives $\rho$. Its mass gives unit state norm, and permuting the
+  coordinates multiplies the all-spin-up determinant by the permutation sign.
+\end{proof}
+
+\begin{theorem}[Dual attainment for positive densities on the ring]
+  \label{thm:ring-dual-attainment}
+  \lean{DFT.Continuum.Torus.GroundState.fermionDomain, DFT.Continuum.Torus.GroundState.local_fermion_trials, ForMathlib.exists_max_dual_iInf, DFT.Continuum.Torus.GroundState.ring_dual_attainment, DFT.Continuum.Torus.GroundState.ring_lieb_maximum}
+  \leanok
+  Fix $N\geq1$ and let $\mathcal Q_N$ be the antisymmetric periodic $H^1$ form
+  domain of $N$ spin-$\tfrac12$ fermions on the unit ring. Write
+  $T(\Psi)=\sum_j\|\partial_j\Psi\|_2^2$ with the norm summed over spin.
+  Let $W$ be a nonnegative Hermitian interaction form on $\mathcal Q_N$ with
+  $W[\Psi]\leq aT(\Psi)+b\|\Psi\|_2^2$ for some $0\leq a<1$, $b\geq0$.
+  For each real $v\in H^{-1}_{\rm per}=(H^1_{\rm per}(\mathbb T;\mathbb R))^*$
+  define the variational energy using the total spin-summed density,
+  \[
+    E_W(v)=\inf_{\Psi\in\mathcal Q_N,\ \|\Psi\|_2=1}
+       \bigl(T(\Psi)+W[\Psi]+\langle v,\rho_\Psi\rangle\bigr).
+  \]
+  For every real $\rho\in H^1_{\rm per}$ with $\int_{\mathbb T}\rho=N$ and
+  $\min_{\mathbb T}\rho>0$, there exists $v_\rho\in H^{-1}_{\rm per}$ with
+  $\langle v_\rho,1\rangle=0$ such that, for every $w\in H^{-1}_{\rm per}$,
+  \[
+    E_W(w)\leq E_W(v_\rho)+\langle w-v_\rho,\rho\rangle .
+  \]
+  In particular $E_W(v)-\langle v,\rho\rangle$ attains its finite supremum at
+  $v_\rho$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ring-many-particle-density-form-bound,thm:ring-fermionic-density-realization}
+  Write $X_0=\{h\in H^1_{\rm per}:\int h=0\}$. Since $H^1$ embeds continuously
+  in $C(\mathbb T)$, one can choose $r>0$ such that $\rho+h\geq c>0$ for every
+  $h\in X_0$ with $\|h\|_{H^1}\leq r$. On this ball the kinetic energy of
+  $\sqrt{\rho+h}$ is bounded by $(\|\rho\|_{H^1}+r)^2/(4c)$, since
+  the Sobolev norm controls the $L^2$ norm of the derivative.
+  The periodic Slater construction and the bound on $W$ therefore give a uniform
+  internal-energy bound $M$ for one normalized competitor at each density $\rho+h$.
+
+  For $p\in X_0^*$ take the infimum $G(p)$ of
+  $T(\Psi)+W[\Psi]+p(\rho_\Psi-\rho)$ over all normalized form-domain states.
+  Extending $p$ by $v(f)=p(f-(\int f)1)$, the periodic potential form bound
+  gives a finite lower bound on this infimum. Each trial state gives a weak-star
+  continuous affine upper bound, so $G$ is weak-star upper semicontinuous.
+  For every unit $h\in X_0$, the competitors at $\rho\pm rh$ give
+  $G(p)\leq M-r|p(h)|$. Consequently $G(p)\geq G(0)$ implies
+  $\|p\|\leq (M-G(0))/r$. By Banach--Alaoglu, $G$ attains a maximum on this
+  weak-star compact ball, and this maximum is global. The extension $v$ of a
+  maximizer pairs to zero with $1$. All normalized states have density of mass
+  $N$, so restriction to $X_0$ preserves the dual objective for every potential.
+  Rearrangement at the maximum gives the stated inequality.
+\end{proof}
+
+\begin{theorem}[Ground-state ensemble realization on the ring]
+  \label{thm:ring-ground-ensemble-realization}
+  \lean{DFT.Continuum.Torus.GroundState.ring_ground_ensemble_realization, DFT.Continuum.Torus.GroundState.ring_ensemble_v_representability}
+  \leanok
+  Fix $N$, $W$ and a strictly positive mass-$N$ density $\rho\in H^1_{\rm per}$
+  as in Theorem~\ref{thm:ring-dual-attainment}. Let $v$ be any maximizer of
+  $w\mapsto E_W(w)-\langle w,\rho\rangle$. Write
+  \[
+    Q_v[\Psi]=T(\Psi)+W[\Psi]+\langle v,\rho_\Psi\rangle .
+  \]
+  There exist $m\geq1$, weights $p_1,\ldots,p_m>0$ with $\sum_i p_i=1$,
+  and normalized antisymmetric spinors $\Psi_1,\ldots,\Psi_m\in\mathcal Q_N$
+  such that
+  \[
+    Q_v[\Psi_i]=E_W(v)\quad(1\leq i\leq m),\qquad
+    \sum_{i=1}^{m}p_i\,\rho_{\Psi_i}=\rho
+       \quad\text{almost everywhere on }\mathbb T .
+  \]
+  In particular the mean-zero potential from Theorem~\ref{thm:ring-dual-attainment}
+  represents $\rho$ by a finite ensemble of ground states.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ring-dual-attainment,thm:ring-many-particle-density-form-bound}
+  For any $\varepsilon>0$, $\rho$ belongs to the closed convex hull in $H^1$ of
+  densities of states with $Q_v\le E_W(v)+\varepsilon$. Otherwise separation
+  gives a dual direction $f$ and $c>\langle f,\rho\rangle$ with
+  $\langle f,\rho_\Psi\rangle>c$ on these states. For all other states,
+  $Q_{v+tf}=(1-t)Q_v+tQ_{v+f}\ge (1-t)(E_W(v)+\varepsilon)+tE_W(v+f)$.
+  For sufficiently small $t>0$ both bounds give $E_W(v+tf)\ge E_W(v)+tc$,
+  contradicting maximality.
+
+  The infinitesimal potential bound controls kinetic energy on normalized
+  energy sublevels. Fourier compactness on the configuration torus gives a
+  strongly $L^2$-convergent subsequence of every minimizing sequence, with a
+  normalized antisymmetric limit. To identify its energy, write
+  $R[\Psi]=Q_v[\Psi]-E_W(v)\|\Psi\|_2^2$. This nonnegative quadratic form
+  satisfies the parallelogram identity. Consequently the excess of the
+  difference of two members of a minimizing sequence tends to zero. Coercivity
+  then makes the subsequence Cauchy in $H^1$. Closed Fourier Sobolev balls
+  identify the same limit in $H^1$, and the upper form bound gives zero excess
+  at the limit.
+
+  On the real null space of $R$, the unit ball has bounded kinetic energy.
+  Its $L^2$ total boundedness gives finite dimension by Riesz's theorem.
+  The spin-summed density is the diagonal of a continuous real bilinear map
+  from $L^2$ spinors to $L^1(\mathbb T)$. Ground-state densities thus lie in
+  the finite-dimensional image of the tensor square of the null space.
+  Their set is compact by the minimizing-sequence argument, so its convex
+  hull is compact by Carath\'eodory's theorem. If this hull excluded $\rho$,
+  an $L^1$ separating functional would also separate it from every ground-state
+  density. The first step supplies a minimizing sequence with pairings on the
+  target side of the separating threshold. Its ground-state limit contradicts
+  separation. The resulting finite convex combination has positive weights.
+\end{proof}
+
+\begin{theorem}[Periodic spinless Kohn--Sham uniqueness]
+  \label{thm:ring-spinless-ks-uniqueness}
+  \lean{DFT.Continuum.Torus.GroundState.spinless_ks_potential_unique, DFT.Continuum.Torus.GroundState.spinless_ks_mean_zero_unique}
+  \leanok
+  Fix $N\geq1$ and $\mathbb T=\mathbb R/\mathbb Z$ with unit Lebesgue measure.
+  Let $v,w\in (H^1(\mathbb T;\mathbb R))^*$. On normalized complex antisymmetric
+  states $\Psi\in H^1(\mathbb T^N)$ define
+  \[
+    \rho_\Psi(x)=N\int_{\mathbb T^{N-1}}|\Psi(x,X)|^2\,dX,\qquad
+    Q_v[\Psi]=\sum_{j=1}^N\|\partial_j\Psi\|_2^2+\langle v,\rho_\Psi\rangle .
+  \]
+  Suppose a finite ensemble of minimizers of $Q_v$ and a finite ensemble of
+  minimizers of $Q_w$ have the same averaged density almost everywhere. Each
+  ensemble has positive weights summing to one, and their sizes and weights
+  may differ. Then there exists $c\in\mathbb R$ such that
+  \[
+    \langle v-w,f\rangle=c\int_{\mathbb T} f(x)\,dx
+        \qquad\text{for every } f\in H^1(\mathbb T;\mathbb R).
+  \]
+  In particular, if $\langle v,1\rangle=\langle w,1\rangle=0$, then $v=w$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ring-many-particle-density-form-bound}
+  Equal averaged densities make the two ensemble variational inequalities
+  equalities. Every member of either ensemble therefore minimizes both forms.
+  At the midpoint potential, a determinant of the lowest $N$ orbitals also
+  minimizes the energy. The filling lower bound follows first on smooth
+  antisymmetric states by slicing. Symmetric Fourier truncations extend it
+  to complex $H^1$ states, with convergence of the potential pairing along
+  a subsequence. Affinity of the energy makes this determinant a minimizer
+  for both endpoint potentials.
+
+  Varying one occupied orbital at a time shows that the difference of the
+  potentials preserves the finite-dimensional occupied space. Its lowest
+  orbital can be chosen strictly positive. Division by that orbital gives
+  a continuous representative of the difference. Its values belong to the
+  finite spectrum of the induced operator on the occupied space, so
+  connectedness of the circle makes it constant. Evaluating on the constant
+  test function fixes the mean-zero gauge.
+\end{proof}
+
+This is the unit-period formulation of
+\href{https://arxiv.org/abs/2501.13513}{Corso's Theorem~2.5}.
+
+\begin{theorem}[Strict positivity of spinless ground densities]
+  \label{thm:ring-spinless-positive-density}
+  \lean{DFT.Continuum.Torus.GroundState.spinless_ground_density_positive, DFT.Continuum.Torus.GroundState.spinless_ensemble_density_positive}
+  \leanok
+  In the setting of Theorem~\ref{thm:ring-spinless-ks-uniqueness}, let
+  $\Psi$ be any normalized minimizer of $Q_v$. The continuous representative
+  of $\rho_\Psi$ satisfies $\min_{x\in\mathbb T}\rho_\Psi(x)>0$.
+  The same holds for the averaged density of every finite ground ensemble.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ring-spinless-ks-uniqueness}
+  Point evaluation $\delta_x$ is a periodic $H^{-1}$ potential. If the density
+  vanishes at $x$, adding $\delta_x$ leaves the state's energy unchanged and
+  increases every trial energy weakly. The same state therefore minimizes
+  both forms. Uniqueness would make $\delta_x$ a constant potential.
+  Evaluation on $1$ fixes that constant to one, whereas evaluation on products
+  of two orthonormal real orbitals would then give an identity matrix of
+  rank two as the outer product of their values at $x$. This rules out a
+  zero. Each finite ensemble density is continuous and positive, so it
+  attains a positive minimum on the circle.
+\end{proof}
+
+\begin{theorem}[Spinless ensemble representability]
+  \label{thm:ring-spinless-ensemble-characterization}
+  \lean{DFT.Continuum.Torus.GroundState.spinless_representable_iff, DFT.Continuum.Torus.GroundState.spinless_ensemble_characterization}
+  \leanok
+  Fix $N\geq1$. A real periodic $H^1$ function $\rho$ of integral $N$ is the
+  averaged density of a finite ensemble of normalized spinless ground states
+  of some $Q_v$, with $v\in(H^1(\mathbb T;\mathbb R))^*$, if and only if
+  $\min_{x\in\mathbb T}\rho(x)>0$. The ensemble weights are positive and sum
+  to one. There is exactly one such potential satisfying $\langle v,1\rangle=0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ring-spinless-positive-density,thm:ring-ground-ensemble-realization,thm:ring-spinless-ks-uniqueness}
+  The trial-state, dual-attainment and finite-ensemble arguments hold for
+  any finite nonempty set of spin labels of the form $\{0,\ldots,s\}$.
+  With one label and zero interaction, the normalized form domain is
+  equivalent to the scalar antisymmetric domain. This identification preserves
+  both the Sobolev density and the kinetic energy, hence the two variational
+  ground energies agree for every potential. Applying dual attainment and
+  ensemble realization in this sector gives a mean-zero representing
+  potential at every positive density of the prescribed mass. Strict
+  positivity gives necessity, and potential uniqueness fixes the gauge.
+\end{proof}
+
+\begin{theorem}[Fixed-mass derivative of the spinless kinetic functional]
+  \label{thm:ring-spinless-kinetic-derivative}
+  \lean{DFT.Continuum.Torus.GroundState.spinless_kinetic_derivative}
+  \leanok
+  Write $E_N(v)=\inf_\Psi Q_v[\Psi]$ over normalized spinless states and set
+  $T_s(\rho)=\sup_{v\in(H^1(\mathbb T;\mathbb R))^*}
+  \bigl(E_N(v)-\langle v,\rho\rangle\bigr)$.
+  Let $\rho$ be a strictly positive real periodic $H^1$ density of integral
+  $N\geq1$, and $v_s$ its mean-zero representing potential. For every real
+  periodic $h\in H^1$ with $\int_{\mathbb T}h=0$, the function
+  $t\mapsto T_s(\rho+t h)$ is finite near zero and
+  \[
+    \left.\frac{d}{dt}T_s(\rho+t h)\right|_{t=0}=-\langle v_s,h\rangle .
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm:ring-spinless-ensemble-characterization}
+  For small $t$, the density $\rho+t h$ stays strictly positive and has
+  mass $N$. Choose its mean-zero maximizing potential $v_t$.
+  Local trial states with uniformly bounded kinetic energy give a common
+  dual norm bound for all these potentials. Every sequence $t_k\to0$ admits
+  a weak-$*$ convergent subsequence of potentials. Testing the maximizing
+  inequalities on each normalized state shows that the limit maximizes at
+  $\rho$. It has mean zero, so ensemble realization and uniqueness identify
+  it with $v_s$. In particular $\langle v_t,h\rangle\to\langle v_s,h\rangle$.
+  Both suprema are attained and finite. Testing each against the other's
+  maximizer gives
+  \[
+    -t\langle v_s,h\rangle\le T_s(\rho+t h)-T_s(\rho)
+      \le -t\langle v_t,h\rangle ,
+  \]
+  which yields the derivative from both sides.
+\end{proof}

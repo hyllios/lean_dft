@@ -204,6 +204,8 @@ import QM.ManyBody.Torus.Position.SobolevTime
 import QM.ManyBody.Torus.Position.Solution
 import QM.ManyBody.Torus.Position.SpinMarginal
 import QM.ManyBody.Torus.Position.Vee
+import QM.ManyBody.Torus.Ring.DensityIncrements
+import QM.ManyBody.Torus.Ring.DensityPairing
 import QM.ManyBody.Torus.Ring.DiscreteKinetic
 import QM.ManyBody.Torus.Ring.Flux
 import QM.ManyBody.Torus.Ring.Gauge
@@ -214,6 +216,8 @@ import QM.ManyBody.Torus.Ring.GaugeSobolev
 import QM.ManyBody.Torus.Ring.GaugeTime
 import QM.ManyBody.Torus.Ring.HeatTraceLimit
 import QM.ManyBody.Torus.Ring.MagneticForm
+import QM.ManyBody.Torus.Ring.OrbitalProducts
+import QM.ManyBody.Torus.Ring.SlaterForm
 import QM.ManyBody.Torus.Ring.Thermal
 import QM.ManyBody.Torus.Ring.Translation
 import QM.ManyBody.Torus.SobolevRealExp
