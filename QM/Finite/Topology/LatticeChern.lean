@@ -68,7 +68,8 @@ theorem latticeChernNumber_integral (u : K → Matrix a n ℂ) (x y : K)
     Complex.I_ne_zero
 
 omit [Fintype K] in
-private theorem overlapLink_gauge (u : K → Matrix a n ℂ) (g : K → unitaryGroup n ℂ) (e k : K) :
+/-- A change of frame multiplies a link by determinant factors at its two endpoints. -/
+theorem overlapLink_gauge (u : K → Matrix a n ℂ) (g : K → unitaryGroup n ℂ) (e k : K) :
     overlapLink (fun k => u k * (g k).val) e k =
       (g k).val.det⁻¹ * overlapLink u e k * (g (k + e)).val.det := by
   have h := congrArg Matrix.det (g k).property.1
@@ -98,21 +99,28 @@ theorem latticeChernNumber_gauge (u : K → Matrix a n ℂ) (g : K → unitaryGr
       (inv_ne_zero (hn k)) (hn _)), chernPlaquette,
     mul_comm (overlapLink u y k)]
 
-/-- Orthonormal frames of the same family of occupied projectors give the same number. -/
-theorem latticeChernNumber_eq_of_projector_eq (u v : K → Matrix a n ℂ)
+/-- Orthonormal frames of the same projectors differ by a sitewise unitary change of frame. -/
+theorem exists_unitary_frame_change {ι : Type*} (u v : ι → Matrix a n ℂ)
     (hu : ∀ k, (u k)ᴴ * u k = 1) (hv : ∀ k, (v k)ᴴ * v k = 1)
-    (hP : ∀ k, u k * (u k)ᴴ = v k * (v k)ᴴ) (x y : K) :
-    latticeChernNumber u x y = latticeChernNumber v x y := by
-  have huv (k : K) : u k * ((u k)ᴴ * v k) = v k := by
+    (hP : ∀ k, u k * (u k)ᴴ = v k * (v k)ᴴ) :
+    ∃ g : ι → unitaryGroup n ℂ, (fun k => u k * (g k).val) = v := by
+  have huv (k : ι) : u k * ((u k)ᴴ * v k) = v k := by
     rw [← Matrix.mul_assoc, hP, Matrix.mul_assoc, hv, Matrix.mul_one]
-  let g (k : K) : unitaryGroup n ℂ := ⟨(u k)ᴴ * v k, (by
+  let g (k : ι) : unitaryGroup n ℂ := ⟨(u k)ᴴ * v k, (by
     constructor
     · rw [star_eq_conjTranspose, conjTranspose_mul, conjTranspose_conjTranspose,
         Matrix.mul_assoc, huv, hv]
     · rw [star_eq_conjTranspose, conjTranspose_mul, conjTranspose_conjTranspose,
         Matrix.mul_assoc, ← Matrix.mul_assoc (v k), ← hP, Matrix.mul_assoc, hu,
         Matrix.mul_one, hu])⟩
-  have he : (fun k => u k * (g k).val) = v := funext huv
+  exact ⟨g, funext huv⟩
+
+/-- Orthonormal frames of the same family of occupied projectors give the same number. -/
+theorem latticeChernNumber_eq_of_projector_eq (u v : K → Matrix a n ℂ)
+    (hu : ∀ k, (u k)ᴴ * u k = 1) (hv : ∀ k, (v k)ᴴ * v k = 1)
+    (hP : ∀ k, u k * (u k)ᴴ = v k * (v k)ᴴ) (x y : K) :
+    latticeChernNumber u x y = latticeChernNumber v x y := by
+  obtain ⟨g, he⟩ := exists_unitary_frame_change u v hu hv hP
   rw [← latticeChernNumber_gauge u g x y, he]
 
 end QM.Finite

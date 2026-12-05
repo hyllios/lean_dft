@@ -1,7 +1,11 @@
 # Proposal: exact constraints of density-functional theory (I1–I5)
 
-**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
-(AGENTS §4).
+**Status.** Proposed on 2026-12-04. Miguel approved I2 on 2026-12-05.
+Its [proof](../../DFT/Lattice/KohnSham/AdiabaticConnection.lean) covers arbitrary minimizing ensembles.
+Miguel approved the Janak occupation derivative of I1 on 2026-12-05.
+The [Lean proof](../../DFT/Lattice/KohnSham/Janak.lean) covers complex orbitals that relax along a differentiable
+path and only assumes the eigenvalue equations at the evaluation point. The gap decomposition in I1 and I3–I5
+remain drafts (AGENTS §4).
 
 Modern functionals such as SCAN are built from exact constraints. The repository already has the lattice machinery
 they rest on, including the adiabatic connection, Hartree subtraction and fractional particle number (D1), and the

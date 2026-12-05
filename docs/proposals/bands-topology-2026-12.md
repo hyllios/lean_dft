@@ -6,7 +6,14 @@ J1 uses the characters of any finite abelian group of cells, with the explicit k
 J1 the Bloch matrix is `Σ_R e^{ik·R} H_{0R}` for Bloch waves `e^{ik·R}`. In J2 the spectral bound `‖H‖ ≤ K` is stated
 for the eigenvalues, the distance is any function vanishing on the diagonal with the triangle inequality, and the proof
 uses a polynomial approximation in place of Combes–Thomas. Miguel approved J3 on 2026-12-05. The [Lean proof](../../QM/Finite/Topology/LatticeChern.lean)
-works on any finite abelian grid with two chosen steps. J4 remains a draft (AGENTS §4).
+works on any finite abelian grid with two chosen steps. Miguel approved the frame-independence milestone of J4
+on 2026-12-05. On a cyclic chain with nonzero neighboring overlaps, the full overlap product is gauge invariant,
+so both frames give exactly the same principal phase. Miguel approved the Wannier-centre identity on the same
+date, with centres defined modulo a unit cell from the eigenvalue phases of one complete circuit of the
+projected position shift. The approved SSH theorem completes J4 on even grids with distinct positive hoppings
+and nonzero neighboring overlaps. The two hopping regimes have lower-band phase zero and π modulo 2π.
+[SSH chain](../../QM/Finite/Topology/SSH.lean)
+[Discrete Berry phase](../../QM/Finite/Topology/DiscreteBerryPhase.lean) · [Wannier-centre proof](../../QM/Finite/Topology/WannierCentre.lean)
 
 The repository has periodic continuum systems (unit tori) but no band theory. These items use finite periodic lattices
 (tight binding with `m` orbitals per cell on `(ℤ/L)ᵈ`), which keeps everything finite-dimensional. Home folder

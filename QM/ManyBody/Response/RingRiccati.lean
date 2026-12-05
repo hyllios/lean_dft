@@ -6,10 +6,11 @@ Authors: Miguel A. L. Marques
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import Mathlib.Data.Matrix.Block
 import Mathlib.Tactic.NoncommRing
 
 /-!
-# The random-phase approximation as ring coupled cluster
+# Stable random-phase approximation, ring coupled cluster, and Casida’s equation
 
 Let `A` and `B` be real symmetric matrices with `A + B ≻ 0` and `A - B ≻ 0` (a stable RPA
 problem). With `S = A - B` and `J = S^{1/2}`, the RPA excitation energies `Ω_k` are the
@@ -28,6 +29,8 @@ positive definite matrices.
 ## Main results
 
 * `existsUnique_ringRiccati`: existence and uniqueness of the stabilizing symmetric solution.
+* `casida_eigenspaces` and `casida_frequencies` give the amplitude correspondence and
+  equality of eigenspace dimensions.
 * `ringCCD_energy`: the energy identity `½ tr(B T) = ½ (tr N - tr A)`.
 -/
 
@@ -309,5 +312,161 @@ theorem ringCCD_energy (hA : A.IsSymm) (hB : B.IsSymm) (hP : (A + B).PosDef)
   obtain rfl := ringRiccati_unique hA hB hP hS hT hTT hR hT₀s hT₀T hR₀
   rw [← htr, trace_add]
   ring
+
+section Casida
+
+open Module.End
+
+/-- The real RPA matrix acting on the excitation and de-excitation amplitudes. -/
+def rpaMatrix (A B : Matrix m m ℝ) : Matrix (m ⊕ m) (m ⊕ m) ℝ :=
+  fromBlocks A B (-B) (-A)
+
+/-- The Casida matrix, whose eigenvalues are squared excitation frequencies. -/
+noncomputable def casidaMatrix (A B : Matrix m m ℝ) : Matrix m m ℝ :=
+  CFC.sqrt (A - B) * (A + B) * CFC.sqrt (A - B)
+
+/-- Stability makes the Casida matrix positive definite and hence real symmetric. -/
+theorem casidaMatrix_posDef (hP : (A + B).PosDef) (hS : (A - B).PosDef) :
+    (casidaMatrix A B).PosDef := by
+  obtain ⟨hJ, hJs, _⟩ := sqrt_spec hS
+  simpa only [casidaMatrix, hJs.eq] using posDef_of_unit_congr hP hJ.isUnit
+
+section Amplitudes
+
+omit [Fintype m] [DecidableEq m]
+
+private def ampSum (v : m ⊕ m → ℝ) := v ∘ Sum.inl + v ∘ Sum.inr
+private def ampDiff (v : m ⊕ m → ℝ) := v ∘ Sum.inl - v ∘ Sum.inr
+
+private noncomputable def amplitudes (p d : m → ℝ) : m ⊕ m → ℝ :=
+  Sum.elim (fun i => (p i + d i) / 2) (fun i => (p i - d i) / 2)
+
+private lemma sum_amplitudes (p d : m → ℝ) : ampSum (amplitudes p d) = p := by
+  funext i
+  change (p i + d i) / 2 + (p i - d i) / 2 = p i
+  ring
+
+private lemma diff_amplitudes (p d : m → ℝ) : ampDiff (amplitudes p d) = d := by
+  funext i
+  change (p i + d i) / 2 - (p i - d i) / 2 = d i
+  ring
+
+private lemma amplitudes_sum_diff (v : m ⊕ m → ℝ) : amplitudes (ampSum v) (ampDiff v) = v := by
+  funext i
+  cases i with
+  | inl i => change ((v (.inl i) + v (.inr i)) + (v (.inl i) - v (.inr i))) / 2 = _; ring
+  | inr i => change ((v (.inl i) + v (.inr i)) - (v (.inl i) - v (.inr i))) / 2 = _; ring
+
+end Amplitudes
+
+omit [DecidableEq m] in
+/-- Adding and subtracting the two block equations gives the coupled sum/difference system. -/
+private lemma mem_rpa_iff {ω : ℝ} {v : m ⊕ m → ℝ} :
+    v ∈ eigenspace (rpaMatrix A B).mulVecLin ω ↔
+      (A + B) *ᵥ ampSum v = ω • ampDiff v ∧ (A - B) *ᵥ ampDiff v = ω • ampSum v := by
+  rw [mem_eigenspace_iff, mulVecLin_apply, rpaMatrix, fromBlocks_mulVec]
+  simp only [neg_mulVec, ampSum, ampDiff, add_mulVec, sub_mulVec, mulVec_add, mulVec_sub]
+  constructor
+  · intro h
+    constructor <;> funext i
+    all_goals
+      have hx := congrFun h (Sum.inl i)
+      have hy := congrFun h (Sum.inr i)
+      simp only [Sum.elim_inl, Sum.elim_inr, Pi.add_apply, Pi.neg_apply, Pi.sub_apply,
+        Pi.smul_apply, smul_eq_mul, Function.comp_apply, mul_add, mul_sub] at hx hy ⊢
+      linarith only [hx, hy]
+  · rintro ⟨hp, hd⟩
+    funext j
+    cases j with
+    | inl i | inr i =>
+      have hp' := congrFun hp i
+      have hd' := congrFun hd i
+      simp only [Sum.elim_inl, Sum.elim_inr, Pi.add_apply, Pi.neg_apply, Pi.sub_apply,
+        Pi.smul_apply, smul_eq_mul, Function.comp_apply, mul_add, mul_sub] at hp' hd' ⊢
+      linarith only [hp', hd']
+
+/-- Casida's reduction as a linear isomorphism of eigenspaces, with its forward coordinate
+and the sum and difference of the recovered amplitudes specified explicitly. -/
+theorem casida_eigenspaces (hS : (A - B).PosDef) {ω : ℝ} (_hω : 0 < ω) :
+    ∃ e : eigenspace (rpaMatrix A B).mulVecLin ω ≃ₗ[ℝ]
+        eigenspace (casidaMatrix A B).mulVecLin (ω ^ 2),
+      (∀ v, (e v).val = (CFC.sqrt (A - B))⁻¹ *ᵥ (v.val ∘ Sum.inl + v.val ∘ Sum.inr)) ∧
+      ∀ q, (e.symm q).val ∘ Sum.inl + (e.symm q).val ∘ Sum.inr = CFC.sqrt (A - B) *ᵥ q.val ∧
+        (e.symm q).val ∘ Sum.inl - (e.symm q).val ∘ Sum.inr =
+          ω • ((CFC.sqrt (A - B))⁻¹ *ᵥ q.val) := by
+  let J := CFC.sqrt (A - B)
+  obtain ⟨hJ, _, hsq⟩ := sqrt_spec hS
+  change J * J = A - B at hsq
+  have hdet : IsUnit J.det := (isUnit_iff_isUnit_det J).mp hJ.isUnit
+  have cancel (v : m → ℝ) : J *ᵥ (J⁻¹ *ᵥ v) = v := by
+    rw [mulVec_mulVec, mul_nonsing_inv _ hdet, one_mulVec]
+  have cancel' (v : m → ℝ) : J⁻¹ *ᵥ (J *ᵥ v) = v := by
+    rw [mulVec_mulVec, nonsing_inv_mul _ hdet, one_mulVec]
+  let R := eigenspace (rpaMatrix A B).mulVecLin ω
+  let C := eigenspace (casidaMatrix A B).mulVecLin (ω ^ 2)
+  have diff_eq (v : R) : J *ᵥ ampDiff v.val = ω • (J⁻¹ *ᵥ ampSum v.val) := by
+    have hd := (mem_rpa_iff.mp v.property).2
+    rw [← hsq, ← mulVec_mulVec] at hd
+    simpa only [cancel', mulVec_smul] using congrArg (J⁻¹ *ᵥ ·) hd
+  let forward (v : R) : C := ⟨J⁻¹ *ᵥ ampSum v.val, by
+    apply mem_eigenspace_iff.mpr
+    change (J * (A + B) * J) *ᵥ _ = _
+    rw [← mulVec_mulVec, cancel, ← mulVec_mulVec, (mem_rpa_iff.mp v.property).1,
+      mulVec_smul, diff_eq, smul_smul, sq]⟩
+  let backward (q : C) : R := ⟨amplitudes (J *ᵥ q.val) (ω • (J⁻¹ *ᵥ q.val)), by
+    apply mem_rpa_iff.mpr
+    rw [sum_amplitudes, diff_amplitudes]
+    have hq := mem_eigenspace_iff.mp q.property
+    change (J * (A + B) * J) *ᵥ q.val = ω ^ 2 • q.val at hq
+    rw [← mulVec_mulVec, ← mulVec_mulVec] at hq
+    constructor
+    · simpa only [cancel', mulVec_smul, smul_smul, sq] using congrArg (J⁻¹ *ᵥ ·) hq
+    · rw [mulVec_smul, ← hsq, ← mulVec_mulVec, cancel]⟩
+  let e : R ≃ₗ[ℝ] C :=
+    { toFun := forward
+      invFun := backward
+      left_inv := by
+        intro v
+        apply Subtype.ext
+        change amplitudes (J *ᵥ (J⁻¹ *ᵥ ampSum v.val)) (ω • (J⁻¹ *ᵥ (J⁻¹ *ᵥ ampSum v.val))) = _
+        rw [cancel, ← mulVec_smul, ← diff_eq, cancel', amplitudes_sum_diff]
+      right_inv := by
+        intro q
+        apply Subtype.ext
+        change J⁻¹ *ᵥ ampSum (amplitudes _ _) = q.val
+        rw [sum_amplitudes, cancel']
+      map_add' := by
+        intro u v
+        apply Subtype.ext
+        change J⁻¹ *ᵥ ampSum (u.val + v.val) = J⁻¹ *ᵥ ampSum u.val + J⁻¹ *ᵥ ampSum v.val
+        rw [← mulVec_add]
+        congr 1
+        funext i
+        simp only [ampSum, Pi.add_apply, Function.comp_apply]
+        abel
+      map_smul' := by
+        intro c v
+        apply Subtype.ext
+        change J⁻¹ *ᵥ ampSum (c • v.val) = c • (J⁻¹ *ᵥ ampSum v.val)
+        rw [← mulVec_smul]
+        congr 1
+        funext i
+        exact (mul_add c _ _).symm }
+  exact ⟨e, fun _ => rfl, fun q => ⟨sum_amplitudes _ _, diff_amplitudes _ _⟩⟩
+
+/-- Positive RPA frequencies correspond to squared Casida eigenvalues, with equal
+geometric multiplicities even when the frequency is degenerate. -/
+theorem casida_frequencies (hS : (A - B).PosDef) {ω : ℝ} (hω : 0 < ω) :
+    (HasEigenvalue (rpaMatrix A B).mulVecLin ω ↔
+      HasEigenvalue (casidaMatrix A B).mulVecLin (ω ^ 2)) ∧
+    Module.finrank ℝ (eigenspace (rpaMatrix A B).mulVecLin ω) =
+      Module.finrank ℝ (eigenspace (casidaMatrix A B).mulVecLin (ω ^ 2)) := by
+  obtain ⟨e, _, _⟩ := casida_eigenspaces hS hω
+  refine ⟨?_, e.finrank_eq⟩
+  rw [hasEigenvalue_iff, hasEigenvalue_iff, ← Submodule.nontrivial_iff_ne_bot,
+    ← Submodule.nontrivial_iff_ne_bot, ← Module.finrank_pos_iff (R := ℝ),
+    ← Module.finrank_pos_iff (R := ℝ), e.finrank_eq]
+
+end Casida
 
 end QM.ManyBody

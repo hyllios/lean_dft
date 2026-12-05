@@ -541,6 +541,137 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
   is unitary and $u_k g_k=v_k$.
 \end{proof}
 
+\begin{theorem}[Discrete Berry phase on a periodic chain]\label{thm:discrete-berry-phase}
+  \lean{QM.Finite.berryOverlapProduct, QM.Finite.discreteBerryPhase,
+    QM.Finite.berryOverlapProduct_gauge, QM.Finite.discreteBerryPhase_eq_of_projector_eq}\leanok
+  Let $L>0$. At each $k\in\mathbb Z/L\mathbb Z$, let $u_k$ and $v_k$ be orthonormal
+  frames for the same occupied projector. If every $\det(u_k^\dagger u_{k+1})$ is
+  nonzero, the same holds for $v$. Both frames give the same discrete Berry phase
+  \[
+    \phi=-\arg\prod_{k\in\mathbb Z/L\mathbb Z}\det(u_k^\dagger u_{k+1}),
+  \]
+  with the principal argument.
+\end{theorem}
+\begin{proof}\leanok
+  Write $v_k=u_k g_k$ with $g_k$ unitary. Each overlap determinant acquires the
+  nonzero factor $\det(g_k)^{-1}\det(g_{k+1})$. Translation by one permutes the
+  grid, so their product is one. The two complex products agree before taking the argument.
+\end{proof}
+
+\begin{theorem}[Wannier centres on the cyclic chain]\label{thm:wannier-centres}
+  \lean{QM.Finite.dft_positionPhase, QM.Finite.projectedPositionShift,
+    QM.Finite.wannierTransport, QM.Finite.projectedPositionShift_circuit,
+    QM.Finite.det_wannierTransport_circuit, QM.Finite.wannierCentre_phase_sum}\leanok
+  For the frames of Theorem~\ref{thm:discrete-berry-phase}, let $P(k)=u_k u_k^\dagger$.
+  In units of one cell, multiplication by $e^{2\pi i X/L}$ advances momentum by one
+  grid point. After $L$ applications of $P e^{2\pi i X/L} P$, each occupied fibre
+  returns to itself. For any starting fibre $k$, let $W_k$ denote its return matrix.
+  If the neighboring overlap determinants are nonzero, the sum of the arguments of
+  the eigenvalues of $W_k$, counted with algebraic multiplicity, equals the discrete
+  Berry phase modulo $2\pi$. Each argument divided by $2\pi$ gives a Wannier centre
+  modulo one cell.
+\end{theorem}
+\begin{proof}\leanok
+  Multiplication by the position phase replaces $k$ by $k-1$ in the Fourier
+  coefficient. On a vector $u_j c$ in the occupied space at $j$, the next projection
+  gives $u_{j+1}(u_{j+1}^\dagger u_j)c$. Iteration gives $W_k$ as the ordered
+  product of these overlap matrices. Its determinant is the complex conjugate of
+  the Berry overlap product, since a circuit visits each link once with the
+  reversed overlap orientation. This determinant is nonzero and is the product
+  of the eigenvalues with multiplicity. Taking arguments modulo $2\pi$ gives the claim.
+\end{proof}
+
+\begin{theorem}[SSH lower-band polarization]\label{thm:ssh-berry-phase}
+  \lean{QM.Finite.sshHopping, QM.Finite.sshHamiltonian, QM.Finite.ssh_spectrum,
+    QM.Finite.sshFrame, QM.Finite.sshFrame_lowerBand, QM.Finite.ssh_berryPhase,
+    QM.Finite.ssh_berryPhase_of_projector_eq}\leanok
+  On an even cyclic momentum grid, put $z_k=t_1+t_2 e^{2\pi i k/L}$.
+  Let $t_1,t_2>0$ be distinct and take the lower band of the Bloch Hamiltonian
+  with diagonal zero and lower-left entry $z_k$. Suppose consecutive occupied
+  frames have nonzero overlap. The discrete Berry phase modulo $2\pi$ is zero
+  for $t_1>t_2$ and $\pi$ for $t_2>t_1$.
+\end{theorem}
+\begin{proof}\leanok
+  Put $q_k=z_k/|z_k|$. The two energies are $\pm |z_k|$, and a normalized lower-band
+  frame is $(1,-q_k)^{\mathsf T}/\sqrt{2}$. Its link is
+  $\ell_k=(1+\overline{q_k}q_{k+1})/2$. Since $q_{-k}=\overline{q_k}$,
+  reflection gives $\ell_{-k-1}=\ell_k$. The full product is therefore $b^2$,
+  where $b$ is the product over the first half of the grid.
+  Multiplying $\ell_k q_k=\overline{\ell_k}q_{k+1}$ along this half gives
+  $b q_0=\overline{b}q_{L/2}$. Here $q_0=1$ and
+  $q_{L/2}=\operatorname{sgn}(t_1-t_2)$, so $b^2=|b|^2\operatorname{sgn}(t_1-t_2)$.
+  Taking the negative argument modulo $2\pi$ gives the two phases. Frame independence
+  follows from Theorem~\ref{thm:discrete-berry-phase}.
+\end{proof}
+
+\begin{theorem}[Real two-level conical intersection]
+  \label{thm:real-two-level-cone}
+  \lean{QM.Finite.eq_twoLevel_of_isSymm, QM.Finite.twoLevel_spectrum, QM.Finite.twoLevel_crossing_iff,
+    QM.Finite.circleEigenvector_spec, QM.Finite.twoLevel_eigenvector_sign}
+  \leanok
+  A real symmetric two-level Hamiltonian
+  \[
+    H(a,x,y)=\begin{pmatrix}a+x&y\\y&a-x\end{pmatrix}
+  \]
+  has eigenvalues $a\pm\sqrt{x^2+y^2}$. The levels coincide exactly when
+  $x=y=0$. Along $H(0,\cos t,\sin t)$ for $0\le t\le 2\pi$, the upper
+  eigenline admits a continuous real unit eigenvector, and every such
+  choice satisfies $u(2\pi)=-u(0)$.
+\end{theorem}
+\begin{proof}\leanok
+  The characteristic polynomial is $(E-a)^2-x^2-y^2$.
+  On the circle put $v(t)=(\cos(t/2),\sin(t/2))$. The double-angle formulas
+  give $H=2vv^{\mathsf T}-I$, so $v$ is a real unit upper eigenvector.
+  Every other continuous real unit upper eigenvector has the form $u=s v$,
+  where $s=v^{\mathsf T}u$ is continuous and takes values in $\{-1,1\}$.
+  The interval is connected, so $s$ is constant. Since $v(2\pi)=-v(0)$,
+  the same endpoint relation holds for $u$.
+\end{proof}
+
+\begin{theorem}[Ritz and residual eigenvalue bounds]
+  \label{thm:finite-ritz-residual}
+  \lean{QM.Finite.Galerkin.ritz_interlacing, QM.Finite.Galerkin.ground_ritz_error,
+    QM.Finite.Galerkin.temple, QM.Finite.Galerkin.kato_temple}\leanok
+  Let $H$ be a Hermitian operator on a nonzero finite-dimensional complex Hilbert space.
+  Write $\lambda_k$ for its eigenvalues in increasing order with multiplicity and
+  $\theta_k(V)$ for the eigenvalues of its orthogonal compression to a trial space $V$,
+  in the same order. For $V_1\subseteq V_2$ and $1\le k\le\dim V_1$,
+  \[
+    \lambda_k\le\theta_k(V_2)\le\theta_k(V_1).
+  \]
+  If $\psi$ is a normalized ground eigenvector and $V$ is nonzero, then
+  \[
+    0\le\theta_1(V)-\lambda_1
+      \le(\lambda_{\max}-\lambda_1)\operatorname{dist}(\psi,V)^2 .
+  \]
+  For a unit trial vector $u$, put $\mu=\langle u,Hu\rangle$ and
+  $s^2=\|Hu-\mu u\|^2$. If $\mu<b$ and every eigenvalue strictly above
+  $\lambda_1$ is at least $b$, Temple's bound is
+  $\mu-s^2/(b-\mu)\le\lambda_1\le\mu$.
+  If $a<\mu<b$ and $\lambda$ is the only distinct eigenvalue in $(a,b)$,
+  the two-sided Kato--Temple enclosure is
+  \[
+    \mu-\frac{s^2}{b-\mu}\le\lambda\le\mu+\frac{s^2}{\mu-a}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  In the span of the first $k$ smaller-space eigenvectors, choose a nonzero
+  vector orthogonal to the first $k-1$ larger-space eigenvectors. Its Rayleigh
+  quotient lies between the two $k$th levels, since compression preserves
+  the quadratic form. The same argument applies with the full space.
+
+  For the ground-state bound put $p=P_V\psi$ and $t=\|p\|^2$.
+  The vector $p-t\psi$ has squared norm $t(1-t)$ and the same quadratic form
+  for $H-\lambda_1 I$ as $p$. Bounding this form by the spectral spread
+  gives the result for $t>0$, since $1-t=\operatorname{dist}(\psi,V)^2$.
+  When $t=0$ the spectral spread already bounds the full error.
+
+  Finally, the expectation of $(H-cI)(H-dI)$ in $u$ equals
+  $s^2+(\mu-c)(\mu-d)$. For Temple's bound take $(c,d)=(\lambda_1,b)$.
+  For the two-sided enclosure use $(\lambda,b)$ and $(a,\lambda)$.
+  Each polynomial is nonnegative on the spectrum by the respective gap hypothesis.
+\end{proof}
+
 \begin{theorem}[Kramers degeneracy]\label{thm:kramers}
   \lean{QM.Finite.kramers_even_finrank, QM.Finite.spinTimeReversal,
     QM.Finite.spinTimeReversal_sq, QM.Finite.kramers_odd_spins}\leanok

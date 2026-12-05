@@ -1,7 +1,9 @@
 # Proposal: numerical analysis of electronic structure (N1–N3)
 
-**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
-(AGENTS §4).
+**Status.** Proposed on 2026-12-04. Miguel approved N2 on 2026-12-05.
+The [Ritz monotonicity](../../QM/Finite/Galerkin/Ritz.lean), [quadratic ground-energy error](../../QM/Finite/Galerkin/GroundError.lean),
+and [Temple and Kato–Temple enclosures](../../QM/Finite/Galerkin/Residual.lean) cover finite Hermitian Hamiltonians.
+N1 and N3 await approval (AGENTS §4).
 
 Formal results about the algorithms that electronic-structure codes run are rare. These items bring the repository
 closer to code developers. N1–N2 are finite-dimensional (`QM/ManyBody/SCF` and `QM/Finite/Galerkin`, both new). N3 uses
@@ -25,9 +27,9 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
   points are Hartree–Fock critical points. The aufbau and no-unfilled-shell results of B3 supply the projector step.
 - **N2 · Galerkin bounds.** For a Hermitian `H` on a finite-dimensional space and subspaces `V₁ ⊆ V₂`, the `k`th Ritz
   value on `V₂` is at most the one on `V₁` and at least the `k`th eigenvalue (Cauchy interlacing, of which the Jacobi
-  case is in `ForMathlib/LinearAlgebra/Matrix/Jacobi.lean`). If `ψ` is a normalized eigenvector with eigenvalue `λ`
-  and `V` a subspace, the Ritz value `λ_V` satisfies `0 ≤ λ_V - λ ≤ C dist(ψ, V)²`, with `C` explicit in the spread of
-  the spectrum. Temple's inequality gives the certified lower bound `λ₁ ≥ ⟨H⟩ - (⟨H²⟩ - ⟨H⟩²)/(λ₂' - ⟨H⟩)` for any
+  case is in `ForMathlib/LinearAlgebra/Matrix/Jacobi.lean`). If `ψ` is a normalized ground eigenvector with energy `λ₁`
+  and `V` is nonzero, its lowest Ritz value satisfies `0 ≤ λ_V - λ₁ ≤ (λ_max - λ₁) dist(ψ, V)²`.
+  Temple's inequality gives the certified lower bound `λ₁ ≥ ⟨H⟩ - (⟨H²⟩ - ⟨H⟩²)/(λ₂' - ⟨H⟩)` for any
   `λ₂'` with `⟨H⟩ < λ₂' ≤ λ₂`. Kato's bound gives the corresponding two-sided enclosure.
 - **N3 ★ · Cusp and basis convergence.** On a periodic cell with one nucleus, a density of the form
   `ρ(r) = ρ(0)(1 - 2Z|r|) + O(|r|²)` near the nucleus, smooth elsewhere, has Fourier coefficients with

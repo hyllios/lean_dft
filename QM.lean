@@ -20,8 +20,13 @@ import QM.Basic
 import QM.Finite.Adiabatic
 import QM.Finite.Bands.Bloch
 import QM.Finite.Bands.Nearsightedness
+import QM.Finite.ConicalIntersection
 import QM.Finite.Evolution
 import QM.Finite.FluctuationDissipation
+import QM.Finite.Galerkin.GroundError
+import QM.Finite.Galerkin.Residual
+import QM.Finite.Galerkin.Ritz
+import QM.Finite.Galerkin.Spectral
 import QM.Finite.Gibbs
 import QM.Finite.GibbsVariational
 import QM.Finite.GroundState
@@ -38,7 +43,10 @@ import QM.Finite.Riesz
 import QM.Finite.Schmidt
 import QM.Finite.States
 import QM.Finite.ThermalSpectrum
+import QM.Finite.Topology.DiscreteBerryPhase
 import QM.Finite.Topology.LatticeChern
+import QM.Finite.Topology.SSH
+import QM.Finite.Topology.WannierCentre
 import QM.Green.Explicit
 import QM.Green.FixedInteraction
 import QM.Green.Free
@@ -107,6 +115,10 @@ import QM.ManyBody.Klyachko.TwoFermionMultiplicity
 import QM.ManyBody.Klyachko.TwoFermionNecessity
 import QM.ManyBody.Klyachko.TwoFermions
 import QM.ManyBody.Koopmans
+import QM.ManyBody.Lattice.Heisenberg
+import QM.ManyBody.Lattice.Marshall
+import QM.ManyBody.Lattice.MarshallGround
+import QM.ManyBody.Lattice.SpinExchange
 import QM.ManyBody.ModeRotation
 import QM.ManyBody.NaturalOrbitals
 import QM.ManyBody.Number

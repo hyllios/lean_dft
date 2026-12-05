@@ -61,6 +61,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.KohnSham.deriv_lieb_coupling_eq_trv` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
 | `DFT.Lattice.KohnSham.integral_deriv_lieb_coupling` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
 | `DFT.Lattice.KohnSham.integral_trv_lieb_coupling` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
+| `DFT.Lattice.KohnSham.correlation_energy_signs` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
+| `DFT.Lattice.KohnSham.hasDerivAt_fractionalOrbitalEnergy` | [DFT/Lattice/KohnSham/Janak.lean](../DFT/Lattice/KohnSham/Janak.lean) |
+| `DFT.Lattice.KohnSham.janak_occupation_derivative` | [DFT/Lattice/KohnSham/Janak.lean](../DFT/Lattice/KohnSham/Janak.lean) |
 | `DFT.Lattice.KohnSham.xcEnergy_eq_integral_covariance` | [DFT/Lattice/KohnSham/Hartree.lean](../DFT/Lattice/KohnSham/Hartree.lean) |
 | `DFT.Lattice.KohnSham.exists_two_sector_minimizer` | [DFT/Lattice/KohnSham/FractionalNumber.lean](../DFT/Lattice/KohnSham/FractionalNumber.lean) |
 | `DFT.Lattice.KohnSham.numberEnsembleEnergy_lowerConvexEnvelope` | [DFT/Lattice/KohnSham/FractionalNumber.lean](../DFT/Lattice/KohnSham/FractionalNumber.lean) |
@@ -174,6 +177,13 @@ The declarations listed here are the main results of the repository. The [contri
 | Declaration | Source file |
 |---|---|
 | `QM.Finite.kramers_even_finrank` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
+| `QM.Finite.twoLevel_spectrum` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.Galerkin.ritz_interlacing` | [QM/Finite/Galerkin/Ritz.lean](../QM/Finite/Galerkin/Ritz.lean) |
+| `QM.Finite.Galerkin.ground_ritz_error` | [QM/Finite/Galerkin/GroundError.lean](../QM/Finite/Galerkin/GroundError.lean) |
+| `QM.Finite.Galerkin.temple` | [QM/Finite/Galerkin/Residual.lean](../QM/Finite/Galerkin/Residual.lean) |
+| `QM.Finite.Galerkin.kato_temple` | [QM/Finite/Galerkin/Residual.lean](../QM/Finite/Galerkin/Residual.lean) |
+| `QM.Finite.twoLevel_crossing_iff` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.twoLevel_eigenvector_sign` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
 | `QM.Finite.spinTimeReversal_sq` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.kramers_odd_spins` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.mul_blochMatrix` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
@@ -188,6 +198,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.latticeChernNumber_integral` | [QM/Finite/Topology/LatticeChern.lean](../QM/Finite/Topology/LatticeChern.lean) |
 | `QM.Finite.latticeChernNumber_gauge` | [QM/Finite/Topology/LatticeChern.lean](../QM/Finite/Topology/LatticeChern.lean) |
 | `QM.Finite.latticeChernNumber_eq_of_projector_eq` | [QM/Finite/Topology/LatticeChern.lean](../QM/Finite/Topology/LatticeChern.lean) |
+| `QM.Finite.discreteBerryPhase_eq_of_projector_eq` | [QM/Finite/Topology/DiscreteBerryPhase.lean](../QM/Finite/Topology/DiscreteBerryPhase.lean) |
+| `QM.Finite.projectedPositionShift_circuit` | [QM/Finite/Topology/WannierCentre.lean](../QM/Finite/Topology/WannierCentre.lean) |
+| `QM.Finite.wannierCentre_phase_sum` | [QM/Finite/Topology/WannierCentre.lean](../QM/Finite/Topology/WannierCentre.lean) |
+| `QM.Finite.ssh_berryPhase_of_projector_eq` | [QM/Finite/Topology/SSH.lean](../QM/Finite/Topology/SSH.lean) |
 
 ## Green’s functions and many-body energies
 
@@ -230,8 +244,11 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.matsubaraCoupling_coefficients` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
 | `QM.Finite.matsubaraCoupling_coeff_one` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
 | `QM.Finite.integral_imagResponse` | [QM/Finite/ImaginaryResponse.lean](../QM/Finite/ImaginaryResponse.lean) |
+| `QM.ManyBody.marshall_spin_half` | [QM/ManyBody/Lattice/Marshall.lean](../QM/ManyBody/Lattice/Marshall.lean) |
 | `QM.ManyBody.existsUnique_ringRiccati` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.ringCCD_energy` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
+| `QM.ManyBody.casida_eigenspaces` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
+| `QM.ManyBody.casida_frequencies` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.slaterCondon_diag` | [QM/ManyBody/Wavefunction/SlaterCondon.lean](../QM/ManyBody/Wavefunction/SlaterCondon.lean) |
 | `QM.ManyBody.slaterCondon_single` | [QM/ManyBody/Wavefunction/SlaterCondon.lean](../QM/ManyBody/Wavefunction/SlaterCondon.lean) |
 | `QM.ManyBody.slaterCondon_double` | [QM/ManyBody/Wavefunction/SlaterCondon.lean](../QM/ManyBody/Wavefunction/SlaterCondon.lean) |

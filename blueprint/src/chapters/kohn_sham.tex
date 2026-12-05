@@ -211,6 +211,24 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   every minimizing ensemble at that coupling.
 \end{proof}
 
+\begin{theorem}[Signs of the correlation components]
+  \label{thm:lattice_correlation_signs}
+  \lean{DFT.Lattice.KohnSham.correlation_energy_signs}
+  \leanok
+  Fix a representable lattice density $\rho$ and real symmetric kinetic and interaction
+  matrices $T,W$. Let $\Gamma_s$ minimize $\operatorname{tr}(T\Gamma_s)$ and let
+  $\Gamma$ minimize $\operatorname{tr}((T+W)\Gamma)$ among ensembles with density $\rho$.
+  Write $T_c=\operatorname{tr}(T(\Gamma-\Gamma_s))$,
+  $U_c=\operatorname{tr}(W(\Gamma-\Gamma_s))$, and $E_c=T_c+U_c$.
+  Every such pair of minimizers satisfies $T_c\geq 0$ and $U_c\leq E_c\leq 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Using $\Gamma$ as a trial ensemble for $T$ gives $T_c\geq 0$.
+  Using $\Gamma_s$ as a trial ensemble for $T+W$ gives $T_c+U_c\leq 0$.
+  Since $E_c-U_c=T_c$, the first inequality also gives $U_c\leq E_c$.
+\end{proof}
+
 \begin{theorem}[Exchange--correlation energy from pair occupations]
   \label{thm:lattice-xc-covariance}
   \lean{DFT.Lattice.KohnSham.PairInteraction, DFT.Lattice.KohnSham.pairHamiltonian,
@@ -606,4 +624,26 @@ the regularisation parameter.
   \leanok
   The Lieb equality of Theorem~\ref{thm:ks_iteration} makes $v$ a maximizer of $E(\cdot)-(\cdot)\cdot\rho$, and a maximizer
   gives a ground-state ensemble (Theorem~\ref{thm:ensemble_vrep}).
+\end{proof}
+
+\section{Fractional occupations and Janak's theorem}
+
+\begin{theorem}[Janak's occupation derivative on a finite lattice]\label{thm:lattice-janak}
+  \lean{DFT.Lattice.KohnSham.fractionalOrbitalDensity, DFT.Lattice.KohnSham.fractionalOrbitalEnergy,
+    DFT.Lattice.KohnSham.sitePotentialPairing, DFT.Lattice.KohnSham.hasDerivAt_fractionalOrbitalEnergy,
+    DFT.Lattice.KohnSham.janak_occupation_derivative}\leanok
+  Let $h$ be the fixed Hermitian one-body Hamiltonian, including the external potential.
+  Along a differentiable path of occupations $n_i$ and orthonormal complex orbitals $\phi_i$, set
+  $\rho_x=\sum_i n_i|\phi_i(x)|^2$ and $E=\sum_i n_i\langle\phi_i,h\phi_i\rangle+E_{\rm Hxc}(\rho)$.
+  At a point where $D E_{\rm Hxc}(\rho)[d]=\sum_x w_x d_x$ and
+  $(h+\operatorname{diag}w)\phi_i=\epsilon_i\phi_i$, one has
+  $E'=\sum_i\epsilon_i n_i'$. In particular, varying one occupation at unit speed gives
+  $\partial E/\partial n_i=\epsilon_i$.
+\end{theorem}
+\begin{proof}\leanok
+  Freeze $w$ at the evaluation point and write the energy as the occupation-weighted expectation
+  of $h+\operatorname{diag}w$ plus $E_{\rm Hxc}(\rho)-w\cdot\rho$. The latter has zero derivative
+  by the chain rule. In each normalized orbital the expectation has derivative
+  $\epsilon_i\,d\langle\phi_i,\phi_i\rangle/dt=0$ by Hermiticity and the eigenvalue equation.
+  Differentiating its occupation factor gives the result.
 \end{proof}

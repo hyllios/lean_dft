@@ -13,6 +13,8 @@ import DFT.Lattice.KohnSham.Representability
 
 ## Main results
 
+* `correlation_energy_signs`: at a common density, the kinetic correlation energy is
+  nonnegative and the interaction and total correlation energies satisfy `Uc ≤ Ec ≤ 0`.
 * `lieb_concaveOn_coupling`: at fixed ensemble-representable density, the lattice Lieb
   functional for the internal Hamiltonian `T + t • W` is concave in the coupling on `[0, 1]`.
 * `deriv_lieb_coupling_eq_trv`: at an interior differentiability point, every minimizing
@@ -37,6 +39,26 @@ private lemma lieb_le_ensemble_energy {H : Matrix C C ℝ} (hH : H.IsSymm) (n : 
     (show S.dens Γ ∈ S.Be from ⟨Γ, hΓ, rfl⟩)
   rw [← hd, lieb_eq_Fe hH n hρ]
   exact S.Fe_toReal_le hΓ
+
+/-- Sign constraints for the kinetic, interaction, and total correlation energies.
+Both ensembles minimize at the same density, each for its own Hamiltonian.
+The inequalities hold for every choice of minimizers. -/
+theorem correlation_energy_signs {T W : Matrix C C ℝ} (hT : T.IsSymm) (hW : W.IsSymm)
+    (n : V → C → ℝ) {ρ : V → ℝ} {Γs Γ : Matrix C C ℝ}
+    (hΓs : Γs ∈ Scope.densMats) (hΓ : Γ ∈ Scope.densMats)
+    (hds : ensDens n Γs = ρ) (hd : ensDens n Γ = ρ)
+    (hmin_s : lieb T n ρ = Scope.trv T Γs)
+    (hmin : lieb (T + W) n ρ = Scope.trv (T + W) Γ) :
+    let Tc := Scope.trv T Γ - Scope.trv T Γs
+    let Uc := Scope.trv W Γ - Scope.trv W Γs
+    let Ec := Tc + Uc
+    0 ≤ Tc ∧ Uc ≤ Ec ∧ Ec ≤ 0 := by
+  have hkin := lieb_le_ensemble_energy hT n hΓ
+  rw [hd, hmin_s] at hkin
+  have htotal := lieb_le_ensemble_energy (hT.add hW) n hΓs
+  rw [hds, hmin, Scope.trv_add, Scope.trv_add] at htotal
+  dsimp only
+  exact ⟨sub_nonneg.mpr hkin, le_add_of_nonneg_left (sub_nonneg.mpr hkin), by linarith⟩
 
 private lemma exists_minimizing_ensemble {H : Matrix C C ℝ} (hH : H.IsSymm) (n : V → C → ℝ)
     {ρ : V → ℝ} (hρ : ρ ∈ DensDomain n) :

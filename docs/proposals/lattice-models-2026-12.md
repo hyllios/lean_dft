@@ -1,7 +1,6 @@
 # Proposal: exact results for lattice models (K1–K4)
 
-**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
-(AGENTS §4).
+**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims remain drafts, as do K1, K2 and K4. [Lean proof](../../QM/ManyBody/Lattice/Marshall.lean)
 
 Rigorous theorems about Hubbard and Heisenberg models provide benchmarks for lattice DFT and a research-scale flagship
 (K1). Everything is finite-dimensional. Home folder `QM/ManyBody/Lattice` (new), namespace `QM.ManyBody`. The Hubbard
@@ -31,7 +30,7 @@ Hubbard Hamiltonian `H = Σ_{xy,σ} t_xy c†_{xσ} c_{yσ} + Σ_x U_x n_{x↑} 
   `Λ` satisfies Tasaki's connectivity condition (every pair of neighboring spin configurations is linked by hole
   hopping around loops), the ground states form exactly one multiplet with `S = N/2`. The proof applies
   Perron–Frobenius in the configuration basis, where all off-diagonal elements are `≤ 0`.
-- **K3 · Marshall and Lieb–Mattis.** For the Heisenberg model `H = Σ J_xy S_x·S_y` with `J_xy ≥ 0` on a connected
+- **K3 · Marshall and Lieb–Mattis.** For the Heisenberg model `H = Σ J_xy S_x·S_y` with strictly positive `J_xy` on the edges of a connected
   bipartite graph and spins `s`, the ground state in each `S^z` sector is unique. Its coefficients in the Ising basis
   have the sign `(-1)^{Σ_{x∈A}(s - m_x)}` up to an overall phase, where `m_x` is the `S^z` eigenvalue at `x`. The lowest energy `E(S)` with total spin `S`
   is nondecreasing for `S ≥ s||A| - |B||`, and the ground state has `S = s||A| - |B||`. The continuum line counterpart

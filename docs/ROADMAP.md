@@ -16,12 +16,12 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
 | [H · Wavefunction methods](#track-h) | H1 Slater–Condon, H2 Brillouin, H3 CC = FCI, H4 size consistency | | H5–H6 |
-| [I · Exact constraints of DFT](#track-i) | | | I1–I5 |
-| [J · Bands and topology](#track-j) | J1 Bloch and k-points, J2 nearsightedness, J3 lattice Chern number | | J4 |
-| [K · Exact lattice-model results](#track-k) | | | K1–K4 |
-| [L · Response and correlation energies](#track-l) | L1 ACFD, L2 RPA = ring-CCD | | L3–L4 |
-| [M · Molecules and symmetry](#track-m) | M1 Kramers degeneracy | | M2–M4 |
-| [N · Numerical analysis](#track-n) | | | N1–N3 |
+| [I · Exact constraints of DFT](#track-i) | I2 signs of the correlation components | I1 Janak and the derivative discontinuity | I3–I5 |
+| [J · Bands and topology](#track-j) | J1 Bloch and k-points, J2 nearsightedness, J3 lattice Chern number, J4 Berry-phase polarization | | |
+| [K · Exact lattice-model results](#track-k) | | K3 Marshall sign rule | K1, K2, K4 |
+| [L · Response and correlation energies](#track-l) | L1 ACFD, L2 RPA = ring-CCD | L3 Casida and Thouless | L4 |
+| [M · Molecules and symmetry](#track-m) | M1 Kramers degeneracy | M2 conical intersections | M3–M4 |
+| [N · Numerical analysis](#track-n) | N2 Galerkin and residual eigenvalue bounds | | N1, N3 |
 
 ## Next
 
@@ -30,7 +30,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
 | 3 | **In parallel** | Derive the F1 screened coefficient from the polarization integrals and offer E3 to Physlib. |
-| 4 | **New tracks H–N** | L1–L2, H1–H4, J1–J3 and M1 are done. The H4 CID counterexample is proved for the reduced CI matrices and its statement awaits Miguel's approval. Miguel approves the next draft statements, in the proposed order K1, then N1 and I1. Each track has a proposal with draft statements. |
+| 4 | **New tracks H–N** | L1–L2, H1–H4, J1–J4 and M1 are done. The H4 CID counterexample is proved for the reduced CI matrices and its statement awaits Miguel's approval. Miguel approves the next draft statements, in the proposed order K1, then N1 and the I1 gap decomposition. Each track has a proposal with draft statements. |
 
 ## Open work by track
 
@@ -144,12 +144,18 @@ Keep at least one research-scale problem active.
 
 ### I. Exact constraints of DFT (proposed 2026-12-04)
 
-Janak's theorem and the derivative discontinuity, signs of the correlation components, spin scaling of exchange,
-uniform coordinate scaling, and the von Weizsäcker bound. [Proposal](proposals/exact-constraints-2026-12.md)
+- **I1 🟡 Janak's theorem.** Along a differentiable path of fractional occupations and orthonormal lattice
+  orbitals, varying one occupation at unit speed gives its self-consistent Kohn–Sham eigenvalue as the energy
+  derivative. The derivative-discontinuity contribution to the fundamental gap remains open.
+  [Occupation derivative](../DFT/Lattice/KohnSham/Janak.lean)
+- **I2 ✅ Signs of the correlation components.** At fixed lattice density, every pair of kinetic and interacting
+  minimizing ensembles satisfies $T_c \ge 0$ and $U_c \le E_c \le 0$. [Proof](../DFT/Lattice/KohnSham/AdiabaticConnection.lean)
+- **Open.** Spin scaling of exchange (I3),
+  uniform coordinate scaling (I4), and the von Weizsäcker bound (I5). [Proposal](proposals/exact-constraints-2026-12.md)
 
 <a id="track-j"></a>
 
-### J. Band theory, nearsightedness and topology (proposed 2026-12-04)
+### J. Band theory, nearsightedness and topology: complete
 
 - **J1 ✅ Bloch and k-points.** The Fourier matrix is unitary and block-diagonalizes every translation-invariant
   Hamiltonian into the Bloch matrices h(k). For Hermitian H and every function f, tr f(H) = Σ_k tr f(h(k)), so the
@@ -161,15 +167,18 @@ uniform coordinate scaling, and the von Weizsäcker bound. [Proposal](proposals/
 - **J3 ✅ Lattice Chern number.** For nonzero neighboring frame-overlap determinants, the sum of principal plaquette
   logarithms divided by 2πi is an integer and depends only on the occupied projectors.
   [Proof](../QM/Finite/Topology/LatticeChern.lean)
-- **Open.** Berry-phase polarization (J4).
-  [Proposal](proposals/bands-topology-2026-12.md)
+- **J4 ✅ Berry-phase polarization.** [Completed results](#j4-complete) · [Track proposal and approvals](proposals/bands-topology-2026-12.md)
 
 <a id="track-k"></a>
 
 ### K. Exact results for lattice models (proposed 2026-12-04)
 
-Lieb's theorem for the half-filled Hubbard model (K1, research-scale), Nagaoka's theorem, the Marshall sign rule and
-lattice Lieb–Mattis, and the exact functional of the Hubbard dimer. [Proposal](proposals/lattice-models-2026-12.md)
+- **K3 🟡 Marshall sign rule.** On a finite connected bipartite graph with strictly positive exchange couplings,
+  the spin-½ Heisenberg ground state is unique in each fixed magnetization sector. Its normalized real coefficients satisfy
+  `(-1)^|D∩A| u(D) > 0` for every down-spin configuration `D`. General spins and Lieb–Mattis ordering remain open.
+  [Proof](../QM/ManyBody/Lattice/Marshall.lean)
+- **Open.** Lieb's half-filled Hubbard theorem (K1), Nagaoka's theorem (K2), and the exact Hubbard dimer functional (K4).
+  [Proposal](proposals/lattice-models-2026-12.md)
 
 <a id="track-l"></a>
 
@@ -181,8 +190,10 @@ lattice Lieb–Mattis, and the exact functional of the Hubbard dimer. [Proposal]
   [ACFD](../DFT/Lattice/KohnSham/ACFD.lean) · [Fluctuation–dissipation](../QM/Finite/ImaginaryResponse.lean)
 - **L2 ✅ RPA = ring-CCD.** For a stable RPA problem the ring-CCD Riccati equation has exactly one symmetric solution
   with ‖T‖ < 1, and its energy ½ tr(BT) equals the plasmon formula ½(Σ Ω − tr A). [Proof](../QM/ManyBody/Response/RingRiccati.lean)
-- **Open.** Casida's equations with Thouless stability (L3), and the Sham–Schlüter (D2) and Luttinger–Ward (C5) items
-  (L4). [Proposal](proposals/response-correlation-2026-12.md)
+- **L3 🟡 Casida and Thouless.** At each positive frequency the stable RPA eigenspace is linearly isomorphic
+  to the squared-frequency eigenspace of the symmetric Casida matrix. The inverse recovers both amplitudes.
+  The Hartree–Fock second-variation milestone remains open. [Proof](../QM/ManyBody/Response/RingRiccati.lean)
+- **Open.** L4 collects the Sham–Schlüter (D2) and Luttinger–Ward (C5) items. [Proposal](proposals/response-correlation-2026-12.md)
 
 <a id="track-m"></a>
 
@@ -191,14 +202,22 @@ lattice Lieb–Mattis, and the exact functional of the Hubbard dimer. [Proposal]
 - **M1 ✅ Kramers degeneracy.** A self-adjoint Hamiltonian commuting with time reversal has even-dimensional
   eigenspaces when time reversal squares to minus one. For spin-½ particles this holds at every odd particle count.
   [Proof](../QM/Finite/Kramers.lean)
-- **Open.** The non-crossing rule and conical intersections (M2), Hellmann–Feynman forces (M3), and the virial theorem (M4). [Proposal](proposals/molecules-2026-12.md)
+- **M2 🟡 Conical intersections.** For real symmetric two-level Hamiltonians the levels coincide exactly when
+  their diagonal entries agree and their coupling vanishes. Every continuous real unit upper eigenvector
+  changes sign around the circular path enclosing the crossing. The higher-dimensional codimension theorem
+  remains open. [Proof](../QM/Finite/ConicalIntersection.lean)
+- **Open.** Hellmann–Feynman forces (M3) and the virial theorem (M4). [Proposal](proposals/molecules-2026-12.md)
 
 <a id="track-n"></a>
 
 ### N. Numerical analysis of electronic structure (proposed 2026-12-04)
 
-Convergence of Roothaan and ODA iterations, Galerkin and Temple eigenvalue bounds, and basis-set convergence rates
-from the Kato cusp (N3, research-scale). [Proposal](proposals/numerical-analysis-2026-12.md)
+- **N2 ✅ Galerkin and residual bounds.** Nested trial spaces lower the ordered Ritz energies. The lowest Ritz
+  error is at most the spectral spread times the squared distance of a ground eigenvector from the trial space.
+  Temple and Kato–Temple bounds enclose an energy using a unit trial vector's residual and a spectral gap.
+  [Ritz values](../QM/Finite/Galerkin/Ritz.lean) · [Ground-energy error](../QM/Finite/Galerkin/GroundError.lean) · [Residual bounds](../QM/Finite/Galerkin/Residual.lean)
+- **Open.** Convergence of Roothaan and ODA iterations (N1), and basis-set convergence rates from the Kato cusp
+  (N3, research-scale). [Proposal](proposals/numerical-analysis-2026-12.md)
 
 ## Completed
 
@@ -216,6 +235,13 @@ from the Kato cusp (N3, research-scale). [Proposal](proposals/numerical-analysis
 | F5 | Unit ring with flux. A nearest-integer plane wave minimizes the kinetic energy. The energy has period one, and the two crossing modes have opposite currents. | [Ground energy and persistent current](../QM/ManyBody/Torus/Ring/Flux.lean) |
 | G1 | For every finite-mode density matrix, the generalized one-body density matrix satisfies $0\leq\Gamma\leq I$. Its pairing block is antisymmetric and vanishes in number-conserving states. For a paired spinful orbital, the retarded Nambu Green matrix equals the BdG resolvent. | [Generalized density and pairing](../QM/ManyBody/Pairing.lean) · [Paired-orbital resolvent](../QM/Green/TwoMode/Nambu.lean) |
 | G2 | In the fixed-number η-pair state with $m$ pairs on $L$ sites, the normalized staggered mode has occupation $m(L-m+1)/L$ in the on-site pair density matrix. In the full ordered-pair 2-RDM the normalized antisymmetric mode has twice this eigenvalue, giving $2\nu(1-\nu)$ per site at filling $m/L\to\nu$. | [η-pair theorem](../QM/ManyBody/EtaPairing.lean) |
+
+<a id="j4-complete"></a>
+
+**J4 · Berry-phase polarization.** On a finite cyclic chain with nonzero neighboring overlap determinants, the
+discrete Berry phase is frame independent and equals the sum of the Wannier-centre phases modulo 2π. For the
+even SSH chain with distinct positive hoppings, it is zero when intracell hopping dominates and π when intercell
+hopping dominates. [Frame independence](../QM/Finite/Topology/DiscreteBerryPhase.lean) · [Wannier centres](../QM/Finite/Topology/WannierCentre.lean) · [SSH chain](../QM/Finite/Topology/SSH.lean)
 
 ## How we work
 

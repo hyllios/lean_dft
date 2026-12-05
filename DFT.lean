@@ -428,6 +428,7 @@ import DFT.Lattice.KohnSham.Existence
 import DFT.Lattice.KohnSham.FractionalNumber
 import DFT.Lattice.KohnSham.Hartree
 import DFT.Lattice.KohnSham.Hypersimplex
+import DFT.Lattice.KohnSham.Janak
 import DFT.Lattice.KohnSham.MyksodaEnsemble
 import DFT.Lattice.KohnSham.RegularizedKS
 import DFT.Lattice.KohnSham.Representability

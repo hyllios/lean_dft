@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-225 modules, 59966 lines.
+237 modules, 61615 lines.
 
 ### `QM/`
 
@@ -335,6 +335,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Finite.Adiabatic` | 380 | The adiabatic theorem |
+| `QM.Finite.ConicalIntersection` | 140 | A real two-level conical intersection |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
 | `QM.Finite.FluctuationDissipation` | 145 | Equilibrium fluctuation–dissipation relation |
 | `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
@@ -361,11 +362,23 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Bands.Bloch` | 301 | Bloch's theorem and k-point sampling |
 | `QM.Finite.Bands.Nearsightedness` | 440 | Nearsightedness of gapped density matrices |
 
+### `QM/Finite/Galerkin/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Galerkin.GroundError` | 107 | Quadratic error of the lowest Ritz energy |
+| `QM.Finite.Galerkin.Residual` | 88 | Residual bounds for Hermitian eigenvalues |
+| `QM.Finite.Galerkin.Ritz` | 93 | Monotonicity of Ritz values |
+| `QM.Finite.Galerkin.Spectral` | 132 | Spectral weights and orthogonal compression |
+
 ### `QM/Finite/Topology/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.Finite.Topology.LatticeChern` | 118 | Lattice Chern number on a finite periodic grid |
+| `QM.Finite.Topology.DiscreteBerryPhase` | 63 | Discrete Berry phase on a periodic chain |
+| `QM.Finite.Topology.LatticeChern` | 126 | Lattice Chern number on a finite periodic grid |
+| `QM.Finite.Topology.SSH` | 222 | Berry phase of the Su–Schrieffer–Heeger chain |
+| `QM.Finite.Topology.WannierCentre` | 119 | Wannier centres from the projected position operator |
 
 ### `QM/Green/`
 
@@ -476,11 +489,20 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Klyachko.TwoFermionNecessity` | 176 | Necessity of all Schubert tests for two fermions |
 | `QM.ManyBody.Klyachko.TwoFermions` | 102 | The odd-occupation inequality for two fermions |
 
+### `QM/ManyBody/Lattice/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Lattice.Heisenberg` | 120 | The antiferromagnetic spin-half Hamiltonian |
+| `QM.ManyBody.Lattice.Marshall` | 111 | Marshall sign rule for the bipartite spin-half Heisenberg antiferromagnet |
+| `QM.ManyBody.Lattice.MarshallGround` | 185 | Real ground vectors of sign-transformed Hamiltonians |
+| `QM.ManyBody.Lattice.SpinExchange` | 102 | Spin exchanges at fixed magnetization |
+
 ### `QM/ManyBody/Response/`
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.ManyBody.Response.RingRiccati` | 313 | The random-phase approximation as ring coupled cluster |
+| `QM.ManyBody.Response.RingRiccati` | 472 | Stable random-phase approximation, ring coupled cluster, and Casida’s equation |
 
 ### `QM/ManyBody/Torus/`
 
@@ -633,7 +655,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-490 modules, 104269 lines.
+491 modules, 104438 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1307,13 +1329,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Lattice.KohnSham.ACFD` | 181 | The adiabatic-connection fluctuation–dissipation formula on a lattice |
-| `DFT.Lattice.KohnSham.AdiabaticConnection` | 155 | The lattice adiabatic connection |
+| `DFT.Lattice.KohnSham.AdiabaticConnection` | 177 | The lattice adiabatic connection |
 | `DFT.Lattice.KohnSham.Aufbau` | 193 | The aufbau principle for non-interacting lattice fermions |
 | `DFT.Lattice.KohnSham.Duality` | 201 | Lieb's functional and convex duality |
 | `DFT.Lattice.KohnSham.Existence` | 43 | Existence of Kohn–Sham potentials for lattice fermions |
 | `DFT.Lattice.KohnSham.FractionalNumber` | 251 | Ensemble energy at fractional particle number |
 | `DFT.Lattice.KohnSham.Hartree` | 97 | Hartree subtraction for lattice density–density interactions |
 | `DFT.Lattice.KohnSham.Hypersimplex` | 263 | Interior densities are strictly positive mixtures of configurations |
+| `DFT.Lattice.KohnSham.Janak` | 147 | Janak's theorem for fractional occupations on a lattice |
 | `DFT.Lattice.KohnSham.MyksodaEnsemble` | 62 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
 | `DFT.Lattice.KohnSham.RegularizedKS` | 218 | The regularised Kohn–Sham iteration on a lattice |
 | `DFT.Lattice.KohnSham.Representability` | 114 | Ensemble v-representability |
@@ -1405,4 +1428,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 191744 lines of Lean.
+Total: 193562 lines of Lean.

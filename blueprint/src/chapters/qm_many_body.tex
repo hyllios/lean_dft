@@ -1077,6 +1077,28 @@ $(N,d)=(1,2)$.
 
 \section{The random-phase approximation as ring coupled cluster}
 
+\begin{theorem}[Casida's reduction of stable RPA]
+  \label{thm:casida-eigenspaces}
+  \lean{QM.ManyBody.rpaMatrix, QM.ManyBody.casidaMatrix, QM.ManyBody.casidaMatrix_posDef,
+    QM.ManyBody.casida_eigenspaces, QM.ManyBody.casida_frequencies}\leanok
+  Let $A,B$ be finite real symmetric matrices of the same size, with $A+B$ and $A-B$
+  positive definite. Set $J=(A-B)^{1/2}$ and fix $\omega>0$. The eigenspace at
+  $\omega$ of the random-phase approximation matrix
+  $\left(\begin{smallmatrix}A&B\\-B&-A\end{smallmatrix}\right)$ is linearly isomorphic
+  to the eigenspace at $\omega^2$ of the symmetric matrix $J(A+B)J$.
+  The forward map is $(X,Y)\mapsto q=J^{-1}(X+Y)$.
+  The inverse recovers $X+Y=Jq$ and $X-Y=\omega J^{-1}q$.
+  Thus $\omega$ occurs exactly when $\omega^2$ occurs, with equal eigenspace dimensions.
+\end{theorem}
+\begin{proof}\leanok
+  Put $p=X+Y$ and $d=X-Y$. The two block equations are equivalent to
+  $(A+B)p=\omega d$ and $J^2d=\omega p$. Hence $Jd=\omega J^{-1}p$,
+  and $q=J^{-1}p$ satisfies $J(A+B)Jq=\omega^2q$.
+  Conversely, given such a $q$, the choices $p=Jq$ and $d=\omega J^{-1}q$
+  satisfy both block equations. The amplitudes are $X=(p+d)/2$ and $Y=(p-d)/2$.
+  These linear maps are inverse on the full eigenspaces.
+\end{proof}
+
 \begin{theorem}[RPA equals ring-CCD]
 \label{thm:rpa-ring-ccd}
   \lean{QM.ManyBody.existsUnique_ringRiccati, QM.ManyBody.ringCCD_energy}\leanok
@@ -1217,4 +1239,32 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   =(2\alpha x_0+c(x_1+x_2))^2+2\alpha^2(x_1^2+x_2^2)+\alpha\beta(x_1-x_2)^2$.
   The reduction of the Fock-space Hubbard problem to these CI matrices (spin and spatial symmetry,
   no coupling between the copies) was checked numerically and is not formalized.
+\end{proof}
+
+\section{Bipartite spin systems}
+
+\begin{theorem}[Marshall sign rule for spin one-half]
+  \label{thm:marshall-spin-half}
+  \lean{QM.ManyBody.marshall_spin_half}
+  \leanok
+  Let a finite connected graph have bipartition $A\sqcup B$ and a positive
+  exchange coupling $J_{xy}$ on every edge. For spin $\tfrac12$ at each site let
+  $H=\sum_{\{x,y\}}J_{xy}\,\mathbf S_x\cdot\mathbf S_y$, counting each edge once.
+  In every sector with $r$ down spins, $0\le r\le |A|+|B|$, the ground eigenspace
+  has complex dimension one. It has a normalized real ground vector $u$ such that
+  $(-1)^{|D\cap A|}u(D)>0$ for every down-spin configuration $D$ of size $r$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For spin one-half the bond term is half the exchange permutation minus one quarter of
+  the identity. Exchanging unlike spins on an edge changes the parity of $|D\cap A|$.
+  After the sign change, all off-diagonal entries are nonpositive and every such exchange
+  gives a strictly negative entry. Taking the absolute value of a real ground vector
+  preserves its norm and can only lower its energy, so it again minimizes the energy.
+  A zero coefficient would then propagate along every allowed exchange by the eigenvector
+  equation. Edge exchanges generate all permutations on a connected graph and act
+  transitively within a sector. Thus a nonzero real ground vector has no zero coefficient,
+  and undoing the sign change on the normalized absolute value gives the stated signs.
+  Evaluation at one configuration is injective on the complex ground eigenspace since
+  the real and imaginary parts are real ground eigenvectors. Its dimension is therefore one.
 \end{proof}
