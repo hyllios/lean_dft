@@ -445,6 +445,7 @@ import DFT.Lattice.RDMFT.DensityRep
 import DFT.Lattice.RDMFT.FockRDM
 import DFT.Lattice.RDMFT.Generic
 import DFT.Lattice.RDMFT.KohnSham
+import DFT.Lattice.RDMFT.QuasiFree
 import DFT.Lattice.RDMFT.Scope
 import DFT.Lattice.RDMFT.Stabilizer
 import DFT.Lattice.RDMFT.Witness

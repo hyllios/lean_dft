@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-237 modules, 61615 lines.
+237 modules, 61691 lines.
 
 ### `QM/`
 
@@ -462,7 +462,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.ParticleHole` | 223 | The particle–hole transformation |
 | `QM.ManyBody.QuasiFree` | 379 | Slater states and Wick's theorem |
 | `QM.ManyBody.QuasiFreeMixed` | 263 | Mixed quasi-free states |
-| `QM.ManyBody.QuasiFreeNumber` | 130 | Particle-number fluctuations in mixed quasi-free states |
+| `QM.ManyBody.QuasiFreeNumber` | 206 | Particle-number fluctuations in mixed quasi-free states |
 | `QM.ManyBody.RDM` | 260 | Reduced density matrices on the Fock space |
 | `QM.ManyBody.RDM2` | 322 | The two-body reduced density matrix |
 | `QM.ManyBody.SeparatedConfigurations` | 97 | Pure-state realization on separated configurations |
@@ -655,7 +655,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-491 modules, 104438 lines.
+492 modules, 104497 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1363,6 +1363,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.RDMFT.FockRDM` | 81 | The lattice one-body reduced density matrix is `⟨Ψ, c_i† c_j Ψ⟩` |
 | `DFT.Lattice.RDMFT.Generic` | 125 | Interacting ground states are generically not Slater determinants (conditional) |
 | `DFT.Lattice.RDMFT.KohnSham` | 474 | No Kohn–Sham scheme for RDMFT |
+| `DFT.Lattice.RDMFT.QuasiFree` | 59 | Quasi-free representability of fixed-number ensemble one-body matrices |
 | `DFT.Lattice.RDMFT.Scope` | 208 | RDMFT as a scope |
 | `DFT.Lattice.RDMFT.Stabilizer` | 153 | The one-body stabilizer decides the RDMFT Hohenberg–Kohn theorem |
 | `DFT.Lattice.RDMFT.Witness` | 253 | An unconditional instance: two fermions on four sites with pair hopping |
@@ -1428,4 +1429,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 193562 lines of Lean.
+Total: 193697 lines of Lean.

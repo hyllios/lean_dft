@@ -861,6 +861,37 @@ $(N,d)=(1,2)$.
   Its trace vanishes exactly when the product itself vanishes, or equivalently $\gamma^2=\gamma$.
 \end{proof}
 
+\begin{theorem}[Fixed-number RDMFT and quasi-free representability]
+  \label{thm:rdmft-quasi-free}
+  \lean{DFT.Lattice.RDMFT.ensembleRepresentable_iff_quasiFree,
+    DFT.Lattice.RDMFT.exists_fixedNumber_quasiFree_iff}\leanok
+  \uses{thm:coleman, thm:wick-quasi-free, thm:quasi-free-number, thm:generalized-rdm}
+  Given a finite number of modes and a nonnegative integer $N$, a complex matrix
+  $\gamma$ is the one-body density matrix of a fixed-$N$ ensemble if and only if
+  it is the one-body density matrix of a gauge-invariant quasi-free density
+  operator on Fock space with mean particle number $N$. Here gauge invariance
+  means commutation with particle number, and the balanced normally ordered
+  correlations of all orders satisfy Wick's determinant formula with kernel $\gamma$.
+  Such a quasi-free representative can be supported entirely in the $N$-particle
+  sector if and only if $\gamma$ is ensemble-representable at $N$ and
+  $\gamma^2=\gamma$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Coleman's theorem gives $0\leq\gamma\leq I$ and $\operatorname{tr}\gamma=N$ for a
+  fixed-$N$ ensemble. The quasi-free state constructed from its natural occupations
+  satisfies Wick's formula. Its diagonal occupation weights and its change of orbital basis
+  both commute with particle number. Summing its one-body occupations gives mean $N$.
+
+  Conversely, the first Wick determinant identifies $\gamma$ with the one-body block of the
+  generalized density matrix. This block inherits both Pauli bounds, and its trace equals
+  the mean particle number. Coleman's theorem therefore supplies a fixed-$N$ ensemble.
+  For any such Wick representative, the first two Wick determinants give the same variance
+  $\operatorname{tr}(\gamma(I-\gamma))$ as in Theorem~\ref{thm:quasi-free-number}.
+  At mean $N$ this vanishes exactly for states supported in the $N$-particle sector,
+  and exactly when $\gamma$ is idempotent.
+\end{proof}
+
 \begin{theorem}[Pairing matrix and particle-number conservation]\label{thm:pairing-matrix}
   \lean{QM.ManyBody.pairingMatrix, QM.ManyBody.pairingMatrix_transpose,
     QM.ManyBody.pairingMatrix_eq_zero_of_commute}\leanok

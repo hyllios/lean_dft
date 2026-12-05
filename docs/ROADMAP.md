@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Updated 2026-12-04.** This page lists what is done and what to do next. Main theorems are listed in
+**Updated 2026-12-05.** This page lists what is done and what to do next. Main theorems are listed in
 [MAIN_RESULTS](MAIN_RESULTS.md) and proved in the blueprint. Detailed plans live in [proposals](proposals/),
 and the dated history is in the [formalization log](formalization-log.md#roadmap-milestones-2026-11-25--2026-12-04).
 
@@ -11,7 +11,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C6 two-particle response, C8 | C5 perturbation theory, C7 representability | |
-| [D · Density-functional theory](#track-d) | D0–D1, D4–D7, D10 free fermion shells | D3 quasi-free states, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
+| [D · Density-functional theory](#track-d) | D0–D1, D3–D7, D10 free fermion shells | D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5 stability of matter, E6, E7 relativistic |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
@@ -77,7 +77,6 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 ### D. Density-functional theory
 
 - **D2 ⬜** Sham–Schlüter equation on the lattice, relating Kohn–Sham and interacting response through f_xc.
-- **D3 🟡 RDMFT and quasi-free states.** For $0\leq\gamma\leq I$ with trace $N$, the gauge-invariant quasi-free state has particle-number variance $\sum_k n_k(1-n_k)$ in its natural occupations. It is supported in the $N$-particle sector exactly when $\gamma^2=\gamma$. Coleman's theorem gives a fixed-$N$ ensemble for every such $\gamma$. [Quasi-free number theorem](../QM/ManyBody/QuasiFreeNumber.lean) · [Coleman's theorem](../DFT/Lattice/RDMFT/Coleman.lean)
 - **D4 follow-up ⬜** Parts of Schilling et al. not yet covered: w-ensemble purification (§VII.C) and Lie-algebra
   scopes with moment maps (§VIII).
 - **D8 🟡 Ground-state DFT on the ring.** One-particle inversion for positive C² densities is proved. Many-particle ensemble representability and Kohn–Sham uniqueness remain open. [One-particle theorem](../DFT/Continuum/Torus/GroundState/Inversion.lean)
@@ -229,6 +228,7 @@ Keep at least one research-scale problem active.
 | C8 | Exact Matsubara samples determine residues at known poles. Five positive frequencies exclude a positive three-pole fit for either diagonal of the one-particle Hubbard atom. | [Residue uniqueness](../QM/Green/MatsubaraSamples.lean) · [Hubbard exclusion](../QM/Green/TwoMode/MatsubaraFit.lean) |
 | D | D0 lattice and line DFT · D4 unified scope framework (Schilling et al.) · D5 Neumann walls and H⁻¹ potentials (Corso) · D6 torus TDDFT inverse problem · D7 ring current representability (D6–D7: Stefano Pittalis) | `DFT` |
 | D1 | At fixed lattice density the energy is concave and Lipschitz in the coupling, and integrating the minimizing interaction energy gives $F_1-F_0$. Hartree subtraction yields the exchange–correlation formula for symmetric density–density interactions with zero diagonal. At fixed external potential the energy at fractional particle number is the lower convex envelope of the sector ground energies, attained by mixing at most two sectors. | [Coupling integral](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) · [Hartree subtraction](../DFT/Lattice/KohnSham/Hartree.lean) · [Fractional particle number](../DFT/Lattice/KohnSham/FractionalNumber.lean) |
+| D3 ✅ | Fixed-$N$ ensembles and gauge-invariant quasi-free states of mean $N$ realize exactly the same one-body matrices. A quasi-free representative has sharp particle number $N$ exactly when the ensemble-representable matrix is idempotent. | [Representability theorems](../DFT/Lattice/RDMFT/QuasiFree.lean) · [Number fluctuations](../QM/ManyBody/QuasiFreeNumber.lean) |
 | D10 | Free spinless fermions on unit tori. At any complete Fourier cutoff, the occupied Slater determinant minimizes energy and has constant density equal to the particle number. With r of g boundary modes occupied, the ground space has dimension C(g,r). | [Filled shells](../QM/ManyBody/Torus/FilledShell.lean) · [Partial fillings](../QM/ManyBody/Torus/OpenShell.lean) |
 | E | E1–E2 unbounded spectral theorem and Stone, upstream in PhyslibAlpha · E3 Hardy, Kato–Rellich, Coulomb and molecular self-adjointness | `ForMathlib/Analysis/Hardy`, `QM/Schrodinger` |
 | F | F3 ensemble-only densities: criteria and the triangle, four-site and cuboctahedron examples | `DFT/Lattice/Degeneracy`, blueprint `unified` |
