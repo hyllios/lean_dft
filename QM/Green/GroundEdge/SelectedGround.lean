@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QM.Green.LocalGreen
+import QM.Green.GroundEdge.Diagonal
 import QM.Green.GroundEdge.PairPositivity
 
 /-!
@@ -77,7 +77,7 @@ private lemma positive_pairs : PositiveOnPairs interaction := by
   unfold energy
   split_ifs <;> norm_num
 
-private abbrev ket (s : Finset (Fin 3)) : Fock 3 := EuclideanSpace.single s 1
+private abbrev ket (s : Finset (Fin 3)) : Fock 3 := detKet s
 
 private lemma eigen (a : ℝ) (s : Finset (Fin 3)) :
     toFockCLM (ham (levels a) interaction) (ket s) = (energy a s : ℂ) • ket s := by
@@ -85,47 +85,7 @@ private lemma eigen (a : ℝ) (s : Finset (Fin 3)) :
   rw [ham_diag, toEuclideanCLM_toLp]
   apply WithLp.ofLp_injective
   funext t
-  by_cases he : t = s <;> simp [ket, mulVec_diagonal, he, EuclideanSpace.single]
-
-private lemma diagonalGreen {M : ℕ} {H : FockOp M} (hH : H.IsHermitian) {Ψ : Fock M}
-    (hn : ‖Ψ‖ = 1) (h0 : toFockCLM H Ψ = (0 : ℂ) • Ψ) (w : Fin M → ℝ)
-    (hp : ∀ i, toFockCLM H (creOp i Ψ) = (w i : ℂ) • creOp i Ψ)
-    (hm : ∀ i, toFockCLM H (annOp i Ψ) = ((-w i : ℝ) : ℂ) • annOp i Ψ)
-    {z : ℂ} (hz : 0 < z.im) :
-    greenMat H Ψ z = diagonal fun i => (z - w i)⁻¹ := by
-  ext i j
-  have hcar := congrArg (fun T : Fock M →L[ℂ] Fock M => inner ℂ Ψ (T Ψ)) (annOp_mul_creOp_add i j)
-  simp only [_root_.add_apply, mul_apply_eq_comp, inner_add_right] at hcar
-  have hg (t : ℝ) (ht : 0 < t) : greenRet H Ψ i j t =
-      -I * ∑ _ : Unit, (if i = j then (1 : ℂ) else 0) * Complex.exp (-I * (w i : ℂ) * t) := by
-    rw [greenRet, ite_eq_left ht, Fintype.sum_unique, _root_.add_apply, inner_add_right]
-    change -I * (inner ℂ Ψ (evol H (-t) (annOp i (evol H t (creOp j Ψ)))) +
-      inner ℂ Ψ (creOp j (evol H (-t) (annOp i (evol H t Ψ))))) = _
-    have hzero : toFockCLM H Ψ = ((0 : ℝ) : ℂ) • Ψ := h0
-    rw [inner_evol_of_eigen hH hzero, inner_annOp, inner_evol_of_eigen hH (hp i),
-      evol_apply_of_eigen hzero]
-    simp only [ofReal_zero, mul_zero, Complex.exp_zero, one_mul, one_smul]
-    rw [evol_apply_of_eigen (hm i), map_smul, inner_smul_right, ← inner_annOp]
-    push_cast
-    rw [show -(t : ℂ) * I * (w i : ℂ) = -I * w i * t by ring,
-      show -(-(t : ℂ)) * I * -(w i : ℂ) = -I * w i * t by ring, ← mul_add, hcar]
-    split_ifs <;> simp [inner_self_eq_norm_sq_to_K, hn]
-  have h := greenZ_eq_sum_of_greenRet (fun _ : Unit => if i = j then (1 : ℂ) else 0)
-    (fun _ => w i) hg hz
-  change greenZ H Ψ i j z = _
-  simpa [diagonal_apply, div_eq_mul_inv, ite_mul] using h
-
-private lemma cre_ket (i : Fin 3) (s : Finset (Fin 3)) :
-    creOp i (ket s) = if i ∉ s then jwSign i s • ket (insert i s) else 0 := by
-  change toFockCLM _ (WithLp.toLp 2 (Pi.single s 1)) = _
-  rw [toEuclideanCLM_toLp, cre_mulVec_single]
-  split_ifs <;> rfl
-
-private lemma ann_ket (i : Fin 3) (s : Finset (Fin 3)) :
-    annOp i (ket s) = if i ∈ s then jwSign i (s.erase i) • ket (s.erase i) else 0 := by
-  change toFockCLM _ (WithLp.toLp 2 (Pi.single s 1)) = _
-  rw [toEuclideanCLM_toLp, ann_mulVec_single]
-  split_ifs <;> rfl
+  by_cases he : t = s <;> simp [ket, mulVec_diagonal, he]
 
 private def pole (i : Fin 3) : ℝ := if i = 2 then 2 else 0
 
@@ -149,9 +109,9 @@ private lemma selected (a : ℝ) (i : Fin 3) (ha : 0 ≤ a) (hi : i ≠ 2)
       (toFockCLM _ (WithLp.toLp 2 Φ.ofLp))).re
     rw [toEuclideanCLM_toLp, EuclideanSpace.inner_toLp_toLp]
     simpa [dotProduct_comm] using hpos.re_dotProduct_nonneg Φ.ofLp
-  · apply diagonalGreen hpos.isHermitian hn.1 (by simpa using h0) pole _ _ hz
+  · apply greenMat_diagonal_of_eigen_zero hpos.isHermitian hn.1 (by simpa using h0) pole _ _ hz
     · intro j
-      rw [cre_ket]
+      rw [creOp_detKet]
       split_ifs with hj
       · simp
       · rw [map_smul, eigen, smul_comm]
@@ -160,7 +120,7 @@ private lemma selected (a : ℝ) (i : Fin 3) (ha : 0 ≤ a) (hi : i ≠ 2)
         · subst j; simpa [energy, pole, eq_comm] using hcost
         · simp [energy, pole, h, Ne.symm h, hi.symm]
     · intro j
-      rw [ann_ket]
+      rw [annOp_detKet]
       split_ifs with hj
       · obtain rfl := Finset.mem_singleton.mp hj
         simp [map_smul, eigen, energy, pole, hi]

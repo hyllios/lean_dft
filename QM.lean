@@ -55,6 +55,8 @@ import QM.Green.Free
 import QM.Green.GalitskiiMigdal
 import QM.Green.GibbsState
 import QM.Green.GroundEdge.Coordinates
+import QM.Green.GroundEdge.Diagonal
+import QM.Green.GroundEdge.EqualWeightCollision
 import QM.Green.GroundEdge.HoleGreen
 import QM.Green.GroundEdge.HoleInteraction
 import QM.Green.GroundEdge.HoleTransform

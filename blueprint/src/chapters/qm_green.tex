@@ -811,6 +811,41 @@ these amplitudes and energies.
   the pair interaction, preserving positivity on pairs.
 \end{proof}
 
+\begin{theorem}[Gapless equal-weight counterexample at intermediate filling]
+\label{thm:green-gapless-collision}
+  \lean{QM.Green.equalWeight_ground_not_injective}\leanok
+  \uses{def:green-rep}
+  Two distinct diagonal one-body fields give the same retarded Green matrix for the
+  full equal-weight four-particle ground ensembles of a fixed interaction on eight modes.
+  Every normalized two-particle state has interaction energy at least $3$.
+  For both fields the minimum energy in each of the sectors $N=3,4,5$ is $-123$.
+\end{theorem}
+\begin{proof}\leanok
+  \lean{QM.Green.greenMat_detKet_diagonal}
+  Group the modes as $A=\{0,1\}$, $B=\{2\}$, $C=\{3,4\}$ and $D=\{5,6,7\}$.
+  Take $H=\sum_i h_i n_i+\sum_{i<j}U_{ij}n_i n_j$.
+  The two group fields are $(-63,-54,-45,-37)$ and $(-45,-54,-63,-37)$.
+  For distinct sites $i,j$ their coupling is the entry for their groups in
+  \[
+     \begin{pmatrix}42&18&3&14\\18&0&18&12\\3&18&42&14\\14&12&14&3\end{pmatrix}.
+  \]
+  The zero entry belongs to a singleton group. Every physical pair costs at least $3$.
+  For the first field the four minimizing determinants are $0123,0124,0567,1567$.
+  For the second they are $0234,1234,3567,4567$. Here the digits are occupied modes.
+  Evaluating the integer energy $E(S)$ on the configurations verifies both lists and
+  the adjacent-sector minima.
+
+  In a determinant $S$ the Green matrix is diagonal. Its entry at mode $i$ has a
+  single pole at $E(S\cup\{i\})-E(S\setminus\{i\})$ of unit weight.
+  Averaging the four ground determinants gives exactly the same pole multisets
+  for both fields. Each listed occurrence contributes weight $1/4$.
+  \[
+    A,C:\ (-21,0,0,21),\qquad B:\ (0,0,0,0),\qquad D:\ (-17,-17,17,17).
+  \]
+  At mode $0$ the two zero poles are removal transitions for the first field and
+  addition transitions for the second. Its occupation changes from $3/4$ to $1/4$.
+\end{proof}
+
 \begin{theorem}[Chemical-potential cuts on active transitions]\label{thm:green-active-gap}
   \lean{QM.Green.IsActiveGap, QM.Green.rdm1Ens_eq_of_activeGap, QM.Green.eq_of_greenEns_eq_of_activeGap,
     QM.Green.diag_eq_of_greenEns_diag_eq_of_activeGap, QM.Green.galitskii_migdal_of_activeGap,

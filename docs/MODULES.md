@@ -296,7 +296,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-265 modules, 66478 lines.
+267 modules, 66807 lines.
 
 ### `QM/`
 
@@ -422,6 +422,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Green.GroundEdge.Coordinates` | 75 | Coordinates of one-particle states |
+| `QM.Green.GroundEdge.Diagonal` | 95 | Determinant Green functions for diagonal Hamiltonians |
+| `QM.Green.GroundEdge.EqualWeightCollision` | 274 | A gapless collision of full equal-weight ground ensembles |
 | `QM.Green.GroundEdge.HoleGreen` | 62 | Lehmann representation in hole coordinates |
 | `QM.Green.GroundEdge.HoleInteraction` | 129 | Normal ordering the hole Hamiltonian |
 | `QM.Green.GroundEdge.HoleTransform` | 151 | Changing from electron to hole coordinates |
@@ -430,7 +432,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.GroundEdge.PairPositivity` | 51 | Repulsion on the antisymmetric two-particle space |
 | `QM.Green.GroundEdge.PairThreshold` | 126 | The two-particle threshold above a one-particle ground space |
 | `QM.Green.GroundEdge.ResidueRange` | 91 | Recovering an equal-weight density from a residue range |
-| `QM.Green.GroundEdge.SelectedGround` | 201 | Selected ground states with identical Green's functions |
+| `QM.Green.GroundEdge.SelectedGround` | 161 | Selected ground states with identical Green's functions |
 
 ### `QM/Green/Representability/`
 
@@ -1472,4 +1474,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 198982 lines of Lean.
+Total: 199311 lines of Lean.
