@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-210 modules, 57500 lines.
+212 modules, 58241 lines.
 
 ### `QM/`
 
@@ -352,6 +352,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Schmidt` | 307 | The Schmidt decomposition |
 | `QM.Finite.States` | 163 | States and observables: Physlib and QuantumInfo |
 | `QM.Finite.ThermalSpectrum` | 72 | Thermal correlations in an energy eigenbasis |
+
+### `QM/Finite/Bands/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Bands.Bloch` | 301 | Bloch's theorem and k-point sampling |
+| `QM.Finite.Bands.Nearsightedness` | 440 | Nearsightedness of gapped density matrices |
 
 ### `QM/Green/`
 
@@ -1375,4 +1382,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 189278 lines of Lean.
+Total: 190019 lines of Lean.

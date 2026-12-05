@@ -169,6 +169,20 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Torus.Ring.magneticMomentum_gauge` | [QM/ManyBody/Torus/Ring/MagneticForm.lean](../QM/ManyBody/Torus/Ring/MagneticForm.lean) |
 | `QM.ManyBody.Torus.Ring.magneticKineticForm_gauge` | [QM/ManyBody/Torus/Ring/MagneticForm.lean](../QM/ManyBody/Torus/Ring/MagneticForm.lean) |
 
+## Band theory and nearsightedness
+
+| Declaration | Source file |
+|---|---|
+| `QM.Finite.mul_blochMatrix` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
+| `QM.Finite.blochMatrix_conjTranspose_mul` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
+| `QM.Finite.blochMatrix_mul_conjTranspose` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
+| `QM.Finite.blochMatrix_conj` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
+| `QM.Finite.mulVec_blochWave` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
+| `QM.Finite.trace_cfc_eq_sum` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
+| `QM.Finite.trace_cfc_eq_sum_kGrid` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
+| `QM.Finite.norm_specProj_apply_le` | [QM/Finite/Bands/Nearsightedness.lean](../QM/Finite/Bands/Nearsightedness.lean) |
+| `QM.Finite.nearsightedness` | [QM/Finite/Bands/Nearsightedness.lean](../QM/Finite/Bands/Nearsightedness.lean) |
+
 ## Green’s functions and many-body energies
 
 | Declaration | Source file |

@@ -459,3 +459,60 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   basis vectors, one for each $r$-element subset of the boundary. On the square
   at $q=1$ the core consists of the zero mode and the boundary has four modes.
 \end{proof}
+
+\section{Band theory on a periodic lattice}
+
+A tight-binding Hamiltonian on a periodic lattice acts on $\mathbb C^{G\times m}$, where the cells
+form a finite abelian group $G$ such as $(\mathbb Z/L)^d$ and $m$ indexes the orbitals of a cell.
+It is translation invariant when $H_{(R+a,i),(R'+a,j)}=H_{(R,i),(R',j)}$ for all cells.
+The k-points are the characters $\psi$ of $G$, and the Bloch matrix at $\psi$ is
+$h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
+
+\begin{theorem}[Bloch's theorem and k-point sampling]\label{thm:bloch}
+  \lean{QM.Finite.mul_blochMatrix, QM.Finite.blochMatrix_conjTranspose_mul, QM.Finite.blochMatrix_mul_conjTranspose, QM.Finite.blochMatrix_conj, QM.Finite.mulVec_blochWave, QM.Finite.trace_cfc_eq_sum, QM.Finite.trace_cfc_eq_sum_kGrid}\leanok
+  Let $H$ be translation invariant and let $F$ be the Fourier matrix with columns
+  $F_{(R,i),(j,\psi)}=|G|^{-1/2}\,\delta_{ij}\,\psi(R)$. Then $F$ is unitary and
+  $F^{\dagger}HF=\bigoplus_\psi h(\psi)$. In particular $H(\psi\otimes v)=\psi\otimes h(\psi)v$
+  for every Bloch wave. If $H$ is Hermitian, then for every function $f\colon\mathbb R\to\mathbb R$
+  \[
+    \operatorname{tr} f(H)=\sum_{\psi}\operatorname{tr} f\bigl(h(\psi)\bigr).
+  \]
+  On $G=(\mathbb Z/L)^d$ the characters are exactly $R\mapsto e^{2\pi i k\cdot R/L}$ for
+  $k\in(\mathbb Z/L)^d$, so a $\Gamma$-point calculation on the $L^d$-cell supercell equals the
+  $L^d$-point k-grid calculation.
+\end{theorem}
+\begin{proof}\leanok
+  Translating the summation variable by $R$ gives $\sum_{R'}H_{(R,i),(R',j)}\psi(R')=\psi(R)\,h(\psi)_{ij}$,
+  which is $HF=F\bigoplus_\psi h(\psi)$. Unitarity of $F$ is the orthogonality of characters on $G$
+  and of group elements on the characters. For the trace, the finitely many eigenvalues of $H$ and of
+  all $h(\psi)$ lie in a finite set on which $f$ agrees with its Lagrange interpolating polynomial $p$.
+  Then $f(H)=p(H)=F\,p\bigl(\bigoplus_\psi h(\psi)\bigr)F^{\dagger}$, the trace is invariant under the
+  unitary conjugation, and the trace of a block diagonal matrix is the sum of the block traces.
+  On $(\mathbb Z/L)^d$ the map $k\mapsto e^{2\pi i k\cdot R/L}$ is injective, since evaluating at the
+  unit vectors recovers $k$, and $G$ has as many characters as elements.
+\end{proof}
+
+\begin{theorem}[Nearsightedness]\label{thm:nearsightedness}
+  \lean{QM.Finite.norm_specProj_apply_le, QM.Finite.nearsightedness}\leanok
+  Let $K\ge0$, $\delta>0$ and $r>0$. Let $H$ be a Hermitian matrix on a finite set of sites with a
+  distance $d$ (zero on the diagonal and satisfying the triangle inequality). Suppose $H_{xy}=0$
+  whenever $d(x,y)>r$, every eigenvalue lies in $[-K,K]$, and no eigenvalue lies in
+  $(\mu-\delta,\mu+\delta)$. Let $P=\mathbf 1_{(-\infty,\mu)}(H)$. Then
+  \[
+    |P_{xy}|\le q^{-1}e^{-\gamma\,d(x,y)},\qquad q=1-\frac{\delta^2}{4(K+\delta)^2},\quad
+    \gamma=\frac{-\log q}{2r}>0.
+  \]
+  The constants depend only on $K$, $\delta$ and $r$, not on the sites or their number.
+\end{theorem}
+\begin{proof}\leanok
+  First move $\mu$ into $[-(K+\delta),K+\delta]$ without changing $P$ or the gap, and set
+  $M=2(K+\delta)$. The eigenvalues then satisfy $|\lambda-\mu|\le M$. With
+  $t=(\lambda-\mu+M)/(2M)\in[0,1]$, the step $\mathbf 1_{t<1/2}$ differs from
+  $b_n(t)=\sum_{j<n}\binom{2n}{j}t^j(1-t)^{2n-j}$ by at most $(4t(1-t))^n$. For $t\ge1/2$ and $j<n$
+  each term is at most $\binom{2n}{j}(t(1-t))^n$, and the binomial coefficients sum to $4^n$. The case
+  $t<1/2$ is symmetric after the binomial theorem. Since $4t(1-t)=1-(\lambda-\mu)^2/M^2\le q$, every
+  eigenvalue of $P-b_n(T)$ has modulus at most $q^n$. Each entry of a function of $H$ is bounded by
+  its largest value on the spectrum, because the rows of a unitary matrix have norm one.
+  Finally $b_n(T)$ is a polynomial of degree $2n$ in $H$, so its entries vanish when
+  $d(x,y)>2nr$. Choosing $n=\lceil d(x,y)/(2r)\rceil-1$ gives the bound.
+\end{proof}

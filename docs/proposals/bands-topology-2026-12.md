@@ -1,7 +1,11 @@
 # Proposal: band theory, nearsightedness and topology (J1–J4)
 
-**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
-(AGENTS §4).
+**Status.** Proposed on 2026-12-04. Miguel approved J1 and J2 on 2026-12-05, and both are proved
+([Bloch and k-points](../../QM/Finite/Bands/Bloch.lean), [nearsightedness](../../QM/Finite/Bands/Nearsightedness.lean)).
+J1 uses the characters of any finite abelian group of cells, with the explicit k-grid on `(ℤ/L)ᵈ` as a corollary. In
+J1 the Bloch matrix is `Σ_R e^{ik·R} H_{0R}` for Bloch waves `e^{ik·R}`. In J2 the spectral bound `‖H‖ ≤ K` is stated
+for the eigenvalues, the distance is any function vanishing on the diagonal with the triangle inequality, and the proof
+uses a polynomial approximation in place of Combes–Thomas. J3–J4 remain drafts (AGENTS §4).
 
 The repository has periodic continuum systems (unit tori) but no band theory. These items use finite periodic lattices
 (tight binding with `m` orbitals per cell on `(ℤ/L)ᵈ`), which keeps everything finite-dimensional. Home folder

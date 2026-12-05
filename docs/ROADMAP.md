@@ -17,7 +17,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
 | [H · Wavefunction methods](#track-h) | H1 Slater–Condon, H2 Brillouin, H3 CC = FCI, H4 size consistency | | H5–H6 |
 | [I · Exact constraints of DFT](#track-i) | | | I1–I5 |
-| [J · Bands and topology](#track-j) | | | J1–J4 |
+| [J · Bands and topology](#track-j) | J1 Bloch and k-points, J2 nearsightedness | | J3–J4 |
 | [K · Exact lattice-model results](#track-k) | | | K1–K4 |
 | [L · Response and correlation energies](#track-l) | L1 ACFD, L2 RPA = ring-CCD | | L3–L4 |
 | [M · Molecules and symmetry](#track-m) | | | M1–M4 |
@@ -30,7 +30,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
 | 3 | **In parallel** | Derive the F1 screened coefficient from the polarization integrals and offer E3 to Physlib. |
-| 4 | **New tracks H–N** | L1–L2 and H1–H4 are done. The H4 CID counterexample is proved for the reduced CI matrices and its statement awaits Miguel's approval. Miguel approves the next draft statements, in the proposed order J1–J2, K1, then N1 and I1. Each track has a proposal with draft statements. |
+| 4 | **New tracks H–N** | L1–L2, H1–H4 and J1–J2 are done. The H4 CID counterexample is proved for the reduced CI matrices and its statement awaits Miguel's approval. Miguel approves the next draft statements, in the proposed order K1, then N1 and I1. Each track has a proposal with draft statements. |
 
 ## Open work by track
 
@@ -150,8 +150,15 @@ uniform coordinate scaling, and the von Weizsäcker bound. [Proposal](proposals/
 
 ### J. Band theory, nearsightedness and topology (proposed 2026-12-04)
 
-Bloch's theorem and supercell–k-grid equivalence, size-independent exponential decay of gapped density matrices,
-integrality of the lattice Chern number, and the Berry-phase polarization. [Proposal](proposals/bands-topology-2026-12.md)
+- **J1 ✅ Bloch and k-points.** The Fourier matrix is unitary and block-diagonalizes every translation-invariant
+  Hamiltonian into the Bloch matrices h(k). For Hermitian H and every function f, tr f(H) = Σ_k tr f(h(k)), so the
+  Γ-point supercell equals the k-grid on (ℤ/L)ᵈ. [Proof](../QM/Finite/Bands/Bloch.lean)
+- **J2 ✅ Nearsightedness.** A gapped Hermitian matrix with hopping range r and spectrum in [-K, K] has a
+  zero-temperature density matrix with |P_xy| ≤ C e^{-γ d(x,y)}, where C and γ > 0 depend only on K, the gap and r.
+  The proof uses a Bernstein-type polynomial approximation of the step, with no contour integral and no degree bound
+  on the graph. [Proof](../QM/Finite/Bands/Nearsightedness.lean)
+- **Open.** Integrality of the lattice Chern number (J3) and the Berry-phase polarization (J4).
+  [Proposal](proposals/bands-topology-2026-12.md)
 
 <a id="track-k"></a>
 

@@ -18,6 +18,8 @@ import QM.AngularMomentum.SpinRep
 import QM.AngularMomentum.ThreeJ
 import QM.Basic
 import QM.Finite.Adiabatic
+import QM.Finite.Bands.Bloch
+import QM.Finite.Bands.Nearsightedness
 import QM.Finite.Evolution
 import QM.Finite.FluctuationDissipation
 import QM.Finite.Gibbs
