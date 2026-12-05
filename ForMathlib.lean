@@ -118,6 +118,7 @@ import ForMathlib.Analysis.SturmLiouville.Solve
 import ForMathlib.Analysis.SturmLiouville.Sturm
 import ForMathlib.Analysis.WeightedBootstrap
 import ForMathlib.Basic.Real.Sign
+import ForMathlib.Geometry.Convex.PolyhedronVertices
 import ForMathlib.Geometry.Convex.RationalHalfspaces
 import ForMathlib.GroupTheory.Perm.FinPairs
 import ForMathlib.GroupTheory.Perm.ReducedSubword

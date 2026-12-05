@@ -285,7 +285,9 @@ private lemma paired_of_closed_occupations (n : Fin 6 → ℝ) (hn : Antitone n)
   simp [Fin.sum_univ_succ] at hs
   exact ⟨h0, by linarith, by linarith⟩
 
-private lemma pair_equalities_of_diagonal {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
+/-- In a basis with decreasing diagonal occupations, the three complementary pairs
+each sum to one. -/
+lemma borlandDennis_pair_equalities_of_diagonal {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
     {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) (hn : Antitone n) :
     n 0 + n 5 = 1 ∧ n 1 + n 4 = 1 ∧ n 2 + n 3 = 1 := by
   have ht := trace_rdm1 hΨ
@@ -300,7 +302,7 @@ theorem borlandDennis_pair_equalities {Ψ : Fock 6} (hΨ : IsNState 3 Ψ) :
     let n := (rdm1_isHermitian Ψ).eigenvalues₀
     n 0 + n 5 = 1 ∧ n 1 + n 4 = 1 ∧ n 2 + n 3 = 1 := by
   obtain ⟨u, hu, hd⟩ := exists_sorted_natural_orbitals Ψ
-  exact pair_equalities_of_diagonal (hΨ.modeRotOp hu) hd
+  exact borlandDennis_pair_equalities_of_diagonal (hΨ.modeRotOp hu) hd
     (fun _ _ hij => (rdm1_isHermitian Ψ).eigenvalues₀_antitone hij)
 
 /-- For distinct occupations in decreasing order, each determinant with nonzero amplitude
@@ -309,7 +311,7 @@ theorem borlandDennis_paired_support {Ψ : Fock 6} (hΨ : IsNState 3 Ψ)
     {n : Fin 6 → ℝ} (hd : rdm1 Ψ = diagonal fun i => (n i : ℂ)) (hn : StrictAnti n)
     {s : Finset (Fin 6)} (hs : Ψ s ≠ 0) :
     (0 ∈ s ↔ 5 ∉ s) ∧ (1 ∈ s ↔ 4 ∉ s) ∧ (2 ∈ s ↔ 3 ∉ s) := by
-  obtain ⟨h0, h1, h2⟩ := pair_equalities_of_diagonal hΨ hd hn.antitone
+  obtain ⟨h0, h1, h2⟩ := borlandDennis_pair_equalities_of_diagonal hΨ hd hn.antitone
   have pair (p : Equiv.Perm (Fin 6)) (hp : n (p 0) + n (p 5) = 1) :
       p 0 ∈ s ↔ p 5 ∉ s := by
     let u := (1 : Matrix (Fin 6) (Fin 6) ℂ).submatrix p id

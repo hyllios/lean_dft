@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import ForMathlib.Algebra.MvPolynomial.DominantSchubert
+import QM.ManyBody.Klyachko.ParticleHoleTests
 import QM.ManyBody.Klyachko.SlaterTests
 
 /-!
@@ -19,7 +20,7 @@ total orbital weight minus the weight of the missing orbital.
 
 namespace QM.ManyBody.Klyachko
 
-open Equiv.Perm MvPolynomial
+open Equiv.Perm MvPolynomial ParticleHole
 
 private def holeConfig {N : ℕ} (k : Fin (N + 1)) : QM.ManyBody.Conf (N + 1) N :=
   ⟨({k.rev} : Finset _)ᶜ, by simp [Finset.card_compl]⟩
@@ -38,67 +39,6 @@ private lemma holeWeight {G : Type*} [AddCommGroup G] {N : ℕ} (k : Fin (N + 1)
   apply eq_sub_of_add_eq
   change (∑ i ∈ ({k.rev} : Finset _)ᶜ, a i) + a k.rev = _
   simpa only [Finset.sum_singleton] using Finset.sum_compl_add_sum ({k.rev} : Finset _) a
-
-private def reflectPair {d : ℕ} (t : AdjacentPair d) : AdjacentPair d :=
-  ⟨(t.val.2.rev, t.val.1.rev), by
-    have := t.property
-    have := t.val.2.isLt
-    simp only [Fin.val_rev]
-    omega⟩
-
-private lemma reflect_swap {d : ℕ} (t : AdjacentPair d) (k : Fin d) :
-    Equiv.swap (reflectPair t).val.1 (reflectPair t).val.2 k.rev =
-      (Equiv.swap t.val.1 t.val.2 k).rev := by
-  by_cases hi : k = t.val.1 <;> by_cases hj : k = t.val.2 <;>
-    simp_all [reflectPair, Equiv.swap_apply_def]
-
-private lemma reflect_product {d : ℕ} (word : List (AdjacentPair d)) (k : Fin d) :
-    (((word.map reflectPair).map fun t => Equiv.swap t.val.1 t.val.2).prod) k.rev =
-      (((word.map fun t => Equiv.swap t.val.1 t.val.2).prod) k).rev := by
-  induction word with
-  | nil => rfl
-  | cons t ts ih =>
-    simp only [List.map_cons, List.prod_cons, Equiv.Perm.mul_apply, ih, reflect_swap]
-
-private abbrev Poly (d : ℕ) := MvPolynomial (Fin d) ℤ
-
-private noncomputable def holeSubst (d : ℕ) : Poly d →ₐ[ℤ] Poly d :=
-  bind₁ fun k => (∑ i : Fin d, X i) - X k.rev
-
-private lemma reflect_difference {d : ℕ} (t : AdjacentPair d) (p : Poly d) :
-    adjacentDividedDifference (reflectPair t) (holeSubst d p) =
-      holeSubst d (adjacentDividedDifference t p) := by
-  let r := reflectPair t
-  let s := Equiv.swap t.val.1 t.val.2
-  let u := Equiv.swap r.val.1 r.val.2
-  have hsum : rename u (∑ i : Fin d, X i : Poly d) = ∑ i, X i := by
-    simp only [map_sum, rename_X]
-    exact Equiv.sum_comp u _
-  have comm : (rename u).comp (holeSubst d) = (holeSubst d).comp (rename s) := by
-    apply MvPolynomial.algHom_ext
-    intro k
-    simp only [AlgHom.comp_apply, holeSubst, bind₁_X_right, rename_X, map_sub, hsum]
-    rw [show u k.rev = (s k).rev from reflect_swap t k]
-  have delta : holeSubst d (X t.val.1 - X t.val.2) = X r.val.1 - X r.val.2 := by
-    simp only [map_sub, holeSubst, bind₁_X_right, r, reflectPair]
-    ring
-  have hne : r.val.1 ≠ r.val.2 := by
-    intro h
-    have := r.property
-    rw [h] at this
-    omega
-  apply mul_right_cancel₀ (sub_ne_zero.mpr ((X_injective (R := ℤ)).ne hne))
-  change adjacentDividedDifference r _ * _ = _
-  rw [adjacentDividedDifference_mul_sub, ← delta, ← map_mul, adjacentDividedDifference_mul_sub,
-    map_sub]
-  exact congrArg (holeSubst d p - ·) (DFunLike.congr_fun comm p)
-
-private lemma reflect_word {d : ℕ} (word : List (AdjacentPair d)) (p : Poly d) :
-    (word.map reflectPair).foldr adjacentDividedDifference (holeSubst d p) =
-      holeSubst d (word.foldr adjacentDividedDifference p) := by
-  induction word with
-  | nil => rfl
-  | cons t ts ih => simp only [List.map_cons, List.foldr_cons, ih, reflect_difference]
 
 private lemma hole_test {N : ℕ} (n : Fin (N + 1) → ℝ)
     (test : SatisfiesKlyachko (Nat.le_succ N) n) :

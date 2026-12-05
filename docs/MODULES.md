@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-140 modules, 27509 lines.
+141 modules, 27589 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -216,6 +216,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Geometry.Convex.PolyhedronVertices` | 80 | Vertices of intersections of finitely many halfspaces |
 | `ForMathlib.Geometry.Convex.RationalHalfspaces` | 130 | Finite tests for rational homogeneous halfspaces |
 
 ### `ForMathlib/GroupTheory/Perm/`
@@ -294,7 +295,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-239 modules, 61943 lines.
+255 modules, 64486 lines.
 
 ### `QM/`
 
@@ -475,20 +476,36 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.Klyachko.AlgebraicFlags` | 171 | Invertible witnesses for Schubert incidence |
 | `QM.ManyBody.Klyachko.BorlandDennis` | 192 | Borland–Dennis constraints for pure three-fermion states |
-| `QM.ManyBody.Klyachko.BorlandDennisPairing` | 344 | Complementary pairs of Borland–Dennis occupations |
-| `QM.ManyBody.Klyachko.Criterion` | 330 | Altunbulak–Klyachko constraints for pure fermions |
-| `QM.ManyBody.Klyachko.FiniteTests` | 224 | Finite rational generalized Pauli inequalities |
+| `QM.ManyBody.Klyachko.BorlandDennisPairing` | 346 | Complementary pairs of Borland–Dennis occupations |
+| `QM.ManyBody.Klyachko.ConfigurationWitnesses` | 224 | Configuration witnesses for Schubert flags and polynomial weights |
+| `QM.ManyBody.Klyachko.Criterion` | 332 | Altunbulak–Klyachko constraints for pure fermions |
+| `QM.ManyBody.Klyachko.FiniteTests` | 232 | Finite rational generalized Pauli inequalities |
+| `QM.ManyBody.Klyachko.FiveOrbitalWeights` | 68 | Polynomial witnesses for three particles in five orbitals |
+| `QM.ManyBody.Klyachko.FlagLimits` | 93 | Limits of Schubert incidence witnesses |
 | `QM.ManyBody.Klyachko.Flags` | 198 | Orbital flags and Klyachko inequalities |
 | `QM.ManyBody.Klyachko.FourModes` | 173 | Two fermions in four orbitals |
 | `QM.ManyBody.Klyachko.OneFermionCriterion` | 111 | Klyachko's criterion for one fermion |
-| `QM.ManyBody.Klyachko.OneHoleCriterion` | 195 | Klyachko's criterion for one hole |
-| `QM.ManyBody.Klyachko.SlaterTests` | 198 | Schubert tests for Slater determinant occupations |
+| `QM.ManyBody.Klyachko.OneHoleCriterion` | 135 | Klyachko's criterion for one hole |
+| `QM.ManyBody.Klyachko.ParticleHole` | 156 | Complementary fillings for the pure-fermion criterion |
+| `QM.ManyBody.Klyachko.ParticleHoleTests` | 243 | Particle–hole duality for the Schubert tests |
+| `QM.ManyBody.Klyachko.PolynomialRealization` | 245 | Realizing occupations from a polynomial of prescribed weight |
+| `QM.ManyBody.Klyachko.RowWeight` | 77 | Verifying orbital weights one row at a time |
+| `QM.ManyBody.Klyachko.SingleCutFlag` | 184 | Schubert incidence for a single forbidden determinant |
+| `QM.ManyBody.Klyachko.SixOrbitalBasis` | 92 | Coordinates on the three-fermion sector in six orbitals |
+| `QM.ManyBody.Klyachko.SixOrbitalCriterion` | 189 | Klyachko's criterion for three fermions in six orbitals |
+| `QM.ManyBody.Klyachko.SixOrbitalQuartics` | 146 | Quartic weight polynomials for the three-form in six orbitals |
+| `QM.ManyBody.Klyachko.SixOrbitalTests` | 111 | Four Schubert tests for the Borland–Dennis constraints |
+| `QM.ManyBody.Klyachko.SlaterTests` | 203 | Schubert tests for Slater determinant occupations |
 | `QM.ManyBody.Klyachko.ThreeModes` | 216 | Generalized Pauli constraints in three orbitals |
+| `QM.ManyBody.Klyachko.ThreeParticleVertex` | 245 | A quadratic polynomial witness for three particles |
+| `QM.ManyBody.Klyachko.TriangularFlags` | 139 | Triangular changes of state and one-fermion Schubert incidence |
 | `QM.ManyBody.Klyachko.TwoFermionCriterion` | 219 | Klyachko sufficiency for two fermions in arbitrary dimension |
 | `QM.ManyBody.Klyachko.TwoFermionMultiplicity` | 119 | Even rank of positive spectral projections for a pure two-fermion state |
 | `QM.ManyBody.Klyachko.TwoFermionNecessity` | 176 | Necessity of all Schubert tests for two fermions |
 | `QM.ManyBody.Klyachko.TwoFermions` | 102 | The odd-occupation inequality for two fermions |
+| `QM.ManyBody.Klyachko.VertexPolynomials` | 203 | Polynomial realization from the vertices of the occupation polytope |
 
 ### `QM/ManyBody/Lattice/`
 
@@ -1438,4 +1455,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 194191 lines of Lean.
+Total: 196814 lines of Lean.

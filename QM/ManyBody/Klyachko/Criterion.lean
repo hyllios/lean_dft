@@ -192,19 +192,21 @@ theorem test_le_second_weight_of_diagonal {d N : ℕ} {Ψ : Fock d} (hΨ : IsNSt
       simp [δ]
       ring
 
+/-- The unit sphere of a fixed particle-number sector is compact. -/
+theorem isCompact_isNState (d N : ℕ) : IsCompact {Ψ : Fock d | IsNState N Ψ} := by
+  have hc : IsClosed {Ψ : Fock d | IsNState N Ψ} := by
+    change IsClosed ({Ψ : Fock d | ‖Ψ‖ = 1} ∩ {Ψ : Fock d | numTotOp Ψ = (N : ℂ) • Ψ})
+    exact (isClosed_eq continuous_norm continuous_const).inter
+      (isClosed_eq numTotOp.continuous (by fun_prop))
+  exact (isCompact_sphere (0 : Fock d) 1).of_isClosed_subset hc
+    (fun Ψ h => by simpa [Metric.mem_sphere] using h.1)
+
 /-- For fixed finite particle and orbital counts the set of pure representable one-body
 matrices is compact. In particular, limits of pure representable diagonal matrices
 remain pure representable, including at a degenerate spectrum. -/
 theorem isCompact_pure_rdm1 (d N : ℕ) :
     IsCompact (rdm1 '' {Ψ : Fock d | IsNState N Ψ}) := by
-  have hc : IsClosed {Ψ : Fock d | IsNState N Ψ} := by
-    change IsClosed ({Ψ : Fock d | ‖Ψ‖ = 1} ∩ {Ψ : Fock d | numTotOp Ψ = (N : ℂ) • Ψ})
-    exact (isClosed_eq continuous_norm continuous_const).inter
-      (isClosed_eq numTotOp.continuous (by fun_prop))
-  have hs : IsCompact {Ψ : Fock d | IsNState N Ψ} :=
-    (isCompact_sphere (0 : Fock d) 1).of_isClosed_subset hc
-      (fun Ψ h => by simpa [Metric.mem_sphere] using h.1)
-  apply hs.image
+  apply (isCompact_isNState d N).image
   refine continuous_pi fun i => continuous_pi fun j => ?_
   exact continuous_id.inner ((creOp i).continuous.comp (annOp j).continuous)
 

@@ -167,6 +167,35 @@ theorem exists_finset_klyachko_inequalities {d N : ℕ} (hNd : N ≤ d) :
 
 open Filter Topology
 
+/-- Rational-linear maps approaching the identity eventually preserve all occupation
+constraints, including those saturated at the given spectrum. -/
+theorem eventually_klyachko_of_linearMap {d N : ℕ} (hNd : N ≤ d) {x : Fin d → ℝ}
+    (ho : Antitone x) (hb : ∀ i, x i ∈ Set.Icc (0 : ℝ) 1) (hs : ∑ i, x i = N)
+    (ht : SatisfiesKlyachko hNd x) (F : ℕ → ℝ →ₗ[ℚ] ℝ)
+    (h1 : ∀ᶠ k in atTop, F k 1 = 1) (hlim : ∀ t, Tendsto (fun k => F k t) atTop (𝓝 t)) :
+    ∀ᶠ k in atTop, Antitone (fun i => F k (x i)) ∧ (∀ i, F k (x i) ∈ Set.Icc (0 : ℝ) 1) ∧
+      ∑ i, F k (x i) = N ∧ SatisfiesKlyachko hNd (fun i => F k (x i)) := by
+  obtain ⟨H, hH⟩ := exists_finset_klyachko_inequalities hNd
+  have cmp (a b : ℝ) (h : a ≤ b) : ∀ᶠ k in atTop, F k a ≤ F k b := by
+    rcases h.lt_or_eq with h | rfl
+    · exact ((hlim a).eventually_lt (hlim b) h).mono fun _ e => e.le
+    · exact .of_forall fun _ => le_rfl
+  have ord := (eventually_all (ι := {p : Fin d × Fin d // p.1 ≤ p.2})).mpr
+    (fun p => cmp _ _ (ho p.property))
+  have box := eventually_all.mpr (fun i => (cmp _ _ (hb i).1).and (cmp _ _ (hb i).2))
+  have half := H.eventually_all.mpr (fun h hh => cmp _ _ ((hH x).mp ht h hh))
+  filter_upwards [h1, ord, box, half] with k hone hord hbox hhalf
+  have fixed (r : ℚ) : F k (r : ℝ) = r := by
+    rw [← Rat.smul_one_eq_cast ℝ, map_smul, hone]
+  refine ⟨fun i j hij => hord ⟨(i, j), hij⟩, fun i => by simpa [hone] using hbox i, ?_,
+    (hH _).mpr ?_⟩
+  · rw [← map_sum, hs]
+    simpa using fixed N
+  · intro h hh
+    have Hk := hhalf h hh
+    rw [map_sum, fixed] at Hk
+    simpa only [← Rat.smul_def, map_smul] using Hk
+
 /-- Every admissible occupation spectrum is a limit of admissible rational spectra at
 the same filling, including on faces cut out by saturated inequalities. -/
 theorem mem_closure_rat_klyachko {d N : ℕ} (hNd : N ≤ d) {n : Fin d → ℝ}
@@ -175,38 +204,17 @@ theorem mem_closure_rat_klyachko {d N : ℕ} (hNd : N ≤ d) {n : Fin d → ℝ}
     n ∈ closure ((fun (q : Fin d → ℚ) i => (q i : ℝ)) ''
       {q | Antitone q ∧ (∀ i, q i ∈ Set.Icc (0 : ℚ) 1) ∧ ∑ i, q i = N ∧
         SatisfiesKlyachko hNd (fun i => (q i : ℝ))}) := by
-  classical
-  obtain ⟨H, hH⟩ := exists_finset_klyachko_inequalities hNd
   obtain ⟨f, hone, hlim⟩ := Rat.exists_linearMap_approximation
-  have cmp (x y : ℝ) (h : x ≤ y) : ∀ᶠ k in atTop, f k x ≤ f k y := by
-    rcases h.lt_or_eq with h | rfl
-    · filter_upwards [(hlim x).eventually_lt (hlim y) h] with k hk
-      exact_mod_cast hk.le
-    · exact .of_forall fun _ => le_rfl
-  have horder : ∀ᶠ k in atTop, Antitone (fun i => f k (n i)) := by
-    have hh := (eventually_all (ι := {p : Fin d × Fin d // p.1 ≤ p.2})).mpr
-      (fun p => cmp _ _ (hn p.property))
-    exact hh.mono fun k h i j hij => h ⟨(i, j), hij⟩
-  have hbounds : ∀ᶠ k in atTop, ∀ i, f k (n i) ∈ Set.Icc (0 : ℚ) 1 := by
-    apply eventually_all.mpr
-    intro i
-    filter_upwards [cmp _ _ (hb i).1, cmp _ _ (hb i).2, hone] with k hlo hhi h1
-    exact ⟨by simpa using hlo, by simpa [h1] using hhi⟩
-  have hhalf := (H.eventually_all).mpr (fun h hh => cmp _ _ ((hH n).mp hK h hh))
+  let F (k : ℕ) := (Algebra.linearMap ℚ ℝ).comp (f k)
+  have he := eventually_klyachko_of_linearMap hNd hn hb hs hK F
+    (hone.mono fun k h => by simp [F, h]) hlim
   apply mem_closure_of_tendsto (tendsto_pi_nhds.mpr (fun i => hlim (n i)))
-  filter_upwards [hone, horder, hbounds, hhalf] with k h1 hanti hb' hh
-  have hcast (r : ℚ) : f k (r : ℝ) = r := by
-    rw [← Rat.smul_one_eq_cast ℝ, map_smul, h1, smul_eq_mul, mul_one]
-  refine ⟨fun i => f k (n i), ⟨hanti, hb', ?_, (hH _).mpr ?_⟩, rfl⟩
-  · rw [← map_sum, hs]
-    simpa using hcast N
-  · intro h hmem
-    have hh' := hh h hmem
-    rw [map_sum, hcast] at hh'
-    have hmul (i) : f k ((h.1 i : ℝ) * n i) = h.1 i * f k (n i) := by
-      rw [← Rat.smul_def, map_smul, smul_eq_mul]
-    simp only [hmul] at hh'
-    exact_mod_cast hh'
+  filter_upwards [he] with k hk
+  refine ⟨fun i => f k (n i), ⟨fun i j hij => Rat.cast_le.mp (hk.1 hij), fun i => ⟨?_, ?_⟩,
+    ?_, hk.2.2.2⟩, rfl⟩
+  · exact Rat.cast_nonneg.mp ((hk.2.1 i).1 : 0 ≤ (f k (n i) : ℝ))
+  · exact_mod_cast (show (f k (n i) : ℝ) ≤ 1 from (hk.2.1 i).2)
+  · exact_mod_cast (show ∑ i, (f k (n i) : ℝ) = N from hk.2.2.1)
 
 /-- For the sufficiency direction at fixed filling, constructing a pure realization for
 each admissible rational occupation vector gives pure realizations for all real ones. -/

@@ -455,6 +455,45 @@
   \emph{The Pauli principle revisited}, Theorems~2 and~5.
 \end{theorem}
 
+\begin{theorem}[Particle--hole duality for the generalized Pauli tests]
+  \label{thm:klyachko-particle-hole}
+  \lean{QM.ManyBody.Klyachko.satisfiesKlyachko_particleHole_iff,
+    QM.ManyBody.Klyachko.exists_rdm1_particleHole_iff,
+    QM.ManyBody.Klyachko.pureFermionCriterion_iff_remaining,
+    QM.ManyBody.Klyachko.pureFermionCriterion_two_holes}\leanok
+  \uses{def:klyachko-inequalities, thm:particle-hole, thm:klyachko-two-fermions-iff}
+  Let $0<N<d$ and let $1\geq\lambda_1\geq\cdots\geq\lambda_d\geq0$
+  with $\sum_i\lambda_i=N$. Set $\lambda^h_i=1-\lambda_{d+1-i}$.
+  Then $\lambda$ satisfies all the Schubert tests at filling $N$ if and only if
+  $\lambda^h$ satisfies all the tests at filling $d-N$.
+  Likewise, a normalized pure $N$-particle state realizes
+  $\operatorname{diag}(\lambda)$ if and only if a normalized pure
+  $(d-N)$-particle state realizes $\operatorname{diag}(\lambda^h)$.
+  Consequently the general representability criterion reduces to
+  $3\leq N$ and $2N\leq d$ after the known one-particle, two-particle, and full-filling
+  cases. In particular it holds for two holes
+  in arbitrary dimension whenever $d-2>0$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Write $r(i)=d+1-i$. Pair each determinant $I$ with $r(I)^c$, and each
+  test $a$ with $a'_i=-a_{r(i)}$. The determinant weights acquire a common
+  additive shift, so their ordering is preserved. Reflecting an adjacent swap
+  conjugates its permutation by $r$ and preserves the length of a reduced word.
+  To compare the Schubert coefficients put $T=\sum_i x_i$. The substitution
+  $x_i\mapsto T-x_{r(i)}$ intertwines the reflected divided differences.
+  On the sum for $I$ it differs from the sum for $r(I)^c$ by $(|I|-1)T$.
+  The ideal $(T)$ is stable under every divided difference since $T$ is symmetric,
+  and evaluation at the origin kills this ideal. Hence the paired tests have
+  equal coefficients. Subtracting the common shift identifies their inequalities.
+
+  On Fock space the particle--hole transformation carries the $N$-sector to the
+  $(d-N)$-sector. It sends a diagonal one-body density to its complement by the
+  anticommutation relations. Reversing the orbital basis restores decreasing
+  order. Applying both correspondences twice gives the converses. The two-hole
+  criterion follows from Theorem~\ref{thm:klyachko-two-fermions-iff}.
+\end{proof}
+
 \begin{theorem}[Two pure-state occupation bounds]\label{thm:occupation-tail}
   \lean{QM.ManyBody.naturalOccupation_le_sum_tail, QM.ManyBody.sum_naturalOccupations_skip_last_le,
     QM.ManyBody.min_occupation_le_sum_holes}\leanok
@@ -577,6 +616,248 @@ admissible rational spectra as such a dense subset.
 Both directions of Theorem~\ref{thm:klyachko-pure} are proved for $N=d$ and for
 $(N,d)=(1,2)$.
 \lean{QM.ManyBody.Klyachko.pureFermionCriterion_full, QM.ManyBody.Klyachko.pureFermionCriterion_two_modes}
+
+\begin{theorem}[Pure realization from a polynomial of prescribed weight]
+  \label{thm:klyachko-polynomial-realization}
+  \lean{QM.ManyBody.Klyachko.HasOrbitalWeight,
+    QM.ManyBody.Klyachko.rdm1_of_maximizing_weightPolynomial,
+    QM.ManyBody.Klyachko.exists_rdm1_of_weightPolynomial,
+    QM.ManyBody.Klyachko.exists_rdm1_of_rational_weightPolynomials}\leanok
+  \uses{def:mode-rotation, thm:klyachko-finite}
+  Work on $V=\bigwedge^N\mathbb C^d$ with $1\leq N\leq d$.
+  Let $P$ be a nonzero homogeneous complex polynomial on $V$ of degree $m>0$.
+  Suppose that for every invertible lower triangular complex matrix $b$ and every $z\in V$,
+  \[
+    P((\bigwedge^N b)z)=\Bigl(\prod_{i=1}^d b_{ii}^{k_i}\Bigr)P(z)
+  \]
+  for nonnegative integers $k_1\geq\cdots\geq k_d$ with $\sum_i k_i=mN$.
+  Then every unit vector maximizing $|P|$ on the unit sphere of $V$ has one-body
+  density matrix $\operatorname{diag}(k_1/m,\ldots,k_d/m)$.
+  If every admissible rational spectrum at this filling occurs as such a normalized
+  weight, every admissible real spectrum is realized by a pure state.
+\end{theorem}
+\begin{proof}\leanok
+  Compactness gives a unit maximizer $\psi$. Its value is nonzero since $P$ is
+  homogeneous and takes a nonzero value somewhere. Homogeneity and the transformation
+  law bound $\bigl|\prod_i b_{ii}^{k_i}\bigr|^2$ by $\|(\bigwedge^N b)\psi\|^{2m}$,
+  with equality at the identity. For $i\geq j$, differentiate both sides there along
+  $b=I+tcE_{ij}$ for real $t$. With $\gamma$ the one-body density matrix of $\psi$,
+  stationarity gives $m\operatorname{Re}(c\gamma_{ij})=
+  \delta_{ij}k_i\operatorname{Re}(c)$. Taking $c=1$ and $c=\mathrm{i}$ determines
+  each lower triangular entry, and Hermiticity determines the rest. The rational
+  approximation theorem and compactness of the pure one-body matrices give the real case.
+\end{proof}
+
+\begin{theorem}[Reduction to polynomial weights at vertices]
+  \label{thm:klyachko-vertex-polynomials}
+  \lean{Set.finite_extremePoints_of_halfspaces, Rat.exists_convex_weights_of_real,
+    QM.ManyBody.Klyachko.occupationPolytope, QM.ManyBody.Klyachko.IsPolynomialWeight,
+    QM.ManyBody.Klyachko.convex_isPolynomialWeight,
+    QM.ManyBody.Klyachko.occupationPolytope_vertices,
+    QM.ManyBody.Klyachko.isPolynomialWeight_of_vertices,
+    QM.ManyBody.Klyachko.exists_rdm1_of_vertex_weightPolynomials}\leanok
+  \uses{thm:klyachko-polynomial-realization, thm:klyachko-finite}
+  Fix $1\leq N\leq d$. Let $A$ be the polytope of ordered occupations in
+  $[0,1]^d$ of trace $N$ satisfying every Schubert test. Suppose that for each
+  vertex $v$ of $A$ there is a nonzero homogeneous polynomial on
+  $\bigwedge^N\mathbb C^d$ of positive degree $m_v$ and lower triangular
+  weight $m_v v$. Then every rational point of $A$ is the normalized weight of
+  a nonzero homogeneous polynomial of positive degree, and every real point of
+  $A$ is the diagonal one-body spectrum of a pure state.
+\end{theorem}
+\begin{proof}\leanok
+  Write $A$ as an intersection of finitely many closed halfspaces. If distinct vertices
+  had the same tight inequalities, a small displacement from the first in either
+  direction along their line would preserve all inequalities, contradicting extremality. Thus there are finitely many vertices. Their convex
+  hull is closed and equals $A$ by the Krein--Milman theorem.
+  The polynomial hypothesis makes the vertex coordinates rational. For a rational
+  point of their convex hull, apply a rational-linear map $\mathbb R\to\mathbb Q$
+  fixing $1$ to its barycentric coefficients. Choose the map close enough to the
+  identity on these finitely many coefficients to preserve positivity. The sum and
+  all barycenter coordinates are preserved exactly. Finally, for rational
+  coefficients $a_v$, choose a common positive integer $D$ such that
+  $D a_v/m_v$ are integers. The product $\prod_v P_v^{D a_v/m_v}$ has degree
+  $D$ and normalized weight $\sum_v a_v v$. The preceding theorem gives the
+  real assertion.
+\end{proof}
+
+\begin{theorem}[Permutation flags from configuration support]
+  \label{thm:klyachko-label-flags}
+  \lean{QM.ManyBody.Klyachko.hasSchubertFlag_of_label_support,
+    QM.ManyBody.Klyachko.isClosed_hasSchubertFlag}\leanok
+  \uses{def:klyachko-inequalities, def:mode-rotation}
+  Suppose distinct integer labels on the orbitals sum to zero on every supported
+  $N$-particle configuration. Every nonzero Schubert coefficient then admits a
+  permutation matrix satisfying the rank and vanishing conditions of the test.
+  For fixed test data, the set of states admitting a unitary flag is closed.
+\end{theorem}
+\begin{proof}\leanok
+  The divided-difference subword test gives a subword permutation $u$ for which
+  every determinant above the cutoff has nonzero total label after applying $u$.
+  The corresponding permutation matrix sends these amplitudes to zero. Its
+  northeast blocks have at most as many nonzero rows as the test allows, by
+  the prefix-count inequality for subwords of a reduced word.
+  For closedness, orbital rotation entries on each particle sector are minors.
+  Thus vanishing of the amplitudes is a closed condition on the state and the
+  matrix. The block rank bounds are also closed, since linear independence of
+  finitely many image vectors is open. Project the closed set of pairs onto
+  the state space using compactness of the unitary group.
+\end{proof}
+
+\begin{theorem}[Schubert flags with at most one forbidden determinant]
+  \label{thm:klyachko-single-cut}
+  \lean{QM.ManyBody.Klyachko.hasSchubertFlag_iff_exists_isUnit,
+    QM.ManyBody.Klyachko.hasSchubertFlag_of_cut_le_one}\leanok
+  \uses{thm:klyachko-label-flags, def:mode-rotation}
+  For decreasing orbital weights with strictly ordered determinant weights, the
+  flag equations admit a unitary solution exactly when they admit an invertible
+  complex solution. For any state and any nonzero Schubert coefficient whose
+  cutoff excludes at most one determinant, these equations admit a solution.
+\end{theorem}
+\begin{proof}\leanok
+  Gram--Schmidt orthonormalization acts by a lower triangular row operation.
+  It cannot increase the northeast block ranks. By Cauchy--Binet and
+  triangularity, each amplitude in the forbidden prefix is a linear combination
+  of amplitudes in that prefix. Thus orthonormalization preserves its zeros.
+  If the leading amplitude is already zero, use the identity. Otherwise center
+  distinct orbital labels on the leading determinant. The nonzero coefficient
+  gives a subword changing its total label, hence a letter exchanging an occupied
+  orbital with an unoccupied one. The occupied orbital comes first by maximality
+  of the determinant weight. In the corresponding swap matrix, adding $c$ times
+  the unoccupied row to the occupied row preserves the rank bounds. The leading
+  amplitude becomes the swapped amplitude plus $c$ times the original amplitude.
+  Choose $c$ to cancel it and orthonormalize.
+\end{proof}
+
+\begin{theorem}[One-fermion flag incidence at every cutoff]
+  \label{thm:klyachko-singleton-flags}
+  \lean{QM.ManyBody.Klyachko.hasSchubertFlag_of_lower_action,
+    QM.ManyBody.Klyachko.hasSchubertFlag_one_fermion}\leanok
+  \uses{thm:klyachko-single-cut, thm:klyachko-label-flags}
+  A Schubert flag for a state after an invertible lower triangular orbital map
+  pulls back to a flag for the original state. For one fermion in any positive
+  orbital dimension, every nonzero Schubert coefficient admits a unitary flag
+  annihilating the entire prescribed determinant prefix.
+\end{theorem}
+\begin{proof}\leanok
+  Right multiplication by a lower triangular matrix cannot increase northeast
+  block ranks. It composes on the exterior power, so the resulting invertible
+  witness has the required zeros and can be orthonormalized. At filling one,
+  take the first nonzero amplitude as pivot. Subtract multiples of its row from
+  all later rows to clear their amplitudes. Distinct orbital labels centered
+  on the pivot give a permutation flag for this reduced state. If every
+  singleton amplitude is zero, the label-support argument applies immediately.
+\end{proof}
+
+\begin{theorem}[Rational vertices and explicit polynomial witnesses]
+  \label{thm:klyachko-explicit-weights}
+  \lean{QM.ManyBody.Klyachko.exists_rat_of_occupation_vertex,
+    QM.ManyBody.Klyachko.isPolynomialWeight_slater,
+    QM.ManyBody.Klyachko.mem_vertices_of_single_fractional_level,
+    QM.ManyBody.Klyachko.threeParticlePfaffian_spec, QM.ManyBody.Klyachko.threeParticle_half_weight,
+    QM.ManyBody.Klyachko.threeParticle_half_vertex}\leanok
+  \uses{thm:klyachko-finite, thm:klyachko-label-flags, thm:separated-configurations}
+  Every vertex of the Schubert occupation polytope has rational coordinates.
+  The determinant spectrum has a degree-one polynomial at every filling.
+  For three particles in any $d\geq5$, $(1,\tfrac12,\tfrac12,\tfrac12,\tfrac12,0,\ldots,0)$
+  is a vertex with a degree-two polynomial.
+\end{theorem}
+\begin{proof}\leanok
+  Choose rational-linear maps $f:\mathbb R\to\mathbb Q$ fixing $1$ and approaching
+  the identity on the finitely many values in the inequalities at a vertex $v$.
+  Both $f(v)$ and $2v-f(v)$ then satisfy the constraints. Extremality forces
+  $v=f(v)$. The leading determinant coordinate gives the degree-one witness
+  by triangularity. For the fractional vertex, use configuration coordinates
+  indexed from $1$. Take the polynomial
+  \[
+  z_{123}z_{145}-z_{124}z_{135}+z_{125}z_{134}.
+  \]
+  The exterior minors give its lower triangular weight $(2,1,1,1,1,0,\ldots,0)$.
+  The equal-weight superposition on $123$ and $145$ has the stated occupations.
+  The labels $0,1,-1,2,-2$ on the first five orbitals and fresh distinct positive
+  labels on the remainder give a flag for every test. In any convex decomposition
+  of the spectrum, the box constraints fix the endpoint occupations, ordering
+  forces the four middle entries to remain equal, and the trace fixes their value.
+\end{proof}
+
+\begin{theorem}[The generalized Pauli criterion for three particles in six orbitals]
+  \label{thm:klyachko-three-six}
+  \lean{QM.ManyBody.Klyachko.borlandDennis_of_satisfiesKlyachko,
+    QM.ManyBody.Klyachko.pureFermionCriterion_three_six,
+    QM.ManyBody.Klyachko.sixOrbital_extremePoints}\leanok
+  \uses{def:klyachko-inequalities, thm:borland-dennis-necessity,
+    thm:borland-dennis-realization, thm:klyachko-label-flags, thm:klyachko-explicit-weights}
+  At $(N,d)=(3,6)$, the ordered trace-three spectra in the Pauli bounds satisfying
+  all Schubert tests are exactly the pure spectra. The polytope has four vertices
+  \[
+    (1,1,1,0,0,0),\quad
+    (1,\tfrac12,\tfrac12,\tfrac12,\tfrac12,0),\quad
+    (\tfrac34,\tfrac34,\tfrac12,\tfrac12,\tfrac14,\tfrac14),\quad
+    (\tfrac12,\tfrac12,\tfrac12,\tfrac12,\tfrac12,\tfrac12).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Use a common strict chamber refining the indicators of the first two and first
+  three orbitals. For the first indicator, the four leading triples contain both
+  orbitals. Three reduced words of length four give coefficients one and bound
+  $n_1+n_6$, $n_2+n_5$, and $n_3+n_4$ by one. Trace three forces equality in
+  each bound. For the second indicator the leading triple is $123$.
+  Exchanging modes 3 and 4 gives a fourth coefficient one and
+  $n_1+n_2+n_4\leq 2$. The pair equalities turn this into $n_4\leq n_5+n_6$.
+  The four-determinant realization now gives sufficiency.
+
+  Conversely, write $(u,v,w)=(n_4,n_5,n_6)$. The Borland--Dennis constraints
+  give the nonnegative barycentric coordinates
+  $(1-2u,2(v-w),4(u-v),2(v+w-u))$ at the four displayed spectra. These
+  affine coordinates take the four unit-vector values there, proving extremality.
+  The first two spectra already pass all tests. For the third, use separated
+  configurations $123,145,246$ with probabilities $1/2,1/4,1/4$ and labels
+  $(1,2,-3,4,-5,-6)$. For the fourth, use $123,456$ with equal probabilities
+  and labels $(1,2,-3,4,5,-9)$. In each case the supported triples have zero total
+  label and hence admit the required permutation flags. Convexity gives necessity.
+\end{proof}
+
+\begin{theorem}[Polynomial witnesses throughout the six-orbital polytope]
+  \label{thm:klyachko-six-weights}
+  \lean{QM.ManyBody.Klyachko.hasOrbitalWeight_of_rows,
+    QM.ManyBody.Klyachko.sixOrbital_weights_iff, QM.ManyBody.Klyachko.sixOrbital_quartics_spec,
+    QM.ManyBody.Klyachko.sixOrbital_quartic_weights,
+    QM.ManyBody.Klyachko.threeParticle_six_weights}\leanok
+  \uses{thm:klyachko-three-six, thm:klyachko-explicit-weights}
+  Every rational admissible spectrum at $(N,d)=(3,6)$ is a normalized polynomial
+  weight. In the order above the four vertices have witnesses of degrees $1,2,4,4$.
+\end{theorem}
+\begin{proof}\leanok
+  For a three-vector $z$, let $K_{ij}$ be $(-1)^{j-1}$ times the coefficient of
+  the ordered complement of $j$ in $(\iota_i z)\wedge z$, using one-based indices.
+  Use the determinant of the submatrix of $K/2$ on the first two rows and last two
+  columns for the third vertex, and $(K^2)_{11}$ for the fourth.
+  Each polynomial evaluates to one on the corresponding support above when the
+  supported amplitudes are set to one. To verify the transformation laws,
+  factor a lower triangular matrix into single-row replacements of the identity
+  in increasing row order. The exterior minors give the transformed amplitudes
+  on each factor. Expanding the quartics yields weights $(3,3,2,2,1,1)$ and
+  $(2,2,2,2,2,2)$ respectively. Products of powers realize all rational
+  convex combinations of the four normalized weights.
+\end{proof}
+
+\begin{theorem}[Polynomial witnesses throughout the three-particle five-orbital polytope]
+  \label{thm:klyachko-five-weights}
+  \lean{QM.ManyBody.Klyachko.threeParticle_five_weights,
+    QM.ManyBody.Klyachko.threeParticle_five_vertex_weights}\leanok
+  \uses{thm:klyachko-explicit-weights}
+  Every rational admissible spectrum at $(N,d)=(3,5)$ is the normalized orbital
+  weight of a homogeneous polynomial. This gives a polynomial witness at every vertex.
+\end{theorem}
+\begin{proof}\leanok
+  The two-hole odd-position bound, ordering and trace force the spectrum to be
+  $(1,s,s,t,t)$ with $s+t=1$ and $0\le t\le s$. This is the convex combination
+  of the determinant and fractional endpoint weights with coefficients $s-t$ and
+  $2t$, respectively. For rational occupations, clearing denominators and taking
+  a product of powers of the endpoint polynomials gives the desired weight.
+  Every vertex has rational coordinates.
+\end{proof}
+
 
 \begin{theorem}[Three orbitals and two fermions in four orbitals]\label{thm:klyachko-small}
   \lean{QM.ManyBody.Klyachko.pureFermionCriterion_three_modes,

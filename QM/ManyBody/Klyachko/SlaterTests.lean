@@ -86,28 +86,33 @@ theorem subword_prefixWeight_le {d : ℕ} (a : Fin d → ℝ) (ha : Antitone a)
       (((Finset.Iic j).filter (fun k => (wordPermutation q k).val < m)).card : ℝ) by
       exact_mod_cast subword_prefix_count hr hq j m)
 
+/-- Distinct integer labels can be centered to sum to zero on any chosen determinant. -/
+lemma exists_injective_label_sum_zero {d : ℕ} (A : Finset (Fin d)) :
+    ∃ label : Fin d → ℤ, Function.Injective label ∧ ∑ i ∈ A, label i = 0 := by
+  let total : ℤ := ∑ i ∈ A, (i.val : ℤ)
+  let scale : ℤ := if A.card = 0 then 1 else (A.card : ℤ)
+  let label (i : Fin d) : ℤ := scale * i.val - total
+  have hscale : scale ≠ 0 := by by_cases h : A.card = 0 <;> simp [scale, h]
+  have hinj : Function.Injective label := by
+    intro i j h
+    apply Fin.ext
+    exact_mod_cast mul_left_cancel₀ hscale (sub_left_inj.mp h)
+  refine ⟨label, hinj, ?_⟩
+  simp only [label, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
+    nsmul_eq_mul]
+  change scale * total - (A.card : ℤ) * total = 0
+  by_cases hN : A.card = 0
+  · simp [Finset.card_eq_zero.mp hN, scale, total]
+  · simp [scale, hN]
+
 /-- The ordered occupations of a Slater determinant satisfy every generalized Pauli
 inequality for every number of particles and orbitals, including the vacuum. -/
 theorem satisfiesKlyachko_slater {d N : ℕ} (hNd : N ≤ d) :
     SatisfiesKlyachko hNd (fun i => if i.val < N then 1 else 0) := by
   classical
   let A := orbitalPrefix d N
-  let total : ℤ := ∑ i ∈ A, (i.val : ℤ)
-  let scale : ℤ := if N = 0 then 1 else (N : ℤ)
-  let label (i : Fin d) : ℤ := scale * i.val - total
-  have hscale : scale ≠ 0 := by by_cases h : N = 0 <;> simp [scale, h]
-  have hinj : Function.Injective label := by
-    intro i j h
-    apply Fin.ext
-    exact_mod_cast mul_left_cancel₀ hscale (sub_left_inj.mp h)
   have hcA : A.card = N := card_orbitalPrefix hNd
-  have hz : ∑ i ∈ A, label i = 0 := by
-    simp only [label, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
-      nsmul_eq_mul, hcA]
-    change scale * total - (N : ℤ) * total = 0
-    by_cases hN : N = 0
-    · simp [scale, total, A, orbitalPrefix, hN]
-    · simp [scale, hN]
+  obtain ⟨label, hinj, hz⟩ := exists_injective_label_sum_zero A
   intro a ha o
   dsimp only
   intro ho v w _ vw sw hv hw hc
