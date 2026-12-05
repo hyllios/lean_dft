@@ -311,6 +311,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
 | `QM.Green.quarticMoments_unique` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
 | `QM.Green.quarticMoments_iff_eq_integral` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
+| `QM.Green.FermionicQuartic.quartic_integrals` | [QM/Green/FermionicQuartic.lean](../QM/Green/FermionicQuartic.lean) |
+| `QM.Green.FermionicQuartic.exists_propagator_iff` | [QM/Green/FermionicQuartic.lean](../QM/Green/FermionicQuartic.lean) |
+| `QM.Green.FermionicQuartic.propagator_eq_iff` | [QM/Green/FermionicQuartic.lean](../QM/Green/FermionicQuartic.lean) |
+| `QM.Green.FermionicQuartic.no_probability_moments` | [QM/Green/FermionicQuartic.lean](../QM/Green/FermionicQuartic.lean) |
 | `DFT.Lattice.RDMFT.ensembleRepresentable_iff_quasiFree` | [DFT/Lattice/RDMFT/QuasiFree.lean](../DFT/Lattice/RDMFT/QuasiFree.lean) |
 | `DFT.Lattice.RDMFT.exists_fixedNumber_quasiFree_iff` | [DFT/Lattice/RDMFT/QuasiFree.lean](../DFT/Lattice/RDMFT/QuasiFree.lean) |
 | `QM.ManyBody.numberVariance_quasiFree` | [QM/ManyBody/QuasiFreeNumber.lean](../QM/ManyBody/QuasiFreeNumber.lean) |

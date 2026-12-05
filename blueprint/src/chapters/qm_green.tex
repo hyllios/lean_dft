@@ -1138,7 +1138,7 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   Substituting into $G_1=(N_1-Z_1G_0)/Z_0$ with $G_0=-\langle A(\tau)B\rangle_0$ finishes the proof.
 \end{proof}
 
-\section{Positivity for the zero-dimensional quartic integral (C7, R6)}
+\section{Zero-dimensional bosonic and fermionic quartic integrals (C7, R6)}
 
 \begin{theorem}[Selection of the even quartic moment branch]
 \label{thm:green-quartic-even-branch}
@@ -1172,6 +1172,39 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   the real line is zero. Expanding this derivative and dividing by $\int w$
   gives the recurrence. The normalized even moments are nonnegative and
   their zeroth moment equals one.
+\end{proof}
+
+% The two-flavour statement was approved by Miguel on 2026-12-05.
+\begin{theorem}[Fermionic quartic integral and its representable propagators]
+  \label{thm:green-berezin-quartic}
+  \lean{QM.Green.FermionicQuartic.berezin, QM.Green.FermionicQuartic.exponent_cubed,
+    QM.Green.FermionicQuartic.quartic_integrals, QM.Green.FermionicQuartic.propagator_formula,
+    QM.Green.FermionicQuartic.exists_propagator_iff, QM.Green.FermionicQuartic.propagator_eq_iff,
+    QM.Green.FermionicQuartic.no_probability_moments}\leanok
+  In the real exterior algebra on the ordered generators
+  $\bar\psi_1,\psi_1,\bar\psi_2,\psi_2$, let $n_j=\bar\psi_j\psi_j$.
+  Let $B$ extract the coefficient of $n_1n_2$ and set
+  $W=\exp(\mu(n_1+n_2)-U n_1n_2)$, using the finite nilpotent exponential.
+  In the zero-dimensional model of Rossi and Werner,
+  $B(W)=\mu^2-U$ and $B(n_1W)=B(n_2W)=\mu$.
+  For fixed $U<0$, a real $g$ equals the normalized propagator
+  $G(\mu)=B(n_1 W)/B(W)$ for some real $\mu$ exactly when
+  $4(-U)g^2\leq 1$. Two sources $\mu,\nu$ give the same propagator
+  exactly when $\mu=\nu$ or $\mu\nu=-U$.
+  If $G(\mu)\ne0$, its first two moments $G(\mu)$ and
+  $B(n_1^2W)/B(W)=0$ cannot be the first two moments of a real
+  random variable under a probability measure.
+\end{theorem}
+\begin{proof}\leanok
+  The two even monomials commute and each squares to zero. The exponential
+  therefore terminates at $W=1+\mu(n_1+n_2)+(\mu^2-U)n_1 n_2$.
+  Reading off the top coefficients gives $Z$ and both insertions.
+  Since $U<0$, the denominator is positive. For $g\ne0$ the equation
+  $G(\mu)=g$ becomes a quadratic in $\mu$ with discriminant $1+4Ug^2$.
+  At $g=0$ take $\mu=0$. Cross multiplication factors the equation
+  $G(\mu)=G(\nu)$ as $(\mu-\nu)(\mu\nu+U)=0$.
+  A real random variable with vanishing second moment vanishes almost
+  everywhere and hence has zero mean.
 \end{proof}
 
 \section{Two-particle response (C6)}
@@ -1391,4 +1424,3 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   Parseval's identity then gives $-\pi\langle\delta A\psi,\delta B\psi\rangle$, which is the covariance
   because $A$ is symmetric.
 \end{proof}
-

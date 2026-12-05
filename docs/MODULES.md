@@ -295,7 +295,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-261 modules, 65804 lines.
+262 modules, 65994 lines.
 
 ### `QM/`
 
@@ -387,6 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Green.Explicit` | 127 | Green's functions from explicit eigen-decompositions |
+| `QM.Green.FermionicQuartic` | 190 | Berezin integral of the zero-dimensional two-flavour quartic model |
 | `QM.Green.FixedInteraction` | 504 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
 | `QM.Green.Free` | 251 | The free Green's function |
 | `QM.Green.GalitskiiMigdal` | 168 | The Galitskii–Migdal energy formula |
@@ -1462,4 +1463,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 198255 lines of Lean.
+Total: 198445 lines of Lean.

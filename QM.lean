@@ -49,6 +49,7 @@ import QM.Finite.Topology.LatticeChern
 import QM.Finite.Topology.SSH
 import QM.Finite.Topology.WannierCentre
 import QM.Green.Explicit
+import QM.Green.FermionicQuartic
 import QM.Green.FixedInteraction
 import QM.Green.Free
 import QM.Green.GalitskiiMigdal
