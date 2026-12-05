@@ -21,7 +21,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [K · Exact lattice-model results](#track-k) | | K3 Marshall sign rule | K1, K2, K4 |
 | [L · Response and correlation energies](#track-l) | L1 ACFD, L2 RPA = ring-CCD | L3 Casida and Thouless | L4 |
 | [M · Molecules and symmetry](#track-m) | M1 Kramers degeneracy | M2 conical intersections, M3 Hellmann–Feynman | M4 |
-| [N · Numerical analysis](#track-n) | N2 Galerkin and residual eigenvalue bounds | | N1, N3 |
+| [N · Numerical analysis](#track-n) | N2 Galerkin and residual eigenvalue bounds | N1 optimal damping | N3 |
 
 ## Next
 
@@ -30,7 +30,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
 | 3 | **In parallel** | Derive the F1 screened coefficient from the polarization integrals and offer E3 to Physlib. |
-| 4 | **New tracks H–N** | L1–L2, H1–H4, J1–J4 and M1 are done. The H4 CID counterexample is proved for the reduced CI matrices and its statement awaits Miguel's approval. Miguel approves the next draft statements, in the proposed order K1, then N1 and the I1 gap decomposition. Each track has a proposal with draft statements. |
+| 4 | **New tracks H–N** | L1–L2, H1–H4, J1–J4 and M1 are done. The H4 CID counterexample is proved for the reduced CI matrices and its statement awaits Miguel's approval. Miguel approves the next draft statements, in the proposed order K1, then the Roothaan part of N1 and the I1 gap decomposition. Each track has a proposal with draft statements. |
 
 ## Open work by track
 
@@ -219,8 +219,10 @@ Keep at least one research-scale problem active.
   error is at most the spectral spread times the squared distance of a ground eigenvector from the trial space.
   Temple and Kato–Temple bounds enclose an energy using a unit trial vector's residual and a spectral gap.
   [Ritz values](../QM/Finite/Galerkin/Ritz.lean) · [Ground-energy error](../QM/Finite/Galerkin/GroundError.lean) · [Residual bounds](../QM/Finite/Galerkin/Residual.lean)
-- **Open.** Convergence of Roothaan and ODA iterations (N1), and basis-set convergence rates from the Kato cusp
-  (N3, research-scale). [Proposal](proposals/numerical-analysis-2026-12.md)
+- **N1 🟡 Optimal damping.** From every admissible finite-basis Hartree–Fock density, an exact damping step exists.
+  The energies are nonincreasing, and every accumulation point satisfies the first-order inequality against every
+  admissible density. Roothaan convergence remains open. [Lean proof](../QM/ManyBody/SCF/OptimalDamping.lean)
+- **Open.** Basis-set convergence rates from the Kato cusp (N3, research-scale). [Proposal](proposals/numerical-analysis-2026-12.md)
 
 ## Completed
 

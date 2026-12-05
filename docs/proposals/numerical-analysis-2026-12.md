@@ -3,7 +3,7 @@
 **Status.** Proposed on 2026-12-04. Miguel approved N2 on 2026-12-05.
 The [Ritz monotonicity](../../QM/Finite/Galerkin/Ritz.lean), [quadratic ground-energy error](../../QM/Finite/Galerkin/GroundError.lean),
 and [Temple and Kato–Temple enclosures](../../QM/Finite/Galerkin/Residual.lean) cover finite Hermitian Hamiltonians.
-N1 and N3 await approval (AGENTS §4).
+Miguel approved the optimal damping part of N1 on 2026-12-05. The Roothaan statement and N3 await approval.
 
 Formal results about the algorithms that electronic-structure codes run are rare. These items bring the repository
 closer to code developers. N1–N2 are finite-dimensional (`QM/ManyBody/SCF` and `QM/Finite/Galerkin`, both new). N3 uses
@@ -11,7 +11,7 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
 
 | ID | Topic | First Lean milestone |
 |---|---|---|
-| N1 | SCF convergence | Roothaan iterations converge or oscillate between two states. ODA converges. |
+| N1 | SCF convergence | Optimal damping has nonincreasing energies and stationary accumulation points. The Roothaan convergence alternative is open. |
 | N2 | Galerkin eigenvalue bounds | Monotone Ritz values, quadratic error, Temple and Kato lower bounds |
 | N3 ★ | Basis convergence from the cusp | Plane-wave coefficient decay and cutoff convergence rate |
 
@@ -22,9 +22,10 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
   projector of the Fock matrix `F(D) = h + G(D)`, and needs a uniform gap between the `N`th and `(N+1)`th eigenvalues
   along the iteration. Under that gap hypothesis, the functional `E(D, D') = tr(hD) + tr(hD') + tr(G(D)D')` decreases
   along the sequence `(D_k, D_{k+1})`. Hence the even and odd subsequences each converge to critical points, and either
-  the sequence converges or it oscillates between two states (Cancès–Le Bris). The optimal damping algorithm (ODA),
-  which minimizes `E` on the segment between `D_k` and the Roothaan step, decreases `E` monotonically and its limit
-  points are Hartree–Fock critical points. The aufbau and no-unfilled-shell results of B3 supply the projector step.
+  the sequence converges or it oscillates between two states (Cancès–Le Bris). For the approved optimal damping milestone, the iterates are ensemble densities with
+  `0 ≤ D ≤ I` and trace `N`. Each step minimizes the energy on the segment toward a projector minimizing the linear
+  Fock energy. The energies are nonincreasing and every accumulation point satisfies the first-order inequality
+  against all admissible densities, including when either minimization has ties. [Lean proof](../../QM/ManyBody/SCF/OptimalDamping.lean)
 - **N2 · Galerkin bounds.** For a Hermitian `H` on a finite-dimensional space and subspaces `V₁ ⊆ V₂`, the `k`th Ritz
   value on `V₂` is at most the one on `V₁` and at least the `k`th eigenvalue (Cauchy interlacing, of which the Jacobi
   case is in `ForMathlib/LinearAlgebra/Matrix/Jacobi.lean`). If `ψ` is a normalized ground eigenvector with energy `λ₁`

@@ -1299,3 +1299,32 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   Evaluation at one configuration is injective on the complex ground eigenspace since
   the real and imaginary parts are real ground eigenvectors. Its dimension is therefore one.
 \end{proof}
+
+\section{Optimal damping in Hartree--Fock iteration}
+
+\begin{theorem}[Optimal damping]\label{thm:hf-optimal-damping}
+  \lean{QM.ManyBody.hfDensitySet, QM.ManyBody.fockPairing, QM.ManyBody.OptimalDampingStep,
+    QM.ManyBody.exists_optimalDampingStep, QM.ManyBody.optimalDamping_energy_antitone,
+    QM.ManyBody.optimalDamping_cluster_stationary}\leanok
+  On a finite orbital space, start from $0\le D_0\le I$ with trace $N$.
+  At $D_k$ choose a rank-$N$ occupied projector $P_k$ minimizing the linear Fock
+  energy over all admissible densities. Choose $D_{k+1}$ to minimize the
+  Hartree--Fock energy on the closed segment from $D_k$ to $P_k$.
+  Such a step exists. The energies decrease monotonically, and every accumulation
+  point $D_*$ is admissible and satisfies $E'_{\rm HF}(D_*)[Q-D_*]\ge0$ for
+  every admissible density $Q$.
+\end{theorem}
+\begin{proof}\leanok
+  The density set is closed and lies in the operator-norm unit ball, hence is compact.
+  The linearized problem attains a minimum there. Lieb's variational principle with
+  zero two-body interaction gives a projector attaining the same minimum. Continuity
+  gives a line minimizer, and the zero step is an available competitor.
+
+  Along a subsequence converging to $D_*$, extract a further subsequence on which the trial
+  projectors converge to $P_*$. Continuity gives the limiting Fock minimum at $P_*$.
+  Monotonicity and continuity imply that the entire energy sequence tends to $E(D_*)$.
+  Passing to the limit in the line-search inequality at each fixed $0<t\le1$ gives
+  $E(D_*)\le E(D_*+t(P_*-D_*))$. The linear coefficient of this quadratic in $t$
+  is nonnegative. Fock minimality makes the coefficient for any other admissible
+  direction $Q-D_*$ at least as large.
+\end{proof}

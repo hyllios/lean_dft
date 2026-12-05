@@ -133,6 +133,7 @@ import QM.ManyBody.QuasiFreeNumber
 import QM.ManyBody.RDM
 import QM.ManyBody.RDM2
 import QM.ManyBody.Response.RingRiccati
+import QM.ManyBody.SCF.OptimalDamping
 import QM.ManyBody.SeparatedConfigurations
 import QM.ManyBody.Slater
 import QM.ManyBody.Spin

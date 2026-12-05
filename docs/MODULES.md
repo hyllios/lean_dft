@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-238 modules, 61779 lines.
+239 modules, 61943 lines.
 
 ### `QM/`
 
@@ -504,6 +504,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Response.RingRiccati` | 472 | Stable random-phase approximation, ring coupled cluster, and Casida’s equation |
+
+### `QM/ManyBody/SCF/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.SCF.OptimalDamping` | 164 | Optimal damping for finite-basis Hartree–Fock theory |
 
 ### `QM/ManyBody/Torus/`
 
@@ -1432,4 +1438,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 194027 lines of Lean.
+Total: 194191 lines of Lean.
