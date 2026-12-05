@@ -154,6 +154,10 @@ import QM.ManyBody.Torus.SpinComponents
 import QM.ManyBody.Torus.Square.FilledShell
 import QM.ManyBody.Torus.VeeOp
 import QM.ManyBody.Torus.VeeOpN
+import QM.ManyBody.Wavefunction.Brillouin
+import QM.ManyBody.Wavefunction.Exponential
+import QM.ManyBody.Wavefunction.SizeConsistency
+import QM.ManyBody.Wavefunction.SlaterCondon
 import QM.Schrodinger.Coulomb
 import QM.Schrodinger.HVZ.Antisymmetrizer
 import QM.Schrodinger.HVZ.Energy

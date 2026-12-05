@@ -1106,3 +1106,115 @@ $(N,d)=(1,2)$.
   forces $E=0$.
 \end{proof}
 
+
+\section{Wavefunction methods in a finite basis}
+
+Throughout, $H=\sum_{pq}h_{pq}c_p^\dagger c_q+\tfrac12\sum V_{pq,rs}\,c_p^\dagger c_q^\dagger c_s c_r$
+is the Hamiltonian of Definition~\ref{def:hf} and $\Phi_S=|S\rangle$ is the determinant occupying the
+spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
+
+\begin{theorem}[Slater--Condon rules]
+\label{thm:slater-condon}
+  \lean{QM.ManyBody.slaterCondon_diag, QM.ManyBody.slaterCondon_single,
+    QM.ManyBody.slaterCondon_double, QM.ManyBody.slaterCondon_eq_zero}\leanok
+  \uses{def:hf, thm:car}
+  \begin{enumerate}
+    \item $\langle\Phi_S,H\Phi_S\rangle=\sum_{i\in S}h_{ii}+\tfrac12\sum_{i,j\in S}(V_{ij,ij}-V_{ij,ji})$.
+    \item For $i\in S$, $a\notin S$ and $S'=S\setminus\{i\}\cup\{a\}$,
+      $\langle\Phi_{S'},H\Phi_S\rangle=\sigma\bigl(h_{ai}+\tfrac12\sum_{j\in S}(V_{aj,ij}-V_{aj,ji}
+      -V_{ja,ij}+V_{ja,ji})\bigr)$ with $\sigma=\langle\Phi_{S'},c_a^\dagger c_i\Phi_S\rangle=\pm1$
+      the explicit Jordan--Wigner sign.
+    \item For $i\ne j$ in $S$, $a\ne b$ outside $S$ and $S'=S\setminus\{i,j\}\cup\{a,b\}$,
+      $\langle\Phi_{S'},H\Phi_S\rangle=\sigma'\,\tfrac12(V_{ab,ij}-V_{ab,ji}-V_{ba,ij}+V_{ba,ji})$
+      with $\sigma'=\langle\Phi_{S'},c_a^\dagger c_b^\dagger c_jc_i\Phi_S\rangle=\pm1$.
+    \item If $|S\setminus S'|\ge3$ then $\langle\Phi_{S'},H\Phi_S\rangle=0$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}\leanok
+  The matrix element of $c_p^\dagger c_q^\dagger c_sc_r$ between $\Phi_S$ and $\Phi_{S'}$ is nonzero
+  only if $r\ne s$ lie in $S$, $p\ne q$ lie outside $S\setminus\{r,s\}$ and
+  $S'=S\setminus\{r,s\}\cup\{p,q\}$, in which case it is a product of four Jordan--Wigner signs.
+  So $S\setminus S'\subseteq\{r,s\}$, which gives (4), and in the other cases only the index tuples
+  listed above survive. Their matrix elements are related by the anticommutation relations, and
+  $c_j^\dagger c_j$ acts as $1$ on occupied orbitals.
+\end{proof}
+
+\begin{theorem}[Brillouin's theorem]
+\label{thm:brillouin}
+  \lean{QM.ManyBody.brillouin, QM.ManyBody.fockMatrix_eq_zero}\leanok
+  \uses{def:hf, def:slater-state, thm:slater-condon}
+  Let $H$ be Hermitian, $u$ unitary and $\Phi=U(u)\Phi_s$ the Slater state of the orbitals
+  $ue_k$, $k\in s$. Suppose $t\mapsto E_{\mathrm{HF}}(\gamma_{U(ue^{tK})\Phi_s})$ has zero
+  derivative at $t=0$ for every anti-Hermitian $K$. Then
+  $\langle U(u)\Phi_{s\setminus\{i\}\cup\{a\}},H\Phi\rangle=0$ for all $i\in s$ and $a\notin s$.
+  Equivalently (for $u=1$, which is general after rotating the integrals) the Fock matrix
+  $F_{pq}=h_{pq}+\tfrac12\sum_{j\in s}(V_{pj,qj}-V_{pj,jq}-V_{jp,qj}+V_{jp,jq})$ has $F_{ai}=0$.
+\end{theorem}
+\begin{proof}\leanok
+  The creation string $c^\dagger(\varphi_1(t))\cdots c^\dagger(\varphi_N(t))|\emptyset\rangle$
+  obeys the Leibniz rule, so $\frac{d}{dt}U(e^{tK})\Phi_s|_{t=0}=d\Gamma(K)\Phi_s$ and the energy
+  derivative is $2\operatorname{Re}\langle d\Gamma(K)\Phi_s,U^\dagger HU\Phi_s\rangle$. For
+  $K=E_{ai}-E_{ia}$ and $K=i(E_{ai}+E_{ia})$ one has $d\Gamma(K)\Phi_s=\pm\Phi_s{}_i^a$ and
+  $\pm i\,\Phi_s{}_i^a$, which give the real and imaginary parts of the matrix element. The Fock
+  form follows from Theorem~\ref{thm:slater-condon}(2).
+\end{proof}
+
+\begin{theorem}[Exponential ansatz; coupled cluster is full CI]
+\label{thm:exponential-ansatz}
+  \lean{QM.ManyBody.clusterSpace_commute, QM.ManyBody.pow_card_succ_eq_zero,
+    QM.ManyBody.exp_bijOn, QM.ManyBody.exp_eigen_iff}\leanok
+  \uses{thm:car}
+  Let $\mathfrak T$ be the span of the excitation operators
+  $c_{a_1}^\dagger\cdots c_{a_k}^\dagger c_{i_k}\cdots c_{i_1}$ ($k\ge1$, all $a\notin S$, all
+  $i\in S$).
+  \begin{enumerate}
+    \item The elements of $\mathfrak T$ commute and satisfy $T^{|S|+1}=0$, so $e^T$ is a finite sum.
+    \item $T\mapsto e^T\Phi_S$ is a bijection from $\mathfrak T$ onto the $|S|$-electron states
+      $\Psi$ with $\langle\Phi_S,\Psi\rangle=1$.
+    \item For a number-conserving $H$, $He^T\Phi_S=Ee^T\Phi_S$ if and only if
+      $\langle\Phi_S,e^{-T}He^T\Phi_S\rangle=E$ and $\langle\Phi_U,e^{-T}He^T\Phi_S\rangle=0$ for
+      every other $|S|$-electron determinant $\Phi_U$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}\leanok
+  Each excitation string is a product of the single excitations $c_a^\dagger c_i$, which commute
+  pairwise. Let $F_k$ be the number-conserving operators that remove at least $k$ electrons from
+  the orbitals in $S$. Then $\mathfrak T\subseteq F_1$, $F_kF_l\subseteq F_{k+l}$ and $F_{|S|+1}=0$,
+  which gives (1). For surjectivity in (2), write $\Psi=(1+C)\Phi_S$ with $C\in\mathfrak T$ (every
+  other determinant is reached from $\Phi_S$ by a product of single excitations) and solve
+  $e^T=1+C$ modulo $F_m$ by induction on $m$, correcting $T$ by $R=1+C-e^T\in F_m$. For
+  injectivity, $\mathfrak T$ commutes with the virtual creators and occupied annihilators, which
+  reach every determinant from $\Phi_S$, so $X\in\mathfrak T$ with $X\Phi_S=0$ vanishes, and
+  $e^D=1$ forces $D=0$ again through the filtration. Part (3) multiplies the eigenvalue equation by
+  $e^{-T}$ and uses number conservation.
+\end{proof}
+
+\begin{theorem}[Size consistency]
+\label{thm:size-consistency}
+  \lean{QM.ManyBody.sizeConsistent, QM.ManyBody.groundOne_two_lt_cidTwo,
+    QM.ManyBody.hubbardDimer_cid_gt, QM.ManyBody.exists_ciTwo_eigen}\leanok
+  \uses{thm:exponential-ansatz}
+  \begin{enumerate}
+    \item Split the orbitals into $A$ and $A^c$ and let $H_A$, $H_B$ have integrals supported on
+      $A$ and $A^c$. If $e^{T_A}\Phi_S$ and $e^{T_B}\Phi_S$ are eigenstates of $H_A$ and $H_B$ with
+      energies $E_A$, $E_B$, where $T_A$ excites inside $A$ and $T_B$ inside $A^c$, then
+      $e^{T_A+T_B}\Phi_S$ is an eigenstate of $H_A+H_B$ with energy $E_A+E_B$, and $T_A+T_B$ is its
+      unique cluster operator.
+    \item (statement pending approval) For two noninteracting copies of a two-level CI problem
+      $\begin{pmatrix}a&c\\c&b\end{pmatrix}$ with $c\ne0$ and ground energy $E_1$, the CI matrix
+      truncated at double excitations (basis $\Phi_0\Phi_0,\Phi_D\Phi_0,\Phi_0\Phi_D$) satisfies
+      $\langle x,H_{\mathrm{CID}}x\rangle>2E_1\|x\|^2$ for all $x\ne0$, while the full two-copy
+      CI matrix has the eigenvalue $2E_1$ with nonzero quadruple component. For the half-filled
+      Hubbard dimer, $a=-2t+U/2$, $b=2t+U/2$, $c=U/2$ and $2E_1=U-\sqrt{U^2+16t^2}$, so CID on two
+      copies lies strictly above twice the single-copy CID energy for every $U\ne0$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}\leanok
+  (1) $H_A$ commutes with every single excitation outside $A$, hence with $e^{T_B}$, and $T_A$,
+  $T_B$ commute, so $e^{T_A+T_B}=e^{T_B}e^{T_A}=e^{T_A}e^{T_B}$. Uniqueness is
+  Theorem~\ref{thm:exponential-ansatz}(2). (2) With $\alpha=a-E_1>0$ and $\beta=b-E_1>0$ one has
+  $\alpha\beta=c^2$ and $2\alpha\,(\langle x,H_{\mathrm{CID}}x\rangle-2E_1\|x\|^2)
+  =(2\alpha x_0+c(x_1+x_2))^2+2\alpha^2(x_1^2+x_2^2)+\alpha\beta(x_1-x_2)^2$.
+  The reduction of the Fock-space Hubbard problem to these CI matrices (spin and spatial symmetry,
+  no coupling between the copies) was checked numerically and is not formalized.
+\end{proof}

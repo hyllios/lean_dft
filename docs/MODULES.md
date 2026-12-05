@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-206 modules, 55532 lines.
+210 modules, 57500 lines.
 
 ### `QM/`
 
@@ -521,6 +521,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Torus.Square.FilledShell` | 114 | The first filled shell on the square unit torus |
+
+### `QM/ManyBody/Wavefunction/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Wavefunction.Brillouin` | 412 | Brillouin's theorem |
+| `QM.ManyBody.Wavefunction.Exponential` | 680 | The exponential ansatz |
+| `QM.ManyBody.Wavefunction.SizeConsistency` | 313 | Size consistency |
+| `QM.ManyBody.Wavefunction.SlaterCondon` | 563 | Slater–Condon rules |
 
 ### `QM/Schrodinger/`
 
@@ -1366,4 +1375,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 187310 lines of Lean.
+Total: 189278 lines of Lean.

@@ -15,7 +15,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5 stability of matter, E6, E7 relativistic |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
-| [H · Wavefunction methods](#track-h) | | | H1–H6 |
+| [H · Wavefunction methods](#track-h) | H1 Slater–Condon, H2 Brillouin, H3 CC = FCI, H4 size consistency | | H5–H6 |
 | [I · Exact constraints of DFT](#track-i) | | | I1–I5 |
 | [J · Bands and topology](#track-j) | | | J1–J4 |
 | [K · Exact lattice-model results](#track-k) | | | K1–K4 |
@@ -30,7 +30,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | 1 | **C7 paper** | Miguel reviews thermal uniqueness (B4.9–B4.10) and the local Green’s function (L.1–L.3), and decides between distance fits at L = 6 and the round-trip test alone. [Paper plan](proposals/green-paper-plan-2026-11.md) |
 | 2 | **F4 tier 2** | Prove strict positivity of the density at each nucleus for the molecular ground states of E4, then apply Wilson’s reconstruction. [Fermionic ground-state density](../QM/Schrodinger/HVZ/FermionicBinding.lean) · [Wilson hypotheses](../DFT/Continuum/Coulomb/Wilson.lean) |
 | 3 | **In parallel** | Derive the F1 screened coefficient from the polarization integrals and offer E3 to Physlib. |
-| 4 | **New tracks H–N** | L1–L2 are done. Miguel approves the next draft statements, in the proposed order H1–H4, J1–J2, K1, then N1 and I1. Each track has a proposal with draft statements. |
+| 4 | **New tracks H–N** | L1–L2 and H1–H4 are done. The H4 CID counterexample is proved for the reduced CI matrices and its statement awaits Miguel's approval. Miguel approves the next draft statements, in the proposed order J1–J2, K1, then N1 and I1. Each track has a proposal with draft statements. |
 
 ## Open work by track
 
@@ -125,8 +125,19 @@ Keep at least one research-scale problem active.
 
 ### H. Wavefunction methods (proposed 2026-12-04)
 
-Slater–Condon rules, Brillouin's theorem, the coupled-cluster exponential ansatz and its equivalence with full CI, size
-consistency, MP2, and the Kohn–Luttinger anomaly at zero temperature (H6, research-scale). [Proposal](proposals/wavefunction-methods-2026-12.md)
+- **H1 ✅ Slater–Condon rules.** Matrix elements of a general one- and two-body Hamiltonian between determinants that
+  differ by zero, one or two orbitals, and vanishing beyond two. [Proof](../QM/ManyBody/Wavefunction/SlaterCondon.lean)
+- **H2 ✅ Brillouin's theorem.** At a stationary point of the Hartree–Fock energy under unitary orbital rotations, every
+  singly excited determinant has zero Hamiltonian matrix element with the reference, so the Fock matrix has vanishing
+  occupied–virtual block. [Proof](../QM/ManyBody/Wavefunction/Brillouin.lean)
+- **H3 ✅ CC = FCI.** Excitation operators commute and are nilpotent, the map T ↦ e^T Φ is a bijection from the cluster
+  space onto intermediately normalized N-particle states, and the projected CC equations are equivalent to the
+  Schrödinger equation. [Proof](../QM/ManyBody/Wavefunction/Exponential.lean)
+- **H4 ✅ Size consistency.** For two noninteracting subsystems on disjoint orbitals, e^(T_A+T_B) Φ is an eigenstate
+  with energy E_A + E_B. CID fails for two Hubbard dimers (reduced CI matrices, statement pending approval).
+  [Proof](../QM/ManyBody/Wavefunction/SizeConsistency.lean)
+- **Open.** MP2 (H5) and the Kohn–Luttinger anomaly at zero temperature (H6, research-scale).
+  [Proposal](proposals/wavefunction-methods-2026-12.md)
 
 <a id="track-i"></a>
 

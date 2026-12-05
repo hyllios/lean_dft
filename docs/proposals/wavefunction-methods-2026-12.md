@@ -1,7 +1,10 @@
 # Proposal: wavefunction methods in a finite basis (H1–H6)
 
-**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
-(AGENTS §4).
+**Status.** Proposed on 2026-12-04. Miguel approved H1–H4 on 2026-12-05, and all four are proved
+([Slater–Condon](../../QM/ManyBody/Wavefunction/SlaterCondon.lean), [Brillouin](../../QM/ManyBody/Wavefunction/Brillouin.lean),
+[CC = FCI](../../QM/ManyBody/Wavefunction/Exponential.lean), [size consistency](../../QM/ManyBody/Wavefunction/SizeConsistency.lean)).
+The CID counterexample in H4 is proved for the reduced CI matrices. Their identification with the Fock-space CID problem
+is checked numerically only, so that statement awaits approval. H5–H6 remain drafts (AGENTS §4).
 
 Quantum chemistry's wavefunction hierarchy (configuration interaction, coupled cluster, Møller–Plesset) is absent from
 the repository. Everything here lives in a finite one-particle basis, so it is fast work on top of the Fock space and
