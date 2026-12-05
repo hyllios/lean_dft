@@ -523,3 +523,99 @@ This is the unit-period formulation of
   \]
   which yields the derivative from both sides.
 \end{proof}
+
+\section{Canonical finite-temperature DFT on the ring}
+
+Fix $N\geq1$ and $\beta>0$. Use the unit circle, the spin-$\tfrac12$
+space $\mathcal H_N=\bigwedge^N L^2(\mathbb T;\mathbb C^2)$ and the
+kinetic form $T[\Psi]=\sum_j\|\partial_j\Psi\|_2^2$ of the preceding
+ring theorems. Let $W$ be a nonnegative Hermitian form on the antisymmetric
+periodic $H^1$ domain, with $W[\Psi]\leq aT[\Psi]+b\|\Psi\|^2$ for some
+$0\leq a<1$, $b\geq0$. For a real $v\in H^{-1}(\mathbb T)$ write
+$Q_v[\Psi]=T[\Psi]+W[\Psi]+\langle v,\rho_\Psi\rangle$.
+These are the repository's kinetic units for the model of
+\href{https://arxiv.org/abs/2508.07784}{Sutter et al.}
+
+\begin{theorem}[Canonical heat trace]
+  \label{thm:ring-canonical-heat-trace}
+  \lean{DFT.Continuum.Torus.Thermal.ringHamiltonian_isSelfAdjoint, DFT.Continuum.Torus.Thermal.ringHamiltonian_resolvent, DFT.Continuum.Torus.Thermal.ringHamiltonian_form, DFT.Continuum.Torus.Thermal.ringHamiltonian_lower_bound, DFT.Continuum.Torus.Thermal.ringResolvent_compact, DFT.Continuum.Torus.Thermal.ringSpectrum, DFT.Continuum.Torus.Thermal.RingSpectrum.heatOperator_eigen, DFT.Continuum.Torus.Thermal.RingSpectrum.heatOperator_positive, DFT.Continuum.Torus.Thermal.RingSpectrum.heatOperator_trace, DFT.Continuum.Torus.Thermal.RingSpectrum.partition_pos, DFT.Continuum.Torus.Thermal.RingSpectrum.partition_bound}
+  \leanok
+  The form $Q_v$ defines a lower-bounded self-adjoint Hamiltonian $H_v$
+  on $\mathcal H_N$ with compact resolvent. For each $0<\eta<1$ there is
+  $C\geq 0$, independent of $\beta$, such that every finite orthonormal
+  family $(u_i)$ in its form domain satisfies
+  \[
+     \sum_i e^{-\beta Q_v[u_i]}\leq e^{\beta C}
+       \left(2\sum_{k\in\mathbb Z} e^{-\beta\eta(2\pi k)^2}\right)^N
+       \qquad(\beta>0).
+  \]
+  The Gibbs operator $e^{-\beta H_v}$ is trace class. Its partition function
+  $Z_\beta(v)=\operatorname{Tr}_{\mathcal H_N}e^{-\beta H_v}$ is strictly
+  positive and satisfies the same upper bound.
+\end{theorem}
+
+\begin{theorem}[Canonical Gibbs variational principle]
+  \label{thm:ring-canonical-gibbs-minimum}
+  \lean{DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_positive, DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_trace, DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_injective, DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_kinetic, DFT.Continuum.Torus.Thermal.RingSpectrum.variationalFreeEnergy_eq, DFT.Continuum.Torus.Thermal.RingSpectrum.helmholtz_minimum, DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_unique}
+  \leanok
+  Put $A_\beta(v)=-\beta^{-1}\log Z_\beta(v)$ and
+  $\Gamma_v=e^{-\beta H_v}/Z_\beta(v)$. The operator $\Gamma_v$ has
+  unit trace, trivial kernel and finite mean kinetic energy. Among all
+  positive trace-one operators $\Gamma$ on $\mathcal H_N$ of finite mean
+  kinetic energy, it uniquely minimizes
+  \[
+     \langle H_v\rangle_\Gamma-\beta^{-1}S(\Gamma),
+     \qquad S(\Gamma)=-\sum_j p_j\log p_j ,
+  \]
+  with value $A_\beta(v)$. Here $p_j$ are the eigenvalues of $\Gamma$,
+  $0\log0=0$, and the energy is the expectation of the closed form.
+  The comparison includes states that do not commute with $H_v$.
+\end{theorem}
+
+\begin{theorem}[Thermal density and potential on the ring]
+  \label{thm:ring-canonical-density-potential}
+  \lean{DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_density_positive}
+  \lean{DFT.Continuum.Torus.Thermal.RingSpectrum.density_of_maximum, DFT.Continuum.Torus.Thermal.thermal_density_potential, DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_density_eq_iff, DFT.Continuum.Torus.Thermal.thermal_constrained_search, DFT.Continuum.Torus.Thermal.RingSpectrum.derivative_at_gibbs_density}
+  \lean{DFT.Continuum.Torus.Thermal.thermal_lieb_derivative, DFT.Continuum.Torus.Thermal.thermal_differentiable_iff}
+  \leanok
+  The spin-summed density $\rho_{\Gamma_v}$ of each canonical Gibbs state
+  belongs to $H^1(\mathbb T;\mathbb R)$, has integral $N$, and has a strictly
+  positive minimum. Every real periodic $H^1$ density with these properties
+  equals $\rho_{\Gamma_v}$ for a unique potential satisfying $\langle v,1\rangle=0$.
+  Two potentials give the same density exactly when their difference is a
+  constant potential $c\int_{\mathbb T}(\cdot)$.
+
+  Define the thermal Lieb functional by
+  $F_\beta(\rho)=\sup_w(A_\beta(w)-\langle w,\rho\rangle)$ over the full
+  real periodic dual. At each strictly positive density of mass $N$ this
+  equals the minimum of $\langle H_0\rangle_\Gamma-\beta^{-1}S(\Gamma)$
+  at fixed density $\rho$, attained by $\Gamma_v$. For every real periodic
+  $h\in H^1$ with $\int h=0$, $F_\beta(\rho+t h)$ is finite near $t=0$ and
+  \[
+     \left.\frac{d}{dt}F_\beta(\rho+t h)\right|_{t=0}=-\langle v,h\rangle .
+  \]
+  On the full real fixed-mass $H^1$ affine space these strictly positive
+  densities are exactly the points of two-sided Gâteaux differentiability.
+\end{theorem}
+
+\begin{theorem}[Interacting form and diagonal heat bound]
+  \label{thm:ring-thermal-family-bound}
+  \lean{DFT.Continuum.Torus.Thermal.formGraph_closed, DFT.Continuum.Torus.Thermal.formInclusion_compact, DFT.Continuum.Torus.Thermal.shifted_energy_equivalent, DFT.Continuum.Torus.Thermal.mem_fermionSpace_iff, DFT.Continuum.Torus.Thermal.canonical_family_heat_bound, DFT.Continuum.Torus.Thermal.canonical_family_heat_summable}
+  \leanok
+  The antisymmetric periodic $H^1$ graph is complete and its inclusion into the spinor $L^2$ space is compact. Its $L^2$ closure consists of all antisymmetric spinors. A constant shift of $Q_v$ gives a quadratic form equivalent to the squared graph norm. The bound in Theorem~\ref{thm:ring-canonical-heat-trace} holds for finite orthonormal families, and the diagonal Boltzmann series of every orthonormal family converges with the same bound.
+\end{theorem}
+
+\begin{theorem}[Variational partition and densities of mixtures]
+  \label{thm:ring-thermal-variational-partition}
+  \lean{DFT.Continuum.Torus.Thermal.FormEnsemble.density_series, DFT.Continuum.Torus.Thermal.FormEnsemble.density_mass, DFT.Continuum.Torus.Thermal.FormEnsemble.entropy_bound, DFT.Continuum.Torus.Thermal.variational_partition_isLUB}
+  \leanok
+  Let $A^{\rm var}_\beta(v)$ be the infimum of the Helmholtz energy over orthonormal ensembles of finite mean kinetic energy. Their entropies are finite and their mixed densities converge in periodic $H^1$ with integral $N$. The supremum of the finite sums $\sum_i e^{-\beta Q_v[u_i]}$ over orthonormal form vectors is $e^{-\beta A^{\rm var}_\beta(v)}$.
+\end{theorem}
+
+\begin{theorem}[Dual attainment for the thermal ensemble infimum]
+  \label{thm:ring-thermal-ensemble-dual}
+  \lean{DFT.Continuum.Torus.Thermal.thermalLieb_at_positive, DFT.Continuum.Torus.Thermal.RingSpectrum.gibbs_density_duality}
+  \lean{DFT.Continuum.Torus.Thermal.thermal_dual_attainment, DFT.Continuum.Torus.Thermal.potential_scalar_iff}
+  \leanok
+  For a strictly positive periodic $H^1$ density $\rho$ of mass $N$, the supremum of $A^{\rm var}_\beta(w)-\langle w,\rho\rangle$ is attained by a potential with zero pairing against one. At a Gibbs density the constrained Helmholtz minimum and the thermal Lieb supremum equal the internal Helmholtz energy of its Gibbs state. A distribution pairs to the same scalar against every normalized pure-state density exactly when it is a multiple of the integral.
+\end{theorem}

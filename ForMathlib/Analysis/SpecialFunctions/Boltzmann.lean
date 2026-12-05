@@ -94,7 +94,7 @@ private lemma gibbs_excess {r x : ι → ℝ} (h1 : ∑ i, r i = 1) (hZ : 0 < �
   simp only [mul_add, Finset.sum_add_distrib, mul_neg, Finset.sum_neg_distrib]
   ring
 
-private lemma gibbs_term_nonneg {r q : ℝ} (hr : 0 ≤ r) (hq : 0 < q) :
+lemma gibbs_term_nonneg {r q : ℝ} (hr : 0 ≤ r) (hq : 0 < q) :
     0 ≤ r * log r - r * log q - (r - q) := by
   rcases hr.eq_or_lt with rfl | hr
   · simpa using hq.le
@@ -104,7 +104,7 @@ private lemma gibbs_term_nonneg {r q : ℝ} (hr : 0 ≤ r) (hq : 0 < q) :
     have h3 : r * (q / r - 1) = q - r := by field_simp
     linarith
 
-private lemma gibbs_term_eq_zero {r q : ℝ} (hr : 0 ≤ r) (hq : 0 < q)
+lemma gibbs_term_eq_zero {r q : ℝ} (hr : 0 ≤ r) (hq : 0 < q)
     (h : r * log r - r * log q - (r - q) = 0) : r = q := by
   rcases hr.eq_or_lt with rfl | hr
   · simp at h; linarith

@@ -55,9 +55,12 @@ import ForMathlib.Analysis.Hardy
 import ForMathlib.Analysis.InnerProductSpace.BottomSpectrum
 import ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.CompactResolvent
+import ForMathlib.Analysis.InnerProductSpace.ComplexFormInverse
 import ForMathlib.Analysis.InnerProductSpace.FormEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.GramIsometry
 import ForMathlib.Analysis.InnerProductSpace.MinMax
+import ForMathlib.Analysis.InnerProductSpace.PositiveTraceSeries
+import ForMathlib.Analysis.InnerProductSpace.SelfAdjointInverse
 import ForMathlib.Analysis.InnerProductSpace.SpectralEvolution
 import ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit
 import ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes
@@ -99,6 +102,8 @@ import ForMathlib.Analysis.Sobolev.CubeTrace
 import ForMathlib.Analysis.Sobolev.Weak
 import ForMathlib.Analysis.Sobolev.WeakRn
 import ForMathlib.Analysis.SpecialFunctions.Boltzmann
+import ForMathlib.Analysis.SpecialFunctions.BoltzmannPerturbation
+import ForMathlib.Analysis.SpecialFunctions.BoltzmannSeries
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.Legendre
 import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent

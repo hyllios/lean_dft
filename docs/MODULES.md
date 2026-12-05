@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-147 modules, 28049 lines.
+152 modules, 28642 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -112,9 +112,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.InnerProductSpace.BottomSpectrum` | 243 | The bottom of the form of a self-adjoint operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 207 | Eigenvectors and energy cutoffs for a compact positive inverse |
+| `ForMathlib.Analysis.InnerProductSpace.ComplexFormInverse` | 129 | Complex solution operator for a phase-invariant real form |
 | `ForMathlib.Analysis.InnerProductSpace.FormEigenbasis` | 301 | The eigenbasis of a semibounded form with compact domain |
 | `ForMathlib.Analysis.InnerProductSpace.GramIsometry` | 53 | Unitary realization of equal Gram matrices |
 | `ForMathlib.Analysis.InnerProductSpace.MinMax` | 188 | Min–max levels on an operator domain |
+| `ForMathlib.Analysis.InnerProductSpace.PositiveTraceSeries` | 203 | Positive operators with summable eigenvalues |
+| `ForMathlib.Analysis.InnerProductSpace.SelfAdjointInverse` | 72 | Self-adjoint inverse on the range of a bounded symmetric injection |
 | `ForMathlib.Analysis.InnerProductSpace.SpectralEvolution` | 228 | Unitary evolution in a Hilbert basis |
 | `ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit` | 41 | Weak subsequences in a Hilbert ball |
 | `ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes` | 96 | The Lions–Magenes energy identity for a diagonal Hilbert triple |
@@ -182,6 +185,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.SpecialFunctions.Boltzmann` | 155 | Boltzmann weights: the classical Gibbs inequality and the zero-temperature limit |
+| `ForMathlib.Analysis.SpecialFunctions.BoltzmannPerturbation` | 96 | Comparing two discrete partition sums by their energy moments |
+| `ForMathlib.Analysis.SpecialFunctions.BoltzmannSeries` | 93 | Entropy and the Gibbs inequality for summable Boltzmann weights |
 | `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 674 | Elementary real and complex inequalities |
 | `ForMathlib.Analysis.SpecialFunctions.Legendre` | 312 | Associated Legendre functions (Rodrigues formula, Condon–Shortley phase) |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
@@ -722,7 +727,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-534 modules, 109498 lines.
+557 modules, 112116 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1018,6 +1023,34 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.GroundState.SpinlessRepresentability` | 170 | Ensemble representability for spinless particles on the ring |
 | `DFT.Continuum.Torus.GroundState.SpinlessSlater` | 125 | Real occupied orbitals as complex spinless many-particle states |
 | `DFT.Continuum.Torus.GroundState.SpinlessUniqueness` | 72 | Kohn–Sham uniqueness from the spinless fermionic energy bound |
+
+### `DFT/Continuum/Torus/Thermal/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Thermal.CanonicalState` | 111 | Canonical Gibbs state of interacting ring fermions |
+| `DFT.Continuum.Torus.Thermal.Correspondence` | 160 | Canonical density–potential correspondence on the ring |
+| `DFT.Continuum.Torus.Thermal.DensityDuality` | 69 | Duality and constrained search at Gibbs densities |
+| `DFT.Continuum.Torus.Thermal.Derivative` | 82 | Fixed-mass derivative of the thermal Lieb functional |
+| `DFT.Continuum.Torus.Thermal.DualUniqueness` | 57 | Uniqueness of maximizing thermal potentials |
+| `DFT.Continuum.Torus.Thermal.FermionSpace` | 87 | The physical Hilbert space of ring fermions |
+| `DFT.Continuum.Torus.Thermal.FormCore` | 73 | Energy eigenstates form a core for the interacting form |
+| `DFT.Continuum.Torus.Thermal.FormDomain` | 146 | The Sobolev graph of antisymmetric ring spinors |
+| `DFT.Continuum.Torus.Thermal.FormEnsemble` | 168 | Finite-kinetic-energy ensembles on the ring |
+| `DFT.Continuum.Torus.Thermal.Gauge` | 122 | Gauge uniqueness for the interacting Gibbs state |
+| `DFT.Continuum.Torus.Thermal.GibbsTrace` | 121 | Canonical heat operator and partition function on the ring |
+| `DFT.Continuum.Torus.Thermal.Hamiltonian` | 191 | The Hamiltonian of interacting spin-½ ring fermions |
+| `DFT.Continuum.Torus.Thermal.HeatBound` | 202 | Canonical heat bound for interacting ring fermions |
+| `DFT.Continuum.Torus.Thermal.Minimum` | 68 | Canonical free-energy minimum |
+| `DFT.Continuum.Torus.Thermal.Observable` | 132 | Bounded perturbations detected by the physical density |
+| `DFT.Continuum.Torus.Thermal.Partition` | 97 | Variational partition function |
+| `DFT.Continuum.Torus.Thermal.PartitionResponse` | 113 | Response of the ring partition function to a bounded potential |
+| `DFT.Continuum.Torus.Thermal.Phase` | 56 | Phase invariance of the interacting form |
+| `DFT.Continuum.Torus.Thermal.PositiveDensity` | 99 | Positivity of the interacting thermal density |
+| `DFT.Continuum.Torus.Thermal.ShiftedForm` | 94 | Coercive polarization of the interacting ring form |
+| `DFT.Continuum.Torus.Thermal.SpectralComparison` | 126 | Peierls' bound for arbitrary orthonormal interacting form states |
+| `DFT.Continuum.Torus.Thermal.Uniqueness` | 116 | Uniqueness of the Gibbs density operator |
+| `DFT.Continuum.Torus.Thermal.Variational` | 128 | Thermal variational energy and dual attainment on the ring |
 
 ### `DFT/Continuum/Torus/TimeDependent/Current/Ring/`
 
@@ -1538,4 +1571,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 206498 lines of Lean.
+Total: 209709 lines of Lean.
