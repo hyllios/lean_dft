@@ -71,6 +71,7 @@ import QM.Green.HubbardDimer
 import QM.Green.HubbardSigma2
 import QM.Green.Lehmann
 import QM.Green.LocalGreen
+import QM.Green.LuttingerWard
 import QM.Green.Matsubara
 import QM.Green.MatsubaraSamples
 import QM.Green.OneMode
@@ -101,6 +102,16 @@ import QM.Green.TwoParticle
 import QM.Green.Uniqueness
 import QM.Green.Vacuum
 import QM.Green.Variational
+import QM.Green.Wick.Coefficients
+import QM.Green.Wick.Interaction
+import QM.Green.Wick.Kernel
+import QM.Green.Wick.Matsubara
+import QM.Green.Wick.Orbitals
+import QM.Green.Wick.Ordered
+import QM.Green.Wick.Pairings
+import QM.Green.Wick.Thermal
+import QM.Green.Wick.Trace
+import QM.Green.Wick.Vertices
 import QM.ManyBody.Configurations
 import QM.ManyBody.EtaPairing
 import QM.ManyBody.Fock

@@ -1156,6 +1156,60 @@ diagram for $\Psi$. We use imaginary-time signs and keep the Hartree term separa
 Here $P$ has the sign used in $W^{-1}=v^{-1}-P$. The single-spin bubble
 $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
 
+\begin{theorem}[Finite-grid Luttinger--Ward and screened stationarity]\label{thm:green-lw-stationary}
+  % Statement preapproved by Miguel 2026-12-05 (C5).
+  \lean{Matrix.localLogDet, Matrix.hasDerivAt_localLogDet, QM.Green.lwGrandPotential,
+    QM.Green.screenedGrandPotential, QM.Green.lw_stationary_iff_dyson,
+    QM.Green.screened_stationary_iff_dyson, QM.Green.exchange_stationary_iff_dyson,
+    QM.Green.gw_stationary_iff_dyson, QM.Green.lwSelfEnergyPotential,
+    QM.Green.lw_selfEnergy_stationary_iff}\leanok
+  \uses{thm:green-phi-psi-gw}
+  For each invertible centre $C$, use the local trace logarithm
+  $\ell_C(A)=\log(\det A/\det C)$ and hold $C$ fixed during variation.
+  Write $K=G_0^{-1}$ and $U=v^{-1}$. If $D\Phi(G)[X]=\operatorname{tr}(\Sigma X)$,
+  then, for invertible $G$, the functional
+  \[
+    \Phi(A)+\ell_G(A)-\operatorname{tr}(KA)
+  \]
+  is stationary at $G$ exactly when $G^{-1}=K-\Sigma$.
+  One can also keep a trial self-energy $T$ independent of $A$ in the
+  Luttinger--Ward expression
+  \[
+     \Phi(A)-\operatorname{tr}(TA)-\ell_{K-S}(K-T).
+  \]
+  For invertible $K-S$, this expression is stationary at $(G,S)$ under all independent
+  variations exactly when $S=\Sigma$ and $G=(K-S)^{-1}$.
+  If $D\Psi(G,W)[X,Y]=\operatorname{tr}(\Sigma X)-\tfrac12\operatorname{tr}(PY)$
+  for arbitrary $X$ and transpose-symmetric $Y$, assume $G,W$ are invertible and
+  $U,W,P$ are transpose-symmetric. Then
+  \[
+    \Psi(A,B)+\ell_G(A)-\operatorname{tr}(KA)
+       +\tfrac12\bigl(\operatorname{tr}(UB)-\ell_W(B)\bigr)
+  \]
+  is stationary at $(G,W)$ under these variations exactly when
+  $G^{-1}=K-\Sigma$ and $W^{-1}=U-P$. The one-variable and screened criteria apply to the exchange and
+  screened $GW$ diagrams of Theorem~\ref{thm:green-phi-psi-gw}, respectively.
+\end{theorem}
+
+\begin{proof}\leanok
+  Factoring $G+tX=G(I+tG^{-1}X)$ reduces the log derivative to the linear coefficient
+  of $\det(I+tG^{-1}X)$, namely $\operatorname{tr}(G^{-1}X)$. Hence the first variation
+  of the screened functional is
+  \[
+    \operatorname{tr}\bigl((\Sigma+G^{-1}-K)X\bigr)
+    +\tfrac12\operatorname{tr}\bigl((U-W^{-1}-P)Y\bigr).
+  \]
+  Setting $Y=0$ and testing $X$ on matrix units forces the first residual to vanish.
+  Setting $X=0$ tests the symmetric screening residual $R=U-W^{-1}-P$ against all symmetric $Y$.
+  For any matrix $T$, taking $Y=T+T^{\mathsf T}$ gives
+  $2\operatorname{tr}(RT)=0$, so $R=0$ as well.
+  Conversely, the two Dyson equations make both traces vanish.
+  For the independent self-energy expression the two residuals are $\Sigma-S$ and
+  $(K-S)^{-1}-G$, by the same trace-log formula and the product rule for $\operatorname{tr}(TA)$.
+  The one-variable formula uses just the first fermionic trace. Substitution of the exchange and
+  $GW$ derivatives gives the two diagram-specific criteria.
+\end{proof}
+
 \section{Small-coupling expansion of the thermal Green's function}
 
 \begin{theorem}[Convergent Matsubara coupling expansion]
@@ -1225,6 +1279,99 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   The product rule then gives $N_1$ as the two stated integrals times $Z(0)$, after the shift
   $u\mapsto\tau+u$ in the first. Cyclicity of the trace gives $Z_1=-\beta Z(0)\langle V\rangle_0$.
   Substituting into $G_1=(N_1-Z_1G_0)/Z_0$ with $G_0=-\langle A(\tau)B\rangle_0$ finishes the proof.
+\end{proof}
+
+\begin{theorem}[Second-order Matsubara coupling coefficient]
+\label{thm:green-matsubara-second-order}
+  \lean{QM.Finite.matsubaraInsertion, QM.Finite.matsubaraCoupling_coeff_two}\leanok
+  \uses{thm:green-matsubara-coupling}
+  Under the hypotheses of Theorem~\ref{thm:green-matsubara-coupling}, let
+  $0\leq\tau\leq\beta$, $s=\beta-\tau$, and define the ordered insertions
+  \[
+    K_0(t)=e^{-tH_0},\qquad
+    K_{j+1}(t)=\int_0^t K_0(t-u)V K_j(u)\,du\quad(j=0,1).
+  \]
+  Put $Z_j=\operatorname{tr}K_j(\beta)$ and
+  $T_j=\sum_{k=0}^j\operatorname{tr}(K_k(s)A K_{j-k}(\tau)B)$.
+  These quantities use positive insertion signs. Then the coefficient of $z^2$
+  in the normalized Green function is
+  \[
+     G_2=-\frac{T_2}{Z_0}
+         +\frac{T_1Z_1+T_0Z_2}{Z_0^2}
+         -\frac{T_0Z_1^2}{Z_0^3}.
+  \]
+  The three summands in $T_2$ put both insertions before $A$, one on either
+  side, or both after $A$ in the ordered product. The integration over each
+  ordered triangle already accounts for the Taylor factorial.
+\end{theorem}
+\begin{proof}\leanok
+  Write $E_z(t)=e^{-t(H_0+zV)}$. In the ordered integral defining $K_j(t)$,
+  replace the rightmost free propagator by $E_z$ and denote the result by $R_j(z,t)$.
+  Duhamel's formula gives
+  $R_j(z,t)-K_j(t)=-zR_{j+1}(z,t)$, first for $j=0$ and then by integration.
+  The remainders are continuous at $z=0$, so the first three Taylor coefficients of
+  $E_z(t)$ are $K_0(t),-K_1(t),K_2(t)$. Multiplying the expansions on the
+  two intervals in their original matrix order and taking the trace gives numerator
+  coefficients $-T_0,T_1,-T_2$. The partition function has coefficients
+  $Z_0,-Z_1,Z_2$. Equating coefficients in $ZG=N$ and using $Z_0>0$ yields the formula.
+\end{proof}
+
+\begin{theorem}[Connected thermal Wick diagrams through second order]
+\label{thm:green-matsubara-wick}
+  \lean{QM.Green.Wick.matsubara_coeff_one_wick, QM.Green.Wick.matsubara_coeff_two_wick,
+    QM.Green.Wick.free_trace_wick, QM.Green.Wick.contraction_ann_cre,
+    QM.Green.Wick.contraction_cre_ann, QM.Green.Wick.connected_count_one,
+    QM.Green.Wick.connected_count_two, QM.Green.Wick.crossing_sign_one,
+    QM.Green.Wick.crossing_sign_two}\leanok
+  \uses{thm:green-matsubara-first-order, thm:green-matsubara-second-order}
+  On the full fermionic Fock space over $M$ orbitals take $H_0=\sum_{ij}h_{ij}c_i^\dagger c_j$
+  with $h=h^\dagger$, $A=c_a$, $B=c_b^\dagger$, and
+  $V=\tfrac12\sum_{ijkl}v_{ij,kl}c_i^\dagger c_j^\dagger c_l c_k$ with $v=v^\dagger$.
+  Fix $\beta>0$, $0\leq\tau\leq\beta$, and put $f=(I+e^{\beta h})^{-1}$.
+  For $n=1,2$ integrate over $\Delta_n=\{0<u_n<\cdots<u_1<\beta\}$.
+  Each vertex $r$ carries four fields in the displayed order and interaction weight
+  $v_{i_rj_r,k_rl_r}/2$. Order the vertex blocks and the external fields
+  $c_a(\tau),c_b^\dagger(0)$ by decreasing time, keeping the annihilator first
+  when the two external times coincide. Internal time coincidences have measure zero.
+
+  For positions $p<q$ with respective times $s,t$ define the contraction $C_{pq}$ by
+  \[
+  C(c_i(s),c_j^\dagger(t))=[e^{-(s-t)h}(I-f)]_{ij},\qquad
+  C(c_i^\dagger(s),c_j(t))=[e^{(s-t)h}f]_{ji},
+  \]
+  with zero for pairs of like fields. Pair each annihilator with one creator.
+  Regard a pairing $P$ as a graph on the $n$ interaction vertices and the two separate
+  external vertices, with one edge for each contracted pair. Let $\mathrm{cr}(P)$ count
+  crossings of pairs in the ordered word (positions $p<p'<q<q'$).
+  The Taylor coefficients of the normalized Green function of
+  Theorem~\ref{thm:green-matsubara-coupling} satisfy
+  \[
+     G_n=(-1)^{n+1}\int_{\Delta_n}
+       \sum_{\text{orbital labels}}\!
+       \left(\prod_{r=1}^n\frac{v_{i_rj_r,k_rl_r}}{2}\right)
+       \sum_{P\,\mathrm{connected}}(-1)^{\mathrm{cr}(P)}
+         \prod_{(p,q)\in P,\ p<q}C_{pq}\;d^nu,\qquad n=1,2 .
+  \]
+  Connectedness removes the vacuum components cancelled by the partition function.
+  With labelled vertices and field positions this leaves four pairings at first order
+  and eighty at second order, before evaluating their orbital weights.
+\end{theorem}
+\begin{proof}\leanok
+  Write $\rho=e^{-\beta H_0}/Z_0$. An eigen-orbital field $X$ with
+  $[H_0,X]=\lambda X$ evolves as $X(t)=e^{t\lambda}X$ and satisfies
+  $X\rho=e^{\beta\lambda}\rho X$. Thus $Y=X(t)/(1+e^{\beta\lambda})$
+  solves $\rho X(t)=\rho Y+Y\rho$. Moving $Y$ through the remaining fields using
+  the CAR and cycling the trace pairs the leading field with each possible partner.
+  Iteration gives the signed pairing sum. Returning to the site basis gives the
+  two displayed contraction matrices.
+
+  Replace $V$ by $V-\operatorname{tr}(\rho V)I$. This scalar shift cancels in
+  the normalized Green function and makes the linear partition coefficient zero.
+  The quadratic normalization subtracts the two-vertex vacuum trace times the free
+  external line. At each time ordering, grouping pairings by the component containing
+  the external line gives precisely these cancellations, including the products of
+  a single vacuum vertex with a one-vertex external component. Summing the orbital
+  indices and integrating on the two sides of $\tau$ gives the stated coefficients.
 \end{proof}
 
 \section{Zero-dimensional bosonic and fermionic quartic integrals (C7, R6)}

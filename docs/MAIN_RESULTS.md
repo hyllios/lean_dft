@@ -285,6 +285,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.matsubaraCoupling_eq_real` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
 | `QM.Finite.matsubaraCoupling_coefficients` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
 | `QM.Finite.matsubaraCoupling_coeff_one` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
+| `QM.Finite.matsubaraCoupling_coeff_two` | [QM/Finite/MatsubaraCoupling.lean](../QM/Finite/MatsubaraCoupling.lean) |
+| `QM.Green.Wick.matsubara_coeff_one_wick` | [QM/Green/Wick/Matsubara.lean](../QM/Green/Wick/Matsubara.lean) |
+| `QM.Green.Wick.matsubara_coeff_two_wick` | [QM/Green/Wick/Matsubara.lean](../QM/Green/Wick/Matsubara.lean) |
 | `QM.Finite.integral_imagResponse` | [QM/Finite/ImaginaryResponse.lean](../QM/Finite/ImaginaryResponse.lean) |
 | `QM.ManyBody.exists_optimalDampingStep` | [QM/ManyBody/SCF/OptimalDamping.lean](../QM/ManyBody/SCF/OptimalDamping.lean) |
 | `QM.ManyBody.optimalDamping_energy_antitone` | [QM/ManyBody/SCF/OptimalDamping.lean](../QM/ManyBody/SCF/OptimalDamping.lean) |
@@ -308,6 +311,11 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.groundOne_two_lt_cidTwo` | [QM/ManyBody/Wavefunction/SizeConsistency.lean](../QM/ManyBody/Wavefunction/SizeConsistency.lean) |
 | `QM.ManyBody.hubbardDimer_cid_gt` | [QM/ManyBody/Wavefunction/SizeConsistency.lean](../QM/ManyBody/Wavefunction/SizeConsistency.lean) |
 | `QM.ManyBody.exists_ciTwo_eigen` | [QM/ManyBody/Wavefunction/SizeConsistency.lean](../QM/ManyBody/Wavefunction/SizeConsistency.lean) |
+| `QM.Green.lw_selfEnergy_stationary_iff` | [QM/Green/LuttingerWard.lean](../QM/Green/LuttingerWard.lean) |
+| `QM.Green.lw_stationary_iff_dyson` | [QM/Green/LuttingerWard.lean](../QM/Green/LuttingerWard.lean) |
+| `QM.Green.screened_stationary_iff_dyson` | [QM/Green/LuttingerWard.lean](../QM/Green/LuttingerWard.lean) |
+| `QM.Green.exchange_stationary_iff_dyson` | [QM/Green/LuttingerWard.lean](../QM/Green/LuttingerWard.lean) |
+| `QM.Green.gw_stationary_iff_dyson` | [QM/Green/LuttingerWard.lean](../QM/Green/LuttingerWard.lean) |
 | `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
 | `QM.Green.quarticMoments_unique` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
 | `QM.Green.quarticMoments_iff_eq_integral` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |

@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-142 modules, 27642 lines.
+143 modules, 27695 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -121,6 +121,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Analysis.Matrix.HermitianCFC` | 231 | The functional calculus of a Hermitian matrix in an eigenbasis |
 | `ForMathlib.Analysis.Matrix.JointEigenbasis` | 88 | Joint orthonormal eigenbases of commuting Hermitian matrices |
+| `ForMathlib.Analysis.Matrix.LogDet` | 53 | Local logarithm of the determinant |
 | `ForMathlib.Analysis.Matrix.RealGram` | 67 | The real Gram determinant of vectors in `𝕜ⁿ` |
 | `ForMathlib.Analysis.Matrix.Spectrum` | 119 | Rank-one spectral decompositions and Rayleigh minimisers of Hermitian matrices |
 
@@ -296,7 +297,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-267 modules, 66807 lines.
+278 modules, 68451 lines.
 
 ### `QM/`
 
@@ -349,7 +350,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Kramers` | 108 | Kramers degeneracy |
 | `QM.Finite.Kubo` | 268 | Kubo linear response to a continuous drive |
 | `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
-| `QM.Finite.MatsubaraCoupling` | 340 | Small-coupling expansion of the Matsubara Green's function |
+| `QM.Finite.MatsubaraCoupling` | 575 | Small-coupling expansion of the Matsubara Green's function |
 | `QM.Finite.Peierls` | 119 | Peierls phases on a finite lattice |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 172 | A qubit |
@@ -398,6 +399,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
 | `QM.Green.Lehmann` | 280 | The Lehmann representation |
 | `QM.Green.LocalGreen` | 320 | The local Green's function determines the on-site potentials |
+| `QM.Green.LuttingerWard` | 198 | Finite-grid Luttinger–Ward and screened grand potentials |
 | `QM.Green.Matsubara` | 137 | Matsubara values of the retarded Green's function |
 | `QM.Green.MatsubaraSamples` | 90 | Recovering residues from finite Matsubara data |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
@@ -455,6 +457,21 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.TwoMode.Nambu` | 146 | Retarded Nambu Green function of a paired orbital |
 | `QM.Green.TwoMode.PauliWitness` | 57 | The four-pole Pauli witness |
 | `QM.Green.TwoMode.Spectrum` | 760 | Green functions and self-energies of the Hubbard atom |
+
+### `QM/Green/Wick/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Green.Wick.Coefficients` | 99 | Connected ordered integrals for a normalized Green function |
+| `QM.Green.Wick.Interaction` | 137 | Orbital sums for a general two-body interaction |
+| `QM.Green.Wick.Kernel` | 113 | One-particle matrices for the thermal contractions |
+| `QM.Green.Wick.Matsubara` | 58 | Connected Wick diagrams for the first two Matsubara coupling coefficients |
+| `QM.Green.Wick.Orbitals` | 172 | Free imaginary-time fermion fields |
+| `QM.Green.Wick.Ordered` | 188 | Ordered imaginary-time integrals on the two sides of an external field |
+| `QM.Green.Wick.Pairings` | 183 | Labelled Wick pairings for two quartic vertices |
+| `QM.Green.Wick.Thermal` | 136 | Wick expansion of an ordered thermal trace |
+| `QM.Green.Wick.Trace` | 53 | Thermal Wick theorem on finite fermionic Fock space |
+| `QM.Green.Wick.Vertices` | 72 | Connected integrands for quartic interaction vertices |
 
 ### `QM/ManyBody/`
 
@@ -1474,4 +1491,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 199311 lines of Lean.
+Total: 201008 lines of Lean.
