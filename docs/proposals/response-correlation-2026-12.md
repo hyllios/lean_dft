@@ -8,7 +8,8 @@ definite, which is equivalent for symmetric `T`, and the uniqueness flagged "to 
 Miguel approved the Casida milestone of L3 on 2026-12-05. The
 [proof](../../QM/ManyBody/Response/RingRiccati.lean) gives an explicit linear equivalence on each
 positive-frequency eigenspace. The Luttinger–Ward part of L4 was approved and proved on 2026-12-05.
-The Thouless milestone of L3 and the Sham–Schlüter part of L4 still need approval. [Stationarity](../../QM/Green/LuttingerWard.lean)
+The Sham–Schlüter and static response statements were also approved and proved on 2026-12-05, completing L4.
+The Thouless milestone of L3 still needs approval. [Density equation](../../DFT/Lattice/KohnSham/ShamSchluter.lean) · [Response](../../DFT/Lattice/KohnSham/StaticResponse.lean) · [Stationarity](../../QM/Green/LuttingerWard.lean)
 
 These items connect results that are already proved. They use D1's adiabatic connection and Hartree subtraction, C6's
 fluctuation–dissipation and Kubo theorems, and C5's coupling expansion. Everything is finite-dimensional. L1 goes in
@@ -19,7 +20,7 @@ fluctuation–dissipation and Kubo theorems, and C5's coupling expansion. Everyt
 | L1 | ACFD theorem on the lattice | Correlation energy as a coupling and frequency integral of response functions |
 | L2 | RPA equals ring coupled cluster | Plasmon formula equals ring-CCD energy via the Riccati equation |
 | L3 | Casida equations and Thouless stability | Reduction of the RPA eigenproblem and the stability criterion |
-| L4 | Sham–Schlüter and Luttinger–Ward | D2 open, finite-grid C5 stationarity proved |
+| L4 | Sham–Schlüter and Luttinger–Ward | D2 density and static response equations and finite-grid C5 stationarity proved |
 
 ## Draft statements
 

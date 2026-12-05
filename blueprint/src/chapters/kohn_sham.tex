@@ -674,3 +674,70 @@ the regularisation parameter.
   $\rho_x\rho_y$, which cancels the Hartree term. At coincident sites the weight is zero.
   Duplicating a spin block counts its exchange contribution twice, giving the identity.
 \end{proof}
+
+\section{The lattice Sham--Schl\"uter equation and static density response}
+
+\begin{theorem}[Occupied-residue Sham--Schl\"uter equation]
+  \label{thm:lattice-sham-schluter}
+  % Approved by Miguel 2026-12-05 (D2).
+  \lean{DFT.Lattice.KohnSham.shamSchluterCorrection, DFT.Lattice.KohnSham.upperResidue,
+    DFT.Lattice.KohnSham.occupiedPoleSet, DFT.Lattice.KohnSham.filledOrbitalDensity,
+    DFT.Lattice.KohnSham.tendsto_shamSchluter_residue,
+    DFT.Lattice.KohnSham.shamSchluter_density_error,
+    DFT.Lattice.KohnSham.shamSchluter_iff_density_match}\leanok
+  \uses{def:self-energy,thm:galitskii-migdal}
+  On a finite spinless lattice let $G$ be the Green matrix of a normalized fixed-particle-number
+  ground state of a Hermitian, number-conserving Hamiltonian with one-body part $h$.
+  Let $G_s(z)=(zI-h-V_{\rm Hxc})^{-1}$ for a real diagonal local potential $V_{\rm Hxc}$.
+  Take a common chemical potential $\mu$ in a gap separating removal and addition weights
+  for both systems, and fill the Kohn--Sham orbitals below $\mu$. Write $n,n_s$ for the
+  respective site occupations and $\Sigma(z)=zI-h-G(z)^{-1}$ for the full self-energy.
+  For each site $i$,
+  \[
+    n_i-(n_s)_i =
+      \sum_{p<\mu}\operatorname*{Res}_{z=p}
+       [G_s(z)(\Sigma(z)-V_{\rm Hxc})G(z)]_{ii}.
+  \]
+  The sum runs over the distinct occupied poles of either Green matrix. Residues are taken
+  of the whole product by the upper-half-plane limit $z=p+i\eta$, $\eta\downarrow0$.
+  Consequently $V_{\rm Hxc}$ reproduces the interacting site densities exactly when
+  all these sums vanish. The potential is tested at a fixed common energy reference.
+\end{theorem}
+\begin{proof}\leanok
+  Both Green matrices are invertible in the upper half-plane. There,
+  $G_s^{-1}-G^{-1}=\Sigma-V_{\rm Hxc}$, so multiplication by $G_s$ on the left and
+  $G$ on the right identifies the correction with $G-G_s$. Each finite Lehmann
+  sum has an upper-half-plane residue at every real energy, including repeated
+  eigenvalues whose weights add. Summing below $\mu$ recovers the interacting
+  one-body density matrix in the Green-function index convention and the occupied
+  Kohn--Sham projector. Their diagonals are the two site densities.
+\end{proof}
+
+\begin{theorem}[Static lattice response on a differentiable Kohn--Sham branch]
+  \label{thm:lattice-sham-schluter-response}
+  % Approved by Miguel 2026-12-05 (D2).
+  \lean{DFT.Lattice.KohnSham.zeroSumFields, DFT.Lattice.KohnSham.staticResponse_dyson,
+    DFT.Lattice.KohnSham.staticResponse_xc_kernel}\leanok
+  Fix particle number and represent potentials modulo constants by zero-mean site fields.
+  Density variations likewise have zero sum. Let $n(v)$ and $n_s(v_s)$ be the interacting and
+  Kohn--Sham ground-state density maps. Suppose that in a neighborhood of $v$ a local potential
+  $u(n)=v_{\rm H}(n)+v_{\rm xc}(n)$ reproduces the density, so
+  $n(v')=n_s(v'+u(n(v')))$ there. Assume the three maps $n,n_s,u$ are differentiable at
+  the corresponding points. In these coordinates write $\chi=Dn$, $\chi_s=Dn_s$,
+  and $f_{\rm Hxc}=Du$. For a linear Hartree map with derivative $w$,
+  $f_{\rm Hxc}=w+f_{\rm xc}$. Then
+  \[
+      \chi=\chi_s+\chi_s f_{\rm Hxc}\chi.
+  \]
+  If both responses are invertible on the zero-sum space, then
+  $f_{\rm xc}=\chi_s^{-1}-\chi^{-1}-w$ on that space.
+\end{theorem}
+\begin{proof}\leanok
+  Differentiate the local density-matching identity with respect to the external
+  potential. In a direction $d$, the effective potential varies by
+  $d+f_{\rm Hxc}\chi d$. Applying $\chi_s$ gives the response equation.
+  When the two responses are invertible, take $d=\chi^{-1}\delta n$ and apply
+  $\chi_s^{-1}$. This gives
+  $f_{\rm Hxc}\delta n=(\chi_s^{-1}-\chi^{-1})\delta n$ for every zero-sum
+  $\delta n$. Subtract the Hartree derivative to obtain $f_{\rm xc}$.
+\end{proof}

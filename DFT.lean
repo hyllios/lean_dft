@@ -432,7 +432,9 @@ import DFT.Lattice.KohnSham.Janak
 import DFT.Lattice.KohnSham.MyksodaEnsemble
 import DFT.Lattice.KohnSham.RegularizedKS
 import DFT.Lattice.KohnSham.Representability
+import DFT.Lattice.KohnSham.ShamSchluter
 import DFT.Lattice.KohnSham.SpinScaling
+import DFT.Lattice.KohnSham.StaticResponse
 import DFT.Lattice.KohnSham.Uniqueness
 import DFT.Lattice.PathSum.Assignment
 import DFT.Lattice.PathSum.FreeFermions

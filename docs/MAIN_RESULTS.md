@@ -14,6 +14,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.GenericHK.generic_hk_lattice_fermions_w` | [DFT/Lattice/GenericHK/Main.lean](../DFT/Lattice/GenericHK/Main.lean) |
 | `DFT.Lattice.Genericity.NonUVDens` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
 | `DFT.Lattice.Genericity.dimH_nonUVDens_le` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
+| `DFT.Lattice.KohnSham.shamSchluter_density_error` | [DFT/Lattice/KohnSham/ShamSchluter.lean](../DFT/Lattice/KohnSham/ShamSchluter.lean) |
+| `DFT.Lattice.KohnSham.shamSchluter_iff_density_match` | [DFT/Lattice/KohnSham/ShamSchluter.lean](../DFT/Lattice/KohnSham/ShamSchluter.lean) |
+| `DFT.Lattice.KohnSham.staticResponse_dyson` | [DFT/Lattice/KohnSham/StaticResponse.lean](../DFT/Lattice/KohnSham/StaticResponse.lean) |
+| `DFT.Lattice.KohnSham.staticResponse_xc_kernel` | [DFT/Lattice/KohnSham/StaticResponse.lean](../DFT/Lattice/KohnSham/StaticResponse.lean) |
 | `DFT.Lattice.KohnSham.aufbau_lowest` | [DFT/Lattice/KohnSham/Aufbau.lean](../DFT/Lattice/KohnSham/Aufbau.lean) |
 | `DFT.Lattice.KohnSham.ks_potential_exists` | [DFT/Lattice/KohnSham/Existence.lean](../DFT/Lattice/KohnSham/Existence.lean) |
 | `DFT.Lattice.KohnSham.ks_potential_exists_interior` | [DFT/Lattice/KohnSham/Hypersimplex.lean](../DFT/Lattice/KohnSham/Hypersimplex.lean) |

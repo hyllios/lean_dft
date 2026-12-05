@@ -714,7 +714,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-495 modules, 104862 lines.
+497 modules, 105075 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1399,7 +1399,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.MyksodaEnsemble` | 62 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
 | `DFT.Lattice.KohnSham.RegularizedKS` | 218 | The regularised Kohn–Sham iteration on a lattice |
 | `DFT.Lattice.KohnSham.Representability` | 114 | Ensemble v-representability |
+| `DFT.Lattice.KohnSham.ShamSchluter` | 135 | Lattice Sham–Schlüter equation |
 | `DFT.Lattice.KohnSham.SpinScaling` | 102 | Spin scaling of lattice exchange |
+| `DFT.Lattice.KohnSham.StaticResponse` | 78 | Static density response of a lattice Kohn–Sham branch |
 | `DFT.Lattice.KohnSham.Uniqueness` | 47 | Generic uniqueness of the Kohn–Sham potential |
 
 ### `DFT/Lattice/PathSum/`
@@ -1491,4 +1493,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 201008 lines of Lean.
+Total: 201221 lines of Lean.
