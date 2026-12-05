@@ -543,4 +543,39 @@ theorem tendsto_selfEnergy_second_kV_ens {h : Matrix (Fin M) (Fin M) ℂ}
   congr 1
   abel
 
+/-- The second self-energy coefficient is positive semidefinite for any probability
+mixture of normalized eigenstates. The correction to the mean of the pure-state
+coefficients is the matrix variance of the static self-energy. -/
+theorem posSemidef_sigma2_ens {h : Matrix (Fin M) (Fin M) ℂ}
+    {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} (hH : (ham h V).IsHermitian)
+    {n : ℕ} {w : Fin n → ℝ} (hw : ∀ k, 0 ≤ w k) (hw1 : ∑ k, w k = 1)
+    {Ψ : Fin n → Fock M} {E : Fin n → ℝ}
+    (he : ∀ k, toFockCLM (ham h V) (Ψ k) = (E k : ℂ) • Ψ k) (hn : ∀ k, ‖Ψ k‖ = 1) :
+    (kV V (rdm1Ens w Ψ) (rdm2Ens w Ψ) -
+      fockMat 0 V (rdm1Ens w Ψ) * (fockMat 0 V (rdm1Ens w Ψ))ᴴ).PosSemidef := by
+  let S k := fockMat 0 V (rdm1 (Ψ k))
+  let B := fockMat 0 V (rdm1Ens w Ψ)
+  let K k := kV V (rdm1 (Ψ k)) (rdm2 (Ψ k))
+  have hs : ∑ k, (w k : ℂ) • S k = B := sum_smul_fockMat 0 V hw1 _
+  have hs' := congrArg Matrix.conjTranspose hs
+  simp only [conjTranspose_sum, conjTranspose_smul, Complex.star_def, conj_ofReal] at hs'
+  have h1 : ∑ k, (w k : ℂ) = 1 := by rw [← Complex.ofReal_sum, hw1, Complex.ofReal_one]
+  have hk k : (K k - S k * (S k)ᴴ).PosSemidef := by
+    have H := posSemidef_sigma2 hH (he k) (hn k)
+    rwa [sigma2_eq_kV hH (he k) (hn k)] at H
+  have aux k : K k - S k * (S k)ᴴ + (S k - B) * (S k - B)ᴴ =
+      K k - S k * Bᴴ - B * (S k)ᴴ + B * Bᴴ := by rw [conjTranspose_sub]; noncomm_ring
+  have H := Matrix.posSemidef_sum Finset.univ (fun k _ =>
+    ((hk k).add (posSemidef_self_mul_conjTranspose (S k - B))).smul
+      (show 0 ≤ (w k : ℂ) by exact_mod_cast hw k))
+  simp only [aux, smul_add, smul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib] at H
+  rw [← Finset.sum_smul, h1, one_smul] at H
+  have hleft : ∑ k, (w k : ℂ) • (S k * Bᴴ) = B * Bᴴ := by rw [← hs]; simp [Finset.sum_mul]
+  have hright : ∑ k, (w k : ℂ) • (B * (S k)ᴴ) = B * Bᴴ := by
+    conv_rhs => rhs; rw [← hs']
+    rw [Finset.mul_sum]
+    simp only [Matrix.mul_smul]
+  rw [hleft, hright, sub_add_cancel] at H
+  simpa only [rdm1Ens, rdm2Ens, kV_sum, K, B] using H
+
 end QM.Green

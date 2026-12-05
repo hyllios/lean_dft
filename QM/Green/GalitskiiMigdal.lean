@@ -21,10 +21,19 @@ open Matrix Complex QM.ManyBody
 
 variable {M N : ℕ} {H : FockOp M} {Ψ : Fock M} {E μ : ℝ}
 
+/-- The nonzero addition and removal transitions of a single state lie on the two
+sides of the chemical potential. -/
+abbrev IsActiveGapPure (hH : H.IsHermitian) (N : ℕ) (Ψ : Fock M) (E μ : ℝ) :=
+  IsActiveGap hH N (fun _ : Fin 1 => 1) (fun _ => Ψ) (fun _ => E) μ
+
+lemma activeGapPure_of_chemGap (hH : H.IsHermitian) (hc : IsNumConserving H)
+    (hg : IsChemGap H N E μ) (Ψ : Fock M) : IsActiveGapPure hH N Ψ E μ :=
+  activeGap_of_chemGap hc (fun _ => hg) _ _
+
 /-- Integrating a function against the spectral weights below the chemical potential selects
 exactly the removal part of the sector Lehmann representation. -/
 private theorem occupied_sum (hH : H.IsHermitian) (hc : IsNumConserving H)
-    (hN : IsNState N Ψ) (he : toFockCLM H Ψ = (E : ℂ) • Ψ) (hg : IsChemGap H N E μ)
+    (hN : IsNState N Ψ) (he : toFockCLM H Ψ = (E : ℂ) • Ψ) (hg : IsActiveGapPure hH N Ψ E μ)
     (f : ℝ → ℂ) :
     ∑ k, (if lehmannPole hH E k < μ then f (lehmannPole hH E k) else 0) • lehmannWeight hH Ψ k =
       ∑ b, f (E - sectorEnergy hH _ b) •
@@ -35,15 +44,20 @@ private theorem occupied_sum (hH : H.IsHermitian) (hc : IsNumConserving H)
       ∑ k, (z - lehmannPole hH E k)⁻¹ • lehmannWeight hH Ψ k = ∑ p, (z - ω p)⁻¹ • W p := by
     rw [← greenMat_eq_lehmann hH he hz, ← greenEns_eq_ensSector hc (fun _ => hN) (fun _ => he) hz]
     simp [greenEns]
-  rw [sum_smul_eq_of_lehmann heq (fun x => if x < μ then f x else 0), Fintype.sum_prod_type]
-  simp [ω, W, Fintype.sum_sum_type, ensPole, ensWeight, not_lt.mpr (hg.le_particlePole hH hc _),
-    hg.holePole_lt hH hc _]
+  rw [sum_smul_eq_of_lehmann heq (fun x => if x < μ then f x else 0), sum_cut_activeGap hg]
+  simp [ensWeight]
 
 /-- The occupied zeroth moment of the full Lehmann expansion is the one-body density operator. -/
-theorem sum_lt_lehmannWeight (hH : H.IsHermitian) (hc : IsNumConserving H) (hN : IsNState N Ψ)
-    (he : toFockCLM H Ψ = (E : ℂ) • Ψ) (hg : IsChemGap H N E μ) :
+theorem sum_lt_lehmannWeight_of_activeGap (hH : H.IsHermitian) (hc : IsNumConserving H) (hN : IsNState N Ψ)
+    (he : toFockCLM H Ψ = (E : ℂ) • Ψ) (hg : IsActiveGapPure hH N Ψ E μ) :
     ∑ k, (if lehmannPole hH E k < μ then (1 : ℂ) else 0) • lehmannWeight hH Ψ k = (rdm1 Ψ)ᵀ := by
   simpa only [one_smul, sum_hole_weight hN] using occupied_sum hH hc hN he hg (fun _ => 1)
+
+/-- Occupied zeroth moment under a sector-wide chemical-potential gap. -/
+theorem sum_lt_lehmannWeight (hH : H.IsHermitian) (hc : IsNumConserving H) (hN : IsNState N Ψ)
+    (he : toFockCLM H Ψ = (E : ℂ) • Ψ) (hg : IsChemGap H N E μ) :
+    ∑ k, (if lehmannPole hH E k < μ then (1 : ℂ) else 0) • lehmannWeight hH Ψ k = (rdm1 Ψ)ᵀ :=
+  sum_lt_lehmannWeight_of_activeGap hH hc hN he (activeGapPure_of_chemGap hH hc hg Ψ)
 
 /-- The diagonal first removal moment is the expectation of `cᵢ† [cᵢ,H]`. -/
 private theorem hole_first_moment (hH : H.IsHermitian) (hc : IsNumConserving H)
@@ -100,24 +114,30 @@ private theorem sum_cre_comm_ham :
   simp only [mul_sub, mul_ite, mul_zero, Finset.sum_sub_distrib, Finset.sum_ite_eq',
     Finset.mem_univ, ite_true, ← mul_assoc, cre_mul_cre_eq b a, neg_mul, sub_neg_eq_add]
 
+/-- The first energy moment of the removal weights, summed over all orbitals. This
+identity holds for every fixed-number eigenstate, including in the absence of a gap. -/
+theorem removal_energy_sum (hH : (ham h V).IsHermitian) {Ψ : Fock M} {N : ℕ} {E : ℝ}
+    (hN : IsNState N Ψ) (he : toFockCLM (ham h V) Ψ = (E : ℂ) • Ψ) :
+    (∑ b, ((E - sectorEnergy hH (fun s => s.card + 1 = N) b : ℝ) : ℂ) *
+    (vecMulVec (holeVec hH N Ψ b) (star (holeVec hH N Ψ b))).trace) =
+    expectL Ψ (oneBody h + (twoBody V + twoBody V)) := by
+  simp only [trace, diag_apply, vecMulVec_apply, Pi.star_apply, Finset.mul_sum]
+  rw [Finset.sum_comm, ← sum_cre_comm_ham, map_sum]
+  exact Finset.sum_congr rfl fun i _ => hole_first_moment hH (isNumConserving_ham h V) hN he i
+
 /-- **Galitskii–Migdal formula** in the finite Lehmann representation. At a chemical potential
 in the gap, the occupied spectral integral of `ω I + h` gives twice the ground-state energy. -/
-theorem galitskii_migdal (hH : (ham h V).IsHermitian) (hgs : IsNGround (ham h V) N Ψ E)
-    (hg : IsChemGap (ham h V) N E μ) :
+theorem galitskii_migdal_of_activeGap (hH : (ham h V).IsHermitian) (hgs : IsNGround (ham h V) N Ψ E)
+    (hg : IsActiveGapPure hH N Ψ E μ) :
     (E : ℂ) = (2 : ℂ)⁻¹ * ∑ k, if lehmannPole hH E k < μ then
       (lehmannPole hH E k : ℂ) * (lehmannWeight hH Ψ k).trace +
         (h * lehmannWeight hH Ψ k).trace else 0 := by
   obtain ⟨hN, he, _⟩ := hgs
   have hc := isNumConserving_ham h V
-  have hzero := sum_lt_lehmannWeight hH hc hN he hg
+  have hzero := sum_lt_lehmannWeight_of_activeGap hH hc hN he hg
   have hone := congrArg Matrix.trace (occupied_sum hH hc hN he hg (fun x => (x : ℂ)))
   simp only [trace_sum, trace_smul, smul_eq_mul] at hone
-  have hmoment : (∑ b, ((E - sectorEnergy hH _ b : ℝ) : ℂ) *
-      (vecMulVec (holeVec hH N Ψ b) (star (holeVec hH N Ψ b))).trace) =
-      expectL Ψ (oneBody h + (twoBody V + twoBody V)) := by
-    simp only [trace, diag_apply, vecMulVec_apply, Pi.star_apply, Finset.mul_sum]
-    rw [Finset.sum_comm, ← sum_cre_comm_ham, map_sum]
-    exact Finset.sum_congr rfl fun i _ => hole_first_moment hH hc hN he i
+  have hmoment := removal_energy_sum h V hH hN he
   have hh := congrArg (fun A => (h * A).trace) hzero
   simp only [Finset.mul_sum, mul_smul_comm, trace_sum, trace_smul, smul_eq_mul] at hh
   have htrace : (h * (rdm1 Ψ)ᵀ).trace = expectL Ψ (oneBody h) := by
@@ -135,5 +155,14 @@ theorem galitskii_migdal (hH : (ham h V).IsHermitian) (hgs : IsNGround (ham h V)
       rw [← hone, ← hh, ← Finset.sum_add_distrib]
       congr 1
       exact Finset.sum_congr rfl fun k _ => by split_ifs <;> simp
+
+/-- Galitskii–Migdal under a sector-wide gap. -/
+theorem galitskii_migdal (hH : (ham h V).IsHermitian) (hgs : IsNGround (ham h V) N Ψ E)
+    (hg : IsChemGap (ham h V) N E μ) :
+    (E : ℂ) = (2 : ℂ)⁻¹ * ∑ k, if lehmannPole hH E k < μ then
+      (lehmannPole hH E k : ℂ) * (lehmannWeight hH Ψ k).trace +
+        (h * lehmannWeight hH Ψ k).trace else 0 :=
+  galitskii_migdal_of_activeGap h V hH hgs
+    (activeGapPure_of_chemGap hH (isNumConserving_ham h V) hg Ψ)
 
 end QM.Green

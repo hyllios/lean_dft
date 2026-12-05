@@ -5,7 +5,8 @@
 J1 uses the characters of any finite abelian group of cells, with the explicit k-grid on `(ℤ/L)ᵈ` as a corollary. In
 J1 the Bloch matrix is `Σ_R e^{ik·R} H_{0R}` for Bloch waves `e^{ik·R}`. In J2 the spectral bound `‖H‖ ≤ K` is stated
 for the eigenvalues, the distance is any function vanishing on the diagonal with the triangle inequality, and the proof
-uses a polynomial approximation in place of Combes–Thomas. J3–J4 remain drafts (AGENTS §4).
+uses a polynomial approximation in place of Combes–Thomas. Miguel approved J3 on 2026-12-05. The [Lean proof](../../QM/Finite/Topology/LatticeChern.lean)
+works on any finite abelian grid with two chosen steps. J4 remains a draft (AGENTS §4).
 
 The repository has periodic continuum systems (unit tori) but no band theory. These items use finite periodic lattices
 (tight binding with `m` orbitals per cell on `(ℤ/L)ᵈ`), which keeps everything finite-dimensional. Home folder

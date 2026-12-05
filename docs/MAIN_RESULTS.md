@@ -173,6 +173,9 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `QM.Finite.kramers_even_finrank` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
+| `QM.Finite.spinTimeReversal_sq` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
+| `QM.Finite.kramers_odd_spins` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.mul_blochMatrix` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
 | `QM.Finite.blochMatrix_conjTranspose_mul` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
 | `QM.Finite.blochMatrix_mul_conjTranspose` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
@@ -182,11 +185,23 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.trace_cfc_eq_sum_kGrid` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
 | `QM.Finite.norm_specProj_apply_le` | [QM/Finite/Bands/Nearsightedness.lean](../QM/Finite/Bands/Nearsightedness.lean) |
 | `QM.Finite.nearsightedness` | [QM/Finite/Bands/Nearsightedness.lean](../QM/Finite/Bands/Nearsightedness.lean) |
+| `QM.Finite.latticeChernNumber_integral` | [QM/Finite/Topology/LatticeChern.lean](../QM/Finite/Topology/LatticeChern.lean) |
+| `QM.Finite.latticeChernNumber_gauge` | [QM/Finite/Topology/LatticeChern.lean](../QM/Finite/Topology/LatticeChern.lean) |
+| `QM.Finite.latticeChernNumber_eq_of_projector_eq` | [QM/Finite/Topology/LatticeChern.lean](../QM/Finite/Topology/LatticeChern.lean) |
 
 ## Green’s functions and many-body energies
 
 | Declaration | Source file |
 |---|---|
+| `QM.Green.selectedGround_not_injective` | [QM/Green/GroundEdge/SelectedGround.lean](../QM/Green/GroundEdge/SelectedGround.lean) |
+| `QM.Green.IsVRepGreenEqBy.unique_one` | [QM/Green/GroundEdge/OneParticle.lean](../QM/Green/GroundEdge/OneParticle.lean) |
+| `QM.Green.IsVRepGreenEqBy.unique_one_hole` | [QM/Green/GroundEdge/OneHole.lean](../QM/Green/GroundEdge/OneHole.lean) |
+| `QM.Green.posSemidef_sigma2_ens` | [QM/Green/SecondMoment.lean](../QM/Green/SecondMoment.lean) |
+| `QM.Green.not_isNRepGreen_pauliWitness` | [QM/Green/TwoMode/PauliWitness.lean](../QM/Green/TwoMode/PauliWitness.lean) |
+| `QM.Green.Dimer.ground_hubbardDimer_unique` | [QM/Green/HubbardDimer.lean](../QM/Green/HubbardDimer.lean) |
+| `QM.Green.eq_of_greenEns_eq_of_activeGap` | [QM/Green/FixedInteraction.lean](../QM/Green/FixedInteraction.lean) |
+| `QM.Green.diag_eq_of_greenEns_diag_eq_of_activeGap` | [QM/Green/LocalGreen.lean](../QM/Green/LocalGreen.lean) |
+| `QM.Green.isLeast_trialEnergy_of_activeGap` | [QM/Green/TrialEnergy.lean](../QM/Green/TrialEnergy.lean) |
 | `QM.Green.galitskii_migdal` | [QM/Green/GalitskiiMigdal.lean](../QM/Green/GalitskiiMigdal.lean) |
 | `QM.Green.isPole_greenEns_iff` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |
 | `QM.Green.isPole_iff_det_dyson_eq_zero` | [QM/Green/Quasiparticle.lean](../QM/Green/Quasiparticle.lean) |

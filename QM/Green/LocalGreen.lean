@@ -218,17 +218,15 @@ end Thermal
 
 /-! ### Zero temperature, in a chemical-potential gap -/
 
-/-- **L.3**: fix `N`. For ensembles of `N`-particle eigenstates of two Hermitian number-conserving
-Hamiltonians whose levels all have `μ` (resp. `μ'`) in their chemical-potential gap, equal
-diagonals of the retarded Green's functions give equal occupations `γ_aa`. -/
-theorem rdm1Ens_diag_eq_of_gap {H H' : FockOp M} (hH : H.IsHermitian) (hH' : H'.IsHermitian)
+/-- A cutoff separating the active transitions recovers occupations from local Green functions. -/
+theorem rdm1Ens_diag_eq_of_activeGap {H H' : FockOp M} (hH : H.IsHermitian) (hH' : H'.IsHermitian)
     (hc : IsNumConserving H) (hc' : IsNumConserving H') {N : ℕ}
     {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
     (hens : IsNEnsemble N w Ψ) (hΨ : ∀ k, toFockCLM H (Ψ k) = (E k : ℂ) • Ψ k)
-    (hgap : ∀ k, IsChemGap H N (E k) μ)
+    (hgap : IsActiveGap hH N w Ψ E μ)
     {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : Fin n' → ℝ} {μ' : ℝ}
     (hens' : IsNEnsemble N w' Ψ') (hΨ' : ∀ k, toFockCLM H' (Ψ' k) = (E' k : ℂ) • Ψ' k)
-    (hgap' : ∀ k, IsChemGap H' N (E' k) μ')
+    (hgap' : IsActiveGap hH' N w' Ψ' E' μ')
     (hG : ∀ z : ℂ, 0 < z.im → ∀ a, greenEns H w Ψ z a a = greenEns H' w' Ψ' z a a) (a : Fin M) :
     rdm1Ens w Ψ a a = rdm1Ens w' Ψ' a a := by
   set W := ensWeight hH N w Ψ
@@ -251,14 +249,53 @@ theorem rdm1Ens_diag_eq_of_gap {H H' : FockOp M} (hH : H.IsHermitian) (hH' : H'.
       rw [← greenEns_eq_ensSector (hH := hH) hc hens.2.2 hΨ hz,
         ← greenEns_eq_ensSector (hH := hH') hc' hens'.2.2 hΨ' hz]
       exact hG z hz a)
-    (by rw [hdiag, sum_lt_ensWeight (hH := hH) hc hens.2.2 hgap])
-    (by rw [hdiag, sum_lt_ensWeight (hH := hH') hc' hens'.2.2 hgap'])
+    (by rw [hdiag, sum_lt_ensWeight_of_activeGap (hH := hH) hens.2.2 hgap])
+    (by rw [hdiag, sum_lt_ensWeight_of_activeGap (hH := hH') hens'.2.2 hgap'])
     (by
       rw [trace_diagonal, trace_diagonal]
       change (rdm1Ens w Ψ)ᵀ.trace = (rdm1Ens w' Ψ')ᵀ.trace
       rw [trace_transpose, trace_transpose, trace_rdm1Ens hens, trace_rdm1Ens hens'])
   have := congrFun (congrFun hT a) a
   simpa only [diagonal_apply_eq, diag_apply, transpose_apply] using this
+
+/-- Theorem 7 at zero temperature with gaps on active transitions. -/
+theorem diag_eq_of_greenEns_diag_eq_of_activeGap {U : Fin M → Fin M → ℝ} {N : ℕ}
+    {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h (densityV U)).IsHermitian)
+    (hH' : (ham h' (densityV U)).IsHermitian)
+    {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
+    (hens : IsNEnsemble N w Ψ) (hΨ : ∀ k, toFockCLM (ham h (densityV U)) (Ψ k) = (E k : ℂ) • Ψ k)
+    (hgap : IsActiveGap hH N w Ψ E μ)
+    {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : Fin n' → ℝ} {μ' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ')
+    (hΨ' : ∀ k, toFockCLM (ham h' (densityV U)) (Ψ' k) = (E' k : ℂ) • Ψ' k)
+    (hgap' : IsActiveGap hH' N w' Ψ' E' μ')
+    (hG : ∀ z : ℂ, 0 < z.im → ∀ a,
+      greenEns (ham h (densityV U)) w Ψ z a a = greenEns (ham h' (densityV U)) w' Ψ' z a a)
+    (a : Fin M) : h a a = h' a a := by
+  have hM := diag_eq_of_hasFirstMoment
+    (hasFirstMoment_greenEns hH hens.2.1 hΨ fun k => (hens.2.2 k).1)
+    (hasFirstMoment_greenEns hH' hens'.2.1 hΨ' fun k => (hens'.2.2 k).1) a (fun z hz => hG z hz a)
+  have hγ := rdm1Ens_diag_eq_of_activeGap hH hH' (isNumConserving_ham h _) (isNumConserving_ham h' _)
+    hens hΨ hgap hens' hΨ' hgap' hG
+  rw [fockMat_densityV_diag, fockMat_densityV_diag] at hM
+  simp only [hγ] at hM
+  linear_combination hM
+
+/-- **L.3**: fix `N`. For ensembles of `N`-particle eigenstates of two Hermitian number-conserving
+Hamiltonians whose levels all have `μ` (resp. `μ'`) in their chemical-potential gap, equal
+diagonals of the retarded Green's functions give equal occupations `γ_aa`. -/
+theorem rdm1Ens_diag_eq_of_gap {H H' : FockOp M} (hH : H.IsHermitian) (hH' : H'.IsHermitian)
+    (hc : IsNumConserving H) (hc' : IsNumConserving H') {N : ℕ}
+    {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
+    (hens : IsNEnsemble N w Ψ) (hΨ : ∀ k, toFockCLM H (Ψ k) = (E k : ℂ) • Ψ k)
+    (hgap : ∀ k, IsChemGap H N (E k) μ)
+    {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : Fin n' → ℝ} {μ' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hΨ' : ∀ k, toFockCLM H' (Ψ' k) = (E' k : ℂ) • Ψ' k)
+    (hgap' : ∀ k, IsChemGap H' N (E' k) μ')
+    (hG : ∀ z : ℂ, 0 < z.im → ∀ a, greenEns H w Ψ z a a = greenEns H' w' Ψ' z a a) (a : Fin M) :
+    rdm1Ens w Ψ a a = rdm1Ens w' Ψ' a a :=
+  rdm1Ens_diag_eq_of_activeGap hH hH' hc hc' hens hΨ (activeGap_of_chemGap hc hgap w Ψ)
+    hens' hΨ' (activeGap_of_chemGap hc' hgap' w' Ψ') hG a
 
 /-- **L.3 (zero-temperature local Hohenberg–Kohn theorem)**: fix a density–density interaction
 `V` and `N`. For ensembles of `N`-particle eigenstates of `h + V` and `h' + V` with a
@@ -275,14 +312,9 @@ theorem diag_eq_of_greenEns_diag_eq_of_gap {U : Fin M → Fin M → ℝ} {N : �
     (hgap' : ∀ k, IsChemGap (ham h' (densityV U)) N (E' k) μ')
     (hG : ∀ z : ℂ, 0 < z.im → ∀ a,
       greenEns (ham h (densityV U)) w Ψ z a a = greenEns (ham h' (densityV U)) w' Ψ' z a a)
-    (a : Fin M) : h a a = h' a a := by
-  have hM := diag_eq_of_hasFirstMoment
-    (hasFirstMoment_greenEns hH hens.2.1 hΨ fun k => (hens.2.2 k).1)
-    (hasFirstMoment_greenEns hH' hens'.2.1 hΨ' fun k => (hens'.2.2 k).1) a (fun z hz => hG z hz a)
-  have hγ := rdm1Ens_diag_eq_of_gap hH hH' (isNumConserving_ham h _) (isNumConserving_ham h' _)
-    hens hΨ hgap hens' hΨ' hgap' hG
-  rw [fockMat_densityV_diag, fockMat_densityV_diag] at hM
-  simp only [hγ] at hM
-  linear_combination hM
+    (a : Fin M) : h a a = h' a a :=
+  diag_eq_of_greenEns_diag_eq_of_activeGap hH hH' hens hΨ
+    (activeGap_of_chemGap (isNumConserving_ham h _) hgap w Ψ)
+    hens' hΨ' (activeGap_of_chemGap (isNumConserving_ham h' _) hgap' w' Ψ') hG a
 
 end QM.Green

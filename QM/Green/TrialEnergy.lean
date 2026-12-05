@@ -65,23 +65,23 @@ variable {h h' : Matrix (Fin M) (Fin M) ℂ} {V : Matrix (Fin M × Fin M) (Fin M
 variable {G : ℂ → Matrix (Fin M) (Fin M) ℂ} {Ψ Ψ' : Fock M} {E E' μ : ℝ}
 
 /-- Spectral evaluation gives the trial ground energy plus the full one-body correction. -/
-theorem trialEnergy_eq_ground_add_trace (h : Matrix (Fin M) (Fin M) ℂ)
+theorem trialEnergy_eq_ground_add_trace_of_activeGap (h : Matrix (Fin M) (Fin M) ℂ)
     (hH' : (ham h' V).IsHermitian)
-    (hs : IsNGround (ham h' V) N Ψ' E') (hg : IsChemGap (ham h' V) N E' μ)
+    (hs : IsNGround (ham h' V) N Ψ' E') (hg : IsActiveGapPure hH' N Ψ' E' μ)
     (hG : ∀ z : ℂ, 0 < z.im → G z = greenMat (ham h' V) Ψ' z) :
     trialEnergy h V μ G = E' + ((h - h') * (rdm1 Ψ')ᵀ).trace.re := by
   let ω := lehmannPole hH' E'
   let W := lehmannWeight hH' Ψ'
   have hexp (z : ℂ) (hz : 0 < z.im) : G z = ∑ k, (z - ω k)⁻¹ • W k :=
     (hG z hz).trans (greenMat_eq_lehmann hH' hs.2.1 hz)
-  have hD := sum_lt_lehmannWeight hH' (isNumConserving_ham h' V) hs.1 hs.2.1 hg
+  have hD := sum_lt_lehmannWeight_of_activeGap hH' (isNumConserving_ham h' V) hs.1 hs.2.1 hg
   have hrec : spectralMoment G (fun x => (x : ℂ)) - fockMat 0 V (rdm1 Ψ') = h' := by
     rw [spectralMoment_eq_sum hexp, sum_lehmannPole_smul_weight h' V hH' hs.2.1 hs.1.1,
       fockMat_eq_add, add_sub_cancel_right]
   have hgm : (E' : ℂ) = (2 : ℂ)⁻¹ *
       ((spectralMoment G (fun x => if x < μ then (x : ℂ) else 0)).trace +
         (h' * (rdm1 Ψ')ᵀ).trace) := by
-    rw [galitskii_migdal h' V hH' hs hg, spectralMoment_eq_sum hexp, ← hD]
+    rw [galitskii_migdal_of_activeGap h' V hH' hs hg, spectralMoment_eq_sum hexp, ← hD]
     congr 1
     simp only [Finset.mul_sum, mul_smul_comm, trace_sum, trace_smul, smul_eq_mul,
       ← Finset.sum_add_distrib]
@@ -93,13 +93,30 @@ theorem trialEnergy_eq_ground_add_trace (h : Matrix (Fin M) (Fin M) ℂ)
     transpose_transpose, hrec, ← hgm, add_re, ofReal_re]
 
 /-- The reconstructed trial energy is the full target expectation. Only the trial needs a gap. -/
+theorem trialEnergy_eq_expectation_of_activeGap (h : Matrix (Fin M) (Fin M) ℂ) (hH' : (ham h' V).IsHermitian)
+    (hs : IsNGround (ham h' V) N Ψ' E') (hg : IsActiveGapPure hH' N Ψ' E' μ)
+    (hG : ∀ z : ℂ, 0 < z.im → G z = greenMat (ham h' V) Ψ' z) :
+    trialEnergy h V μ G = (inner ℂ Ψ' (toFockCLM (ham h V) Ψ')).re := by
+  rw [trialEnergy_eq_ground_add_trace_of_activeGap h hH' hs hg hG, inner_ham_eq h h', hs.2.1,
+    inner_smul_right, inner_self_eq_norm_sq_to_K, hs.1.1]
+  simp [pairing, trace, Matrix.mul_apply]
+
+/-- Spectral evaluation gives the trial ground energy plus the full one-body correction. -/
+theorem trialEnergy_eq_ground_add_trace (h : Matrix (Fin M) (Fin M) ℂ)
+    (hH' : (ham h' V).IsHermitian)
+    (hs : IsNGround (ham h' V) N Ψ' E') (hg : IsChemGap (ham h' V) N E' μ)
+    (hG : ∀ z : ℂ, 0 < z.im → G z = greenMat (ham h' V) Ψ' z) :
+    trialEnergy h V μ G = E' + ((h - h') * (rdm1 Ψ')ᵀ).trace.re :=
+  trialEnergy_eq_ground_add_trace_of_activeGap h hH' hs
+    (activeGapPure_of_chemGap hH' (isNumConserving_ham h' V) hg Ψ') hG
+
+/-- The reconstructed trial energy is the full target expectation. Only the trial needs a gap. -/
 theorem trialEnergy_eq_expectation (h : Matrix (Fin M) (Fin M) ℂ) (hH' : (ham h' V).IsHermitian)
     (hs : IsNGround (ham h' V) N Ψ' E') (hg : IsChemGap (ham h' V) N E' μ)
     (hG : ∀ z : ℂ, 0 < z.im → G z = greenMat (ham h' V) Ψ' z) :
-    trialEnergy h V μ G = (inner ℂ Ψ' (toFockCLM (ham h V) Ψ')).re := by
-  rw [trialEnergy_eq_ground_add_trace h hH' hs hg hG, inner_ham_eq h h', hs.2.1,
-    inner_smul_right, inner_self_eq_norm_sq_to_K, hs.1.1]
-  simp [pairing, trace, Matrix.mul_apply]
+    trialEnergy h V μ G = (inner ℂ Ψ' (toFockCLM (ham h V) Ψ')).re :=
+  trialEnergy_eq_expectation_of_activeGap h hH' hs
+    (activeGapPure_of_chemGap hH' (isNumConserving_ham h' V) hg Ψ') hG
 
 /-- A gapped pure ground-state representation at the fixed interaction, with its spectral cutoff.
 Green's functions are compared on the open upper half plane. -/
@@ -159,5 +176,37 @@ theorem isLeast_trialEnergy (hH : (ham h V).IsHermitian) (hs : IsNGround (ham h 
       trialEnergy_self hH hs hg⟩
   · rintro _ ⟨p, hp, rfl⟩
     exact groundEnergy_le_trialEnergy hs hp
+
+/-- The trial domain using only the nonzero addition and removal weights. -/
+def IsActiveGappedGroundGreen (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ) (N : ℕ) (μ : ℝ)
+    (G : ℂ → Matrix (Fin M) (Fin M) ℂ) : Prop :=
+  ∃ (h' : Matrix (Fin M) (Fin M) ℂ) (ψ : Fock M) (e : ℝ) (hH : (ham h' V).IsHermitian),
+    IsNGround (ham h' V) N ψ e ∧ IsActiveGapPure hH N ψ e μ ∧
+      ∀ z : ℂ, 0 < z.im → G z = greenMat (ham h' V) ψ z
+
+/-- Every admissible trial gives an upper bound, even for a target without a gap. -/
+theorem groundEnergy_le_trialEnergy_of_activeGap (hs : IsNGround (ham h V) N Ψ E)
+    (hG : IsActiveGappedGroundGreen V N μ G) : E ≤ trialEnergy h V μ G := by
+  obtain ⟨h', Ψ', E', hH', hs', hg', hG'⟩ := hG
+  rw [trialEnergy_eq_expectation_of_activeGap h hH' hs' hg' hG']
+  exact hs.2.2 _ hs'.1
+
+/-- The target's own gapped Green's function attains its exact energy. -/
+theorem trialEnergy_self_of_activeGap (hH : (ham h V).IsHermitian) (hs : IsNGround (ham h V) N Ψ E)
+    (hg : IsActiveGapPure hH N Ψ E μ) : trialEnergy h V μ (greenMat (ham h V) Ψ) = E := by
+  rw [trialEnergy_eq_expectation_of_activeGap h hH hs hg (fun _ _ => rfl), hs.2.1,
+    inner_smul_right, inner_self_eq_norm_sq_to_K, hs.1.1]
+  simp
+
+/-- Exact minimum principle over all admissible Green's functions and all their valid cutoffs. -/
+theorem isLeast_trialEnergy_of_activeGap (hH : (ham h V).IsHermitian) (hs : IsNGround (ham h V) N Ψ E)
+    (hg : IsActiveGapPure hH N Ψ E μ) :
+    IsLeast ((fun p : (ℂ → Matrix (Fin M) (Fin M) ℂ) × ℝ => trialEnergy h V p.2 p.1) ''
+      {p | IsActiveGappedGroundGreen V N p.2 p.1}) E := by
+  constructor
+  · exact ⟨(greenMat (ham h V) Ψ, μ), ⟨h, Ψ, E, hH, hs, hg, fun _ _ => rfl⟩,
+      trialEnergy_self_of_activeGap hH hs hg⟩
+  · rintro _ ⟨p, hp, rfl⟩
+    exact groundEnergy_le_trialEnergy_of_activeGap hs hp
 
 end QM.Green

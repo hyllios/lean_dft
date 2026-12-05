@@ -516,3 +516,47 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
   Finally $b_n(T)$ is a polynomial of degree $2n$ in $H$, so its entries vanish when
   $d(x,y)>2nr$. Choosing $n=\lceil d(x,y)/(2r)\rceil-1$ gives the bound.
 \end{proof}
+
+\begin{theorem}[Lattice Chern number]\label{thm:lattice-chern}
+  \lean{QM.Finite.overlapLink, QM.Finite.chernPlaquette, QM.Finite.latticeChernNumber,
+    QM.Finite.latticeChernNumber_integral, QM.Finite.latticeChernNumber_gauge,
+    QM.Finite.latticeChernNumber_eq_of_projector_eq}\leanok
+  Let $x,y$ be the two steps of a finite periodic grid and let $u_k$ be an
+  orthonormal frame of the occupied space at $k$. Suppose all overlap determinants
+  $U_e(k)=\det(u_k^\dagger u_{k+e})$ are nonzero for $e=x,y$. Then
+  \[
+    c=\frac{1}{2\pi i}\sum_k\operatorname{Log}
+        \frac{U_x(k)U_y(k+x)}{U_x(k+y)U_y(k)}
+    \quad\text{belongs to }\mathbb Z,
+  \]
+  with the principal complex logarithm. It depends only on the occupied projectors.
+\end{theorem}
+\begin{proof}\leanok
+  Exponentiating the sum of logarithms gives the product of plaquettes.
+  Each denominator link also occurs in the numerator since translation permutes the
+  grid. The product is one, so the sum belongs to $2\pi i\mathbb Z$.
+  Under $u_k\mapsto u_k g_k$ for unitary $g_k$, the link picks up
+  $\det(g_k)^{-1}\det(g_{k+e})$. These factors cancel around each plaquette.
+  For two orthonormal frames $u_k,v_k$ of the same projector, $g_k=u_k^\dagger v_k$
+  is unitary and $u_k g_k=v_k$.
+\end{proof}
+
+\begin{theorem}[Kramers degeneracy]\label{thm:kramers}
+  \lean{QM.Finite.kramers_even_finrank, QM.Finite.spinTimeReversal,
+    QM.Finite.spinTimeReversal_sq, QM.Finite.kramers_odd_spins}\leanok
+  On a finite-dimensional complex Hilbert space let $H$ be self-adjoint and
+  commute with a conjugate-linear map $T$ satisfying $T^2=-I$. Every eigenspace
+  of $H$ has even complex dimension.
+  In a real orbital basis and the product basis of $N$ spin-$\tfrac12$ factors,
+  time reversal $T=(i\sigma_y)^{\otimes N}K$, with $K$ complex conjugation,
+  squares to $(-1)^N I$. Hence the result applies for odd $N$.
+\end{theorem}
+\begin{proof}\leanok
+  Each eigenvalue is real, so $T$ preserves its eigenspace. In any complex
+  basis of that space, $T$ acts by $z\mapsto A\overline z$. If its dimension
+  is $d$, taking determinants of $A\overline A=-I_d$ gives
+  $|\det A|^2=(-1)^d$. The left side is nonnegative, so $d$ is even.
+  For spin configurations indexed by the set $s$ of down spins, time reversal
+  replaces $s$ by its complement, conjugates the amplitude, and multiplies it by
+  $(-1)^{|s|}$. Applying it twice gives the sign $(-1)^{|s|+|s^c|}=(-1)^N$.
+\end{proof}

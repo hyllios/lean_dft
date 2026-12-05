@@ -206,7 +206,7 @@ Sources: `numerics/green/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py
 - **Uniqueness without a gap at T = 0 (C.2, mixed-pole competitors).**
   - Numerically, no counterexample was found: the Jacobian has full rank (64/64), and a global search found no h' ≠ h.
   - The global search is weak evidence (the landscape is rugged).
-  - No proof exists.
+  - The December draft gives a three-mode counterexample for selected ground states (Theorem 5) and proves uniqueness for the equal-weight ground ensemble with one particle or one hole and repulsive pair interactions (Theorem 6). Gapless equal-weight uniqueness at intermediate fillings remains open. [Lean correspondence](../papers/green-representability.md)
 - **Sufficient conditions beyond two modes.** C7 remains open in general.
 - **The T → 0 limit (B4.3) is done** (`tendsto_greenEns_gibbsWeight`, `tendsto_greenEns_canonWeight`): the thermal G
   tends to the G of the equal-weight ground ensemble. It links the halves of §4 for the forward map; whether the

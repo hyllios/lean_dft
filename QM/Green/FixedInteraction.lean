@@ -338,19 +338,89 @@ theorem greenEns_eq_ensSector (hc : IsNumConserving H) {w : Fin n → ℝ} {Ψ :
   simp only [ensPole, ensWeight]
   congr 1 <;> exact Finset.sum_congr rfl fun _ _ => smul_comm _ _ _
 
+/-- A chemical-potential cut for the transitions which carry weight in an ensemble.
+A zero-weight state or transition imposes no constraint on the cutoff. -/
+def IsActiveGap (hH : H.IsHermitian) (N : ℕ) (w : Fin n → ℝ) (Ψ : Fin n → Fock M)
+    (E : Fin n → ℝ) (μ : ℝ) : Prop :=
+  ∀ p, ensWeight hH N w Ψ p ≠ 0 → (ensPole hH N E p < μ ↔ p.2.isRight = true)
+
+lemma activeGap_of_chemGap (hc : IsNumConserving H) {E : Fin n → ℝ} {μ : ℝ}
+    (hg : ∀ k, IsChemGap H N (E k) μ) (w : Fin n → ℝ) (Ψ : Fin n → Fock M) :
+    IsActiveGap hH N w Ψ E μ := by
+  rintro ⟨k, a | b⟩ _
+  · simp [ensPole, not_lt.mpr ((hg k).le_particlePole hH hc a)]
+  · simp [ensPole, (hg k).holePole_lt hH hc b]
+
+/-- Integrating any multiplier below the cut selects the removal transitions. -/
+lemma sum_cut_activeGap {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
+    (hg : IsActiveGap hH N w Ψ E μ) (f : ℝ → ℂ) :
+    ∑ p, (if ensPole hH N E p < μ then f (ensPole hH N E p) else 0) • ensWeight hH N w Ψ p =
+      ∑ k, ∑ b, f (E k - sectorEnergy hH _ b) • ensWeight hH N w Ψ (k, .inr b) := by
+  have term p : (if ensPole hH N E p < μ then f (ensPole hH N E p) else 0) • ensWeight hH N w Ψ p =
+      (if p.2.isRight then f (ensPole hH N E p) else 0) • ensWeight hH N w Ψ p := by
+    by_cases hw : ensWeight hH N w Ψ p = 0
+    · simp [hw]
+    · by_cases hp : ensPole hH N E p < μ
+      · rw [ite_eq_left hp, ite_eq_left ((hg p hw).mp hp)]
+      · rw [ite_eq_right hp, ite_eq_right (fun h => hp ((hg p hw).mpr h))]
+  simp only [term]
+  simp only [Fintype.sum_prod_type, Fintype.sum_sum_type, Sum.isRight_inl, Sum.isRight_inr,
+    Bool.false_eq_true, ite_false, ite_true, zero_smul, Finset.sum_const_zero, zero_add, ensPole]
+
+lemma sum_lt_ensWeight_of_activeGap {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ}
+    {μ : ℝ} (hN : ∀ k, IsNState N (Ψ k)) (hg : IsActiveGap hH N w Ψ E μ) :
+    ∑ p, (if ensPole hH N E p < μ then (1 : ℂ) else 0) • ensWeight hH N w Ψ p =
+      (rdm1Ens w Ψ)ᵀ := by
+  rw [sum_cut_activeGap hg (fun _ => 1)]
+  simp only [ensWeight, one_smul, ← Finset.smul_sum, sum_hole_weight (hN _), rdm1Ens,
+    transpose_sum, transpose_smul]
+
 /-- In a gap, the weights below `μ` are exactly the hole weights, which add up to `γᵀ`. -/
 theorem sum_lt_ensWeight (hc : IsNumConserving H) {w : Fin n → ℝ} {Ψ : Fin n → Fock M}
     {E : Fin n → ℝ} (hN : ∀ k, IsNState N (Ψ k)) {μ : ℝ} (hgap : ∀ k, IsChemGap H N (E k) μ) :
     ∑ p, (if ensPole hH N E p < μ then (1 : ℂ) else 0) • ensWeight hH N w Ψ p =
       (rdm1Ens w Ψ)ᵀ := by
-  rw [rdm1Ens, transpose_sum, Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Fintype.sum_sum_type, transpose_smul, ← sum_hole_weight (hH := hH) (hN k), Finset.smul_sum]
-  simp only [ensPole, not_lt.mpr ((hgap k).le_particlePole hH hc _),
-    (hgap k).holePole_lt hH hc _, ite_false, ite_true, zero_smul, one_smul,
-    Finset.sum_const_zero, zero_add, ensWeight]
+  exact sum_lt_ensWeight_of_activeGap hN (activeGap_of_chemGap hc hgap w Ψ)
 
 end Gap
+
+/-- With cuts for nonzero spectral weights, equal Green functions determine the density. -/
+theorem rdm1Ens_eq_of_activeGap {H H' : FockOp M} (hH : H.IsHermitian) (hH' : H'.IsHermitian)
+    (hc : IsNumConserving H) (hc' : IsNumConserving H') {N : ℕ}
+    {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
+    (hens : IsNEnsemble N w Ψ) (hΨ : ∀ k, toFockCLM H (Ψ k) = (E k : ℂ) • Ψ k)
+    (hgap : IsActiveGap hH N w Ψ E μ)
+    {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : Fin n' → ℝ} {μ' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hΨ' : ∀ k, toFockCLM H' (Ψ' k) = (E' k : ℂ) • Ψ' k)
+    (hgap' : IsActiveGap hH' N w' Ψ' E' μ')
+    (hG : ∀ z : ℂ, 0 < z.im → greenEns H w Ψ z = greenEns H' w' Ψ' z) :
+    rdm1Ens w Ψ = rdm1Ens w' Ψ' := by
+  have hT := eq_of_sum_lt_of_trace (ensWeight_posSemidef (hH := hH) hens.1 Ψ)
+    (ensWeight_posSemidef (hH := hH') hens'.1 Ψ')
+    (fun z hz => by
+      rw [← greenEns_eq_ensSector (hH := hH) hc hens.2.2 hΨ hz,
+        ← greenEns_eq_ensSector (hH := hH') hc' hens'.2.2 hΨ' hz]
+      exact hG z hz)
+    (sum_lt_ensWeight_of_activeGap (hH := hH) hens.2.2 hgap)
+    (sum_lt_ensWeight_of_activeGap (hH := hH') hens'.2.2 hgap')
+    (by rw [trace_transpose, trace_transpose, trace_rdm1Ens hens, trace_rdm1Ens hens'])
+  exact transpose_injective hT
+
+/-- Theorem 4 with a gap only for active transitions in each ensemble. -/
+theorem eq_of_greenEns_eq_of_activeGap {V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ} {N : ℕ}
+    {h h' : Matrix (Fin M) (Fin M) ℂ} (hH : (ham h V).IsHermitian) (hH' : (ham h' V).IsHermitian)
+    {n n' : ℕ} {w : Fin n → ℝ} {Ψ : Fin n → Fock M} {E : Fin n → ℝ} {μ : ℝ}
+    (hens : IsNEnsemble N w Ψ) (hΨ : ∀ k, toFockCLM (ham h V) (Ψ k) = (E k : ℂ) • Ψ k)
+    (hgap : IsActiveGap hH N w Ψ E μ)
+    {w' : Fin n' → ℝ} {Ψ' : Fin n' → Fock M} {E' : Fin n' → ℝ} {μ' : ℝ}
+    (hens' : IsNEnsemble N w' Ψ') (hΨ' : ∀ k, toFockCLM (ham h' V) (Ψ' k) = (E' k : ℂ) • Ψ' k)
+    (hgap' : IsActiveGap hH' N w' Ψ' E' μ')
+    (hG : ∀ z : ℂ, 0 < z.im → greenEns (ham h V) w Ψ z = greenEns (ham h' V) w' Ψ' z) :
+    h = h' :=
+  eq_of_greenEns_eq hH hH' hens.2.1 hΨ (fun k => (hens.2.2 k).1) hens'.2.1 hΨ'
+    (fun k => (hens'.2.2 k).1) hG
+    (rdm1Ens_eq_of_activeGap hH hH' (isNumConserving_ham h V) (isNumConserving_ham h' V) hens hΨ hgap
+      hens' hΨ' hgap' hG)
 
 /-- **C.1 (the retarded `G` determines `γ` in a gap)**: fix `N`. For ensembles of `N`-particle
 eigenstates of two Hermitian number-conserving Hamiltonians whose levels all have `μ` (resp. `μ'`)
@@ -366,17 +436,9 @@ theorem rdm1Ens_eq_of_gap {H H' : FockOp M} (hH : H.IsHermitian) (hH' : H'.IsHer
     (hens' : IsNEnsemble N w' Ψ') (hΨ' : ∀ k, toFockCLM H' (Ψ' k) = (E' k : ℂ) • Ψ' k)
     (hgap' : ∀ k, IsChemGap H' N (E' k) μ')
     (hG : ∀ z : ℂ, 0 < z.im → greenEns H w Ψ z = greenEns H' w' Ψ' z) :
-    rdm1Ens w Ψ = rdm1Ens w' Ψ' := by
-  have hT := eq_of_sum_lt_of_trace (ensWeight_posSemidef (hH := hH) hens.1 Ψ)
-    (ensWeight_posSemidef (hH := hH') hens'.1 Ψ')
-    (fun z hz => by
-      rw [← greenEns_eq_ensSector (hH := hH) hc hens.2.2 hΨ hz,
-        ← greenEns_eq_ensSector (hH := hH') hc' hens'.2.2 hΨ' hz]
-      exact hG z hz)
-    (sum_lt_ensWeight (hH := hH) hc hens.2.2 hgap)
-    (sum_lt_ensWeight (hH := hH') hc' hens'.2.2 hgap')
-    (by rw [trace_transpose, trace_transpose, trace_rdm1Ens hens, trace_rdm1Ens hens'])
-  exact transpose_injective hT
+    rdm1Ens w Ψ = rdm1Ens w' Ψ' :=
+  rdm1Ens_eq_of_activeGap hH hH' hc hc' hens hΨ (activeGap_of_chemGap hc hgap w Ψ)
+    hens' hΨ' (activeGap_of_chemGap hc' hgap' w' Ψ') hG
 
 /-- **C.1 (Hohenberg–Kohn for the retarded Green's function)**: with the interaction `V` fixed,
 two ensembles of `N`-particle eigenstates of `h + V` and `h' + V` with a chemical-potential gap

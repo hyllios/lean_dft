@@ -813,6 +813,42 @@ theorem isNGround_hubbardDimer (ht : t ≠ 0) :
   have := le_abs_self U; have := neg_abs_le U
   fin_cases k <;> simp [twoE] <;> linarith
 
+/-- For nonzero hopping every normalized two-particle ground state is the explicit
+singlet up to a phase, for every real on-site interaction. -/
+theorem ground_hubbardDimer_unique (ht : t ≠ 0) {Φ : Fock 4} {e : ℝ}
+    (hg : IsNGround (dimerH t U) 2 Φ e) :
+    ∃ c : ℂ, ‖c‖ = 1 ∧ Φ = c • psi0 (aD t U) (bD t U) := by
+  let v := two (aD t U) (bD t U) rD
+  let e₀ := (U - cD t U) / 2
+  have g := isNGround_hubbardDimer (U := U) ht
+  have energy {ψ : Fock 4} {x : ℝ} (h : IsNGround (dimerH t U) 2 ψ x) :
+      (inner ℂ ψ (toFockCLM (dimerH t U) ψ)).re = x := by
+    rw [h.2.1, inner_smul_right, inner_self_eq_norm_sq_to_K, h.1.1]
+    simp
+  have he : e = e₀ := le_antisymm (by simpa only [energy g] using hg.2.2 _ g.1)
+    (by simpa only [energy hg] using g.2.2 _ hg.1)
+  have hc := abs_lt_cD (U := U) ht
+  have hpos := cD_pos (U := U) ht
+  have hgap (k : Fin 6) (hk : k ≠ 0) : e ≠ twoE U (cD t U) k := by
+    rw [he]; change (U - cD t U) / 2 ≠ _
+    have := le_abs_self U; have := neg_abs_le U
+    fin_cases k <;> simp_all [twoE] <;> linarith
+  have orth (k : Fin 6) (hk : k ≠ 0) : inner ℂ (v k) Φ = 0 := by
+    have H := (toFockCLM_isSelfAdjoint (dimerH_isHermitian t U)).isSymmetric (v k) Φ
+    change inner ℂ (toFockCLM (dimerH t U) (v k)) Φ = inner ℂ (v k) (toFockCLM (dimerH t U) Φ) at H
+    have hev : toFockCLM (dimerH t U) (v k) = (twoE U (cD t U) k : ℂ) • v k := dimerH_two ht k
+    rw [hev, hg.2.1, inner_smul_left, inner_smul_right] at H
+    simp only [Complex.conj_ofReal] at H
+    exact (mul_eq_zero.mp (show ((twoE U (cD t U) k : ℂ) - e) * inner ℂ (v k) Φ = 0 by
+      linear_combination H)).resolve_left (sub_ne_zero.mpr (by exact_mod_cast (hgap k hk).symm))
+  have hd := decomp_two (two_norm (U := U) ht) rD_rel hg.1
+  change Φ = ∑ k, inner ℂ (v k) Φ • v k at hd
+  rw [Finset.sum_eq_single 0 (fun k _ hk => by rw [orth k hk, zero_smul]) (by simp)] at hd
+  refine ⟨_, ?_, hd⟩
+  have hn := hg.1.1
+  rw [hd, norm_smul, show ‖v 0‖ = 1 from g.1.1, mul_one] at hn
+  exact hn
+
 /-- One-particle energies are at least `-|t|`. -/
 lemma le_one_particle (Φ : Fock 4) (hΦ : IsNState 1 Φ) :
     -|t| ≤ (inner ℂ Φ (toFockCLM (dimerH t U) Φ)).re := by

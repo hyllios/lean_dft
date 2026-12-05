@@ -1,7 +1,7 @@
 # Proposal: molecules, Born–Oppenheimer surfaces and symmetry (M1–M4)
 
-**Status.** Proposed on 2026-12-04. Every statement below is a draft and needs Miguel's approval before Lean work
-(AGENTS §4).
+**Status.** Proposed on 2026-12-04. Miguel approved M1 on 2026-12-05. [Kramers degeneracy](../../QM/Finite/Kramers.lean) is proved.
+M2–M4 remain drafts (AGENTS §4).
 
 These items extend the molecular ground states of E4 and the adiabatic bound of G4 toward potential energy surfaces
 and forces. M1–M2 and the first half of M3 are finite-dimensional and go in `QM/Finite`. The continuum halves of M3 and

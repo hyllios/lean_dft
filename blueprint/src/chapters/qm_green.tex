@@ -673,13 +673,15 @@
   \lean{QM.Green.anticomm_cubic_ann, QM.Green.acomm_cubic_cubic, QM.Green.tExp, QM.Green.kBracket,
     QM.Green.kV, QM.Green.expectL_acomm_commV, QM.Green.sigma2_eq_kV,
     QM.Green.tendsto_selfEnergy_second_kV, QM.Green.sigma2_eq_of_rdm, QM.Green.kVLin,
-    QM.Green.kV_sum, QM.Green.tendsto_selfEnergy_second_kV_ens}\leanok
+    QM.Green.kV_sum, QM.Green.tendsto_selfEnergy_second_kV_ens, QM.Green.posSemidef_sigma2_ens}\leanok
   \uses{thm:sigma2-structure}
   % Approved by Miguel 2026-11-29 (D.2, D.3).
   For an eigenstate (or an ensemble of eigenstates of one $h+V$, $h$ Hermitian),
   $\Sigma_2=K_V[\gamma,\Gamma]-\Sigma_{\mathrm{HF}}[\gamma]\Sigma_{\mathrm{HF}}[\gamma]^\dagger$, with $K_V$ an explicit
   linear function of $\gamma$ and $\Gamma$. With $V$ fixed, a Green's function must therefore have $\Sigma_2$ of this form
   for the density matrices of some state.
+  For a probability mixture, $\Sigma_2$ is positive semidefinite. Averaging the pure-state
+  coefficients adds the matrix variance of the static self-energy.
 \end{theorem}
 \begin{proof}\leanok
   $\{c_b^\dagger c_dc_c,\,c_e^\dagger c_f^\dagger c_g\}$ normal-orders to $c^\dagger c$ and $c^\dagger c^\dagger cc$ terms (the
@@ -703,14 +705,14 @@
 
 \begin{theorem}[The Hubbard dimer]\label{thm:hubbard-dimer}
   \lean{QM.Green.Dimer.hop, QM.Green.Dimer.dimerV, QM.Green.Dimer.dimerH,
-    QM.Green.Dimer.isNGround_hubbardDimer, QM.Green.Dimer.greenMat_hubbardDimer,
+    QM.Green.Dimer.isNGround_hubbardDimer, QM.Green.Dimer.ground_hubbardDimer_unique, QM.Green.Dimer.greenMat_hubbardDimer,
     QM.Green.Dimer.selfEnergy_hubbardDimer, QM.Green.Dimer.selfEnergy_hubbardDimer_not_static,
     QM.Green.Dimer.tendsto_selfEnergy_hubbardDimer, QM.Green.Dimer.isChemGap_hubbardDimer,
     QM.Green.Dimer.hubbardDimer_green_determines_h}\leanok
   \uses{thm:green-explicit, thm:green-fixed-w-gap, thm:green-two-mode-pure}
   % Approved by Miguel 2026-11-29 (R4.1-R4.5).
   Two sites, hopping $-t\ne0$, on-site $U$ (any real), half filling, $c=\sqrt{U^2+16t^2}$. (i) The singlet
-  $\Psi_0=a(|1{\uparrow}1{\downarrow}\rangle+|2{\uparrow}2{\downarrow}\rangle)+b(\dots)$ is a two-particle ground state with
+  $\Psi_0=a(|1{\uparrow}1{\downarrow}\rangle+|2{\uparrow}2{\downarrow}\rangle)+b(\dots)$ is the unique two-particle ground state up to phase with
   $E_0=(U-c)/2$. (ii) In the bonding/antibonding basis $G=g_bP_b+g_aP_a$ with
   $g_b=(\frac12+\frac{2t}c)/(z-(\frac U2+t-\frac c2))+(\frac12-\frac{2t}c)/(z-(\frac U2+t+\frac c2))$ and $g_a$ with $t\to-t$.
   (iii) $\Sigma(z)=(\frac U2+\frac{U^2/4}{z-U/2-3t})P_b+(\frac U2+\frac{U^2/4}{z-U/2+3t})P_a$, not static for $U\ne0$.
@@ -722,6 +724,61 @@
   Explicit eigenvectors in the one-, two- and three-particle sectors ($\pm t$; $E_0$, $(U+c)/2$, $U$, $0^3$; $U\pm t$), all
   checked on the 16 configurations; $c_j^\dagger\Psi_0$ and $c_i\Psi_0$ decompose with coefficients $r(a\pm b)$, and
   $(a\pm b)^2=\frac12\pm\frac{2t}c$. The bonding and antibonding projectors are complementary, which inverts $G$.
+\end{proof}
+
+\begin{theorem}[Selected ground states, Theorem 5]\label{thm:green-selected-ground}
+  \lean{QM.Green.selectedGround_not_injective}\leanok
+  For three orbitals take $V=n_1n_3$, $h=\operatorname{diag}(0,0,1)$ and
+  $h'=\operatorname{diag}(0,0,2)$. The one-particle ground states $|1\rangle$ for
+  $h+V$ and $|2\rangle$ for $h'+V$ have different one-body densities. Both give
+  $G(z)=\operatorname{diag}(1/z,1/z,1/(z-2))$ throughout the upper half-plane.
+\end{theorem}
+\begin{proof}\leanok
+  Occupation configurations diagonalize both Hamiltonians. Removing the occupied orbital
+  or adding the other zero-energy orbital costs zero. Adding orbital 3 costs two in
+  either configuration. The interaction is positive on the antisymmetric pair sector.
+\end{proof}
+
+\begin{theorem}[Equal-weight ground ensembles, Theorem 6]\label{thm:green-equal-weight-edge}
+  \lean{QM.Green.PositiveOnPairs, QM.Green.pair_threshold, QM.Green.IsVRepGreenEqBy.unique_one,
+    QM.Green.HoleTransform.normal_order, QM.Green.IsVRepGreenEqBy.unique_one_hole}\leanok
+  \uses{thm:green-fixed-w-hk}
+  Fix a Hermitian interaction positive semidefinite on antisymmetric pairs. For $N=1$
+  or $N=M-1$, the retarded Green function of the normalized projector onto the full
+  $N$-particle ground space determines the Hermitian one-body Hamiltonian.
+\end{theorem}
+\begin{proof}\leanok
+  Let $e$ be the lowest one-particle energy. The removal residue at $e$ is the
+  normalized projector onto the ground space $S$. Positivity bounds each pair energy
+  below by $2e$. At equality annihilating either particle leaves a vector in $S$,
+  so any additional weight at $e$ has range in $S$. The lowest residue thus determines
+  $S$, its dimension, and the density. The first-moment inversion gives $h$.
+  Particle--hole conjugation exchanges the two transition types and transposes
+  the pair interaction, preserving positivity on pairs.
+\end{proof}
+
+\begin{theorem}[Chemical-potential cuts on active transitions]\label{thm:green-active-gap}
+  \lean{QM.Green.IsActiveGap, QM.Green.rdm1Ens_eq_of_activeGap, QM.Green.eq_of_greenEns_eq_of_activeGap,
+    QM.Green.diag_eq_of_greenEns_diag_eq_of_activeGap, QM.Green.galitskii_migdal_of_activeGap,
+    QM.Green.trialEnergy_eq_expectation_of_activeGap, QM.Green.isLeast_trialEnergy_of_activeGap}\leanok
+  The density and fixed-interaction inversion (Theorem 4), the on-site inversion for
+  density--density interactions (Theorem 7), and the trial-energy minimum (Theorem 8)
+  hold whenever a cutoff separates the nonzero addition and removal weights.
+\end{theorem}
+\begin{proof}\leanok
+  The sum below the cutoff selects precisely the removal weight for every spectral
+  multiplier. Taking the zeroth and first moments gives the occupied density and energy.
+\end{proof}
+
+\begin{theorem}[Four Pauli residues, Eq.~(9)]\label{thm:green-pauli-witness}
+  \lean{QM.Green.commute_two_mode_green, QM.Green.not_isNRepGreen_pauliWitness}\leanok
+  The weights $(1\pm\sigma_z)/4$ at $\pm1$ and $(1\pm\sigma_x)/4$ at $\pm2$
+  define a Green function outside the one-particle representable set on two modes.
+\end{theorem}
+\begin{proof}\leanok
+  The two-mode characterization makes all upper-half-plane values diagonal
+  in one common basis. The witness evaluated at $i$ and $2i$ gives
+  matrices with nonzero commutator.
 \end{proof}
 
 \begin{theorem}[Uniqueness beyond the gap]\label{thm:green-uniqueness}

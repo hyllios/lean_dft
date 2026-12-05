@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-212 modules, 58241 lines.
+225 modules, 59966 lines.
 
 ### `QM/`
 
@@ -342,6 +342,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
 | `QM.Finite.ImaginaryResponse` | 234 | Zero-temperature fluctuation–dissipation in imaginary frequency |
 | `QM.Finite.KMS` | 163 | The KMS condition |
+| `QM.Finite.Kramers` | 108 | Kramers degeneracy |
 | `QM.Finite.Kubo` | 268 | Kubo linear response to a continuous drive |
 | `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
 | `QM.Finite.MatsubaraCoupling` | 340 | Small-coupling expansion of the Matsubara Green's function |
@@ -360,20 +361,26 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Bands.Bloch` | 301 | Bloch's theorem and k-point sampling |
 | `QM.Finite.Bands.Nearsightedness` | 440 | Nearsightedness of gapped density matrices |
 
+### `QM/Finite/Topology/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Topology.LatticeChern` | 118 | Lattice Chern number on a finite periodic grid |
+
 ### `QM/Green/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Green.Explicit` | 127 | Green's functions from explicit eigen-decompositions |
-| `QM.Green.FixedInteraction` | 442 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
+| `QM.Green.FixedInteraction` | 504 | Fixed interaction: the Green's function and the one-body density matrix determine `h` |
 | `QM.Green.Free` | 251 | The free Green's function |
-| `QM.Green.GalitskiiMigdal` | 139 | The Galitskii–Migdal energy formula |
+| `QM.Green.GalitskiiMigdal` | 168 | The Galitskii–Migdal energy formula |
 | `QM.Green.GibbsState` | 401 | Gibbs states on the Fock space and their Green's functions |
 | `QM.Green.HighFrequency` | 511 | The high-frequency limit of the self-energy |
-| `QM.Green.HubbardDimer` | 888 | The Hubbard dimer |
+| `QM.Green.HubbardDimer` | 924 | The Hubbard dimer |
 | `QM.Green.HubbardSigma2` | 328 | The second moment for on-site interactions |
 | `QM.Green.Lehmann` | 280 | The Lehmann representation |
-| `QM.Green.LocalGreen` | 288 | The local Green's function determines the on-site potentials |
+| `QM.Green.LocalGreen` | 320 | The local Green's function determines the on-site potentials |
 | `QM.Green.Matsubara` | 137 | Matsubara values of the retarded Green's function |
 | `QM.Green.MatsubaraSamples` | 90 | Recovering residues from finite Matsubara data |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
@@ -382,16 +389,31 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.RealTime` | 420 | Greater, lesser, advanced and time-ordered Green's functions |
 | `QM.Green.Representability` | 521 | Representability of the one-body Green's function |
 | `QM.Green.Residue` | 194 | Residues of finite Lehmann sums |
-| `QM.Green.SecondMoment` | 546 | The second moment of the self-energy |
+| `QM.Green.SecondMoment` | 581 | The second moment of the self-energy |
 | `QM.Green.SelfEnergy` | 368 | The self-energy and its Herglotz property |
 | `QM.Green.Spectral` | 117 | The spectral function |
 | `QM.Green.Thermal` | 374 | Thermal Green's functions and a Mermin-type uniqueness theorem |
 | `QM.Green.ThermalStability` | 223 | Reconstruction and stability of the inverse thermal Green-function map |
-| `QM.Green.TrialEnergy` | 163 | A fixed-interaction minimum principle for the exact Green's function |
+| `QM.Green.TrialEnergy` | 212 | A fixed-interaction minimum principle for the exact Green's function |
 | `QM.Green.TwoParticle` | 179 | The time-ordered two-particle Green's function |
 | `QM.Green.Uniqueness` | 471 | Uniqueness beyond the gap |
 | `QM.Green.Vacuum` | 256 | The empty and the filled state |
 | `QM.Green.Variational` | 95 | Exchange and GW functional derivatives on a finite grid |
+
+### `QM/Green/GroundEdge/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Green.GroundEdge.Coordinates` | 75 | Coordinates of one-particle states |
+| `QM.Green.GroundEdge.HoleGreen` | 62 | Lehmann representation in hole coordinates |
+| `QM.Green.GroundEdge.HoleInteraction` | 129 | Normal ordering the hole Hamiltonian |
+| `QM.Green.GroundEdge.HoleTransform` | 151 | Changing from electron to hole coordinates |
+| `QM.Green.GroundEdge.OneHole` | 128 | Equal-weight ground ensembles with one hole |
+| `QM.Green.GroundEdge.OneParticle` | 185 | Inversion of the full one-particle ground ensemble without a gap |
+| `QM.Green.GroundEdge.PairPositivity` | 51 | Repulsion on the antisymmetric two-particle space |
+| `QM.Green.GroundEdge.PairThreshold` | 126 | The two-particle threshold above a one-particle ground space |
+| `QM.Green.GroundEdge.ResidueRange` | 91 | Recovering an equal-weight density from a residue range |
+| `QM.Green.GroundEdge.SelectedGround` | 201 | Selected ground states with identical Green's functions |
 
 ### `QM/Green/TwoMode/`
 
@@ -404,6 +426,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.TwoMode.FixedU` | 559 | Two modes at fixed `U`: the complete V-representable sets |
 | `QM.Green.TwoMode.MatsubaraFit` | 97 | A five-sample test for a three-pole Hubbard-atom fit |
 | `QM.Green.TwoMode.Nambu` | 146 | Retarded Nambu Green function of a paired orbital |
+| `QM.Green.TwoMode.PauliWitness` | 57 | The four-pole Pauli witness |
 | `QM.Green.TwoMode.Spectrum` | 760 | Green functions and self-energies of the Hubbard atom |
 
 ### `QM/ManyBody/`
@@ -1382,4 +1405,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 
-Total: 190019 lines of Lean.
+Total: 191744 lines of Lean.
