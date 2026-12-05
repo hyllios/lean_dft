@@ -217,6 +217,31 @@ pairing is the dot product.
   density matrix $\sum_kp_k|u_k\rangle\langle u_k|$ is the partial trace of $\sum_k\sqrt{p_k}\,u_k\otimes e_k$.
 \end{proof}
 
+\begin{theorem}[Fixed-spectrum purification]
+  \label{thm:scope-weighted-purification}
+  \uses{thm:scope-purification}
+  \lean{DFT.Scope.auxMarginal, DFT.Scope.exists_purification_marginals_iff,
+    DFT.Scope.weightedFunctional, DFT.Scope.fixedMarginalFunctional,
+    DFT.Scope.purify_weightedFunctional, DFT.Scope.weightedFunctional_eq_top_of_empty}\leanok
+  Let $S$ be a finite-dimensional scope on $\mathcal H$, let $\nu$ be a density
+  matrix on a copy of $\mathcal H$, and let $w$ be its eigenvalues with multiplicity.
+  For every prescribed observable density $\rho$, the constrained-search energy over
+  density matrices $\Gamma$ with density $\rho$ and spectrum $w$ equals the
+  constrained-search energy over unit vectors $\Psi$ on $\mathcal H\otimes\mathcal H$
+  whose system marginal has density $\rho$ and whose auxiliary marginal equals $\nu$.
+  The energy on the doubled space is the expectation of $H_0\otimes I$.
+  Both searches take the value $+\infty$ on an empty constraint set.
+\end{theorem}
+\begin{proof}\leanok
+  Write $X$ for the coefficient matrix of a bipartite vector. Its marginals are
+  $XX^*$ and $(X^*X)^{\mathsf T}$, which have the same characteristic polynomial.
+  Conversely, diagonalize $\Gamma$ and $\nu^{\mathsf T}$ as $U\Lambda U^*$ and
+  $V\Lambda V^*$ with the same ordered eigenvalues. The coefficient matrix
+  $X=U\sqrt{\Lambda}V^*$ gives both prescribed marginals. Its squared norm
+  is $\operatorname{tr}\Gamma=1$. The system marginal preserves all system
+  observables and the energy, so the two searches have the same values on each fibre.
+\end{proof}
+
 \begin{theorem}[Bloch sphere and ball]\label{thm:scope-examples}
   \uses{def:scope-functionals, thm:scope-ranges}
   \lean{DFT.Scope.pauli, DFT.Scope.blochScope, DFT.Scope.blochVec, DFT.Scope.exists_blochVec,

@@ -655,7 +655,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-492 modules, 104497 lines.
+493 modules, 104637 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1428,5 +1428,6 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Reduction` | 118 | Reduction of scope (stage 3) |
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
+| `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 193697 lines of Lean.
+Total: 193837 lines of Lean.

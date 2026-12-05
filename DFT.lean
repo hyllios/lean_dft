@@ -490,3 +490,4 @@ import DFT.Scope.Ranges
 import DFT.Scope.Reduction
 import DFT.Scope.Representability
 import DFT.Scope.SpinChain
+import DFT.Scope.WeightedPurification

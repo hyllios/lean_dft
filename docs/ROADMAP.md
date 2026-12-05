@@ -11,7 +11,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [A · Quantum mechanics](#track-a) | A1–A7 | | |
 | [B · Finite-mode many-body theory](#track-b) | B1–B5 | B6 generalized Pauli constraints | |
 | [C · Green’s functions](#track-c) | C1–C4, C6 two-particle response, C8 | C5 perturbation theory, C7 representability | |
-| [D · Density-functional theory](#track-d) | D0–D1, D3–D7, D10 free fermion shells | D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
+| [D · Density-functional theory](#track-d) | D0–D1, D3–D7, D10 free fermion shells | D4 follow-up, D8 ground-state and D9 finite-temperature DFT on the ring | D2 |
 | [E · Continuum operator theory](#track-e) | E1–E2 (upstream), E3, E4 HVZ and molecular ground states | | E5 stability of matter, E6, E7 relativistic |
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
@@ -77,8 +77,9 @@ Steiner’s density cusp, Sturm oscillation and Courant’s nodal bound on the i
 ### D. Density-functional theory
 
 - **D2 ⬜** Sham–Schlüter equation on the lattice, relating Kohn–Sham and interacting response through f_xc.
-- **D4 follow-up ⬜** Parts of Schilling et al. not yet covered: w-ensemble purification (§VII.C) and Lie-algebra
-  scopes with moment maps (§VIII).
+- **D4 follow-up 🟡 Weighted-ensemble purification.** Fixing the auxiliary marginal in the doubled pure-state search
+  gives the ensemble functional at its prescribed spectrum, including repeated and zero weights. Lie-algebra scopes
+  with moment maps (§VIII) remain open. [Lean proof](../DFT/Scope/WeightedPurification.lean)
 - **D8 🟡 Ground-state DFT on the ring.** One-particle inversion for positive C² densities is proved. Many-particle ensemble representability and Kohn–Sham uniqueness remain open. [One-particle theorem](../DFT/Continuum/Torus/GroundState/Inversion.lean)
 - **D9 🟡 Finite-temperature DFT on the ring.** The free one-particle heat trace converges at every positive inverse temperature and the Gibbs density is one. The interacting canonical problem remains open. [Free-ring proof](../QM/ManyBody/Torus/Ring/Thermal.lean)
 

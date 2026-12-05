@@ -83,6 +83,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Scope.isCritical_iff_det` | [DFT/Scope/HK.lean](../DFT/Scope/HK.lean) |
 | `DFT.Scope.strong_hk` | [DFT/Scope/HK.lean](../DFT/Scope/HK.lean) |
 | `DFT.Scope.purify_Fp` | [DFT/Scope/Purification.lean](../DFT/Scope/Purification.lean) |
+| `DFT.Scope.exists_purification_marginals_iff` | [DFT/Scope/WeightedPurification.lean](../DFT/Scope/WeightedPurification.lean) |
+| `DFT.Scope.purify_weightedFunctional` | [DFT/Scope/WeightedPurification.lean](../DFT/Scope/WeightedPurification.lean) |
 | `DFT.Scope.qq_Fe_lt_Fp` | [DFT/Scope/Qubits.lean](../DFT/Scope/Qubits.lean) |
 | `DFT.Scope.Be_eq_convexHull_Bp` | [DFT/Scope/Ranges.lean](../DFT/Scope/Ranges.lean) |
 | `DFT.Scope.reduce_Fp` | [DFT/Scope/Reduction.lean](../DFT/Scope/Reduction.lean) |
