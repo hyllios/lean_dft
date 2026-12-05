@@ -64,6 +64,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.KohnSham.correlation_energy_signs` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
 | `DFT.Lattice.KohnSham.hasDerivAt_fractionalOrbitalEnergy` | [DFT/Lattice/KohnSham/Janak.lean](../DFT/Lattice/KohnSham/Janak.lean) |
 | `DFT.Lattice.KohnSham.janak_occupation_derivative` | [DFT/Lattice/KohnSham/Janak.lean](../DFT/Lattice/KohnSham/Janak.lean) |
+| `DFT.Lattice.KohnSham.collinearExchange_eq` | [DFT/Lattice/KohnSham/SpinScaling.lean](../DFT/Lattice/KohnSham/SpinScaling.lean) |
+| `DFT.Lattice.KohnSham.collinearExchange_spin_scaling` | [DFT/Lattice/KohnSham/SpinScaling.lean](../DFT/Lattice/KohnSham/SpinScaling.lean) |
 | `DFT.Lattice.KohnSham.xcEnergy_eq_integral_covariance` | [DFT/Lattice/KohnSham/Hartree.lean](../DFT/Lattice/KohnSham/Hartree.lean) |
 | `DFT.Lattice.KohnSham.exists_two_sector_minimizer` | [DFT/Lattice/KohnSham/FractionalNumber.lean](../DFT/Lattice/KohnSham/FractionalNumber.lean) |
 | `DFT.Lattice.KohnSham.numberEnsembleEnergy_lowerConvexEnvelope` | [DFT/Lattice/KohnSham/FractionalNumber.lean](../DFT/Lattice/KohnSham/FractionalNumber.lean) |

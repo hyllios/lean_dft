@@ -16,7 +16,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [F · Research frontier](#track-f) | F3, F5 | F1 semiclassical exchange, F2 limits, F4 Wilson’s argument | |
 | [G · Superconductivity](#track-g) | G1 finite-mode Nambu–Gor’kov theory, G2 η-pair order, G3 minimal coupling | G4 adiabatic time scales | G5–G8 |
 | [H · Wavefunction methods](#track-h) | H1 Slater–Condon, H2 Brillouin, H3 CC = FCI, H4 size consistency | | H5–H6 |
-| [I · Exact constraints of DFT](#track-i) | I2 signs of the correlation components | I1 Janak and the derivative discontinuity | I3–I5 |
+| [I · Exact constraints of DFT](#track-i) | I2 signs of the correlation components, I3 spin scaling of exchange | I1 Janak and the derivative discontinuity | I4–I5 |
 | [J · Bands and topology](#track-j) | J1 Bloch and k-points, J2 nearsightedness, J3 lattice Chern number, J4 Berry-phase polarization | | |
 | [K · Exact lattice-model results](#track-k) | | K3 Marshall sign rule | K1, K2, K4 |
 | [L · Response and correlation energies](#track-l) | L1 ACFD, L2 RPA = ring-CCD | L3 Casida and Thouless | L4 |
@@ -150,8 +150,7 @@ Keep at least one research-scale problem active.
   [Occupation derivative](../DFT/Lattice/KohnSham/Janak.lean)
 - **I2 ✅ Signs of the correlation components.** At fixed lattice density, every pair of kinetic and interacting
   minimizing ensembles satisfies $T_c \ge 0$ and $U_c \le E_c \le 0$. [Proof](../DFT/Lattice/KohnSham/AdiabaticConnection.lean)
-- **Open.** Spin scaling of exchange (I3),
-  uniform coordinate scaling (I4), and the von Weizsäcker bound (I5). [Proposal](proposals/exact-constraints-2026-12.md)
+- **Open.** Uniform coordinate scaling (I4) and the von Weizsäcker bound (I5). [Proposal](proposals/exact-constraints-2026-12.md)
 
 <a id="track-j"></a>
 
@@ -236,6 +235,7 @@ Keep at least one research-scale problem active.
 | F5 | Unit ring with flux. A nearest-integer plane wave minimizes the kinetic energy. The energy has period one, and the two crossing modes have opposite currents. | [Ground energy and persistent current](../QM/ManyBody/Torus/Ring/Flux.lean) |
 | G1 | For every finite-mode density matrix, the generalized one-body density matrix satisfies $0\leq\Gamma\leq I$. Its pairing block is antisymmetric and vanishes in number-conserving states. For a paired spinful orbital, the retarded Nambu Green matrix equals the BdG resolvent. | [Generalized density and pairing](../QM/ManyBody/Pairing.lean) · [Paired-orbital resolvent](../QM/Green/TwoMode/Nambu.lean) |
 | G2 | In the fixed-number η-pair state with $m$ pairs on $L$ sites, the normalized staggered mode has occupation $m(L-m+1)/L$ in the on-site pair density matrix. In the full ordered-pair 2-RDM the normalized antisymmetric mode has twice this eigenvalue, giving $2\nu(1-\nu)$ per site at filling $m/L\to\nu$. | [η-pair theorem](../QM/ManyBody/EtaPairing.lean) |
+| I3 | For a collinear lattice quasi-free state, exchange is the average of the two unpolarized exchange energies obtained by duplicating each spin block. This holds for fractional occupations and spin-independent pair interactions between distinct sites. | [Spin-scaling theorem](../DFT/Lattice/KohnSham/SpinScaling.lean) |
 
 <a id="j4-complete"></a>
 

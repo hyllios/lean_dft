@@ -647,3 +647,30 @@ the regularisation parameter.
   $\epsilon_i\,d\langle\phi_i,\phi_i\rangle/dt=0$ by Hermiticity and the eigenvalue equation.
   Differentiating its occupation factor gives the result.
 \end{proof}
+
+\section{Spin scaling of lattice exchange}
+
+\begin{theorem}[Collinear spin scaling of exchange]
+  \label{thm:lattice-exchange-spin-scaling}
+  \lean{DFT.Lattice.KohnSham.collinearRDM, DFT.Lattice.KohnSham.collinearExchange,
+    DFT.Lattice.KohnSham.collinearExchange_eq, DFT.Lattice.KohnSham.collinearExchange_spin_scaling}\leanok
+  Let $U_{xy}$ be a real symmetric spin-independent pair interaction on a finite lattice
+  with $U_{xx}=0$. Take a gauge-invariant quasi-free state with block-diagonal
+  one-body matrix $\gamma_\uparrow\oplus\gamma_\downarrow$, and set
+  $\rho_x=(\gamma_\uparrow)_{xx}+(\gamma_\downarrow)_{xx}$.
+  Define exchange as the pair-interaction expectation minus the Hartree energy of $\rho$.
+  Then exchange equals
+  \[
+    -\tfrac12\sum_{xy}U_{xy}
+      \bigl(|(\gamma_\uparrow)_{xy}|^2+|(\gamma_\downarrow)_{xy}|^2\bigr).
+  \]
+  In particular it equals half the sum of the exchanges of the two unpolarized
+  quasi-free states obtained by duplicating each spin block.
+\end{theorem}
+\begin{proof}\leanok
+  For distinct sites, Wick's formula expresses each spin-resolved occupation product as
+  the product of its mean occupations minus the squared modulus of its one-body matrix
+  entry. The opposite-spin entries vanish. Summing the four mean products gives
+  $\rho_x\rho_y$, which cancels the Hartree term. At coincident sites the weight is zero.
+  Duplicating a spin block counts its exchange contribution twice, giving the identity.
+\end{proof}

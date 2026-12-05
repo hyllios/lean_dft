@@ -4,8 +4,8 @@
 Its [proof](../../DFT/Lattice/KohnSham/AdiabaticConnection.lean) covers arbitrary minimizing ensembles.
 Miguel approved the Janak occupation derivative of I1 on 2026-12-05.
 The [Lean proof](../../DFT/Lattice/KohnSham/Janak.lean) covers complex orbitals that relax along a differentiable
-path and only assumes the eigenvalue equations at the evaluation point. The gap decomposition in I1 and I3–I5
-remain drafts (AGENTS §4).
+path and only assumes the eigenvalue equations at the evaluation point. Miguel approved I3 for collinear lattice quasi-free states on 2026-12-05.
+The [spin-scaling theorem](../../DFT/Lattice/KohnSham/SpinScaling.lean) uses the interaction expectation minus Hartree energy and allows fractional occupations. The I1 gap decomposition, I4 and I5 remain drafts.
 
 Modern functionals such as SCAN are built from exact constraints. The repository already has the lattice machinery
 they rest on, including the adiabatic connection, Hartree subtraction and fractional particle number (D1), and the
@@ -35,10 +35,10 @@ in `DFT/Continuum/General` or a new `DFT/Continuum/Scaling`.
   `Γ`, set `T_c = tr(Γ T) - tr(Γ_s T)` and `U_c = tr(Γ W) - tr(Γ_s W)`, where `tr(Γ_s W) = E_H + E_x` defines `E_x`.
   Then `T_c ≥ 0`, `E_c = T_c + U_c ≤ 0` and `U_c ≤ E_c`. These follow from the two constrained minimizations, which D1
   already uses.
-- **I3 · Spin scaling.** With exchange defined from the noninteracting ensemble as in I2, for a spin-independent pair
-  interaction, `E_x[ρ↑, ρ↓] = ½(E_x[ρ↑, ρ↑] + E_x[ρ↓, ρ↓])`. Each term on the right is the spin-unpolarized exchange
-  energy at total density `2ρ_σ`, using the spin setting of `DFT/Lattice/Spin`. The two spin channels decouple because
-  exchange only pairs equal spins.
+- **I3 · Spin scaling (proved).** For a collinear quasi-free state with spin blocks `A` and `B`, define exchange
+  as the expectation of the spin-independent pair interaction between distinct sites minus the Hartree energy.
+  Wick's formula gives `E_x(A,B) = (E_x(A,A) + E_x(B,B))/2`. Each duplicated block describes an unpolarized
+  state with twice the density of that spin channel. [Lean proof](../../DFT/Lattice/KohnSham/SpinScaling.lean)
 - **I4 · Coordinate scaling.** For N particles in ℝᵈ with Coulomb or homogeneous interaction of degree `-1`, and
   `ρ_γ(r) = γᵈ ρ(γr)`,
   1. `T_s[ρ_γ] = γ² T_s[ρ]` and `E_x[ρ_γ] = γ E_x[ρ]`,
