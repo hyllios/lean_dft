@@ -204,23 +204,22 @@ Sources: `numerics/green/green_hubbard_dimer.py`, `green_dimer_selfconsistent.py
 ## 7. Discussion and open problems
 
 - **Uniqueness without a gap at T = 0 (C.2, mixed-pole competitors).**
-  - Numerically, no counterexample was found: the Jacobian has full rank (64/64), and a global search found no h' ≠ h.
+  - In the original Hubbard-ring search, no counterexample was found: the Jacobian has full rank (64/64), and a global search found no h' ≠ h.
   - The global search is weak evidence (the landscape is rugged).
-  - The December draft gives a three-mode counterexample for selected ground states (Theorem 5) and proves uniqueness for the equal-weight ground ensemble with one particle or one hole and repulsive pair interactions (Theorem 6). Gapless equal-weight uniqueness at intermediate fillings remains open. [Lean correspondence](../papers/green-representability.md)
-- **Sufficient conditions beyond two modes.** C7 remains open in general.
+  - The December draft gives a three-mode counterexample for selected ground states (Theorem 5) and proves uniqueness for the equal-weight ground ensemble with one particle or one hole and repulsive pair interactions (Theorem 6). A four-particle, eight-mode counterexample now settles the general gapless equal-weight question. The two fields have the same strictly repulsive interaction, zero charge gap and identical retarded Green matrices. [Counterexample](../../QM/Green/GroundEdge/EqualWeightCollision.lean) [One-particle proof](../../QM/Green/GroundEdge/OneParticle.lean) · [One-hole proof](../../QM/Green/GroundEdge/OneHole.lean)
+- **Sufficient conditions beyond two modes.** The finite-mode pure and ensemble criteria are proved. [Pure residues](../../QM/Green/Representability/PureResidues.lean) · [Joint ensemble Gram criterion](../../QM/Green/Representability/GramCriterion.lean)
 - **The T → 0 limit (B4.3) is done** (`tendsto_greenEns_gibbsWeight`, `tendsto_greenEns_canonWeight`): the thermal G
   tends to the G of the equal-weight ground ensemble. It links the halves of §4 for the forward map; whether the
   inverse map (B4.10) has a T → 0 limit that recovers C.1 is open.
 - **Stability.** For known finite spectral data, the cumulative-residue distance controls both γ and h at fixed V, β and μ. Recovering those spectral data from noisy sampled values of G remains open. [Quantitative thermal reconstruction](../../QM/Green/ThermalStability.lean)
 - **Extended systems and the thermodynamic limit.**
-- **The integral (Euclidean) formulation.** Integration contours, and representability as a positive measure (R6).
+- **Zero-dimensional Euclidean models (R6).** The bosonic quartic moments and the fermionic two-flavour Berezin integral are proved. At negative coupling the fermionic propagator has an exact range and inverse branches. A nonzero single-flavour first moment with vanishing second moment rules out an ordinary probability measure for that observable. [Bosonic moments](../../QM/Green/QuarticMoments.lean) · [Fermionic integral](../../QM/Green/FermionicQuartic.lean)
 
 ## Appendices
 
 - **A. Proofs.** Write them in physics style: the thermal Lehmann form, residue uniqueness, the gap cut, the HK
   inequality and the second-moment structure.
-- **B. Lean correspondence table.** The [appendix table](../papers/green-representability.md) gives
-  the statement, Lean declarations and source file for each result. Pin the source revision used
+- **B. Lean correspondence table.** List each statement with its Lean declaration and source file. Pin the source revision used
   for submission when preparing the manuscript.
 - **C. Numerical details.**
   - Sector exact diagonalization.

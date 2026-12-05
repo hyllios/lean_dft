@@ -11,7 +11,7 @@ mechanics it rests on.
 | Ground-state DFT on the line | [Hohenberg–Kohn with Neumann walls](DFT/Continuum/Line/GroundState/HK/Neumann.lean) · [Exact Kohn–Sham scheme with Neumann walls](DFT/Continuum/Line/GroundState/KohnSham/Neumann/Exact.lean) |
 | Scope framework for finite-dimensional functional theories | [States, densities and potentials](DFT/Scope/Basic.lean) · [Hohenberg–Kohn theorem](DFT/Scope/HK.lean) |
 | Time-dependent DFT | [Lattice](DFT/Lattice/TDDFT/) · [Position-space inverse theorem on the torus](DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean) · [Prescribed current on a ring](DFT/Continuum/Torus/TimeDependent/Current/Ring/Representability.lean) |
-| Green's functions | [Lehmann representation](QM/Green/Lehmann.lean) · [Representability paper and Lean proofs](docs/papers/green-representability.md) |
+| Green's functions | [Lehmann representation](QM/Green/Lehmann.lean) · [Representability](QM/Green/Representability.lean) |
 | Schrödinger operators | [Molecular Hamiltonian](QM/Schrodinger/Molecular.lean) · [HVZ, Zhislin and molecular ground states](QM/Schrodinger/HVZ/Ground.lean) |
 
 <details>
