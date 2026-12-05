@@ -76,6 +76,9 @@ import QM.Green.QuarticMoments
 import QM.Green.Quasiparticle
 import QM.Green.RealTime
 import QM.Green.Representability
+import QM.Green.Representability.GramCriterion
+import QM.Green.Representability.PureResidues
+import QM.Green.Representability.SectorFrame
 import QM.Green.Residue
 import QM.Green.SecondMoment
 import QM.Green.SelfEnergy

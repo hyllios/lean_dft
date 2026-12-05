@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-141 modules, 27589 lines.
+142 modules, 27642 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -109,6 +109,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 207 | Eigenvectors and energy cutoffs for a compact positive inverse |
 | `ForMathlib.Analysis.InnerProductSpace.FormEigenbasis` | 301 | The eigenbasis of a semibounded form with compact domain |
+| `ForMathlib.Analysis.InnerProductSpace.GramIsometry` | 53 | Unitary realization of equal Gram matrices |
 | `ForMathlib.Analysis.InnerProductSpace.MinMax` | 188 | Min–max levels on an operator domain |
 | `ForMathlib.Analysis.InnerProductSpace.SpectralEvolution` | 228 | Unitary evolution in a Hilbert basis |
 | `ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit` | 41 | Weak subsequences in a Hilbert ball |
@@ -295,7 +296,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-262 modules, 65994 lines.
+265 modules, 66478 lines.
 
 ### `QM/`
 
@@ -430,6 +431,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.GroundEdge.PairThreshold` | 126 | The two-particle threshold above a one-particle ground space |
 | `QM.Green.GroundEdge.ResidueRange` | 91 | Recovering an equal-weight density from a residue range |
 | `QM.Green.GroundEdge.SelectedGround` | 201 | Selected ground states with identical Green's functions |
+
+### `QM/Green/Representability/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Green.Representability.GramCriterion` | 183 | A joint Gram criterion for finite-mode Green's functions |
+| `QM.Green.Representability.PureResidues` | 168 | The pure-state pole and residue criterion |
+| `QM.Green.Representability.SectorFrame` | 133 | Realizing prescribed spectral coordinates by particle-number sectors |
 
 ### `QM/Green/TwoMode/`
 
@@ -1463,4 +1472,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 198445 lines of Lean.
+Total: 198982 lines of Lean.

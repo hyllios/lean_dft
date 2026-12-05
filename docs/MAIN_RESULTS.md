@@ -311,6 +311,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.fderiv_psiGW` | [QM/Green/Variational.lean](../QM/Green/Variational.lean) |
 | `QM.Green.quarticMoments_unique` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
 | `QM.Green.quarticMoments_iff_eq_integral` | [QM/Green/QuarticMoments.lean](../QM/Green/QuarticMoments.lean) |
+| `QM.Green.isNRepGreenPure_iff_poleRows` | [QM/Green/Representability/PureResidues.lean](../QM/Green/Representability/PureResidues.lean) |
+| `QM.Green.isNRepGreenPure_iff_sectorGram` | [QM/Green/Representability/GramCriterion.lean](../QM/Green/Representability/GramCriterion.lean) |
+| `QM.Green.isNRepGreen_iff_sectorGram` | [QM/Green/Representability/GramCriterion.lean](../QM/Green/Representability/GramCriterion.lean) |
 | `QM.Green.FermionicQuartic.quartic_integrals` | [QM/Green/FermionicQuartic.lean](../QM/Green/FermionicQuartic.lean) |
 | `QM.Green.FermionicQuartic.exists_propagator_iff` | [QM/Green/FermionicQuartic.lean](../QM/Green/FermionicQuartic.lean) |
 | `QM.Green.FermionicQuartic.propagator_eq_iff` | [QM/Green/FermionicQuartic.lean](../QM/Green/FermionicQuartic.lean) |

@@ -248,6 +248,60 @@
   $\sum_a\overline{x_a(i)}x_a(j)=\langle c_i^\dagger\Psi,c_j^\dagger\Psi\rangle=\delta_{ij}-\gamma_{ji}$ by the CAR.
 \end{proof}
 
+\begin{theorem}[Joint sector Gram criterion for ensembles]
+\label{thm:green-sector-gram}
+\lean{QM.Green.HasSectorGram, QM.Green.isNRepGreen_iff_sectorGram, QM.Green.isNRepGreenPure_iff_sectorGram}\leanok
+\uses{def:green-rep, thm:green-sector}
+Let $G$ be a candidate matrix Green's function and fix $N$. Choose a finite
+ensemble of normalized $N$-particle states $\Psi_k$ with probabilities $w_k$,
+real initial energies $E_k$, and a real energy $\varepsilon_s$ for each final
+row $s$, indexed by Fock configurations. Form the family of vectors
+$\Psi_k,c_i^\dagger\Psi_k,c_i\Psi_k$. Then $G$ is $N$-representable if and only
+if such data and coordinate columns for this family exist with the following properties.
+In every number sector the coordinates have the same joint Gram matrix as the
+restricted physical vectors, including inner products between different ensemble
+members. The initial column for $k$ vanishes outside rows with
+$\varepsilon_s=E_k$. On the upper half-plane $G$ is the $w_k$-weighted Lehmann sum
+of the addition and removal columns, with particle poles $\varepsilon_s-E_k$ and
+hole poles $E_k-\varepsilon_s$.
+\end{theorem}
+\begin{proof}\leanok
+\lean{Matrix.exists_linearIsometryEquiv_of_gram_eq, QM.Green.exists_sectorFrame_of_gram, QM.Green.SectorFrame.hamiltonian_spec}
+For necessity take coordinates in a sector eigenbasis of the representing
+Hamiltonian. For sufficiency, equality of Gram matrices makes the correspondence
+on linear combinations of the physical columns well defined and norm preserving.
+Extend it to a unitary in each finite-dimensional sector. In these coordinates
+give row $s$ energy $\varepsilon_s$. The resulting Hermitian operator preserves
+particle number and has every $\Psi_k$ as an eigenstate of energy $E_k$. Its
+Lehmann expansion gives the prescribed $G$.
+\end{proof}
+
+\begin{theorem}[Pole residues for a pure state]
+\label{thm:green-pure-pole-rows}
+\lean{QM.Green.isNRepGreenPure_iff_poleRows}\leanok
+\uses{thm:green-sector, thm:green-sumrules, thm:green-sector-gram}
+For any finite number of modes and any filling $N$, a function on the upper
+half-plane is pure-state $N$-representable if and only if it has a Lehmann
+expansion with real poles satisfying the following conditions. Split the particle
+residues into rows $p_a$ indexed by $(N+1)$-particle configurations and the hole
+residues into rows $d_b$ indexed by $(N-1)$-particle configurations. Rows may
+vanish or share a pole. For the one-body density matrix $\gamma$ of some normalized
+pure $N$-particle state, the two sums must satisfy
+\[
+  \sum_a \overline{p_{ai}}p_{aj}=\delta_{ij}-\gamma_{ji},\qquad
+  \sum_b d_{bi}\overline{d_{bj}}=\gamma_{ji}.
+\]
+At the vacuum or full filling the missing adjacent sector contributes an empty sum.
+\end{theorem}
+\begin{proof}\leanok
+The sector Lehmann expansion gives the forward implication. Conversely the two sum
+rules match the Gram matrices of the creation and annihilation vectors of a state
+with density matrix $\gamma$. The sectors are orthogonal. Assign energy zero in
+the initial sector, the particle pole to each addition row, and the negative of
+the hole pole to each removal row. The sector Gram construction realizes
+these amplitudes and energies.
+\end{proof}
+
 \begin{theorem}[One mode: every representable Green's function is free]\label{thm:green-one-mode}
   \lean{QM.Green.greenMat_add_const, QM.Green.twoBody_eq_zero_of_one_mode,
     QM.Green.eq_oneBody_add_const_of_one_mode, QM.Green.isNRepGreen_one_mode,

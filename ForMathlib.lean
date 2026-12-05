@@ -52,6 +52,7 @@ import ForMathlib.Analysis.InnerProductSpace.BottomSpectrum
 import ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.CompactResolvent
 import ForMathlib.Analysis.InnerProductSpace.FormEigenbasis
+import ForMathlib.Analysis.InnerProductSpace.GramIsometry
 import ForMathlib.Analysis.InnerProductSpace.MinMax
 import ForMathlib.Analysis.InnerProductSpace.SpectralEvolution
 import ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit
