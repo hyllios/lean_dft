@@ -294,7 +294,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-237 modules, 61691 lines.
+238 modules, 61779 lines.
 
 ### `QM/`
 
@@ -341,6 +341,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
+| `QM.Finite.HellmannFeynman` | 88 | Hellmann–Feynman derivatives for isolated eigenvalues |
 | `QM.Finite.ImaginaryResponse` | 234 | Zero-temperature fluctuation–dissipation in imaginary frequency |
 | `QM.Finite.KMS` | 163 | The KMS condition |
 | `QM.Finite.Kramers` | 108 | Kramers degeneracy |
@@ -1431,4 +1432,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 193939 lines of Lean.
+Total: 194027 lines of Lean.

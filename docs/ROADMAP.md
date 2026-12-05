@@ -20,7 +20,7 @@ and the dated history is in the [formalization log](formalization-log.md#roadmap
 | [J · Bands and topology](#track-j) | J1 Bloch and k-points, J2 nearsightedness, J3 lattice Chern number, J4 Berry-phase polarization | | |
 | [K · Exact lattice-model results](#track-k) | | K3 Marshall sign rule | K1, K2, K4 |
 | [L · Response and correlation energies](#track-l) | L1 ACFD, L2 RPA = ring-CCD | L3 Casida and Thouless | L4 |
-| [M · Molecules and symmetry](#track-m) | M1 Kramers degeneracy | M2 conical intersections | M3–M4 |
+| [M · Molecules and symmetry](#track-m) | M1 Kramers degeneracy | M2 conical intersections, M3 Hellmann–Feynman | M4 |
 | [N · Numerical analysis](#track-n) | N2 Galerkin and residual eigenvalue bounds | | N1, N3 |
 
 ## Next
@@ -205,7 +205,11 @@ Keep at least one research-scale problem active.
   their diagonal entries agree and their coupling vanishes. Every continuous real unit upper eigenvector
   changes sign around the circular path enclosing the crossing. The higher-dimensional codimension theorem
   remains open. [Proof](../QM/Finite/ConicalIntersection.lean)
-- **Open.** Hellmann–Feynman forces (M3) and the virial theorem (M4). [Proposal](proposals/molecules-2026-12.md)
+- **M3 🟡 Hellmann–Feynman.** For a finite-dimensional C² Hamiltonian, every unit eigenvector on a continuous,
+  uniformly gapped eigenvalue branch extends locally to a normalized C² branch. The energy derivative is the
+  expectation of the Hamiltonian derivative in that vector. Analytic perturbation at a simple level and
+  continuum molecular forces remain open. [Lean proof](../QM/Finite/HellmannFeynman.lean)
+- **Open.** The virial theorem (M4). [Proposal](proposals/molecules-2026-12.md)
 
 <a id="track-n"></a>
 

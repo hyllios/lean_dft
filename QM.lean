@@ -30,6 +30,7 @@ import QM.Finite.Galerkin.Spectral
 import QM.Finite.Gibbs
 import QM.Finite.GibbsVariational
 import QM.Finite.GroundState
+import QM.Finite.HellmannFeynman
 import QM.Finite.ImaginaryResponse
 import QM.Finite.KMS
 import QM.Finite.Kramers

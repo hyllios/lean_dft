@@ -691,3 +691,29 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
   replaces $s$ by its complement, conjugates the amplitude, and multiplies it by
   $(-1)^{|s|}$. Applying it twice gives the sign $(-1)^{|s|+|s^c|}=(-1)^N$.
 \end{proof}
+
+\section{Hellmann--Feynman derivatives}
+
+\begin{theorem}[Hellmann--Feynman for an isolated eigenvalue branch]
+  \label{thm:gapped-hellmann-feynman}
+  \uses{thm:riesz}
+  \lean{QM.Finite.exists_local_eigenvector_of_gap, QM.Finite.hellmann_feynman_of_gap}\leanok
+  Let $H(s)$ be a $C^2$ family of self-adjoint operators on a finite-dimensional
+  complex Hilbert space, and let $E(s)$ be a continuous eigenvalue branch.
+  Suppose every other distinct eigenvalue of $H(s)$ is at least $g>0$ away from
+  $E(s)$, uniformly in $s$. For every unit eigenvector $u$ at $s_0$ belonging
+  to $E(s_0)$, there is a local $C^2$ normalized eigenvector branch through $u$.
+  The energy is differentiable at $s_0$, with
+  \[
+    E'(s_0)=\operatorname{Re}\langle u,H'(s_0)u\rangle .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The spectral projection $P(s)$ onto the eigenspace is $C^2$. Since $P(s_0)u=u$,
+  the vector $P(s)u$ stays nonzero near $s_0$. Dividing it by its norm gives the
+  required local branch $\psi(s)$. Differentiate
+  $E(s)=\operatorname{Re}\langle\psi(s),H(s)\psi(s)\rangle$.
+  By self-adjointness and the eigenvalue equation, the two terms containing
+  $\psi'(s_0)$ sum to $E(s_0)$ times the derivative of $\|\psi(s)\|^2$,
+  which is zero. The remaining term gives the formula.
+\end{proof}
