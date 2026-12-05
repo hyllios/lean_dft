@@ -270,6 +270,36 @@ pairing is the dot product.
   Bloch ball times $[-1,1]$.
 \end{proof}
 
+\section{Lie-algebra scopes and the moment map}
+
+% The projector formulation of Theorem VIII.1 was approved by Miguel on 2026-12-05.
+\begin{theorem}[Density as a moment map]
+  \label{thm:scope-moment-map}
+  \lean{DFT.Scope.lieDensity, DFT.Scope.lieDensity_eq_densPure,
+    DFT.Scope.fubiniStudyPairing, DFT.Scope.fubiniStudyPairing_congr,
+    DFT.Scope.hasDerivAt_lieDensity_orbit, DFT.Scope.hasDerivAt_densPure_orbit,
+    DFT.Scope.lieDensity_conj}\leanok
+  \uses{def:scope-functionals}
+  Let $\mathfrak k$ be a real Lie algebra of skew-Hermitian matrices acting on
+  pure states by unitary conjugation. Represent a pure state by its rank-one
+  orthogonal projector $P$. The density for the observable $iX$ gives the
+  component $\mu(P)(X)=\operatorname{Re}\operatorname{tr}(P\,iX)$
+  for $X\in\mathfrak k$. For any skew-Hermitian $Y$, its derivative along
+  $e^{tY}Pe^{-tY}$ at zero equals the Fubini--Study pairing
+  $\omega_P([X,P],[Y,P])=\operatorname{Re}(i\operatorname{tr}(P[X,Y]))$.
+  This pairing depends only on the two tangent vectors. For a unitary $U$
+  normalizing $\mathfrak k$, the density satisfies
+  $\mu(UPU^*)(X)=\mu(P)(U^*XU)$.
+\end{theorem}
+\begin{proof}\leanok
+  For $P=|\psi\rangle\langle\psi|$, the trace against $iX$ gives the
+  expectation of the observable in $\psi$. Differentiating the conjugation
+  curve at zero gives $[Y,P]$. Cyclicity of the trace gives
+  $\operatorname{tr}([Y,P]X)=\operatorname{tr}(P[X,Y])$, so the derivative
+  depends on $Y$ only through its tangent vector. Antisymmetry gives the
+  same independence for $X$. Cycling $U$ around the trace gives equivariance.
+\end{proof}
+
 \section{Pure-state representability in a degenerate ground space}
 % F3.1--F3.4 approved 2026-11-29, docs/ROADMAP.md.
 The real-observable criterion below is Corollary~7 of Penz and van~Leeuwen,

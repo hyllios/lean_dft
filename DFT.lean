@@ -485,6 +485,7 @@ import DFT.Scope.Duality
 import DFT.Scope.Eigenstates
 import DFT.Scope.Functionals
 import DFT.Scope.HK
+import DFT.Scope.MomentMap
 import DFT.Scope.Purification
 import DFT.Scope.Qubits
 import DFT.Scope.Ranges

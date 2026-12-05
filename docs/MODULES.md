@@ -685,7 +685,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-494 modules, 104739 lines.
+495 modules, 104862 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1453,6 +1453,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Eigenstates` | 206 | Representability by eigenstates (stage 2) |
 | `DFT.Scope.Functionals` | 153 | The constrained-search functionals of a scope |
 | `DFT.Scope.HK` | 154 | Critical states and the Hohenberg–Kohn theorems for a scope |
+| `DFT.Scope.MomentMap` | 123 | The density of a Lie-algebra scope as a moment map |
 | `DFT.Scope.Purification` | 133 | Purification of the ensemble functional (stage 3) |
 | `DFT.Scope.Qubits` | 380 | Qubit examples (stage 3) |
 | `DFT.Scope.Ranges` | 72 | The pure and the ensemble ranges of a scope |
@@ -1461,4 +1462,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 198132 lines of Lean.
+Total: 198255 lines of Lean.
