@@ -102,6 +102,99 @@ transform).
   $|f|$ as $\sqrt{f^2+\varepsilon^2}$ and dominated convergence.
 \end{proof}
 
+\section{The von Weizs\"acker kinetic bound on Euclidean space}
+
+\begin{theorem}[Hoffmann--Ostenhof inequality]
+  \label{thm:euclidean-hoffmann-ostenhof}
+  \lean{DFT.Continuum.General.hoffmannOstenhof}
+  \leanok
+  Let $d,N\geq 1$ be integers and let
+  $\Psi\in H^1((\mathbb R^d)^N;\mathbb C)$ satisfy $\|\Psi\|_2=1$.
+  Write $X=(x_1,\ldots,x_N)$ and define the total one-particle density
+  for almost every $x\in\mathbb R^d$ by
+  \[
+    \rho(x)=\sum_{j=1}^N \int_{(\mathbb R^d)^{N-1}}
+      |\Psi(x_1,\ldots,x_{j-1},x,x_{j+1},\ldots,x_N)|^2
+      \prod_{k\ne j} dx_k .
+  \]
+  Then $\int_{\mathbb R^d}\rho=N$, $\sqrt{\rho}\in H^1(\mathbb R^d)$, and
+  \[
+    \int_{\mathbb R^d}|\nabla\sqrt{\rho}(x)|^2\,dx
+    \leq \sum_{j=1}^N \int_{(\mathbb R^d)^N}|\nabla_{x_j}\Psi(X)|^2\,dX .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fubini's theorem gives mass one for each particle marginal. At almost every $x$,
+  $\sqrt{\rho(x)}$ is the norm of the vector of all $N$ wavefunction slices in the
+  direct sum of their $L^2$ spaces. The reverse triangle inequality therefore gives
+  \[
+    \|\sqrt{\rho(\cdot+h e_k)}-\sqrt\rho\|_2^2
+    \leq \sum_j\|\Psi(\cdot+h e_{j,k})-\Psi\|_2^2
+    \leq h^2\sum_j\|\partial_{j,k}\Psi\|_2^2 ,
+  \]
+  where $e_{j,k}$ translates particle $j$ along spatial axis $k$. The second
+  inequality follows by testing the weak derivative against translated smooth functions.
+  A weakly convergent subsequence of the density difference quotients represents
+  $\partial_k\sqrt\rho$ and satisfies the same norm bound. Sum over $k$.
+\end{proof}
+
+\section{Uniform coordinate scaling}
+
+\begin{theorem}[Uniform coordinate scaling and the Levy--Perdew bounds]
+  \label{thm:euclidean-coordinate-scaling}
+  \lean{DFT.Continuum.General.Scaling.uniformCoordinateScaling,
+    DFT.Continuum.General.Scaling.trialEquiv, DFT.Continuum.General.Scaling.correlation_one,
+    QM.ManyBody.CoordinateScaling.FormState.density_scale,
+    QM.ManyBody.CoordinateScaling.FormState.kinetic_scale,
+    QM.ManyBody.CoordinateScaling.FormState.interaction_scale,
+    QM.ManyBody.CoordinateScaling.PairKernel.coulomb}
+  \leanok
+  Fix $N,d\geq1$ and a symmetric pair interaction $w$ homogeneous of degree $-1$,
+  including the Coulomb repulsion. At a representable density $\rho$, let
+  $F^\lambda[\rho]$ be the infimum of $T+\lambda W$ over normalized antisymmetric
+  $H^1$ wavefunctions with density $\rho$ and finite interaction energy.
+  Write $T_s=F^0$ and assume its infimum at $\rho$ is attained. Define $E_{\rm Hx}$
+  as the infimum of $W$ among its kinetic minimizers, $E_x=E_{\rm Hx}-E_{\rm H}$
+  with $E_{\rm H}$ the Hartree integral for $w$, and
+  $E_c=F^1-T_s-E_{\rm Hx}$. Assume the energies used below are finite.
+
+  For $\gamma>0$ put $\rho_\gamma(x)=\gamma^d\rho(\gamma x)$.
+  The map $\Psi(X)\mapsto\gamma^{dN/2}\Psi(\gamma X)$ bijects the admissible
+  states at the two densities. For $\lambda>0$,
+  \[
+    T_s[\rho_\gamma]=\gamma^2T_s[\rho],\qquad
+    E_x[\rho_\gamma]=\gamma E_x[\rho],\qquad
+    F^\lambda[\rho]=\lambda^2 F^1[\rho_{1/\lambda}].
+  \]
+  When $\gamma\geq1$, $E_c[\rho_\gamma]\geq\gamma E_c[\rho]$.
+  When $0<\gamma\leq1$, $E_c[\rho_\gamma]\leq\gamma E_c[\rho]$.
+  A one-particle density has $W=0$ and $E_c=0$ at every scale.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $D_\gamma\Psi(X)=\gamma^{dN/2}\Psi(\gamma X)$. Changing variables in
+  the weak derivative identity gives
+  $\partial_{j,k}D_\gamma\Psi=\gamma D_\gamma\partial_{j,k}\Psi$.
+  Dilation preserves the norm, commutes with particle permutations and has inverse
+  $D_{1/\gamma}$. In each marginal the $N-1$ integrated coordinates contribute
+  $\gamma^{-d(N-1)}$, leaving the density factor $\gamma^d$.
+
+  Each trial energy pair $(T,W)$ becomes $(\gamma^2T,\gamma W)$.
+  Taking the infimum at fixed density gives
+  $F^\lambda[\rho_\gamma]=\gamma^2F^{\lambda/\gamma}[\rho]$.
+  In particular the kinetic minimizers correspond bijectively.
+  The infimum of $W$ on that set and the Hartree integral both scale by $\gamma$,
+  which proves the exchange identity even when the kinetic minimizer is degenerate.
+
+  For every trial at $\rho$, $T-T_s[\rho]\geq0$. The difference between its
+  scaled energy and $\gamma$ times its original energy, after subtracting the
+  respective kinetic and Hartree--exchange references, is
+  $(\gamma^2-\gamma)(T-T_s[\rho])$. Its sign gives both correlation bounds
+  upon taking infima. For one particle the pair sum is empty, hence $F^1=F^0$
+  and $E_{\rm Hx}=0$.
+\end{proof}
+
 \section{One-particle density inversion on the unit ring}
 
 \begin{theorem}[Ground state from a positive periodic density]\label{thm:ring-density-inversion}

@@ -68,6 +68,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.KohnSham.correlation_energy_signs` | [DFT/Lattice/KohnSham/AdiabaticConnection.lean](../DFT/Lattice/KohnSham/AdiabaticConnection.lean) |
 | `DFT.Lattice.KohnSham.hasDerivAt_fractionalOrbitalEnergy` | [DFT/Lattice/KohnSham/Janak.lean](../DFT/Lattice/KohnSham/Janak.lean) |
 | `DFT.Lattice.KohnSham.janak_occupation_derivative` | [DFT/Lattice/KohnSham/Janak.lean](../DFT/Lattice/KohnSham/Janak.lean) |
+| `DFT.Lattice.KohnSham.fundamentalGap` | [DFT/Lattice/KohnSham/FundamentalGap.lean](../DFT/Lattice/KohnSham/FundamentalGap.lean) |
+| `DFT.Lattice.KohnSham.fundamentalGap_gauge` | [DFT/Lattice/KohnSham/FundamentalGap.lean](../DFT/Lattice/KohnSham/FundamentalGap.lean) |
 | `DFT.Lattice.KohnSham.collinearExchange_eq` | [DFT/Lattice/KohnSham/SpinScaling.lean](../DFT/Lattice/KohnSham/SpinScaling.lean) |
 | `DFT.Lattice.KohnSham.collinearExchange_spin_scaling` | [DFT/Lattice/KohnSham/SpinScaling.lean](../DFT/Lattice/KohnSham/SpinScaling.lean) |
 | `DFT.Lattice.KohnSham.xcEnergy_eq_integral_covariance` | [DFT/Lattice/KohnSham/Hartree.lean](../DFT/Lattice/KohnSham/Hartree.lean) |
@@ -127,6 +129,14 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.Torus.GroundState.spinless_representable_iff` | [DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean](../DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean) |
 | `DFT.Continuum.Torus.GroundState.spinless_ensemble_characterization` | [DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean](../DFT/Continuum/Torus/GroundState/SpinlessRepresentability.lean) |
 | `DFT.Continuum.Torus.GroundState.spinless_kinetic_derivative` | [DFT/Continuum/Torus/GroundState/KineticDerivative.lean](../DFT/Continuum/Torus/GroundState/KineticDerivative.lean) |
+
+## Euclidean kinetic energy
+
+| Declaration | Source file |
+|---|---|
+| `DFT.Continuum.General.Scaling.uniformCoordinateScaling` | [DFT/Continuum/General/CoordinateScaling.lean](../DFT/Continuum/General/CoordinateScaling.lean) |
+| `DFT.Continuum.General.Scaling.correlation_one` | [DFT/Continuum/General/CoordinateScaling.lean](../DFT/Continuum/General/CoordinateScaling.lean) |
+| `DFT.Continuum.General.hoffmannOstenhof` | [DFT/Continuum/General/Weizsaecker.lean](../DFT/Continuum/General/Weizsaecker.lean) |
 
 ## Semiclassical exchange
 

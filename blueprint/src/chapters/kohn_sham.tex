@@ -648,6 +648,63 @@ the regularisation parameter.
   Differentiating its occupation factor gives the result.
 \end{proof}
 
+\begin{theorem}[Fundamental gap and the lattice exchange--correlation potential]\label{thm:lattice-fundamental-gap}
+  \lean{DFT.Lattice.KohnSham.grandSearch, DFT.Lattice.KohnSham.grandSearch_attained,
+    DFT.Lattice.KohnSham.grandXC, DFT.Lattice.KohnSham.densityDifferential_jump,
+    DFT.Lattice.KohnSham.fundamentalGap, DFT.Lattice.KohnSham.fundamentalGap_gauge}
+  \leanok
+  Consider spinless fermions on $M$ sites with real symmetric hopping $T$,
+  a density--density pair interaction, and a fixed external site potential $v$.
+  Write $E_k$ for the ground energy in sector $k$. Fix $0<N<M$ and assume that
+  each of the lines through the adjacent pairs $(N-1,E_{N-1}),(N,E_N)$ and
+  $(N,E_N),(N+1,E_{N+1})$ lies below every sector energy. Let $\rho_N$ be an
+  $N$-particle ground-ensemble density with $0<\rho_N(x)<1$ at every site.
+
+  Let $F$ and $T_s$ be the interacting and noninteracting constrained-search
+  energies over ensembles that may mix particle numbers. Put
+  $E_{\rm xc}=F-T_s-E_{\rm H}$, with the lattice Hartree energy $E_{\rm H}$.
+  Suppose $E_{\rm xc}$ has one-sided density differentials represented by
+  $w^-$ and $w^+$ at $\rho_N$: for feasible $d\to0$ with
+  $\sum_x d_x\leq0$ or $\sum_x d_x\geq0$, respectively,
+  \[
+    E_{\rm xc}(\rho_N+d)=E_{\rm xc}(\rho_N)+w^\pm\cdot d+o(\|d\|).
+  \]
+  Here $w^-$ applies on the lower side and $w^+$ on the upper side.
+  Then $w^+_x-w^-_x=\Delta_{\rm xc}$ is independent of the site $x$.
+  Let $\epsilon_1^-\leq\cdots\leq\epsilon_M^-$ be the ordered eigenvalues,
+  counted with multiplicity, of
+  $T+\operatorname{diag}(v+\nabla E_{\rm H}(\rho_N)+w^-)$.
+  With $I=E_{N-1}-E_N$ and $A=E_N-E_{N+1}$, the ensemble chemical potentials obey
+  \[
+    \mu^-=-I=\epsilon_N^-,\qquad
+    \mu^+=-A=\epsilon_{N+1}^-+\Delta_{\rm xc}.
+  \]
+  Consequently $I-A=(\epsilon_{N+1}^--\epsilon_N^-)+\Delta_{\rm xc}$.
+  The two gaps and $\Delta_{\rm xc}$ are invariant under a common change
+  $v\mapsto v+c$ in the external potential.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A small transfer of density between two sites stays inside the density cube and
+  preserves particle number. Differentiating along this transfer from either domain
+  gives the same answer, so $w^+-w^-$ takes the same value at both sites.
+
+  On either side of $N$, the line supporting the interacting sector energies bounds
+  every ensemble at its mean particle number. Mixing ground states of the two adjacent
+  sectors attains the line. In the noninteracting system, filling the ordered orbitals
+  gives another supporting line whose slope is the frontier eigenvalue.
+
+  To compare slopes, restrict both constrained searches to the segment from $\rho_N$
+  to a trial density on the chosen side. Convexity bounds each search from above by
+  its endpoint chord. Differentiating the difference at $\rho_N$ transfers a supporting
+  plane from one search to the other, adding the Hartree and one-sided XC potentials.
+  Testing first at a minimizing density of mass $N$ gives contact there. Testing in
+  both directions at the neighboring mass gives equality of the two slopes. Finally,
+  the upper-side Kohn--Sham Hamiltonian differs from the lower-side one by
+  $\Delta_{\rm xc}$ times the identity, which shifts every orbital energy by that constant.
+\end{proof}
+
 \section{Spin scaling of lattice exchange}
 
 \begin{theorem}[Collinear spin scaling of exchange]

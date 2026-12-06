@@ -19,6 +19,7 @@ import ForMathlib.Analysis.Convex.DualAttainment
 import ForMathlib.Analysis.Convex.Ekeland
 import ForMathlib.Analysis.Convex.Iteration
 import ForMathlib.Analysis.Convex.MoreauYosida
+import ForMathlib.Analysis.Convex.SupportTransfer
 import ForMathlib.Analysis.Fourier.CircleExponential
 import ForMathlib.Analysis.Fourier.CircleExponentialContinuity
 import ForMathlib.Analysis.Fourier.CircleProduct
@@ -99,6 +100,8 @@ import ForMathlib.Analysis.Sobolev.BesselRegularity
 import ForMathlib.Analysis.Sobolev.ContinuousWeakGrad
 import ForMathlib.Analysis.Sobolev.CubeChamber
 import ForMathlib.Analysis.Sobolev.CubeTrace
+import ForMathlib.Analysis.Sobolev.Dilation
+import ForMathlib.Analysis.Sobolev.Translation
 import ForMathlib.Analysis.Sobolev.Weak
 import ForMathlib.Analysis.Sobolev.WeakRn
 import ForMathlib.Analysis.SpecialFunctions.Boltzmann

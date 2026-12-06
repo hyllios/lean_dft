@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-152 modules, 28642 lines.
+155 modules, 29013 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -67,6 +67,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Convex.Ekeland` | 250 | Ekeland's variational principle and the Brøndsted–Rockafellar theorem |
 | `ForMathlib.Analysis.Convex.Iteration` | 379 | Convergence of the regularised Kohn–Sham iteration (MYKSODA), abstract form |
 | `ForMathlib.Analysis.Convex.MoreauYosida` | 188 | Moreau–Yosida envelopes of functionals on a compact convex domain |
+| `ForMathlib.Analysis.Convex.SupportTransfer` | 59 | Transferring supporting planes by a one-sided differential |
 
 ### `ForMathlib/Analysis/Fourier/`
 
@@ -119,7 +120,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.InnerProductSpace.PositiveTraceSeries` | 203 | Positive operators with summable eigenvalues |
 | `ForMathlib.Analysis.InnerProductSpace.SelfAdjointInverse` | 72 | Self-adjoint inverse on the range of a bounded symmetric injection |
 | `ForMathlib.Analysis.InnerProductSpace.SpectralEvolution` | 228 | Unitary evolution in a Hilbert basis |
-| `ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit` | 41 | Weak subsequences in a Hilbert ball |
+| `ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit` | 50 | Weak subsequences in a Hilbert ball |
 | `ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes` | 96 | The Lions–Magenes energy identity for a diagonal Hilbert triple |
 
 ### `ForMathlib/Analysis/Matrix/`
@@ -177,6 +178,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Sobolev.ContinuousWeakGrad` | 166 | A continuous function with a continuous weak derivative is `C¹` |
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
 | `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
+| `ForMathlib.Analysis.Sobolev.Dilation` | 100 | Dilations of square-integrable functions and their weak derivatives |
+| `ForMathlib.Analysis.Sobolev.Translation` | 203 | Weak directional derivatives and translations in L² |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
 | `ForMathlib.Analysis.Sobolev.WeakRn` | 711 | Weak solutions of `(-½Δ + λ) u = f` on `ℝⁿ` (K3.3, abstract part) |
 
@@ -306,7 +309,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-282 modules, 68951 lines.
+285 modules, 69302 lines.
 
 ### `QM/`
 
@@ -487,12 +490,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
+| `QM.ManyBody.CoordinateScaling` | 161 | Uniform coordinate dilation of fermionic H¹ states |
 | `QM.ManyBody.EtaPairing` | 404 | Off-diagonal long-range order in the η-pair state |
 | `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
 | `QM.ManyBody.HartreeFock` | 427 | Hartree–Fock theory and Lieb's variational principle |
 | `QM.ManyBody.HartreeFockAufbau` | 436 | No unfilled shells in Hartree–Fock theory |
+| `QM.ManyBody.HomogeneousInteraction` | 92 | Degree minus one pair interactions |
 | `QM.ManyBody.Koopmans` | 65 | Koopmans' theorem for frozen Hartree–Fock orbitals |
+| `QM.ManyBody.Marginal` | 184 | Kinetic estimates for a sum of particle marginals |
 | `QM.ManyBody.ModeRotation` | 505 | Mode rotations |
 | `QM.ManyBody.NaturalOrbitals` | 140 | Natural orbitals |
 | `QM.ManyBody.Number` | 109 | The number operator |
@@ -623,7 +629,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `QM.ManyBody.Torus.Ring.DensityIncrements` | 167 | Kinetic estimates for the total spin-summed marginal on the ring |
+| `QM.ManyBody.Torus.Ring.DensityIncrements` | 81 | Kinetic estimates for the total spin-summed marginal on the ring |
 | `QM.ManyBody.Torus.Ring.DensityPairing` | 90 | Bilinear representation of the spin-summed ring density in L¹ |
 | `QM.ManyBody.Torus.Ring.DiscreteKinetic` | 46 | Continuum limit of the discrete ring kinetic energy |
 | `QM.ManyBody.Torus.Ring.Flux` | 179 | Ground energy and persistent current on the unit ring |
@@ -727,7 +733,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-557 modules, 112116 lines.
+563 modules, 113108 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -739,10 +745,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Continuum.General.CoordinateScaling` | 223 | Uniform coordinate scaling of continuum density functionals |
 | `DFT.Continuum.General.FromLattice` | 141 | The lattice as an instance of the general Hohenberg–Kohn setting |
 | `DFT.Continuum.General.HK` | 275 | Hohenberg–Kohn on a general configuration space (conditional form) |
 | `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
+| `DFT.Continuum.General.Weizsaecker` | 83 | The Euclidean Hoffmann–Ostenhof inequality |
 
 ### `DFT/Continuum/HEG/ExchangeGradient/`
 
@@ -1471,6 +1479,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.Duality` | 201 | Lieb's functional and convex duality |
 | `DFT.Lattice.KohnSham.Existence` | 43 | Existence of Kohn–Sham potentials for lattice fermions |
 | `DFT.Lattice.KohnSham.FractionalNumber` | 251 | Ensemble energy at fractional particle number |
+| `DFT.Lattice.KohnSham.FrontierLevels` | 114 | Supporting slopes of the noninteracting sector energies |
+| `DFT.Lattice.KohnSham.FundamentalGap` | 225 | The fundamental gap and the lattice exchange–correlation discontinuity |
+| `DFT.Lattice.KohnSham.GapDifferential` | 157 | One-sided density derivatives in the lattice gap formula |
+| `DFT.Lattice.KohnSham.GrandEnsemble` | 190 | Lattice constrained search over all particle numbers |
 | `DFT.Lattice.KohnSham.Hartree` | 97 | Hartree subtraction for lattice density–density interactions |
 | `DFT.Lattice.KohnSham.Hypersimplex` | 263 | Interior densities are strictly positive mixtures of configurations |
 | `DFT.Lattice.KohnSham.Janak` | 147 | Janak's theorem for fractional occupations on a lattice |
@@ -1571,4 +1583,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 209709 lines of Lean.
+Total: 211423 lines of Lean.

@@ -1,8 +1,10 @@
 import DFT.Continuum.Coulomb.Wilson
+import DFT.Continuum.General.CoordinateScaling
 import DFT.Continuum.General.FromLattice
 import DFT.Continuum.General.HK
 import DFT.Continuum.General.Lieb
 import DFT.Continuum.General.VRep
+import DFT.Continuum.General.Weizsaecker
 import DFT.Continuum.HEG.ExchangeGradient.Yukawa
 import DFT.Continuum.Line.GroundState.Applications.GirardeauTrace
 import DFT.Continuum.Line.GroundState.Applications.HardCoreW
@@ -486,6 +488,10 @@ import DFT.Lattice.KohnSham.Aufbau
 import DFT.Lattice.KohnSham.Duality
 import DFT.Lattice.KohnSham.Existence
 import DFT.Lattice.KohnSham.FractionalNumber
+import DFT.Lattice.KohnSham.FrontierLevels
+import DFT.Lattice.KohnSham.FundamentalGap
+import DFT.Lattice.KohnSham.GapDifferential
+import DFT.Lattice.KohnSham.GrandEnsemble
 import DFT.Lattice.KohnSham.Hartree
 import DFT.Lattice.KohnSham.Hypersimplex
 import DFT.Lattice.KohnSham.Janak

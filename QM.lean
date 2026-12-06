@@ -159,6 +159,9 @@ import QM.ManyBody.Lattice.Heisenberg
 import QM.ManyBody.Lattice.Marshall
 import QM.ManyBody.Lattice.MarshallGround
 import QM.ManyBody.Lattice.SpinExchange
+import QM.ManyBody.CoordinateScaling
+import QM.ManyBody.HomogeneousInteraction
+import QM.ManyBody.Marginal
 import QM.ManyBody.ModeRotation
 import QM.ManyBody.NaturalOrbitals
 import QM.ManyBody.Number

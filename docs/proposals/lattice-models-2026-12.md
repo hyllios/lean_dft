@@ -41,7 +41,7 @@ Hubbard Hamiltonian `H = Σ_{xy,σ} t_xy c†_{xσ} c_{yσ} + Σ_x U_x n_{x↑} 
   monotone function of `Δv` with an explicit inverse. The Levy–Lieb functional `F(Δn)` is the minimum over a
   one-parameter family, equal to the expression of Carrascal et al. (written as a root of a cubic). This gives an exact
   `E_xc(Δn)`, `v_xc(Δn)` and a closed-form check of D1's adiabatic connection. It also gives explicit
-  test values for the exact constraints of `exact-constraints-2026-12.md`.
+  test values for the [lattice correlation-energy sign constraints](../../DFT/Lattice/KohnSham/AdiabaticConnection.lean).
 
 ## Order of work
 
