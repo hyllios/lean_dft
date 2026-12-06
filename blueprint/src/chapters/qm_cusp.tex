@@ -416,3 +416,16 @@ estimates (Calder\'on--Zygmund) and Morrey's embedding, and neither is in Mathli
   differentiable at $r_0$. The bound of Lemma~\ref{lem:kato-local} gives an integrable Lipschitz constant, and one
   differentiates under the integral. The normalisation is Lemma~\ref{lem:one-density-marginal}.
 \end{proof}
+
+\begin{theorem}[Hydrogenic density moments]
+\label{thm:hydrogen-density-moments}
+\lean{QM.Schrodinger.Kato.integral_hydrogenDensity_div_dist,
+QM.Schrodinger.Kato.integral_hydrogenDensity_exp}\leanok
+For the normalized hydrogenic density centered at $R$ with charge $Z>0$,
+the Coulomb expectation $\int\rho(x)/|x-R|\,dx$ is $Z$, and the exponential
+moment of $|x-R|$ at $\alpha<2Z$ is $8Z^3/(2Z-\alpha)^3$.
+\end{theorem}
+\begin{proof}\leanok
+Translation reduces both integrals to radial exponentials at the origin.
+The three-dimensional polar Jacobian is $4\pi r^2$.
+\end{proof}

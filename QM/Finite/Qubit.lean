@@ -3,7 +3,7 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import QuantumInfo.States.Pure.Qubit
+import QM.Spin.PauliMatrices
 import QM.Finite.States
 
 /-!
@@ -25,17 +25,14 @@ namespace QM.Finite
 
 open Matrix Complex ComplexConjugate
 
-/-- The Pauli matrix `σ_x`. -/
-def pauliX : HermitianMat (Fin 2) ℂ :=
-  ⟨!![0, 1; 1, 0], by ext i j; fin_cases i <;> fin_cases j <;> simp⟩
+/-- The Pauli observable on the x axis. -/
+abbrev pauliX : HermitianMat (Fin 2) ℂ := QM.Spin.pauliAxis 0
 
-/-- The Pauli matrix `σ_y`. -/
-def pauliY : HermitianMat (Fin 2) ℂ :=
-  ⟨!![0, -I; I, 0], by ext i j; fin_cases i <;> fin_cases j <;> simp⟩
+/-- The Pauli observable on the y axis. -/
+abbrev pauliY : HermitianMat (Fin 2) ℂ := QM.Spin.pauliAxis 1
 
-/-- The Pauli matrix `σ_z`. -/
-def pauliZ : HermitianMat (Fin 2) ℂ :=
-  ⟨!![1, 0; 0, -1], by ext i j; fin_cases i <;> fin_cases j <;> simp⟩
+/-- The Pauli observable on the z axis. -/
+abbrev pauliZ : HermitianMat (Fin 2) ℂ := QM.Spin.pauliAxis 2
 
 lemma pauliX_eq : pauliX.mat = !![0, 1; 1, 0] := rfl
 lemma pauliY_eq : pauliY.mat = !![0, -I; I, 0] := rfl

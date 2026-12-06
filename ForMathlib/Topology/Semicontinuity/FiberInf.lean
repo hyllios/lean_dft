@@ -13,12 +13,30 @@ import Mathlib.Topology.Order.Compact
 For `K` compact, `f : X → Y` and `g : X → ℝ` continuous on `K`, consider the constrained infimum
 `F y = ⨅ x ∈ K, f x = y, g x` in `EReal` (`⊤` off `f '' K`).
 
+`iInf_fiber_le_of_recovery` generalizes the recovery argument in Mihály A. Csirik's
+[qedft_pf_pub](https://github.com/xyzw/qedft_pf_pub) to two constrained infima.
+
 * `iInf_fiber_eq_top`: `F y = ⊤` off `f '' K`.
 * `IsCompact.exists_eq_iInf_fiber`: on `f '' K` the infimum is attained.
 * `IsCompact.lowerSemicontinuous_iInf_fiber`: `F` is lower semicontinuous.
 -/
 
 open Set
+
+/-- Exact recovery of the constraint with arbitrarily small energy loss compares
+two fibre infima. No compactness, energy lower bound or minimizer is needed. -/
+theorem iInf_fiber_le_of_recovery {X Z Y : Type*} {K : Set X} {L : Set Z}
+    {f : X → Y} {h : Z → Y} {g : X → ℝ} {e : Z → ℝ}
+    (recover : ∀ z ∈ L, ∀ ε : ℝ, 0 < ε → ∃ x ∈ K, f x = h z ∧ g x ≤ e z + ε) (y : Y) :
+    (⨅ x ∈ {x ∈ K | f x = y}, (g x : EReal)) ≤ ⨅ z ∈ {z ∈ L | h z = y}, (e z : EReal) := by
+  refine le_iInf₂ fun z hz => ?_
+  by_contra! hlt
+  obtain ⟨b, hb, hgap⟩ := EReal.exists_between_coe_real hlt
+  have he : e z < b := EReal.coe_lt_coe_iff.mp hb
+  obtain ⟨x, hx, hxy, hcost⟩ := recover z hz.1 (b - e z) (sub_pos.mpr he)
+  have hle : (⨅ x ∈ {x ∈ K | f x = y}, (g x : EReal)) ≤ g x :=
+    iInf₂_le x ⟨hx, hxy.trans hz.2⟩
+  exact hgap.not_ge (hle.trans (EReal.coe_le_coe_iff.mpr (by linarith)))
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {K : Set X} {f : X → Y}
   {g : X → ℝ}

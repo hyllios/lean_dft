@@ -7,7 +7,7 @@ import ForMathlib.Analysis.SphericalAverage
 import ForMathlib.Analysis.RadialLaplacian
 import ForMathlib.Analysis.ODE.RadialCusp
 import ForMathlib.Analysis.SphericalLaplacian
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import ForMathlib.Analysis.SphereIntegral
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
@@ -21,6 +21,9 @@ cusp condition (`ForMathlib.radial_cusp`, `μ = 1`, `q = -Z`) predicts. In parti
 differentiable at the nucleus. The density `ρ = (Z³/π) e^{-2Z|x - R|}` has `∫ ρ = 1` and the
 density cusp `ρ̄'(0⁺) = -2Z ρ(R)`.
 
+The Coulomb and exponential moment formulas for this density adapt results from
+Mihály A. Csirik's [pf_ucp](https://github.com/xyzw/pf_ucp).
+
 ## Main results
 
 * `hydrogen_eigen`: the Schrödinger equation away from the nucleus.
@@ -28,6 +31,7 @@ density cusp `ρ̄'(0⁺) = -2Z ρ(R)`.
 * `integral_exp_neg_mul_norm`: `∫_{ℝ³} e^{-b|x|} dx = 8π/b³`.
 * `hydrogenDensity`, `integral_hydrogenDensity`, `hasDerivWithinAt_sphericalAvg_hydrogenDensity`:
   the density and its cusp.
+* `integral_hydrogenDensity_div_dist` and `integral_hydrogenDensity_exp`: Coulomb and exponential moments.
 * `cusp_of_schrodinger`: **the cusp condition at a Coulomb centre** (blueprint `thm:cusp-3d`). If
   `-(1/2μ) Δψ + (q/|x - x₀|) ψ` is bounded near `x₀`, the spherical average of `ψ` has right
   derivative `μ q ψ(x₀)` at `0`.
@@ -138,10 +142,7 @@ theorem not_differentiableAt_hydrogen {Z : ℝ} (hZ : Z ≠ 0) :
 /-- `∫_{ℝ³} e^{-b|x|} dx = 8π / b³` for `b > 0`. -/
 theorem integral_exp_neg_mul_norm {b : ℝ} (hb : 0 < b) :
     ∫ x : R3, exp (-(b * ‖x‖)) = 8 * π / b ^ 3 := by
-  rw [integral_fun_norm_addHaar (volume : Measure R3) (fun y => exp (-(b * y))), finrank_R3]
-  have hball : (volume : Measure R3).real (ball 0 1) = π * 4 / 3 := by
-    rw [measureReal_def, EuclideanSpace.volume_ball_fin_three]
-    simp [ENNReal.toReal_ofReal (by positivity : (0 : ℝ) ≤ π * 4 / 3)]
+  rw [integral_radial_fin_three (fun y => exp (-(b * y)))]
   have hrad : ∫ y in Ioi (0 : ℝ), y ^ (3 - 1) • exp (-(b * y)) = 2 / b ^ 3 := by
     have h := integral_rpow_mul_exp_neg_mul_Ioi (a := 3) (r := b) (by norm_num) hb
     have hΓ : Gamma 3 = 2 := by
@@ -153,11 +154,9 @@ theorem integral_exp_neg_mul_norm {b : ℝ} (hb : 0 < b) :
     refine setIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
     simp only [smul_eq_mul]
     rw [show (3 : ℝ) - 1 = (2 : ℕ) by norm_num, rpow_natCast]
-  rw [hball, hrad]
-  have hb0 : b ≠ 0 := hb.ne'
-  simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat]
-  field_simp
-  norm_num
+  simp only [smul_eq_mul, Nat.reduceSub] at hrad
+  rw [hrad]
+  ring
 
 /-- The hydrogen-like density `ρ(x) = (Z³/π) e^{-2Z|x - R|}`. -/
 noncomputable def hydrogenDensity (Z : ℝ) (R : R3) (x : R3) : ℝ :=
@@ -176,6 +175,46 @@ theorem integral_hydrogenDensity {Z : ℝ} (hZ : 0 < Z) (R : R3) :
 lemma integrable_hydrogenDensity {Z : ℝ} (hZ : 0 < Z) (R : R3) :
     Integrable (hydrogenDensity Z R) :=
   Integrable.of_integral_ne_zero (by rw [integral_hydrogenDensity hZ R]; exact one_ne_zero)
+
+/-- The Coulomb expectation of normalized hydrogen at any nuclear position. -/
+theorem integral_hydrogenDensity_div_dist {Z : ℝ} (hZ : 0 < Z) (R : R3) :
+    (∫ x, hydrogenDensity Z R x / ‖x - R‖) = Z := by
+  let f := fun r : ℝ => exp (-(2 * Z * r)) / r
+  have heq (x : R3) : hydrogenDensity Z R x / ‖x - R‖ = Z ^ 3 / π * f ‖x - R‖ := by
+    unfold hydrogenDensity f
+    ring
+  simp_rw [heq]
+  rw [integral_const_mul, integral_sub_right_eq_self (fun x : R3 => f ‖x‖) R,
+    integral_radial_fin_three]
+  have hrad : (∫ r in Ioi (0 : ℝ), r ^ 2 * f r) = 1 / (2 * Z) ^ 2 := by
+    have h := integral_rpow_mul_exp_neg_mul_Ioi (a := 2) (r := 2 * Z) (by norm_num) (by positivity)
+    norm_num [rpow_natCast, Gamma_nat_eq_factorial] at h
+    convert h using 1
+    · apply setIntegral_congr_fun measurableSet_Ioi
+      intro r hr
+      dsimp [f]
+      field_simp
+    · ring
+  rw [hrad]
+  field_simp
+  ring
+
+/-- Exponential moments about the nucleus, with their exact value below the decay threshold. -/
+theorem integral_hydrogenDensity_exp {Z α : ℝ} (hα : α < 2 * Z) (R : R3) :
+    (∫ x, exp (α * ‖x - R‖) * hydrogenDensity Z R x) = 8 * Z ^ 3 / (2 * Z - α) ^ 3 := by
+  have heq (x : R3) : exp (α * ‖x - R‖) * hydrogenDensity Z R x =
+      Z ^ 3 / π * exp (-((2 * Z - α) * ‖x - R‖)) := by
+    rw [hydrogenDensity, mul_left_comm, ← exp_add]
+    congr 2
+    ring
+  simp_rw [heq]
+  rw [integral_const_mul, integral_sub_right_eq_self (fun x : R3 => exp (-((2 * Z - α) * ‖x‖))) R,
+    integral_exp_neg_mul_norm (sub_pos.mpr hα)]
+  field_simp
+
+theorem integrable_hydrogenDensity_exp {Z α : ℝ} (hZ : 0 < Z) (hα : α < 2 * Z) (R : R3) :
+    Integrable (fun x => exp (α * ‖x - R‖) * hydrogenDensity Z R x) :=
+  Integrable.of_integral_ne_zero (by rw [integral_hydrogenDensity_exp hα]; positivity)
 
 lemma hydrogenDensity_pos {Z : ℝ} (hZ : 0 < Z) (R x : R3) : 0 < hydrogenDensity Z R x := by
   unfold hydrogenDensity; positivity

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Scope.Functionals
+import QM.Spin.PauliMatrices
 
 /-!
 # Qubit examples (stage 3)
@@ -31,10 +32,9 @@ open Matrix Complex Set
 
 /-- The Pauli matrices `X, Y, Z`. -/
 def pauli : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ :=
-  ![!![0, 1; 1, 0], !![0, -I; I, 0], !![1, 0; 0, -1]]
+  QM.Spin.pauliMatrix
 
-lemma isHermitian_pauli (i : Fin 3) : (pauli i).IsHermitian := by
-  fin_cases i <;> (ext a b; fin_cases a <;> fin_cases b <;> simp [pauli])
+lemma isHermitian_pauli (i : Fin 3) : (pauli i).IsHermitian := QM.Spin.pauliMatrix_isHermitian i
 
 /-- **One qubit as a scope** (Bloch sphere). -/
 noncomputable def blochScope (H0 : Matrix (Fin 2) (Fin 2) ℂ) (hH0 : H0.IsHermitian) :

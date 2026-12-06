@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 table = open(os.path.join(ROOT, 'docs', 'MAIN_RESULTS.md'), encoding='utf-8').read()
 table = table.split('## Names in the README that no longer exist')[0]
-names = re.findall(r'^\| `((?:DFT|QM|ForMathlib|SchwartzMap|QuantumMechanics|LinearPMap|SturmLiouville)\.[^`]+)` \|', table,
-                   flags=re.M)
+# Every declaration row is checked, including extensions in upstream namespaces.
+names = re.findall(r'^\| `([^`]+)` \|', table, flags=re.M)
 refs = set()
 for f in glob.glob(os.path.join(ROOT, 'blueprint', 'src', '**', '*.tex'), recursive=True):
     for m in re.findall(r'\\lean\{([^}]*)\}', open(f, encoding='utf-8').read()):

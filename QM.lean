@@ -42,6 +42,7 @@ import QM.Finite.Propagator
 import QM.Finite.Qubit
 import QM.Finite.Riesz
 import QM.Finite.Schmidt
+import QM.Finite.SpinDensity
 import QM.Finite.States
 import QM.Finite.ThermalSpectrum
 import QM.Finite.Topology.DiscreteBerryPhase
@@ -113,11 +114,13 @@ import QM.Green.Wick.Thermal
 import QM.Green.Wick.Trace
 import QM.Green.Wick.Vertices
 import QM.ManyBody.Configurations
+import QM.ManyBody.CoordinateScaling
 import QM.ManyBody.EtaPairing
 import QM.ManyBody.Fock
 import QM.ManyBody.Girardeau
 import QM.ManyBody.HartreeFock
 import QM.ManyBody.HartreeFockAufbau
+import QM.ManyBody.HomogeneousInteraction
 import QM.ManyBody.Klyachko.AlgebraicFlags
 import QM.ManyBody.Klyachko.BorlandDennis
 import QM.ManyBody.Klyachko.BorlandDennisPairing
@@ -159,8 +162,9 @@ import QM.ManyBody.Lattice.Heisenberg
 import QM.ManyBody.Lattice.Marshall
 import QM.ManyBody.Lattice.MarshallGround
 import QM.ManyBody.Lattice.SpinExchange
-import QM.ManyBody.CoordinateScaling
-import QM.ManyBody.HomogeneousInteraction
+import QM.ManyBody.Localization.Geometry
+import QM.ManyBody.Localization.Kernel
+import QM.ManyBody.Localization.RadialOrbital
 import QM.ManyBody.Marginal
 import QM.ManyBody.ModeRotation
 import QM.ManyBody.NaturalOrbitals
@@ -176,7 +180,9 @@ import QM.ManyBody.RDM
 import QM.ManyBody.RDM2
 import QM.ManyBody.Response.RingRiccati
 import QM.ManyBody.SCF.OptimalDamping
+import QM.ManyBody.Sampling
 import QM.ManyBody.SeparatedConfigurations
+import QM.ManyBody.ShellOverlap
 import QM.ManyBody.Slater
 import QM.ManyBody.Spin
 import QM.ManyBody.Symmetrizer
@@ -283,3 +289,5 @@ import QM.Schrodinger.Kinetic
 import QM.Schrodinger.Molecular
 import QM.Spin.Algebra
 import QM.Spin.ClebschGordan
+import QM.Spin.Pauli
+import QM.Spin.PauliMatrices

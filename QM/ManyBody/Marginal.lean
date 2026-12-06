@@ -3,6 +3,7 @@ Copyright (c) 2026 lean_dft contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Codex
 -/
+import ForMathlib.MeasureTheory.Function.WeightedDensity
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Function.L2Space
@@ -11,9 +12,13 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Kinetic estimates for a sum of particle marginals
 
+The marginal positivity lemmas adapt the spinor nonvanishing argument from
+Mihály A. Csirik's [pf_ucp](https://github.com/xyzw/pf_ucp).
+
 ## Main results
 
 * `integral_totalDensity` integrates all coordinate marginals of a spinor.
+* `totalDensity_pos_ae` passes almost-everywhere nonvanishing of the joint spinor to its density.
 * `sqrt_density_increments` bounds increments of their combined square root.
 -/
 
@@ -74,6 +79,19 @@ lemma coord_int (j : Fin (n + 1)) {F : (Fin (n + 1) → X) → ℝ}
   exact ⟨hh.integral_prod_left,
     (integral_prod _ hh).symm.trans ((insert_preserving (μ := μ) j).integral_comp' F)⟩
 
+/-- Strict positivity passes through a particle marginal for nonzero spectator measure. -/
+theorem coordMarginal_pos_ae [NeZero (configMeasure μ n)] (j : Fin (n + 1))
+    {F : (Fin (n + 1) → X) → ℝ} (hint : Integrable F (configMeasure μ _))
+    (hpos : ∀ᵐ y ∂configMeasure μ _, 0 < F y) :
+    ∀ᵐ x ∂μ, 0 < coordMarginal (μ := μ) j F x := by
+  have hp := insert_preserving (μ := μ) j
+  filter_upwards [Measure.ae_ae_of_ae_prod (hp.quasiMeasurePreserving.ae hpos),
+    (hp.integrable_comp_of_integrable hint).prod_right_ae] with x hx hi
+  apply (integral_pos_iff_support_of_nonneg_ae (hx.mono fun _ h => h.le) hi).2
+  change 0 < (configMeasure μ n) {z | F (insertCoord j (x, z)) ≠ 0}
+  rw [measure_congr (ae_eq_univ.mpr (hx.mono fun _ h => h.ne'))]
+  exact Measure.measure_univ_pos.mpr (NeZero.ne _)
+
 private abbrev sqNorm (u : ConfigL2 μ (n + 1)) := fun y => ‖u y‖ ^ 2
 
 /-- Total density, summed over all particle coordinates and spin configurations. -/
@@ -83,6 +101,31 @@ def totalDensity (ψ : S → ConfigL2 μ (n + 1)) (x : X) : ℝ :=
 omit [SigmaFinite μ] in
 lemma totalDensity_nonneg (ψ : S → ConfigL2 μ (n + 1)) (x : X) :
     0 ≤ totalDensity ψ x := Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _
+
+/-- If the joint spinor is nonzero almost everywhere, the total density is positive
+almost everywhere. The nonzero spin component may depend on the configuration. -/
+theorem totalDensity_pos_ae [NeZero (configMeasure μ n)] (ψ : S → ConfigL2 μ (n + 1))
+    (hψ : ∀ᵐ y ∂configMeasure μ (n + 1), ∃ s, ψ s y ≠ 0) :
+    ∀ᵐ x ∂μ, 0 < totalDensity ψ x := by
+  let j : Fin (n + 1) := 0
+  let F := fun y : Fin (n + 1) → X => ∑ s, ‖ψ s y‖ ^ 2
+  have hint (s : S) : Integrable (sqNorm (ψ s)) (configMeasure μ (n + 1)) :=
+    (Lp.memLp (ψ s)).integrable_norm_pow (p := 2) two_ne_zero
+  have hf : Integrable F (configMeasure μ (n + 1)) := integrable_finsetSum _ (fun s _ => hint s)
+  have hpos : ∀ᵐ y ∂configMeasure μ (n + 1), 0 < F y := hψ.mono fun y ⟨s, hs⟩ =>
+    (sq_pos_of_pos (norm_pos_iff.mpr hs)).trans_le
+      (Finset.single_le_sum (f := fun t => ‖ψ t y‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ s))
+  have hs (s : S) := ((insert_preserving (μ := μ) j).integrable_comp_of_integrable (hint s)).prod_right_ae
+  filter_upwards [coordMarginal_pos_ae j hf hpos, ae_all_iff.mpr hs] with x hx hsec
+  unfold coordMarginal at hx
+  change 0 < ∫ z, ∑ s, ‖ψ s (insertCoord j (x, z))‖ ^ 2 ∂configMeasure μ n at hx
+  rw [integral_finsetSum (f := fun s z => ‖ψ s (insertCoord j (x, z))‖ ^ 2)
+    Finset.univ (fun s _ => hsec s)] at hx
+  unfold totalDensity
+  rw [Fintype.sum_prod_type]
+  exact hx.trans_le (Finset.single_le_sum (f := fun i : Fin (n + 1) =>
+    ∑ s : S, coordMarginal (μ := μ) i (sqNorm (ψ s)) x)
+    (fun _ _ => Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _) (Finset.mem_univ j))
 
 lemma integrable_totalDensity (ψ : S → ConfigL2 μ (n + 1)) :
     Integrable (totalDensity ψ) μ :=
@@ -116,10 +159,11 @@ private lemma section_norm {f : (Fin n → X) → ℂ} (hf : MemLp f 2 (configMe
   exact integral_congr_ae (hf.coeFn_toLp.mono fun _ h => congrArg (fun z : ℂ => ‖z‖ ^ 2) h)
 
 lemma sqrt_totalDensity_mem (ψ : S → ConfigL2 μ (n + 1)) :
-    MemLp (fun x => √(totalDensity ψ x)) 2 μ :=
-  (memLp_two_iff_integrable_sq (Real.continuous_sqrt.comp_aestronglyMeasurable
-    (integrable_totalDensity ψ).1)).2 (by
-      simpa only [Real.sq_sqrt (totalDensity_nonneg ψ _)] using integrable_totalDensity ψ)
+    MemLp (fun x => √(totalDensity ψ x)) 2 μ := by
+  have h := (memLp_one_iff_integrable.mpr (integrable_totalDensity ψ)).sqrt_of_nonneg
+    (ae_of_all _ (totalDensity_nonneg ψ))
+  norm_num [div_eq_mul_inv] at h
+  exact h
 
 variable [AddCommGroup X] [MeasurableAdd₂ X] [μ.IsAddLeftInvariant]
 

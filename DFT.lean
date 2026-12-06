@@ -6,6 +6,9 @@ import DFT.Continuum.General.Lieb
 import DFT.Continuum.General.VRep
 import DFT.Continuum.General.Weizsaecker
 import DFT.Continuum.HEG.ExchangeGradient.Yukawa
+import DFT.Continuum.HEG.KineticGradient
+import DFT.Continuum.HEG.KineticResponse
+import DFT.Continuum.HEG.Lindhard
 import DFT.Continuum.Line.GroundState.Applications.GirardeauTrace
 import DFT.Continuum.Line.GroundState.Applications.HardCoreW
 import DFT.Continuum.Line.GroundState.Applications.LiebMattisTotalW

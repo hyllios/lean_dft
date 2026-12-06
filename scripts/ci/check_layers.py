@@ -14,6 +14,8 @@ from pathlib import Path
 LIBS = ['ForMathlib', 'QM', 'DFT']
 # Unreviewed PhyslibAlpha modules that may be imported, each by Miguel's explicit approval.
 PHYSLIB_ALPHA_ALLOWED = {
+    # Sphere Fourier transform for the shell-overlap theorem (approved 2026-12-06).
+    'PhyslibAlpha.Mathematics.Geometry.Sphere.Fourier',
     # The essential spectrum via singular sequences, for the HVZ theorem (approved 2026-12-01).
     'PhyslibAlpha.ProbabilisticTheory.HilbertSpace.Unbounded.EssentialSpectrum.Defs',
 }

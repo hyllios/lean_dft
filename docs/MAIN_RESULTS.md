@@ -138,6 +138,31 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.General.Scaling.correlation_one` | [DFT/Continuum/General/CoordinateScaling.lean](../DFT/Continuum/General/CoordinateScaling.lean) |
 | `DFT.Continuum.General.hoffmannOstenhof` | [DFT/Continuum/General/Weizsaecker.lean](../DFT/Continuum/General/Weizsaecker.lean) |
 
+## Electron-gas response, spin densities and localization
+
+| Declaration | Source file |
+|---|---|
+| `EuclideanSpace.RadialMoment.transverse_integral` | [ForMathlib/Analysis/RadialMoment.lean](../ForMathlib/Analysis/RadialMoment.lean) |
+| `MeasureTheory.Sobolev.memLp_six_of_dense_core` | [ForMathlib/Analysis/Sobolev/DenseCore.lean](../ForMathlib/Analysis/Sobolev/DenseCore.lean) |
+| `MeasureTheory.exponential_current_integrable` | [ForMathlib/MeasureTheory/Function/WeightedDensity.lean](../ForMathlib/MeasureTheory/Function/WeightedDensity.lean) |
+| `Real.NewtonPotential.weightedBackgroundLoss_bound` | [ForMathlib/Analysis/NewtonPotential.lean](../ForMathlib/Analysis/NewtonPotential.lean) |
+| `DFT.Continuum.HEG.KineticGradient.legendreFourth_eq` | [DFT/Continuum/HEG/KineticGradient.lean](../DFT/Continuum/HEG/KineticGradient.lean) |
+| `DFT.Continuum.HEG.LinearResponse.lindhard_multiplier_bound` | [DFT/Continuum/HEG/Lindhard.lean](../DFT/Continuum/HEG/Lindhard.lean) |
+| `DFT.Continuum.HEG.LinearResponse.endpoint_bound` | [DFT/Continuum/HEG/KineticResponse.lean](../DFT/Continuum/HEG/KineticResponse.lean) |
+| `DFT.Continuum.HEG.LinearResponse.uniformResponse_iff` | [DFT/Continuum/HEG/KineticResponse.lean](../DFT/Continuum/HEG/KineticResponse.lean) |
+| `QM.Finite.SpinDensity.rankOne_variation_energy` | [QM/Finite/SpinDensity.lean](../QM/Finite/SpinDensity.lean) |
+| `QM.Finite.SpinDensity.rotating_envelope_sharp` | [QM/Finite/SpinDensity.lean](../QM/Finite/SpinDensity.lean) |
+| `QM.Spin.Pauli.field_norm_sq` | [QM/Spin/Pauli.lean](../QM/Spin/Pauli.lean) |
+| `QM.ManyBody.sphereAreaMeasure_conv` | [QM/ManyBody/ShellOverlap.lean](../QM/ManyBody/ShellOverlap.lean) |
+| `QM.ManyBody.Marginal.totalDensity_pos_ae` | [QM/ManyBody/Marginal.lean](../QM/ManyBody/Marginal.lean) |
+| `QM.ManyBody.Sampling.integral_pairSum` | [QM/ManyBody/Sampling.lean](../QM/ManyBody/Sampling.lean) |
+| `QM.ManyBody.Localization.kinetic_sum_bound` | [QM/ManyBody/Localization/Geometry.lean](../QM/ManyBody/Localization/Geometry.lean) |
+| `QM.ManyBody.Localization.sum_reduced_kinetic` | [QM/ManyBody/Localization/RadialOrbital.lean](../QM/ManyBody/Localization/RadialOrbital.lean) |
+| `QM.ManyBody.Localization.orbital_potential_eq_point` | [QM/ManyBody/Localization/RadialOrbital.lean](../QM/ManyBody/Localization/RadialOrbital.lean) |
+| `QM.Schrodinger.Kato.integral_hydrogenDensity_div_dist` | [QM/Schrodinger/Kato/HydrogenCusp.lean](../QM/Schrodinger/Kato/HydrogenCusp.lean) |
+| `QM.Schrodinger.Kato.integral_hydrogenDensity_exp` | [QM/Schrodinger/Kato/HydrogenCusp.lean](../QM/Schrodinger/Kato/HydrogenCusp.lean) |
+| `DFT.Scope.Fp_eq_Fe_iff_recovery` | [DFT/Scope/Functionals.lean](../DFT/Scope/Functionals.lean) |
+
 ## Semiclassical exchange
 
 | Declaration | Source file |

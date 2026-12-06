@@ -18,7 +18,7 @@ ForMathlib  ←  QM  ←  DFT
 | `DFT` | Density-functional theory: `DFT/Lattice`, `DFT/Scope`, `DFT/Continuum`. | all of the above | — |
 
 `PhyslibAlpha` (unreviewed) must not be imported, except the modules Miguel approved, listed in
-`PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py` (currently only `EssentialSpectrum.Defs`, for HVZ). The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
+`PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py` (`EssentialSpectrum.Defs` for HVZ and `Geometry.Sphere.Fourier` for momentum-shell overlap). The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
 module of their library; they are maintained with `lake exe mk_all` and checked in CI.
 
 Code moved into `ForMathlib`/`QM` from `DFT` takes the namespace of the object it is about (Mathlib's where one
@@ -68,10 +68,12 @@ of Mathlib or Physlib keep the object's namespace (dot notation), e.g. `LinearPM
 1. `QM/Basic.lean`: re-export of Physlib's basic quantum mechanics.
 2. `AngularMomentum`: su(2) ladders, coupling, Clebsch–Gordan, 3j/6j/9j, Biedenharn–Elliott, orbital angular momentum.
 3. `Spin` (imports `AngularMomentum`): the spin algebra of `N` spin-½ particles.
+   `PauliMatrices` supplies the Cartesian observables used by finite qubit states, local Pauli action and DFT scopes.
 4. `Finite` (imports `Basic`): finite-dimensional states and observables, ground states, evolution, the adiabatic theorem, Schmidt;
    Gibbs states, the KMS condition and the Gibbs variational principle for any Hermitian matrix (`Gibbs` → `KMS` →
    `GibbsVariational`).
 5. `ManyBody`: configurations, Fock space, Slater determinants, quasi-free states and Wick, RDMs, Hartree–Fock, spin-½ fermions.
+   `ManyBody/Localization` treats nearest-neighbour balls, Dirichlet trials and their Coulomb costs.
    `ManyBody/Klyachko`: Borland–Dennis and the generalized Pauli constraints. `ManyBody/Torus` (namespace
    `QM.ManyBody.Torus`): `N`-body states and operators on the torus in momentum space; `Position` (position-space
    densities, currents and solutions), `OneParticle` (the one-particle model) and `Ring` (gauge transformations and
@@ -128,7 +130,8 @@ Within a domain the first folder identifies the physical problem. The interval t
 The time-dependent torus theory has two observables, `Torus/TimeDependent/Density`
 and `Torus/TimeDependent/Current/Ring`. Domain-independent Hohenberg–Kohn, Lieb-functional and
 v-representability results live in `General` (namespace `DFT.Continuum.General`). Its `FromLattice` module
-imports `DFT/Lattice`.
+imports `DFT/Lattice`. The homogeneous electron gas lives in `HEG`, with kinetic gradient
+coefficients, the sharp static Lindhard response and screened exchange.
 
 The public Lean namespaces follow the physical problem. For example:
 

@@ -17,6 +17,10 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 Surface area of the unit 2-sphere in `EuclideanSpace ℝ (Fin 3)` under `volume.toSphere` and
 Gaussian-polar evaluation of the highest-weight sphere integral `∫_{S²} (x² + y²)^l dσ`.
 
+The radial integral formula is shared by the localization and hydrogenic calculations
+adapted from Mihály A. Csirik's [jellium_ueg](https://github.com/xyzw/jellium_ueg)
+and [pf_ucp](https://github.com/xyzw/pf_ucp).
+
 ## Main results
 
 * `ForMathlib.toSphere_univ_euclidean_fin_three`: `σ(S²) = 4π`.
@@ -41,6 +45,15 @@ theorem toSphere_univ_euclidean_fin_three :
   rw [← ENNReal.ofReal_natCast 3, ← ENNReal.ofReal_mul (by positivity)]
   congr 1
   ring
+
+/-- The polar integral of a radial weight on three-dimensional Euclidean space. -/
+theorem integral_radial_fin_three (f : ℝ → ℝ) :
+    (∫ x : EuclideanSpace ℝ (Fin 3), f ‖x‖) = 4 * π * ∫ r in Ioi (0 : ℝ), r ^ 2 * f r := by
+  rw [integral_fun_norm_addHaar volume f]
+  simp only [nsmul_eq_mul, smul_eq_mul]
+  rw [← mul_assoc, ← Measure.toSphere_real_apply_univ, Measure.real,
+    toSphere_univ_euclidean_fin_three, ENNReal.toReal_ofReal (by positivity : 0 ≤ 4 * π)]
+  simp
 
 /-- The radial Gaussian moment `∫_{0}^∞ r^k e^{-r²} dr = Γ((k + 1)/2) / 2`. -/
 theorem integral_Ioi_pow_mul_exp_neg_sq (k : ℕ) :

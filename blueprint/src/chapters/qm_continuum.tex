@@ -152,3 +152,38 @@ respect to the Laplacian, and the Kato--Rellich theorem.
   Theorem~\ref{thm:kinetic-esa} give essential self-adjointness and the domain $H^2$; the lower bound
   $-\frac{\kappa^2}4$ follows as for hydrogen.
 \end{proof}
+
+\begin{theorem}[Angular moment of the transverse projector]
+\label{thm:radial-projector}
+\lean{EuclideanSpace.RadialMoment.transverse_integral}\leanok
+For an integrable radial weight in three dimensions the transverse
+projector integrates to $2/3$ times the radial mass times the identity.
+\end{theorem}
+\begin{proof}\leanok
+Reflections cancel off-diagonal moments, permutations identify diagonal
+moments and their sum is the radial mass.
+\end{proof}
+
+\begin{theorem}[Sobolev control from a dense form core]
+\label{thm:sobolev-dense-core}
+\lean{MeasureTheory.Sobolev.memLp_six_of_dense_core}\leanok
+For a Hilbert-valued $L^2(\mathbb R^3)$ form domain with continuous inclusion,
+a dense core with compactly supported $C^1$ representatives and uniform
+$L^2$ derivative control by the form norm gives $L^6$ membership on the domain.
+\end{theorem}
+\begin{proof}\leanok
+Apply the smooth Sobolev inequality on the core and use lower semicontinuity
+of the $L^6$ norm under convergence in measure.
+\end{proof}
+
+\begin{theorem}[Exponential moments of a density-weighted field]
+\label{thm:density-weighted-field}
+\lean{MeasureTheory.exponential_current_integrable}\leanok
+If a nonnegative $L^3$ density has an exponential moment of order $\alpha\ge0$,
+its product with an $L^3+L^\infty$ vector field is integrable with
+exponential weight of order $\alpha/2$.
+\end{theorem}
+\begin{proof}\leanok
+Apply H\"older to the square roots of the weighted and unweighted densities.
+The resulting half-weighted density belongs to $L^{3/2}\cap L^1$.
+\end{proof}

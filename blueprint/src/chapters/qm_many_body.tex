@@ -1682,3 +1682,61 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   is nonnegative. Fock minimality makes the coefficient for any other admissible
   direction $Q-D_*$ at least as large.
 \end{proof}
+
+\section{Spinor marginals and local Pauli observables}
+
+\begin{theorem}[Spinor variations, Pauli contraction and positive marginals]
+\label{thm:spinor-variation-marginal}
+\lean{QM.Finite.SpinDensity.spinDensity_bloch,QM.Finite.SpinDensity.transverseMagnetization_rotate,
+QM.Finite.SpinDensity.rankOne_variation_energy,QM.Finite.SpinDensity.rotating_envelope_sharp,
+QM.Spin.Pauli.sigmaFamily_eq_pauliAxis,QM.Spin.Pauli.field_norm_sq,
+QM.ManyBody.Marginal.totalDensity_pos_ae}\leanok
+For a unit two-component spinor $z$, write $c=\langle z,w\rangle$.
+The squared Hilbert--Schmidt norm of the rank-one square-root variation is
+$2\|w\|^2-(\Re c)^2-2(\Im c)^2$. Rotating planar spinors with a
+normalized envelope give sharpness of the factor two. Acting on any one
+electron spin with $b\cdot\sigma$ gives squared norm $|b|^2\|u\|^2$,
+including for Hilbert-space-valued spin amplitudes.
+
+For a finite spin family on a product configuration space, if at least
+one component is nonzero at almost every configuration, then the
+spin-summed one-particle density is positive almost everywhere, provided
+the spectator product measure is nonzero.
+\end{theorem}
+\begin{proof}\leanok
+Expand the rank-one variation and use a real rotating spinor to separate
+radial and angular velocities. The Pauli contraction is symmetric and its
+square is $|b|^2 I$. For density positivity, Fubini transfers positivity
+of the squared joint spinor norm to almost every section.
+\end{proof}
+
+\section{Trial orbitals around sampled centers}
+
+\begin{theorem}[Nearest-neighbour localization and radial electrostatics]
+\label{thm:nearest-neighbour-trials}
+\lean{QM.ManyBody.Sampling.integral_pairSum,QM.ManyBody.Sampling.ae_injective,
+QM.ManyBody.Localization.kinetic_sum_bound,QM.ManyBody.Localization.sum_reduced_kinetic,
+QM.ManyBody.Localization.kernel_integral,QM.ManyBody.Localization.orbital_potential_eq_point,
+QM.ManyBody.Localization.orbital_weightedBackgroundLoss_bound,
+Real.NewtonPotential.weightedBackgroundLoss_bound}\leanok
+Give each of $N$ distinct centers a ball of radius $r_i$ equal to half its
+nearest-neighbour distance capped at one before halving. A lone center
+has radius $1/2$. The open balls are disjoint, and the sum of the reduced
+Dirichlet orbital kinetic energies $\sum_i\pi^2/r_i^2$ is at most
+$4\pi^2N+4\pi^2\sum_{i\ne j,\ d_{ij}\le1}d_{ij}^{-2}$.
+The pair kernel $8\pi^2 |x|^{-2}\mathbf 1_{|x|\le1}$ has mass $32\pi^3$.
+For independent centers with a common law, the expected half-sum of an
+integrable pair kernel is $N(N-1)/2$ times its two-center mean. An atomless
+law gives distinct centers almost surely. Each normalized radial trial has
+reduced Newton potential $1/t$ outside its ball. Inside a ball of radius
+$r$, the integrated loss against a uniform background of density $\rho$ is at
+most $2\pi\rho r^2$, also with any angular weight between zero and one.
+\end{theorem}
+\begin{proof}\leanok
+The capped distance is the minimum of a finite nonempty set. Its inverse
+square is bounded by the sum of the short-range costs plus one. The reduced
+sine orbital on $[0,r_i]$ has unit mass and derivative energy
+$\pi^2/r_i^2$. Polar integration gives the kernel mass. In the reduced
+Newton kernel $1/\max(t,s)$ all supported radii $s$ satisfy $s\le t$
+outside the ball.
+\end{proof}

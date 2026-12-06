@@ -72,6 +72,7 @@ import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.LogDet
 import ForMathlib.Analysis.Matrix.RealGram
 import ForMathlib.Analysis.Matrix.Spectrum
+import ForMathlib.Analysis.NewtonPotential
 import ForMathlib.Analysis.Normed.AbelSummation
 import ForMathlib.Analysis.Normed.FiniteSchur
 import ForMathlib.Analysis.Normed.Lp.Derivative
@@ -96,10 +97,13 @@ import ForMathlib.Analysis.ODE.UnitaryDuhamel
 import ForMathlib.Analysis.ODE.ZeroIntegralEnergy
 import ForMathlib.Analysis.PoissonKernel
 import ForMathlib.Analysis.RadialLaplacian
+import ForMathlib.Analysis.RadialMoment
+import ForMathlib.Analysis.ShellConvolution
 import ForMathlib.Analysis.Sobolev.BesselRegularity
 import ForMathlib.Analysis.Sobolev.ContinuousWeakGrad
 import ForMathlib.Analysis.Sobolev.CubeChamber
 import ForMathlib.Analysis.Sobolev.CubeTrace
+import ForMathlib.Analysis.Sobolev.DenseCore
 import ForMathlib.Analysis.Sobolev.Dilation
 import ForMathlib.Analysis.Sobolev.Translation
 import ForMathlib.Analysis.Sobolev.Weak
@@ -143,6 +147,7 @@ import ForMathlib.LinearAlgebra.Matrix.Jacobi
 import ForMathlib.LinearAlgebra.Matrix.SturmRecurrence
 import ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix
 import ForMathlib.MeasureTheory.Function.L1Space
+import ForMathlib.MeasureTheory.Function.WeightedDensity
 import ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts
 import ForMathlib.MeasureTheory.Integral.MeanInequalities
 import ForMathlib.MeasureTheory.UnitCube

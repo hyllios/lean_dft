@@ -9,10 +9,13 @@ import DFT.Scope.Ranges
 /-!
 # The constrained-search functionals of a scope
 
+`Fp_eq_Fe_iff_recovery` adapts the fixed-density recovery argument from
+Mihály A. Csirik's [qedft_pf_pub](https://github.com/xyzw/qedft_pf_pub) to finite scopes.
+
 * `Fp_eq_top`, `Fe_eq_top`: `⊤` off the ranges; `Fp_attained`, `Fe_attained`: on the ranges the
   infima are minima.
 * `lowerSemicontinuous_Fp`, `lowerSemicontinuous_Fe`.
-* `Fe_le_Fp`.
+* `Fe_le_Fp` and `Fp_eq_Fe_iff_recovery`: comparison and pure recovery at fixed density.
 * `E_eq_iInf_Fp`, `E_eq_iInf_Fe`: `E(v) = inf_ρ (F(ρ) + ρ·v)` for both functionals.
 * `convexOn_Fe`: `F_e` is convex on `B_e`.
 * `le_Fe_of_convexOn`: every convex function below `F_p` on `B_p` is below `F_e` on `B_e`, so
@@ -71,9 +74,29 @@ lemma Fe_le {Γ : Matrix d d 𝕜} (hΓ : Γ ∈ densMats) : S.Fe (S.dens Γ) �
 
 omit [Fintype m] in
 theorem Fe_le_Fp (ρ : m → ℝ) : S.Fe ρ ≤ S.Fp ρ := by
-  refine le_iInf₂ fun ψ hψ => ?_
-  have h := S.Fe_le (pure_mem_densMats hψ.1)
-  rwa [S.dens_pure, hψ.2, trv_pure] at h
+  apply iInf_fiber_le_of_recovery
+  intro ψ hψ ε hε
+  exact ⟨vecMulVec ψ (star ψ), pure_mem_densMats hψ, S.dens_pure ψ, by rw [trv_pure]; linarith⟩
+
+omit [Fintype m] in
+/-- Equality of pure and ensemble constrained searches is equivalent to pure-state
+recovery at fixed density with arbitrarily small energy excess. -/
+theorem Fp_eq_Fe_iff_recovery : S.Fp = S.Fe ↔
+    ∀ Γ ∈ densMats, ∀ ε : ℝ, 0 < ε → ∃ ψ ∈ unitVecs,
+      S.densPure ψ = S.dens Γ ∧ expv S.H0 ψ ≤ trv S.H0 Γ + ε := by
+  constructor
+  · intro h Γ hΓ ε hε
+    have hle := S.Fe_le hΓ
+    rw [← h] at hle
+    have hρ : S.dens Γ ∈ S.Bp := by
+      by_contra hn
+      exact (EReal.coe_lt_top _).not_ge ((S.Fp_eq_top hn) ▸ hle)
+    obtain ⟨ψ, hψ, hd, he⟩ := S.Fp_attained hρ
+    rw [he, EReal.coe_le_coe_iff] at hle
+    exact ⟨ψ, hψ, hd, by linarith⟩
+  · intro h
+    funext ρ
+    exact le_antisymm (iInf_fiber_le_of_recovery h ρ) (S.Fe_le_Fp ρ)
 
 omit [Fintype m] in
 /-- On `B_e`, `F_e` is real: its real part is below `tr(H₀ Γ)` for every `Γ` with density `ρ`. -/

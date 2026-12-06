@@ -383,3 +383,16 @@ The real-observable criterion below is Corollary~7 of Penz and van~Leeuwen,
   has density $1/6$ at every site, so the real-observable criterion gives
   the stated exclusion.
 \end{proof}
+
+\begin{theorem}[Recovery at fixed density]
+\label{thm:scope-pure-recovery}
+\lean{iInf_fiber_le_of_recovery,DFT.Scope.Fp_eq_Fe_iff_recovery}\leanok
+For a finite-dimensional scope, $F_p=F_e$ exactly when every ensemble state
+admits, for each $\varepsilon>0$, a pure state of the same density with
+internal energy at most the ensemble internal energy plus $\varepsilon$.
+\end{theorem}
+\begin{proof}\leanok
+Recovery orders the two fiber infima. For the converse use attainment of
+the pure minimum at every pure-representable density and the value $+\infty$
+off the pure range.
+\end{proof}

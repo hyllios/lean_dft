@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-155 modules, 29013 lines.
+160 modules, 29851 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -36,9 +36,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Hardy` | 533 | Hardy's inequality |
 | `ForMathlib.Analysis.LaplacianCalculus` | 322 | Calculus rules for the Laplacian |
 | `ForMathlib.Analysis.LocalCompact` | 196 | Convolution with an integrable kernel, then localisation, is compact |
+| `ForMathlib.Analysis.NewtonPotential` | 256 | Newton’s radial potential and the loss from smearing a point charge |
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 | `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
-| `ForMathlib.Analysis.SphereIntegral` | 277 | Integrals on the unit 2-sphere in `ℝ³` |
+| `ForMathlib.Analysis.RadialMoment` | 141 | Second angular moments of radial weights in three dimensions |
+| `ForMathlib.Analysis.ShellConvolution` | 188 | Convolution of surface measures in three dimensions |
+| `ForMathlib.Analysis.SphereIntegral` | 290 | Integrals on the unit 2-sphere in `ℝ³` |
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
 | `ForMathlib.Analysis.SphericalAvgIntegral` | 201 | Spherical averages of parametric integrals |
 | `ForMathlib.Analysis.SphericalLaplacian` | 489 | The Laplacian commutes with spherical averages |
@@ -178,6 +181,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Sobolev.ContinuousWeakGrad` | 166 | A continuous function with a continuous weak derivative is `C¹` |
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
 | `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
+| `ForMathlib.Analysis.Sobolev.DenseCore` | 88 | Hilbert-valued Sobolev embedding on a dense form core in three dimensions |
 | `ForMathlib.Analysis.Sobolev.Dilation` | 100 | Dilations of square-integrable functions and their weak derivatives |
 | `ForMathlib.Analysis.Sobolev.Translation` | 203 | Weak directional derivatives and translations in L² |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
@@ -264,6 +268,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.MeasureTheory.Function.L1Space` | 76 | Limits of `L¹`-Cauchy sequences of functions |
+| `ForMathlib.MeasureTheory.Function.WeightedDensity` | 134 | Weighted density interpolation |
 
 ### `ForMathlib/MeasureTheory/Integral/`
 
@@ -305,11 +310,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
-| `ForMathlib.Topology.Semicontinuity.FiberInf` | 70 | Infima over the fibres of a continuous map on a compact set |
+| `ForMathlib.Topology.Semicontinuity.FiberInf` | 88 | Infima over the fibres of a continuous map on a compact set |
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-285 modules, 69302 lines.
+293 modules, 70571 lines.
 
 ### `QM/`
 
@@ -365,9 +370,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.MatsubaraCoupling` | 575 | Small-coupling expansion of the Matsubara Green's function |
 | `QM.Finite.Peierls` | 119 | Peierls phases on a finite lattice |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
-| `QM.Finite.Qubit` | 172 | A qubit |
+| `QM.Finite.Qubit` | 169 | A qubit |
 | `QM.Finite.Riesz` | 365 | Smooth eigenprojections |
 | `QM.Finite.Schmidt` | 307 | The Schmidt decomposition |
+| `QM.Finite.SpinDensity` | 241 | Spin densities, axial rotations and the rank-one Fisher bound |
 | `QM.Finite.States` | 163 | States and observables: Physlib and QuantumInfo |
 | `QM.Finite.ThermalSpectrum` | 72 | Thermal correlations in an energy eigenbasis |
 
@@ -498,7 +504,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.HartreeFockAufbau` | 436 | No unfilled shells in Hartree–Fock theory |
 | `QM.ManyBody.HomogeneousInteraction` | 92 | Degree minus one pair interactions |
 | `QM.ManyBody.Koopmans` | 65 | Koopmans' theorem for frozen Hartree–Fock orbitals |
-| `QM.ManyBody.Marginal` | 184 | Kinetic estimates for a sum of particle marginals |
+| `QM.ManyBody.Marginal` | 228 | Kinetic estimates for a sum of particle marginals |
 | `QM.ManyBody.ModeRotation` | 505 | Mode rotations |
 | `QM.ManyBody.NaturalOrbitals` | 140 | Natural orbitals |
 | `QM.ManyBody.Number` | 109 | The number operator |
@@ -511,7 +517,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.QuasiFreeNumber` | 206 | Particle-number fluctuations in mixed quasi-free states |
 | `QM.ManyBody.RDM` | 260 | Reduced density matrices on the Fock space |
 | `QM.ManyBody.RDM2` | 322 | The two-body reduced density matrix |
+| `QM.ManyBody.Sampling` | 187 | Independent sampling of one- and two-particle energies |
 | `QM.ManyBody.SeparatedConfigurations` | 97 | Pure-state realization on separated configurations |
+| `QM.ManyBody.ShellOverlap` | 44 | Overlap of two spherical momentum shells |
 | `QM.ManyBody.Slater` | 84 | Slater determinants in first quantisation |
 | `QM.ManyBody.Spin` | 315 | Spin-1/2 fermions on `M` sites |
 | `QM.ManyBody.Symmetrizer` | 291 | The symmetrizer and the antisymmetrizer |
@@ -565,6 +573,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.Marshall` | 111 | Marshall sign rule for the bipartite spin-half Heisenberg antiferromagnet |
 | `QM.ManyBody.Lattice.MarshallGround` | 185 | Real ground vectors of sign-transformed Hamiltonians |
 | `QM.ManyBody.Lattice.SpinExchange` | 102 | Spin exchanges at fixed magnetization |
+
+### `QM/ManyBody/Localization/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Localization.Geometry` | 179 | Localization in disjoint nearest-neighbour balls |
+| `QM.ManyBody.Localization.Kernel` | 107 | The truncated inverse-square localization kernel in three dimensions |
+| `QM.ManyBody.Localization.RadialOrbital` | 178 | Radial Dirichlet trials for Coulomb localization |
 
 ### `QM/ManyBody/Response/`
 
@@ -717,7 +733,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Kato.DensityMarginal` | 153 | The one-electron density is the marginal of `\|ψ̃\|²` |
 | `QM.Schrodinger.Kato.Gauge` | 782 | The weak gauge equation (K2.2) |
 | `QM.Schrodinger.Kato.GaugeGradient` | 555 | Weak gradient of the Jastrow-gauged eigenfunction |
-| `QM.Schrodinger.Kato.HydrogenCusp` | 270 | Kato's cusp condition for hydrogen-like atoms |
+| `QM.Schrodinger.Kato.HydrogenCusp` | 309 | Kato's cusp condition for hydrogen-like atoms |
 | `QM.Schrodinger.Kato.JastrowCut` | 655 | The cut-off Jastrow factor (K1) |
 | `QM.Schrodinger.Kato.Local` | 153 | The uniform local estimate for the gauged eigenfunction (K6.0) |
 | `QM.Schrodinger.Kato.Regularity` | 273 | Kato regularity: the operator side (K2, K3.3) |
@@ -730,10 +746,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.Spin.Algebra` | 399 | The spin algebra of `N` spin-½ particles |
 | `QM.Spin.ClebschGordan` | 225 | Clebsch–Gordan for two and three spins |
+| `QM.Spin.Pauli` | 214 | Single-electron Pauli action on finite spin configurations |
+| `QM.Spin.PauliMatrices` | 39 | Pauli observables |
 
 ## `DFT`: density-functional theory
 
-563 modules, 113108 lines.
+566 modules, 114013 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -751,6 +769,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
 | `DFT.Continuum.General.Weizsaecker` | 83 | The Euclidean Hoffmann–Ostenhof inequality |
+
+### `DFT/Continuum/HEG/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.HEG.KineticGradient` | 214 | Thomas–Fermi, von Weizsäcker and Hodges kinetic coefficients |
+| `DFT.Continuum.HEG.KineticResponse` | 395 | Sharp Sobolev threshold for kinetic linear response |
+| `DFT.Continuum.HEG.Lindhard` | 273 | Static three-dimensional Lindhard function |
 
 ### `DFT/Continuum/HEG/ExchangeGradient/`
 
@@ -1572,7 +1598,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Degeneracy` | 172 | Pure-state representability in a degenerate ground space |
 | `DFT.Scope.Duality` | 118 | Lieb duality for a scope |
 | `DFT.Scope.Eigenstates` | 206 | Representability by eigenstates (stage 2) |
-| `DFT.Scope.Functionals` | 153 | The constrained-search functionals of a scope |
+| `DFT.Scope.Functionals` | 176 | The constrained-search functionals of a scope |
 | `DFT.Scope.HK` | 154 | Critical states and the Hohenberg–Kohn theorems for a scope |
 | `DFT.Scope.MomentMap` | 123 | The density of a Lie-algebra scope as a moment map |
 | `DFT.Scope.Purification` | 133 | Purification of the ensemble functional (stage 3) |
@@ -1583,4 +1609,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 211423 lines of Lean.
+Total: 214435 lines of Lean.

@@ -1,6 +1,30 @@
 \chapter{Semiclassical exchange}
 \label{chap:exchange-gradient}
 
+\section{Overlap of spherical momentum shells}
+
+\begin{theorem}[Convolution of two surface-area measures]
+  \label{thm:momentum-shell-overlap}
+  \lean{MeasureTheory.sphereAreaMeasure,MeasureTheory.shellOverlapWeight,MeasureTheory.sphereAreaMeasure_conv_of_fourier,QM.ManyBody.sphereAreaMeasure_conv}\leanok
+  Let $\sigma_R$ denote ordinary surface area on the sphere of radius $R>0$ in
+  $\mathbb R^3$, with total mass $4\pi R^2$. For $S>0$, the convolution
+  $\sigma_R * \sigma_S$ has Lebesgue density
+  \[
+    x\longmapsto
+    \mathbf 1_{\{|R-S|<|x|<R+S\}}\,\frac{2\pi RS}{|x|},
+  \]
+  with value zero at the origin and at tangency.
+\end{theorem}
+\begin{proof}\leanok
+  Write $a=|k|>0$. The Fourier transform of $\sigma_R$ is
+  $4\pi R\sin(Ra)/a$. Polar integration gives the transform of the proposed
+  density as $8\pi^2RS/a$ times the integral of $\sin(ra)$ from $|R-S|$ to
+  $R+S$. Evaluating the integral gives the product of the two sphere
+  transforms. The density is integrable even for $R=S$, since its radial mass
+  element is proportional to $r\,dr$. Continuity gives equality of the
+  transforms at zero, and uniqueness for finite measures gives the result.
+\end{proof}
+
 \section{Weak screening after the long-wavelength limit}
 
 Write $a=\kappa/k_F>0$ for the dimensionless Yukawa screening wave number.
@@ -33,4 +57,41 @@ polarization integrals is a separate step.
   \]
   Both terms tend to zero as $x\downarrow0$. The rational term tends to
   $40/48$, so the limit is $(2/27)(2-40/48)=7/81$.
+\end{proof}
+
+\section{Kinetic gradient coefficients and the Lindhard response}
+
+\begin{theorem}[Local kinetic coefficients and uniform linear response]
+\label{thm:heg-kinetic-response}
+\lean{DFT.Continuum.HEG.KineticGradient.legendreZero_eq,
+DFT.Continuum.HEG.KineticGradient.legendreSecond_eq,
+DFT.Continuum.HEG.KineticGradient.legendreFourth_eq,
+DFT.Continuum.HEG.LinearResponse.lindhard_sixth_coefficient,
+DFT.Continuum.HEG.LinearResponse.lindhard_multiplier_bound,
+DFT.Continuum.HEG.LinearResponse.endpoint_bound,
+DFT.Continuum.HEG.LinearResponse.necessary_exponent,
+DFT.Continuum.HEG.LinearResponse.uniformResponse_iff}\leanok
+In the spinless $-\Delta$ convention put $c_{\rm TF}=\tfrac35(6\pi^2)^{2/3}$,
+$X=\Delta\rho/\rho$ and $Y=|\nabla\rho|^2/\rho^2$. At positive density
+the local Legendre coefficients of orders zero, two and four are
+$c_{\rm TF}\rho^{5/3}$, $\rho Y/36$ and
+$\rho^{1/3}(X^2-9XY/8+Y^2/3)/(450c_{\rm TF})$.
+
+Write $L$ for the static three-dimensional Lindhard function normalized by
+$L(0)=1$, and $P(z)=1+z^2/3+8z^4/45$. For $z\ge0$,
+$|L(z)^{-1}-P(z)|\le256\min(z^6,z^4)$. On the unit three-torus at
+positive background density and $0<\theta<1/2$, the corresponding
+quadratic response forms differ by at most $C h^6 R^2$ on the
+continuous $H^{3-\theta}$ ball of radius $R$, for every $h>0$.
+A uniform $O(h^6)$ estimate even on smooth members of every $H^s$ ball
+holds if and only if $s\ge3-\theta$.
+\end{theorem}
+\begin{proof}\leanok
+Differentiate the free pressure at the Fermi potential and collect the
+local Legendre coefficients. For linear response, the logarithm series
+gives the sixth-order coefficient $104/945$ at the origin. A large-argument
+lower bound controls inversion beyond the Fermi threshold. Interpolating
+the two remainder powers gives the Bessel weight of order $3-\theta$.
+An axial cosine has only two opposite Fourier modes. Choosing $h$ so these
+modes sample $z=1$ detects the nonzero remainder $22/45$.
 \end{proof}
