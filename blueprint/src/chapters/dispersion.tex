@@ -1,0 +1,102 @@
+\chapter{Dispersion between extended bodies}
+\label{chap:dispersion}
+
+The pairwise-additive London interaction $-C_6/r^6$, integrated over a line or a plane at distance
+$D$, gives the geometric powers $D^{-5}$ and $D^{-4}$ of the insulating rows of the Dobson table
+(roadmap item M7).
+
+\begin{theorem}[The $r^{-6}$ kernel on a line]
+  \label{thm:london_line}
+  \lean{LondonKernel.lineAntideriv, LondonKernel.hasDerivAt_lineAntideriv,
+    LondonKernel.integrable_inv_sq_add_sq_pow_three,
+    LondonKernel.integral_inv_sq_add_sq_pow_three}
+  \leanok
+  For $D>0$, $\displaystyle\int_{\mathbb R}\frac{dx}{(x^2+D^2)^3}=\frac{3\pi}{8D^5}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\dfrac{x}{4D^2(x^2+D^2)^2}+\dfrac{3x}{8D^4(x^2+D^2)}+\dfrac{3}{8D^5}\arctan\dfrac{x}{D}$ is an
+  antiderivative. Its rational part vanishes at $\pm\infty$ and the arctangent tends to
+  $\pm\pi/2$. Integrability follows from the bound $D^{-6}(1+(x/D)^2)^{-1}$.
+\end{proof}
+
+\begin{theorem}[The $r^{-6}$ kernel on a plane]
+  \label{thm:london_plane}
+  \lean{LondonKernel.integral_Ioi_mul_inv_sq_add_sq_pow_three,
+    LondonKernel.integral_inv_sq_add_sq_add_sq_pow_three}
+  \leanok
+  For $D>0$, $\displaystyle\int_{\mathbb R^2}\frac{dx\,dy}{(x^2+y^2+D^2)^3}=\frac{\pi}{2D^4}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In polar coordinates the integral is $2\pi\int_0^\infty r\,(r^2+D^2)^{-3}\,dr$. The function
+  $-\tfrac14(r^2+D^2)^{-2}$ is an antiderivative of the nonnegative integrand, so the radial integral
+  is $1/(4D^4)$.
+\end{proof}
+
+\begin{definition}[Pairwise London energy of parallel wires and sheets]
+  \label{def:london_wires_sheets}
+  \lean{QM.Dispersion.londonPotential, QM.Dispersion.pt, QM.Dispersion.wireEnergyPerLength,
+    QM.Dispersion.sheetEnergyPerArea}
+  \leanok
+  Let $w(r)=-C_6/r^6$. For wires $\{(x,0,0)\}$ and $\{(x,D,0)\}$ with linear densities
+  $\lambda_1,\lambda_2$, the energy per length is
+  $\lambda_1\lambda_2\int_{\mathbb R}w\bigl(|(0,0,0)-(x,D,0)|\bigr)\,dx$. For sheets $\{(x,y,0)\}$
+  and $\{(x,y,D)\}$ with areal densities $\sigma_1,\sigma_2$, the energy per area is
+  $\sigma_1\sigma_2\int_{\mathbb R^2}w\bigl(|(0,0,0)-(x,y,D)|\bigr)\,dx\,dy$.
+\end{definition}
+
+\begin{lemma}[Independence of the base point]
+  \label{lem:london_base_point}
+  \lean{QM.Dispersion.dist_pt, QM.Dispersion.londonPotential_dist_pt,
+    QM.Dispersion.wireEnergyPerLength_eq_base, QM.Dispersion.sheetEnergyPerArea_eq_base}
+  \leanok
+  \uses{def:london_wires_sheets}
+  Replacing the origin by any point $(x_0,0,0)$ of the first wire, or $(x_0,y_0,0)$ of the first
+  sheet, leaves the energies unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translation invariance of Lebesgue measure.
+\end{proof}
+
+\begin{theorem}[Insulating wires and sheets]
+  \label{thm:london_wires_sheets}
+  \lean{QM.Dispersion.wireEnergyPerLength_eq, QM.Dispersion.sheetEnergyPerArea_eq}
+  \leanok
+  \uses{def:london_wires_sheets, thm:london_line, thm:london_plane}
+  For $D>0$ the wire energy per length is $-\tfrac{3\pi}{8}C_6\lambda_1\lambda_2D^{-5}$ and the
+  sheet energy per area is $-\tfrac{\pi}{2}C_6\sigma_1\sigma_2D^{-4}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The distance is $\sqrt{x^2+D^2}$, respectively $\sqrt{x^2+y^2+D^2}$; apply
+  Theorems~\ref{thm:london_line} and~\ref{thm:london_plane}.
+\end{proof}
+
+\section{The nonretarded Lifshitz integral}
+
+\begin{definition}[Trilogarithm]
+  \label{def:trilog}
+  \lean{Lifshitz.trilog}
+  \leanok
+  $\operatorname{Li}_3(a)=\sum_{n\ge1}a^n/n^3$ (statement pending approval).
+\end{definition}
+
+\begin{theorem}[Momentum integral of the nonretarded Lifshitz energy]
+  \label{thm:lifshitz_nonretarded}
+  \lean{Lifshitz.integral_Ioi_mul_exp_neg_mul, Lifshitz.integral_term, Lifshitz.integral_norm_term,
+    Lifshitz.integral_Ioi_mul_log_one_sub_mul_exp}
+  \leanok
+  \uses{def:trilog}
+  For $0\le a<1$ and $D>0$,
+  $\displaystyle\int_0^\infty q\log\bigl(1-a\,e^{-2qD}\bigr)\,dq=-\frac{\operatorname{Li}_3(a)}{4D^2}$
+  (statement pending approval).
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $q>0$, $q\log(1-ae^{-2qD})=-\sum_{n\ge1}\frac{a^n}{n}\,q\,e^{-2nDq}$, and
+  $\int_0^\infty q\,e^{-bq}\,dq=1/b^2$. The integrals of the absolute values of the terms are
+  $a^n/(4n^3D^2)\le a^n/(4D^2)$, which are summable because $a<1$, so the sum and the integral
+  can be interchanged.
+\end{proof}

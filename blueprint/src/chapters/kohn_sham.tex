@@ -321,6 +321,68 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   which is attained by a normalized ground-state projector.
 \end{proof}
 
+\subsection{Benchmark: the Hubbard dimer at zero site imbalance}
+
+\begin{theorem}[Ground state of the half-filled dimer]
+  \label{thm:hubD_ground}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.qf_hubD_ge, DFT.Lattice.Bridge.HubbardDimer.gsEnergy_hubD,
+    DFT.Lattice.Bridge.HubbardDimer.isGroundState_hubDGround,
+    DFT.Lattice.Bridge.HubbardDimer.dens_hubDGround}
+  \leanok
+  \uses{thm:exists_groundState}
+  Let $H$ be the Hubbard dimer with one up and one down electron, hopping $t\neq0$ and on-site
+  interaction $U\in\mathbb{R}$, in the configuration basis $(a,b)$ (up electron on $a$, down electron
+  on $b$), and let $c=\sqrt{U^2+16t^2}$. Then $E_0=(U-c)/2$ is the ground-state energy of $H$, and
+  the normalized state proportional to $((c-U)/2,\,2t,\,2t,\,(c-U)/2)$ is a ground state with one
+  electron on each site.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $E_0$ is the lower root of $E^2-UE-4t^2=0$, so $E_0\le\min(0,U)$. In the variables
+  $p=\varphi_0+\varphi_3$, $m=\varphi_0-\varphi_3$, $q=\varphi_1+\varphi_2$, $r=\varphi_1-\varphi_2$,
+  \[
+    \langle\varphi,H\varphi\rangle-E_0\|\varphi\|^2
+    =\tfrac12(U-E_0)m^2-\tfrac12E_0r^2+\tfrac12\bigl[(U-E_0)p^2-4tpq-E_0q^2\bigr],
+  \]
+  and the bracket is a nonnegative multiple of a square because its discriminant vanishes. The
+  explicit state is an eigenvector with eigenvalue $E_0$, and its norm is
+  $\bigl((c-U)^2/2+8t^2\bigr)/\bigl(c(c-U)\bigr)=1$.
+\end{proof}
+
+\begin{theorem}[Lieb's functional of the dimer at the symmetric density]
+  \label{thm:lieb_hubD_symmetric}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_symmetric}
+  \leanok
+  \uses{thm:lieb_duality, thm:hubD_ground}
+  For the half-filled Hubbard dimer with $t\neq0$, Lieb's functional at the density $(1,1)$ is
+  $F(1,1)=\bigl(U-\sqrt{U^2+16t^2}\bigr)/2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The ground state of Theorem~\ref{thm:hubD_ground} is a ground state of $H(0)$ with density
+  $(1,1)$; Lieb duality at $v=0$ gives $E(0)=F(1,1)$.
+\end{proof}
+
+\begin{theorem}[A certified value of the dimer functional]
+  \label{thm:lieb_hubD_certificate}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.lieb_le_qf, DFT.Lattice.Bridge.HubbardDimer.le_Egs_of_qf,
+    DFT.Lattice.Bridge.HubbardDimer.qf_hamN_vLow_ge,
+    DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_certificate}
+  \leanok
+  \uses{thm:lieb_duality, thm:exists_groundState}
+  For the half-filled Hubbard dimer with $t=1$ and $U=4$, Lieb's functional at the density
+  $(5/4,3/4)$ satisfies $-0.416\le F(5/4,3/4)\le-0.4158$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a normalized $\psi$, $F(\rho_\psi)\le\langle\psi,H_0\psi\rangle$. The rational unit vectors
+  $\psi_1=(45,51,51,13)/86$ and $\psi_2=(172,199,198,50)/333$ have densities on either side of the
+  target. Convexity of $F$ along the chord between them gives $F\le-142876/343545$. For the lower
+  bound, $F(\rho)\ge E(v)-v\cdot\rho$ with $v=(-57/20,0)$. An exact rational $LDL^{\mathsf T}$
+  factorization with positive pivots shows $H(v)+7957/2000\succeq0$, so
+  $F\ge-7957/2000+57/16=-0.416$.
+\end{proof}
+
 \section{Existence of the Kohn--Sham potential}
 
 Lattice DFT is a scope (Theorem~\ref{thm:scope-instance-lattice}), and the existence of a potential is the scope's ensemble

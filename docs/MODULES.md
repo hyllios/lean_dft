@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-160 modules, 29851 lines.
+162 modules, 30167 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -196,6 +196,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SpecialFunctions.BoltzmannSeries` | 93 | Entropy and the Gibbs inequality for summable Boltzmann weights |
 | `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 674 | Elementary real and complex inequalities |
 | `ForMathlib.Analysis.SpecialFunctions.Legendre` | 312 | Associated Legendre functions (Rodrigues formula, Condon–Shortley phase) |
+| `ForMathlib.Analysis.SpecialFunctions.Lifshitz` | 140 | The nonretarded Lifshitz integral |
+| `ForMathlib.Analysis.SpecialFunctions.LondonKernel` | 176 | Integrals of the inverse-sixth-power kernel over a line and a plane |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
 
@@ -314,7 +316,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-293 modules, 70571 lines.
+294 modules, 70679 lines.
 
 ### `QM/`
 
@@ -349,6 +351,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.AngularMomentum.SphericalHarmonics.Explicit` | 980 | Explicit spherical harmonics `Y_{l,m}` (Condon–Shortley phase) |
 | `QM.AngularMomentum.SphericalHarmonics.Orthogonality` | 226 | `L²(S², σ)` orthogonality of spherical harmonics |
 | `QM.AngularMomentum.SphericalHarmonics.Restriction` | 230 | Restriction of harmonic polynomials to the unit 2-sphere `S²` |
+
+### `QM/Dispersion/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Dispersion.London` | 108 | Pairwise London dispersion between parallel wires and sheets |
 
 ### `QM/Finite/`
 
@@ -751,7 +759,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-566 modules, 114013 lines.
+568 modules, 114348 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1440,6 +1448,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.FrustratedSquare` | 285 | Generic Hohenberg–Kohn on the square with one negative bond |
 | `DFT.Lattice.Bridge.FrustratedSquareCertificates` | 661 | The square with one negative bond: exact leading-coefficient certificates |
 | `DFT.Lattice.Bridge.Hubbard` | 119 | Bridge: the hand-typed Hubbard matrices are the general two-species Hamiltonian |
+| `DFT.Lattice.Bridge.HubbardDimer` | 179 | The Hubbard dimer functional at zero site imbalance (K4, first milestone) |
+| `DFT.Lattice.Bridge.HubbardDimerCertificate` | 156 | A certified value of the Hubbard dimer functional at an asymmetric density (N4) |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
@@ -1609,4 +1619,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 214435 lines of Lean.
+Total: 215194 lines of Lean.

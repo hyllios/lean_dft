@@ -94,6 +94,10 @@ of Mathlib or Physlib keep the object's namespace (dot notation), e.g. `LinearPM
    works; they are declared with `_root_.QuantumMechanics.SpaceDQuantumSystem.` in their files. Likewise the abstract
    Kato–Rellich theorem lives in `LinearPMap`.
 
+8. `Dispersion` (namespace `QM.Dispersion`): pairwise London dispersion between extended bodies; the energy per length
+   of parallel wires and per area of parallel sheets (`London`), from the kernel integrals in
+   `ForMathlib/Analysis/SpecialFunctions/LondonKernel`.
+
 ## `DFT/Scope`
 
 The abstract theory of finite-dimensional functional theories (after Wang–Liebert–Penz–Schilling): a Hermitian `H₀` and

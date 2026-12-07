@@ -113,6 +113,8 @@ import ForMathlib.Analysis.SpecialFunctions.BoltzmannPerturbation
 import ForMathlib.Analysis.SpecialFunctions.BoltzmannSeries
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.Legendre
+import ForMathlib.Analysis.SpecialFunctions.Lifshitz
+import ForMathlib.Analysis.SpecialFunctions.LondonKernel
 import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol

@@ -456,6 +456,8 @@ import DFT.Lattice.Basic.Spectral
 import DFT.Lattice.Bridge.FrustratedSquare
 import DFT.Lattice.Bridge.FrustratedSquareCertificates
 import DFT.Lattice.Bridge.Hubbard
+import DFT.Lattice.Bridge.HubbardDimer
+import DFT.Lattice.Bridge.HubbardDimerCertificate
 import DFT.Lattice.Bridge.Square
 import DFT.Lattice.Bridge.SquareHopping
 import DFT.Lattice.Bridge.Triangle

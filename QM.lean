@@ -17,6 +17,7 @@ import QM.AngularMomentum.SphericalHarmonics.Restriction
 import QM.AngularMomentum.SpinRep
 import QM.AngularMomentum.ThreeJ
 import QM.Basic
+import QM.Dispersion.London
 import QM.Finite.Adiabatic
 import QM.Finite.Bands.Bloch
 import QM.Finite.Bands.Nearsightedness
