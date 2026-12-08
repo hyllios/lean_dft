@@ -316,7 +316,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-294 modules, 70679 lines.
+299 modules, 73712 lines.
 
 ### `QM/`
 
@@ -578,6 +578,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Lattice.Heisenberg` | 120 | The antiferromagnetic spin-half Hamiltonian |
+| `QM.ManyBody.Lattice.Hubbard` | 730 | The spin-1/2 Hubbard model on a finite lattice |
+| `QM.ManyBody.Lattice.HubbardParticleHole` | 419 | Partial particle–hole transformation for the Hubbard model |
+| `QM.ManyBody.Lattice.HubbardSector` | 624 | Sector submatrices and matrix-space representation of the Hubbard model |
+| `QM.ManyBody.Lattice.LiebAttractive` | 711 | Lieb's theorem for the attractive Hubbard model |
+| `QM.ManyBody.Lattice.LiebReflection` | 549 | Spin-space reflection positivity for the attractive Hubbard model |
 | `QM.ManyBody.Lattice.Marshall` | 111 | Marshall sign rule for the bipartite spin-half Heisenberg antiferromagnet |
 | `QM.ManyBody.Lattice.MarshallGround` | 185 | Real ground vectors of sign-transformed Hamiltonians |
 | `QM.ManyBody.Lattice.SpinExchange` | 102 | Spin exchanges at fixed magnetization |
@@ -1619,4 +1624,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 215194 lines of Lean.
+Total: 218227 lines of Lean.

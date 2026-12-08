@@ -8,7 +8,7 @@ Auto-generated index of all `.lean` modules in `ForMathlib`, `QM`, and `DFT` wit
 - Checked in CI and `tests/acceptance/CHECKS` via `python3 scripts/ci/gen_module_index.py --check`.
 
 ## Decisions & Reasons
-- Keep this index generated exclusively by `scripts/ci/gen_module_index.py` rather than maintaining manual summaries, so module lists, titles, and line counts stay synchronized with `ForMathlib/`, `QM/`, and `DFT/`.
+- Keep this index generated exclusively by `scripts/ci/gen_module_index.py` rather than maintaining manual summaries, so module lists, titles, and line counts stay synchronized with `ForMathlib/`, `QM/` (including the five K1 `QM/ManyBody/Lattice` modules), and `DFT/`.
 
 ## Pitfalls
 - Any edit to a `.lean` file that adds or removes even a single line (including docstring-only edits) or changes a module docstring title invalidates `docs/MODULES.md` and fails `gen_module_index.py --check`.

@@ -9,9 +9,9 @@ Hubbard-dimer functional): status line, draft statements, order of work, referen
 - Draft statements are proposals; approved/specified statements live in SPEC.md of the work item.
 
 ## Decisions & Reasons
-- 2026-12-08 (lean_dft#5): K1 draft corrected. Site-dependent U requires the particle–hole symmetric
+- 2026-12-08 (lean_dft#5): K1 draft corrected and milestones 1, 2, 3a proved (`QM/ManyBody/Lattice/{Hubbard,HubbardSector,LiebReflection,LiebAttractive,HubbardParticleHole}.lean`). Site-dependent U requires the particle–hole symmetric
   form `Σ U_x (n↑-½)(n↓-½)`; the n↑n↓ form fails (4-cycle, U = (1,1,20,20): triplet ground state).
-  `|Λ|` even dropped. Milestones 1, 2, 3a specified; full K1 is the next issue (SPEC §7).
+  `|Λ|` even dropped. Full K1 spin identification is the next issue (SPEC §7).
 - `DFT/Lattice/Basic/SingleParticle.lean` cannot be imported from `QM/ManyBody/Lattice` (layering).
 
 ## Pitfalls

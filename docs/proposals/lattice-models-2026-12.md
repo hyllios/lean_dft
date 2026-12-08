@@ -2,8 +2,8 @@
 
 **Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims remain drafts, as do K2 and K4. [Lean proof](../../QM/ManyBody/Lattice/Marshall.lean)
 K1 milestones 1, 2 and 3a (the model, Lieb's attractive theorem, the partial particle–hole transformation) are
-specified in lean_dft#5 ([SPEC](../../SPEC.md), statements pending approval); the full K1 statement below is the next
-issue. The draft K1 statement was **false** as written (site-dependent `U` in the `n↑n↓` form) and is corrected below.
+proved in lean_dft#5 ([Hubbard](../../QM/ManyBody/Lattice/Hubbard.lean) · [LiebAttractive](../../QM/ManyBody/Lattice/LiebAttractive.lean) · [HubbardParticleHole](../../QM/ManyBody/Lattice/HubbardParticleHole.lean); statements pending approval); the full K1 statement below is the next
+issue ([SPEC §7](../../SPEC.md)). The draft K1 statement was **false** as written (site-dependent `U` in the `n↑n↓` form) and is corrected below.
 
 Rigorous theorems about Hubbard and Heisenberg models provide benchmarks for lattice DFT and a research-scale flagship
 (K1). Everything is finite-dimensional. Home folder `QM/ManyBody/Lattice` (new), namespace `QM.ManyBody`. The Hubbard
