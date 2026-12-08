@@ -1,7 +1,48 @@
-# Conventions — lean_dft (Matsubara formalism, lean_dft#1)
+# Conventions — lean_dft
+
+§A fixes the conventions of the Hubbard model and Lieb's theorem (lean_dft#5, [`SPEC.md`](SPEC.md)).
+§§1–5 are the Matsubara conventions of lean_dft#1; they stay valid for `QM/Finite/Matsubara.lean` and
+`QM/Green/Matsubara.lean`. All conventions agree with the existing code; none changes it.
+
+## A. Lattice fermions with spin (lean_dft#5)
+
+- **Modes.** `M` lattice sites `x : Fin M`; `2M` spin orbitals `Fin (M + M)`, all up modes first:
+  `upM x = x` (`Fin.castAdd`), `dnM x = M + x` (`Fin.natAdd`) (`QM/ManyBody/Spin.lean`). A basis vector of
+  `Fock (M + M)` is a set `w` of occupied modes; `w = spinConf u v` with `u = upPart w`, `v = dnPart w`.
+- **Signs.** Jordan–Wigner order of `QM/ManyBody/Fock.lean`: `c†_i |s⟩ = (-1)^{#{j ∈ s, j < i}} |s ∪ {i}⟩`
+  (`jwSign`), so `|spinConf u v⟩ = Π_{x∈u} c†_{x↑} Π_{y∈v} c†_{y↓} |0⟩` with the products in increasing
+  order and all up operators to the left. On product vectors `(f ⊗ g)(w) = f(upPart w) g(dnPart w)`
+  (`tens`), up operators act on `f`; a down operator acts on `g` and multiplies `f` by `(-1)^{|u|}`
+  (`par`). Spin-conserving bilinears `c†_{xσ} c_{yσ}` carry no extra sign.
+- **Hamiltonian.** `H = Σ_{x,y,σ} t_xy c†_{xσ} c_{yσ} + Σ_x U_x n_{x↑} n_{x↓}` (`hubbardHam t U`) with
+  `t` real, the same for both spins; `t_xx` is a site potential; no factor `½` and no minus sign in front
+  of `t`. A physical hopping amplitude `τ > 0` corresponds to `t_xy = -τ`. `U_x > 0` is repulsive,
+  `U_x < 0` attractive. Particle–hole symmetric form `Σ_x U_x (n_{x↑} - ½)(n_{x↓} - ½)` (`hubbardHamPH`);
+  the two differ by `-½ Σ_x U_x (n_{x↑} + n_{x↓}) + ¼ Σ_x U_x`, a constant on `N`-electron states only
+  when `U` is constant.
+- **Graphs.** `G : SimpleGraph (Fin M)`. "`t` lives on `G`": `t x y ≠ 0` for every edge (`hGt`), or
+  `t x y ≠ 0 ↔ G.Adj x y` (`htG`, then `t_xx = 0`). Bipartite with sublattice `A`, `B = Aᶜ`: every edge
+  joins `A` and `Aᶜ`; `ε_A(x) = 1` on `A`, `-1` on `B` (`sublatticeSign`).
+- **Spin.** `S⁺ = Σ_x c†_{x↑} c_{x↓}`, `S⁻ = (S⁺)†`, `S^z = ½(N↑ - N↓)`, `S² = ½(S⁺S⁻ + S⁻S⁺) + (S^z)²`
+  (units `ħ = 1`); `[S⁺, S⁻] = 2S^z`; eigenvalues `S(S + 1)`, `S ∈ ½ℕ`. "Total spin `S`" of a state
+  means `S² Ψ = S(S + 1) Ψ`; the Lean statements write `S(S + 1) = d(d + 2)/4` with `d = 2S ∈ ℕ`.
+- **Sectors and ground states.** `numSector K N`: `N̂Ψ = NΨ`; `upDnSector M a b`: `N↑Ψ = aΨ`, `N↓Ψ = bΨ`.
+  Half filling: `N = M` electrons on `M` sites. `IsGroundEnergyOn H S E`: `E` is the minimum of
+  `⟨Φ, HΦ⟩/‖Φ‖²` on `S` and an eigenvalue there; `eigenspaceOn H S E` is the ground space; "unique
+  ground state" means `finrank = 1`. Inner product antilinear in the left slot (`inner ℂ Φ (H Φ)`).
+- **Coefficient matrix.** For `Ψ` in sector `(n, n)`, `W_αβ = Ψ(spinConf α β)`, `α, β : Conf M n`
+  (`coeffMat`). `H` acts as `W ↦ KW + WK + Σ_x U_x L_x W L_x` with `K` the `n`-particle matrix of
+  `Σ t_xy c†_x c_y` and `L_x = diag(occF x)`. `Ψ ↦ W` is an isometry onto all `Conf M n × Conf M n`
+  matrices (Frobenius norm).
+- **Particle–hole map.** `phDn A`: `c_{x↑} ↦ c_{x↑}`, `c_{x↓} ↦ ε_A(x) c†_{x↓}`; on basis vectors
+  `|u↑ ∪ v↓⟩ ↦ (Π_{x∈vᶜ} (-1)^x ε_A(x)) |u↑ ∪ vᶜ↓⟩`, sector `(a, b) ↦ (a, M - b)`. For bipartite `t`
+  (no diagonal) it maps `hubbardHamPH t U` to `hubbardHamPH t (-U)`. Conjugation is written
+  `Φ * X * Φᴴ` (left-associated).
+
+# Matsubara formalism (lean_dft#1)
 
 These conventions fix signs and normalizations for the imaginary-time (Matsubara) Green's functions
-of [`SPEC.md`](SPEC.md). They agree with the existing code (`QM/Finite/{Gibbs,KMS}`,
+(specification of lean_dft#1, commit `9353e61`). They agree with the existing code (`QM/Finite/{Gibbs,KMS}`,
 `QM/Green/{Lehmann,GibbsState,Thermal,RealTime}`) and with the textbooks in
 [`REFERENCES.md`](REFERENCES.md) (Fetter–Walecka, Bruus–Flensberg, Mahan).
 
