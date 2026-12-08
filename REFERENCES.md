@@ -1,9 +1,51 @@
-# References — lean_dft (Matsubara formalism, lean_dft#1)
+# References — lean_dft
 
-Primary sources for the statements of [`SPEC.md`](SPEC.md). Journal metadata and DOIs were checked
-against Crossref on 2026-12-03. The finite-dimensional statements of the spec are exact theorems
-about matrices; the literature fixes the conventions and the physical meaning, the proofs are
-self-contained.
+§A lists the sources for the Hubbard model and Lieb's theorem (lean_dft#5, [`SPEC.md`](SPEC.md)); the
+sections after it are the references of the Matsubara work (lean_dft#1). Journal metadata and DOIs were
+checked against Crossref (§A on 2026-12-08, the rest on 2026-12-03). Volume and page numbers are given
+only where Crossref confirmed them.
+
+## A. Lieb's theorem and the Hubbard model (lean_dft#5)
+
+A1. E. H. Lieb, "Two theorems on the Hubbard model", *Phys. Rev. Lett.* **62**, 1201 (1989).
+    doi:[10.1103/PhysRevLett.62.1201](https://doi.org/10.1103/PhysRevLett.62.1201).
+    Theorem 1 (attractive, site-dependent `U_x ≤ 0`, any connected graph: `S = 0` ground state, unique
+    for `U_x < 0`) by spin-space reflection positivity; theorem 2 (repulsive, constant `U`, bipartite,
+    half filling: `S = ½||A| - |B||`, unique up to the `2S + 1` degeneracy) via the partial particle–hole
+    transformation. Its remarks note that theorem 2 needs particle–hole symmetry; SPEC D1 shows the
+    `n↑n↓` form with site-dependent `U` fails and uses the symmetric form instead. SPEC §4 follows the
+    proof of theorem 1; SPEC §7 replaces the `U → ∞` step of theorem 2 by a comparison argument.
+A2. E. H. Lieb and D. Mattis, "Ordering Energy Levels of Interacting Spin Systems", *J. Math. Phys.*
+    (1962). doi:[10.1063/1.1724276](https://doi.org/10.1063/1.1724276). Ground-state spin
+    `|S_A - S_B|` of bipartite Heisenberg antiferro-/ferrimagnets by the Marshall sign and
+    Perron–Frobenius; the spin-model analogue of K1 (roadmap K3, `QM/ManyBody/Lattice/MarshallGround.lean`).
+A3. H. Tasaki, "The Hubbard model – an introduction and selected rigorous results", *J. Phys.: Condens.
+    Matter* (1998). doi:[10.1088/0953-8984/10/20/004](https://doi.org/10.1088/0953-8984/10/20/004).
+    Theorem 5.2 restates Lieb's theorem (even `|Λ|`, constant `U`); the section around it reviews the
+    reflection-positivity proof and the particle–hole transformation.
+A4. H. Tasaki, *Physics and Mathematics of Quantum Many-Body Systems*, Graduate Texts in Physics
+    (Springer, 2020). doi:[10.1007/978-3-030-41265-4](https://doi.org/10.1007/978-3-030-41265-4).
+    Textbook on quantum spin systems; chapter "Basics of Quantum Spin Systems" is background for the
+    spin algebra of SPEC §3 (no theorem of the spec depends on it).
+A5. G.-S. Tian, "Lieb's Spin-Reflection-Positivity Method and Its Applications to Strongly Correlated
+    Electron Systems", *J. Stat. Phys.* (2004).
+    doi:[10.1023/B:JOSS.0000037214.70064.78](https://doi.org/10.1023/B:JOSS.0000037214.70064.78).
+    Review of the method, its extensions and the role of the Marshall sign.
+
+Repository results the K1 work builds on: Fock space, `cre`, `ann`, `jwSign`, `ann_mul_cre_add`
+(`QM/ManyBody/Fock.lean`); `num`, `numTot` (`QM/ManyBody/Number.lean`); `oneBody`
+(`QM/ManyBody/OneBody.lean`); `upM`, `dnM`, `spinConf`, `upPart`, `dnPart`, `tens`, `par`, `spinOneBody`,
+`spinOneBody_mulVec_tens`, `hubbardOp` (`QM/ManyBody/Spin.lean`); `ph`, `ph_ann_ph`
+(`QM/ManyBody/ParticleHole.lean`); `Conf`, `occF` (`QM/ManyBody/Configurations.lean`);
+`spinExchange_induction` (`QM/ManyBody/Lattice/SpinExchange.lean`); `Marshall.real_ground_data`
+(`QM/ManyBody/Lattice/MarshallGround.lean`); spectral helpers in
+`ForMathlib/Analysis/Matrix/HermitianCFC.lean`; Mathlib `Matrix.PosDef`, `SimpleGraph.Connected`.
+
+# Matsubara formalism (lean_dft#1)
+
+Primary sources for the Matsubara statements (specification of lean_dft#1, commit `9353e61`). The
+finite-dimensional statements are exact theorems about matrices; the literature fixes the conventions
+and the physical meaning, the proofs are self-contained.
 
 ## Imaginary time and the KMS condition
 

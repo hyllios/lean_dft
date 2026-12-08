@@ -1,22 +1,27 @@
 # memory: CONVENTIONS.md
 
 ## Purpose
-Sign and normalization conventions for the Matsubara work (lean_dft#1): units (ħ = k_B = 1), Gibbs state
-and thermal averages, imaginary-time Heisenberg picture A(τ) = e^{τK}Ae^{-τK}, G(τ) = -⟨T_τ A(τ)B⟩ with
-statistics factor ζ, transform ∫_0^β e^{iωτ}G, Matsubara frequencies, Fermi function, retarded vs
-Matsubara evolution, Lean spelling rules (Complex.exp vs NormedSpace.exp, casts, associativity).
+Sign and normalization conventions. §A (lean_dft#5, Hubbard model / Lieb's theorem): up-first mode order
+`upM x = x`, `dnM x = M + x`; Jordan–Wigner signs; `H = Σ t_xy c†c + Σ U_x n↑n↓` (no minus in front of t);
+PH form; graphs and sublattice sign ε_A; spin operators S^±, S^z, S² (d = 2S); sectors, ground energy,
+`coeffMat` W and the sector form `KW + WK + Σ U_x L_x W L_x`; the map `phDn A`.
+§§1–5 (lean_dft#1, Matsubara): units ħ = k_B = 1, Gibbs state, imaginary time A(τ) = e^{τK}Ae^{-τK},
+G(τ) = -⟨T_τ A(τ)B⟩ with ζ, transform ∫_0^β e^{iωτ}G, frequencies, Fermi function, retarded vs Matsubara.
 
 ## Invariants & Conventions
-- Equal-time value G(0) = -⟨AB⟩ (τ ≥ 0 branch); G(0⁻) = -ζ⟨BA⟩.
-- Matsubara function evolves with K = H - μN̂; `greenState` evolves with H: poles shift by μ.
-- Matrix elements antilinear in the left slot: star (ofLp φ) ⬝ᵥ (A *ᵥ ofLp ψ).
-- Repository many-body conventions (γ_ij = ⟨c_i† c_j⟩, JW signs) are restated, not changed.
+- Describes existing code; never changes it. Statements in SPEC.md must agree with §A.
+- `|spinConf u v⟩ = Π_{x∈u} c†_{x↑} Π_{y∈v} c†_{y↓}|0⟩`, increasing order, up operators left.
+- Down operators on `tens f g` pick up `(-1)^{|u|}` (`par`); spin-conserving bilinears do not.
+- `phDn A` on basis vectors: sign `Π_{x∈vᶜ} (-1)^x ε_A(x)` (product over the NEW down set).
+- Equal-time G(0) = -⟨AB⟩ (τ ≥ 0 branch); G(0⁻) = -ζ⟨BA⟩. Matrix elements antilinear on the left.
 
 ## Decisions & Reasons
-- Followed Fetter–Walecka / Bruus–Flensberg signs so that the free mode gives 1/(iω_n - ε) (checked
-  numerically and in the held-out free-mode test).
-- Kept the repo's `fermi β μ x = f(x - μ)` and defined f(ε) without μ here to avoid double shifts.
+- §A first (current work item), Matsubara sections kept verbatim under their own heading.
+- Lieb's sign convention for t (`+Σ t c†c`) kept; physical hopping τ > 0 is t = -τ.
+- Matsubara: Fetter–Walecka / Bruus–Flensberg signs so the free mode gives 1/(iω_n - ε).
 
 ## Pitfalls
-- A(τ)† = A†(-τ), not A†(τ).
-- Fermionic sums without e^{iω_n0⁺} converge (symmetrically) to f - 1/2.
+- `n↑n↓` and PH forms differ by a site potential `-½ Σ U_x n_x`: equivalent only for constant U
+  (SPEC D1 counterexample).
+- "`t` lives on G" has two variants: `hGt` (nonzero on edges; L1–L3) and `htG` (iff; K1, §7).
+- A(τ)† = A†(-τ); fermionic sums without e^{iω_n0⁺} converge to f - 1/2.

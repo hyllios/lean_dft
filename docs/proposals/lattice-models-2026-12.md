@@ -1,6 +1,9 @@
 # Proposal: exact results for lattice models (K1–K4)
 
-**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims remain drafts, as do K1, K2 and K4. [Lean proof](../../QM/ManyBody/Lattice/Marshall.lean)
+**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims remain drafts, as do K2 and K4. [Lean proof](../../QM/ManyBody/Lattice/Marshall.lean)
+K1 milestones 1, 2 and 3a (the model, Lieb's attractive theorem, the partial particle–hole transformation) are
+specified in lean_dft#5 ([SPEC](../../SPEC.md), statements pending approval); the full K1 statement below is the next
+issue. The draft K1 statement was **false** as written (site-dependent `U` in the `n↑n↓` form) and is corrected below.
 
 Rigorous theorems about Hubbard and Heisenberg models provide benchmarks for lattice DFT and a research-scale flagship
 (K1). Everything is finite-dimensional. Home folder `QM/ManyBody/Lattice` (new), namespace `QM.ManyBody`. The Hubbard
@@ -18,13 +21,18 @@ dimer item K4 belongs in `DFT/Lattice`. G7 (Mermin–Wagner) could move here lat
 Notation. A finite connected graph `Λ = A ⊔ B` (bipartite when stated), real hoppings `t_xy` supported on edges, and the
 Hubbard Hamiltonian `H = Σ_{xy,σ} t_xy c†_{xσ} c_{yσ} + Σ_x U_x n_{x↑} n_{x↓}`.
 
-- **K1 ★ · Lieb's theorem.** Let `Λ` be bipartite and connected, `U_x > 0` for all `x`, and `N = |Λ|` even. Then the
-  ground states of `H` in the `N`-particle sector have total spin `S = ½||A| - |B||` and form exactly one spin
-  multiplet (dimension `2S + 1`). The proof uses spin-space reflection positivity. Write ground states in the
-  `S^z = 0` sector as matrices `W` with `ψ = Σ W_{αβ} |α↑⟩|β↓⟩`, show the energy is a quadratic form in `W` that does
-  not increase under `W ↦ |W|` (the positive square root), and conclude with a Perron–Frobenius-type argument.
-  Lieb's paper also proves a uniqueness result for the attractive case, which can come first because its proof is
-  shorter. The existing Perron–Frobenius pieces in `DFT/Lattice/Basic/SingleParticle.lean` may be reusable.
+- **K1 ★ · Lieb's theorem.** Let `Λ` be bipartite and connected, `t` nonzero exactly on the edges, `U_x > 0` for all
+  `x`, and `N = |Λ|`. Then the ground states of the particle–hole symmetric Hamiltonian
+  `Σ t c†c + Σ_x U_x (n_{x↑} - ½)(n_{x↓} - ½)` in the `N`-particle sector have total spin `S = ½||A| - |B||` and form
+  exactly one spin multiplet (dimension `2S + 1`). For constant `U` the same holds for `H` above (Lieb's statement).
+  *Correction (2026-12-08):* with site-dependent `U` the `n↑n↓` form fails, e.g. on the 4-cycle with
+  `U = (1, 1, 20, 20)` the ground state is a triplet below the singlet (SPEC D1); the two forms differ by the site
+  potential `-½ Σ U_x n_x`. `|Λ|` even is not needed (SPEC D2). The proof uses spin-space reflection positivity:
+  write states in the sector `N↑ = N↓` as matrices `W` with `ψ = Σ W_{αβ} |α↑⟩|β↓⟩`, show the energy does not increase
+  under `W ↦ |W|` for attractive `U`, conclude with a Perron–Frobenius-type argument (Lieb's attractive theorem), and
+  map the repulsive half-filled model to the attractive one by a partial particle–hole transformation. SPEC §7 gives
+  a route to the spin value without Lieb's `U → ∞` limit. The Perron–Frobenius pieces in
+  `DFT/Lattice/Basic/SingleParticle.lean` cannot be imported from `QM` (layering); reuse ideas only.
 - **K2 · Nagaoka.** Let `U_x = ∞` (projected Hamiltonian on states with no doubly occupied site), `N = |Λ| - 1`, and
   `t_xy ≥ 0` in the sign convention above. Then a fully polarized state `S = N/2` is a ground state. If in addition
   `Λ` satisfies Tasaki's connectivity condition (every pair of neighboring spin configurations is linked by hole
