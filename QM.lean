@@ -160,6 +160,11 @@ import QM.ManyBody.Klyachko.TwoFermions
 import QM.ManyBody.Klyachko.VertexPolynomials
 import QM.ManyBody.Koopmans
 import QM.ManyBody.Lattice.Heisenberg
+import QM.ManyBody.Lattice.Hubbard
+import QM.ManyBody.Lattice.HubbardParticleHole
+import QM.ManyBody.Lattice.HubbardSector
+import QM.ManyBody.Lattice.LiebAttractive
+import QM.ManyBody.Lattice.LiebReflection
 import QM.ManyBody.Lattice.Marshall
 import QM.ManyBody.Lattice.MarshallGround
 import QM.ManyBody.Lattice.SpinExchange

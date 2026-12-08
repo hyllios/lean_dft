@@ -112,6 +112,10 @@ theory and Green's functions):
 * `matsubaraGreen_sub_beta`, `tendsto_sum_matsubaraTransform`, `matsubaraTransform_eq_greenState`
   (`QM/Finite/Matsubara`, `QM/Green/Matsubara`): finite-dimensional Matsubara formalism (KMS (anti)periodicity,
   Lehmann representation, fermionic Matsubara sums, and continuation `G^M(iω_n) = G^R(μ + iω_n)`).
+* `hubbard_attractive_unique`, `phDn_hubbardHamPH` (`QM/ManyBody/Lattice/{Hubbard,LiebAttractive,HubbardParticleHole}`):
+  Lieb's attractive Hubbard theorem (unique `S = 0` ground state with positive definite coefficient matrix via
+  spin-space reflection positivity on any connected graph) and the bipartite partial particle–hole map
+  `Φ_A H_PH(t, U) Φ_A† = H_PH(t, -U)`.
 
 ### Part II: DFT on lattices
 

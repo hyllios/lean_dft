@@ -1654,6 +1654,119 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   the real and imaginary parts are real ground eigenvectors. Its dimension is therefore one.
 \end{proof}
 
+\section{Lieb's theorem for the Hubbard model}
+
+% K1 milestones 1, 2 and 3a (lean_dft#5, statements pending approval).
+\begin{definition}[Hubbard model, spin operators, sectors, and coefficient matrix]\label{def:hubbard-model}
+  \lean{QM.ManyBody.hubbardHam, QM.ManyBody.hubbardHamPH, QM.ManyBody.numUp, QM.ManyBody.numDn,
+    QM.ManyBody.spinPlus, QM.ManyBody.spinMinus, QM.ManyBody.spinZ, QM.ManyBody.spinSq,
+    QM.ManyBody.numSector, QM.ManyBody.upDnSector, QM.ManyBody.IsGroundEnergyOn,
+    QM.ManyBody.eigenspaceOn, QM.ManyBody.coeffMat}\leanok
+  \uses{thm:spin-bridge}
+  (Statement pending approval.) On $\mathcal F_{M+M}$, the Hubbard Hamiltonian with real hopping
+  matrix $t$ and site-dependent on-site interaction $U$ is
+  \[
+    H(t,U)=\sum_{x,y,\sigma}t_{xy}c_{x\sigma}^\dagger c_{y\sigma}
+      +\sum_x U_x\hat n_{x\uparrow}\hat n_{x\downarrow},
+  \]
+  and its particle--hole symmetric form replaces $\hat n_{x\uparrow}\hat n_{x\downarrow}$ by
+  $(\hat n_{x\uparrow}-\tfrac12)(\hat n_{x\downarrow}-\tfrac12)$.
+  Total spin operators are $S^+=\sum_x c_{x\uparrow}^\dagger c_{x\downarrow}$,
+  $S^-=(S^+)^\dagger$, $S^z=\tfrac12(N_\uparrow-N_\downarrow)$, and
+  $S^2=\tfrac12(S^+S^-+S^-S^+)+(S^z)^2$. The particle-number and spin sectors are the eigenspaces
+  of $\hat N$ and of $(N_\uparrow,N_\downarrow)$. For a state $\Psi\in\mathcal F_{M+M}$ and
+  $n\le M$, Lieb's coefficient matrix is $W_{\alpha\beta}=\Psi(\alpha_\uparrow\cup\beta_\downarrow)$
+  on $n$-site configurations $\alpha,\beta$.
+\end{definition}
+
+\begin{theorem}[Hubbard model symmetry and spin algebra]\label{thm:hubbard-spin-algebra}
+  \lean{QM.ManyBody.hubbardHam_isHermitian, QM.ManyBody.hubbardHamPH_isHermitian,
+    QM.ManyBody.hubbardHam_const, QM.ManyBody.hubbardHamPH_eq,
+    QM.ManyBody.numTot_eq_numUp_add_numDn, QM.ManyBody.spinZ_isHermitian,
+    QM.ManyBody.spinMinus_eq_conjTranspose, QM.ManyBody.spinPlus_mul_spinMinus_sub,
+    QM.ManyBody.spinSq_eq, QM.ManyBody.hubbardHam_commute_numUp,
+    QM.ManyBody.hubbardHam_commute_numDn, QM.ManyBody.hubbardHam_commute_spinPlus,
+    QM.ManyBody.hubbardHam_commute_spinMinus, QM.ManyBody.hubbardHam_commute_spinSq,
+    QM.ManyBody.mem_numSector_iff, QM.ManyBody.mem_upDnSector_iff}\leanok
+  \uses{def:hubbard-model, thm:car, thm:number}
+  (Statement pending approval.) For symmetric real $t$, both $H(t,U)$ and $H_{\mathrm{PH}}(t,U)$
+  are Hermitian, and
+  $H_{\mathrm{PH}}(t,U)=H(t-\operatorname{diag}(U/2),U)+\tfrac14(\sum_x U_x)\mathbb 1$.
+  The spin operators satisfy $[S^+,S^-]=2S^z$ and $S^2=S^-S^++(S^z)^2+S^z$, and for every real
+  matrix $t$ and every $U$ the Hamiltonian $H(t,U)$ commutes with $N_\uparrow$, $N_\downarrow$,
+  $S^\pm$, and $S^2$. Membership in the sectors is equivalent to support on configurations of the
+  corresponding cardinalities.
+\end{theorem}
+\begin{proof}\leanok
+  The bilinear commutator $[c_a^\dagger c_b,c_c^\dagger c_d]=\delta_{bc}c_a^\dagger c_d-\delta_{ad}c_c^\dagger c_b$
+  follows from the canonical anticommutation relations and gives $[S^+,S^-]=2S^z$ as well as
+  commutation of the spin-independent hopping with $N_\uparrow$, $N_\downarrow$, and $S^\pm$.
+  On-site interaction terms commute with $c_{x\uparrow}^\dagger c_{x\downarrow}$ because both
+  products vanish unless site $x$ is singly occupied.
+\end{proof}
+
+\begin{theorem}[Lieb's theorem for the attractive Hubbard model]\label{thm:lieb-attractive}
+  \lean{QM.ManyBody.hubbard_attractive_posDef, QM.ManyBody.hubbard_attractive_unique_upDnSector,
+    QM.ManyBody.hubbard_attractive_unique, QM.ManyBody.hubbardDimer_attractive,
+    QM.ManyBody.hubbardPath3_attractive}\leanok
+  \uses{thm:hubbard-spin-algebra}
+  (Statement pending approval.) Let $G$ be a finite connected graph on $M$ sites, let $t$ be real
+  symmetric with $t_{xy}\ne0$ on every edge of $G$, let $U_x<0$ at every site, and let $n\le M$.
+  Then:
+  \begin{enumerate}
+    \item In the balanced sector $N_\uparrow=N_\downarrow=n$, the ground eigenspace of $H(t,U)$
+      is one-dimensional and spanned by a state $\Psi$ whose coefficient matrix $W=\mathtt{coeffMat}\ n\ \Psi$
+      is positive definite.
+    \item Among all $2n$-electron states, the ground eigenspace of $H(t,U)$ is one-dimensional and
+      every ground state has total spin $S=0$ ($S^2\Psi=0$).
+  \end{enumerate}
+\end{theorem}
+\begin{proof}\leanok
+  On the $(n,n)$ sector, $H(t,U)$ acts on $W$ as $W\mapsto KW+WK+\sum_x U_x L_x W L_x$ with real
+  symmetric $n$-particle hopping matrix $K$ and diagonal site-occupation projectors $L_x$. The
+  eigenspace is closed under $W\mapsto W^\dagger$, so it is spanned by Hermitian ground matrices.
+  For Hermitian $W$, the matrix absolute value $|W|$ (continuous functional calculus) satisfies
+  $|W|^2=W^2$ and $\operatorname{Re}\operatorname{Tr}(WLWL)\le\operatorname{Re}\operatorname{Tr}(|W|L|W|L)$
+  in an eigenbasis of $W$; since $U_x<0$, $|W|$ is again a ground matrix. For any positive
+  semidefinite ground matrix $R$, the expectation of $KR+RK+\sum_x U_x L_x R L_x=ER$ on $v\in\ker R$
+  gives $RL_xv=0$ for every $x$ and hence $RKv=0$. Products of the $L_x$ isolate individual
+  configuration basis vectors, and edge hops with $t_{xy}\ne0$ connect all $n$-site configurations
+  by \texttt{spinExchange\_induction}, forcing $R=0$ or $R>0$. Applying this dichotomy to
+  $|W|\pm W$ shows every nonzero Hermitian ground matrix is positive or negative definite, whence
+  the $(n,n)$ ground space is spanned by a single $W_0>0$. Since $(W_0)_{\alpha\alpha}>0$, the
+  ground state overlaps the doubly-occupied singlet $|\alpha_\uparrow\cup\alpha_\downarrow\rangle$,
+  forcing $S^2\Psi_0=0$ and $S^\pm\Psi_0=0$. The ladder identity
+  $\|S^-\varphi\|^2-\|S^+\varphi\|^2=(N_\uparrow-N_\downarrow)\|\varphi\|^2$ then rules out
+  ground energies in every unbalanced sector $(a,b)$ with $a+b=2n$ and $a\ne n$.
+\end{proof}
+
+\begin{theorem}[Partial particle--hole transformation]\label{thm:hubbard-particle-hole}
+  \lean{QM.ManyBody.sublatticeSign, QM.ManyBody.phDn, QM.ManyBody.phDn_mul_conjTranspose,
+    QM.ManyBody.phDn_mulVec_single, QM.ManyBody.phDn_ann_upM, QM.ManyBody.phDn_ann_dnM,
+    QM.ManyBody.phDn_numUp, QM.ManyBody.phDn_numDn, QM.ManyBody.phDn_spinPlus,
+    QM.ManyBody.phDn_spinOneBody, QM.ManyBody.phDn_hubbardHamPH,
+    QM.ManyBody.phDn_mem_upDnSector_iff}\leanok
+  \uses{def:hubbard-model, thm:particle-hole}
+  (Statement pending approval.) For a sublattice $A\subseteq\{0,\dots,M-1\}$ with sign
+  $\varepsilon_A(x)=1$ on $A$ and $-1$ off $A$, the operator $\Phi_A=\mathtt{phDn}\ A$ defined by
+  $\Phi_A|u_\uparrow\cup v_\downarrow\rangle=(\prod_{x\notin v}(-1)^x\varepsilon_A(x))|u_\uparrow\cup v^c_\downarrow\rangle$
+  is unitary, leaves spin-up operators invariant, and maps $c_{x\downarrow}\mapsto\varepsilon_A(x)c_{x\downarrow}^\dagger$,
+  $N_\downarrow\mapsto M-N_\downarrow$, and
+  $S^+\mapsto\sum_x\varepsilon_A(x)c_{x\uparrow}^\dagger c_{x\downarrow}^\dagger$.
+  If $t$ is real symmetric and $t_{xy}\ne0\implies(x\in A\iff y\notin A)$, then
+  $\Phi_A H_{\mathrm{PH}}(t,U)\Phi_A^\dagger=H_{\mathrm{PH}}(t,-U)$, and $\Phi_A$ maps the sector
+  $(a,b)$ bijectively onto $(a,M-b)$ whenever $b\le M$.
+\end{theorem}
+\begin{proof}\leanok
+  On product functions $f\otimes g$, $\Phi_A$ acts as the identity on $f$ and as $D_A P$ on $g$,
+  where $P$ is the spinless particle--hole involution and $D_A|v\rangle=(\prod_{x\in v}(-1)^x\varepsilon_A(x))|v\rangle$.
+  Combining $Pc_xP=(-1)^x c_x^\dagger$ with $D_Ac_x^\dagger D_A=(-1)^x\varepsilon_A(x)c_x^\dagger$
+  gives $\Phi_A c_{x\downarrow}\Phi_A^\dagger=\varepsilon_A(x)c_{x\downarrow}^\dagger$.
+  For bipartite symmetric $t$, $\varepsilon_A(x)\varepsilon_A(y)=-1$ and $x\ne y$ whenever $t_{xy}\ne0$,
+  so the down-spin hopping is invariant while $(\hat n_{x\downarrow}-\tfrac12)$ changes sign,
+  sending $U$ to $-U$ in $H_{\mathrm{PH}}(t,U)$.
+\end{proof}
+
 \section{Optimal damping in Hartree--Fock iteration}
 
 \begin{theorem}[Optimal damping]\label{thm:hf-optimal-damping}
