@@ -1798,6 +1798,60 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   constant on the $M$-electron sector.
 \end{proof}
 
+\section{The flux phase of the half-filled band}
+
+\begin{definition}[Half-filled free-electron energy]\label{def:fermi-sea-energy}
+  \lean{QM.ManyBody.fermiSeaEnergy, QM.ManyBody.legHop, QM.ManyBody.ladderHop,
+    QM.ManyBody.piFluxLadder}\leanok
+  For a Hermitian hopping matrix $T$ with eigenvalues $\varepsilon_k$, the energy of the free Fermi
+  sea is $E(T)=\sum_k\min(\varepsilon_k,0)=\tfrac12(\operatorname{Tr}T-\operatorname{Tr}|T|)$. The
+  two-leg ladder with $n$ rungs has leg amplitudes $t^L_j$, $t^R_j$ on the bonds $j\to j+1$ and rung
+  amplitudes $r_j$. The $\pi$-flux ladder has the hoppings $|t_j|$, $-|t_j|$ and $|r_j|$; every
+  square plaquette carries the flux $\pi$.
+\end{definition}
+
+\begin{theorem}[Trace-norm reflection inequality]\label{thm:trace-norm-reflection}
+  \lean{Matrix.norm_det_one_sub_mul_sq_le, Matrix.norm_det_reflection_sq_le,
+    Real.integral_log_one_add_sq_div_sq, Matrix.trace_cfc_abs_reflection_le}\leanok
+  Let $A$, $C$ be Hermitian $n\times n$ matrices and $B\ge0$. Then
+  \[2\operatorname{Tr}\left|\begin{pmatrix}A&B\\B&C\end{pmatrix}\right|\le
+    \operatorname{Tr}\left|\begin{pmatrix}A&B\\B&-A\end{pmatrix}\right|+
+    \operatorname{Tr}\left|\begin{pmatrix}-C&B\\B&C\end{pmatrix}\right|.\]
+\end{theorem}
+\begin{proof}\leanok
+  Fix $s>0$ and write $A'=A+is$, $C'=C+is$, $B=G^2$ with $G=\sqrt B$, $X=GA'^{-1}G$ and
+  $Y=GC'^{-1}G$. The Schur complement and Sylvester's identity give
+  $\det(H(A,C)+is)=\det A'\det C'\det(1-XY)$, $\det(H(A,-A)+is)=\det A'\det(-A'^\dagger)\det(1+XX^\dagger)$
+  and $\det(H(-C,C)+is)=\det(-C'^\dagger)\det C'\det(1+Y^\dagger Y)$. Cauchy--Binet and the
+  Cauchy--Schwarz inequality give $|\det(1-XY)|^2\le\det(1+XX^\dagger)\det(1+Y^\dagger Y)$, hence
+  $|\det(H_1+is)|^2\le|\det(H_2+is)||\det(H_3+is)|$. Since $|\det(H+is)|^2=\prod_k(\lambda_k^2+s^2)$,
+  this is $2\sum_k\log(1+\lambda_k^2/s^2)\le\sum_k\log(1+\mu_k^2/s^2)+\sum_k\log(1+\nu_k^2/s^2)$.
+  Integrating over $s\in(0,\infty)$ with $\int_0^\infty\log(1+\lambda^2/s^2)\,ds=\pi|\lambda|$
+  gives the claim.
+\end{proof}
+
+\begin{theorem}[Flux phase of the half-filled band, free electrons]\label{thm:flux-phase}
+  \lean{QM.ManyBody.fermiSeaEnergy_eq_sum, QM.ManyBody.fermiSeaEnergy_gauge,
+    QM.ManyBody.fermiSeaEnergy_reflection, QM.ManyBody.ladder_flux_phase,
+    QM.ManyBody.fermiSeaEnergy_plaquettePi, QM.ManyBody.fermiSeaEnergy_plaquetteZero,
+    QM.ManyBody.plaquette_flux_phase}\leanok
+  \uses{def:fermi-sea-energy, thm:trace-norm-reflection}
+  (Statement pending approval.) (E.~H.~Lieb, PRL 73, 2158 (1994).) If the hopping across a mirror
+  is positive semidefinite, $T=\begin{pmatrix}A&B\\B&C\end{pmatrix}$ with $B\ge0$, then
+  $2E(T)\ge E(H(A,-A))+E(H(-C,C))+\operatorname{Re}\operatorname{Tr}(A+C)$. On the two-leg ladder
+  with equal hopping moduli on the two legs, every choice of phases has energy at least that of
+  the $\pi$-flux ladder. For a single square with unit hopping moduli, every choice of phases has
+  energy at least $-2\sqrt2$, the energy of flux $\pi$; flux $0$ gives $-2$.
+\end{theorem}
+\begin{proof}\leanok
+  The energy bound is Theorem~\ref{thm:trace-norm-reflection} with
+  $E(T)=\tfrac12(\operatorname{Tr}T-\operatorname{Tr}|T|)$. On the ladder, a diagonal gauge
+  transformation makes the first leg and the rungs real and nonnegative without changing the
+  energy. The reflection bound then compares the ladder with $H(A_0,-A_0)$, the $\pi$-flux ladder,
+  and with $H(-C,C)$. After exchanging the legs and gauging $C$ to its moduli, $H(-C,C)$ is also
+  the $\pi$-flux ladder, because both legs have the same moduli.
+\end{proof}
+
 \section{Optimal damping in Hartree--Fock iteration}
 
 \begin{theorem}[Optimal damping]\label{thm:hf-optimal-damping}

@@ -71,6 +71,7 @@ import ForMathlib.Analysis.Matrix.HermitianCFC
 import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.LogDet
 import ForMathlib.Analysis.Matrix.RealGram
+import ForMathlib.Analysis.Matrix.ReflectionTraceNorm
 import ForMathlib.Analysis.Matrix.Spectrum
 import ForMathlib.Analysis.NewtonPotential
 import ForMathlib.Analysis.Normed.AbelSummation
@@ -114,6 +115,7 @@ import ForMathlib.Analysis.SpecialFunctions.BoltzmannSeries
 import ForMathlib.Analysis.SpecialFunctions.Inequalities
 import ForMathlib.Analysis.SpecialFunctions.Legendre
 import ForMathlib.Analysis.SpecialFunctions.Lifshitz
+import ForMathlib.Analysis.SpecialFunctions.LogOneAddSqDivSq
 import ForMathlib.Analysis.SpecialFunctions.LondonKernel
 import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
@@ -145,6 +147,7 @@ import ForMathlib.GroupTheory.Perm.ReducedSubword
 import ForMathlib.GroupTheory.Perm.ReducedWord
 import ForMathlib.LinearAlgebra.Matrix.AlternatingFive
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
+import ForMathlib.LinearAlgebra.Matrix.DetCauchySchwarz
 import ForMathlib.LinearAlgebra.Matrix.Jacobi
 import ForMathlib.LinearAlgebra.Matrix.SturmRecurrence
 import ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix

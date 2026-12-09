@@ -159,6 +159,8 @@ import QM.ManyBody.Klyachko.TwoFermionNecessity
 import QM.ManyBody.Klyachko.TwoFermions
 import QM.ManyBody.Klyachko.VertexPolynomials
 import QM.ManyBody.Koopmans
+import QM.ManyBody.Lattice.FluxPhase
+import QM.ManyBody.Lattice.FluxPhasePlaquette
 import QM.ManyBody.Lattice.Heisenberg
 import QM.ManyBody.Lattice.Hubbard
 import QM.ManyBody.Lattice.HubbardParticleHole
