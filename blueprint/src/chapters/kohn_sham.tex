@@ -454,6 +454,28 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   $F\ge-7957/2000+57/16=-0.416$.
 \end{proof}
 
+\begin{theorem}[A finite-basis energy certificate for the open Hubbard chain]
+  \label{thm:lieb_hubTrimer_certificate}
+  \lean{DFT.Lattice.Bridge.HubbardTrimer.lieb_certificate}
+  \leanok
+  \uses{thm:lieb_duality, thm:lieb_hubD_certificate}
+  On the open path $0$--$1$--$2$, take one up and one down electron, hopping $t=1$
+  and on-site repulsion $U=4$. For $\rho=(1,2/3,1/3)$ the Lieb functional satisfies
+  \[
+       -1.677440\le F(\rho)\le -1.677418 .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a symmetric rational configuration probability matrix whose row sums are
+  $\rho/2$. Its entrywise square root is a normalized pure state at exactly $\rho$.
+  Round each amplitude down to a rational number to bound the hopping energy from above.
+  For the lower bound use $v=(-2.180262,-0.215332,0)$ and $e=-1.677440+v\cdot\rho$.
+  A positive rational vector $w$ satisfies $H(v)w\ge ew$ componentwise. Taking the
+  inner product with a nonnegative ground state gives $E(v)\ge e$ and hence the lower
+  bound by Lieb duality.
+\end{proof}
+
 \section{Existence of the Kohn--Sham potential}
 
 Lattice DFT is a scope (Theorem~\ref{thm:scope-instance-lattice}), and the existence of a potential is the scope's ensemble

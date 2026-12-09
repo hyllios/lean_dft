@@ -787,7 +787,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-571 modules, 114673 lines.
+572 modules, 114818 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1481,6 +1481,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.HubbardDimerAsymmetric` | 266 | The asymmetric Hubbard dimer at prescribed density |
 | `DFT.Lattice.Bridge.HubbardDimerCertificate` | 156 | A certified value of the Hubbard dimer functional at an asymmetric density (N4) |
 | `DFT.Lattice.Bridge.HubbardDimerXC` | 130 | Exchange–correlation energy and potential of the half-filled Hubbard dimer |
+| `DFT.Lattice.Bridge.HubbardTrimerCertificate` | 145 | A finite-basis energy certificate for the open Hubbard trimer |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
@@ -1650,4 +1651,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 223801 lines of Lean.
+Total: 223946 lines of Lean.
