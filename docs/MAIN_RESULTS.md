@@ -14,6 +14,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_KS` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_benchmark` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.dimerXCEnergy_eq` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy_zero` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
 | `DFT.Lattice.GenericHK.dimH_nonUVDens_lattice_fermions_w` | [DFT/Lattice/GenericHK/Codimension.lean](../DFT/Lattice/GenericHK/Codimension.lean) |
 | `DFT.Lattice.GenericHK.generic_hk_lattice_fermions_w` | [DFT/Lattice/GenericHK/Main.lean](../DFT/Lattice/GenericHK/Main.lean) |
 | `DFT.Lattice.Genericity.NonUVDens` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |

@@ -111,11 +111,47 @@ private lemma dimer_ground_of_rows {t U v e a b d : ℝ} (ht : 0 < t)
   rw [he, mul_right_comm]
   exact mul_le_mul_of_nonneg_right hlow (Finset.sum_nonneg fun i _ => mul_self_nonneg _)
 
-private lemma dimerS_pos {x z : ℝ} (hz : z ∈ Ioc |x| 1) :
+/-- The trial-state kinetic radicand is strictly positive in the physical root interval. -/
+lemma dimerS_pos {x z : ℝ} (hz : z ∈ Ioc |x| 1) :
     0 < 2 * z - z ^ 2 - x ^ 2 := by
   have h := abs_lt.mp hz.1
   nlinarith [mul_pos (show 0 < z - x by linarith [h.2]) (show 0 < z + x by linarith [h.1]),
     mul_nonneg (show 0 ≤ z from (abs_nonneg x).trans hz.1.le) (sub_nonneg.mpr hz.2)]
+
+/-- The normalized fixed-coordinate trial state, also away from a stationary root. -/
+noncomputable def dimerTrial (x z : ℝ) : Fin 4 → ℝ :=
+  let k := 2 * Real.sqrt z
+  ![(z + x) / k, dimerS x z / k, dimerS x z / k, (z - x) / k]
+
+/-- Norm, density and internal energy of the fixed-coordinate trial state. -/
+lemma dimerTrial_spec (t U : ℝ) {x z : ℝ} (hz : z ∈ Ioc |x| 1) :
+    let ψ := dimerTrial x z
+    ψ ⬝ᵥ ψ = 1 ∧ dens occD ψ = ![1 + x, 1 - x] ∧
+      qf (hubD t U) ψ = U / 2 * (z + x ^ 2 / z) - 2 * t * dimerS x z := by
+  let s := dimerS x z
+  let k := 2 * Real.sqrt z
+  let a := (z + x) / k
+  let b := s / k
+  let d := (z - x) / k
+  let ψ : Fin 4 → ℝ := ![a, b, b, d]
+  have hz0 := (abs_nonneg x).trans_lt hz.1
+  have hs2 : s ^ 2 = 2 * z - z ^ 2 - x ^ 2 := Real.sq_sqrt (dimerS_pos hz).le
+  have hk : 0 < k := by dsimp [k]; positivity
+  have hk2 : k ^ 2 = 4 * z := by dsimp [k]; nlinarith [Real.sq_sqrt hz0.le]
+  have norm : ψ ⬝ᵥ ψ = 1 := by
+    simp [ψ, a, b, d, dotProduct, Fin.sum_univ_four]
+    field_simp [hk.ne']
+    nlinarith only [hs2, hk2]
+  have density : dens occD ψ = ![1 + x, 1 - x] := by
+    funext i
+    fin_cases i <;> simp [dens, occD, ψ, a, b, d, Fin.sum_univ_four] <;> field_simp [hk.ne']
+    · linear_combination 2 * hs2 - (1 + x) * hk2
+    · linear_combination 2 * hs2 - (1 - x) * hk2
+  refine ⟨norm, density, ?_⟩
+  change qf (hubD t U) ψ = U / 2 * (z + x ^ 2 / z) - 2 * t * s
+  simp [qf, hubD, ψ, a, b, d, mulVec, dotProduct, Fin.sum_univ_four]
+  field_simp [hz0.ne', hk.ne']
+  linear_combination -(U * (z ^ 2 + x ^ 2) - 4 * t * s * z) * hk2
 
 /-- The unique physical root evaluates the functional and represents its density in gauge
 `v₁ = 0`. The two middle components of the constructed ground state coincide. -/
@@ -137,7 +173,6 @@ theorem lieb_hubD_asymmetric {t U x z : ℝ} (ht : 0 < t) (hz : z ∈ Ioc |x| 1)
   have hs : 0 < s := Real.sqrt_pos.mpr (dimerS_pos hz)
   have hs2 : s ^ 2 = 2 * z - z ^ 2 - x ^ 2 := Real.sq_sqrt (dimerS_pos hz).le
   have hk : 0 < k := by dsimp [k]; positivity
-  have hk2 : k ^ 2 = 4 * z := by dsimp [k]; nlinarith [Real.sq_sqrt hz0.le]
   have hpoly : U * (z ^ 2 - x ^ 2) * s = 4 * t * (1 - z) * z ^ 2 := by
     change U / 2 * (1 - x ^ 2 / z ^ 2) * s = _ at hroot
     field_simp at hroot
@@ -157,26 +192,16 @@ theorem lieb_hubD_asymmetric {t U x z : ℝ} (ht : 0 < t) (hz : z ∈ Ioc |x| 1)
     · dsimp only [e, v, b, d]
       field_simp [hz0.ne', hs.ne', hk.ne']
       linear_combination hpoly - 2 * t * z * hs2
-  have norm : ψ ⬝ᵥ ψ = 1 := by
-    simp [ψ, a, b, d, dotProduct, Fin.sum_univ_four]
-    field_simp [hk.ne']
-    nlinarith only [hs2, hk2]
-  have density : dens occD ψ = ![1 + x, 1 - x] := by
-    funext i
-    fin_cases i <;> simp [dens, occD, ψ, a, b, d, Fin.sum_univ_four] <;> field_simp [hk.ne']
-    · linear_combination 2 * hs2 - (1 + x) * hk2
-    · linear_combination 2 * hs2 - (1 - x) * hk2
+  obtain ⟨norm, density, hq⟩ := dimerTrial_spec t U hz
+  change ψ ⬝ᵥ ψ = 1 at norm
+  change dens occD ψ = _ at density
   refine ⟨?_, ψ, ground, norm, density⟩
   have dual := (lieb_duality (hubD_isSymm t U) occD ![v, 0]).2 ψ ground norm
   rw [Egs, ← qf_groundState_eq (hamN_isSymm (hubD_isSymm t U) occD _) ground norm,
     qf_hamN, density] at dual
   have energy : lieb (hubD t U) occD ![1 + x, 1 - x] = qf (hubD t U) ψ := by
     simpa [dotProduct, Fin.sum_univ_two, eq_comm] using dual
-  rw [energy]
-  change qf (hubD t U) ψ = U / 2 * (z + x ^ 2 / z) - 2 * t * s
-  simp [qf, hubD, ψ, a, b, d, mulVec, dotProduct, Fin.sum_univ_four]
-  field_simp [hz0.ne', hk.ne']
-  linear_combination -(U * (z ^ 2 + x ^ 2) - 4 * t * s * z) * hk2
+  exact energy.trans hq
 
 /-- For the noninteracting reference the physical root is one. -/
 theorem lieb_hubD_asymmetric_KS {t x : ℝ} (ht : 0 < t) (hx : |x| < 1) :

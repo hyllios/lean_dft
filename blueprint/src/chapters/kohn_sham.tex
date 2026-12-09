@@ -406,6 +406,34 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   the stated energy bounds.
 \end{proof}
 
+\begin{theorem}[Dimer exchange--correlation potential]
+  \label{thm:dimerXC}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.dimerXCEnergy_eq,
+    DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_lieb_hubD,
+    DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy,
+    DFT.Lattice.Bridge.HubbardDimer.dimerXCEnergy_zero,
+    DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy_zero,
+    DFT.Lattice.Bridge.HubbardDimer.dimerXCEnergy_noninteracting}
+  \leanok
+  \uses{thm:lieb_hubD_asymmetric}
+  With the spin-summed on-site Hartree energy
+  $E_{\rm H}=U(n_0^2+n_1^2)/2=U(1+x^2)$, define
+  $E_{\rm xc}=F-T_s-E_{\rm H}$. At an interior density its derivative is the
+  site-potential difference in the gauge $v_1=0$:
+  \[
+    E_{\rm xc}'(x)=v_{s,0}-v_0-2Ux
+      =\frac{Ux}{z}+\frac{2tx}{S_x(z)}-\frac{2tx}{\sqrt{1-x^2}}-2Ux .
+  \]
+  At equal occupation the derivative vanishes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At a physical root $z$, Lieb duality gives a supporting affine lower bound on
+  $F$ of slope $-v_0$. Holding $z$ fixed in the trial state gives a smooth upper
+  bound with the same value and slope at $x$. Squeezing the first-order remainder
+  gives $F'(x)=-v_0$. Subtract the corresponding free derivative and $2Ux$.
+\end{proof}
+
 \begin{theorem}[A certified value of the dimer functional]
   \label{thm:lieb_hubD_certificate}
   \lean{DFT.Lattice.Bridge.HubbardDimer.lieb_le_qf, DFT.Lattice.Bridge.HubbardDimer.le_Egs_of_qf,
