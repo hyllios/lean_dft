@@ -22,3 +22,6 @@ Implements the partial (down-spin) bipartite particle–hole transformation `phD
 - `sublatticeSign` and `phDn` are checked by `rfl` and P1–P4 (including `phDn_mulVec_single`) by positional calls in acceptance/held-out tests; never change definitions or binder order.
 - Note that `phDn A` is unitary (`phDn A * (phDn A)ᴴ = 1`) rather than necessarily Hermitian/involutive when `diagSign A` does not commute with `particleHole`; always use `(phDn A)ᴴ` for the inverse.
 - `Matrix.mulVec_single` produces `MulOpposite.op 1 • col _ _`, which simplifies via `MulOpposite.smul_eq_mul_unop`, `MulOpposite.unop_op`, `mul_one`.
+
+## Later changes (2026-12-09, K1)
+- `dnPhase` and `phDn_mulVec` are now public, with docstrings, because `Lieb.lean` computes the action of `phDn` on singly occupied states with them.
