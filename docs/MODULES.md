@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-165 modules, 30673 lines.
+167 modules, 30930 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -256,7 +256,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.LinearAlgebra.Matrix.AlternatingFive` | 163 | Common kernels of alternating five-dimensional matrices |
 | `ForMathlib.LinearAlgebra.Matrix.CauchyBinet` | 123 | The Cauchy–Binet formula |
 | `ForMathlib.LinearAlgebra.Matrix.DetCauchySchwarz` | 101 | A Cauchy–Schwarz inequality for determinants |
+| `ForMathlib.LinearAlgebra.Matrix.GramMinors` | 68 | Shifted Gram determinants from square minors |
 | `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 437 | Jacobi matrices: simple spectrum and Sturm oscillation |
+| `ForMathlib.LinearAlgebra.Matrix.NoncrossingSigning` | 189 | Determinant maximization for noncrossing bipartite chords |
 | `ForMathlib.LinearAlgebra.Matrix.SturmRecurrence` | 626 | Sturm oscillation for a three-term polynomial recurrence |
 | `ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix` | 79 | Rank and squared entries of a unitary submatrix |
 
@@ -319,7 +321,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-303 modules, 75643 lines.
+305 modules, 75966 lines.
 
 ### `QM/`
 
@@ -581,6 +583,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Lattice.FluxPhase` | 352 | The flux phase of the half-filled band (free electrons) |
+| `QM.ManyBody.Lattice.FluxPhaseBipartite` | 250 | Flux and energy for bipartite hopping matrices |
+| `QM.ManyBody.Lattice.FluxPhaseOuterplanar` | 73 | Canonical flux on bipartite trees of rings |
 | `QM.ManyBody.Lattice.FluxPhasePlaquette` | 205 | The flux phase of a single square plaquette |
 | `QM.ManyBody.Lattice.Heisenberg` | 120 | The antiferromagnetic spin-half Hamiltonian |
 | `QM.ManyBody.Lattice.Hubbard` | 730 | The spin-1/2 Hubbard model on a finite lattice |
@@ -1633,4 +1637,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 220834 lines of Lean.
+Total: 221414 lines of Lean.

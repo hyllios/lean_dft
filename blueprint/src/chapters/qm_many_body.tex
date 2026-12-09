@@ -1852,6 +1852,55 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   the $\pi$-flux ladder, because both legs have the same moduli.
 \end{proof}
 
+\begin{theorem}[Bipartite flux comparisons (K8)]\label{thm:bipartite-flux}
+  \lean{QM.ManyBody.fermiSeaEnergy_bipartite, QM.ManyBody.fermiSeaEnergy_twoRows,
+    QM.ManyBody.theta_face_products, QM.ManyBody.theta_same_moduli, QM.ManyBody.theta_flux_counterexample,
+    QM.ManyBody.pendant_flux_minimum}\leanok
+  For a complex hopping block $B$ between two sublattices, put
+  $T(B)=\bigl(\begin{smallmatrix}0&B\\B^*&0\end{smallmatrix}\bigr)$.
+  With two rows, $E(T(B))=-\sqrt{\operatorname{tr}(BB^*)+2\sqrt{\det(BB^*)}}$.
+  On $K_{2,3}$ the blocks with first row $(1,1,1)$ and second rows $(3,-4,5)$
+  and $(3,4i,-3-4i)$ have the same hopping moduli. The second has strictly lower
+  energy than the first, which has flux $\pi$ on both bounded faces.
+  On a square with a pendant edge and positive square hoppings, the minimizing
+  cycle phase is uniquely $-1$.
+\end{theorem}
+
+\begin{proof}\leanok
+  The energy is minus the sum of the singular values of $B$. For two rows their
+  squares sum to $\operatorname{tr}(BB^*)$ and their product is $\sqrt{\det(BB^*)}$.
+  In the first example the trace is $53$ for both blocks and the Gram determinants
+  are $134$ and $150$. For the pendant square, gauge the rows to $(a,b,p)$ and
+  $(c,dw,0)$ with $|w|=1$. The phase-dependent part of the Gram determinant is
+  $-2abcd\operatorname{Re}w$, uniquely maximized at $w=-1$.
+\end{proof}
+
+\begin{theorem}[Canonical flux on trees of rings (K8)]\label{thm:k8-rings}
+  \lean{Matrix.NoncrossingSupport, Matrix.norm_det_le_orderSigning,
+    Matrix.orderSigning_cycle_flux, Matrix.norm_det_one_add_gram_le_of_minors,
+    QM.ManyBody.fermiSeaEnergy_le_of_gram_det, QM.ManyBody.canonicalFluxBlock_norm,
+    QM.ManyBody.outerplanar_flux_minimum, QM.ManyBody.twoSquares_flux_minimum}\leanok
+  Give a finite bipartite graph by a circular order of its vertices with
+  noncrossing edge chords. Cut the circle at any gap. Give an edge the sign $+1$
+  if its row vertex precedes its column vertex, and $-1$ otherwise. This
+  preserves each hopping modulus, gives sign product $(-1)^{k-1}$ on each
+  simple cycle of length $2k$, and minimizes the half-filled energy over all
+  complex hopping phases. In particular two edge-sharing squares have a
+  minimizing configuration with flux $\pi$ on both, for independently prescribed
+  edge moduli.
+\end{theorem}
+\begin{proof}\leanok
+  In each square minor, index a matching by its column vertices. A Vandermonde
+  determinant of the row positions changes by the permutation sign when its rows
+  are reordered. For two matched chords, the two endpoints of one lie on the
+  same side of the other, so their contribution to the sign is positive.
+  The signed determinant terms thus agree in sign and attain the triangle bound.
+  On a cycle, its two alternating matchings differ by a $k$-cycle, giving the
+  claimed edge product. Cauchy--Binet expands $\det(I+rBB^*)$ as a nonnegative
+  weighted sum of squared minor moduli for $r>0$. Integrating the logarithm at
+  $r=s^{-2}$ compares the sums of singular values and hence the energies.
+\end{proof}
+
 \section{Optimal damping in Hartree--Fock iteration}
 
 \begin{theorem}[Optimal damping]\label{thm:hf-optimal-damping}

@@ -360,6 +360,12 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.phDn_hubbardHamPH` | [QM/ManyBody/Lattice/HubbardParticleHole.lean](../QM/ManyBody/Lattice/HubbardParticleHole.lean) |
 | `QM.ManyBody.lieb_hubbard` | [QM/ManyBody/Lattice/Lieb.lean](../QM/ManyBody/Lattice/Lieb.lean) |
 | `QM.ManyBody.ladder_flux_phase` | [QM/ManyBody/Lattice/FluxPhase.lean](../QM/ManyBody/Lattice/FluxPhase.lean) |
+| `QM.ManyBody.fermiSeaEnergy_twoRows` | [QM/ManyBody/Lattice/FluxPhaseBipartite.lean](../QM/ManyBody/Lattice/FluxPhaseBipartite.lean) |
+| `QM.ManyBody.theta_flux_counterexample` | [QM/ManyBody/Lattice/FluxPhaseBipartite.lean](../QM/ManyBody/Lattice/FluxPhaseBipartite.lean) |
+| `QM.ManyBody.pendant_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseBipartite.lean](../QM/ManyBody/Lattice/FluxPhaseBipartite.lean) |
+| `QM.ManyBody.outerplanar_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean](../QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean) |
+| `QM.ManyBody.twoSquares_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean](../QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean) |
+| `Matrix.orderSigning_cycle_flux` | [ForMathlib/LinearAlgebra/Matrix/NoncrossingSigning.lean](../ForMathlib/LinearAlgebra/Matrix/NoncrossingSigning.lean) |
 | `Matrix.trace_cfc_abs_reflection_le` | [ForMathlib/Analysis/Matrix/ReflectionTraceNorm.lean](../ForMathlib/Analysis/Matrix/ReflectionTraceNorm.lean) |
 | `QM.ManyBody.existsUnique_ringRiccati` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.ringCCD_energy` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
