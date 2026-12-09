@@ -1,6 +1,6 @@
 # Proposal: exact results for lattice models (K1–K4)
 
-**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims and K2 remain drafts. The asymmetric K4 functional and potential statement was approved on 2026-12-09 and is now formalized. [K3 proof](../../QM/ManyBody/Lattice/Marshall.lean) · [K4 proof](../../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean)
+**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims and K2 remain drafts. K4 is proved for interior densities, including the exchange–correlation energy and potential. [K3 proof](../../QM/ManyBody/Lattice/Marshall.lean) · [K4 proof](../../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean)
 K1 is proved: milestones 1, 2 and 3a in lean_dft#5 ([Hubbard](../../QM/ManyBody/Lattice/Hubbard.lean) · [LiebAttractive](../../QM/ManyBody/Lattice/LiebAttractive.lean) · [HubbardParticleHole](../../QM/ManyBody/Lattice/HubbardParticleHole.lean)), and the full statement of [SPEC §7](../../SPEC.md) (approved 2026-12-09) in [LiebSpin](../../QM/ManyBody/Lattice/LiebSpin.lean) · [Lieb](../../QM/ManyBody/Lattice/Lieb.lean). The draft K1 statement was **false** as written (site-dependent `U` in the `n↑n↓` form) and is corrected below.
 
 Rigorous theorems about Hubbard and Heisenberg models provide benchmarks for lattice DFT and a research-scale flagship
@@ -45,8 +45,8 @@ Hubbard Hamiltonian `H = Σ_{xy,σ} t_xy c†_{xσ} c_{yσ} + Σ_x U_x n_{x↑} 
 - **K4 · Hubbard dimer functional.** For two sites, two electrons, hopping `t > 0`, on-site `U ≥ 0` and site-potential
   difference `Δv = v₀ − v₁`, the target is to recover the potential from the density difference
   `Δn = n₀ − n₁` and evaluate the interacting and Kohn–Sham functionals. The scalar equation below
-  selects the physical root directly at a prescribed density. The exchange–correlation energy and
-  potential require a specified Hartree subtraction. The resulting energies would also give a
+  selects the physical root directly at a prescribed density. Subtracting the spin-summed on-site Hartree term gives the exact exchange–correlation
+  energy and potential difference. The resulting energies would also give a
   benchmark for D1's adiabatic connection. [Lattice correlation-energy sign constraints](../../DFT/Lattice/KohnSham/AdiabaticConnection.lean)
 
 ## K4 at a prescribed density
@@ -81,13 +81,24 @@ $$
 $$
 
 **Potential inversion.** Write $z_*$ for this root and $F(x)=f_x(z_*)$.
-The minimizer lies inside the full feasible interval. Its positive second derivative
-allows implicit differentiation of the stationarity equation. The term containing $dz_*/dx$
-drops out of $F'(x)$. In the gauge $v_1=0$, the potential term is $v_0(1+x)$,
-so convex duality gives $v_0=-F'(x)=-Ux/z_*-2tx/S_x(z_*)$.
-In particular $U=0$ gives $z_*=1$, $T_s(x)=-2t\sqrt{1-x^2}$ and
-$v_{s,0}=-2tx/\sqrt{1-x^2}$. The Hartree plus exchange–correlation potential
-difference is $v_{s,0}-v_0$ in this gauge.
+The representing potential gives an affine lower bound on $F(y)$ touching at $y=x$.
+Keeping $z_*$ fixed in the trial state gives the upper bound $F(y)\le f_y(z_*)$ near $x$.
+Both bounds have slope $Ux/z_*+2tx/S_x(z_*)$ at $x$, so this is $F'(x)$.
+In the gauge $v_1=0$ the potential term is $v_0(1+x)$, giving $v_0=-F'(x)$.
+Setting $U=0$ gives $z_*=1$, $T_s(x)=-2t\sqrt{1-x^2}$ and $v_{s,0}=-2tx/\sqrt{1-x^2}$.
+
+**Exchange–correlation energy and potential.** With the spin-summed convention,
+$E_{\rm H}=U(n_0^2+n_1^2)/2=U(1+x^2)$ and $E_{\rm xc}(x)=F(x)-T_s(x)-U(1+x^2)$.
+The half-imbalance derivative gives the site-0 minus site-1 potential difference:
+
+$$
+E_{\rm xc}'(x)=v_{s,0}-v_0-2Ux
+=\frac{Ux}{z_*}+\frac{2tx}{S_x(z_*)}-\frac{2tx}{\sqrt{1-x^2}}-2Ux.
+$$
+
+At $x=0$ the potential difference vanishes and $E_{\rm xc}(0)=(U-\sqrt{U^2+16t^2})/2+2t-U$.
+At $U=0$ the XC energy vanishes identically.
+[Lean proof](../../DFT/Lattice/Bridge/HubbardDimerXC.lean) · [Hartree convention, Carrascal et al., Eqs. 51–54](https://arxiv.org/pdf/1502.02194)
 
 **N4 cross-check.** At $t=1$, $U=4$, the density $(5/4,3/4)$ gives $x=1/4$.
 An exact rational bracket for $z_*$ is $(l,r)=(0.44964157,0.44964158)$.

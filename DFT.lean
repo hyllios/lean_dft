@@ -460,6 +460,7 @@ import DFT.Lattice.Bridge.Hubbard
 import DFT.Lattice.Bridge.HubbardDimer
 import DFT.Lattice.Bridge.HubbardDimerAsymmetric
 import DFT.Lattice.Bridge.HubbardDimerCertificate
+import DFT.Lattice.Bridge.HubbardDimerXC
 import DFT.Lattice.Bridge.Square
 import DFT.Lattice.Bridge.SquareHopping
 import DFT.Lattice.Bridge.Triangle
