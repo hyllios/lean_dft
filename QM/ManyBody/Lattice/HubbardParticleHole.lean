@@ -68,7 +68,7 @@ private lemma star_sublatticeSign (A : Finset (Fin M)) (x : Fin M) :
 def dnPhase (A : Finset (Fin M)) (v : Finset (Fin M)) : ℂ :=
   ∏ x ∈ v, (-1) ^ (x : ℕ) * sublatticeSign A x
 
-private lemma dnPhase_mul_self (A : Finset (Fin M)) (v : Finset (Fin M)) :
+lemma dnPhase_mul_self (A : Finset (Fin M)) (v : Finset (Fin M)) :
     dnPhase A v * dnPhase A v = 1 := by
   unfold dnPhase
   rw [← Finset.prod_mul_distrib]
@@ -77,14 +77,14 @@ private lemma dnPhase_mul_self (A : Finset (Fin M)) (v : Finset (Fin M)) :
       = ((-1 : ℂ) ^ (x : ℕ) * (-1) ^ (x : ℕ)) * (sublatticeSign A x * sublatticeSign A x) := by ring
     _ = 1 := by rw [sign_mul_self, sublatticeSign_sq, mul_one]
 
-private lemma star_dnPhase (A : Finset (Fin M)) (v : Finset (Fin M)) :
+lemma star_dnPhase (A : Finset (Fin M)) (v : Finset (Fin M)) :
     star (dnPhase A v) = dnPhase A v := by
   unfold dnPhase
   rw [star_prod]
   refine Finset.prod_congr rfl fun x _ => ?_
   simp [star_sublatticeSign]
 
-private lemma dnPhase_ne_zero (A : Finset (Fin M)) (v : Finset (Fin M)) :
+lemma dnPhase_ne_zero (A : Finset (Fin M)) (v : Finset (Fin M)) :
     dnPhase A v ≠ 0 := by
   intro h
   have := dnPhase_mul_self A v
@@ -215,7 +215,7 @@ theorem phDn_mulVec_single (A : Finset (Fin M)) (u v : Finset (Fin M)) :
 
 /-! ### P2: Operator transformations -/
 
-private lemma phDn_conj_mul (A : Finset (Fin M)) (X Y : FockOp (M + M)) :
+lemma phDn_conj_mul (A : Finset (Fin M)) (X Y : FockOp (M + M)) :
     phDn A * (X * Y) * (phDn A)ᴴ = (phDn A * X * (phDn A)ᴴ) * (phDn A * Y * (phDn A)ᴴ) := by
   calc phDn A * (X * Y) * (phDn A)ᴴ
       = phDn A * X * 1 * Y * (phDn A)ᴴ := by noncomm_ring

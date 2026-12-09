@@ -1836,7 +1836,7 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
     QM.ManyBody.fermiSeaEnergy_plaquettePi, QM.ManyBody.fermiSeaEnergy_plaquetteZero,
     QM.ManyBody.plaquette_flux_phase}\leanok
   \uses{def:fermi-sea-energy, thm:trace-norm-reflection}
-  (Statement pending approval.) (E.~H.~Lieb, PRL 73, 2158 (1994).) If the hopping across a mirror
+  (E.~H.~Lieb, PRL 73, 2158 (1994).) If the hopping across a mirror
   is positive semidefinite, $T=\begin{pmatrix}A&B\\B&C\end{pmatrix}$ with $B\ge0$, then
   $2E(T)\ge E(H(A,-A))+E(H(-C,C))+\operatorname{Re}\operatorname{Tr}(A+C)$. On the two-leg ladder
   with equal hopping moduli on the two legs, every choice of phases has energy at least that of
@@ -1850,6 +1850,149 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   energy. The reflection bound then compares the ladder with $H(A_0,-A_0)$, the $\pi$-flux ladder,
   and with $H(-C,C)$. After exchanging the legs and gauging $C$ to its moduli, $H(-C,C)$ is also
   the $\pi$-flux ladder, because both legs have the same moduli.
+\end{proof}
+
+\begin{theorem}[Flux on a mirror cut]\label{thm:flux-mirror-cut}
+  \lean{QM.ManyBody.isCompact_hoppingModuli, QM.ManyBody.exists_hopping_flux_minimum,
+    QM.ManyBody.exists_mirror_flux_minimum, QM.ManyBody.mirror_circuit_product}\leanok
+  Let a mirror pair the two halves of a finite hopping graph, with matching
+  hopping magnitudes on the halves and bonds across the cut joining mirror partners.
+  Assume zero on-site potentials. Among Hermitian hoppings of these magnitudes
+  there is a free-electron energy minimizer for which every occupied circuit
+  formed by a path, its reflected reverse, and two cut bonds has canonical flux.
+  For a path of $d$ bonds the sign of the circuit product is $(-1)^d$.
+\end{theorem}
+
+\begin{proof}\leanok
+  The admissible hoppings form a closed subset of a finite product of circles.
+  The energy is continuous there by the continuous functional calculus. Gauge
+  the cut bonds to their magnitudes. The reflection inequality gives a choice
+  of half whose reflected copy has no greater energy. In the reflected
+  Hamiltonian the two diagonal blocks are $D$ and $-D$. A path bond with
+  amplitude $z$ contributes $z(-\bar z)=-|z|^2$ to its mirrored circuit, and
+  the two cut bonds have nonnegative amplitudes.
+\end{proof}
+
+\begin{theorem}[Periodic ladder and winding phases]\label{thm:flux-periodic}
+  \lean{QM.ManyBody.cylindricalLadder_flux_minimum, QM.ManyBody.torus_plaquette_phase,
+    QM.ManyBody.torus_winding_phases, QM.ManyBody.exists_flux_minimum_of_reflections}\leanok
+  A two-leg cylinder with matching leg magnitudes has a minimizer with flux $\pi$
+  on every occupied square, including the closing square. On an even square torus
+  a signed assignment exists with flux $\pi$ on every plaquette and winding sign
+  $(-1)^{k-1}$ along each periodic direction of length $2k$.
+\end{theorem}
+\begin{proof}\leanok
+  The longitudinal mirror of the periodic ladder cuts every square.
+  For the torus, alternate the vertical signs by column. In each direction
+  multiply the closing bond by the desired winding sign. Even circumference
+  preserves the plaquette sign across either seam.
+\end{proof}
+
+\begin{theorem}[Canonical flux on the even square torus]\label{thm:flux-square-torus}
+  \lean{QM.ManyBody.CanonicalProduct.phase, QM.ManyBody.foldLeft_min,
+    QM.ManyBody.exists_perpendicular_winding_minimum,
+    QM.ManyBody.windingProduct_eq_prod, QM.ManyBody.squareCylinder_flux_minimum,
+    QM.ManyBody.squareTorus_flux_minimum}\leanok
+  Consider the half-filled nearest-neighbour free-electron model on a
+  $2h\times 2v$ square torus with zero on-site potentials. Suppose the bond
+  magnitudes are invariant under the bond-centred mirrors in both directions.
+  A single global energy minimizer over all hopping phases has flux $\pi$
+  on every occupied square, horizontal winding sign $(-1)^{h-1}$ on every
+  occupied row, and vertical winding sign $(-1)^{v-1}$ on every occupied
+  column. A loop containing a zero hopping has product zero.
+  The cylinder needs mirrors only in its periodic direction and realizes
+  its winding sign and all square fluxes in one minimizer.
+\end{theorem}
+\begin{proof}\leanok
+  Start from a minimizer. Both reflected competitors obey the modulus
+  constraints, and their mean energy is at most the minimum. Thus one may
+  choose which half to retain. A cut across the vertical direction gives
+  the required vertical winding on every column. Now fold successively
+  across horizontal bonds, each time keeping the interval of columns whose
+  squares already have canonical flux. The new seam fixes the next strip.
+  Each complete column is retained or copied with all hoppings negated,
+  preserving its even-length winding product. The final fold copies the
+  fixed strips onto the other half, fixes both seams and sets the winding
+  sign on every row by the mirror circuit identity.
+\end{proof}
+
+\begin{theorem}[Spatial reflection of trial states]\label{thm:spatial-trial-reflection}
+  \lean{QM.ManyBody.spatialReflection_trace_le, QM.ManyBody.spatialReflection_trial_energy,
+    QM.ManyBody.spatialReflection_charge, QM.ManyBody.spatialReflection_sector_bound,
+    QM.ManyBody.magneticHubbardPH_real, QM.ManyBody.magneticHubbardPH_isHermitian,
+    QM.ManyBody.ph_cut_hopping, QM.ManyBody.ph_cut_right_hop, QM.ManyBody.ph_cut_onsite,
+    QM.ManyBody.spatialHole_half_filling, QM.ManyBody.spatialHole_trial_charge}\leanok
+  For a complex coefficient matrix $W$ across a spatial cut, let
+  $L=\sqrt{WW^*}$ and $R=\sqrt{W^*W}$. For Hermitian observables $A,B$,
+  \[
+     2\operatorname{Re}\operatorname{Tr}(WBW^*A)
+       \le \operatorname{Re}\operatorname{Tr}(LALA)
+            +\operatorname{Re}\operatorname{Tr}(RBRB).
+  \]
+  The reflected trials retain the original norm and commute with every
+  Hermitian charge operator commuting with $W$. Their mean energy bounds the
+  original energy from below for couplings of the form
+  $-t\operatorname{Re}\operatorname{Tr}(WJW^*J)$, with $J=J^*$ and $t\ge0$.
+  After the right particle--hole transformation, physical half filling
+  is equivalent to commutation of $W$ with the number operator on one half.
+\end{theorem}
+\begin{proof}\leanok
+  Apply the Hermitian trace inequality to the dilation with off-diagonal blocks
+  $W,W^*$ and the block diagonal observable with blocks $A,B$.
+  The absolute value of the dilation is block diagonal with blocks $L,R$,
+  by uniqueness of the positive square root. Charge preservation follows
+  by functional calculus on $WW^*$ and $W^*W$.
+\end{proof}
+
+\begin{theorem}[Interacting Hubbard flux minimum]\label{thm:hubbard-mirror-flux}
+  \lean{QM.ManyBody.spatialCoordinates_inner, QM.ManyBody.coordinates_spatialHubbard,
+    QM.ManyBody.spatialHubbard_expectation, QM.ManyBody.pairHopping_reflection,
+    QM.ManyBody.hubbard_spatial_reflection, QM.ManyBody.exists_hubbard_mirror_flux_minimum}\leanok
+  Consider the spinful Hubbard Hamiltonian at half filling with centered
+  on-site interaction $U_x(n_{x\uparrow}-1/2)(n_{x\downarrow}-1/2)$.
+  Suppose the hopping magnitudes and the real numbers $U_x$ agree on mirror
+  partners, the site potentials vanish, and every bond across the cut joins
+  mirror partners. There is a hopping and a normalized half-filled state
+  attaining the minimum over all such phases and states. If a path of $d$
+  bonds on one half closes with its reflected reverse and two cut bonds, its
+  hopping product has sign $(-1)^d$ whenever every bond on the circuit is
+  nonzero. The same minimizing hopping works for all these circuits, for
+  either sign of the interaction.
+\end{theorem}
+\begin{proof}\leanok
+  Change particles to holes on the right. On the left, multiply the
+  configuration with $k$ particles by a sign $s_k$ satisfying
+  $s_0=1$ and $s_{k+1}=-(-1)^k s_k$. This cancels the fermionic parity
+  factor of a cut bond. The new coefficient matrix $W$ has Hilbert--Schmidt
+  norm one and commutes with the number operator on one half.
+  Resolving each transfer operator into its two Hermitian quadratures
+  gives the spatial reflection inequality for a complex bond $z$ with
+  reflected strength $|z|$. The two polar factors lift back to physical
+  half-filled states. Their mean energy is at most the initial energy.
+  Minimize over the compact product of reflected hoppings and normalized
+  half-filled states and apply the mirror circuit identity.
+\end{proof}
+
+\begin{theorem}[Interacting cylinder and torus]\label{thm:hubbard-periodic-flux}
+  \lean{QM.ManyBody.labelledHubbard_spin_order, QM.ManyBody.exists_relabelled_hubbard_trial,
+    QM.ManyBody.hubbardEnergy_in_chart, QM.ManyBody.squareCylinder_hubbard_flux_minimum,
+    QM.ManyBody.squareTorus_hubbard_flux_minimum}\leanok
+  On a $2h\times 2v$ square torus with bond magnitudes invariant under the
+  bond-centred mirrors in both directions, the half-filled Hubbard model with
+  uniform $U\in\mathbb R$ has one energy minimizer realizing flux $\pi$
+  on every occupied square, sign $(-1)^{h-1}$ on every occupied winding row,
+  and sign $(-1)^{v-1}$ on every occupied winding column. The even cylinder
+  requires mirrors across its periodic direction and has the corresponding
+  single winding sign.
+\end{theorem}
+\begin{proof}\leanok
+  The second quantization of a permutation of the spin orbitals transports the
+  Hamiltonian, the normalized state and its particle number to the ordering
+  associated with each cut. Starting from a joint minimum over states and
+  phases, each reflected competitor has energy at least the minimum, so the
+  mean-energy inequality forces both to attain it. The prescribed half can
+  therefore be retained at every step of the cylinder and torus folding proof
+  of Theorem~\ref{thm:flux-square-torus}.
 \end{proof}
 
 \begin{theorem}[Bipartite flux comparisons (K8)]\label{thm:bipartite-flux}

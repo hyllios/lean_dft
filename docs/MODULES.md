@@ -321,7 +321,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-305 modules, 75966 lines.
+317 modules, 78198 lines.
 
 ### `QM/`
 
@@ -584,8 +584,20 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.ManyBody.Lattice.FluxPhase` | 352 | The flux phase of the half-filled band (free electrons) |
 | `QM.ManyBody.Lattice.FluxPhaseBipartite` | 250 | Flux and energy for bipartite hopping matrices |
+| `QM.ManyBody.Lattice.FluxPhaseHubbard` | 137 | Hubbard hopping phases and particle–hole reflection |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardBasis` | 244 | Spatial tensor coordinates for Hubbard reflection |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardEnergy` | 144 | Hubbard energy across a spatial mirror |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardLabels` | 171 | Hubbard energies in an arbitrary site ordering |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardMinimum` | 187 | Lieb's mirror flux minimum for the interacting Hubbard model |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardPair` | 107 | Reflection of a complex pair-hopping term |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardTorus` | 158 | Interacting flux on a periodic lattice |
+| `QM.ManyBody.Lattice.FluxPhaseMirror` | 314 | Canonical flux across a spatial mirror |
 | `QM.ManyBody.Lattice.FluxPhaseOuterplanar` | 73 | Canonical flux on bipartite trees of rings |
+| `QM.ManyBody.Lattice.FluxPhasePeriodic` | 175 | Periodic plaquettes and winding flux |
 | `QM.ManyBody.Lattice.FluxPhasePlaquette` | 205 | The flux phase of a single square plaquette |
+| `QM.ManyBody.Lattice.FluxPhaseReflection` | 147 | Spatial reflection of a bipartite many-body state |
+| `QM.ManyBody.Lattice.FluxPhaseSquareTorus` | 321 | Canonical winding and plaquette flux in an even square torus |
+| `QM.ManyBody.Lattice.FluxPhaseTorus` | 127 | Minimizers under perpendicular reflections |
 | `QM.ManyBody.Lattice.Heisenberg` | 120 | The antiferromagnetic spin-half Hamiltonian |
 | `QM.ManyBody.Lattice.Hubbard` | 730 | The spin-1/2 Hubbard model on a finite lattice |
 | `QM.ManyBody.Lattice.HubbardParticleHole` | 421 | Partial particle–hole transformation for the Hubbard model |
@@ -1637,4 +1649,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 221414 lines of Lean.
+Total: 223646 lines of Lean.
