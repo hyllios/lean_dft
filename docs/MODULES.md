@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-165 modules, 30673 lines.
+167 modules, 30930 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -256,7 +256,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.LinearAlgebra.Matrix.AlternatingFive` | 163 | Common kernels of alternating five-dimensional matrices |
 | `ForMathlib.LinearAlgebra.Matrix.CauchyBinet` | 123 | The Cauchy–Binet formula |
 | `ForMathlib.LinearAlgebra.Matrix.DetCauchySchwarz` | 101 | A Cauchy–Schwarz inequality for determinants |
+| `ForMathlib.LinearAlgebra.Matrix.GramMinors` | 68 | Shifted Gram determinants from square minors |
 | `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 437 | Jacobi matrices: simple spectrum and Sturm oscillation |
+| `ForMathlib.LinearAlgebra.Matrix.NoncrossingSigning` | 189 | Determinant maximization for noncrossing bipartite chords |
 | `ForMathlib.LinearAlgebra.Matrix.SturmRecurrence` | 626 | Sturm oscillation for a three-term polynomial recurrence |
 | `ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix` | 79 | Rank and squared entries of a unitary submatrix |
 
@@ -319,7 +321,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-303 modules, 75643 lines.
+317 modules, 78198 lines.
 
 ### `QM/`
 
@@ -581,7 +583,21 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Lattice.FluxPhase` | 352 | The flux phase of the half-filled band (free electrons) |
+| `QM.ManyBody.Lattice.FluxPhaseBipartite` | 250 | Flux and energy for bipartite hopping matrices |
+| `QM.ManyBody.Lattice.FluxPhaseHubbard` | 137 | Hubbard hopping phases and particle–hole reflection |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardBasis` | 244 | Spatial tensor coordinates for Hubbard reflection |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardEnergy` | 144 | Hubbard energy across a spatial mirror |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardLabels` | 171 | Hubbard energies in an arbitrary site ordering |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardMinimum` | 187 | Lieb's mirror flux minimum for the interacting Hubbard model |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardPair` | 107 | Reflection of a complex pair-hopping term |
+| `QM.ManyBody.Lattice.FluxPhaseHubbardTorus` | 158 | Interacting flux on a periodic lattice |
+| `QM.ManyBody.Lattice.FluxPhaseMirror` | 314 | Canonical flux across a spatial mirror |
+| `QM.ManyBody.Lattice.FluxPhaseOuterplanar` | 73 | Canonical flux on bipartite trees of rings |
+| `QM.ManyBody.Lattice.FluxPhasePeriodic` | 175 | Periodic plaquettes and winding flux |
 | `QM.ManyBody.Lattice.FluxPhasePlaquette` | 205 | The flux phase of a single square plaquette |
+| `QM.ManyBody.Lattice.FluxPhaseReflection` | 147 | Spatial reflection of a bipartite many-body state |
+| `QM.ManyBody.Lattice.FluxPhaseSquareTorus` | 321 | Canonical winding and plaquette flux in an even square torus |
+| `QM.ManyBody.Lattice.FluxPhaseTorus` | 127 | Minimizers under perpendicular reflections |
 | `QM.ManyBody.Lattice.Heisenberg` | 120 | The antiferromagnetic spin-half Hamiltonian |
 | `QM.ManyBody.Lattice.Hubbard` | 730 | The spin-1/2 Hubbard model on a finite lattice |
 | `QM.ManyBody.Lattice.HubbardParticleHole` | 421 | Partial particle–hole transformation for the Hubbard model |
@@ -771,7 +787,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-569 modules, 114277 lines.
+570 modules, 114518 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1462,6 +1478,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.FrustratedSquareCertificates` | 661 | The square with one negative bond: exact leading-coefficient certificates |
 | `DFT.Lattice.Bridge.Hubbard` | 119 | Bridge: the hand-typed Hubbard matrices are the general two-species Hamiltonian |
 | `DFT.Lattice.Bridge.HubbardDimer` | 179 | The Hubbard dimer functional at zero site imbalance (K4, first milestone) |
+| `DFT.Lattice.Bridge.HubbardDimerAsymmetric` | 241 | The asymmetric Hubbard dimer at prescribed density |
 | `DFT.Lattice.Bridge.HubbardDimerCertificate` | 156 | A certified value of the Hubbard dimer functional at an asymmetric density (N4) |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
@@ -1632,4 +1649,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 220593 lines of Lean.
+Total: 223646 lines of Lean.

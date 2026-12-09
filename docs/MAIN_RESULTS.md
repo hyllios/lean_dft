@@ -10,6 +10,10 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `DFT.Lattice.Bridge.HubbardDimer.existsUnique_dimerRoot` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_KS` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_benchmark` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
 | `DFT.Lattice.GenericHK.dimH_nonUVDens_lattice_fermions_w` | [DFT/Lattice/GenericHK/Codimension.lean](../DFT/Lattice/GenericHK/Codimension.lean) |
 | `DFT.Lattice.GenericHK.generic_hk_lattice_fermions_w` | [DFT/Lattice/GenericHK/Main.lean](../DFT/Lattice/GenericHK/Main.lean) |
 | `DFT.Lattice.Genericity.NonUVDens` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
@@ -356,6 +360,23 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.phDn_hubbardHamPH` | [QM/ManyBody/Lattice/HubbardParticleHole.lean](../QM/ManyBody/Lattice/HubbardParticleHole.lean) |
 | `QM.ManyBody.lieb_hubbard` | [QM/ManyBody/Lattice/Lieb.lean](../QM/ManyBody/Lattice/Lieb.lean) |
 | `QM.ManyBody.ladder_flux_phase` | [QM/ManyBody/Lattice/FluxPhase.lean](../QM/ManyBody/Lattice/FluxPhase.lean) |
+| `QM.ManyBody.exists_mirror_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseMirror.lean](../QM/ManyBody/Lattice/FluxPhaseMirror.lean) |
+| `QM.ManyBody.mirror_circuit_product` | [QM/ManyBody/Lattice/FluxPhaseMirror.lean](../QM/ManyBody/Lattice/FluxPhaseMirror.lean) |
+| `QM.ManyBody.cylindricalLadder_flux_minimum` | [QM/ManyBody/Lattice/FluxPhasePeriodic.lean](../QM/ManyBody/Lattice/FluxPhasePeriodic.lean) |
+| `QM.ManyBody.squareCylinder_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseSquareTorus.lean](../QM/ManyBody/Lattice/FluxPhaseSquareTorus.lean) |
+| `QM.ManyBody.squareTorus_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseSquareTorus.lean](../QM/ManyBody/Lattice/FluxPhaseSquareTorus.lean) |
+| `QM.ManyBody.spatialReflection_sector_bound` | [QM/ManyBody/Lattice/FluxPhaseReflection.lean](../QM/ManyBody/Lattice/FluxPhaseReflection.lean) |
+| `QM.ManyBody.spatialHubbard_expectation` | [QM/ManyBody/Lattice/FluxPhaseHubbardEnergy.lean](../QM/ManyBody/Lattice/FluxPhaseHubbardEnergy.lean) |
+| `QM.ManyBody.hubbard_spatial_reflection` | [QM/ManyBody/Lattice/FluxPhaseHubbardMinimum.lean](../QM/ManyBody/Lattice/FluxPhaseHubbardMinimum.lean) |
+| `QM.ManyBody.exists_hubbard_mirror_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseHubbardMinimum.lean](../QM/ManyBody/Lattice/FluxPhaseHubbardMinimum.lean) |
+| `QM.ManyBody.squareCylinder_hubbard_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseHubbardTorus.lean](../QM/ManyBody/Lattice/FluxPhaseHubbardTorus.lean) |
+| `QM.ManyBody.squareTorus_hubbard_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseHubbardTorus.lean](../QM/ManyBody/Lattice/FluxPhaseHubbardTorus.lean) |
+| `QM.ManyBody.fermiSeaEnergy_twoRows` | [QM/ManyBody/Lattice/FluxPhaseBipartite.lean](../QM/ManyBody/Lattice/FluxPhaseBipartite.lean) |
+| `QM.ManyBody.theta_flux_counterexample` | [QM/ManyBody/Lattice/FluxPhaseBipartite.lean](../QM/ManyBody/Lattice/FluxPhaseBipartite.lean) |
+| `QM.ManyBody.pendant_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseBipartite.lean](../QM/ManyBody/Lattice/FluxPhaseBipartite.lean) |
+| `QM.ManyBody.outerplanar_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean](../QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean) |
+| `QM.ManyBody.twoSquares_flux_minimum` | [QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean](../QM/ManyBody/Lattice/FluxPhaseOuterplanar.lean) |
+| `Matrix.orderSigning_cycle_flux` | [ForMathlib/LinearAlgebra/Matrix/NoncrossingSigning.lean](../ForMathlib/LinearAlgebra/Matrix/NoncrossingSigning.lean) |
 | `Matrix.trace_cfc_abs_reflection_le` | [ForMathlib/Analysis/Matrix/ReflectionTraceNorm.lean](../ForMathlib/Analysis/Matrix/ReflectionTraceNorm.lean) |
 | `QM.ManyBody.existsUnique_ringRiccati` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.ringCCD_energy` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |

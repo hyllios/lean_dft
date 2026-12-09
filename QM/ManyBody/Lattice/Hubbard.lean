@@ -119,7 +119,7 @@ private lemma hop_conjTranspose {K : ℕ} (i j : Fin K) :
   rw [conjTranspose_mul, ann, conjTranspose_conjTranspose]
   rfl
 
-private lemma commute_num {K : ℕ} (i j : Fin K) : Commute (num i) (num j) := by
+lemma commute_num {K : ℕ} (i j : Fin K) : Commute (num i) (num j) := by
   refine ext_of_mulVec fun v => ?_
   funext u
   change ((num i * num j) *ᵥ v) u = ((num j * num i) *ᵥ v) u
@@ -171,7 +171,7 @@ private lemma isHermitian_real_map {t : Matrix (Fin M) (Fin M) ℝ} (ht : t.IsSy
   simp only [conjTranspose_apply, Matrix.map_apply, Complex.star_def, Complex.conj_ofReal]
   exact congrArg Complex.ofReal (ht.apply i j)
 
-private lemma spinOneBody_isHermitian_of {hu hd : Matrix (Fin M) (Fin M) ℂ}
+lemma spinOneBody_isHermitian_of {hu hd : Matrix (Fin M) (Fin M) ℂ}
     (hhu : hu.IsHermitian) (hhd : hd.IsHermitian) :
     (spinOneBody hu hd).IsHermitian := by
   rw [Matrix.IsHermitian, spinOneBody]

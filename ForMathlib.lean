@@ -148,7 +148,9 @@ import ForMathlib.GroupTheory.Perm.ReducedWord
 import ForMathlib.LinearAlgebra.Matrix.AlternatingFive
 import ForMathlib.LinearAlgebra.Matrix.CauchyBinet
 import ForMathlib.LinearAlgebra.Matrix.DetCauchySchwarz
+import ForMathlib.LinearAlgebra.Matrix.GramMinors
 import ForMathlib.LinearAlgebra.Matrix.Jacobi
+import ForMathlib.LinearAlgebra.Matrix.NoncrossingSigning
 import ForMathlib.LinearAlgebra.Matrix.SturmRecurrence
 import ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix
 import ForMathlib.MeasureTheory.Function.L1Space
