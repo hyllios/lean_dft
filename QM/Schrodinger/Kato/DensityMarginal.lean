@@ -116,15 +116,12 @@ theorem integral_comp_embedPos (i : Fin N) {f : Space (N * 3) → ℝ} (hf : Int
   rw [← hmp.integral_comp hemb]
   exact integral_prod _ ((hmp.integrable_comp_emb hemb).mpr hf)
 
-/-- **The density is the marginal of `|ψ̃|²`** (blueprint `lem:one-density-marginal`). For
-`|ψ̃|²` integrable and `g` bounded and measurable, `∫ g ρ = Σ_i ∫ g(x_i) |ψ̃(x)|² dx`. -/
-theorem integral_mul_oneDensity {ψt : Space (N * 3) → ℂ}
-    (hψ : Integrable fun x => ‖ψt x‖ ^ 2) {g : R3 → ℝ} (hgm : Measurable g) {M : ℝ}
-    (hgM : ∀ r, |g r| ≤ M) :
-    ∫ r, g r * oneDensity ψt r = ∑ i, ∫ x, g (pos i x) * ‖ψt x‖ ^ 2 := by
-  have hint : ∀ i : Fin N, Integrable fun x => g (pos i x) * ‖ψt x‖ ^ 2 := fun i =>
-    hψ.bdd_mul (c := M) ((hgm.comp (contDiff_pos i).continuous.measurable).aestronglyMeasurable)
-      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact hgM _)
+/-- Weighted marginal identity for any weight integrable against each electron's
+configuration-space probability. Includes absolute integrability of the density pairing. -/
+theorem oneDensity_pairing_of_integrable {ψt : Space (N * 3) → ℂ} {g : R3 → ℝ}
+    (hint : ∀ i : Fin N, Integrable fun x => g (pos i x) * ‖ψt x‖ ^ 2) :
+    Integrable (fun r => g r * oneDensity ψt r) ∧
+      ∫ r, g r * oneDensity ψt r = ∑ i, ∫ x, g (pos i x) * ‖ψt x‖ ^ 2 := by
   have hsplit : ∀ i : Fin N, ∫ x, g (pos i x) * ‖ψt x‖ ^ 2 =
       ∫ r, g r * ∫ y : OtherSpace i, ‖ψt (embedPos i r y)‖ ^ 2 := fun i => by
     rw [integral_comp_embedPos i (hint i)]
@@ -139,8 +136,22 @@ theorem integral_mul_oneDensity {ψt : Space (N * 3) → ℂ}
     refine h.integral_prod_left.congr (ae_of_all _ fun r => ?_)
     simp only [Function.comp_apply, pos_embedPos_self]
     exact integral_const_mul _ _
-  simp_rw [hsplit, oneDensity, Finset.mul_sum]
-  exact integral_finsetSum _ fun i _ => hfib i
+  constructor
+  · simpa only [oneDensity, Finset.mul_sum] using
+      integrable_finsetSum Finset.univ (fun i _ => hfib i)
+  · simp_rw [hsplit, oneDensity, Finset.mul_sum]
+    exact integral_finsetSum _ fun i _ => hfib i
+
+/-- **The density is the marginal of `|ψ̃|²`** (blueprint `lem:one-density-marginal`). For
+`|ψ̃|²` integrable and `g` bounded and measurable, `∫ g ρ = Σ_i ∫ g(x_i) |ψ̃(x)|² dx`. -/
+theorem integral_mul_oneDensity {ψt : Space (N * 3) → ℂ}
+    (hψ : Integrable fun x => ‖ψt x‖ ^ 2) {g : R3 → ℝ} (hgm : Measurable g) {M : ℝ}
+    (hgM : ∀ r, |g r| ≤ M) :
+    ∫ r, g r * oneDensity ψt r = ∑ i, ∫ x, g (pos i x) * ‖ψt x‖ ^ 2 := by
+  have hint : ∀ i : Fin N, Integrable fun x => g (pos i x) * ‖ψt x‖ ^ 2 := fun i =>
+    hψ.bdd_mul (c := M) ((hgm.comp (contDiff_pos i).continuous.measurable).aestronglyMeasurable)
+      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact hgM _)
+  exact (oneDensity_pairing_of_integrable hint).2
 
 /-- **`∫ ρ = N ∫ |ψ̃|²`.** -/
 theorem integral_oneDensity {ψt : Space (N * 3) → ℂ} (hψ : Integrable fun x => ‖ψt x‖ ^ 2) :
