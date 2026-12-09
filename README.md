@@ -41,7 +41,6 @@ ForMathlib/             Mathematics used by the physics libraries
 blueprint/
 └── src/                LaTeX chapters and theorem dependencies
 docs/
-├── papers/             Paper results and their Lean proofs
 └── proposals/          Development plans
 home_page/              Project website source
 numerics/

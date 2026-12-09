@@ -771,7 +771,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-568 modules, 114348 lines.
+569 modules, 114277 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1344,7 +1344,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.FullHamiltonian` | 211 | The interacting Hamiltonian on the full coefficient Hilbert space |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.FullSpacePrimitive` | 156 | Strong regularity for a full-space primitive Schrödinger equation |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.FullSquareRoot` | 216 | The square root on the full many-body Hilbert space |
-| `DFT.Continuum.Torus.TimeDependent.Density.Spectral.GalerkinBounds` | 183 | Uniform bounds for the spectral Galerkin solutions |
+| `DFT.Continuum.Torus.TimeDependent.Density.Spectral.GalerkinBounds` | 73 | Uniform bounds for the spectral Galerkin solutions |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.GalerkinExistence` | 87 | Existence and uniqueness for the spectral Galerkin equation |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.GraphCommutatorRate` | 182 | Unshifted graph propagation in Lemma 3.7 |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.GraphEnergy` | 295 | Graph energy of a spectral solution |
@@ -1359,6 +1359,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.Rates` | 161 | Current dissipation in the spectral energy estimate |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.SquareRoot` | 184 | The physical square root of the interacting sector Hamiltonian |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.TimeControl` | 182 | Integrability of the potential and current on a fixed spectral subspace |
+| `DFT.Continuum.Torus.TimeDependent.Density.Spectral.UniformBounds` | 207 | Uniform bounds for spectral solutions with a dissipative feedback |
 | `DFT.Continuum.Torus.TimeDependent.Density.Spectral.WeightedSquareRoot` | 136 | The composed graph domain in Definition 2.5 |
 
 ### `DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/`
@@ -1372,7 +1373,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.Compactness` | 245 | Compactness of the interacting spectral approximation |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.CutoffRemoval` | 64 | Removal of the Hamiltonian spectral cutoff |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.Fatou` | 95 | Lower semicontinuity of the time-integrated Sobolev bound |
-| `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.FlowWeakSolution` | 381 | Weak and strong limits with a prescribed spectral feedback |
+| `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.FlowWeakSolution` | 305 | Weak and strong limits with a prescribed spectral feedback |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.LimitPotential` | 174 | The physical potential along the compact spectral limit |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.MildLimit` | 158 | The mild equation for the limit of spectral solutions |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.ProjectedForcing` | 98 | Convergence of the projected nonlinear forcing |
@@ -1385,7 +1386,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.UniformMultiplication` | 122 | Uniform Hilbert convergence of states and forcing in Lemma 3.9 |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakDuhamel` | 104 | Duhamel representation from the weak equation |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakEquation` | 54 | Weak Schrödinger equation on a closed time interval |
-| `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakPassage` | 138 | Testing the spectral approximants and removing the cutoff |
+| `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakPassage` | 167 | Testing the spectral approximants and removing the cutoff |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakPotential` | 93 | Weak extraction of the physical spectral potentials |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakSolution` | 89 | Lemma 3.9 by the weak equation |
 | `DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.WeakTest` | 85 | Graph-Sobolev time tests |
@@ -1441,7 +1442,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TimeDependent.Density.Viscosity.Rates` | 164 | Positive viscosity in the uniform spectral energy rates |
 | `DFT.Continuum.Torus.TimeDependent.Density.Viscosity.SpectralField` | 115 | The viscous field on an interacting spectral subspace |
 | `DFT.Continuum.Torus.TimeDependent.Density.Viscosity.SpectralODE` | 84 | Projected Schrödinger equation at arbitrary viscosity |
-| `DFT.Continuum.Torus.TimeDependent.Density.Viscosity.SpectralUniform` | 242 | Common-time bounds for positive-viscosity spectral solutions |
+| `DFT.Continuum.Torus.TimeDependent.Density.Viscosity.SpectralUniform` | 121 | Common-time bounds for positive-viscosity spectral solutions |
 | `DFT.Continuum.Torus.TimeDependent.Density.Viscosity.SpectralWeak` | 82 | Spectral construction at positive viscosity |
 | `DFT.Continuum.Torus.TimeDependent.Density.Viscosity.Square` | 94 | Completing the square for positive viscosity |
 
@@ -1631,4 +1632,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 220664 lines of Lean.
+Total: 220593 lines of Lean.
