@@ -354,6 +354,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.marshall_spin_half` | [QM/ManyBody/Lattice/Marshall.lean](../QM/ManyBody/Lattice/Marshall.lean) |
 | `QM.ManyBody.hubbard_attractive_unique` | [QM/ManyBody/Lattice/LiebAttractive.lean](../QM/ManyBody/Lattice/LiebAttractive.lean) |
 | `QM.ManyBody.phDn_hubbardHamPH` | [QM/ManyBody/Lattice/HubbardParticleHole.lean](../QM/ManyBody/Lattice/HubbardParticleHole.lean) |
+| `QM.ManyBody.lieb_hubbard` | [QM/ManyBody/Lattice/Lieb.lean](../QM/ManyBody/Lattice/Lieb.lean) |
+| `QM.ManyBody.ladder_flux_phase` | [QM/ManyBody/Lattice/FluxPhase.lean](../QM/ManyBody/Lattice/FluxPhase.lean) |
+| `Matrix.trace_cfc_abs_reflection_le` | [ForMathlib/Analysis/Matrix/ReflectionTraceNorm.lean](../ForMathlib/Analysis/Matrix/ReflectionTraceNorm.lean) |
 | `QM.ManyBody.existsUnique_ringRiccati` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.ringCCD_energy` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.casida_eigenspaces` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |

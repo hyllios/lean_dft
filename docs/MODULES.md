@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-162 modules, 30167 lines.
+165 modules, 30673 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -134,6 +134,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Matrix.JointEigenbasis` | 88 | Joint orthonormal eigenbases of commuting Hermitian matrices |
 | `ForMathlib.Analysis.Matrix.LogDet` | 53 | Local logarithm of the determinant |
 | `ForMathlib.Analysis.Matrix.RealGram` | 67 | The real Gram determinant of vectors in `𝕜ⁿ` |
+| `ForMathlib.Analysis.Matrix.ReflectionTraceNorm` | 278 | A reflection inequality for the trace norm |
 | `ForMathlib.Analysis.Matrix.Spectrum` | 119 | Rank-one spectral decompositions and Rayleigh minimisers of Hermitian matrices |
 
 ### `ForMathlib/Analysis/Normed/`
@@ -197,6 +198,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SpecialFunctions.Inequalities` | 674 | Elementary real and complex inequalities |
 | `ForMathlib.Analysis.SpecialFunctions.Legendre` | 312 | Associated Legendre functions (Rodrigues formula, Condon–Shortley phase) |
 | `ForMathlib.Analysis.SpecialFunctions.Lifshitz` | 140 | The nonretarded Lifshitz integral |
+| `ForMathlib.Analysis.SpecialFunctions.LogOneAddSqDivSq` | 127 | `∫₀^∞ log (1 + a² / s²) ds = π \|a\|` |
 | `ForMathlib.Analysis.SpecialFunctions.LondonKernel` | 176 | Integrals of the inverse-sixth-power kernel over a line and a plane |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
@@ -253,6 +255,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.LinearAlgebra.Matrix.AlternatingFive` | 163 | Common kernels of alternating five-dimensional matrices |
 | `ForMathlib.LinearAlgebra.Matrix.CauchyBinet` | 123 | The Cauchy–Binet formula |
+| `ForMathlib.LinearAlgebra.Matrix.DetCauchySchwarz` | 101 | A Cauchy–Schwarz inequality for determinants |
 | `ForMathlib.LinearAlgebra.Matrix.Jacobi` | 437 | Jacobi matrices: simple spectrum and Sturm oscillation |
 | `ForMathlib.LinearAlgebra.Matrix.SturmRecurrence` | 626 | Sturm oscillation for a three-term polynomial recurrence |
 | `ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix` | 79 | Rank and squared entries of a unitary submatrix |
@@ -316,7 +319,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-299 modules, 73712 lines.
+303 modules, 75643 lines.
 
 ### `QM/`
 
@@ -577,12 +580,16 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.Lattice.FluxPhase` | 352 | The flux phase of the half-filled band (free electrons) |
+| `QM.ManyBody.Lattice.FluxPhasePlaquette` | 205 | The flux phase of a single square plaquette |
 | `QM.ManyBody.Lattice.Heisenberg` | 120 | The antiferromagnetic spin-half Hamiltonian |
 | `QM.ManyBody.Lattice.Hubbard` | 730 | The spin-1/2 Hubbard model on a finite lattice |
-| `QM.ManyBody.Lattice.HubbardParticleHole` | 419 | Partial particle–hole transformation for the Hubbard model |
+| `QM.ManyBody.Lattice.HubbardParticleHole` | 421 | Partial particle–hole transformation for the Hubbard model |
 | `QM.ManyBody.Lattice.HubbardSector` | 624 | Sector submatrices and matrix-space representation of the Hubbard model |
-| `QM.ManyBody.Lattice.LiebAttractive` | 711 | Lieb's theorem for the attractive Hubbard model |
+| `QM.ManyBody.Lattice.Lieb` | 870 | Lieb's theorem for the half-filled Hubbard model |
+| `QM.ManyBody.Lattice.LiebAttractive` | 713 | Lieb's theorem for the attractive Hubbard model |
 | `QM.ManyBody.Lattice.LiebReflection` | 549 | Spin-space reflection positivity for the attractive Hubbard model |
+| `QM.ManyBody.Lattice.LiebSpin` | 500 | Singly occupied states and Lieb's reference states |
 | `QM.ManyBody.Lattice.Marshall` | 111 | Marshall sign rule for the bipartite spin-half Heisenberg antiferromagnet |
 | `QM.ManyBody.Lattice.MarshallGround` | 185 | Real ground vectors of sign-transformed Hamiltonians |
 | `QM.ManyBody.Lattice.SpinExchange` | 102 | Spin exchanges at fixed magnetization |
@@ -1624,4 +1631,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 218227 lines of Lean.
+Total: 220664 lines of Lean.

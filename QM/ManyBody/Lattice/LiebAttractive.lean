@@ -137,39 +137,39 @@ theorem hubbard_attractive_unique_upDnSector {t : Matrix (Fin M) (Fin M) ℝ} (h
 
 /-! ### Spin ladder helpers and sector decomposition -/
 
-private lemma inner_self_re_eq_norm_sq (v : Fock (M + M)) :
+lemma inner_self_re_eq_norm_sq (v : Fock (M + M)) :
     (inner ℂ v v).re = ‖v‖ ^ 2 := by
   rw [inner_self_eq_norm_sq_to_K]
   norm_cast
 
-private lemma inner_toFockCLM_conjTranspose (A : FockOp (M + M)) (Φ Ψ : Fock (M + M)) :
+lemma inner_toFockCLM_conjTranspose (A : FockOp (M + M)) (Φ Ψ : Fock (M + M)) :
     inner ℂ Φ (toFockCLM A Ψ) = inner ℂ (toFockCLM Aᴴ Φ) Ψ := by
   have h : toFockCLM Aᴴ = ContinuousLinearMap.adjoint (toFockCLM A) := by
     rw [← ContinuousLinearMap.star_eq_adjoint, ← map_star]
     rfl
   rw [h, ContinuousLinearMap.adjoint_inner_left]
 
-private lemma inner_spinPlus_right (Φ Ψ : Fock (M + M)) :
+lemma inner_spinPlus_right (Φ Ψ : Fock (M + M)) :
     inner ℂ Φ (toFockCLM spinPlus Ψ) = inner ℂ (toFockCLM spinMinus Φ) Ψ := by
   rw [inner_toFockCLM_conjTranspose, ← spinMinus_eq_conjTranspose]
 
-private lemma inner_spinMinus_right (Φ Ψ : Fock (M + M)) :
+lemma inner_spinMinus_right (Φ Ψ : Fock (M + M)) :
     inner ℂ Φ (toFockCLM spinMinus Ψ) = inner ℂ (toFockCLM spinPlus Φ) Ψ := by
   rw [spinMinus_eq_conjTranspose, inner_toFockCLM_conjTranspose, conjTranspose_conjTranspose]
 
-private lemma inner_spinPlus_spinMinus_self (Φ : Fock (M + M)) :
+lemma inner_spinPlus_spinMinus_self (Φ : Fock (M + M)) :
     inner ℂ Φ (toFockCLM (spinPlus * spinMinus) Φ) =
       ((‖toFockCLM spinMinus Φ‖ ^ 2 : ℝ) : ℂ) := by
   rw [map_mul, _root_.mul_apply_eq_comp, inner_spinPlus_right, inner_self_eq_norm_sq_to_K]
   norm_cast
 
-private lemma inner_spinMinus_spinPlus_self (Φ : Fock (M + M)) :
+lemma inner_spinMinus_spinPlus_self (Φ : Fock (M + M)) :
     inner ℂ Φ (toFockCLM (spinMinus * spinPlus) Φ) =
       ((‖toFockCLM spinPlus Φ‖ ^ 2 : ℝ) : ℂ) := by
   rw [map_mul, _root_.mul_apply_eq_comp, inner_spinMinus_right, inner_self_eq_norm_sq_to_K]
   norm_cast
 
-private lemma spinPlus_mem_upDnSector {a b : ℕ} {Φ : Fock (M + M)}
+lemma spinPlus_mem_upDnSector {a b : ℕ} {Φ : Fock (M + M)}
     (hΦ : Φ ∈ upDnSector M a (b + 1)) :
     toFockCLM spinPlus Φ ∈ upDnSector M (a + 1) b := by
   rw [upDnSector, Submodule.mem_inf, Module.End.mem_eigenspace_iff,
@@ -189,7 +189,7 @@ private lemma spinPlus_mem_upDnSector {a b : ℕ} {Φ : Fock (M + M)}
     rw [hΦd, map_smul, Nat.cast_add, Nat.cast_one, add_smul, one_smul] at h
     exact add_right_cancel h
 
-private lemma spinMinus_mem_upDnSector {a b : ℕ} {Φ : Fock (M + M)}
+lemma spinMinus_mem_upDnSector {a b : ℕ} {Φ : Fock (M + M)}
     (hΦ : Φ ∈ upDnSector M (a + 1) b) :
     toFockCLM spinMinus Φ ∈ upDnSector M a (b + 1) := by
   rw [upDnSector, Submodule.mem_inf, Module.End.mem_eigenspace_iff,
@@ -211,7 +211,7 @@ private lemma spinMinus_mem_upDnSector {a b : ℕ} {Φ : Fock (M + M)}
 
 /-- **Spin ladder norm identity**: for `Φ ∈ upDnSector M a b`,
 `‖S⁻ Φ‖² - ‖S⁺ Φ‖² = (a - b) ‖Φ‖²`. -/
-private lemma spin_ladder_norm_sq {a b : ℕ} {Φ : Fock (M + M)} (hΦ : Φ ∈ upDnSector M a b) :
+lemma spin_ladder_norm_sq {a b : ℕ} {Φ : Fock (M + M)} (hΦ : Φ ∈ upDnSector M a b) :
     ‖toFockCLM spinMinus Φ‖ ^ 2 - ‖toFockCLM spinPlus Φ‖ ^ 2 =
       ((a : ℝ) - (b : ℝ)) * ‖Φ‖ ^ 2 := by
   rw [upDnSector, Submodule.mem_inf, Module.End.mem_eigenspace_iff,
@@ -270,24 +270,24 @@ private lemma spinSq_pair_single (u : Finset (Fin M)) :
     hP, hZ, map_zero, add_zero]
 
 /-- Projection of a spin Fock state onto the configurations with exactly `a` up electrons. -/
-private def projUp (a : ℕ) (Φ : Fock (M + M)) : Fock (M + M) :=
+def projUp (a : ℕ) (Φ : Fock (M + M)) : Fock (M + M) :=
   WithLp.toLp 2 fun w => if (upPart w).card = a then Φ w else 0
 
-private lemma projUp_mem_upDnSector {n a : ℕ} {Φ : Fock (M + M)}
-    (hΦ : Φ ∈ numSector (M + M) (2 * n)) :
-    projUp a Φ ∈ upDnSector M a (2 * n - a) := by
+lemma projUp_mem_upDnSector {N a : ℕ} {Φ : Fock (M + M)}
+    (hΦ : Φ ∈ numSector (M + M) N) :
+    projUp a Φ ∈ upDnSector M a (N - a) := by
   rw [mem_upDnSector_iff]
   intro w hw
   simp only [projUp, WithLp.ofLp_toLp] at hw
   split_ifs at hw with ha
-  · have hcard : w.card = 2 * n := mem_numSector_iff.mp hΦ w hw
+  · have hcard : w.card = N := mem_numSector_iff.mp hΦ w hw
     have hsplit : w.card = (upPart w).card + (dnPart w).card := by
       conv_lhs => rw [← spinConf_parts w]
       exact card_spinConf (upPart w) (dnPart w)
     exact ⟨ha, by omega⟩
   · exact absurd rfl hw
 
-private lemma fock_sum_apply {ι : Type*} (s : Finset ι) (f : ι → Fock (M + M))
+lemma fock_sum_apply {ι : Type*} (s : Finset ι) (f : ι → Fock (M + M))
     (w : Finset (Fin (M + M))) :
     (∑ i ∈ s, f i) w = ∑ i ∈ s, f i w := by
   classical
@@ -296,26 +296,26 @@ private lemma fock_sum_apply {ι : Type*} (s : Finset ι) (f : ι → Fock (M + 
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha, PiLp.add_apply, ih]
 
-private lemma sum_projUp {n : ℕ} {Φ : Fock (M + M)} (hΦ : Φ ∈ numSector (M + M) (2 * n)) :
-    ∑ a ∈ Finset.range (2 * n + 1), projUp a Φ = Φ := by
+lemma sum_projUp {N : ℕ} {Φ : Fock (M + M)} (hΦ : Φ ∈ numSector (M + M) N) :
+    ∑ a ∈ Finset.range (N + 1), projUp a Φ = Φ := by
   apply PiLp.ext; intro w
   rw [fock_sum_apply]
   by_cases hw : Φ w = 0
   · rw [hw]
     refine Finset.sum_eq_zero fun a _ => ?_
     simp [projUp, hw]
-  · have hcard : w.card = 2 * n := mem_numSector_iff.mp hΦ w hw
+  · have hcard : w.card = N := mem_numSector_iff.mp hΦ w hw
     have hsplit : w.card = (upPart w).card + (dnPart w).card := by
       conv_lhs => rw [← spinConf_parts w]
       exact card_spinConf (upPart w) (dnPart w)
-    have hmem : (upPart w).card ∈ Finset.range (2 * n + 1) := by
+    have hmem : (upPart w).card ∈ Finset.range (N + 1) := by
       rw [Finset.mem_range]; omega
     rw [Finset.sum_eq_single (upPart w).card]
     · simp [projUp]
     · intro a _ ha; simp [projUp, Ne.symm ha]
     · intro hnot; exact absurd hmem hnot
 
-private lemma inner_upDnSector_eq_zero_of_ne {a₁ b₁ a₂ b₂ : ℕ} (hne : a₁ ≠ a₂)
+lemma inner_upDnSector_eq_zero_of_ne {a₁ b₁ a₂ b₂ : ℕ} (hne : a₁ ≠ a₂)
     {Φ₁ Φ₂ : Fock (M + M)} (h₁ : Φ₁ ∈ upDnSector M a₁ b₁) (h₂ : Φ₂ ∈ upDnSector M a₂ b₂) :
     inner ℂ Φ₁ Φ₂ = 0 := by
   rw [PiLp.inner_apply]
@@ -329,7 +329,7 @@ private lemma inner_upDnSector_eq_zero_of_ne {a₁ b₁ a₂ b₂ : ℕ} (hne : 
       have c2 := (mem_upDnSector_iff.mp h₂ w h2).1
       exact hne (c1.symm.trans c2)
 
-private lemma upDnSector_eq_bot_of_gt {a b : ℕ} (h : M < a ∨ M < b)
+lemma upDnSector_eq_bot_of_gt {a b : ℕ} (h : M < a ∨ M < b)
     {Φ : Fock (M + M)} (hΦ : Φ ∈ upDnSector M a b) : Φ = 0 := by
   apply PiLp.ext; intro w
   by_contra hw
@@ -338,13 +338,14 @@ private lemma upDnSector_eq_bot_of_gt {a b : ℕ} (h : M < a ∨ M < b)
   have hdM : (dnPart w).card ≤ M := by simpa [Fintype.card_fin] using Finset.card_le_univ (dnPart w)
   omega
 
-/-- Strict energy gap above `E` for eigenvectors in sectors with `N↑ > N↓`. -/
-private lemma eigen_gt_of_up_gt {H : FockOp (M + M)}
-    (hcm : Commute H spinMinus) {n : ℕ} {E : ℝ} {Ψ₀ : Fock (M + M)}
-    (hGE : IsGroundEnergyOn H (upDnSector M n n) E)
-    (hspan : eigenspaceOn H (upDnSector M n n) E = Submodule.span ℂ {Ψ₀})
+/-- Strict energy gap above `E` for eigenvectors obtained by moving spin up from a sector
+`(n₁, n₂)` with `n₂ ≤ n₁` whose unique ground state `Ψ₀` satisfies `S⁺ Ψ₀ = 0`. -/
+lemma eigen_gt_of_up_gt {H : FockOp (M + M)}
+    (hcm : Commute H spinMinus) {n₁ n₂ : ℕ} (h12 : n₂ ≤ n₁) {E : ℝ} {Ψ₀ : Fock (M + M)}
+    (hGE : IsGroundEnergyOn H (upDnSector M n₁ n₂) E)
+    (hspan : eigenspaceOn H (upDnSector M n₁ n₂) E = Submodule.span ℂ {Ψ₀})
     (hSp0 : toFockCLM spinPlus Ψ₀ = 0) :
-    ∀ (m : ℕ), 1 ≤ m → ∀ {a b : ℕ}, a = n + m → a + b = 2 * n →
+    ∀ (m : ℕ), 1 ≤ m → ∀ {a b : ℕ}, a = n₁ + m → a + b = n₁ + n₂ →
       ∀ {φ : Fock (M + M)}, φ ∈ upDnSector M a b → φ ≠ 0 →
       ∀ {E' : ℝ}, toFockCLM H φ = (E' : ℂ) • φ → E < E' := by
   intro m
@@ -369,8 +370,8 @@ private lemma eigen_gt_of_up_gt {H : FockOp (M + M)}
       rw [hc, hφE, map_smul]
     cases k with
     | zero =>
-      have ha1 : a - 1 = n := by omega
-      have hb1 : b + 1 = n := by omega
+      have ha1 : a - 1 = n₁ := by omega
+      have hb1 : b + 1 = n₂ := by omega
       rw [ha1, hb1] at hφ'sec
       have hle : E ≤ E' := by
         have hbnd := hGE.1 _ hφ'sec
@@ -379,7 +380,7 @@ private lemma eigen_gt_of_up_gt {H : FockOp (M + M)}
         exact le_of_mul_le_mul_right hbnd hnorm
       refine lt_of_le_of_ne hle ?_
       rintro rfl
-      have hmem : toFockCLM spinMinus φ ∈ eigenspaceOn H (upDnSector M n n) E := by
+      have hmem : toFockCLM spinMinus φ ∈ eigenspaceOn H (upDnSector M n₁ n₂) E := by
         rw [eigenspaceOn, Submodule.mem_inf, Module.End.mem_eigenspace_iff]
         exact ⟨hφ'sec, hφ'E⟩
       rw [hspan, Submodule.mem_span_singleton] at hmem
@@ -392,13 +393,14 @@ private lemma eigen_gt_of_up_gt {H : FockOp (M + M)}
     | succ k' =>
       exact ih (by omega) (a := a - 1) (b := b + 1) (by omega) (by omega) hφ'sec hφ'0 hφ'E
 
-/-- Strict energy gap above `E` for eigenvectors in sectors with `N↓ > N↑`. -/
-private lemma eigen_gt_of_dn_gt {H : FockOp (M + M)}
-    (hcp : Commute H spinPlus) {n : ℕ} {E : ℝ} {Ψ₀ : Fock (M + M)}
-    (hGE : IsGroundEnergyOn H (upDnSector M n n) E)
-    (hspan : eigenspaceOn H (upDnSector M n n) E = Submodule.span ℂ {Ψ₀})
+/-- Strict energy gap above `E` for eigenvectors obtained by moving spin down from a sector
+`(n₁, n₂)` with `n₁ ≤ n₂` whose unique ground state `Ψ₀` satisfies `S⁻ Ψ₀ = 0`. -/
+lemma eigen_gt_of_dn_gt {H : FockOp (M + M)}
+    (hcp : Commute H spinPlus) {n₁ n₂ : ℕ} (h12 : n₁ ≤ n₂) {E : ℝ} {Ψ₀ : Fock (M + M)}
+    (hGE : IsGroundEnergyOn H (upDnSector M n₁ n₂) E)
+    (hspan : eigenspaceOn H (upDnSector M n₁ n₂) E = Submodule.span ℂ {Ψ₀})
     (hSm0 : toFockCLM spinMinus Ψ₀ = 0) :
-    ∀ (m : ℕ), 1 ≤ m → ∀ {a b : ℕ}, b = n + m → a + b = 2 * n →
+    ∀ (m : ℕ), 1 ≤ m → ∀ {a b : ℕ}, b = n₂ + m → a + b = n₁ + n₂ →
       ∀ {φ : Fock (M + M)}, φ ∈ upDnSector M a b → φ ≠ 0 →
       ∀ {E' : ℝ}, toFockCLM H φ = (E' : ℂ) • φ → E < E' := by
   intro m
@@ -423,8 +425,8 @@ private lemma eigen_gt_of_dn_gt {H : FockOp (M + M)}
       rw [hc, hφE, map_smul]
     cases k with
     | zero =>
-      have ha1 : a + 1 = n := by omega
-      have hb1 : b - 1 = n := by omega
+      have ha1 : a + 1 = n₁ := by omega
+      have hb1 : b - 1 = n₂ := by omega
       rw [ha1, hb1] at hφ'sec
       have hle : E ≤ E' := by
         have hbnd := hGE.1 _ hφ'sec
@@ -433,7 +435,7 @@ private lemma eigen_gt_of_dn_gt {H : FockOp (M + M)}
         exact le_of_mul_le_mul_right hbnd hnorm
       refine lt_of_le_of_ne hle ?_
       rintro rfl
-      have hmem : toFockCLM spinPlus φ ∈ eigenspaceOn H (upDnSector M n n) E := by
+      have hmem : toFockCLM spinPlus φ ∈ eigenspaceOn H (upDnSector M n₁ n₂) E := by
         rw [eigenspaceOn, Submodule.mem_inf, Module.End.mem_eigenspace_iff]
         exact ⟨hφ'sec, hφ'E⟩
       rw [hspan, Submodule.mem_span_singleton] at hmem
@@ -544,8 +546,8 @@ theorem hubbard_attractive_unique {t : Matrix (Fin M) (Fin M) ℝ} (ht : t.IsSym
   have hΨ₀sec : Ψ₀ ∈ upDnSector M n n := hΨ₀mem_eig.1
   have hΨ₀eig : toFockCLM H Ψ₀ = (E : ℂ) • Ψ₀ := Module.End.mem_eigenspace_iff.mp hΨ₀mem_eig.2
   obtain ⟨hΨ₀ne, hSpinSq0, hSp0, hSm0⟩ := spinSq_and_ladders_zero hcs hn hspan hPD
-  have hgt_up := eigen_gt_of_up_gt hcm hGE hspan hSp0
-  have hgt_dn := eigen_gt_of_dn_gt hcp hGE hspan hSm0
+  have hgt_up := eigen_gt_of_up_gt hcm le_rfl hGE hspan hSp0
+  have hgt_dn := eigen_gt_of_dn_gt hcp le_rfl hGE hspan hSm0
   -- Combine sector bounds for every `a ∈ Finset.range (2 * n + 1)`
   have hsec_all : ∀ a ∈ Finset.range (2 * n + 1),
       (∀ Φ ∈ upDnSector M a (2 * n - a), E * ‖Φ‖ ^ 2 ≤ (inner ℂ Φ (toFockCLM H Φ)).re) ∧

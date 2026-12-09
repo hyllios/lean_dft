@@ -20,3 +20,8 @@ Proves Lieb's attractive Hubbard theorem (E. H. Lieb, PRL 62, 1201 (1989), Theor
 ## Pitfalls
 - Signatures of L1–L4 are checked positionally in `tests/acceptance/HubbardLiebAttractive.lean`; do not change binder order or explicitness.
 - When decomposing `numSector (M + M) (2 * n)` into `upDnSector M a (2 * n - a)`, handle `a > M` or `2 * n - a > M` explicitly via `upDnSector_eq_bot_of_gt` before invoking `sectorSubmatrix_ground`.
+
+## Later changes (2026-12-09, K1)
+- The helper lemmas used by `Lieb.lean` were made public: the inner-product and ladder lemmas, `projUp`, `sum_projUp`, `inner_upDnSector_eq_zero_of_ne`, `eigen_gt_of_up_gt` and `eigen_gt_of_dn_gt`.
+- `projUp_mem_upDnSector` and `sum_projUp` now take any `numSector (M + M) N`.
+- The `eigen_gt_*` lemmas now take a base sector `(n₁, n₂)` with an order hypothesis. The L3 call sites pass `le_rfl`.

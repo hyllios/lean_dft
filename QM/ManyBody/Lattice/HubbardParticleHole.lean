@@ -64,7 +64,8 @@ private lemma star_sublatticeSign (A : Finset (Fin M)) (x : Fin M) :
   unfold sublatticeSign
   split_ifs <;> simp
 
-private def dnPhase (A : Finset (Fin M)) (v : Finset (Fin M)) : ℂ :=
+/-- The phase `Π_{x ∈ v} (-1)^x ε_A(x)` of `phDn A` on the down configuration `v`. -/
+def dnPhase (A : Finset (Fin M)) (v : Finset (Fin M)) : ℂ :=
   ∏ x ∈ v, (-1) ^ (x : ℕ) * sublatticeSign A x
 
 private lemma dnPhase_mul_self (A : Finset (Fin M)) (v : Finset (Fin M)) :
@@ -124,7 +125,8 @@ private lemma diagSign_cre_diagSign (A : Finset (Fin M)) (x : Fin M) :
         dnPhase_mul_self A (v.erase x)
   · simp [hx]
 
-private lemma phDn_mulVec (A : Finset (Fin M)) (F : Finset (Fin (M + M)) → ℂ)
+/-- The action of `phDn A` on a function of spin configurations. -/
+lemma phDn_mulVec (A : Finset (Fin M)) (F : Finset (Fin (M + M)) → ℂ)
     (u v : Finset (Fin M)) :
     (phDn A *ᵥ F) (spinConf u v) = dnPhase A v * F (spinConf u vᶜ) := by
   simp only [mulVec, dotProduct, phDn, upPart_spinConf, dnPart_spinConf]
