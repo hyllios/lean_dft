@@ -1767,6 +1767,37 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   sending $U$ to $-U$ in $H_{\mathrm{PH}}(t,U)$.
 \end{proof}
 
+\begin{theorem}[Lieb's theorem for the half-filled Hubbard model]\label{thm:lieb-hubbard}
+  \lean{QM.ManyBody.lieb_hubbard, QM.ManyBody.lieb_hubbard_const, QM.ManyBody.hubbardDimer_lieb,
+    QM.ManyBody.hubbardPath3_lieb}\leanok
+  \uses{thm:lieb-attractive, thm:hubbard-particle-hole, thm:hubbard-spin-algebra}
+  (Statement approved by Miguel Marques, 2026-12-09.) Let $G$ be a finite connected graph on $M$
+  sites, bipartite with sublattices $A$ and $A^c$, let $t$ be real symmetric with $t_{xy}\ne0$
+  exactly on the edges of $G$, and let $U_x>0$ at every site. Put $d=\bigl||A|-|A^c|\bigr|$. Then the
+  ground eigenspace of $H_{\mathrm{PH}}(t,U)$ on the $M$-electron sector has dimension $d+1$, and
+  every ground state has total spin $S=d/2$: $S^2\Psi=\tfrac{d(d+2)}{4}\Psi$. The same holds for
+  $H(t,U)$ with constant $U>0$ (Lieb's statement, E.~H.~Lieb, PRL 62, 1201 (1989), theorem 2). On
+  the dimer the ground state is a unique singlet; on the 3-site path with $U=(1,2,3)$ it is a doublet.
+\end{theorem}
+\begin{proof}\leanok
+  Assume $|A|\le|A^c|$ and set $p=|A|$, $q=|A^c|$. For each $a\le M$ the map $\Phi_A$ sends the
+  sector $(a,M-a)$ onto $(a,a)$ and $H_{\mathrm{PH}}(t,U)$ to $H_{\mathrm{PH}}(t,-U)$, an attractive
+  Hubbard Hamiltonian plus a constant; Theorem~\ref{thm:lieb-attractive} gives a unique sector ground
+  state $\psi_a$ with $\mathtt{coeffMat}\ a\ (\Phi_A\psi_a)$ positive definite. Fix an injection
+  $\pi:A\to A^c$ and the reference states $\Phi_k=(S^-)^k\Phi_0$, where $\Phi_0$ is the product of
+  singlet pairs on $\{x,\pi x\}$ and up spins on the remaining sites. All their configurations are
+  singly occupied, $S^+\Phi_0=0$ and $S^2\Phi_k=\tfrac{d(d+2)}{4}\Phi_k$; under $\Phi_A$ their nonzero
+  coefficients lie on the diagonal of the coefficient matrix with a common sign, so
+  $\langle\Phi_A\Phi_k,\Phi_A\psi_a\rangle\ne0$ for $p\le a\le q$. Since $\psi_a$ spans an
+  $S^2$-invariant line, it is an $S^2$ eigenvector with the same eigenvalue. The ladder norms
+  $\|S^\pm\psi_a\|^2$ then make $S^\pm$ map $\psi_a$ to nonzero vectors of the neighbouring sectors
+  inside $[p,q]$, so all $E_a$ with $p\le a\le q$ are equal. Since $S^+\psi_q=S^-\psi_p=0$, the
+  sector energies outside $[p,q]$ are strictly higher. Decomposing the $M$-electron sector by
+  $N_\uparrow$ shows that its ground space is spanned by the mutually orthogonal $\psi_a$,
+  $p\le a\le q$. For constant $U$, $H(t,U)=H_{\mathrm{PH}}(t,U)+\tfrac U2N-\tfrac{MU}4$ differs by a
+  constant on the $M$-electron sector.
+\end{proof}
+
 \section{Optimal damping in Hartree--Fock iteration}
 
 \begin{theorem}[Optimal damping]\label{thm:hf-optimal-damping}
