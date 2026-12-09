@@ -1,6 +1,6 @@
 # Proposal: exact results for lattice models (K1–K4)
 
-**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims remain drafts, as do K2 and K4. [Lean proof](../../QM/ManyBody/Lattice/Marshall.lean)
+**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims and K2 remain drafts. The asymmetric K4 functional and potential statement was approved on 2026-12-09 and is now formalized. [K3 proof](../../QM/ManyBody/Lattice/Marshall.lean) · [K4 proof](../../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean)
 K1 is proved: milestones 1, 2 and 3a in lean_dft#5 ([Hubbard](../../QM/ManyBody/Lattice/Hubbard.lean) · [LiebAttractive](../../QM/ManyBody/Lattice/LiebAttractive.lean) · [HubbardParticleHole](../../QM/ManyBody/Lattice/HubbardParticleHole.lean)), and the full statement of [SPEC §7](../../SPEC.md) (approved 2026-12-09) in [LiebSpin](../../QM/ManyBody/Lattice/LiebSpin.lean) · [Lieb](../../QM/ManyBody/Lattice/Lieb.lean). The draft K1 statement was **false** as written (site-dependent `U` in the `n↑n↓` form) and is corrected below.
 
 Rigorous theorems about Hubbard and Heisenberg models provide benchmarks for lattice DFT and a research-scale flagship
@@ -43,11 +43,67 @@ Hubbard Hamiltonian `H = Σ_{xy,σ} t_xy c†_{xσ} c_{yσ} + Σ_x U_x n_{x↑} 
   `DFT/Continuum/Line/GroundState/Applications/LiebMattisW.lean` is a different theorem (orbital Lieb–Mattis). Only the
   ideas carry over.
 - **K4 · Hubbard dimer functional.** For two sites, two electrons, hopping `t > 0`, on-site `U ≥ 0` and site-potential
-  difference `Δv`, the ground state is unique for every `Δv`. The density difference `Δn ∈ (-2, 2)` is a strictly
-  monotone function of `Δv` with an explicit inverse. The Levy–Lieb functional `F(Δn)` is the minimum over a
-  one-parameter family, equal to the expression of Carrascal et al. (written as a root of a cubic). This gives an exact
-  `E_xc(Δn)`, `v_xc(Δn)` and a closed-form check of D1's adiabatic connection. It also gives explicit
-  test values for the [lattice correlation-energy sign constraints](../../DFT/Lattice/KohnSham/AdiabaticConnection.lean).
+  difference `Δv = v₀ − v₁`, the target is to recover the potential from the density difference
+  `Δn = n₀ − n₁` and evaluate the interacting and Kohn–Sham functionals. The scalar equation below
+  selects the physical root directly at a prescribed density. The exchange–correlation energy and
+  potential require a specified Hartree subtraction. The resulting energies would also give a
+  benchmark for D1's adiabatic connection. [Lattice correlation-energy sign constraints](../../DFT/Lattice/KohnSham/AdiabaticConnection.lean)
+
+## K4 at a prescribed density
+
+Write $x=(n_0-n_1)/2$, so the density is $(1+x,1-x)$. The symmetric value $x=0$ is already
+formalized. For $0<|x|<1$, the theorem gives both the functional and the representing
+potential from one scalar root. [Symmetric theorem](../../DFT/Lattice/Bridge/HubbardDimer.lean) · [Approved blueprint statement](../../blueprint/src/chapters/kohn_sham.tex#L366)
+
+**Reduction to one variable.** In configuration order $(00,01,10,11)$, write $(a,b,c,d)$ for
+the square roots of the diagonal entries of an admissible ensemble $\Gamma$. The pure state
+with these amplitudes has the same density and on-site energy. Its hopping energy is at most
+that of $\Gamma$, since $|\Gamma_{ij}|\le\sqrt{\Gamma_{ii}\Gamma_{jj}}$ and each hopping
+matrix entry is $-t$. At fixed $a,d$, the hopping term $-2t(a+d)(b+c)$ is minimized by
+$b=c=\sqrt{(1-a^2-d^2)/2}$. These replacements preserve $x=a^2-d^2$. Pure states are
+themselves admissible ensembles, so this reduction also evaluates the ensemble search in
+the repository's Lieb functional. [Lattice duality, `lieb_eq_Fe`](../../DFT/Lattice/KohnSham/Duality.lean)
+
+Take $z=(a+d)^2$. Then $a=(\sqrt z+x/\sqrt z)/2$ and $d=(\sqrt z-x/\sqrt z)/2$.
+Nonnegativity and normalization give exactly $|x|\le z\le 1+\sqrt{1-x^2}$.
+With $S_x(z)=\sqrt{2z-z^2-x^2}$ the energy to minimize is
+
+$$
+f_x(z)=\frac U2\left(z+\frac{x^2}{z}\right)-2tS_x(z).
+$$
+
+On the interior, $f_x''(z)=Ux^2/z^3+2t(1-x^2)/S_x(z)^3>0$.
+The first derivative is negative at $|x|$ and nonnegative at $1$. Thus the minimizer is the
+unique root in $(|x|,1]$ of
+
+$$
+\frac U2(1-x^2/z^2)S_x(z)=2t(1-z).
+$$
+
+**Potential inversion.** Write $z_*$ for this root and $F(x)=f_x(z_*)$.
+The minimizer lies inside the full feasible interval. Its positive second derivative
+allows implicit differentiation of the stationarity equation. The term containing $dz_*/dx$
+drops out of $F'(x)$. In the gauge $v_1=0$, the potential term is $v_0(1+x)$,
+so convex duality gives $v_0=-F'(x)=-Ux/z_*-2tx/S_x(z_*)$.
+In particular $U=0$ gives $z_*=1$, $T_s(x)=-2t\sqrt{1-x^2}$ and
+$v_{s,0}=-2tx/\sqrt{1-x^2}$. The Hartree plus exchange–correlation potential
+difference is $v_{s,0}-v_0$ in this gauge.
+
+**N4 cross-check.** At $t=1$, $U=4$, the density $(5/4,3/4)$ gives $x=1/4$.
+An exact rational bracket for $z_*$ is $(l,r)=(0.44964157,0.44964158)$.
+To reproduce it, take $D(z)=2z-z^2-1/16$ and
+$P(z)=(1-1/(16z^2))^2D(z)-(1-z)^2$. Substitution gives $P(l)<0<P(r)$.
+Both sides of the root equation are nonnegative here, so squaring preserves the sign comparison.
+For $W(z)=2(z+1/(16z))$, both $D$ and $W$ increase on this bracket. Squaring the
+positive quantities gives $(W(l)+0.415961)^2>4D(r)$ and
+$(W(r)+0.415960)^2<4D(l)$. Hence the exact formula yields
+
+$$
+-0.415961 < F(1/4) < -0.415960,
+$$
+
+inside the independently Lean-certified interval $[-0.416,-0.4158]$.
+[Scalar-root certificate](../../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) · [N4 variational certificate](../../DFT/Lattice/Bridge/HubbardDimerCertificate.lean)
 
 ## Order of work
 

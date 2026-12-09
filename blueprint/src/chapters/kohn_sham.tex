@@ -363,6 +363,49 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   $(1,1)$; Lieb duality at $v=0$ gives $E(0)=F(1,1)$.
 \end{proof}
 
+\begin{theorem}[Asymmetric dimer functional and potential]
+  \label{thm:lieb_hubD_asymmetric}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.existsUnique_dimerRoot,
+    DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric,
+    DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_KS,
+    DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_benchmark}
+  \leanok
+  \uses{thm:lieb_duality}
+  For the same dimer with $t>0$, $U\geq0$, write $F(x)$ for Lieb's functional
+  at $(1+x,1-x)$, where $0<|x|<1$. Set $S_x(z)=\sqrt{2z-z^2-x^2}$.
+  There is a unique $z\in(|x|,1]$ satisfying
+  \[
+    \frac U2\left(1-\frac{x^2}{z^2}\right)S_x(z)=2t(1-z).
+  \]
+  At this root the functional and the representing potential in the gauge $v_1=0$ are
+  \[
+    F(x)=\frac U2\left(z+\frac{x^2}{z}\right)-2tS_x(z),
+    \qquad v_0=-\frac{Ux}{z}-\frac{2tx}{S_x(z)}.
+  \]
+  In particular, the density-matched Kohn--Sham potential is obtained by setting $U=0$
+  and $z=1$. At $t=1$, $U=4$ and $x=1/4$ the scalar formula gives
+  $-0.415961<F(1/4)<-0.415960$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  On $[|x|,1]$ the left side of the root equation is continuous and nondecreasing,
+  while the right side is strictly decreasing. Their difference is negative at $|x|$
+  and nonnegative at $1$. At the unique root, put $s=S_x(z)$, $k=2\sqrt z$, and
+  $(a,b,d)=(z+x,s,z-x)/k$. The vector $\psi=(a,b,b,d)$ has norm one and density
+  $(1+x,1-x)$. The root equation gives the eigenvector equations for $H(v)\psi=e\psi$
+  with $e=v_0-2tz/s$. Write any test vector as $\varphi_i=\psi_i y_i$, using
+  positivity of every component. Then
+  \[
+    \langle\varphi,H(v)\varphi\rangle-e\|\varphi\|^2
+      =t\sum_{\{i,j\}\text{ hopping edge}}\psi_i\psi_j(y_i-y_j)^2\geq 0.
+  \]
+  Thus $\psi$ is a ground state. Lieb duality evaluates $F(x)$ as its internal energy.
+  At the benchmark, rational endpoint comparisons put the root between $0.44964157$
+  and $0.44964158$. Bounding the radical and the reciprocal on this interval gives
+  the stated energy bounds.
+\end{proof}
+
 \begin{theorem}[A certified value of the dimer functional]
   \label{thm:lieb_hubD_certificate}
   \lean{DFT.Lattice.Bridge.HubbardDimer.lieb_le_qf, DFT.Lattice.Bridge.HubbardDimer.le_Egs_of_qf,
