@@ -321,7 +321,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-317 modules, 78198 lines.
+322 modules, 79306 lines.
 
 ### `QM/`
 
@@ -510,6 +510,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
 | `QM.ManyBody.CoordinateScaling` | 161 | Uniform coordinate dilation of fermionic H¹ states |
+| `QM.ManyBody.DensityOperator` | 173 | Vector densities in the trace-class Banach space |
 | `QM.ManyBody.EtaPairing` | 404 | Off-diagonal long-range order in the η-pair state |
 | `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
@@ -718,6 +719,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Schrodinger.Coulomb` | 168 | The Coulomb potential is infinitesimally small with respect to the kinetic energy |
+| `QM.Schrodinger.CoulombForm` | 164 | Coulomb multipliers on the molecular form domain |
 | `QM.Schrodinger.Hydrogen` | 174 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
 | `QM.Schrodinger.Kinetic` | 492 | The kinetic energy is essentially self-adjoint |
@@ -736,6 +738,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.FermionicCore` | 126 | Antisymmetric Schwartz functions in the molecular operator domain |
 | `QM.Schrodinger.HVZ.FermionicEnergy` | 154 | Variational energy in the spinless fermionic sector |
 | `QM.Schrodinger.HVZ.FermionicFiber` | 74 | Removing one electron in the fermionic quadratic form |
+| `QM.Schrodinger.HVZ.FermionicFormBound` | 167 | The fermionic variational bound on the molecular form domain |
+| `QM.Schrodinger.HVZ.FermionicFormDomain` | 139 | Strong approximation on the fermionic molecular form domain |
 | `QM.Schrodinger.HVZ.FermionicHamiltonian` | 133 | The molecular Hamiltonian on the fermionic Hilbert space |
 | `QM.Schrodinger.HVZ.FermionicLower` | 91 | Lower HVZ inclusion in the antisymmetric sector |
 | `QM.Schrodinger.HVZ.FermionicPacket` | 134 | Antisymmetrizing a separated electron |
@@ -744,6 +748,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.FermionicThreshold` | 92 | Fermionic ground states below ionization |
 | `QM.Schrodinger.HVZ.FermionicUpper` | 127 | The fermionic HVZ theorem |
 | `QM.Schrodinger.HVZ.Form` | 276 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
+| `QM.Schrodinger.HVZ.FormRellich` | 454 | Local compactness of molecular form-domain states |
 | `QM.Schrodinger.HVZ.Ground` | 92 | The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7) |
 | `QM.Schrodinger.HVZ.Local` | 244 | Local compactness in the domain of the kinetic energy (H4) |
 | `QM.Schrodinger.HVZ.Lower` | 332 | The variational HVZ lower bound (H3) |
@@ -766,7 +771,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Kato.CoulombNull` | 133 | The coalescence set is null, and Coulomb terms times Schwartz functions are in `L²` |
 | `QM.Schrodinger.Kato.Cusp` | 556 | Kato's cusp conditions for molecules |
 | `QM.Schrodinger.Kato.DensityCusp` | 787 | The one-electron density and its cusp (K6.1, core) |
-| `QM.Schrodinger.Kato.DensityMarginal` | 153 | The one-electron density is the marginal of `\|ψ̃\|²` |
+| `QM.Schrodinger.Kato.DensityMarginal` | 164 | The one-electron density is the marginal of `\|ψ̃\|²` |
 | `QM.Schrodinger.Kato.Gauge` | 782 | The weak gauge equation (K2.2) |
 | `QM.Schrodinger.Kato.GaugeGradient` | 555 | Weak gradient of the Jastrow-gauged eigenfunction |
 | `QM.Schrodinger.Kato.HydrogenCusp` | 309 | Kato's cusp condition for hydrogen-like atoms |
@@ -787,12 +792,21 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-571 modules, 114673 lines.
+581 modules, 116380 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Continuum.Coulomb.ConstrainedSearch` | 193 | Attainment and lower semicontinuity of the molecular pure-state constrained search |
+| `DFT.Continuum.Coulomb.CountableEnsemble` | 101 | Finite approximation of countable molecular ensembles |
+| `DFT.Continuum.Coulomb.DensityPairing` | 79 | The nuclear potential energy as a density pairing |
+| `DFT.Continuum.Coulomb.EnsembleCompactness` | 194 | Finite-dimensional approximation for bounded-energy molecular ensembles |
+| `DFT.Continuum.Coulomb.EnsembleRecovery` | 268 | Recovery of countable molecular ensembles |
+| `DFT.Continuum.Coulomb.FiniteEnsemble` | 108 | Finite molecular ensembles and the pure-state convex envelope |
+| `DFT.Continuum.Coulomb.FixedDensityCompact` | 263 | Compactness for molecular pure states with a prescribed density |
+| `DFT.Continuum.Coulomb.FormGroundDensity` | 143 | The pure-state molecular ground-density equality on H¹ |
+| `DFT.Continuum.Coulomb.GroundDensity` | 213 | Molecular constrained search at a bound fermionic ground density |
 | `DFT.Continuum.Coulomb.Wilson` | 205 | Wilson's argument: the potential from a Coulombic density |
 
 ### `DFT/Continuum/General/`
@@ -1481,6 +1495,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.HubbardDimerAsymmetric` | 266 | The asymmetric Hubbard dimer at prescribed density |
 | `DFT.Lattice.Bridge.HubbardDimerCertificate` | 156 | A certified value of the Hubbard dimer functional at an asymmetric density (N4) |
 | `DFT.Lattice.Bridge.HubbardDimerXC` | 130 | Exchange–correlation energy and potential of the half-filled Hubbard dimer |
+| `DFT.Lattice.Bridge.HubbardTrimerCertificate` | 145 | A finite-basis energy certificate for the open Hubbard trimer |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
@@ -1650,4 +1665,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 223801 lines of Lean.
+Total: 226616 lines of Lean.

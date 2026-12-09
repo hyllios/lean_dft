@@ -116,6 +116,7 @@ import QM.Green.Wick.Trace
 import QM.Green.Wick.Vertices
 import QM.ManyBody.Configurations
 import QM.ManyBody.CoordinateScaling
+import QM.ManyBody.DensityOperator
 import QM.ManyBody.EtaPairing
 import QM.ManyBody.Fock
 import QM.ManyBody.Girardeau
@@ -264,6 +265,7 @@ import QM.ManyBody.Wavefunction.Exponential
 import QM.ManyBody.Wavefunction.SizeConsistency
 import QM.ManyBody.Wavefunction.SlaterCondon
 import QM.Schrodinger.Coulomb
+import QM.Schrodinger.CoulombForm
 import QM.Schrodinger.HVZ.Antisymmetrizer
 import QM.Schrodinger.HVZ.Energy
 import QM.Schrodinger.HVZ.Ess
@@ -272,6 +274,8 @@ import QM.Schrodinger.HVZ.FermionicBinding
 import QM.Schrodinger.HVZ.FermionicCompact
 import QM.Schrodinger.HVZ.FermionicCore
 import QM.Schrodinger.HVZ.FermionicEnergy
+import QM.Schrodinger.HVZ.FermionicFormBound
+import QM.Schrodinger.HVZ.FermionicFormDomain
 import QM.Schrodinger.HVZ.FermionicFiber
 import QM.Schrodinger.HVZ.FermionicHamiltonian
 import QM.Schrodinger.HVZ.FermionicLower
@@ -281,6 +285,7 @@ import QM.Schrodinger.HVZ.FermionicSpectrum
 import QM.Schrodinger.HVZ.FermionicThreshold
 import QM.Schrodinger.HVZ.FermionicUpper
 import QM.Schrodinger.HVZ.Form
+import QM.Schrodinger.HVZ.FormRellich
 import QM.Schrodinger.HVZ.Ground
 import QM.Schrodinger.HVZ.Local
 import QM.Schrodinger.HVZ.Lower

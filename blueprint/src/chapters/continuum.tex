@@ -82,6 +82,325 @@ reals, $E(v)=\inf\{\langle\psi,H(v)\psi\rangle:\|\psi\|=1\}$ and $F(\rho)=\sup_v
   applies.
 \end{proof}
 
+\section{The nuclear potential and the molecular density}
+\begin{theorem}[Coulomb density pairing on the molecular form domain]
+  \label{thm:molecular-density-pairing}
+  \lean{QM.Schrodinger.CoulombTerm.memHS_smul_of_memH1,
+    QM.Schrodinger.Kato.oneDensity_pairing_of_integrable,
+    DFT.Continuum.Coulomb.nuclear_density_pairing,
+    DFT.Continuum.Coulomb.fermionic_ground_state_nuclear_pairing}
+  \leanok
+  \uses{lem:one-density-marginal, thm:fermionic-zhislin}
+  For $\Psi\in H^1(\mathbb R^{3N})$, let $\rho_\Psi$ be the sum of its electron
+  marginals and $v(r)=-\sum_k Z_k/|r-R_k|$. Both integrands below are absolutely
+  integrable, and
+  \[
+    \int_{\mathbb R^{3N}}\Big(\sum_i v(x_i)\Big)|\Psi(X)|^2\,dX
+    =\int_{\mathbb R^3}v(r)\rho_\Psi(r)\,dr.
+  \]
+  In particular this holds for a normalized spinless fermionic molecular ground
+  state when $N\geq 1$ and $N-1<\sum_k Z_k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Approximate the Fourier transform after multiplication by $(1+|\xi|^2)^{1/2}$
+  by Schwartz functions in $L^2$. Dividing by the same weight and taking inverse
+  transforms gives approximants to $\Psi$ with bounded first derivatives in $L^2$.
+  Hardy's inequality on each triple of electron coordinates and Fatou's lemma
+  give $\Psi/|x_i-R_k|\in L^2$. Cauchy--Schwarz gives absolute integrability of
+  each nuclear term against $|\Psi|^2$. Split off the coordinate $x_i$, apply
+  Fubini, and sum the marginals. The bound ground eigenstate lies in the
+  Hamiltonian domain $H^2\subset H^1$.
+\end{proof}
+
+\begin{theorem}[Molecular ground-density equality on the operator domain]
+  \label{thm:molecular-ground-density}
+  \lean{DFT.Continuum.Coulomb.MolecularTrial.expectation_eq,
+    DFT.Continuum.Coulomb.molecularTrialEnergy_nuclear,
+    DFT.Continuum.Coulomb.MolecularTrial.ground_density_eq,
+    DFT.Continuum.Coulomb.fermionic_ground_density_lieb}
+  \leanok
+  \uses{thm:molecular-density-pairing, thm:fermionic-zhislin}
+  Let $D$ be the normalized spinless antisymmetric states in $H^2(\mathbb R^{3N})$.
+  Write $I(u)=\langle u,Tu\rangle+\int \sum_{i<j}|x_i-x_j|^{-1}|u(X)|^2\,dX$.
+  For real fields $w$ with $w\rho_u\in L^1$ for every $u\in D$, set
+  $E_D(w)=\inf_{u\in D}(I(u)+\int w\rho_u)$.
+  For any finite nuclear field $v$, $E_D(v)$ equals the fermionic ground energy.
+  If $u_0$ is any normalized ground eigenstate in that field, then
+  \[
+    \sup_w\left(E_D(w)-\int w\rho_{u_0}\right)
+      =I(u_0)=\min_{u\in D,\ \rho_u=\rho_{u_0}\ {\rm a.e.}} I(u).
+  \]
+  The nuclear field attains the supremum. For $N\geq1$ and
+  $N-1<\sum_k Z_k$, such a ground eigenstate exists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On $H^2$, Coulomb multiplication maps to $L^2$. The adjoint of the
+  Schwartz-core Hamiltonian extends the sum of the closed kinetic operator
+  and Coulomb multiplication on their common domain. Essential
+  self-adjointness identifies this adjoint with the molecular Hamiltonian.
+  Taking the expectation and applying Theorem~\ref{thm:molecular-density-pairing}
+  gives $I(u)+\int v\rho_u$. Its infimum is the fermionic Rayleigh infimum.
+  Testing each field $w$ with $u_0$ bounds the supremum above by $I(u_0)$,
+  with equality for $w=v$. For any competitor of the same density, the
+  nuclear contributions cancel in the variational inequality.
+\end{proof}
+
+\begin{theorem}[Molecular ground-density equality on the full form domain]
+  \label{thm:molecular-form-ground-density}
+  \lean{QM.Schrodinger.HVZ.exists_fermionic_form_approx,
+    QM.Schrodinger.HVZ.formKinetic_eq_expectation,
+    QM.Schrodinger.HVZ.fermionicEnergy_le_form,
+    DFT.Continuum.Coulomb.molecularFormEnergy_nuclear,
+    DFT.Continuum.Coulomb.MolecularTrial.ground_density_form_eq,
+    DFT.Continuum.Coulomb.fermionic_ground_density_form_lieb}
+  \leanok
+  \uses{thm:molecular-ground-density, thm:molecular-density-pairing}
+  Take $D_1$ to be all normalized antisymmetric states in $H^1(\mathbb R^{3N})$.
+  Each $u\in D_1$ admits normalized antisymmetric Schwartz approximants
+  converging to $u$ and to each of its weak first derivatives in $L^2$.
+  Define $I(u)=\tfrac12\sum_j\|\partial_j u\|_2^2+
+  \int \sum_{i<j}|x_i-x_j|^{-1}|u(X)|^2\,dX$ and
+  $E_1(w)=\inf_{u\in D_1}(I(u)+\int w\rho_u)$ for fields $w$ that pair
+  absolutely with every trial density. For every finite nuclear field $v$,
+  $E_1(v)$ equals the fermionic spectral ground energy. Every normalized
+  ground eigenstate $u_0$ in that field satisfies
+  \[
+    \max_w\left(E_1(w)-\int w\rho_{u_0}\right)
+      = I(u_0) = \min_{u\in D_1,\ \rho_u=\rho_{u_0}\ {\rm a.e.}}I(u).
+  \]
+  The nuclear field attains the maximum. Binding supplies $u_0$ whenever
+  $N\geq1$ and $N-1<\sum_k Z_k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Approximate $(1+|\xi|^2)^{1/2}\widehat u$ in $L^2$ by Schwartz functions.
+  Multiplication by $2\pi i\xi_j/(1+|\xi|^2)^{1/2}$ is bounded, so the
+  derivatives converge strongly. Integration by parts identifies their limits.
+  Electron permutations commute with the radial weight and the inverse Fourier
+  transform, so antisymmetrization and normalization preserve convergence.
+  For the full configuration potential $V$, Hardy's inequality bounds
+  $\|V u_n\|_2$ uniformly, and $Vu\in L^2$. Thus
+  $\langle u_n-u,V u_n\rangle\to0$ and
+  $\langle u,V u_n\rangle=\langle Vu,u_n\rangle\to\langle Vu,u\rangle$.
+  The Schwartz variational bound passes to the limit. On $H^2$, integration
+  by parts identifies the Dirichlet integral with the kinetic expectation.
+  Theorem~\ref{thm:molecular-density-pairing} then gives the same nuclear
+  contribution for every competitor of density $\rho_{u_0}$. Testing the dual
+  at $u_0$ and at its nuclear field yields the maximum.
+\end{proof}
+
+\begin{theorem}[Compactness at prescribed molecular density]
+  \label{thm:molecular-fixed-density-compact}
+  \lean{QM.Schrodinger.HVZ.exists_subseq_form_local,
+    DFT.Continuum.Coulomb.configuration_mass_le_density,
+    DFT.Continuum.Coulomb.oneDensity_eq_of_tendsto,
+    DFT.Continuum.Coulomb.exists_subseq_fixedDensity,
+    DFT.Continuum.Coulomb.isCompact_fixedDensity_kineticSublevel}
+  \leanok
+  \uses{lem:local-compact, lem:one-density-marginal, thm:molecular-form-ground-density}
+  Fix an electron number $N$, a one-body density $\rho$ and a real bound $K$.
+  The set of normalized antisymmetric $H^1(\mathbb R^{3N})$ wavefunctions $u$
+  with $\rho_u=\rho$ almost everywhere and
+  $\frac12\sum_j\|\partial_j u\|_2^2\leq K$ is compact in the strong $L^2$ topology.
+  For every measurable $S\subseteq\mathbb R^3$,
+  \[
+    \int_{\{X:\,\exists i,\,x_i\in S\}} |u(X)|^2\,dX
+      \leq \int_S \rho_u(r)\,dr .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The indicator that some electron lies in $S$ is bounded by the number of
+  electrons in $S$. Integrating and using the marginal identity gives the
+  displayed inequality. For $S$ outside a ball, the right side tends to zero
+  uniformly on the fixed-density set.
+
+  The Fourier coefficients $(1+|\xi|^2)^{1/2}\widehat u_n$ are bounded in $L^2$
+  by the normalization and kinetic hypotheses. Extract a weakly convergent
+  subsequence. Truncating at $|\xi|\leq L$ bounds the kinetic operator graph
+  norm, so Lemma~\ref{lem:local-compact} gives local $L^2$ convergence for
+  the truncations. The discarded $L^2$ norm is bounded by $L^{-1}$ times
+  the coefficient norm. Thus the original subsequence converges locally,
+  and the tail estimate gives global convergence. The limit is normalized
+  and antisymmetric. Its density agrees with $\rho$ because the mass of
+  every measurable one-body set is a finite sum of squared localized $L^2$
+  norms. Weak lower semicontinuity of the Fourier coefficient norm preserves
+  the kinetic bound.
+\end{proof}
+
+\begin{theorem}[Attainment of the molecular pure-state constrained search]
+  \label{thm:molecular-fixed-density-minimum}
+  \lean{DFT.Continuum.Coulomb.exists_fixedDensity_minimizer}
+  \leanok
+  \uses{thm:molecular-fixed-density-compact}
+  Suppose $\rho$ is the one-body density of a normalized antisymmetric
+  $H^1(\mathbb R^{3N})$ trial state. Among all such states with density
+  $\rho$ almost everywhere, there exists a state minimizing
+  $T[u]+\int W(X)|u(X)|^2\,dX$, where $W$ is the electron pair repulsion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose trials whose energies decrease to the infimum. Since $W\geq 0$,
+  their kinetic energies are bounded by the first trial energy.
+  Theorem~\ref{thm:molecular-fixed-density-compact} gives a subsequence
+  converging strongly in $L^2$ to a trial $u$ of density $\rho$.
+  Pass to a further subsequence on which the kinetic energies converge to $t$.
+  For every $b>t$, its tail lies in the closed fixed-density kinetic
+  sublevel at $b$, so $T[u]\leq t$.
+  The pair energies converge to the infimum minus $t$. Strong $L^2$
+  convergence gives a further subsequence converging almost everywhere.
+  Fatou's lemma bounds the pair energy of $u$ by that same difference.
+  Adding the two bounds shows that $u$ attains the infimum.
+\end{proof}
+
+\begin{theorem}[Lower semicontinuity of the molecular pure-state search]
+  \label{thm:molecular-pure-state-lsc}
+  \lean{DFT.Continuum.Coulomb.pureStateLevyLieb,
+    DFT.Continuum.Coulomb.pureStateLevyLieb_eq_top_iff,
+    DFT.Continuum.Coulomb.exists_subseq_of_density_mass_tendsto,
+    DFT.Continuum.Coulomb.lowerSemicontinuous_pureStateLevyLieb,
+    DFT.Continuum.Coulomb.pureStateLevyLieb_le_liminf}
+  \leanok
+  \uses{thm:molecular-fixed-density-compact,thm:molecular-fixed-density-minimum}
+  Fix the electron number $N$. Let $F_N(\rho)$ be the infimum of the internal
+  energy of normalized antisymmetric $H^1$ trials with density $\rho$ almost
+  everywhere, with value $+\infty$ when there is no such trial. If
+  $\rho_n\to\rho$ strongly in $L^1(\mathbb R^3)$, then
+  \[
+    F_N(\rho)\leq\liminf_{n\to\infty}F_N(\rho_n).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Integration on each measurable set is continuous on $L^1$. Choose a ball
+  outside which the limiting density has small mass. Eventually the trial
+  densities have small mass there as well. The marginal bound and local
+  compactness from Theorem~\ref{thm:molecular-fixed-density-compact} then give
+  strong $L^2$ subsequential convergence for kinetic-energy bounded trials.
+  The limit has density $\rho$ since its mass on every measurable set agrees
+  with the limiting density mass.
+
+  To see that the sublevel at $a$ is closed, suppose $F_N(\rho_n)\leq a$
+  but $F_N(\rho)>a$. Choose real thresholds $a<K<b<F_N(\rho)$ and trials
+  with energy below $K$. Their nonnegative pair energies have a subsequence
+  converging to some $p\in[0,K]$. On a tail the kinetic energies are at most
+  $b-p$. Compactness gives a trial of density $\rho$ with this kinetic bound,
+  and Fatou's lemma bounds its pair energy by $p$. Its energy is at most
+  $b$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Finite ensembles and the pure-state convex envelope]
+  \label{thm:molecular-finite-ensemble-envelope}
+  \lean{DFT.Continuum.Coulomb.MolecularFormTrial.densityL1,
+    DFT.Continuum.Coulomb.finiteMixturePairs,
+    DFT.Continuum.Coulomb.finiteMixturePairs_eq_convexHull,
+    DFT.Continuum.Coulomb.finiteEnsembleLevyLieb,
+    DFT.Continuum.Coulomb.finiteEnsembleLevyLieb_isGreatest}
+  \leanok
+  \uses{thm:molecular-pure-state-lsc}
+  Fix $N$ and write $E[u]=T[u]+\int W|u|^2$. Over finite families of normalized
+  antisymmetric molecular $H^1$ trials, define
+  \[
+    F_N^{\mathrm{fin}}(\rho)=
+    \inf\left\{\sum_i w_i E[u_i]\;\middle|\;
+      w_i\geq0,\ \sum_i w_i=1,\ \sum_i w_i\rho_{u_i}=\rho\text{ in }L^1\right\}.
+  \]
+  The infimum of the empty set is $+\infty$. This functional is the
+  greatest convex minorant of the pure-state functional $F_N$ on $L^1$.
+  Here convexity of an extended-real functional $G$ means convexity of
+  $\{(\rho,t)\in L^1\times\mathbb R:G(\rho)\leq t\}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The attainable mean density and energy pairs form the convex hull of
+  $(\rho_u,E[u])$, since their coordinates are the two weighted sums with
+  the same weights. A one-state ensemble gives $F_N^{\mathrm{fin}}\le F_N$.
+  To combine two points of the epigraph, choose finite ensembles at their
+  respective densities with energies within $\varepsilon$ above the given
+  heights. Mixing them gives the desired mean density and exceeds the
+  weighted height by at most $\varepsilon$. Letting $\varepsilon$ decrease
+  to zero proves convexity. For any convex $G\le F_N$, its epigraph
+  contains every trial pair and hence their convex hull. At each density,
+  $G$ is therefore bounded above by the infimum of the attainable energies.
+\end{proof}
+
+\begin{theorem}[Finite approximation of countable molecular ensembles]
+  \label{thm:molecular-countable-ensemble-approx}
+  \lean{DFT.Continuum.Coulomb.MolecularFormTrial.norm_densityL1,
+    DFT.Continuum.Coulomb.hasSum_norm_weighted_density,
+    DFT.Continuum.Coulomb.truncatedEnsemblePair,
+    DFT.Continuum.Coulomb.truncatedEnsemblePair_mem,
+    DFT.Continuum.Coulomb.tendsto_truncatedEnsemblePair,
+    DFT.Continuum.Coulomb.countableEnsemblePair_mem_closure}
+  \leanok
+  \uses{lem:one-density-marginal,thm:molecular-finite-ensemble-envelope}
+  Fix $N$. Let $u_i$ be normalized antisymmetric molecular $H^1$ trials
+  with weights $w_i\geq0$, $\sum_{i=0}^\infty w_i=1$ and finite mean
+  internal energy $e=\sum_{i=0}^\infty w_i E[u_i]$.
+  The density series $\rho=\sum_i w_i\rho_{u_i}$ converges absolutely in $L^1$.
+  Write $z_i=(\rho_{u_i},E[u_i])$ and $r_m=1-\sum_{i<m} w_i$.
+  Then every pair
+  \[
+     z^{(m)}=\sum_{i<m} w_i z_i+r_m z_0
+  \]
+  belongs to a finite ensemble of total weight one, and
+  $z^{(m)}\to(\rho,e)$ in $L^1(\mathbb R^3)\times\mathbb R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The density is nonnegative, and the marginal identity gives
+  $\|\rho_{u_i}\|_1=N\|u_i\|_2^2=N$. Thus
+  $\sum_i\|w_i\rho_{u_i}\|_1=N$. The residual weight $r_m$ is
+  nonnegative, so the displayed pair is a convex combination of trial pairs.
+  The partial sums converge in both coordinates, and $r_m z_0\to0$
+  because $r_m\to0$.
+\end{proof}
+
+\begin{theorem}[Recovery of a countable molecular ensemble]
+  \label{thm:molecular-countable-ensemble-recovery}
+  \lean{QM.Schrodinger.HVZ.exists_subspace_regionCut,
+    QM.ManyBody.exists_vectorDensity_series,
+    DFT.Continuum.Coulomb.exists_subspace_ensemble_approx,
+    DFT.Continuum.Coulomb.exists_subseq_mixtureOperator,
+    DFT.Continuum.Coulomb.exists_countableEnsemble_of_tendsto}
+  \leanok
+  \uses{thm:molecular-fixed-density-compact,thm:molecular-countable-ensemble-approx}
+  Fix the electron number $N$. Let $\rho_n$ and $e_n$ be the mean one-body
+  density and mean internal energy of a finite probability mixture of
+  normalized antisymmetric molecular $H^1$ trials. Suppose
+  $\rho_n\to\rho$ in $L^1(\mathbb R^3)$ and $\sup_n e_n<\infty$.
+  There are normalized antisymmetric $H^1$ trials $u_i$ and probabilities
+  $p_i\ge0$, indexed by $i\in\mathbb N$, such that
+  \[
+    \sum_i p_i=1,\qquad \sum_i p_i\rho_{u_i}=\rho\quad\text{in }L^1,
+    \qquad \sum_i p_i E[u_i]\le\liminf_n e_n .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Select energies tending to the liminf. The one-body densities control the
+  mean probability of finding any electron outside a large ball. Local
+  compactness for the kinetic form then gives a common finite-dimensional
+  subspace with arbitrarily small mean squared projection error.
+  Projecting the trials changes their mixture by a small amount in trace
+  norm, so a subsequence of density operators converges in trace norm to
+  a positive operator $D$ of trace one.
+
+  Applying $D^{1/2}$ to a Hilbert basis yields at most countably many
+  nonzero columns $v_i$ with $D=\sum_i |v_i\rangle\langle v_i|$ in trace
+  norm. Testing the projection onto the orthogonal complement of the
+  fermionic sector places each column in that sector. Cut off the inverse
+  Bessel multiplier in momentum space and the square root of the pair
+  repulsion in position space. The resulting bounded observables pass to
+  the trace-norm limit. The uniform Bessel bound puts each column in $H^1$.
+  Removing the cutoffs first on finite sets of columns and then summing
+  gives the energy bound. Normalizing the nonzero columns gives weights
+  $p_i=\|v_i\|^2$. Particle counts in every measurable region identify the
+  sum of their weighted one-body densities with $\rho$.
+\end{proof}
+
 \section{Weak derivatives}
 
 A first layer of Sobolev theory on open subsets of the plane, towards a weak (Sobolev) form domain (Mathlib's

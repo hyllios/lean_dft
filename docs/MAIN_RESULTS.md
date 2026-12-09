@@ -17,6 +17,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.Bridge.HubbardDimer.dimerXCEnergy_eq` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy_zero` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
+| `DFT.Lattice.Bridge.HubbardTrimer.lieb_certificate` | [DFT/Lattice/Bridge/HubbardTrimerCertificate.lean](../DFT/Lattice/Bridge/HubbardTrimerCertificate.lean) |
 | `DFT.Lattice.GenericHK.dimH_nonUVDens_lattice_fermions_w` | [DFT/Lattice/GenericHK/Codimension.lean](../DFT/Lattice/GenericHK/Codimension.lean) |
 | `DFT.Lattice.GenericHK.generic_hk_lattice_fermions_w` | [DFT/Lattice/GenericHK/Main.lean](../DFT/Lattice/GenericHK/Main.lean) |
 | `DFT.Lattice.Genericity.NonUVDens` | [DFT/Lattice/Genericity/Codimension.lean](../DFT/Lattice/Genericity/Codimension.lean) |
@@ -111,6 +112,23 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `DFT.Continuum.Coulomb.nuclear_density_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
+| `DFT.Continuum.Coulomb.fermionic_ground_state_nuclear_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
+| `DFT.Continuum.Coulomb.molecularTrialEnergy_nuclear` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
+| `DFT.Continuum.Coulomb.MolecularTrial.ground_density_eq` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
+| `DFT.Continuum.Coulomb.fermionic_ground_density_lieb` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
+| `QM.Schrodinger.HVZ.exists_fermionic_form_approx` | [QM/Schrodinger/HVZ/FermionicFormDomain.lean](../QM/Schrodinger/HVZ/FermionicFormDomain.lean) |
+| `QM.Schrodinger.HVZ.fermionicEnergy_le_form` | [QM/Schrodinger/HVZ/FermionicFormBound.lean](../QM/Schrodinger/HVZ/FermionicFormBound.lean) |
+| `DFT.Continuum.Coulomb.MolecularTrial.ground_density_form_eq` | [DFT/Continuum/Coulomb/FormGroundDensity.lean](../DFT/Continuum/Coulomb/FormGroundDensity.lean) |
+| `DFT.Continuum.Coulomb.fermionic_ground_density_form_lieb` | [DFT/Continuum/Coulomb/FormGroundDensity.lean](../DFT/Continuum/Coulomb/FormGroundDensity.lean) |
+| `QM.Schrodinger.HVZ.exists_subseq_form_local` | [QM/Schrodinger/HVZ/FormRellich.lean](../QM/Schrodinger/HVZ/FormRellich.lean) |
+| `DFT.Continuum.Coulomb.configuration_mass_le_density` | [DFT/Continuum/Coulomb/FixedDensityCompact.lean](../DFT/Continuum/Coulomb/FixedDensityCompact.lean) |
+| `DFT.Continuum.Coulomb.isCompact_fixedDensity_kineticSublevel` | [DFT/Continuum/Coulomb/FixedDensityCompact.lean](../DFT/Continuum/Coulomb/FixedDensityCompact.lean) |
+| `DFT.Continuum.Coulomb.exists_fixedDensity_minimizer` | [DFT/Continuum/Coulomb/ConstrainedSearch.lean](../DFT/Continuum/Coulomb/ConstrainedSearch.lean) |
+| `DFT.Continuum.Coulomb.lowerSemicontinuous_pureStateLevyLieb` | [DFT/Continuum/Coulomb/ConstrainedSearch.lean](../DFT/Continuum/Coulomb/ConstrainedSearch.lean) |
+| `DFT.Continuum.Coulomb.finiteEnsembleLevyLieb_isGreatest` | [DFT/Continuum/Coulomb/FiniteEnsemble.lean](../DFT/Continuum/Coulomb/FiniteEnsemble.lean) |
+| `DFT.Continuum.Coulomb.tendsto_truncatedEnsemblePair` | [DFT/Continuum/Coulomb/CountableEnsemble.lean](../DFT/Continuum/Coulomb/CountableEnsemble.lean) |
+| `DFT.Continuum.Coulomb.exists_countableEnsemble_of_tendsto` | [DFT/Continuum/Coulomb/EnsembleRecovery.lean](../DFT/Continuum/Coulomb/EnsembleRecovery.lean) |
 | `DFT.Continuum.General.lattice_hk_of_hstar` | [DFT/Continuum/General/FromLattice.lean](../DFT/Continuum/General/FromLattice.lean) |
 | `DFT.Continuum.General.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
 | `DFT.Continuum.General.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |

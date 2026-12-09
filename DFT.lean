@@ -1,3 +1,4 @@
+import DFT.Continuum.Coulomb.EnsembleRecovery
 import DFT.Continuum.Coulomb.Wilson
 import DFT.Continuum.General.CoordinateScaling
 import DFT.Continuum.General.FromLattice
@@ -461,6 +462,7 @@ import DFT.Lattice.Bridge.HubbardDimer
 import DFT.Lattice.Bridge.HubbardDimerAsymmetric
 import DFT.Lattice.Bridge.HubbardDimerCertificate
 import DFT.Lattice.Bridge.HubbardDimerXC
+import DFT.Lattice.Bridge.HubbardTrimerCertificate
 import DFT.Lattice.Bridge.Square
 import DFT.Lattice.Bridge.SquareHopping
 import DFT.Lattice.Bridge.Triangle
