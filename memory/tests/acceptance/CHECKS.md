@@ -6,7 +6,7 @@ Project check commands run by arena CI from the repo root after `lake build` (ea
 `check_main_results.py --strict --list /dev/null`.
 
 ## Invariants & Conventions
-- Pure Python (stdlib), fast; all pass on main 8364202. Lines starting with `#` are comments.
+- Pure Python (stdlib), fast. Lines starting with `#` are comments.
 
 ## Decisions & Reasons
 - Left out `scripts/ci/check_axioms.sh` (imports all of ForMathlib/QM/DFT; slow on NFS-backed CI, and the

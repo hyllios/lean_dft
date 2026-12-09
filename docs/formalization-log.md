@@ -1086,7 +1086,7 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - 2026-12-03: Completed A7 tier 3 and track A with Courant’s bound for weak Dirichlet eigenfunctions on the interval.
 - 2026-12-04: Completed F3 with both ground-space criteria and the triangle, four-site and cuboctahedron examples.
 - 2026-12-04: B6 one-fermion criterion and the Schubert tests for Slater determinants proved; C7 R6: uniqueness of the even bosonic quartic moments proved.
-- 2026-12-04: roadmap condensed; detailed open plans moved to `docs/proposals/{pauli-constraints,periodic,superconductivity}-2026-12.md`, the quartic notes to `docs/papers/green-representability.md`, and this log here.
+- 2026-12-04: roadmap condensed; detailed open plans moved to `docs/proposals/{pauli-constraints,periodic,superconductivity}-2026-12.md`, the quartic notes to `docs/papers/green-representability.md` (removed again in `3d39a38`; `git show 3d39a38^:docs/papers/green-representability.md`), and this log here.
 - 2026-12-04: Completed C8. Exact Matsubara samples determine the residues at known poles, and five positive frequencies suffice to reject a positive three-pole fit on the one-particle Hubbard atom.
 - 2026-12-04: Completed F5. Proved the one-particle variational ground energy on the unit ring, unit flux periodicity, the probability current between crossings, and the two one-sided energy slopes at half-integer flux.
 - 2026-12-04: Completed D8a. Reconstructed the scalar potential from a positive C² one-particle density on the unit ring and proved uniqueness up to a constant using the periodic H¹ ground-state identity.

@@ -380,6 +380,7 @@ import DFT.Continuum.Torus.TimeDependent.Density.Spectral.Potential
 import DFT.Continuum.Torus.TimeDependent.Density.Spectral.Rates
 import DFT.Continuum.Torus.TimeDependent.Density.Spectral.SquareRoot
 import DFT.Continuum.Torus.TimeDependent.Density.Spectral.TimeControl
+import DFT.Continuum.Torus.TimeDependent.Density.Spectral.UniformBounds
 import DFT.Continuum.Torus.TimeDependent.Density.Spectral.WeightedSquareRoot
 import DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.Agreement
 import DFT.Continuum.Torus.TimeDependent.Density.SpectralLimit.AmbientTest

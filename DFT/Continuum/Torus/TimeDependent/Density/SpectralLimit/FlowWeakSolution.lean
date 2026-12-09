@@ -61,11 +61,6 @@ theorem SpectralFlowLimitData.toIndexed {T τ B : ℝ} {x₀ : S} {G : ℝ → W
   ⟨d.cofinal, d.unit, d.ode, d.rhs_continuous, d.initial_limit, d.strong,
     d.uniform_h11, d.continuous_h11, d.approx_h2, d.approx_h12, d.limit_h2, d.limit_h12⟩
 
-omit [NeZero N] in
-private theorem sector_pair (z w : S) : inner ℂ z w = innerN z.val w.val := by
-  change inner ℂ z.val w.val = _
-  simp only [lp.inner_eq_tsum, RCLike.inner_apply', innerN]
-
 private theorem flow_projected (hD : D ≤ 3) {τ T B : ℝ} {x₀ : S}
     {G : ℕ → ℝ → Fn D}
     {L : ℕ → ℝ} {ψ : (n : ℕ) → ℝ → (b.energyProjection E hf (L n)).range} {x : ℝ → S}
@@ -172,7 +167,6 @@ private theorem flow_approx
   exact ((P.range.subtypeL.restrictScalars ℝ).hasFDerivAt.comp_hasDerivWithinAt t
     ((d.ode n t (hsub ht)).mono hsub))
 
-set_option maxHeartbeats 850000 in -- The weak limit combines several Bochner integral and projection identities.
 /-- Cutoff-dependent scalar potentials pass to the weak many-body equation. -/
 theorem spectral_indexed_weak_equation
     (he : ∀ i, MemHsN 2 (b i).val ∧ hamAct Vee 0 (b i).val = (E i : ℂ) • (b i).val)
@@ -185,81 +179,11 @@ theorem spectral_indexed_weak_equation
     (hW : ∀ t ∈ Icc 0 τ, MemL2 (W t))
     (hl : ∀ t ∈ Icc 0 τ, Tendsto (fun n => normL2Sq (G n t - W t)) atTop (𝓝 0)) :
     SpectralWeakEquation Vee τ x₀ x (fun t => sectorPotentialAction (W t) (x t)) := by
-  let F (s : ℝ) := sectorPotentialAction (W s) (x s)
-  let z (n : ℕ) (s : ℝ) : S := (ψ n s).val
-  let p (n : ℕ) (s : ℝ) : S := b.energyProjection E hf (L n) (sectorPotentialAction
-    (G n s) (z n s))
-  let H (n : ℕ) (s : ℝ) := (spectralGraphOperator b E hf (L n) he hv 0 (ψ n s)).val
   obtain ⟨M, hpbound, hpconv⟩ := flow_projected hD d W hm hb hW hl
-  have hode := flow_approx he hD hv hτ d hm
-  change SpectralWeakEquation Vee τ x₀ x F
-  intro t ht y v A test
-  have hsub : Icc 0 t ⊆ Icc 0 τ := Icc_subset_Icc le_rfl ht.2
-  have hs (s : ℝ) (h : s ∈ Ioc 0 t) : s ∈ Icc 0 τ := hsub ⟨h.1.le, h.2⟩
-  let P (n : ℕ) := b.energyProjection E hf (L n)
-  have pn (n : ℕ) (z : S) : ‖P n z‖ ≤ ‖z‖ := by
-    let := b.finiteDimensional_energySubspace E (L n) (hf _)
-    exact (b.energySubspace E (L n)).norm_starProjection_apply_le z
-  let G (s : ℝ) (a f w : S) := inner ℂ (v s) a - I * (inner ℂ (A s) a + inner ℂ w f)
-  have hfin n : inner ℂ (y t) (z n t) - inner ℂ (y 0) (z n 0) =
-      ∫ s in (0 : ℝ)..t, G s (z n s) (p n s) (P n (y s)) := by
-    obtain ⟨hp, hH, hid, hd⟩ := hode n
-    let g (s : ℝ) := -I • (H n s + p n s)
-    have hc : ContinuousOn g (Icc 0 t) := ((hH.add hp).const_smul (-I)).mono hsub
-    have hh := ForMathlib.intervalIntegral_inner_primitive_parts ht.1 y v (z n) g
-      test.velocity_integrable test.primitive hc
-      (fun r hr => (hd r (hsub hr)).mono hsub)
-    rw [hh, intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1]
-    apply integral_congr_ae
-    filter_upwards [test.graph, ae_restrict_mem measurableSet_Ioc] with s hys hst
-    have hsym : inner ℂ (y s) (H n s) = inner ℂ (A s) (z n s) := by
-      rw [sector_pair, sector_pair, ← hid s, ← hys.2]
-      exact ne_ham0_sym hv hys.1 (d.approx_h2 n s (hs s hst)).1
-    have hproj := ((spectralCutoff_projection b E hf).1 (L n)).1
-    have hfix : P n (p n s) = p n s := LinearMap.congr_fun hproj.isIdempotentElem _
-    have heq : inner ℂ (P n (y s)) (p n s) = inner ℂ (y s) (p n s) := by
-      exact (hproj.isSymmetric (y s) (p n s)).trans (congrArg (inner ℂ (y s)) hfix)
-    simp only [g, G, inner_smul_right, inner_add_right, hsym, heq]
-    ring
-  have hcZ n : ContinuousOn (z n) (Icc 0 τ) :=
-    fun s h => ((hode n).2.2.2 s h).continuousWithinAt
-  have hcP n : ContinuousOn (p n) (Icc 0 τ) := (hode n).1
-  let μ := volume.restrict (Ioc 0 t)
-  have hvI : Integrable v μ := test.velocity_integrable.1
-  have haI : Integrable A μ := test.image_integrable.1
-  have hyI : Integrable y μ := test.value_integrable.1
-  have hlim : Tendsto (fun n => ∫ s in (0 : ℝ)..t, G s (z n s) (p n s) (P n (y s))) atTop
-      (𝓝 (∫ s in (0 : ℝ)..t, G s (x s) (F s) (y s))) := by
-    simp only [intervalIntegral.integral_of_le ht.1]
-    apply tendsto_integral_of_dominated_convergence (fun s => ‖v s‖ + (‖A s‖ + ‖y s‖ * M))
-    · intro n
-      have hI : Ioc 0 t ⊆ Icc 0 τ := fun _ h => hs _ h
-      have hz := ((hcZ n).mono hI).aestronglyMeasurable (μ := volume) measurableSet_Ioc
-      have hpf := ((hcP n).mono hI).aestronglyMeasurable (μ := volume) measurableSet_Ioc
-      have hpY := (P n).continuous.comp_aestronglyMeasurable hyI.aestronglyMeasurable
-      exact (hvI.aestronglyMeasurable.inner hz).sub (aestronglyMeasurable_const.mul
-        ((haI.aestronglyMeasurable.inner hz).add (hpY.inner hpf)))
-    · exact hvI.norm.add (haI.norm.add (hyI.norm.mul_const M))
-    · intro n
-      filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hst
-      have hu : ‖z n s‖ = 1 := d.unit n s ⟨(hs s hst).1, (hs s hst).2.trans hτ.2⟩
-      have h₁ (w : S) : ‖inner ℂ w (z n s)‖ ≤ ‖w‖ := by
-        simpa only [hu, mul_one] using norm_inner_le_norm w (z n s) (𝕜 := ℂ)
-      have h₂ := (norm_inner_le_norm (𝕜 := ℂ) (P n (y s)) (p n s)).trans
-        (mul_le_mul (pn n _) (hpbound n s (hs s hst)) (norm_nonneg _) (norm_nonneg _))
-      apply (norm_sub_le ..).trans
-      rw [norm_mul, Complex.norm_I, one_mul]
-      exact add_le_add (h₁ _) ((norm_add_le ..).trans (add_le_add (h₁ _) h₂))
-    · filter_upwards [ae_restrict_mem measurableSet_Ioc,
-        test.cutoff_converges b E hf he hv d.cofinal] with s hst hproj
-      have hz : Tendsto (fun n => z n s) atTop (𝓝 (x s)) := d.strong s (hs s hst)
-      exact (tendsto_const_nhds.inner hz).sub (tendsto_const_nhds.mul
-        ((tendsto_const_nhds.inner hz).add (hproj.2.inner (hpconv s (hs s hst)))))
-  have h0 := d.strong 0 ⟨le_rfl, hτ.1.le⟩
-  rw [d.initial_limit] at h0
-  have hleft := (tendsto_const_nhds (x := y t) |>.inner (d.strong t ht) (𝕜 := ℂ)).sub
-    (tendsto_const_nhds (x := y 0) |>.inner h0 (𝕜 := ℂ))
-  exact tendsto_nhds_unique hleft (hlim.congr fun n => (hfin n).symm)
+  exact spectral_weak_equation_of_projected he hv hτ d.cofinal d.unit
+    (fun n t ht => (d.approx_h2 n t ht).1) d.initial_limit d.strong
+    (fun n s => sectorPotentialAction (G n s) (ψ n s).val) _ M hpbound hpconv
+    (flow_approx he hD hv hτ d hm)
 
 private theorem flow_forcing
     (he : ∀ i, MemHsN 2 (b i).val ∧ hamAct Vee 0 (b i).val = (E i : ℂ) • (b i).val)
