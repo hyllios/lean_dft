@@ -1099,6 +1099,31 @@ these amplitudes and energies.
   For $\beta>0$, the frequencies $(2m+1)\pi/\beta$ are nonzero and distinct for distinct integers $m$.
 \end{proof}
 
+\begin{theorem}[Fixed-pole residue stability]\label{thm:matsubara-residue-stability}
+  \lean{QM.Green.norm_residue_sub_recovery_le}\leanok
+  Under the hypotheses of Theorem~\ref{thm:matsubara-residue-samples}, write
+  $z_a=i\omega_a$, $Q(z)=\prod_j(z-p_j)$ and
+  \[
+    B_{ja}=\frac{Q(z_a)}{Q'(p_j)}
+         \prod_{b\ne a}\frac{p_j-z_b}{z_a-z_b}.
+  \]
+  If $|y_a-G_r(z_a)|\le\epsilon_a$ for each sample, then
+  \[
+    \left|r_j-\sum_a B_{ja}y_a\right|\le\sum_a |B_{ja}|\epsilon_a.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The numerator polynomial of $G_r$ has degree less than $n$ and takes
+  the values $Q(z_a)G_r(z_a)$ at the nodes. Its value at $p_j$ is
+  $r_j Q'(p_j)$. Lagrange interpolation thus recovers $r_j$ using row
+  $j$ of $B$. Subtraction and the triangle inequality give the bound.
+\end{proof}
+For poles $(-1,0,1)$ at $\beta=\pi$ and indices $(0,1,2)$, the middle row has
+absolute row sum $90$. Take reference residues $(1/2,0,1/2)$ and perturb the
+three samples by $i(1,-1/2,1/4)/1000$. Every fixed-pole fit within $1/1000$
+of each observed sample has middle residue with real part in
+$[-399/3200,177/3200]$. This excludes the normalized equal-weight fit.
+
 \begin{theorem}[Five-sample rejection on the Hubbard atom]\label{thm:matsubara-hubbard-rejection}
   \lean{QM.Green.exists_fermionFreq_diagonal_ne_three_pole_fit}\leanok
   \uses{thm:matsubara-residue-samples, thm:green-two-mode-vrep-limits}
@@ -1117,6 +1142,33 @@ these amplitudes and energies.
 \end{proof}
 For example, the fit with poles $-1,0,1$ and weights $1/3,1/3,1/3$ has unit total spectral
 weight. Already the five indices $m=0,1,2,3,4$ rule it out for every $U$ and $\beta>0$.
+
+\subsection{Conserved fluctuations at bosonic frequency zero}
+
+\begin{theorem}[Static connected Gibbs covariance]
+  \label{thm:boson-conserved-covariance}
+  \lean{QM.Finite.connectedBosonMode_of_commute, QM.Finite.hasSum_connectedBosonMode_of_commute,
+    QM.Finite.degenerateQubit_connectedBosonMode}
+  \leanok
+  In a finite Gibbs state at $\beta>0$, write
+  $C_{AB}=\langle AB\rangle-\langle A\rangle\langle B\rangle$.
+  If $[K,A]=0$, then for each integer $n$ and $\nu_n=2\pi n/\beta$,
+  \[
+    \int_0^\beta e^{i\nu_n\tau}
+    \bigl(\langle A(\tau)B\rangle-\langle A\rangle\langle B\rangle\bigr)\,d\tau
+    =\beta\,\delta_{n0}\,C_{AB}.
+  \]
+  The sum of the coefficients divided by $\beta$ is $C_{AB}$.
+  In particular, for a Hermitian observable paired with itself this is its thermal variance.
+\end{theorem}
+\begin{proof}\leanok
+  Since $K$ commutes with $A$, its exponential also commutes with $A$.
+  Thus $A(\tau)=A$ throughout the thermal interval.
+  The integral of the phase is $\beta$ at $n=0$ and zero otherwise.
+  For the two-state Hamiltonian $K=0$, the Gibbs state is $I/2$.
+  The observable $I+\sigma_x$ has mean one and second moment two. Its
+  connected correlation therefore contributes $\beta$ at zero frequency.
+\end{proof}
 
 \section{Variational functionals of the Green's function and screened interaction}
 

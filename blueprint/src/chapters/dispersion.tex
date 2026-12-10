@@ -74,6 +74,150 @@ $D$, gives the geometric powers $D^{-5}$ and $D^{-4}$ of the insulating rows of 
   Theorems~\ref{thm:london_line} and~\ref{thm:london_plane}.
 \end{proof}
 
+\section{Coupled plasmons in two metallic sheets}
+
+\begin{theorem}[Zero-point energy shift in the coupled-plasmon model]
+  \label{thm:metallic_sheet_plasmons}
+  \lean{QM.Dispersion.plasmonWeight_integrable, QM.Dispersion.plasmonCoefficient_pos,
+    QM.Dispersion.plasmonEnergyPerArea_eq}
+  \leanok
+  Let $D,A>0$. Two isolated sheets each have one mode $\omega_0(q)=A\sqrt q$.
+  Suppose their coupled frequencies are $\omega_\pm(q)=\omega_0(q)\sqrt{1\pm e^{-Dq}}$.
+  Their zero-point energy shift per unit area is
+  \[
+    \frac{\hbar}{4\pi}\int_0^\infty q\,[\omega_+(q)+\omega_-(q)-2\omega_0(q)]\,dq
+    =-\frac{\hbar A C}{4\pi D^{5/2}},\qquad
+    C=\int_0^\infty u^{3/2}\bigl(2-\sqrt{1+e^{-u}}-\sqrt{1-e^{-u}}\bigr)\,du>0 .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $d(x)=2-\sqrt{1+x}-\sqrt{1-x}$. For $0<x\le1$, twice $d(x)$ equals
+  $(\sqrt{1+x}-1)^2+(\sqrt{1-x}-1)^2$, whose first summand is positive.
+  Also $d(x)\le x$ since $\sqrt{1+x}\ge1$ and $\sqrt{1-x}\ge1-x$.
+  Thus the integrand defining $C$ is strictly positive on $(0,\infty)$ and bounded
+  above by $u^{3/2}e^{-u}$, which is integrable. Substituting $u=Dq$ gives the formula.
+\end{proof}
+
+\begin{theorem}[Long-wavelength limit with a hydrodynamic pressure term]
+  \label{thm:hydrodynamic_sheet_limit}
+  \lean{QM.Dispersion.hydrodynamicFrequency, QM.Dispersion.hydrodynamicEnergyPerArea,
+    QM.Dispersion.tendsto_hydrodynamicEnergyPerArea}
+  \leanok
+  Let $A>0$ and $v\in\mathbb R$. Suppose the two squared mode frequencies are
+  $\omega_\pm^2=A^2q(1\pm e^{-Dq})+v^2q^2$ and the isolated frequency satisfies
+  $\omega_0^2=A^2q+v^2q^2$, taking the nonnegative roots. Define the energy per
+  area $e(D)$ by integrating $q(\omega_++\omega_--2\omega_0)$ on $(0,\infty)$
+  with prefactor $\hbar/(4\pi)$. Then
+  \[
+    \lim_{D\to\infty}D^{5/2} e(D)=-\frac{\hbar A C}{4\pi},
+  \]
+  with the same $C$ as in Theorem~\ref{thm:metallic_sheet_plasmons}.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Write $u=Dq$, $x=e^{-u}$, and $b=1+(v/A)^2u/D$. After extracting the
+  factor $-\hbar A/(4\pi D^{5/2})$, the radial integrand is
+  $u^{3/2}\sqrt b\,d(x/b)$ with $d$ as in Theorem~\ref{thm:metallic_sheet_plasmons}.
+  Since $b\ge1$ and $0<d(x/b)\le x/b$, it lies between zero and
+  $u^{3/2}e^{-u}$. This integrable bound holds for every $D>0$.
+  For each $u>0$, $b\to1$ as $D\to\infty$, so dominated convergence
+  gives the coefficient $C$.
+\end{proof}
+
+\begin{theorem}[Imaginary-frequency energy of two hydrodynamic sheets]
+  \label{thm:hydrodynamic_sheet_response}
+  \lean{QM.Dispersion.hydrodynamicLogResponse_integral, QM.Dispersion.sheetResponseEnergy_eq,
+    QM.Dispersion.tendsto_sheetResponseEnergy}
+  \leanok
+  Let $D,A>0$, $v\in\mathbb R$, and
+  $r(q,\xi)=A^2q/(\xi^2+A^2q+v^2q^2)$. The interaction energy per area
+  obtained from the response on the imaginary-frequency axis is
+  \[
+    e_{\rm resp}(D)=\frac{\hbar}{4\pi^2}\int_0^\infty q\,dq
+      \int_0^\infty \log\!\left(1-e^{-2qD}r(q,\xi)^2\right)\,d\xi .
+  \]
+  For each $q>0$ the inner integral converges absolutely and equals
+  $\pi(\omega_++\omega_--2\omega_0)$, using the frequencies of
+  Theorem~\ref{thm:hydrodynamic_sheet_limit}. Consequently
+  $e_{\rm resp}(D)=e(D)$, and
+  $D^{5/2}e_{\rm resp}(D)\to-\hbar A C/(4\pi)$ as $D\to\infty$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $\xi>0$, set $L(\omega)=1+\omega^2/\xi^2$. The response determinant factors
+  as $L(\omega_+)L(\omega_-)/L(\omega_0)^2$. All factors are positive.
+  The three logarithms are individually integrable, with
+  $\int_0^\infty \log L(\omega)\,d\xi=\pi|\omega|$. The mode frequencies are
+  nonnegative, so integrating gives the stated mode sum. Multiplication by
+  $\hbar q/(4\pi^2)$ and radial integration give the energy identity.
+  The limit follows from Theorem~\ref{thm:hydrodynamic_sheet_limit}.
+\end{proof}
+
+\begin{theorem}[Metallic-sheet coefficient from the Stern response]
+  \label{thm:stern_sheet_limit}
+  \lean{QM.Dispersion.sternReflection_eq_screened, QM.Dispersion.sternReflection_le,
+    QM.Dispersion.tendsto_sternSheetEnergy}
+  \leanok
+  Take two identical zero-temperature two-dimensional electron gases with parabolic
+  bands, in units $k_F=v_F=1$ and $q_{\rm TF}=2$. Use
+  \href{https://doi.org/10.1103/PhysRevLett.18.546}{Stern's polarizability} as input.
+  At $q>0$ put $z=q/2$, $t=\xi/q$, and
+  $H=(|z+it+1|+|z+it-1|)/2$. The positive normalized polarizability is
+  $P=1-\sqrt{1-H^{-2}}$, and the screened reflection amplitude is $r=2P/(q+2P)$.
+  Insert this $r$ in the two-sheet energy of Theorem~\ref{thm:hydrodynamic_sheet_response}.
+  In the coordinates $u=Dq$ and $w=\xi/\sqrt q$, the resulting RPA energy per area satisfies
+  \[
+      \lim_{D\to\infty}D^{5/2}e_{\rm Stern}(D)=-\frac{\hbar C}{4\pi}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $M=\sqrt q\,H$ and $y=M^2-q$. The ellipse formula gives
+  $y=w^2+(\sqrt{b^2+4w^2qz^2}-b)/2$ where $b=q+w^2-qz^2$.
+  Thus $y\ge w^2$ and $y\to w^2$ as $q\downarrow0$. Rationalizing $P$ yields
+  $r=2/(2+q+y+\sqrt{q+y}\sqrt y)$. This is bounded by $1/(1+w^2)$
+  and tends to that bound. Consequently $-\log(1-e^{-2u}r^2)$ is dominated
+  by the limiting plasmon logarithm at every $u>0$.
+  Its frequency integral at the limit is $\pi d(e^{-u})$ by
+  Theorem~\ref{thm:hydrodynamic_sheet_response}. After multiplication by the
+  radial weight $u^{3/2}$ this gives an integrable majorant by
+  Theorem~\ref{thm:metallic_sheet_plasmons}. Dominated convergence first in
+  $w$ and then in $u$ gives $\pi C$. The energy prefactor is
+  $-\hbar/(4\pi^2D^{5/2})$ for this positive logarithm.
+\end{proof}
+
+\begin{theorem}[Stern polarizability from the occupied Fermi disk]
+  \label{thm:fermi_disk_stern}
+  \lean{SemicircleResolvent.integral, SemicircleResolvent.integral_re_focal,
+    QM.Dispersion.fermiDiskPolarizability_eq, QM.Dispersion.fermiDisk_screening_eq}
+  \leanok
+  For $q,\xi>0$, set $z=q/2$, $t=\xi/q$, $s=z+it$, and
+  $H=(|s+1|+|s-1|)/2$. In units $k_F=m=1$, the normalized positive Lindhard
+  response of the zero-temperature parabolic band is $P=1-\sqrt{1-H^{-2}}$.
+  Screening this $P$ at $q_{\rm TF}=2$ gives the reflection amplitude of
+  Theorem~\ref{thm:stern_sheet_limit}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take momentum transfer $(-q,0)$. The occupation difference selects the
+  unit disks centered at $0$ and at $(q,0)$, with opposite signs. Their
+  longitudinal kernel is $f(x)=(z-x)/((z-x)^2+t^2)$ and the prefactor is
+  $1/(2\pi q)$. Reflection $x\mapsto q-x$ sends one disk to the other
+  and negates $f$. Integrating the transverse coordinate gives the chord
+  length $2\sqrt{1-x^2}$. Hence $P=2\operatorname{Re}I(s)/(\pi q)$,
+  where $I(s)=\int_{-1}^1\sqrt{1-x^2}/(s-x)\,dx$.
+
+  Choose the root $r$ of $2s=r+r^{-1}$ inside the unit circle.
+  The substitution $x=\cos\theta$ and the mean-value property on that
+  circle for $r(1-Z^2)/(1-rZ)$ give $I(s)=\pi r$. Since
+  $s\pm1=(r\pm1)^2/(2r)$, one has
+  $H=(1+|r|^2)/(2|r|)$ and
+  $\operatorname{Re}r=z(1-\sqrt{1-H^{-2}})$. Substitution gives the claim.
+\end{proof}
+
 \section{The nonretarded Lifshitz integral}
 
 \begin{definition}[Trilogarithm]
@@ -99,4 +243,387 @@ $D$, gives the geometric powers $D^{-5}$ and $D^{-4}$ of the insulating rows of 
   $\int_0^\infty q\,e^{-bq}\,dq=1/b^2$. The integrals of the absolute values of the terms are
   $a^n/(4n^3D^2)\le a^n/(4D^2)$, which are summable because $a<1$, so the sum and the integral
   can be interchanged.
+\end{proof}
+
+\begin{theorem}[Finite-temperature nonretarded Hamaker law]
+  \label{thm:nonretarded_hamaker}
+  \lean{QM.Dispersion.HalfSpacePair.absolute_convergence,
+    QM.Dispersion.HalfSpacePair.freeEnergyPerArea_eq,
+    QM.Dispersion.HalfSpacePair.hamaker_nonneg,
+    QM.Dispersion.HalfSpacePair.hamaker_pos_iff}
+  \leanok
+  \uses{thm:lifshitz_nonretarded}
+  Let $D>0$ be the vacuum gap and $\theta=k_BT>0$ the thermal energy.
+  At Matsubara index $n\ge0$, let $\epsilon_{jn}\ge1$ be the finite relative
+  permittivity of half-space $j$, let $r_{jn}=(\epsilon_{jn}-1)/(\epsilon_{jn}+1)$,
+  and put $a_n=r_{1n}r_{2n}$. Assume $\sum_{n\ge0}a_n<\infty$.
+  With the prime assigning half weight to $n=0$, both series below converge
+  absolutely, and the nonretarded free energy per unit area satisfies
+  \[
+    \frac{\mathcal F}{A}
+    =\frac{\theta}{2\pi}\sum_{n\ge0}'\int_0^\infty
+      q\log(1-a_ne^{-2Dq})\,dq
+    =-\frac{A_H}{12\pi D^2},
+    \qquad A_H=\frac{3\theta}{2}\sum_{n\ge0}'\operatorname{Li}_3(a_n).
+  \]
+  The coefficient $A_H$ is nonnegative, and is positive exactly when
+  $a_n>0$ at some index.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $0\le a<1$, the first term of the trilogarithm series gives
+  $a\le\operatorname{Li}_3(a)$, and comparison term by term gives
+  $\operatorname{Li}_3(a)\le a\sum_{k\ge1} k^{-3}$. Thus the weighted
+  coefficient series converges absolutely and its sum is positive exactly
+  when some $a_n>0$. Evaluating each momentum integral by
+  Theorem~\ref{thm:lifshitz_nonretarded} gives absolute convergence of the
+  energy series and the stated prefactor.
+\end{proof}
+
+\begin{theorem}[Dilute Hamaker limit and pairwise London energy]
+  \label{thm:dilute_hamaker_london}
+  \lean{QM.Dispersion.halfSpaceLondonEnergy_eq,
+    QM.Dispersion.DiluteDielectrics.tendsto_freeEnergyPerArea}
+  \leanok
+  \uses{thm:nonretarded_hamaker, thm:london_wires_sheets}
+  Fix a vacuum gap $D>0$, thermal energy $\theta>0$, and number densities
+  $\rho_1,\rho_2\ge0$. Use polarizability units in which the dilute relative
+  permittivities at Matsubara index $n$ are
+  $\epsilon_{jn}(t)=1+4\pi t\rho_j\alpha_{jn}$ for $t>0$. Assume finite
+  $\alpha_{jn}\ge0$ and $\sum_{n\ge0}\alpha_{1n}\alpha_{2n}<\infty$.
+  Define the thermal pair coefficient by
+  $C_6(T)=6\theta\sum_{n\ge0}'\alpha_{1n}\alpha_{2n}$.
+  Then the nonretarded free energy per unit area obeys
+  \[
+    \lim_{t\downarrow0}\frac{\mathcal F_t/A}{t^2}
+    =-\frac{\pi\rho_1\rho_2 C_6(T)}{12D^2}.
+  \]
+  The right side equals the pairwise energy per area obtained by integrating
+  $-C_6(T)/r^6$ over the two homogeneous half-spaces, namely
+  \[
+    \rho_1\rho_2\int_0^\infty du\int_0^\infty dv\int_{\mathbb R^2}
+      \frac{-C_6(T)\,d^2x}{(|x|^2+(D+u+v)^2)^3}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $s_{jn}=2\pi\rho_j\alpha_{jn}$. Then
+  $r_{jn}(t)/t=s_{jn}/(1+t s_{jn})$ tends to $s_{jn}$ from below as
+  $t\downarrow0$. Factoring the first power of $a$ out of
+  $\operatorname{Li}_3(a)$ leaves a series bounded on $[0,1]$ by
+  $\sum_{k\ge1}k^{-3}$, with limit $1$ at $a=0$. Consequently the scaled
+  Matsubara terms are dominated by a summable multiple of
+  $\alpha_{1n}\alpha_{2n}$. Taking the limit term by term gives the stated
+  coefficient. Independently, the planar London integral at separation
+  $D+u+v$ is $-\pi C_6(T)/(2(D+u+v)^4)$. Integration over $v$ and $u$
+  contributes the factors $1/3$ and $1/2$ and leaves $D^{-2}$.
+\end{proof}
+
+\begin{theorem}[Retarded reflection at a vacuum--dielectric interface]
+  \label{thm:retarded_dielectric_interface}
+  \lean{QM.Dispersion.DielectricInterface.te_matching_iff,
+    QM.Dispersion.DielectricInterface.tm_matching_iff,
+    QM.Dispersion.DielectricInterface.reflection_bounds,
+    QM.Dispersion.DielectricInterface.static_reflections}
+  \leanok
+  Let $q,\xi\ge0$ with $(q,\xi)\ne(0,0)$, let $c>0$, and let the finite
+  relative permittivity $\epsilon(i\xi)=\epsilon\ge1$. Both media are
+  nonmagnetic. Define the vacuum and material decay constants by
+  $\kappa=\sqrt{q^2+(\xi/c)^2}$ and
+  $\kappa_m=\sqrt{q^2+\epsilon(\xi/c)^2}$.
+  Normalize the incident tangential electric field (TE) or magnetic field (TM)
+  to one. For each polarization impose the planar interface conditions
+  $1+r=t$ and $\kappa(1-r)=b\,t$, where $b=\kappa_m$ for TE and
+  $b=\kappa_m/\epsilon$ for TM. The unique reflected and transmitted
+  amplitudes satisfy $t=1+r$ and
+  \[
+    r_{\rm TE}=\frac{\kappa-\kappa_m}{\kappa+\kappa_m},
+    \qquad
+    r_{\rm TM}=\frac{\epsilon\kappa-\kappa_m}{\epsilon\kappa+\kappa_m}.
+  \]
+  They obey $-1<r_{\rm TE}\le0$ and $0\le r_{\rm TM}<1$. In particular,
+  at $\xi=0$ and $q>0$ the TE amplitude vanishes and the TM amplitude
+  equals the electrostatic coefficient $(\epsilon-1)/(\epsilon+1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Eliminating $t$ gives $(\kappa+b)r=\kappa-b$. Both decay constants
+  are positive for a nonzero mode, so this fixes $r$ and then $t$ uniquely.
+  Comparing squares gives $\kappa\le\kappa_m\le\epsilon\kappa$,
+  which yields the stated signs. At zero frequency both decay constants
+  equal $q>0$ and cancellation gives the static coefficients.
+\end{proof}
+
+\begin{theorem}[Absolute convergence and static term of the retarded dielectric sum]
+  \label{thm:retarded_dielectric_matsubara}
+  \lean{QM.Dispersion.RetardedMatsubara.integrable_kernel,
+    QM.Dispersion.RetardedMatsubara.absolute_convergence,
+    QM.Dispersion.RetardedMatsubara.static_freeEnergy}
+  \leanok
+  \uses{thm:retarded_dielectric_interface, thm:lifshitz_nonretarded}
+  Fix $D,c,\hbar,\theta=k_BT>0$. For two nonmagnetic half-spaces across
+  vacuum, let $\epsilon_{jn}\ge1$ be finite at each Matsubara frequency
+  $\xi_n=2\pi n\theta/\hbar$. For $q>0$ put
+  $\kappa_n=\sqrt{q^2+(\xi_n/c)^2}$ and use the TE and TM interface
+  amplitudes at $(q,\xi_n)$ for each half-space. Write
+  $L_{pn}(q)=q\log(1-r_{1p}r_{2p}\exp(-2D\kappa_n))$.
+  For each polarization $p$, the sum of absolute integrals
+  $\sum_{n\ge0}'\int_0^\infty |L_{pn}(q)|\,dq$ is finite.
+  The prime assigns half weight to $n=0$. In the free energy per area
+  $\theta/(2\pi)\sum_p\sum_{n\ge0}'\int_0^\infty L_{pn}(q)\,dq$,
+  the static TE contribution vanishes and the static TM contribution is
+  \[
+     -\frac{\theta}{16\pi D^2}\operatorname{Li}_3(a_0),\qquad
+     a_0=\frac{\epsilon_{10}-1}{\epsilon_{10}+1}
+         \frac{\epsilon_{20}-1}{\epsilon_{20}+1}.
+  \]
+  The positive-frequency convergence holds without a summability or
+  high-frequency decay assumption on the dielectric samples.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $R=\exp(-D\xi_1/c)<1$ and $U=\max(a_0,R)<1$.
+  For both polarizations the reflection product lies in $[0,1]$.
+  Since $2\kappa_n\ge q+\xi_n/c$, the round-trip factor
+  $x=r_{1p}r_{2p}\exp(-2D\kappa_n)$ is at most $e^{-Dq}R^n$.
+  For $n\ge1$ this gives $x\le R$; at $n=0$ the interface theorem gives
+  $x\le a_0$. Thus $|\log(1-x)|\le x/(1-U)$ for every term.
+  The momentum majorant $q e^{-Dq}$ integrates to $D^{-2}$, and the
+  remaining frequency majorant is geometric. At zero frequency the TE
+  integrand vanishes. The TM momentum integral is the Lifshitz
+  trilogarithm integral, multiplied by $\theta/(4\pi)$ for the static mode.
+\end{proof}
+
+\begin{theorem}[Zero-temperature limit for dielectric half-spaces]
+  \label{thm:lifshitz_zero_temperature}
+  \lean{MeasureTheory.tendsto_halfLineRiemann,
+    QM.Dispersion.DielectricSpectrum.absolute_integrability,
+    QM.Dispersion.DielectricSpectrum.zero_temperature_limit}
+  \leanok
+  \uses{thm:retarded_dielectric_matsubara}
+  Fix $D,c,\hbar>0$ and temperature-independent, finite relative permittivities
+  $\epsilon_j:[0,\infty)\to[1,\infty)$ continuous in imaginary frequency.
+  Write $L_p(q,\xi)$ for the retarded kernel above at frequency $\xi$.
+  With $h=2\pi\theta/\hbar$, for each polarization the primed Matsubara
+  free energy has the limit
+  \[
+    \lim_{\theta\downarrow0}\frac{\theta}{2\pi}\sum_{n\ge0}'
+       \int_0^\infty L_p(q,nh)\,dq
+    =\frac{\hbar}{4\pi^2}\int_0^\infty d\xi\int_0^\infty L_p(q,\xi)\,dq .
+  \]
+  The double integral is absolutely convergent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For frequency spacing $h$, integrate the profile sampled at the left endpoint
+  $h\lfloor\xi/h\rfloor$ of each frequency interval. These step functions
+  converge pointwise to the continuous profile. The momentum integrand has
+  absolute value at most $(q+1/D)e^{-Dq}e^{-D\xi/c}$, yielding an integrable
+  majorant for the step functions when $0<h<1$. The half-weight correction
+  is proportional to $h$ and vanishes in the limit.
+\end{proof}
+
+\begin{theorem}[Ideal-mirror normalization]
+  \label{thm:lifshitz_ideal_mirrors}
+  \lean{QM.Dispersion.idealMirror_integrable,
+    QM.Dispersion.idealMirrorEnergy_eq}
+  \leanok
+  For two ideal mirrors across vacuum take the round-trip reflection product
+  to be one for each polarization. For $D,c,\hbar>0$ the two-polarization
+  zero-temperature energy per area is absolutely convergent and satisfies
+  \[
+    \frac{\hbar}{2\pi^2}\int_0^\infty d\xi\int_0^\infty q\,
+       \log(1-e^{-2D\sqrt{q^2+(\xi/c)^2}})\,dq
+      =-\frac{\pi^2\hbar c}{720D^3}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $y=\xi/c$. Expand the negative logarithm into round trips numbered
+  $j\ge1$. With $b=2Dj$, integrating $q e^{-b\sqrt{q^2+y^2}}$ over $q$
+  gives $(y/b+1/b^2)e^{-by}$. The $y$ integral is $2/b^3$.
+  Including the logarithm's factor $1/j$ gives a summable multiple of
+  $j^{-4}$; its sum uses $\zeta(4)=\pi^4/90$.
+\end{proof}
+
+\begin{theorem}[Repulsive pressure across a dielectric fluid]
+  \label{thm:lifshitz_fluid_pressure}
+  \lean{QM.Dispersion.OrderedFluid.absolute_convergence,
+    QM.Dispersion.OrderedFluid.hasDerivAt_freeEnergy,
+    QM.Dispersion.OrderedFluid.pressure_pos,
+    QM.Dispersion.OrderedFluid.static_te}
+  \leanok
+  At fixed positive temperature let $1\le\epsilon_{1n}<\epsilon_{mn}<\epsilon_{2n}$
+  be finite at every Matsubara frequency. For $i=1,m,2$ set
+  $\kappa_i=\sqrt{q^2+\epsilon_{in}(\xi_n/c)^2}$.
+  From the fluid side the single-interface coefficients for $j=1,2$ are
+  $(\kappa_m-\kappa_j)/(\kappa_m+\kappa_j)$ for TE and
+  $(\epsilon_{jn}\kappa_m-\epsilon_{mn}\kappa_j)/
+    (\epsilon_{jn}\kappa_m+\epsilon_{mn}\kappa_j)$ for TM.
+  Let $x_{pn}=r_{1p}r_{2p}\exp(-2D\kappa_m)$. The free energy per area
+  $f(D)=\theta/(2\pi)\sum_{n,p}'\int_0^\infty q\log(1-x_{pn})\,dq$
+  is differentiable at every $D>0$, and its pressure satisfies
+  \[
+    -f'(D)=-\frac{\theta}{\pi}\sum_{n,p}'\int_0^\infty
+        q\kappa_m\frac{x_{pn}}{1-x_{pn}}\,dq>0 .
+  \]
+  Both series of integrals converge absolutely. The static TE term vanishes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Ordering the permittivities orders the decay constants and reverses the
+  ordering of their ratios to the permittivities. Thus the TE reflection
+  product is nonpositive and the TM product is strictly negative. Locally
+  in $D>0$, exponential propagation bounds the energy and its derivative
+  by an integrable momentum factor times a geometric frequency factor.
+  Differentiation under the sum and integral gives the pressure formula.
+  The static TM term is strictly positive and all other pressure terms
+  are nonnegative.
+\end{proof}
+
+\begin{theorem}[Wave-vector-dependent sheet reflection]
+  \label{thm:lifshitz_sheet_reflection}
+  \lean{QM.Dispersion.sheetResponseMatrix_det, QM.Dispersion.sheetDeterminantRatio,
+    QM.Dispersion.mixedSheetDeterminant,
+    QM.Dispersion.metalSheetEnergy_eq_stern,
+    QM.Dispersion.grapheneEnergy_law}
+  \leanok
+  In the nonretarded sheet geometry, let $u=-V(q)\chi_0(q,i\xi)\ge0$
+  be the dimensionless isolated-sheet response and $r=u/(1+u)$ its
+  screened longitudinal reflection factor. The ratio of the two-sheet RPA
+  determinant to its infinite-separation value is $1-r_1r_2 e^{-2qD}$.
+  For neutral graphene take $u_g=gq/\sqrt{v^2q^2+\xi^2}$ with $g,v>0$,
+  and for the metallic sheet take the screened Stern response already
+  formalized in M7. Substitution gives the graphene--graphene,
+  metal--metal and mixed sheet kernels with these momentum-dependent
+  amplitudes. For two identical graphene sheets the resulting
+  zero-temperature energy per area
+  $\hbar/(4\pi^2)\int_0^\infty q\,dq\int_0^\infty
+  \log(1-r_g^2 e^{-2qD})\,d\xi$ is $-C/D^3$ with $0<C<\infty$
+  for $\hbar>0$. The metal--metal kernel agrees with the existing Stern energy.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Divide the two-sheet determinant by $(1+u_1)(1+u_2)$ and substitute
+  the two screened responses. For graphene put $w=\xi/(vq)$ and $a=g/v$.
+  The reflection becomes $a/(a+\sqrt{1+w^2})$. Scaling momentum by
+  $u=Dq$ gives $D^{-3}$, and the positive magnitude of the rescaled
+  integrand is bounded by a constant times $u^2 e^{-2u}/(1+w^2)$.
+  For two metallic sheets the same determinant gives the Stern logarithm.
+\end{proof}
+
+\begin{theorem}[Mixed metal--graphene large-distance law]
+  \label{thm:mixed_sheet_log_asymptotic}
+  \lean{QM.Dispersion.integrable_mixedSheet, QM.Dispersion.tendsto_mixedSheetEnergy}
+  \leanok
+  \uses{thm:lifshitz_sheet_reflection}
+  In the dimensionless metallic Stern normalization of the preceding theorem,
+  fix $g,v,\hbar,D_0>0$. Let $e(D)$ be the zero-temperature nonretarded
+  energy per area with one Stern reflector and one neutral Dirac reflector,
+  using the same physical momentum and frequency for both. The defining
+  integral converges absolutely for $D>0$, and
+  \[
+     \lim_{D\to\infty}\frac{-D^3 e(D)}{\log(D/D_0)}
+       =\frac{\hbar g}{32\pi^2}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $D=e^{2L}$, $u=Dq$ and $t=\xi/q=e^{sL}$. For $0<s<1$,
+  $t r_g\to g$ and the Stern reflection tends to one since
+  $\xi/\sqrt q=\sqrt u\,e^{(s-1)L}\to0$. Thus the scaled frequency
+  integrand $-t\log(1-r_mr_g e^{-2u})$ tends to $g e^{-2u}$.
+  Below this interval $t\to0$, and above it the Stern bound
+  $r_m\le (1+\xi^2/q)^{-1}$ forces the limit to zero. For $L\ge1$
+  the radial and frequency integrand is bounded by a constant depending
+  on $g,v$ times $(u^2+u)e^{-2u}e^{-|s|}$. Dominated convergence
+  and $\int_0^\infty u^2 e^{-2u}\,du=1/4$ give the coefficient, since
+  $L/\log(D/D_0)\to 1/2$. For each fixed $D>0$, the same Stern bound
+  and $r_g\le g/(g+v)<1$ give absolute convergence.
+\end{proof}
+
+\begin{theorem}[Coupled metallic wires]
+  \label{thm:metallic_wire_asymptotic}
+  \lean{Real.macdonaldZero, Real.tendsto_macdonaldZero_log, Real.macdonaldZero_log_lower,
+    Real.macdonaldZero_sq_bound, Real.integral_mul_macdonaldZero_sq,
+    QM.Dispersion.wireModeShift, QM.Dispersion.metallicWireEnergy,
+    QM.Dispersion.integrableOn_wireModeShift, QM.Dispersion.tendsto_metallicWireEnergy}
+  \leanok
+  Fix a transverse cutoff $b>0$, a plasmon velocity scale $A>0$ and
+  $\hbar>0$. Use $K_0(x)=\int_0^\infty e^{-x\cosh t}\,dt$ for $x>0$.
+  For two identical parallel wires at separation $D>b$ and $q>0$,
+  take the isolated and coupled plasmon frequencies to be
+  \[
+    \omega_0=Aq\sqrt{K_0(bq)},\qquad
+    \omega_\pm=Aq\sqrt{K_0(bq)\pm K_0(Dq)}.
+  \]
+  The zero-point interaction energy per unit length
+  \[
+    e(D)=\frac{\hbar}{2\pi}\int_0^\infty
+      (\omega_++\omega_--2\omega_0)\,dq
+  \]
+  converges absolutely and satisfies
+  \[
+    \lim_{D\to\infty}-D^2[\log(D/b)]^{3/2} e(D)
+      =\frac{\hbar A}{16\pi}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $L=\log(D/b)$, $u=Dq$, $a=K_0(ue^{-L})$, and $r=K_0(u)/a$.
+  Monotonicity gives $0<r\le1$. Rationalizing both square roots gives
+  $2-\sqrt{1+r}-\sqrt{1-r}=r^2 h(r)$, where $0<h(r)\le1$ and
+  $h(0)=1/4$. Thus the positive rescaled integrand is
+  $u K_0(u)^2(L/a)^{3/2}h(r)$. Substituting $t=Ls$ in the defining
+  integral gives $a/L\to1$ by dominated convergence. Integrating over
+  $0<t<L$ gives $a\ge L e^{-u}$, and $\cosh t\ge1+t^2/2$ gives
+  $u K_0(u)^2\le(\pi/2)e^{-2u}$. Together these bound the rescaled
+  integrand by $(\pi/2)e^{-u/2}$ at every $L>0$.
+  Finally, evenness and integration in $u$ give
+  $4\int_0^\infty uK_0(u)^2\,du
+  =\int_{\mathbb R^2}(\cosh t+\cosh s)^{-2}\,dt\,ds=2$.
+  The last equality follows by factoring the sum into hyperbolic cosines
+  of the half-sum and half-difference and integrating $1/\cosh^2 t$.
+\end{proof}
+
+\begin{theorem}[Neutral graphene with logarithmic velocity growth]
+  \label{thm:graphene_running_velocity}
+  \lean{QM.Dispersion.integrable_runningGraphene, QM.Dispersion.tendsto_runningGrapheneEnergy}
+  \leanok
+  \uses{thm:lifshitz_sheet_reflection}
+  Fix $g,\hbar,\kappa,D_0>0$. Let $v:(0,\infty)\to(0,\infty)$ be
+  measurable, with $v(q)\ge v_{\min}>0$ for all $q>0$, and assume
+  \[
+    \lim_{q\downarrow0}\frac{v(q)}{\log(1/(qD_0))}=\kappa.
+  \]
+  For two identical neutral sheets use the screened Dirac reflection
+  amplitude of Theorem~\ref{thm:lifshitz_sheet_reflection} with velocity
+  $v(q)$ at momentum $q$. Thus
+  $r(q,\xi)=gq/(gq+\sqrt{v(q)^2q^2+\xi^2})$. The zero-temperature
+  nonretarded energy per unit area
+  \[
+    e(D)=\frac{\hbar}{4\pi^2}\int_0^\infty q\,dq\int_0^\infty
+      \log(1-r(q,\xi)^2 e^{-2Dq})\,d\xi
+  \]
+  converges absolutely for $D>0$ and satisfies
+  \[
+    \lim_{D\to\infty}-D^3\log(D/D_0)\,e(D)
+        =\frac{\hbar g^2}{32\pi\kappa}.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $u=Dq$, $w=\xi/(qv(q))$, $a=g/v(q)$ and $L=\log(D/D_0)$.
+  The reflection becomes $a/(a+\sqrt{1+w^2})$. At fixed $u>0$ the
+  positive logarithmic loss divided by $a^2$ tends, as $a\downarrow0$,
+  to $e^{-2u}/(1+w^2)$. It is bounded by
+  $(1+g/v_{\min})e^{-2u}/(1+w^2)$ for $0<a\le g/v_{\min}$.
+  This bound also proves absolute convergence at each fixed $D>0$.
+  The velocity law gives $L/v(u/D)\to1/\kappa$. For domination in $u$,
+  write $L=\log(1/(qD_0))+\log u$. The first term divided by $v(q)$
+  is bounded above, by the velocity law near zero and the velocity floor
+  elsewhere. The second term divided by $v(q)$ is at most $u/v_{\min}$.
+  The resulting radial bound is a constant times $(u^2+u^3)e^{-2u}$.
+  The frequency and radial integrals in the limit are $\pi/2$ and $1/4$,
+  respectively.
 \end{proof}

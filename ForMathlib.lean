@@ -117,6 +117,8 @@ import ForMathlib.Analysis.SpecialFunctions.Legendre
 import ForMathlib.Analysis.SpecialFunctions.Lifshitz
 import ForMathlib.Analysis.SpecialFunctions.LogOneAddSqDivSq
 import ForMathlib.Analysis.SpecialFunctions.LondonKernel
+import ForMathlib.Analysis.SpecialFunctions.MacdonaldZero
+import ForMathlib.Analysis.SpecialFunctions.SemicircleResolvent
 import ForMathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracket
 import ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol
@@ -156,8 +158,10 @@ import ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix
 import ForMathlib.MeasureTheory.Function.L1Dual
 import ForMathlib.MeasureTheory.Function.L1Space
 import ForMathlib.MeasureTheory.Function.WeightedDensity
+import ForMathlib.MeasureTheory.Integral.HalfLineRiemann
 import ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts
 import ForMathlib.MeasureTheory.Integral.MeanInequalities
+import ForMathlib.MeasureTheory.Integral.Prolate
 import ForMathlib.MeasureTheory.UnitCube
 import ForMathlib.MeasureTheory.Young
 import ForMathlib.MeasureTheory.ZeroSetDim

@@ -34,6 +34,23 @@ Everything is written in Fourier coefficients: $\hat f(k)=\int_\Lambda f(x)e^{-i
 $\|f\|_{H^s}^2=\sum_k(1+|k|^{2s})|\hat f(k)|^2$, and on time-dependent densities the time derivative is taken
 coefficient by coefficient (the distributional derivative on the torus).
 
+\begin{corollary}[Local continuum Kohn--Sham density matching]
+  \label{cor:tddft_sob_ks_pair}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.local_kohn_sham_position}
+  \leanok
+  Suppose two fermionic initial states satisfy the hypotheses of Theorem~2.6
+  for the same trajectory $\rho$, including its initial density and current
+  divergence. For an admissible pair interaction and for zero interaction,
+  respectively, there are real mean-zero potentials whose evolutions from
+  those states both reproduce $\rho$ on one interval $[0,S]$, $0<S\le T$.
+  In particular the second initial state may be a supplied compatible
+  Slater determinant.
+\end{corollary}
+\begin{proof}
+  Apply Theorem~2.6 to each system and restrict both solutions to the
+  smaller of the two existence times.
+\end{proof}
+
 \section{Weights and symbol bounds}
 
 \begin{definition}[Bracket and truncated norm]

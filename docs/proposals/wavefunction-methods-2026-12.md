@@ -3,8 +3,8 @@
 **Status.** Proposed on 2026-12-04. Miguel approved H1–H4 on 2026-12-05, and all four are proved
 ([Slater–Condon](../../QM/ManyBody/Wavefunction/SlaterCondon.lean), [Brillouin](../../QM/ManyBody/Wavefunction/Brillouin.lean),
 [CC = FCI](../../QM/ManyBody/Wavefunction/Exponential.lean), [size consistency](../../QM/ManyBody/Wavefunction/SizeConsistency.lean)).
-The CID counterexample in H4 is proved for the reduced CI matrices. Their identification with the Fock-space CID problem
-is checked numerically only, so that statement awaits approval. H5–H6 remain drafts (AGENTS §4).
+The [four-electron CID proof](../../QM/ManyBody/Wavefunction/TwoDimerCID.lean) also identifies the reduced matrices inside the full Fock space.
+H5 is proved for [canonical MP2](../../QM/ManyBody/Wavefunction/MP2.lean) and the [zero-temperature free-energy coefficients](../../QM/Finite/ThermalPerturbation.lean). H6 remains a draft.
 
 Quantum chemistry's wavefunction hierarchy (configuration interaction, coupled cluster, Møller–Plesset) is absent from
 the repository. Everything here lives in a finite one-particle basis, so it is fast work on top of the Fock space and
@@ -59,8 +59,7 @@ Notation. `M` spin orbitals, `Fock M` the Fock space of B1, `Φ_S` the determina
 
 ## Order of work
 
-H1 → H2 (uses HF stationarity) → H3 (nilpotent algebra, independent of H1) → H4 → H5 → H6. H5 and H6 need the
-second-order C5 coefficient.
+H1 → H2 (uses HF stationarity) → H3 (nilpotent algebra, independent of H1) → H4 → H5 → H6. The [C5 quadratic coefficient](../../QM/Finite/MatsubaraCoupling.lean) already uses the ordered insertions for the partition trace. H5 takes the logarithm of that trace and evaluates its coefficient limits for a simple ground state.
 
 ## References
 

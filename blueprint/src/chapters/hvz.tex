@@ -275,3 +275,50 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   with arbitrarily small defects, giving the threshold as the upper bound after
   the discrete levels are exhausted.
 \end{proof}
+
+\section{A variational binding witness for the hydrogen molecular ion}
+
+\begin{theorem}[Two-centre trial at two bohr]\label{thm:h2plus-two-bohr}
+  \lean{QM.Schrodinger.HVZ.hydrogenIon_trial_closed_energy, QM.Schrodinger.HVZ.hydrogenIon_binding}\leanok
+  \uses{def:form-energy}
+  In atomic units fix unit charges at $A=(-1,0,0)$ and $B=(1,0,0)$.
+  Write $r_C=|x-C|$, $\phi_C=\pi^{-1/2}e^{-r_C}$, and $t=e^{-2}$.
+  The orbital $\psi=(\phi_A+\phi_B)/\sqrt{2(1+13t/3)}$ has unit norm.
+  For $H=-\Delta/2-1/r_A-1/r_B$, its total energy satisfies
+  \[
+     E_{\rm trial}=\langle\psi,H\psi\rangle+\tfrac12
+       =-\tfrac12-\frac{t(5-9t)}{6+26t}<-\tfrac12 .
+  \]
+  The clamped-nuclei variational energy including nuclear repulsion is
+  therefore strictly below the hydrogen-plus-proton threshold.
+\end{theorem}
+\begin{proof}\leanok
+  For each centre $C$, radial integration gives $\|\phi_C\|=1$.
+  The radial Laplacian gives $(-\Delta/2-1/r_C)\phi_C=-\phi_C/2$
+  weakly: the boundary terms from a sphere of radius $\delta$ vanish
+  as $\delta\to0$ since both $\phi_C$ and its radial derivative are bounded.
+  In Lean, integration by parts in each coordinate omits a null plane through the
+  centre parallel to that direction. Every remaining line misses the cusp.
+  The orbital and its Laplacian are square-integrable, as is the orbital divided
+  by the distance to either nucleus. Testing against Schwartz functions therefore
+  places the orbital in the adjoint domain. Essential self-adjointness identifies
+  that adjoint with the closed molecular Hamiltonian.
+
+  Set $u=(r_A+r_B)/2$, $v=(r_A-r_B)/2$. After azimuthal integration
+  the volume element is $2\pi(u^2-v^2)\,du\,dv$, with $u\ge1$ and
+  $-1\le v\le1$. Thus the overlap and the positive cross attraction are
+  \[
+    S=\int\phi_A\phi_B=4\int_1^\infty e^{-2u}(u^2-1/3)\,du=13t/3,
+    \qquad
+    K=\int\phi_A\phi_B/r_B=4\int_1^\infty ue^{-2u}\,du=3t .
+  \]
+  For the diagonal attraction $J=\int\phi_A^2/r_B$, the angular average
+  of $1/r_B$ on a sphere of radius $r$ about $A$ is $1/\max(r,2)$.
+  Hence $J=2\int_0^2 r^2e^{-2r}\,dr+4\int_2^\infty re^{-2r}\,dr
+  =(1-3t^2)/2$. The overlap gives the stated normalization. Using the
+  one-centre eigenvalue equation in the diagonal and cross terms gives
+  $\langle\psi,H\psi\rangle=-1/2-(J+K)/(1+S)$.
+  Adding the nuclear repulsion $1/2$ and simplifying gives the displayed
+  total energy. Its strict inequality follows from $e^2>1+2$, and the
+  variational principle bounds the ground energy from above.
+\end{proof}

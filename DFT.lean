@@ -4,8 +4,10 @@ import DFT.Continuum.General.CoordinateScaling
 import DFT.Continuum.General.FromLattice
 import DFT.Continuum.General.HK
 import DFT.Continuum.General.Lieb
+import DFT.Continuum.General.PBEExchange
 import DFT.Continuum.General.VRep
 import DFT.Continuum.General.Weizsaecker
+import DFT.Continuum.HEG.ExchangeGradient.ScreenedResponse
 import DFT.Continuum.HEG.ExchangeGradient.Yukawa
 import DFT.Continuum.HEG.KineticGradient
 import DFT.Continuum.HEG.KineticResponse
@@ -460,6 +462,7 @@ import DFT.Lattice.Bridge.FrustratedSquareCertificates
 import DFT.Lattice.Bridge.Hubbard
 import DFT.Lattice.Bridge.HubbardDimer
 import DFT.Lattice.Bridge.HubbardDimerAsymmetric
+import DFT.Lattice.Bridge.HubbardDimerResponse
 import DFT.Lattice.Bridge.HubbardDimerCertificate
 import DFT.Lattice.Bridge.HubbardDimerXC
 import DFT.Lattice.Bridge.HubbardTrimerCertificate

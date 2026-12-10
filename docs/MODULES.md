@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-168 modules, 31053 lines.
+172 modules, 31813 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -40,7 +40,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.PoissonKernel` | 107 | The Poisson kernel of the upper half-plane is an approximate identity |
 | `ForMathlib.Analysis.RadialLaplacian` | 158 | The Laplacian of a radial function |
 | `ForMathlib.Analysis.RadialMoment` | 141 | Second angular moments of radial weights in three dimensions |
-| `ForMathlib.Analysis.ShellConvolution` | 188 | Convolution of surface measures in three dimensions |
+| `ForMathlib.Analysis.ShellConvolution` | 193 | Convolution of surface measures in three dimensions |
 | `ForMathlib.Analysis.SphereIntegral` | 290 | Integrals on the unit 2-sphere in `ℝ³` |
 | `ForMathlib.Analysis.SphericalAverage` | 247 | Spherical averages |
 | `ForMathlib.Analysis.SphericalAvgIntegral` | 201 | Spherical averages of parametric integrals |
@@ -200,6 +200,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SpecialFunctions.Lifshitz` | 140 | The nonretarded Lifshitz integral |
 | `ForMathlib.Analysis.SpecialFunctions.LogOneAddSqDivSq` | 127 | `∫₀^∞ log (1 + a² / s²) ds = π \|a\|` |
 | `ForMathlib.Analysis.SpecialFunctions.LondonKernel` | 176 | Integrals of the inverse-sixth-power kernel over a line and a plane |
+| `ForMathlib.Analysis.SpecialFunctions.MacdonaldZero` | 259 | Integral representation of the order-zero Macdonald function |
+| `ForMathlib.Analysis.SpecialFunctions.SemicircleResolvent` | 186 | Resolvent integral of the semicircle weight |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracket` | 195 | The Japanese bracket of a real number and the truncated norm |
 | `ForMathlib.Analysis.SpecialFunctions.TruncatedBracketSymbol` | 407 | The Fourier symbol bounds behind Lemma 3.8 of Lauritsen–Lewin–Oldenburg |
 
@@ -282,7 +284,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.MeasureTheory.Integral.HalfLineRiemann` | 107 | Uniform mesh integration on the positive half-line |
 | `ForMathlib.MeasureTheory.Integral.MeanInequalities` | 34 | Cauchy–Schwarz for real integrals |
+| `ForMathlib.MeasureTheory.Integral.Prolate` | 203 | Prolate spheroidal integration in three dimensions |
 
 ### `ForMathlib/MeasureTheory/Integral/IntervalIntegral/`
 
@@ -322,7 +326,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-323 modules, 79462 lines.
+352 modules, 87427 lines.
 
 ### `QM/`
 
@@ -362,16 +366,32 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.Dispersion.DielectricInterface` | 124 | Retarded reflection at a planar vacuum–dielectric interface |
+| `QM.Dispersion.DiluteLondon` | 261 | Dilute dielectric limit and the integrated London potential |
+| `QM.Dispersion.FermiDisk` | 102 | Stern response from the occupied Fermi disk |
+| `QM.Dispersion.FluidPressure` | 321 | Repulsive Lifshitz pressure across a dielectric fluid |
+| `QM.Dispersion.GrapheneReflection` | 533 | Nonretarded reflection for neutral graphene and metallic sheets |
+| `QM.Dispersion.Hamaker` | 136 | Nonretarded Hamaker law for dielectric half-spaces |
+| `QM.Dispersion.IdealMirror` | 195 | Ideal-mirror normalization of the retarded Lifshitz energy |
 | `QM.Dispersion.London` | 108 | Pairwise London dispersion between parallel wires and sheets |
+| `QM.Dispersion.MetallicSheet` | 193 | Coupled plasmons in two metallic sheets |
+| `QM.Dispersion.MetallicWire` | 197 | Dispersion energy of two identical metallic wires |
+| `QM.Dispersion.MixedSheet` | 472 | Logarithmic dispersion energy for a metal facing neutral graphene |
+| `QM.Dispersion.RetardedMatsubara` | 236 | Retarded Matsubara free energy of dielectric half-spaces |
+| `QM.Dispersion.SheetResponse` | 105 | Imaginary-frequency response of two hydrodynamic sheets |
+| `QM.Dispersion.SternSheet` | 254 | Metallic-sheet dispersion from the two-dimensional Stern response |
+| `QM.Dispersion.ZeroTemperature` | 275 | Zero-temperature limit for dielectric half-spaces |
 
 ### `QM/Finite/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Finite.Adiabatic` | 380 | The adiabatic theorem |
+| `QM.Finite.BosonicCovariance` | 98 | Static Matsubara covariance of a conserved observable |
 | `QM.Finite.ConicalIntersection` | 140 | A real two-level conical intersection |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
 | `QM.Finite.FluctuationDissipation` | 145 | Equilibrium fluctuation–dissipation relation |
+| `QM.Finite.FreeEnergyCoupling` | 152 | Perturbation coefficients of the finite Gibbs free energy |
 | `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
@@ -381,14 +401,16 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Kramers` | 108 | Kramers degeneracy |
 | `QM.Finite.Kubo` | 268 | Kubo linear response to a continuous drive |
 | `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
-| `QM.Finite.MatsubaraCoupling` | 575 | Small-coupling expansion of the Matsubara Green's function |
+| `QM.Finite.MatsubaraCoupling` | 620 | Small-coupling expansion of the Matsubara Green's function |
 | `QM.Finite.Peierls` | 119 | Peierls phases on a finite lattice |
+| `QM.Finite.Perturbation` | 315 | Rayleigh--Schrödinger coefficients of a simple eigenbranch |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 169 | A qubit |
 | `QM.Finite.Riesz` | 365 | Smooth eigenprojections |
 | `QM.Finite.Schmidt` | 307 | The Schmidt decomposition |
 | `QM.Finite.SpinDensity` | 241 | Spin densities, axial rotations and the rank-one Fisher bound |
 | `QM.Finite.States` | 163 | States and observables: Physlib and QuantumInfo |
+| `QM.Finite.ThermalPerturbation` | 324 | Spectral formula for thermal perturbation theory |
 | `QM.Finite.ThermalSpectrum` | 72 | Thermal correlations in an energy eigenbasis |
 
 ### `QM/Finite/Bands/`
@@ -433,7 +455,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.LocalGreen` | 320 | The local Green's function determines the on-site potentials |
 | `QM.Green.LuttingerWard` | 198 | Finite-grid Luttinger–Ward and screened grand potentials |
 | `QM.Green.Matsubara` | 137 | Matsubara values of the retarded Green's function |
-| `QM.Green.MatsubaraSamples` | 90 | Recovering residues from finite Matsubara data |
+| `QM.Green.MatsubaraSamples` | 131 | Recovering residues from finite Matsubara data |
 | `QM.Green.OneMode` | 147 | One mode: every representable Green's function is free |
 | `QM.Green.QuarticMoments` | 187 | Even moments of the zero-dimensional quartic model |
 | `QM.Green.Quasiparticle` | 158 | Quasiparticle poles of the retarded Green's function |
@@ -513,6 +535,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.CoordinateScaling` | 161 | Uniform coordinate dilation of fermionic H¹ states |
 | `QM.ManyBody.DensityOperator` | 173 | Vector densities in the trace-class Banach space |
 | `QM.ManyBody.EtaPairing` | 404 | Off-diagonal long-range order in the η-pair state |
+| `QM.ManyBody.FermiOccupation` | 518 | Integrability of the static Fermi occupation quotient |
 | `QM.ManyBody.Fock` | 361 | The fermionic Fock space of `M` modes |
 | `QM.ManyBody.Girardeau` | 110 | Girardeau's sign and extension from the ordered chamber |
 | `QM.ManyBody.HartreeFock` | 427 | Hartree–Fock theory and Lieb's variational principle |
@@ -534,10 +557,16 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.RDM2` | 322 | The two-body reduced density matrix |
 | `QM.ManyBody.Sampling` | 187 | Independent sampling of one- and two-particle energies |
 | `QM.ManyBody.SeparatedConfigurations` | 97 | Pure-state realization on separated configurations |
+| `QM.ManyBody.ShellCoordinates` | 182 | Height and azimuth coordinates for sphere area |
 | `QM.ManyBody.ShellOverlap` | 44 | Overlap of two spherical momentum shells |
 | `QM.ManyBody.Slater` | 84 | Slater determinants in first quantisation |
 | `QM.ManyBody.Spin` | 315 | Spin-1/2 fermions on `M` sites |
 | `QM.ManyBody.Symmetrizer` | 291 | The symmetrizer and the antisymmetrizer |
+| `QM.ManyBody.YukawaExpansion` | 188 | Long-wavelength expansion of the screened response |
+| `QM.ManyBody.YukawaFock` | 341 | Screened Fock energy of the unit Fermi ball |
+| `QM.ManyBody.YukawaInsertion` | 308 | Fixed-density screened self-energy insertion |
+| `QM.ManyBody.YukawaShell` | 217 | Screened interaction of displaced momentum shells |
+| `QM.ManyBody.YukawaVertex` | 308 | Reduction of the screened static exchange vertex |
 
 ### `QM/ManyBody/Klyachko/`
 
@@ -712,8 +741,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.ManyBody.Wavefunction.Brillouin` | 412 | Brillouin's theorem |
 | `QM.ManyBody.Wavefunction.Exponential` | 680 | The exponential ansatz |
-| `QM.ManyBody.Wavefunction.SizeConsistency` | 313 | Size consistency |
+| `QM.ManyBody.Wavefunction.MP2` | 284 | Double substitutions in canonical MP2 theory |
+| `QM.ManyBody.Wavefunction.SizeConsistency` | 312 | Size consistency |
 | `QM.ManyBody.Wavefunction.SlaterCondon` | 563 | Slater–Condon rules |
+| `QM.ManyBody.Wavefunction.TwoDimerCID` | 550 | Hubbard dimers in determinant space |
 
 ### `QM/Schrodinger/`
 
@@ -752,6 +783,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.Form` | 276 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
 | `QM.Schrodinger.HVZ.FormRellich` | 454 | Local compactness of molecular form-domain states |
 | `QM.Schrodinger.HVZ.Ground` | 92 | The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7) |
+| `QM.Schrodinger.HVZ.HydrogenIon` | 430 | Hydrogen molecular ion at two bohr |
+| `QM.Schrodinger.HVZ.HydrogenIonDomain` | 261 | Weak Laplacian of a translated Slater orbital |
 | `QM.Schrodinger.HVZ.Local` | 244 | Local compactness in the domain of the kinetic energy (H4) |
 | `QM.Schrodinger.HVZ.Lower` | 332 | The variational HVZ lower bound (H3) |
 | `QM.Schrodinger.HVZ.MinMaxEigen` | 156 | Successive eigenvalues below a Weyl threshold |
@@ -794,7 +827,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-584 modules, 116934 lines.
+587 modules, 118074 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -822,6 +855,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.FromLattice` | 141 | The lattice as an instance of the general Hohenberg–Kohn setting |
 | `DFT.Continuum.General.HK` | 275 | Hohenberg–Kohn on a general configuration space (conditional form) |
 | `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
+| `DFT.Continuum.General.PBEExchange` | 152 | Spin-unpolarized PBE exchange |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
 | `DFT.Continuum.General.Weizsaecker` | 83 | The Euclidean Hoffmann–Ostenhof inequality |
 
@@ -837,6 +871,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Continuum.HEG.ExchangeGradient.ScreenedResponse` | 717 | Static screened exchange kernel at fixed density |
 | `DFT.Continuum.HEG.ExchangeGradient.Yukawa` | 53 | Weak-screening limit of the Yukawa exchange gradient coefficient |
 
 ### `DFT/Continuum/Line/GroundState/Applications/`
@@ -1355,7 +1390,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TimeDependent.Density.Position.ForceBalance` | 186 | Force balance on every smooth periodic test |
 | `DFT.Continuum.Torus.TimeDependent.Density.Position.ForceBalanceSpatial` | 183 | Spatial actions in the tested force balance |
 | `DFT.Continuum.Torus.TimeDependent.Density.Position.InteractionStress` | 199 | The pair-interaction contribution to the force |
-| `DFT.Continuum.Torus.TimeDependent.Density.Position.Main` | 274 | Theorem 2.6 in position space |
+| `DFT.Continuum.Torus.TimeDependent.Density.Position.Main` | 306 | Theorem 2.6 in position space |
 | `DFT.Continuum.Torus.TimeDependent.Density.Position.MixedTime` | 101 | Continuity in the physical mixed Sobolev norm |
 | `DFT.Continuum.Torus.TimeDependent.Density.Position.Momentum` | 210 | Total-momentum multipliers on the configuration torus |
 | `DFT.Continuum.Torus.TimeDependent.Density.Position.Nonlinear` | 121 | Position-space equations for the nonlinear potentials |
@@ -1499,6 +1534,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.HubbardDimer` | 179 | The Hubbard dimer functional at zero site imbalance (K4, first milestone) |
 | `DFT.Lattice.Bridge.HubbardDimerAsymmetric` | 266 | The asymmetric Hubbard dimer at prescribed density |
 | `DFT.Lattice.Bridge.HubbardDimerCertificate` | 156 | A certified value of the Hubbard dimer functional at an asymmetric density (N4) |
+| `DFT.Lattice.Bridge.HubbardDimerResponse` | 239 | Double excitation in the site-imbalance response of an asymmetric Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardDimerXC` | 130 | Exchange–correlation energy and potential of the half-filled Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardTrimerCertificate` | 145 | A finite-basis energy certificate for the open Hubbard trimer |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
@@ -1670,4 +1706,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 227449 lines of Lean.
+Total: 237314 lines of Lean.

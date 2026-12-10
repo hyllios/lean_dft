@@ -406,6 +406,38 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   the stated energy bounds.
 \end{proof}
 
+\begin{theorem}[Two bright excitations of the asymmetric dimer]
+  \label{thm:dimer_response_obstruction}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.Response.interacting_spectrum,
+    DFT.Lattice.Bridge.HubbardDimer.Response.ks_spectrum,
+    DFT.Lattice.Bridge.HubbardDimer.Response.spectra_complete,
+    DFT.Lattice.Bridge.HubbardDimer.Response.dimer_density_match,
+    DFT.Lattice.Bridge.HubbardDimer.Response.ks_reference,
+    DFT.Lattice.Bridge.HubbardDimer.Response.frequency_residues,
+    DFT.Lattice.Bridge.HubbardDimer.Response.dressed_ks,
+    DFT.Lattice.Bridge.HubbardDimer.Response.no_static_kernel}
+  \leanok
+  Take $t=1/\sqrt{2}$, $U=5/4$ and site-potential difference $-3/4$.
+  The ground-state occupations are $(17/14,11/14)$.
+  The response of $n_0-n_1$ has positive-frequency poles at $2$ and $7/2$
+  with residues $25/21$ and $8/147$.
+  At the same hopping and density, the noninteracting system has a single
+  positive-frequency pole at $g=14\sqrt{2/187}$ with residue $187/98$.
+  No constant scalar $f$ satisfies $\chi=\chi_s+\chi_s f\chi$
+  throughout $0<\omega^2<1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Diagonalize both Hamiltonians in the four configurations of the one-up,
+  one-down sector. In both systems the triplet has zero imbalance matrix
+  element. In the noninteracting system the double excitation also has
+  zero matrix element. A transition of gap $d$ and squared matrix element
+  $w$ contributes $2dw/(\omega^2-d^2)$. With $A=2g(187/98)$, the dressed
+  reference response is $A/(\omega^2-g^2-fA)$ wherever the divisions
+  are regular. Substitution of $\omega^2=1/4,1/2,3/4$ excludes agreement
+  with the interacting response for every constant $f$.
+\end{proof}
+
 \begin{theorem}[Dimer exchange--correlation potential]
   \label{thm:dimerXC}
   \lean{DFT.Lattice.Bridge.HubbardDimer.dimerXCEnergy_eq,

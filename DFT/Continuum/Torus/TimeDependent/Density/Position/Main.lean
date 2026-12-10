@@ -271,4 +271,36 @@ theorem inverse_problem_position (hD : D ≤ 3) {v : UnitAddTorus (Fin D) → �
   posInverseProblem_of_inverseProblem hD hv
     (inverse_problem hD (posVee_veeAssumption hv) (posData_densityData hD h))
 
+private theorem restrict_representation {v : UnitAddTorus (Fin D) → ℂ}
+    {ψ₀ : TorusL2 (Fin N × Fin D)} {V ρ : ℝ → TorusL2 (Fin D)} {S T : ℝ}
+    (hST : S ≤ T) (hV : PosAdmissible V T) (hρ : PosReproduces v V ψ₀ ρ T) :
+    PosAdmissible V S ∧ PosReproduces v V ψ₀ ρ S := by
+  have sub : Icc 0 S ⊆ Icc 0 T := Icc_subset_Icc_right hST
+  obtain ⟨⟨hmem, hcont⟩, hgauge⟩ := hV
+  obtain ⟨Ψ, ⟨⟨hψmem, hψcont⟩, hinit, dΨ, hder, hdcont, heq⟩, hdensity⟩ := hρ
+  exact ⟨⟨⟨fun t ht => hmem t (sub ht), fun t ht =>
+    (hcont t (sub ht)).mono_left (nhdsWithin_mono t sub)⟩, fun t ht => hgauge t (sub ht)⟩,
+    Ψ, ⟨⟨fun t ht => hψmem t (sub ht), fun t ht =>
+      (hψcont t (sub ht)).mono_left (nhdsWithin_mono t sub)⟩, hinit, dΨ,
+      fun t ht => (hder t (sub ht)).mono sub, hdcont.mono sub, fun t ht => heq t (sub ht)⟩,
+    fun t ht => hdensity t (sub ht)⟩
+
+/-- An interacting fermionic system and a noninteracting reference reproduce the prescribed
+density on a common positive interval. A compatible Slater determinant can serve as `φ₀`. -/
+theorem local_kohn_sham_position (hD : D ≤ 3) {v : UnitAddTorus (Fin D) → ℂ} (hv : PosVee v)
+    {ψ₀ φ₀ : TorusL2 (Fin N × Fin D)} {ρ ρ' ρ'' : ℝ → TorusL2 (Fin D)} {T c : ℝ}
+    (hψ : PosData N true ψ₀ ρ ρ' ρ'' T c) (hφ : PosData N true φ₀ ρ ρ' ρ'' T c) :
+    ∃ S ∈ Ioc 0 T, ∃ V Vₛ : ℝ → TorusL2 (Fin D),
+      (PosAdmissible V S ∧ PosReproduces v V ψ₀ ρ S) ∧
+      (PosAdmissible Vₛ S ∧ PosReproduces 0 Vₛ φ₀ ρ S) := by
+  have hzero : PosVee (0 : UnitAddTorus (Fin D) → ℂ) := by
+    refine ⟨by simp, by simp, 0, ?_⟩
+    intro f hf
+    simp
+  obtain ⟨T₁, ht₁, V, hV, hρ, _⟩ := inverse_problem_position hD hv hψ
+  obtain ⟨T₂, ht₂, Vₛ, hVs, hρs, _⟩ := inverse_problem_position hD hzero hφ
+  exact ⟨min T₁ T₂, ⟨lt_min ht₁.1 ht₂.1, (min_le_left _ _).trans ht₁.2⟩, V, Vₛ,
+    restrict_representation (min_le_left _ _) hV hρ,
+    restrict_representation (min_le_right _ _) hVs hρs⟩
+
 end DFT.Continuum.Torus.TimeDependent.Density

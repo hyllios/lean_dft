@@ -14,6 +14,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_KS` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.lieb_hubD_asymmetric_benchmark` | [DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean](../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.Response.frequency_residues` | [DFT/Lattice/Bridge/HubbardDimerResponse.lean](../DFT/Lattice/Bridge/HubbardDimerResponse.lean) |
+| `DFT.Lattice.Bridge.HubbardDimer.Response.no_static_kernel` | [DFT/Lattice/Bridge/HubbardDimerResponse.lean](../DFT/Lattice/Bridge/HubbardDimerResponse.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.dimerXCEnergy_eq` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
 | `DFT.Lattice.Bridge.HubbardDimer.hasDerivAt_dimerXCEnergy_zero` | [DFT/Lattice/Bridge/HubbardDimerXC.lean](../DFT/Lattice/Bridge/HubbardDimerXC.lean) |
@@ -183,6 +185,25 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.SpinDensity.rotating_envelope_sharp` | [QM/Finite/SpinDensity.lean](../QM/Finite/SpinDensity.lean) |
 | `QM.Spin.Pauli.field_norm_sq` | [QM/Spin/Pauli.lean](../QM/Spin/Pauli.lean) |
 | `QM.ManyBody.sphereAreaMeasure_conv` | [QM/ManyBody/ShellOverlap.lean](../QM/ManyBody/ShellOverlap.lean) |
+| `QM.ManyBody.integral_fermiOccupationQuotient_cylindrical` | [QM/ManyBody/FermiOccupation.lean](../QM/ManyBody/FermiOccupation.lean) |
+| `QM.ManyBody.integral_fermiOccupationQuotient_axial_shells` | [QM/ManyBody/FermiOccupation.lean](../QM/ManyBody/FermiOccupation.lean) |
+| `QM.ManyBody.integral_fermiOccupationQuotient_eq` | [QM/ManyBody/FermiOccupation.lean](../QM/ManyBody/FermiOccupation.lean) |
+| `QM.ManyBody.integrable_yukawaVertex` | [QM/ManyBody/FermiOccupation.lean](../QM/ManyBody/FermiOccupation.lean) |
+| `QM.ManyBody.integral_yukawaVertex_le` | [QM/ManyBody/FermiOccupation.lean](../QM/ManyBody/FermiOccupation.lean) |
+| `QM.ManyBody.integral_sphere_height_azimuth` | [QM/ManyBody/ShellCoordinates.lean](../QM/ManyBody/ShellCoordinates.lean) |
+| `QM.ManyBody.fermiOccupationMass_expansion` | [QM/ManyBody/YukawaExpansion.lean](../QM/ManyBody/YukawaExpansion.lean) |
+| `QM.ManyBody.yukawaShell_eq_average` | [QM/ManyBody/YukawaExpansion.lean](../QM/ManyBody/YukawaExpansion.lean) |
+| `QM.ManyBody.yukawaFockSlope_sq_eq` | [QM/ManyBody/YukawaExpansion.lean](../QM/ManyBody/YukawaExpansion.lean) |
+| `QM.ManyBody.yukawaFockEnergy_ball` | [QM/ManyBody/YukawaFock.lean](../QM/ManyBody/YukawaFock.lean) |
+| `QM.ManyBody.yukawaFockEnergy_hasDerivWithinAt` | [QM/ManyBody/YukawaFock.lean](../QM/ManyBody/YukawaFock.lean) |
+| `QM.ManyBody.yukawaFockEnergy_hasDerivAt` | [QM/ManyBody/YukawaFock.lean](../QM/ManyBody/YukawaFock.lean) |
+| `QM.ManyBody.eventually_integrable_yukawaBubble` | [QM/ManyBody/YukawaInsertion.lean](../QM/ManyBody/YukawaInsertion.lean) |
+| `QM.ManyBody.yukawaBubble_hasDerivAt` | [QM/ManyBody/YukawaInsertion.lean](../QM/ManyBody/YukawaInsertion.lean) |
+| `QM.ManyBody.deriv_yukawaBubble_neg` | [QM/ManyBody/YukawaInsertion.lean](../QM/ManyBody/YukawaInsertion.lean) |
+| `QM.ManyBody.yukawaVertex_add_insertion_eq` | [QM/ManyBody/YukawaInsertion.lean](../QM/ManyBody/YukawaInsertion.lean) |
+| `QM.ManyBody.integral_fermiOccupationQuotient_shells` | [QM/ManyBody/YukawaVertex.lean](../QM/ManyBody/YukawaVertex.lean) |
+| `QM.ManyBody.integral_yukawaVertex_eq` | [QM/ManyBody/YukawaVertex.lean](../QM/ManyBody/YukawaVertex.lean) |
+| `QM.ManyBody.integral_yukawaWeight_shellConv` | [QM/ManyBody/YukawaShell.lean](../QM/ManyBody/YukawaShell.lean) |
 | `QM.ManyBody.Marginal.totalDensity_pos_ae` | [QM/ManyBody/Marginal.lean](../QM/ManyBody/Marginal.lean) |
 | `QM.ManyBody.Sampling.integral_pairSum` | [QM/ManyBody/Sampling.lean](../QM/ManyBody/Sampling.lean) |
 | `QM.ManyBody.Localization.kinetic_sum_bound` | [QM/ManyBody/Localization/Geometry.lean](../QM/ManyBody/Localization/Geometry.lean) |
@@ -196,7 +217,15 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `DFT.Continuum.HEG.ExchangeGradient.screenedExchangeKernel` | [DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean](../DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean) |
+| `DFT.Continuum.HEG.ExchangeGradient.screenedExchangeKernel_quadratic_remainder` | [DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean](../DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean) |
+| `DFT.Continuum.HEG.ExchangeGradient.tendsto_screenedExchangeKernel` | [DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean](../DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean) |
+| `DFT.Continuum.HEG.ExchangeGradient.tendsto_screenedExchangeKernel_quotient` | [DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean](../DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean) |
+| `DFT.Continuum.HEG.ExchangeGradient.tendsto_screenedExchangeKernel_weakScreening` | [DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean](../DFT/Continuum/HEG/ExchangeGradient/ScreenedResponse.lean) |
 | `DFT.Continuum.HEG.ExchangeGradient.tendsto_yukawaCoefficient` | [DFT/Continuum/HEG/ExchangeGradient/Yukawa.lean](../DFT/Continuum/HEG/ExchangeGradient/Yukawa.lean) |
+| `DFT.Continuum.General.PBEExchange.enhancement_bounds` | [DFT/Continuum/General/PBEExchange.lean](../DFT/Continuum/General/PBEExchange.lean) |
+| `DFT.Continuum.General.PBEExchange.energyDensity_integrable` | [DFT/Continuum/General/PBEExchange.lean](../DFT/Continuum/General/PBEExchange.lean) |
+| `DFT.Continuum.General.PBEExchange.exchange_scale` | [DFT/Continuum/General/PBEExchange.lean](../DFT/Continuum/General/PBEExchange.lean) |
 
 ## Particles on a line and in a box
 
@@ -358,7 +387,11 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.retardedSusceptibility_eq_gapSum` | [QM/Finite/FluctuationDissipation.lean](../QM/Finite/FluctuationDissipation.lean) |
 | `QM.Finite.thermal_f_sum_rule` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
 | `QM.Finite.tendsto_sum_matsubaraTransform` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
+| `QM.Finite.connectedBosonMode_of_commute` | [QM/Finite/BosonicCovariance.lean](../QM/Finite/BosonicCovariance.lean) |
+| `QM.Finite.hasSum_connectedBosonMode_of_commute` | [QM/Finite/BosonicCovariance.lean](../QM/Finite/BosonicCovariance.lean) |
+| `QM.Finite.degenerateQubit_connectedBosonMode` | [QM/Finite/BosonicCovariance.lean](../QM/Finite/BosonicCovariance.lean) |
 | `QM.Green.matsubaraTransform_eq_greenState` | [QM/Green/Matsubara.lean](../QM/Green/Matsubara.lean) |
+| `QM.Green.norm_residue_sub_recovery_le` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |
 | `QM.Green.residues_eq_of_fermionFreq_samples` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |
 | `QM.Green.exists_fermionFreq_diagonal_ne_three_pole_fit` | [QM/Green/TwoMode/MatsubaraFit.lean](../QM/Green/TwoMode/MatsubaraFit.lean) |
 | `QM.Green.nambuGreen_eq_resolvent` | [QM/Green/TwoMode/Nambu.lean](../QM/Green/TwoMode/Nambu.lean) |
@@ -420,6 +453,22 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.sizeConsistent` | [QM/ManyBody/Wavefunction/SizeConsistency.lean](../QM/ManyBody/Wavefunction/SizeConsistency.lean) |
 | `QM.ManyBody.groundOne_two_lt_cidTwo` | [QM/ManyBody/Wavefunction/SizeConsistency.lean](../QM/ManyBody/Wavefunction/SizeConsistency.lean) |
 | `QM.ManyBody.hubbardDimer_cid_gt` | [QM/ManyBody/Wavefunction/SizeConsistency.lean](../QM/ManyBody/Wavefunction/SizeConsistency.lean) |
+| `QM.ManyBody.TwoDimerCID.determinant_bijective` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.halfFilled_iff_card` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.cid_iff_substitutions` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.determinant_counts` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.paired_action` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.project_paired` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.cid_paired_matrix` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.ground_bound` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.ground_state` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.ground_eigenspace` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.canonical_mp2` | [QM/ManyBody/Wavefunction/MP2.lean](../QM/ManyBody/Wavefunction/MP2.lean) |
+| `QM.Finite.groundEnergy_perturbation` | [QM/Finite/Perturbation.lean](../QM/Finite/Perturbation.lean) |
+| `QM.Finite.freeEnergy_perturbation_limits` | [QM/Finite/ThermalPerturbation.lean](../QM/Finite/ThermalPerturbation.lean) |
+| `QM.Finite.freeEnergy_coupling_derivatives` | [QM/Finite/FreeEnergyCoupling.lean](../QM/Finite/FreeEnergyCoupling.lean) |
+| `QM.ManyBody.TwoDimerCID.cid_minimum` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
+| `QM.ManyBody.TwoDimerCID.zero_hopping` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
 | `QM.ManyBody.exists_ciTwo_eigen` | [QM/ManyBody/Wavefunction/SizeConsistency.lean](../QM/ManyBody/Wavefunction/SizeConsistency.lean) |
 | `QM.Green.lw_selfEnergy_stationary_iff` | [QM/Green/LuttingerWard.lean](../QM/Green/LuttingerWard.lean) |
 | `QM.Green.lw_stationary_iff_dyson` | [QM/Green/LuttingerWard.lean](../QM/Green/LuttingerWard.lean) |
@@ -454,6 +503,55 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.one_sub_generalizedRDM_posSemidef` | [QM/ManyBody/Pairing.lean](../QM/ManyBody/Pairing.lean) |
 | `QM.ManyBody.koopmans_addition` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
 | `QM.ManyBody.koopmans_removal` | [QM/ManyBody/Koopmans.lean](../QM/ManyBody/Koopmans.lean) |
+
+## Dispersion between metallic sheets
+
+| Declaration | Source file |
+|---|---|
+| `QM.Dispersion.halfSpaceLondonEnergy_eq` | [QM/Dispersion/DiluteLondon.lean](../QM/Dispersion/DiluteLondon.lean) |
+| `QM.Dispersion.DiluteDielectrics.tendsto_freeEnergyPerArea` | [QM/Dispersion/DiluteLondon.lean](../QM/Dispersion/DiluteLondon.lean) |
+| `QM.Dispersion.DielectricSpectrum.absolute_integrability` | [QM/Dispersion/ZeroTemperature.lean](../QM/Dispersion/ZeroTemperature.lean) |
+| `QM.Dispersion.DielectricSpectrum.zero_temperature_limit` | [QM/Dispersion/ZeroTemperature.lean](../QM/Dispersion/ZeroTemperature.lean) |
+| `QM.Dispersion.idealMirror_integrable` | [QM/Dispersion/IdealMirror.lean](../QM/Dispersion/IdealMirror.lean) |
+| `QM.Dispersion.idealMirrorEnergy_eq` | [QM/Dispersion/IdealMirror.lean](../QM/Dispersion/IdealMirror.lean) |
+| `QM.Dispersion.OrderedFluid.absolute_convergence` | [QM/Dispersion/FluidPressure.lean](../QM/Dispersion/FluidPressure.lean) |
+| `QM.Dispersion.OrderedFluid.hasDerivAt_freeEnergy` | [QM/Dispersion/FluidPressure.lean](../QM/Dispersion/FluidPressure.lean) |
+| `QM.Dispersion.OrderedFluid.pressure_pos` | [QM/Dispersion/FluidPressure.lean](../QM/Dispersion/FluidPressure.lean) |
+| `QM.Dispersion.OrderedFluid.static_te` | [QM/Dispersion/FluidPressure.lean](../QM/Dispersion/FluidPressure.lean) |
+| `QM.Dispersion.sheetResponseMatrix_det` | [QM/Dispersion/GrapheneReflection.lean](../QM/Dispersion/GrapheneReflection.lean) |
+| `QM.Dispersion.sheetDeterminantRatio` | [QM/Dispersion/GrapheneReflection.lean](../QM/Dispersion/GrapheneReflection.lean) |
+| `QM.Dispersion.mixedSheetDeterminant` | [QM/Dispersion/GrapheneReflection.lean](../QM/Dispersion/GrapheneReflection.lean) |
+| `QM.Dispersion.metalSheetEnergy_eq_stern` | [QM/Dispersion/GrapheneReflection.lean](../QM/Dispersion/GrapheneReflection.lean) |
+| `QM.Dispersion.grapheneEnergy_law` | [QM/Dispersion/GrapheneReflection.lean](../QM/Dispersion/GrapheneReflection.lean) |
+| `QM.Dispersion.integrable_runningGraphene` | [QM/Dispersion/GrapheneReflection.lean](../QM/Dispersion/GrapheneReflection.lean) |
+| `QM.Dispersion.tendsto_runningGrapheneEnergy` | [QM/Dispersion/GrapheneReflection.lean](../QM/Dispersion/GrapheneReflection.lean) |
+| `QM.Dispersion.integrable_mixedSheet` | [QM/Dispersion/MixedSheet.lean](../QM/Dispersion/MixedSheet.lean) |
+| `QM.Dispersion.tendsto_mixedSheetEnergy` | [QM/Dispersion/MixedSheet.lean](../QM/Dispersion/MixedSheet.lean) |
+| `Real.integral_mul_macdonaldZero_sq` | [ForMathlib/Analysis/SpecialFunctions/MacdonaldZero.lean](../ForMathlib/Analysis/SpecialFunctions/MacdonaldZero.lean) |
+| `QM.Dispersion.integrableOn_wireModeShift` | [QM/Dispersion/MetallicWire.lean](../QM/Dispersion/MetallicWire.lean) |
+| `QM.Dispersion.tendsto_metallicWireEnergy` | [QM/Dispersion/MetallicWire.lean](../QM/Dispersion/MetallicWire.lean) |
+| `QM.Dispersion.RetardedMatsubara.integrable_kernel` | [QM/Dispersion/RetardedMatsubara.lean](../QM/Dispersion/RetardedMatsubara.lean) |
+| `QM.Dispersion.RetardedMatsubara.absolute_convergence` | [QM/Dispersion/RetardedMatsubara.lean](../QM/Dispersion/RetardedMatsubara.lean) |
+| `QM.Dispersion.RetardedMatsubara.static_freeEnergy` | [QM/Dispersion/RetardedMatsubara.lean](../QM/Dispersion/RetardedMatsubara.lean) |
+| `QM.Dispersion.DielectricInterface.te_matching_iff` | [QM/Dispersion/DielectricInterface.lean](../QM/Dispersion/DielectricInterface.lean) |
+| `QM.Dispersion.DielectricInterface.tm_matching_iff` | [QM/Dispersion/DielectricInterface.lean](../QM/Dispersion/DielectricInterface.lean) |
+| `QM.Dispersion.DielectricInterface.reflection_bounds` | [QM/Dispersion/DielectricInterface.lean](../QM/Dispersion/DielectricInterface.lean) |
+| `QM.Dispersion.DielectricInterface.static_reflections` | [QM/Dispersion/DielectricInterface.lean](../QM/Dispersion/DielectricInterface.lean) |
+| `QM.Dispersion.HalfSpacePair.absolute_convergence` | [QM/Dispersion/Hamaker.lean](../QM/Dispersion/Hamaker.lean) |
+| `QM.Dispersion.HalfSpacePair.freeEnergyPerArea_eq` | [QM/Dispersion/Hamaker.lean](../QM/Dispersion/Hamaker.lean) |
+| `QM.Dispersion.HalfSpacePair.hamaker_nonneg` | [QM/Dispersion/Hamaker.lean](../QM/Dispersion/Hamaker.lean) |
+| `QM.Dispersion.HalfSpacePair.hamaker_pos_iff` | [QM/Dispersion/Hamaker.lean](../QM/Dispersion/Hamaker.lean) |
+| `QM.Dispersion.plasmonCoefficient_pos` | [QM/Dispersion/MetallicSheet.lean](../QM/Dispersion/MetallicSheet.lean) |
+| `QM.Dispersion.plasmonEnergyPerArea_eq` | [QM/Dispersion/MetallicSheet.lean](../QM/Dispersion/MetallicSheet.lean) |
+| `QM.Dispersion.tendsto_hydrodynamicEnergyPerArea` | [QM/Dispersion/MetallicSheet.lean](../QM/Dispersion/MetallicSheet.lean) |
+| `QM.Dispersion.hydrodynamicLogResponse_integral` | [QM/Dispersion/SheetResponse.lean](../QM/Dispersion/SheetResponse.lean) |
+| `QM.Dispersion.sheetResponseEnergy_eq` | [QM/Dispersion/SheetResponse.lean](../QM/Dispersion/SheetResponse.lean) |
+| `QM.Dispersion.tendsto_sheetResponseEnergy` | [QM/Dispersion/SheetResponse.lean](../QM/Dispersion/SheetResponse.lean) |
+| `QM.Dispersion.sternReflection_eq_screened` | [QM/Dispersion/SternSheet.lean](../QM/Dispersion/SternSheet.lean) |
+| `QM.Dispersion.sternReflection_le` | [QM/Dispersion/SternSheet.lean](../QM/Dispersion/SternSheet.lean) |
+| `QM.Dispersion.tendsto_sternSheetEnergy` | [QM/Dispersion/SternSheet.lean](../QM/Dispersion/SternSheet.lean) |
+| `QM.Dispersion.fermiDiskPolarizability_eq` | [QM/Dispersion/FermiDisk.lean](../QM/Dispersion/FermiDisk.lean) |
+| `QM.Dispersion.fermiDisk_screening_eq` | [QM/Dispersion/FermiDisk.lean](../QM/Dispersion/FermiDisk.lean) |
 
 ## Schrödinger operators
 
@@ -517,6 +615,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Torus.Square.firstShell_density` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |
 | `SchwartzMap.hardy_inequality` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `SchwartzMap.hardy_inequality_partialSqOf` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIon_trial_closed_energy` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIon_binding` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
 | `QM.Schrodinger.HVZ.hvz` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |
 | `QM.Schrodinger.HVZ.molEnergy_eq_sInf_schwartz` | [QM/Schrodinger/HVZ/SchwartzCore.lean](../QM/Schrodinger/HVZ/SchwartzCore.lean) |
 | `QM.Schrodinger.HVZ.isSelfAdjoint_fermionicHamiltonian` | [QM/Schrodinger/HVZ/FermionicHamiltonian.lean](../QM/Schrodinger/HVZ/FermionicHamiltonian.lean) |
