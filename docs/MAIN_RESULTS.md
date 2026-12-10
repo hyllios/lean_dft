@@ -524,6 +524,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Schrodinger.HVZ.fermionic_minMax` | [QM/Schrodinger/HVZ/MolecularMinMax.lean](../QM/Schrodinger/HVZ/MolecularMinMax.lean) |
 | `QM.Schrodinger.HVZ.molecule_ground_state` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |
 | `QM.Schrodinger.HVZ.zhislin` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |
+| `LinearPMap.lowerBound_add_of_relBound` | [QM/Schrodinger/KatoRellichLowerBound.lean](../QM/Schrodinger/KatoRellichLowerBound.lean) |
 | `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_electron` | [QM/Schrodinger/Kato/Theorem.lean](../QM/Schrodinger/Kato/Theorem.lean) |
 | `QuantumMechanics.SpaceDQuantumSystem.kato_cusp_nuclear` | [QM/Schrodinger/Kato/Theorem.lean](../QM/Schrodinger/Kato/Theorem.lean) |
 | `QuantumMechanics.SpaceDQuantumSystem.kato_regularity` | [QM/Schrodinger/Kato/Theorem.lean](../QM/Schrodinger/Kato/Theorem.lean) |

@@ -321,7 +321,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-322 modules, 79306 lines.
+323 modules, 79462 lines.
 
 ### `QM/`
 
@@ -722,6 +722,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.CoulombForm` | 164 | Coulomb multipliers on the molecular form domain |
 | `QM.Schrodinger.Hydrogen` | 174 | Hydrogen-like atoms are self-adjoint |
 | `QM.Schrodinger.KatoRellich` | 391 | The Kato–Rellich theorem |
+| `QM.Schrodinger.KatoRellichLowerBound` | 156 | The Kato–Rellich lower bound |
 | `QM.Schrodinger.Kinetic` | 492 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 525 | Kato's theorem: atoms and molecules |
 
@@ -1665,4 +1666,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 226616 lines of Lean.
+Total: 226772 lines of Lean.
