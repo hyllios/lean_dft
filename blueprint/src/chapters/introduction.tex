@@ -1,23 +1,46 @@
-\chapter{Introduction}
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
 
-Density-functional theory (DFT) rests on the Hohenberg--Kohn (HK) theorem: the ground-state density of an
-electronic system determines the external potential up to an additive constant. This blueprint describes a
-Lean~4/Mathlib formalization of the foundations of DFT, together with the quantum mechanics it is built on. Every
-statement is linked to its Lean declaration; the dependency graph shows which results use which. The three parts
-follow the layering of the Lean libraries.
+A molecular wavefunction depends on the coordinates of all $N$ electrons. Its one-body density
+$\rho(r)$ depends on a single point in space and integrates to $N$. Integrating out the other
+coordinates discards information about electron pairs. Yet the density retains exactly what
+we need to compute the energy contributed by an external potential $v$,
+\[
+  \langle V_{\mathrm{ext}}\rangle=\int v(r)\rho(r)\,dr .
+\]
+On a lattice the same expression is a sum, $\sum_i v_i\rho_i$, where $\rho_i$ is the mean
+occupation of site $i$. This simple observation is the starting point for both settings.
 
-\begin{description}
-  \item[Part I: Quantum mechanics and many-body theory] (library \texttt{QM}). Finite-dimensional quantum mechanics on
-  top of Physlib: states, time evolution and the adiabatic theorem, angular momentum and its recoupling coefficients,
-  Fock space, reduced density matrices, Wick's theorem, Hartree--Fock theory, and Green's functions.
-  \item[Part II: Density-functional theory on lattices] (\texttt{DFT/Lattice}, \texttt{DFT/Scope}). Ground states,
-  Hohenberg--Kohn and its failures, the generic Hohenberg--Kohn theorem (spinless and spin-resolved), Kohn--Sham
-  theory, time-dependent DFT, and an abstract framework of which these are instances.
-  \item[Part III: Density-functional theory in the continuum] (\texttt{DFT/Continuum}). Hohenberg--Kohn on a general
-  configuration space, conditional on unique continuation; one particle in a box; $N$ interacting particles on a
-  line, where unique continuation, Hohenberg--Kohn, $v$-representability and Kohn--Sham theory are proved for
-  continuous potentials, measure potentials, and $H^{-1}$ potentials with Neumann walls.
-\end{description}
+Consider a lattice with two sites and a fixed number of electrons. Raising both site potentials
+by $c$ adds $cN$ to the energy of every state, so it leaves the minimizing states and their
+densities unchanged. The potential difference is the quantity we can hope to recover.
+Hohenberg--Kohn uniqueness asks whether two potentials producing the same ground density
+can differ by more than this common shift. Representability starts with a prescribed density
+and asks whether any potential produces it. Kohn--Sham theory asks for a potential that produces
+the interacting density with independent particles. Each question requires its own hypotheses.
+
+Each theorem box links to the corresponding Lean declarations where they are available.
+The proof below the statement gives the mathematical argument. The dependency graph links
+a result to the earlier statements used in its proof.
+
+\section*{From a state to a density}
+
+Part~I develops two ways to obtain the density of a state. In a finite orbital basis we form
+the one-body reduced density matrix. Its diagonal gives orbital occupations, and its off-diagonal
+elements also enter the expectation of a hopping operator (Chapter~\ref{chap:qm_many_body}).
+The same creation and annihilation operators enter the Green's function when we evaluate them
+at different times (Chapter~\ref{chap:qm_green}). A reader interested in static lattice
+densities can proceed directly from occupations to Chapter~\ref{chap:ground_states}.
+
+For a molecule we integrate the squared wavefunction over the other electron coordinates.
+Before assigning a density to a ground state, we need to know that the molecule binds.
+Self-adjointness gives a Hamiltonian (Chapter~\ref{chap:qm_continuum}). The ionization threshold
+identifies the energy at which an electron can escape. An energy strictly below that threshold
+gives a bound ground state under the hypotheses of Chapter~\ref{chap:hvz}.
+Chapter~\ref{chap:continuum} then asks how much of its energy we can recover from the density.
+Wilson's argument uses additional information about the density near a nucleus. If the
+density is positive there and satisfies the cusp relation, the radial slope of its spherical
+average determines the nuclear charge (Chapters~\ref{chap:qm_cusp} and~\ref{chap:wilson}).
 
 \section*{The generic Hohenberg--Kohn theorem on lattices}
 
@@ -70,3 +93,22 @@ potentials such as $\delta$-functions do not change this (Chapter~\ref{chap:line
 potentials in $H^{-1}$, following Corso, every positive $H^1$ density is $v$-representable
 (Chapter~\ref{chap:neumann}), and the exact Kohn--Sham scheme and the Aufbau principle hold
 (Chapter~\ref{chap:neumann_ks}).
+
+
+\section*{Energy at a prescribed density}
+
+For a molecule, fix $\rho$ and minimize kinetic energy plus electron repulsion over all
+states with that density. This is the constrained search. Another construction starts with
+the ground energy $E(v)$ for each external field. Each difference $E(v)-\int v\rho$ bounds
+the internal energy from below, since a trial state with density $\rho$ can be used to
+estimate $E(v)$. Theorem~\ref{thm:molecular-physical-lieb} shows that the best such bound
+equals the constrained search when we admit countable ensembles. It also covers densities
+for which the search has infinite energy. For an explicit inverse potential, the periodic
+one-particle problem in Chapter~\ref{chap:ring-ground} gives a short calculation.
+
+The corresponding lattice construction in Chapter~\ref{chap:ks} compares two searches at
+the same density, one with the interaction present and one with it switched off. Their
+difference enters the effective Kohn--Sham potential when the required potentials exist.
+For dynamics we also specify an initial state and follow the density as a function of time.
+Chapters~\ref{chap:tddft} and~\ref{chap:tddft_sobolev} study which density trajectories can
+be generated by a time-dependent field on a lattice and on a torus, respectively.

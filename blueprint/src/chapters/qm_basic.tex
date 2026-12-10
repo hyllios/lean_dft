@@ -1,11 +1,11 @@
 \chapter{Finite-dimensional quantum mechanics}
 \label{chap:qm_basic}
 
-This part describes the formalization of quantum mechanics, many-body theory and
-Green's function theory in finite dimensions: finite-dimensional Hilbert spaces and a finite number of single-particle modes.
-In this setting a large part of the standard theory is \emph{exactly} true, without the analytic subtleties of the continuum:
-the Lehmann representation, Dyson's equation, the KMS condition and Matsubara sums, Wick's theorem and linear response.
-The continuum theory (unbounded operators, spectral theorem) is developed in Physlib; we align our definitions with it.
+We first compute expectation values and time evolution in a finite-dimensional Hilbert
+space. A finite set of orbitals then gives a space of many-electron states
+(Chapter~\ref{chap:qm_many_body}). In a molecule the kinetic energy is an unbounded
+operator, and specifying its domain becomes part of defining the Hamiltonian.
+Chapter~\ref{chap:qm_continuum} develops that construction for Coulomb potentials.
 
 Basic quantum mechanics is \emph{not} redeveloped here: we build on Physlib, where states, observables and
 expectation values are defined for possibly unbounded operators $T\colon \mathcal H\to\mathcal H$
