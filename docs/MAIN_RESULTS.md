@@ -129,6 +129,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.Coulomb.finiteEnsembleLevyLieb_isGreatest` | [DFT/Continuum/Coulomb/FiniteEnsemble.lean](../DFT/Continuum/Coulomb/FiniteEnsemble.lean) |
 | `DFT.Continuum.Coulomb.tendsto_truncatedEnsemblePair` | [DFT/Continuum/Coulomb/CountableEnsemble.lean](../DFT/Continuum/Coulomb/CountableEnsemble.lean) |
 | `DFT.Continuum.Coulomb.exists_countableEnsemble_of_tendsto` | [DFT/Continuum/Coulomb/EnsembleRecovery.lean](../DFT/Continuum/Coulomb/EnsembleRecovery.lean) |
+| `DFT.Continuum.Coulomb.ensembleLevyLieb_epigraph` | [DFT/Continuum/Coulomb/EnsembleEpigraph.lean](../DFT/Continuum/Coulomb/EnsembleEpigraph.lean) |
+| `DFT.Continuum.Coulomb.ensembleLevyLieb_attained` | [DFT/Continuum/Coulomb/EnsembleEpigraph.lean](../DFT/Continuum/Coulomb/EnsembleEpigraph.lean) |
+| `DFT.Continuum.Coulomb.MolecularFormTrial.integrable_potential_density` | [DFT/Continuum/Coulomb/PhysicalPotential.lean](../DFT/Continuum/Coulomb/PhysicalPotential.lean) |
+| `DFT.Continuum.Coulomb.ensembleLevyLieb_eq_lieb` | [DFT/Continuum/Coulomb/LiebDuality.lean](../DFT/Continuum/Coulomb/LiebDuality.lean) |
 | `DFT.Continuum.General.lattice_hk_of_hstar` | [DFT/Continuum/General/FromLattice.lean](../DFT/Continuum/General/FromLattice.lean) |
 | `DFT.Continuum.General.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
 | `DFT.Continuum.General.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |

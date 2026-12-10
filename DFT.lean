@@ -1,4 +1,4 @@
-import DFT.Continuum.Coulomb.EnsembleRecovery
+import DFT.Continuum.Coulomb.LiebDuality
 import DFT.Continuum.Coulomb.Wilson
 import DFT.Continuum.General.CoordinateScaling
 import DFT.Continuum.General.FromLattice

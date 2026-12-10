@@ -401,6 +401,69 @@ reals, $E(v)=\inf\{\langle\psi,H(v)\psi\rangle:\|\psi\|=1\}$ and $F(\rho)=\sup_v
   sum of their weighted one-body densities with $\rho$.
 \end{proof}
 
+\begin{theorem}[Closed epigraph and attainment for molecular ensembles]
+  \label{thm:molecular-ensemble-epigraph}
+  \lean{DFT.Continuum.Coulomb.ensembleLevyLieb_epigraph,
+    DFT.Continuum.Coulomb.ensembleLevyLieb_attained}
+  \leanok
+  \uses{thm:molecular-countable-ensemble-recovery,thm:molecular-countable-ensemble-approx}
+  The epigraph of the countable-ensemble functional $F_N$ is the closed convex
+  hull of the pure-state epigraph in $L^1(\mathbb R^3)\times\mathbb R$.
+  If $F_N(\rho)$ is finite, some countable ensemble attains it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pure-state attainment identifies the pure epigraph with trial pairs plus the
+  upward vertical ray. Taking convex combinations gives finite mixtures plus
+  the same ray. Countable ensembles lie in its closure by finite truncation.
+  Conversely, for a sequence in this hull converging to $(\rho,r)$,
+  the mixture energies are bounded above by the converging heights.
+  Recovery gives an ensemble of density $\rho$ and energy at most $r$.
+  Apply this at the infimum, approaching the boundary from above.
+\end{proof}
+
+\begin{theorem}[Molecular Lieb duality on the physical spaces]
+  \label{thm:molecular-physical-lieb}
+  \lean{DFT.Continuum.Coulomb.MolecularFormTrial.integrable_potential_density,
+    MeasureTheory.L1.exists_bounded_multiplier,DFT.Continuum.Coulomb.ensembleLevyLieb_eq_lieb}
+  \leanok
+  \uses{thm:molecular-ensemble-epigraph}
+  Fix the electron number $N$. Put $X=L^1(\mathbb R^3)\cap L^3(\mathbb R^3)$
+  and $V=L^\infty(\mathbb R^3)+L^{3/2}(\mathbb R^3)$, with real fields
+  modulo almost-everywhere equality and pairing $\int v\rho$.
+  For $v\in V$ define $E_N(v)=\inf_u(E[u]+\int v\rho_u)$ over normalized
+  antisymmetric molecular $H^1$ trials. For every $\rho\in X$, the infimum
+  of the mean internal energies of countable ensembles of density $\rho$
+  equals $\sup_{v\in V}(E_N(v)-\int v\rho)$, with empty searches valued at
+  $+\infty$. At finite constrained-search energy a minimizing ensemble exists.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For the singular part $s\in L^{3/2}$ put $m=|s|^{1/2}\in L^3$.
+  On compactly supported smooth trials, apply the three-dimensional Sobolev
+  inequality in one electron coordinate, then H\"older with exponents $3,6,2$.
+  Integration over the other coordinates bounds $\|m(x_i)u\|_2$ by the
+  kinetic form norm. Approximation in the form norm and Fatou's lemma
+  extend the bound to molecular $H^1$ trials. This proves absolute
+  integrability of the external-energy pairing on the entire form domain.
+
+  For an ensemble of density $\rho$, its partial sums of weighted densities
+  lie between zero and $\rho$ almost everywhere. Dominated convergence with
+  majorant $|v\rho|$ lets us sum the pure-state variational inequalities.
+  Conversely, strictly separate each point $(\rho,r)$ below the closed
+  epigraph. Its upward ray forces a nonnegative vertical coefficient.
+  The strict separation margin and the nonnegative internal energies allow
+  adding a small positive coefficient before dividing, even at unrepresentable
+  densities. The resulting continuous $L^1$ functional is integration
+  against a bounded field. To see this, restrict it to products $wh$ for
+  $h\in L^2$ and a continuous strictly positive $w\in L^2$. Riesz representation
+  gives a vector $g$, and testing $h=w\mathbf1_S$ gives
+  $|g|\le\|L\|w$ almost everywhere. Hence $g/w$ is bounded and represents
+  the functional by density of compactly supported continuous tests.
+  This potential gives a dual value at least $r$.
+\end{proof}
+
 \section{Weak derivatives}
 
 A first layer of Sobolev theory on open subsets of the plane, towards a weak (Sobolev) form domain (Mathlib's

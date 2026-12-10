@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-167 modules, 30930 lines.
+168 modules, 31053 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -274,6 +274,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.MeasureTheory.Function.L1Dual` | 123 | Bounded fields representing real continuous functionals on L¹ |
 | `ForMathlib.MeasureTheory.Function.L1Space` | 76 | Limits of `L¹`-Cauchy sequences of functions |
 | `ForMathlib.MeasureTheory.Function.WeightedDensity` | 134 | Weighted density interpolation |
 
@@ -793,7 +794,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-581 modules, 116380 lines.
+584 modules, 116934 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -803,11 +804,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Coulomb.CountableEnsemble` | 101 | Finite approximation of countable molecular ensembles |
 | `DFT.Continuum.Coulomb.DensityPairing` | 79 | The nuclear potential energy as a density pairing |
 | `DFT.Continuum.Coulomb.EnsembleCompactness` | 194 | Finite-dimensional approximation for bounded-energy molecular ensembles |
+| `DFT.Continuum.Coulomb.EnsembleEpigraph` | 153 | The closed epigraph of the molecular ensemble constrained search |
 | `DFT.Continuum.Coulomb.EnsembleRecovery` | 268 | Recovery of countable molecular ensembles |
 | `DFT.Continuum.Coulomb.FiniteEnsemble` | 108 | Finite molecular ensembles and the pure-state convex envelope |
 | `DFT.Continuum.Coulomb.FixedDensityCompact` | 263 | Compactness for molecular pure states with a prescribed density |
 | `DFT.Continuum.Coulomb.FormGroundDensity` | 143 | The pure-state molecular ground-density equality on H¹ |
 | `DFT.Continuum.Coulomb.GroundDensity` | 213 | Molecular constrained search at a bound fermionic ground density |
+| `DFT.Continuum.Coulomb.LiebDuality` | 209 | Molecular ensemble Lieb duality |
+| `DFT.Continuum.Coulomb.PhysicalPotential` | 192 | Physical potentials on the molecular form domain |
 | `DFT.Continuum.Coulomb.Wilson` | 205 | Wilson's argument: the potential from a Coulombic density |
 
 ### `DFT/Continuum/General/`
@@ -1666,4 +1670,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 226772 lines of Lean.
+Total: 227449 lines of Lean.
