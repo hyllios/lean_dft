@@ -68,15 +68,14 @@ respect to the Laplacian, and the Kato--Rellich theorem.
 
 \begin{theorem}[Kato--Rellich]\label{thm:kato-rellich}
   \lean{LinearPMap.isSelfAdjoint_add_of_relBound, LinearPMap.isEssentiallySelfAdjoint_add_of_relBound,
-    LinearPMap.exists_add_add_smul_I_eq, LinearPMap.norm_add_smul_I_sq}\leanok
-  % (iii) (the abstract lower bound A + B ≥ -b/(1-a) for A ≥ 0) postponed with Miguel's approval 2026-11-30: it needs
-  % the spectral theorem or square roots of resolvents (Heinz), which reviewed Physlib lacks. For Coulomb potentials
-  % the lower bound follows from Hardy's inequality as a form bound (stages 4-6).
+    LinearPMap.lowerBound_add_of_relBound, LinearPMap.exists_add_add_smul_I_eq, LinearPMap.norm_add_smul_I_sq}\leanok
   Let $A$ and $B$ be operators on a complex Hilbert space with $D(A)\subseteq D(B)$, $B$ symmetric, and constants
   $0\le a<1$, $b\ge0$ with $\|B\psi\|\le a\|A\psi\|+b\|\psi\|$ for all $\psi\in D(A)$.
   (i) If $A$ is self-adjoint, then $A+B$ with domain $D(A)$ is self-adjoint.
   (ii) If $A$ is essentially self-adjoint, then $A+B$ with domain $D(A)$ is essentially self-adjoint, and the
   domain of its closure is the domain of the closure of $A$.
+  (iii) If $A$ is self-adjoint and nonnegative, then on $D(A)$,
+  $\langle x,(A+B)x\rangle\ge -\frac{b}{1-a}\|x\|^2$.
 \end{theorem}
 \begin{proof}\leanok
   (i) For $x\in D(A)$ and real $t$, $\|(A+it)x\|^2=\|Ax\|^2+t^2\|x\|^2$, so $R=(A+it)^{-1}$ has $\|AR\|\le1$,
@@ -85,6 +84,15 @@ respect to the Laplacian, and the Kato--Rellich theorem.
   $(1-a)\|Ax\|\le\|(A+B)x\|+b\|x\|\le(1+a)\|Ax\|+2b\|x\|$, so the graph norms are equivalent and the closures of $A$
   and $A+B$ have the same domain. The difference $\tilde B=\overline{A+B}-\bar A$ is symmetric on $D(\bar A)$ and
   satisfies the same bound (pass to the limit), so (i) applies to $\bar A+\tilde B=\overline{A+B}$.
+  (iii) Fix $c>b/(1-a)$. Positivity of $A$ gives
+  $\|(A+c)x\|^2\ge\|Ax\|^2+c^2\|x\|^2$. Thus $-c$ is a regular point and,
+  by self-adjointness, a resolvent point. Write $R=(A+c)^{-1}$ and $L=BR$.
+  Then $R\ge0$ and $\|L\|\le a+b/c\le1$. Since $B$ is symmetric,
+  $S=RL=RBR$ is bounded self-adjoint and $S=L^*R$. Hence
+  $\|Sy\|\le\|Ry\|$ for all $y$, giving $S^2\le R^2$.
+  Operator monotonicity of the square root gives $|S|\le R$ and consequently
+  $R+S\ge |S|+S\ge0$. Evaluating on $y=(A+c)x$ yields
+  $\langle x,(A+B)x\rangle+c\|x\|^2\ge0$. Let $c\downarrow b/(1-a)$.
 \end{proof}
 
 \begin{theorem}[The Coulomb potential is infinitesimally small with respect to the Laplacian]

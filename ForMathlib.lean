@@ -153,6 +153,7 @@ import ForMathlib.LinearAlgebra.Matrix.Jacobi
 import ForMathlib.LinearAlgebra.Matrix.NoncrossingSigning
 import ForMathlib.LinearAlgebra.Matrix.SturmRecurrence
 import ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix
+import ForMathlib.MeasureTheory.Function.L1Dual
 import ForMathlib.MeasureTheory.Function.L1Space
 import ForMathlib.MeasureTheory.Function.WeightedDensity
 import ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts

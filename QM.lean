@@ -314,6 +314,7 @@ import QM.Schrodinger.Kato.Regularity
 import QM.Schrodinger.Kato.Steiner
 import QM.Schrodinger.Kato.Theorem
 import QM.Schrodinger.KatoRellich
+import QM.Schrodinger.KatoRellichLowerBound
 import QM.Schrodinger.Kinetic
 import QM.Schrodinger.Molecular
 import QM.Spin.Algebra
