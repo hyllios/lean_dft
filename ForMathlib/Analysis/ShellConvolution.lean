@@ -50,10 +50,12 @@ instance (R : ℝ) : IsFiniteMeasure (sphereAreaMeasure E R) := by
 def shellOverlapWeight (R S : ℝ) : ℝ → ℝ :=
   (Ioo |R - S| (R + S)).indicator (fun r => 2 * π * R * S / r)
 
-private theorem measurable_weight (R S : ℝ) : Measurable (shellOverlapWeight R S) :=
+/-- Measurability of the radial shell overlap density. -/
+theorem measurable_shellOverlapWeight (R S : ℝ) : Measurable (shellOverlapWeight R S) :=
   (measurable_const.div measurable_id).indicator measurableSet_Ioo
 
-private theorem weight_nonneg {R S : ℝ} (hR : 0 < R) (hS : 0 < S) (r : ℝ) :
+/-- Positivity of the radial shell overlap density. -/
+theorem shellOverlapWeight_nonneg {R S : ℝ} (hR : 0 < R) (hS : 0 < S) (r : ℝ) :
     0 ≤ shellOverlapWeight R S r := by
   unfold shellOverlapWeight
   by_cases h : r ∈ Ioo |R - S| (R + S)
@@ -62,7 +64,8 @@ private theorem weight_nonneg {R S : ℝ} (hR : 0 < R) (hS : 0 < S) (r : ℝ) :
     positivity
   · simp [h]
 
-private theorem integrable_weight (hd : Module.finrank ℝ E = 3) {R S : ℝ} :
+/-- The annular density is integrable even when the inner radius vanishes. -/
+theorem integrable_shellOverlapWeight (hd : Module.finrank ℝ E = 3) {R S : ℝ} :
     Integrable (fun x : E => shellOverlapWeight R S ‖x‖) := by
   rw [integrable_fun_norm_addHaar volume, hd]
   have hi : IntegrableOn (fun r : ℝ => (2 * π * R * S) * r) (Ioo |R - S| (R + S)) :=
@@ -76,7 +79,8 @@ private theorem integrable_weight (hd : Module.finrank ℝ E = 3) {R S : ℝ} :
   · simp [shellOverlapWeight, h]
 
 /-- Polar integration with the angular integral taken first. -/
-private theorem polar_integral (hd : Module.finrank ℝ E = 3) {g : E → ℂ}
+theorem integral_polar_three {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [CompleteSpace F] (hd : Module.finrank ℝ E = 3) {g : E → F}
     (hg : Integrable g) :
     (∫ x, g x) = ∫ r in Ioi (0 : ℝ), r ^ 2 •
       ∫ n : sphere (0 : E) 1, g (r • n.val) ∂(volume : Measure E).toSphere := by
@@ -128,9 +132,10 @@ theorem sphereAreaMeasure_conv_of_fourier (hd : Module.finrank ℝ E = 3)
     sphereAreaMeasure E R ∗ sphereAreaMeasure E S =
       volume.withDensity (fun x : E => ENNReal.ofReal (shellOverlapWeight R S ‖x‖)) := by
   let w := shellOverlapWeight R S
-  have hw : Measurable (fun x : E => w ‖x‖) := (measurable_weight R S).comp measurable_norm
-  have hi : Integrable (fun x : E => w ‖x‖) := integrable_weight hd
-  have hw0 : ∀ r, 0 ≤ w r := weight_nonneg hR hS
+  have hw : Measurable (fun x : E => w ‖x‖) :=
+    (measurable_shellOverlapWeight R S).comp measurable_norm
+  have hi : Integrable (fun x : E => w ‖x‖) := integrable_shellOverlapWeight hd
+  have hw0 : ∀ r, 0 ≤ w r := shellOverlapWeight_nonneg hR hS
   let ν := volume.withDensity (fun x : E => ENNReal.ofReal (w ‖x‖))
   have : IsFiniteMeasure ν := ⟨by
     simp only [ν, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
@@ -162,7 +167,7 @@ theorem sphereAreaMeasure_conv_of_fourier (hd : Module.finrank ℝ E = 3)
     apply hi.mono' (hw.aestronglyMeasurable.smul (innerProbChar k).continuous.aestronglyMeasurable)
     filter_upwards with x
     simp [innerProbChar_apply, abs_of_nonneg (hw0 _)]
-  rw [polar_integral hd hg]
+  rw [integral_polar_three hd hg]
   let c := 8 * π ^ 2 * R * S / ‖k‖
   have hrad (r : ℝ) (hr : r ∈ Ioi (0 : ℝ)) :
       r ^ 2 • (∫ n : sphere (0 : E) 1, w ‖r • n.val‖ • innerProbChar k (r • n.val)

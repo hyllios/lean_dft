@@ -481,6 +481,56 @@ private lemma TaylorTwo.coeffs {f : ℂ → ℂ} {a b c : ℂ} (hf : TaylorTwo f
   rw [iteratedDeriv_succ', iteratedDeriv_one, hf.quadratic.deriv]
   norm_num [Nat.factorial]
 
+private lemma partition_taylorTwo (H V : Matrix d d ℂ) (β : ℝ) :
+    let Z := fun j => trace (matsubaraInsertion H V j β)
+    TaylorTwo (couplingPartition H V β) (Z 0) (-Z 1) (Z 2) := by
+  intro Z
+  let L := (Matrix.traceLinearMap d ℂ ℂ).toContinuousLinearMap
+  have h := (evolution_taylorTwo H V β).map L
+  change TaylorTwo (fun z => trace (thermalEvolution H V β z)) _ _ _
+  simpa only [Z, L, LinearMap.coe_toContinuousLinearMap',
+    Matrix.traceLinearMap_apply, trace_neg] using h
+
+/-- The first two real coupling derivatives of the partition trace at zero. -/
+theorem partitionFn_coupling_derivatives {H V : Matrix d d ℂ} (hH : H.IsHermitian)
+    (hV : V.IsHermitian) (β : ℝ) :
+    let P := fun g : ℝ => partitionFn (H + (g : ℂ) • V) β
+    let Z := fun j => (trace (matsubaraInsertion H V j β)).re
+    HasDerivAt P (-Z 1) 0 ∧ HasDerivAt (deriv P) (Z 2 + Z 2) 0 := by
+  intro P Z
+  let f := couplingPartition H V β
+  have hp := partition_taylorTwo H V β
+  have he (g : ℝ) : (f g).re = P g := by
+    rw [show f g = _ from partition_real H V β g (hH.add (hV.smul (by simp [IsSelfAdjoint])))]
+    rfl
+  have hd (g : ℝ) : HasDerivAt P (deriv f (g : ℂ)).re g := by
+    rw [show P = (fun x : ℝ => (f x).re) from (funext he).symm]
+    exact (analytic_partition H V β g).differentiableAt.hasDerivAt.real_of_complex
+  constructor
+  · simpa only [Complex.ofReal_zero, hp.linear.deriv, Complex.neg_re, f, Z] using hd 0
+  · rw [show deriv P = fun g : ℝ => (deriv f (g : ℂ)).re from funext fun g => (hd g).deriv]
+    have h : HasDerivAt (deriv f) _ ((0 : ℝ) : ℂ) := hp.quadratic
+    exact h.real_of_complex
+
+/-- The derivative of the unnormalized thermal expectation, in the real coupling. -/
+theorem boltzmann_trace_deriv {H V : Matrix d d ℂ} (hH : H.IsHermitian) (hV : V.IsHermitian)
+    (β : ℝ) :
+    HasDerivAt (fun t : ℝ => (trace (boltzmann (H + (t : ℂ) • V) β * V)).re)
+      (-(trace (matsubaraInsertion H V 1 β * V)).re) 0 := by
+  let L := traceCLM (1 : Matrix d d ℂ) V
+  have hd := ((evolution_taylorTwo H V β).map L).linear
+  have hc : HasDerivAt (fun z => L (thermalEvolution H V β z))
+      (L (-matsubaraInsertion H V 1 β)) ((0 : ℝ) : ℂ) := hd
+  have hreal := hc.real_of_complex
+  have he (t : ℝ) : (trace (boltzmann (H + (t : ℂ) • V) β * V)).re =
+      (L (thermalEvolution H V β t)).re := by
+    have hh := hH.add (hV.smul (by simp [IsSelfAdjoint]) : ((t : ℂ) • V).IsHermitian)
+    rw [boltzmann_eq_exp hh]
+    simp only [thermalEvolution, L, traceCLM_apply, Matrix.one_mul, Complex.ofReal_neg]
+  simp_rw [he]
+  simpa only [L, traceCLM_apply, Matrix.one_mul, Matrix.neg_mul, trace_neg, Complex.neg_re]
+    using hreal
+
 /-- The quadratic coefficient of the normalized Matsubara Green's function, expressed in
 positive-sign ordered insertions on the two imaginary-time intervals. -/
 theorem matsubaraCoupling_coeff_two [Nonempty d] {H : Matrix d d ℂ} (hH : H.IsHermitian)
@@ -492,12 +542,7 @@ theorem matsubaraCoupling_coeff_two [Nonempty d] {H : Matrix d d ℂ} (hH : H.Is
       -(T 2) / Z 0 + (T 1 * Z 1 + T 0 * Z 2) / Z 0 ^ 2 - T 0 * Z 1 ^ 2 / Z 0 ^ 3 := by
   intro K Z T
   let L := (Matrix.traceLinearMap d ℂ ℂ).toContinuousLinearMap
-  have hP : TaylorTwo (couplingPartition H V β) (Z 0) (-Z 1) (Z 2) := by
-    have h := (evolution_taylorTwo H V β).map L
-    change TaylorTwo (fun z => trace (thermalEvolution H V β z)) _ _ _
-    simpa only [Z, K, L, LinearMap.coe_toContinuousLinearMap',
-      Matrix.traceLinearMap_apply, trace_neg]
-      using h
+  have hP : TaylorTwo (couplingPartition H V β) (Z 0) (-Z 1) (Z 2) := partition_taylorTwo H V β
   have hN : TaylorTwo (couplingNumerator H V A B β τ) (-T 0) (T 1) (-T 2) := by
     have h := (((((evolution_taylorTwo H V (β - τ)).mul (TaylorTwo.const A)).mul
       (evolution_taylorTwo H V τ)).mul (TaylorTwo.const B)).map (-L))

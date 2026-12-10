@@ -1615,13 +1615,13 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
       energies $E_A$, $E_B$, where $T_A$ excites inside $A$ and $T_B$ inside $A^c$, then
       $e^{T_A+T_B}\Phi_S$ is an eigenstate of $H_A+H_B$ with energy $E_A+E_B$, and $T_A+T_B$ is its
       unique cluster operator.
-    \item (statement pending approval) For two noninteracting copies of a two-level CI problem
+    \item For two noninteracting copies of a two-level CI problem
       $\begin{pmatrix}a&c\\c&b\end{pmatrix}$ with $c\ne0$ and ground energy $E_1$, the CI matrix
       truncated at double excitations (basis $\Phi_0\Phi_0,\Phi_D\Phi_0,\Phi_0\Phi_D$) satisfies
       $\langle x,H_{\mathrm{CID}}x\rangle>2E_1\|x\|^2$ for all $x\ne0$, while the full two-copy
       CI matrix has the eigenvalue $2E_1$ with nonzero quadruple component. For the half-filled
-      Hubbard dimer, $a=-2t+U/2$, $b=2t+U/2$, $c=U/2$ and $2E_1=U-\sqrt{U^2+16t^2}$, so CID on two
-      copies lies strictly above twice the single-copy CID energy for every $U\ne0$.
+      Hubbard dimer, $a=-2t+U/2$, $b=2t+U/2$, $c=U/2$ and $2E_1=U-\sqrt{U^2+16t^2}$, so the reduced three-state
+      CID matrix has energy strictly above twice the single-copy energy for every $U\ne0$.
   \end{enumerate}
 \end{theorem}
 \begin{proof}\leanok
@@ -1630,9 +1630,142 @@ spin orbitals in $S$. The two-body tensor is not assumed antisymmetric.
   Theorem~\ref{thm:exponential-ansatz}(2). (2) With $\alpha=a-E_1>0$ and $\beta=b-E_1>0$ one has
   $\alpha\beta=c^2$ and $2\alpha\,(\langle x,H_{\mathrm{CID}}x\rangle-2E_1\|x\|^2)
   =(2\alpha x_0+c(x_1+x_2))^2+2\alpha^2(x_1^2+x_2^2)+\alpha\beta(x_1-x_2)^2$.
-  The reduction of the Fock-space Hubbard problem to these CI matrices (spin and spatial symmetry,
-  no coupling between the copies) was checked numerically and is not formalized.
+  The determinant-space identification and the minimum over all doubles are
+  given in Theorem~\ref{thm:two-hubbard-dimers-cid}.
 \end{proof}
+
+\begin{theorem}[Two Hubbard dimers in determinant space]
+\label{thm:two-hubbard-dimers-cid}
+\lean{QM.ManyBody.TwoDimerCID.determinant_bijective,
+  QM.ManyBody.TwoDimerCID.halfFilled_iff_card,
+  QM.ManyBody.TwoDimerCID.cid_iff_substitutions,
+  QM.ManyBody.TwoDimerCID.determinant_counts,
+  QM.ManyBody.TwoDimerCID.paired_action,
+  QM.ManyBody.TwoDimerCID.project_paired,
+  QM.ManyBody.TwoDimerCID.cid_paired_matrix,
+  QM.ManyBody.TwoDimerCID.ground_bound,
+  QM.ManyBody.TwoDimerCID.ground_state,
+  QM.ManyBody.TwoDimerCID.ground_eigenspace,
+  QM.ManyBody.TwoDimerCID.cid_minimum}\leanok
+\uses{thm:size-consistency}
+Take two identical two-site Hubbard dimers with hopping $-t$, on-site repulsion
+$U$, and no interfragment hopping or interaction. Work in the entire
+four-electron sector of the eight spin orbitals. On each dimer use the
+normalized bonding and antibonding orbitals $(L+R)/\sqrt2$ and
+$(L-R)/\sqrt2$. Write $G$ and $D$ for the determinants doubly occupying,
+respectively, the bonding and antibonding orbitals, with spin up before spin
+down and all first-fragment orbitals before the second fragment's.
+
+The span of $(GG,DG,GD,DD)$ is invariant. In this basis the Hamiltonian is
+the Kronecker sum of two copies of $\left(\begin{smallmatrix}a&c\\c&b\end{smallmatrix}\right)$
+with $a=-2t+U/2$, $b=2t+U/2$, and $c=U/2$. Relative to $GG$, define CID to
+be the span of the reference and all determinants obtained by exactly two
+orbital substitutions. Its intersection with the invariant span has basis
+$(GG,DG,GD)$.
+
+For $t>0$ and $U>0$, the full four-electron ground energy is
+$U-\sqrt{U^2+16t^2}$. Its eigenspace is one-dimensional and has a nonzero
+$DD$ component. The minimum Rayleigh quotient on the entire CID space
+is strictly larger than this energy.
+\end{theorem}
+
+\begin{proof}\leanok
+For each spin on a fragment, the four occupations are vacuum, bonding only,
+antibonding only, and both. In this basis the two site annihilators are the
+sum and difference of the molecular annihilators divided by $\sqrt2$.
+Multiplying the site number matrices gives the off-diagonal element $U/2$
+between $G$ and $D$. Applying the two local Hamiltonians identifies the
+four-state matrix and the CID projection deletes the $DD$ coordinate.
+
+Write $E=(U-\sqrt{U^2+16t^2})/2$, $\alpha=a-E$, and $\beta=b-E$.
+Both gaps are positive and $\alpha\beta=(U/2)^2$. Subtract
+$E+(U/2)(N-2)$ from the local Hamiltonian in each fragment charge sector.
+On the paired sector the real quadratic form becomes
+$(\alpha x_G+(U/2)x_D)^2/\alpha$. On the other occupations there is a
+strictly positive diagonal cost and a nonnegative square coupling the two
+mixed-orbital, opposite-spin configurations. In particular the singly and
+triply occupied sectors have positive cost because $E<U/2-t$.
+The charge shifts cancel at four electrons. Equality forces each fragment
+slice to be proportional to $(U/2,-\alpha)$ on $(G,D)$ and to vanish
+elsewhere. Applying this to the real and imaginary parts gives the complex
+product ground-state line. Its $DD$ amplitude is nonzero, while every CID
+state has zero $DD$ amplitude. Compactness of the normalized CID space
+gives an attained, strictly larger minimum.
+\end{proof}
+
+At $t=0$ and $U>0$ the determinant occupying all four spin-up orbitals
+has zero interaction energy. It differs from $GG$ by exactly two
+substitutions and attains the full ground energy. This gives the boundary
+case for the strict inequality on the entire CID space. \lean{QM.ManyBody.TwoDimerCID.zero_hopping}
+
+\subsection{Second-order Møller--Plesset energy}
+
+\begin{theorem}[Canonical MP2 energy]
+\label{thm:canonical-mp2-draft}
+\lean{QM.ManyBody.canonical_mp2}\leanok
+Work in the fixed $N$-electron sector of a finite spin-orbital basis.
+Let $\Phi_O$ be a stationary Hartree--Fock determinant in canonical
+orbitals, with occupied set $O$, virtual set $A$, and
+$\epsilon_i<\epsilon_a$ for every $i\in O$, $a\in A$.
+Let $F$ be the sum of the one-particle Fock operators, $H$ a Hermitian
+one- plus two-body Hamiltonian giving that Fock operator, and $W=H-F$.
+For the ground eigenvalue $E(\lambda)$ of $F+\lambda W$ near zero,
+\[
+  \frac{E''(0)}{2}
+   =-\frac14\sum_{\substack{i,j\in O\\a,b\in A}}
+     \frac{|\langle ab\Vert ij\rangle|^2}
+          {\epsilon_a+\epsilon_b-\epsilon_i-\epsilon_j}\le 0 .
+\]
+Here the two-body integrals are antisymmetrized in spin orbitals.
+The ordered sum counts each distinct double substitution four times.
+\end{theorem}
+
+\begin{theorem}[Zero-temperature coupling coefficients]
+\label{thm:free-energy-coupling-limit-draft}
+\lean{QM.Finite.freeEnergy_perturbation_limits}\leanok
+Let $H_0,W$ be Hermitian on a nonempty finite-dimensional space.
+In an orthonormal eigenbasis of $H_0$ let $E_0$ be its simple lowest
+eigenvalue, and put $W_{mn}=\langle m|W|n\rangle$.
+For real $\lambda$ and $\beta>0$ define
+$G_\beta(\lambda)=-\beta^{-1}\log\operatorname{Tr}
+ e^{-\beta(H_0+\lambda W)}$. Then
+\[
+ \lim_{\beta\to\infty}G_\beta(0)=E_0,\qquad
+ \lim_{\beta\to\infty}G_\beta'(0)=W_{00},\qquad
+ \lim_{\beta\to\infty}\frac{G_\beta''(0)}{2}
+   =-\sum_{m\ne0}\frac{|W_{m0}|^2}{E_m-E_0}.
+\]
+Excited eigenvalues may repeat. The derivatives are taken at finite
+$\beta$ before the limit. In the MP2 application the trace runs over
+the same $N$-electron sector as the eigenvalue problem.
+\end{theorem}
+
+The squared Slater--Condon double matrix element loses its CAR sign. The
+ordered sum counts each pair of strictly ordered occupied and virtual pairs
+four times and is nonpositive after the overall minus sign.
+\lean{QM.ManyBody.norm_ham_double,QM.ManyBody.mp2_ordered_sum,QM.ManyBody.mp2_nonpos}
+A local inverse constructs the normalized eigenbranch at a simple diagonal eigenvalue.
+At a strict ground minimum it stays lowest. Differentiating gives the reduced-resolvent sum.
+\lean{QM.Finite.simpleEigenbranch_quadratic,QM.Finite.exists_simpleEigenbranch,
+QM.Finite.simpleEigenbranch_lowest,QM.Finite.groundEnergy_perturbation,
+QM.ManyBody.mp2_determinant_sum,QM.ManyBody.mp2_spectral_sum,QM.ManyBody.canonical_det_gap}
+At finite temperature the first derivative is the Gibbs expectation and the
+second derivative is the connected ordered insertion. The constant and
+linear coefficients converge even for a degenerate ground space, where the
+linear coefficient gives the equal-weight ground-space expectation.
+\lean{QM.Finite.partitionFn_coupling_derivatives,QM.Finite.freeEnergy_coupling_derivatives,
+QM.Finite.freeEnergy_coupling_one,QM.Finite.tendsto_freeEnergy_coupling_one,
+QM.Finite.tendsto_freeEnergy_atTop}
+At second order the thermal insertion between energies $a,b$ is the divided
+difference $(e^{-\beta a}-e^{-\beta b})/(b-a)$, with value
+$\beta e^{-\beta a}$ for $a=b$. After division by the partition function,
+equal-energy excited contributions vanish exponentially. The ground diagonal
+term cancels against the square of the first moment in the logarithmic
+derivative. Each ground--excited pair contributes twice to the second
+derivative, giving one term in the quadratic coefficient. Unitary invariance
+of the partition trace transfers this calculation to any basis.
+\lean{QM.Finite.matsubaraInsertion_one_diagonal,QM.Finite.freeEnergy_coupling_two,
+QM.Finite.tendsto_freeEnergy_coupling_two,QM.Finite.freeEnergy_zeroTemperature_coefficients}
 
 \section{Bipartite spin systems}
 

@@ -17,12 +17,11 @@ with excitations outside `A`.
 
 **Truncated CI is not.** For one half-filled Hubbard dimer the singlet ground state lies in
 `span{Φ₀, Φ_D}` (reference and double excitation), with CI matrix `!![a, c; c, b]`,
-`a = -2t + U/2`, `b = 2t + U/2`, `c = U/2`. For two noninteracting copies, CI truncated at doubles
-works in `span{Φ₀Φ₀, Φ_DΦ₀, Φ₀Φ_D}` and misses the quadruple excitation `Φ_DΦ_D`, which the exact
-product state needs. For every `c ≠ 0` the truncated energy lies strictly above `2 E₁`. This part is
-stated for the reduced CI matrices. The reduction of the Fock-space problem to them (by spin and
-spatial symmetry, and the absence of coupling between the copies) was checked numerically and is
-not formalized.
+`a = -2t + U/2`, `b = 2t + U/2`, `c = U/2`. For two noninteracting copies, the paired CID
+sector is `span{Φ₀Φ₀, Φ_DΦ₀, Φ₀Φ_D}`. It omits the quadruple excitation `Φ_DΦ_D` present in
+the product ground state. For every `c ≠ 0` the reduced CID energy lies strictly above `2 E₁`.
+The determinant-space identification and the minimum over the full CID space for positive
+hopping and repulsion are proved in `QM.ManyBody.Wavefunction.TwoDimerCID`.
 
 ## Main definitions
 
