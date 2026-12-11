@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-172 modules, 31813 lines.
+173 modules, 31996 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -46,6 +46,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.SphericalAvgIntegral` | 201 | Spherical averages of parametric integrals |
 | `ForMathlib.Analysis.SphericalLaplacian` | 489 | The Laplacian commutes with spherical averages |
 | `ForMathlib.Analysis.WeightedBootstrap` | 264 | The weighted bootstrap (K6.0, abstract form) |
+
+### `ForMathlib/Analysis/Analytic/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Analysis.Analytic.GradientInequality` | 183 | The gradient inequality along a real analytic arc |
 
 ### `ForMathlib/Analysis/Calculus/`
 
@@ -326,7 +332,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-352 modules, 87427 lines.
+359 modules, 89539 lines.
 
 ### `QM/`
 
@@ -369,6 +375,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Dispersion.DielectricInterface` | 124 | Retarded reflection at a planar vacuum–dielectric interface |
 | `QM.Dispersion.DiluteLondon` | 261 | Dilute dielectric limit and the integrated London potential |
 | `QM.Dispersion.FermiDisk` | 102 | Stern response from the occupied Fermi disk |
+| `QM.Dispersion.FiniteFragments` | 158 | London dispersion for two finite fragments |
 | `QM.Dispersion.FluidPressure` | 321 | Repulsive Lifshitz pressure across a dielectric fluid |
 | `QM.Dispersion.GrapheneReflection` | 533 | Nonretarded reflection for neutral graphene and metallic sheets |
 | `QM.Dispersion.Hamaker` | 136 | Nonretarded Hamaker law for dielectric half-spaces |
@@ -389,6 +396,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Adiabatic` | 380 | The adiabatic theorem |
 | `QM.Finite.BosonicCovariance` | 98 | Static Matsubara covariance of a conserved observable |
 | `QM.Finite.ConicalIntersection` | 140 | A real two-level conical intersection |
+| `QM.Finite.DegenerateGroundEnergy` | 247 | Lowest energy near a degenerate ground space |
+| `QM.Finite.DegeneratePerturbation` | 267 | Degenerate ground states in thermal perturbation theory |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
 | `QM.Finite.FluctuationDissipation` | 145 | Equilibrium fluctuation–dissipation relation |
 | `QM.Finite.FreeEnergyCoupling` | 152 | Perturbation coefficients of the finite Gibbs free energy |
@@ -403,14 +412,16 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
 | `QM.Finite.MatsubaraCoupling` | 620 | Small-coupling expansion of the Matsubara Green's function |
 | `QM.Finite.Peierls` | 119 | Peierls phases on a finite lattice |
-| `QM.Finite.Perturbation` | 315 | Rayleigh--Schrödinger coefficients of a simple eigenbranch |
+| `QM.Finite.Perturbation` | 356 | Rayleigh--Schrödinger coefficients of a simple eigenbranch |
+| `QM.Finite.PerturbationExamples` | 106 | Finite examples of the thermal perturbation anomaly |
 | `QM.Finite.Propagator` | 84 | The time-dependent Schrödinger equation |
 | `QM.Finite.Qubit` | 169 | A qubit |
 | `QM.Finite.Riesz` | 365 | Smooth eigenprojections |
 | `QM.Finite.Schmidt` | 307 | The Schmidt decomposition |
 | `QM.Finite.SpinDensity` | 241 | Spin densities, axial rotations and the rank-one Fisher bound |
 | `QM.Finite.States` | 163 | States and observables: Physlib and QuantumInfo |
-| `QM.Finite.ThermalPerturbation` | 324 | Spectral formula for thermal perturbation theory |
+| `QM.Finite.ThermalGroundAgreement` | 134 | Agreement of the two second-order perturbation coefficients |
+| `QM.Finite.ThermalPerturbation` | 333 | Spectral formula for thermal perturbation theory |
 | `QM.Finite.ThermalSpectrum` | 72 | Thermal correlations in an energy eigenbasis |
 
 ### `QM/Finite/Bands/`
@@ -497,6 +508,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Green.Representability.GramCriterion` | 183 | A joint Gram criterion for finite-mode Green's functions |
 | `QM.Green.Representability.PureResidues` | 168 | The pure-state pole and residue criterion |
 | `QM.Green.Representability.SectorFrame` | 133 | Realizing prescribed spectral coordinates by particle-number sectors |
+
+### `QM/Green/Superconductivity/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Green.Superconductivity.Eliashberg` | 287 | Isotropic Eliashberg equations for a finite fermionic Matsubara grid |
 
 ### `QM/Green/TwoMode/`
 
@@ -660,6 +677,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.SCF.OptimalDamping` | 164 | Optimal damping for finite-basis Hartree–Fock theory |
+| `QM.ManyBody.SCF.Roothaan` | 863 | The undamped Roothaan iteration |
 
 ### `QM/ManyBody/Torus/`
 
@@ -827,7 +845,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-587 modules, 118074 lines.
+589 modules, 118572 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -865,6 +883,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `DFT.Continuum.HEG.KineticGradient` | 214 | Thomas–Fermi, von Weizsäcker and Hodges kinetic coefficients |
 | `DFT.Continuum.HEG.KineticResponse` | 395 | Sharp Sobolev threshold for kinetic linear response |
+| `DFT.Continuum.HEG.KohnLuttinger` | 229 | Kohn–Luttinger p-wave attraction for a spherical Fermi sea |
 | `DFT.Continuum.HEG.Lindhard` | 273 | Static three-dimensional Lindhard function |
 
 ### `DFT/Continuum/HEG/ExchangeGradient/`
@@ -1698,6 +1717,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Functionals` | 176 | The constrained-search functionals of a scope |
 | `DFT.Scope.HK` | 154 | Critical states and the Hohenberg–Kohn theorems for a scope |
 | `DFT.Scope.MomentMap` | 123 | The density of a Lie-algebra scope as a moment map |
+| `DFT.Scope.PhotonDimer` | 269 | Electron–photon dimer in the oscillator number basis |
 | `DFT.Scope.Purification` | 133 | Purification of the ensemble functional (stage 3) |
 | `DFT.Scope.Qubits` | 380 | Qubit examples (stage 3) |
 | `DFT.Scope.Ranges` | 72 | The pure and the ensemble ranges of a scope |
@@ -1706,4 +1726,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 237314 lines of Lean.
+Total: 240107 lines of Lean.

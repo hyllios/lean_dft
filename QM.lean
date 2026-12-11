@@ -24,6 +24,7 @@ import QM.Dispersion.MixedSheet
 import QM.Dispersion.IdealMirror
 import QM.Dispersion.ZeroTemperature
 import QM.Dispersion.DiluteLondon
+import QM.Dispersion.FiniteFragments
 import QM.Finite.Adiabatic
 import QM.Finite.Bands.Bloch
 import QM.Finite.Bands.Nearsightedness
@@ -46,7 +47,8 @@ import QM.Finite.Kubo
 import QM.Finite.Matsubara
 import QM.Finite.MatsubaraCoupling
 import QM.Finite.FreeEnergyCoupling
-import QM.Finite.ThermalPerturbation
+import QM.Finite.PerturbationExamples
+import QM.Finite.ThermalGroundAgreement
 import QM.Finite.Perturbation
 import QM.Finite.Peierls
 import QM.Finite.Propagator
@@ -98,6 +100,7 @@ import QM.Green.Residue
 import QM.Green.SecondMoment
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
+import QM.Green.Superconductivity.Eliashberg
 import QM.Green.Thermal
 import QM.Green.ThermalStability
 import QM.Green.TrialEnergy
@@ -215,7 +218,7 @@ import QM.ManyBody.QuasiFreeNumber
 import QM.ManyBody.RDM
 import QM.ManyBody.RDM2
 import QM.ManyBody.Response.RingRiccati
-import QM.ManyBody.SCF.OptimalDamping
+import QM.ManyBody.SCF.Roothaan
 import QM.ManyBody.Sampling
 import QM.ManyBody.SeparatedConfigurations
 import QM.ManyBody.ShellCoordinates

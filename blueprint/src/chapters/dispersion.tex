@@ -5,6 +5,42 @@ The pairwise-additive London interaction $-C_6/r^6$, integrated over a line or a
 $D$, gives the geometric powers $D^{-5}$ and $D^{-4}$ of the insulating rows of the Dobson table
 (roadmap item M7).
 
+\begin{theorem}[London coefficient for two finite fragments]
+  \label{thm:finite-fragment-london}
+  \lean{QM.Dispersion.finite_fragment_london,QM.Dispersion.londonCoefficient_pos_iff}
+  \leanok
+  Let $H_A,H_B$ be finite Hermitian matrices with simple ground states
+  $|0_A\rangle,|0_B\rangle$. In orthonormal energy eigenbases write
+  $\Delta^X_i=E^X_i-E^X_0$ for the excitation energies of fragment $X$.
+  Each fragment has three Hermitian dipole components $d^X_k$, with
+  $\langle 0_X|d^X_k|0_X\rangle=0$ for every $k$.
+  For a fixed unit separation direction $n\in\mathbb R^3$, in atomic units set
+  \[
+    W_n=\sum_{k,l=1}^3(\delta_{kl}-3n_kn_l)d^A_k\otimes d^B_l,
+    \qquad H(R)=H_A\otimes I+I\otimes H_B+R^{-3}W_n .
+  \]
+  The first-order dipole shift vanishes. As $R\to+\infty$,
+  \[
+    R^6\bigl(\lambda_{\min}(H(R))-E^A_0-E^B_0\bigr)\longrightarrow -C_6(n),
+    \qquad C_6(n)=\sum_{i\ne0_A,\,j\ne0_B}
+      \frac{|\langle i,j|W_n|0_A,0_B\rangle|^2}{\Delta_i^A+\Delta_j^B}.
+  \]
+  The coefficient is nonnegative, and is strictly positive exactly when
+  $W_n|0_A,0_B\rangle\ne0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Put $t=R^{-3}$ and use the simple product ground state as the reference
+  for second-order perturbation theory. If either fragment stays in its
+  ground state, every term of the dipole tensor contains a permanent
+  dipole matrix element and vanishes. The remaining transitions have
+  energy gaps $\Delta_i^A+\Delta_j^B>0$. Thus the sum is positive
+  precisely when the column of $W_n$ indexed by the product ground state
+  has a nonzero entry. The quadratic energy quotient at $t\downarrow0$
+  gives the stated limit since $t^{-2}=R^6$.
+\end{proof}
+
 \begin{theorem}[The $r^{-6}$ kernel on a line]
   \label{thm:london_line}
   \lean{LondonKernel.lineAntideriv, LondonKernel.hasDerivAt_lineAntideriv,

@@ -4,7 +4,7 @@
 ([Slater–Condon](../../QM/ManyBody/Wavefunction/SlaterCondon.lean), [Brillouin](../../QM/ManyBody/Wavefunction/Brillouin.lean),
 [CC = FCI](../../QM/ManyBody/Wavefunction/Exponential.lean), [size consistency](../../QM/ManyBody/Wavefunction/SizeConsistency.lean)).
 The [four-electron CID proof](../../QM/ManyBody/Wavefunction/TwoDimerCID.lean) also identifies the reduced matrices inside the full Fock space.
-H5 is proved for [canonical MP2](../../QM/ManyBody/Wavefunction/MP2.lean) and the [zero-temperature free-energy coefficients](../../QM/Finite/ThermalPerturbation.lean). H6 remains a draft.
+H5 is proved for [canonical MP2](../../QM/ManyBody/Wavefunction/MP2.lean) and the [zero-temperature free-energy coefficients](../../QM/Finite/ThermalPerturbation.lean). H6 proves the thermal expansion, its finiteness criterion and both examples. The [lowest-branch formula](../../QM/Finite/DegenerateGroundEnergy.lean) and [agreement criterion](../../QM/Finite/ThermalGroundAgreement.lean) are proved in adapted coordinates.
 
 Quantum chemistry's wavefunction hierarchy (configuration interaction, coupled cluster, Møller–Plesset) is absent from
 the repository. Everything here lives in a finite one-particle basis, so it is fast work on top of the Fock space and
@@ -51,11 +51,10 @@ Notation. `M` spin orbitals, `Fock M` the Fock space of B1, `Φ_S` the determina
   ground state of `H₀` is nondegenerate, the β → ∞ limit of the C5 coupling coefficients of `-β⁻¹ log Z(λ)` gives the
   Rayleigh–Schrödinger coefficients through second order.
 - **H6 ★ · Kohn–Luttinger anomaly.** If the ground state of `H₀` is degenerate, the β → ∞ limit of the second-order
-  coefficient of `-β⁻¹ log Z(λ)` can differ from the naive second-order Rayleigh–Schrödinger value. The goal is an exact
-  finite-dimensional characterization of when the two agree (degenerate perturbation theory, with the first-order
-  splitting) and a minimal counterexample. Kohn and Luttinger raised this in 1960, and Hirata has recently revisited it
-  numerically. A clean theorem would be new. It follows on from the first-order C5 result
-  (`matsubaraCoupling_coeff_one`).
+  coefficient of `-β⁻¹ log Z(λ)` can differ from the naive second-order Rayleigh–Schrödinger value. Kohn and Luttinger raised this issue in 1960. Hirata analyzed first-order splitting and the
+  finite mismatch from second-order splitting, including the canonical free energy. H6 gives a machine-checked
+  finite-dimensional formulation of the agreement criterion and explicit examples of both behaviors.
+  [Hirata, Phys. Rev. A 103, 012223 (2021)](https://doi.org/10.1103/PhysRevA.103.012223)
 
 ## Order of work
 

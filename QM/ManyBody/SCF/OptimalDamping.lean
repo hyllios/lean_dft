@@ -35,7 +35,7 @@ def hfDensitySet (M N : ℕ) : Set (Matrix (Fin M) (Fin M) ℂ) :=
   {D | D.PosSemidef ∧ (1 - D).PosSemidef ∧ D.trace = N}
 
 open scoped MatrixOrder in
-private lemma compact_hfDensitySet (N : ℕ) : IsCompact (hfDensitySet M N) := by
+lemma compact_hfDensitySet (N : ℕ) : IsCompact (hfDensitySet M N) := by
   have hc : IsClosed (hfDensitySet M N) :=
     isClosed_setOfPred_posSemidef.inter
       ((isClosed_setOfPred_posSemidef.preimage (continuous_const.sub continuous_id)).inter
@@ -63,7 +63,7 @@ variable (h : Mat[M]) (V : Matrix (Fin M × Fin M) (Fin M × Fin M) ℂ)
 noncomputable def fockPairing (D Q : Mat[M]) : ℝ :=
   (∑ a, ∑ b, fockMat h V D a b * Q a b).re
 
-private lemma continuous_fockPairing : Continuous (fun p : Mat[M] × Mat[M] => fockPairing h V p.1 p.2) := by
+lemma continuous_fockPairing : Continuous (fun p : Mat[M] × Mat[M] => fockPairing h V p.1 p.2) := by
   unfold fockPairing fockMat
   simp only [Matrix.of_apply]
   fun_prop
