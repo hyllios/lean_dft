@@ -8,6 +8,7 @@ import ForMathlib.Algebra.MvPolynomial.PairShuffle
 import ForMathlib.Algebra.MvPolynomial.RationalFunctions
 import ForMathlib.Algebra.MvPolynomial.SchubertVanishing
 import ForMathlib.Algebra.Order.Quadratic
+import ForMathlib.Analysis.Analytic.GradientInequality
 import ForMathlib.Analysis.BesselBootstrap
 import ForMathlib.Analysis.BesselKernel
 import ForMathlib.Analysis.Calculus.Deriv.IntervalBound

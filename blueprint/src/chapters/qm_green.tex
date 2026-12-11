@@ -1712,3 +1712,41 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   Parseval's identity then gives $-\pi\langle\delta A\psi,\delta B\psi\rangle$, which is the covariance
   because $A$ is symmetric.
 \end{proof}
+
+\begin{theorem}[Finite Matsubara Eliashberg pairing criterion]\label{thm:eliashberg-finite}
+\lean{QM.Green.Eliashberg.signed_grid_equations,QM.Green.Eliashberg.nambu_band_weights,
+QM.Green.Eliashberg.one_le_mass,QM.Green.Eliashberg.normal_solution,QM.Green.Eliashberg.gap_fixed_iff,
+QM.Green.Eliashberg.mass_hasFDerivAt_zero,QM.Green.Eliashberg.gap_hasFDerivAt_zero,
+QM.Green.Eliashberg.linearized_pairing_iff,QM.Green.Eliashberg.one_frequency_threshold}\leanok
+\uses{thm:nambu-resolvent}
+For inverse temperature $\beta>0$, phonon frequency $\Omega>0$ and coupling
+$\lambda\ge0$, use the symmetric cutoff with positive frequencies
+$\omega_j=(2j+1)\pi/\beta$, $0\le j<m$, and their negatives. For a real
+even gap put $R_j=(\omega_j^2+\Delta_j^2)^{1/2}$ and
+$K^\pm_{ij}=k(\omega_i-\omega_j)\pm k(\omega_i+\omega_j)$, where
+$k(s)=\lambda\Omega^2/(\Omega^2+s^2)$. In the isotropic phonon-only model,
+\[
+ Z_i(\Delta)=1+\frac{\pi}{\beta\omega_i}\sum_j K^-_{ij}\frac{\omega_j}{R_j},
+ \qquad \Phi_i(\Delta)=\frac{\pi}{\beta}\sum_j K^+_{ij}\frac{\Delta_j}{R_j}.
+\]
+The normal solution is $(Z(0),0)$ and $Z_i(\Delta)\ge1$.
+At zero gap the mass derivative vanishes. The Fr\'echet derivative of the
+gap update $\Phi_i/Z_i$ has matrix
+$L_{ij}=\pi K^+_{ij}/(\beta Z_i(0)\omega_j)$.
+The linearized gap equation admits a nonzero solution exactly when $1$
+is an eigenvalue of $L$. For one frequency pair, $\beta=\pi$ and $\Omega=2$,
+this occurs exactly at $\lambda=1$.
+\end{theorem}
+
+\begin{proof}\leanok
+At $iZ\omega$ and real pairing field $Z\Delta$, integrate the imaginary
+part of the diagonal Nambu Green function and the real part of its anomalous
+entry over the flat band $\xi\in\mathbb R$. The common denominator is
+$\xi^2+Z^2(\omega^2+\Delta^2)$. The integrals are $-\pi\omega/R$
+and $-\pi\Delta/R$, respectively, for $Z>0$. Pairing the Matsubara labels
+$j$ and $-j-1$ yields $K^-$ and $K^+$. Monotonicity of the Einstein kernel
+in the absolute frequency gives $K^-_{ij}\ge0$. At zero gap, the derivative
+of $1/R_j$ vanishes and the derivative of $\Delta_j/R_j$ is
+$1/\omega_j$. Differentiating the finite sums and dividing by $Z_i(0)$
+gives the stated matrix. The linearized fixed-point equation is $Ld=d$.
+\end{proof}

@@ -346,3 +346,30 @@ modes sample $z=1$ detects the nonzero remainder $22/45$.
   energy scales by $\gamma^4$, including at vacuum. Changing variables in
   the integral contributes $\gamma^{-3}$, giving the stated scaling law.
 \end{proof}
+
+\begin{theorem}[Second-order Kohn--Luttinger attraction]\label{thm:kohn-luttinger-p-wave}
+\lean{DFT.Continuum.HEG.KohnLuttinger.bubble_eq_lindhard, DFT.Continuum.HEG.KohnLuttinger.pWave_second_order}
+\leanok
+On the three-dimensional spherical Fermi surface take a contact repulsion
+$g>0$ between opposite spins and a positive single-spin density of states
+$\nu$. Write $t=\widehat k\cdot\widehat k'$ and
+$x=|k+k'|/(2k_F)=\sqrt{(1+t)/2}$. In the convention where positive vertex
+means repulsion, the crossed particle--hole diagram contributes
+$g^2\nu L(x)$, with $L$ the normalized static Lindhard bubble. The
+first Legendre projection of the vertex through second order is
+\[
+ \frac12\int_{-1}^1 t\,[g+g^2\nu L(x)]\,dt
+ = -g^2\nu\,\frac{2\log 2-1}{5}<0.
+\]
+\end{theorem}
+\begin{proof}\leanok
+  Write $A(s)=\max(1-s^2,0)$ for the transverse disk area divided by $\pi$.
+  For $0<x<1$ the integrand $[A(s-x)-A(s+x)]/(4xs)$ equals one on
+  $(0,1-x)$ and $[1-(s-x)^2]/(4xs)$ on $(1-x,1+x)$.
+  Integrating gives $L(x)$. At $x=1$ the cap integrand reduces to $(2-s)/4$.
+  The bare contact term has zero first Legendre projection.
+  Substituting $t=2x^2-1$ gives the weight $2x(2x^2-1)$ multiplying $L(x)$.
+  In the antiderivative the coefficient of $\log(1-x)$ has a double zero
+  at one, so the endpoint evaluation gives $(1-2\log 2)/5$.
+  Strict attraction follows from $\log 2>1/2$.
+\end{proof}

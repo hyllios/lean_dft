@@ -396,3 +396,31 @@ Recovery orders the two fiber infima. For the converse use attainment of
 the pure minimum at every pure-representable density and the value $+\infty$
 off the pure range.
 \end{proof}
+
+\begin{theorem}[Electron--photon dimer and removal of the number cutoff]
+\label{thm:photon-dimer}
+\lean{DFT.Scope.PhotonDimer.Orbital.cut_error,DFT.Scope.PhotonDimer.cutoff_groundEnergy,DFT.Scope.PhotonDimer.cutoff_densitySearch,DFT.Scope.PhotonDimer.groundEnergy_densitySearch}\leanok
+Use oscillator frequency one, $D=\mathrm{diag}(1,-1)$, $X=a+a^\dagger$,
+and hopping $-t\sigma_x$. On the number form domain the Hamiltonian form is
+$-t\sigma_x+(a+gD)^\dagger(a+gD)+vD+jX$.
+Its ground energy is the infimum of the internal constrained-search energy
+plus $vd+jq$ over representable imbalance and displacement pairs $(d,q)$.
+The same density principle holds on each cutoff trial space.
+Restriction to photon numbers $0,\ldots,K$ gives decreasing Ritz energies
+converging to the full ground energy for all real fields and couplings.
+\end{theorem}
+\begin{proof}\leanok
+  Write $P_K$ for projection onto levels zero through $K$. For each electronic
+  amplitude $u$, the coefficients of $au$ are $\sqrt{n+1}\,u_{n+1}$.
+  Hence the squared graph-norm error is exactly the sum of the discarded
+  probability and its number-weighted tail,
+  $\sum_{n>K}(1+n)|u_n|^2$. Both vanish as $K$ tends to infinity.
+  All terms of the form converge by continuity in the two graph coordinates
+  $(u,au)$. Completing the oscillator squares separately on the two sites
+  gives a uniform lower bound for the Rayleigh quotients.
+  Nestedness gives monotonicity, and projecting each nonzero trial state
+  bounds the limiting Ritz energy above by its full Rayleigh quotient.
+  Taking the infimum gives equality. At fixed $(d,q)$ the field energy
+  is the constant $vd+jq$. Taking the internal infimum on each nonempty
+  density fiber and then over fibers gives the two density principles.
+\end{proof}

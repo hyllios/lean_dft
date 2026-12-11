@@ -156,6 +156,15 @@ private lemma curvature_spectral [Nonempty d] (E : d → ℝ) (V : Matrix d d �
   rw [hz, hn, hi]
   simp [Z, prob, div_eq_mul_inv, Finset.sum_mul, mul_right_comm]
 
+/-- Spectral formula for the real free-energy curvature in any energy eigenbasis. -/
+theorem freeEnergy_diagonal_curvature [Nonempty d] (E : d → ℝ) (V : Matrix d d ℂ)
+    (hV : V.IsHermitian) {β : ℝ} (hβ : 0 < β) :
+    let Z := ∑ k, Real.exp (-β * E k)
+    deriv (deriv (fun t : ℝ => freeEnergy (diagonal (fun k => (E k : ℂ)) + (t : ℂ) • V) β)) 0 =
+      -(∑ i, ∑ j, (thermalWeight β (E i) (E j) / Z) * ‖V i j‖^2) +
+      β * (∑ i, Real.exp (-β * E i) / Z * (V i i).re)^2 :=
+  curvature_spectral E V hV hβ
+
 /-- For a simple ground state the quadratic coefficient converges to the
 Rayleigh--Schrödinger energy. Equal excited energies are allowed. -/
 theorem tendsto_freeEnergy_coupling_two (E : d → ℝ) (o : d) (V : Matrix d d ℂ)

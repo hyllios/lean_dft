@@ -1767,6 +1767,85 @@ of the partition trace transfers this calculation to any basis.
 \lean{QM.Finite.matsubaraInsertion_one_diagonal,QM.Finite.freeEnergy_coupling_two,
 QM.Finite.tendsto_freeEnergy_coupling_two,QM.Finite.freeEnergy_zeroTemperature_coefficients}
 
+\subsection{Degenerate ground states and the thermal perturbation anomaly}
+\label{sec:degenerate-thermal-perturbation}
+
+\begin{theorem}[Ground-space criterion through second order]
+Let $H_0,W$ be Hermitian matrices in a nonempty finite-dimensional space.
+Write $P$ for the lowest spectral projection of $H_0$, $E_0$ for its energy,
+and $g$ for its rank. On the ground space define
+\[
+ A=PWP,\qquad K=-PWRWP,\qquad
+ R=(H_0-E_0)^{-1}\text{ on }P^\perp,\quad R=0\text{ on }P.
+\]
+Write $\langle X\rangle_P=g^{-1}\operatorname{Tr}_P X$ and
+$G_\beta(t)=-\beta^{-1}\log\operatorname{Tr}\exp[-\beta(H_0+tW)]$.
+Then $G_\beta'(0)\to\langle A\rangle_P$ and
+\[
+ \frac{G_\beta''(0)}2
+ =-\frac{\beta}{2}\bigl(\langle A^2\rangle_P-\langle A\rangle_P^2\bigr)
+    +\langle K\rangle_P+o(1)
+ \qquad(\beta\to\infty).
+\]
+For the actual lowest energy as $t\downarrow0$, put $a=\lambda_{\min}(A)$
+and let $S$ project onto its eigenspace within $P$. Then
+\[
+ \lambda_{\min}(H_0+tW)
+ =E_0+ta+t^2\lambda_{\min}\!\left(SKS|_{\operatorname{ran} S}\right)+o(t^2).
+\]
+The thermal quadratic coefficient has a finite limit exactly when $A$ is
+scalar on the ground space. In that case the limit equals the quadratic
+coefficient of the lowest energy exactly when $K$ is also scalar there.
+The thermal expansion and finiteness criterion have been formalized in an
+energy eigenbasis. The lowest-branch theorem uses coordinates adapted to
+$S$, $P^\perp$ and $P-S$. The agreement theorem evaluates both limits for
+the same pencil with a scalar first-order ground block.
+\lean{QM.Finite.degenerate_curvature_limit,QM.Finite.curvature_finite_part,
+QM.Finite.ground_variance_eq_zero_iff,QM.Finite.finite_curvature_iff_scalar,
+QM.Finite.mean_eq_groundEnergy_iff_scalar,QM.Finite.degenerate_ground_quadratic,
+QM.Finite.thermal_ground_agreement}
+\leanok
+\end{theorem}
+
+\begin{proof}[Lowest-branch expansion]
+Fix $\theta\in\mathbb R$ and subtract $(E_0+ta+t^2\theta)I$ from
+$H_0+tW$. On $Q=I-P$ the resulting block is $D+O(t)$, where
+$D=(H_0-E_0)|_Q$ is positive definite. For small $t>0$ its inverse is
+$D^{-1}+O(t)$ in operator norm. Taking its Schur complement leaves
+\[
+ t(A-aI)+t^2(K-\theta I)+O(t^3)
+\]
+on $P$. On $T=P-S$ the leading coefficient $(A-aI)|_T$ is positive
+definite, so the inverse of this block is $O(t^{-1})$. The $S,T$ block
+is $O(t^2)$ because $S$ is a spectral projection of $A$.
+A second Schur complement therefore leaves
+$t^2((SKS)|_S-\theta I)+O(t^3)$ on $S$. An empty $Q$ or $T$ simply
+omits the corresponding elimination.
+
+Write $b=\lambda_{\min}((SKS)|_S)$. If $\theta<b$, the final block is
+positive definite for all sufficiently small $t>0$. If $\theta>b$,
+its quadratic form is negative on a unit $b$-eigenvector for all
+sufficiently small $t>0$. Each eliminated block is positive definite,
+so the same positivity test applies to the original shifted matrix.
+Choosing $\theta=b\pm\varepsilon$ bounds the scaled ground-energy shift
+between $b-\varepsilon$ and $b+\varepsilon$ and proves the expansion.
+When $A$ is scalar, $S=P$ and the mean of the eigenvalues of $K$ equals
+their minimum precisely when all are equal.
+\end{proof}
+
+\begin{proposition}[Two ways the limits differ]
+\lean{QM.Finite.PerturbationExamples.split_curvature,QM.Finite.PerturbationExamples.split_ground,
+QM.Finite.PerturbationExamples.three_curvature,QM.Finite.PerturbationExamples.three_ground,
+QM.Finite.PerturbationExamples.three_ground_coefficient}
+\leanok
+For $H_0=0$ on two levels and $W=\operatorname{diag}(-1,1)$, the exact
+lowest energy is $-|t|$ and $G_\beta''(0)/2=-\beta/2$.
+For $H_0=\operatorname{diag}(0,0,1)$ with $W_{13}=W_{31}=1$ and all
+other entries zero, $A=0$ and $K=\operatorname{diag}(-1,0)$ on the
+ground space. The thermal coefficient tends to $-1/2$. The exact lowest
+energy $(1-\sqrt{1+4t^2})/2$ has quadratic coefficient $-1$.
+\end{proposition}
+
 \section{Bipartite spin systems}
 
 \begin{theorem}[Marshall sign rule for spin one-half]
@@ -2213,6 +2292,50 @@ QM.Finite.tendsto_freeEnergy_coupling_two,QM.Finite.freeEnergy_zeroTemperature_c
   is nonnegative. Fock minimality makes the coefficient for any other admissible
   direction $Q-D_*$ at least as large.
 \end{proof}
+
+\section{Undamped Roothaan iteration}
+
+\begin{theorem}[Uniform-gap Roothaan alternative]
+  \label{thm:roothaan-alternative}
+  Let $1\le N<M$ and let $D_0$ be a rank-$N$ orthogonal projector on
+  $\mathbb C^M$. Use the finite Hartree--Fock functional with Hermitian
+  one-body term and positive semidefinite two-body interaction.
+  Write $F(D)=h+G(D)$ in the trace convention in which the linear
+  Fock energy at $D$ is $Q\mapsto\operatorname{Re}\operatorname{Tr}(F(D)Q)$.
+  At each step take $D_{k+1}=P_N(F(D_k))$, the projector onto the lowest
+  $N$ eigenstates. Assume that for some $\gamma>0$ the eigenvalues in
+  increasing order satisfy $\lambda_{N+1}(F(D_k))-\lambda_N(F(D_k))\ge\gamma$
+  for every $k$, counting multiplicities.
+
+  Define the symmetric pair energy
+  $B(D,Q)=\operatorname{Re}\operatorname{Tr}(h(D+Q)+G(D)Q)$.
+  Then, with the Hilbert--Schmidt norm,
+  \[
+    B(D_k,D_{k+1})-B(D_{k+1},D_{k+2})
+      \ge \tfrac{\gamma}{2}\|D_{k+2}-D_k\|_{\rm HS}^2 .
+  \]
+  The sequences $D_{2k}$ and $D_{2k+1}$ converge to rank-$N$ projectors
+  $P$ and $Q$, respectively, with $Q=P_N(F(P))$ and $P=P_N(F(Q))$.
+  If $P=Q$, the full iteration converges to a self-consistent projector.
+  If $P\ne Q$, the two distinct limits form a period-two orbit.
+  The descent estimate and square summability are formalized. Compactness of the
+  unitary group makes the spectral update relation closed at fixed gap, so every
+  accumulation pair satisfies both spectral updates with the same gap. To obtain the gradient inequality, put
+  $p(X)=3X^2-2X^3$ and extend the energy by $b(A,C)=B(p(A),p(C))$. At a projector $P$,
+  $p(P)=P$ and $Dp(P)[X]=PX+XP-2PXP$. This gives a bound for the ambient
+  derivative of $b$ by the two Fock commutators.
+  In a closed ball around an accumulation pair $x$, take the points
+  minimizing $\|Db\|$ on each nonzero level of $|b-b(x)|$. Compactness
+  supplies a limit point at level zero. Lean proves that an analytic arc
+  entering this set from that point yields the local gradient inequality
+  and hence parity convergence. Existence of the arc remains open in Lean.
+  \lean{QM.ManyBody.roothaan_descent,QM.ManyBody.roothaan_summable_sq,
+    QM.ManyBody.roothaan_pair_energy_limit,QM.ManyBody.roothaan_cluster_pair,
+    QM.ManyBody.isClosed_roothaanStep,QM.ManyBody.roothaan_cluster_steps,
+    QM.ManyBody.roothaan_parity_of_local_gradient_inequality,QM.ManyBody.roothaan_converges_iff_equal,
+    QM.ManyBody.roothaanPolynomialEnergy_cpolynomialAt,QM.ManyBody.roothaan_parity_of_curve_selection,
+    AnalyticAt.exists_abs_rpow_le_abs_deriv,exists_gradient_inequality_of_curve_selection}
+\end{theorem}
 
 \section{Spinor marginals and local Pauli observables}
 

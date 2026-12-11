@@ -89,6 +89,10 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.KohnSham.numberEnsembleEnergy_isLeast_sectorHamiltonians` | [DFT/Lattice/KohnSham/FractionalNumber.lean](../DFT/Lattice/KohnSham/FractionalNumber.lean) |
 | `DFT.Lattice.KohnSham.lieb_eq_Fe` | [DFT/Lattice/KohnSham/Duality.lean](../DFT/Lattice/KohnSham/Duality.lean) |
 | `DFT.Lattice.RDMFT.rdmftScope_Be` | [DFT/Lattice/RDMFT/Scope.lean](../DFT/Lattice/RDMFT/Scope.lean) |
+| `DFT.Scope.PhotonDimer.Orbital.cut_error` | [DFT/Scope/PhotonDimer.lean](../DFT/Scope/PhotonDimer.lean) |
+| `DFT.Scope.PhotonDimer.cutoff_groundEnergy` | [DFT/Scope/PhotonDimer.lean](../DFT/Scope/PhotonDimer.lean) |
+| `DFT.Scope.PhotonDimer.cutoff_densitySearch` | [DFT/Scope/PhotonDimer.lean](../DFT/Scope/PhotonDimer.lean) |
+| `DFT.Scope.PhotonDimer.groundEnergy_densitySearch` | [DFT/Scope/PhotonDimer.lean](../DFT/Scope/PhotonDimer.lean) |
 | `DFT.Scope.Bp_eq_Be_of_abelian` | [DFT/Scope/Abelian.lean](../DFT/Scope/Abelian.lean) |
 | `DFT.Lattice.Degeneracy.triangle_open` | [DFT/Lattice/Degeneracy/Triangle.lean](../DFT/Lattice/Degeneracy/Triangle.lean) |
 | `DFT.Lattice.Degeneracy.fourSites_open` | [DFT/Lattice/Degeneracy/FourSites.lean](../DFT/Lattice/Degeneracy/FourSites.lean) |
@@ -178,6 +182,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `MeasureTheory.exponential_current_integrable` | [ForMathlib/MeasureTheory/Function/WeightedDensity.lean](../ForMathlib/MeasureTheory/Function/WeightedDensity.lean) |
 | `Real.NewtonPotential.weightedBackgroundLoss_bound` | [ForMathlib/Analysis/NewtonPotential.lean](../ForMathlib/Analysis/NewtonPotential.lean) |
 | `DFT.Continuum.HEG.KineticGradient.legendreFourth_eq` | [DFT/Continuum/HEG/KineticGradient.lean](../DFT/Continuum/HEG/KineticGradient.lean) |
+| `DFT.Continuum.HEG.KohnLuttinger.bubble_eq_lindhard` | [DFT/Continuum/HEG/KohnLuttinger.lean](../DFT/Continuum/HEG/KohnLuttinger.lean) |
+| `DFT.Continuum.HEG.KohnLuttinger.pWave_second_order` | [DFT/Continuum/HEG/KohnLuttinger.lean](../DFT/Continuum/HEG/KohnLuttinger.lean) |
 | `DFT.Continuum.HEG.LinearResponse.lindhard_multiplier_bound` | [DFT/Continuum/HEG/Lindhard.lean](../DFT/Continuum/HEG/Lindhard.lean) |
 | `DFT.Continuum.HEG.LinearResponse.endpoint_bound` | [DFT/Continuum/HEG/KineticResponse.lean](../DFT/Continuum/HEG/KineticResponse.lean) |
 | `DFT.Continuum.HEG.LinearResponse.uniformResponse_iff` | [DFT/Continuum/HEG/KineticResponse.lean](../DFT/Continuum/HEG/KineticResponse.lean) |
@@ -394,6 +400,12 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Green.norm_residue_sub_recovery_le` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |
 | `QM.Green.residues_eq_of_fermionFreq_samples` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |
 | `QM.Green.exists_fermionFreq_diagonal_ne_three_pole_fit` | [QM/Green/TwoMode/MatsubaraFit.lean](../QM/Green/TwoMode/MatsubaraFit.lean) |
+| `QM.Green.Eliashberg.nambu_band_weights` | [QM/Green/Superconductivity/Eliashberg.lean](../QM/Green/Superconductivity/Eliashberg.lean) |
+| `QM.Green.Eliashberg.normal_solution` | [QM/Green/Superconductivity/Eliashberg.lean](../QM/Green/Superconductivity/Eliashberg.lean) |
+| `QM.Green.Eliashberg.mass_hasFDerivAt_zero` | [QM/Green/Superconductivity/Eliashberg.lean](../QM/Green/Superconductivity/Eliashberg.lean) |
+| `QM.Green.Eliashberg.gap_hasFDerivAt_zero` | [QM/Green/Superconductivity/Eliashberg.lean](../QM/Green/Superconductivity/Eliashberg.lean) |
+| `QM.Green.Eliashberg.linearized_pairing_iff` | [QM/Green/Superconductivity/Eliashberg.lean](../QM/Green/Superconductivity/Eliashberg.lean) |
+| `QM.Green.Eliashberg.one_frequency_threshold` | [QM/Green/Superconductivity/Eliashberg.lean](../QM/Green/Superconductivity/Eliashberg.lean) |
 | `QM.Green.nambuGreen_eq_resolvent` | [QM/Green/TwoMode/Nambu.lean](../QM/Green/TwoMode/Nambu.lean) |
 | `QM.Green.nambuGreen_entries` | [QM/Green/TwoMode/Nambu.lean](../QM/Green/TwoMode/Nambu.lean) |
 | `QM.Green.nambuGreen_zero_pairing` | [QM/Green/TwoMode/Nambu.lean](../QM/Green/TwoMode/Nambu.lean) |
@@ -413,6 +425,11 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.exists_optimalDampingStep` | [QM/ManyBody/SCF/OptimalDamping.lean](../QM/ManyBody/SCF/OptimalDamping.lean) |
 | `QM.ManyBody.optimalDamping_energy_antitone` | [QM/ManyBody/SCF/OptimalDamping.lean](../QM/ManyBody/SCF/OptimalDamping.lean) |
 | `QM.ManyBody.optimalDamping_cluster_stationary` | [QM/ManyBody/SCF/OptimalDamping.lean](../QM/ManyBody/SCF/OptimalDamping.lean) |
+| `QM.ManyBody.roothaan_descent` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
+| `QM.ManyBody.roothaan_summable_sq` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
+| `QM.ManyBody.roothaan_cluster_pair` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
+| `QM.ManyBody.roothaan_parity_of_local_gradient_inequality` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
+| `QM.ManyBody.roothaan_parity_of_curve_selection` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
 | `QM.ManyBody.marshall_spin_half` | [QM/ManyBody/Lattice/Marshall.lean](../QM/ManyBody/Lattice/Marshall.lean) |
 | `QM.ManyBody.hubbard_attractive_unique` | [QM/ManyBody/Lattice/LiebAttractive.lean](../QM/ManyBody/Lattice/LiebAttractive.lean) |
 | `QM.ManyBody.phDn_hubbardHamPH` | [QM/ManyBody/Lattice/HubbardParticleHole.lean](../QM/ManyBody/Lattice/HubbardParticleHole.lean) |
@@ -466,6 +483,11 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.canonical_mp2` | [QM/ManyBody/Wavefunction/MP2.lean](../QM/ManyBody/Wavefunction/MP2.lean) |
 | `QM.Finite.groundEnergy_perturbation` | [QM/Finite/Perturbation.lean](../QM/Finite/Perturbation.lean) |
 | `QM.Finite.freeEnergy_perturbation_limits` | [QM/Finite/ThermalPerturbation.lean](../QM/Finite/ThermalPerturbation.lean) |
+| `QM.Finite.degenerate_curvature_limit` | [QM/Finite/DegeneratePerturbation.lean](../QM/Finite/DegeneratePerturbation.lean) |
+| `QM.Finite.finite_curvature_iff_scalar` | [QM/Finite/DegeneratePerturbation.lean](../QM/Finite/DegeneratePerturbation.lean) |
+| `QM.Finite.degenerate_ground_quadratic` | [QM/Finite/DegenerateGroundEnergy.lean](../QM/Finite/DegenerateGroundEnergy.lean) |
+| `QM.Finite.thermal_ground_agreement` | [QM/Finite/ThermalGroundAgreement.lean](../QM/Finite/ThermalGroundAgreement.lean) |
+| `QM.Finite.PerturbationExamples.three_ground_coefficient` | [QM/Finite/PerturbationExamples.lean](../QM/Finite/PerturbationExamples.lean) |
 | `QM.Finite.freeEnergy_coupling_derivatives` | [QM/Finite/FreeEnergyCoupling.lean](../QM/Finite/FreeEnergyCoupling.lean) |
 | `QM.ManyBody.TwoDimerCID.cid_minimum` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
 | `QM.ManyBody.TwoDimerCID.zero_hopping` | [QM/ManyBody/Wavefunction/TwoDimerCID.lean](../QM/ManyBody/Wavefunction/TwoDimerCID.lean) |
@@ -508,6 +530,8 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `QM.Dispersion.finite_fragment_london` | [QM/Dispersion/FiniteFragments.lean](../QM/Dispersion/FiniteFragments.lean) |
+| `QM.Dispersion.londonCoefficient_pos_iff` | [QM/Dispersion/FiniteFragments.lean](../QM/Dispersion/FiniteFragments.lean) |
 | `QM.Dispersion.halfSpaceLondonEnergy_eq` | [QM/Dispersion/DiluteLondon.lean](../QM/Dispersion/DiluteLondon.lean) |
 | `QM.Dispersion.DiluteDielectrics.tendsto_freeEnergyPerArea` | [QM/Dispersion/DiluteLondon.lean](../QM/Dispersion/DiluteLondon.lean) |
 | `QM.Dispersion.DielectricSpectrum.absolute_integrability` | [QM/Dispersion/ZeroTemperature.lean](../QM/Dispersion/ZeroTemperature.lean) |

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import QM.Finite.Gibbs
+import Mathlib.Analysis.Calculus.LHopital
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
@@ -244,12 +245,11 @@ theorem simpleEigenbranch_lowest (E : d → ℝ) (o : d) (W : Matrix d d ℂ)
   simp only [Complex.sub_re, Complex.ofReal_re] at hr
   linarith [hs i hio]
 
-/-- The first two derivatives of the actual lowest energy for a simple diagonal ground
-state, in an arbitrary unperturbed eigenbasis. The excited levels may coincide. -/
-theorem groundEnergy_perturbation (E : d → ℝ) (o : d) (W : Matrix d d ℂ)
+private theorem groundEnergy_branch_data (E : d → ℝ) (o : d) (W : Matrix d d ℂ)
     (hW : W.IsHermitian) (hg : ∀ i, i ≠ o → E o < E i) :
     let G := fun t : ℝ => groundEnergy (diagonal (fun i => (E i : ℂ)) + (t : ℂ) • W)
-    deriv G 0 = (W o o).re ∧ deriv (deriv G) 0 / 2 =
+    G 0 = E o ∧ ContDiffAt ℝ 1 G 0 ∧ DifferentiableAt ℝ (deriv G) 0 ∧
+      deriv G 0 = (W o o).re ∧ deriv (deriv G) 0 / 2 =
       -∑ i ∈ Finset.univ.erase o, ‖W i o‖ ^ 2 / (E i - E o) := by
   intro G
   have : Nonempty d := ⟨o⟩
@@ -300,6 +300,10 @@ theorem groundEnergy_perturbation (E : d → ℝ) (o : d) (W : Matrix d d ℂ)
     filter_upwards [eg.eventuallyEq_nhds, ce.eventually (by decide)] with t ht hc
     exact ht.deriv_eq.trans (Complex.reCLM.hasFDerivAt.comp_hasDerivAt t
       (hc.differentiableAt (by decide)).hasDerivAt).deriv
+  have cz : G 0 = E o := eg.eq_of_nhds.trans (by rw [heq.eq_of_nhds]; simp)
+  have cg := (Complex.reCLM.contDiff.contDiffAt.comp 0 ce).congr_of_eventuallyEq eg
+  have cd := (Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 hx.hasDerivAt).differentiableAt
+  refine ⟨cz, cg, cd.congr_of_eventuallyEq dg, ?_⟩
   refine ⟨dg.eq_of_nhds.trans (congrArg Complex.re hd), ?_⟩
   have hre : deriv (fun t => (deriv e t).re) 0 = (deriv (deriv e) 0).re :=
     (Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 hx.hasDerivAt).deriv
@@ -311,5 +315,42 @@ theorem groundEnergy_perturbation (E : d → ℝ) (o : d) (W : Matrix d d ℂ)
   calc
     _ = (deriv (deriv e) 0 / 2).re := by simp [div_eq_mul_inv, Complex.mul_re]
     _ = _ := congrArg Complex.re h
+
+/-- The first two derivatives of the actual lowest energy for a simple diagonal ground
+state, in an arbitrary unperturbed eigenbasis. The excited levels may coincide. -/
+theorem groundEnergy_perturbation (E : d → ℝ) (o : d) (W : Matrix d d ℂ)
+    (hW : W.IsHermitian) (hg : ∀ i, i ≠ o → E o < E i) :
+    let G := fun t : ℝ => groundEnergy (diagonal (fun i => (E i : ℂ)) + (t : ℂ) • W)
+    deriv G 0 = (W o o).re ∧ deriv (deriv G) 0 / 2 =
+      -∑ i ∈ Finset.univ.erase o, ‖W i o‖ ^ 2 / (E i - E o) :=
+  (groundEnergy_branch_data E o W hW hg).2.2.2
+
+/-- The simple-ground-state quadratic coefficient as a limit of the actual energy
+shift when the first-order diagonal element vanishes. -/
+theorem groundEnergy_quadratic_limit (E : d → ℝ) (o : d) (W : Matrix d d ℂ)
+    (hW : W.IsHermitian) (hg : ∀ i, i ≠ o → E o < E i) (hz : W o o = 0) :
+    let G := fun t : ℝ => groundEnergy (diagonal (fun i => (E i : ℂ)) + (t : ℂ) • W)
+    Tendsto (fun t => (G t - E o) / t^2) (𝓝[>] 0)
+      (𝓝 (-∑ i ∈ Finset.univ.erase o, ‖W i o‖^2 / (E i - E o))) := by
+  intro G
+  obtain ⟨h0, hc, hd, h1, h2⟩ := groundEnergy_branch_data E o W hW hg
+  change G 0 = _ at h0
+  change ContDiffAt ℝ 1 G 0 at hc
+  change DifferentiableAt ℝ (deriv G) 0 at hd
+  change deriv G 0 = _ at h1
+  change deriv (deriv G) 0 / 2 = _ at h2
+  rw [hz, Complex.zero_re] at h1
+  rw [← h2]
+  apply HasDerivAt.lhopital_zero_nhdsGT (f' := deriv G) (g' := fun t => 2*t)
+  · filter_upwards [nhdsWithin_le_nhds (hc.eventually (by decide))] with t ht
+    exact (ht.differentiableAt (by decide)).hasDerivAt.sub_const _
+  · exact .of_forall fun t => by simpa using (hasDerivAt_pow 2 t)
+  · filter_upwards [self_mem_nhdsWithin] with t ht using mul_ne_zero (by norm_num) (ne_of_gt ht)
+  · simpa [h0] using (hc.continuousAt.tendsto.sub_const (E o)).mono_left
+      (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  · simpa using ((continuous_pow 2).continuousAt (x := (0 : ℝ))).tendsto.mono_left
+      (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  · apply (hd.hasDerivAt.tendsto_slope_zero_right.div_const 2).congr
+    intro t; simp [h1, div_eq_mul_inv]; ring
 
 end QM.Finite

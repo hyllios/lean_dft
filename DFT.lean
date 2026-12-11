@@ -11,6 +11,7 @@ import DFT.Continuum.HEG.ExchangeGradient.ScreenedResponse
 import DFT.Continuum.HEG.ExchangeGradient.Yukawa
 import DFT.Continuum.HEG.KineticGradient
 import DFT.Continuum.HEG.KineticResponse
+import DFT.Continuum.HEG.KohnLuttinger
 import DFT.Continuum.HEG.Lindhard
 import DFT.Continuum.Line.GroundState.Applications.GirardeauTrace
 import DFT.Continuum.Line.GroundState.Applications.HardCoreW
@@ -567,6 +568,7 @@ import DFT.Scope.Eigenstates
 import DFT.Scope.Functionals
 import DFT.Scope.HK
 import DFT.Scope.MomentMap
+import DFT.Scope.PhotonDimer
 import DFT.Scope.Purification
 import DFT.Scope.Qubits
 import DFT.Scope.Ranges
