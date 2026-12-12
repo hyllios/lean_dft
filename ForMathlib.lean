@@ -103,11 +103,13 @@ import ForMathlib.Analysis.RadialLaplacian
 import ForMathlib.Analysis.RadialMoment
 import ForMathlib.Analysis.ShellConvolution
 import ForMathlib.Analysis.Sobolev.BesselRegularity
+import ForMathlib.Analysis.Sobolev.CompactLipschitz
 import ForMathlib.Analysis.Sobolev.ContinuousWeakGrad
 import ForMathlib.Analysis.Sobolev.CubeChamber
 import ForMathlib.Analysis.Sobolev.CubeTrace
 import ForMathlib.Analysis.Sobolev.DenseCore
 import ForMathlib.Analysis.Sobolev.Dilation
+import ForMathlib.Analysis.Sobolev.FirstDerivatives
 import ForMathlib.Analysis.Sobolev.Translation
 import ForMathlib.Analysis.Sobolev.Weak
 import ForMathlib.Analysis.Sobolev.WeakRn

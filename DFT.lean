@@ -1,5 +1,17 @@
+import DFT.Continuum.Coulomb.ConstrainedSearch
+import DFT.Continuum.Coulomb.CountableEnsemble
+import DFT.Continuum.Coulomb.DensityPairing
+import DFT.Continuum.Coulomb.EnsembleCompactness
+import DFT.Continuum.Coulomb.EnsembleEpigraph
+import DFT.Continuum.Coulomb.EnsembleRecovery
+import DFT.Continuum.Coulomb.FiniteEnsemble
+import DFT.Continuum.Coulomb.FixedDensityCompact
+import DFT.Continuum.Coulomb.FormGroundDensity
+import DFT.Continuum.Coulomb.GroundDensity
 import DFT.Continuum.Coulomb.LiebDuality
 import DFT.Continuum.Coulomb.OneElectron
+import DFT.Continuum.Coulomb.PhysicalPotential
+import DFT.Continuum.Coulomb.Wilson
 import DFT.Continuum.General.CoordinateScaling
 import DFT.Continuum.General.FromLattice
 import DFT.Continuum.General.HK
@@ -463,8 +475,8 @@ import DFT.Lattice.Bridge.FrustratedSquareCertificates
 import DFT.Lattice.Bridge.Hubbard
 import DFT.Lattice.Bridge.HubbardDimer
 import DFT.Lattice.Bridge.HubbardDimerAsymmetric
-import DFT.Lattice.Bridge.HubbardDimerResponse
 import DFT.Lattice.Bridge.HubbardDimerCertificate
+import DFT.Lattice.Bridge.HubbardDimerResponse
 import DFT.Lattice.Bridge.HubbardDimerXC
 import DFT.Lattice.Bridge.HubbardTrimerCertificate
 import DFT.Lattice.Bridge.Square
