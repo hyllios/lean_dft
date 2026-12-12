@@ -34,6 +34,9 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Lattice.KohnSham.lattice_myksoda` | [DFT/Lattice/KohnSham/RegularizedKS.lean](../DFT/Lattice/KohnSham/RegularizedKS.lean) |
 | `DFT.Lattice.KohnSham.ks_potential_generic_unique` | [DFT/Lattice/KohnSham/Uniqueness.lean](../DFT/Lattice/KohnSham/Uniqueness.lean) |
 | `DFT.Lattice.KohnSham.xcEnergy_sub_exchange_eq_acfd` | [DFT/Lattice/KohnSham/ACFD.lean](../DFT/Lattice/KohnSham/ACFD.lean) |
+| `DFT.Lattice.KohnSham.Thermal.integral_pairEnergy` | [DFT/Lattice/KohnSham/ThermalACFD.lean](../DFT/Lattice/KohnSham/ThermalACFD.lean) |
+| `DFT.Lattice.KohnSham.Thermal.correlation_nonpos` | [DFT/Lattice/KohnSham/ThermalACFD.lean](../DFT/Lattice/KohnSham/ThermalACFD.lean) |
+| `DFT.Lattice.KohnSham.Thermal.thermal_acfd` | [DFT/Lattice/KohnSham/ThermalACFD.lean](../DFT/Lattice/KohnSham/ThermalACFD.lean) |
 | `DFT.Lattice.Spin.generic_hk_spin_field` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
 | `DFT.Lattice.Spin.groundState_field_shift` | [DFT/Lattice/Spin/Field.lean](../DFT/Lattice/Spin/Field.lean) |
 | `DFT.Lattice.Spin.generic_hk_spin` | [DFT/Lattice/Spin/Resolved.lean](../DFT/Lattice/Spin/Resolved.lean) |
@@ -118,6 +121,7 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `DFT.Continuum.Coulomb.oneElectron_ground_density` | [DFT/Continuum/Coulomb/OneElectron.lean](../DFT/Continuum/Coulomb/OneElectron.lean) |
 | `DFT.Continuum.Coulomb.nuclear_density_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
 | `DFT.Continuum.Coulomb.fermionic_ground_state_nuclear_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
 | `DFT.Continuum.Coulomb.molecularTrialEnergy_nuclear` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
@@ -322,6 +326,13 @@ The declarations listed here are the main results of the repository. The [contri
 | Declaration | Source file |
 |---|---|
 | `QM.Finite.adiabatic_transition_probability` | [QM/Finite/Adiabatic.lean](../QM/Finite/Adiabatic.lean) |
+| `QM.Finite.BornOppenheimer.comparison` | [QM/Finite/BornOppenheimer.lean](../QM/Finite/BornOppenheimer.lean) |
+| `QM.Finite.BornOppenheimer.embed_isometry` | [QM/Finite/BornOppenheimer.lean](../QM/Finite/BornOppenheimer.lean) |
+| `QM.Finite.BornOppenheimer.compression` | [QM/Finite/BornOppenheimer.lean](../QM/Finite/BornOppenheimer.lean) |
+| `QM.Finite.BornOppenheimer.berry_gauge` | [QM/Finite/BornOppenheimer.lean](../QM/Finite/BornOppenheimer.lean) |
+| `QM.Finite.BornOppenheimer.born_oppenheimer` | [QM/Finite/BornOppenheimer.lean](../QM/Finite/BornOppenheimer.lean) |
+| `QM.Finite.BornOppenheimer.heavy_mass_limit` | [QM/Finite/BornOppenheimer.lean](../QM/Finite/BornOppenheimer.lean) |
+| `QM.Finite.BornOppenheimer.physical_time` | [QM/Finite/BornOppenheimer.lean](../QM/Finite/BornOppenheimer.lean) |
 
 ## Minimal coupling on a lattice and on the ring
 
@@ -392,9 +403,12 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.symmetrizedWeight_eq_coth` | [QM/Finite/FluctuationDissipation.lean](../QM/Finite/FluctuationDissipation.lean) |
 | `QM.Finite.retardedSusceptibility_eq_gapSum` | [QM/Finite/FluctuationDissipation.lean](../QM/Finite/FluctuationDissipation.lean) |
 | `QM.Finite.thermal_f_sum_rule` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
+| `QM.Finite.thermal_bogoliubov` | [QM/Finite/Bogoliubov.lean](../QM/Finite/Bogoliubov.lean) |
 | `QM.Finite.tendsto_sum_matsubaraTransform` | [QM/Finite/Matsubara.lean](../QM/Finite/Matsubara.lean) |
 | `QM.Finite.connectedBosonMode_of_commute` | [QM/Finite/BosonicCovariance.lean](../QM/Finite/BosonicCovariance.lean) |
 | `QM.Finite.hasSum_connectedBosonMode_of_commute` | [QM/Finite/BosonicCovariance.lean](../QM/Finite/BosonicCovariance.lean) |
+| `QM.Finite.tendsto_connectedBosonMode` | [QM/Finite/BosonicSum.lean](../QM/Finite/BosonicSum.lean) |
+| `QM.Finite.tendsto_density_modes` | [QM/Finite/BosonicSum.lean](../QM/Finite/BosonicSum.lean) |
 | `QM.Finite.degenerateQubit_connectedBosonMode` | [QM/Finite/BosonicCovariance.lean](../QM/Finite/BosonicCovariance.lean) |
 | `QM.Green.matsubaraTransform_eq_greenState` | [QM/Green/Matsubara.lean](../QM/Green/Matsubara.lean) |
 | `QM.Green.norm_residue_sub_recovery_le` | [QM/Green/MatsubaraSamples.lean](../QM/Green/MatsubaraSamples.lean) |
@@ -431,6 +445,28 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.roothaan_parity_of_local_gradient_inequality` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
 | `QM.ManyBody.roothaan_parity_of_curve_selection` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
 | `QM.ManyBody.marshall_spin_half` | [QM/ManyBody/Lattice/Marshall.lean](../QM/ManyBody/Lattice/Marshall.lean) |
+| `QM.ManyBody.LiebMattis.Model.marshall` | [QM/ManyBody/Lattice/GeneralSpin.lean](../QM/ManyBody/Lattice/GeneralSpin.lean) |
+| `QM.ManyBody.LiebMattis.Model.lieb_mattis` | [QM/ManyBody/Lattice/GeneralSpin.lean](../QM/ManyBody/Lattice/GeneralSpin.lean) |
+| `QM.ManyBody.LiebMattis.Model.ground_spin` | [QM/ManyBody/Lattice/GeneralSpin.lean](../QM/ManyBody/Lattice/GeneralSpin.lean) |
+| `QM.ManyBody.MerminWagner.double_commutator` | [QM/ManyBody/Lattice/SpinRotation.lean](../QM/ManyBody/Lattice/SpinRotation.lean) |
+| `QM.ManyBody.MerminWagner.rotation_bound` | [QM/ManyBody/Lattice/SpinRotation.lean](../QM/ManyBody/Lattice/SpinRotation.lean) |
+| `QM.ManyBody.MerminWagner.finite_bound` | [QM/ManyBody/Lattice/MerminWagner.lean](../QM/ManyBody/Lattice/MerminWagner.lean) |
+| `QM.ManyBody.MerminWagner.uniform_local` | [QM/ManyBody/Lattice/MerminWagner.lean](../QM/ManyBody/Lattice/MerminWagner.lean) |
+| `QM.ManyBody.MerminWagner.mermin_wagner` | [QM/ManyBody/Lattice/MerminWagner.lean](../QM/ManyBody/Lattice/MerminWagner.lean) |
+| `QM.ManyBody.Ising.spin_walls` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Ising.walls_inside` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Ising.contour` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Ising.candidate_count` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Ising.deletion` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Ising.peierls` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Ising.ordered` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Ising.spontaneous` | [QM/ManyBody/Lattice/Ising.lean](../QM/ManyBody/Lattice/Ising.lean) |
+| `QM.ManyBody.Nagaoka.projected_encode` | [QM/ManyBody/Lattice/Nagaoka.lean](../QM/ManyBody/Lattice/Nagaoka.lean) |
+| `QM.ManyBody.Nagaoka.nagaoka` | [QM/ManyBody/Lattice/Nagaoka.lean](../QM/ManyBody/Lattice/Nagaoka.lean) |
+| `QM.ManyBody.Nagaoka.ground_levels` | [QM/ManyBody/Lattice/Nagaoka.lean](../QM/ManyBody/Lattice/Nagaoka.lean) |
+| `QM.ManyBody.Nagaoka.lower_level` | [QM/ManyBody/Lattice/Nagaoka.lean](../QM/ManyBody/Lattice/Nagaoka.lean) |
+| `QM.ManyBody.Nagaoka.nagaoka_multiplet` | [QM/ManyBody/Lattice/Nagaoka.lean](../QM/ManyBody/Lattice/Nagaoka.lean) |
+| `QM.ManyBody.Nagaoka.hub_connectivity` | [QM/ManyBody/Lattice/Nagaoka.lean](../QM/ManyBody/Lattice/Nagaoka.lean) |
 | `QM.ManyBody.hubbard_attractive_unique` | [QM/ManyBody/Lattice/LiebAttractive.lean](../QM/ManyBody/Lattice/LiebAttractive.lean) |
 | `QM.ManyBody.phDn_hubbardHamPH` | [QM/ManyBody/Lattice/HubbardParticleHole.lean](../QM/ManyBody/Lattice/HubbardParticleHole.lean) |
 | `QM.ManyBody.lieb_hubbard` | [QM/ManyBody/Lattice/Lieb.lean](../QM/ManyBody/Lattice/Lieb.lean) |
@@ -457,6 +493,16 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.ringCCD_energy` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.casida_eigenspaces` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
 | `QM.ManyBody.casida_frequencies` | [QM/ManyBody/Response/RingRiccati.lean](../QM/ManyBody/Response/RingRiccati.lean) |
+| `QM.ManyBody.Thouless.second_variation` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.thouless` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.particle_hole_forms` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.particle_hole_stability` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.Minimum.stable` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.Minimum.stationary` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.sufficient_along` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.Flat.flat` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.Flat.quartic` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
+| `QM.ManyBody.Thouless.Flat.counterexample` | [QM/ManyBody/Response/Thouless.lean](../QM/ManyBody/Response/Thouless.lean) |
 | `QM.ManyBody.slaterCondon_diag` | [QM/ManyBody/Wavefunction/SlaterCondon.lean](../QM/ManyBody/Wavefunction/SlaterCondon.lean) |
 | `QM.ManyBody.slaterCondon_single` | [QM/ManyBody/Wavefunction/SlaterCondon.lean](../QM/ManyBody/Wavefunction/SlaterCondon.lean) |
 | `QM.ManyBody.slaterCondon_double` | [QM/ManyBody/Wavefunction/SlaterCondon.lean](../QM/ManyBody/Wavefunction/SlaterCondon.lean) |
@@ -532,6 +578,30 @@ The declarations listed here are the main results of the repository. The [contri
 |---|---|
 | `QM.Dispersion.finite_fragment_london` | [QM/Dispersion/FiniteFragments.lean](../QM/Dispersion/FiniteFragments.lean) |
 | `QM.Dispersion.londonCoefficient_pos_iff` | [QM/Dispersion/FiniteFragments.lean](../QM/Dispersion/FiniteFragments.lean) |
+| `QM.Dispersion.HydrogenPair.radial_variational_enclosure` | [QM/Dispersion/RadialWeakForm.lean](../QM/Dispersion/RadialWeakForm.lean) |
+| `QM.Dispersion.HydrogenPair.dipolePairRadialGap` | [QM/Dispersion/RadialKinetic.lean](../QM/Dispersion/RadialKinetic.lean) |
+| `QM.Dispersion.HydrogenPair.dipolePair_resolvent_certificate` | [QM/Dispersion/RadialKinetic.lean](../QM/Dispersion/RadialKinetic.lean) |
+| `QM.Dispersion.hydrogen_ground_energy_upper_remainder` | [QM/Dispersion/LondonRemainder.lean](../QM/Dispersion/LondonRemainder.lean) |
+| `QM.Dispersion.hydrogen_atomic_ground_energy` | [QM/Dispersion/AtomicThreshold.lean](../QM/Dispersion/AtomicThreshold.lean) |
+| `QM.Dispersion.atomic_ground_form_identity` | [QM/Dispersion/AtomicGroundForm.lean](../QM/Dispersion/AtomicGroundForm.lean) |
+| `QM.Dispersion.atomic_ground_form_unique` | [QM/Dispersion/AtomicGroundUniqueness.lean](../QM/Dispersion/AtomicGroundUniqueness.lean) |
+| `QM.Dispersion.eventually_hydrogen_molecular_complement_gap` | [QM/Dispersion/Channels/MolecularChannelGap.lean](../QM/Dispersion/Channels/MolecularChannelGap.lean) |
+| `QM.Dispersion.continuumLondon_variational` | [QM/Dispersion/Channels/ReducedResolvent.lean](../QM/Dispersion/Channels/ReducedResolvent.lean) |
+| `QM.Dispersion.eventually_hydrogen_continuum_upper` | [QM/Dispersion/Channels/ContinuumUpper.lean](../QM/Dispersion/Channels/ContinuumUpper.lean) |
+| `QM.Dispersion.hydrogen_london_asymptotic` | [QM/Dispersion/Channels/ContinuumLondon.lean](../QM/Dispersion/Channels/ContinuumLondon.lean) |
+| `QM.Dispersion.continuumLondonCoefficient_ge_trial` | [QM/Dispersion/Channels/ContinuumLondon.lean](../QM/Dispersion/Channels/ContinuumLondon.lean) |
+| `QM.Dispersion.continuumLondonCoefficient_rational_bounds` | [QM/Dispersion/Channels/LondonFluxWeak.lean](../QM/Dispersion/Channels/LondonFluxWeak.lean) |
+| `QM.Dispersion.continuumLondonCoefficient_isotropic` | [QM/Dispersion/Channels/UniformLondon.lean](../QM/Dispersion/Channels/UniformLondon.lean) |
+| `QM.Dispersion.hydrogen_london_uniform` | [QM/Dispersion/Channels/UniformLondon.lean](../QM/Dispersion/Channels/UniformLondon.lean) |
+| `QM.Dispersion.hydrogen_singlet_london_asymptotic` | [QM/Dispersion/Channels/SingletLondon.lean](../QM/Dispersion/Channels/SingletLondon.lean) |
+| `QM.Dispersion.hydrogen_singlet_london_seventh_order` | [QM/Dispersion/Channels/Response/SingletRate.lean](../QM/Dispersion/Channels/Response/SingletRate.lean) |
+| `QM.Dispersion.hydrogen_neutral_pair_form_gap` | [QM/Dispersion/Channels/NeutralPairGap.lean](../QM/Dispersion/Channels/NeutralPairGap.lean) |
+| `QM.Dispersion.hydrogen_atomic_form_gap` | [QM/Dispersion/AtomicGap.lean](../QM/Dispersion/AtomicGap.lean) |
+| `QM.Dispersion.hydrogen_ground_energy_dissociation_lower` | [QM/Dispersion/MolecularLowerBound.lean](../QM/Dispersion/MolecularLowerBound.lean) |
+| `QM.Dispersion.tendsto_hydrogen_dissociation` | [QM/Dispersion/MolecularLowerBound.lean](../QM/Dispersion/MolecularLowerBound.lean) |
+| `QM.Dispersion.hydrogen_ionic_channel_gap` | [QM/Dispersion/MolecularLowerBound.lean](../QM/Dispersion/MolecularLowerBound.lean) |
+| `QM.Dispersion.eventually_hydrogen_scaled_energy_lt` | [QM/Dispersion/MolecularUpperBound.lean](../QM/Dispersion/MolecularUpperBound.lean) |
+| `QM.Dispersion.tendsto_singlet_molecular_quotient` | [QM/Dispersion/SingletTrial.lean](../QM/Dispersion/SingletTrial.lean) |
 | `QM.Dispersion.halfSpaceLondonEnergy_eq` | [QM/Dispersion/DiluteLondon.lean](../QM/Dispersion/DiluteLondon.lean) |
 | `QM.Dispersion.DiluteDielectrics.tendsto_freeEnergyPerArea` | [QM/Dispersion/DiluteLondon.lean](../QM/Dispersion/DiluteLondon.lean) |
 | `QM.Dispersion.DielectricSpectrum.absolute_integrability` | [QM/Dispersion/ZeroTemperature.lean](../QM/Dispersion/ZeroTemperature.lean) |
@@ -639,8 +709,20 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.Torus.Square.firstShell_density` | [QM/ManyBody/Torus/Square/FilledShell.lean](../QM/ManyBody/Torus/Square/FilledShell.lean) |
 | `SchwartzMap.hardy_inequality` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
 | `SchwartzMap.hardy_inequality_partialSqOf` | [ForMathlib/Analysis/Hardy.lean](../ForMathlib/Analysis/Hardy.lean) |
+| `QM.Schrodinger.HVZ.coulomb_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
+| `QM.Schrodinger.HVZ.atomic_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
+| `QM.Schrodinger.HVZ.fermionic_atomic_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIon_trial_closed_energy` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIon_binding` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_continuous` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_collision` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_dissociation` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_two` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_lower` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_far` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_exclusion` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_bounds` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
+| `QM.Schrodinger.HVZ.hydrogenIonEnergy_equilibrium` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |
 | `QM.Schrodinger.HVZ.hvz` | [QM/Schrodinger/HVZ/Ground.lean](../QM/Schrodinger/HVZ/Ground.lean) |
 | `QM.Schrodinger.HVZ.molEnergy_eq_sInf_schwartz` | [QM/Schrodinger/HVZ/SchwartzCore.lean](../QM/Schrodinger/HVZ/SchwartzCore.lean) |
 | `QM.Schrodinger.HVZ.isSelfAdjoint_fermionicHamiltonian` | [QM/Schrodinger/HVZ/FermionicHamiltonian.lean](../QM/Schrodinger/HVZ/FermionicHamiltonian.lean) |

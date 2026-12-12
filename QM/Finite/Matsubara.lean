@@ -157,7 +157,7 @@ private lemma pole_ne {ω : ℝ} (hω : ω ≠ 0) (e : ℝ) : I * ω - (e : ℂ)
   exact hω (by simpa using congrArg Complex.im h)
 
 include hb in
-private lemma trace_combination (hK : K.IsHermitian) (β : ℝ) (A B : Matrix d d ℂ) (u v : ℂ) :
+lemma trace_combination (hK : K.IsHermitian) (β : ℝ) (A B : Matrix d d ℂ) (u v : ℂ) :
     u * trace (gibbs K β * (A * B)) + v * trace (gibbs K β * (B * A)) =
       ∑ k, ∑ l, (u * prob β E k + v * prob β E l) * (elem b A k l * elem b B l k) := by
   have ht (X Y : Matrix d d ℂ) : trace (gibbs K β * (X * Y)) =

@@ -24,6 +24,27 @@ namespace LinearPMap
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [TopologicalSpace.SeparableSpace H] {A : H →ₗ.[ℂ] H}
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
+/-- A Rayleigh lower bound on unit vectors extends homogeneously to the domain. -/
+theorem mul_norm_sq_le_of_unit {e : ℝ} (hunit : ∀ u : A.domain, ‖(u : H)‖ = 1 →
+    e ≤ (inner ℂ (u : H) (A u)).re) (x : A.domain) :
+    e * ‖(x : H)‖^2 ≤ (inner ℂ (x : H) (A x)).re := by
+  by_cases hx : (x : H) = 0
+  · have hzero : x = 0 := Subtype.ext hx
+    simp [hzero]
+  let r := ‖(x : H)‖
+  have hr : r ≠ 0 := norm_ne_zero_iff.mpr hx
+  let c : ℂ := ((r⁻¹ : ℝ) : ℂ)
+  have hc : ‖c‖ = r⁻¹ := by simp [c, r]
+  have hn : ‖((c • x : A.domain) : H)‖ = 1 := by
+    rw [Submodule.coe_smul, norm_smul, hc, inv_mul_cancel₀ hr]
+  have he := hunit (c • x) hn
+  rw [LinearPMap.map_smul, Submodule.coe_smul, inner_smul_left, inner_smul_right,
+    ← mul_assoc, mul_comm ((starRingEnd ℂ) c) c, Complex.mul_conj, Complex.re_ofReal_mul,
+    Complex.normSq_eq_norm_sq, hc] at he
+  calc _ ≤ _ := mul_le_mul_of_nonneg_right he (sq_nonneg r)
+       _ = _ := by field_simp
+
 private theorem eigen_below (hA : IsSelfAdjoint A) {s b : ℝ}
     (hs : essSpectrum hA ⊆ Set.Ici s)
     (hb : ∀ u : A.domain, ‖(u : H)‖ = 1 → b ≤ (inner ℂ (u : H) (A u)).re)
@@ -39,21 +60,7 @@ private theorem eigen_below (hA : IsSelfAdjoint A) {s b : ℝ}
   have hne : V.Nonempty := ⟨_, u, trivial, hu, rfl⟩
   have hes := (hunit u hu).trans_lt hus
   have hl (x : A.domain) : e * ‖(x : H)‖ ^ 2 ≤ (inner ℂ (x : H) (A x)).re := by
-    by_cases hx : (x : H) = 0
-    · have hzero : x = 0 := Subtype.ext hx
-      simp [hzero]
-    let r := ‖(x : H)‖
-    have hr : r ≠ 0 := norm_ne_zero_iff.mpr hx
-    let c : ℂ := ((r⁻¹ : ℝ) : ℂ)
-    have hc : ‖c‖ = r⁻¹ := by simp [c, r]
-    have hn : ‖((c • x : A.domain) : H)‖ = 1 := by
-      rw [Submodule.coe_smul, norm_smul, hc, inv_mul_cancel₀ hr]
-    have he := hunit (c • x) hn
-    rw [LinearPMap.map_smul, Submodule.coe_smul, inner_smul_left, inner_smul_right,
-      ← mul_assoc, mul_comm ((starRingEnd ℂ) c) c, Complex.mul_conj, Complex.re_ofReal_mul,
-      Complex.normSq_eq_norm_sq, hc] at he
-    calc _ ≤ _ := mul_le_mul_of_nonneg_right he (sq_nonneg r)
-         _ = _ := by field_simp
+    exact mul_norm_sq_le_of_unit hunit x
   have hi (ε : ℝ) (hε : 0 < ε) : ∃ v : A.domain, ‖(v : H)‖ = 1 ∧
       (inner ℂ (v : H) (A v)).re < e + ε := by
     obtain ⟨_, ⟨v, _, hn, rfl⟩, hlt⟩ := exists_lt_of_csInf_lt hne (lt_add_of_pos_right e hε)

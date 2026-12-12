@@ -26,12 +26,13 @@ namespace QM.Schrodinger.HVZ
 
 variable {d : ℕ}
 
-private def multiplier {m : Space d → ℂ} (hm : MemLp m ⊤ volume) :
+/-- Multiplication of an L² wavefunction by an essentially bounded symbol. -/
+def boundedMultiplier {m : Space d → ℂ} (hm : MemLp m ⊤ volume) :
     SpaceDHilbertSpace d →L[ℂ] SpaceDHilbertSpace d :=
   (ContinuousLinearMap.mul ℂ ℂ).holderL volume ⊤ 2 2 (hm.toLp m)
 
-private lemma multiplier_ae {m : Space d → ℂ} (hm : MemLp m ⊤ volume) (u : SpaceDHilbertSpace d) :
-    ⇑(multiplier hm u) =ᵐ[volume] fun x => m x * u x := by
+lemma boundedMultiplier_ae {m : Space d → ℂ} (hm : MemLp m ⊤ volume) (u : SpaceDHilbertSpace d) :
+    ⇑(boundedMultiplier hm u) =ᵐ[volume] fun x => m x * u x := by
   filter_upwards [(ContinuousLinearMap.mul ℂ ℂ).coeFn_holder (r := 2) (hm.toLp m) u,
     hm.coeFn_toLp] with x hx he
   exact hx.trans (by simp [he])
@@ -42,11 +43,11 @@ private lemma ind_mem {s : Set (Space d)} (hs : MeasurableSet s) :
 
 /-- Cut an L² vector down to a measurable region. -/
 def regionCut {s : Set (Space d)} (hs : MeasurableSet s) :
-    SpaceDHilbertSpace d →L[ℂ] SpaceDHilbertSpace d := multiplier (ind_mem hs)
+    SpaceDHilbertSpace d →L[ℂ] SpaceDHilbertSpace d := boundedMultiplier (ind_mem hs)
 
 lemma regionCut_ae {s : Set (Space d)} (hs : MeasurableSet s) (u : SpaceDHilbertSpace d) :
     ⇑(regionCut hs u) =ᵐ[volume] s.indicator ⇑u := by
-  filter_upwards [multiplier_ae (ind_mem hs) u] with x hx
+  filter_upwards [boundedMultiplier_ae (ind_mem hs) u] with x hx
   exact hx.trans (by by_cases h : x ∈ s <;> simp [h])
 
 lemma norm_regionCut_le {s : Set (Space d)} (hs : MeasurableSet s) (u : SpaceDHilbertSpace d) :
@@ -64,7 +65,7 @@ lemma norm_regionCut_sq {s : Set (Space d)} (hs : MeasurableSet s) (u : SpaceDHi
   rw [hx]; by_cases h : x ∈ s <;> simp [h]
 
 private def smoothL (d : ℕ) : SpaceDHilbertSpace d →L[ℂ] SpaceDHilbertSpace d :=
-  (fourierUnitary d).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L multiplier mem_besselInv
+  (fourierUnitary d).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L boundedMultiplier mem_besselInv
 
 private lemma smoothL_schwartz (g : 𝓢(Space d, ℂ)) :
     smoothL d (schwartzIncl volume g) = schwartzIncl volume (formSmooth g) := by
@@ -73,17 +74,17 @@ private lemma smoothL_schwartz (g : 𝓢(Space d, ℂ)) :
   rw [LinearIsometryEquiv.apply_symm_apply, fourierUnitary_apply, schwartzIncl_fourier_eq,
     formSmooth_apply, FourierInvPair.fourier_fourierInv_eq]
   apply Lp.ext
-  filter_upwards [multiplier_ae mem_besselInv (schwartzIncl volume g), schwartzIncl_coe_ae g,
+  filter_upwards [boundedMultiplier_ae mem_besselInv (schwartzIncl volume g), schwartzIncl_coe_ae g,
     schwartzIncl_coe_ae (smulLeftCLM ℂ besselInv g)] with ξ h₁ h₂ h₃
   exact h₁.trans (by rw [h₂, h₃, smulLeftCLM_apply_apply besselInv_temperate, smul_eq_mul])
 
 private lemma smoothL_injective : Function.Injective (smoothL d) := by
   intro a b h
-  have he : multiplier mem_besselInv a = multiplier mem_besselInv b :=
+  have he : boundedMultiplier mem_besselInv a = boundedMultiplier mem_besselInv b :=
     (fourierUnitary d).symm.injective h
   apply Lp.ext
-  filter_upwards [SpaceDHilbertSpace.ext_iff.mp he, multiplier_ae mem_besselInv a,
-    multiplier_ae mem_besselInv b] with ξ h₀ h₁ h₂
+  filter_upwards [SpaceDHilbertSpace.ext_iff.mp he, boundedMultiplier_ae mem_besselInv a,
+    boundedMultiplier_ae mem_besselInv b] with ξ h₀ h₁ h₂
   rw [h₁, h₂] at h₀
   exact mul_left_cancel₀ (norm_ne_zero_iff.mp (by rw [besselInv_norm]; positivity)) h₀
 
@@ -96,7 +97,7 @@ private lemma smoothL_mem (b : SpaceDHilbertSpace d) :
     change fourierUnitary d ((fourierUnitary d).symm _) = _
     rw [LinearIsometryEquiv.apply_symm_apply]
     apply Lp.ext
-    filter_upwards [multiplier_ae mem_besselInv b,
+    filter_upwards [boundedMultiplier_ae mem_besselInv b,
       Lp.coeFn_lpSMul (r := 2) (mem_besselInv.toLp _) b,
       (mem_besselInv (d := d)).coeFn_toLp] with x hx hy hz
     exact hx.trans (by rw [hy, Pi.smul_apply', hz, smul_eq_mul])
@@ -173,12 +174,12 @@ private lemma symbol_mem {m : Space d → ℂ} (hm : Measurable m) (n : ℕ) :
 
 /-- Multiplication on L² by a measurable symbol cut off where its norm exceeds n. -/
 def cutoffMultiplier {m : Space d → ℂ} (hm : Measurable m) (n : ℕ) :
-    SpaceDHilbertSpace d →L[ℂ] SpaceDHilbertSpace d := multiplier (symbol_mem hm n)
+    SpaceDHilbertSpace d →L[ℂ] SpaceDHilbertSpace d := boundedMultiplier (symbol_mem hm n)
 
 private lemma cutoffMultiplier_ae {m : Space d → ℂ} (hm : Measurable m) (n : ℕ)
     (u : SpaceDHilbertSpace d) :
     ⇑(cutoffMultiplier hm n u) =ᵐ[volume] (symbolSet m n).indicator (fun x => m x * u x) := by
-  filter_upwards [multiplier_ae (symbol_mem hm n) u] with x hx
+  filter_upwards [boundedMultiplier_ae (symbol_mem hm n) u] with x hx
   exact hx.trans (by by_cases h : x ∈ symbolSet m n <;> simp [h])
 
 private lemma eventually_symbolSet (m : Space d → ℂ) (x : Space d) :
@@ -235,12 +236,12 @@ theorem formSource_integral {u : SpaceDHilbertSpace d} (hu : u ∈ SobolevSubmod
     Integrable (fun ξ => ‖f ξ‖ ^ 2) ∧
       (∫ ξ, ‖f ξ‖ ^ 2) = ‖u‖ ^ 2 + ((2 * Real.pi) ^ 2)⁻¹ * (2 * formKinetic hu) := by
   obtain ⟨b, hb, he⟩ := exists_source hu
-  have hf : fourierUnitary d u = multiplier mem_besselInv b := by
+  have hf : fourierUnitary d u = boundedMultiplier mem_besselInv b := by
     rw [← hb]; exact (fourierUnitary d).apply_symm_apply _
   have hae : (fun ξ => ‖(besselInv ξ)⁻¹ * fourierUnitary d u ξ‖ ^ 2) =ᵐ[volume]
       (fun ξ => ‖b ξ‖ ^ 2) := by
     rw [hf]
-    filter_upwards [multiplier_ae mem_besselInv b] with ξ h
+    filter_upwards [boundedMultiplier_ae mem_besselInv b] with ξ h
     rw [h, inv_mul_cancel_left₀ (besselInv_ne ξ)]
   exact ⟨((Lp.memLp b).norm.integrable_sq).congr hae.symm,
     (integral_congr_ae hae).trans ((norm_sq_eq_integral b).symm.trans he)⟩
@@ -255,7 +256,7 @@ theorem mem_form_of_memLp_source (u : SpaceDHilbertSpace d)
     change fourierUnitary d ((fourierUnitary d).symm _) = _
     rw [LinearIsometryEquiv.apply_symm_apply]
     apply Lp.ext
-    filter_upwards [multiplier_ae mem_besselInv b, h.coeFn_toLp] with ξ hx hy
+    filter_upwards [boundedMultiplier_ae mem_besselInv b, h.coeFn_toLp] with ξ hx hy
     exact hx.trans (by rw [show b ξ = _ from hy, mul_inv_cancel_left₀ (besselInv_ne ξ)])
   exact he ▸ smoothL_mem b
 
@@ -267,7 +268,7 @@ private lemma low_fourier (R : ℝ) (b : SpaceDHilbertSpace d) :
       (Metric.closedBall 0 R).indicator ⇑b ξ := by
   change ⇑(fourierUnitary d ((fourierUnitary d).symm _)) =ᵐ[volume] _
   rw [LinearIsometryEquiv.apply_symm_apply]
-  filter_upwards [multiplier_ae mem_besselInv (regionCut
+  filter_upwards [boundedMultiplier_ae mem_besselInv (regionCut
     (s := Metric.closedBall 0 R) Metric.isClosed_closedBall.measurableSet b),
     regionCut_ae (s := Metric.closedBall 0 R) Metric.isClosed_closedBall.measurableSet b]
     with ξ hx hy
@@ -278,8 +279,8 @@ private lemma low_error {R : ℝ} (hR : 0 < R) (b : SpaceDHilbertSpace d) :
   rw [← (fourierUnitary d).norm_map, map_sub]
   apply Lp.norm_le_mul_norm_of_ae_le_mul
   filter_upwards [Lp.coeFn_sub (fourierUnitary d (smoothL d b)) (fourierUnitary d (low d R b)),
-    low_fourier R b, multiplier_ae mem_besselInv b] with ξ h hx hy
-  have he : fourierUnitary d (smoothL d b) = multiplier mem_besselInv b :=
+    low_fourier R b, boundedMultiplier_ae mem_besselInv b] with ξ h hx hy
+  have he : fourierUnitary d (smoothL d b) = boundedMultiplier mem_besselInv b :=
     (fourierUnitary d).apply_symm_apply _
   rw [h, Pi.sub_apply, he, hy, hx]
   by_cases hb : ξ ∈ Metric.closedBall 0 R

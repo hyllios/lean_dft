@@ -337,7 +337,7 @@ theorem adiabatic {H P : ℝ → E →L[ℂ] E} {Ev : ℝ → ℝ} (hH : ContDif
 omit [CompleteSpace E] [FiniteDimensional ℂ E] in
 /-- Changing from physical time `t` to path parameter `s = t/T` gives the propagator
 with adiabatic parameter `1/T`. -/
-private theorem rescale_propagator {H V : ℝ → E →L[ℂ] E} {T : ℝ} (hT : 0 < T)
+theorem rescale_propagator {H V : ℝ → E →L[ℂ] E} {T : ℝ} (hT : 0 < T)
     (hV0 : V 0 = 1) (hV : ∀ t ∈ Icc 0 T,
       HasDerivWithinAt V (((-I) • H (t / T)) * V t) (Icc 0 T) t) :
     IsPropagator H T⁻¹ (fun s => V (T * s)) := by

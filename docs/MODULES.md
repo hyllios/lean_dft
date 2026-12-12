@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-173 modules, 31996 lines.
+177 modules, 32752 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -34,6 +34,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.BesselBootstrap` | 390 | Bootstrap for convolution equations with integrable singular kernels |
 | `ForMathlib.Analysis.BesselKernel` | 832 | The Bessel kernel of `-½Δ + λ` |
 | `ForMathlib.Analysis.Hardy` | 533 | Hardy's inequality |
+| `ForMathlib.Analysis.HydrogenLower` | 253 | Sharp one-centre Coulomb form bound in three selected coordinates |
 | `ForMathlib.Analysis.LaplacianCalculus` | 322 | Calculus rules for the Laplacian |
 | `ForMathlib.Analysis.LocalCompact` | 196 | Convolution with an integrable kernel, then localisation, is compact |
 | `ForMathlib.Analysis.NewtonPotential` | 256 | Newton’s radial potential and the loss from smearing a point charge |
@@ -185,11 +186,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.Sobolev.BesselRegularity` | 167 | Regularity from a Bessel-potential representation |
-| `ForMathlib.Analysis.Sobolev.ContinuousWeakGrad` | 166 | A continuous function with a continuous weak derivative is `C¹` |
+| `ForMathlib.Analysis.Sobolev.CompactLipschitz` | 134 | Compactly supported Lipschitz functions in the Fourier Sobolev space |
+| `ForMathlib.Analysis.Sobolev.ContinuousWeakGrad` | 201 | A continuous function with a continuous weak derivative is `C¹` |
 | `ForMathlib.Analysis.Sobolev.CubeChamber` | 68 | Coordinate sections of finite ordering chambers |
 | `ForMathlib.Analysis.Sobolev.CubeTrace` | 189 | Traces of coordinate primitives on the unit cube |
 | `ForMathlib.Analysis.Sobolev.DenseCore` | 88 | Hilbert-valued Sobolev embedding on a dense form core in three dimensions |
 | `ForMathlib.Analysis.Sobolev.Dilation` | 100 | Dilations of square-integrable functions and their weak derivatives |
+| `ForMathlib.Analysis.Sobolev.FirstDerivatives` | 64 | First-order Sobolev membership from the distributional derivatives |
 | `ForMathlib.Analysis.Sobolev.Translation` | 203 | Weak directional derivatives and translations in L² |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
 | `ForMathlib.Analysis.Sobolev.WeakRn` | 711 | Weak solutions of `(-½Δ + λ) u = f` on `ℝⁿ` (K3.3, abstract part) |
@@ -300,6 +303,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts` | 147 | Integration by parts for an integral primitive and a differentiable Hilbert curve |
 
+### `ForMathlib/MeasureTheory/L2/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.MeasureTheory.L2.ProductProjection` | 270 | One-factor projections in a product L² space |
+
 ### `ForMathlib/Order/`
 
 | Module | Lines | Content |
@@ -332,7 +341,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-359 modules, 89539 lines.
+440 modules, 106084 lines.
 
 ### `QM/`
 
@@ -372,29 +381,109 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.Dispersion.AtomicGap` | 157 | A uniform gap above the hydrogen 1s orbital |
+| `QM.Dispersion.AtomicGroundForm` | 117 | First-order ground-state equations on the full atomic form domain |
+| `QM.Dispersion.AtomicGroundUniqueness` | 138 | Uniqueness of the hydrogenic form minimizer |
+| `QM.Dispersion.AtomicThreshold` | 70 | The atomic threshold in the neutral hydrogen channel |
+| `QM.Dispersion.CorrelatedAtomic` | 89 | Mixed shifted atomic energy of the correlated hydrogen trial |
+| `QM.Dispersion.CorrelatedPotential` | 401 | Potential energy of the correlated hydrogen trial |
+| `QM.Dispersion.CorrelatedTrialEnergy` | 262 | Rayleigh quotient of the localized correlated hydrogen trial |
+| `QM.Dispersion.CoulombMultipole` | 104 | The dipole term of the neutral Coulomb interaction |
+| `QM.Dispersion.CoulombShell` | 240 | Exterior Coulomb shell averages |
 | `QM.Dispersion.DielectricInterface` | 124 | Retarded reflection at a planar vacuum–dielectric interface |
 | `QM.Dispersion.DiluteLondon` | 261 | Dilute dielectric limit and the integrated London potential |
+| `QM.Dispersion.DipoleFormDomain` | 214 | Spatial form estimates for the localized hydrogen dipole orbital |
 | `QM.Dispersion.FermiDisk` | 102 | Stern response from the occupied Fermi disk |
 | `QM.Dispersion.FiniteFragments` | 158 | London dispersion for two finite fragments |
 | `QM.Dispersion.FluidPressure` | 321 | Repulsive Lifshitz pressure across a dielectric fluid |
 | `QM.Dispersion.GrapheneReflection` | 533 | Nonretarded reflection for neutral graphene and metallic sheets |
 | `QM.Dispersion.Hamaker` | 136 | Nonretarded Hamaker law for dielectric half-spaces |
+| `QM.Dispersion.HydrogenDipole` | 186 | Spatial dipole matrix elements of the hydrogen pair |
+| `QM.Dispersion.HydrogenInteraction` | 267 | Off-diagonal Coulomb interaction of the correlated hydrogen trial |
+| `QM.Dispersion.HydrogenLocalization` | 385 | Localization of hydrogen 1s orbitals |
+| `QM.Dispersion.HydrogenPair` | 381 | A radial variational certificate for the hydrogen pair |
+| `QM.Dispersion.HydrogenProduct` | 145 | Molecular energy of the localized hydrogen product |
 | `QM.Dispersion.IdealMirror` | 195 | Ideal-mirror normalization of the retarded Lifshitz energy |
 | `QM.Dispersion.London` | 108 | Pairwise London dispersion between parallel wires and sheets |
+| `QM.Dispersion.LondonRemainder` | 105 | Seventh-order remainder for the hydrogen variational upper bound |
 | `QM.Dispersion.MetallicSheet` | 193 | Coupled plasmons in two metallic sheets |
 | `QM.Dispersion.MetallicWire` | 197 | Dispersion energy of two identical metallic wires |
 | `QM.Dispersion.MixedSheet` | 472 | Logarithmic dispersion energy for a metal facing neutral graphene |
+| `QM.Dispersion.MolecularCoordinates` | 125 | The hydrogen pair in molecular Hamiltonian coordinates |
+| `QM.Dispersion.MolecularLowerBound` | 277 | Dissociation threshold for neutral molecular hydrogen |
+| `QM.Dispersion.MolecularUpperBound` | 163 | Variational upper bound for the neutral two-electron molecule |
+| `QM.Dispersion.RadialKinetic` | 466 | Dirichlet energy of the hydrogen dipole trial |
+| `QM.Dispersion.RadialWeakForm` | 316 | Weak residual for the hydrogen dipole trial |
 | `QM.Dispersion.RetardedMatsubara` | 236 | Retarded Matsubara free energy of dielectric half-spaces |
 | `QM.Dispersion.SheetResponse` | 105 | Imaginary-frequency response of two hydrodynamic sheets |
+| `QM.Dispersion.SingletRegularity` | 117 | Regularity of the singlet in laboratory coordinates |
+| `QM.Dispersion.SingletTrial` | 211 | Exchange-symmetric hydrogen trial |
+| `QM.Dispersion.SpatialDipoleEnergy` | 450 | Spatial reduction of the localized dipole energy |
 | `QM.Dispersion.SternSheet` | 254 | Metallic-sheet dispersion from the two-dimensional Stern response |
 | `QM.Dispersion.ZeroTemperature` | 275 | Zero-temperature limit for dielectric half-spaces |
+
+### `QM/Dispersion/Channels/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Dispersion.Channels.AngularFlux` | 213 | Tangential flux of a dipole angular factor |
+| `QM.Dispersion.Channels.ChannelTranslation` | 97 | Translation of the ionic and neutral channel estimates |
+| `QM.Dispersion.Channels.CompactInteraction` | 102 | The interatomic multiplier on a fixed compact trial |
+| `QM.Dispersion.Channels.ContinuumLondon` | 109 | Continuum London law for two neutral hydrogen atoms |
+| `QM.Dispersion.Channels.ContinuumUpper` | 96 | Sharp continuum London upper bound |
+| `QM.Dispersion.Channels.CoulombMoments` | 173 | Uniform square-Coulomb moments of the two-atom density |
+| `QM.Dispersion.Channels.DipoleSource` | 135 | The dipole source of the decoupled continuum operator |
+| `QM.Dispersion.Channels.DualCertificate` | 68 | Dual bounds for the physical hydrogen London coefficient |
+| `QM.Dispersion.Channels.ExchangeMoments` | 272 | Weighted bounds for exchange between neutral assignments |
+| `QM.Dispersion.Channels.FluxIntegration` | 303 | Weak divergence for an angular flux at a Coulomb centre |
+| `QM.Dispersion.Channels.FluxNorm` | 73 | Angularly averaged norm of the hydrogen dipole certificate |
+| `QM.Dispersion.Channels.IndependentGround` | 157 | The independent product ground state |
+| `QM.Dispersion.Channels.IndependentOperator` | 109 | The independent hydrogen-pair Hamiltonian |
+| `QM.Dispersion.Channels.InteractionLimits` | 95 | Strong and diagonal limits of the physical interaction |
+| `QM.Dispersion.Channels.InteractionVector` | 119 | Dipole expansion in the electronic Hilbert space |
+| `QM.Dispersion.Channels.LondonFlux` | 85 | The angular certificate in the physical two-electron space |
+| `QM.Dispersion.Channels.LondonFluxWeak` | 441 | Weak source equation for the polynomial London flux |
+| `QM.Dispersion.Channels.MolecularChannelGap` | 186 | Molecular gap outside the two neutral channels |
+| `QM.Dispersion.Channels.MolecularGraph` | 146 | Translating the independent graph into the physical molecule |
+| `QM.Dispersion.Channels.MolecularIsotropy` | 100 | Rotational invariance of the two-proton variational energy |
+| `QM.Dispersion.Channels.NeutralPairCoordinates` | 195 | The independent-atom gap in molecular coordinates |
+| `QM.Dispersion.Channels.NeutralPairGap` | 93 | Gap above the neutral pair of independent hydrogen atoms |
+| `QM.Dispersion.Channels.NeutralWindow` | 102 | The localized neutral product in atomic coordinates |
+| `QM.Dispersion.Channels.PairFactorization` | 202 | First-order form of the independent hydrogen-pair energy |
+| `QM.Dispersion.Channels.ParityComparison` | 152 | Molecular form comparison using even and odd trial states |
+| `QM.Dispersion.Channels.ParityTrial` | 104 | Even and odd neutral-channel trials |
+| `QM.Dispersion.Channels.ReducedResolvent` | 145 | The continuum dipole resolvent matrix element |
+| `QM.Dispersion.Channels.ResponseCore` | 72 | Compact approximants to the continuum response |
+| `QM.Dispersion.Channels.ResponseResidual` | 70 | Error bound from the continuum response residual |
+| `QM.Dispersion.Channels.ResponseTrial` | 171 | A molecular trial from a compact response approximant |
+| `QM.Dispersion.Channels.ResponseTrialRate` | 199 | Quantitative energy error for compact response trials |
+| `QM.Dispersion.Channels.SingletLondon` | 95 | London law in the hydrogen spin-singlet sector |
+| `QM.Dispersion.Channels.SlaterPolar` | 118 | Polar probability law for the independent hydrogen pair |
+| `QM.Dispersion.Channels.SpatialFluxNorm` | 194 | Configuration-space norm of the London flux |
+| `QM.Dispersion.Channels.TrialComplement` | 119 | Uniform molecular gap perpendicular to the graph trials |
+| `QM.Dispersion.Channels.TrialMoments` | 154 | Uniform exchange moments for the graph trial |
+| `QM.Dispersion.Channels.TwoStateComparison` | 88 | Lower comparison with a pair of approximate eigenvectors |
+| `QM.Dispersion.Channels.UncutInteraction` | 181 | The interatomic interaction on the uncut ground product |
+| `QM.Dispersion.Channels.UniformLondon` | 38 | Axis-independent London law in the continuum |
+| `QM.Dispersion.Channels.WindowOverlap` | 79 | Hilbert-space representation of the neutral-channel penalty |
+
+### `QM/Dispersion/Channels/Response/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Dispersion.Channels.Response.Localization` | 315 | Finite-radius localization of the hydrogen response |
+| `QM.Dispersion.Channels.Response.Parity` | 199 | Finite-separation estimates for both exchange parities |
+| `QM.Dispersion.Channels.Response.SingletRate` | 89 | Seventh-order remainder for the hydrogen singlet ground energy |
 
 ### `QM/Finite/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Finite.Adiabatic` | 380 | The adiabatic theorem |
+| `QM.Finite.Bogoliubov` | 183 | Thermal Bogoliubov inequality |
+| `QM.Finite.BornOppenheimer` | 466 | Coupled Born–Oppenheimer dynamics on a finite nuclear lattice |
 | `QM.Finite.BosonicCovariance` | 98 | Static Matsubara covariance of a conserved observable |
+| `QM.Finite.BosonicSum` | 194 | Bosonic Matsubara inversion with static transitions |
 | `QM.Finite.ConicalIntersection` | 140 | A real two-level conical intersection |
 | `QM.Finite.DegenerateGroundEnergy` | 247 | Lowest energy near a degenerate ground space |
 | `QM.Finite.DegeneratePerturbation` | 267 | Degenerate ground states in thermal perturbation theory |
@@ -646,17 +735,23 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.FluxPhaseReflection` | 147 | Spatial reflection of a bipartite many-body state |
 | `QM.ManyBody.Lattice.FluxPhaseSquareTorus` | 321 | Canonical winding and plaquette flux in an even square torus |
 | `QM.ManyBody.Lattice.FluxPhaseTorus` | 127 | Minimizers under perpendicular reflections |
+| `QM.ManyBody.Lattice.GeneralSpin` | 248 | General-spin Marshall and Lieb–Mattis theorems |
 | `QM.ManyBody.Lattice.Heisenberg` | 120 | The antiferromagnetic spin-half Hamiltonian |
 | `QM.ManyBody.Lattice.Hubbard` | 730 | The spin-1/2 Hubbard model on a finite lattice |
 | `QM.ManyBody.Lattice.HubbardParticleHole` | 421 | Partial particle–hole transformation for the Hubbard model |
 | `QM.ManyBody.Lattice.HubbardSector` | 624 | Sector submatrices and matrix-space representation of the Hubbard model |
+| `QM.ManyBody.Lattice.Ising` | 578 | Square lattice Ising domain walls |
 | `QM.ManyBody.Lattice.Lieb` | 870 | Lieb's theorem for the half-filled Hubbard model |
 | `QM.ManyBody.Lattice.LiebAttractive` | 713 | Lieb's theorem for the attractive Hubbard model |
+| `QM.ManyBody.Lattice.LiebMattis` | 316 | Lieb–Mattis ordering for bipartite spin systems |
 | `QM.ManyBody.Lattice.LiebReflection` | 549 | Spin-space reflection positivity for the attractive Hubbard model |
 | `QM.ManyBody.Lattice.LiebSpin` | 500 | Singly occupied states and Lieb's reference states |
 | `QM.ManyBody.Lattice.Marshall` | 111 | Marshall sign rule for the bipartite spin-half Heisenberg antiferromagnet |
 | `QM.ManyBody.Lattice.MarshallGround` | 185 | Real ground vectors of sign-transformed Hamiltonians |
+| `QM.ManyBody.Lattice.MerminWagner` | 335 | Absence of spontaneous magnetization in one and two dimensions |
+| `QM.ManyBody.Lattice.Nagaoka` | 477 | Nagaoka ferromagnetism in the one-hole projected Hubbard model |
 | `QM.ManyBody.Lattice.SpinExchange` | 102 | Spin exchanges at fixed magnetization |
+| `QM.ManyBody.Lattice.SpinRotation` | 200 | Inhomogeneous rotations of a quantum Heisenberg magnet |
 
 ### `QM/ManyBody/Localization/`
 
@@ -671,6 +766,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Response.RingRiccati` | 472 | Stable random-phase approximation, ring coupled cluster, and Casida’s equation |
+| `QM.ManyBody.Response.Thouless` | 519 | Thouless stability of a Hartree–Fock determinant |
 
 ### `QM/ManyBody/SCF/`
 
@@ -789,7 +885,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.FermionicCore` | 126 | Antisymmetric Schwartz functions in the molecular operator domain |
 | `QM.Schrodinger.HVZ.FermionicEnergy` | 154 | Variational energy in the spinless fermionic sector |
 | `QM.Schrodinger.HVZ.FermionicFiber` | 74 | Removing one electron in the fermionic quadratic form |
-| `QM.Schrodinger.HVZ.FermionicFormBound` | 167 | The fermionic variational bound on the molecular form domain |
+| `QM.Schrodinger.HVZ.FermionicFormBound` | 227 | The fermionic variational bound on the molecular form domain |
 | `QM.Schrodinger.HVZ.FermionicFormDomain` | 139 | Strong approximation on the fermionic molecular form domain |
 | `QM.Schrodinger.HVZ.FermionicHamiltonian` | 133 | The molecular Hamiltonian on the fermionic Hilbert space |
 | `QM.Schrodinger.HVZ.FermionicLower` | 91 | Lower HVZ inclusion in the antisymmetric sector |
@@ -799,20 +895,24 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.FermionicThreshold` | 92 | Fermionic ground states below ionization |
 | `QM.Schrodinger.HVZ.FermionicUpper` | 127 | The fermionic HVZ theorem |
 | `QM.Schrodinger.HVZ.Form` | 276 | The quadratic form on Schwartz functions and the IMS localisation formula (H2) |
-| `QM.Schrodinger.HVZ.FormRellich` | 454 | Local compactness of molecular form-domain states |
+| `QM.Schrodinger.HVZ.FormRellich` | 455 | Local compactness of molecular form-domain states |
 | `QM.Schrodinger.HVZ.Ground` | 92 | The HVZ theorem, Zhislin's theorem and ground states of molecules (F3, H6, H7) |
-| `QM.Schrodinger.HVZ.HydrogenIon` | 430 | Hydrogen molecular ion at two bohr |
-| `QM.Schrodinger.HVZ.HydrogenIonDomain` | 261 | Weak Laplacian of a translated Slater orbital |
+| `QM.Schrodinger.HVZ.HydrogenIon` | 444 | Hydrogen molecular ion at two bohr |
+| `QM.Schrodinger.HVZ.HydrogenIonBarta` | 471 | Two-centre Coulomb lower bounds |
+| `QM.Schrodinger.HVZ.HydrogenIonCurve` | 290 | Equilibrium of the hydrogen molecular ion |
+| `QM.Schrodinger.HVZ.HydrogenIonDomain` | 293 | Weak Laplacian of a translated Slater orbital |
+| `QM.Schrodinger.HVZ.LipschitzForm` | 55 | Compactly supported Lipschitz tests for molecular H¹ wavefunctions |
 | `QM.Schrodinger.HVZ.Local` | 244 | Local compactness in the domain of the kinetic energy (H4) |
 | `QM.Schrodinger.HVZ.Lower` | 332 | The variational HVZ lower bound (H3) |
-| `QM.Schrodinger.HVZ.MinMaxEigen` | 156 | Successive eigenvalues below a Weyl threshold |
-| `QM.Schrodinger.HVZ.MinMaxShift` | 73 | Rank-one shifts in the variational principle |
+| `QM.Schrodinger.HVZ.MinMaxEigen` | 163 | Successive eigenvalues below a Weyl threshold |
+| `QM.Schrodinger.HVZ.MinMaxShift` | 106 | Rank-one shifts in the variational principle |
 | `QM.Schrodinger.HVZ.MinMaxWeyl` | 83 | Finite-dimensional trials at a Weyl threshold |
 | `QM.Schrodinger.HVZ.MolecularMinMax` | 139 | Molecular min–max levels |
 | `QM.Schrodinger.HVZ.Partition` | 550 | The geometric partition of unity and the variational HVZ lower bound (H3) |
-| `QM.Schrodinger.HVZ.SchwartzCore` | 76 | Molecular ground energy on the Schwartz core |
+| `QM.Schrodinger.HVZ.SchwartzCore` | 85 | Molecular ground energy on the Schwartz core |
 | `QM.Schrodinger.HVZ.Split` | 229 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
 | `QM.Schrodinger.HVZ.Upper` | 530 | The HVZ theorem, upper inclusion (F2) |
+| `QM.Schrodinger.HVZ.Virial` | 418 | Atomic virial theorem by finite dilations |
 | `QM.Schrodinger.HVZ.WavePackets` | 592 | Compact approximate eigenvectors and escaping electron wave packets |
 | `QM.Schrodinger.HVZ.Zhislin` | 387 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.HVZ.ZhislinTrial` | 766 | Separated-electron trial functions for Zhislin’s inequality |
@@ -845,7 +945,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-589 modules, 118572 lines.
+591 modules, 119133 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -862,8 +962,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Coulomb.FormGroundDensity` | 143 | The pure-state molecular ground-density equality on H¹ |
 | `DFT.Continuum.Coulomb.GroundDensity` | 213 | Molecular constrained search at a bound fermionic ground density |
 | `DFT.Continuum.Coulomb.LiebDuality` | 209 | Molecular ensemble Lieb duality |
+| `DFT.Continuum.Coulomb.OneElectron` | 226 | Wilson reconstruction for bound one-electron molecules |
 | `DFT.Continuum.Coulomb.PhysicalPotential` | 192 | Physical potentials on the molecular form domain |
-| `DFT.Continuum.Coulomb.Wilson` | 205 | Wilson's argument: the potential from a Coulombic density |
+| `DFT.Continuum.Coulomb.Wilson` | 357 | Wilson's argument: the potential from a Coulombic density |
 
 ### `DFT/Continuum/General/`
 
@@ -1634,6 +1735,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.ShamSchluter` | 135 | Lattice Sham–Schlüter equation |
 | `DFT.Lattice.KohnSham.SpinScaling` | 102 | Spin scaling of lattice exchange |
 | `DFT.Lattice.KohnSham.StaticResponse` | 78 | Static density response of a lattice Kohn–Sham branch |
+| `DFT.Lattice.KohnSham.ThermalACFD` | 183 | Thermal adiabatic connection at fixed lattice density |
 | `DFT.Lattice.KohnSham.Uniqueness` | 47 | Generic uniqueness of the Kohn–Sham potential |
 
 ### `DFT/Lattice/PathSum/`
@@ -1726,4 +1828,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 240107 lines of Lean.
+Total: 257969 lines of Lean.

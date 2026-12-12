@@ -73,4 +73,13 @@ theorem molEnergy_eq_sInf_schwartz (N : ℕ) : molEnergy N R Z =
     obtain ⟨f, hf, hfb⟩ := exists_schwartz_form_lt R Z N hb
     exact ⟨_, ⟨f, hf, rfl⟩, hfb⟩
 
+/-- A lower bound for all normalized Schwartz orbitals bounds the closed
+molecular ground energy from below. -/
+theorem le_molEnergy_of_schwartz (N : ℕ) {b : ℝ}
+    (h : ∀ f : 𝓢(Space (N * 3), ℂ), (∫ x, ‖f x‖ ^ 2) = 1 →
+      b ≤ kinForm f + potForm (molecule N R Z).potential f) : b ≤ molEnergy N R Z := by
+  by_contra! hlt
+  obtain ⟨f,hn,hf⟩ := exists_schwartz_form_lt R Z N hlt
+  exact hf.not_ge (h f hn)
+
 end QM.Schrodinger.HVZ

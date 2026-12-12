@@ -1492,6 +1492,74 @@ $(N,d)=(1,2)$.
   These linear maps are inverse on the full eigenspaces.
 \end{proof}
 
+\begin{theorem}[Thouless second variation]
+  \label{thm:thouless-variation}
+  \lean{QM.ManyBody.Thouless.orbit_unitary, QM.ManyBody.Thouless.first_variation,
+    QM.ManyBody.Thouless.second_variation, QM.ManyBody.Thouless.thouless,
+    QM.ManyBody.Thouless.particle_hole_forms}\leanok
+  Write $P(t)=e^{tK}Pe^{-tK}$ for a skew-Hermitian generator $K$,
+  $D=[K,P]$, $F$ for the Fock matrix at $P$, and $W$ for the bilinear
+  pair form in the Hartree--Fock functional. With $F:C=\sum_{ij}F_{ij}C_{ij}$,
+  \[
+    E'(0)=\operatorname{Re}(F:D),\qquad
+    \tfrac12 E''(0)=\operatorname{Re}\bigl(\tfrac12 F:[K,D]+W(D,D)\bigr).
+  \]
+  For real data and a real symmetric projector, take real amplitudes
+  $X,Y$ mapping occupied to empty orbitals, so $PX=0$, $XP=X$ and likewise for $Y$.
+  Define the quadratic forms
+  \begin{align*}
+    A[X]&=\operatorname{Re}\bigl(F:(XX^{\mathsf T}-X^{\mathsf T}X)
+        +W(X,X^{\mathsf T})+W(X^{\mathsf T},X)\bigr),\\
+    B[X]&=\operatorname{Re}\bigl(W(X,X)+W(X^{\mathsf T},X^{\mathsf T})\bigr).
+  \end{align*}
+  For $K=X-X^{\mathsf T}+i(Y+Y^{\mathsf T})$ we have
+  $E''(0)/2=(A+B)[X]+(A-B)[Y]$.
+\end{theorem}
+\begin{proof}\leanok
+  Differentiating the exponential gives $P'(t)=[K,P(t)]$.
+  Differentiate the one-body and bilinear pair terms twice and collect
+  the terms linear in $P''(0)$ into the Fock contraction.
+  Mixed real and imaginary terms are purely imaginary.
+  Now $[X,P]=X$ and $[X^{\mathsf T},P]=-X^{\mathsf T}$ give the stated forms.
+\end{proof}
+
+\begin{theorem}[Particle-hole stability criterion]
+  \label{thm:thouless-stability}
+  \lean{QM.ManyBody.Thouless.particle_hole_stability,
+    QM.ManyBody.Thouless.Minimum.stable, QM.ManyBody.Thouless.Minimum.stationary,
+    QM.ManyBody.Thouless.sufficient_along}\leanok
+  \uses{thm:thouless-variation}
+  At a stationary real projector with real data, nonnegative second variation
+  in every unitary direction is equivalent to $A+B\succeq0$ and $A-B\succeq0$
+  on the particle-hole amplitudes. A local minimum is stationary and satisfies
+  these inequalities. Positive curvature at stationarity gives a minimum
+  along the corresponding one-parameter rotation.
+\end{theorem}
+\begin{proof}\leanok
+  Project the real and imaginary parts of the generator onto their
+  occupied-to-empty blocks. The reconstructed generator $L$ has the same
+  tangent as $K$. Their accelerations differ by $[[K,L],P]$, so the
+  difference in curvature vanishes by stationarity. Apply the preceding
+  formula with each amplitude separately and then together. The
+  one-variable derivative tests give the minimality implications.
+\end{proof}
+
+\begin{theorem}[A quartic Hartree--Fock instability]
+  \label{thm:thouless-flat}
+  \lean{QM.ManyBody.Thouless.Flat.data, QM.ManyBody.Thouless.Flat.flat,
+    QM.ManyBody.Thouless.Flat.quartic, QM.ManyBody.Thouless.Flat.counterexample}\leanok
+  Second-order stability and stationarity together do not imply local minimality.
+\end{theorem}
+\begin{proof}\leanok
+  Set $P=\operatorname{diag}(1,1,0,0)$ and take the energy to be minus
+  the determinant of the lower two-by-two principal block of the density.
+  This is a Hermitian pair interaction. Both $P$ and $[K,P]$ vanish on
+  that block, hence the first two energy derivatives vanish for every $K$.
+  Rotate each occupied orbital through the same angle $t$ toward a distinct
+  empty orbital. The block becomes $\sin^2(t)I_2$, giving energy
+  $-\sin^4(t)<0$ arbitrarily close to the identity.
+\end{proof}
+
 \begin{theorem}[RPA equals ring-CCD]
 \label{thm:rpa-ring-ccd}
   \lean{QM.ManyBody.existsUnique_ringRiccati, QM.ManyBody.ringCCD_energy}\leanok
@@ -1872,6 +1940,234 @@ energy $(1-\sqrt{1+4t^2})/2$ has quadratic coefficient $-1$.
   and undoing the sign change on the normalized absolute value gives the stated signs.
   Evaluation at one configuration is injective on the complex ground eigenspace since
   the real and imaginary parts are real ground eigenvectors. Its dimension is therefore one.
+\end{proof}
+
+\begin{theorem}[Marshall signs for arbitrary positive spin]
+  \label{thm:marshall-general-spin}
+  \lean{QM.ManyBody.LiebMattis.Model.preserves, QM.ManyBody.LiebMattis.Model.marshall}
+  \leanok
+  Under the hypotheses of Theorem~\ref{thm:marshall-spin-half}, assume there is
+  at least one edge. Put spin $s=n/2$ at every site, where $n\ge1$ is integral.
+  The ground state in every magnetization sector is simple. Its phase can be
+  chosen so each Ising coefficient has sign $(-1)^{\sum_{x\in A}(s-m_x)}$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:marshall-spin-half}
+  \leanok
+  Realize a site as the symmetric subspace of $n$ spin-half factors.
+  Joining all pairs of factors across each original edge gives a connected
+  graph. Two factors at one site can communicate through any neighbor.
+  The sum of the bond operators is the dot product of the site spins and
+  commutes with every permutation within sites. Such permutations preserve
+  the sign and so preserve the sum of the signed coefficients. This sum is
+  positive, hence simplicity forces the ground vector to be fixed.
+  The number of down factors at $x$ is $s-m_x$, giving the asserted sign.
+\end{proof}
+
+\begin{theorem}[Lieb--Mattis ordering and ground spin]
+  \label{thm:lieb-mattis-spin}
+  \lean{QM.ManyBody.LiebMattis.Model.plateau, QM.ManyBody.LiebMattis.Model.highest_iff,
+    QM.ManyBody.LiebMattis.Model.casimir_iff, QM.ManyBody.LiebMattis.Model.imbalance,
+    QM.ManyBody.LiebMattis.Model.lieb_mattis, QM.ManyBody.LiebMattis.Model.ground_spin}
+  \leanok
+  Let $S_0=s\bigl| |A|-|B| \bigr|$. The lowest spin-$S$ energies,
+  computed in the component $S^z=S$ with $\mathbf S^2=S(S+1)$, increase
+  strictly for $S\ge S_0$. Only spin $S_0$ attains the absolute minimum.
+  The minimizing magnetizations are precisely $-S_0,-S_0+1,\ldots,S_0$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:marshall-general-spin}
+  \leanok
+  Put $a=n\min(|A|,|B|)$ and $b=n\max(|A|,|B|)$. Total lowering is
+  the incidence matrix between sets of $r$ and $r+1$ down factors.
+  It intertwines the Hamiltonians because every exchange preserves inclusion.
+  For $r<b$ choose a target set entirely in one sublattice. All contributing
+  coefficients have the same sign, so lowering gives a nonzero eigenvector
+  and the sector minimum cannot increase. For $r<a$ both sublattices
+  admit such targets, with opposite signs after the Marshall transformation.
+  Simplicity rules out equality. For raising, choose target sets containing
+  a whole sublattice. This gives the reverse inequality for $r\ge a$ and
+  strictness for $r\ge b$. Thus the minimum occurs exactly on $[a,b]$.
+  Raising a sector ground vector vanishes precisely for $r\le a$, by the
+  strict inequality on one side and the nonzero sign test on the other.
+  Since $S^-=(S^+)^*$, this is equivalent to the Casimir equation at
+  $S=(a+b)/2-r$. The sole minimizing highest weight is $r=a$.
+\end{proof}
+
+\section{Absence of spontaneous magnetization}
+
+\begin{theorem}[Energy cost of an inhomogeneous spin rotation]
+  \label{thm:magnetic-rotation}
+  \lean{QM.ManyBody.MerminWagner.double_commutator,
+    QM.ManyBody.MerminWagner.rotation_bound}\leanok
+  \uses{thm:thermal-bogoliubov}
+  Let $H=-\sum_{xy}J_{xy}\mathbf S_x\cdot\mathbf S_y-h\sum_x Z_x$
+  with real ordered weights. Write $\mathbf S_x=(X_x,Y_x,Z_x)$
+  for Hermitian spin components with the usual rotation relations around
+  the $y$-axis, commuting at distinct sites, and $\|X_x\|,\|Z_x\|\le s$.
+  For real $f$ and any site $o$,
+  \[
+    f(o)^2|\langle Z_o\rangle|^2\le\beta s^2
+    \left(2s^2\sum_{xy}|J_{xy}|(f(x)-f(y))^2+|h|s\sum_x f(x)^2\right).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Take $C=\sum_x f(x)Y_x$ and $A=X_o$ in the thermal Bogoliubov inequality.
+  Then $[C,A]=-if(o)Z_o$. The exchange part of $[C,[H,C]]$ is the sum
+  of $J_{xy}(f(x)-f(y))^2(X_xX_y+Z_xZ_y)$, and the field part is
+  $h\sum_x f(x)^2 Z_x$. Bound the Gibbs expectations by operator norms.
+\end{proof}
+
+\begin{theorem}[Mermin--Wagner in one and two dimensions]
+  \label{thm:mermin-wagner}
+  \lean{QM.ManyBody.MerminWagner.finite_bound, QM.ManyBody.MerminWagner.uniform_local,
+    QM.ManyBody.MerminWagner.mermin_wagner}\leanok
+  \uses{thm:magnetic-rotation}
+  Let $\Lambda_k$ be any sequence of nonempty finite subsets of $\mathbb Z^2$,
+  including subsets of a line. Assume a common spin bound $s$,
+  $|J_{xy}|\le u$, and $J_{xy}=0$ for $\|x-y\|_\infty>L$.
+  At fixed $\beta>0$, $|\langle Z_o\rangle|$ tends to zero with $h$
+  uniformly in $k$ and $o$. In particular,
+  \[
+    \lim_{h\to0}\limsup_{k\to\infty}
+    \frac1{|\Lambda_k|}\left|\sum_{x\in\Lambda_k}\langle Z_x\rangle\right|=0 .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Write $H_N=\sum_{j=1}^N1/j$, $r_x=\|x-o\|_\infty$, and take
+  $f(x)=H_N-H_{\min(N,r_x)}$. A shell of radius $r$ contains at most
+  $8(r+1)$ sites. Across an interacting pair with $r_x\le r_y$ the
+  difference is at most $L/(r_x+1)$ and vanishes when $r_x\ge N$.
+  Each site has at most $(2L+1)^2$ possible partners. Summing over shells
+  gives a weighted exchange cost at most $16L^2(2L+1)^2uH_N$.
+  The field sum is bounded by $(2N+1)^2H_N^2$. Divide by $H_N^2$,
+  choose $N$ large using harmonic divergence, and then choose $|h|$
+  small. The bound is independent of the volume and therefore persists
+  after averaging and taking the thermodynamic upper limit.
+\end{proof}
+
+\section{Peierls ordering on the square lattice}
+
+\begin{theorem}[Domain walls and the contour estimate]
+  \label{thm:ising-contours}
+  \lean{QM.ManyBody.Ising.spin_walls, QM.ManyBody.Ising.walls_inside,
+    QM.ManyBody.Ising.contour, QM.ManyBody.Ising.candidate_count,
+    QM.ManyBody.Ising.deletion, QM.ManyBody.Ising.peierls}\leanok
+  Place spins on the unit faces of the dual grid, with free sites in
+  $[-N,N]^2\cap\mathbb Z^2$ and all exterior spins fixed to $+1$.
+  Write $M$ for the number of bonds meeting the box. In zero field, with
+  nearest-neighbour coupling $J>0$ and $q=\exp(-2\beta J)$,
+  \[
+    \mathbb P_N^+(\sigma_p=-1)\le\sum_{n=1}^M (36q)^n .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Each configuration has relative weight $q^{|S|}$, where $S$ is the
+  set of dual edges separating unlike spins. Each reversed face contributes
+  its four edges modulo two. Hence $S$ has even degrees. Conversely,
+  the parity of leftward ray crossings reconstructs the spins. Testing
+  the boundary against a horizontal half-line gives the vertical spin
+  difference, and the horizontal difference follows directly.
+
+  Following unused edges splits $S$ into closed trails. If the spin at
+  $p$ is negative, one such trail has odd crossing parity. It crosses
+  both horizontal rays from $p$, so its starting vertex lies within
+  distance $n$ in the maximum norm for a trail of length $n$.
+  There are at most $(2n+1)^2 4^n\le 36^n$ choices of start and steps.
+  Deleting a fixed trail is injective on configurations containing it
+  and removes a factor $q^n$ from the weight. Summing gives the claim.
+\end{proof}
+
+\begin{theorem}[Positive spontaneous magnetization with plus boundary]
+  \label{thm:ising-order}
+  \lean{QM.ManyBody.Ising.ordered, QM.ManyBody.Ising.spontaneous}\leanok
+  \uses{thm:ising-contours}
+  If $2\beta J\ge\log 180$, then $\langle\sigma_p\rangle_N^+\ge 1/2$
+  for all $N,p$. In particular,
+  $\liminf_{N\to\infty}\langle\sigma_p\rangle_N^+\ge 1/2$.
+\end{theorem}
+\begin{proof}\leanok
+  Since $36q\le 1/5$, the contour sum is at most $1/4$.
+  Subtract twice this probability bound from one.
+\end{proof}
+
+\section{One hole and Nagaoka ferromagnetism}
+
+\begin{lemma}[The signed one-hole basis]\label{lem:nagaoka-sign}
+  \lean{QM.ManyBody.Nagaoka.occupied, QM.ManyBody.Nagaoka.site_transport,
+    QM.ManyBody.Nagaoka.alternating_iff, QM.ManyBody.Nagaoka.projected_encode}\leanok
+  Write the $N+1$ sites as $\Lambda=\{o\}\sqcup V$, where $|V|=N$.
+  Project the positive-sign hopping Hamiltonian onto configurations
+  with one hole and no double occupancy. Assume $t_{xx}=0$.
+  There are coordinates $(x,D)$, with hole $x\in\Lambda$ and down-spin
+  set $D\subseteq V$, in which the projected operator acts by
+  \[
+    (Hu)(x,D)=-\sum_{y\in\Lambda} t_{xy} u(y,\tau_{xy}D).
+  \]
+  Here $\tau_{xy}$ exchanges $x,y$ when both are in $V$ and is the
+  identity otherwise.
+\end{lemma}
+\begin{proof}\leanok
+  With the hole at $x$, put slot $i\in V$ at site $(o\ x)i$.
+  Every occupied site occurs exactly once. Moving the electron at $y$
+  to $x$ transports the slots by $\tau_{xy}$, since
+  $(o\ y)\tau_{xy}i=(x\ y)(o\ x)i$.
+  Let $\pi$ send electron labels to slots. Every alternating wavefunction
+  has a unique expression
+  $\Phi(x,D,\pi)=\epsilon_x\operatorname{sgn}(\pi)u(x,D)$,
+  where $\epsilon_o=1$ and $\epsilon_x=-1$ elsewhere.
+  For $x\ne y$, $\epsilon_y\operatorname{sgn}(\tau_{xy})=-\epsilon_x$.
+  Substitution into the labelled hopping sum gives the formula.
+\end{proof}
+
+\begin{theorem}[Nagaoka ferromagnetism]\label{thm:nagaoka}
+  \lean{QM.ManyBody.Nagaoka.nagaoka, QM.ManyBody.Nagaoka.ground_levels,
+    QM.ManyBody.Nagaoka.lower_level, QM.ManyBody.Nagaoka.nagaoka_multiplet}\leanok
+  \uses{lem:nagaoka-sign}
+  Let $t$ be real symmetric and nonnegative, with connected positive
+  hopping graph. In the one-hole projected space the ground energy is
+  $\lambda_{\min}(-t)$. A fully polarized ground state exists.
+  If positive hole hops connect all configurations with each fixed
+  number of down spins, the full complex ground space is
+  \[
+    \{u(x,D)=p(x)c_{|D|}: c\in\mathbb C^{N+1}\},
+  \]
+  where $p$ is a strictly positive ground vector of $-t$.
+  It is exactly one multiplet of spin $N/2$.
+\end{theorem}
+\begin{proof}\leanok
+  The ground vector of $-t$ can be chosen nonnegative by taking absolute
+  values. A zero propagates along positive bonds, giving strict positivity
+  by connectivity. Lift this vector to $u(x,D)=p(x)$. The hopping formula
+  makes it an eigenvector at the same energy. It has strictly positive
+  overlap with the absolute value of a real ground vector of $H$, which
+  is again a ground vector. Symmetry forces equality of the two energies.
+
+  Hopping preserves $|D|$, so all displayed vectors are ground vectors.
+  Write $u_k$ for the lift supported on $|D|=k$ with $c_k=1$.
+  Counting possible spin flips gives $S^-u_k=(k+1)u_{k+1}$
+  for $k<N$, and $S^-S^+u_k=k(N-k+1)u_k$.
+  Adding $S^z(S^z+1)$ gives $S(S+1)$ with $S=N/2$.
+  In particular $u_0$ is fully polarized.
+
+  Under sector connectivity, subtract a displayed vector matching a
+  given ground vector at one configuration per sector. The absolute
+  values of the real and imaginary parts of the difference are again
+  ground eigenvectors. Their zeros propagate throughout each sector,
+  so the difference vanishes. Every sector occurs and $p$ is strictly
+  positive, giving complex dimension $N+1$.
+\end{proof}
+
+\begin{lemma}[Connectivity through a hub]\label{lem:nagaoka-hub}
+  \lean{QM.ManyBody.Nagaoka.hub_connectivity}\leanok
+  Both connectivity hypotheses hold if $o$ is joined to every site of
+  $V$ by positive bonds and the positive bonds on $V$ contain a connected
+  spanning graph.
+\end{lemma}
+\begin{proof}\leanok
+  Move the hole to $o$. A loop $o\to i\to j\to o$ exchanges the spins
+  at the ends of the edge $ij$. Such exchanges generate all permutations
+  on a connected graph. Move the hole to its target after arranging the spins.
 \end{proof}
 
 \section{Lieb's theorem for the Hubbard model}

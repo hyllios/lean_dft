@@ -3,6 +3,7 @@ Copyright (c) 2026 lean_dft contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: lean_dft contributors
 -/
+import Mathlib.Analysis.Complex.ExponentialBounds
 import ForMathlib.MeasureTheory.Integral.Prolate
 import QM.Schrodinger.HVZ.HydrogenIonDomain
 import QM.Schrodinger.Kato.HydrogenCusp
@@ -179,6 +180,20 @@ theorem hydrogenIon_direct :
   norm_num [primitive, exp_neg]
   field_simp; ring
 
+private lemma trial_upper :
+    -1 / 2 - exp (-2) * (5 - 9 * exp (-2)) / (6 + 26 * exp (-2)) < -0.5537 := by
+  have e : 7.389 < Real.exp 2 ∧ Real.exp 2 < 7.39 := by
+    rw [show (2:ℝ) = 1+1 by norm_num,Real.exp_add]
+    constructor <;> nlinarith [Real.exp_one_gt_d9,Real.exp_one_lt_d9]
+  have lo : 0.1353 < Real.exp (-2) := by
+    rw [Real.exp_neg,← one_div,lt_div_iff₀ (Real.exp_pos _)]
+    linarith
+  have hi : Real.exp (-2) < 0.1354 := by
+    rw [Real.exp_neg,← one_div,div_lt_iff₀ (Real.exp_pos _)]
+    linarith
+  rw [sub_lt_comm,lt_div_iff₀ (by positivity)]
+  nlinarith [mul_nonneg (sub_nonneg.mpr lo.le) (sub_nonneg.mpr hi.le)]
+
 theorem hydrogenIon_reduced_energy_lt :
     let t := exp (-2)
     let S := 13 * t / 3
@@ -188,15 +203,9 @@ theorem hydrogenIon_reduced_energy_lt :
       -1 / 2 - t * (5 - 9 * t) / (6 + 26 * t) < -1 / 2 := by
   dsimp only
   have ht := exp_pos (-2)
-  have he : exp (-2) < 1 / 3 := by
-    rw [exp_neg, ← one_div]
-    apply one_div_lt_one_div_of_lt (by norm_num)
-    linarith [add_one_lt_exp (by norm_num : (2 : ℝ) ≠ 0)]
   constructor
   · field_simp; ring
-  · have := div_pos (mul_pos ht (by linarith : 0 < 5 - 9 * exp (-2)))
-        (by positivity : 0 < 6 + 26 * exp (-2))
-    linarith
+  · exact trial_upper.trans (by norm_num)
 
 private noncomputable def atom (a : ℝ) (x : R3) := exp (-hydrogenIonRadius a x)
 
@@ -417,14 +426,19 @@ theorem hydrogenIon_trial_closed_energy :
   convert hydrogenIonTrial_energy using 2
   exact integral_congr_ae (trial_action.mono fun x hx => by simp only [F, hx])
 
-/-- The clamped-nuclei ground energy including the repulsion at two bohr lies
-strictly below the hydrogen-plus-proton energy of minus one half hartree. -/
-theorem hydrogenIon_binding :
-    molEnergy 1 hydrogenIonNuclei (fun _ => 1) + 1 / 2 < -1 / 2 := by
+/-- Variational bound at two bohr including the proton repulsion. -/
+theorem hydrogenIon_binding_bound :
+    molEnergy 1 hydrogenIonNuclei (fun _ => 1) + 1 / 2 < -0.5537 := by
   obtain ⟨ψ, _, hnorm, hE⟩ := hydrogenIon_trial_closed_energy
   have h := formEnergy_mul_le (molecule_formValues_bddBelow hydrogenIonNuclei (fun _ => 1) 1) ψ
   rw [hnorm, one_pow, mul_one] at h
   change molEnergy 1 hydrogenIonNuclei (fun _ => 1) ≤ _ at h
-  linarith [hydrogenIon_reduced_energy_lt.2]
+  linarith only [h,hE,trial_upper]
+
+/-- The clamped-nuclei ground energy including the repulsion at two bohr lies
+strictly below the hydrogen-plus-proton energy of minus one half hartree. -/
+theorem hydrogenIon_binding :
+    molEnergy 1 hydrogenIonNuclei (fun _ => 1) + 1 / 2 < -1 / 2 := by
+  exact hydrogenIon_binding_bound.trans (by norm_num)
 
 end QM.Schrodinger.HVZ

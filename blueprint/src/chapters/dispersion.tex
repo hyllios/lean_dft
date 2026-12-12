@@ -41,6 +41,646 @@ $D$, gives the geometric powers $D^{-5}$ and $D^{-4}$ of the insulating rows of 
   gives the stated limit since $t^{-2}=R^6$.
 \end{proof}
 
+\begin{theorem}[London attraction for the Coulomb hydrogen molecule]
+  \label{thm:hydrogen-pair-london}
+  \lean{QM.Dispersion.hydrogen_singlet_london_seventh_order}
+  \leanok
+  In atomic units fix two protons at $0$ and $R e_3$. Let $E(R)$ be the bottom
+  of the two-electron Coulomb Hamiltonian in the spin-singlet sector
+  (symmetric spatial functions), including the proton repulsion $1/R$.
+  For separated hydrogen atoms let $H_0=h_x+h_y$, where
+  $h=-\Delta/2-1/|x|$, and let $\Phi(x,y)=\pi^{-1}e^{-|x|-|y|}$.
+  Write $D=x\cdot y-3x_3 y_3$. With the inverse taken on $\Phi^\perp$, set
+  \[
+    C_6=\langle D\Phi,(H_0+1)^{-1}_{\perp}D\Phi\rangle .
+  \]
+  Then $6.49<C_6<6.50$, and there exist $A,R_0>0$ such that
+  $|E(R)+1+C_6/R^6|\le A/R^7$ for $R\ge R_0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Start with compact graph approximants to the independent dipole response
+  with uniformly bounded first derivatives. Multiply each by a smooth cutoff
+  equal to one on the ball of radius $R/8$ and zero beyond $R/4$.
+  The source has squared second spatial moment $90$, so its discarded
+  $L^2$ norm is at most $\sqrt{5760}/R$. The kinetic commutator contributes
+  at most a constant times $R^{-1}$ by the first-derivative bound.
+  The resulting trial has an energy numerator error and a squared shifted
+  molecular residual both bounded by a constant times $R^{-7}$.
+
+  The two assignment balls are disjoint after electron exchange. Outside
+  them only the ground orbital and its interaction image contribute to the
+  respective tails. Their moments bound the exchange terms by $O(R^{-8})$.
+  Normalizing the even and odd trials thus preserves the seventh-order
+  Rayleigh quotient estimate. The even trial supplies the singlet upper
+  bound. The common spectral gap on the complement of both assignments
+  bounds the loss in the unrestricted lower estimate by a constant times
+  the squared residual. This also bounds the singlet energy from below.
+  If $K$ bounds both the scaled Rayleigh error and the scaled squared
+  residual, and $\gamma>0$ is the complementary gap, the proof takes
+  $A=K+8K/\gamma+1$. The threshold $R_0$ is chosen at least one and
+  large enough for both parity estimates and the gap.
+  The coefficient enclosure follows from Theorem~\ref{thm:hydrogen-london-enclosure}.
+\end{proof}
+
+\begin{theorem}[Rational enclosure of the physical London coefficient]
+  \label{thm:hydrogen-london-enclosure}
+  \lean{QM.Dispersion.continuumLondonCoefficient_rational_bounds,QM.Dispersion.continuumLondonCoefficient_enclosure}
+  \leanok
+  For every unit internuclear axis,
+  \[
+    6.49 < \frac{6313807}{971504} \le C_6 \le
+    \frac{16102466193941}{2477527557792} < 6.50 .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The polynomial response trial gives the lower bound. For the upper bound,
+  the six Cartesian flux components represent twice the dipole source
+  when paired with ground-state-transformed derivatives of compact smooth
+  tests. Integration by parts in each electron position extends across
+  the nucleus because the atomic flux has a locally Lipschitz representative.
+  Integrating over the spectator position and adding the two identities
+  gives the laboratory weak equation. Cauchy--Schwarz in the variational
+  formula bounds the coefficient by half the squared flux norm. Integration
+  against the two independent hydrogen densities gives the stated fraction.
+\end{proof}
+
+A first variational benchmark is $\limsup_{R\to\infty}R^6(E(R)+1)\le-6$.
+In coordinates about the respective nuclei, use the correlated trial
+$\Phi-R^{-3}D\Phi$, localized to the neutral channel and symmetrized under
+electron exchange. For the uncut product,
+$\langle x_i x_j\rangle_{1s}=\delta_{ij}$ gives $\|D\Phi\|^2=6$.
+The ground-state transform gives
+$\langle D\Phi,(H_0+1)D\Phi\rangle
+=\tfrac12\int |\Phi|^2(|\nabla_xD|^2+|\nabla_yD|^2)=6$.
+Thus the kinetic cost and dipole cross term contribute $6-12=-6$ at
+order $R^{-6}$. Turning this calculation into an energy bound requires
+control of the full interatomic potential and the cutoff errors.
+The matching lower bound must also exclude competitive ionic states.
+The continuum coefficient and its computation are treated by
+\href{https://doi.org/10.1137/15M1021878}{Cancès and Scott} and
+\href{https://arxiv.org/abs/2007.04227}{Cancès, Coyaud and Scott}.
+
+\begin{lemma}[Dipole error for the neutral channel]
+  \label{lem:neutral-coulomb-dipole}
+  \lean{QM.Dispersion.neutralCoulomb_dipole_error}
+  \leanok
+  Write $W_R=R^{-1}+|Rn+y-x|^{-1}-|Rn-x|^{-1}-|Rn+y|^{-1}$ for
+  the interatomic interaction, with $|n|=1$ and $R>0$.
+  If $2(|x|+|y|)\le R$, then
+  \[
+    \left|W_R-\frac{x\cdot y-3(n\cdot x)(n\cdot y)}{R^3}\right|
+    \le \frac{8(|x|+|y|)^3}{R^4}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Scale to $R=1$. For a displacement $z$ put $d=|n+z|-1$,
+  $a=n\cdot z$ and $t=|z|$. Then $|d|,|a|\le t$ and
+  $2(d-a)=t^2-d^2$. The error in the quadratic approximation to
+  $|n+z|^{-1}$ is $\frac32(d-a)(d+a)-d^3/(1+d)$, bounded by
+  $4t^3$ for $t\le1/2$. Combine the estimates for $y-x,-x,y$.
+  The constant and linear terms cancel, leaving the dipole tensor.
+\end{proof}
+
+\begin{lemma}[Radial hydrogen-pair certificate]
+  \label{lem:hydrogen-pair-trial}
+  \lean{QM.Dispersion.HydrogenPair.hydrogenRadialMoment,
+    QM.Dispersion.HydrogenPair.integral_amplitude_mul,
+    QM.Dispersion.HydrogenPair.residual_eq_source_sub_op,
+    QM.Dispersion.HydrogenPair.hydrogenPair_trial_certificate,
+    QM.Dispersion.HydrogenPair.dipoleRadialGap,
+    QM.Dispersion.HydrogenPair.reduced_resolvent_enclosure}
+  \leanok
+  Write $t=2|x|$, $s=2|y|$, $w(t)=t^2e^{-t}/2$ and $b=ts/4$.
+  Take the radial pairing with measure $\frac23 w(t)w(s)\,dt\,ds$.
+  In the span of $t^i s^j$ for $1\le i,j\le4$, there is a trial
+  polynomial $v$ whose residual $b-Lv$ is orthogonal to all sixteen
+  monomials. Here $L=L_t+L_s$ with
+  $L_t f=-2(f''+(2/t-1)f'-2f/t^2)$.
+  The trial pairing and squared residual are
+  \[
+    q=\langle b,v\rangle=\frac{6313807}{971504},\qquad
+    \|b-Lv\|^2=\frac{246989335}{1858145668344}.
+  \]
+  In particular $6.49900<q$ and $q+\frac83\|b-Lv\|^2<6.49936$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate each monomial by the Gamma integral. Apply the radial
+  differential expression term by term and evaluate the resulting rational
+  pairings. For a symmetric realization with gap $3/8$ and solution
+  $Lu=b$, residual orthogonality and Cauchy--Schwarz give
+  $0\le\langle b,u\rangle-q\le\frac83\|b-Lv\|^2$.
+  On finite radial intervals with zero endpoint data, completing the
+  square in the one-electron form proves the $3/8$ bound.
+\end{proof}
+
+\begin{theorem}[Gap of the hydrogen dipole-pair radial form]
+  \label{thm:hydrogen-dipole-pair-gap}
+  \lean{QM.Dispersion.HydrogenPair.dipoleRadialGap_Ioi,
+    QM.Dispersion.HydrogenPair.dipolePairRadialGap,
+    QM.Dispersion.HydrogenPair.dipolePair_resolvent_certificate}
+  \leanok
+  For a $C^1$ radial amplitude $f(t,s)$ with finite mass and finite energy
+  in each coordinate, the dipole-pair Dirichlet form satisfies
+  $K(f)\ge\tfrac34\|f\|^2$ in the radial pairing of
+  Lemma~\ref{lem:hydrogen-pair-trial}.
+  For a symmetric realization with this gap, a solution $Lu=b$, and the
+  trial pairing, residual norm and orthogonality of that lemma, one has
+  \[
+    q\le\langle b,u\rangle\le q+\tfrac43\|b-Lv\|^2<6.49918.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the one-coordinate square completion the endpoint term at $b$ is
+  $(b+b^2/4)e^{-b}f(b)^2$. It vanishes at zero and is nonnegative for $b>0$.
+  Hence the interval lower bound holds on $[0,b]$ for arbitrary endpoint
+  values. Integrability permits passage to the positive half-line.
+  Fubini's theorem applies the resulting $3/8$ bound in each coordinate.
+  Adding the inequalities gives the pair gap with the same angular
+  normalization on both sides. Applying the residual estimate to $L/2$
+  gives the inverse-gap factor $4/3$ for $L$.
+\end{proof}
+
+\begin{theorem}[Variational enclosure on compact perturbations of the radial trial]
+  \label{thm:hydrogen-radial-variational}
+  \lean{QM.Dispersion.HydrogenPair.trial_weak_residual,
+    QM.Dispersion.HydrogenPair.radialLondonFunctional_trial,
+    QM.Dispersion.HydrogenPair.radialLondonFunctional_trial_add,
+    QM.Dispersion.HydrogenPair.radial_variational_enclosure}
+  \leanok
+  Write $J(f)=2\langle b,f\rangle-K(f)$, where $K$ is the dipole-pair
+  Dirichlet form, and let $r=b-Lv$ be the certified radial residual.
+  For smooth compactly supported functions $g$ on $\mathbb R^2$ restricted
+  to the positive quadrant,
+  \[
+    q=J(v)\le\sup_g J(v+g)\le q+\tfrac43\|r\|^2<6.49918.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the first radial coordinate the integration-by-parts flux is
+  $t^2e^{-t}(\partial_t v)g\,w(s)$. It vanishes at zero by the factor
+  $t^2$ and at infinity by compact support. The same calculation in $s$
+  gives $K(v,g)=\langle b-r,g\rangle$ for the polarized form.
+  Expanding the quadratic energy gives
+  $J(v+g)-J(v)=2\langle r,g\rangle-K(g)$.
+  The pair gap gives $K(g)\ge\tfrac34\|g\|^2$.
+  Completing the square bounds the gain by $\tfrac43\|r\|^2$.
+  The zero perturbation yields the lower endpoint.
+\end{proof}
+Identifying the radial certificate with the reduced Coulomb resolvent on
+$\Phi^\perp$ requires a domain argument and the angular reduction.
+
+\begin{lemma}[Exact cancellation of the direct Coulomb energy]
+  \label{lem:neutral-direct-coulomb}
+  \lean{QM.Dispersion.exterior_coulomb_shell,
+    QM.Dispersion.neutral_coulomb_shell_cancel,
+    QM.Dispersion.neutral_coulomb_radial_cancel,
+    QM.Dispersion.neutral_direct_energy_zero,
+    QM.Dispersion.hydrogen_direct_energy_zero}
+  \leanok
+  Write $z=Rn$. Let $\rho(x)$ and $w(|y|)$ be integrable densities supported
+  in balls of radii $a,b$ about their respective nuclei, with $a+b<R$.
+  Then $\rho(x)w(|y|)W_R(x,y)$ is absolutely integrable and its integral is
+  zero. In particular this holds for the product of two hydrogen 1s
+  densities multiplied by squared continuous radial cutoffs supported
+  within $R/4$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel $|p|^{-1}$ is harmonic away from the origin. Its spherical
+  average $A(s)$ about $p$ satisfies $sA''+2A'=0$ for $0<s<|p|$.
+  Hence $sA(s)$ is affine, and continuity at zero gives
+  $A(s)=A(0)=|p|^{-1}$. At fixed $x$, averaging over a shell of the
+  second electron gives $|z-x|^{-1}$ for the electron repulsion and
+  $|z|^{-1}$ for its attraction to the first nucleus. The two remaining
+  terms cancel these values. On the joint support all denominators are
+  bounded below by $R-a-b>0$, so polar integration and Fubini give the
+  claimed energy identity.
+\end{proof}
+
+\begin{lemma}[Kinetic cost of localizing a hydrogen atom]
+  \label{lem:hydrogen-cutoff-form}
+  \lean{QM.Dispersion.hydrogen_cutoff_form,QM.Dispersion.hydrogen_cutoff_estimates,
+    QM.Dispersion.spatial_hydrogen_form,QM.Dispersion.tendsto_scaled_spatial_hydrogen_form,
+    QM.Dispersion.integrable_hydrogen_cutoff_terms,QM.Dispersion.hydrogen_cutoff_mass_loss,
+    QM.Dispersion.spatial_hydrogen_cutoff_mass,QM.Dispersion.tendsto_scaled_hydrogen_cutoff_quotient}
+  \leanok
+  Choose the smooth cutoff $c_R(r)=\chi(8r/R)$, equal to one for $r\le R/8$
+  and zero for $r\ge R/4$. For $u_R(x)=\pi^{-1/2}e^{-|x|}c_R(|x|)$ the
+  shifted one-electron Coulomb energy satisfies
+  \[
+    \int_{\mathbb R^3}\left(\tfrac12|\nabla u_R|^2+
+       (\tfrac12-|x|^{-1})|u_R|^2\right)dx
+      =2\int_0^\infty r^2 e^{-2r}|c_R'(r)|^2\,dr .
+  \]
+  There is a fixed $M\ge0$ such that the right side is at most
+  $4(M/R)^2 e^{-R/8}$, so its product with $R^6$ tends to zero.
+  More generally the moments with weight $r^n e^{-2r}$ of
+  $1-c_R^2$ and $|c_R'|^2$ are bounded by $n!e^{-R/8}$ and
+  $n!(M/R)^2e^{-R/8}$ respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After polar integration the difference of the two energy densities is the
+  derivative of $-2r^2e^{-2r}c_R(r)^2$, which vanishes at both endpoints.
+  On the transition region $e^{-2r}\le e^{-R/8}e^{-r}$.
+  Integrating against the remaining exponential gives the factorial moment.
+\end{proof}
+
+\begin{lemma}[Energy of the localized neutral product]
+  \label{lem:hydrogen-product-energy}
+  \lean{QM.Dispersion.hydrogenProduct_mass,QM.Dispersion.hydrogenProduct_energy,
+    QM.Dispersion.tendsto_hydrogenProduct_quotient}
+  \leanok
+  Let $U_R(x,y)=u_R(x)u_R(y)$ in coordinates about the respective nuclei,
+  and let $N_R=\|u_R\|^2$. For the full Coulomb form including nuclear
+  repulsion, the shifted expectation
+  $\langle U_R,(H(R)+1)U_R\rangle$ is absolutely integrable and equals
+  $2N_R\langle u_R,(h+1/2)u_R\rangle$. In particular
+  \[
+    R^6\frac{\langle U_R,(H(R)+1)U_R\rangle}{\|U_R\|^2}\longrightarrow 0.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each partial gradient differentiates one factor. The atomic energy
+  terms therefore factor under integration, and the direct term vanishes by
+  Lemma~\ref{lem:neutral-direct-coulomb}. The squared product norm is $N_R^2$.
+  The lost mass satisfies $0\le1-N_R\le8e^{-R/8}$, and
+  Lemma~\ref{lem:hydrogen-cutoff-form} controls the energy numerator.
+\end{proof}
+
+\begin{lemma}[Coulomb cross term of the correlated trial]
+  \label{lem:hydrogen-cross-term}
+  \lean{QM.Dispersion.slater_projection_moment,QM.Dispersion.dipole_moment_pair,
+    QM.Dispersion.trialInterference_eq_amplitude,QM.Dispersion.hydrogen_trial_cross_term}
+  \leanok
+  Write $r=|x|$, $s=|y|$, $D=x\cdot y-3(n\cdot x)(n\cdot y)$, with $|n|=1$.
+  Let $V=\Phi\,D\,v(2r,2s)/(rs)$ for the sixteen-term polynomial of
+  Lemma~\ref{lem:hydrogen-pair-trial}, and $\chi=c_R(r)c_R(s)$.
+  There exists $K\ge0$ such that at every $R>0$ the matrix element is
+  absolutely integrable and
+  \[
+    \left|\langle\chi\Phi,W_R\chi V\rangle-\frac{6313807}{971504 R^3}\right|
+    \le \frac{K}{R^4}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $w_i(x)=(2r)^i e^{-2r}/\pi$. Rotation invariance and the sum of
+  squared projections on an orthonormal basis give
+  $\int w_i(x)(a\cdot x)^2\,dx=|a|^2(i+4)!/24$.
+  Apply this first to $a=x-3(n\cdot x)n$, then to $n$.
+  The integral of $D^2 w_i(x)w_j(y)$ is $(i+4)!(j+4)!/96$.
+  Summing the trial monomials yields $\langle\Phi,DV\rangle=6313807/971504$.
+  With $S=r+s$, Lemma~\ref{lem:neutral-coulomb-dipole} and the cutoff
+  bounds give $|R^3\chi^2 W_R-D|\le40S^3/R$. Indeed the cutoff can
+  differ from one only when $R\le8S$, while $|D|\le4S^2$.
+  The integral of $|\Phi V|S^3$ is finite by the exponential moments.
+\end{proof}
+
+\begin{lemma}[Interatomic potential of the correlated trial]
+  \label{lem:hydrogen-correlated-potential}
+  \lean{QM.Dispersion.trialInterference_eq_product,QM.Dispersion.relativeDipoleTrial_eq_amplitude,
+    QM.Dispersion.correction_interaction_bound,QM.Dispersion.correlated_interatomic_energy,
+    QM.Dispersion.tendsto_correlated_trial_mass,QM.Dispersion.tendsto_normalized_correlated_potential}
+  \leanok
+  For $\Psi_R=\chi(\Phi-R^{-3}V)$ as above and $q=6313807/971504$,
+  the full interatomic potential energy is absolutely integrable.
+  There exists $A\ge0$ such that for every $R\ge1$,
+  \[
+     \big|\langle\Psi_R,W_R\Psi_R\rangle+2q/R^6\big|\le A/R^7.
+  \]
+  The squared trial norm tends to one, and hence the normalized potential
+  energy multiplied by $R^6$ tends to $-2q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the square. The product term vanishes by
+  Lemma~\ref{lem:neutral-direct-coulomb}, and the cross term is
+  $-2q/R^6+O(R^{-7})$ by Lemma~\ref{lem:hydrogen-cross-term}.
+  For the remaining term, the Cartesian correction divided by $\Phi$ grows
+  at most polynomially in $r,s$. The cutoff potential is bounded in absolute
+  value by $44[(1+r)(1+s)]^3/R^3$ for $R\ge1$. The exponential density thus
+  gives $|\langle\chi V,W_R\chi V\rangle|\le B/R^3$ for some fixed $B$;
+  its contribution after multiplication by $R^{-6}$ is $O(R^{-9})$.
+  The same polynomial growth gives an integrable majorant for the trial
+  densities, which converge pointwise to $|\Phi|^2$.
+\end{proof}
+
+\begin{lemma}[Uncut radial Dirichlet energy]
+  \label{lem:hydrogen-radial-kinetic}
+  \lean{QM.Dispersion.HydrogenPair.trial_radial_energy}
+  \leanok
+  Write $w(t)=t^2e^{-t}/2$ and let $v$ be the sixteen-term trial polynomial.
+  Its dipole-channel radial energy is
+  \[
+  \frac43\int_{(0,\infty)^2}
+  \left[(\partial_t v)^2+(\partial_s v)^2+
+         2(v/t)^2+2(v/s)^2\right]w(t)w(s)\,dt\,ds
+  =\frac{6313807}{971504}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every monomial contains both $t$ and $s$, so the two quotients and
+  the two partial derivatives are polynomials. Integrate their squares
+  using $\int_0^\infty t^k w(t)\,dt=(k+2)!/2$ and sum the four exact pairings.
+\end{proof}
+
+\begin{lemma}[Localized radial energy and mixed spatial form]
+  \label{lem:hydrogen-localized-dipole-kinetic}
+  \lean{QM.Dispersion.HydrogenPair.tendsto_localized_radial_energy,
+    QM.Dispersion.hydrogen_mixed_atomic_energy}
+  \leanok
+  Write $v_R(t,s)=c_R(t/2)c_R(s/2)v(t,s)$ and let $K$ denote the radial
+  energy in Lemma~\ref{lem:hydrogen-radial-kinetic}. Then $K(v_R)\to q$.
+  In spatial coordinates let $U=\chi\Phi$ and $Z=\chi V$ denote the
+  localized product and localized dipole correction. For every $R>0$ the
+  integral of their shifted atomic mixed density is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At each fixed pair of radii, the cutoffs eventually equal one on a
+  neighborhood. Their derivatives there vanish. For $R\ge1$ let $M$
+  bound the derivatives in scaled coordinates. The localized radial
+  energy density is bounded by twice the uncut energy density plus
+  $4M^2 v^2 w(t)w(s)$, with the common prefactor $4/3$ omitted.
+  Both terms are integrable, so dominated convergence gives the limit.
+
+  Reflecting the first electron fixes $U$ and negates $Z$. Their first
+  gradients have opposite parities, as do their second gradients.
+  Both gradient inner products and the shifted atomic potential cross term
+  change sign. Reflection preserves the product volume measure.
+\end{proof}
+
+\begin{lemma}[Spatial form domain of the dipole correction]
+  \label{lem:hydrogen-dipole-form-domain}
+  \lean{QM.Dispersion.localizedDipoleOrbital_lipschitz,
+    QM.Dispersion.localizedDipoleOrbital_weak_derivative,
+    QM.Dispersion.localizedDipoleOrbital_sobolev,
+    QM.Dispersion.localizedDipoleOrbital_gradients,
+    QM.Dispersion.localizedDipoleOrbital_nuclear_terms,
+    QM.Dispersion.integrable_dipole_atomic_diagonal}
+  \leanok
+  For $R>0$ the localized correction $Z=\chi V$ belongs to
+  $H^1(\mathbb R^3\times\mathbb R^3)$. Both partial gradient squares and
+  both nuclear attraction densities $|Z|^2/|x|$, $|Z|^2/|y|$ are integrable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Treat the two radii as independent real variables. The resulting function
+  of the positions and radii is continuously differentiable. Substituting
+  the norms gives a locally Lipschitz orbital, including at the nuclei.
+  The orbital vanishes outside the localization balls, so it is globally
+  Lipschitz. Its differential is bounded and compactly supported, and
+  integration by parts against compactly supported $C^1$ functions
+  identifies it with the weak differential. Restricting the differential
+  to each electron coordinate gives the two partial gradients almost everywhere.
+
+  The dipole factor gives $Z(0,y)=Z(x,0)=0$. If $K$ is a Lipschitz constant,
+  then $|Z(x,y)|\le K\min(|x|,|y|)$. Each nuclear density is thus bounded
+  by the integrable function $K|Z|$.
+\end{proof}
+
+\begin{lemma}[Exact spatial reduction of the atomic diagonal]
+  \label{lem:hydrogen-spatial-atomic-diagonal}
+  \lean{QM.Dispersion.localized_dipole_atomic_energy,
+    QM.Dispersion.tendsto_spatial_dipole_atomic_energy}
+  \leanok
+  For every $R>0$ and unit internuclear axis, the six-dimensional shifted
+  atomic form of $Z=\chi V$ equals $K(v_R)$. In particular its limit is $q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With the other electron fixed, the dependence on one position $x$ is
+  $g(r)\,a\cdot\omega$, with $r=|x|$, $\omega=x/r$ and
+  $g(r)=e^{-r}h(2r)$. The angular average of $(a\cdot\omega)^2$ is
+  $|a|^2/3$. Differentiating the orbital and averaging its squared gradient
+  gives $|a|^2[(g')^2+2g^2/r^2]/3$.
+  In the shifted atomic form the derivative of $-r^2g^2/2$ integrates
+  to zero. After $t=2r$, the remaining radial integral is proportional to
+  $\int_0^\infty e^{-t}[t^2(h')^2+2h^2]\,dt/2$.
+  The second angular integration uses
+  $\int_{S^2}|\eta-3(n\cdot\eta)n|^2\,d\sigma(\eta)=2$.
+  Adding the two electron contributions gives precisely $K(v_R)$.
+\end{proof}
+
+\begin{theorem}[Rayleigh quotient of the symmetric hydrogen trial]
+  \label{thm:hydrogen-singlet-trial}
+  \lean{QM.Dispersion.correlated_molecular_energy,
+    QM.Dispersion.tendsto_correlated_molecular_quotient,
+    QM.Dispersion.singletOrbital_exchange, QM.Dispersion.singlet_trial_integrals,
+    QM.Dispersion.tendsto_singlet_mass, QM.Dispersion.tendsto_singlet_molecular_quotient,
+    QM.Dispersion.eventually_singlet_quotient_lt}
+  \leanok
+  Write $S_R$ for the sum of the localized correlated orbital and its
+  exchanged copy. For any unit internuclear axis, $\|S_R\|^2\to 2$ and
+  its shifted molecular Rayleigh quotient times $R^6$ tends to
+  $-6313807/971504$. In particular the normalized shift is strictly below
+  $-6.49/R^6$ for all sufficiently large $R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Polarization of the atomic form gives the product energy, a mixed
+  integral that vanishes by parity, and the localized radial diagonal
+  multiplied by $R^{-6}$. After scaling, their limits are $0,0,q$.
+  The interatomic potential contributes $-2q$, and the squared norm
+  of the localized trial tends to one. Exchange preserves volume and
+  the full molecular density transforms by composition with exchange.
+  The localized orbital and its exchanged copy have disjoint supports,
+  so symmetrizing doubles both integrals exactly for $R\ge1$.
+\end{proof}
+
+\begin{lemma}[The molecular form in atom-centred coordinates]
+  \label{lem:hydrogen-molecular-form}
+  \lean{QM.Schrodinger.HVZ.tendsto_molecular_form,
+    QM.Schrodinger.HVZ.molEnergy_mul_norm_sq_le_form,
+    QM.Dispersion.hydrogenConfiguration_measurePreserving,
+    QM.Dispersion.hydrogen_molecular_potential, QM.Dispersion.hydrogen_form_variational,
+    QM.Dispersion.tendsto_laboratorySinglet_mass}
+  \leanok
+  Write $C(x,y)$ for the laboratory configuration with electron positions
+  $x$ and $y+Rn$. For every molecular $H^1$ state $u$, the unrestricted
+  electronic ground energy $E_{\rm el}$ satisfies
+  \[
+   (E_{\rm el}+R^{-1}+1)\|u\|^2 \leq
+    \tfrac12\|\nabla u\|^2+
+    \int \big(1-|x|^{-1}-|y|^{-1}+I_R(x,y)\big)|u(C(x,y))|^2\,dx\,dy ,
+  \]
+  where $I_R$ is the interatomic Coulomb potential including nuclear repulsion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Approximate $u$ by Schwartz states in $H^1$. The Coulomb estimate
+  bounds the $L^2$ norms of the potential applied to those states.
+  Symmetry of the multiplication operator then gives convergence of the
+  potential expectations. Pass the Schwartz variational bound to the limit.
+  The coordinate split and translation preserve volume. Expanding the
+  four electron--nucleus terms and the single electron pair gives the
+  potential in the displayed formula.
+\end{proof}
+
+\begin{theorem}[Variational dispersion bound for the hydrogen molecule]
+  \label{thm:hydrogen-molecular-upper}
+  \lean{TemperedDistribution.memSobolev_one_of_lineDeriv,
+    LipschitzWith.memSobolev_one_of_hasCompactSupport,
+    QM.Dispersion.laboratorySinglet_regularity,
+    QM.Dispersion.hydrogen_ground_energy_le_singlet,
+    QM.Dispersion.eventually_hydrogen_scaled_energy_lt,
+    QM.Dispersion.eventually_hydrogen_binding_lt}
+  \leanok
+  For a fixed unit axis, let $E(R)$ be the unrestricted two-electron
+  molecular ground energy including the nuclear repulsion. For every
+  $\varepsilon>0$ and all sufficiently large $R$,
+  \[
+     R^6(E(R)+1)<-6313807/971504+\varepsilon .
+  \]
+  In particular $E(R)<-1-6.49/R^6$ for all sufficiently large $R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The laboratory singlet is compactly supported and Lipschitz.
+  Integration by parts with Schwartz tests identifies its distributional
+  derivatives with its almost-everywhere Cartesian derivatives, which
+  are square integrable. The Fourier $H^1$ criterion puts the trial in
+  the form domain of Lemma~\ref{lem:hydrogen-molecular-form}.
+  Splitting the six laboratory basis directions into the two sets of
+  three gives precisely the two squared gradients in the trial form.
+  Divide the resulting variational bound by the squared norm, which
+  tends to two, and apply Theorem~\ref{thm:hydrogen-singlet-trial}.
+\end{proof}
+
+\begin{theorem}[Seventh-order remainder in the molecular upper bound]
+  \label{thm:hydrogen-upper-remainder}
+  \lean{QM.Dispersion.HydrogenPair.tendsto_scaled_radial_energy_error,
+    QM.Dispersion.correlated_mass_error_bound, QM.Dispersion.singlet_energy_remainder,
+    QM.Dispersion.hydrogen_ground_energy_upper_remainder}
+  \leanok
+  For each unit internuclear axis there is a constant $C\geq0$ such that,
+  at all sufficiently large separations, the shifted singlet trial quotient
+  $Q(R)$ and the molecular ground energy including nuclear repulsion satisfy
+  \[
+    |Q(R)+qR^{-6}|\le C R^{-7},
+    \qquad E(R)+1\le -qR^{-6}+C R^{-7},
+    \qquad q=6313807/971504.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $t=2|x|$ and $s=2|y|$. The localized and uncut radial energy
+  densities agree when $4t<R$ and $4s<R$. Elsewhere $R\le4(t+s)$,
+  and the bounds on the cutoff and its derivative give an integrable
+  majorant after multiplication by $t+s$. The required first moments
+  are finite sums of polynomial moments against the radial exponential
+  weights. Dominated convergence therefore gives $R(K(v_R)-q)\to0$.
+  The product orbital's cutoff cost decays faster than $R^{-7}$, and
+  Lemma~\ref{lem:hydrogen-correlated-potential} supplies the potential
+  contribution $-2qR^{-6}+O(R^{-7})$.
+
+  For the localized orbital before symmetrizing, the squared norm is
+  $1+O(R^{-1})$. Indeed, on the region where either cutoff differs from
+  one, $R\le8(|x|+|y|)$. The correlation factor contributes terms bounded
+  by first and second moments of the dipole trial. Dividing by the squared
+  norm thus changes the $R^{-6}$ term by at most $O(R^{-7})$.
+  Exchange doubles numerator and denominator equally. Apply the molecular
+  variational inequality to obtain the asserted ground-energy bound.
+\end{proof}
+
+\begin{theorem}[Ground space of the isolated hydrogen atom]
+  \label{thm:hydrogen-ground-form}
+  \lean{QM.Dispersion.hydrogen_atomic_ground_energy, QM.Dispersion.atomic_ground_eigenvector,
+    QM.Dispersion.atomic_ground_form_identity, QM.Dispersion.atomic_ground_form_unique}
+  \leanok
+  The ground energy of one electron at one proton is $-1/2$ Hartree.
+  The orbital $e^{-|x|}$ belongs to the domain of the closed operator and
+  attains this energy. For every $u\in H^1(\mathbb R^3;\mathbb C)$,
+  \[
+    2q(u)+\|u\|_2^2=\sum_{j=1}^3\|\partial_j u+(x_j/|x|)u\|_2^2.
+  \]
+  The shifted form vanishes exactly on multiples of the orbital.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Integrate the divergence of $x/|x|$ against the Schwartz density and
+  complete the squares. Approximation in $H^1$ preserves each square
+  since the radial multipliers are bounded, and preserves the Coulomb form.
+  The weak Laplacian of $e^{-|x|}$ identifies its closed-operator action.
+  At equality, test the three first-order equations against $e^{|x|}\zeta$
+  with smooth compactly supported $\zeta$. These tests are Lipschitz.
+  Each distributional derivative of $e^{|x|}u$ vanishes. Convolution
+  with a smooth bump gives a constant, and mollification recovers the
+  real and imaginary parts almost everywhere.
+\end{proof}
+
+\begin{theorem}[Gap above the atomic ground state]
+  \label{thm:hydrogen-atomic-gap}
+  \lean{QM.Dispersion.hydrogen_atomic_form_gap}
+  \leanok
+  Write $w(x)=\pi^{-1/2} e^{-|x|}$. For some $\delta>0$ and all
+  $u\in H^1(\mathbb R^3;\mathbb C)$,
+  \[
+    q(u)+\tfrac12\|u\|_2^2\ge
+    \delta\bigl(\|u\|_2^2-|\langle w,u\rangle|^2\bigr).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Add a positive rank-one operator on the ground state. Equality with the
+  old ground energy would require both a ground state and orthogonality
+  to that state. The ionic threshold is strictly higher and the rank-one
+  shift preserves the essential spectrum. The variational principle below
+  that threshold therefore gives a strictly higher lower bound for the
+  shifted operator. Removing the ground component of a domain vector gives
+  the stated estimate, which extends by form continuity to $H^1$.
+\end{proof}
+
+\begin{theorem}[Neutral hydrogen dissociation]
+  \label{thm:hydrogen-dissociation}
+  \lean{SchwartzMap.hydrogen_lower_partialSqOf,
+    QM.Dispersion.hydrogen_ground_energy_dissociation_lower,
+    QM.Dispersion.tendsto_hydrogen_dissociation}
+  \leanok
+  For a constant $C\ge0$ independent of the internuclear axis, the
+  electronic ground energy satisfies $E_{\rm el}(R)\ge-1-8/R-C/R^2$
+  at every separation $R>0$. In particular $E_{\rm el}(R)+1/R\to-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Integrating the divergence of the radial unit vector on an electron's
+  three coordinates gives the sharp atomic lower bound of $-1/2$ with
+  the other coordinates held fixed. Use an IMS partition of radius $R/4$
+  about the first nucleus. Assign each inner electron to the first nucleus
+  and each outer electron to the second. The other nucleus is at least
+  $R/4$ away in both cases. Sum the two atomic bounds, discard the
+  nonnegative pair repulsion, and subtract the IMS error $C/R^2$.
+  The Schwartz core transfers the bound to the closed Hamiltonian.
+  Theorem~\ref{thm:hydrogen-upper-remainder} gives the upper limit.
+\end{proof}
+
+\begin{theorem}[Separation of the ionic threshold]
+  \label{thm:hydrogen-ionic-gap}
+  \lean{QM.Dispersion.hydrogen_ionic_channel_gap}
+  \leanok
+  The ground energy of two electrons at a single proton exceeds $-1$ Hartree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Partition at a radius $L\ge3$. When both electrons are within $2L$ of
+  the proton their repulsion contributes at least $1/(4L)$ almost
+  everywhere. Otherwise one electron is at least $L$ away and contributes
+  at worst $-1/L$ in nuclear attraction. The other electron has energy
+  at least $-1/2$. Each sector consequently has energy at least
+  $-1+1/(4L)$ per unit mass. Choose $L$ large enough that the localization
+  cost $12D^2/L^2$ is smaller than $1/(4L)$.
+\end{proof}
+
 \begin{theorem}[The $r^{-6}$ kernel on a line]
   \label{thm:london_line}
   \lean{LondonKernel.lineAntideriv, LondonKernel.hasDerivAt_lineAntideriv,
@@ -662,4 +1302,98 @@ $D$, gives the geometric powers $D^{-5}$ and $D^{-4}$ of the insulating rows of 
   The resulting radial bound is a constant times $(u^2+u^3)e^{-2u}$.
   The frequency and radial integrals in the limit are $\pi/2$ and $1/4$,
   respectively.
+\end{proof}
+
+\begin{theorem}[Neutral pair form gap]
+  \label{thm:hydrogen-neutral-pair-gap}
+  \lean{QM.Dispersion.hydrogen_neutral_pair_form_gap,QM.Dispersion.hydrogen_assigned_neutral_gap}
+  \leanok
+  Write $w(x)=\pi^{-1/2}e^{-|x|}$. In atomic coordinates the sum
+  $q_0$ of the two independent hydrogen forms satisfies
+  \[
+    q_0(u)+\|u\|_2^2 \geq
+    \delta\bigl(\|u\|_2^2-|\langle w\otimes w,u\rangle|^2\bigr)
+  \]
+  for states with integrable atomic slice energies. The estimate holds
+  for every molecular Schwartz function after translating the second nucleus.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hydrogen-atomic-gap}
+  \leanok
+  Apply the atomic gap on slices and integrate in the spectator coordinate.
+  The two one-electron ground projections commute. Their sum is bounded by
+  the identity plus the projection onto their common orbital.
+\end{proof}
+
+\begin{theorem}[Uniform gap on the molecular complement]
+  \label{thm:hydrogen-molecular-channel-gap}
+  \lean{QM.Dispersion.eventually_hydrogen_molecular_complement_gap}
+  \leanok
+  For sufficiently large separation the molecular electronic form on Schwartz
+  functions orthogonal to the two localized neutral products is bounded below
+  by $(-1+\gamma)\|u\|_2^2$ for some $\gamma>0$, uniformly in the axis.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hydrogen-neutral-pair-gap}
+  \leanok
+  In each ionic sector retain electron repulsion and apply the one-proton gap.
+  In each neutral sector use the assigned product gap. The other attractions
+  cost at most $8/R$ and the IMS localization costs at most $C/R^2$.
+\end{proof}
+
+\begin{theorem}[Continuum dipole response]
+  \label{thm:hydrogen-continuum-response}
+  \lean{QM.Dispersion.continuumResponse_spec,QM.Dispersion.continuumLondonCoefficient_pos,QM.Dispersion.continuumLondon_variational}
+  \leanok
+  Write $H_0$ for the independent hydrogen-pair Hamiltonian, $w$ for
+  its normalized product ground state, and $b=D_n w$ for the dipole source.
+  There is a unique $u\perp w$ solving $(H_0+1)u=b$. Its matrix
+  element $C=\operatorname{Re}\langle b,u\rangle$ is positive. For
+  every $x$ in the operator domain, writing $q(x)=\langle x,(H_0+1)x\rangle$,
+  \[
+    C-2\operatorname{Re}\langle b,x\rangle+q(x)=q(x-u).
+  \]
+\end{theorem}
+\begin{proof}
+  \uses{thm:hydrogen-neutral-pair-gap}
+  \leanok
+  Integration of the one-atom eigenvalue equations over both spectator
+  coordinates places $w$ in the graph of $H_0$ at energy $-1$.
+  Lifting this vector by a rank-one term gives a bounded inverse at
+  $-1$. The source is odd in the first electron coordinate and has
+  squared norm six. Its response is orthogonal to $w$, so the lift drops
+  out of the equation. Expanding $q(x-u)$ proves the identity.
+\end{proof}
+
+\begin{theorem}[London law for continuum hydrogen]
+  \label{thm:hydrogen-continuum-london}
+  \lean{QM.Dispersion.eventually_hydrogen_continuum_upper,QM.Dispersion.eventually_hydrogen_continuum_lower,QM.Dispersion.hydrogen_london_asymptotic,QM.Dispersion.continuumLondonCoefficient_ge_trial,QM.Dispersion.continuumLondonCoefficient_isotropic,QM.Dispersion.hydrogen_london_uniform,QM.Dispersion.hydrogen_singlet_london_asymptotic}
+  \leanok
+  Let $E(R,n)$ be the unrestricted ground energy of two electrons with
+  unit-charge nuclei at $0$ and $Rn$, including nuclear repulsion $1/R$.
+  For every unit vector $n$,
+  \[
+    E(R,n)=-1-\frac{C_6}{R^6}+o(R^{-6}),\qquad
+    C_6=\operatorname{Re}\langle b,(H_0+1)^{-1}_{w^\perp}b\rangle
+       \geq \frac{6313807}{971504}.
+  \]
+  The coefficient is independent of $n$ and the unrestricted remainder is uniform in $n$.
+  The spin-singlet energy has the same asymptotic for every fixed unit axis.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hydrogen-continuum-response,thm:hydrogen-molecular-channel-gap}
+  \leanok
+  The interatomic interaction applied to the product ground state converges
+  to the dipole source after multiplication by $R^3$. Its direct expectation
+  is $O(R^{-8})$. Approximate the dipole response in graph norm by a smooth
+  compactly supported test $f$. The molecular Rayleigh quotients of
+  $w-R^{-3}f$ give the upper bound. For the lower bound, take the normalized
+  even and odd combinations of the two assignments. Eighth moments bound their
+  exchange matrix elements by $O(R^{-8})$. On their joint orthogonal
+  complement the molecular gap absorbs the coupling, at a scaled energy
+  cost bounded by a constant times the squared graph residual of $f$.
+  Taking the residual to zero matches the upper bound. The even combination belongs to the singlet sector and gives its matching upper bound. Orthogonal
+  transformations preserve the molecular variational energy, giving uniformity
+  and axis independence. Comparison with the rational molecular trial gives
+  the stated lower bound on $C_6$.
 \end{proof}

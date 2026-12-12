@@ -276,6 +276,71 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   the discrete levels are exhausted.
 \end{proof}
 
+\section{The atomic virial theorem}
+
+\begin{theorem}[Virial identity on a Coulomb eigenspace]\label{thm:atomic-virial}
+  \lean{QM.Schrodinger.HVZ.coulomb_virial, QM.Schrodinger.HVZ.atomic_virial}\leanok
+  \uses{thm:kato-atoms}
+  In atomic units let $H$ be the closure of $T+V$ on the Schwartz
+  space, where $T=-\Delta/2$ and $V$ is a finite sum of Coulomb terms
+  with $V(x)=rV(rx)$ for $r>0$. If $Hu=Eu$ and $Hv=Ev$, then
+  $u$ belongs to the domains of the self-adjoint kinetic operator and
+  the maximal multiplication operator by $V$, and
+  \[
+    2\langle v,Tu\rangle+\langle v,Vu\rangle=0.
+  \]
+  In particular, for an atom with any number of interacting electrons
+  and a nucleus of charge $Z$ at the origin, every eigenstate satisfies
+  $\langle u,Tu\rangle=-E\|u\|^2$ and $\langle u,Vu\rangle=2E\|u\|^2$.
+\end{theorem}
+\begin{proof}\leanok
+  Set $r_n=1+1/(n+1)$ and $D_nf(x)=f(r_n x)$. In dimension $d$,
+  $\|D_nf\|^2=r_n^{-d}\|f\|^2$, so the dilations are contractions.
+  For Schwartz $f$, dominated convergence applied to
+  $\overline{f(x)} f(r_n x)$ gives $\langle f,D_nf\rangle\to\|f\|^2$.
+  The norm identity then gives strong convergence on Schwartz functions
+  and density extends it to all of $L^2$.
+
+  For fixed $n$, differentiation and homogeneity give
+  \[
+     H D_n f=r_n^2 D_n Tf+r_n D_n Vf
+  \]
+  on the Schwartz core. Approximate $u$ in the graph norm of $H$.
+  The relative bound of $V$ with respect to $T$ is strictly less
+  than one, so the kinetic and potential images of the approximants
+  converge separately. Closedness identifies their limits with $Tu$
+  and $Vu$. Applying the displayed identity to the approximants and
+  using closedness of $H$ gives $D_nu\in D(H)$ and the same identity
+  for $u$.
+
+  Evaluate $\langle v,HD_nu\rangle$ using self-adjointness and
+  subtract $\langle v,D_nHu\rangle$. Both terms equal
+  $E\langle v,D_nu\rangle$. Divide by $r_n-1$ to obtain
+  \[
+    (r_n+1)\langle v,D_nTu\rangle+\langle v,D_nVu\rangle=0.
+  \]
+  Strong convergence gives the result without differentiating $u$
+  along the dilation group. For the atom, each nuclear attraction and
+  each pair repulsion has degree $-1$. Take $v=u$ and use $Hu=Eu$.
+\end{proof}
+
+\begin{theorem}[Energy split for a spinless fermionic atom]\label{thm:fermionic-atomic-virial}
+  \lean{QM.Schrodinger.HVZ.fermionic_atomic_virial}\leanok
+  \uses{thm:atomic-virial,thm:fermionic-zhislin}
+  For $N\ge1$ and $Z>N-1$, there exists a normalized antisymmetric
+  ground state $\psi$ at the fermionic ground energy $E$ with
+  \[
+     \langle\psi,T\psi\rangle=-E,\qquad
+     \int V(x)|\psi(x)|^2\,dx=2E.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Lift the ground eigenvector of Theorem~\ref{thm:fermionic-zhislin}
+  from the antisymmetric sector to the full operator domain.
+  Apply Theorem~\ref{thm:atomic-virial} and evaluate the multiplication
+  operator in the $L^2$ inner product.
+\end{proof}
+
 \section{A variational binding witness for the hydrogen molecular ion}
 
 \begin{theorem}[Two-centre trial at two bohr]\label{thm:h2plus-two-bohr}
@@ -319,6 +384,112 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   one-centre eigenvalue equation in the diagonal and cross terms gives
   $\langle\psi,H\psi\rangle=-1/2-(J+K)/(1+S)$.
   Adding the nuclear repulsion $1/2$ and simplifying gives the displayed
-  total energy. Its strict inequality follows from $e^2>1+2$, and the
-  variational principle bounds the ground energy from above.
+  total energy. The bounds $0.1353<e^{-2}<0.1354$ give a trial energy
+  below $-0.5537$. The variational principle transfers this upper
+  bound to the ground energy.
+\end{proof}
+
+\begin{theorem}[Equilibrium separation of the hydrogen molecular ion]
+  \label{thm:h2plus-equilibrium}
+  \lean{QM.Schrodinger.HVZ.hydrogenIonEnergy_continuous, QM.Schrodinger.HVZ.hydrogenIonEnergy_collision, QM.Schrodinger.HVZ.hydrogenIonEnergy_dissociation, QM.Schrodinger.HVZ.hydrogenIonEnergy_two, QM.Schrodinger.HVZ.hydrogenIonEnergy_lower, QM.Schrodinger.HVZ.hydrogenIonEnergy_far, QM.Schrodinger.HVZ.hydrogenIonEnergy_exclusion, QM.Schrodinger.HVZ.hydrogenIonEnergy_bounds, QM.Schrodinger.HVZ.hydrogenIonEnergy_equilibrium}
+  \leanok
+  \uses{thm:h2plus-two-bohr}
+  For $R>0$ place unit charges at $A_R=(-R/2,0,0)$ and $B_R=(R/2,0,0)$.
+  Let $E(R)$ be the bottom of the closed one-electron Coulomb Hamiltonian
+  for these centres plus the proton repulsion $1/R$, in atomic units.
+  Then $E$ is continuous on $(0,\infty)$ and
+  \[
+    \lim_{R\downarrow 0}E(R)=+\infty,\qquad
+    \lim_{R\to\infty}E(R)=-\tfrac12.
+  \]
+  There exists $R_* > 0$ such that
+  $E(R_*)\le E(R)$ for every $R>0$. Moreover, $E(2)<-0.5537$ hartree
+  and every $R>0$ with $E(R)\le E(2)$ satisfies $1<R<5$ bohr.
+\end{theorem}
+\begin{proof}\leanok
+  Write $T$ for the kinetic form of a normalized Schwartz trial.
+  Hardy's inequality bounds the expectation of $|x-a|^{-2}$ by $8T$.
+  Since $u\le u^2/32+8$, the electronic form is at least $T/2-16$.
+  A hydrogen $1s$ orbital at one proton
+  gives the electronic upper bound $-1/2$ at every separation.
+
+  Moving a centre from $a$ to $b$ changes the attraction expectation
+  by at most $8T|a-b|$. This follows by bounding the absolute difference
+  of the inverse distances by $|a-b|$ times the mean of their inverse
+  squares away from the two centres. Trials with $T>32$ have positive
+  electronic energy. The remaining trials give a Lipschitz bound of
+  $256$ for the electronic energy as a function of $R$.
+
+  For all the lower bounds use the same two-centre
+  square completion. Put $r=|x-A_R|$, $s=|x-B_R|$,
+  $\xi=(r+s)/R\ge1$ and $t=(r-s)/R\in[-1,1]$. For constants $a,b,c$
+  define
+  \[
+    B(t)=\frac{bt}{1+ct^2},\qquad
+    W=a\nabla(r+s)-B(t)\nabla(r-s).
+  \]
+  Expanding $\int|\nabla f+Wf|^2\ge0$ gives
+  $2T\ge\int(\operatorname{div}W-|W|^2)|f|^2$.
+  For each partial derivative, remove the two null hyperplanes through
+  the centres perpendicular to a different coordinate axis. Each
+  remaining integration line avoids both centres. The field is bounded,
+  and its derivatives times $|f|^2$ are integrable by the Coulomb
+  estimates above. This justifies integration by parts.
+
+  The gradients of $r+s$ and $r-s$ are orthogonal. Their squared norms
+  are $R^2(\xi^2-1)/(rs)$ and $R^2(1-t^2)/(rs)$, respectively.
+  Thus multiplying
+  $\operatorname{div}W-|W|^2-2/r-2/s+4P/R$
+  by $rs/R$ gives
+  \[
+    (P-Ra^2)(\xi^2-1)+2(a-1)\xi
+    +(P-RB(t)^2-B'(t))(1-t^2)+2tB(t).
+  \]
+  Whenever this is nonnegative, the Schwartz form core gives
+  $E(R)\ge (1-2P)/R$. With $a=1$, $b=c=0$ and $P=R$ the
+  expression reduces to $R(1-t^2)$. This proves the collision bound
+  $E(R)\ge -2+1/R$.
+
+  For $a=1/2$ and $P=R/4+k$ with $k\ge1/2$, the radial part
+  $k(\xi^2-1)-\xi$ is at least $-1$. Put $z=t^2$.
+  For $R\ge6$ take $k=3/4$ and $b=c=1$. The angular part minus
+  one, multiplied by $(1+z)^2$, equals
+  \[
+    (1-z)\left[(1.5z-0.5)^2+(R-6)(1-z)^2/4\right]\ge0.
+  \]
+  Thus $-1/2-1/(2R)\le E(R)\le -1/2+1/R$, proving dissociation.
+  For $0<R\le6$ take $k=1+0.6/R$, $b=3/4$, $c=1/2$.
+  With $u=\min(R,2.6)$ the angular part minus one, multiplied
+  by $(1+z/2)^2$, is $(1-z)$ times
+  \[
+    (k+u/4-1.75)(1-z)+(2k-1.875-u/16)z
+    +(k/4+u/16)z^2+(R-u)(1-z)(1-z/4)/4.
+  \]
+  All terms are nonnegative since $k\ge1.1$ and $k+u/4\ge1.75$.
+  This gives $E(R)\ge -1/2-1/R-1.2/R^2$ in this range.
+
+  Finally set $P=1/2+0.27685R$. The following rational choices
+  make the separated expression nonnegative.
+  \[
+  \begin{array}{c|ccc}
+    R & a & b & c \\ \hline
+    [0.69,1] & 0.825 & 0.23 & 0 \\
+    [5,7] & 0.54 & 0.78 & 0.65 \\
+    [7,\infty) & 0.526 & 1 & 1
+  \end{array}
+  \]
+  In the first range use $P-Ra^2\ge0.096$, $P-b\ge0.46$ and
+  $t^2(1-t^2)\le1/4$. In the last two ranges $b^2\le4(0.27685)c$,
+  so $B(t)^2\le0.27685$. The angular term is therefore smallest at
+  the left endpoint in $R$. Clearing the positive denominator there
+  gives a cubic in $t^2$. Checking the two halves of $[0,1]$ gives
+  angular lower bounds $0.935$ and $0.95$, respectively. Completing
+  the radial square with $P-Ra^2\ge0.396$ and $P-Ra^2\ge1/2$,
+  respectively, proves the claim.
+
+  Integration and the Schwartz form core now give $E(R)\ge-0.5537$
+  in these three ranges. The collision estimate gives the same bound
+  below $0.69$ bohr. Theorem~\ref{thm:h2plus-two-bohr} gives $E(2)<-0.5537$.
+  Hence every separation competitive with $R=2$ lies in $(1,5)$.
+  Continuity gives a minimizer on $[1,5]$, which must be global.
 \end{proof}

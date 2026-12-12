@@ -1170,6 +1170,28 @@ weight. Already the five indices $m=0,1,2,3,4$ rule it out for every $U$ and $\b
   connected correlation therefore contributes $\beta$ at zero frequency.
 \end{proof}
 
+\begin{theorem}[Bosonic inversion including static transitions]
+  \label{thm:boson-inversion}
+  \lean{QM.Finite.tendsto_connectedBosonMode, QM.Finite.tendsto_density_modes}\leanok
+  Write $M_{AB}(n)$ for the connected Fourier integral in
+  Theorem~\ref{thm:boson-conserved-covariance}. For any two observables
+  and a finite Hermitian Hamiltonian at $\beta>0$,
+  \[
+    \lim_{N\to\infty}\frac1\beta\sum_{n=-N}^{N-1} M_{AB}(n)
+    =\tfrac12(C_{AB}+C_{BA}).
+  \]
+  For commuting densities this equals $C_{AB}$, even in a degenerate spectrum.
+\end{theorem}
+\begin{proof}\leanok
+  The spectral expansion gives a finite linear combination of exponentials
+  $e^{a\tau}$ with real $a$. At $a=0$ only the static mode survives.
+  Otherwise the Fourier integral is $(e^{a\beta}-1)/(a+i\nu_n)$.
+  The partial fraction expansion of the cotangent gives the endpoint
+  average $(1+e^{a\beta})/2$ after summation and division by $\beta$.
+  The thermal boundary condition reverses the order of the two operators
+  at the upper endpoint. The disconnected term is constant.
+\end{proof}
+
 \section{Variational functionals of the Green's function and screened interaction}
 
 The Luttinger--Ward functional $\Phi[G]$ generates the self-energy at fixed bare interaction
@@ -1528,6 +1550,28 @@ $\chi$ in the Hubbard-dimer numerics uses $\chi=-P$.
   Hermiticity gives $A_{ji}=\overline{A_{ij}}$. The summand is therefore
   invariant under exchanging the indices and vanishes when $E_i=E_j$.
   The full sum is twice the sum over $E_i<E_j$.
+\end{proof}
+
+\begin{theorem}[Thermal Bogoliubov inequality]
+  \label{thm:thermal-bogoliubov}
+  \lean{QM.Finite.thermal_bogoliubov}\leanok
+  For Hermitian $H,C,A$ on a nonzero finite-dimensional Hilbert space and
+  Gibbs expectations at inverse temperature $\beta>0$,
+  \[
+    |\langle[C,A]\rangle|^2
+      \le \beta\langle[C,[H,C]]\rangle\langle A^2\rangle .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  In the energy basis put $p_i=e^{-\beta E_i}/Z$.
+  For $x\ge0$, differentiation and $e^{-x}\ge1-x$ give
+  $2(e^x-1)\le x(e^x+1)$. Applying this with $x=\beta|E_j-E_i|$ gives
+  \[
+    (p_i-p_j)^2\le (p_i-p_j)(E_j-E_i)\,\beta(p_i+p_j)/2 .
+  \]
+  Apply Cauchy--Schwarz to the sum of $(p_i-p_j)C_{ij}A_{ji}$.
+  The two weighted sums are the double commutator and
+  $\beta\langle A^2\rangle$. No division by an energy gap is needed.
 \end{proof}
 
 \begin{definition}[Time-ordered two-particle Green's function]

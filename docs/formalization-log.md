@@ -1284,3 +1284,83 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 - **2026-12-11. G8 complete.** Evaluated the static particle–hole bubble from the transverse slices of the unit Fermi ball and proved the exact negative p-wave coefficient for the second-order contact Cooper vertex. [Kohn–Luttinger proof](../DFT/Continuum/HEG/KohnLuttinger.lean)
 
 - **2026-12-11. P2 complete.** For the one-electron dimer coupled to a single photon mode, the constrained search over site imbalance and oscillator displacement gives the ground energy at every cutoff and on the full number form domain. Photon-number projection controls the annihilation-operator tail, giving monotone convergence for arbitrary real hopping, coupling and external fields. [Electron–photon dimer](../DFT/Scope/PhotonDimer.lean)
+
+- **2026-12-11. F4, one-electron positivity.** A normalized nonnegative weak Coulomb orbital at negative energy with square-integrable Coulomb source has a continuous representative strictly positive everywhere, including at the nuclei. The proof uses the Bessel resolvent and its positive kernel. The variational step for an arbitrary ground orbital remains open. [Wilson theorem](../DFT/Continuum/Coulomb/Wilson.lean)
+
+- **2026-12-11. F4, variational modulus.** The pointwise modulus of a normalized complex minimizer has the same Coulomb energy in the weak-gradient formulation. A continuous L² orbital also has square-integrable Coulomb source. If its modulus satisfies the weak equation at negative energy, the original orbital’s density is strictly positive everywhere. [Lean proofs](../DFT/Continuum/Coulomb/Wilson.lean)
+
+- **2026-12-11. F4, one-electron molecular case complete.** Every normalized orbital at the negative spectral ground energy has a continuous representative whose density satisfies all Wilson hypotheses. Applying the free resolvent to the absolute Coulomb source gives a positive majorant. The ground-energy bound forces this majorant to equal the orbital modulus. Steiner regularity then gives the density cusp and differentiability away from the nuclei. [Spectral theorem](../DFT/Continuum/Coulomb/OneElectron.lean)
+
+- **2026-12-11. M6 Coulomb hydrogen pair.** The 16-term radial trial gives $q=6313807/971504$. Its exact residual yields an upper endpoint below 6.49936 with inverse-gap factor 8/3. Completing the square gives the dipole-channel gap for finite-interval Dirichlet test functions. In the neutral localization region, the four interatomic Coulomb potentials differ from the dipole interaction by at most $8(|x|+|y|)^3/R^4$. The continuum resolvent identification and molecular energy bounds remain open. [Radial proofs](../QM/Dispersion/HydrogenPair.lean) · [Coulomb estimate](../QM/Dispersion/CoulombMultipole.lean)
+
+- **2026-12-11. M6 direct Coulomb energy.** The exterior shell formula follows from harmonicity and the radial equation for spherical averages. For separated integrable clouds with one radial density, the absolute interaction integral exists and the signed direct energy vanishes. This includes the cutoff hydrogen 1s product in the molecular trial. [Lean proof](../QM/Dispersion/CoulombShell.lean)
+
+- **2026-12-11. M6 localized neutral product.** The shifted 1s energy equals the weighted squared cutoff derivative, with negligible cost after multiplication by $R^6$. The removed probability is at most $8e^{-R/8}$. For the uncorrelated product, the full two-electron Coulomb form including nuclear repulsion is absolutely integrable, factors into twice the shifted atomic energy times the atomic squared norm, and has normalized shift $o(R^{-6})$. The correlated cross term and its kinetic cost remain open. [Localization](../QM/Dispersion/HydrogenLocalization.lean) · [Molecular product](../QM/Dispersion/HydrogenProduct.lean)
+
+- **2026-12-11. M6 correlated Coulomb potential.** Reflections and the three-dimensional hydrogen moments give the exact spatial dipole pairing $q=6313807/971504$. For the sixteen-term correlated trial the off-diagonal Coulomb element is $q/R^3+O(R^{-4})$. Its diagonal correction contributes only $O(R^{-9})$ to the potential energy. The squared norm tends to one and the normalized interatomic potential times $R^6$ tends to $-2q$. The shifted atomic form of the correlated trial remains open. [Spatial moments](../QM/Dispersion/HydrogenDipole.lean) · [Cross term](../QM/Dispersion/HydrogenInteraction.lean) · [Correlated trial](../QM/Dispersion/CorrelatedPotential.lean)
+
+- **2026-12-11. M6 uncut dipole kinetic energy.** Integrating the two squared partial derivatives and both centrifugal terms gives the exact radial Dirichlet energy $6313807/971504$ for the sixteen-term trial. Identifying this with the shifted atomic form of the localized spatial trial remains open. [Lean proof](../QM/Dispersion/RadialKinetic.lean)
+
+- **2026-12-11. M6 localized kinetic energy.** The localized dipole-channel Dirichlet energy tends to the exact uncut value, including both cutoff derivatives. Reflection of the first electron gives zero for the six-dimensional mixed shifted atomic integral. The spatial dipole diagonal and its form-domain justification remain open. [Radial limit](../QM/Dispersion/RadialKinetic.lean) · [Spatial mixed term](../QM/Dispersion/CorrelatedAtomic.lean)
+
+- **2026-12-11. M6 spatial form domain.** For every positive separation the localized dipole correction is compactly supported and globally Lipschitz. Integration by parts identifies its weak differential, and both Cartesian partial gradients are square integrable. The dipole vanishes on each nuclear coincidence set, making both nuclear attraction densities absolutely integrable. The shifted atomic diagonal is now a finite spatial integral. Its equality with the localized radial energy remains open. [Lean proof](../QM/Dispersion/DipoleFormDomain.lean)
+
+- **2026-12-11. M6 symmetric molecular trial.** Angular integration and radial integration by parts identify the localized spatial diagonal with its radial energy for every positive separation. Polarizing the full molecular form gives a normalized shift with scaled limit $-6313807/971504$. Exchange symmetry doubles the norm squared and energy exactly for $R\ge1$. [Spatial reduction](../QM/Dispersion/SpatialDipoleEnergy.lean) · [Molecular form](../QM/Dispersion/CorrelatedTrialEnergy.lean) · [Exchange symmetry](../QM/Dispersion/SingletTrial.lean)
+
+- **2026-12-11. M6 operator variational bound.** The unrestricted molecular ground energy obeys the variational inequality on the full Fourier $H^1$ domain. The proof puts the compactly supported Lipschitz laboratory singlet in that domain and identifies its six weak derivatives and its four electron–nucleus terms in atom-centred coordinates. For the electronic ground energy plus nuclear repulsion, $R^6(E(R)+1)<-6313807/971504+\varepsilon$ eventually for each positive $\varepsilon$. [Molecular bound](../QM/Dispersion/MolecularUpperBound.lean) · [Sobolev criterion](../ForMathlib/Analysis/Sobolev/FirstDerivatives.lean)
+
+- **2026-12-11. M6 quantitative upper bound.** A first radial moment controls both cutoff derivatives and gives $R(K(v_R)-q)\to0$. The localization and correlation errors in the squared norm are $O(R^{-1})$. The normalized symmetric trial quotient therefore differs from $-q/R^6$ by at most $C/R^7$ eventually, and the same upper estimate holds for the unrestricted molecular ground energy relative to dissociation. [Remainder theorem](../QM/Dispersion/LondonRemainder.lean)
+
+- **2026-12-11. M6 dipole-pair radial gap.** The nonnegative outer boundary term extends the one-coordinate gap to the positive half-line. Applying it in both coordinates gives a lower bound of $3/4$ times the squared radial norm for smooth finite-energy amplitudes. For a symmetric realization with this gap and the certified trial data, the residual-corrected coefficient is below $6.49918$. Identification with the physical reduced resolvent remains open. [Half-line gap](../QM/Dispersion/HydrogenPair.lean) · [Pair gap and enclosure](../QM/Dispersion/RadialKinetic.lean)
+
+- **2026-12-11. M6 radial variational enclosure.** Integration by parts identifies the trial’s weak residual on smooth compact tests. For every such perturbation, the gain in the radial London functional is at most four thirds of the certified squared residual norm. The supremum over this affine class lies between $6313807/971504$ and $6.49918$. Density in the physical form domain and the molecular lower bound remain open. [Variational theorem](../QM/Dispersion/RadialWeakForm.lean)
+
+- **2026-12-11. M6 unrestricted dissociation.** A sharp one-centre form inequality on three coordinates bounds each assigned electron from below by −1/2 Hartree. Localization gives a uniform electronic lower bound of $-1-8/R-C/R^2$. Together with the singlet upper estimate this proves that the neutral molecular energy tends to −1 Hartree. [Atomic inequality](../ForMathlib/Analysis/HydrogenLower.lean) · [Dissociation theorem](../QM/Dispersion/MolecularLowerBound.lean)
+
+- **2026-12-11. M6 ionic gap.** The two-electron, one-proton energy strictly exceeds −1. Pair repulsion lifts the inner sector by order $1/L$, which dominates the IMS cost for a sufficiently large fixed localization radius. [Ionic channel theorem](../QM/Dispersion/MolecularLowerBound.lean)
+
+- **2026-12-11. M6 isolated hydrogen atom.** The one-proton operator has the 1s eigenfunction at −1/2. Its shifted energy on the full $H^1$ form domain is the sum of three squared first-order residuals. Every zero is a complex multiple of the 1s orbital. [Ground-space theorem](../QM/Dispersion/AtomicGroundUniqueness.lean)
+
+- **2026-12-11. M6 atomic stability.** A positive rank-one perturbation lifts the 1s energy and preserves the essential spectrum. The min–max principle gives a strictly positive gap on the orthogonal complement of the normalized 1s orbital, valid on the full form domain. [Atomic gap](../QM/Dispersion/AtomicGap.lean)
+
+- **2026-12-11. M6 molecular channel gap.** Integrating the atomic gap over either spectator gives a gap above the joint 1s orbital. In laboratory coordinates both neutral assignments and both ionic sectors give a uniform positive gap above −1 for Schwartz states orthogonal to the two localized neutral products. [Molecular channel theorem](../QM/Dispersion/Channels/MolecularChannelGap.lean)
+
+- **2026-12-11. M6 continuum dipole response.** The closed independent Hamiltonian on six-dimensional space has the normalized product in its graph at energy −1. Its perpendicular dipole source has squared norm six. The reduced equation has a unique perpendicular solution, and the positive matrix element satisfies a variational identity on the full operator domain. [Continuum response](../QM/Dispersion/Channels/ReducedResolvent.lean)
+
+### 2026-12-11 · Continuum hydrogen London law
+
+The unrestricted two-proton ground energy including nuclear repulsion has
+leading correction $-C_6/R^6$ to the dissociation energy of −1 Hartree.
+Compact graph approximants to the independent-pair dipole response give the
+upper bound. For the lower bound the ionic and neutral localization estimates
+give a positive gap on the complement of the two assignments. Eighth moments
+bound the exchange terms, and the gap controls the residuals of the even and
+odd graph trials. Rotational invariance makes the remainder uniform over all
+unit axes. Comparing with the rational trial gives the physical bound
+$C_6\ge6313807/971504$. [London law](../QM/Dispersion/Channels/ContinuumLondon.lean) · [Uniformity](../QM/Dispersion/Channels/UniformLondon.lean)
+
+### 2026-12-11 · Physical London coefficient enclosure
+
+The full Cartesian flux represents the dipole source on every compact smooth
+test. Its squared norm gives the rational upper bound
+$C_6\le16102466193941/2477527557792$ for the physical reduced resolvent.
+Together with the variational lower bound this proves $6.49<C_6<6.50$.
+The two-sided seventh-order singlet energy estimate remains open.
+[Coefficient proof](../QM/Dispersion/Channels/LondonFluxWeak.lean) · [Stronger benchmark](ROADMAP.md)
+
+### 2026-12-11 · Seventh-order singlet London law
+
+For each fixed unit axis, the singlet ground energy with proton repulsion is
+within $A/R^7$ of $-1-C_6/R^6$ for all sufficiently large $R$. The proof
+constructs a localized response trial at each separation, controls the exchange
+of the two assignments by their orbital tails, and applies the complementary
+spectral gap to the squared molecular residual. Together with the physical
+coefficient enclosure this completes the sharper M6 benchmark.
+[Singlet theorem](../QM/Dispersion/Channels/Response/SingletRate.lean) · [Roadmap](ROADMAP.md)
+
+### 2026-12-11 · M5 equilibrium of H₂⁺
+
+Hardy's inequality controls the change of electronic energy when the protons move.
+The total energy diverges at collision and tends to $-1/2$ hartree at dissociation.
+The two-bohr binding estimate then places a global minimizer in a compact interval
+of positive separations. [Lean proof](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean)

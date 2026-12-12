@@ -185,23 +185,24 @@ theorem slater_div_other_memLp (c d : Space 3) :
 
 -- heartbeats: elaborate both unbounded-operator domains and the Schwartz test identity.
 set_option maxHeartbeats 600000 in
-/-- The closed two-centre Hamiltonian sends the orbital at `c` to its atomic
-energy times the orbital plus the attraction to `d`. -/
-theorem slater_hamiltonian_graph (Q : SpaceDQuantumSystem 3) {ι : Type*} [Fintype ι]
+/-- The atomic orbital is in the graph of a Coulomb Hamiltonian when its
+additional potential times the orbital is square integrable. -/
+theorem slater_hamiltonian_graph_of_perturbation (Q : SpaceDQuantumSystem 3) {ι : Type*} [Fintype ι]
     (T : ι → CoulombTerm 3) (hQ : Q.potential = coulombSum T) (hm : Q.m = (Constants.ℏ : ℝ)^2)
-    (c d : Space 3) (hV : ∀ x, Q.potential x = -(‖x - c‖⁻¹ + ‖x - d‖⁻¹)) :
+    (c : Space 3) (U : Space 3 → ℝ) (hU : MemLp (fun x => U x * slater c x) 2)
+    (hV : ∀ x, Q.potential x = -‖x-c‖⁻¹ + U x) :
     ∃ ψ : Q.hamiltonianOperator.closure.domain,
       ((ψ : Q.HS) : Space 3 → ℂ) =ᵐ[volume] (fun x => (slater c x : ℂ)) ∧
       (Q.hamiltonianOperator.closure ψ : Space 3 → ℂ) =ᵐ[volume]
-        fun x => ((-(1 / 2) * slater c x - slater c x / ‖x - d‖ : ℝ) : ℂ) := by
+        fun x => ((-(1 / 2) * slater c x + U x * slater c x : ℝ) : ℂ) := by
   let k := fun x => slater c x - 2 * slater c x / ‖x - c‖
-  let w := fun x => -(1 / 2) * slater c x - slater c x / ‖x - d‖
+  let w := fun x => -(1 / 2) * slater c x + U x * slater c x
   have hs := slater_memLp c
   have hk : MemLp k 2 := by
     unfold k
     simp only [mul_div_assoc]
     exact hs.sub ((slater_div_dist_memLp c).const_mul 2)
-  have hw : MemLp w 2 := (hs.const_mul (-(1 / 2))).sub (slater_div_other_memLp c d)
+  have hw : MemLp w 2 := (hs.const_mul (-(1 / 2))).add hU
   let u := SpaceDHilbertSpace.mk (hs.ofReal (K := ℂ))
   let v := SpaceDHilbertSpace.mk (hw.ofReal (K := ℂ))
   have hu := SpaceDHilbertSpace.coeFn_mk (hs.ofReal (K := ℂ))
@@ -256,6 +257,37 @@ theorem slater_hamiltonian_graph (Q : SpaceDQuantumSystem 3) {ι : Type*} [Finty
   refine ⟨ψ, ?_, ?_⟩
   · rw [hψ]; exact hu
   · rw [hH]; exact hv
+
+/-- The closed two-centre Hamiltonian sends the orbital at `c` to its atomic
+energy times the orbital plus the attraction to `d`. -/
+theorem slater_hamiltonian_graph (Q : SpaceDQuantumSystem 3) {ι : Type*} [Fintype ι]
+    (T : ι → CoulombTerm 3) (hQ : Q.potential = coulombSum T) (hm : Q.m = (Constants.ℏ : ℝ)^2)
+    (c d : Space 3) (hV : ∀ x, Q.potential x = -(‖x - c‖⁻¹ + ‖x - d‖⁻¹)) :
+    ∃ ψ : Q.hamiltonianOperator.closure.domain,
+      ((ψ : Q.HS) : Space 3 → ℂ) =ᵐ[volume] (fun x => (slater c x : ℂ)) ∧
+      (Q.hamiltonianOperator.closure ψ : Space 3 → ℂ) =ᵐ[volume]
+        fun x => ((-(1 / 2) * slater c x - slater c x / ‖x - d‖ : ℝ) : ℂ) := by
+  have hu : MemLp (fun x => -‖x-d‖⁻¹ * slater c x) 2 := by
+    have eq : (fun x => -‖x-d‖⁻¹ * slater c x) = -(fun x => slater c x / ‖x-d‖) := by
+      funext x
+      simp only [Pi.neg_apply,div_eq_inv_mul,neg_mul]
+    rw [eq]
+    exact (slater_div_other_memLp c d).neg
+  obtain ⟨ψ,hψ,hH⟩ := slater_hamiltonian_graph_of_perturbation Q T hQ hm c
+    (fun x => -‖x-d‖⁻¹) hu (fun x => by rw [hV]; ring)
+  refine ⟨ψ,hψ,?_⟩
+  simpa only [div_eq_inv_mul,neg_mul,sub_eq_add_neg] using hH
+
+/-- The one-centre Hamiltonian acts on its translated 1s orbital by −1/2. -/
+theorem atomic_slater_graph (Q : SpaceDQuantumSystem 3) {ι : Type*} [Fintype ι]
+    (T : ι → CoulombTerm 3) (hQ : Q.potential = coulombSum T) (hm : Q.m = (Constants.ℏ : ℝ)^2)
+    (c : Space 3) (hV : ∀ x, Q.potential x = -‖x-c‖⁻¹) :
+    ∃ ψ : Q.hamiltonianOperator.closure.domain,
+      ((ψ : Q.HS) : Space 3 → ℂ) =ᵐ[volume] (fun x => (slater c x : ℂ)) ∧
+      (Q.hamiltonianOperator.closure ψ : Space 3 → ℂ) =ᵐ[volume]
+        fun x => ((-(1 / 2) * slater c x : ℝ) : ℂ) := by
+  simpa using slater_hamiltonian_graph_of_perturbation Q T hQ hm c (fun _ => 0)
+    (by simp) (by simpa using hV)
 
 end
 end QM.Schrodinger.HVZ

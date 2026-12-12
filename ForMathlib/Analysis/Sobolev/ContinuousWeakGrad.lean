@@ -95,7 +95,7 @@ lemma tendstoLocallyUniformlyOn_molBump {F : Type*} [NormedAddCommGroup F] [Norm
 variable {u : E → ℝ} {D : E → E →L[ℝ] ℝ}
 
 /-- The derivative of a mollification is the mollification of the weak derivative. -/
-lemma fderiv_convolution_eq_of_weakDeriv (hu : Continuous u) (hD : Continuous D)
+lemma fderiv_convolution_eq_of_locallyIntegrable_weakDeriv (hu : LocallyIntegrable u volume) (hD : Continuous D)
     (hweak : ∀ ζ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) ζ → HasCompactSupport ζ → ∀ w : E,
       ∫ x, u x * fderiv ℝ ζ x w = -∫ x, ζ x * D x w)
     (φ : ContDiffBump (0 : E)) (x : E) :
@@ -135,7 +135,42 @@ lemma fderiv_convolution_eq_of_weakDeriv (hu : Continuous u) (hD : Continuous D)
     simpa [ζ, mul_comm] using this
   · exact hρc.convolutionExists_left (μ := volume) _ hρ.continuous hD.locallyIntegrable x
   · exact (hρc.fderiv ℝ).convolutionExists_left (μ := volume) _
-      (hρ.continuous_fderiv (by simp)) hu.locallyIntegrable x
+      (hρ.continuous_fderiv (by simp)) hu x
+
+/-- The derivative of a mollification is the mollification of the weak derivative. -/
+lemma fderiv_convolution_eq_of_weakDeriv (hu : Continuous u) (hD : Continuous D)
+    (hweak : ∀ ζ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) ζ → HasCompactSupport ζ → ∀ w : E,
+      ∫ x, u x * fderiv ℝ ζ x w = -∫ x, ζ x * D x w)
+    (φ : ContDiffBump (0 : E)) (x : E) :
+    (fderiv ℝ (φ.normed volume) ⋆[(ContinuousLinearMap.lsmul ℝ ℝ).precompL E, volume] u) x =
+      (φ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] D) x :=
+  fderiv_convolution_eq_of_locallyIntegrable_weakDeriv hu.locallyIntegrable hD hweak φ x
+
+/-- A locally integrable function with vanishing distributional gradient is
+almost everywhere constant on the full Euclidean space. -/
+theorem ae_const_of_zero_weakDeriv (hu : LocallyIntegrable u volume)
+    (hw : ∀ ζ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) ζ → HasCompactSupport ζ → ∀ w : E,
+      ∫ x, u x * fderiv ℝ ζ x w = 0) : ∃ c : ℝ, u =ᵐ[volume] fun _ => c := by
+  let v (k : ℕ) := (molBump (E := E) k).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] u
+  have deriv (k : ℕ) (x : E) : HasFDerivAt (v k) (0 : E →L[ℝ] ℝ) x := by
+    have h := ((molBump (E := E) k).hasCompactSupport_normed
+      (μ := volume)).hasFDerivAt_convolution_left (μ := volume) (ContinuousLinearMap.lsmul ℝ ℝ)
+      ((molBump (E := E) k).contDiff_normed (μ := volume) (n := 1)) hu x
+    have eq := fderiv_convolution_eq_of_locallyIntegrable_weakDeriv (D := fun _ => 0)
+      hu continuous_const (fun ζ hz hc w => by simpa using hw ζ hz hc w) (molBump k) x
+    rw [eq] at h
+    simpa [convolution_def] using h
+  have const (k : ℕ) (x y : E) : v k x = v k y := by
+    exact is_const_of_fderiv_eq_zero (fun z => (deriv k z).differentiableAt) (fun z => (deriv k z).fderiv) x y
+  have ratio : ∀ᶠ k : ℕ in atTop, (molBump (E := E) k).rOut ≤ 2*(molBump (E := E) k).rIn := by
+    filter_upwards with k
+    change 1 / ((k : ℝ)+1) ≤ 2*(1/(2*((k : ℝ)+1)))
+    rw [one_div,one_div,mul_inv_rev]
+    linarith
+  have ae := ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable tendsto_molBump_rOut ratio hu
+  obtain ⟨y,hy⟩ := ae.exists
+  refine ⟨u y,ae.mono fun x hx => tendsto_nhds_unique hx ?_⟩
+  exact hy.congr fun k => const k y x
 
 /-- **A continuous function with a continuous weak derivative is differentiable**, with
 derivative the weak derivative. -/
