@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-177 modules, 32752 lines.
+178 modules, 32793 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -26,6 +26,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Algebra.Order.Quadratic` | 51 | Quadratic inequalities for variational arguments |
+
+### `ForMathlib/Algebra/Order/BigOperators/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Algebra.Order.BigOperators.Finset` | 41 | Union bounds for finite sums |
 
 ### `ForMathlib/Analysis/`
 
@@ -341,7 +347,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-440 modules, 106084 lines.
+462 modules, 112206 lines.
 
 ### `QM/`
 
@@ -493,6 +499,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
+| `QM.Finite.HeatTrace` | 295 | Interpolation for mixed heat traces |
 | `QM.Finite.HellmannFeynman` | 88 | Hellmann–Feynman derivatives for isolated eigenvalues |
 | `QM.Finite.ImaginaryResponse` | 234 | Zero-temperature fluctuation–dissipation in imaginary frequency |
 | `QM.Finite.KMS` | 163 | The KMS condition |
@@ -740,7 +747,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.Hubbard` | 730 | The spin-1/2 Hubbard model on a finite lattice |
 | `QM.ManyBody.Lattice.HubbardParticleHole` | 421 | Partial particle–hole transformation for the Hubbard model |
 | `QM.ManyBody.Lattice.HubbardSector` | 624 | Sector submatrices and matrix-space representation of the Hubbard model |
-| `QM.ManyBody.Lattice.Ising` | 578 | Square lattice Ising domain walls |
+| `QM.ManyBody.Lattice.Ising` | 636 | Square lattice Ising domain walls |
 | `QM.ManyBody.Lattice.Lieb` | 870 | Lieb's theorem for the half-filled Hubbard model |
 | `QM.ManyBody.Lattice.LiebAttractive` | 713 | Lieb's theorem for the attractive Hubbard model |
 | `QM.ManyBody.Lattice.LiebMattis` | 316 | Lieb–Mattis ordering for bipartite spin systems |
@@ -748,10 +755,36 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.LiebSpin` | 500 | Singly occupied states and Lieb's reference states |
 | `QM.ManyBody.Lattice.Marshall` | 111 | Marshall sign rule for the bipartite spin-half Heisenberg antiferromagnet |
 | `QM.ManyBody.Lattice.MarshallGround` | 185 | Real ground vectors of sign-transformed Hamiltonians |
-| `QM.ManyBody.Lattice.MerminWagner` | 335 | Absence of spontaneous magnetization in one and two dimensions |
+| `QM.ManyBody.Lattice.MerminWagner` | 343 | Absence of spontaneous magnetization in one and two dimensions |
 | `QM.ManyBody.Lattice.Nagaoka` | 477 | Nagaoka ferromagnetism in the one-hole projected Hubbard model |
 | `QM.ManyBody.Lattice.SpinExchange` | 102 | Spin exchanges at fixed magnetization |
-| `QM.ManyBody.Lattice.SpinRotation` | 200 | Inhomogeneous rotations of a quantum Heisenberg magnet |
+| `QM.ManyBody.Lattice.SpinRotation` | 206 | Inhomogeneous rotations of a quantum Heisenberg magnet |
+| `QM.ManyBody.Lattice.XXZ` | 292 | Weak exchange anisotropy in the quantum XXZ model |
+| `QM.ManyBody.Lattice.XXZContour` | 553 | Equal-time and imaginary-time contours for the pinned XXZ magnet |
+| `QM.ManyBody.Lattice.XXZDomains` | 349 | Closed walls and short domains of the pinned XXZ magnet |
+| `QM.ManyBody.Lattice.XXZGap` | 183 | Easy-axis spin-half XXZ with pinned plus exterior |
+| `QM.ManyBody.Lattice.XXZLocal` | 926 | Local wall estimates in a larger pinned XXZ magnet |
+| `QM.ManyBody.Lattice.XXZThermal` | 996 | Thermal comparison for the pinned XXZ magnet |
+| `QM.ManyBody.Lattice.XXZTurns` | 568 | Counting contours by turns and repeated direction blocks |
+
+### `QM/ManyBody/Lattice/Order/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Lattice.Order.Bonds` | 127 | Projecting a configuration onto separated sets of bonds |
+| `QM.ManyBody.Lattice.Order.Decay` | 97 | Summable bounds on connected wall histories |
+| `QM.ManyBody.Lattice.Order.EasyAxis` | 80 | Low-temperature order at every positive XXZ anisotropy |
+| `QM.ManyBody.Lattice.Order.Estimate` | 145 | Bounding the activity of histories by their sparsest slice |
+| `QM.ManyBody.Lattice.Order.Factor` | 110 | Disjoint supports and tensor products |
+| `QM.ManyBody.Lattice.Order.Growth` | 120 | Exponential moments of the union of visited supports |
+| `QM.ManyBody.Lattice.Order.Kernel` | 187 | Positive expansions of restricted heat traces |
+| `QM.ManyBody.Lattice.Order.Peierls` | 173 | Peierls inequality for exact imaginary-time supports |
+| `QM.ManyBody.Lattice.Order.Rates` | 161 | Exchange cost for the growth of a wall support |
+| `QM.ManyBody.Lattice.Order.Restricted` | 89 | Heat traces constrained to sets of allowed bonds |
+| `QM.ManyBody.Lattice.Order.Split` | 123 | Spatial factorization of pinned XXZ histories |
+| `QM.ManyBody.Lattice.Order.Sum` | 120 | Summation over exact supports in the pinned XXZ magnet |
+| `QM.ManyBody.Lattice.Order.Support` | 159 | Extracting exact supports from restricted partition functions |
+| `QM.ManyBody.Lattice.Order.Tour` | 197 | Counting sparse slices of connected histories |
 
 ### `QM/ManyBody/Localization/`
 
@@ -1828,4 +1861,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 257969 lines of Lean.
+Total: 264132 lines of Lean.

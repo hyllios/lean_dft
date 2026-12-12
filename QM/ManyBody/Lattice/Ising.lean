@@ -3,6 +3,7 @@ Copyright (c) 2026 lean_dft contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: lean_dft contributors
 -/
+import ForMathlib.Algebra.Order.BigOperators.Finset
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
@@ -112,16 +113,55 @@ lemma mem_incident (v : Point) (e : Edge) : e ∈ incident v ↔ e.2 = v ∨ tip
   cases b <;> simp [incident, tip] <;> omega
 def next (v : Point) (e : Edge) := if e.2 = v then tip e else e.2
 
-/-- Edge sets traced by n steps. Counting all walks overestimates the number of trails. -/
-def walks : ℕ → Point → Finset (Finset Edge)
-  | 0, _ => {∅}
-  | n+1, v => (incident v).biUnion fun e => (walks n (next v e)).image (insert e)
+private lemma endpoints {u : Point} {e : Edge} (h : e ∈ incident u) :
+    (e.2 = u ∧ tip e = next u e) ∨ (tip e = u ∧ e.2 = next u e) := by
+  unfold next
+  split
+  · exact .inl ⟨by assumption,rfl⟩
+  · exact .inr ⟨((mem_incident _ _).mp h).resolve_left (by assumption),rfl⟩
 
-lemma walk_count (n : ℕ) (v : Point) : (walks n v).card ≤ 4^n := by
-  induction n generalizing v with
-  | zero => simp [walks]
+private lemma unique_step {u : Point} {e d : Edge} (he : e ∈ incident u)
+    (hd : d ∈ incident u) (hn : next u e = next u d) : e = d := by
+  have hh : (e.2 = d.2 ∧ tip e = tip d) ∨ (tip e = d.2 ∧ e.2 = tip d) := by
+    have := endpoints he
+    have := endpoints hd
+    grind
+  rcases e with ⟨b,x,y⟩
+  rcases d with ⟨c,i,j⟩
+  cases b <;> cases c <;> simp [tip] at hh ⊢ <;> omega
+
+/-- Walks arriving at w without immediately reversing the preceding edge.
+The final step, when possible, is forced by the destination. -/
+def walks : ℕ → Point → Point → Edge → Finset (Finset Edge)
+  | 0, v, w, _ => if v = w then {∅} else ∅
+  | n+1, v, w, d => ((incident v).erase d).biUnion fun e =>
+      (walks n (next v e) w e).image (insert e)
+
+private lemma next_incident {v : Point} {e : Edge} (h : e ∈ incident v) :
+    e ∈ incident (next v e) := by
+  rw [mem_incident]
+  rcases endpoints h with h|h
+  · exact .inr h.2
+  · exact .inl h.2
+
+lemma walk_count (n : ℕ) (v w : Point) (d : Edge) (hd : d ∈ incident v) :
+    (walks (n+1) v w d).card ≤ 3^n := by
+  induction n generalizing v d with
+  | zero =>
+    rw [pow_zero,card_le_one]
+    intro a ha b hb
+    rw [walks] at ha hb
+    obtain ⟨e,he,h⟩ := mem_biUnion.mp ha
+    obtain ⟨f,hf,k⟩ := mem_biUnion.mp hb
+    obtain ⟨s,hs,rfl⟩ := mem_image.mp h
+    obtain ⟨t,ht,rfl⟩ := mem_image.mp k
+    simp only [walks] at hs ht
+    split at hs <;> simp at hs
+    split at ht <;> simp at ht
+    have := unique_step (mem_erase.mp he).2 (mem_erase.mp hf).2 (by grind)
+    rw [hs,ht,this]
   | succ n ih =>
-    rw [walks, pow_succ']
+    rw [walks,pow_succ']
     apply card_biUnion_le.trans
     have hc : (incident v).card ≤ 4 := by
       unfold incident
@@ -132,9 +172,34 @@ lemma walk_count (n : ℕ) (v : Point) : (walks n v).card ≤ 4^n := by
       apply (card_insert_le _ _).trans
       simp
     calc
-      _ ≤ ∑ _ ∈ incident v, 4^n := sum_le_sum fun e _ => card_image_le.trans (ih _)
-      _ = (incident v).card * 4^n := by simp
-      _ ≤ _ := Nat.mul_le_mul_right _ hc
+      _ ≤ ∑ _ ∈ (incident v).erase d, 3^n := sum_le_sum fun e he =>
+        card_image_le.trans (ih _ _ (next_incident (mem_erase.mp he).2))
+      _ = ((incident v).erase d).card * 3^n := by simp
+      _ ≤ _ := Nat.mul_le_mul_right _ (by rw [card_erase_of_mem hd]; omega)
+
+private lemma span {n : ℕ} {u w : Point} {d : Edge} {s : Finset Edge}
+    (hs : s ∈ walks n u w d) :
+    u.1 ≤ w.1 + n ∧ ∀ e ∈ s, e.1 = true → 2 * e.2.1 + 1 ≤ u.1 + w.1 + n := by
+  induction n generalizing u d s with
+  | zero =>
+    rw [walks] at hs
+    split at hs <;> simp_all
+  | succ n ih =>
+    rw [walks] at hs
+    obtain ⟨e,he,h⟩ := mem_biUnion.mp hs
+    obtain ⟨s,hm,rfl⟩ := mem_image.mp h
+    obtain ⟨hl,hr⟩ := ih (u := next u e) (d := e) (s := s) hm
+    have hx : u.1 ≤ (next u e).1 + 1 ∧ (next u e).1 ≤ u.1 + 1 ∧
+        (e.1 = true → e.2.1 = u.1 ∧ (next u e).1 = u.1) := by
+      have hh := endpoints (mem_erase.mp he).2
+      generalize next u e = z at hh ⊢
+      rcases e with ⟨b,x,y⟩
+      cases b <;> rcases hh with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> simp [tip] <;> omega
+    refine ⟨by omega,?_⟩
+    intro b hb hv
+    rcases mem_insert.mp hb with rfl|hm
+    · obtain ⟨_,_⟩ := hx.2.2 hv; omega
+    · have := hr b hm hv; omega
 
 def Joins (s : Finset Edge) (u v : Point) :=
   ∀ f : Point → Bit, ∑ e ∈ s, δ f e = f u + f v
@@ -147,9 +212,9 @@ private lemma step {e : Edge} {v : Point} (h : e ∈ incident v) (f : Point → 
   · rename_i he; rw [((mem_incident _ _).mp h).resolve_left he, add_comm]
 
 /-- Follow unused edges until the other odd vertex is reached. -/
-lemma trail (s : Finset Edge) (u v : Point) (h : Joins s u v) :
-    ∃ t ⊆ s, t ∈ walks t.card u ∧ Joins t u v := by
-  induction s using Finset.strongInductionOn generalizing u with
+lemma trail (s : Finset Edge) (u v : Point) (h : Joins s u v) (d : Edge) (hd : d ∉ s) :
+    ∃ t ⊆ s, t ∈ walks t.card u v d ∧ Joins t u v := by
+  induction s using Finset.strongInductionOn generalizing u d with
   | _ s ih =>
     by_cases huv : u = v
     · subst v
@@ -169,28 +234,61 @@ lemma trail (s : Finset Edge) (u v : Point) (h : Joins s u v) :
       apply add_left_cancel (a := δ f e)
       rw [add_sum_erase _ _ he, h f, step hu, add_assoc, ← add_assoc (f (next u e)), twice,
         zero_add]
-    obtain ⟨t,ht,htw,htj⟩ := ih _ (erase_ssubset he) _ hr
+    obtain ⟨t,ht,htw,htj⟩ := ih _ (erase_ssubset he) _ hr e (notMem_erase _ _)
     have hn : e ∉ t := fun ha => notMem_erase _ _ (ht ha)
     refine ⟨insert e t, insert_subset he (ht.trans (erase_subset _ _)), ?_, ?_⟩
     · rw [card_insert_of_notMem hn, walks]
-      exact mem_biUnion.mpr ⟨e, hu, mem_image.mpr ⟨t,htw,rfl⟩⟩
+      exact mem_biUnion.mpr ⟨e, mem_erase.mpr ⟨fun h => hd (h ▸ he),hu⟩, mem_image.mpr ⟨t,htw,rfl⟩⟩
     · intro f
       rw [sum_insert hn, htj f, step hu, add_assoc, ← add_assoc (f (next u e)), twice,
         zero_add]
 
+
+private lemma even_closed {s : Finset Edge} (hs : Closed s) : 2 ∣ s.card := by
+  let f := fun v : Point => ((v.1 + v.2 : ℤ) : Bit)
+  have he (e : Edge) : δ f e = 1 := by
+    rcases e with ⟨b,x,y⟩
+    cases b <;> simp only [δ, f, tip, Int.cast_add,Int.cast_one] <;>
+      linear_combination twice (x : Bit) + twice (y : Bit)
+  have hh := hs f
+  simp only [he,sum_const,nsmul_eq_mul,mul_one] at hh
+  exact (ZMod.natCast_eq_zero_iff _ _).mp hh
+
+/-- At length 2k+4 start at a vertical edge crossing the leftward ray.
+Reaching the opposite ray and returning takes at least two steps per column. -/
+def candidates (p : Point) (k : ℕ) :=
+  (Icc (p.1 - (k : ℤ)) p.1).biUnion fun x =>
+    let e : Edge := (true,x,p.2)
+    (walks (2*k+3) (tip e) e.2 e).image (insert e)
+
+lemma candidate_count (p : Point) (k : ℕ) :
+    (candidates p k).card ≤ (k+1) * 3^(2*k+2) := by
+  apply card_biUnion_le.trans
+  calc
+    _ ≤ ∑ _ ∈ Icc (p.1 - (k : ℤ)) p.1, 3^(2*k+2) := by
+      apply sum_le_sum
+      intro x _
+      let e : Edge := (true,x,p.2)
+      exact card_image_le.trans (walk_count (2*k+2) (tip e) e.2 e
+        ((mem_incident _ _).mpr (.inr rfl)))
+    _ = _ := by
+      rw [sum_const, smul_eq_mul,Int.card_Icc]
+      congr 1; omega
+
 /-- Peel off a closed trail. If its parity at p vanishes, recurse on the remainder.
 No choice of a planar resolution of four-valent vertices is required. -/
 lemma contour {s : Finset Edge} (hs : Closed s) {p : Point} (hp : spin s p ≠ 0) :
-    ∃ t ⊆ s, Closed t ∧ spin t p ≠ 0 ∧ ∃ v, t ∈ walks t.card v := by
+    ∃ t ⊆ s, Closed t ∧ spin t p ≠ 0 ∧ ∃ k, t.card = 2*k+4 ∧ t ∈ candidates p k := by
   induction s using Finset.strongInductionOn with
   | _ s ih =>
-    obtain ⟨e,he⟩ := nonempty_iff_ne_empty.mpr (show s ≠ ∅ by
-      intro h; simp [h, spin] at hp)
+    have hl := mt (spin_zero (s := s) (p := p)) hp
+    push Not at hl
+    obtain ⟨e,he,hv,hy,hx⟩ := hl
     have hj : Joins (s.erase e) (tip e) e.2 := by
       intro f
       apply add_left_cancel (a := δ f e)
       rw [add_sum_erase _ _ he, hs f, add_comm (f (tip e)), δ, twice]
-    obtain ⟨t,ht,hw,hj'⟩ := trail _ _ _ hj
+    obtain ⟨t,ht,hw,hj'⟩ := trail _ _ _ hj e (notMem_erase _ _)
     have hn : e ∉ t := fun ha => notMem_erase _ _ (ht ha)
     let c := insert e t
     have hc : c ⊆ s := insert_subset he (ht.trans (erase_subset _ _))
@@ -209,68 +307,26 @@ lemma contour {s : Finset Edge} (hs : Closed s) {p : Point} (hp : spin s p ≠ 0
         rw [← sum_sdiff hc, h, hz, zero_add]
       obtain ⟨a,ha,hh⟩ := ih _ hlt (closed_sdiff hs hcl hc) hbad
       exact ⟨a, ha.trans hlt.1, hh⟩
-    refine ⟨c,hc,hcl,hz,e.2,?_⟩
-    unfold c
-    rw [card_insert_of_notMem hn, walks]
-    refine mem_biUnion.mpr ⟨e,(mem_incident _ _).mpr (.inl rfl),?_⟩
-    simp only [next, ↓reduceIte]
+    have hr := mt (spin_zero_right hcl (p := p)) hz
+    push Not at hr
+    obtain ⟨b,hb,hb',_,hbx⟩ := hr
+    have hbt : b ∈ t := (mem_insert.mp hb).resolve_left (by rintro rfl; omega)
+    have hspan := (span hw).2 b hbt hb'
+    have hx' : (tip e).1 = e.2.1 := by
+      rcases e with ⟨d,x,y⟩
+      change d = true at hv
+      subst d; rfl
+    have hcard : c.card = t.card + 1 := card_insert_of_notMem hn
+    obtain ⟨m,hm⟩ := even_closed hcl
+    refine ⟨c,hc,hcl,hz,m-2,by omega,?_⟩
+    apply mem_biUnion.mpr
+    refine ⟨e.2.1,mem_Icc.mpr ⟨by omega,hx⟩,?_⟩
+    have heq : (true,e.2) = e := by rw [← hv]
+    simp only [heq,show (e.2.1,p.2) = e.2 by rw [← hy],show 2*(m-2)+3 = t.card by omega]
     exact mem_image.mpr ⟨t,hw,rfl⟩
 
 def square (p : Point) (n : ℕ) :=
   Icc (p.1 - (n : ℤ)) (p.1 + n) ×ˢ Icc (p.2 - (n : ℤ)) (p.2 + n)
-
-lemma walk_span {n : ℕ} {v : Point} {t : Finset Edge} (hw : t ∈ walks n v) :
-    ∀ e ∈ t, e.2 ∈ square v n := by
-  induction n generalizing v t with
-  | zero => simp [walks] at hw; simp [hw]
-  | succ n ih =>
-    rw [walks] at hw
-    obtain ⟨d,hd,ht⟩ := mem_biUnion.mp hw
-    obtain ⟨a,ha,rfl⟩ := mem_image.mp ht
-    have h := ih ha
-    intro e he
-    have hm : e = d ∨ e.2 ∈ square (next v d) n := (mem_insert.mp he).imp_right (h e)
-    clear h ha he
-    rcases v with ⟨x,y⟩
-    rcases d with ⟨b,i,j⟩
-    rw [mem_incident] at hd
-    cases b <;> simp [square, tip, next] at hd hm ⊢
-    all_goals rcases hm with rfl | hm
-    all_goals try (simp only; omega)
-    all_goals try omega
-    all_goals split at hm <;> simp at hm <;> omega
-
-def candidates (p : Point) (n : ℕ) := (square p n).biUnion (walks n)
-
-/-- Odd parity forces crossings on both sides, bounding the possible starting vertices. -/
-lemma locate {t : Finset Edge} {p v : Point} (ht : Closed t) (hp : spin t p ≠ 0)
-    (hw : t ∈ walks t.card v) : t ∈ candidates p t.card := by
-  refine mem_biUnion.mpr ⟨v, ?_, hw⟩
-  have hl := mt (spin_zero (s := t) (p := p)) hp
-  have hr := mt (spin_zero_right ht (p := p)) hp
-  push Not at hl hr
-  obtain ⟨a,ha,_,hay,hax⟩ := hl
-  obtain ⟨b,hb,_,_,hbx⟩ := hr
-  have h1 := walk_span hw a ha
-  have h2 := walk_span hw b hb
-  simp only [square, mem_product, mem_Icc] at h1 h2 ⊢
-  omega
-
-lemma candidate_count (p : Point) (n : ℕ) : (candidates p n).card ≤ 36^n := by
-  have hi (x : ℤ) : (Icc (x - (n : ℤ)) (x + n)).card ≤ 3^n := by
-    rw [Int.card_Icc]
-    induction n with
-    | zero => simp
-    | succ n ih => rw [pow_succ]; omega
-  calc
-    _ ≤ ∑ v ∈ square p n, (walks n v).card := card_biUnion_le
-    _ ≤ ∑ _ ∈ square p n, 4^n := sum_le_sum fun v _ => walk_count _ _
-    _ = (square p n).card * 4^n := by simp
-    _ ≤ (3^n * 3^n) * 4^n := by
-      rw [square, card_product]
-      exact Nat.mul_le_mul_right _ (Nat.mul_le_mul (hi _) (hi _))
-    _ = _ := by rw [← mul_pow, ← mul_pow]; rfl
-
 /-- The four broken bonds contributed modulo two by one reversed spin. -/
 def shell (p : Point) : Finset Edge :=
   {(true,p), (false,p), (true,p.1+1,p.2), (false,p.1,p.2+1)}
@@ -461,108 +517,110 @@ lemma partition_pos (N : ℕ) {q : ℝ} (hq : 0 < q) : 0 < partition N q :=
 
 open scoped Classical
 def loops (p : Point) (n : ℕ) :=
-  (candidates p n).filter fun t => Closed t ∧ t.card = n
+  (candidates p n).filter fun t => Closed t ∧ t.card = 2*n+4
 
 def bad (N : ℕ) (p : Point) := (configs N).filter (p ∈ ·)
 
-private lemma cover (N : ℕ) (p : Point) {A : Finset Point} (ha : A ∈ bad N p) :
-    ∃ i ∈ range (frame (box N)).card, ∃ t ∈ loops p (i+1), A ∈ event N t := by
+/-- Every reversed spin is surrounded by a loop of broken bonds.
+Keep the crossing parity for estimates that distinguish surrounding loops. -/
+lemma surrounding_loop (N : ℕ) (p : Point) {A : Finset Point} (ha : A ∈ bad N p) :
+    ∃ i ∈ range (frame (box N)).card, ∃ t ∈ loops p i, spin t p ≠ 0 ∧ A ∈ event N t := by
   obtain ⟨hc,hp⟩ := mem_filter.mp ha
   have hb : A ⊆ box N := mem_powerset.mp hc
   have hm : spin (walls A) p ≠ 0 := by simp [spin_walls hb,bit,hp]
-  obtain ⟨t,ht,htc,htp,v,hw⟩ := contour (walls_closed A) hm
-  have hpos : 0 < t.card := card_pos.mpr (nonempty_iff_ne_empty.mpr fun h => by
-    simp [h,spin] at htp)
+  obtain ⟨t,ht,htc,hs,k,hk,hw⟩ := contour (walls_closed A) hm
   have hle := card_le_card (ht.trans (walls_subset hb))
-  refine ⟨t.card-1,mem_range.mpr (by omega),t,?_,mem_filter.mpr ⟨hc,ht⟩⟩
-  rw [Nat.sub_add_cancel hpos]
-  exact mem_filter.mpr ⟨locate htc htp hw,htc,rfl⟩
+  exact ⟨k,mem_range.mpr (by omega),t,mem_filter.mpr ⟨hw,htc,hk⟩,hs,mem_filter.mpr ⟨hc,ht⟩⟩
 
-private lemma union_bound (N : ℕ) (p : Point) {q : ℝ} (hq : 0 ≤ q) :
-    ∑ A ∈ bad N p, weight q A ≤
-      ∑ i ∈ range (frame (box N)).card, ∑ t ∈ loops p (i+1), ∑ A ∈ event N t, weight q A := by
+private lemma union_bound (N : ℕ) (p : Point) (w : Finset Point → ℝ) (hw₀ : ∀ A, 0 ≤ w A) :
+    ∑ A ∈ bad N p, w A ≤
+      ∑ i ∈ range (frame (box N)).card, ∑ t ∈ loops p i, ∑ A ∈ event N t, w A := by
   let R := range (frame (box N)).card
-  let W := fun A t => if A ∈ event N t then weight q A else 0
-  have hw (A t) : 0 ≤ W A t := by
-    unfold W
-    split
-    · exact pow_nonneg hq _
-    · exact le_rfl
-  calc
-    _ ≤ ∑ A ∈ bad N p, ∑ i ∈ R, ∑ t ∈ loops p (i+1), W A t := by
-      apply sum_le_sum
-      intro A ha
-      obtain ⟨i,hi,t,ht,he⟩ := cover N p ha
-      have hh : weight q A = W A t := by simp [W,he]
-      rw [hh]
-      exact (single_le_sum (f := W A) (fun t _ => hw A t) ht).trans
-        (single_le_sum (f := fun i => ∑ t ∈ loops p (i+1), W A t)
-          (fun i _ => sum_nonneg fun t _ => hw A t) hi)
-    _ ≤ _ := by
-      rw [sum_comm]
-      apply sum_le_sum
-      intro i _
-      rw [sum_comm]
-      apply sum_le_sum
-      intro t _
-      simp only [W, ← sum_filter]
-      exact sum_le_sum_of_subset_of_nonneg (fun _ h => (mem_filter.mp h).2)
-        (fun _ _ _ => pow_nonneg hq _)
+  let E (i : ℕ) := (loops p i).biUnion (event N)
+  have he : bad N p ⊆ R.biUnion E := by
+    intro A ha
+    obtain ⟨i,hi,t,ht,_,hA⟩ := surrounding_loop N p ha
+    exact mem_biUnion.mpr ⟨i,hi,mem_biUnion.mpr ⟨t,ht,hA⟩⟩
+  refine (sum_le_sum_of_subset_of_nonneg he (fun A _ _ => hw₀ A)).trans
+    ((sum_biUnion_le_of_nonneg hw₀ R E).trans ?_)
+  exact sum_le_sum fun i _ => sum_biUnion_le_of_nonneg hw₀ (loops p i) (event N)
 
-theorem peierls (N : ℕ) (p : Point) {q : ℝ} (hq : 0 < q) :
-    ∑ A ∈ bad N p, weight q A ≤
-      (∑ i ∈ range (frame (box N)).card, (36*q)^(i+1)) * partition N q := by
-  apply (union_bound N p hq.le).trans
+/-- Upper bound on the total weight at perimeter 2k+4, relative to the partition function. -/
+def layer (q : ℝ) (k : ℕ) := ((k : ℝ)+1) * 3^(2*k+2) * q^(2*k+4)
+
+/-- A Peierls estimate for arbitrary nonnegative configuration weights.
+Only the weight bound on each individual closed contour is model specific. -/
+theorem peierls_of_contours (N : ℕ) (p : Point) {q : ℝ} (hq : 0 < q)
+    (w : Finset Point → ℝ) (hw : ∀ A, 0 ≤ w A) {Z : ℝ} (hz : 0 ≤ Z)
+    (hc₀ : ∀ t, Closed t → ∑ A ∈ event N t, w A ≤ q ^ t.card * Z) :
+    ∑ A ∈ bad N p, w A ≤
+      (∑ i ∈ range (frame (box N)).card, layer q i) * Z := by
+  apply (union_bound N p w hw).trans
   rw [sum_mul]
   apply sum_le_sum
   intro i _
   calc
-    _ ≤ ∑ _ ∈ loops p (i+1), q^(i+1) * partition N q := by
+    _ ≤ ∑ _ ∈ loops p i, q^(2*i+4) * Z := by
       apply sum_le_sum
       intro t ht
       obtain ⟨_,hc,he⟩ := mem_filter.mp ht
-      simpa only [he] using deletion N hq.le hc
-    _ = ((loops p (i+1)).card : ℝ) * (q^(i+1) * partition N q) := by simp
-    _ ≤ 36^(i+1) * (q^(i+1) * partition N q) := by
-      apply mul_le_mul_of_nonneg_right _ (mul_nonneg (pow_nonneg hq.le _) (partition_pos N hq).le)
-      exact_mod_cast (card_filter_le _ _).trans (candidate_count p (i+1))
-    _ = _ := by rw [mul_pow, mul_assoc]
+      simpa only [he] using hc₀ t hc
+    _ = ((loops p i).card : ℝ) * (q^(2*i+4) * Z) := by simp
+    _ ≤ (((i : ℝ)+1) * 3^(2*i+2)) * (q^(2*i+4) * Z) := by
+      apply mul_le_mul_of_nonneg_right _ (mul_nonneg (pow_nonneg hq.le _) hz)
+      exact_mod_cast (card_filter_le _ _).trans (candidate_count p i)
+    _ = _ := by simp only [layer, mul_assoc]
+
+theorem peierls (N : ℕ) (p : Point) {q : ℝ} (hq : 0 < q) :
+    ∑ A ∈ bad N p, weight q A ≤
+      (∑ i ∈ range (frame (box N)).card, layer q i) * partition N q := by
+  exact peierls_of_contours N p hq (weight q) (fun _ => pow_nonneg hq.le _)
+    (partition_pos N hq).le (fun _ => deletion N hq.le)
 
 /-- Expectation of the spin at p with fixed plus exterior and zero applied field. -/
 def magnetization (N : ℕ) (p : Point) (β J : ℝ) : ℝ :=
   let q := Real.exp (-2*β*J)
   1 - 2 * ((∑ A ∈ bad N p, weight q A) / partition N q)
 
-private lemma geometric (m : ℕ) {r : ℝ} (hr : 0 ≤ r) (hu : r ≤ 1/5) :
-    ∑ i ∈ range m, r^(i+1) ≤ 1/4 := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [sum_range_succ']
-    simp_rw [pow_succ _ (_+1), ← sum_mul]
-    rw [pow_one]
-    nlinarith
+/-- The series is bounded by a telescoping majorant when 15 q² ≤ 1. -/
+lemma geometric (m : ℕ) {q : ℝ} (hu : 15*q^2 ≤ 1) :
+    ∑ i ∈ range m, layer q i ≤ 1/4 := by
+  let R := fun k : ℕ => ((k : ℝ)/10 + 1/4) * (3/5)^k
+  have h (k : ℕ) : layer q k ≤ R k - R (k+1) := by
+    calc
+      _ = ((k : ℝ)+1) * (9*(q^2)^2) * (9*q^2)^k := by
+        unfold layer
+        rw [pow_add,pow_add,pow_mul,pow_mul,mul_pow]
+        ring
+      _ ≤ ((k : ℝ)+1) * (9*((1/15 : ℝ))^2) * (3/5)^k := by
+        gcongr <;> linarith
+      _ = _ := by unfold R; rw [pow_succ]; push_cast; ring
+  apply (sum_le_sum (s := range m) fun k _ => h k).trans
+  rw [sum_range_sub']
+  have hm : 0 ≤ R m := by unfold R; positivity
+  exact (sub_le_self _ hm).trans_eq (by simp [R])
 
-theorem ordered (N : ℕ) (p : Point) {β J : ℝ} (hc : Real.log 180 ≤ 2*β*J) :
+lemma activity {x : ℝ} (hx : Real.log 15 ≤ -2*x) : 15 * Real.exp x ^ 2 ≤ 1 := by
+  have hh := Real.exp_le_exp.mpr (show x+x ≤ -Real.log 15 by linarith)
+  rw [Real.exp_add,Real.exp_neg,Real.exp_log (by norm_num : (0 : ℝ) < 15)] at hh
+  linarith
+
+theorem ordered (N : ℕ) (p : Point) {β J : ℝ} (hc : Real.log 15 ≤ 4*β*J) :
     1/2 ≤ magnetization N p β J := by
   let q := Real.exp (-2*β*J)
   have hq : 0 < q := Real.exp_pos _
-  have hu : 36*q ≤ 1/5 := by
-    have hh := Real.exp_le_exp.mpr (show -2*β*J ≤ -Real.log 180 by linarith)
-    rw [Real.exp_neg, Real.exp_log (by norm_num : (0 : ℝ) < 180)] at hh
-    unfold q
-    linarith
+  have hu : 15*q^2 ≤ 1 := activity (by linarith)
   have hz := partition_pos N hq
   have hp : (∑ A ∈ bad N p, weight q A) / partition N q ≤ 1/4 :=
     (div_le_iff₀ hz).mpr ((peierls N p hq).trans
-      (mul_le_mul_of_nonneg_right (geometric _ (by positivity) hu) hz.le))
+      (mul_le_mul_of_nonneg_right (geometric _ hu) hz.le))
   change 1/2 ≤ 1 - 2 * ((∑ A ∈ bad N p, weight q A) / partition N q)
   linarith
 
 open Filter
 
 /-- Positive spontaneous magnetization in the plus boundary prescription. -/
-theorem spontaneous (p : Point) {β J : ℝ} (hc : Real.log 180 ≤ 2*β*J) :
+theorem spontaneous (p : Point) {β J : ℝ} (hc : Real.log 15 ≤ 4*β*J) :
     1/2 ≤ liminf (fun N => magnetization N p β J) atTop := by
   apply le_liminf_of_le _ (Eventually.of_forall fun N => ordered N p hc)
   apply IsBoundedUnder.isCoboundedUnder_ge

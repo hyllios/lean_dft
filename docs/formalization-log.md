@@ -1364,3 +1364,40 @@ Hardy's inequality controls the change of electronic energy when the protons mov
 The total energy diverges at collision and tends to $-1/2$ hartree at dissociation.
 The two-bohr binding estimate then places a global minimizer in a compact interval
 of positive separations. [Lean proof](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean)
+
+<a id="xxz-wall-estimates"></a>
+
+### 2026-12-12 · G7f.1–G7f.9 domain walls in the pinned XXZ magnet
+
+These estimates describe the geometry and probabilities of domain walls.
+The [proof of order for every easy axis](../QM/ManyBody/Lattice/Order/EasyAxis.lean)
+uses a separate expansion over entire imaginary-time histories.
+
+| Milestone | Bound |
+|---|---|
+| G7f.1 ✅ · Dilute walls for every easy axis | For every $\Delta>0$, the expected fraction of broken bonds is at most $e^{1-\beta\Delta/2}$. With $m$ bonds including the exterior contacts, $\beta\Delta/2\ge 1+\log m$ gives $\langle S^z_p\rangle\ge 1/4$ at every site. [Finite-box theorem](../QM/ManyBody/Lattice/XXZThermal.lean) |
+| G7f.2 ✅ · Imaginary-time contours | Penalizing missing contour bonds throughout the exponential costs at least $\beta\Delta/2$ per contour bond in log partition function. For $\beta\Delta\ge\log 15+2\alpha$, the sum of monitored weights with tolerance $\alpha$ per bond is at most $Z/4$ uniformly in volume. [Trace and Peierls bounds](../QM/ManyBody/Lattice/XXZContour.lean) |
+| G7f.3 ✅ · Equal-time perimeter decay | For every $\beta,\Delta>0$ the ordinary Gibbs probability of any specified closed contour of length $n$ is at most $e^{-s\Delta n/4}$, where $s=\min(\beta,\log(1+3\Delta/7)/(3(1+\Delta)))$. The rate is uniform in volume. [Short-window comparison](../QM/ManyBody/Lattice/XXZContour.lean) · [Exchange flux](../QM/Finite/HeatTrace.lean) |
+| G7f.4 ✅ · Contours with few turns | For every $\beta,\Delta,\varepsilon>0$ there is $\rho>0$ such that the probability of any surrounding contour of length $n$ with at most $\rho n$ turns, summed over all lengths, is below $\varepsilon$ uniformly in volume and site. [Counting and probability bounds](../QM/ManyBody/Lattice/XXZTurns.lean) |
+| G7f.5 ✅ · Closed walls and long domains | For $\beta\Delta/2\ge1/4+\log 6$ the expected broken-bond count per site is at most $d=72e^{1-2\beta\Delta}$. The moment is at least $1/4$ at every site for area at most $1/d$, and on average for side length at most $1/(4d)$. The spatially averaged contribution of short contours of any shape is controlled. [Wall gas and segment estimates](../QM/ManyBody/Lattice/XXZDomains.lean) |
+| G7f.6 ✅ · Walls near a fixed site | For $\beta\Delta\ge4\log 6$, a square of side $L\le\beta\Delta e^{\beta\Delta}/18$ at any center has at most $(16+8/\Delta)L$ broken bonds in expectation, uniformly in ambient box size. The bound also controls several scales simultaneously. [Local comparison](../QM/ManyBody/Lattice/XXZLocal.lean) |
+| G7f.7 ✅ · Exponential wall tails | Under the G7f.6 hypotheses with $\beta\ge1$, the probability of at least $(44+32/\Delta)L+s$ broken bonds touching a square is at most $e^{-\lambda s}$, where $\lambda=\log(1+\Delta/8)/7$. A linear bound holds simultaneously across all admissible radii. [Exponential estimate](../QM/ManyBody/Lattice/XXZLocal.lean) |
+| G7f.8 ✅ · Incomplete contours | For $\beta,\Delta>0$ the G7f.3 estimate tolerates any missing fraction $\eta<\Delta/(4(1+\Delta))$ with rate $s(\Delta/4-(1+\Delta)\eta)$. Even rough walls that cover this much of a low-turn loop are uniformly rare for sufficiently small turn density. [Overlap](../QM/ManyBody/Lattice/XXZContour.lean) · [Counting](../QM/ManyBody/Lattice/XXZTurns.lean) · [Moment](../QM/ManyBody/Lattice/XXZLocal.lean) |
+| G7f.9 ✅ · Repeated direction blocks | With overlap rate $c$ from G7f.8, sufficiently long loops assembled from $d$ words of length $k$ with $\log(d)/k<c$ are uniformly rare, regardless of turn count. A single bound covers adaptive choices of words, width and dictionary size, including incomplete loops. [Counting and tail](../QM/ManyBody/Lattice/XXZTurns.lean) · [Moment](../QM/ManyBody/Lattice/XXZLocal.lean) |
+
+### 2026-12-12 · G7g longitudinal order for every easy axis
+
+For the pinned spin-half square-lattice XXZ ferromagnet at zero bulk field,
+every $\Delta>0$ admits a finite inverse temperature above which the moment
+is at least $1/4$ at every site and in the thermodynamic liminf. The error
+from saturation is bounded by $A(\Delta)e^{-\beta\Delta/16}$ uniformly in
+the box at sufficiently low temperature.
+
+The proof decomposes the Gibbs trace by the union of bonds that break
+during a closed walk in the matrix exponential. Separated components
+factor exactly. Marking a configuration of minimum wall length makes it
+possible to count just the bonds on that slice. A weighted row bound
+then sums the exchanges that explore the rest of the component.
+[Peierls inequality](../QM/ManyBody/Lattice/Order/Peierls.lean) ·
+[Counting](../QM/ManyBody/Lattice/Order/Tour.lean) ·
+[Uniform saturation and order](../QM/ManyBody/Lattice/Order/EasyAxis.lean)

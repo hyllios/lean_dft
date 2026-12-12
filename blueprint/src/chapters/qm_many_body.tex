@@ -2058,7 +2058,7 @@ energy $(1-\sqrt{1+4t^2})/2$ has quadratic coefficient $-1$.
   Write $M$ for the number of bonds meeting the box. In zero field, with
   nearest-neighbour coupling $J>0$ and $q=\exp(-2\beta J)$,
   \[
-    \mathbb P_N^+(\sigma_p=-1)\le\sum_{n=1}^M (36q)^n .
+    \mathbb P_N^+(\sigma_p=-1)\le\sum_{k=0}^{M-1}(k+1)3^{2k+2}q^{2k+4} .
   \]
 \end{theorem}
 \begin{proof}\leanok
@@ -2069,11 +2069,16 @@ energy $(1-\sqrt{1+4t^2})/2$ has quadratic coefficient $-1$.
   the boundary against a horizontal half-line gives the vertical spin
   difference, and the horizontal difference follows directly.
 
-  Following unused edges splits $S$ into closed trails. If the spin at
-  $p$ is negative, one such trail has odd crossing parity. It crosses
-  both horizontal rays from $p$, so its starting vertex lies within
-  distance $n$ in the maximum norm for a trail of length $n$.
-  There are at most $(2n+1)^2 4^n\le 36^n$ choices of start and steps.
+  Start with a vertical edge crossing the leftward ray from $p$ and
+  follow unused edges back to its starting point. If the closed trail
+  has even crossing parity, discard it and repeat. The retained trail
+  crosses both horizontal rays. The checkerboard coloring makes its
+  length even. If the initial crossing is $j$ columns to the left of
+  $p$, reaching the opposite ray and returning takes at least $2(j+1)$
+  horizontal steps in addition to two vertical ones. Hence for length
+  $n=2k+4$ there are at most $k+1$ initial crossings. The last step is
+  forced and each intermediate step has at most three choices because
+  immediate reversal would reuse an edge.
   Deleting a fixed trail is injective on configurations containing it
   and removes a factor $q^n$ from the weight. Summing gives the claim.
 \end{proof}
@@ -2082,13 +2087,782 @@ energy $(1-\sqrt{1+4t^2})/2$ has quadratic coefficient $-1$.
   \label{thm:ising-order}
   \lean{QM.ManyBody.Ising.ordered, QM.ManyBody.Ising.spontaneous}\leanok
   \uses{thm:ising-contours}
-  If $2\beta J\ge\log 180$, then $\langle\sigma_p\rangle_N^+\ge 1/2$
+  If $4\beta J\ge\log 15$, then $\langle\sigma_p\rangle_N^+\ge 1/2$
   for all $N,p$. In particular,
   $\liminf_{N\to\infty}\langle\sigma_p\rangle_N^+\ge 1/2$.
 \end{theorem}
 \begin{proof}\leanok
-  Since $36q\le 1/5$, the contour sum is at most $1/4$.
+  Since $15q^2\le 1$, the term at length $2k+4$ is at most
+  $(k+1)(3/5)^k/25$. This equals $R_k-R_{k+1}$ with
+  $R_k=(k/10+1/4)(3/5)^k$, so the sum is at most $R_0=1/4$.
   Subtract twice this probability bound from one.
+\end{proof}
+
+\section{Exchange anisotropy and the XXZ model}
+
+\begin{theorem}[Logarithmic suppression of the longitudinal moment]
+  \label{thm:xxz-log}
+  \lean{QM.ManyBody.XXZ.cost, QM.ManyBody.XXZ.finite_bound,
+    QM.ManyBody.XXZ.logarithmic, QM.ManyBody.XXZ.uniform_local,
+    QM.ManyBody.XXZ.spontaneous_bound, QM.ManyBody.XXZ.isotropic_limit}\leanok
+  \uses{thm:mermin-wagner,thm:magnetic-rotation}
+  In the geometry of the Mermin--Wagner theorem add
+  $-\Delta\sum_{xy}J_{xy} Z_x Z_y$ to the Hamiltonian.
+  Write $D=(2L+1)^2u$, $q=|h|+4sD|\Delta|$ and
+  $C=32L^2D\beta s^4$. For $0<q<1$ and $\beta>0$,
+  \[
+    |\langle Z_o\rangle|^2\le
+      \frac{3(C+9\beta s^3)}{\log(1/q)} .
+  \]
+  The moment tends uniformly to zero as $(\Delta,h)\to(0,0)$.
+  The same bound with $q=4sD|\Delta|$ in $(0,1)$ holds for the
+  upper limit of the squared moment, first in volume and then as
+  $h\downarrow 0$. This iterated upper limit tends to zero as $\Delta\to0$.
+\end{theorem}
+\begin{proof}\leanok
+  The second rotation derivative of $Z_x Z_y$ is
+  $(f_x^2+f_y^2)Z_xZ_y-2f_xf_y X_xX_y$.
+  Its norm is at most $2s^2(f_x^2+f_y^2)$. Both the row and column
+  sums of the absolute couplings are bounded by $D$. Thus the harmonic
+  profile estimate becomes
+  \[
+     H_N^2|\langle Z_o\rangle|^2\le C H_N+
+       q(2N+1)^2H_N^2\beta s^3 .
+  \]
+  With $t=\log(1/q)/3$ and $N=\lfloor e^t\rfloor$, we have
+  $t\le H_N\le e^t$ and $q(2N+1)^2H_N\le 9$.
+  Divide by $H_N$ and use continuity of the bound at positive scale.
+  For the joint limit fix a large radius first and then take both
+  perturbations small, which also covers zero scale.
+\end{proof}
+
+\begin{theorem}[Easy-axis gap with fixed plus exterior]
+  \label{thm:xxz-gap}
+  \lean{QM.ManyBody.XXZ.pinned_symm, QM.ManyBody.XXZ.wall_energy,
+    QM.ManyBody.XXZ.plus_ground, QM.ManyBody.XXZ.pinned_gap}\leanok
+  In the spin-half down-spin basis of a square box, fix all exterior
+  spins up and take unit nearest-neighbour exchange. Measure energies
+  from the fully polarized state. For a configuration $A$ let $w(A)$
+  count broken bonds, including boundary bonds. The real symmetric
+  matrix has diagonal $(1+\Delta)w(A)/2$ and an amplitude $-1/2$ for
+  exchanging each unlike interior pair. Its quadratic form satisfies
+  \[
+    v^T H v\ge \frac{\Delta}{2}\sum_A w(A)v_A^2 .
+  \]
+  For $\Delta>0$ the all-plus vector has energy zero and the gap
+  above it is at least $2\Delta$, independently of box size.
+\end{theorem}
+\begin{proof}\leanok
+  Exchanging the spins preserves the broken bond and is an involution.
+  The hopping matrix is symmetric with row sums bounded by $w(A)$.
+  Apply $2v_Av_B\le v_A^2+v_B^2$ to each move. Every nonempty set
+  of down spins exposes at least four distinct bonds at its coordinate
+  extrema. The empty configuration has no broken bonds or moves.
+\end{proof}
+
+\subsection{A sharper temperature bound for strong anisotropy}
+
+For $1+\Delta\ge100000$, Theorem~\ref{thm:xxz-cold} gives a sufficient
+inverse temperature of $(\log 15+1/3)/(1+\Delta)$.
+Theorem~\ref{thm:xxz-every-axis} covers every $\Delta>0$ and also controls
+the approach to saturation.
+
+\begin{theorem}[Diagonal heat kernel comparison]
+  \label{thm:xxz-heat}
+  \lean{QM.ManyBody.XXZ.heat_compare, QM.ManyBody.XXZ.diagonal_compare,
+    QM.ManyBody.XXZ.trace_bound}\leanok
+  Let $A,B$ be real symmetric matrices with nonnegative off-diagonal entries.
+  Put $D_t=\operatorname{diag}(e^{td_i})$. If
+  $D_t A+D'_t\le B D_t$ entrywise for $0\le t\le 1/2$, then
+  $e^{d_i}(e^A)_{ii}\le(e^B)_{ii}$.
+  Also, for real symmetric entrywise nonnegative $R$ with row sums at most
+  $c$, $\operatorname{Tr}e^{A+R}\le e^c\operatorname{Tr}e^A$.
+\end{theorem}
+\begin{proof}\leanok
+  Adding a scalar diagonal makes each generator entrywise nonnegative,
+  so its heat kernel preserves positivity. Differentiate
+  $e^{(1/2-t)B}D_t e^{tA}$ entrywise. The derivative is nonpositive.
+  Compare endpoints, square entries and sum over a row to obtain the
+  diagonal estimate. For the trace comparison put $E=e^{A+R}$. Factoring
+  at half time gives $2E_{ij}\le E_{ii}+E_{jj}$, so
+  $\operatorname{Tr}(RE)\le c\operatorname{Tr}E$. Apply the Gibbs
+  variational inequality with perturbation $-R$ at $A+R$.
+\end{proof}
+
+\begin{theorem}[Thermal order in the easy-axis quantum ferromagnet]
+  \label{thm:xxz-thermal}
+  \lean{QM.ManyBody.Ising.peierls_of_contours,
+    QM.ManyBody.XXZ.contour_weight, QM.ManyBody.XXZ.quantum_deletion,
+    QM.ManyBody.XXZ.ordered, QM.ManyBody.XXZ.spontaneous,
+    QM.ManyBody.XXZ.strong_axis, QM.ManyBody.XXZ.pinnedMoment_eq_trace,
+    QM.ManyBody.XXZ.strong_order}\leanok
+  \uses{thm:xxz-heat,thm:ising-contours,thm:xxz-gap}
+  In the pinned spin-half model above let $r=\beta(1+\Delta)/2$.
+  If $\beta>0$, $2r\ge\log 15+1/3$ and $\beta e^{6r}\le 2/7$, then
+  \[
+    \frac{\operatorname{Tr}(S^z_p e^{-\beta H_N})}
+         {\operatorname{Tr}(e^{-\beta H_N})}\ge\frac14
+  \]
+  for every box and site. The same lower bound holds in the thermodynamic
+  lower limit. In particular every $1+\Delta\ge 100000$ admits the
+  nonempty interval
+  $0\le\beta(1+\Delta)-(\log 15+1/3)\le 1/300$.
+\end{theorem}
+\begin{proof}\leanok
+  Fix a closed contour $T$ of length $n$ and flip its parity interior.
+  This permutes the configurations and toggles exactly the bonds in $T$.
+  For a configuration $a$ with $m_a$ broken bonds in $T$ put
+  $d_a=r(2m_a-n)$. Take $A=-\beta H_N$ and let $B$ be the generator
+  conjugated by the flip, plus a symmetric exchange matrix $R$.
+  Let $b_e$ count contour bonds sharing an endpoint with exchange
+  bond $e$, including $e$ itself when present. Each contour bond meets
+  at most seven bonds including itself. Thus $\sum_e b_e\le 7n$.
+  Give each allowed exchange in $R$ amplitude $b_e/42$, so the row
+  sums are at most $n/6$.
+
+  Distant exchanges commute with the flip and preserve $m_a$. A nearby
+  exchange preserves its own bond status and changes at most
+  $j=\min(6,b_e)$ contour indicators. Over half the time interval
+  the ratio of diagonal weights is therefore at most $e^{jr}$.
+  Since $e^r\ge 2$, the ratio $e^{jr}/j$ increases for $1\le j\le 6$.
+  Thus $(\beta/2)e^{jr}\le j/42\le b_e/42$ by the transverse bound.
+  The longitudinal energy difference
+  accounts for $D'_t$. Applying the heat and trace estimates, the event
+  $m_a=n$ has probability at most $e^{(1/6-r)n}$. The same contour count
+  as for the classical magnet gives a down-spin probability at most
+  $1/4$. The spin eigenvalues are $\pm1/2$.
+\end{proof}
+
+\begin{theorem}[Mixed heat traces and a localized comparison]
+  \label{thm:mixed-heat}
+  \lean{QM.Finite.HeatTrace.interpolate, QM.Finite.HeatTrace.localize}\leanok
+  For real symmetric matrices $A,B$, suppose
+  $\operatorname{Tr}e^{bB}\le e^{bc}\operatorname{Tr}e^{bA}$.
+  Then for $0\le t\le b$,
+  \[
+    \operatorname{Tr}(e^{tB}e^{(b-t)A})\le e^{tc}\operatorname{Tr}e^{bA}.
+  \]
+  Suppose also $b\ge 1$, the heat kernels are entrywise nonnegative
+  for nonnegative times, and on rows $i\in E$ one has
+  $e^{d/2}(e^{A/2})_{ij}\le(e^{B/2})_{ij}$ for every $j$.
+  Then $\sum_{i\in E}(e^{bA})_{ii}\le e^{c-d}\operatorname{Tr}e^{bA}$.
+\end{theorem}
+\begin{proof}\leanok
+  Set $D=B-cI$ and $F(t)=\operatorname{Tr}(e^{tD}e^{(b-t)A})$.
+  For $U_t=e^{tD/2}e^{(b-t)A/2}$, cyclicity gives
+  $F((x+y)/2)=\operatorname{Tr}(U_x^T U_y)$.
+  Thus $2F((x+y)/2)\le F(x)+F(y)$. A maximizer on $[0,b]$
+  is the midpoint of an endpoint and another point of the interval,
+  so an endpoint also maximizes $F$. Since $F(b)\le F(0)$,
+  undoing the shift proves the first inequality.
+
+  Write $e^{bA}=e^{A/2}e^{(b-1)A}e^{A/2}$.
+  On the selected diagonal entries the two outer factors can both be
+  bounded by the row comparison, using symmetry and positivity. Sum,
+  extend to all rows, and cycle the trace to obtain the first inequality
+  at $t=1$ with the extra factor $e^{-d}$.
+\end{proof}
+
+\begin{theorem}[Longitudinal order at all lower temperatures]
+  \label{thm:xxz-cold}
+  \lean{QM.ManyBody.XXZ.colder_contour_weight, QM.ManyBody.XXZ.colder_deletion,
+    QM.ManyBody.XXZ.colder_ordered, QM.ManyBody.XXZ.colder_spontaneous,
+    QM.ManyBody.XXZ.low_temperature}\leanok
+  \uses{thm:mixed-heat,thm:xxz-thermal}
+  Fix $1+\Delta\ge 100000$ in the spin-half model with plus exterior.
+  At every inverse temperature $\beta$ satisfying
+  $\beta(1+\Delta)\ge\log 15+1/3$, one has
+  \[
+    \langle S^z_p\rangle_{N,\beta}^+\ge 1/4,\qquad
+    \liminf_{N\to\infty}\langle S^z_p\rangle_{N,\beta}^+\ge 1/4 .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Use the reference inverse temperature
+  $\beta_0=(\log 15+1/3)/(1+\Delta)$, set $b=\beta/\beta_0$,
+  and form $A=-\beta_0 H_N$ and the perturbed flipped generator $B$
+  from the contour proof. For a contour of length $n$, the full-time
+  trace comparison costs $bn/6$ in the logarithm. On configurations
+  containing the contour the half-time row comparison holds with
+  $d=n\beta_0(1+\Delta)/2$. The localized comparison with $c=n/6$
+  therefore bounds the contour probability by $e^{n/6-d}$ for every
+  $b\ge 1$. Summing the same contour series proves the result without
+  assuming monotonicity of the quantum magnetization.
+\end{proof}
+
+\subsection{Order for every positive easy-axis anisotropy}
+
+An equal-time contour can have many independent turns. A closed walk
+in the matrix exponential records how the walls change in imaginary
+time. We track the union of all broken bonds visited by the walk and
+count configurations only at a time of minimum wall length. A weighted
+row sum bounds the growth of the union away from this slice.
+
+\begin{theorem}[Peierls inequality for imaginary-time supports]
+  \label{thm:xxz-history}
+  \lean{QM.ManyBody.XXZ.Order.activity_mul,
+    QM.ManyBody.XXZ.Order.history_peierls}\leanok
+  \uses{thm:xxz-gap,thm:ising-contours}
+  For the pinned Hamiltonian $H$ of Theorem~\ref{thm:xxz-gap} write
+  $W_i$ for the broken bonds of configuration $i$. For a subset $U$
+  of the frame let $Z_r(U)$ be the trace of the exponential of
+  $-\beta H$ compressed before exponentiation to the configurations
+  with $W_i\subseteq U$ and $|W_i|\ge r$. Define $z_r$ by
+  \[
+    Z_r(U)=\sum_{S\subseteq U}z_r(S),\qquad z=z_0.
+  \]
+  Join two bonds when their base vertices are at most two apart in
+  each coordinate. For $\beta,\Delta>0$ the weights $z$ are nonnegative
+  and multiply over mutually separated sets. Moreover
+  \[
+    \tfrac12-\langle S^z_p\rangle \le \sum_{S\in\mathcal C_p} z(S),
+  \]
+  where $\mathcal C_p$ consists of connected sets containing a closed
+  subset with odd crossing parity at $p$.
+\end{theorem}
+\begin{proof}\leanok
+  Shift the generator by a scalar to make its entries nonnegative
+  and compensate by a scalar exponential. In each matrix power, allowing
+  a row requires all its bonds to lie in $U$. Products of such conditions
+  require the union of their bonds. Subset inversion thus extracts
+  nonnegative terms of exact support $S$, also for each diagonal entry.
+  Finite inversion commutes with the convergent exponential series.
+
+  Across a separation, the two projections of a closed wall set are
+  closed because they share no dual vertex. The inverse spin map gives
+  a bijection of allowed configurations with pairs of configurations
+  on the two sides. Wall counts add. An exchange affects only bonds at
+  its endpoints and commutes with flipping the distant configuration.
+  Hence the compressed generator is a tensor sum. Its exponential has
+  product trace, and subset inversion preserves this factorization.
+
+  If the observed spin is down, its walls have odd crossing parity.
+  Repeated splitting selects a connected component $S$ of the exact
+  support containing a closed subset of odd parity. For a fixed $S$
+  the sum over compatible remainders is bounded by the unrestricted
+  partition function, which cancels the Gibbs denominator.
+\end{proof}
+
+\begin{theorem}[Marking a sparsest slice]
+  \label{thm:xxz-slice}
+  \lean{QM.ManyBody.XXZ.Order.marked_power,
+    QM.ManyBody.XXZ.Order.path_moment,
+    QM.ManyBody.XXZ.Order.layer_estimate,
+    QM.ManyBody.XXZ.Order.jump_rows}\leanok
+  \uses{thm:xxz-history}
+  Put $\ell=\log(1+\Delta/2)/7$, $b=\beta(1+\Delta)m/2$ and
+  $D=b-\beta\Delta r/4$. For a family $\mathcal S$ of supports of
+  size $m$ and $1\le r\le m$, let $T$ contain every configuration
+  with exactly $r$ broken bonds lying in a member of $\mathcal S$.
+  Then
+  \[
+    \sum_{S\in\mathcal S}\bigl(z_r(S)-z_{r+1}(S)\bigr)
+    \le |T|(D+1)\exp\bigl(-\ell(m-r)-\beta\Delta r/4\bigr).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Use the shifted matrix $K=bI-\beta H$ on rows with at most $m$
+  bonds and zero elsewhere. On every allowed support its compression
+  has precisely the required shift. For $r\le |W_i|\le m$,
+  \[
+    \sum_j K_{ij}\exp(\ell |W_j\setminus W_i|)
+    \le b-\frac{\beta(1+\Delta)}2 |W_i|
+       +\frac{\beta}2 e^{7\ell}|W_i|\le D .
+  \]
+  An exchange can introduce at most seven bonds. Induction on the
+  number of steps now bounds the sum for a fixed starting and ending
+  state, weighted by the exponential of the union size, by
+  $e^{\ell |W_i|}D^n$.
+
+  Subtracting the expansion with minimum $r+1$ selects closed walks
+  that visit a row of size $r$. Mark one such row and use cyclicity
+  of trace to start there. Formally, telescope the difference of the
+  two matrix powers and use positivity coefficient by coefficient.
+  The factor $n+1$ covers all placements including the constant term.
+  Summing $(n+1)D^n/n!$ gives $(D+1)e^D$. Undo the shift and remove
+  the weight $e^{\ell m}$. A visit to the empty wall set cannot
+  contribute to a nonempty support because the all-plus row has no moves.
+\end{proof}
+
+\begin{theorem}[Counting the minimum slices]
+  \label{thm:xxz-tour}
+  \lean{QM.ManyBody.XXZ.Order.encode_slice,
+    QM.ManyBody.XXZ.Order.codes_count, QM.ManyBody.XXZ.Order.slice_count}\leanok
+  \uses{thm:xxz-history}
+  For $a>0$ define $P(a)=2(1+8/a)^2/(1-e^{-a/2})$.
+  For all supports of size $m$ in $\mathcal C_p$ together,
+  the possible $r$-bond slices admit a common covering family of size
+  at most $P(a)^r e^{8am}$.
+\end{theorem}
+\begin{proof}\leanok
+  Odd parity gives bonds crossing both the left and right rays.
+  From a left crossing one can tour the support in at most $2m$ steps
+  by adding an out-and-back detour for each new bond. Each step costs
+  at most two in the maximum coordinate distance. The right crossing
+  bounds the initial distance from $p$ by $4m$, so the total budget
+  is at most $8m$. Record just the selected bonds in order of first
+  visit and the distance allowances between them. An allowance $j$
+  gives at most $2(2j+1)^2$ choices. Multiplying by $e^{-aj}$ and
+  summing in $j$ costs at most $P(a)$ per record. Walls determine
+  the configuration uniquely with the fixed exterior.
+\end{proof}
+
+\begin{theorem}[Longitudinal order for every easy axis]
+  \label{thm:xxz-every-axis}
+  \lean{QM.ManyBody.XXZ.Order.saturation, QM.ManyBody.XXZ.uniform_saturation,
+    QM.ManyBody.XXZ.easy_axis_order, QM.ManyBody.XXZ.easy_axis_trace}\leanok
+  \uses{thm:xxz-history,thm:xxz-slice,thm:xxz-tour}
+  For every $\Delta>0$, set $C=P(\ell/16)$ and
+  \[
+    A=\frac{(1+8(1+\Delta)/\Delta)(1+8/\ell)^2}{1-e^{-\ell/4}} .
+  \]
+  If $\beta>0$ and $\beta\Delta\ge8(\log C+\ell)$, then
+  \[
+    0\le \tfrac12-
+      \frac{\operatorname{Tr}(S^z_p e^{-\beta H})}
+           {\operatorname{Tr}(e^{-\beta H})}
+    \le A e^{-\beta\Delta/16}.
+  \]
+  For every $\varepsilon>0$ a sufficient inverse temperature for
+  error at most $\varepsilon$ is
+  \[
+    \beta_*(\Delta,\varepsilon)=
+      \max\{1,8(\log C+\ell)/\Delta,16\log(A/\varepsilon)/\Delta\}.
+  \]
+  In particular for every $\beta\ge\beta_*(\Delta,1/4)$ the pinned
+  moment is at least $1/4$ at every site in every square box and
+  in the thermodynamic lower limit at fixed site.
+\end{theorem}
+\begin{proof}\leanok
+  Use $a=\ell/16$ in the counting bound. For $r\ge1$ the product
+  of the count and the exponential in Theorem~\ref{thm:xxz-slice}
+  is at most $e^{-\beta\Delta/8-\ell m/2}$.
+  Telescope over $1\le r\le m$. The resulting factor $m(b+1)$ is
+  bounded by
+  \[
+    (1+8(1+\Delta)/\Delta)(1+8/\ell)^2
+    e^{\beta\Delta/16+\ell m/4}
+  \]
+  using $1+x\le e^x$. Summing the geometric series in $m$ and applying
+  Theorem~\ref{thm:xxz-history} proves the estimate uniformly in the
+  volume. The lower limit inherits the same bound.
+\end{proof}
+
+\subsection{Wall density and contour probabilities}
+
+The following estimates give additional information about the geometry
+of the measured spin configurations. Some hold at every positive
+temperature.
+
+\begin{theorem}[Dilute walls for every positive anisotropy]
+  \label{thm:xxz-dilute}
+  \lean{QM.ManyBody.XXZ.dilute_walls, QM.ManyBody.XXZ.logarithmic_cooling}\leanok
+  \uses{thm:xxz-gap,thm:xxz-heat,thm:ising-contours}
+  Let $W$ count broken bonds and $m$ count all bonds touching the box,
+  including contacts with the plus exterior. For $\Delta>0$ and $\beta\ge0$,
+  \[
+    \langle W\rangle\le m e^{1-\beta\Delta/2}.
+  \]
+  If $\beta\Delta/2\ge 1+\log m$, then
+  $\langle S^z_p\rangle\ge 1/4$ at every site.
+\end{theorem}
+\begin{proof}\leanok
+  Set $G=-\beta H$, $x=1-\beta\Delta/2$ and $D=xW$ in the configuration basis.
+  Each broken bond permits at most one exchange, so the row sums of $G-D$
+  are bounded above by $-W$. Its off-diagonal entries are nonnegative.
+  Applying $2(e^G)_{ij}\le (e^G)_{ii}+(e^G)_{jj}$ to these entries and using
+  symmetry gives $\langle G-D\rangle\le-\langle W\rangle$.
+  The Gibbs variational inequality therefore gives
+  \[
+    \log Z+\langle W\rangle\le \log\operatorname{Tr}e^D
+      \le m\log(1+e^x)\le m e^x .
+  \]
+  Indeed the walls determine the configuration, so summing over all bond
+  subsets bounds the diagonal partition function. The all-plus state gives
+  $Z\ge1$. Any down spin forces at least four broken bonds, hence its
+  probability is at most $\langle W\rangle/4$.
+  The density estimate is uniform in volume. The site estimate still depends
+  on volume because a large reversed region can have a small boundary.
+\end{proof}
+
+\begin{theorem}[Imaginary-time contour penalty]
+  \label{thm:xxz-monitor}
+  \lean{QM.ManyBody.XXZ.monitored_trace, QM.ManyBody.XXZ.monitored_peierls,
+    QM.ManyBody.XXZ.moment_of_monitoring}\leanok
+  \uses{thm:xxz-heat,thm:xxz-thermal,thm:ising-contours}
+  Put $G=-\beta H$, $r=\beta(1+\Delta)/2$ and $Z=\operatorname{Tr}e^G$.
+  For a cut $t$ of length $n$, let $c_t(A)$ count its broken bonds in
+  configuration $A$. With $\beta\ge0$, the diagonal penalty gives
+  \[
+    K_t=G-2r\operatorname{diag}(n-c_t),\qquad
+    \operatorname{Tr}e^{K_t}\le e^{-\beta\Delta n/2}Z .
+  \]
+  For each configuration $A$, sum $e^{\alpha n}(e^{K_t})_{AA}$ over
+  candidate contours at $p$ present in $A$, calling the sum $M_p(A)$.
+  When $\beta\Delta\ge\log 15+2\alpha$,
+  \[
+    \sum_A M_p(A)\le Z/4,\qquad
+    \langle S^z_p\rangle\ge\frac14-
+      \frac{1}{Z}\sum_{A\ni p}\max\{0,(e^G)_{AA}-M_p(A)\}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Flip the spins inside the cut and denote the conjugated generator by $B$.
+  The longitudinal diagonal of $K_t+rnI$ agrees with that of $B$ because
+  the flip changes the wall count by $n-2c_t$. Exchanges away from the cut
+  commute with the flip. Adding the exchange matrix on each cut bond,
+  allowing either orientation and coefficient $\beta/2$, therefore gives
+  an entrywise upper bound $B+U$ for $K_t+rnI$. The heat comparison yields
+  $e^{rn}\operatorname{Tr}e^{K_t}\le\operatorname{Tr}e^{B+U}$.
+  The symmetric nonnegative matrix $U$ has row sums at most $\beta n/2$,
+  so the trace bound gives at most $e^{\beta n/2}Z$ on the right.
+  Summing over the same candidates as in the Ising proof gives activity
+  $q=e^{\alpha-\beta\Delta/2}$ with $15q^2\le1$.
+  The final inequality follows by bounding each down-spin weight by
+  $M_p(A)$ plus its positive excess. The potential acts throughout the
+  exponential. The excess measures the difference between this monitoring
+  and a single observation.
+\end{proof}
+
+\begin{lemma}[Exchanges leaving a contour event]
+  \label{lem:xxz-flux}
+  \lean{QM.Finite.HeatTrace.exit_tangent, QM.ManyBody.XXZ.equal_time_contour,
+    QM.ManyBody.XXZ.ordered_of_flux}\leanok
+  \uses{thm:xxz-monitor,thm:mixed-heat}
+  Let $E$ be the configurations containing a given closed contour of length $n$,
+  $P$ the diagonal projection onto $E$, and $G=-\beta H$. Define
+  \[
+    W=\operatorname{Tr}(P e^G),\qquad
+    J=\sum_{i\in E,\ j\notin E} G_{ij}(e^G)_{ji}.
+  \]
+  If $J\le cW$ then $W\le e^{c-\beta\Delta n/2}Z$.
+  If this hypothesis holds on every closed contour with
+  $c=(\beta\Delta-\log 15)n/2$, the pinned moment is at least $1/4$.
+\end{lemma}
+\begin{proof}\leanok
+  For any symmetric $B$ agreeing with $G$ on $E\times E$, set $D=B+cI$ and
+  $F(t)=\operatorname{Tr}(P e^{tD}P e^{(1-t)G})$.
+  The Hilbert--Schmidt inner product of
+  $e^{xD/2}P e^{(1-x)G/2}$ and $e^{yD/2}P e^{(1-y)G/2}$
+  equals $F((x+y)/2)$. The squared distance gives midpoint convexity.
+  Iterating at dyadic points and differentiating at zero gives
+  $F(1)\ge F(0)+F'(0)=(1+c)W-J$.
+  Use the monitored generator for $B$. Its penalty vanishes on $E$, and
+  its full trace bounds the restricted trace. The Ising contour sum
+  then gives the stated sufficient condition.
+\end{proof}
+
+\begin{theorem}[Equal-time perimeter decay at every positive anisotropy]
+  \label{thm:xxz-perimeter}
+  \lean{QM.ManyBody.XXZ.short_contour, QM.ManyBody.XXZ.perimeter_decay}\leanok
+  \uses{thm:xxz-monitor,thm:xxz-cold}
+  In the ordinary pinned Gibbs state at $\beta,\Delta>0$, any specified
+  closed contour of length $n$ has probability at most
+  \[
+    e^{-nR(u)},\quad
+    R(u)=\frac{u}{2}\left(\Delta-\frac76(e^{3u(1+\Delta)}-1)\right),
+    \qquad 0<u\le\beta.
+  \]
+  Taking $u=\min\{\beta,\log(1+3\Delta/7)/(3(1+\Delta))\}$ gives
+  $R(u)\ge u\Delta/4>0$ uniformly in the box.
+\end{theorem}
+\begin{proof}\leanok
+  Use a window of length $u$ centered at the observation and put
+  $r=u(1+\Delta)/2$. An exchange changing at most $m\le6$ contour
+  indicators amplifies the half-step comparison by at most $e^{mr}$.
+  Ordinary exchanges away from the cut already occur after flipping.
+  Restore the cut exchanges at row cost $un/2$. For the remaining
+  amplification use convexity,
+  $e^{mr}-1\le (m/6)(e^{6r}-1)$.
+  The sum of the incidence bounds on $m$ is at most $7n$, giving an
+  additional row cost at most $7un(e^{6r}-1)/12$.
+  The mixed trace estimate charges both costs only over this window.
+  Subtracting them from the longitudinal gain $rn$ gives $nR(u)$.
+  For small anisotropy the explicit rate can be smaller than the growth
+  rate of the number of contour shapes.
+\end{proof}
+
+\begin{theorem}[Surrounding contours with few turns]
+  \label{thm:xxz-turns}
+  \lean{QM.ManyBody.XXZ.turn_count, QM.ManyBody.XXZ.sparse_count,
+    QM.ManyBody.XXZ.sparse_tail, QM.ManyBody.XXZ.sparse_rare,
+    QM.ManyBody.XXZ.moment_of_rough}\leanok
+  \uses{thm:xxz-perimeter,thm:ising-contours}
+  For every $\beta,\Delta,\varepsilon>0$ there is a $\rho>0$ such that,
+  uniformly in box size and site $p$, the probability of at least one
+  surrounding contour of any length $n$ with at most $\rho n$ turns is
+  below $\varepsilon$. We root the trail at a crossing of the leftward
+  ray as in the Ising contour proof and count changes of axis, omitting
+  the final turn back onto the root edge. Write $R_p$ for the event
+  that some surrounding candidate admits no such traversal. Then
+  \[
+    \langle S^z_p\rangle>1/2-\varepsilon-\Pr(R_p).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  After a given edge, a nonbacktracking walk can continue straight or
+  turn in either of two directions. For $\lambda\ge0$, induction bounds
+  the number of edge sets traced in $m$ steps with a budget of $k$ turns
+  by $e^{\lambda k}(1+2e^{-\lambda})^m$. Let $c>0$ be the equal-time
+  perimeter rate. Choose $\lambda=\log(1+8/c)$ and $\rho\le c/(4\lambda)$.
+  For $n=2i+4$ there are at most $i+1$ possible root positions.
+  The count is therefore at most $(i+1)e^{cn/2}$. Multiplication by
+  $e^{-cn}$ and summation over $i\ge L$ bounds the union probability by
+  \[
+    (1+4/c)\frac{e^{-cL/4}}{1-e^{-c/2}} .
+  \]
+  Here $i+1\le (1+4/c)e^{ci/4}$. Choose $L$ so the bound is below
+  $\varepsilon$, then decrease $\rho$ to at most $1/(2L+4)$.
+  For $i<L$ the budget is less than one turn and a straight walk cannot
+  return to its starting point. Finally, every down spin produces
+  a surrounding candidate by the parity argument. Splitting according
+  to whether it admits a traversal within the budget gives the moment bound.
+\end{proof}
+
+\begin{theorem}[Closed walls and horizontal segments]
+  \label{thm:xxz-domains}
+  \lean{QM.ManyBody.XXZ.gap_density, QM.ManyBody.XXZ.gap_cooling,
+    QM.ManyBody.XXZ.row_stability, QM.ManyBody.XXZ.average_order}\leanok
+  \uses{thm:xxz-dilute,thm:ising-contours}
+  Let $V$ denote the number of sites and $W$ the broken-bond count in a
+  square with plus exterior. Assume $\beta\ge0$ and
+  $\beta\Delta/2\ge 1/4+\log 6$. Put $d=72e^{1-2\beta\Delta}$.
+  Then $\langle W\rangle\le Vd$. If $Vd\le1$, the moment is at least
+  $1/4$ at every site. For a uniformly chosen starting site, the probability
+  of seeing any spin disagreement over $L$ steps to the left is at most
+  $Ld$. In particular the spatially averaged moment is at least $1/4$
+  if the side length times $d$ is at most $1/4$.
+\end{theorem}
+\begin{proof}\leanok
+  In the wall-count comparison take $x=1/4-\beta\Delta/2$ and $q=e^x$.
+  The row bound now gives
+  $\langle W\rangle/4\le\log\sum_A q^{W(A)}$.
+  Peel closed trails from the walls until the remainder is empty.
+  Each nonempty remainder determines a nonempty interior by the parity
+  construction, so it admits a rooted contour. The resulting family
+  determines the configuration by taking its union and recovering the
+  interior. Its lengths add to the original wall count.
+  Allowing arbitrary subfamilies of candidate loops bounds the classical
+  sum by $\prod_t(1+q^{|t|})$. Its logarithm is at most
+  \[
+    V\sum_{i\ge0}(i+1)3^{2i+2}q^{2i+4}
+    \le 18 Vq^4,
+  \]
+  since $i+1\le2^i$ and $18q^2\le1/2$. This gives the density bound.
+  The pointwise conclusion uses the minimum perimeter four.
+  Each broken bond can affect at most $L$ starting sites of horizontal
+  segments. Taking the side length as $L$ guarantees that every segment
+  reaches a plus spin outside the box.
+\end{proof}
+
+\begin{theorem}[Reduction to long contours with many turns]
+  \label{thm:xxz-long-rough}
+  \lean{QM.ManyBody.XXZ.domain_bound}\leanok
+  \uses{thm:xxz-domains,thm:xxz-turns}
+  Retain the hypotheses above with $\beta,\Delta>0$.
+  Let $c$ denote the equal-time perimeter rate, and put
+  $\rho=c/(4\log(1+8/c))$. Let $R_{p,L}$ denote the event that some
+  surrounding candidate has length at least $2L+4$ and admits no rooted
+  traversal within the turn fraction $\rho$. Then
+  \[
+    \frac1V\sum_p\bigl(1/2-\langle S^z_p\rangle-\Pr(R_{p,L})\bigr)
+    \le Ld+(1+4/c)\frac{e^{-cL/4}}{1-e^{-c/2}} .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  A contour of length $2i+4$ with $i<L$ has its root within $L$ steps
+  of the observation site on the horizontal ray. The same count of
+  starting sites gives the term $Ld$ regardless of the number of turns.
+  For $i\ge L$ apply the low-turn tail bound and retain the remaining
+  event explicitly.
+\end{proof}
+
+\begin{theorem}[Local pressure and surface-order wall counts]
+  \label{thm:xxz-local}
+  \lean{QM.Finite.HeatTrace.restricted_tangent, QM.ManyBody.XXZ.local_pressure,
+    QM.ManyBody.XXZ.square_walls, QM.ManyBody.XXZ.surface_order}\leanok
+  \uses{lem:xxz-flux,thm:xxz-domains}
+  Fix $\beta,\Delta>0$ and write $a=\beta(1+\Delta)/2$.
+  For a finite region $R$, let $b$ count its boundary bonds and let $W_R$
+  count the broken bonds touching $R$. For $x\le0$ one has
+  \[
+    (\beta\Delta/2+x)\langle W_R\rangle
+    \le \log\sum_{S\subseteq R} e^{x|\partial S|}+(a-x)b .
+  \]
+  For a square of side $L=2m+1$ centered at any site, if
+  $\beta\Delta/4\ge\log 6$, then
+  \[
+    \frac{\beta\Delta}{4}\langle W_R\rangle
+    \le 18L^2e^{-\beta\Delta}+\beta(2+3\Delta)L .
+  \]
+  Thus $18L\le\beta\Delta e^{\beta\Delta}$ implies
+  $\langle W_R\rangle\le (16+8/\Delta)L$ independently of the size
+  of the ambient box.
+\end{theorem}
+\begin{proof}\leanok
+  Partition configurations $A$ by the down-spin pattern $S=A\cap R$.
+  In the restricted trace tangent inequality take the second generator
+  to be the conjugate of $G=-\beta H$ by the spin flip on $S$.
+  Keep the derivative term for the change of generator inside the event.
+  On that event the flip resets $R$ to plus, gaining at least
+  $a(W_R-b)$ on the diagonal. Every exchange away from $R$ preserves
+  the event and commutes with the flip. The remaining hopping loss,
+  summed over patterns and normalized by $Z$, is at most
+  $\beta\langle W_R\rangle/2$ by symmetry, the row count, and
+  $2(e^G)_{ij}\le(e^G)_{ii}+(e^G)_{jj}$.
+  Use the shift $x|\partial S|-y$, with $y$ the logarithm of the classical
+  sum above. The shifted endpoint traces sum to at most $Z$ since each
+  unshifted restricted trace is at most $Z$. Use
+  $|\partial S|\le W_R+b$ and collect terms.
+  On a square take $x=-\beta\Delta/4$, translate the patterns to the
+  origin, and apply the closed-wall partition estimate with $b\le4L$.
+\end{proof}
+
+\begin{theorem}[Several scales at one fixed site]
+  \label{thm:xxz-scales}
+  \lean{QM.ManyBody.XXZ.multiscale_walls, QM.ManyBody.XXZ.moment_of_dispersed}\leanok
+  \uses{thm:xxz-local,thm:xxz-turns}
+  Under the square hypotheses take any finite sequence of admissible
+  side lengths $L_i$, indexed from zero, at the same center $p$.
+  With probability at least $1-\varepsilon$ every such window has fewer than
+  \[
+     (16+8/\Delta)L_i(i+1)(i+2)/\varepsilon
+  \]
+  broken bonds touching it. For some $\rho>0$ independent of $p$, the box
+  and the sequence, the moment at $p$ exceeds $1/2-2\varepsilon-\Pr(D_p)$.
+  Here $D_p$ is the event that a surrounding contour has no traversal
+  within the turn fraction $\rho$ and stays below every displayed budget.
+\end{theorem}
+\begin{proof}\leanok
+  Markov's inequality gives failure probability at most
+  $\varepsilon/((i+1)(i+2))$ at scale $i$. The sum telescopes.
+  Outside the union of failures every contour satisfies the budgets
+  because each of its edges is broken. Use the low-turn estimate for the
+  other $\varepsilon$.
+\end{proof}
+
+\begin{theorem}[Exponential tail for the local wall count]
+  \label{thm:xxz-excess}
+  \lean{QM.ManyBody.XXZ.crowded_tail, QM.ManyBody.XXZ.all_radii,
+    QM.ManyBody.XXZ.moment_linear}\leanok
+  \uses{thm:xxz-local,thm:xxz-turns}
+  Suppose $\Delta>0$, $\beta\ge1$ and $\beta\Delta\ge4\log 6$.
+  Set $\lambda=\log(1+\Delta/8)/7$ and $C=44+32/\Delta$.
+  For any square $R$ of side $L=2m+1$ with $18L\le\beta\Delta e^{\beta\Delta}$,
+  the broken-bond count obeys
+  \[
+    \Pr(W_R\ge CL+s)\le e^{-\lambda s}.
+  \]
+  At a fixed center the probability that any admissible radius $m$ reaches
+  $CL+s+m/\lambda$ is at most $2e^{-\lambda s}$.
+\end{theorem}
+\begin{proof}\leanok
+  In the local reset argument write $v=|\partial(A\cap R)|$ and
+  weight the inequality for each pattern by $f=e^{\lambda v}$.
+  One exchange touches at most seven bonds. Hence adjacent weights differ
+  by a factor at most $e^{7\lambda}$. Bounding each hopping entry using the
+  larger of its two weights preserves symmetry and bounds the kinetic loss
+  by $(\beta/2)e^{7\lambda}\langle fW_R\rangle$.
+
+  Take $x=-\beta\Delta/4-\lambda$ and $y=18L^2e^{-\beta\Delta}$.
+  The total endpoint cost uses $x+\lambda$, so the same classical
+  partition estimate applies. Since $|v-W_R|\le4L$ and
+  $\lambda\le\beta\Delta/16$, the resulting inequality gives
+  \[
+    \langle (1+a(v-u)) f\rangle\le1,\qquad
+    a=\beta\Delta/8,\quad u=(40+32/\Delta)L .
+  \]
+  Use $e^{\lambda(u-v)}\ge 1+\lambda(u-v)$ to obtain
+  $(1+a/\lambda)\langle f\rangle\le 1+(a/\lambda)e^{\lambda u}$
+  and hence $\langle f\rangle\le e^{\lambda u}$.
+  Exponential Markov bounds the tail. The extra allowance $m/\lambda$
+  gives a summable factor $e^{-m}\le 2^{-m}$.
+  Combining with the turn estimate leaves an error of at most
+  $\varepsilon+2e^{-\lambda s}$ in the moment bound, in addition to
+  the probability of a surrounding contour with many turns that stays
+  below all the linear bounds.
+\end{proof}
+
+\begin{theorem}[Incomplete contours at equal time]
+  \label{thm:xxz-partial}
+  \lean{QM.ManyBody.XXZ.partial_decay, QM.ManyBody.XXZ.partial_rare,
+    QM.ManyBody.XXZ.separated_misses, QM.ManyBody.XXZ.moment_separated}\leanok
+  \uses{thm:xxz-perimeter,thm:xxz-turns,thm:xxz-excess}
+  Fix $\beta,\Delta>0$ and $0\le\eta<\Delta/(4(1+\Delta))$.
+  With $u$ as in Theorem~\ref{thm:xxz-perimeter}, put
+  $c=u(\Delta/4-(1+\Delta)\eta)>0$.
+  For any closed bond set $t$ in the frame of the box, $n=|t|$,
+  \[
+    \Pr\bigl(|t\cap\partial A|\ge(1-\eta)n\bigr)\le e^{-cn}.
+  \]
+  Given $\varepsilon>0$, there is a $\rho>0$ such that the probability
+  of this much overlap with any surrounding loop in the low-turn family
+  of Theorem~\ref{thm:xxz-turns} with turn density at most $\rho$ is
+  below $\varepsilon$, uniformly in the site and box.
+
+  Under the additional hypotheses of Theorem~\ref{thm:xxz-excess},
+  let $D$ be the event that the site is reversed, every such loop
+  misses more than $\eta n$ of its bonds from the measured wall set,
+  and all wall counts through the chosen admissible radius are below
+  their simultaneous bounds. Then
+  \[
+    \langle S^z_p\rangle >
+    \tfrac12-\varepsilon-2e^{-\lambda s}-\Pr(D).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  If $d$ bonds are missing, the flip lowers the broken-bond count by
+  $n-2d$. Thus the diagonal gain in the short-window comparison is
+  at least $r(n-2\eta n)$ with $r=u(1+\Delta)/2$.
+  The exchange estimate is unchanged. Applying the trace comparison
+  to the entire overlap event costs $2r\eta n$ in the exponent, with
+  no combinatorial factor for the positions of the missing bonds.
+  Apply the low-turn count with the reduced rate $c$ and sum over
+  lengths. Finally split the reversed-spin event according to overlap
+  and excess wall counts. On $D$ every subset of the measured walls
+  also misses more than $\eta n$ bonds of each tested loop.
+\end{proof}
+
+\begin{theorem}[Surrounding loops with repeated direction blocks]
+  \label{thm:xxz-blocks}
+  \lean{QM.ManyBody.XXZ.block_count, QM.ManyBody.XXZ.block_tail,
+    QM.ManyBody.XXZ.block_eventually, QM.ManyBody.XXZ.long_blocks,
+    QM.ManyBody.XXZ.moment_blocks}\leanok
+  \uses{thm:xxz-partial}
+  Take $\eta$ and $c$ as in Theorem~\ref{thm:xxz-partial}.
+  For $n=2i+4$ start on the leftward observation ray at one of
+  $p-(j,0)$, $0\le j\le i$. Trace $n$ steps using a dictionary
+  of $d$ words of length $k$ over the four lattice directions.
+  Allow arbitrary concatenations, truncating the last word as needed.
+  Keep closed edge sets of size $n$ surrounding $p$ in the frame.
+  For $1\le k,d\le n$, define
+  \[
+    H(i,k,d)=\log\!\left((i+1)^2(i+2)n^2
+       4^{kd}d^{\lfloor n/k\rfloor+1}\right).
+  \]
+  Let $B_u$ be the event that at least $(1-\eta)n$ bonds of some such
+  loop are broken and $H(i,k,d)+u\le cn$. Then
+  $\Pr(B_u)\le e^{-u}$, simultaneously over all lengths and dictionaries.
+  For fixed $k,d$ with $\log(d)/k<c$, the same probability bound
+  applies to all loops of this form above a sufficiently large length,
+  uniformly in site and volume. In the moment estimate of
+  Theorem~\ref{thm:xxz-partial} one can replace $\Pr(D)$ by
+  $\Pr(D\setminus B_u)+e^{-u}$.
+\end{theorem}
+\begin{proof}\leanok
+  There are $4^{kd}$ ordered dictionaries. The list of word indices
+  has $\lfloor n/k\rfloor+1$ entries, including a spare when $k$ divides
+  $n$. Multiply by the $i+1$ starting choices and the probability
+  $e^{-cn}$ for each overlap event. For each qualifying pair $(k,d)$
+  the resulting bound is at most
+  $e^{-u}/(n^2(i+1)(i+2))$. Sum over at most $n^2$ pairs and telescope
+  $1/((i+1)(i+2))=1/(i+1)-1/(i+2)$.
+  Finally,
+  \[
+    H(i,k,d)\le 5\log n+kd\log 4+\log d+n\log(d)/k .
+  \]
+  For fixed $k,d$, the strict gap in rates absorbs all remaining terms
+  for large $n$. Splitting $D$ according to $B_u$ gives the moment bound.
 \end{proof}
 
 \section{One hole and Nagaoka ferromagnetism}

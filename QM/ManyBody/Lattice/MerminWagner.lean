@@ -30,7 +30,7 @@ abbrev Site := ℤ × ℤ
 /-- Square-lattice distance. -/
 def radius (a b : Site) := max (a.1 - b.1).natAbs (a.2 - b.2).natAbs
 
-private lemma symm (a b : Site) : radius a b = radius b a := by
+lemma radius_symm (a b : Site) : radius a b = radius b a := by
   unfold radius
   omega
 
@@ -168,7 +168,7 @@ structure Local (p : V → Site) (J : V → V → ℝ) (L : ℕ) (u : ℝ) : Pro
 
 variable {J : V → V → ℝ} {L : ℕ} {u : ℝ}
 
-private lemma row_bound (loc : Local p J L u) (x : V) :
+lemma row_bound (loc : Local p J L u) (x : V) :
     ∑ y, |J x y| ≤ (2*(L : ℝ)+1)^2 * u := by
   calc
     _ ≤ ∑ y, if radius (p x) (p y) ≤ L then u else 0 := by
@@ -195,7 +195,7 @@ private lemma edge (loc : Local p J L u) (N : ℕ) (x y : V) :
   rcases le_total (r x) (r y) with h|h
   · exact radial_le N h ((tri _ _ _).trans (Nat.add_le_add_left hl _))
   · rw [sub_sq_comm, add_comm (weight _ _)]
-    rw [symm (p x) (p y)] at hl
+    rw [radius_symm (p x) (p y)] at hl
     exact radial_le N h ((tri _ _ _).trans (Nat.add_le_add_left hl _))
 private theorem dirichlet_le (loc : Local p J L u) (N : ℕ) :
     dirichlet J (fun x => profile N (radius (p o) (p x))) ≤
@@ -206,7 +206,7 @@ private theorem dirichlet_le (loc : Local p J L u) (N : ℕ) :
   have hr (x : V) : ∑ y, |J y x| ≤ D :=
     row_bound (J := fun i j => J j i)
       ⟨loc.injective, fun i j => loc.bound j i,
-        fun i j h => by rw [symm]; exact loc.range_le j i h⟩ x
+        fun i j h => by rw [radius_symm]; exact loc.range_le j i h⟩ x
   have h₁ : ∑ x, ∑ y, |J x y| * w x ≤ D * ∑ x, w x := by
     rw [Finset.mul_sum]
     refine sum_le_sum fun x _ => ?_
@@ -235,27 +235,35 @@ def exchangeCost (L : ℕ) (u s β : ℝ) :=
 def fieldCost (N : ℕ) (s β : ℝ) :=
   (2*(N : ℝ)+1)^2 * H N ^ 2 * s * (β * (s*s))
 
+/-- Apply the harmonic profile to a rotation estimate with effective field h. -/
+theorem profile_bound {s β m : ℝ} (loc : Local p J L u) (hb : 0 < β) (hs : 0 ≤ s)
+    (h : ℝ) (N : ℕ) (hr : ∀ f : V → ℝ, (f o)^2 * m^2 ≤
+      (dirichlet J f * (s*s + s*s) + |h| * ((∑ x, f x ^ 2) * s)) * (β * (s*s))) :
+    H N ^ 2 * m ^ 2 ≤ exchangeCost L u s β * H N + |h| * fieldCost N s β := by
+  let f := fun x => profile N (radius (p o) (p x))
+  have he : f o = H N := by simp [f, profile, radius, H]
+  have h₁ := mul_le_mul_of_nonneg_right (dirichlet_le o loc N)
+    (show 0 ≤ s*s+s*s by positivity)
+  have h₂ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+    (profile_sum loc.injective o N) hs) (abs_nonneg h)
+  have h₃ := hr f
+  rw [he] at h₃
+  refine (h₃.trans (mul_le_mul_of_nonneg_right (add_le_add h₁ h₂) (by positivity))).trans_eq ?_
+  unfold exchangeCost fieldCost
+  ring
+
 /-- Uniform in the finite set of sites, the observation point and the spin
 representation. The profile radius N can be chosen independently of volume. -/
 theorem finite_bound {d : Type*} [Fintype d] [DecidableEq d] [Nonempty d]
     {s β : ℝ} (S : Spins V d s) (loc : Local p J L u) (hb : 0 < β) (h : ℝ) (N : ℕ) :
     H N ^ 2 * moment S J h β o ^ 2 ≤
       exchangeCost L u s β * H N + |h| * fieldCost N s β := by
-  let f := fun x => profile N (radius (p o) (p x))
-  have he : f o = H N := by simp [f, profile, radius, H]
-  have hs : 0 ≤ s := (norm_nonneg _).trans (S.nz o)
-  have h₁ := mul_le_mul_of_nonneg_right (dirichlet_le o loc N)
-    (show 0 ≤ s*s+s*s by positivity)
-  have h₂ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-    (profile_sum loc.injective o N) hs) (abs_nonneg h)
-  have h₃ := rotation_bound S J h f hb o
-  rw [he] at h₃
-  refine (h₃.trans (mul_le_mul_of_nonneg_right (add_le_add h₁ h₂) (by positivity))).trans_eq ?_
-  unfold exchangeCost fieldCost
-  ring
+  exact profile_bound o loc hb ((norm_nonneg _).trans (S.nz o)) h N
+    (fun f => rotation_bound S J h f hb o)
+
 /-- For any tolerance, first fix a sufficiently large rotation radius and
 then take the field small. Neither choice depends on the finite volume. -/
-private theorem small_field (L : ℕ) (u s β : ℝ) {δ : ℝ} (hd : 0 < δ) :
+theorem small_field (L : ℕ) (u s β : ℝ) {δ : ℝ} (hd : 0 < δ) :
     ∀ᶠ h : ℝ in 𝓝 0, ∃ N : ℕ, 0 < H N ∧
       exchangeCost L u s β * H N + |h| * fieldCost N s β < H N ^ 2 * δ ^ 2 := by
   let c := exchangeCost L u s β

@@ -51,12 +51,12 @@ def magnet := -(∑ x, ∑ y, (J x y : ℂ) • bond S x y) - (h : ℂ) • ∑ 
 def rotation := ∑ x, (f x : ℂ) • S.Y x
 
 omit [DecidableEq d] in
-private lemma herm_mul {A B : Matrix d d ℂ} (ha : A.IsHermitian) (hb : B.IsHermitian)
+lemma herm_mul {A B : Matrix d d ℂ} (ha : A.IsHermitian) (hb : B.IsHermitian)
     (hc : Commute A B) : (A * B).IsHermitian := by
   rw [IsHermitian, conjTranspose_mul, ha.eq, hb.eq, hc.eq]
 
 omit [DecidableEq d] [Fintype d] in
-private lemma herm_sum {A : V → Matrix d d ℂ} (ha : ∀ x, (A x).IsHermitian) :
+lemma herm_sum {A : V → Matrix d d ℂ} (ha : ∀ x, (A x).IsHermitian) :
     (∑ x, A x).IsHermitian := by
   rw [IsHermitian, conjTranspose_sum]
   exact sum_congr rfl fun x _ => (ha x).eq
@@ -78,7 +78,7 @@ def ad (A : Matrix d d ℂ) : Matrix d d ℂ →ₗ[ℂ] Matrix d d ℂ where
   map_add' B C := by simp only [Ring.lie_def]; noncomm_ring
   map_smul' c B := by simp [Ring.lie_def, smul_sub]
 
-private lemma leibniz (A B C : Matrix d d ℂ) :
+lemma leibniz (A B C : Matrix d d ℂ) :
     ad A (B * C) = ad A B * C + B * ad A C := by
   simp only [ad, LinearMap.coe_mk, AddHom.coe_mk, Ring.lie_def]
   noncomm_ring
@@ -147,7 +147,7 @@ theorem double_commutator :
 
 def dirichlet := ∑ x, ∑ y, |J x y| * (f x - f y)^2
 
-private lemma mul_self_bound {a b s : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hx : a ≤ s) (hy : b ≤ s) : a * b ≤ s * s :=
+lemma mul_self_bound {a b s : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hx : a ≤ s) (hy : b ≤ s) : a * b ≤ s * s :=
   mul_le_mul hx hy hb (ha.trans hx)
 
 theorem cost_bound :
@@ -173,16 +173,16 @@ theorem cost_bound :
 /-- Magnitude of the site magnetization in the applied field. -/
 def moment (β : ℝ) (o : V) := ‖QM.Finite.expect (gibbs (magnet S J h) β) (S.Z o)‖
 
-/-- Finite-volume bound for any profile, including nonuniform and signed exchange. -/
-theorem rotation_bound [Nonempty d] {β : ℝ} (hβ : 0 < β) (o : V) :
-    (f o)^2 * moment S J h β o ^ 2 ≤
-      (dirichlet J f * (s*s + s*s) + |h| * ((∑ x, f x ^ 2) * s)) * (β * (s*s)) := by
-  let G := gibbs (magnet S J h) β
-  have ha := magnet_hermitian S J h
+/-- A rotation bound for a general Hamiltonian with a prescribed cost estimate. -/
+theorem rotation_estimate [Nonempty d] {β B : ℝ} {K : Matrix d d ℂ}
+    (ha : K.IsHermitian) (hβ : 0 < β) (o : V)
+    (hc : ‖⁅rotation S f, ⁅K, rotation S f⁆⁆‖ ≤ B) :
+    (f o)^2 * ‖QM.Finite.expect (gibbs K β) (S.Z o)‖ ^ 2 ≤ B * (β * (s*s)) := by
+  let G := gibbs K β
   have hb := thermal_bogoliubov ha (rotation_hermitian S f) (S.hx o) hβ
   have he : ⁅rotation S f, S.X o⁆ = (-(I * (f o : ℂ))) • S.Z o := ad_x S f o
   have hn : ‖QM.Finite.expect G ⁅rotation S f, S.X o⁆‖ ^ 2 =
-      (f o)^2 * moment S J h β o ^ 2 := by
+      (f o)^2 * ‖QM.Finite.expect G (S.Z o)‖ ^ 2 := by
     rw [he, QM.Finite.expect, Matrix.mul_smul, trace_smul, norm_smul, norm_neg, norm_mul, norm_I,
       one_mul, norm_real, Real.norm_eq_abs, mul_pow, sq_abs]
     rfl
@@ -190,11 +190,17 @@ theorem rotation_bound [Nonempty d] {β : ℝ} (hβ : 0 < β) (o : V) :
   refine hb.trans ((le_abs_self _).trans ?_)
   rw [abs_mul, abs_mul β, abs_of_pos hβ]
   refine mul_le_mul ((Complex.abs_re_le_norm _).trans
-    ((norm_expect_gibbs_le ha β _).trans (cost_bound S J h f))) ?_ (by positivity)
-    ((norm_nonneg _).trans (cost_bound S J h f))
+    ((norm_expect_gibbs_le ha β _).trans hc)) ?_ (by positivity)
+    ((norm_nonneg _).trans hc)
   exact mul_le_mul_of_nonneg_left ((Complex.abs_re_le_norm _).trans
     ((norm_expect_gibbs_le ha β _).trans ((norm_mul_le _ _).trans
       (mul_self_bound (norm_nonneg _) (norm_nonneg _) (S.nx o) (S.nx o))))) hβ.le
+
+/-- Finite-volume bound for any profile, including nonuniform and signed exchange. -/
+theorem rotation_bound [Nonempty d] {β : ℝ} (hβ : 0 < β) (o : V) :
+    (f o)^2 * moment S J h β o ^ 2 ≤
+      (dirichlet J f * (s*s + s*s) + |h| * ((∑ x, f x ^ 2) * s)) * (β * (s*s)) := by
+  exact rotation_estimate S f (magnet_hermitian S J h) hβ o (cost_bound S J h f)
 
 end
 end QM.ManyBody.MerminWagner
