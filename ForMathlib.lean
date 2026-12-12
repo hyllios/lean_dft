@@ -7,6 +7,7 @@ import ForMathlib.Algebra.MvPolynomial.OrthogonalSubstitution
 import ForMathlib.Algebra.MvPolynomial.PairShuffle
 import ForMathlib.Algebra.MvPolynomial.RationalFunctions
 import ForMathlib.Algebra.MvPolynomial.SchubertVanishing
+import ForMathlib.Algebra.Order.BigOperators.Finset
 import ForMathlib.Algebra.Order.Quadratic
 import ForMathlib.Analysis.Analytic.GradientInequality
 import ForMathlib.Analysis.BesselBootstrap
