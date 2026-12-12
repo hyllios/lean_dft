@@ -45,6 +45,39 @@ theorem isSelfAdjoint_shiftOne (hA : IsSelfAdjoint A) : IsSelfAdjoint (A.shiftOn
   · intro x
     rw [zero_mul, zero_add]; exact T.le_opNorm (x : H)
 
+omit [CompleteSpace H] in
+/-- A form gap on the orthogonal complement of a normalized eigenvector
+bounds the full form by the squared distance to its ground-state projection. -/
+theorem form_gap_of_orthogonal (hA : A.IsSymmetric) (v : A.domain) (hv : ‖(v : H)‖ = 1)
+    {e δ : ℝ} (he : A v = (e : ℂ) • (v : H))
+    (hgap : ∀ y : A.domain, inner ℂ (v : H) (y : H) = 0 →
+      (e+δ)*‖(y : H)‖^2 ≤ (inner ℂ (y : H) (A y)).re) (x : A.domain) :
+    (e+δ)*‖(x : H)‖^2 ≤ (inner ℂ (x : H) (A x)).re + δ*‖inner ℂ (v : H) (x : H)‖^2 := by
+  let a := inner ℂ (v : H) (x : H)
+  let y := x - a • v
+  have iv : inner ℂ (v : H) (v : H) = 1 := by rw [inner_self_eq_norm_sq_to_K,hv]; norm_num
+  have ortho : inner ℂ (v : H) (y : H) = 0 := by
+    change inner ℂ (v : H) ((x : H) - a • (v : H)) = 0
+    rw [inner_sub_right,inner_smul_right,iv,mul_one,sub_self]
+  have orthoA : inner ℂ (v : H) (A y) = 0 := by
+    rw [← hA v y,he,inner_smul_left,ortho,mul_zero]
+  have decomp : x = a • v + y := by dsimp [y]; abel
+  have orthoScaled : inner ℂ (a • (v : H)) (y : H) = 0 := by rw [inner_smul_left,ortho,mul_zero]
+  have normEq : ‖(x : H)‖^2 = ‖a‖^2 + ‖(y : H)‖^2 := by
+    rw [decomp,Submodule.coe_add,Submodule.coe_smul]
+    simpa only [sq,norm_smul,hv,mul_one] using
+      norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ orthoScaled
+  have valEq : (inner ℂ (x : H) (A x)).re = e*‖a‖^2 + (inner ℂ (y : H) (A y)).re := by
+    rw [decomp,map_add,LinearPMap.map_smul,Submodule.coe_add,Submodule.coe_smul,he,inner_add_left,
+      inner_add_right,inner_add_right,inner_smul_left,inner_smul_left,inner_smul_right,
+      inner_smul_right,iv,orthoA,mul_zero,add_zero,inner_smul_right,inner_smul_right,
+      inner_eq_zero_symm.mp ortho,mul_zero,mul_zero,zero_add]
+    rw [mul_one,show (starRingEnd ℂ) a * (a * (e : ℂ)) = (e : ℂ) * (a * (starRingEnd ℂ) a) by ring,
+      Complex.mul_conj,Complex.add_re,Complex.re_ofReal_mul,Complex.ofReal_re,Complex.normSq_eq_norm_sq]
+  change _ ≤ _ + δ*‖a‖^2
+  rw [normEq,valEq]
+  linarith only [hgap y ortho]
+
 /-- A finite rank-one correction vanishes in norm along every weakly null sequence. -/
 theorem essSpectrum_shiftOne (hA : IsSelfAdjoint A) :
     essSpectrum (A.isSelfAdjoint_shiftOne w c hA) = essSpectrum hA := by

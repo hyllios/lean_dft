@@ -175,6 +175,59 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   the path and band. Apply the operator to $\psi$ and square to take $C=K^2$.
 \end{proof}
 
+\begin{lemma}[Comparison between two propagators]
+  \label{lem:bo-comparison}
+  \lean{QM.Finite.BornOppenheimer.comparison, QM.Finite.BornOppenheimer.Reduction.estimate}\leanok
+  For finite-dimensional self-adjoint $H,D$ on possibly different spaces,
+  let $U,V$ solve the respective Schrödinger equations with time derivative
+  multiplied by $i\varepsilon$, $\varepsilon>0$, starting at the identity.
+  For any map $J$ from the second space to the first and $0\le s\le1$,
+  \[
+    \|U(s)J-JV(s)\|\le\varepsilon^{-1}\|HJ-JD\|.
+  \]
+\end{lemma}
+\begin{proof}\leanok
+  Differentiate $U(s)^*JV(s)$. Unitarity bounds the derivative in operator
+  norm by the right side. Apply the mean value estimate on $[0,s]$.
+\end{proof}
+
+\begin{theorem}[Coupled Born--Oppenheimer dynamics on a finite nuclear lattice]
+  \label{thm:bo-lattice}
+  \lean{QM.Finite.BornOppenheimer.embed_isometry, QM.Finite.BornOppenheimer.compression,
+    QM.Finite.BornOppenheimer.berry_gauge, QM.Finite.BornOppenheimer.coupled_reduction,
+    QM.Finite.BornOppenheimer.born_oppenheimer, QM.Finite.BornOppenheimer.heavy_mass_limit,
+    QM.Finite.BornOppenheimer.physical_time}\leanok
+  \uses{lem:bo-comparison}
+  At each nuclear site $x$ take an orthonormal electronic eigenbasis
+  $u_i(x)$ with energies $E(x,i)$. Write $H_0$ for the resulting electronic
+  Hamiltonian, $K=T\otimes I$ for Hermitian nuclear hopping, and
+  $(J\psi)(x)=u_b(x)\psi(x)$ for the chosen band. Then $J^*J=I$ and
+  \[
+    J^*(H_0+M^{-1}K)J=D+M^{-1}B,\quad
+    D_{xx}=E(x,b),\quad B_{xy}=T_{xy}\langle u_b(x),u_b(y)\rangle,
+  \]
+  with $D$ diagonal. Rephasing by $z_x$ conjugates $B$ by the diagonal
+  phase matrix. Assume $E(x,i)\ne E(y,b)$ whenever $i\ne b$ and
+  $T_{xy}\langle u_i(x),u_b(y)\rangle\ne0$.
+  For the full and effective physical-time propagators $U_M,V_M$,
+  a constant $C$ independent of $M>0$ satisfies
+  \[
+    \|U_M(t)J\psi-JV_M(t)\psi\|\le C/M
+    \qquad(0\le t\le M,\ \|\psi\|=1).
+  \]
+  Convergence also holds in operator norm for mass-dependent observation times.
+\end{theorem}
+\begin{proof}\leanok
+  Compression gives the displayed overlap formula. In the electronic eigenframes
+  put $X_{xi,y}=T_{xy}\langle u_i(x),u_b(y)\rangle/(E(y,b)-E(x,i))$
+  on coupled off-band transitions and zero elsewhere. Then
+  $H_0X-XD=JB-KJ$. For $\varepsilon=1/M$, replacing $J$ by
+  $J+\varepsilon X$ leaves residual $\varepsilon^2(KX-XB)$.
+  Apply Lemma~\ref{lem:bo-comparison} in slow time $s=t/M$.
+  Removing the correction at both endpoints gives
+  $C=2\|X\|+\|KX-XB\|$.
+\end{proof}
+
 \begin{theorem}[Smooth eigenprojections]\label{thm:riesz}
   \lean{QM.Finite.ketbra, QM.Finite.ring_inverse_sub_eq_sum, QM.Finite.starProjection_ker_eq_sum, QM.Finite.integral_sub_inv_eq,
     QM.Finite.circleIntegral_resolvent, QM.Finite.riesz_formula, QM.Finite.eigenprojection_gap, QM.Finite.eigenproj,

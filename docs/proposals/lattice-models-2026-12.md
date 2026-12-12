@@ -1,6 +1,6 @@
 # Proposal: exact results for lattice models (K1–K4)
 
-**Status.** Proposed on 2026-12-04. The approved K3 spin-½ Marshall sign and sector uniqueness milestone is proved for positive exchange on every edge. The general-spin and total-spin claims and K2 remain drafts. K4 is proved for interior densities, including the exchange–correlation energy and potential. [K3 proof](../../QM/ManyBody/Lattice/Marshall.lean) · [K4 proof](../../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean)
+**Status.** Proposed on 2026-12-04. K3 is proved in the symmetric tensor representation for every uniform spin n/2 with n ≥ 1 on graphs with at least two sites. [Marshall signs and ground spin](../../QM/ManyBody/Lattice/GeneralSpin.lean) · [Lieb–Mattis ordering](../../QM/ManyBody/Lattice/LiebMattis.lean). [K2 is proved](../../QM/ManyBody/Lattice/Nagaoka.lean) in the projected first-quantized space. K4 is proved for interior densities, including the exchange–correlation energy and potential. [Spin-half input](../../QM/ManyBody/Lattice/Marshall.lean) · [K4 proof](../../DFT/Lattice/Bridge/HubbardDimerAsymmetric.lean)
 K1 is proved: milestones 1, 2 and 3a in lean_dft#5 ([Hubbard](../../QM/ManyBody/Lattice/Hubbard.lean) · [LiebAttractive](../../QM/ManyBody/Lattice/LiebAttractive.lean) · [HubbardParticleHole](../../QM/ManyBody/Lattice/HubbardParticleHole.lean)), and the full statement of [SPEC §7](../../SPEC.md) (approved 2026-12-09) in [LiebSpin](../../QM/ManyBody/Lattice/LiebSpin.lean) · [Lieb](../../QM/ManyBody/Lattice/Lieb.lean). The draft K1 statement was **false** as written (site-dependent `U` in the `n↑n↓` form) and is corrected below.
 
 Rigorous theorems about Hubbard and Heisenberg models provide benchmarks for lattice DFT and a research-scale flagship
@@ -31,15 +31,20 @@ Hubbard Hamiltonian `H = Σ_{xy,σ} t_xy c†_{xσ} c_{yσ} + Σ_x U_x n_{x↑} 
   map the repulsive half-filled model to the attractive one by a partial particle–hole transformation. SPEC §7 gives
   a route to the spin value without Lieb's `U → ∞` limit. The Perron–Frobenius pieces in
   `DFT/Lattice/Basic/SingleParticle.lean` cannot be imported from `QM` (layering); reuse ideas only.
-- **K2 · Nagaoka.** Let `U_x = ∞` (projected Hamiltonian on states with no doubly occupied site), `N = |Λ| - 1`, and
-  `t_xy ≥ 0` in the sign convention above. Then a fully polarized state `S = N/2` is a ground state. If in addition
-  `Λ` satisfies Tasaki's connectivity condition (every pair of neighboring spin configurations is linked by hole
-  hopping around loops), the ground states form exactly one multiplet with `S = N/2`. The proof applies
-  Perron–Frobenius in the configuration basis, where all off-diagonal elements are `≤ 0`.
+- **K2 · Nagaoka (proved).** With one hole, no double occupancy and symmetric nonnegative hopping
+  of zero diagonal on a connected graph, the ground energy is the least eigenvalue of `-t`.
+  A fully polarized ground state exists. The proof derives the negative hopping sign by encoding
+  alternating labelled wavefunctions. If positive hops connect all configurations of each fixed
+  down-spin count, every ground vector has the form `p(x)c(k)`, where `p` is the positive hole
+  profile and `k` counts down spins. The spin-lowering formula and the dimension `N+1` give one
+  spin-`N/2` multiplet. A hub attached to a connected graph suffices for connectivity.
+  The theorem uses the projected Hamiltonian directly. Convergence from finite repulsion is a separate question.
 - **K3 · Marshall and Lieb–Mattis.** For the Heisenberg model `H = Σ J_xy S_x·S_y` with strictly positive `J_xy` on the edges of a connected
-  bipartite graph and spins `s`, the ground state in each `S^z` sector is unique. Its coefficients in the Ising basis
+  finite bipartite graph with at least one edge and uniform spin `s = n/2 > 0`, the ground state in each `S^z` sector is unique. Its coefficients in the Ising basis
   have the sign `(-1)^{Σ_{x∈A}(s - m_x)}` up to an overall phase, where `m_x` is the `S^z` eigenvalue at `x`. The lowest energy `E(S)` with total spin `S`
-  is nondecreasing for `S ≥ s||A| - |B||`, and the ground state has `S = s||A| - |B||`. The continuum line counterpart
+  is strictly increasing for `S ≥ s||A| - |B||`, and the ground state has `S = s||A| - |B||`. Lean computes each level in the highest-weight component
+  by imposing both magnetic quantum number `S` and the Casimir eigenvalue `S(S+1)`. The sector minimum equals the absolute
+  minimum precisely for magnetizations from `-S₀` through `S₀`, with `S₀` the imbalance spin. The continuum line counterpart
   `DFT/Continuum/Line/GroundState/Applications/LiebMattisW.lean` is a different theorem (orbital Lieb–Mattis). Only the
   ideas carry over.
 - **K4 · Hubbard dimer functional.** For two sites, two electrons, hopping `t > 0`, on-site `U ≥ 0` and site-potential

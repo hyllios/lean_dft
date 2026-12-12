@@ -288,6 +288,35 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
 \end{proof}
 
 
+\begin{theorem}[Thermal lattice adiabatic connection and correlation free energy]
+  \label{thm:thermal-lattice-acfd}
+  \lean{DFT.Lattice.KohnSham.Thermal.integral_pairEnergy,
+    DFT.Lattice.KohnSham.Thermal.correlation_nonpos,
+    DFT.Lattice.KohnSham.Thermal.thermal_acfd}\leanok
+  \uses{thm:boson-inversion}
+  For commuting densities $n_i$ set $W=\sum_{ij}U_{ij}n_i n_j$,
+  with the pair-counting factor included in $U$. Suppose the Hermitian
+  Hamiltonians $H_t=T+tW+\sum_i v_i(t)n_i$ realize the same Gibbs
+  density $\rho$ at $\beta>0$ for all $0\le t\le1$.
+  Put $F(t)=-\beta^{-1}\log Z_t-v(t)\cdot\rho$ and let $M_{ij}(t)$
+  denote the normalized frequency limit in Theorem~\ref{thm:boson-inversion}.
+  Then $F(1)-F(0)=\int_0^1\langle W\rangle_t\,dt$ and
+  \[
+    F(1)-F(0)-\langle W\rangle_0
+    =\int_0^1\sum_{ij}U_{ij}\operatorname{Re}
+       \bigl(M_{ij}(t)-M_{ij}(0)\bigr)\,dt\le0.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The Gibbs variational inequality gives
+  $F(s)\le F(t)+(s-t)\langle W\rangle_t$ because the potential terms
+  cancel at fixed density. The supporting slopes decrease, hence lie
+  between their endpoint values. Thus $F$ is Lipschitz and its derivative
+  agrees almost everywhere with the supporting slope. Integration gives
+  the first identity. Subtract the initial slope and use bosonic inversion.
+  The products $\rho_i\rho_j$ cancel. The support at zero gives the sign.
+\end{proof}
+
 \begin{theorem}[Ensembles at fractional particle number]
   \label{thm:ensemble-fractional-number}
   \lean{DFT.Lattice.KohnSham.numberEnsembleEnergy,

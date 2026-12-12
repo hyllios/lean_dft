@@ -54,6 +54,7 @@ import ForMathlib.Analysis.Fourier.TorusTestCoeff
 import ForMathlib.Analysis.Fourier.TorusTruncatedSymbol
 import ForMathlib.Analysis.Fourier.TorusWeakProduct
 import ForMathlib.Analysis.Hardy
+import ForMathlib.Analysis.HydrogenLower
 import ForMathlib.Analysis.InnerProductSpace.BottomSpectrum
 import ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.CompactResolvent
@@ -163,6 +164,7 @@ import ForMathlib.MeasureTheory.Integral.HalfLineRiemann
 import ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts
 import ForMathlib.MeasureTheory.Integral.MeanInequalities
 import ForMathlib.MeasureTheory.Integral.Prolate
+import ForMathlib.MeasureTheory.L2.ProductProjection
 import ForMathlib.MeasureTheory.UnitCube
 import ForMathlib.MeasureTheory.Young
 import ForMathlib.MeasureTheory.ZeroSetDim

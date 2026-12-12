@@ -11,7 +11,8 @@ import QM.Schrodinger.HVZ.FermionicFormDomain
 ## Main results
 
 The Dirichlet integral gives the closed kinetic expectation on H².
-On normalized antisymmetric H¹ states the kinetic and potential forms bound
+The molecular form is continuous under H¹ approximation by Schwartz states and bounds
+the unrestricted ground energy. On normalized antisymmetric H¹ states the kinetic and potential forms bound
 the molecular fermionic energy from above.
 -/
 
@@ -112,11 +113,48 @@ lemma molecularPotential_expectation {u : SpaceDHilbertSpace (N * 3)}
   rw [MeasureTheory.L2.inner_def, integral_congr_ae he, integral_complex_ofReal]
   rfl
 
-/-- The fermionic Rayleigh bound extends to all normalized antisymmetric H¹ states. -/
-theorem fermionicEnergy_le_form {u : SpaceDHilbertSpace (N * 3)}
-    (hu : u ∈ SobolevSubmodule (N * 3) 1) (ha : u ∈ fermionicSector N) (hn : ‖u‖ = 1) :
-    fermionicEnergy R Z N ≤ formKinetic hu + ∫ x, (molecule N R Z).potential x * ‖u x‖ ^ 2 := by
-  obtain ⟨f, hf, hx, hd⟩ := exists_fermionic_form_approx hu ha hn
+/-- On the domain of the closed molecular Hamiltonian the H¹ form equals the
+operator expectation. -/
+theorem molecular_form_eq_expectation (x : (molecule N R Z).hamiltonianOperator.closure.domain)
+    (hu : (x : SpaceDHilbertSpace (N*3)) ∈ SobolevSubmodule (N*3) 1) :
+    formKinetic hu + (∫ y, (molecule N R Z).potential y * ‖(x : SpaceDHilbertSpace (N*3)) y‖^2) =
+      (inner ℂ (x : SpaceDHilbertSpace (N*3)) ((molecule N R Z).hamiltonianOperator.closure x)).re := by
+  let Q := molecule N R Z
+  have q := molecule_potential R Z N
+  have hs := Q.coulombSumHamiltonian_isEssentiallySelfAdjoint _ q
+  have hxT : (x : Q.HS) ∈ Q.kineticOperator.closure.domain :=
+    (Q.coulombSumHamiltonian_kato _ q).2 ▸ x.property
+  have hxV := mem_molecularPotential_domain R Z hu
+  let T := Q.kineticOperator
+  let V := Q.potentialOperator
+  let B := T.closure + V
+  have sym : B.IsSymmetric := (LinearPMap.IsSelfAdjoint.isSymmetric Q.kineticOperator_isEssentiallySelfAdjoint).add
+    (Q.potentialOperator_isSymmetric_sum _ q)
+  have extn : Q.hamiltonianOperator ≤ B := by
+    refine ⟨fun y hy => ⟨T.le_closure.1 hy.1,hy.2⟩,?_⟩
+    rintro ⟨y,hy⟩ ⟨z,hz⟩ rfl
+    change T ⟨y,hy.1⟩ + V ⟨y,hy.2⟩ = T.closure ⟨y,hz.1⟩ + V ⟨y,hz.2⟩
+    rw [T.le_closure.2 (x := ⟨y,hy.1⟩) (y := ⟨y,hz.1⟩) rfl]
+  have formal : Q.hamiltonianOperator.IsFormalAdjoint B := by
+    intro y z
+    let y' : B.domain := ⟨y.val,extn.1 y.property⟩
+    rw [extn.2 (x := y) (y := y') rfl]
+    exact sym y' z
+  have lecl := formal.le_adjoint hs.hasDenseDomain
+  rw [← hs.isUnbounded.adjoint_closure_eq_adjoint, LinearPMap.isSelfAdjoint_def.mp hs] at lecl
+  have act := lecl.2 (x := (⟨x.val,hxT,hxV⟩ : B.domain)) (y := x) rfl
+  change T.closure ⟨x.val,hxT⟩ + V ⟨x.val,hxV⟩ = Q.hamiltonianOperator.closure x at act
+  rw [formKinetic_eq_expectation Q (molecule_m ..) hu hxT,← molecularPotential_expectation R Z hxV,
+    ← Complex.add_re,← inner_add_right,act]
+
+/-- The molecular energy form converges along Schwartz approximations in the H¹ norm. -/
+theorem tendsto_molecular_form {u : SpaceDHilbertSpace (N * 3)}
+    (hu : u ∈ SobolevSubmodule (N * 3) 1) {f : ℕ → 𝓢(Space (N * 3), ℂ)}
+    (hx : Tendsto (fun n => schwartzIncl volume (f n)) atTop (𝓝 u))
+    (hd : ∀ i, Tendsto (fun n => schwartzIncl volume (dB i (f n))) atTop
+      (𝓝 (formDerivative hu i))) :
+    Tendsto (fun n => kinForm (f n) + potForm (molecule N R Z).potential (f n)) atTop
+      (𝓝 (formKinetic hu + ∫ x, (molecule N R Z).potential x * ‖u x‖ ^ 2)) := by
   let Q := molecule N R Z
   let T := molecularTerms R (fun (_ : Fin N) k => -Z k) (fun _ _ => (1 : ℝ))
   have hQ : Q.potential = coulombSum T := molecule_potential R Z N
@@ -154,14 +192,36 @@ theorem fermionicEnergy_le_form {u : SpaceDHilbertSpace (N * 3)}
     simpa only [inner_sub_left, hs, sub_add_cancel, zero_add, hs0] using
       hz.add (tendsto_const_nhds (x := v) |>.inner hx)
   rw [← molecularPotential_expectation R Z (mem_molecularPotential_domain R Z hu)]
-  apply ge_of_tendsto' (hk.add ((Complex.continuous_re.tendsto _).comp hp))
+  apply (hk.add ((Complex.continuous_re.tendsto _).comp hp)).congr
   intro n
-  have h := form_ge_fermionicEnergy R Z (f n) (hf n).1
-  rw [← norm_schwartzIncl_sq, (hf n).2, one_pow, mul_one] at h
   have hpot : (inner ℂ (x n) (y n)).re = potForm Q.potential (f n) :=
     (molecularPotential_expectation R Z _).trans (integral_congr_ae
       ((schwartzIncl_coe_ae (f n)).mono fun z he => by simp [Q, x, he]))
-  change _ ≤ kinForm (f n) + (inner ℂ (x n) (y n)).re
-  rw [hpot]; exact h
+  exact congrArg (kinForm (f n) + ·) hpot
+
+/-- The unrestricted molecular ground energy bounds the quadratic form on all H¹ states. -/
+theorem molEnergy_mul_norm_sq_le_form {u : SpaceDHilbertSpace (N * 3)}
+    (hu : u ∈ SobolevSubmodule (N * 3) 1) :
+    molEnergy N R Z * ‖u‖ ^ 2 ≤
+      formKinetic hu + ∫ x, (molecule N R Z).potential x * ‖u x‖ ^ 2 := by
+  obtain ⟨g, b, hg, hx⟩ := exists_formSmooth_tendsto hu
+  let f n := formSmooth (g n)
+  have hd i : Tendsto (fun n => schwartzIncl volume (dB i (f n))) atTop
+      (𝓝 (formDerivative hu i)) := by
+    obtain ⟨v, hv, hl⟩ := smooth_derivatives hg hx i
+    rwa [hv.unique (exists_formDerivative hu i).choose_spec] at hl
+  apply le_of_tendsto_of_tendsto' ((hx.norm.pow 2).const_mul _) (tendsto_molecular_form R Z hu hx hd)
+  intro n
+  simpa only [norm_schwartzIncl_sq] using form_ge_molEnergy R Z N (f n)
+
+/-- The fermionic Rayleigh bound extends to all normalized antisymmetric H¹ states. -/
+theorem fermionicEnergy_le_form {u : SpaceDHilbertSpace (N * 3)}
+    (hu : u ∈ SobolevSubmodule (N * 3) 1) (ha : u ∈ fermionicSector N) (hn : ‖u‖ = 1) :
+    fermionicEnergy R Z N ≤ formKinetic hu + ∫ x, (molecule N R Z).potential x * ‖u x‖ ^ 2 := by
+  obtain ⟨f, hf, hx, hd⟩ := exists_fermionic_form_approx hu ha hn
+  apply ge_of_tendsto' (tendsto_molecular_form R Z hu hx hd)
+  intro n
+  have h := form_ge_fermionicEnergy R Z (f n) (hf n).1
+  rwa [← norm_schwartzIncl_sq, (hf n).2, one_pow, mul_one] at h
 
 end QM.Schrodinger.HVZ

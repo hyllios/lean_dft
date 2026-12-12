@@ -6,7 +6,8 @@ The [Lean proof](../../QM/Finite/ConicalIntersection.lean) gives the energy leve
 Miguel approved the finite-dimensional M3 Hellmann–Feynman theorem for a continuous, uniformly
 gapped eigenvalue branch of a C² self-adjoint Hamiltonian on 2026-12-05. The proof constructs a local
 normalized C² eigenvector through any specified unit eigenvector, including in an isolated degenerate
-eigenspace. The general M2 statement, analytic simple eigenpairs, continuum forces and M4 remain drafts.
+eigenspace. The [atomic milestone of M4](../../QM/Schrodinger/HVZ/Virial.lean) is proved, including the spinless fermionic ground-state application.
+The general M2 statement, analytic simple eigenpairs and the M3–M4 continuum force statements remain open.
 [Hellmann–Feynman proof](../../QM/Finite/HellmannFeynman.lean)
 
 These items extend the molecular ground states of E4 and the adiabatic bound of G4 toward potential energy surfaces
@@ -18,7 +19,7 @@ M4 go in `QM/Schrodinger`.
 | M1 | Kramers degeneracy | Even multiplicity under a time reversal with `Θ² = -1` |
 | M2 | Non-crossing rule and conical intersections | Codimension of degeneracy and the Berry sign around an intersection |
 | M3 | Hellmann–Feynman and analytic perturbation | Analytic simple eigenvalues and the electrostatic force theorem |
-| M4 | Virial theorem | `2⟨T⟩ = -⟨V⟩` for Coulomb eigenstates, with nuclear forces |
+| M4 | Virial theorem | `2⟨T⟩ = -⟨V⟩` for atomic eigenstates ✅ |
 
 ## Draft statements
 
@@ -40,8 +41,10 @@ M4 go in `QM/Schrodinger`.
   half needs differentiability of the ground energy in the nuclear positions and is the harder part.
 - **M4 · Virial.** For an eigenfunction `ψ` in the domain of the molecular Hamiltonian at nuclear positions `R`,
   `2⟨T⟩ + ⟨V⟩ = -Σ_k R_k·F_k`, where `F_k` is the Hellmann–Feynman force of M3. At an equilibrium geometry and for
-  atoms, `2⟨T⟩ = -⟨V⟩`. The proof differentiates the dilation `ψ_γ(x) = γ^{3N/2}ψ(γx)` at `γ = 1`, and needs dilation
-  invariance of the domain from the Kato–Rellich and Hardy results in `QM/Schrodinger`.
+  atoms, `2⟨T⟩ = -⟨V⟩`. The atomic proof establishes dilation invariance of the closed domain
+  by graph approximation. It subtracts the two eigenvalue identities at finite scale before taking the limit.
+  This also proves the off-diagonal identity within a degenerate eigenspace. The moving-nuclei case needs
+  additional control of the translated Coulomb singularities.
 
 ## Order of work
 

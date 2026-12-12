@@ -74,3 +74,62 @@ right derivative at $0$.
 The cusp hypothesis is not automatic. For $\rho=a\,e^{-2Z_1|x-R_1|}+b\,e^{-2Z_2|x-R_2|}$ with $a,b>0$, the second term
 is differentiable at $R_1$. So $\bar\rho_{R_1}'(0^+)=-2Z_1a$, while $\rho(R_1)>a$. This $\rho$ is a Coulombic density
 only for charges smaller than $Z_1$ and $Z_2$, and Wilson's construction returns those smaller charges.
+
+\section{Bound one-electron molecules}
+% Statement approved by Miguel on 2026-12-11.
+
+\begin{theorem}[One-electron molecular density]
+  \label{thm:wilson-one-electron}
+  \lean{DFT.Continuum.Coulomb.oneElectron_ground_density}\leanok
+  \uses{def:coulombic-density,thm:steiner-cusp}
+  Let $W(x)=\sum_{k=1}^K Z_k/|x-R_k|$ for $K\ge1$ distinct clamped
+  nuclei with $Z_k>0$. Suppose the scalar electronic Hamiltonian
+  $H=-\Delta/2-W$ on $L^2(\mathbb R^3)$ has a normalized ground
+  orbital at energy $E<0$. Its pointwise density is a Coulombic density
+  for $(1,R,Z)$. In particular it is strictly positive at every nucleus.
+\end{theorem}
+
+\begin{proof}\leanok
+  Write $T=-\Delta/2$ and let $\psi$ be the given ground orbital.
+  On the closed Hamiltonian domain, $(T-E)\psi=f$ with $f=W\psi\in L^2$.
+  Since $T\ge0$ and $E<0$, the equation $(T-E)b=|f|$ has a solution in
+  the kinetic operator domain, which is also the Coulomb Hamiltonian domain.
+  The free resolvent acts by convolution with a kernel that belongs to
+  $L^2(\mathbb R^3)$ and is strictly positive off the diagonal.
+  Hence $b$ has a continuous, strictly positive representative. Indeed,
+  $|f|$ is nonzero on a set of positive measure because $\psi$ is normalized
+  and $W>0$ almost everywhere. Applying the triangle inequality to the
+  same convolution for $\psi$ gives $|\psi|\le b$ almost everywhere.
+
+  The ground-energy bound applied to $b$ now gives
+  \[
+    0\ge \operatorname{Re}\langle b,(E-H)b\rangle
+      =\int W(x)b(x)\bigl(b(x)-|\psi(x)|\bigr)\,dx \ge 0.
+  \]
+  The integrand vanishes almost everywhere. Since $Wb>0$ almost everywhere,
+  $|\psi|=b$ there. Steiner's theorem supplies a continuous representative of
+  $\psi$, so the equality holds at every point. Its density therefore has
+  a strictly positive value at each nucleus. The density regularity and
+  normalization identities give the other Wilson hypotheses, including
+  $\bar\rho_{R_k}'(0^+)=-2Z_k\rho(R_k)$.
+\end{proof}
+
+Lean formalizes the positivity step in
+\lean{DFT.Continuum.Coulomb.exists_pos_representative_of_weak_coulomb}.
+For a normalized nonnegative weak orbital with $Wu\in L^2$, convolution
+with the Bessel kernel of $-\Delta/2-E$ gives a continuous representative
+that is strictly positive everywhere.
+
+In the variational problem over normalized complex orbitals with square-integrable
+weak coordinate derivatives, the modulus attains the same minimum.
+Translation commutes with the pointwise modulus, whose Lipschitz constant is one.
+Thus each directional difference quotient of the modulus has the same upper bound
+as the corresponding quotient of the orbital. The weak derivative criterion gives
+the kinetic inequality, and the density gives equality of the potential terms.
+\lean{DFT.Continuum.Coulomb.modulus_minimizes_coulomb}
+
+For any continuous $L^2$ orbital, local boundedness near each centre and
+local square integrability of the inverse distance give $W|\psi|\in L^2$.
+The resulting positivity criterion applies to the density of the continuous
+orbital itself.
+\lean{DFT.Continuum.Coulomb.memLp_coulomb_source_of_continuous,DFT.Continuum.Coulomb.density_pos_of_weak_modulus}

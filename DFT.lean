@@ -1,5 +1,5 @@
 import DFT.Continuum.Coulomb.LiebDuality
-import DFT.Continuum.Coulomb.Wilson
+import DFT.Continuum.Coulomb.OneElectron
 import DFT.Continuum.General.CoordinateScaling
 import DFT.Continuum.General.FromLattice
 import DFT.Continuum.General.HK
@@ -515,6 +515,7 @@ import DFT.Lattice.KohnSham.Representability
 import DFT.Lattice.KohnSham.ShamSchluter
 import DFT.Lattice.KohnSham.SpinScaling
 import DFT.Lattice.KohnSham.StaticResponse
+import DFT.Lattice.KohnSham.ThermalACFD
 import DFT.Lattice.KohnSham.Uniqueness
 import DFT.Lattice.PathSum.Assignment
 import DFT.Lattice.PathSum.FreeFermions
