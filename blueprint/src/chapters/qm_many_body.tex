@@ -47,8 +47,9 @@ This is the reduction used in the Hartree--Fock energy later in the chapter.
 % to be used later for Wick's theorem via its universality property, if our operators fit its hypotheses.
 \begin{definition}[Fermionic Fock space of $M$ modes]\label{def:fock}
   \lean{QM.ManyBody.Fock, QM.ManyBody.FockOp, QM.ManyBody.finrank_fock}\leanok
-  $\mathcal F_M$ is the Hilbert space of functions $\Psi\colon \mathcal P(\{0,\dots,M-1\})\to\mathbb C$ on all configurations
-  (subsets of the modes), with $\langle\Psi,\Phi\rangle=\sum_s\overline{\Psi(s)}\Phi(s)$; $\dim\mathcal F_M = 2^M$.
+  $\mathcal F_M$ is the Hilbert space of functions $\Psi\colon \mathcal P(\{0,\dots,M-1\})\to\mathbb C$ on configurations
+  (subsets of the modes). Its inner product is
+  $\langle\Psi,\Phi\rangle=\sum_s\overline{\Psi(s)}\Phi(s)$ and its dimension is $2^M$.
   The basis vector $|s\rangle$ is the indicator of the configuration $s$.
 \end{definition}
 
@@ -878,8 +879,8 @@ $(N,d)=(1,2)$.
   $n_0-n_2-n_4+n_5=0$ split the polytope into five simplices on these vertices, with
   explicit affine barycentric coordinates. Convexity gives every test on the polytope.
 
-  For sufficiency, put weight $\tfrac12(n_a+n_b+n_c-1)$ on each line $abc$ of the Fano
-  plane $012,034,056,135,146,236,245$. The four inequalities, ordering, the box and the
+  For sufficiency, put weight $\tfrac12(n_a+n_b+n_c-1)$ on each Fano line $abc$.
+  The seven lines are $012$, $034$, $056$, $135$, $146$, $236$ and $245$. The four inequalities, ordering, the box and the
   trace make every weight nonnegative, and the weights sum to one. Any two lines differ in
   two orbitals, so the superposition has diagonal one-body matrix $\operatorname{diag}(n)$.
 \end{proof}
@@ -1172,8 +1173,11 @@ $(N,d)=(1,2)$.
   % Statements approved by Miguel 2026-11-26 (B3 step 2).
   \lean{QM.ManyBody.confWeight, QM.ManyBody.quasiFreeOf, QM.ManyBody.quasiFree}\leanok
   \uses{def:slater-state}
-  For occupations $n_k$ and a unitary $v$, $\rho=U(v)\,\mathrm{diag}(w)\,U(v)^\dagger$ with
-  $w_s=\prod_k(n_k\text{ if }k\in s\text{ else }1-n_k)$. For a Hermitian $\gamma=\bar v\,\mathrm{diag}(n)\,v^T$ this defines $\rho_\gamma$.
+  For occupations $n_k$ and a unitary $v$, define
+  \[
+    \rho=U(v)\,\mathrm{diag}(w)\,U(v)^\dagger,\qquad
+    w_s=\prod_{k\in s} n_k \prod_{k\notin s}(1-n_k).
+  \] For a Hermitian $\gamma=\bar v\,\mathrm{diag}(n)\,v^T$ this defines $\rho_\gamma$.
 \end{definition}
 
 \begin{theorem}[Wick's theorem for quasi-free states]\label{thm:wick-quasi-free}
@@ -1187,8 +1191,11 @@ $(N,d)=(1,2)$.
 \end{theorem}
 \begin{proof}\leanok
   $\operatorname{tr}(\rho X)=\sum_sw_s\langle U|s\rangle,XU|s\rangle\rangle$, and by Wick for Slater states each term is
-  $\det(AD_sB)$ with $D_s=\mathrm{diag}(\mathrm{occ}(s))$, $A_{ak}=\bar v_{i_ak}$, $B_{kb}=v_{j_bk}$. By Cauchy--Binet
-  $\det(ADB)=\sum_K\det A_{\cdot K}\det B_{K\cdot}\prod_{k\in K}d_k$, and $\sum_sw_s\prod_{k\in K}[k\in s]=\prod_{k\in K}n_k$
+  $\det(AD_sB)$ with $D_s=\mathrm{diag}(\mathrm{occ}(s))$, $A_{ak}=\bar v_{i_ak}$, $B_{kb}=v_{j_bk}$. Cauchy--Binet gives
+  \[
+    \det(ADB)=\sum_K\det A_{\cdot K}\det B_{K\cdot}\prod_{k\in K}d_k .
+  \]
+  Also $\sum_sw_s\prod_{k\in K}[k\in s]=\prod_{k\in K}n_k$
   (the weights are a product measure). The weights are nonnegative for $0\le n\le1$ and sum to $\prod_k(n_k+1-n_k)=1$.
 \end{proof}
 
@@ -1344,8 +1351,13 @@ $(N,d)=(1,2)$.
   % Statements approved by Miguel 2026-11-26 (B3 step 3).
   \lean{QM.ManyBody.twoBody, QM.ManyBody.ham, QM.ManyBody.pairForm, QM.ManyBody.hfEnergy}\leanok
   \uses{def:slater-state}
-  $H=\sum_{ij}h_{ij}c_i^\dagger c_j+\tfrac12\sum V_{ij,kl}c_i^\dagger c_j^\dagger c_lc_k$ and
-  $E_{\mathrm{HF}}(\gamma)=\operatorname{Re}\big(\sum h_{ij}\gamma_{ij}+\tfrac12\sum V_{ij,kl}(\gamma_{ik}\gamma_{jl}-\gamma_{il}\gamma_{jk})\big)$.
+  The operator and functional are
+  \[
+    \begin{aligned}
+      H&=\sum_{ij}h_{ij}c_i^\dagger c_j+\tfrac12\sum V_{ij,kl}c_i^\dagger c_j^\dagger c_lc_k,\\
+      E_{\mathrm{HF}}(\gamma)&=\operatorname{Re}\big(\sum h_{ij}\gamma_{ij}+\tfrac12\sum V_{ij,kl}(\gamma_{ik}\gamma_{jl}-\gamma_{il}\gamma_{jk})\big).
+    \end{aligned}
+  \]
 \end{definition}
 
 \begin{theorem}[Lieb's variational principle]\label{thm:lieb-variational}
@@ -2952,8 +2964,8 @@ temperature.
   $c=(\beta\Delta-\log 15)n/2$, the pinned moment is at least $1/4$.
 \end{lemma}
 \begin{proof}\leanok
-  For any symmetric $B$ agreeing with $G$ on $E\times E$, set $D=B+cI$ and
-  $F(t)=\operatorname{Tr}(P e^{tD}P e^{(1-t)G})$.
+  Let $B$ be symmetric and agree with $G$ on $E\times E$.
+  Put $D=B+cI$ and define $F(t)=\operatorname{Tr}(P e^{tD}P e^{(1-t)G})$.
   The Hilbert--Schmidt inner product of
   $e^{xD/2}P e^{(1-x)G/2}$ and $e^{yD/2}P e^{(1-y)G/2}$
   equals $F((x+y)/2)$. The squared distance gives midpoint convexity.
