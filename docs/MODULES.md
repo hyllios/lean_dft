@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-178 modules, 32793 lines.
+182 modules, 33426 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -187,6 +187,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.ODE.UnitaryDuhamel` | 124 | Duhamel formula for a strongly continuous group of complex linear isometries |
 | `ForMathlib.Analysis.ODE.ZeroIntegralEnergy` | 65 | Integral energy comparison at zero initial data |
 
+### `ForMathlib/Analysis/Polynomial/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Analysis.Polynomial.ComplexMatrix` | 112 | Real polynomial descriptions of complex matrix equations |
+| `ForMathlib.Analysis.Polynomial.Monotonicity` | 189 | Monotonicity from polynomial comparisons |
+| `ForMathlib.Analysis.Polynomial.Projection` | 262 | Projection of polynomial inequalities |
+
 ### `ForMathlib/Analysis/Sobolev/`
 
 | Module | Lines | Content |
@@ -321,6 +329,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Order.FiniteSublevel` | 99 | Enumerating a function with finite sublevel sets |
 
+### `ForMathlib/Topology/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Topology.ClusterSequence` | 70 | Connected accumulation sets for sequences with vanishing steps |
+
 ### `ForMathlib/Topology/Baire/`
 
 | Module | Lines | Content |
@@ -347,7 +361,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-491 modules, 116428 lines.
+495 modules, 117427 lines.
 
 ### `QM/`
 
@@ -845,7 +859,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.SCF.OptimalDamping` | 164 | Optimal damping for finite-basis Hartree–Fock theory |
-| `QM.ManyBody.SCF.Roothaan` | 863 | The undamped Roothaan iteration |
+| `QM.ManyBody.SCF.Roothaan` | 865 | The undamped Roothaan iteration |
+| `QM.ManyBody.SCF.RoothaanConvergence` | 274 | Convergence criteria for undamped Roothaan iteration |
+| `QM.ManyBody.SCF.RoothaanCycle` | 127 | A Roothaan two-cycle at the gap bound |
+| `QM.ManyBody.SCF.RoothaanLevels` | 392 | Comparing Roothaan updates at different energy levels |
+| `QM.ManyBody.SCF.RoothaanProjection` | 204 | Roothaan convergence from real polynomial projection |
 
 ### `QM/ManyBody/Torus/`
 
@@ -1900,4 +1918,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 268354 lines of Lean.
+Total: 269986 lines of Lean.

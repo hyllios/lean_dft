@@ -359,6 +359,10 @@ import QM.ManyBody.Response.RingRiccati
 import QM.ManyBody.Response.Thouless
 import QM.ManyBody.SCF.OptimalDamping
 import QM.ManyBody.SCF.Roothaan
+import QM.ManyBody.SCF.RoothaanConvergence
+import QM.ManyBody.SCF.RoothaanCycle
+import QM.ManyBody.SCF.RoothaanLevels
+import QM.ManyBody.SCF.RoothaanProjection
 import QM.ManyBody.Sampling
 import QM.ManyBody.SeparatedConfigurations
 import QM.ManyBody.ShellCoordinates

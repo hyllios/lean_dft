@@ -1452,3 +1452,41 @@ At the target $\beta=C\log(1/\Delta)$, however, $\beta\Delta\to0$.
 A single-logarithm upper bound for the quarter-spin threshold remains open.
 [Temperature estimates](../QM/ManyBody/Lattice/Order/Blocks/Thermal.lean) ·
 [Limits](../QM/ManyBody/Lattice/Order/Blocks/Activation.lean)
+
+### 2026-12-14 · N1 convergence of undamped Roothaan iteration
+
+The [even–odd accumulation set](../QM/ManyBody/SCF/RoothaanConvergence.lean)
+is connected because the distances between consecutive pairs tend to zero.
+This proves parity convergence whenever at most countably many mutually
+updating pairs have the limiting energy.
+
+Adding the two gap inequalities bounds the change in the occupied projector
+by the Fock change divided by the gap. A Fock Lipschitz bound equal to the
+gap suffices for parity convergence. A strict bound gives a fixed point,
+geometric convergence and an error estimate from the next update. At equality
+a [positive semidefinite interaction](../QM/ManyBody/SCF/RoothaanCycle.lean)
+can alternate two disjoint occupied pairs forever. The general proof under
+a uniform gap alone remains open.
+
+### 2026-12-14 · N1 comparison at successive energies
+
+The [level comparison](../QM/ManyBody/SCF/RoothaanLevels.lean) uses three consecutive
+projectors and the energy of the last pair. Minimizing the two-step displacement at
+that energy gives a competitor whose variation controls the length of the actual
+iteration. Successive coordinate minima resolve all ties. Lean proves finite length
+and both limiting updates if comparisons of the selected coordinates reduce to
+polynomial signs. The [scalar argument](../ForMathlib/Analysis/Polynomial/Monotonicity.lean)
+allows discontinuities and does not require analytic curve selection. Proving the
+sign representation for the selected coordinates remains open.
+
+### 2026-12-14 · N1 reduction to projection of a single real variable
+
+The [projection lemmas](../ForMathlib/Analysis/Polynomial/Projection.lean) show how
+to eliminate a vector one coordinate at a time, exclude improving competitors and
+convert comparisons on the plane to finite polynomial sign tests. The
+[complex matrix lemmas](../ForMathlib/Analysis/Polynomial/ComplexMatrix.lean)
+supply real coordinates for products, adjoints, diagonal matrices and traces.
+The [Roothaan proof](../QM/ManyBody/SCF/RoothaanProjection.lean) covers the spectral
+witnesses, equal minima and empty energy levels. The only additional hypothesis
+for convergence under the gap is now the scalar Tarski–Seidenberg projection
+theorem. The Lean proof of that general theorem is still missing.

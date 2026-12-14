@@ -3831,6 +3831,195 @@ temperature.
     AnalyticAt.exists_abs_rpow_le_abs_deriv,exists_gradient_inequality_of_curve_selection}
 \end{theorem}
 
+\begin{theorem}[Roothaan convergence from polynomial comparisons]\label{thm:scf-levels}
+  \lean{QM.ManyBody.roothaan_level_comparison,QM.ManyBody.roothaanLevelChoice_spec,
+    QM.ManyBody.roothaan_displacement_le_level_dist,QM.ManyBody.roothaan_length_of_level_variation,
+    QM.ManyBody.roothaan_parity_of_level_monotonicity,
+    QM.ManyBody.roothaan_parity_of_polynomial_comparisons,
+    exists_monotoneOn_or_antitoneOn_of_polynomial}\leanok
+  Write $H$ for the pair energy of Theorem~\ref{thm:roothaan-alternative}
+  and $E_k=H(D_k,D_{k+1})$. At energy $t$ consider triples $A\to B\to C$
+  of rank-$N$ projectors with both spectral gaps at least $\gamma$ and $H(B,C)=t$.
+  Minimize $\|A-C\|_{\rm HS}$, then successively minimize the real coordinates
+  in a fixed basis of the triple space. Denote the selected triple by $z(t)$,
+  setting $z(t)=0$ for an empty level.
+
+  Suppose for each coordinate $f$ of $z$ that both comparisons
+  $f(x-u)\le f(x)$ and $f(x)\le f(x+u)$ are determined by the signs of
+  finitely many polynomials in $x,u$. Then $\sum_k\|D_k-D_{k+2}\|_{\rm HS}<\infty$.
+  Both parity subsequences converge and their limits satisfy both spectral updates.
+\end{theorem}
+\begin{proof}\leanok
+  Closedness of the update relation gives compact levels. Each minimization
+  preserves nonempty compact sets, and fixing every coordinate gives uniqueness.
+  For $k\ge1$ write $z(E_k)=(U,X,Y)$ and $z(E_{k+1})=(A,B,C)$.
+  Put $d=\|D_k-D_{k+2}\|_{\rm HS}$ and let $v$ be the maximum of the three
+  Hilbert--Schmidt distances between corresponding entries.
+  Since $Y$ minimizes at $X$ and $X$ minimizes at $U$, symmetry gives
+  \[
+    H(X,Y)-H(B,C)\le H(C,X)-H(C,B)+H(U,B)-H(U,X).
+  \]
+  The one-body terms cancel. The bilinear interaction bounds this expression
+  by $L\|C-U\|_{\rm HS}\|X-B\|_{\rm HS}$ for some $L\ge0$.
+  The actual triple starting at $D_k$ competes at the lower level, so
+  $\|A-C\|_{\rm HS}\le d$. Descent yields
+  $\gamma d^2/2\le L(v+d)v$. Splitting into $d\le v$ and $d>v$ gives
+  $d\le\max(1,4L/\gamma)v$.
+
+  For each polynomial the sign for small positive $u$ stabilizes as $x$
+  approaches the limiting energy from above. Indeed, differentiate in $u$
+  until the constant coefficient in $u$ is a nonzero polynomial in $x$,
+  treating the zero polynomial separately. Thus each one-sided comparison
+  has a fixed direction throughout a right interval. Incompatible directions
+  would force a local extremum at every point, strict on one side. Two
+  points sharing a rational subinterval of their comparison neighborhoods
+  contradict this. Compatible directions give monotonicity by taking the
+  supremum of points up to which the comparison holds.
+  The bounded coordinates therefore have finite variation along the decreasing
+  energies. If an iterate reaches the limiting energy, the energies stay
+  constant thereafter. Summing the displacement bound gives the claim.
+\end{proof}
+
+\begin{theorem}[Roothaan convergence from scalar projection]\label{thm:scf-projection}
+  \lean{Semialgebraic.Projection,Semialgebraic.Projection.exists_vector,
+    Semialgebraic.Projection.minimizers,Semialgebraic.Projection.graph_comparison,
+    Semialgebraic.Formula.signTest,QM.ManyBody.roothaanStep_formula,
+    QM.ManyBody.roothaanLevelSelector_formula,QM.ManyBody.roothaanLevelSelector_signTests,
+    QM.ManyBody.roothaan_parity_of_projection}\leanok
+  \uses{thm:scf-levels}
+  Assume that for each finite-dimensional real vector space $E$, projection
+  from $E\times\mathbb R$ to $E$ preserves finite Boolean combinations of
+  polynomial inequalities. Under the uniform-gap iteration hypotheses of
+  Theorem~\ref{thm:roothaan-alternative}, the sum of the two-step distances
+  is finite and both parity subsequences converge to mutually updating projectors.
+\end{theorem}
+\begin{proof}\leanok
+  Expanding a vector in a fixed basis reduces vector projection to finitely
+  many scalar projections. Separate the real and imaginary parts of each
+  matrix entry. A Hermitian idempotent and its complement are positive
+  semidefinite, so the first projector requires only polynomial equations
+  for Hermiticity, idempotence and trace. For each of the finitely many
+  occupied index sets, impose the unitary equations, diagonalization, gap
+  inequalities and the equation for the occupied projector. Project out
+  the eigenbasis, eigenvalues and threshold. This describes the two updates
+  in the triple by polynomial inequalities.
+
+  Intersect with the energy equation for the last pair. Keep candidates for
+  which no competitor at that energy has smaller squared two-step distance.
+  Repeat this operation for each real coordinate, retaining ties at every
+  stage. Projection and complement express each minimization. Extend the
+  resulting graph by zero on the complement of the attained energies.
+  Two copies of this graph, a coordinate comparison and projection of the
+  two triples give the polynomial sign tests in Theorem~\ref{thm:scf-levels}.
+\end{proof}
+The scalar projection hypothesis remains open in Lean.
+
+
+\begin{lemma}[Connected accumulation set]\label{lem:scf-connected}
+  \lean{IsCompact.isConnected_mapClusterPt_of_dist_tendsto_zero}\leanok
+  For a sequence in a compact subset of a metric space with consecutive
+  distances tending to zero, the set of accumulation points is connected.
+\end{lemma}
+\begin{proof}\leanok
+  Compactness gives at least one accumulation point. Suppose the
+  accumulation set splits into two disjoint nonempty closed sets. Enclose
+  them in disjoint open sets $U,V$. Every accumulation point of the
+  sequence of consecutive pairs has the form $(x,x)$, since the step
+  lengths tend to zero. Consequently all sufficiently late pairs lie in
+  $(U\times U)\cup(V\times V)$, since otherwise compactness would give
+  an accumulation point in its closed complement. Once a late term
+  visits $U$, every later term lies there. This contradicts arbitrarily
+  late visits to $V$.
+\end{proof}
+
+\begin{theorem}[Roothaan convergence on a countable energy level]\label{thm:scf-countable}
+  \lean{QM.ManyBody.roothaan_parity_cluster_connected,QM.ManyBody.roothaan_parity_of_countable}\leanok
+  \uses{lem:scf-connected}
+  Under the hypotheses of Theorem~\ref{thm:roothaan-alternative}, the
+  accumulation set of $(D_{2k},D_{2k+1})$ is connected. If the set of
+  mutually updating pairs at the limiting pair energy is countable,
+  both parity subsequences converge.
+\end{theorem}
+\begin{proof}\leanok
+  The proved descent estimate in Theorem~\ref{thm:roothaan-alternative}
+  makes the two-step distances tend to zero. Apply
+  Lemma~\ref{lem:scf-connected} to the paired sequence. Closedness of
+  the spectral update relation gives both updates at each accumulation
+  pair. Continuity of $B$ gives the same limiting energy at all such
+  pairs. A countable subset of a metric space is totally disconnected,
+  so the accumulation set is a singleton. Compactness gives convergence.
+\end{proof}
+
+\begin{lemma}[Local Fock variation]\label{lem:scf-local}
+  \lean{QM.ManyBody.RoothaanStep.gap_mul_norm_sub_le,QM.ManyBody.roothaan_parity_of_local_fock_bound}\leanok
+  Write $T$ for the occupied projector update and use Hilbert--Schmidt
+  norms throughout. Whenever both updates have gap at least $\gamma$,
+  \[
+    \gamma\|T(A)-T(B)\|\le\|F(A)-F(B)\|.
+  \]
+  Suppose $(P,Q)$ is an accumulation point of the even--odd pairs.
+  Assume that for rank-$N$ projectors $A$ sufficiently close to $P$,
+  $\|F(A)-F(P)\|\le\gamma a\|A-P\|$, and likewise at $Q$ with $b$.
+  If $a,b\ge0$ and $ab\le1$, the pairs converge to $(P,Q)$.
+\end{lemma}
+\begin{proof}\leanok
+  Put $X=T(A)$ and $Y=T(B)$. Test the gap bound for $X$ against $Y$
+  and that for $Y$ against $X$. Adding gives
+  \[
+    \gamma\|X-Y\|^2
+    \le\operatorname{Re}\operatorname{Tr}((F(A)-F(B))(Y-X))
+    \le\|F(A)-F(B)\|\,\|X-Y\|
+  \]
+  by Cauchy--Schwarz. This proves the update bound, including $X=Y$.
+  Since $T(P)=Q$ and $T(Q)=P$, the distances
+  $x_k=\|D_{2k}-P\|$ and $y_k=\|D_{2k+1}-Q\|$ satisfy
+  $y_k\le a x_k$ and $x_{k+1}\le b y_k$ whenever the respective
+  input lies in its neighbourhood. For a common radius $r>0$, any
+  return with $x_k<r/(1+a)$ ensures both bounds apply and
+  $x_{k+1}\le x_k$. Arbitrarily close returns force both distances
+  to tend to zero.
+\end{proof}
+
+\begin{theorem}[Roothaan convergence for small Fock variation]\label{thm:scf-variation}
+  \lean{QM.ManyBody.roothaan_parity_of_fock_bound,QM.ManyBody.roothaan_converges_of_strict_fock_bound}\leanok
+  \uses{lem:scf-local}
+  In the same setting, assume $\|F(A)-F(B)\|_{\rm HS}\le L\|A-B\|_{\rm HS}$
+  on rank-$N$ orthogonal projectors. If $0\le L\le\gamma$, then the
+  even and odd iterates converge to a mutually updating pair. If
+  $L<\gamma$, the whole sequence converges to a fixed point with
+  error bounded by
+  \[
+    \|D_k-P\|_{\rm HS}\le\min\left\{
+      (L/\gamma)^k\|D_0-P\|_{\rm HS},
+      \frac{\gamma}{\gamma-L}\|D_k-D_{k+1}\|_{\rm HS}\right\}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Compactness gives an accumulation pair. Use $a=b=1$ in
+  Lemma~\ref{lem:scf-local}. For $L<\gamma$, applying the update bound
+  to the limits gives $\gamma\|P-Q\|\le L\|P-Q\|$, so $P=Q$.
+  The bound with inputs $D_k,P$ gives the geometric rate by induction.
+  The triangle inequality through $D_{k+1}$ gives the second estimate.
+\end{proof}
+
+\begin{theorem}[A two-cycle at the gap bound]\label{thm:scf-endpoint}
+  \lean{QM.ManyBody.roothaan_two_cycle_at_gap}\leanok
+  For two particles in four orbitals, there is a positive semidefinite
+  interaction and zero one-body Hamiltonian for which the Fock map is
+  $1$-Lipschitz in Hilbert--Schmidt norm and a pair of distinct projectors
+  update to one another with gap $1$.
+\end{theorem}
+\begin{proof}\leanok
+  Pair orbitals $0,2$ and $1,3$, and let $\sigma$ exchange the two
+  members of each pair. The interaction is diagonal on ordered pairs
+  $(i,j)$, with entry one if $i=\sigma(j)$ and zero otherwise. The
+  Fock matrix swaps the two diagonal entries in each block, negates
+  its off-diagonal entries and discards all entries between blocks.
+  This cannot increase the Hilbert--Schmidt distance. For a projector
+  occupying exactly one block, the Fock matrix equals that projector.
+  The other block is therefore occupied at the next step, with gap one.
+\end{proof}
+
 \section{Spinor marginals and local Pauli observables}
 
 \begin{theorem}[Spinor variations, Pauli contraction and positive marginals]

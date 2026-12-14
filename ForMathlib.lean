@@ -100,6 +100,9 @@ import ForMathlib.Analysis.ODE.RadialCusp
 import ForMathlib.Analysis.ODE.UnitaryDuhamel
 import ForMathlib.Analysis.ODE.ZeroIntegralEnergy
 import ForMathlib.Analysis.PoissonKernel
+import ForMathlib.Analysis.Polynomial.ComplexMatrix
+import ForMathlib.Analysis.Polynomial.Monotonicity
+import ForMathlib.Analysis.Polynomial.Projection
 import ForMathlib.Analysis.RadialLaplacian
 import ForMathlib.Analysis.RadialMoment
 import ForMathlib.Analysis.ShellConvolution
@@ -173,6 +176,7 @@ import ForMathlib.MeasureTheory.Young
 import ForMathlib.MeasureTheory.ZeroSetDim
 import ForMathlib.Order.FiniteSublevel
 import ForMathlib.Topology.Baire.NowhereDense
+import ForMathlib.Topology.ClusterSequence
 import ForMathlib.Topology.Instances.UnitaryGroup
 import ForMathlib.Topology.Order.DirectMethod
 import ForMathlib.Topology.Semicontinuity.FiberInf
