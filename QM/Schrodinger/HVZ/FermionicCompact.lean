@@ -22,7 +22,8 @@ namespace QM.Schrodinger.HVZ
 
 variable {N K : ℕ} (R : Fin K → R3) (Z : Fin K → ℝ)
 
-private theorem continuous_hamiltonian_schwartz (N : ℕ) :
+/-- The molecular Hamiltonian maps the Schwartz space continuously to L². -/
+theorem continuous_hamiltonian_schwartz (N : ℕ) :
     let Q := molecule N R Z
     Continuous (fun f ↦ Q.hamiltonianOperator (Q.schwartzDom _ (molecule_potential R Z N) f)) := by
   let Q := molecule N R Z

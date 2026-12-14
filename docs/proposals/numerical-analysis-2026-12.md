@@ -11,7 +11,7 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
 
 | ID | Topic | First Lean milestone |
 |---|---|---|
-| N1 | SCF convergence | Optimal damping has nonincreasing energies and stationary accumulation points. Roothaan descent and the accumulation-pair result are proved. The open step for parity convergence is analytic curve selection on the minimum-gradient locus. |
+| N1 | SCF convergence | Optimal damping has nonincreasing energies and stationary accumulation points. Undamped Roothaan iteration converges by parity for countably many candidate pairs at the limiting energy or sufficiently small Fock variation. The general gap-only case remains open. |
 | N2 | Galerkin eigenvalue bounds | Monotone Ritz values, quadratic error, Temple and Kato lower bounds |
 | N3 ★ | Basis convergence from the cusp | Plane-wave coefficient decay and cutoff convergence rate |
 
@@ -26,12 +26,50 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
   The spectral update relation is closed, including for empty or fully occupied bases.
   Every accumulation pair therefore satisfies both spectral updates with the original gap.
   Equal parity limits give full convergence to a fixed point.
+
+  **Proved convergence criteria.** The [accumulation set](../../ForMathlib/Topology/ClusterSequence.lean)
+  of even–odd pairs is connected, so countably many mutually updating pairs at the limiting energy suffice.
+  Alternatively, at a single accumulation pair $(P,Q)$, let the local Fock variation from $P$ and $Q$
+  be bounded by $L_P$ and $L_Q$ times the respective Hilbert–Schmidt distances.
+  If $L_P L_Q\le\gamma^2$, the parity subsequences converge to $P,Q$.
+  For a global bound $L<\gamma$ on rank-$N$ projectors, $P=Q$ and
+  $\|D_k-P\|_{\rm HS}\le\gamma\|D_k-D_{k+1}\|_{\rm HS}/(\gamma-L)$.
+  A [two-cycle](../../QM/ManyBody/SCF/RoothaanCycle.lean) with two particles and four orbitals
+  attains $L=\gamma=1$. [Convergence and error bounds](../../QM/ManyBody/SCF/RoothaanConvergence.lean)
+
+  **Direct comparison at different energies.** For $A\to B\to C$ fix $t=B_{\rm pair}(B,C)$
+  and minimize $\|A-C\|_{\rm HS}$. The feasible triples are compact. Minimize each real
+  coordinate in turn to break ties, defining a unique triple $z(t)$ at every attained energy.
+  Set $z(t)=0$ elsewhere. For $E_k=B_{\rm pair}(D_k,D_{k+1})$ and $k\ge1$ put
+  $d=\|D_k-D_{k+2}\|_{\rm HS}$ and $v=\|z(E_k)-z(E_{k+1})\|$ in the maximum product norm.
+  Lean proves $\gamma d^2/2\le L(v+d)v$ for an interaction bound $L$, so
+  $d\le\max(1,4L/\gamma)v$. This gives finite length whenever each coordinate is monotone
+  in either direction just above the limiting energy. [Level comparison](../../QM/ManyBody/SCF/RoothaanLevels.lean)
+
+  **Reduction to scalar projection.** The [polynomial encoding](../../QM/ManyBody/SCF/RoothaanProjection.lean)
+  separates complex entries into real and imaginary parts. For the initial projector,
+  Hermiticity and idempotence imply the two positivity conditions. A spectral update
+  uses a free matrix satisfying both unitary equations, real eigenvalues, a real cutoff
+  and a finite choice of occupied indices. The energy is polynomial, and comparing
+  squared distances removes the square root. A competitor that improves the objective
+  is an existential witness, so projection and complement express selection of minima.
+  This also handles each tie and the zero value at unattained energies.
+
+  Assuming [projection of one real variable](../../ForMathlib/Analysis/Polynomial/Projection.lean),
+  Lean now gives polynomial sign tests in $x,u$ for both $f(x-u)\le f(x)$ and
+  $f(x)\le f(x+u)$ for every selected coordinate $f$. The [scalar monotonicity theorem](../../ForMathlib/Analysis/Polynomial/Monotonicity.lean)
+  then gives the variation bound. The remaining hypothesis is the scalar
+  Tarski–Seidenberg theorem for arbitrary Boolean combinations of polynomial
+  inequalities on a finite-dimensional real vector space times $\mathbb R$.
+  It is independent of the Hamiltonian and of the orbit.
+
+  **Alternative via analytic curve selection.**
   The Lean proof extends the energy to all matrix pairs using $p(X)=3X^2-2X^3$. At projectors
   the derivative of this polynomial retains only the occupied–virtual blocks. A one-variable
   gradient inequality, compact minimization on each absolute energy level, and the transfer along
   an analytic arc are formalized. It remains to construct such an arc in the minimum-gradient
   locus of the extended polynomial. [Gradient and arc theorems](../../ForMathlib/Analysis/Analytic/GradientInequality.lean)
-  [Formalized implications](../../QM/ManyBody/SCF/Roothaan.lean) · [Blueprint statement](../../blueprint/src/chapters/qm_many_body.tex#L2299) · [Levitt, §5](https://doi.org/10.1051/m2an/2012008).
+  [Formalized implications](../../QM/ManyBody/SCF/Roothaan.lean) · [Blueprint statement](../../blueprint/src/chapters/qm_many_body.tex#L3792) · [Levitt, §5](https://doi.org/10.1051/m2an/2012008).
   For the approved optimal damping milestone, the iterates are ensemble densities with
   `0 ≤ D ≤ I` and trace `N`. Each step minimizes the energy on the segment toward a projector minimizing the linear
   Fock energy. The energies are nonincreasing and every accumulation point satisfies the first-order inequality

@@ -121,9 +121,21 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `ForMathlib.exists_laplacian_contact` | [ForMathlib/Analysis/Sobolev/WeakMinimum.lean](../ForMathlib/Analysis/Sobolev/WeakMinimum.lean) |
+| `ForMathlib.positive_of_weak_laplacian_le` | [ForMathlib/Analysis/Sobolev/PositiveBarrier.lean](../ForMathlib/Analysis/Sobolev/PositiveBarrier.lean) |
+| `DFT.Continuum.Coulomb.ground_modulus` | [DFT/Continuum/Coulomb/GroundModulus.lean](../DFT/Continuum/Coulomb/GroundModulus.lean) |
+| `DFT.Continuum.Coulomb.unrestricted_ground_density` | [DFT/Continuum/Coulomb/GroundPositivity.lean](../DFT/Continuum/Coulomb/GroundPositivity.lean) |
+| `DFT.Continuum.Coulomb.exists_coulombic_ground_density` | [DFT/Continuum/Coulomb/GroundPositivity.lean](../DFT/Continuum/Coulomb/GroundPositivity.lean) |
+| `DFT.Continuum.Coulomb.oneDensity_pos_iff` | [DFT/Continuum/Coulomb/NuclearDensity.lean](../DFT/Continuum/Coulomb/NuclearDensity.lean) |
+| `DFT.Continuum.Coulomb.isCoulombicDensity_iff` | [DFT/Continuum/Coulomb/NuclearDensity.lean](../DFT/Continuum/Coulomb/NuclearDensity.lean) |
 | `DFT.Continuum.Coulomb.oneElectron_ground_density` | [DFT/Continuum/Coulomb/OneElectron.lean](../DFT/Continuum/Coulomb/OneElectron.lean) |
 | `DFT.Continuum.Coulomb.nuclear_density_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
 | `DFT.Continuum.Coulomb.fermionic_ground_state_nuclear_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
+| `DFT.Continuum.Coulomb.fermionicEnergy_derivative` | [DFT/Continuum/Coulomb/MolecularForce.lean](../DFT/Continuum/Coulomb/MolecularForce.lean) |
+| `DFT.Continuum.Coulomb.molecular_force` | [DFT/Continuum/Coulomb/MolecularForce.lean](../DFT/Continuum/Coulomb/MolecularForce.lean) |
+| `DFT.Continuum.Coulomb.molecular_virial` | [DFT/Continuum/Coulomb/MolecularVirial.lean](../DFT/Continuum/Coulomb/MolecularVirial.lean) |
+| `DFT.Continuum.Coulomb.fermionic_ground_virial` | [DFT/Continuum/Coulomb/MolecularVirial.lean](../DFT/Continuum/Coulomb/MolecularVirial.lean) |
+| `DFT.Continuum.Coulomb.equilibrium_virial` | [DFT/Continuum/Coulomb/MolecularVirial.lean](../DFT/Continuum/Coulomb/MolecularVirial.lean) |
 | `DFT.Continuum.Coulomb.molecularTrialEnergy_nuclear` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
 | `DFT.Continuum.Coulomb.MolecularTrial.ground_density_eq` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
 | `DFT.Continuum.Coulomb.fermionic_ground_density_lieb` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
@@ -147,6 +159,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.General.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
 | `DFT.Continuum.General.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |
 | `DFT.Continuum.Torus.GroundState.density_inversion` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
+| `DFT.Continuum.Torus.GroundState.exists_classical_periodic_ground_orbital` | [DFT/Continuum/Torus/GroundState/ContinuousPotential.lean](../DFT/Continuum/Torus/GroundState/ContinuousPotential.lean) |
+| `DFT.Continuum.Torus.GroundState.continuous_potential_grid_limit` | [DFT/Continuum/Torus/GroundState/ContinuousPotential.lean](../DFT/Continuum/Torus/GroundState/ContinuousPotential.lean) |
 | `DFT.Continuum.Torus.GroundState.potential_eq_of_ground_density` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
 | `DFT.Continuum.Torus.GroundState.periodic_dual_form_bound` | [DFT/Continuum/Torus/GroundState/DualForm.lean](../DFT/Continuum/Torus/GroundState/DualForm.lean) |
 | `DFT.Continuum.Torus.GroundState.sobolevPotential_apply` | [DFT/Continuum/Torus/GroundState/SobolevInversion.lean](../DFT/Continuum/Torus/GroundState/SobolevInversion.lean) |
@@ -352,6 +366,7 @@ The declarations listed here are the main results of the repository. The [contri
 |---|---|
 | `QM.Finite.exists_local_eigenvector_of_gap` | [QM/Finite/HellmannFeynman.lean](../QM/Finite/HellmannFeynman.lean) |
 | `QM.Finite.hellmann_feynman_of_gap` | [QM/Finite/HellmannFeynman.lean](../QM/Finite/HellmannFeynman.lean) |
+| `QM.Finite.analytic_eigenpair_of_simple` | [QM/Finite/HellmannFeynman.lean](../QM/Finite/HellmannFeynman.lean) |
 | `QM.Finite.kramers_even_finrank` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.twoLevel_spectrum` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
 | `QM.Finite.Galerkin.ritz_interlacing` | [QM/Finite/Galerkin/Ritz.lean](../QM/Finite/Galerkin/Ritz.lean) |
@@ -360,6 +375,18 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.Galerkin.kato_temple` | [QM/Finite/Galerkin/Residual.lean](../QM/Finite/Galerkin/Residual.lean) |
 | `QM.Finite.twoLevel_crossing_iff` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
 | `QM.Finite.twoLevel_eigenvector_sign` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isClosed_repeated_eigenvalue` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.double_eigenvalue_equations` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isolated_double_eigenvalue` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.double_eigenvalue_graph` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.hermitian_double_eigenvalue_equations` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isolated_hermitian_double_eigenvalue` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.hermitian_double_eigenvalue_graph` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.twoLevel_transverse_sign` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isolated_degeneracy` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.localized_crossing_equations` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.RegularEquationsAt.chart` | [QM/Finite/Topology/Degeneracy.lean](../QM/Finite/Topology/Degeneracy.lean) |
+| `QM.Finite.finite_degeneracy_cover` | [QM/Finite/Topology/Degeneracy.lean](../QM/Finite/Topology/Degeneracy.lean) |
 | `QM.Finite.spinTimeReversal_sq` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.kramers_odd_spins` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.mul_blochMatrix` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
@@ -444,6 +471,29 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.ManyBody.roothaan_cluster_pair` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
 | `QM.ManyBody.roothaan_parity_of_local_gradient_inequality` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
 | `QM.ManyBody.roothaan_parity_of_curve_selection` | [QM/ManyBody/SCF/Roothaan.lean](../QM/ManyBody/SCF/Roothaan.lean) |
+| `exists_monotoneOn_or_antitoneOn_of_polynomial` | [ForMathlib/Analysis/Polynomial/Monotonicity.lean](../ForMathlib/Analysis/Polynomial/Monotonicity.lean) |
+| `QM.ManyBody.roothaan_level_comparison` | [QM/ManyBody/SCF/RoothaanLevels.lean](../QM/ManyBody/SCF/RoothaanLevels.lean) |
+| `QM.ManyBody.roothaanLevelChoice_spec` | [QM/ManyBody/SCF/RoothaanLevels.lean](../QM/ManyBody/SCF/RoothaanLevels.lean) |
+| `QM.ManyBody.roothaan_displacement_le_level_dist` | [QM/ManyBody/SCF/RoothaanLevels.lean](../QM/ManyBody/SCF/RoothaanLevels.lean) |
+| `QM.ManyBody.roothaan_length_of_level_variation` | [QM/ManyBody/SCF/RoothaanLevels.lean](../QM/ManyBody/SCF/RoothaanLevels.lean) |
+| `QM.ManyBody.roothaan_parity_of_level_monotonicity` | [QM/ManyBody/SCF/RoothaanLevels.lean](../QM/ManyBody/SCF/RoothaanLevels.lean) |
+| `QM.ManyBody.roothaan_parity_of_polynomial_comparisons` | [QM/ManyBody/SCF/RoothaanLevels.lean](../QM/ManyBody/SCF/RoothaanLevels.lean) |
+| `Semialgebraic.Projection.exists_vector` | [ForMathlib/Analysis/Polynomial/Projection.lean](../ForMathlib/Analysis/Polynomial/Projection.lean) |
+| `Semialgebraic.Projection.minimizers` | [ForMathlib/Analysis/Polynomial/Projection.lean](../ForMathlib/Analysis/Polynomial/Projection.lean) |
+| `Semialgebraic.Projection.graph_comparison` | [ForMathlib/Analysis/Polynomial/Projection.lean](../ForMathlib/Analysis/Polynomial/Projection.lean) |
+| `Semialgebraic.Formula.signTest` | [ForMathlib/Analysis/Polynomial/Projection.lean](../ForMathlib/Analysis/Polynomial/Projection.lean) |
+| `QM.ManyBody.roothaanStep_formula` | [QM/ManyBody/SCF/RoothaanProjection.lean](../QM/ManyBody/SCF/RoothaanProjection.lean) |
+| `QM.ManyBody.roothaanLevelSelector_formula` | [QM/ManyBody/SCF/RoothaanProjection.lean](../QM/ManyBody/SCF/RoothaanProjection.lean) |
+| `QM.ManyBody.roothaanLevelSelector_signTests` | [QM/ManyBody/SCF/RoothaanProjection.lean](../QM/ManyBody/SCF/RoothaanProjection.lean) |
+| `QM.ManyBody.roothaan_parity_of_projection` | [QM/ManyBody/SCF/RoothaanProjection.lean](../QM/ManyBody/SCF/RoothaanProjection.lean) |
+| `IsCompact.isConnected_mapClusterPt_of_dist_tendsto_zero` | [ForMathlib/Topology/ClusterSequence.lean](../ForMathlib/Topology/ClusterSequence.lean) |
+| `QM.ManyBody.roothaan_parity_cluster_connected` | [QM/ManyBody/SCF/RoothaanConvergence.lean](../QM/ManyBody/SCF/RoothaanConvergence.lean) |
+| `QM.ManyBody.roothaan_parity_of_countable` | [QM/ManyBody/SCF/RoothaanConvergence.lean](../QM/ManyBody/SCF/RoothaanConvergence.lean) |
+| `QM.ManyBody.RoothaanStep.gap_mul_norm_sub_le` | [QM/ManyBody/SCF/RoothaanConvergence.lean](../QM/ManyBody/SCF/RoothaanConvergence.lean) |
+| `QM.ManyBody.roothaan_parity_of_local_fock_bound` | [QM/ManyBody/SCF/RoothaanConvergence.lean](../QM/ManyBody/SCF/RoothaanConvergence.lean) |
+| `QM.ManyBody.roothaan_parity_of_fock_bound` | [QM/ManyBody/SCF/RoothaanConvergence.lean](../QM/ManyBody/SCF/RoothaanConvergence.lean) |
+| `QM.ManyBody.roothaan_converges_of_strict_fock_bound` | [QM/ManyBody/SCF/RoothaanConvergence.lean](../QM/ManyBody/SCF/RoothaanConvergence.lean) |
+| `QM.ManyBody.roothaan_two_cycle_at_gap` | [QM/ManyBody/SCF/RoothaanCycle.lean](../QM/ManyBody/SCF/RoothaanCycle.lean) |
 | `QM.ManyBody.marshall_spin_half` | [QM/ManyBody/Lattice/Marshall.lean](../QM/ManyBody/Lattice/Marshall.lean) |
 | `QM.ManyBody.LiebMattis.Model.marshall` | [QM/ManyBody/Lattice/GeneralSpin.lean](../QM/ManyBody/Lattice/GeneralSpin.lean) |
 | `QM.ManyBody.LiebMattis.Model.lieb_mattis` | [QM/ManyBody/Lattice/GeneralSpin.lean](../QM/ManyBody/Lattice/GeneralSpin.lean) |
@@ -818,6 +868,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.Torus.Thermal.RingSpectrum.derivative_at_gibbs_density` | [DFT/Continuum/Torus/Thermal/Correspondence.lean](../DFT/Continuum/Torus/Thermal/Correspondence.lean) |
 | `DFT.Continuum.Torus.Thermal.thermal_lieb_derivative` | [DFT/Continuum/Torus/Thermal/Derivative.lean](../DFT/Continuum/Torus/Thermal/Derivative.lean) |
 | `DFT.Continuum.Torus.Thermal.thermal_differentiable_iff` | [DFT/Continuum/Torus/Thermal/Derivative.lean](../DFT/Continuum/Torus/Thermal/Derivative.lean) |
+| `QM.ManyBody.Torus.Ring.grid_ground_limit` | [QM/ManyBody/Torus/Ring/GroundLimit.lean](../QM/ManyBody/Torus/Ring/GroundLimit.lean) |
 | `QM.ManyBody.Torus.Ring.tendsto_discreteHeatTrace` | [QM/ManyBody/Torus/Ring/HeatTraceLimit.lean](../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean) |
 | `QM.ManyBody.Torus.FilledShell.groundEnergy` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
 | `QM.ManyBody.Torus.FilledShell.shell_density` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
@@ -834,6 +885,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Schrodinger.HVZ.coulomb_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
 | `QM.Schrodinger.HVZ.atomic_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
 | `QM.Schrodinger.HVZ.fermionic_atomic_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
+| `QM.Schrodinger.HVZ.molecular_dilation_limit` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIon_trial_closed_energy` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIon_binding` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIonEnergy_continuous` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |

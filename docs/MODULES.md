@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-178 modules, 32793 lines.
+184 modules, 33754 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -187,6 +187,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.ODE.UnitaryDuhamel` | 124 | Duhamel formula for a strongly continuous group of complex linear isometries |
 | `ForMathlib.Analysis.ODE.ZeroIntegralEnergy` | 65 | Integral energy comparison at zero initial data |
 
+### `ForMathlib/Analysis/Polynomial/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Analysis.Polynomial.ComplexMatrix` | 112 | Real polynomial descriptions of complex matrix equations |
+| `ForMathlib.Analysis.Polynomial.Monotonicity` | 189 | Monotonicity from polynomial comparisons |
+| `ForMathlib.Analysis.Polynomial.Projection` | 262 | Projection of polynomial inequalities |
+
 ### `ForMathlib/Analysis/Sobolev/`
 
 | Module | Lines | Content |
@@ -199,8 +207,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Sobolev.DenseCore` | 88 | Hilbert-valued Sobolev embedding on a dense form core in three dimensions |
 | `ForMathlib.Analysis.Sobolev.Dilation` | 100 | Dilations of square-integrable functions and their weak derivatives |
 | `ForMathlib.Analysis.Sobolev.FirstDerivatives` | 64 | First-order Sobolev membership from the distributional derivatives |
+| `ForMathlib.Analysis.Sobolev.PositiveBarrier` | 130 | Strict positivity for a weak differential inequality |
 | `ForMathlib.Analysis.Sobolev.Translation` | 203 | Weak directional derivatives and translations in L² |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
+| `ForMathlib.Analysis.Sobolev.WeakMinimum` | 198 | Interior minima for weak Laplacian inequalities |
 | `ForMathlib.Analysis.Sobolev.WeakRn` | 711 | Weak solutions of `(-½Δ + λ) u = f` on `ℝⁿ` (K3.3, abstract part) |
 
 ### `ForMathlib/Analysis/SpecialFunctions/`
@@ -321,6 +331,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Order.FiniteSublevel` | 99 | Enumerating a function with finite sublevel sets |
 
+### `ForMathlib/Topology/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Topology.ClusterSequence` | 70 | Connected accumulation sets for sequences with vanishing steps |
+
 ### `ForMathlib/Topology/Baire/`
 
 | Module | Lines | Content |
@@ -347,7 +363,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-491 modules, 116428 lines.
+500 modules, 119614 lines.
 
 ### `QM/`
 
@@ -490,7 +506,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.BornOppenheimer` | 466 | Coupled Born–Oppenheimer dynamics on a finite nuclear lattice |
 | `QM.Finite.BosonicCovariance` | 98 | Static Matsubara covariance of a conserved observable |
 | `QM.Finite.BosonicSum` | 194 | Bosonic Matsubara inversion with static transitions |
-| `QM.Finite.ConicalIntersection` | 140 | A real two-level conical intersection |
+| `QM.Finite.ConicalIntersection` | 918 | Conical intersections and repeated eigenvalues |
 | `QM.Finite.DegenerateGroundEnergy` | 247 | Lowest energy near a degenerate ground space |
 | `QM.Finite.DegeneratePerturbation` | 267 | Degenerate ground states in thermal perturbation theory |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
@@ -506,7 +522,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.HeatSampling` | 317 | Sampling a bounded observable without bias |
 | `QM.Finite.HeatTrace` | 315 | Interpolation for mixed heat traces |
 | `QM.Finite.HeatWeights` | 197 | Weighted comparison of equilibrium states |
-| `QM.Finite.HellmannFeynman` | 88 | Hellmann–Feynman derivatives for isolated eigenvalues |
+| `QM.Finite.HellmannFeynman` | 332 | Hellmann–Feynman derivatives for isolated eigenvalues |
 | `QM.Finite.ImaginaryResponse` | 234 | Zero-temperature fluctuation–dissipation in imaginary frequency |
 | `QM.Finite.KMS` | 163 | The KMS condition |
 | `QM.Finite.Kramers` | 108 | Kramers degeneracy |
@@ -546,6 +562,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.Finite.Topology.Degeneracy` | 395 | A finite cover of the degeneracy set |
 | `QM.Finite.Topology.DiscreteBerryPhase` | 63 | Discrete Berry phase on a periodic chain |
 | `QM.Finite.Topology.LatticeChern` | 126 | Lattice Chern number on a finite periodic grid |
 | `QM.Finite.Topology.SSH` | 222 | Berry phase of the Su–Schrieffer–Heeger chain |
@@ -845,7 +862,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.SCF.OptimalDamping` | 164 | Optimal damping for finite-basis Hartree–Fock theory |
-| `QM.ManyBody.SCF.Roothaan` | 863 | The undamped Roothaan iteration |
+| `QM.ManyBody.SCF.Roothaan` | 865 | The undamped Roothaan iteration |
+| `QM.ManyBody.SCF.RoothaanConvergence` | 274 | Convergence criteria for undamped Roothaan iteration |
+| `QM.ManyBody.SCF.RoothaanCycle` | 127 | A Roothaan two-cycle at the gap bound |
+| `QM.ManyBody.SCF.RoothaanLevels` | 392 | Comparing Roothaan updates at different energy levels |
+| `QM.ManyBody.SCF.RoothaanProjection` | 204 | Roothaan convergence from real polynomial projection |
 
 ### `QM/ManyBody/Torus/`
 
@@ -908,6 +929,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.GaugeKinetic` | 129 | Weak spatial derivatives under a change of vector potential |
 | `QM.ManyBody.Torus.Ring.GaugeSobolev` | 194 | Spatial regularity under multiplication by one-particle ring fields |
 | `QM.ManyBody.Torus.Ring.GaugeTime` | 156 | Time differentiation of the periodic gauge phase |
+| `QM.ManyBody.Torus.Ring.GridComparison` | 162 | Comparison with a positive orbital on a finite ring |
+| `QM.ManyBody.Torus.Ring.GridConsistency` | 121 | Uniform consistency and quadrature for the unit ring |
+| `QM.ManyBody.Torus.Ring.GroundLimit` | 197 | Continuum limit of the one-particle ring ground state |
 | `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 125 | Continuum limit of the free-ring partition function |
 | `QM.ManyBody.Torus.Ring.MagneticForm` | 101 | Magnetic kinetic form on the unit ring |
 | `QM.ManyBody.Torus.Ring.OrbitalProducts` | 111 | Products of one-particle orbitals on the ring |
@@ -953,7 +977,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.Ess` | 350 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
 | `QM.Schrodinger.HVZ.Exchange` | 148 | Electron exchange for the molecular Hamiltonian |
 | `QM.Schrodinger.HVZ.FermionicBinding` | 241 | Zhislin binding and ground states in the fermionic sector |
-| `QM.Schrodinger.HVZ.FermionicCompact` | 150 | Compactly supported fermionic approximate eigenvectors |
+| `QM.Schrodinger.HVZ.FermionicCompact` | 151 | Compactly supported fermionic approximate eigenvectors |
 | `QM.Schrodinger.HVZ.FermionicCore` | 126 | Antisymmetric Schwartz functions in the molecular operator domain |
 | `QM.Schrodinger.HVZ.FermionicEnergy` | 154 | Variational energy in the spinless fermionic sector |
 | `QM.Schrodinger.HVZ.FermionicFiber` | 74 | Removing one electron in the fermionic quadratic form |
@@ -984,7 +1008,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.SchwartzCore` | 85 | Molecular ground energy on the Schwartz core |
 | `QM.Schrodinger.HVZ.Split` | 229 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
 | `QM.Schrodinger.HVZ.Upper` | 530 | The HVZ theorem, upper inclusion (F2) |
-| `QM.Schrodinger.HVZ.Virial` | 418 | Atomic virial theorem by finite dilations |
+| `QM.Schrodinger.HVZ.Virial` | 526 | Virial identities by finite dilations |
 | `QM.Schrodinger.HVZ.WavePackets` | 592 | Compact approximate eigenvectors and escaping electron wave packets |
 | `QM.Schrodinger.HVZ.Zhislin` | 387 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.HVZ.ZhislinTrial` | 766 | Separated-electron trial functions for Zhislin’s inequality |
@@ -1006,6 +1030,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Kato.Steiner` | 134 | Steiner's density cusp for eigenfunctions (K6.1) |
 | `QM.Schrodinger.Kato.Theorem` | 105 | Kato's theorem for molecular eigenfunctions (K5) |
 
+### `QM/Schrodinger/Perturbation/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Perturbation.Ground` | 181 | First-order perturbation of a simple bound ground energy |
+
 ### `QM/Spin/`
 
 | Module | Lines | Content |
@@ -1017,13 +1047,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-591 modules, 119133 lines.
+599 modules, 120715 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Coulomb.ConstrainedSearch` | 193 | Attainment and lower semicontinuity of the molecular pure-state constrained search |
+| `DFT.Continuum.Coulomb.CoulombField` | 201 | Differentiating the Coulomb potential of a density |
 | `DFT.Continuum.Coulomb.CountableEnsemble` | 101 | Finite approximation of countable molecular ensembles |
 | `DFT.Continuum.Coulomb.DensityPairing` | 79 | The nuclear potential energy as a density pairing |
 | `DFT.Continuum.Coulomb.EnsembleCompactness` | 194 | Finite-dimensional approximation for bounded-energy molecular ensembles |
@@ -1033,8 +1064,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Coulomb.FixedDensityCompact` | 263 | Compactness for molecular pure states with a prescribed density |
 | `DFT.Continuum.Coulomb.FormGroundDensity` | 143 | The pure-state molecular ground-density equality on H¹ |
 | `DFT.Continuum.Coulomb.GroundDensity` | 213 | Molecular constrained search at a bound fermionic ground density |
+| `DFT.Continuum.Coulomb.GroundModulus` | 239 | Taking the modulus of an unrestricted molecular ground state |
+| `DFT.Continuum.Coulomb.GroundPositivity` | 140 | Wilson reconstruction for unrestricted molecular ground states |
 | `DFT.Continuum.Coulomb.LiebDuality` | 209 | Molecular ensemble Lieb duality |
-| `DFT.Continuum.Coulomb.OneElectron` | 226 | Wilson reconstruction for bound one-electron molecules |
+| `DFT.Continuum.Coulomb.MolecularForce` | 190 | Hellmann–Feynman forces for bound fermionic molecules |
+| `DFT.Continuum.Coulomb.MolecularVariation` | 260 | Form bounds for moving molecular nuclei |
+| `DFT.Continuum.Coulomb.MolecularVirial` | 261 | The molecular virial theorem |
+| `DFT.Continuum.Coulomb.NuclearDensity` | 81 | Positivity of the density at a nucleus |
+| `DFT.Continuum.Coulomb.OneElectron` | 212 | Wilson reconstruction for bound one-electron molecules |
 | `DFT.Continuum.Coulomb.PhysicalPotential` | 192 | Physical potentials on the molecular form domain |
 | `DFT.Continuum.Coulomb.Wilson` | 357 | Wilson's argument: the potential from a Coulombic density |
 
@@ -1302,6 +1339,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Torus.GroundState.CellFilling` | 183 | Real and imaginary components on the period cell |
+| `DFT.Continuum.Torus.GroundState.ContinuousPotential` | 224 | Continuous potentials on the unit ring |
 | `DFT.Continuum.Torus.GroundState.DensityFormLimit` | 89 | Limits of periodic distributional potential energies |
 | `DFT.Continuum.Torus.GroundState.DifferenceQuotient` | 128 | Periodic Sobolev regularity from translation estimates |
 | `DFT.Continuum.Torus.GroundState.DualAttainment` | 162 | Dual attainment for the many-particle ground-state energy on the ring |
@@ -1900,4 +1938,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 268354 lines of Lean.
+Total: 274083 lines of Lean.

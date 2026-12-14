@@ -276,7 +276,7 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   the discrete levels are exhausted.
 \end{proof}
 
-\section{The atomic virial theorem}
+\section{Atomic and molecular virial theorems}
 
 \begin{theorem}[Virial identity on a Coulomb eigenspace]\label{thm:atomic-virial}
   \lean{QM.Schrodinger.HVZ.coulomb_virial, QM.Schrodinger.HVZ.atomic_virial}\leanok
@@ -309,13 +309,14 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   The relative bound of $V$ with respect to $T$ is strictly less
   than one, so the kinetic and potential images of the approximants
   converge separately. Closedness identifies their limits with $Tu$
-  and $Vu$. Applying the displayed identity to the approximants and
-  using closedness of $H$ gives $D_nu\in D(H)$ and the same identity
-  for $u$.
+  and $Vu$. Apply kinetic scaling to Schwartz approximants in the graph
+  norm of $T$. Closedness gives $TD_nu=r_n^2 D_nTu$.
+  The Hamiltonian and kinetic domains coincide. Thus $D_nu\in D(H)$
+  and homogeneity gives the potential term directly.
 
-  Evaluate $\langle v,HD_nu\rangle$ using self-adjointness and
-  subtract $\langle v,D_nHu\rangle$. Both terms equal
-  $E\langle v,D_nu\rangle$. Divide by $r_n-1$ to obtain
+  Self-adjointness gives $\langle v,HD_nu\rangle=E\langle v,D_nu\rangle$.
+  Subtract the equal term $\langle v,D_nHu\rangle$ and divide
+  by $r_n-1$ to obtain
   \[
     (r_n+1)\langle v,D_nTu\rangle+\langle v,D_nVu\rangle=0.
   \]
@@ -339,6 +340,53 @@ atomic units, without symmetry constraint unless stated. $q_N(\psi)=\operatornam
   from the antisymmetric sector to the full operator domain.
   Apply Theorem~\ref{thm:atomic-virial} and evaluate the multiplication
   operator in the $L^2$ inner product.
+\end{proof}
+
+% M4 molecular virial statement and force sign approved by Miguel on 2026-12-14.
+\begin{theorem}[Molecular virial identity]\label{thm:molecular-virial}
+  \lean{QM.Schrodinger.HVZ.molecular_dilation_limit,
+    DFT.Continuum.Coulomb.molecular_virial,
+    DFT.Continuum.Coulomb.fermionic_ground_virial,
+    DFT.Continuum.Coulomb.equilibrium_virial}\leanok
+  For a normalized eigenstate of the closed molecular Hamiltonian at
+  distinct nuclear positions $R$, let $V$ include the nuclear repulsion
+  and let $F_k$ be the electrostatic force of the electron density and
+  the other nuclei as in Theorem~\ref{thm:molecular-force}. Then
+  \[
+    2\langle T\rangle+\langle V\rangle=\sum_k R_k\cdot F_k .
+  \]
+  For a simple spinless fermionic ground state with $N\geq1$ and
+  $\sum_k Z_k>N-1$, the right side equals $-D\mathcal E(R)[R]$.
+  At a local minimum of $\mathcal E$ the left side vanishes.
+\end{theorem}
+\begin{proof}\leanok
+  \uses{thm:atomic-virial,thm:molecular-force}
+  First omit the nuclear repulsion and denote the electronic potential
+  by $V_R$. Use the dilations from the atomic proof, writing $s=r_n$
+  and $v_s=D_nu$. The kinetic scaling identity gives $v_s\to u$ and
+  $Tv_s\to Tu$ in $L^2$. The potential now scales as
+  $V_{R/s}v_s=sD_n(V_Ru)$. Subtracting the dilated eigenvalue
+  equation from the equation tested against $v_s$ gives
+  \[
+    \frac{\langle u,(V_{R/s}-V_R)v_s\rangle}{s-1}
+    =(s+1)\langle u,D_nTu\rangle+\langle u,D_nV_Ru\rangle .
+  \]
+  Take real parts and denote the quotient on the left with arguments
+  $x,y$ by $B_s(x,y)$. The inverse-square estimate in the force proof
+  and $|R/s-R|\leq (s-1)|R|$ give
+  $|B_s(x,x)|\leq C\langle x,Tx\rangle$ uniformly in $s>1$.
+  With $w_s=v_s-u$ and $t>0$, subtract the diagonal values at
+  $w_s+tu$ and $w_s-tu$. Their difference is $4t B_s(u,w_s)$.
+  Both kinetic energies tend to $t^2\langle u,Tu\rangle$.
+  Sending $t$ to zero after $s\to1$ gives $B_s(u,w_s)\to0$.
+
+  Thus the limit equals the derivative of the fixed-density attraction
+  along $s\mapsto R/s$ at $1$. This gives the electronic force moment
+  for every eigenstate, including at a degenerate energy. The nuclear
+  repulsion at $R/s$ is $s$ times its value at $R$, so its derivative
+  adds that same value on both sides. Finally, the force theorem identifies
+  the moment with the negative radial energy derivative under its binding
+  and simplicity hypotheses.
 \end{proof}
 
 \section{A variational binding witness for the hydrogen molecular ion}

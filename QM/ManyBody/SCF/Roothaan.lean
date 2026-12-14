@@ -175,7 +175,8 @@ theorem roothaan_descent {N : ℕ} {γ : ℝ} (D : ℕ → Mat[M])
   simpa only [roothaanPairEnergy, add_sub_add_left_eq_sub] using
     roothaan_gap_bound h V (step (k + 1)) (adm k) (proj k)
 
-private lemma pair_cont :
+/-- The pair energy is continuous in the two density matrices jointly. -/
+lemma continuous_roothaanPairEnergy :
     Continuous (fun p : Mat[M] × Mat[M] => roothaanPairEnergy h V p.1 p.2) := by
   unfold roothaanPairEnergy
   exact Continuous.add (by fun_prop) (continuous_fockPairing h V)
@@ -189,7 +190,7 @@ private lemma compact_pair_bound {X : Type*} [TopologicalSpace X] {K : Set X}
 private lemma pair_lower_bound {N : ℕ} (D : ℕ → Mat[M]) (adm : ∀ k, D k ∈ hfDensitySet M N) :
     ∃ b : ℝ, ∀ k, b ≤ roothaanPairEnergy h V (D k) (D (k + 1)) := by
   obtain ⟨b, hb⟩ := compact_pair_bound (compact_hfDensitySet (M := M) N) ⟨D 0, adm 0⟩
-    _ (pair_cont h V)
+    _ (continuous_roothaanPairEnergy h V)
   exact ⟨b, fun k => hb _ (adm k) _ (adm (k + 1))⟩
 
 open scoped Matrix.Norms.Frobenius in
@@ -599,7 +600,8 @@ theorem roothaan_parity_of_local_gradient_inequality {N : ℕ} {γ : ℝ} (hγ :
     have ⟨hp, hq⟩ := roothaan_cluster_pair h V hγ D adm proj step hcl
     obtain ⟨U, hU, a, ha, η, hη, hineq⟩ := localKL P Q hp hq
     have hlim : roothaanPairEnergy h V P Q = b :=
-      cluster_value z (P, Q) (fun x => roothaanPairEnergy h V x.1 x.2) (pair_cont h V) hcl hl
+      cluster_value z (P, Q) (fun x => roothaanPairEnergy h V x.1 x.2)
+        (continuous_roothaanPairEnergy h V) hcl hl
     refine ⟨U, hU, a * C, mul_pos ha hC, η, hη, .of_forall fun k hm => ?_⟩
     have h := hineq (D k) (D (k + 1)) hm (adm _) (adm _) (proj _) (proj _)
     rw [hlim, abs_of_nonneg (sub_nonneg.mpr (hb k)), (step_commutes _ _ (step k)).eq,

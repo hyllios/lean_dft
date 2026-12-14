@@ -1253,7 +1253,7 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 
 - **2026-12-10. M7, coupled metallic wires.** For identical wires with transverse cutoff $b$, the mode shift is absolutely integrable for $D>b$. The leading energy per unit length is $-\hbar A/(16\pi D^2[\log(D/b)]^{3/2})$. The proof evaluates the radial moment of $K_0^2$ and bounds the rescaled integrand by a single exponential at every separation. [Wire energy](../QM/Dispersion/MetallicWire.lean) · [Macdonald function](../ForMathlib/Analysis/SpecialFunctions/MacdonaldZero.lean)
 
-- **2026-12-10. M7 complete.** For two identical neutral sheets with logarithmic growth of their Dirac velocity, the screened energy integral converges absolutely for every positive separation. Its leading energy per area is $-\hbar g^2/[32\pi\kappa D^3\log(D/D_0)]$, where $\kappa$ is the assumed infrared velocity slope. [Graphene theorem](../QM/Dispersion/GrapheneReflection.lean) · [Dobson benchmarks](ROADMAP.md#m7-dobson)
+- **2026-12-10. M7 complete.** For two identical neutral sheets with logarithmic growth of their Dirac velocity, the screened energy integral converges absolutely for every positive separation. Its leading energy per area is $-\hbar g^2/[32\pi\kappa D^3\log(D/D_0)]$, where $\kappa$ is the assumed infrared velocity slope. [Graphene theorem](../QM/Dispersion/GrapheneReflection.lean) · [Dobson benchmarks](dispersion-benchmarks.md#m7-dobson)
 
 - **2026-12-10. F1, screened momentum shells.** Lean evaluates the normalized convolution of two sphere-area measures against a displaced Yukawa kernel, including equal radii and coincident centres. The axial substitution in squared transverse radius also checks. The blueprint derives the full occupation integral and its mass bound. Lifting the slice substitution to a three-dimensional measure identity remains open in Lean. [Shell theorems](../QM/ManyBody/YukawaShell.lean) · [Vertex proof](../blueprint/src/chapters/exchange_gradient.tex#L37)
 
@@ -1346,7 +1346,7 @@ test. Its squared norm gives the rational upper bound
 $C_6\le16102466193941/2477527557792$ for the physical reduced resolvent.
 Together with the variational lower bound this proves $6.49<C_6<6.50$.
 The two-sided seventh-order singlet energy estimate remains open.
-[Coefficient proof](../QM/Dispersion/Channels/LondonFluxWeak.lean) · [Stronger benchmark](ROADMAP.md)
+[Coefficient proof](../QM/Dispersion/Channels/LondonFluxWeak.lean) · [Seventh-order estimate](../QM/Dispersion/Channels/Response/SingletRate.lean)
 
 ### 2026-12-11 · Seventh-order singlet London law
 
@@ -1356,7 +1356,7 @@ constructs a localized response trial at each separation, controls the exchange
 of the two assignments by their orbital tails, and applies the complementary
 spectral gap to the squared molecular residual. Together with the physical
 coefficient enclosure this completes the sharper M6 benchmark.
-[Singlet theorem](../QM/Dispersion/Channels/Response/SingletRate.lean) · [Roadmap](ROADMAP.md)
+[Singlet theorem](../QM/Dispersion/Channels/Response/SingletRate.lean) · [Coefficient enclosure](../QM/Dispersion/Channels/LondonFluxWeak.lean)
 
 ### 2026-12-11 · M5 equilibrium of H₂⁺
 
@@ -1452,3 +1452,217 @@ At the target $\beta=C\log(1/\Delta)$, however, $\beta\Delta\to0$.
 A single-logarithm upper bound for the quarter-spin threshold remains open.
 [Temperature estimates](../QM/ManyBody/Lattice/Order/Blocks/Thermal.lean) ·
 [Limits](../QM/ManyBody/Lattice/Order/Blocks/Activation.lean)
+
+### 2026-12-14 · F4 conditional Wilson reconstruction
+
+For a continuous wavefunction with square-integrable slices at $r$, the
+density is positive there exactly when some configuration with an electron
+at $r$ has nonzero amplitude. For a normalized molecular eigenstate,
+Steiner regularity supplies the slices and the other Wilson hypotheses.
+Reconstruction therefore reduces to finding one such configuration per
+nucleus. The one-electron proof now uses the same criterion.
+[Density and reconstruction](../DFT/Continuum/Coulomb/NuclearDensity.lean) ·
+[One-electron application](../DFT/Continuum/Coulomb/OneElectron.lean)
+
+### 2026-12-14 · F4 unrestricted interacting ground states
+
+The [modulus of a ground eigenfunction](../DFT/Continuum/Coulomb/GroundModulus.lean)
+is again a ground eigenfunction of the full spatial Hamiltonian. The kinetic
+form decreases under the modulus, and the potential energy stays fixed.
+The resolvent below the spectrum puts the modulus in the operator domain.
+Removing the Coulomb singularities with the cut-off Jastrow factor gives
+a nonnegative $C^1$ function satisfying a weak Laplacian inequality.
+[Comparison at a minimum](../ForMathlib/Analysis/Sobolev/WeakMinimum.lean)
+with a [Gaussian barrier](../ForMathlib/Analysis/Sobolev/PositiveBarrier.lean)
+propagates positivity from one point to every configuration.
+
+The [resulting density](../DFT/Continuum/Coulomb/GroundPositivity.lean)
+is positive everywhere, so Wilson recovers the molecular potential.
+For distinct nuclei of positive charge, $\sum_k Z_k>N-1$ suffices for
+existence. Taking the modulus loses antisymmetry, leaving nuclear
+positivity for fermionic ground states open.
+
+### 2026-12-14 · N1 convergence of undamped Roothaan iteration
+
+The [even–odd accumulation set](../QM/ManyBody/SCF/RoothaanConvergence.lean)
+is connected because the distances between consecutive pairs tend to zero.
+This proves parity convergence whenever at most countably many mutually
+updating pairs have the limiting energy.
+
+Adding the two gap inequalities bounds the change in the occupied projector
+by the Fock change divided by the gap. A Fock Lipschitz bound equal to the
+gap suffices for parity convergence. A strict bound gives a fixed point,
+geometric convergence and an error estimate from the next update. At equality
+a [positive semidefinite interaction](../QM/ManyBody/SCF/RoothaanCycle.lean)
+can alternate two disjoint occupied pairs forever. The general proof under
+a uniform gap alone remains open.
+
+### 2026-12-14 · M3 analytic eigenpairs and energy derivatives
+
+For a finite-dimensional analytic self-adjoint family, start with a single
+simple eigenvalue and a unit eigenvector $u$. Fixing the overlap with $u$
+at one makes the derivative of the eigenpair equations invertible. The
+analytic inverse function theorem supplies a local branch. The derivative
+stays injective for nearby trial energies, giving a uniform local gap and
+persistence of simplicity. After normalization, differentiating the
+eigenvalue equation gives the Hellmann–Feynman formula in every parameter
+direction. The continuum force theorem for moving Coulomb nuclei remains open.
+[Analytic eigenpair proof](../QM/Finite/HellmannFeynman.lean)
+
+### 2026-12-14 · M2 real double crossings in finite dimensions
+
+The [crossing proof](../QM/Finite/ConicalIntersection.lean) gives closedness
+of the repeated-eigenvalue set for real symmetric and complex Hermitian
+operators by projecting out a pair of orthonormal eigenvectors.
+
+For an analytic real symmetric family, fix an orthonormal basis $u,w$ of
+the double eigenspace. Solve $Ha=ra+cw$ with overlaps $(1,0)$ and
+$Hb=sb+du$ with overlaps $(0,1)$. In a fixed energy window the crossing
+equations are exactly $r-s=c=0$. Their derivatives are the diagonal
+difference and off-diagonal entry of the perturbation on the eigenspace.
+Independence in two controls gives isolation for two parameters and an
+analytic graph over any remaining parameters. The other levels can couple
+to both crossing states. For instance, the family
+$H(x,y)=\left(\begin{smallmatrix}x&y&x\\y&0&y\\x&y&1\end{smallmatrix}\right)$
+has derivative pair $(v_1,v_2)$ at the origin for the double eigenvalue zero.
+As a check, applying the graph theorem to $H(p+z)$ for $p,z\in\mathbb R^2$
+recovers $z=-p$ locally. Indeed $H(p-p)=H(0)$ and the graph is unique.
+
+### 2026-12-14 · M2 Hermitian double crossings
+
+The [real and complex proofs](../QM/Finite/ConicalIntersection.lean)
+now share the same constrained equations. Allow the trial energy and
+coupling to be complex in the inverse function theorem. Since $a\perp w$,
+$\langle a,Ha\rangle=r\|a\|^2$ forces $r$ to be real, and likewise for $s$.
+The diagonal difference and the two real components of $c$ give three
+crossing equations. Under independence of their derivatives in three
+controls, the crossing is isolated in those controls and depends
+analytically on any remaining parameters.
+
+For a check, replace the upper and lower off-diagonal entries $y$ in
+the first two rows and columns of the previous example by $y-iz$ and
+$y+iz$ respectively. The derivative becomes $(v_1,v_2+iv_3)$ at zero.
+Lean verified isolation and recovered the local graph $q=-p$ for
+$H(p+q)$ with $p,q\in\mathbb R\times\mathbb C$.
+
+### 2026-12-14 · M2 finite cover and transverse crossings
+
+The [global cover](../QM/Finite/Topology/Degeneracy.lean) uses a finite
+net on the unit sphere. Choose a net vector $v$ with nonzero overlap
+with a given eigenspace. Adding the rank-one projector onto $v$ intersects
+that eigenspace with $v^\perp$ at the same energy. Each step reduces
+multiplicity by one, so a fixed finite list of translations suffices to
+reach an exact double from every higher multiplicity.
+
+For each translation, use the same net to select a small ball meeting the
+double eigenspace. The eigenvector from the local equations stays in the
+ball at their zeros. Conversely, testing an eigenvector in that ball
+against the reference vector keeps its energy in the chosen interval.
+The regular parts of these finitely many sets cover all degeneracies.
+For local equations $f$ with surjective derivative $D$ and right inverse
+$J$, the chart $A\mapsto A+J(f(A)-DA)$ straightens the set to $\ker D$.
+Lean checked the codimension at a fourfold eigenvalue over both fields.
+
+The [two-parameter proof](../QM/Finite/ConicalIntersection.lean) uses
+compactness of pairs of unit vectors to pass from isolation in one energy
+window to isolation across the spectrum when every repeated level is a
+transverse double. Pulling circles back through the splitting coordinates
+extends the sign reversal to transverse real two-level crossings with
+variable mean energy.
+
+### 2026-12-14 · M3 continuum molecular forces
+
+The [force theorem](../DFT/Continuum/Coulomb/MolecularForce.lean) treats
+the bound spinless fermionic sector. At a simple ground energy it suffices
+to differentiate the attraction at fixed density. The other nuclei give
+the derivative of the pair repulsion, counted once per unordered pair.
+
+The [spectral argument](../QM/Schrodinger/Perturbation/Ground.lean) raises
+the ground line by one. Binding and simplicity imply a positive gap on
+the orthogonal complement. Interpolating the ground component of a trial
+vector then bounds the energy gained by relaxing the state by a constant
+times the square of the relative form bound.
+
+For the [form estimate](../DFT/Continuum/Coulomb/MolecularVariation.lean),
+extend Hardy's inequality to the form domain and sum the one-particle
+marginals. The inverse-square integral is bounded by $8N T$ at every
+centre. Doubling the nuclear charges in the variational lower bound
+controls $T$ by the shifted energy. For the
+[field derivative](../DFT/Continuum/Coulomb/CoulombField.lean), truncate
+the difference quotient remainder at a multiple of the original
+inverse-square weight. The uniform estimate at the moving centre makes
+the discarded integral arbitrarily small. This avoids any regularity
+assumption on the choice of a ground vector at nearby geometries.
+
+As a check, Lean specialized the derivative to `Pi.single k x`, a
+displacement of nucleus $k$ alone. The negative derivative is the
+inner product of its electrostatic force with $x$.
+
+### 2026-12-14 · M4 molecular virial theorem
+
+The [molecular virial proof](../DFT/Continuum/Coulomb/MolecularVirial.lean)
+uses the M3 force convention $F=-\nabla\mathcal E$. This fixes the
+sign in the original proposal. With the nuclear repulsion included,
+$2\langle T\rangle+\langle V\rangle=\sum_k R_k\cdot F_k$.
+Under $R\mapsto R/s$ the pair energy is multiplied by $s$, so its
+contribution to the derivative at $1$ is positive for positive charges.
+
+The [dilation argument](../QM/Schrodinger/HVZ/Virial.lean) gives
+convergence in the kinetic graph norm and an exact identity for the
+mixed matrix element of $(V_{R/s}-V_R)/(s-1)$. Write $w_s$ for the
+difference of the dilated and original states. The M3 Hardy bound
+controls each diagonal matrix element by the kinetic energy. Polarize
+at $w_s+tu$ and $w_s-tu$. Both kinetic energies tend to
+$t^2\langle u,Tu\rangle$, so the mixed error vanishes by letting
+$t$ tend to zero. This argument works for excited and degenerate states.
+
+For a simple bound fermionic ground state the moment is
+$-D\mathcal E(R)[R]$. It vanishes at a local minimum. As a separate
+check, Lean specialized the general eigenstate theorem to a single
+nucleus at the origin and recovered $2\langle T\rangle+\langle V\rangle=0$.
+
+### 2026-12-14 · F2 one-particle ground energy and density
+
+The [unit-ring theorem](../QM/ManyBody/Torus/Ring/GroundLimit.lean)
+gives a minimizer on every positive mesh and one refinement threshold for
+all minimizers and sites. It assumes a strictly positive normalized periodic
+$C^2$ solution of the continuum equation. The proof compares each complex
+minimizer to the sampled orbital. Its local energy error bounds the minimum
+error and the weighted sum of squared differences of the ratio. Summing
+along a path controls oscillation, and convergence of the mesh mass fixes
+the limiting modulus. The [numerical example](proposals/periodic-2026-12.md#f2-one-particle-limit)
+uses a nonconstant potential and checks the density normalization.
+
+### 2026-12-14 · F2 continuous periodic potentials
+
+The [classical existence and grid limit theorems](../DFT/Continuum/Torus/GroundState/ContinuousPotential.lean)
+remove the input orbital from the one-particle result. A continuous real
+period-one potential defines a functional on the periodic Sobolev space.
+The weak ground-state theorem gives positivity and normalization. Two
+periodic integrations recover a classical solution on the real line,
+including the join at the endpoints. Testing with the difference identifies
+it with the weak ground state. The earlier finite-ring theorem then gives
+uniform convergence of all minimizing densities at the sample sites.
+
+### 2026-12-14 · N1 comparison at successive energies
+
+The [level comparison](../QM/ManyBody/SCF/RoothaanLevels.lean) uses three consecutive
+projectors and the energy of the last pair. Minimizing the two-step displacement at
+that energy gives a competitor whose variation controls the length of the actual
+iteration. Successive coordinate minima resolve all ties. Lean proves finite length
+and both limiting updates if comparisons of the selected coordinates reduce to
+polynomial signs. The [scalar argument](../ForMathlib/Analysis/Polynomial/Monotonicity.lean)
+allows discontinuities and does not require analytic curve selection. Proving the
+sign representation for the selected coordinates remains open.
+
+### 2026-12-14 · N1 reduction to projection of a single real variable
+
+The [projection lemmas](../ForMathlib/Analysis/Polynomial/Projection.lean) show how
+to eliminate a vector one coordinate at a time, exclude improving competitors and
+convert comparisons on the plane to finite polynomial sign tests. The
+[complex matrix lemmas](../ForMathlib/Analysis/Polynomial/ComplexMatrix.lean)
+supply real coordinates for products, adjoints, diagonal matrices and traces.
+The [Roothaan proof](../QM/ManyBody/SCF/RoothaanProjection.lean) covers the spectral
+witnesses, equal minima and empty energy levels. The only additional hypothesis
+for convergence under the gap is now the scalar Tarski–Seidenberg projection
+theorem. The Lean proof of that general theorem is still missing.

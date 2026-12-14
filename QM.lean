@@ -146,6 +146,7 @@ import QM.Finite.States
 import QM.Finite.ThermalGroundAgreement
 import QM.Finite.ThermalPerturbation
 import QM.Finite.ThermalSpectrum
+import QM.Finite.Topology.Degeneracy
 import QM.Finite.Topology.DiscreteBerryPhase
 import QM.Finite.Topology.LatticeChern
 import QM.Finite.Topology.SSH
@@ -359,6 +360,10 @@ import QM.ManyBody.Response.RingRiccati
 import QM.ManyBody.Response.Thouless
 import QM.ManyBody.SCF.OptimalDamping
 import QM.ManyBody.SCF.Roothaan
+import QM.ManyBody.SCF.RoothaanConvergence
+import QM.ManyBody.SCF.RoothaanCycle
+import QM.ManyBody.SCF.RoothaanLevels
+import QM.ManyBody.SCF.RoothaanProjection
 import QM.ManyBody.Sampling
 import QM.ManyBody.SeparatedConfigurations
 import QM.ManyBody.ShellCoordinates
@@ -403,6 +408,9 @@ import QM.ManyBody.Torus.Ring.GaugeDomain
 import QM.ManyBody.Torus.Ring.GaugeKinetic
 import QM.ManyBody.Torus.Ring.GaugeSobolev
 import QM.ManyBody.Torus.Ring.GaugeTime
+import QM.ManyBody.Torus.Ring.GridComparison
+import QM.ManyBody.Torus.Ring.GridConsistency
+import QM.ManyBody.Torus.Ring.GroundLimit
 import QM.ManyBody.Torus.Ring.HeatTraceLimit
 import QM.ManyBody.Torus.Ring.MagneticForm
 import QM.ManyBody.Torus.Ring.OrbitalProducts
@@ -485,6 +493,7 @@ import QM.Schrodinger.KatoRellich
 import QM.Schrodinger.KatoRellichLowerBound
 import QM.Schrodinger.Kinetic
 import QM.Schrodinger.Molecular
+import QM.Schrodinger.Perturbation.Ground
 import QM.Spin.Algebra
 import QM.Spin.ClebschGordan
 import QM.Spin.Pauli

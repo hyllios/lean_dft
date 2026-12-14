@@ -364,6 +364,40 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   Since $\pi k/M\to0$, continuity of $\operatorname{sinc}$ gives the limit.
 \end{proof}
 
+% F2 one-particle limit approved 2026-12-14.
+\begin{theorem}[Ground energy and density on finer rings]\label{thm:ring-ground-limit}
+  \lean{QM.ManyBody.Torus.Ring.grid_ground_limit}\leanok
+  Let $V$ be a continuous real potential of period one and let $u$ be
+  a strictly positive, normalized, period-one $C^2$ solution of
+  $-u''+Vu=Eu$. On the $M$-site ring minimize
+  \[
+    \frac1M\sum_{j=0}^{M-1}
+    \left(M^2|f_{j+1}-f_j|^2+V(j/M)|f_j|^2\right),
+    \qquad \frac1M\sum_j |f_j|^2=1
+  \]
+  with cyclic indices. The minimum tends to $E$ and every sequence of
+  minimizing densities satisfies
+  $\max_j\big||f_j|^2-u(j/M)^2\big|\to0$.
+\end{theorem}
+\begin{proof}
+  \lean{QM.ManyBody.Torus.Ring.exists_gridGround, QM.ManyBody.Torus.Ring.grid_comparison,
+    QM.ManyBody.Torus.Ring.uniform_second_difference, QM.ManyBody.Torus.Ring.grid_mean_tendsto}\leanok
+  Compactness gives a minimizer. Write $w_j=u(j/M)$, $z_j=f_j/w_j$ and
+  $L_j=V(j/M)+M^2(2w_j-w_{j+1}-w_{j-1})/w_j$. Expanding the squares
+  and shifting cyclic indices gives the exact energy
+  \[
+    \frac1M\sum_j L_j |f_j|^2+
+      M\sum_j w_jw_{j+1}|z_{j+1}-z_j|^2 .
+  \]
+  Two applications of the mean value theorem and uniform continuity
+  of $u''$ give $L_j\to E$ uniformly, including at the closing edge.
+  The normalized sample has constant ratio, so the minimum lies between
+  $\min_j L_j$ and $\max_j L_j$. Hence the second sum with its factor
+  $M$ tends to zero for every minimizer. Since $\min u>0$, Cauchy--Schwarz
+  along the ring gives vanishing oscillation of $z$. Normalization and
+  $M^{-1}\sum_j w_j^2\to1$ then force $|z_j|\to1$ uniformly.
+\end{proof}
+
 \section{A particle on the unit ring with flux}
 
 \begin{theorem}[Ground energy and flux crossings]\label{thm:ring-flux-ground}
@@ -681,6 +715,197 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
   the same endpoint relation holds for $u$.
 \end{proof}
 
+% M2 closedness and real double crossings approved 2026-12-14.
+\begin{theorem}[Closedness of the repeated-eigenvalue set]
+  \label{thm:closed-repeated-eigenvalue}
+  \lean{QM.Finite.isClosed_repeated_eigenvalue}\leanok
+  On a finite-dimensional real or complex Hilbert space, the operators
+  with an eigenspace of dimension at least two form a closed set.
+\end{theorem}
+\begin{proof}\leanok
+  Such an operator $T$ admits orthogonal unit vectors $a,b$ with
+  $Ta=\lambda a$ and $Tb=\lambda b$, where $\lambda=\langle a,Ta\rangle$.
+  Conversely, the two vectors are linearly independent. These conditions
+  define a closed set of triples $(T,a,b)$. Its projection onto the
+  operators is closed by compactness of the two unit spheres.
+\end{proof}
+
+\begin{theorem}[Local crossing equations for a real double eigenvalue]
+  \label{thm:real-double-crossing}
+  \lean{QM.Finite.double_eigenvalue_equations, QM.Finite.isolated_double_eigenvalue,
+    QM.Finite.double_eigenvalue_graph}\leanok
+  Let $H$ be a real-analytic family of real symmetric operators with
+  finite-dimensional parameter and state spaces. Suppose $H(x)$ has an
+  eigenvalue $e$ whose eigenspace has orthonormal basis $u,w$. There
+  are $g>0$ and an analytic map $f$ into $\mathbb R^2$ near $x$ such that
+  $f(y)=0$ exactly when $H(y)$ has a repeated eigenvalue in $(e-g,e+g)$.
+  Writing $B=DH(x)[v]$, one can take
+  \[
+    Df(x)[v]=(\langle u,Bu\rangle-\langle w,Bw\rangle,\langle w,Bu\rangle).
+  \]
+  For two real parameters, if this linear map is injective, the crossing
+  is isolated. More generally, write $y=(p,z)$ with $z\in\mathbb R^2$.
+  If $v\mapsto Df(x)[0,v]$ is injective, the local crossing set is an
+  analytic graph $z=k(p)$.
+\end{theorem}
+\begin{proof}\leanok
+  Consider the map
+  \[
+    F(y,r,c,a)=(y,\langle u,a\rangle,\langle w,a\rangle,H(y)a-ra-cw).
+  \]
+  At $(x,e,0,u)$ a vector in the kernel of its derivative has the form
+  $(0,s,d,q)$ with $q\perp u,w$ and $(H(x)-eI)q=su+dw$. Testing against
+  $u,w$ gives $s=d=0$, so $q=0$ by the eigenspace hypothesis. The
+  analytic inverse function theorem therefore gives analytic $r,c,a$
+  solving $F(y,r,c,a)=(y,1,0,0)$ near $x$.
+
+  For all sufficiently close $y$ and $t$ in a fixed interval about $e$,
+  the derivative at $(y,t,c(y),a(y))$ remains injective. If $t$ is
+  repeated, choose a nonzero eigenvector $q\perp w$ and put
+  $h=\langle u,q\rangle$. The vectors $(0,0,0,q)$ and
+  $(0,h(r-t),hc,ha)$ both map to $(0,h,0,0)$ under this derivative.
+  They coincide, so $h\ne0$, $t=r$ and $c=0$.
+
+  Interchanging $u,w$ gives $H(y)b=sb+du$ with
+  $\langle w,b\rangle=1$ and $\langle u,b\rangle=0$. Take $f=(r-s,c)$.
+  A repeated eigenvalue in the common interval forces $f=0$. Conversely,
+  if $r=s$ and $c=0$, symmetry gives $d=0$ by pairing the two equations
+  with $b$ and $a$. The prescribed inner products make $a,b$ independent,
+  and $r$ lies in the interval after shrinking the neighbourhood.
+  Differentiating the equations at $x$ and testing against $u,w$ gives
+  the displayed derivative. Finally, apply the inverse function theorem
+  to $f$ in two parameters or to $(p,z)\mapsto(p,f(p,z))$ in general.
+\end{proof}
+
+% M2 complex extension approved 2026-12-14.
+\begin{theorem}[Local crossing equations for a Hermitian double eigenvalue]
+  \label{thm:hermitian-double-crossing}
+  \lean{QM.Finite.hermitian_double_eigenvalue_equations,
+    QM.Finite.isolated_hermitian_double_eigenvalue,
+    QM.Finite.hermitian_double_eigenvalue_graph}\leanok
+  Let $H$ be a real-analytic Hermitian family on a finite-dimensional
+  complex Hilbert space, with finite-dimensional real parameters.
+  Suppose the eigenspace at $e$ of $H(x)$ has orthonormal basis $u,w$.
+  Near $x$, a repeated eigenvalue in a fixed interval about $e$ occurs
+  exactly at the zeros of a real-analytic map $f$ into
+  $\mathbb R\times\mathbb C$. Writing $B=DH(x)[v]$, one can take
+  \[
+    Df(x)[v]=(\operatorname{Re}(\langle u,Bu\rangle-\langle w,Bw\rangle),
+      \langle w,Bu\rangle).
+  \]
+  If this derivative is injective on the three real controls
+  $z\in\mathbb R\times\mathbb C$, the crossing is isolated in these
+  controls and is locally an analytic graph over the remaining parameters.
+\end{theorem}
+\begin{proof}\leanok
+  Use the same constrained equations as in the real case, now allowing
+  $r,c,s,d$ to be complex. Regard the domain and range of $F$ as real
+  spaces when applying the analytic inverse function theorem. The kernel
+  argument and the comparison at trial energies still apply, since the
+  overlaps are complex linear in the second argument.
+
+  The equation $Ha=ra+cw$ and $a\perp w$ give
+  $\langle a,Ha\rangle=r\|a\|^2$. The left side is real by Hermiticity,
+  and $a\ne0$ by the prescribed overlap. Thus $r$ is real, and the same
+  holds for $s$. Take $f=(\operatorname{Re}r-\operatorname{Re}s,c)$.
+  At a zero we have $r=s$ and $c=0$, so
+  $\langle Ha,b\rangle=\langle a,Hb\rangle$ forces $d=0$.
+  Conversely, a repeated eigenvalue in the common energy interval
+  forces $r=s$ and $c=0$ by the derivative comparison above.
+  Differentiating gives the stated formula. The two components of $c$
+  supply two real equations in addition to the diagonal difference.
+  Inverting $f$, or $(p,z)\mapsto(p,f(p,z))$ with extra parameters $p$,
+  proves isolation or the graph assertion respectively.
+\end{proof}
+
+% M2 global cover and transverse crossings approved 2026-12-14.
+\begin{theorem}[Finite cover of the degeneracy set]
+  \label{thm:finite-degeneracy-cover}
+  \lean{QM.Finite.finite_degeneracy_cover, QM.Finite.RegularEquationsAt.chart,
+    QM.Finite.localized_crossing_equations}\leanok
+  In the real vector space of self-adjoint operators on a finite-dimensional
+  Hilbert space over $\mathbb K=\mathbb R$ or $\mathbb C$, the operators with
+  a repeated eigenvalue form a closed set contained in a finite union of
+  real-analytic submanifolds. Each submanifold is locally the zero set of
+  a real-analytic map with surjective derivative into
+  $\mathbb R\times\mathbb K$, hence has codimension two or three respectively.
+\end{theorem}
+\begin{proof}\leanok
+  \uses{thm:closed-repeated-eigenvalue, thm:real-double-crossing,
+    thm:hermitian-double-crossing}
+  Closedness follows by restriction to the self-adjoint subspace.
+  Fix a finite $1/4$-net $V$ of the unit sphere. Suppose $Tu=eu$ with
+  $\|u\|=1$ and choose $v\in V$ with $\|u-v\|<1/4$. For
+  $P_v b=\langle v,b\rangle v$ we have
+  \[
+    \ker(T+P_v-eI)=\ker(T-eI)\cap v^\perp .
+  \]
+  Indeed, testing $(T+P_v)b=eb$ against $u$ gives
+  $\langle u,v\rangle\langle v,b\rangle=0$ and the first factor is nonzero.
+  Thus the multiplicity drops by exactly one. Iterating reduces every
+  repeated level to an exact double at the same energy for $T+B$, where
+  $B$ belongs to a fixed finite list of sums of at most $\dim_{\mathbb K} E$
+  such projections, including the empty sum.
+
+  For each $B$ and $v\in V$, consider the set of $T$ for which $T+B$
+  has a repeated eigenvalue with an eigenvector in the open ball of radius
+  $1/4$ about $v$. Suppose $T+B$ has an exact double at $e$ and choose
+  a unit eigenvector $u$ in that ball. The local crossing equations
+  give a vector $a$ tending to $u$ at their zeros. Conversely, for $A$
+  near $T$, any eigenvector $b$ of $A+B$ in the ball has eigenvalue
+  \[
+    \frac{\langle u,(A+B)b\rangle}{\langle u,b\rangle}.
+  \]
+  The denominator stays nonzero on the closed ball since $\|b-u\|<1/2$.
+  At $A=T$ the quotient equals $e$ throughout that ball. Compactness
+  puts all these eigenvalues in the chosen energy window near $T$.
+  Hence the equations describe precisely the indicated set locally,
+  even when other levels cross simultaneously.
+
+  Their derivative is onto. In the double eigenspace use the perturbation
+  with matrix $\left(\begin{smallmatrix}r&\overline z\\z&0\end{smallmatrix}\right)$,
+  extended by zero, to obtain $(r,z)$. Keep only the regular points of
+  each of the finitely many sets. Surjectivity persists nearby by
+  composing with a fixed right inverse, so these pieces still have the
+  same local equations. They cover all degeneracies by the preceding
+  reduction. The cover may include operators with simple spectra.
+
+  Finally, if $f$ defines a piece locally, put $D=Df(T)$ and choose a
+  right inverse $J$ of $D$. The analytic map
+  $A\mapsto A+J(f(A)-DA)$ has identity derivative at $T$ and takes
+  the piece locally to $\ker D$. Rank-nullity gives the claimed codimension.
+\end{proof}
+
+\begin{theorem}[Isolation and sign at transverse real crossings]
+  \label{thm:transverse-real-crossings}
+  \lean{QM.Finite.isolated_degeneracy, QM.Finite.twoLevel_transverse_sign}\leanok
+  In a real-analytic two-parameter family of real symmetric operators,
+  suppose every repeated level at $x$ is double and its two splitting
+  derivatives are independent. In a neighbourhood of $x$ no other
+  parameter has a repeated eigenvalue at any energy.
+
+  For a two-level family write $F$ for the half-difference of the diagonal
+  entries and the off-diagonal entry. At a zero of $F$ with invertible
+  derivative, pull sufficiently small circles about zero back by the
+  local inverse of $F$. Along each such loop every continuous real unit
+  upper eigenvector returns with opposite sign.
+\end{theorem}
+\begin{proof}\leanok
+  \uses{thm:real-double-crossing, thm:real-two-level-cone}
+  Test for degeneracy using pairs of orthogonal unit eigenvectors with
+  common energy given by the first Rayleigh quotient. For a pair failing
+  the test at $x$, failure persists nearby by continuity. For a pair
+  passing the test, continuity keeps its quotient inside the interval
+  of the local isolation theorem. Compactness of the product of unit
+  spheres makes the neighbourhood uniform over all pairs.
+
+  For the second assertion, use the analytic inverse function theorem
+  to obtain splitting coordinates. On a circle of radius $r>0$ the
+  Hamiltonian is its mean times the identity plus $rH(0,\cos t,\sin t)$
+  in the notation of Theorem~\ref{thm:real-two-level-cone}. Subtracting
+  the mean and dividing by $r$ reduces the claim to that theorem.
+\end{proof}
+
 \begin{theorem}[Ritz and residual eigenvalue bounds]
   \label{thm:finite-ritz-residual}
   \lean{QM.Finite.Galerkin.ritz_interlacing, QM.Finite.Galerkin.ground_ritz_error,
@@ -746,6 +971,102 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
 \end{proof}
 
 \section{Hellmann--Feynman derivatives}
+
+% M3 analytic branch from the molecular symmetry proposal (statement pending approval).
+\begin{theorem}[Analytic perturbation of a simple eigenvalue]
+  \label{thm:analytic-hellmann-feynman}
+  \lean{QM.Finite.analytic_eigenpair_of_simple}\leanok
+  Let $H(R)$ be a real-analytic family of self-adjoint operators on a
+  finite-dimensional complex Hilbert space, with $R$ in a finite-dimensional
+  real normed space. Suppose $H(R_0)u=E_0u$, $\|u\|=1$, and the
+  eigenspace at $E_0$ is spanned by $u$. Near $R_0$ there are real-analytic
+  functions $E,\psi$ with $E(R_0)=E_0$, $\psi(R_0)=u$,
+  $\|\psi(R)\|=1$ and $H(R)\psi(R)=E(R)\psi(R)$. In each direction $v$,
+  \[
+    DE(R)[v]=\operatorname{Re}\langle\psi(R),DH(R)[v]\psi(R)\rangle .
+  \]
+  There is a single $g>0$ valid throughout this neighbourhood. Every
+  eigenvector with eigenvalue $r$ satisfying $|r-E(R)|<g$ is a multiple
+  of $\psi(R)$ and has $r=E(R)$.
+\end{theorem}
+\begin{proof}\leanok
+  Use the complex eigenvalue variable $z$ and impose
+  $\langle u,w\rangle=1$. Consider the real-analytic map
+  \[
+    F(R,z,w)=(R,\langle u,w\rangle,H(R)w-zw).
+  \]
+  At $(R_0,E_0,u)$ a vector in the kernel of its derivative has the
+  form $(0,a,b)$ with $\langle u,b\rangle=0$ and
+  $(H(R_0)-E_0)b=au$. Taking the inner product with $u$ gives $a=0$
+  by self-adjointness. Simplicity and orthogonality then give $b=0$.
+  The derivative is invertible in finite dimension. Apply the analytic
+  local inverse to $(R,1,0)$ to obtain $z(R),w(R)$. The overlap
+  condition ensures $w(R)\ne0$, so $z(R)$ is real by self-adjointness.
+  Set $E=z$ and $\psi=w/\|w\|$. Both are real analytic. Differentiating
+  $H\psi=E\psi$ in direction $v$ and testing against $\psi$ cancels
+  the two terms containing $D\psi[v]$ and yields the formula.
+
+  Injectivity of a linear map is open in finite dimension. By continuity
+  of the derivative, $DF(R,r,w(R))$ stays injective for all nearby $R$
+  and $|r-z(R)|<g$ for a common $g>0$. Suppose $H(R)b=rb$ with $b\ne0$
+  and put $c=\langle u,b\rangle$. Suppressing $R$, the two vectors
+  $(0,0,b)$ and $(0,c(z-r),cw)$ both map to $(0,c,0)$ under this
+  derivative. Thus $b=cw$, so $c\ne0$ and $r=z$.
+\end{proof}
+
+% M3 continuum force statement approved by Miguel on 2026-12-14.
+\begin{theorem}[Electrostatic forces on the nuclei]
+  \label{thm:molecular-force}
+  \lean{DFT.Continuum.Coulomb.fermionicEnergy_derivative,
+    DFT.Continuum.Coulomb.molecular_force}\leanok
+  For $N\geq1$ spinless fermions and distinct nuclei of total charge
+  greater than $N-1$, suppose the ground eigenvalue at $R$ is simple.
+  Let $\rho$ be the number density of a normalized ground eigenstate.
+  The ground energy $\mathcal E$ including nuclear repulsion is
+  Fr\'echet differentiable at $R$, with
+  $D\mathcal E(R)[h]=-\sum_k F_k\cdot h_k$ and
+  \[
+    F_k=Z_k\int_{\mathbb R^3}\rho(r)\frac{r-R_k}{|r-R_k|^3}\,dr
+    +\sum_{j\ne k} Z_k Z_j\frac{R_k-R_j}{|R_k-R_j|^3}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  \uses{thm:fermionic-hvz, thm:fermionic-zhislin, thm:molecular-density-pairing}
+  Write $E(R)$ for the electronic energy and $u$ for the ground vector.
+  Binding places $E(R)$ below the essential spectrum. Adding the projector
+  onto $u$ leaves the essential spectrum unchanged. If the shifted infimum
+  were still $E(R)$, it would be attained by a ground vector orthogonal
+  to $u$, contradicting simplicity. Thus the form $q$ of $H(R)-E(R)$
+  satisfies $q(y)\geq\delta\|y\|^2$ on $u^\perp$ for some $\delta>0$.
+
+  For each trial state $x$, Hardy's inequality gives
+  $\int \rho_x(r)|r-a|^{-2}\,dr\leq 8N T(x)$ uniformly in $a$.
+  The variational bound with doubled nuclear charges controls $T(x)$
+  by a constant times $q(x)+\|x\|^2$, since pair repulsion is nonnegative.
+  The difference $p$ of the electronic forms at $S$ and $R$ therefore
+  satisfies $|p(x)|\leq d(q(x)+\|x\|^2)$ with $d=C\|S-R\|$.
+  Indeed the change of a single Coulomb kernel is bounded by the
+  displacement divided by the product of the two distances.
+
+  Decompose a normalized ground vector at $S$ as $y+w$, with $y\perp u$
+  and $w$ parallel to $u$. Put $s=4(1+\delta^{-1})d$. For $0<s\leq1$,
+  use the lower bound on $p(y+sw)$ in the identity
+  \[
+    p(y+sw)=(1-s)p(y)+s p(y+w)+(s^2-s)p(w).
+  \]
+  Since $d(q(y)+\|y\|^2)\leq s q(y)/4$ and
+  $p(w)=(1-\|y\|^2)p(u)$, this gives
+  $q(y)+p(y+w)\geq p(u)-2sd$. Testing at $u$ gives the other bound.
+  Thus $E(S)-E(R)=p(u)+O(\|S-R\|^2)$.
+
+  It remains to differentiate a single density integral at fixed $u$.
+  Write $W_a(r)=\rho(r)/|r-a|^2$. The absolute first-order remainder
+  divided by $|b-a|$ tends to zero almost everywhere and is bounded by
+  $(1+t^{-1})W_a+tW_b$ for every $t>0$. Truncate at the first term
+  and apply dominated convergence. The discarded integral is at most
+  $8tNT(u)$, so letting $t$ decrease to zero proves the derivative formula.
+  Differentiating the nuclear pair energy adds the second term in $F_k$.
+\end{proof}
 
 \begin{theorem}[Hellmann--Feynman for an isolated eigenvalue branch]
   \label{thm:gapped-hellmann-feynman}

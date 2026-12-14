@@ -10,9 +10,10 @@
 For Coulomb systems the density determines the Hamiltonian constructively, without the variational argument of
 Hohenberg and Kohn. E.~Bright Wilson's observation (reported by Handy) has three steps. The number of electrons is
 $\int\rho$. The nuclei sit at the points where $\rho$ has a cusp. The charge of each nucleus is read off from the slope
-of the cusp. This chapter proves the argument for every density with these features (Tier~1). Whether ground-state
-densities of molecules have them is Tier~2 and is not proposed here. That needs the existence of a ground state, the
-cusp condition for the density, regularity of $\rho$ away from the nuclei and $\rho>0$ at the nuclei.
+of the cusp. For normalized molecular eigenstates we reduce these hypotheses to
+a pointwise condition on the wavefunction at each nucleus. We prove that
+condition for unrestricted molecular ground states with any number of
+electrons. For ground states in the antisymmetric sector it remains open.
 
 Throughout, $\bar\rho_{x}$ is the spherical average of Definition~\ref{def:spherical-avg} and $\bar\rho_x'(0^+)$ is its
 right derivative at $0$.
@@ -75,13 +76,184 @@ The cusp hypothesis is not automatic. For $\rho=a\,e^{-2Z_1|x-R_1|}+b\,e^{-2Z_2|
 is differentiable at $R_1$. So $\bar\rho_{R_1}'(0^+)=-2Z_1a$, while $\rho(R_1)>a$. This $\rho$ is a Coulombic density
 only for charges smaller than $Z_1$ and $Z_2$, and Wilson's construction returns those smaller charges.
 
+\section{Positivity at a nucleus}
+% New F4 results in this section (statement pending approval).
+
+\begin{lemma}[Density at a fixed point]\label{lem:wilson-slice}
+  \lean{DFT.Continuum.Coulomb.oneDensity_pos_iff}\leanok
+  \uses{def:one-density}
+  Let $u$ be a continuous wavefunction and fix $r\in\mathbb R^3$.
+  For each electron $i$, suppose the function obtained by fixing $x_i=r$
+  is square integrable in the remaining coordinates. Then
+  \[
+    \rho_u(r)>0 \quad\Longleftrightarrow\quad
+    \exists i,\ \exists x\in\mathbb R^{3N},\quad x_i=r\ \text{and}\ u(x)\ne0.
+  \]
+\end{lemma}
+
+\begin{proof}\leanok
+  If all the indicated configurations have zero amplitude, every integral
+  in Definition~\ref{def:one-density} vanishes. Conversely, fix a witness
+  $i,x$ and hold $x_i=r$ fixed. By continuity, $|u|^2$ is bounded below
+  by a positive constant on a neighbourhood of the remaining coordinates.
+  This neighbourhood has positive measure, so the $i$th integral is
+  positive and all other terms are nonnegative.
+\end{proof}
+
+\begin{theorem}[Wilson criterion for molecular eigenstates]\label{thm:wilson-eigenstate}
+  \lean{DFT.Continuum.Coulomb.isCoulombicDensity_iff}\leanok
+  \uses{lem:wilson-slice,thm:steiner-cusp,lem:density-diff,def:coulombic-density}
+  Let $u$ be the continuous representative of a normalized eigenstate
+  of the clamped molecular Hamiltonian with $N\ge1$ electrons and distinct
+  nuclei of positive charge. Its density is Coulombic for $(N,R,Z)$
+  if and only if for every nucleus $R_k$ there is a configuration $x$
+  with $u(x)\ne0$ and $x_i=R_k$ for some electron $i$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Theorems~\ref{thm:steiner-cusp} and~\ref{lem:density-diff} give the
+  square-integrable slices, the cusp, differentiability off the nuclei
+  and total mass $N$. The continuous representatives agree everywhere
+  because they agree almost everywhere. The density is nonnegative,
+  so only positivity at the nuclei remains in Definition~\ref{def:coulombic-density}.
+  Apply Lemma~\ref{lem:wilson-slice} separately at each nucleus.
+\end{proof}
+
+Whenever this condition holds, Theorem~\ref{thm:wilson} reconstructs
+the nuclei, their charges and the molecular potential from the density.
+The condition depends on the continuous representative. An arbitrary
+change on the set $x_i=R_k$ can alter pointwise values without changing
+the $L^2$ state.
+
+\section{Interacting molecules without a symmetry constraint}
+% New F4 results in this section (statement pending approval).
+
+Here the ground energy is the bottom of the full spatial Hamiltonian.
+No antisymmetry restriction is imposed.
+
+\begin{theorem}[Ground-state modulus]\label{thm:wilson-modulus}
+  \lean{DFT.Continuum.Coulomb.ground_modulus}\leanok
+  \uses{def:form-energy,lem:bottom-spectrum}
+  For the clamped molecular Hamiltonian with electron repulsion, the
+  modulus of an unrestricted ground eigenfunction is an eigenfunction
+  at the same energy and has the same norm.
+\end{theorem}
+
+\begin{proof}\leanok
+  Write $B=H-E_0\ge0$ and let $Q_B$ be its quadratic form.
+  For smooth compactly supported $f$, the function $|f|$ belongs to
+  $H^1$ and $|\partial_j |f||\le|\partial_j f|$ almost everywhere.
+  Indeed the modulus is Lipschitz, and at a zero where it is
+  differentiable it has a minimum. The potential energy and norm
+  are unchanged. For $y$ in the operator domain, expanding
+  $Q_B(|f|-y)\ge0$ gives
+  \[
+    2\operatorname{Re}\langle |f|,By\rangle-\langle y,By\rangle
+    \le Q_B(|f|)\le \langle f,Bf\rangle .
+  \]
+  The first inequality extends from smooth form arguments by $H^1$
+  approximation. The inequality between the outer terms passes first
+  to Schwartz functions by density and then to a ground eigenfunction
+  $p$ by graph closure, since taking the modulus is continuous in $L^2$.
+  The right side now vanishes. Solve $(1+B)q=|p|$ using the resolvent
+  below the spectrum. Substituting $y=q$ gives
+  $2\|Bq\|^2+\langle q,Bq\rangle\le0$, hence $Bq=0$ and $q=|p|$.
+\end{proof}
+
+\begin{lemma}[Comparison at an interior minimum]\label{lem:wilson-contact}
+  \lean{ForMathlib.exists_laplacian_contact}\leanok
+  Let $u,v$ be continuous on $\mathbb R^d$ and
+  suppose $\int u\Delta f\le\int f v$ for every nonnegative smooth
+  compactly supported $f$. Let $b$ be $C^2$. If the value of $u-b$ at
+  a point $z$ in an open ball is below all its boundary values, then
+  $u-b$ has an interior local minimum at some $x$ with
+  $(u-b)(x)\le(u-b)(z)$ and $\Delta b(x)\le v(x)$.
+\end{lemma}
+
+\begin{proof}\leanok
+  Convolve with a nonnegative smooth mollifier of shrinking support.
+  Differentiating the kernel and testing with its translates gives
+  $\Delta u_\varepsilon\le v_\varepsilon$. Minimize
+  $u_\varepsilon-b$ on the closed ball. Along a subsequence the
+  minimizers converge to a minimum of $u-b$ by compactness and uniform
+  convergence on the ball. The boundary inequality puts the limit,
+  and eventually the minimizers, in the interior. There the second
+  derivative in each coordinate direction is nonnegative, so
+  $\Delta b\le\Delta u_\varepsilon\le v_\varepsilon$ at the minimizers.
+  Pass to the limit using continuity and uniform convergence.
+\end{proof}
+
+\begin{theorem}[Strict positivity by comparison]\label{thm:wilson-barrier}
+  \lean{ForMathlib.positive_of_weak_laplacian_le}\leanok
+  \uses{lem:wilson-contact}
+  A nonnegative $C^1$ function on $\mathbb R^d$
+  satisfying $\Delta u\le C(u+\|Du\|)$ weakly for $C\ge0$ is positive
+  everywhere if it is positive at one point.
+\end{theorem}
+
+\begin{proof}\leanok
+  Let $m=u(c)/2>0$ and choose $\delta>0$ with $u>m$ on $B_\delta(c)$.
+  Suppose $u(z)=0$ and take $R>\|z-c\|$. Write $r=\|x-c\|$ and let
+  $b(x)=m\exp(-ar^2)$. In dimension $d$, choose $a>0$ so large that
+  $4a^2r^2-2ad>C(1+2ar)$ for $\delta\le r\le R$.
+  Then $\Delta b>C(b+\|Db\|)$ on this annulus.
+  Since $u$ is nonnegative and $b$ decreases radially, $(u-b)(z)$
+  is negative and below every boundary value on the sphere of radius $R$.
+  Lemma~\ref{lem:wilson-contact} gives an interior minimum with $u<b$,
+  necessarily outside $B_\delta(c)$. There $Du=Db$ and
+  $\Delta b\le C(u+\|Du\|)$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Unrestricted molecular ground density]\label{thm:wilson-unrestricted}
+  \lean{DFT.Continuum.Coulomb.unrestricted_ground_density}\leanok
+  \uses{thm:wilson-modulus,thm:wilson-barrier,lem:kato-gauge,thm:bessel-regularity,thm:steiner-cusp,lem:wilson-slice,thm:wilson-eigenstate}
+  For $N\ge1$ electrons and distinct nuclei of positive charge, suppose
+  the unrestricted molecular ground energy is attained by a normalized
+  eigenfunction. Its continuous representative is nonzero at every
+  configuration. Its density is strictly positive everywhere and is
+  Coulombic for $(N,R,Z)$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Let $u$ be the continuous representative supplied by the cusp theory.
+  By Theorem~\ref{thm:wilson-modulus}, $|u|$ represents a ground state.
+  Apply Lemma~\ref{lem:kato-gauge} to this real state. The gauged function
+  $\varphi=e^{-F_c}|u|$ is $C^1$ by Theorem~\ref{thm:bessel-regularity},
+  with classical derivative agreeing almost everywhere with the weak
+  derivative. The gauge equation at $\lambda=0$ has bounded coefficients,
+  so $\Delta\varphi\le C(\varphi+\|D\varphi\|)$ weakly for some $C\ge0$.
+  Normalization makes $\varphi$ positive somewhere. By
+  Theorem~\ref{thm:wilson-barrier} it is positive everywhere, so $u$
+  never vanishes, even at collisions. Place the first electron at any
+  chosen point. Lemma~\ref{lem:wilson-slice} gives positive density there,
+  and Theorem~\ref{thm:wilson-eigenstate} applies at the nuclei.
+\end{proof}
+
+\begin{theorem}[Reconstruction under binding]\label{thm:wilson-binding}
+  \lean{DFT.Continuum.Coulomb.exists_coulombic_ground_density}\leanok
+  \uses{thm:wilson-unrestricted,thm:molecule-ground-state,thm:wilson}
+  For $N\ge1$ and distinct nuclei of positive charge with
+  $\sum_k Z_k>N-1$, there exists a normalized unrestricted ground state
+  with a Coulombic density for $(N,R,Z)$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Theorem~\ref{thm:molecule-ground-state} supplies the eigenfunction.
+  Apply Theorem~\ref{thm:wilson-unrestricted}. Theorem~\ref{thm:wilson}
+  then recovers the nuclear positions, charges and molecular potential.
+\end{proof}
+
+Taking the modulus generally destroys antisymmetry. For fermionic ground
+states the remaining question is whether every nucleus admits the single
+nonzero configuration required by Theorem~\ref{thm:wilson-eigenstate}.
+
 \section{Bound one-electron molecules}
 % Statement approved by Miguel on 2026-12-11.
 
 \begin{theorem}[One-electron molecular density]
   \label{thm:wilson-one-electron}
   \lean{DFT.Continuum.Coulomb.oneElectron_ground_density}\leanok
-  \uses{def:coulombic-density,thm:steiner-cusp}
+  \uses{thm:wilson-eigenstate,thm:steiner-cusp}
   Let $W(x)=\sum_{k=1}^K Z_k/|x-R_k|$ for $K\ge1$ distinct clamped
   nuclei with $Z_k>0$. Suppose the scalar electronic Hamiltonian
   $H=-\Delta/2-W$ on $L^2(\mathbb R^3)$ has a normalized ground
@@ -108,10 +280,9 @@ only for charges smaller than $Z_1$ and $Z_2$, and Wilson's construction returns
   \]
   The integrand vanishes almost everywhere. Since $Wb>0$ almost everywhere,
   $|\psi|=b$ there. Steiner's theorem supplies a continuous representative of
-  $\psi$, so the equality holds at every point. Its density therefore has
-  a strictly positive value at each nucleus. The density regularity and
-  normalization identities give the other Wilson hypotheses, including
-  $\bar\rho_{R_k}'(0^+)=-2Z_k\rho(R_k)$.
+  $\psi$, so the equality holds at every point. In particular,
+  $\psi(R_k)\ne0$ for every $k$. Theorem~\ref{thm:wilson-eigenstate}
+  gives all the Wilson hypotheses.
 \end{proof}
 
 Lean formalizes the positivity step in
