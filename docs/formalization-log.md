@@ -1621,6 +1621,29 @@ $-D\mathcal E(R)[R]$. It vanishes at a local minimum. As a separate
 check, Lean specialized the general eigenstate theorem to a single
 nucleus at the origin and recovered $2\langle T\rangle+\langle V\rangle=0$.
 
+### 2026-12-14 · F2 one-particle ground energy and density
+
+The [unit-ring theorem](../QM/ManyBody/Torus/Ring/GroundLimit.lean)
+gives a minimizer on every positive mesh and one refinement threshold for
+all minimizers and sites. It assumes a strictly positive normalized periodic
+$C^2$ solution of the continuum equation. The proof compares each complex
+minimizer to the sampled orbital. Its local energy error bounds the minimum
+error and the weighted sum of squared differences of the ratio. Summing
+along a path controls oscillation, and convergence of the mesh mass fixes
+the limiting modulus. The [numerical example](proposals/periodic-2026-12.md#f2-one-particle-limit)
+uses a nonconstant potential and checks the density normalization.
+
+### 2026-12-14 · F2 continuous periodic potentials
+
+The [classical existence and grid limit theorems](../DFT/Continuum/Torus/GroundState/ContinuousPotential.lean)
+remove the input orbital from the one-particle result. A continuous real
+period-one potential defines a functional on the periodic Sobolev space.
+The weak ground-state theorem gives positivity and normalization. Two
+periodic integrations recover a classical solution on the real line,
+including the join at the endpoints. Testing with the difference identifies
+it with the weak ground state. The earlier finite-ring theorem then gives
+uniform convergence of all minimizing densities at the sample sites.
+
 ### 2026-12-14 · N1 comparison at successive energies
 
 The [level comparison](../QM/ManyBody/SCF/RoothaanLevels.lean) uses three consecutive

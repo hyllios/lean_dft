@@ -174,6 +174,7 @@ import DFT.Continuum.Line.GroundState.UCP.LogEst
 import DFT.Continuum.Line.GroundState.UCP.Translate
 import DFT.Continuum.Line.GroundState.UCP.ZeroSet
 import DFT.Continuum.Torus.GroundState.CellFilling
+import DFT.Continuum.Torus.GroundState.ContinuousPotential
 import DFT.Continuum.Torus.GroundState.DensityFormLimit
 import DFT.Continuum.Torus.GroundState.DifferenceQuotient
 import DFT.Continuum.Torus.GroundState.DualAttainment

@@ -40,6 +40,44 @@ The final section treats this change at fixed particle number.
   Substitution into the eigenvalue equation for $w$ gives $w=u''/u+E$.
 \end{proof}
 
+% F2 continuous periodic potentials approved 2026-12-14.
+\begin{theorem}[Ground state and grid limit for every continuous periodic potential]
+  \label{thm:ring-continuous-grid-limit}
+  \lean{DFT.Continuum.Torus.GroundState.exists_classical_periodic_ground_orbital,
+    DFT.Continuum.Torus.GroundState.continuous_potential_grid_limit}\leanok
+  Let $V\colon\mathbb R\to\mathbb R$ be continuous with period one.
+  There exist $E\in\mathbb R$ and a strictly positive period-one function
+  $u\in C^2(\mathbb R)$ with $\int_0^1 u^2=1$ such that
+  \[
+    -u''(x)+V(x)u(x)=Eu(x)\qquad(x\in\mathbb R).
+  \]
+  On every ring of $M\ge1$ sites the discrete minimum in
+  Theorem~\ref{thm:ring-ground-limit} is attained. As $M\to\infty$ these
+  minima converge to $E$ and the densities converge to $u(j/M)^2$
+  uniformly over all sites $j$ and all normalized complex minimizers.
+\end{theorem}
+\begin{proof}
+  \uses{thm:ring-ground-limit}
+  \lean{DFT.Continuum.Torus.GroundState.exists_positive_periodic_ground_orbital}\leanok
+  Apply the periodic weak ground-state theorem to the functional
+  $q\mapsto\int_0^1 Vq$. It gives a positive normalized orbital $p$ with
+  equal endpoint values. Extend $p$ continuously by periodicity and put
+  $F=(V-E)p$. The weak equation is
+  \[
+    \int_0^1 p'z'+Fz=0\qquad(z\in H^1_{\rm per}).
+  \]
+  Taking $z=1$ shows that $F$ has zero mean. Thus $G(x)=\int_0^x F(t)\,dt$
+  is periodic. Subtract its mean $\bar G$ before integrating again to get
+  \[
+    u(x)=p(0)+\int_0^x (G(t)-\bar G)\,dt .
+  \]
+  Both $u$ and $u'$ are periodic and $u''=F$ everywhere.
+  Integration by parts gives the same weak equation for $u$.
+  Test the difference with $p-u$ to obtain $\int_0^1 |p'-u'|^2=0$.
+  The values agree at zero, so $p=u$ throughout the period.
+  Theorem~\ref{thm:ring-ground-limit} now applies.
+\end{proof}
+
 For example, take $u(x)=A(1+a\cos(2\pi x))$ with $0<a<1$, where $A$ normalizes
 the orbital. Dividing $u''$ by $u$ gives
 \[

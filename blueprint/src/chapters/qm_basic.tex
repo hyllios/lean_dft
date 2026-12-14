@@ -364,6 +364,40 @@ expectation values are defined for possibly unbounded operators $T\colon \mathca
   Since $\pi k/M\to0$, continuity of $\operatorname{sinc}$ gives the limit.
 \end{proof}
 
+% F2 one-particle limit approved 2026-12-14.
+\begin{theorem}[Ground energy and density on finer rings]\label{thm:ring-ground-limit}
+  \lean{QM.ManyBody.Torus.Ring.grid_ground_limit}\leanok
+  Let $V$ be a continuous real potential of period one and let $u$ be
+  a strictly positive, normalized, period-one $C^2$ solution of
+  $-u''+Vu=Eu$. On the $M$-site ring minimize
+  \[
+    \frac1M\sum_{j=0}^{M-1}
+    \left(M^2|f_{j+1}-f_j|^2+V(j/M)|f_j|^2\right),
+    \qquad \frac1M\sum_j |f_j|^2=1
+  \]
+  with cyclic indices. The minimum tends to $E$ and every sequence of
+  minimizing densities satisfies
+  $\max_j\big||f_j|^2-u(j/M)^2\big|\to0$.
+\end{theorem}
+\begin{proof}
+  \lean{QM.ManyBody.Torus.Ring.exists_gridGround, QM.ManyBody.Torus.Ring.grid_comparison,
+    QM.ManyBody.Torus.Ring.uniform_second_difference, QM.ManyBody.Torus.Ring.grid_mean_tendsto}\leanok
+  Compactness gives a minimizer. Write $w_j=u(j/M)$, $z_j=f_j/w_j$ and
+  $L_j=V(j/M)+M^2(2w_j-w_{j+1}-w_{j-1})/w_j$. Expanding the squares
+  and shifting cyclic indices gives the exact energy
+  \[
+    \frac1M\sum_j L_j |f_j|^2+
+      M\sum_j w_jw_{j+1}|z_{j+1}-z_j|^2 .
+  \]
+  Two applications of the mean value theorem and uniform continuity
+  of $u''$ give $L_j\to E$ uniformly, including at the closing edge.
+  The normalized sample has constant ratio, so the minimum lies between
+  $\min_j L_j$ and $\max_j L_j$. Hence the second sum with its factor
+  $M$ tends to zero for every minimizer. Since $\min u>0$, Cauchy--Schwarz
+  along the ring gives vanishing oscillation of $z$. Normalization and
+  $M^{-1}\sum_j w_j^2\to1$ then force $|z_j|\to1$ uniformly.
+\end{proof}
+
 \section{A particle on the unit ring with flux}
 
 \begin{theorem}[Ground energy and flux crossings]\label{thm:ring-flux-ground}

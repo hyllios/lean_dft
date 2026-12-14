@@ -7,7 +7,7 @@ Status: **D8–D10 and F5 complete. F2 partly proved.** Statements need approval
 - **D8 ✅ Ground-state DFT on the ring.** One-particle density inversion and potential uniqueness hold for unit-mass periodic H¹ densities bounded away from zero. The many-particle kinetic and external-potential form estimates are proved, and periodic Slater trial states realize every density with a finite-kinetic-energy square root and mass N. Interacting ground-state ensemble v-representability holds for positive densities under the D8b form bound. Spinless noninteracting ground ensembles determine a unique mean-zero potential.
 - **D9 ✅ Finite-temperature DFT on the ring.** For interacting spin-½ fermions the canonical Gibbs state uniquely minimizes the Helmholtz functional. Its densities are exactly the strictly positive periodic H¹ densities of mass N, with one representing potential modulo constants. [Density–potential correspondence](../../DFT/Continuum/Torus/Thermal/Correspondence.lean)
 - **D10 ✅ Free fermion shells on unit tori.** For any nonnegative integer cutoff, filling all Fourier modes through that cutoff gives a minimizing determinant. Its energy is the sum of the occupied kinetic eigenvalues and its density equals the particle number everywhere. [Filled-shell theorem](../../QM/ManyBody/Torus/FilledShell.lean)
-- **F2 🟡 Limits.** On an M-site ring of circumference one, the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed integer mode k as the mesh is refined. At fixed β > 0 the sum of all M Boltzmann weights also tends to the continuum heat trace. The thermodynamic limit and the HK and Kohn–Sham limits remain open. [Fixed-mode theorem](../../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Partition-function limit](../../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean)
+- **F2 🟡 Limits.** On an M-site ring of circumference one, the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed integer mode k as the mesh is refined. At fixed β > 0 the sum of all M Boltzmann weights also tends to the continuum heat trace. The [one-particle minimum and densities](#f2-continuous-potentials) converge for every continuous real period-one potential. The thermodynamic limit and the HK and Kohn–Sham limits remain open. [Fixed-mode theorem](../../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Partition-function limit](../../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean)
 - **F5 ✅ Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, the ground energy is `4π² minₘ (m − φ)²` and has period one. Between crossings the probability current is `−E₀′(φ)/(2π)`. At a half-integer flux the two minimizing plane waves have unit density and currents `−2π` and `2π`. [Ground energy and persistent current](../../QM/ManyBody/Torus/Ring/Flux.lean)
 
 ## Milestones and hypotheses
@@ -35,3 +35,81 @@ Status: **D8–D10 and F5 complete. F2 partly proved.** Statements need approval
 3. **D9c ✅ Thermal density–potential correspondence.** A second-order partition bound for bounded test potentials identifies the density at each thermal dual maximum. Every strictly positive periodic H¹ density of mass N has a unique mean-zero representing potential. Its Gibbs state attains the constrained minimum, and the negative potential gives the derivative along fixed-mass variations. These densities exhaust the two-sided differentiability domain. [Partition estimate](../../DFT/Continuum/Torus/Thermal/PartitionResponse.lean) · [Correspondence](../../DFT/Continuum/Torus/Thermal/Correspondence.lean) · [Derivative domain](../../DFT/Continuum/Torus/Thermal/Derivative.lean)
 
 **D10 · Square and cubic benchmarks.** At squared-radius cutoff one, the square has five particles and ground energy 16π², and the cube has seven particles and ground energy 24π². At partial filling the minimizing determinants occupy every mode below the cutoff and choose r of the g boundary modes, giving dimension C(g,r). Three particles on the square have ground energy 8π² and ground-space dimension six. [General theorem and benchmark values](../../QM/ManyBody/Torus/FilledShell.lean) · [Five square-torus modes](../../QM/ManyBody/Torus/Square/FilledShell.lean) · [Open-shell degeneracy](../../QM/ManyBody/Torus/OpenShell.lean)
+
+<a id="f2-one-particle-limit"></a>
+
+### F2 · One-particle energy and density ✅
+
+Approved and proved on 2026-12-14. The [Lean theorem](../../QM/ManyBody/Torus/Ring/GroundLimit.lean)
+and [blueprint proof](../../blueprint/src/chapters/qm_basic.tex#L368) use samples
+$V(j/M)$ of the continuous periodic potential and the cyclic nearest-neighbour
+difference with coefficient $M^2$. Normalize grid orbitals by
+$M^{-1}\sum_j|f_j|^2=1$. If a matrix eigensolver returns $q$ with
+$\sum_j|q_j|^2=1$, use $f=\sqrt M q$ and density $M|q_j|^2$.
+
+Assume $u$ is a strictly positive normalized periodic $C^2$ solution of
+$-u''+Vu=Eu$. The discrete minimum exists for every $M>0$ and tends to
+$E$. For any tolerance, one mesh threshold works for all complex minimizers
+and all grid sites in the comparison with $u(j/M)^2$.
+The [periodic inversion theorem](../../DFT/Continuum/Torus/GroundState/Inversion.lean)
+supplies examples from positive $C^2$ densities.
+
+The [finite comparison](../../QM/ManyBody/Torus/Ring/GridComparison.lean)
+bounds the energy error and the variation of the ratio $f_j/u(j/M)$
+by the largest local energy error. The [consistency and quadrature lemmas](../../QM/ManyBody/Torus/Ring/GridConsistency.lean)
+control that error and the mass of the sampled orbital.
+Convergence of the interacting functional remains open.
+
+**Numerical check.** Write $c(x)=\cos(2\pi x)$. The positive normalized
+orbital $u=(2+c)/\sqrt{9/2}$ solves the equation at energy $3$ for
+$V=3-4\pi^2c/(2+c)$. The following values come from direct matrix
+diagonalization. The density error is the largest absolute difference
+from $u^2$ over the grid sites.
+
+| Sites | Minimum energy | Maximum density error |
+|---:|---:|---:|
+| 8 | 2.7715904 | 3.836e-02 |
+| 16 | 2.9434461 | 9.372e-03 |
+| 32 | 2.9858958 | 2.330e-03 |
+| 64 | 2.9964761 | 5.818e-04 |
+| 128 | 2.9991192 | 1.454e-04 |
+| 256 | 2.9997798 | 3.635e-05 |
+
+<details>
+<summary>Reproduce the finite-ring calculation with NumPy</summary>
+
+```python
+import numpy as np
+
+for m in (8, 16, 32, 64, 128, 256):
+    c = np.cos(2 * np.pi * np.arange(m) / m)
+    u = (2 + c) / np.sqrt(4.5)
+    v = 3 - 4 * np.pi**2 * c / (2 + c)
+    d = np.eye(m) - np.roll(np.eye(m), 1, axis=1)
+    H = m**2 * d.T @ d + np.diag(v)
+    e, q = np.linalg.eigh(H)
+    rho = m * np.abs(q[:, 0])**2
+    print(m, f"{e[0]:.7f}", f"{np.max(np.abs(rho - u**2)):.3e}")
+```
+
+</details>
+
+<a id="f2-continuous-potentials"></a>
+
+### F2 · Every continuous periodic potential ✅
+
+Approved and proved on 2026-12-14. The [Lean theorem](../../DFT/Continuum/Torus/GroundState/ContinuousPotential.lean)
+and [blueprint proof](../../blueprint/src/chapters/ring_ground.tex#L44)
+require only a continuous real period-one potential. They supply the
+positive normalized periodic $C^2$ orbital and its energy. The discrete
+minimum exists on every nonempty grid and converges to that energy. One
+mesh threshold works for all sites and all complex minimizers in the
+density estimate.
+
+The [weak ground state](../../DFT/Continuum/Torus/GroundState/OrbitalPositivity.lean)
+has a continuous periodic representative $p$. Testing the weak equation
+with the constant function gives zero mean for $(V-E)p$. Its primitive is
+therefore periodic. Subtract the mean of this primitive and integrate once
+more, starting at $p(0)$. The resulting classical solution agrees with $p$
+because their difference has zero derivative in $L^2$ and vanishes at zero.
+This supplies the orbital required by the [grid comparison theorem](../../QM/ManyBody/Torus/Ring/GroundLimit.lean).

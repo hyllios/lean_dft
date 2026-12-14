@@ -363,7 +363,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-497 modules, 119134 lines.
+500 modules, 119614 lines.
 
 ### `QM/`
 
@@ -929,6 +929,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.GaugeKinetic` | 129 | Weak spatial derivatives under a change of vector potential |
 | `QM.ManyBody.Torus.Ring.GaugeSobolev` | 194 | Spatial regularity under multiplication by one-particle ring fields |
 | `QM.ManyBody.Torus.Ring.GaugeTime` | 156 | Time differentiation of the periodic gauge phase |
+| `QM.ManyBody.Torus.Ring.GridComparison` | 162 | Comparison with a positive orbital on a finite ring |
+| `QM.ManyBody.Torus.Ring.GridConsistency` | 121 | Uniform consistency and quadrature for the unit ring |
+| `QM.ManyBody.Torus.Ring.GroundLimit` | 197 | Continuum limit of the one-particle ring ground state |
 | `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 125 | Continuum limit of the free-ring partition function |
 | `QM.ManyBody.Torus.Ring.MagneticForm` | 101 | Magnetic kinetic form on the unit ring |
 | `QM.ManyBody.Torus.Ring.OrbitalProducts` | 111 | Products of one-particle orbitals on the ring |
@@ -1044,7 +1047,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-598 modules, 120491 lines.
+599 modules, 120715 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1336,6 +1339,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Torus.GroundState.CellFilling` | 183 | Real and imaginary components on the period cell |
+| `DFT.Continuum.Torus.GroundState.ContinuousPotential` | 224 | Continuous potentials on the unit ring |
 | `DFT.Continuum.Torus.GroundState.DensityFormLimit` | 89 | Limits of periodic distributional potential energies |
 | `DFT.Continuum.Torus.GroundState.DifferenceQuotient` | 128 | Periodic Sobolev regularity from translation estimates |
 | `DFT.Continuum.Torus.GroundState.DualAttainment` | 162 | Dual attainment for the many-particle ground-state energy on the ring |
@@ -1934,4 +1938,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 273379 lines of Lean.
+Total: 274083 lines of Lean.

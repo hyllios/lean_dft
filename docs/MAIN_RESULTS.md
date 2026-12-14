@@ -159,6 +159,8 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.General.hk_of_ucp` | [DFT/Continuum/General/HK.lean](../DFT/Continuum/General/HK.lean) |
 | `DFT.Continuum.General.subgrad_unique` | [DFT/Continuum/General/Lieb.lean](../DFT/Continuum/General/Lieb.lean) |
 | `DFT.Continuum.Torus.GroundState.density_inversion` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
+| `DFT.Continuum.Torus.GroundState.exists_classical_periodic_ground_orbital` | [DFT/Continuum/Torus/GroundState/ContinuousPotential.lean](../DFT/Continuum/Torus/GroundState/ContinuousPotential.lean) |
+| `DFT.Continuum.Torus.GroundState.continuous_potential_grid_limit` | [DFT/Continuum/Torus/GroundState/ContinuousPotential.lean](../DFT/Continuum/Torus/GroundState/ContinuousPotential.lean) |
 | `DFT.Continuum.Torus.GroundState.potential_eq_of_ground_density` | [DFT/Continuum/Torus/GroundState/Inversion.lean](../DFT/Continuum/Torus/GroundState/Inversion.lean) |
 | `DFT.Continuum.Torus.GroundState.periodic_dual_form_bound` | [DFT/Continuum/Torus/GroundState/DualForm.lean](../DFT/Continuum/Torus/GroundState/DualForm.lean) |
 | `DFT.Continuum.Torus.GroundState.sobolevPotential_apply` | [DFT/Continuum/Torus/GroundState/SobolevInversion.lean](../DFT/Continuum/Torus/GroundState/SobolevInversion.lean) |
@@ -866,6 +868,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.Torus.Thermal.RingSpectrum.derivative_at_gibbs_density` | [DFT/Continuum/Torus/Thermal/Correspondence.lean](../DFT/Continuum/Torus/Thermal/Correspondence.lean) |
 | `DFT.Continuum.Torus.Thermal.thermal_lieb_derivative` | [DFT/Continuum/Torus/Thermal/Derivative.lean](../DFT/Continuum/Torus/Thermal/Derivative.lean) |
 | `DFT.Continuum.Torus.Thermal.thermal_differentiable_iff` | [DFT/Continuum/Torus/Thermal/Derivative.lean](../DFT/Continuum/Torus/Thermal/Derivative.lean) |
+| `QM.ManyBody.Torus.Ring.grid_ground_limit` | [QM/ManyBody/Torus/Ring/GroundLimit.lean](../QM/ManyBody/Torus/Ring/GroundLimit.lean) |
 | `QM.ManyBody.Torus.Ring.tendsto_discreteHeatTrace` | [QM/ManyBody/Torus/Ring/HeatTraceLimit.lean](../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean) |
 | `QM.ManyBody.Torus.FilledShell.groundEnergy` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |
 | `QM.ManyBody.Torus.FilledShell.shell_density` | [QM/ManyBody/Torus/FilledShell.lean](../QM/ManyBody/Torus/FilledShell.lean) |

@@ -408,6 +408,9 @@ import QM.ManyBody.Torus.Ring.GaugeDomain
 import QM.ManyBody.Torus.Ring.GaugeKinetic
 import QM.ManyBody.Torus.Ring.GaugeSobolev
 import QM.ManyBody.Torus.Ring.GaugeTime
+import QM.ManyBody.Torus.Ring.GridComparison
+import QM.ManyBody.Torus.Ring.GridConsistency
+import QM.ManyBody.Torus.Ring.GroundLimit
 import QM.ManyBody.Torus.Ring.HeatTraceLimit
 import QM.ManyBody.Torus.Ring.MagneticForm
 import QM.ManyBody.Torus.Ring.OrbitalProducts
