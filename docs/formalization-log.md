@@ -1253,7 +1253,7 @@ Moved from `docs/ROADMAP.md` on 2026-12-04.
 
 - **2026-12-10. M7, coupled metallic wires.** For identical wires with transverse cutoff $b$, the mode shift is absolutely integrable for $D>b$. The leading energy per unit length is $-\hbar A/(16\pi D^2[\log(D/b)]^{3/2})$. The proof evaluates the radial moment of $K_0^2$ and bounds the rescaled integrand by a single exponential at every separation. [Wire energy](../QM/Dispersion/MetallicWire.lean) · [Macdonald function](../ForMathlib/Analysis/SpecialFunctions/MacdonaldZero.lean)
 
-- **2026-12-10. M7 complete.** For two identical neutral sheets with logarithmic growth of their Dirac velocity, the screened energy integral converges absolutely for every positive separation. Its leading energy per area is $-\hbar g^2/[32\pi\kappa D^3\log(D/D_0)]$, where $\kappa$ is the assumed infrared velocity slope. [Graphene theorem](../QM/Dispersion/GrapheneReflection.lean) · [Dobson benchmarks](ROADMAP.md#m7-dobson)
+- **2026-12-10. M7 complete.** For two identical neutral sheets with logarithmic growth of their Dirac velocity, the screened energy integral converges absolutely for every positive separation. Its leading energy per area is $-\hbar g^2/[32\pi\kappa D^3\log(D/D_0)]$, where $\kappa$ is the assumed infrared velocity slope. [Graphene theorem](../QM/Dispersion/GrapheneReflection.lean) · [Dobson benchmarks](dispersion-benchmarks.md#m7-dobson)
 
 - **2026-12-10. F1, screened momentum shells.** Lean evaluates the normalized convolution of two sphere-area measures against a displaced Yukawa kernel, including equal radii and coincident centres. The axial substitution in squared transverse radius also checks. The blueprint derives the full occupation integral and its mass bound. Lifting the slice substitution to a three-dimensional measure identity remains open in Lean. [Shell theorems](../QM/ManyBody/YukawaShell.lean) · [Vertex proof](../blueprint/src/chapters/exchange_gradient.tex#L37)
 
@@ -1346,7 +1346,7 @@ test. Its squared norm gives the rational upper bound
 $C_6\le16102466193941/2477527557792$ for the physical reduced resolvent.
 Together with the variational lower bound this proves $6.49<C_6<6.50$.
 The two-sided seventh-order singlet energy estimate remains open.
-[Coefficient proof](../QM/Dispersion/Channels/LondonFluxWeak.lean) · [Stronger benchmark](ROADMAP.md)
+[Coefficient proof](../QM/Dispersion/Channels/LondonFluxWeak.lean) · [Seventh-order estimate](../QM/Dispersion/Channels/Response/SingletRate.lean)
 
 ### 2026-12-11 · Seventh-order singlet London law
 
@@ -1356,7 +1356,7 @@ constructs a localized response trial at each separation, controls the exchange
 of the two assignments by their orbital tails, and applies the complementary
 spectral gap to the squared molecular residual. Together with the physical
 coefficient enclosure this completes the sharper M6 benchmark.
-[Singlet theorem](../QM/Dispersion/Channels/Response/SingletRate.lean) · [Roadmap](ROADMAP.md)
+[Singlet theorem](../QM/Dispersion/Channels/Response/SingletRate.lean) · [Coefficient enclosure](../QM/Dispersion/Channels/LondonFluxWeak.lean)
 
 ### 2026-12-11 · M5 equilibrium of H₂⁺
 
