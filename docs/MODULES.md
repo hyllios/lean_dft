@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-182 modules, 33426 lines.
+184 modules, 33754 lines.
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -207,8 +207,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Sobolev.DenseCore` | 88 | Hilbert-valued Sobolev embedding on a dense form core in three dimensions |
 | `ForMathlib.Analysis.Sobolev.Dilation` | 100 | Dilations of square-integrable functions and their weak derivatives |
 | `ForMathlib.Analysis.Sobolev.FirstDerivatives` | 64 | First-order Sobolev membership from the distributional derivatives |
+| `ForMathlib.Analysis.Sobolev.PositiveBarrier` | 130 | Strict positivity for a weak differential inequality |
 | `ForMathlib.Analysis.Sobolev.Translation` | 203 | Weak directional derivatives and translations in L² |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
+| `ForMathlib.Analysis.Sobolev.WeakMinimum` | 198 | Interior minima for weak Laplacian inequalities |
 | `ForMathlib.Analysis.Sobolev.WeakRn` | 711 | Weak solutions of `(-½Δ + λ) u = f` on `ℝⁿ` (K3.3, abstract part) |
 
 ### `ForMathlib/Analysis/SpecialFunctions/`
@@ -361,7 +363,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-495 modules, 117427 lines.
+495 modules, 117428 lines.
 
 ### `QM/`
 
@@ -971,7 +973,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.Ess` | 350 | The lower HVZ inclusion and existence of molecular ground states (F1, H5) |
 | `QM.Schrodinger.HVZ.Exchange` | 148 | Electron exchange for the molecular Hamiltonian |
 | `QM.Schrodinger.HVZ.FermionicBinding` | 241 | Zhislin binding and ground states in the fermionic sector |
-| `QM.Schrodinger.HVZ.FermionicCompact` | 150 | Compactly supported fermionic approximate eigenvectors |
+| `QM.Schrodinger.HVZ.FermionicCompact` | 151 | Compactly supported fermionic approximate eigenvectors |
 | `QM.Schrodinger.HVZ.FermionicCore` | 126 | Antisymmetric Schwartz functions in the molecular operator domain |
 | `QM.Schrodinger.HVZ.FermionicEnergy` | 154 | Variational energy in the spinless fermionic sector |
 | `QM.Schrodinger.HVZ.FermionicFiber` | 74 | Removing one electron in the fermionic quadratic form |
@@ -1035,7 +1037,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-591 modules, 119133 lines.
+594 modules, 119579 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1051,8 +1053,11 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Coulomb.FixedDensityCompact` | 263 | Compactness for molecular pure states with a prescribed density |
 | `DFT.Continuum.Coulomb.FormGroundDensity` | 143 | The pure-state molecular ground-density equality on H¹ |
 | `DFT.Continuum.Coulomb.GroundDensity` | 213 | Molecular constrained search at a bound fermionic ground density |
+| `DFT.Continuum.Coulomb.GroundModulus` | 239 | Taking the modulus of an unrestricted molecular ground state |
+| `DFT.Continuum.Coulomb.GroundPositivity` | 140 | Wilson reconstruction for unrestricted molecular ground states |
 | `DFT.Continuum.Coulomb.LiebDuality` | 209 | Molecular ensemble Lieb duality |
-| `DFT.Continuum.Coulomb.OneElectron` | 226 | Wilson reconstruction for bound one-electron molecules |
+| `DFT.Continuum.Coulomb.NuclearDensity` | 81 | Positivity of the density at a nucleus |
+| `DFT.Continuum.Coulomb.OneElectron` | 212 | Wilson reconstruction for bound one-electron molecules |
 | `DFT.Continuum.Coulomb.PhysicalPotential` | 192 | Physical potentials on the molecular form domain |
 | `DFT.Continuum.Coulomb.Wilson` | 357 | Wilson's argument: the potential from a Coulombic density |
 
@@ -1918,4 +1923,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 269986 lines of Lean.
+Total: 270761 lines of Lean.

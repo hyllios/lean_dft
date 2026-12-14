@@ -121,6 +121,13 @@ The declarations listed here are the main results of the repository. The [contri
 
 | Declaration | Source file |
 |---|---|
+| `ForMathlib.exists_laplacian_contact` | [ForMathlib/Analysis/Sobolev/WeakMinimum.lean](../ForMathlib/Analysis/Sobolev/WeakMinimum.lean) |
+| `ForMathlib.positive_of_weak_laplacian_le` | [ForMathlib/Analysis/Sobolev/PositiveBarrier.lean](../ForMathlib/Analysis/Sobolev/PositiveBarrier.lean) |
+| `DFT.Continuum.Coulomb.ground_modulus` | [DFT/Continuum/Coulomb/GroundModulus.lean](../DFT/Continuum/Coulomb/GroundModulus.lean) |
+| `DFT.Continuum.Coulomb.unrestricted_ground_density` | [DFT/Continuum/Coulomb/GroundPositivity.lean](../DFT/Continuum/Coulomb/GroundPositivity.lean) |
+| `DFT.Continuum.Coulomb.exists_coulombic_ground_density` | [DFT/Continuum/Coulomb/GroundPositivity.lean](../DFT/Continuum/Coulomb/GroundPositivity.lean) |
+| `DFT.Continuum.Coulomb.oneDensity_pos_iff` | [DFT/Continuum/Coulomb/NuclearDensity.lean](../DFT/Continuum/Coulomb/NuclearDensity.lean) |
+| `DFT.Continuum.Coulomb.isCoulombicDensity_iff` | [DFT/Continuum/Coulomb/NuclearDensity.lean](../DFT/Continuum/Coulomb/NuclearDensity.lean) |
 | `DFT.Continuum.Coulomb.oneElectron_ground_density` | [DFT/Continuum/Coulomb/OneElectron.lean](../DFT/Continuum/Coulomb/OneElectron.lean) |
 | `DFT.Continuum.Coulomb.nuclear_density_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
 | `DFT.Continuum.Coulomb.fermionic_ground_state_nuclear_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |

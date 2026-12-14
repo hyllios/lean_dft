@@ -114,8 +114,10 @@ import ForMathlib.Analysis.Sobolev.CubeTrace
 import ForMathlib.Analysis.Sobolev.DenseCore
 import ForMathlib.Analysis.Sobolev.Dilation
 import ForMathlib.Analysis.Sobolev.FirstDerivatives
+import ForMathlib.Analysis.Sobolev.PositiveBarrier
 import ForMathlib.Analysis.Sobolev.Translation
 import ForMathlib.Analysis.Sobolev.Weak
+import ForMathlib.Analysis.Sobolev.WeakMinimum
 import ForMathlib.Analysis.Sobolev.WeakRn
 import ForMathlib.Analysis.SpecialFunctions.Boltzmann
 import ForMathlib.Analysis.SpecialFunctions.BoltzmannPerturbation

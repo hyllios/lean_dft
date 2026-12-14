@@ -1453,6 +1453,35 @@ A single-logarithm upper bound for the quarter-spin threshold remains open.
 [Temperature estimates](../QM/ManyBody/Lattice/Order/Blocks/Thermal.lean) ·
 [Limits](../QM/ManyBody/Lattice/Order/Blocks/Activation.lean)
 
+### 2026-12-14 · F4 conditional Wilson reconstruction
+
+For a continuous wavefunction with square-integrable slices at $r$, the
+density is positive there exactly when some configuration with an electron
+at $r$ has nonzero amplitude. For a normalized molecular eigenstate,
+Steiner regularity supplies the slices and the other Wilson hypotheses.
+Reconstruction therefore reduces to finding one such configuration per
+nucleus. The one-electron proof now uses the same criterion.
+[Density and reconstruction](../DFT/Continuum/Coulomb/NuclearDensity.lean) ·
+[One-electron application](../DFT/Continuum/Coulomb/OneElectron.lean)
+
+### 2026-12-14 · F4 unrestricted interacting ground states
+
+The [modulus of a ground eigenfunction](../DFT/Continuum/Coulomb/GroundModulus.lean)
+is again a ground eigenfunction of the full spatial Hamiltonian. The kinetic
+form decreases under the modulus, and the potential energy stays fixed.
+The resolvent below the spectrum puts the modulus in the operator domain.
+Removing the Coulomb singularities with the cut-off Jastrow factor gives
+a nonnegative $C^1$ function satisfying a weak Laplacian inequality.
+[Comparison at a minimum](../ForMathlib/Analysis/Sobolev/WeakMinimum.lean)
+with a [Gaussian barrier](../ForMathlib/Analysis/Sobolev/PositiveBarrier.lean)
+propagates positivity from one point to every configuration.
+
+The [resulting density](../DFT/Continuum/Coulomb/GroundPositivity.lean)
+is positive everywhere, so Wilson recovers the molecular potential.
+For distinct nuclei of positive charge, $\sum_k Z_k>N-1$ suffices for
+existence. Taking the modulus loses antisymmetry, leaving nuclear
+positivity for fermionic ground states open.
+
 ### 2026-12-14 · N1 convergence of undamped Roothaan iteration
 
 The [even–odd accumulation set](../QM/ManyBody/SCF/RoothaanConvergence.lean)

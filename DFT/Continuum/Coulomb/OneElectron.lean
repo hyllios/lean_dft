@@ -3,10 +3,8 @@ Copyright (c) 2026 lean_dft contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Codex
 -/
-import DFT.Continuum.Coulomb.Wilson
-import QM.Schrodinger.Kato.Steiner
+import DFT.Continuum.Coulomb.NuclearDensity
 import QM.Schrodinger.HVZ.FermionicFormBound
-import ForMathlib.Analysis.BesselBootstrap
 
 /-!
 # Wilson reconstruction for bound one-electron molecules
@@ -204,23 +202,11 @@ theorem oneElectron_ground_density [NeZero K] (hR : Function.Injective R)
     (hp : (Q).hamiltonianOperator.closure p = (E₀ : ℂ) • (p : H)) (hn : ‖(p : H)‖ = 1) :
     ∃ u : Space 3 → ℂ, Continuous u ∧ (p.val : Space 3 → ℂ) =ᵐ[volume] u ∧
       IsCoulombicDensity (oneDensity (N := 1) u) 1 R Z := by
-  obtain ⟨u, hu, hae, _, hdiff, hmass, hcusp⟩ :=
-    (Q).steiner_density R Z (by decide) rfl rfl hR p.property hp
+  obtain ⟨u, hu, hae, _⟩ :=
+    (Q).steiner_cusp R Z (by decide) rfl rfl hR p.property hp
   have hpos := ground_orbital_pos R Z hZ he p hp hn hu hae
-  obtain ⟨v, hv, hav, _, hslice, _⟩ := (Q).steiner_cusp R Z (by decide) rfl rfl hR p.property hp
-  have huv := Measure.eq_of_ae_eq (hae.symm.trans hav) hu hv
-  subst v
-  have hunit : ∫ r, oneDensity (N := 1) u r = 1 := by
-    simpa [← norm_sq_eq_integral, hn] using hmass
-  refine ⟨u, hu, hae, hR, hZ, fun r => Finset.sum_nonneg fun i _ =>
-    integral_nonneg fun _ => sq_nonneg _, integrable_of_integral_eq_one hunit,
-    by simpa using hunit, fun r hr => hdiff r fun k hk => hr ⟨k, hk.symm⟩, ?_, hcusp⟩
+  refine ⟨u, hu, hae, (isCoulombicDensity_iff R Z (by decide) hR hZ p hp hn hu hae).mpr ?_⟩
   intro k
-  rw [oneDensity, Fin.sum_univ_one]
-  rw [integral_pos_iff_support_of_nonneg (fun _ => sq_nonneg _) (hslice 0 (R k))]
-  have hh : Function.support (fun y : OtherSpace (0 : Fin 1) => ‖u (embedPos 0 (R k) y)‖ ^ 2) = Set.univ :=
-    Set.eq_univ_of_forall fun y => (pow_pos (hpos _) 2).ne'
-  rw [hh]
-  exact Measure.measure_univ_pos.mpr (NeZero.ne _)
+  exact ⟨0, embedPos 0 (R k) 0, pos_embedPos_self 0 _ _, norm_pos_iff.mp (hpos _)⟩
 
 end DFT.Continuum.Coulomb

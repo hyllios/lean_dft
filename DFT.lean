@@ -8,7 +8,10 @@ import DFT.Continuum.Coulomb.FiniteEnsemble
 import DFT.Continuum.Coulomb.FixedDensityCompact
 import DFT.Continuum.Coulomb.FormGroundDensity
 import DFT.Continuum.Coulomb.GroundDensity
+import DFT.Continuum.Coulomb.GroundModulus
+import DFT.Continuum.Coulomb.GroundPositivity
 import DFT.Continuum.Coulomb.LiebDuality
+import DFT.Continuum.Coulomb.NuclearDensity
 import DFT.Continuum.Coulomb.OneElectron
 import DFT.Continuum.Coulomb.PhysicalPotential
 import DFT.Continuum.Coulomb.Wilson
