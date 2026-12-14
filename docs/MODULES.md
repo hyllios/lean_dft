@@ -363,7 +363,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-495 modules, 117428 lines.
+497 modules, 119134 lines.
 
 ### `QM/`
 
@@ -506,7 +506,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.BornOppenheimer` | 466 | Coupled Born–Oppenheimer dynamics on a finite nuclear lattice |
 | `QM.Finite.BosonicCovariance` | 98 | Static Matsubara covariance of a conserved observable |
 | `QM.Finite.BosonicSum` | 194 | Bosonic Matsubara inversion with static transitions |
-| `QM.Finite.ConicalIntersection` | 140 | A real two-level conical intersection |
+| `QM.Finite.ConicalIntersection` | 918 | Conical intersections and repeated eigenvalues |
 | `QM.Finite.DegenerateGroundEnergy` | 247 | Lowest energy near a degenerate ground space |
 | `QM.Finite.DegeneratePerturbation` | 267 | Degenerate ground states in thermal perturbation theory |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
@@ -522,7 +522,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.HeatSampling` | 317 | Sampling a bounded observable without bias |
 | `QM.Finite.HeatTrace` | 315 | Interpolation for mixed heat traces |
 | `QM.Finite.HeatWeights` | 197 | Weighted comparison of equilibrium states |
-| `QM.Finite.HellmannFeynman` | 88 | Hellmann–Feynman derivatives for isolated eigenvalues |
+| `QM.Finite.HellmannFeynman` | 332 | Hellmann–Feynman derivatives for isolated eigenvalues |
 | `QM.Finite.ImaginaryResponse` | 234 | Zero-temperature fluctuation–dissipation in imaginary frequency |
 | `QM.Finite.KMS` | 163 | The KMS condition |
 | `QM.Finite.Kramers` | 108 | Kramers degeneracy |
@@ -562,6 +562,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.Finite.Topology.Degeneracy` | 395 | A finite cover of the degeneracy set |
 | `QM.Finite.Topology.DiscreteBerryPhase` | 63 | Discrete Berry phase on a periodic chain |
 | `QM.Finite.Topology.LatticeChern` | 126 | Lattice Chern number on a finite periodic grid |
 | `QM.Finite.Topology.SSH` | 222 | Berry phase of the Su–Schrieffer–Heeger chain |
@@ -1004,7 +1005,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.SchwartzCore` | 85 | Molecular ground energy on the Schwartz core |
 | `QM.Schrodinger.HVZ.Split` | 229 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
 | `QM.Schrodinger.HVZ.Upper` | 530 | The HVZ theorem, upper inclusion (F2) |
-| `QM.Schrodinger.HVZ.Virial` | 418 | Atomic virial theorem by finite dilations |
+| `QM.Schrodinger.HVZ.Virial` | 526 | Virial identities by finite dilations |
 | `QM.Schrodinger.HVZ.WavePackets` | 592 | Compact approximate eigenvectors and escaping electron wave packets |
 | `QM.Schrodinger.HVZ.Zhislin` | 387 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.HVZ.ZhislinTrial` | 766 | Separated-electron trial functions for Zhislin’s inequality |
@@ -1026,6 +1027,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Kato.Steiner` | 134 | Steiner's density cusp for eigenfunctions (K6.1) |
 | `QM.Schrodinger.Kato.Theorem` | 105 | Kato's theorem for molecular eigenfunctions (K5) |
 
+### `QM/Schrodinger/Perturbation/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Perturbation.Ground` | 181 | First-order perturbation of a simple bound ground energy |
+
 ### `QM/Spin/`
 
 | Module | Lines | Content |
@@ -1037,13 +1044,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-594 modules, 119579 lines.
+598 modules, 120491 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `DFT.Continuum.Coulomb.ConstrainedSearch` | 193 | Attainment and lower semicontinuity of the molecular pure-state constrained search |
+| `DFT.Continuum.Coulomb.CoulombField` | 201 | Differentiating the Coulomb potential of a density |
 | `DFT.Continuum.Coulomb.CountableEnsemble` | 101 | Finite approximation of countable molecular ensembles |
 | `DFT.Continuum.Coulomb.DensityPairing` | 79 | The nuclear potential energy as a density pairing |
 | `DFT.Continuum.Coulomb.EnsembleCompactness` | 194 | Finite-dimensional approximation for bounded-energy molecular ensembles |
@@ -1056,6 +1064,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Coulomb.GroundModulus` | 239 | Taking the modulus of an unrestricted molecular ground state |
 | `DFT.Continuum.Coulomb.GroundPositivity` | 140 | Wilson reconstruction for unrestricted molecular ground states |
 | `DFT.Continuum.Coulomb.LiebDuality` | 209 | Molecular ensemble Lieb duality |
+| `DFT.Continuum.Coulomb.MolecularForce` | 190 | Hellmann–Feynman forces for bound fermionic molecules |
+| `DFT.Continuum.Coulomb.MolecularVariation` | 260 | Form bounds for moving molecular nuclei |
+| `DFT.Continuum.Coulomb.MolecularVirial` | 261 | The molecular virial theorem |
 | `DFT.Continuum.Coulomb.NuclearDensity` | 81 | Positivity of the density at a nucleus |
 | `DFT.Continuum.Coulomb.OneElectron` | 212 | Wilson reconstruction for bound one-electron molecules |
 | `DFT.Continuum.Coulomb.PhysicalPotential` | 192 | Physical potentials on the molecular form domain |
@@ -1923,4 +1934,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 270761 lines of Lean.
+Total: 273379 lines of Lean.

@@ -131,6 +131,11 @@ The declarations listed here are the main results of the repository. The [contri
 | `DFT.Continuum.Coulomb.oneElectron_ground_density` | [DFT/Continuum/Coulomb/OneElectron.lean](../DFT/Continuum/Coulomb/OneElectron.lean) |
 | `DFT.Continuum.Coulomb.nuclear_density_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
 | `DFT.Continuum.Coulomb.fermionic_ground_state_nuclear_pairing` | [DFT/Continuum/Coulomb/DensityPairing.lean](../DFT/Continuum/Coulomb/DensityPairing.lean) |
+| `DFT.Continuum.Coulomb.fermionicEnergy_derivative` | [DFT/Continuum/Coulomb/MolecularForce.lean](../DFT/Continuum/Coulomb/MolecularForce.lean) |
+| `DFT.Continuum.Coulomb.molecular_force` | [DFT/Continuum/Coulomb/MolecularForce.lean](../DFT/Continuum/Coulomb/MolecularForce.lean) |
+| `DFT.Continuum.Coulomb.molecular_virial` | [DFT/Continuum/Coulomb/MolecularVirial.lean](../DFT/Continuum/Coulomb/MolecularVirial.lean) |
+| `DFT.Continuum.Coulomb.fermionic_ground_virial` | [DFT/Continuum/Coulomb/MolecularVirial.lean](../DFT/Continuum/Coulomb/MolecularVirial.lean) |
+| `DFT.Continuum.Coulomb.equilibrium_virial` | [DFT/Continuum/Coulomb/MolecularVirial.lean](../DFT/Continuum/Coulomb/MolecularVirial.lean) |
 | `DFT.Continuum.Coulomb.molecularTrialEnergy_nuclear` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
 | `DFT.Continuum.Coulomb.MolecularTrial.ground_density_eq` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
 | `DFT.Continuum.Coulomb.fermionic_ground_density_lieb` | [DFT/Continuum/Coulomb/GroundDensity.lean](../DFT/Continuum/Coulomb/GroundDensity.lean) |
@@ -359,6 +364,7 @@ The declarations listed here are the main results of the repository. The [contri
 |---|---|
 | `QM.Finite.exists_local_eigenvector_of_gap` | [QM/Finite/HellmannFeynman.lean](../QM/Finite/HellmannFeynman.lean) |
 | `QM.Finite.hellmann_feynman_of_gap` | [QM/Finite/HellmannFeynman.lean](../QM/Finite/HellmannFeynman.lean) |
+| `QM.Finite.analytic_eigenpair_of_simple` | [QM/Finite/HellmannFeynman.lean](../QM/Finite/HellmannFeynman.lean) |
 | `QM.Finite.kramers_even_finrank` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.twoLevel_spectrum` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
 | `QM.Finite.Galerkin.ritz_interlacing` | [QM/Finite/Galerkin/Ritz.lean](../QM/Finite/Galerkin/Ritz.lean) |
@@ -367,6 +373,18 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Finite.Galerkin.kato_temple` | [QM/Finite/Galerkin/Residual.lean](../QM/Finite/Galerkin/Residual.lean) |
 | `QM.Finite.twoLevel_crossing_iff` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
 | `QM.Finite.twoLevel_eigenvector_sign` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isClosed_repeated_eigenvalue` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.double_eigenvalue_equations` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isolated_double_eigenvalue` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.double_eigenvalue_graph` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.hermitian_double_eigenvalue_equations` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isolated_hermitian_double_eigenvalue` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.hermitian_double_eigenvalue_graph` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.twoLevel_transverse_sign` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.isolated_degeneracy` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.localized_crossing_equations` | [QM/Finite/ConicalIntersection.lean](../QM/Finite/ConicalIntersection.lean) |
+| `QM.Finite.RegularEquationsAt.chart` | [QM/Finite/Topology/Degeneracy.lean](../QM/Finite/Topology/Degeneracy.lean) |
+| `QM.Finite.finite_degeneracy_cover` | [QM/Finite/Topology/Degeneracy.lean](../QM/Finite/Topology/Degeneracy.lean) |
 | `QM.Finite.spinTimeReversal_sq` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.kramers_odd_spins` | [QM/Finite/Kramers.lean](../QM/Finite/Kramers.lean) |
 | `QM.Finite.mul_blochMatrix` | [QM/Finite/Bands/Bloch.lean](../QM/Finite/Bands/Bloch.lean) |
@@ -864,6 +882,7 @@ The declarations listed here are the main results of the repository. The [contri
 | `QM.Schrodinger.HVZ.coulomb_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
 | `QM.Schrodinger.HVZ.atomic_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
 | `QM.Schrodinger.HVZ.fermionic_atomic_virial` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
+| `QM.Schrodinger.HVZ.molecular_dilation_limit` | [QM/Schrodinger/HVZ/Virial.lean](../QM/Schrodinger/HVZ/Virial.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIon_trial_closed_energy` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIon_binding` | [QM/Schrodinger/HVZ/HydrogenIon.lean](../QM/Schrodinger/HVZ/HydrogenIon.lean) |
 | `QM.Schrodinger.HVZ.hydrogenIonEnergy_continuous` | [QM/Schrodinger/HVZ/HydrogenIonCurve.lean](../QM/Schrodinger/HVZ/HydrogenIonCurve.lean) |

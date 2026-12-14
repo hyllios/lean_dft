@@ -1497,6 +1497,130 @@ a [positive semidefinite interaction](../QM/ManyBody/SCF/RoothaanCycle.lean)
 can alternate two disjoint occupied pairs forever. The general proof under
 a uniform gap alone remains open.
 
+### 2026-12-14 · M3 analytic eigenpairs and energy derivatives
+
+For a finite-dimensional analytic self-adjoint family, start with a single
+simple eigenvalue and a unit eigenvector $u$. Fixing the overlap with $u$
+at one makes the derivative of the eigenpair equations invertible. The
+analytic inverse function theorem supplies a local branch. The derivative
+stays injective for nearby trial energies, giving a uniform local gap and
+persistence of simplicity. After normalization, differentiating the
+eigenvalue equation gives the Hellmann–Feynman formula in every parameter
+direction. The continuum force theorem for moving Coulomb nuclei remains open.
+[Analytic eigenpair proof](../QM/Finite/HellmannFeynman.lean)
+
+### 2026-12-14 · M2 real double crossings in finite dimensions
+
+The [crossing proof](../QM/Finite/ConicalIntersection.lean) gives closedness
+of the repeated-eigenvalue set for real symmetric and complex Hermitian
+operators by projecting out a pair of orthonormal eigenvectors.
+
+For an analytic real symmetric family, fix an orthonormal basis $u,w$ of
+the double eigenspace. Solve $Ha=ra+cw$ with overlaps $(1,0)$ and
+$Hb=sb+du$ with overlaps $(0,1)$. In a fixed energy window the crossing
+equations are exactly $r-s=c=0$. Their derivatives are the diagonal
+difference and off-diagonal entry of the perturbation on the eigenspace.
+Independence in two controls gives isolation for two parameters and an
+analytic graph over any remaining parameters. The other levels can couple
+to both crossing states. For instance, the family
+$H(x,y)=\left(\begin{smallmatrix}x&y&x\\y&0&y\\x&y&1\end{smallmatrix}\right)$
+has derivative pair $(v_1,v_2)$ at the origin for the double eigenvalue zero.
+As a check, applying the graph theorem to $H(p+z)$ for $p,z\in\mathbb R^2$
+recovers $z=-p$ locally. Indeed $H(p-p)=H(0)$ and the graph is unique.
+
+### 2026-12-14 · M2 Hermitian double crossings
+
+The [real and complex proofs](../QM/Finite/ConicalIntersection.lean)
+now share the same constrained equations. Allow the trial energy and
+coupling to be complex in the inverse function theorem. Since $a\perp w$,
+$\langle a,Ha\rangle=r\|a\|^2$ forces $r$ to be real, and likewise for $s$.
+The diagonal difference and the two real components of $c$ give three
+crossing equations. Under independence of their derivatives in three
+controls, the crossing is isolated in those controls and depends
+analytically on any remaining parameters.
+
+For a check, replace the upper and lower off-diagonal entries $y$ in
+the first two rows and columns of the previous example by $y-iz$ and
+$y+iz$ respectively. The derivative becomes $(v_1,v_2+iv_3)$ at zero.
+Lean verified isolation and recovered the local graph $q=-p$ for
+$H(p+q)$ with $p,q\in\mathbb R\times\mathbb C$.
+
+### 2026-12-14 · M2 finite cover and transverse crossings
+
+The [global cover](../QM/Finite/Topology/Degeneracy.lean) uses a finite
+net on the unit sphere. Choose a net vector $v$ with nonzero overlap
+with a given eigenspace. Adding the rank-one projector onto $v$ intersects
+that eigenspace with $v^\perp$ at the same energy. Each step reduces
+multiplicity by one, so a fixed finite list of translations suffices to
+reach an exact double from every higher multiplicity.
+
+For each translation, use the same net to select a small ball meeting the
+double eigenspace. The eigenvector from the local equations stays in the
+ball at their zeros. Conversely, testing an eigenvector in that ball
+against the reference vector keeps its energy in the chosen interval.
+The regular parts of these finitely many sets cover all degeneracies.
+For local equations $f$ with surjective derivative $D$ and right inverse
+$J$, the chart $A\mapsto A+J(f(A)-DA)$ straightens the set to $\ker D$.
+Lean checked the codimension at a fourfold eigenvalue over both fields.
+
+The [two-parameter proof](../QM/Finite/ConicalIntersection.lean) uses
+compactness of pairs of unit vectors to pass from isolation in one energy
+window to isolation across the spectrum when every repeated level is a
+transverse double. Pulling circles back through the splitting coordinates
+extends the sign reversal to transverse real two-level crossings with
+variable mean energy.
+
+### 2026-12-14 · M3 continuum molecular forces
+
+The [force theorem](../DFT/Continuum/Coulomb/MolecularForce.lean) treats
+the bound spinless fermionic sector. At a simple ground energy it suffices
+to differentiate the attraction at fixed density. The other nuclei give
+the derivative of the pair repulsion, counted once per unordered pair.
+
+The [spectral argument](../QM/Schrodinger/Perturbation/Ground.lean) raises
+the ground line by one. Binding and simplicity imply a positive gap on
+the orthogonal complement. Interpolating the ground component of a trial
+vector then bounds the energy gained by relaxing the state by a constant
+times the square of the relative form bound.
+
+For the [form estimate](../DFT/Continuum/Coulomb/MolecularVariation.lean),
+extend Hardy's inequality to the form domain and sum the one-particle
+marginals. The inverse-square integral is bounded by $8N T$ at every
+centre. Doubling the nuclear charges in the variational lower bound
+controls $T$ by the shifted energy. For the
+[field derivative](../DFT/Continuum/Coulomb/CoulombField.lean), truncate
+the difference quotient remainder at a multiple of the original
+inverse-square weight. The uniform estimate at the moving centre makes
+the discarded integral arbitrarily small. This avoids any regularity
+assumption on the choice of a ground vector at nearby geometries.
+
+As a check, Lean specialized the derivative to `Pi.single k x`, a
+displacement of nucleus $k$ alone. The negative derivative is the
+inner product of its electrostatic force with $x$.
+
+### 2026-12-14 · M4 molecular virial theorem
+
+The [molecular virial proof](../DFT/Continuum/Coulomb/MolecularVirial.lean)
+uses the M3 force convention $F=-\nabla\mathcal E$. This fixes the
+sign in the original proposal. With the nuclear repulsion included,
+$2\langle T\rangle+\langle V\rangle=\sum_k R_k\cdot F_k$.
+Under $R\mapsto R/s$ the pair energy is multiplied by $s$, so its
+contribution to the derivative at $1$ is positive for positive charges.
+
+The [dilation argument](../QM/Schrodinger/HVZ/Virial.lean) gives
+convergence in the kinetic graph norm and an exact identity for the
+mixed matrix element of $(V_{R/s}-V_R)/(s-1)$. Write $w_s$ for the
+difference of the dilated and original states. The M3 Hardy bound
+controls each diagonal matrix element by the kinetic energy. Polarize
+at $w_s+tu$ and $w_s-tu$. Both kinetic energies tend to
+$t^2\langle u,Tu\rangle$, so the mixed error vanishes by letting
+$t$ tend to zero. This argument works for excited and degenerate states.
+
+For a simple bound fermionic ground state the moment is
+$-D\mathcal E(R)[R]$. It vanishes at a local minimum. As a separate
+check, Lean specialized the general eigenstate theorem to a single
+nucleus at the origin and recovered $2\langle T\rangle+\langle V\rangle=0$.
+
 ### 2026-12-14 · N1 comparison at successive energies
 
 The [level comparison](../QM/ManyBody/SCF/RoothaanLevels.lean) uses three consecutive

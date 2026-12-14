@@ -146,6 +146,7 @@ import QM.Finite.States
 import QM.Finite.ThermalGroundAgreement
 import QM.Finite.ThermalPerturbation
 import QM.Finite.ThermalSpectrum
+import QM.Finite.Topology.Degeneracy
 import QM.Finite.Topology.DiscreteBerryPhase
 import QM.Finite.Topology.LatticeChern
 import QM.Finite.Topology.SSH
@@ -489,6 +490,7 @@ import QM.Schrodinger.KatoRellich
 import QM.Schrodinger.KatoRellichLowerBound
 import QM.Schrodinger.Kinetic
 import QM.Schrodinger.Molecular
+import QM.Schrodinger.Perturbation.Ground
 import QM.Spin.Algebra
 import QM.Spin.ClebschGordan
 import QM.Spin.Pauli

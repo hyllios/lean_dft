@@ -1,4 +1,5 @@
 import DFT.Continuum.Coulomb.ConstrainedSearch
+import DFT.Continuum.Coulomb.CoulombField
 import DFT.Continuum.Coulomb.CountableEnsemble
 import DFT.Continuum.Coulomb.DensityPairing
 import DFT.Continuum.Coulomb.EnsembleCompactness
@@ -11,6 +12,9 @@ import DFT.Continuum.Coulomb.GroundDensity
 import DFT.Continuum.Coulomb.GroundModulus
 import DFT.Continuum.Coulomb.GroundPositivity
 import DFT.Continuum.Coulomb.LiebDuality
+import DFT.Continuum.Coulomb.MolecularForce
+import DFT.Continuum.Coulomb.MolecularVariation
+import DFT.Continuum.Coulomb.MolecularVirial
 import DFT.Continuum.Coulomb.NuclearDensity
 import DFT.Continuum.Coulomb.OneElectron
 import DFT.Continuum.Coulomb.PhysicalPotential
