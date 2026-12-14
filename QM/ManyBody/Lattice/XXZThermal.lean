@@ -6,7 +6,6 @@ Authors: lean_dft contributors
 import QM.ManyBody.Lattice.XXZGap
 import QM.Finite.GibbsVariational
 import QM.Finite.HeatTrace
-import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
@@ -132,7 +131,7 @@ theorem heat_compare (ha : positiveOff A) (hb : positiveOff B) (d : ι → ℝ)
   have := hm (Set.left_mem_Icc.mpr hp) (Set.right_mem_Icc.mpr hp) hp
   simpa [F,l,w,r, Matrix.one_apply,ite_mul,mul_ite] using this
 
-private lemma heat_square (h : A.IsSymm) (i j : ι) :
+lemma heat_square (h : A.IsSymm) (i j : ι) :
     exp A i j = ∑ k, exp ((1/2 : ℝ) • A) i k * exp ((1/2 : ℝ) • A) j k := by
   let T := (1/2 : ℝ) • A
   have ht : (exp T)ᵀ = exp T := by rw [← Matrix.exp_transpose]; simp [T,h.eq]
@@ -161,9 +160,9 @@ theorem diagonal_compare (sa : A.IsSymm) (sb : B.IsSymm)
   rw [mul_mul_mul_comm, ← Real.exp_add,show 1/2*d i+1/2*d i = d i by ring] at hp
   exact hp
 
-private def liftC : Matrix ι ι ℝ →+* Matrix ι ι ℂ := Complex.ofRealHom.mapMatrix
+def liftC : Matrix ι ι ℝ →+* Matrix ι ι ℂ := Complex.ofRealHom.mapMatrix
 
-private lemma exp_lift : liftC (exp A) = exp (liftC A) := by
+lemma exp_lift : liftC (exp A) = exp (liftC A) := by
   apply NormedSpace.map_exp
   apply continuous_matrix
   intro i j
@@ -192,7 +191,7 @@ lemma heat_cauchy (h : A.IsSymm) (i j : ι) :
   intro k _
   nlinarith [sq_nonneg (exp ((1/2 : ℝ) • A) i k - exp ((1/2 : ℝ) • A) j k)]
 
-private lemma log_rows [Nonempty ι] (ha : A.IsSymm) (hb : B.IsSymm)
+lemma log_rows [Nonempty ι] (ha : A.IsSymm) (hb : B.IsSymm)
     (hp : positiveOff B) (c : ι → ℝ) (hc : ∀ i, ∑ j, B i j ≤ c i) :
     Real.log (trace (exp (A+B))) - (∑ i, c i * exp (A+B) i i) / trace (exp (A+B)) ≤
       Real.log (trace (exp A)) := by

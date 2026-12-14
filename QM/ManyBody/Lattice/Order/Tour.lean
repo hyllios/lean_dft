@@ -124,8 +124,9 @@ lemma Tour.encode {e : Edge} {n : ℕ} (h : Tour e n s) (ht : t ⊆ s)
       exact ih (by grind) e.2 2 (m-j) (by unfold Within; unfold Close at he; omega) (by omega)
     · exact ih (by grind) p (j+2) m (hp.step he) (by omega)
 
-lemma encode_slice (p : Point) (hs : Linked s) (ha : Around p s) (ht : t ⊆ s) :
-    t ∈ codes t.card (8*s.card) p := by
+lemma encode_bounded (p : Point) {m : ℕ} (hm : s.card ≤ m)
+    (hs : Linked s) (ha : Around p s) (ht : t ⊆ s) :
+    t ∈ codes t.card (8*m) p := by
   obtain ⟨v,hv,hc,h⟩ := ha
   have h₁ := mt (spin_zero (s := v) (p := p)) h
   have h₂ := mt (spin_zero_right (p := p) hc) h
@@ -135,6 +136,10 @@ lemma encode_slice (p : Point) (hs : Linked s) (ha : Around p s) (ht : t ⊆ s) 
   obtain ⟨n,hn,hu⟩ := hs.tour (hv he)
   have hh := hu.span (hv hf)
   exact hu.encode ht p (2*n) _ (by unfold Within at *; omega) (by omega)
+
+lemma encode_slice (p : Point) (hs : Linked s) (ha : Around p s) (ht : t ⊆ s) :
+    t ∈ codes t.card (8*s.card) p :=
+  encode_bounded p le_rfl hs ha ht
 
 def price (a : ℝ) := 2 * (1+8/a)^2 * (1-Real.exp (-a/2))⁻¹
 

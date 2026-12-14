@@ -1401,3 +1401,54 @@ then sums the exchanges that explore the rest of the component.
 [Peierls inequality](../QM/ManyBody/Lattice/Order/Peierls.lean) ·
 [Counting](../QM/ManyBody/Lattice/Order/Tour.lean) ·
 [Uniform saturation and order](../QM/ManyBody/Lattice/Order/EasyAxis.lean)
+
+### 2026-12-12 · G7h free-boundary XXZ spontaneous magnetization
+
+In a box of side $L=2N+1$, removing the fixed exterior and applying a
+field $h>0$ reduces the guaranteed mean moment by at most
+$2(1+\Delta)/(hL)$. Two Gibbs tangent inequalities compare the full
+matrix exponentials. Taking the volume lower limit first removes the
+surface cost at every positive field. The subsequent lower limit as
+$h\downarrow0$ retains both the general saturation estimate and the
+sharper strong-axis temperature threshold.
+[Free-boundary proof](../QM/ManyBody/Lattice/Order/Free.lean)
+
+### 2026-12-12 · G7i weak-axis temperature bounds
+
+The free box now carries explicit spin-half Pauli matrices. Their exchange
+Hamiltonian agrees with the wall Hamiltonian after adding the aligned bond
+energy. The scalar shift cancels in the normalized local measurement.
+Consequently the rotation and history bounds apply to the same iterated
+lower limit. They bracket the infimum of positive inverse temperatures
+giving a mean moment of at least $1/4$, without assuming monotonicity.
+
+For $0<\Delta\le1$, sparse centers encode walls of perimeter $r$ using
+at most $\lfloor r/4\rfloor$ centers. Grouping the travel distances and
+the sizes of the connected supports gives a sufficient inverse temperature
+of $(45+(128/63)\log(1/\Delta))/\Delta$. The spin representation gives
+the lower bound $\log(1/(18\Delta))/918$ for the same threshold.
+[Spin identification](../QM/ManyBody/Lattice/Order/Identification.lean) ·
+[Rotation estimate](../QM/ManyBody/Lattice/Order/Weak.lean) ·
+[Grouped supports](../QM/ManyBody/Lattice/Order/Grouped/Threshold.lean)
+
+### 2026-12-12 · G7i.14 exact activation energy of the magnetization deficit
+
+For $\beta\ge1$ and $0<\Delta\le1$, the free spontaneous moment obeys
+
+$$
+\frac{e^{-2\beta\Delta}}{2304\beta(2\beta\Delta+\log(2304\beta))}
+\le \frac12-m_*\le e^{81}\beta^4e^{-2\beta\Delta}.
+$$
+
+For the lower bound, place one mobile down spin in each of a chosen
+set of disjoint cells. Summing over the choices gives a pressure lower
+bound. The [zero-field criterion](../QM/ManyBody/Lattice/Order/Blocks/Criterion.lean)
+transfers it to the magnetization deficit. The upper bound tunes the
+contour tilt to $1/\beta$ and uses the minimum perimeter four.
+Thus $-\log(1/2-m_*)/\beta$ tends to
+$2\Delta$ after taking the volume and field lower limits. The relative
+error tends to zero even for variable $\Delta$ if $\log\beta=o(\beta\Delta)$.
+At the target $\beta=C\log(1/\Delta)$, however, $\beta\Delta\to0$.
+A single-logarithm upper bound for the quarter-spin threshold remains open.
+[Temperature estimates](../QM/ManyBody/Lattice/Order/Blocks/Thermal.lean) ·
+[Limits](../QM/ManyBody/Lattice/Order/Blocks/Activation.lean)

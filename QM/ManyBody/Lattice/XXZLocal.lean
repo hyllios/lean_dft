@@ -36,12 +36,6 @@ private lemma in_frame (R : Finset Point) (e : Edge) :
   simp only [frame,mem_biUnion,mem_shell]
   grind
 
-private lemma in_wall (R : Finset Point) (e : Edge) :
-    e ∈ walls R ↔ ¬ (e.2 ∈ R ↔ across e ∈ R) := by
-  have hh := walls_bit R e
-  by_cases h : e ∈ walls R <;> by_cases i : e.2 ∈ R <;> by_cases j : across e ∈ R <;>
-    simp [bit,h,i,j,twice] at hh ⊢
-
 private lemma reset_gain (R : Finset Point) (a : Basis N) :
     touching R a - (walls R).card ≤ ((walls a.val).card : ℝ) -
       (walls (flip (pattern R a) a).val).card := by
@@ -353,33 +347,6 @@ private lemma square_gas (p : Point) (m : ℕ) {x : ℝ} (hx : Real.exp x ≤ 1/
     (fun _ _ _ => (Real.exp_pos _).le)).trans (gas_bound m hx))
   rw [sum_image hi.injOn]
   simp only [g,translate_wall,le_refl]
-
-private lemma square_surface (p : Point) (m : ℕ) :
-    (walls (square p m)).card ≤ 4 * (2*m+1) := by
-  let X := Icc (p.1 - (m : ℤ)) (p.1 + m)
-  let Y := Icc (p.2 - (m : ℤ)) (p.2 + m)
-  let left := Y.image fun y => (true,p.1-m,y)
-  let right := Y.image fun y => (true,p.1+m+1,y)
-  let bot := X.image fun x => (false,x,p.2-m)
-  let top := X.image fun x => (false,x,p.2+m+1)
-  have hs : walls (square p m) ⊆ (left ∪ right) ∪ (bot ∪ top) := by
-    rintro ⟨b,x,y⟩
-    rw [in_wall]
-    cases b <;> simp [square,across,left,right,bot,top,X,Y] <;> omega
-  have hx : X.card = 2*m+1 := by unfold X; rw [Int.card_Icc]; omega
-  have hy : Y.card = 2*m+1 := by unfold Y; rw [Int.card_Icc]; omega
-  have hl : left.card ≤ Y.card := card_image_le
-  have hr : right.card ≤ Y.card := card_image_le
-  have hb : bot.card ≤ X.card := card_image_le
-  have ht : top.card ≤ X.card := card_image_le
-  refine (card_le_card hs).trans ((card_union_le _ _).trans ?_)
-  have := card_union_le left right
-  have := card_union_le bot top
-  omega
-
-lemma sites (m : ℕ) : (box m).card = (2*m+1)^2 := by
-  simp only [box,square,card_product,Int.card_Icc]
-  rw [show ((0 : ℤ) + m + 1 - (0 - m)).toNat = 2*m+1 by omega,pow_two]
 
 /-- A bulk and boundary estimate for every square, even if it meets the
 pinned exterior. The right side does not depend on the ambient volume. -/

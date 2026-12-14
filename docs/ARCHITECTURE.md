@@ -76,6 +76,9 @@ of Mathlib or Physlib keep the object's namespace (dot notation), e.g. `LinearPM
    diagonal measurements. `HeatFluctuation` leads to `HeatConvexity`. The other branch runs from
    `HeatWeights` through `HeatMixture` and `HeatPartition` to `HeatSampling`.
 5. `ManyBody`: configurations, Fock space, Slater determinants, quasi-free states and Wick, RDMs, Hartree–Fock, spin-½ fermions.
+   `ManyBody/Lattice/Order` treats the spin-half XXZ ferromagnet. The free-boundary comparison and
+   the spin representation link the pinned bound to the thermal moment. `Grouped` sharpens the contour
+   estimate, and `Blocks` uses localized spin deviations to determine the activation energy.
    `ManyBody/Localization` treats nearest-neighbour balls, Dirichlet trials and their Coulomb costs.
    `ManyBody/Klyachko`: Borland–Dennis and the generalized Pauli constraints. `ManyBody/Torus` (namespace
    `QM.ManyBody.Torus`): `N`-body states and operators on the torus in momentum space; `Position` (position-space

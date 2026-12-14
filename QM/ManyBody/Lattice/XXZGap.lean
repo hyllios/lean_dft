@@ -24,6 +24,39 @@ namespace QM.ManyBody.XXZ
 open QM.ManyBody.Ising Finset Matrix
 noncomputable section
 
+lemma in_wall (R : Finset Point) (e : Edge) :
+    e ∈ walls R ↔ ¬ (e.2 ∈ R ↔ across e ∈ R) := by
+  have hh := walls_bit R e
+  by_cases h : e ∈ walls R <;> by_cases i : e.2 ∈ R <;> by_cases j : across e ∈ R <;>
+    simp [bit,h,i,j,twice] at hh ⊢
+
+lemma square_surface (p : Point) (m : ℕ) :
+    (walls (square p m)).card ≤ 4 * (2*m+1) := by
+  let X := Icc (p.1 - (m : ℤ)) (p.1 + m)
+  let Y := Icc (p.2 - (m : ℤ)) (p.2 + m)
+  let left := Y.image fun y => (true,p.1-m,y)
+  let right := Y.image fun y => (true,p.1+m+1,y)
+  let bot := X.image fun x => (false,x,p.2-m)
+  let top := X.image fun x => (false,x,p.2+m+1)
+  have hs : walls (square p m) ⊆ (left ∪ right) ∪ (bot ∪ top) := by
+    rintro ⟨b,x,y⟩
+    rw [in_wall]
+    cases b <;> simp [square,across,left,right,bot,top,X,Y] <;> omega
+  have hx : X.card = 2*m+1 := by unfold X; rw [Int.card_Icc]; omega
+  have hy : Y.card = 2*m+1 := by unfold Y; rw [Int.card_Icc]; omega
+  have hl : left.card ≤ Y.card := card_image_le
+  have hr : right.card ≤ Y.card := card_image_le
+  have hb : bot.card ≤ X.card := card_image_le
+  have ht : top.card ≤ X.card := card_image_le
+  refine (card_le_card hs).trans ((card_union_le _ _).trans ?_)
+  have := card_union_le left right
+  have := card_union_le bot top
+  omega
+
+lemma sites (m : ℕ) : (box m).card = (2*m+1)^2 := by
+  simp only [box,square,card_product,Int.card_Icc]
+  rw [show ((0 : ℤ) + m + 1 - (0 - m)).toNat = 2*m+1 by omega,pow_two]
+
 lemma perimeter {A : Finset Point} (ha : A.Nonempty) : 4 ≤ (walls A).card := by
   obtain ⟨l,hl,hl'⟩ := exists_min_image A Prod.fst ha
   obtain ⟨r,hr,hr'⟩ := exists_max_image A Prod.fst ha

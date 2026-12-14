@@ -347,7 +347,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-468 modules, 113394 lines.
+491 modules, 116428 lines.
 
 ### `QM/`
 
@@ -768,9 +768,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.XXZ` | 292 | Weak exchange anisotropy in the quantum XXZ model |
 | `QM.ManyBody.Lattice.XXZContour` | 553 | Equal-time and imaginary-time contours for the pinned XXZ magnet |
 | `QM.ManyBody.Lattice.XXZDomains` | 349 | Closed walls and short domains of the pinned XXZ magnet |
-| `QM.ManyBody.Lattice.XXZGap` | 183 | Easy-axis spin-half XXZ with pinned plus exterior |
-| `QM.ManyBody.Lattice.XXZLocal` | 926 | Local wall estimates in a larger pinned XXZ magnet |
-| `QM.ManyBody.Lattice.XXZThermal` | 996 | Thermal comparison for the pinned XXZ magnet |
+| `QM.ManyBody.Lattice.XXZGap` | 216 | Easy-axis spin-half XXZ with pinned plus exterior |
+| `QM.ManyBody.Lattice.XXZLocal` | 893 | Local wall estimates in a larger pinned XXZ magnet |
+| `QM.ManyBody.Lattice.XXZThermal` | 995 | Thermal comparison for the pinned XXZ magnet |
 | `QM.ManyBody.Lattice.XXZTurns` | 568 | Counting contours by turns and repeated direction blocks |
 
 ### `QM/ManyBody/Lattice/Order/`
@@ -780,17 +780,50 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.Order.Bonds` | 127 | Projecting a configuration onto separated sets of bonds |
 | `QM.ManyBody.Lattice.Order.Decay` | 97 | Summable bounds on connected wall histories |
 | `QM.ManyBody.Lattice.Order.EasyAxis` | 80 | Low-temperature order at every positive XXZ anisotropy |
-| `QM.ManyBody.Lattice.Order.Estimate` | 145 | Bounding the activity of histories by their sparsest slice |
+| `QM.ManyBody.Lattice.Order.Estimate` | 174 | Bounding the activity of histories by their sparsest slice |
 | `QM.ManyBody.Lattice.Order.Factor` | 110 | Disjoint supports and tensor products |
+| `QM.ManyBody.Lattice.Order.Free` | 241 | Spontaneous magnetization of the free-boundary XXZ ferromagnet |
 | `QM.ManyBody.Lattice.Order.Growth` | 120 | Exponential moments of the union of visited supports |
+| `QM.ManyBody.Lattice.Order.Identification` | 86 | Identification of the two XXZ Hamiltonians |
 | `QM.ManyBody.Lattice.Order.Kernel` | 187 | Positive expansions of restricted heat traces |
+| `QM.ManyBody.Lattice.Order.Links` | 118 | Internal XXZ bonds |
+| `QM.ManyBody.Lattice.Order.Moment` | 73 | Rotation bound for the free XXZ Gibbs trace |
+| `QM.ManyBody.Lattice.Order.Pauli` | 183 | Spin-half rotations in the down-spin basis |
 | `QM.ManyBody.Lattice.Order.Peierls` | 173 | Peierls inequality for exact imaginary-time supports |
 | `QM.ManyBody.Lattice.Order.Rates` | 161 | Exchange cost for the growth of a wall support |
 | `QM.ManyBody.Lattice.Order.Restricted` | 89 | Heat traces constrained to sets of allowed bonds |
+| `QM.ManyBody.Lattice.Order.Scale` | 163 | Bounds on the quarter-spin inverse temperature |
 | `QM.ManyBody.Lattice.Order.Split` | 123 | Spatial factorization of pinned XXZ histories |
 | `QM.ManyBody.Lattice.Order.Sum` | 120 | Summation over exact supports in the pinned XXZ magnet |
 | `QM.ManyBody.Lattice.Order.Support` | 159 | Extracting exact supports from restricted partition functions |
-| `QM.ManyBody.Lattice.Order.Tour` | 197 | Counting sparse slices of connected histories |
+| `QM.ManyBody.Lattice.Order.Tour` | 202 | Counting sparse slices of connected histories |
+| `QM.ManyBody.Lattice.Order.Weak` | 82 | Necessary inverse temperature for a fixed free XXZ moment |
+
+### `QM/ManyBody/Lattice/Order/Blocks/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Lattice.Order.Blocks.Activation` | 98 | Exact low-temperature activation of the spontaneous moment |
+| `QM.ManyBody.Lattice.Order.Blocks.Cost` | 184 | Entropy cost near full polarization |
+| `QM.ManyBody.Lattice.Order.Blocks.Criterion` | 96 | Spontaneous order and zero-field probabilities |
+| `QM.ManyBody.Lattice.Order.Blocks.Deviation` | 175 | Comparing field response and zero-field magnetization deviations |
+| `QM.ManyBody.Lattice.Order.Blocks.Field` | 86 | Longitudinal fields in a free XXZ box |
+| `QM.ManyBody.Lattice.Order.Blocks.Gas` | 145 | Entropy of independent mobile spin deviations |
+| `QM.ManyBody.Lattice.Order.Blocks.Packet` | 216 | Many disjoint mobile spin deviations |
+| `QM.ManyBody.Lattice.Order.Blocks.Profile` | 180 | A localized one-magnon trial profile |
+| `QM.ManyBody.Lattice.Order.Blocks.Subsolution` | 84 | Local trace lower bounds from positive trial vectors |
+| `QM.ManyBody.Lattice.Order.Blocks.Thermal` | 89 | Temperature-dependent bounds on the saturation deficit |
+
+### `QM/ManyBody/Lattice/Order/Grouped/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Lattice.Order.Grouped.Budget` | 111 | Energy and counting estimates for groups of support sizes |
+| `QM.ManyBody.Lattice.Order.Grouped.Distance` | 103 | Grouping consecutive travel distances in the wall code |
+| `QM.ManyBody.Lattice.Order.Grouped.Packing` | 163 | Sparse centers for closed wall slices |
+| `QM.ManyBody.Lattice.Order.Grouped.Tail` | 142 | Grouped supports with a minimum perimeter |
+| `QM.ManyBody.Lattice.Order.Grouped.Threshold` | 96 | Ordering from grouped supports and sparse slices |
+| `QM.ManyBody.Lattice.Order.Grouped.Tilt` | 87 | Adjustable travel cost in the grouped expansion |
 
 ### `QM/ManyBody/Localization/`
 
@@ -1867,4 +1900,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 265320 lines of Lean.
+Total: 268354 lines of Lean.

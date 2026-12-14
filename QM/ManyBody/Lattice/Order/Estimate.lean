@@ -11,7 +11,7 @@ import QM.ManyBody.Lattice.Order.Restricted
 
 ## Main results
 
-* A uniform estimate for supports with m bonds whose smallest time slice has r bonds.
+* A uniform estimate for a range of support sizes with a common minimum slice size.
 -/
 
 namespace QM.ManyBody.XXZ.Order
@@ -71,8 +71,8 @@ lemma diag_positive (s : Finset α) (b : ℝ) (hk : ∀ i j, 0 ≤ K i j)
   rw [← hh.tsum_eq]
   exact tsum_nonneg fun n => mul_nonneg (fac_pos n) (path_pos w K hk _ _ _ _ _)
 
-lemma layer_power (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
-    (hs : ∀ s ∈ S, s ⊆ U ∧ s.card = m) (T : Finset ι)
+lemma interval_power (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
+    (hs : ∀ s ∈ S, s ⊆ U ∧ m ≤ s.card) (T : Finset ι)
     (ht : ∀ s ∈ S, ∀ i, w i ⊆ s → (w i).card = r → i ∈ T)
     {l D : ℝ} (hl : 0 ≤ l) (hD : 0 ≤ D)
     (hk : ∀ i j, 0 ≤ K i j)
@@ -99,10 +99,14 @@ lemma layer_power (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
       rw [h] at he
       refine le_trans ?_ he
       unfold moment
-      refine le_trans (le_of_eq ?_) (sum_le_sum_of_subset_of_nonneg
+      refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg
         (show S ⊆ U.powerset from fun s hs' => mem_powerset.mpr (hs s hs').1)
         (fun s _ _ => mul_nonneg (Real.exp_pos _).le (path_pos w K hk _ _ _ _ _)))
-      exact sum_congr rfl fun s hh => by simp only [g,h,↓reduceIte,(hs s hh).2,f]
+      apply sum_le_sum
+      intro s hh
+      simp only [g, h, ↓reduceIte, f]
+      exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr
+        (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (hs s hh).2) hl)) (path_pos w K hk _ _ _ _ _)
     · simp only [g,h,↓reduceIte,mul_zero,sum_const_zero]
       positivity
   have he := sum_le_sum (s := T) fun i _ => h₂ i
@@ -116,18 +120,31 @@ lemma layer_power (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
   rw [← Finset.mul_sum,← h₁ s hh,mul_left_comm]
   exact mul_le_mul_of_nonneg_left hu (Real.exp_pos _).le
 
-theorem layer_estimate (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
+lemma layer_power (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
     (hs : ∀ s ∈ S, s ⊆ U ∧ s.card = m) (T : Finset ι)
     (ht : ∀ s ∈ S, ∀ i, w i ⊆ s → (w i).card = r → i ∈ T)
+    {l D : ℝ} (hl : 0 ≤ l) (hD : 0 ≤ D)
+    (hk : ∀ i j, 0 ≤ K i j)
+    (hr : ∀ i, r ≤ (w i).card → ∑ j, K i j * feeExp w l i j ≤ D) (n : ℕ) :
+    Real.exp (l*m) * (∑ s ∈ S,
+      (coef (fun u => ∑ i, path w K r n u i i) s -
+       coef (fun u => ∑ i, path w K (r+1) n u i i) s)) ≤
+      T.card * Real.exp (l*r) * ((n+1 : ℝ) * D^n) :=
+  interval_power w K U S m r
+    (fun s h => ⟨(hs s h).1, (hs s h).2.ge⟩) T ht hl hD hk hr n
+
+theorem interval_estimate (U : Finset α) (S : Finset (Finset α)) (m upper r : ℕ)
+    (hs : ∀ s ∈ S, s ⊆ U ∧ m ≤ s.card ∧ s.card ≤ upper) (T : Finset ι)
+    (ht : ∀ s ∈ S, ∀ i, w i ⊆ s → (w i).card = r → i ∈ T)
     {l D b : ℝ} (hl : 0 ≤ l) (hD : 0 ≤ D)
-    (hk : ∀ i j, 0 ≤ K i j) (h : Shifted w M K m b)
+    (hk : ∀ i j, 0 ≤ K i j) (h : Shifted w M K upper b)
     (hr : ∀ i, r ≤ (w i).card → ∑ j, K i j * feeExp w l i j ≤ D) :
     (∑ s ∈ S, (coef (part w M r) s - coef (part w M (r+1)) s)) ≤
       T.card * (D+1) * Real.exp (l*r-l*m+(D-b)) := by
   let F (a n : ℕ) (s : Finset α) := coef (fun u => ∑ i, path w K a n u i i) s
   have hh (a : ℕ) (s : Finset α) (hx : s ∈ S) :
       HasSum (fun n => fac n * F a n s) (Real.exp b * coef (part w M a) s) :=
-    series_coef w M K a s b fun i hi => h i ((card_le_card hi).trans (hs _ hx).2.le)
+    series_coef w M K a s b fun i hi => h i ((card_le_card hi).trans (hs _ hx).2.2)
   have he := (hasSum_sum (s := S) (fun s hx => (hh r s hx).sub (hh (r+1) s hx))).mul_left
     (Real.exp (l*m))
   have hu := (marked_exp D).mul_left ((T.card : ℝ) * Real.exp (l*r))
@@ -137,9 +154,21 @@ theorem layer_estimate (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
   refine le_trans (hasSum_le ?_ he hu) (le_of_eq ?_)
   · intro n
     rw [mul_left_comm,mul_left_comm _ (fac n)]
-    exact mul_le_mul_of_nonneg_left (layer_power w K U S m r hs T ht hl hD hk hr n) (fac_pos n)
+    exact mul_le_mul_of_nonneg_left (interval_power w K U S m r
+      (fun s h => ⟨(hs s h).1, (hs s h).2.1⟩) T ht hl hD hk hr n) (fac_pos n)
   · rw [Real.exp_add,Real.exp_sub,Real.exp_sub]
     field_simp
+
+theorem layer_estimate (U : Finset α) (S : Finset (Finset α)) (m r : ℕ)
+    (hs : ∀ s ∈ S, s ⊆ U ∧ s.card = m) (T : Finset ι)
+    (ht : ∀ s ∈ S, ∀ i, w i ⊆ s → (w i).card = r → i ∈ T)
+    {l D b : ℝ} (hl : 0 ≤ l) (hD : 0 ≤ D)
+    (hk : ∀ i j, 0 ≤ K i j) (h : Shifted w M K m b)
+    (hr : ∀ i, r ≤ (w i).card → ∑ j, K i j * feeExp w l i j ≤ D) :
+    (∑ s ∈ S, (coef (part w M r) s - coef (part w M (r+1)) s)) ≤
+      T.card * (D+1) * Real.exp (l*r-l*m+(D-b)) :=
+  interval_estimate w M K U S m m r
+    (fun s h => ⟨(hs s h).1, (hs s h).2.ge, (hs s h).2.le⟩) T ht hl hD hk h hr
 
 end
 end QM.ManyBody.XXZ.Order

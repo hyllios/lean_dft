@@ -2558,6 +2558,308 @@ row sum bounds the growth of the union away from this slice.
   volume. The lower limit inherits the same bound.
 \end{proof}
 
+\begin{theorem}[Spontaneous magnetization with free boundaries]
+  \label{thm:xxz-free-order}
+  \lean{QM.ManyBody.XXZ.freeMoment_eq, QM.ManyBody.XXZ.free_comparison,
+    QM.ManyBody.XXZ.remove_pins, QM.ManyBody.XXZ.free_saturation,
+    QM.ManyBody.XXZ.free_order, QM.ManyBody.XXZ.free_strong_order}\leanok
+  \uses{thm:xxz-every-axis}
+  In the square $\Lambda_N$ of side $L=2N+1$, keep only internal
+  bonds and add the field term $-hM$, where $M=\sum_{p\in\Lambda_N}S_p^z$.
+  Write $m_N(h)=L^{-2}\langle M\rangle_{\mathrm{free},h}$.
+  For $\Delta,\beta,h>0$, any lower bound $m$ on the pinned zero-field
+  moment at all sites of this box gives
+  \[
+    m_N(h)\ge m-\frac{2(1+\Delta)}{hL}.
+  \]
+  Consequently, for $\varepsilon>0$ and $\beta\ge\beta_*(\Delta,\varepsilon)$,
+  \[
+    \liminf_{h\downarrow0}\liminf_{N\to\infty}m_N(h)
+    \ge \tfrac12-\varepsilon.
+  \]
+  Taking $\varepsilon=1/4$ gives spontaneous magnetization at least
+  $1/4$. For $1+\Delta\ge100000$, the same $1/4$ bound already holds
+  for $\beta(1+\Delta)\ge\log 15+1/3$.
+\end{theorem}
+\begin{proof}\leanok
+  Let $A$ and $B$ be the pinned and free Gibbs exponents, respectively.
+  The hopping matrices agree. Removing the pins subtracts a diagonal
+  energy $D$ counting broken exterior bonds at cost $(1+\Delta)/2$ each.
+  There are at most $4L$ such bonds, so $0\le D\le2(1+\Delta)L$.
+  Thus $B-A=\beta(hM+D)$. The two tangent inequalities for the log
+  partition function give
+  \[
+    \beta h m L^2 \le \langle B-A\rangle_A
+    \le \log\operatorname{Tr}e^B-\log\operatorname{Tr}e^A
+    \le \langle B-A\rangle_B
+    \le \beta h L^2 m_N(h)+2\beta(1+\Delta)L .
+  \]
+  Divide by $\beta hL^2$. At each fixed $h>0$ the correction vanishes
+  as $N$ grows. The resulting lower bound is independent of $h$.
+\end{proof}
+
+\subsection{How small can the anisotropy be?}
+
+\begin{theorem}[The free XXZ moment in the spin representation]
+  \label{thm:xxz-identify}
+  \lean{QM.ManyBody.XXZ.Half.identify, QM.ManyBody.XXZ.Half.measurement,
+    QM.ManyBody.XXZ.free_logarithmic}\leanok
+  \uses{thm:xxz-log,thm:xxz-free-order}
+  Define the spontaneous moment by
+  \[
+    m_*(\beta,\Delta)=\liminf_{h\downarrow0}\liminf_{N\to\infty}m_N(h).
+  \]
+  For $\beta>0$ and $0<18\Delta<1$,
+  \[
+     |m_*(\beta,\Delta)|\le
+     \sqrt{\frac{459\beta}{8\log(1/(18\Delta))}}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  In the basis of down-spin sets, let $X_x$ toggle membership of $x$,
+  let $Z_x$ be the sign of the spin and set $Y_x=-iZ_xX_x$.
+  Dividing each of these matrices by two gives spin half.
+  Orient the internal bonds leftwards and downwards.
+  On an antiparallel pair the transverse exchange toggles both sites
+  with matrix element $-1/2$. On parallel pairs it vanishes.
+  The longitudinal energy relative to alignment is $(1+\Delta)/2$
+  per broken bond. A swap across the boundary of the box would leave
+  the configuration space, so it contributes zero. The two Hamiltonians
+  thus differ only by a scalar $-(1+\Delta)/4$ per internal bond,
+  which cancels from each normalized Gibbs trace.
+  Theorem~\ref{thm:xxz-log} applies with range one, unit coupling bound,
+  $s=1/2$, $D=9$ and $q=|h|+18\Delta$. Average the local bound and
+  take the two lower limits using continuity at $h=0$.
+\end{proof}
+
+\begin{theorem}[Bounds for a quarter spin per site]
+  \label{thm:xxz-quarter}
+  \lean{QM.ManyBody.XXZ.quarter_necessary, QM.ManyBody.XXZ.threshold_upper,
+    QM.ManyBody.XXZ.threshold_lower, QM.ManyBody.XXZ.slice_obstruction,
+    QM.ManyBody.XXZ.quarter_bounds}\leanok
+  \uses{thm:xxz-identify,thm:xxz-free-order}
+  Define $\beta_{1/4}(\Delta)=
+  \inf\{\beta>0:m_*(\beta,\Delta)\ge1/4\}$. For $0<\Delta\le1$,
+  \[
+    \frac{\log(1/(18\Delta))}{918}\le\beta_{1/4}(\Delta)
+    \le\frac{800+64\log(1/\Delta)}{\Delta}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Squaring the moment bound gives the necessary condition when
+  $18\Delta<1$. Otherwise the lower bound is nonpositive.
+  For the upper bound use $\Delta/21\le\ell=\log(1+\Delta/2)/7
+  \le\Delta/14$ and $(1-e^{-x})^{-1}\le1+1/x$ for $x>0$.
+  With $R=4096/\Delta$, the factors in Theorem~\ref{thm:xxz-every-axis}
+  give $C\le2R^3$ and $A\le R^4$. Insert these estimates into
+  $\beta_*(\Delta,1/4)$ and use $\log 2\le1$. This inverse temperature
+  belongs to the defining set, so the infimum needs no monotonicity
+  assumption.
+\end{proof}
+
+The factor $1/\Delta$ is already present in this first slice count.
+Indeed $C\ge\Delta^{-2}$, so $\log C+\ell\le\beta\Delta/8$ requires
+$\beta\ge16\log(1/\Delta)/\Delta$. This restriction concerns the proof.
+
+\subsection{A sharper ordering bound from sparse wall centers}
+
+\begin{theorem}[Grouping supports by size]
+  \label{thm:xxz-grouped}
+  \lean{QM.ManyBody.XXZ.Order.centers, QM.ManyBody.XXZ.Order.distance_count,
+    QM.ManyBody.XXZ.Order.packed_distance, QM.ManyBody.XXZ.Order.interval_estimate,
+    QM.ManyBody.XXZ.Order.tilted_rows, QM.ManyBody.XXZ.Order.tilt_cost,
+    QM.ManyBody.XXZ.Order.paid_mass, QM.ManyBody.XXZ.Order.paid_activity,
+    QM.ManyBody.XXZ.Order.refined_activity, QM.ManyBody.XXZ.refined_saturation,
+    QM.ManyBody.XXZ.refined_quarter_bounds}\leanok
+  \uses{thm:xxz-quarter,thm:xxz-slice,thm:xxz-tour,thm:xxz-free-order}
+  For $0<\Delta\le1$ let $X=\log(1/\Delta)$ and
+  $d=(63/32)(\beta\Delta-45)-4X$. If $d\ge0$, then
+  $m_*(\beta,\Delta)\ge1/2-e^{-d}/4$. In particular,
+  \[
+    \frac{\log(1/(18\Delta))}{918}\le\beta_{1/4}(\Delta)
+       \le\frac{45+(128/63)X}{\Delta}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Each bond of a closed wall has at least four wall bonds within
+  radius six, counting itself. Expand a square in steps of two.
+  If the intersection stops growing, it separates from the remaining
+  bonds and is itself closed, hence has perimeter at least four.
+  A maximal packing of disjoint radius-six neighborhoods on an
+  $r$-bond wall therefore uses at most $\lfloor r/4\rfloor$ centers.
+  Doubling the radius covers the wall. Pad to exactly $\lfloor r/4\rfloor$
+  centers and encode them by Theorem~\ref{thm:xxz-tour}. Reconstruction
+  chooses $r$ bonds among at most $2\cdot25^2\lfloor r/4\rfloor\le313r$
+  possibilities, at cost at most $(313e)^r\le e^{7r}$.
+
+  For $0<x\le\Delta$ put $\ell=\log(1+x/16)/7$, $a=\ell/16$ and
+  $b=\lceil2/a\rceil$. Group tour distances in intervals $[qb,(q+1)b)$.
+  Allow each center to lie within distance $(q+1)b$ and charge only
+  $qb$ against the remaining tour length. Since $2\le ab\le3$, summing
+  over $q$ gives a factor $C=4e^2(1+8/a)^2$ per center, with
+  $\log C\le26-2\log x$.
+
+  Set $w=\lceil4/\ell\rceil$ and group supports by
+  $jw\le |S|<(j+1)w=U$. Use the shift $B=\beta(1+\Delta)U/2$ in
+  Theorem~\ref{thm:xxz-slice} and the lower endpoint $jw$ in its
+  exponential moment estimate. For minimum perimeter $r$, the row sum
+  is at most $D=B-\beta(\Delta/2-x/32)r$. The contribution is at most
+  \[
+    C^{\lfloor r/4\rfloor} e^{\ell U/2+7r}(D+1)e^{\ell(r-jw)+D-B}.
+  \]
+  Put $M=\beta(\Delta/2-x/32)-15+\tfrac12\log x$ and
+  $H=20+\beta x/8-2\log x$. For $\beta\ge1$ we have
+  $4\le\ell w\le5$ and $D+1\le\exp(10+\beta x/8-2\log x+j)$.
+  Thus if $M\ge0$ and $4M\ge H+d$, the contribution is at most
+  $e^{-3-j-r-d}$ for every $r\ge4$. Each nonempty wall has at least
+  four bonds. Summing over $r$ and $j$ bounds the activity by $e^{-d}/4$.
+  Apply the pinned estimate and remove the pins. Taking $x=\Delta/8$
+  satisfies these conditions with the stated $d$ whenever $d\ge0$.
+\end{proof}
+
+\begin{theorem}[Zero-field criterion for spontaneous order]
+  \label{thm:xxz-deviations}
+  \lean{QM.ManyBody.XXZ.Blocks.field_weight,
+    QM.ManyBody.XXZ.Blocks.response_of_tail, QM.ManyBody.XXZ.Blocks.response_le_tail,
+    QM.ManyBody.XXZ.Blocks.spontaneous_iff, QM.ManyBody.XXZ.Blocks.partition_floor,
+    QM.ManyBody.XXZ.Blocks.tail_ceiling,
+    QM.ManyBody.XXZ.Blocks.deficit_bound, QM.ManyBody.XXZ.Blocks.strict_deficit}\leanok
+  \uses{thm:xxz-free-order}
+  Write $S$ for the total longitudinal spin and $V=(2N+1)^2$ for the volume.
+  Let $Z_h$ denote the free partition function in field $h$.
+  At fixed $\beta>0$ and $\Delta$ let $P_N(r)=\Pr_0(S/V\ge r)$ in the
+  free square of side $2N+1$. Then
+  \[
+    m\le m_*(\beta,\Delta)
+    \quad\Longleftrightarrow\quad
+    \forall r<m,\ \forall c>0,\quad
+      P_N(r)\ge e^{-cV}\ \text{for all sufficiently large }N .
+  \]
+  Suppose now that $\Delta\ge0$. Put $b=2\beta(1+\Delta)$ and
+  $p(t)=\log(1+e^{-t})$. For $t>0$,
+  \[
+    P_N(r)\le e^{V[t(1/2-r)+p(t)-p(b)]},
+    \qquad
+    \frac12-m_*(\beta,\Delta)\ge\frac{p(b)-p(t)}{t}.
+  \]
+  Taking $t>b$ proves strict loss of saturation at every finite temperature.
+\end{theorem}
+\begin{proof}\leanok
+  Exchange preserves the number of down spins. Each zero-field
+  diagonal Gibbs weight therefore acquires the factor $e^{\beta hS}$.
+  For $h>0$, restricting the field tilt to $S\ge rV$ and comparing
+  pressures by the Gibbs tangent inequality gives
+  \[
+    \beta h rV+\log P_N(r)\le\log Z_h-\log Z_0\le\beta h V m_N(h)
+  \]
+  whenever $P_N(r)>0$. Thus the stated probability bound gives a mean
+  of at least $r-c/(\beta h)$. Take the volume lower limit first,
+  then let $c$ decrease to zero before removing $h$.
+  Conversely $|S|\le V/2$ bounds the ratio of normalized field and
+  zero-field weights by $e^{\beta hV}$. Splitting at $rV$ gives
+  \[
+    m_N(h)\le r+(1+|r|)e^{\beta hV}P_N(r).
+  \]
+  For $r<m_*$ choose $h$ with $\beta h<c$ and the volume lower
+  limit strictly above $r$. The inequality forces the claimed
+  probability bound eventually.
+
+  A configuration with $j$ down spins has at most $4j$ internal broken
+  bonds. Diagonal comparison gives it weight at least $e^{-bj}$,
+  so $Z_0\ge e^{Vp(b)}$. The zero-field generator has nonnegative
+  off-diagonal entries and nonpositive row sums. It commutes with the
+  penalty $-tj$ because each exchange preserves $j$. The row-sum
+  pressure inequality bounds the trace with this penalty by
+  $(1+e^{-t})^V$. On the event in question $j\le V(1/2-r)$, giving
+  the upper bound. The criterion rules out every $r<m_*$ for which
+  the resulting exponent is negative.
+\end{proof}
+
+\subsection{Mobile spin deviations and the activation energy}
+
+\begin{theorem}[Mobile spin deviations in free squares]
+  \label{thm:xxz-packets}
+  \lean{QM.ManyBody.XXZ.Blocks.support_trace, QM.ManyBody.XXZ.Blocks.Packet.bump_sum,
+    QM.ManyBody.XXZ.Blocks.Packet.trial_lower, QM.ManyBody.XXZ.Blocks.Packet.sector_trace,
+    QM.ManyBody.XXZ.Blocks.Packet.magnetized_sum,
+    QM.ManyBody.XXZ.Blocks.Packet.thermal_floor, QM.ManyBody.XXZ.Blocks.Packet.thermal_lower,
+    QM.ManyBody.XXZ.Blocks.deficit_of_pressure}\leanok
+  \uses{thm:xxz-deviations}
+  Let $\Delta\ge0$, $\beta>0$ and $2\le d\le L=2N+1$ with $d$ integral.
+  Put $E=\beta(2\Delta+12/d^2)$ and $g=p(E)/(4d^2)$.
+  The sum of zero-field weights with measured mean spin at least
+  $1/4$ is at least $(1+e^{-E})^{\lfloor L/d\rfloor^2}\ge e^{gV}$.
+  For all $\beta\ge1$ the spontaneous magnetization satisfies
+  \[
+    \frac12-m_*(\beta,\Delta)\ge
+    \frac{e^{-2\beta\Delta}}{2304\beta(2\beta\Delta+\log(2304\beta))}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Let $A$ be symmetric with nonnegative off-diagonal entries.
+  For a nonzero vector $w\ge0$ supported in $B$ with $Aw\ge uw$,
+  differentiation shows that $e^{tu}e^{(1/2-t)A}w$ decreases
+  componentwise on $[0,1/2]$. Thus $e^{A/2}w\ge e^{u/2}w$.
+  Squaring, applying Cauchy--Schwarz to each row and summing over
+  $B$ gives $\sum_{i\in B}(e^A)_{ii}\ge e^u$.
+
+  Divide the square into $\lfloor L/d\rfloor^2$ complete cells of side
+  $d$ and a remainder. Choose any set $S$ of these cells and put
+  one down spin in each chosen cell, leaving every other spin up.
+  Give each down spin amplitude $f(x)f(y)$ in local coordinates,
+  where $q(j)=j(d-j)$ and $f(j)=q(j)(d^2+q(j))$. The product $w$ of
+  these amplitudes vanishes along the grid lines. For $0<j<d$,
+  \[
+    f(j-1)+f(j+1)-2f(j)=2-12q(j)\ge-12f(j)/d^2.
+  \]
+  No two down spins in the positive support are neighbors. Every hop
+  with positive target amplitude stays in its cell. The hopping sum
+  therefore contributes at least $(4-24/d^2)w$ per spin before the
+  factor $\beta/2$, and each spin breaks at most four bonds.
+  For the zero-field generator this gives $Aw\ge-E|S|w$.
+  The sets of configurations for distinct $S$ are disjoint, and
+  $|S|\le V/4$. Sum the trace bounds over $S$ and use
+  $\lfloor L/d\rfloor\ge L/(2d)$.
+
+  For $\beta\ge1$ take $d=\lceil\sqrt{12\beta}\rceil$, so
+  $12\beta\le d^2\le48\beta$. In sufficiently large squares,
+  $V^{-1}\log Z_0\ge g\ge e^{-2\beta\Delta}/(1152\beta)$ since
+  $p(E)\ge e^{-E}/2$. Use this pressure lower bound in the proof of
+  Theorem~\ref{thm:xxz-deviations} in place of $p(b)$ and take
+  $t=2\beta\Delta+\log(2304\beta)$. Then $p(t)\le e^{-t}$ consumes
+  at most half the lower bound.
+\end{proof}
+
+\begin{theorem}[Exact activation energy of the magnetization deficit]
+  \label{thm:xxz-activation}
+  \lean{QM.ManyBody.XXZ.Blocks.thermal_upper, QM.ManyBody.XXZ.activation_bounds,
+    QM.ManyBody.XXZ.activation, QM.ManyBody.XXZ.relative_activation}\leanok
+  \uses{thm:xxz-packets,thm:xxz-grouped,thm:xxz-deviations}
+  Write $\delta=1/2-m_*(\beta,\Delta)$. For $\beta\ge1$ and
+  $0<\Delta\le1$,
+  \[
+    -81-4\log\beta\le -\log\delta-2\beta\Delta\le24+2\log\beta.
+  \]
+  In particular, for each fixed $0<\Delta\le1$,
+  \[
+    \lim_{\beta\to\infty}\frac{-\log\delta}{\beta}=2\Delta .
+  \]
+  Even if $\Delta$ varies in this interval, $-\log\delta/(\beta\Delta)$
+  tends to $2$ whenever $\beta\to\infty$ and $\log\beta=o(\beta\Delta)$.
+\end{theorem}
+\begin{proof}\leanok
+  Set $D=2\beta\Delta-81-4\log\beta$. If $D>0$, the tilt $x=1/\beta$
+  satisfies $x\le\Delta$. In Theorem~\ref{thm:xxz-grouped} we have
+  $M\ge0$ and $4M-H=2\beta\Delta-80-1/4-4\log\beta\ge D$.
+  Every nonempty wall has perimeter at least four. The contour
+  estimate and removal of the pins give $\delta\le e^{-D}$, which
+  also follows from $\delta\le1$ when $D\le0$.
+  For the other direction the denominator in
+  Theorem~\ref{thm:xxz-packets} is at most $2^{24}\beta^2$.
+  Taking logarithms gives both bounds. Dividing by $\beta$ or by
+  $\beta\Delta$ gives the respective limits.
+\end{proof}
+
 \subsection{Wall density and contour probabilities}
 
 The following estimates give additional information about the geometry
