@@ -72,6 +72,9 @@ of Mathlib or Physlib keep the object's namespace (dot notation), e.g. `LinearPM
 4. `Finite` (imports `Basic`): finite-dimensional states and observables, ground states, evolution, the adiabatic theorem, Schmidt;
    Gibbs states, the KMS condition and the Gibbs variational principle for any Hermitian matrix (`Gibbs` → `KMS` →
    `GibbsVariational`).
+   The `HeatTrace` namespace covers thermal fluctuations, weighted trace comparisons and bounds for
+   diagonal measurements. `HeatFluctuation` leads to `HeatConvexity`. The other branch runs from
+   `HeatWeights` through `HeatMixture` and `HeatPartition` to `HeatSampling`.
 5. `ManyBody`: configurations, Fock space, Slater determinants, quasi-free states and Wick, RDMs, Hartree–Fock, spin-½ fermions.
    `ManyBody/Localization` treats nearest-neighbour balls, Dirichlet trials and their Coulomb costs.
    `ManyBody/Klyachko`: Borland–Dennis and the generalized Pauli constraints. `ManyBody/Torus` (namespace

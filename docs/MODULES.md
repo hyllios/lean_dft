@@ -347,7 +347,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-462 modules, 112206 lines.
+468 modules, 113394 lines.
 
 ### `QM/`
 
@@ -499,7 +499,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Gibbs` | 239 | Gibbs states in finite dimensions |
 | `QM.Finite.GibbsVariational` | 409 | The Gibbs variational principle |
 | `QM.Finite.GroundState` | 119 | Ground states on finite-dimensional real Hilbert spaces |
-| `QM.Finite.HeatTrace` | 295 | Interpolation for mixed heat traces |
+| `QM.Finite.HeatConvexity` | 83 | Convexity of thermal quadratic forms |
+| `QM.Finite.HeatFluctuation` | 141 | Imaginary-time fluctuations of diagonal observables |
+| `QM.Finite.HeatMixture` | 172 | Mixing two Hamiltonians by a diagonal measurement |
+| `QM.Finite.HeatPartition` | 258 | A finite measurement of a quadratic perturbation |
+| `QM.Finite.HeatSampling` | 317 | Sampling a bounded observable without bias |
+| `QM.Finite.HeatTrace` | 315 | Interpolation for mixed heat traces |
+| `QM.Finite.HeatWeights` | 197 | Weighted comparison of equilibrium states |
 | `QM.Finite.HellmannFeynman` | 88 | Hellmann–Feynman derivatives for isolated eigenvalues |
 | `QM.Finite.ImaginaryResponse` | 234 | Zero-temperature fluctuation–dissipation in imaginary frequency |
 | `QM.Finite.KMS` | 163 | The KMS condition |
@@ -1861,4 +1867,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 264132 lines of Lean.
+Total: 265320 lines of Lean.

@@ -120,7 +120,13 @@ import QM.Finite.Galerkin.Spectral
 import QM.Finite.Gibbs
 import QM.Finite.GibbsVariational
 import QM.Finite.GroundState
+import QM.Finite.HeatConvexity
+import QM.Finite.HeatFluctuation
+import QM.Finite.HeatMixture
+import QM.Finite.HeatPartition
+import QM.Finite.HeatSampling
 import QM.Finite.HeatTrace
+import QM.Finite.HeatWeights
 import QM.Finite.HellmannFeynman
 import QM.Finite.ImaginaryResponse
 import QM.Finite.KMS

@@ -75,12 +75,14 @@ private lemma endpoint_bound (ha : A.IsSymm) (hb : B.IsSymm) {b t : ℝ}
   · have hh := midpoint A B ha hb b 0 (2*x)
     rw [show (0+2*x)/2 = x by ring] at hh
     have hz : mixed A B b 0 = trace (heat A b) := by simp [mixed,heat]
-    have hu : mixed A B b (2*x) ≤ mixed A B b x := hm (show 2*x ∈ Set.Icc (0 : ℝ) b from ⟨by linarith [hx.1],hl⟩)
+    have hu : mixed A B b (2*x) ≤ mixed A B b x :=
+      hm (show 2*x ∈ Set.Icc (0 : ℝ) b from ⟨by linarith [hx.1],hl⟩)
     linarith
   · have hh := midpoint A B ha hb b b (2*x-b)
     rw [show (b+(2*x-b))/2 = x by ring] at hh
     have hz : mixed A B b b = trace (heat B b) := by simp [mixed,heat]
-    have hu : mixed A B b (2*x-b) ≤ mixed A B b x := hm (show 2*x-b ∈ Set.Icc (0 : ℝ) b from ⟨by linarith, by linarith [hx.2]⟩)
+    have hu : mixed A B b (2*x-b) ≤ mixed A B b x :=
+      hm (show 2*x-b ∈ Set.Icc (0 : ℝ) b from ⟨by linarith, by linarith [hx.2]⟩)
     linarith
 
 lemma heat_shift (c t : ℝ) :
@@ -98,8 +100,8 @@ lemma heat_shift (c t : ℝ) :
 to elapsed time for the mixed trace. The matrices need not commute. -/
 theorem interpolate (ha : A.IsSymm) (hb : B.IsSymm) {b t c : ℝ}
     (ht : 0 ≤ t) (htb : t ≤ b)
-    (h : trace (heat B b) ≤ Real.exp (b*c) * trace (heat A b)) :
-    trace (heat B t * heat A (b-t)) ≤ Real.exp (t*c) * trace (heat A b) := by
+    (h : trace (heat B b) ≤ Real.exp (b * c) * trace (heat A b)) :
+    trace (heat B t * heat A (b - t)) ≤ Real.exp (t * c) * trace (heat A b) := by
   have hs : (B - c • (1 : Matrix ι ι ℝ)).IsSymm := by
     unfold Matrix.IsSymm
     simp [hb.eq]
@@ -125,7 +127,7 @@ partition bound suffice to control the event at any time b ≥ 1. -/
 theorem localize (ha : A.IsSymm) (hb : B.IsSymm) {b c d : ℝ} (hlt : 1 ≤ b)
     (pa : ∀ t : ℝ, 0 ≤ t → ∀ i j, 0 ≤ heat A t i j)
     (pb : ∀ i j, 0 ≤ heat B (1/2) i j)
-    (hz : trace (heat B b) ≤ Real.exp (b*c) * trace (heat A b))
+    (hz : trace (heat B b) ≤ Real.exp (b * c) * trace (heat A b))
     (E : Finset ι) (hc : ∀ i ∈ E, ∀ j, Real.exp (d/2) * heat A (1/2) i j ≤ heat B (1/2) i j) :
     ∑ i ∈ E, heat A b i i ≤ Real.exp (c-d) * trace (heat A b) := by
   let K := heat A (b-1)
@@ -166,8 +168,8 @@ theorem localize (ha : A.IsSymm) (hb : B.IsSymm) {b c d : ℝ} (hlt : 1 ≤ b)
 open Filter Topology
 
 /-- Supporting line at zero, using only dyadic subdivisions of the first unit interval. -/
-private lemma tangent {f : ℝ → ℝ} {d : ℝ} (hd : HasDerivAt f d 0)
-    (hm : ∀ t, 2*f (t/2) ≤ f 0 + f t) : f 0 + d ≤ f 1 := by
+lemma dyadic_tangent {f : ℝ → ℝ} {d : ℝ} (hd : HasDerivAt f d 0)
+    (hm : ∀ t, 2 * f (t / 2) ≤ f 0 + f t) : f 0 + d ≤ f 1 := by
   let u (n : ℕ) := (1/2 : ℝ)^n
   have hp (n : ℕ) : 0 < u n := by unfold u; positivity
   have hh (n : ℕ) : f (u n) - f 0 ≤ u n * (f 1 - f 0) := by
@@ -198,51 +200,69 @@ private lemma restricted_trace (E : Finset ι) (t : ℝ) :
     ite_mul,mul_ite,zero_mul,mul_zero,one_mul,mul_one]
   simp
 
-private lemma restricted_mid (ha : A.IsSymm) (hb : B.IsSymm) (E : Finset ι) (t : ℝ) :
-    2 * restricted A B E (t/2) ≤ restricted A B E 0 + restricted A B E t := by
-  let F (x : ℝ) := heat B (x/2) * mask E * heat A ((1-x)/2)
-  have he (x y : ℝ) : trace ((F x)ᵀ * F y) = restricted A B E ((x+y)/2) := by
-    rw [restricted_trace]
+/-- Two imaginary-time insertions of a real diagonal observable. -/
+def inserted (f : ι → ℝ) (t : ℝ) :=
+  trace (diagonal f * heat B t * diagonal f * heat A (1-t))
+
+/-- Two imaginary-time insertions of a real symmetric operator. -/
+def twoPoint (Q : Matrix ι ι ℝ) (t : ℝ) := trace (Q * heat B t * Q * heat A (1-t))
+
+lemma operator_mid (ha : A.IsSymm) (hb : B.IsSymm) (Q : Matrix ι ι ℝ) (hq : Q.IsSymm) (t : ℝ) :
+    2 * twoPoint A B Q (t/2) ≤ twoPoint A B Q 0 + twoPoint A B Q t := by
+  let F (x : ℝ) := heat B (x/2) * Q * heat A ((1-x)/2)
+  have he (x y : ℝ) : trace ((F x)ᵀ * F y) = twoPoint A B Q ((x+y)/2) := by
+    unfold twoPoint
     unfold F
     rw [Matrix.transpose_mul,Matrix.transpose_mul,symmetric _ ha,symmetric _ hb,
-      show (mask E)ᵀ = mask E from (isSymm_diagonal _).eq]
+      hq.eq]
     simp only [Matrix.mul_assoc]
     rw [← Matrix.mul_assoc (heat B _),semigroup,Matrix.trace_mul_comm]
     simp only [Matrix.mul_assoc]
     rw [semigroup]
     ring_nf
-  have hh (x : ℝ) : trace ((F x)ᵀ * F x) = restricted A B E x := by
+  have hh (x : ℝ) : trace ((F x)ᵀ * F x) = twoPoint A B Q x := by
     rw [he,show (x+x)/2 = x by ring]
-  rw [← hh 0,← hh t,← show trace ((F 0)ᵀ * F t) = restricted A B E (t/2) by
+  rw [← hh 0,← hh t,← show trace ((F 0)ᵀ * F t) = twoPoint A B Q (t/2) by
     rw [he,zero_add]]
   simp only [Matrix.trace,diag_apply,Matrix.mul_apply,transpose_apply,Finset.mul_sum,
     ← sum_add_distrib]
   exact sum_le_sum fun i _ => sum_le_sum fun j _ => by
     nlinarith only [sq_nonneg (F 0 j i - F t j i)]
+
+lemma inserted_mid (ha : A.IsSymm) (hb : B.IsSymm) (f : ι → ℝ) (t : ℝ) :
+    2 * inserted A B f (t/2) ≤ inserted A B f 0 + inserted A B f t :=
+  operator_mid A B ha hb _ (isSymm_diagonal f) t
+
+private lemma restricted_mid (ha : A.IsSymm) (hb : B.IsSymm) (E : Finset ι) (t : ℝ) :
+    2 * restricted A B E (t/2) ≤ restricted A B E 0 + restricted A B E t := by
+  simp only [restricted_trace]
+  exact inserted_mid A B ha hb _ t
+
 /-- Gibbs weight of exchanges from the event E to its complement. -/
 def exitFlux (E : Finset ι) :=
   ∑ i ∈ E, ∑ j ∈ univ \ E, A i j * exp A j i
 
+lemma heat_pair_deriv (i j : ι) : HasDerivAt (fun t => heat B t i j * heat A (1-t) j i)
+    (B i j * exp A j i - (1 : Matrix ι ι ℝ) i j * (A * exp A) j i) 0 := by
+  let L (i j : ι) := (Matrix.entryLinearMap ℝ ℝ i j).toContinuousLinearMap
+  have hl : HasDerivAt (fun t => heat B t i j) (B i j) 0 := by
+    have hh := (L i j).hasFDerivAt.comp_hasDerivAt (0 : ℝ) (hasDerivAt_exp_smul_const' B 0)
+    simp only [zero_smul,exp_zero,Matrix.mul_one] at hh
+    exact hh
+  have hr : HasDerivAt (fun t => heat A (1-t) j i) (-(A * exp A) j i) 0 := by
+    have hh := (L j i).hasFDerivAt.comp_hasDerivAt (0 : ℝ)
+      ((hasDerivAt_exp_smul_const' A (1-0)).scomp 0 ((hasDerivAt_id' (0 : ℝ)).const_sub 1))
+    simp only [sub_zero,neg_smul,one_smul] at hh
+    exact hh
+  simpa [heat,sub_eq_add_neg] using! hl.mul hr
+
 private lemma restricted_deriv (E : Finset ι) :
     HasDerivAt (restricted A B E)
       (∑ i ∈ E, ((∑ j ∈ E, B i j * exp A j i) - (A * exp A) i i)) 0 := by
-  let L (i j : ι) := (Matrix.entryLinearMap ℝ ℝ i j).toContinuousLinearMap
-  have hd (i j : ι) : HasDerivAt (fun t => heat B t i j * heat A (1-t) j i)
-      (B i j * exp A j i - (1 : Matrix ι ι ℝ) i j * (A * exp A) j i) 0 := by
-    have hl : HasDerivAt (fun t => heat B t i j) (B i j) 0 := by
-      have hh := (L i j).hasFDerivAt.comp_hasDerivAt (0 : ℝ) (hasDerivAt_exp_smul_const' B 0)
-      simp only [zero_smul,exp_zero,Matrix.mul_one] at hh
-      exact hh
-    have hr : HasDerivAt (fun t => heat A (1-t) j i) (-(A * exp A) j i) 0 := by
-      have hh := (L j i).hasFDerivAt.comp_hasDerivAt (0 : ℝ)
-        ((hasDerivAt_exp_smul_const' A (1-0)).scomp 0 ((hasDerivAt_id' (0 : ℝ)).const_sub 1))
-      simp only [sub_zero,neg_smul,one_smul] at hh
-      exact hh
-    simpa [heat,sub_eq_add_neg] using! hl.mul hr
   apply HasDerivAt.fun_sum
   intro i hi
   simpa [sum_sub_distrib,Matrix.one_apply,ite_mul,hi] using
-    (HasDerivAt.fun_sum (u := E) (fun j _ => hd i j))
+    (HasDerivAt.fun_sum (u := E) (fun j _ => heat_pair_deriv A B i j))
 
 /-- The restricted trace comparison also applies when the generators differ
 inside the event. In that case the internal gain is retained explicitly. -/
@@ -252,7 +272,7 @@ theorem restricted_tangent (ha : A.IsSymm) (hb : B.IsSymm) (E : Finset ι) (c : 
       Real.exp c * ∑ i ∈ E, exp B i i := by
   let D := B - (-c) • (1 : Matrix ι ι ℝ)
   have hs : D.IsSymm := by unfold D Matrix.IsSymm; simp [hb.eq]
-  have hh := tangent (restricted_deriv A D E) (restricted_mid A D ha hs E)
+  have hh := dyadic_tangent (restricted_deriv A D E) (restricted_mid A D ha hs E)
   have h₀ : restricted A D E 0 = ∑ i ∈ E, exp A i i := by
     unfold restricted
     apply sum_congr rfl
