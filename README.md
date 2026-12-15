@@ -83,7 +83,8 @@ The blueprint is organized in three parts.
    Kohn–Sham theory; measure potentials; Neumann walls with `H⁻¹` potentials, where every positive `H¹` density is
    v-representable and the exact Kohn–Sham scheme holds (after Corso); time-dependent v-representability on the torus.
 
-All proofs use only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and there is no `sorry`.
+All project-owned declarations—including `private`, `module`-private, and internal kernel constants—use only
+the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and there is no `sorry`.
 
 **Website:** <https://hyllios.github.io/lean_dft/>. It has the blueprint, a human-readable account of every
 definition and theorem with links to the Lean code ([web](https://hyllios.github.io/lean_dft/blueprint/),
@@ -361,9 +362,9 @@ Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in
 ```bash
 lake exe cache get              # download the Mathlib cache
 lake build ForMathlib QM DFT
-scripts/ci/test_axiom_check.sh     # the axiom audit must catch planted violations
-scripts/ci/check_axioms.sh         # only propext, Classical.choice, Quot.sound (catches sorry)
-python3 scripts/ci/check_hygiene.py --strict
+scripts/ci/test_axiom_check.sh     # the axiom audit must flag the exact planted public/private violations
+scripts/ci/check_axioms.sh         # all project-owned decls (incl. private) use only standard axioms
+python3 scripts/ci/check_hygiene.py --strict  # forbids sorry, bare/modified axiom decls, unsafe, duplicates, ...
 scripts/ci/check_generated.sh      # generated Lean files are reproducible from their generators
 python3 scripts/ci/check_layers.py
 python3 scripts/ci/gen_module_index.py --check
