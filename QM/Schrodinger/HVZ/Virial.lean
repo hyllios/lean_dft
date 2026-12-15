@@ -253,7 +253,9 @@ private lemma dil_kineticSA (hm : Q.m = (ℏ : ℝ) ^ 2) (u : Q.kineticSA.domain
   exact (mem_graph_iff _).mpr ⟨⟨_, Q.mem_kineticSA_domain_schwartz _⟩, rfl, Q.kineticSA_schwartz _⟩
 
 include hQ in
-private lemma split_closed (u : Q.hamiltonianOperator.closure.domain) :
+/-- On the closure domain, the Coulomb Hamiltonian acts as the sum of the
+self-adjoint kinetic operator and multiplication by the potential. -/
+lemma split_closed (u : Q.hamiltonianOperator.closure.domain) :
     ∃ (ht : (u : H) ∈ Q.kineticSA.domain) (hv : (u : H) ∈ Q.potentialOperator.domain),
       Q.hamiltonianOperator.closure u = Q.kineticSA ⟨u,ht⟩ + Q.potentialOperator ⟨u,hv⟩ := by
   obtain ⟨v,y,hu,hy,hz⟩ := graph_approx Q T hQ u

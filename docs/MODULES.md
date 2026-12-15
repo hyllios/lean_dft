@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-508 modules, 121179 lines.
+536 modules, 123589 lines.
 
 ### `QM/`
 
@@ -1005,6 +1005,39 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Basis.Variational` | 145 | Variational plane-wave error for an isolated ground orbital |
 | `QM.Schrodinger.Basis.WeakCusp` | 138 | Periodic Fourier tails from a distributional cusp |
 
+### `QM/Schrodinger/Dirac/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Dirac.Angular` | 112 | Averaging the circle estimate over all coordinate orbits -/ |
+| `QM.Schrodinger.Dirac.Circle` | 78 | Spinors along circular orbits -/ |
+| `QM.Schrodinger.Dirac.Clifford` | 77 | The Euclidean Clifford relations for the mass and velocity matrices -/ |
+| `QM.Schrodinger.Dirac.Core` | 142 | Punctured test spinors approximate Schwartz spinors in the first Sobolev norm -/ |
+| `QM.Schrodinger.Dirac.Coulomb` | 80 | The spinor Coulomb multiplier and its Hardy bound -/ |
+| `QM.Schrodinger.Dirac.Coupling` | 121 | Small increments of the nuclear charge on a common core -/ |
+| `QM.Schrodinger.Dirac.Cutoff` | 121 | Cutoffs for the punctured Dirac domain -/ |
+| `QM.Schrodinger.Dirac.Decomposition` | 119 | Radial and angular decomposition of the shifted Dirac square -/ |
+| `QM.Schrodinger.Dirac.Divergence` | 112 | Exact integration by parts on the punctured spinor domain -/ |
+| `QM.Schrodinger.Dirac.Electrostatic` | 101 | Electrostatic multiplication and momentum on Schwartz space -/ |
+| `QM.Schrodinger.Dirac.Essential` | 55 | Essential self-adjointness of Dirac–Coulomb by the Hardy bound -/ |
+| `QM.Schrodinger.Dirac.Expansion` | 96 | The spin–orbit and Darwin parts of the electrostatic double commutator -/ |
+| `QM.Schrodinger.Dirac.Foldy` | 93 | Formal Foldy–Wouthuysen reduction of a static Dirac Hamiltonian |
+| `QM.Schrodinger.Dirac.Fourier` | 55 | Spinor Fourier identities in cycles per unit length -/ |
+| `QM.Schrodinger.Dirac.Free` | 67 | The free Dirac differential operator, Fourier transform and graph norm -/ |
+| `QM.Schrodinger.Dirac.HardyDirac` | 111 | The angular improvement of the Coulomb relative bound -/ |
+| `QM.Schrodinger.Dirac.Massless` | 65 | Exact kinetic norm for the massless Dirac expression -/ |
+| `QM.Schrodinger.Dirac.Operator` | 89 | Operators on the common punctured spinor domain -/ |
+| `QM.Schrodinger.Dirac.Pauli` | 62 | The Pauli product with noncommuting vector components -/ |
+| `QM.Schrodinger.Dirac.Radial` | 84 | The Clifford contraction with the radius vector -/ |
+| `QM.Schrodinger.Dirac.Resolvent` | 87 | The Schwartz resolvent and essential self-adjointness on punctured spinors -/ |
+| `QM.Schrodinger.Dirac.Rotation` | 73 | Coordinate plane rotations and their tangents -/ |
+| `QM.Schrodinger.Dirac.SchwartzPauli` | 48 | Static Pauli Hamiltonian for smooth electrostatic fields of temperate growth -/ |
+| `QM.Schrodinger.Dirac.SpinOrbit` | 83 | The positive block in physical units through order 1/c² -/ |
+| `QM.Schrodinger.Dirac.Standard` | 84 | The standard Dirac representation from Physlib's gamma matrices -/ |
+| `QM.Schrodinger.Dirac.Symbol` | 65 | Squaring the free Dirac symbol -/ |
+| `QM.Schrodinger.Dirac.Unitary` | 38 | Formal unitarity for self-adjoint odd block and electrostatic potential -/ |
+| `QM.Schrodinger.Dirac.Weighted` | 90 | The shifted Hardy–Dirac inequality in three dimensions -/ |
+
 ### `QM/Schrodinger/HVZ/`
 
 | Module | Lines | Content |
@@ -1045,7 +1078,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.SchwartzCore` | 85 | Molecular ground energy on the Schwartz core |
 | `QM.Schrodinger.HVZ.Split` | 229 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
 | `QM.Schrodinger.HVZ.Upper` | 530 | The HVZ theorem, upper inclusion (F2) |
-| `QM.Schrodinger.HVZ.Virial` | 526 | Virial identities by finite dilations |
+| `QM.Schrodinger.HVZ.Virial` | 528 | Virial identities by finite dilations |
 | `QM.Schrodinger.HVZ.WavePackets` | 592 | Compact approximate eigenvectors and escaping electron wave packets |
 | `QM.Schrodinger.HVZ.Zhislin` | 387 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.HVZ.ZhislinTrial` | 766 | Separated-electron trial functions for Zhislin’s inequality |
@@ -1975,4 +2008,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 277936 lines of Lean.
+Total: 280346 lines of Lean.
