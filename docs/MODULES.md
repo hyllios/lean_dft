@@ -1240,7 +1240,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-732 modules, 139654 lines.
+741 modules, 140560 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2077,6 +2077,20 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.BoseCubic.Source` | 71 | Spontaneous order on periodic cubic lattices |
 | `DFT.Lattice.Bridge.BoseCubic.Targets` | 82 | Inverting uniform data from a sequence of growing lattices |
 
+### `DFT/Lattice/Bridge/BoseCubic/Repulsive/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Bath` | 91 | Excited modes with infinite repulsion within each momentum mode |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Capacity` | 52 | Comparing the constrained thermal density with ideal saturation |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Densities` | 65 | An interval of total densities across ideal saturation |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Equation` | 96 | Number equation for the repulsive momentum model |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Finite` | 99 | Finite-volume number equation with repulsion in momentum space |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Inverse` | 109 | A nonzero auxiliary source after removal of the physical source |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Limit` | 153 | Thermodynamic limit of the constrained modes |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Order` | 96 | Condensation at fixed density with repulsive momentum modes |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Removal` | 145 | Removing the physical source at fixed volume |
+
 ### `DFT/Lattice/Bridge/BoseLattice/`
 
 | Module | Lines | Content |
@@ -2299,4 +2313,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 309775 lines of Lean.
+Total: 310681 lines of Lean.
