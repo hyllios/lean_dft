@@ -122,4 +122,11 @@ theorem tendsto_discreteHeatTrace {β : ℝ} (hβ : 0 < β) :
   rw [centered_sum β hM, tsum_eq_sum (s := modes M) (fun k hk ↦ by simp [weight, hk])]
   exact sum_congr rfl fun k hk ↦ ite_eq_left hk
 
+/-- Uniform coercivity for frequencies in a centered odd grid. -/
+theorem odd_energy_lower (b : ℕ) {k : ℤ} (hk : k ∈ Icc (-(b : ℤ)) b) :
+    16 * (k : ℝ) ^ 2 ≤ 4 * ((2 * b + 1 : ℕ) : ℝ) ^ 2 * sin (π * k / (2 * b + 1 : ℕ)) ^ 2 := by
+  apply energy_lower (show 0 < 2 * b + 1 by omega)
+  simp only [modes, mem_Ioc, mem_Icc] at *
+  omega
+
 end QM.ManyBody.Torus.Ring

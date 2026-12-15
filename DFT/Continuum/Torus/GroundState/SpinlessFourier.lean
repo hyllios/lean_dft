@@ -25,10 +25,10 @@ open scoped ContDiff
 
 variable {N : ℕ}
 
-private def modes (N M : ℕ) : Finset (Fin N → ℤ) :=
+def modes (N M : ℕ) : Finset (Fin N → ℤ) :=
   Fintype.piFinset fun _ => Finset.Icc (-(M : ℤ)) M
 
-private lemma modes_tendsto (N : ℕ) : Tendsto (modes N) atTop atTop := by
+lemma modes_tendsto (N : ℕ) : Tendsto (modes N) atTop atTop := by
   apply Monotone.tendsto_atTop_finset
   · intro j k hj
     apply Fintype.piFinset_subset
@@ -46,7 +46,7 @@ private lemma modes_tendsto (N : ℕ) : Tendsto (modes N) atTop atTop := by
 def boxPolynomial (u : TorusL2 (Fin N)) (M : ℕ) : C(UnitAddTorus (Fin N), ℂ) :=
   ∑ k ∈ modes N M, mFourierCoeff u k • mFourier k
 
-private lemma box_eval (u : TorusL2 (Fin N)) (M : ℕ) (x : UnitAddTorus (Fin N)) :
+lemma box_eval (u : TorusL2 (Fin N)) (M : ℕ) (x : UnitAddTorus (Fin N)) :
     boxPolynomial u M x = ∑ k ∈ modes N M, mFourierCoeff u k * mFourier k x := by
   simp [boxPolynomial, ContinuousMap.sum_apply]
 
@@ -64,7 +64,7 @@ theorem boxPolynomial_smooth (u : TorusL2 (Fin N)) (M : ℕ) :
   simp only [box_eval]
   exact ContDiff.sum fun k _ => contDiff_const.mul (isTorusTest_mFourier k).1
 
-private lemma coeff_boxWave (u : TorusL2 (Fin N)) (M : ℕ) (k : Fin N → ℤ) :
+lemma coeff_boxWave (u : TorusL2 (Fin N)) (M : ℕ) (k : Fin N → ℤ) :
     mFourierCoeff (boxWave u M) k = if k ∈ modes N M then mFourierCoeff u k else 0 := by
   simp only [boxWave, boxPolynomial, map_sum, map_smul, ← torusBasis_apply,
     ← torusBasis_repr, lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply,

@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-536 modules, 123589 lines.
+536 modules, 123596 lines.
 
 ### `QM/`
 
@@ -956,7 +956,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.GridComparison` | 162 | Comparison with a positive orbital on a finite ring |
 | `QM.ManyBody.Torus.Ring.GridConsistency` | 121 | Uniform consistency and quadrature for the unit ring |
 | `QM.ManyBody.Torus.Ring.GroundLimit` | 197 | Continuum limit of the one-particle ring ground state |
-| `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 125 | Continuum limit of the free-ring partition function |
+| `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 132 | Continuum limit of the free-ring partition function |
 | `QM.ManyBody.Torus.Ring.MagneticForm` | 101 | Magnetic kinetic form on the unit ring |
 | `QM.ManyBody.Torus.Ring.OrbitalProducts` | 111 | Products of one-particle orbitals on the ring |
 | `QM.ManyBody.Torus.Ring.SlaterForm` | 132 | Position-space Slater trial states on the ring |
@@ -1117,7 +1117,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-621 modules, 123848 lines.
+632 modules, 125154 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1435,6 +1435,22 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.GroundState.UCP.LogEst` | 354 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.GroundState.UCP.Translate` | 169 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.GroundState.UCP.ZeroSet` | 570 | The zero set of a nonnegative ground state is translation invariant |
+
+### `DFT/Continuum/Torus/Grid/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Grid.Cells` | 137 | Cells of a uniform odd mesh on the configuration torus -/ |
+| `DFT.Continuum.Torus.Grid.Compactness` | 73 | Compactness and energy convergence on the fermionic mesh -/ |
+| `DFT.Continuum.Torus.Grid.Counting` | 72 | Exact counting measure normalization of the position grid -/ |
+| `DFT.Continuum.Torus.Grid.Functional` | 118 | The interacting pure constrained search on refining rings -/ |
+| `DFT.Continuum.Torus.Grid.Interaction` | 167 | Interaction and one-body density of grid spinors -/ |
+| `DFT.Continuum.Torus.Grid.Kinetic` | 126 | Lower and upper kinetic estimates for interacting ring meshes -/ |
+| `DFT.Continuum.Torus.Grid.Orthogonal` | 120 | Exact orthogonality of sampled Fourier modes -/ |
+| `DFT.Continuum.Torus.Grid.Projection` | 123 | Normalized Fourier-box projection preserving fermionic symmetry -/ |
+| `DFT.Continuum.Torus.Grid.Recovery` | 177 | The Fourier box parametrizes the entire site space -/ |
+| `DFT.Continuum.Torus.Grid.Sampling` | 97 | Strong convergence of piecewise constant grid samples -/ |
+| `DFT.Continuum.Torus.Grid.Symbol` | 96 | Exact difference symbol and uniform kinetic comparison -/ |
 
 ### `DFT/Continuum/Torus/GroundState/`
 
@@ -2040,4 +2056,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 283479 lines of Lean.
+Total: 284792 lines of Lean.

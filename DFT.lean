@@ -195,6 +195,17 @@ import DFT.Continuum.Line.GroundState.UCP.Invariant
 import DFT.Continuum.Line.GroundState.UCP.LogEst
 import DFT.Continuum.Line.GroundState.UCP.Translate
 import DFT.Continuum.Line.GroundState.UCP.ZeroSet
+import DFT.Continuum.Torus.Grid.Cells
+import DFT.Continuum.Torus.Grid.Compactness
+import DFT.Continuum.Torus.Grid.Counting
+import DFT.Continuum.Torus.Grid.Functional
+import DFT.Continuum.Torus.Grid.Interaction
+import DFT.Continuum.Torus.Grid.Kinetic
+import DFT.Continuum.Torus.Grid.Orthogonal
+import DFT.Continuum.Torus.Grid.Projection
+import DFT.Continuum.Torus.Grid.Recovery
+import DFT.Continuum.Torus.Grid.Sampling
+import DFT.Continuum.Torus.Grid.Symbol
 import DFT.Continuum.Torus.GroundState.CellFilling
 import DFT.Continuum.Torus.GroundState.ContinuousPotential
 import DFT.Continuum.Torus.GroundState.DensityFormLimit
