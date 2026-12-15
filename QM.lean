@@ -146,6 +146,12 @@ import QM.Finite.States
 import QM.Finite.ThermalGroundAgreement
 import QM.Finite.ThermalPerturbation
 import QM.Finite.ThermalSpectrum
+import QM.Finite.Topology.Chern.Curvature
+import QM.Finite.Topology.Chern.Grid
+import QM.Finite.Topology.Chern.Plaquette
+import QM.Finite.Topology.Chern.Quadrature
+import QM.Finite.Topology.Chern.Segment
+import QM.Finite.Topology.Chern.Triangle
 import QM.Finite.Topology.Degeneracy
 import QM.Finite.Topology.DiscreteBerryPhase
 import QM.Finite.Topology.LatticeChern

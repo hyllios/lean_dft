@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-581 modules, 127944 lines.
+587 modules, 128649 lines.
 
 ### `QM/`
 
@@ -591,6 +591,17 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Topology.LatticeChern` | 126 | Lattice Chern number on a finite periodic grid |
 | `QM.Finite.Topology.SSH` | 222 | Berry phase of the Su–Schrieffer–Heeger chain |
 | `QM.Finite.Topology.WannierCentre` | 119 | Wannier centres from the projected position operator |
+
+### `QM/Finite/Topology/Chern/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Topology.Chern.Curvature` | 122 | Curvature from the two triangular traces |
+| `QM.Finite.Topology.Chern.Grid` | 156 | Comparing the lattice integer with the continuum integral |
+| `QM.Finite.Topology.Chern.Plaquette` | 116 | Uniform small-plaquette error for a continuously differentiable band |
+| `QM.Finite.Topology.Chern.Quadrature` | 123 | Tiling the Brillouin torus by uniform plaquettes |
+| `QM.Finite.Topology.Chern.Segment` | 78 | Continuous divided differences of a rank-one band |
+| `QM.Finite.Topology.Chern.Triangle` | 110 | Gauge-free triangular overlaps |
 
 ### `QM/Green/`
 
@@ -2142,4 +2153,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 291639 lines of Lean.
+Total: 292344 lines of Lean.
