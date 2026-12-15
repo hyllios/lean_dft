@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-587 modules, 128649 lines.
+592 modules, 129235 lines.
 
 ### `QM/`
 
@@ -667,7 +667,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.Green.Superconductivity.CrossedBands` | 139 | Resolvents in two transverse metallic bands |
+| `QM.Green.Superconductivity.EinsteinCutoff` | 78 | Thermal displacement poles with a finite oscillator cutoff |
 | `QM.Green.Superconductivity.Eliashberg` | 287 | Isotropic Eliashberg equations for a finite fermionic Matsubara grid |
+| `QM.Green.Superconductivity.ForwardVertex` | 149 | Failure of suppression at zero momentum transfer within one band |
+| `QM.Green.Superconductivity.Migdal` | 156 | Migdal scaling for the crossed-band one-loop vertex |
+| `QM.Green.Superconductivity.VertexNormalization` | 64 | Relative vertex from the bare propagators |
 
 ### `QM/Green/TwoMode/`
 
@@ -2153,4 +2158,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 292344 lines of Lean.
+Total: 292930 lines of Lean.

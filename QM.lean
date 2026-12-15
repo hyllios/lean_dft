@@ -195,7 +195,12 @@ import QM.Green.Residue
 import QM.Green.SecondMoment
 import QM.Green.SelfEnergy
 import QM.Green.Spectral
+import QM.Green.Superconductivity.CrossedBands
+import QM.Green.Superconductivity.EinsteinCutoff
 import QM.Green.Superconductivity.Eliashberg
+import QM.Green.Superconductivity.ForwardVertex
+import QM.Green.Superconductivity.Migdal
+import QM.Green.Superconductivity.VertexNormalization
 import QM.Green.Thermal
 import QM.Green.ThermalStability
 import QM.Green.TrialEnergy
