@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-536 modules, 123596 lines.
+547 modules, 125042 lines.
 
 ### `QM/`
 
@@ -865,6 +865,27 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.Order.Grouped.Tail` | 142 | Grouped supports with a minimum perimeter |
 | `QM.ManyBody.Lattice.Order.Grouped.Threshold` | 96 | Ordering from grouped supports and sparse slices |
 | `QM.ManyBody.Lattice.Order.Grouped.Tilt` | 87 | Adjustable travel cost in the grouped expansion |
+
+### `QM/ManyBody/LiebOxford/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.LiebOxford.Decomposition` | 182 | Positive integral decompositions for the Lieb–Oxford inequality |
+| `QM.ManyBody.LiebOxford.Gaussian` | 104 | Gaussian resolution of the Coulomb kernel |
+| `QM.ManyBody.LiebOxford.Indirect` | 66 | The Lieb–Oxford inequality in three dimensions |
+| `QM.ManyBody.LiebOxford.Local` | 116 | Local control of the indirect energy |
+| `QM.ManyBody.LiebOxford.Scale` | 98 | Scalar majorant for the loss at one length scale |
+| `QM.ManyBody.LiebOxford.Wavefunction` | 141 | Indirect energy of an arbitrary normalized spinor |
+
+### `QM/ManyBody/LiebThirring/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.LiebThirring.Contraction` | 176 | Continuum orbital contraction |
+| `QM.ManyBody.LiebThirring.Exchange` | 117 | Adjoining an orbital to an antisymmetric continuum state |
+| `QM.ManyBody.LiebThirring.LowModes` | 157 | Low-frequency exclusion and the kinetic layer bound |
+| `QM.ManyBody.LiebThirring.Pauli` | 157 | Continuum Lieb–Thirring inequality in the momentum representation |
+| `QM.ManyBody.LiebThirring.Rumin` | 132 | Kinetic energy from exclusion by Rumin's layer argument |
 
 ### `QM/ManyBody/Localization/`
 
@@ -2056,4 +2077,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 284792 lines of Lean.
+Total: 286238 lines of Lean.

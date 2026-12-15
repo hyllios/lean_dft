@@ -340,6 +340,17 @@ import QM.ManyBody.Lattice.XXZGap
 import QM.ManyBody.Lattice.XXZLocal
 import QM.ManyBody.Lattice.XXZThermal
 import QM.ManyBody.Lattice.XXZTurns
+import QM.ManyBody.LiebOxford.Decomposition
+import QM.ManyBody.LiebOxford.Gaussian
+import QM.ManyBody.LiebOxford.Indirect
+import QM.ManyBody.LiebOxford.Local
+import QM.ManyBody.LiebOxford.Scale
+import QM.ManyBody.LiebOxford.Wavefunction
+import QM.ManyBody.LiebThirring.Contraction
+import QM.ManyBody.LiebThirring.Exchange
+import QM.ManyBody.LiebThirring.LowModes
+import QM.ManyBody.LiebThirring.Pauli
+import QM.ManyBody.LiebThirring.Rumin
 import QM.ManyBody.Localization.Geometry
 import QM.ManyBody.Localization.Kernel
 import QM.ManyBody.Localization.RadialOrbital
