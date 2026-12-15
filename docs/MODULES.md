@@ -1240,7 +1240,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-722 modules, 138681 lines.
+732 modules, 139654 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2062,6 +2062,21 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
 | `DFT.Lattice.Bridge.TwoElectron` | 134 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
 
+### `DFT/Lattice/Bridge/BoseCubic/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.BoseCubic.Box` | 102 | Periodic cubic Bose gas in momentum space |
+| `DFT.Lattice.Bridge.BoseCubic.Cloud` | 89 | Bulk thermal density and saturation on the cubic lattice |
+| `DFT.Lattice.Bridge.BoseCubic.Fourier` | 145 | Cubic hopping in site and momentum coordinates |
+| `DFT.Lattice.Bridge.BoseCubic.Gap` | 129 | The gap when the source is removed |
+| `DFT.Lattice.Bridge.BoseCubic.Heat` | 92 | Saturation bound for the cubic lattice |
+| `DFT.Lattice.Bridge.BoseCubic.Inverse` | 75 | Uniform inverse fields for periodic cubic Bose gases |
+| `DFT.Lattice.Bridge.BoseCubic.Limit` | 100 | Thermodynamic limit at fixed positive gap |
+| `DFT.Lattice.Bridge.BoseCubic.Sites` | 88 | From the cubic momentum sum to the full site inverse |
+| `DFT.Lattice.Bridge.BoseCubic.Source` | 71 | Spontaneous order on periodic cubic lattices |
+| `DFT.Lattice.Bridge.BoseCubic.Targets` | 82 | Inverting uniform data from a sequence of growing lattices |
+
 ### `DFT/Lattice/Bridge/BoseLattice/`
 
 | Module | Lines | Content |
@@ -2284,4 +2299,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 308802 lines of Lean.
+Total: 309775 lines of Lean.

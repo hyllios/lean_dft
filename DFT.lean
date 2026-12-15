@@ -533,6 +533,16 @@ import DFT.Lattice.Basic.Chain
 import DFT.Lattice.Basic.SingleParticle
 import DFT.Lattice.Basic.Spectral
 import DFT.Lattice.Bridge.BoseCloud
+import DFT.Lattice.Bridge.BoseCubic.Box
+import DFT.Lattice.Bridge.BoseCubic.Cloud
+import DFT.Lattice.Bridge.BoseCubic.Fourier
+import DFT.Lattice.Bridge.BoseCubic.Gap
+import DFT.Lattice.Bridge.BoseCubic.Heat
+import DFT.Lattice.Bridge.BoseCubic.Inverse
+import DFT.Lattice.Bridge.BoseCubic.Limit
+import DFT.Lattice.Bridge.BoseCubic.Sites
+import DFT.Lattice.Bridge.BoseCubic.Source
+import DFT.Lattice.Bridge.BoseCubic.Targets
 import DFT.Lattice.Bridge.BoseDispersion
 import DFT.Lattice.Bridge.BoseInteracting
 import DFT.Lattice.Bridge.BoseLattice.Coherent
