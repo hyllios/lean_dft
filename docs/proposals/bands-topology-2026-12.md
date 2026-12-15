@@ -1,4 +1,4 @@
-# Proposal: band theory, nearsightedness and topology (J1–J4)
+# Proposal: band theory, nearsightedness and topology (J1–J5)
 
 **Status.** Proposed on 2026-12-04. Miguel approved J1 and J2 on 2026-12-05, and both are proved
 ([Bloch and k-points](../../QM/Finite/Bands/Bloch.lean), [nearsightedness](../../QM/Finite/Bands/Nearsightedness.lean)).
@@ -25,6 +25,7 @@ The repository has periodic continuum systems (unit tori) but no band theory. Th
 | J2 | Nearsightedness | Size-independent exponential decay of the gapped density matrix |
 | J3 | Lattice Chern number | Integrality of the Fukui–Hatsugai–Suzuki number on any k-grid |
 | J4 | Modern theory of polarization | Gauge invariance of the discrete Berry phase and the Wannier centre |
+| J5 | Continuum identification | Exact Chern number on all sufficiently fine square grids |
 
 ## Draft statements
 
@@ -64,3 +65,9 @@ J1 → J2 (uses J1 only for examples) → J3 → J4. J2 is the most valuable sin
 - T. Fukui, Y. Hatsugai and H. Suzuki, J. Phys. Soc. Jpn. 74, 1674 (2005), https://doi.org/10.1143/JPSJ.74.1674.
 - R. D. King-Smith and D. Vanderbilt, Phys. Rev. B 47, 1651 (1993), https://doi.org/10.1103/PhysRevB.47.1651.
 - R. Resta, Rev. Mod. Phys. 66, 899 (1994).
+
+## J5 · Continuum identification
+
+Covered by the 2026-12-15 roadmap pre-approval. The [quantization theorem](../../QM/Finite/Topology/Chern/Grid.lean) starts with a periodic continuously differentiable rank-one orthogonal projector in any finite orbital dimension. This includes the occupied projector of a gapped two-band model when it has this regularity. Only a separate normalized frame at each point is required.
+
+For every positive tolerance, the [plaquette phase error](../../QM/Finite/Topology/Chern/Plaquette.lean) is bounded by the tolerance times the area once the mesh is fine enough. Summing and using J3 proves integrality of the curvature integral in units of $2\pi$ and eventual exact equality on square grids. The threshold is existential.

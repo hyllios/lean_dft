@@ -1666,3 +1666,573 @@ The [Roothaan proof](../QM/ManyBody/SCF/RoothaanProjection.lean) covers the spec
 witnesses, equal minima and empty energy levels. The only additional hypothesis
 for convergence under the gap is now the scalar Tarski–Seidenberg projection
 theorem. The Lean proof of that general theorem is still missing.
+
+### 2026-12-14 · D11 canonical density–potential correspondence
+
+For the full spinless sector with $0<N<M$, any Hermitian internal Hamiltonian
+and positive temperature, [thermal inversion](../DFT/Lattice/KohnSham/ThermalInversion.lean)
+gives a unique mean-zero potential for each interior density of mass $N$.
+The positive Gibbs weights also prove the converse site bounds. Moving density
+between pairs of sites bounds potential differences on a dual superlevel set.
+At a maximum, the Gibbs inequality along the density mismatch forces that
+mismatch to vanish. Equality of Gibbs states and the matrix logarithm give
+uniqueness. The coupling-path application is D12.
+
+### 2026-12-14 · L7 exact dynamical kernel of the asymmetric dimer
+
+The [Hartree–exchange–correlation kernel](../DFT/Lattice/Bridge/HubbardDimerKernel.lean)
+solves the scalar Dyson equation uniquely at regular arguments. It has a
+simple pole at $\omega^2=419/36$, where the interacting response vanishes.
+The dressed response recovers the positive-frequency poles $2$ and $7/2$
+and the residues $25/21$ and $8/147$ of the [L6 spectrum](../DFT/Lattice/Bridge/HubbardDimerResponse.lean).
+
+### 2026-12-14 · D12 canonical thermal adiabatic connection
+
+The [path theorem](../DFT/Lattice/KohnSham/ThermalPath.lean) uses D11 at
+each coupling for the full spinless sector. The occupation projectors
+commute, and their field term on each configuration agrees with the
+diagonal used for inversion. The potential is unique at each coupling
+in the mean-zero gauge. The [L5 coupling integral and Matsubara formula](../DFT/Lattice/KohnSham/ThermalACFD.lean)
+now follow from the Hamiltonian, interior density and positive temperature.
+
+### 2026-12-14 · L8 interlacing and kernel poles
+
+For a finite scalar spectrum the [pole-counting proof](../DFT/Lattice/KohnSham/KernelPoles.lean)
+locates one simple zero between successive bright transitions. At a zero
+$x$, subtracting $1/((z-x)\chi'(x))$ from $1/\chi(z)$ gives a difference
+quotient with a finite limit. At a transition the inverse tends to zero.
+Thus a shared response zero cancels exactly when the inverse residues agree.
+A single bright reference transition leaves one finite real kernel pole per
+interacting gap, including zero poles for a single interacting transition.
+
+### 2026-12-14 · D13 ensemble selection on cooling
+
+At fixed interior density, the [canonical states](../DFT/Lattice/KohnSham/ThermalSelection.lean)
+converge to the unique maximum-entropy energy minimizer. Strict concavity
+follows from scalar Jensen equality in a midpoint eigenbasis. The
+[four-site examples](../DFT/Lattice/Bridge/ThermalSquare.lean) give different
+limiting states for fields that both tend to zero. The nonuniform state
+retains weights proportional to $(4,2,2,2,2,1)$ at every positive temperature.
+
+### 2026-12-14 · D15 loss of sensitivity on the square
+
+On the [two-fermion square](../DFT/Lattice/Bridge/ThermalSquare.lean),
+D11 distinguishes two mean-zero potentials at Euclidean distance one.
+The [gap estimates](../DFT/Lattice/HK/Nondegenerate.lean) bound each
+excited Gibbs weight by $e^{-527\beta/2000}$. The density separation is
+at most $20e^{-527\beta/2000}$, so an inverse Lipschitz constant covering
+this pair must be at least $e^{527\beta/2000}/20$.
+
+### 2026-12-14 · D14 local recovery of the potential at zero temperature
+
+The [ground-state branch](../DFT/Lattice/KohnSham/InvisibleFields.lean)
+retains a positive gap near the reference field. The derivative of the
+density vanishes in direction $w$ exactly when the occupation operator
+$W(w)$ acts as a scalar on the ground vector. If the zero-sum kernel is
+trivial, the response is invertible and the [inverse estimate](../DFT/Lattice/KohnSham/LocalInverse.lean)
+holds for every pair in a neighbourhood with constant $2/\mu$ for any
+positive coercivity bound $\mu$ on the negative response. On the
+[two-fermion square](../DFT/Lattice/Bridge/SquareResponse.lean) the field
+difference in D15 spans the whole invisible subspace.
+
+### 2026-12-14 · D16 ensemble variational principle
+
+The [Gross–Oliveira–Kohn minimum](../QM/Finite/Ensemble/Variational.lean)
+holds for every decreasing list of nonnegative weights of sum one.
+At each strict drop the minimizing trial subspace contains every level
+below the cutoff and excludes every level above it. This leaves freedom
+within a degenerate boundary level. For weights $(1-p,p,0,\ldots)$
+the slope of the minimum is the first excitation gap.
+
+### 2026-12-15 · D17 fixed-weight density functional
+
+The [exact and relaxed constrained searches](../DFT/Scope/WeightedSearch.lean)
+attain their minima on every nonempty fibre and give the same ordered
+spectral sum after minimization over densities. A relaxed supporting
+field also supports the exact search precisely where the values agree.
+A supporting field for the relaxed search exists in the relative interior.
+
+### 2026-12-15 · D18 singlet excitations and the fixed-density correction
+
+The [three-singlet calculation](../DFT/Lattice/Bridge/HubbardDimerEnsemble.lean)
+recovers the two positive response frequencies as weight derivatives.
+The triplet has zero imbalance transition weight. Under common-density
+representability and regularity assumptions the fixed-density derivatives
+of the difference of the searches correct the single and double reference gaps.
+
+### 2026-12-15 · G9 Bogoliubov vacua and two-site projector completion
+
+The [vacuum theorem](../QM/ManyBody/BogoliubovVacuum.lean) derives idempotence
+in the original modes from the transformed annihilation equations.
+The [two-site criterion](../DFT/Lattice/Bridge/PairingCompletion.lean)
+allows arbitrary Hermitian normal matrices with prescribed site traces.
+For nonzero onsite pair amplitudes of unequal magnitude and zero intersite
+pairing, idempotence forces a scalar block on each site and zero intersite
+coherences. The two scalar equations also suffice for projector completion.
+
+### 2026-12-15 · G10 interacting two-site obstruction at zero hopping
+
+The [ground-state calculation](../DFT/Lattice/Bridge/PairedSites.lean)
+proves that the full Fock Hamiltonian has simple lowest eigenvalue $-5$.
+The [density calculation](../DFT/Lattice/Bridge/PairedSiteDensities.lean)
+gives charges $4/3,5/3$, onsite pair amplitudes $7/15,11/30$, and zero
+intersite pairing. Both projector defects are $1/225$. No Bogoliubov
+vacuum has the same SCDFT data. See the [physics summary](superconductivity.md).
+
+### 2026-12-15 · G11 ground-state ensembles for fixed two-site data
+
+An [explicit full-rank state](../DFT/Lattice/Bridge/PairingEnsemble.lean)
+reproduces the G10 charges and complex pair matrix. The extension criterion
+gives a representing ensemble for any prescribed reference hopping. With
+sources alone every representing Hamiltonian is scalar. The interacting
+target stays fixed throughout.
+
+### 2026-12-15 · G12 first-order idempotence and quadratic onset
+
+The [finite-dimensional tangent equation](../QM/ManyBody/PairingResponse.lean)
+follows from the two-sided Pauli bounds at a projector. In the
+[paired two-site block](../DFT/Lattice/Bridge/PairingPerturbation.lean),
+both site deficits equal $(ad-bc)^2$. The eigenvalue equations give a
+strictly positive quadratic coefficient under the stated continuity and
+nonvanishing hypotheses. Existence of the eigenbranch is assumed.
+
+### 2026-12-15 · G13 finite-temperature representability
+
+[The Gibbs range theorem](../DFT/Scope/Thermal.lean) identifies attainable
+thermal expectations with the relative interior of the ensemble range,
+equivalently the data admitting a full-rank witness. The internal Hamiltonian
+is fixed. Noncommuting and redundant observables are allowed. The Gibbs
+state is unique and the Hamiltonian is unique up to a scalar.
+
+### 2026-12-15 · G10–G11 hopping and G15 cooling
+
+[The moving two-site target](../DFT/Lattice/Bridge/PairingStability.lean)
+comes from a simple interacting ground branch on the full Fock space.
+On one interval of hopping amplitudes there is no projector completion,
+yet both a ground-state ensemble and a thermal state at each positive
+temperature represent the data at the same hopping.
+[At zero hopping](../DFT/Lattice/Bridge/PairingThermal.lean), fields
+proportional to temperature keep the entire auxiliary Gibbs state fixed.
+No temperature-independent fields even give the target in the limit.
+
+### 2026-12-15 · G9 and the first auxiliary spacing
+
+[Every simple quadratic fermion ground state](../QM/ManyBody/QuadraticFermions.lean)
+on full finite Fock space is a Bogoliubov vacuum. Thus [a matching
+ensemble requires degeneracy](../DFT/Lattice/Bridge/PairingDegeneracy.lean)
+for the obstructed data. Even at fixed nonzero hopping, the [first level
+spacing](../DFT/Lattice/Bridge/PairingGap.lean) of any exact thermal fit
+is bounded above by a target-dependent constant times temperature.
+
+### 2026-12-15 · G14–G16 Griffin variables and order of limits
+
+The [untruncated Bose ladder](../QM/ManyBody/BoseMode.lean) in displaced coordinates
+gives convergent Gibbs sums for density and amplitude. The [inverse](../DFT/Lattice/Bridge/BoseMode.lean)
+requires positive depletion at positive temperature and zero depletion at a stable
+ground level. At fixed mean density, the [macroscopic mode](../DFT/Lattice/Bridge/BoseLimits.lean)
+gives distinct source-first and volume-first limits. The inverse fields at fixed
+positive intensive depletion scale as inverse volume. The calculation assumes
+the displaced representation and does not include dispersive modes or interactions.
+
+### 2026-12-15 · E9 two-electron Kohn–Sham inversion
+
+The [Euclidean ground-state transform](../DFT/Continuum/General/Inversion.lean)
+realizes a positive doubly occupied orbital under explicit regularity and
+integrability hypotheses. [Variational uniqueness](../DFT/Continuum/General/InversionUnique.lean)
+identifies every continuous representing potential up to an additive constant.
+The domain uses real classical trials with integrable tails.
+
+### 2026-12-15 · Coulomb cusp and hydrogenic Fourier coefficients
+
+The [Coulomb transform](../DFT/Continuum/General/InversionCusp.lean)
+admits a cusp at the nucleus and proves the hydrogenic variational minimum.
+The [whole-space Fourier calculation](../QM/Schrodinger/Basis/HydrogenFourier.lean)
+gives the exact transforms of the orbital and density and recovers the leading
+coefficient from the nuclear density.
+
+## 2026-12-15 · N3 periodic cusp and kinetic cutoff
+
+Computed the whole-space Fourier transforms of the hydrogenic orbital and density.
+Periodization samples the transform at reciprocal lattice vectors. For the orbital the
+discarded kinetic energy is bounded above and below by constants times K⁻³ for K ≥ 1.
+For a general periodic orbital we obtain the same rate eventually from a distributional
+bi-Laplacian consisting of a nonzero point source and an integrable remainder.
+This leaves the implication from microscopic regularity and the variational energy error open.
+
+## 2026-12-15 · F7 strong coupling
+
+The ordered two-particle law from a normalized spinless trial has both marginals ρ/2.
+The transport problem admits singular plans and excludes diagonal mass. Its infimum
+bounds the interaction-only infimum over quantum trials from below. The latter is the
+strong-coupling limit of Fλ/λ and the low-density limit of F[ργ]/γ. An antipodal
+measure-preserving map with complementary radii gives an exact classical optimum.
+The general recovery construction remains open.
+
+## 2026-12-15 · P1 noncollinear spin gradients
+
+Hermitian dilation gives a factor-two bound for the squared Hilbert–Schmidt
+distance between square roots of row Gram matrices. Restriction to the span
+of four amplitudes extends this estimate to an arbitrary orbital Hilbert space.
+Lipschitz composition and translation bounds yield weak H¹ regularity including
+changes of rank. The countable mixture theorem constructs the two ℓ² rows,
+identifies their Gram matrix and sums the separate orbitals' kinetic bounds.
+
+## 2026-12-15 · N1 scalar projection and Roothaan convergence
+
+Proved the Sturm–Tarski sign query by local cancellation and global telescoping.
+Parametric Euclidean division handles vanishing leading coefficients. Products of
+signs encode Boolean tests, so root counts and one-sided signs suffice for scalar
+Tarski–Seidenberg projection. Applying this theorem to the existing energy-level
+selector proves finite two-step length and convergence of both parity subsequences
+under the uniform spectral gap. The two limits update to each other. The full
+sequence converges exactly when the two limits coincide.
+
+## 2026-12-15 · G15 spectrum and entropy selection
+
+The full spectral width is at least twice the absolute hopping, and at least
+one adjacent spacing stays above the width lower bound divided by 15.
+A full-rank witness also bounds the width from above for the fixed data.
+Factored cooling on a closed midpoint-convex constraint out of lattice
+Kohn–Sham theory. Exact Gibbs fits of interior data converge to the unique
+entropy maximizer among constrained energy minimizers. For the dimer the
+limit depends only on the hopping sign and is faithful exactly at zero.
+
+## 2026-12-15 · G16 finite-volume pair response
+
+Extracted continuity and strict thermal response for finite Hermitian families.
+The pair matrix determines the source operator at fixed background. If the
+background conserves number, a nonzero pair perturbation has negative
+expectation and the anomalous matrix goes continuously to zero on removal.
+
+## 2026-12-15 · G16 dispersive Bose gas
+
+Derived both orders of limits under pointwise convergence of the cloud
+density for positive gaps. For finite critical density the limiting coherent
+density is the positive part of the excess. For infinite capacity it is zero.
+Proved the hypotheses for a finite set of quadratic radial shells with
+multiplicity j², a single zero mode and fixed ultraviolet cutoff. A uniform
+mesh lemma passes to the integral. The radial weight controls the singularity.
+
+## 2026-12-15 · G14 displacement and ground-state depletion
+
+Constructed the Weyl displacement on the full number ladder from the Gram
+kernel of a total coherent family. Verified the eigenvalue equation of the
+driven oscillator in original coordinates and both domain identities.
+The common-domain quadratic pair form has a unique ground vector up to
+phase. Its recurrence yields finite particle number and a closed inverse
+for every compatible pair of Griffin variables, including positive depletion.
+
+## 2026-12-15 · G15 individual excitations and limiting rank
+
+Extended the Galerkin form comparison to prove the operator norm bound
+for ordered eigenvalues. The ratios of limiting Gibbs occupations determine
+the excitation energies in thermal units. Signed particle–hole conjugation
+of the transpose reflects the quadratic Fock spectrum about its center.
+For the dimer the edge spacings coincide and their thermal ratio has a
+finite limit. At nonzero hopping all eight high energies are at least
+the absolute hopping above the bottom. The selected rank lies in [2,8].
+
+## 2026-12-15 · G13 full generalized density
+
+Proved necessity of both strict Pauli bounds for faithful states and
+constructed a Hermitian quadratic inverse for every compatible matrix
+satisfying them. The anticommutators of natural modes only connect
+complementary occupations. Commuting the fields through the Gibbs weights
+then gives all the two-point functions, even in a degenerate natural basis.
+
+## 2026-12-15 · G9 converse on full Fock space
+
+Constructed the empty-mode projection by induction and computed its
+trace. Every compatible projector is the full density of the simple
+ground state of the sum of its empty-mode number operators. Combined
+this construction with the simple-ground-state vacuum theorem.
+
+## 2026-12-15 · G13 and G15 boundary occupations
+
+Identified the ensemble image with the closure of the thermal image
+and proved uniqueness of a quadratic Gibbs state from its full matrix.
+The mode exchange identity has a polynomial form which passes through
+limits in which some occupations reach zero or one.
+
+## 2026-12-15 · G15 probability spectrum from natural modes
+
+Used the empty-mode induction to factor all trace moments and finite
+power sums to identify the complete multiset of probabilities. The
+result covers every state satisfying exchange with a full set of
+natural occupations below one half, including singular states.
+
+## 2026-12-15 · G15 exact low-energy spectrum
+
+Solved the full normal completion problem at fixed hopping for the G10
+data. The positive defect gives a sharp supporting inequality with a
+unique normal optimizer even among spin-mixing completions. Computed the
+four generalized occupations and their multiplicities, applied exchange
+to the selected cooling state and proved rank four with all probabilities.
+In thermal units the three lowest excitations tend to L, L and 2L.
+All others diverge in thermal units.
+
+## 2026-12-15 · G15 limiting fields and all sixteen energies
+
+Reconstructed a finite quadratic Hamiltonian from its action on the
+doubled fields modulo a scalar. The product of its generator with the
+thermal density defect vanishes on cooling. Stability of injective linear
+systems now fixes the limiting generator for the G10 dimer. Two modes
+each cost 12 times the absolute hopping divided by the square root of
+ten. Evaluated the site potentials and singlet fields explicitly. The
+intersite pair field survives despite zero intersite pair amplitude.
+
+## 2026-12-15 · G16 spontaneous order and auxiliary fields
+
+For one repulsive Bose mode at positive temperature and chemical
+potential, with occupation cutoff V², proved both orders of limits.
+A block of consecutive number states realizes the minimum energy
+density asymptotically. The thermal Bogoliubov inequality bounds the
+phase response by the total depletion, including the cutoff correction.
+The untruncated ideal thermal inverse then gives quantitative bounds
+on both auxiliary fields, which vanish along the ordered branch.
+
+## 2026-12-15 · N3 variational cutoff error
+
+For an isolated Fourier ground orbital, explicit gap and form estimates
+transfer the kinetic tail bounds to the variational energy. Under an
+additional potential difference estimate the ratio to the kinetic tail
+tends to the inverse orbital mass. This comparison concerns the infimum
+over all box trials. The form hypotheses are explicit and need to be
+checked for each application.
+
+## 2026-12-15 · G5 one-loop vertex
+
+Computed the crossed-band momentum average and the finite oscillator
+Lehmann weight. At fixed βΩ the relative vertex has a uniform linear
+bound in Ω/E and a sharp coefficient for zero frequency transfer.
+Both cutoffs can be removed jointly. For same-band forward scattering
+between the lowest opposite Matsubara frequencies, the zero internal
+frequency instead leaves a finite correction of minus λ/2.
+
+## 2026-12-15 · E5a continuum fermionic kinetic energy
+
+Proved continuum exclusion by antisymmetrization with an extra orbital.
+Constructed measurable L² sections and identified the integrable vector
+Fourier transform with the Plancherel transform. Integrated Rumin's
+threshold estimate with all spectator momenta in the Hilbert space.
+The resulting dimension-dependent constant is explicit for spinless
+fermions, with density normalization and power integrability checked.
+
+## 2026-12-15 · E5c indirect energy
+
+Resolved the Coulomb kernel into Gaussian products and bounded the
+error at each length scale. The resulting Lieb–Oxford constant is
+9/2. Verified the position law, collision exclusion and one-body
+marginals for arbitrary normalized finite-spin wavefunctions.
+Grouped the G15 cooling proofs under DFT/Lattice/Bridge/Cooling
+to keep the parent folder within the repository size limit.
+
+## 2026-12-15 · E5b molecular Thomas–Fermi theory
+
+Proved existence and uniqueness in the continuum with a mass cap,
+the Euler equation in both directions, and exact mass for neutral
+molecules and positive ions. The chemical potential vanishes exactly
+at neutrality. A comparison principle using Newton shell averages
+gives monotonicity and strict positivity of the neutral screened field.
+Splitting off a minimizing fragment and controlling the kinetic cost
+gives Teller’s strict no-binding theorem, including dissociation into
+individual atoms with all nuclear repulsions included.
+
+## 2026-12-15 · J5 continuum Chern number
+
+For continuously differentiable periodic rank-one projectors, proved
+the uniform plaquette flux estimate via a pair of triangular traces.
+The geometrical phase per area extends to the Berry curvature. Exact
+tiling and the integer lattice invariant give eventual equality on
+square grids and continuum integrality for any finite orbital dimension.
+
+## 2026-12-15 · F7 two-electron fermionic recovery
+
+Constructed a state for every positive tolerance and every finite-cost
+plan with the prescribed marginals. A finite exchange argument separates
+the occupied windows along one projection. This permits an antisymmetric
+sign with a Lipschitz transition where the amplitude vanishes. The two
+marginals are exact. Normalization alone gives existence for compact
+Lipschitz amplitudes. The square-root estimate in Glaeser.lean covers
+all nonnegative compactly supported C² densities of mass two. Proved
+equality of both limits with the classical cost, including a sequence
+whose kinetic energy divided by the coupling vanishes.
+
+## 2026-12-15 · F2 interacting ring functional
+
+Proved strong L¹ Γ-convergence of the pure constrained search on odd
+uniform meshes of the unit ring with continuous nonnegative diagonal
+interactions. Site evaluation is an isometry on the centered Fourier
+box and covers every array. Discrete kinetic control gives compactness
+and the lower bound. Normalized Fourier projections recover each state.
+A diagonal argument handles density searches without assuming a minimizer.
+
+## 2026-12-15 · E7 Dirac–Coulomb
+
+Proved essential self-adjointness on punctured compactly supported
+spinors for 2|ν| < c and equality of closure domains with the free
+operator. The free proof combines a Schwartz resolvent with Hardy
+cutoffs at both ends. It applies to every Hermitian Dirac frame,
+including the standard one built from Physlib's gamma matrices.
+
+## 2026-12-15 · E7 Foldy–Wouthuysen reduction
+
+Verified the formal change of basis, its two inverse products, and the
+intertwining identity through degree four in 1/(4c). The inverse equals
+the adjoint for self-adjoint input blocks. Expanded the positive block
+in physical units through 1/c². Verified the commutators separately
+on Schwartz space for smooth real potentials with temperate growth.
+The point Coulomb singularity is excluded from this last calculation.
+
+## 2026-12-15 · E7 strict subcritical range
+
+Extended Dirac–Coulomb essential self-adjointness and equality of
+closure domains to 4ν² < 3c². After applying Wirtinger's inequality
+along coordinate rotations, the angular costs in the shifted
+Hardy–Dirac square are nonnegative. Integration by parts gives
+constant one. The margin c − √(ν² + c²/4) controls each charge
+increment. This proves the strict range only.
+
+## 2026-12-15 · F6 neutral interfaces
+
+For independent cells of distinct centres with intensity densities
+bounded by M, the expected kinetic cost of recomputing the nearest
+neighbour radii at a square face is bounded by 32π³ M² L². This is
+sublinear in the cubic volume even with varying particle numbers.
+Internal correlations are arbitrary. The mean Coulomb cross sum of
+the centres cancels the direct term. This is a trial-state interface
+estimate and leaves the bulk local-density approximation open.
+
+## 2026-12-15 · F6 canonical classical uniform gas
+
+For the full classical constrained search at unit density, E(n)/n³
+in half-open cubes of integer side n converges to the infimum of
+those ratios. The limit is at least −9/2 by Lieb–Oxford and strictly
+negative by a single uniform point. Tiling with arbitrary correlated
+trial laws gives the asymptotic upper bound. Independent unit cells
+fill any remainder. See [Lewin, Lieb and Seiringer](https://arxiv.org/abs/1705.10676)
+for the general thermodynamic problem.
+
+## 2026-12-15 · F6 classical local-density upper bound
+
+For bounded nonnegative integrable profiles of integer mass which are
+lower semicontinuous almost everywhere, the limsup of the classical
+indirect search on ρ(x/N^(1/3)), divided by N, is bounded above by
+e_cl ∫ρ^(4/3). The proof also gives the equivalent fixed-coordinate
+bound on E(Nρ)/N^(4/3). Constant densities have the exact ρ^(4/3)
+scaling. Independent products work for overlapping bounded densities,
+so the residual after rounding down cell particle numbers can be
+filled exactly. No compact support is needed. The matching lower
+bound, convergence rates and the quantum LDA remain open.
+
+## 2026-12-15 · F6 shape independence
+
+The constant from the cubical limit holds for every bounded measurable
+sample whose boundary has zero volume, including disconnected regions.
+At any positive constant density of integer total mass the normalized
+energy converges along all natural mass multipliers. The proof uses
+the local upper bound on the complement in an enclosing cube and
+monotonicity to round the enclosing side upwards. The shape theorem
+supersedes the cube-only entry in the main results index.
+
+## 2026-12-15 · F6 quantitative upper estimate
+
+For a density with L-Lipschitz cube root and a sample expanded by
+R = N^(1/3), the upper error per mass multiplier relative to the
+finite reference energy e_k ∫ρ^(4/3) is bounded by
+(9/2)(8L + 3)√(k/R) ∫ρ. The proof keeps the variation error and
+the integer tiling loss separate, with a free grid spacing. No
+estimate of the finite reference difference e_k − e_cl is assumed.
+
+## 2026-12-15 · G17 thermal Bose inverse and G18 lattice obstruction
+
+At any positive temperature and fixed finite Hermitian hopping, the
+[displaced ideal gas](../DFT/Lattice/Bridge/BoseLattice/Inverse.lean)
+admits exactly one potential and linear source for strictly positive
+site depletions, and no fit otherwise. The proof sums all normal-mode
+occupations and uses [diagonal inversion](../ForMathlib/Analysis/Matrix/DiagonalInverse.lean).
+It assumes the displaced representation and its occupation-state observables.
+
+At zero temperature the [onsite pairing theorem](../DFT/Lattice/Bridge/BoseLattice/Neighbours.lean)
+uses centered canonical commutators on a common invariant domain.
+An undepleted site forces cancellation of neighbouring fluctuation vectors.
+On an equal-hopping square this implies equal depletion of its two neighbours.
+The [G18 proposal](proposals/superconductivity-2026-12.md#bose-ground)
+keeps general pairing and the strictly positive interior open.
+
+## 2026-12-15 · G18 Griffin ground-state inverse and cooling
+
+The [finite-lattice range](../DFT/Lattice/Bridge/BoseLattice/Pairing.lean)
+is exactly zero depletion for a positive normal matrix and a linear
+source alone. With general symmetric pairing it is every nonnegative
+depletion profile, at the same fixed Hermitian hopping. The proof
+constructs a shifted squeezed product, proves uniqueness up to phase
+against all vectors on the joint ladder domain and expands the energy
+form into the physical fields.
+
+The [cooling bounds](../DFT/Lattice/Bridge/BoseLattice/Cooling.lean)
+place the lowest energy between two positive multiples of temperature
+at fixed positive depletion. For uniform onsite pairing the
+[spectral inverse](../DFT/Lattice/Bridge/BoseLattice/UniformPair.lean)
+and the scalar squeeze identity are proved. The many-body rotation
+for real hopping remains open in Lean.
+
+## 2026-12-15 · G18 uniform onsite pairing on the full Bose lattice
+
+For real symmetric hopping, fixed onsite pairing $\Delta=-I$ and
+$h>I$, the [exact ground-state inverse](../DFT/Lattice/Bridge/BoseLattice/OnsiteRange.lean)
+gives a fit precisely for strictly positive site depletions. The potential
+and linear source are unique, and the normalized minimizing state is
+unique up to phase. The construction uses arbitrary complex amplitudes.
+
+The proof lifts the orthogonal eigenbasis to the untruncated occupation
+space via the coherent Gram kernel. It transports both first ladder
+actions on the common domain and the energy against arbitrary competitors.
+This completes the many-body step left open by the spectral inverse.
+
+## 2026-12-15 · G18 magnetic hopping and the loss of uniqueness
+
+For hopping made real by site phases, the [gauge transformation](../DFT/Lattice/Bridge/BoseLattice/Rephase.lean)
+carries the positive interior inverse to onsite pairing with twice the
+site phase. A four-site hopping with imaginary loop product instead
+has a [sharp threshold](../DFT/Lattice/Bridge/BoseLattice/FluxRange.lean).
+At fixed $\Delta=-I$ and arbitrary amplitudes, a unique minimizing
+state up to phase fits uniform depletion exactly for $0<d<1/3$.
+
+At equality a squeezed ground vector fits and degeneracy is necessary.
+For $d>1/3$ an [eight-state ensemble](../DFT/Lattice/Bridge/BoseLattice/Flux.lean)
+fits, and any ground vector with those data must be degenerate.
+The proof compares arbitrary site potentials and sources against
+both the squeezed products and the translated ground ensemble.
+For imaginary skew hopping [one adjustable uniform strength](../DFT/Lattice/Bridge/BoseLattice/Imaginary.lean)
+restores a unique ground state for any uniform $d\ge0$.
+
+## 2026-12-15 · G19 periodic cubic Bose gas
+
+Derived the momentum grid from the six directed nearest-neighbour
+bonds and proved the [site inverse](../DFT/Lattice/Bridge/BoseCubic/Sites.lean)
+for the full thermal reference at uniform data. The [bulk thermal sum](../DFT/Lattice/Bridge/BoseCubic/Limit.lean)
+has a finite positive saturation density $\rho_c$. At fixed $\rho$ the
+[coherent density](../DFT/Lattice/Bridge/BoseCubic/Source.lean)
+is zero on removing the source first and $\max(\rho-\rho_c,0)$
+on taking volume first. The [gap](../DFT/Lattice/Bridge/BoseCubic/Gap.lean)
+has a common limit along all joint paths and closes for $\rho\ge\rho_c$.
+
+For [volume-dependent uniform data](../DFT/Lattice/Bridge/BoseCubic/Targets.lean)
+the limiting depletion controls the ideal inverse. With nonzero
+limiting amplitude and depletion strictly between zero and $\rho_c$,
+the auxiliary source must remain nonzero. The interacting cubic
+lattice test remains open.
+
+## 2026-12-15 · G19 repulsion and a surviving auxiliary source
+
+For the [repulsive momentum model](proposals/superconductivity-2026-12.md#bose-repulsion),
+each excited mode has a hard occupation constraint and the zero mode
+has a quadratic occupation cost. The [fixed-density theorem](../DFT/Lattice/Bridge/BoseCubic/Repulsive/Order.lean)
+uses a uniform trial-state bound and compares chemical potentials
+at finite volume. At every positive temperature there is a density
+interval spanning ideal saturation where volume first gives a
+[positive auxiliary source](../DFT/Lattice/Bridge/BoseCubic/Repulsive/Inverse.lean)
+after removal of the physical source. The [opposite order](../DFT/Lattice/Bridge/BoseCubic/Repulsive/Removal.lean)
+gives zero. The interaction is nonlocal in real space. Local
+Bose–Hubbard repulsion remains an open extension.

@@ -1,13 +1,13 @@
 # Proposal: periodic systems (D8–D10, F2, F5)
 
-Status: **D8–D10 and F5 complete. F2 partly proved.** Statements need approval before Lean work.
+Status: **D8–D10 and F5 complete. F2 proved for the fixed-ring limits below.** Statements need approval before Lean work.
 
 ## Items
 
 - **D8 ✅ Ground-state DFT on the ring.** One-particle density inversion and potential uniqueness hold for unit-mass periodic H¹ densities bounded away from zero. The many-particle kinetic and external-potential form estimates are proved, and periodic Slater trial states realize every density with a finite-kinetic-energy square root and mass N. Interacting ground-state ensemble v-representability holds for positive densities under the D8b form bound. Spinless noninteracting ground ensembles determine a unique mean-zero potential.
 - **D9 ✅ Finite-temperature DFT on the ring.** For interacting spin-½ fermions the canonical Gibbs state uniquely minimizes the Helmholtz functional. Its densities are exactly the strictly positive periodic H¹ densities of mass N, with one representing potential modulo constants. [Density–potential correspondence](../../DFT/Continuum/Torus/Thermal/Correspondence.lean)
 - **D10 ✅ Free fermion shells on unit tori.** For any nonnegative integer cutoff, filling all Fourier modes through that cutoff gives a minimizing determinant. Its energy is the sum of the occupied kinetic eigenvalues and its density equals the particle number everywhere. [Filled-shell theorem](../../QM/ManyBody/Torus/FilledShell.lean)
-- **F2 🟡 Limits.** On an M-site ring of circumference one, the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed integer mode k as the mesh is refined. At fixed β > 0 the sum of all M Boltzmann weights also tends to the continuum heat trace. The [one-particle minimum and densities](#f2-continuous-potentials) converge for every continuous real period-one potential. The thermodynamic limit and the HK and Kohn–Sham limits remain open. [Fixed-mode theorem](../../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Partition-function limit](../../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean)
+- **F2 · Limits.** On an M-site ring of circumference one, the discrete kinetic energy `4M² sin²(πk/M)` tends to `(2πk)²` for each fixed integer mode k as the mesh is refined. At fixed β > 0 the sum of all M Boltzmann weights also tends to the continuum heat trace. The [one-particle minimum and densities](#f2-continuous-potentials) converge for every continuous real period-one potential. The [interacting constrained search](#interacting-grid) also converges for continuous nonnegative interactions. The thermodynamic limit and the HK and Kohn–Sham limits remain open. [Fixed-mode theorem](../../QM/ManyBody/Torus/Ring/DiscreteKinetic.lean) · [Partition-function limit](../../QM/ManyBody/Torus/Ring/HeatTraceLimit.lean)
 - **F5 ✅ Equilibrium persistent current.** For one spinless particle on the unit ring with `H(φ) = (−i∂ₓ − 2πφ)²`, the ground energy is `4π² minₘ (m − φ)²` and has period one. Between crossings the probability current is `−E₀′(φ)/(2π)`. At a half-integer flux the two minimizing plane waves have unit density and currents `−2π` and `2π`. [Ground energy and persistent current](../../QM/ManyBody/Torus/Ring/Flux.lean)
 
 ## Milestones and hypotheses
@@ -58,7 +58,7 @@ The [finite comparison](../../QM/ManyBody/Torus/Ring/GridComparison.lean)
 bounds the energy error and the variation of the ratio $f_j/u(j/M)$
 by the largest local energy error. The [consistency and quadrature lemmas](../../QM/ManyBody/Torus/Ring/GridConsistency.lean)
 control that error and the mass of the sampled orbital.
-Convergence of the interacting functional remains open.
+The [interacting result](#interacting-grid) uses a separate compactness argument.
 
 **Numerical check.** Write $c(x)=\cos(2\pi x)$. The positive normalized
 orbital $u=(2+c)/\sqrt{9/2}$ solves the equation at energy $3$ for
@@ -113,3 +113,28 @@ therefore periodic. Subtract the mean of this primitive and integrate once
 more, starting at $p(0)$. The resulting classical solution agrees with $p$
 because their difference has zero derivative in $L^2$ and vanishes at zero.
 This supplies the orbital required by the [grid comparison theorem](../../QM/ManyBody/Torus/Ring/GroundLimit.lean).
+
+<a id="interacting-grid"></a>
+
+### F2 · Interacting densities on the fixed ring ✅
+
+The [constrained-search theorem](../../DFT/Continuum/Torus/Grid/Functional.lean)
+uses $m=2b+1$ sites with kinetic operator the negative centered second
+difference times $m^2$. The diagonal potential is any continuous
+nonnegative function on the configuration torus. This includes sums
+of continuous nonnegative pair potentials. Spin multiplicity and
+particle number are arbitrary and fixed.
+
+For an array $u_s(j)$ the normalization is
+$m^{-N}\sum_{s,j}|u_s(j)|^2=1$. The [grid average](../../DFT/Continuum/Torus/Grid/Counting.lean)
+equals the integral of the step extension. The one-body density sums
+all coordinate marginals and is constant on each cell.
+[Fourier interpolation](../../DFT/Continuum/Torus/Grid/Recovery.lean)
+parametrizes every antisymmetric array, including its high modes.
+The search costs $+\infty$ when the prescribed density is unattainable.
+
+Every $L^1$-converging sequence of densities satisfies the lower bound.
+Each continuum density admits an $L^1$-converging sequence attaining
+the limiting cost. This allows the density to vary with the mesh.
+The result leaves singular interactions, the thermodynamic limit
+and convergence of inverse potentials open.
