@@ -109,8 +109,15 @@ import ForMathlib.Analysis.ODE.UnitaryDuhamel
 import ForMathlib.Analysis.ODE.ZeroIntegralEnergy
 import ForMathlib.Analysis.PoissonKernel
 import ForMathlib.Analysis.Polynomial.ComplexMatrix
+import ForMathlib.Analysis.Polynomial.Elimination
 import ForMathlib.Analysis.Polynomial.Monotonicity
+import ForMathlib.Analysis.Polynomial.ParametricDivision
+import ForMathlib.Analysis.Polynomial.ParametricIndex
+import ForMathlib.Analysis.Polynomial.Piecewise
 import ForMathlib.Analysis.Polynomial.Projection
+import ForMathlib.Analysis.Polynomial.RootIndex
+import ForMathlib.Analysis.Polynomial.SignDetermination
+import ForMathlib.Analysis.Polynomial.TarskiQuery
 import ForMathlib.Analysis.RadialLaplacian
 import ForMathlib.Analysis.RadialMoment
 import ForMathlib.Analysis.ShellConvolution

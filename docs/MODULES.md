@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-196 modules, 34803 lines.
+203 modules, 36042 lines.
 
 ### `ForMathlib/Algebra/BigOperators/`
 
@@ -205,8 +205,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.Polynomial.ComplexMatrix` | 112 | Real polynomial descriptions of complex matrix equations |
+| `ForMathlib.Analysis.Polynomial.Elimination` | 176 | Scalar Tarski–Seidenberg projection |
 | `ForMathlib.Analysis.Polynomial.Monotonicity` | 189 | Monotonicity from polynomial comparisons |
+| `ForMathlib.Analysis.Polynomial.ParametricDivision` | 195 | Polynomial division with parameters |
+| `ForMathlib.Analysis.Polynomial.ParametricIndex` | 77 | Sturm–Tarski queries with parameters |
+| `ForMathlib.Analysis.Polynomial.Piecewise` | 229 | Finite branching over polynomial tests |
 | `ForMathlib.Analysis.Polynomial.Projection` | 262 | Projection of polynomial inequalities |
+| `ForMathlib.Analysis.Polynomial.RootIndex` | 208 | Local Cauchy indices for real polynomials |
+| `ForMathlib.Analysis.Polynomial.SignDetermination` | 160 | Sign determination at real roots |
+| `ForMathlib.Analysis.Polynomial.TarskiQuery` | 194 | The Sturm–Tarski query on the real line |
 
 ### `ForMathlib/Analysis/Sobolev/`
 
@@ -380,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-500 modules, 119614 lines.
+500 modules, 119631 lines.
 
 ### `QM/`
 
@@ -883,7 +890,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.SCF.RoothaanConvergence` | 274 | Convergence criteria for undamped Roothaan iteration |
 | `QM.ManyBody.SCF.RoothaanCycle` | 127 | A Roothaan two-cycle at the gap bound |
 | `QM.ManyBody.SCF.RoothaanLevels` | 392 | Comparing Roothaan updates at different energy levels |
-| `QM.ManyBody.SCF.RoothaanProjection` | 204 | Roothaan convergence from real polynomial projection |
+| `QM.ManyBody.SCF.RoothaanProjection` | 221 | Roothaan convergence from real polynomial projection |
 
 ### `QM/ManyBody/Torus/`
 
@@ -1955,4 +1962,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 275132 lines of Lean.
+Total: 276388 lines of Lean.
