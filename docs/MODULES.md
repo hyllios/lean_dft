@@ -5,7 +5,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-184 modules, 33754 lines.
+196 modules, 34803 lines.
+
+### `ForMathlib/Algebra/BigOperators/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Algebra.BigOperators.PowerSums` | 68 | Power sums of finite multisets |
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -95,6 +101,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.CircleProfile` | 162 | Continuous Fourier profiles on the unit circle |
 | `ForMathlib.Analysis.Fourier.CircleTranslation` | 117 | Translations of scalar fields on the unit circle |
 | `ForMathlib.Analysis.Fourier.CubicLatticeConvolution` | 221 | The convolution of two powers on the cubic lattice |
+| `ForMathlib.Analysis.Fourier.PlancherelIntegral` | 44 | The Fourier integral of an integrable vector in L² |
 | `ForMathlib.Analysis.Fourier.TorusCoeff` | 138 | Square-summable coefficient sequences are `L²` functions on the torus |
 | `ForMathlib.Analysis.Fourier.TorusContinuous` | 178 | Continuous functions on the torus with summable Fourier coefficients |
 | `ForMathlib.Analysis.Fourier.TorusConvolution` | 92 | Convolution of Fourier coefficients on the torus and Young's inequality |
@@ -121,17 +128,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.TorusTestCoeff` | 190 | Test functions on the torus: Fourier coefficients and pairing with `L¹` functions |
 | `ForMathlib.Analysis.Fourier.TorusTruncatedSymbol` | 154 | The truncated symbol `b_M(P) = min(\|P\|², M²)` |
 | `ForMathlib.Analysis.Fourier.TorusWeakProduct` | 70 | A weak product rule for position-space states on the torus |
+| `ForMathlib.Analysis.Fourier.Wirtinger` | 42 | Wirtinger's inequality on the interval of length 2π -/ |
 
 ### `ForMathlib/Analysis/InnerProductSpace/`
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.InnerProductSpace.Attainment` | 33 | Attainment of the form bound on the operator domain -/ |
 | `ForMathlib.Analysis.InnerProductSpace.BottomSpectrum` | 243 | The bottom of the form of a self-adjoint operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 207 | Eigenvectors and energy cutoffs for a compact positive inverse |
 | `ForMathlib.Analysis.InnerProductSpace.ComplexFormInverse` | 129 | Complex solution operator for a phase-invariant real form |
 | `ForMathlib.Analysis.InnerProductSpace.FormEigenbasis` | 301 | The eigenbasis of a semibounded form with compact domain |
-| `ForMathlib.Analysis.InnerProductSpace.GramIsometry` | 53 | Unitary realization of equal Gram matrices |
+| `ForMathlib.Analysis.InnerProductSpace.GramIsometry` | 122 | Unitary realization of equal Gram matrices |
 | `ForMathlib.Analysis.InnerProductSpace.MinMax` | 188 | Min–max levels on an operator domain |
 | `ForMathlib.Analysis.InnerProductSpace.PositiveTraceSeries` | 203 | Positive operators with summable eigenvalues |
 | `ForMathlib.Analysis.InnerProductSpace.SelfAdjointInverse` | 72 | Self-adjoint inverse on the range of a bounded symmetric injection |
@@ -143,11 +152,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Matrix.DiagonalInverse` | 174 | Diagonal inversion for decreasing spectral functions |
+| `ForMathlib.Analysis.Matrix.GramRoot` | 140 | Hilbert–Schmidt continuity of square roots of Gram matrices |
 | `ForMathlib.Analysis.Matrix.HermitianCFC` | 231 | The functional calculus of a Hermitian matrix in an eigenbasis |
 | `ForMathlib.Analysis.Matrix.JointEigenbasis` | 88 | Joint orthonormal eigenbases of commuting Hermitian matrices |
 | `ForMathlib.Analysis.Matrix.LogDet` | 53 | Local logarithm of the determinant |
 | `ForMathlib.Analysis.Matrix.RealGram` | 67 | The real Gram determinant of vectors in `𝕜ⁿ` |
 | `ForMathlib.Analysis.Matrix.ReflectionTraceNorm` | 278 | A reflection inequality for the trace norm |
+| `ForMathlib.Analysis.Matrix.SpectralTangent` | 139 | A strict tangent inequality for spectral traces |
 | `ForMathlib.Analysis.Matrix.Spectrum` | 119 | Rank-one spectral decompositions and Rayleigh minimisers of Hermitian matrices |
 
 ### `ForMathlib/Analysis/Normed/`
@@ -156,6 +168,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Analysis.Normed.AbelSummation` | 29 | A norm bound for finite summation by parts |
 | `ForMathlib.Analysis.Normed.FiniteSchur` | 55 | Schur's test for a nonnegative matrix on finitely supported inputs -/ |
+| `ForMathlib.Analysis.Normed.InjectiveLimit` | 47 | Stability under perturbations of an injective linear system |
 | `ForMathlib.Analysis.Normed.NonnegSeries` | 85 | Cauchy–Schwarz and shift-invariant double sums for nonnegative real series |
 | `ForMathlib.Analysis.Normed.WeightedCompact` | 411 | Compactness in weighted `ℓ²` spaces: Rellich and Arzelà–Ascoli |
 | `ForMathlib.Analysis.Normed.WeightedL2` | 317 | Weighted `ℓ²` series |
@@ -207,6 +220,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Sobolev.DenseCore` | 88 | Hilbert-valued Sobolev embedding on a dense form core in three dimensions |
 | `ForMathlib.Analysis.Sobolev.Dilation` | 100 | Dilations of square-integrable functions and their weak derivatives |
 | `ForMathlib.Analysis.Sobolev.FirstDerivatives` | 64 | First-order Sobolev membership from the distributional derivatives |
+| `ForMathlib.Analysis.Sobolev.Glaeser` | 69 | Lipschitz amplitudes for nonnegative compactly supported C² densities -/ |
+| `ForMathlib.Analysis.Sobolev.Lipschitz` | 56 | Lipschitz composition in the weak derivative domain |
 | `ForMathlib.Analysis.Sobolev.PositiveBarrier` | 130 | Strict positivity for a weak differential inequality |
 | `ForMathlib.Analysis.Sobolev.Translation` | 203 | Weak directional derivatives and translations in L² |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
@@ -303,6 +318,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.MeasureTheory.Function.L1Dual` | 123 | Bounded fields representing real continuous functionals on L¹ |
 | `ForMathlib.MeasureTheory.Function.L1Space` | 76 | Limits of `L¹`-Cauchy sequences of functions |
+| `ForMathlib.MeasureTheory.Function.L2Sections` | 101 | Square-integrable sections on a product space |
 | `ForMathlib.MeasureTheory.Function.WeightedDensity` | 134 | Weighted density interpolation |
 
 ### `ForMathlib/MeasureTheory/Integral/`
@@ -318,6 +334,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts` | 147 | Integration by parts for an integral primitive and a differentiable Hilbert curve |
+| `ForMathlib.MeasureTheory.Integral.IntervalIntegral.UniformMesh` | 67 | Uniform quadrature on the unit interval |
 
 ### `ForMathlib/MeasureTheory/L2/`
 
@@ -1938,4 +1955,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 274083 lines of Lean.
+Total: 275132 lines of Lean.

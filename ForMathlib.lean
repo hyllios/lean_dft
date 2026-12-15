@@ -1,3 +1,4 @@
+import ForMathlib.Algebra.BigOperators.PowerSums
 import ForMathlib.Algebra.MvPolynomial.DividedDifference
 import ForMathlib.Algebra.MvPolynomial.DividedDifferenceExpr
 import ForMathlib.Algebra.MvPolynomial.DominantSchubert
@@ -28,6 +29,7 @@ import ForMathlib.Analysis.Fourier.CircleProduct
 import ForMathlib.Analysis.Fourier.CircleProfile
 import ForMathlib.Analysis.Fourier.CircleTranslation
 import ForMathlib.Analysis.Fourier.CubicLatticeConvolution
+import ForMathlib.Analysis.Fourier.PlancherelIntegral
 import ForMathlib.Analysis.Fourier.TorusCoeff
 import ForMathlib.Analysis.Fourier.TorusContinuous
 import ForMathlib.Analysis.Fourier.TorusConvolution
@@ -54,8 +56,10 @@ import ForMathlib.Analysis.Fourier.TorusSobolevWeakLimit
 import ForMathlib.Analysis.Fourier.TorusTestCoeff
 import ForMathlib.Analysis.Fourier.TorusTruncatedSymbol
 import ForMathlib.Analysis.Fourier.TorusWeakProduct
+import ForMathlib.Analysis.Fourier.Wirtinger
 import ForMathlib.Analysis.Hardy
 import ForMathlib.Analysis.HydrogenLower
+import ForMathlib.Analysis.InnerProductSpace.Attainment
 import ForMathlib.Analysis.InnerProductSpace.BottomSpectrum
 import ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis
 import ForMathlib.Analysis.InnerProductSpace.CompactResolvent
@@ -70,15 +74,19 @@ import ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit
 import ForMathlib.Analysis.InnerProductSpace.WeightedLionsMagenes
 import ForMathlib.Analysis.LaplacianCalculus
 import ForMathlib.Analysis.LocalCompact
+import ForMathlib.Analysis.Matrix.DiagonalInverse
+import ForMathlib.Analysis.Matrix.GramRoot
 import ForMathlib.Analysis.Matrix.HermitianCFC
 import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.LogDet
 import ForMathlib.Analysis.Matrix.RealGram
 import ForMathlib.Analysis.Matrix.ReflectionTraceNorm
+import ForMathlib.Analysis.Matrix.SpectralTangent
 import ForMathlib.Analysis.Matrix.Spectrum
 import ForMathlib.Analysis.NewtonPotential
 import ForMathlib.Analysis.Normed.AbelSummation
 import ForMathlib.Analysis.Normed.FiniteSchur
+import ForMathlib.Analysis.Normed.InjectiveLimit
 import ForMathlib.Analysis.Normed.Lp.Derivative
 import ForMathlib.Analysis.Normed.NonnegSeries
 import ForMathlib.Analysis.Normed.WeightedCompact
@@ -114,6 +122,8 @@ import ForMathlib.Analysis.Sobolev.CubeTrace
 import ForMathlib.Analysis.Sobolev.DenseCore
 import ForMathlib.Analysis.Sobolev.Dilation
 import ForMathlib.Analysis.Sobolev.FirstDerivatives
+import ForMathlib.Analysis.Sobolev.Glaeser
+import ForMathlib.Analysis.Sobolev.Lipschitz
 import ForMathlib.Analysis.Sobolev.PositiveBarrier
 import ForMathlib.Analysis.Sobolev.Translation
 import ForMathlib.Analysis.Sobolev.Weak
@@ -167,9 +177,11 @@ import ForMathlib.LinearAlgebra.Matrix.SturmRecurrence
 import ForMathlib.LinearAlgebra.Matrix.UnitarySubmatrix
 import ForMathlib.MeasureTheory.Function.L1Dual
 import ForMathlib.MeasureTheory.Function.L1Space
+import ForMathlib.MeasureTheory.Function.L2Sections
 import ForMathlib.MeasureTheory.Function.WeightedDensity
 import ForMathlib.MeasureTheory.Integral.HalfLineRiemann
 import ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts
+import ForMathlib.MeasureTheory.Integral.IntervalIntegral.UniformMesh
 import ForMathlib.MeasureTheory.Integral.MeanInequalities
 import ForMathlib.MeasureTheory.Integral.Prolate
 import ForMathlib.MeasureTheory.L2.ProductProjection
