@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-615 modules, 132587 lines.
+624 modules, 134079 lines.
 
 ### `QM/`
 
@@ -718,6 +718,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.BogoliubovVacuum` | 160 | Generalized density of a Bogoliubov vacuum |
+| `QM.ManyBody.BoseMode` | 212 | Displaced number basis of a Bose mode |
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
 | `QM.ManyBody.CoordinateScaling` | 161 | Uniform coordinate dilation of fermionic H¹ states |
 | `QM.ManyBody.DensityOperator` | 173 | Vector densities in the trace-class Banach space |
@@ -756,6 +757,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.YukawaInsertion` | 308 | Fixed-density screened self-energy insertion |
 | `QM.ManyBody.YukawaShell` | 217 | Screened interaction of displaced momentum shells |
 | `QM.ManyBody.YukawaVertex` | 308 | Reduction of the screened static exchange vertex |
+
+### `QM/ManyBody/Bose/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Bose.Coherent` | 139 | The coherent vectors of one bosonic mode |
+| `QM.ManyBody.Bose.Displacement` | 149 | Displaced number eigenvectors in the original coordinates |
+| `QM.ManyBody.Bose.Domain` | 135 | Unitary displacement on the ladder domains |
+| `QM.ManyBody.Bose.Fluctuations` | 239 | Phase fluctuations and depletion of the repulsive Bose mode |
+| `QM.ManyBody.Bose.MeanField` | 148 | The repulsive macroscopic Bose mode |
+| `QM.ManyBody.Bose.Order` | 124 | Spontaneous order in a repulsive macroscopic Bose mode |
+| `QM.ManyBody.Bose.Packet` | 190 | Number packets for the interacting Bose mode |
+| `QM.ManyBody.Bose.Squeezing` | 156 | Single-mode squeezed vacuum |
 
 ### `QM/ManyBody/Klyachko/`
 
@@ -1226,7 +1240,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-688 modules, 134467 lines.
+722 modules, 138681 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2011,6 +2025,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Lattice.Bridge.BoseCloud` | 202 | Condensation at fixed density with excited modes |
+| `DFT.Lattice.Bridge.BoseDispersion` | 217 | Condensation in an ideal Bose gas with quadratic radial shells |
+| `DFT.Lattice.Bridge.BoseInteracting` | 84 | Ideal thermal representation of an interacting condensate |
+| `DFT.Lattice.Bridge.BoseLimits` | 243 | Removing a source before and after the volume limit |
+| `DFT.Lattice.Bridge.BoseMode` | 117 | Griffin variables of a linearly driven ideal Bose mode |
+| `DFT.Lattice.Bridge.BoseSqueezing` | 116 | Ground-state Griffin variables with a quadratic pair source |
 | `DFT.Lattice.Bridge.FrustratedSquare` | 285 | Generic Hohenberg–Kohn on the square with one negative bond |
 | `DFT.Lattice.Bridge.FrustratedSquareCertificates` | 661 | The square with one negative bond: exact leading-coefficient certificates |
 | `DFT.Lattice.Bridge.Hubbard` | 119 | Bridge: the hand-typed Hubbard matrices are the general two-species Hamiltonian |
@@ -2041,6 +2061,39 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.ThermalSquare` | 432 | Cooling two fermions on four sites |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
 | `DFT.Lattice.Bridge.TwoElectron` | 134 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
+
+### `DFT/Lattice/Bridge/BoseLattice/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.BoseLattice.Coherent` | 181 | Totality and Gram kernel of lattice coherent vectors |
+| `DFT.Lattice.Bridge.BoseLattice.Cooling` | 83 | Cooling a stable Bose reference at fixed data |
+| `DFT.Lattice.Bridge.BoseLattice.Domain` | 130 | Common form domain on the Bose occupation lattice |
+| `DFT.Lattice.Bridge.BoseLattice.Fields` | 122 | Normal ordering of the positive form |
+| `DFT.Lattice.Bridge.BoseLattice.Fluctuations` | 109 | Site data after a real mode rotation |
+| `DFT.Lattice.Bridge.BoseLattice.Flux` | 90 | Positive-depletion obstruction from magnetic hopping |
+| `DFT.Lattice.Bridge.BoseLattice.FluxBranch` | 111 | The branch below the magnetic degeneracy |
+| `DFT.Lattice.Bridge.BoseLattice.FluxEnsemble` | 125 | Common ground states at fixed hopping and pairing |
+| `DFT.Lattice.Bridge.BoseLattice.FluxLattice` | 101 | Four-site magnetic hopping and its critical pair Hamiltonian |
+| `DFT.Lattice.Bridge.BoseLattice.FluxRange` | 94 | Sharp uniform depletion threshold at fixed magnetic hopping |
+| `DFT.Lattice.Bridge.BoseLattice.FluxZero` | 92 | Degenerate squeezed ground states carrying magnetic flux |
+| `DFT.Lattice.Bridge.BoseLattice.Ground` | 112 | Positivity and observables of a joint vacuum |
+| `DFT.Lattice.Bridge.BoseLattice.Imaginary` | 81 | Adjustable uniform pairing for imaginary hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Inverse` | 78 | Griffin data for a thermal ideal Bose lattice at fixed hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Kernel` | 98 | Positive weight matrix at prescribed hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Modes` | 121 | Displaced thermal data summed over all mode occupations |
+| `DFT.Lattice.Bridge.BoseLattice.Neighbours` | 113 | An undepleted site constrains its neighbours |
+| `DFT.Lattice.Bridge.BoseLattice.Occupation` | 130 | Extending the Bose function below a positive energy |
+| `DFT.Lattice.Bridge.BoseLattice.OnsiteInverse` | 123 | Uniform onsite pairing in the positive-depletion interior |
+| `DFT.Lattice.Bridge.BoseLattice.OnsiteRange` | 105 | Exact stable range and field uniqueness with fixed uniform pairing |
+| `DFT.Lattice.Bridge.BoseLattice.Pairing` | 124 | Exact ground-state range for Griffin data at fixed hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Phase` | 101 | Site phases on the full Bose ladder domain |
+| `DFT.Lattice.Bridge.BoseLattice.RealModes` | 117 | Real orthogonal modes and their site weights |
+| `DFT.Lattice.Bridge.BoseLattice.Rephase` | 137 | Gauge covariance of the zero-temperature inverse |
+| `DFT.Lattice.Bridge.BoseLattice.Rotation` | 149 | Lifting an orthogonal matrix to the full occupation space |
+| `DFT.Lattice.Bridge.BoseLattice.Transport` | 118 | Transport of the quadratic form and its minimizers |
+| `DFT.Lattice.Bridge.BoseLattice.UniformPair` | 127 | Spectral equation for uniform onsite pairing |
+| `DFT.Lattice.Bridge.BoseLattice.Vacuum` | 163 | A joint displaced squeezed vacuum on any finite lattice |
 
 ### `DFT/Lattice/Bridge/Cooling/`
 
@@ -2231,4 +2284,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 303096 lines of Lean.
+Total: 308802 lines of Lean.

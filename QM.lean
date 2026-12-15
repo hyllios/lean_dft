@@ -233,6 +233,15 @@ import QM.Green.Wick.Thermal
 import QM.Green.Wick.Trace
 import QM.Green.Wick.Vertices
 import QM.ManyBody.BogoliubovVacuum
+import QM.ManyBody.Bose.Coherent
+import QM.ManyBody.Bose.Displacement
+import QM.ManyBody.Bose.Domain
+import QM.ManyBody.Bose.Fluctuations
+import QM.ManyBody.Bose.MeanField
+import QM.ManyBody.Bose.Order
+import QM.ManyBody.Bose.Packet
+import QM.ManyBody.Bose.Squeezing
+import QM.ManyBody.BoseMode
 import QM.ManyBody.Configurations
 import QM.ManyBody.CoordinateScaling
 import QM.ManyBody.DensityOperator
