@@ -1117,7 +1117,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-606 modules, 121876 lines.
+621 modules, 123848 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1166,8 +1166,28 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.PBEExchange` | 152 | Spin-unpolarized PBE exchange |
 | `DFT.Continuum.General.SpinGradient` | 125 | Noncollinear spin-density gradients |
 | `DFT.Continuum.General.SpinGradientSeries` | 226 | Countably many spin orbitals |
+| `DFT.Continuum.General.Transport` | 269 | Two-electron Coulomb transport and strong coupling |
+| `DFT.Continuum.General.TransportRadial` | 162 | An exact two-electron transport benchmark |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
 | `DFT.Continuum.General.Weizsaecker` | 83 | The Euclidean Hoffmann–Ostenhof inequality |
+
+### `DFT/Continuum/General/Recovery/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.General.Recovery.Approximation` | 139 | Cost control and separated finite-matrix approximation -/ |
+| `DFT.Continuum.General.Recovery.Cost` | 164 | Capped Coulomb costs for localization windows -/ |
+| `DFT.Continuum.General.Recovery.Exchange` | 174 | Optimal finite couplings and two-edge exchanges -/ |
+| `DFT.Continuum.General.Recovery.Existence` | 62 | Nonempty quantum and classical domains from normalization -/ |
+| `DFT.Continuum.General.Recovery.Finite` | 115 | Finite approximation with exact marginals -/ |
+| `DFT.Continuum.General.Recovery.Form` | 94 | L² derivatives and admissibility of the recovered state -/ |
+| `DFT.Continuum.General.Recovery.Limit` | 54 | Exact two-electron strong-coupling and dilute limits |
+| `DFT.Continuum.General.Recovery.Localized` | 147 | A symmetric square root for a finite localized coupling -/ |
+| `DFT.Continuum.General.Recovery.Marginals` | 88 | Exact density and normalization in configuration space -/ |
+| `DFT.Continuum.General.Recovery.Partition` | 124 | A Lipschitz partition by squares for the two-electron transport construction -/ |
+| `DFT.Continuum.General.Recovery.Projection` | 158 | Separating the pair almost surely by a common scalar coordinate -/ |
+| `DFT.Continuum.General.Recovery.Smooth` | 96 | Strong-coupling recovery for smooth two-electron densities |
+| `DFT.Continuum.General.Recovery.Wave` | 126 | Antisymmetry across the empty strip -/ |
 
 ### `DFT/Continuum/HEG/`
 
@@ -2020,4 +2040,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 281507 lines of Lean.
+Total: 283479 lines of Lean.
