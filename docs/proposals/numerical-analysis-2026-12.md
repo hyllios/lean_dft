@@ -3,7 +3,7 @@
 **Status.** Proposed on 2026-12-04. Miguel approved N2 on 2026-12-05.
 The [Ritz monotonicity](../../QM/Finite/Galerkin/Ritz.lean), [quadratic ground-energy error](../../QM/Finite/Galerkin/GroundError.lean),
 and [Temple and Kato–Temple enclosures](../../QM/Finite/Galerkin/Residual.lean) cover finite Hermitian Hamiltonians.
-Miguel approved the optimal damping part of N1 on 2026-12-05. The Roothaan statement was approved on 2026-12-10, and completing N1 was pre-approved on 2026-12-11. N3 awaits approval.
+Miguel approved the optimal damping part of N1 on 2026-12-05. The Roothaan statement was approved on 2026-12-10, and completing N1 was pre-approved on 2026-12-11. N3 is covered by the roadmap approval of 2026-12-15.
 
 Formal results about the algorithms that electronic-structure codes run are rare. These items bring the repository
 closer to code developers. N1–N2 are finite-dimensional (`QM/ManyBody/SCF` and `QM/Finite/Galerkin`, both new). N3 uses
@@ -11,7 +11,7 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
 
 | ID | Topic | First Lean milestone |
 |---|---|---|
-| N1 | SCF convergence | Optimal damping has nonincreasing energies and stationary accumulation points. Undamped Roothaan iteration converges by parity for countably many candidate pairs at the limiting energy or sufficiently small Fock variation. The general gap-only case remains open. |
+| N1 | SCF convergence | Optimal damping has nonincreasing energies and stationary accumulation points. Uniformly gapped Roothaan iteration has summable two-step displacements and converges by parity. |
 | N2 | Galerkin eigenvalue bounds | Monotone Ritz values, quadratic error, Temple and Kato lower bounds |
 | N3 ★ | Basis convergence from the cusp | Plane-wave coefficient decay and cutoff convergence rate |
 
@@ -22,7 +22,7 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
   projector of the Fock matrix `F(D) = h + G(D)`, and needs a uniform gap between the `N`th and `(N+1)`th eigenvalues
   along the iteration. Under that gap hypothesis, the functional `E(D, D') = tr(hD) + tr(hD') + tr(G(D)D')` drops by at least
   $\gamma\lVert D_{k+2}-D_k\rVert_{\mathrm{HS}}^2/2$ at each step. This makes the squared two-step
-  differences summable. Levitt's gradient-inequality argument gives convergence of both parity subsequences.
+  differences summable. The level comparison proof below strengthens this to summability of the distances themselves.
   The spectral update relation is closed, including for empty or fully occupied bases.
   Every accumulation pair therefore satisfies both spectral updates with the original gap.
   Equal parity limits give full convergence to a fixed point.
@@ -55,13 +55,13 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
   is an existential witness, so projection and complement express selection of minima.
   This also handles each tie and the zero value at unattained energies.
 
-  Assuming [projection of one real variable](../../ForMathlib/Analysis/Polynomial/Projection.lean),
-  Lean now gives polynomial sign tests in $x,u$ for both $f(x-u)\le f(x)$ and
+  **Scalar projection is proved.** The [Sturm–Tarski query](../../ForMathlib/Analysis/Polynomial/TarskiQuery.lean)
+  counts signed real roots even when multiplicities change. Long division and sign queries
+  branch on polynomial tests in the parameters. The [elimination theorem](../../ForMathlib/Analysis/Polynomial/Elimination.lean)
+  tests the leftmost interval and the values at and just to the right of each boundary root.
+  It supplies the polynomial sign tests in $x,u$ for both $f(x-u)\le f(x)$ and
   $f(x)\le f(x+u)$ for every selected coordinate $f$. The [scalar monotonicity theorem](../../ForMathlib/Analysis/Polynomial/Monotonicity.lean)
-  then gives the variation bound. The remaining hypothesis is the scalar
-  Tarski–Seidenberg theorem for arbitrary Boolean combinations of polynomial
-  inequalities on a finite-dimensional real vector space times $\mathbb R$.
-  It is independent of the Hamiltonian and of the orbit.
+  gives the variation bound. This completes the uniform-gap argument.
 
   **Alternative via analytic curve selection.**
   The Lean proof extends the energy to all matrix pairs using $p(X)=3X^2-2X^3$. At projectors
@@ -80,12 +80,21 @@ the Kato cusp results in `QM/Schrodinger/Kato`.
   and `V` is nonzero, its lowest Ritz value satisfies `0 ≤ λ_V - λ₁ ≤ (λ_max - λ₁) dist(ψ, V)²`.
   Temple's inequality gives the certified lower bound `λ₁ ≥ ⟨H⟩ - (⟨H²⟩ - ⟨H⟩²)/(λ₂' - ⟨H⟩)` for any
   `λ₂'` with `⟨H⟩ < λ₂' ≤ λ₂`. Kato's bound gives the corresponding two-sided enclosure.
-- **N3 ★ · Cusp and basis convergence.** On a periodic cell with one nucleus, a density of the form
-  `ρ(r) = ρ(0)(1 - 2Z|r|) + O(|r|²)` near the nucleus, smooth elsewhere, has Fourier coefficients with
-  `ρ̂(k) = 16π Z ρ(0) |k|⁻⁴ + o(|k|⁻⁴)` (convention `ρ̂(k) = ∫ e^{-ik·r} ρ`). An orbital with the same cusp has
-  coefficients of order `|k|⁻⁴`, so truncating its plane-wave expansion at cutoff `K` leaves a kinetic-energy error of
-  order `K⁻³`. The hydrogen ground state `e^{-Zr}` gives the model computation. The norms and the error term need
-  checking before the statement is final. The longer-term target is Hill's partial-wave rate for the helium
+- **N3 ★ · Cusp and basis convergence.** The [hydrogenic calculation](../../QM/Schrodinger/Basis/HydrogenFourier.lean)
+  gives the exact whole-space transforms of the orbital and density. Summing translated orbitals over the
+  integer lattice gives their sampled Fourier coefficients on the unit cell. For an integrable periodic function
+  with [weak bi-Laplacian](../../QM/Schrodinger/Basis/WeakCusp.lean) $c\delta_0+g$, $g\in L^1$,
+  we prove $|k|^4\widehat f(k)\to c$. The density coefficient is $16\pi Z\rho(0)$ when the source has that strength.
+  For $c\ne0$ the [discarded kinetic energy](../../QM/Schrodinger/Basis/Cutoff.lean) lies between positive multiples
+  of $K^{-3}$ for large cubic cutoffs. The periodized hydrogenic orbital has these bounds for every integer $K\ge1$.
+  The [variational error](../../QM/Schrodinger/Basis/Variational.lean) also has two-sided order $K^{-3}$
+  for an isolated ground orbital under the stated gap, shift and form bounds. With a potential
+  satisfying $|V(u)-V(v)|^2\le L M(u-v)(M(u)+T(u)+M(v)+T(v))$ and $V(0)=0$,
+  the [ratio of the error to the kinetic tail](../../QM/Schrodinger/Basis/LeadingError.lean)
+  tends to one for a unit-mass ground orbital. The potential includes the ground-energy shift.
+  Verifying the hypotheses for specific periodic Coulomb Hamiltonians and deriving the weak identity
+  for general molecular densities remain open.
+  The longer-term target is Hill's partial-wave rate for the helium
   second-order energy. It would give the first formal proof of a basis-set convergence rate that quantum chemists use for extrapolation.
 
 ## Order of work

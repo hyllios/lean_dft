@@ -24,10 +24,11 @@ variable {H : E →ₗ[ℂ] E} {K : F →ₗ[ℂ] F}
 
 /-- In a (k + 1)-dimensional low-energy space there is a nonzero vector whose image
 has zero components in the first k eigenstates of the larger problem. -/
-private theorem level_le_of_embedding (hH : H.IsSymmetric) (hK : K.IsSymmetric)
-    (f : E →ₗ[ℂ] F) (hn : ∀ x, ‖f x‖ = ‖x‖) (he : ∀ x, energy K (f x) = energy H x)
+theorem level_le_of_form_bound (hH : H.IsSymmetric) (hK : K.IsSymmetric)
+    (f : E →ₗ[ℂ] F) (hn : ∀ x, ‖f x‖ = ‖x‖) (C : ℝ)
+    (he : ∀ x, energy K (f x) ≤ energy H x + C * ‖x‖ ^ 2)
     (k : ℕ) (hE : k < finrank ℂ E) (hF : k < finrank ℂ F) :
-    level hK ⟨k, hF⟩ ≤ level hH ⟨k, hE⟩ := by
+    level hK ⟨k, hF⟩ ≤ level hH ⟨k, hE⟩ + C := by
   classical
   let extend : (Fin (k + 1) → ℂ) →ₗ[ℂ] (Fin (finrank ℂ E) → ℂ) :=
     LinearMap.pi fun i => if hi : i.val < k + 1 then LinearMap.proj ⟨i.val, hi⟩ else 0
@@ -68,8 +69,48 @@ private theorem level_le_of_embedding (hH : H.IsSymmetric) (hK : K.IsSymmetric)
     by_contra! h
     have hz := congrFun (LinearMap.mem_ker.mp hc) (⟨i.val, h⟩ : Fin k)
     exact hi hz
-  rw [hn, he] at large
-  exact le_of_mul_le_mul_right (large.trans small) (sq_pos_of_pos (norm_pos_iff.mpr hx))
+  rw [hn] at large
+  apply le_of_mul_le_mul_right _ (sq_pos_of_pos (norm_pos_iff.mpr hx))
+  rw [add_mul]
+  exact large.trans ((he x).trans (add_le_add_left small _))
+
+private theorem level_le_of_embedding (hH : H.IsSymmetric) (hK : K.IsSymmetric)
+    (f : E →ₗ[ℂ] F) (hn : ∀ x, ‖f x‖ = ‖x‖) (he : ∀ x, energy K (f x) = energy H x)
+    (k : ℕ) (hE : k < finrank ℂ E) (hF : k < finrank ℂ F) :
+    level hK ⟨k, hF⟩ ≤ level hH ⟨k, hE⟩ := by
+  simpa only [add_zero] using level_le_of_form_bound hH hK f hn 0
+    (by intro x; simp [he]) k hE hF
+
+private theorem level_shift {B : E →ₗ[ℂ] E} (hH : H.IsSymmetric) (hB : B.IsSymmetric)
+    (i : Fin (finrank ℂ E)) :
+    level hB i ≤ level hH i + ‖(B - H).toContinuousLinearMap‖ := by
+  refine level_le_of_form_bound hH hB LinearMap.id (fun _ => rfl) _ ?_ i.val i.isLt i.isLt
+  intro x
+  let T := (B - H).toContinuousLinearMap
+  have he : energy B x - energy H x = (inner ℂ x (T x)).re := by
+    change _ = (inner ℂ x (B x - H x)).re
+    rw [inner_sub_right, Complex.sub_re]
+    rfl
+  change energy B x ≤ _
+  rw [← sub_le_iff_le_add', he]
+  refine (Complex.re_le_norm _).trans ((norm_inner_le_norm _ _).trans ?_)
+  exact (mul_le_mul_of_nonneg_left (T.le_opNorm x) (norm_nonneg x)).trans_eq (by ring)
+
+/-- Ordered eigenvalues are 1-Lipschitz in the operator norm. -/
+theorem level_lipschitz {B : E →ₗ[ℂ] E} (hH : H.IsSymmetric) (hB : B.IsSymmetric)
+    (i : Fin (finrank ℂ E)) :
+    |level hB i - level hH i| ≤ ‖(B - H).toContinuousLinearMap‖ := by
+  have h₁ := level_shift hH hB i
+  have h₂ := level_shift hB hH i
+  rw [← neg_sub B H, map_neg, norm_neg] at h₂
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+/-- Decreasing order, allowing an explicit dimension equality. -/
+theorem ordered_lipschitz {B : E →ₗ[ℂ] E} (hH : H.IsSymmetric) (hB : B.IsSymmetric)
+    {n : ℕ} (hn : finrank ℂ E = n) (i : Fin n) :
+    |hB.eigenvalues hn i - hH.eigenvalues hn i| ≤ ‖(B - H).toContinuousLinearMap‖ := by
+  subst n
+  simpa [level] using level_lipschitz hH hB i.rev
 
 /-- The kth exact energy is a lower bound for the kth Ritz value (zero-based index). -/
 theorem level_le_ritz (hH : H.IsSymmetric) (V : Submodule ℂ E) (k : Fin (finrank ℂ V)) :

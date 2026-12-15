@@ -304,3 +304,32 @@ local square integrability of the inverse distance give $W|\psi|\in L^2$.
 The resulting positivity criterion applies to the density of the continuous
 orbital itself.
 \lean{DFT.Continuum.Coulomb.memLp_coulomb_source_of_continuous,DFT.Continuum.Coulomb.density_pos_of_weak_modulus}
+
+% F4 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Variational reconstruction for fermionic molecules}
+\begin{lemma}[Saturation of the molecular dual]
+  \label{lem:fermionic-recovery-dual}
+  A normalized $H^2$ spinless fermionic ground state of a molecular
+  Coulomb Hamiltonian with density $\rho$ is also a ground eigenvector
+  for every finite nuclear field attaining the molecular Lieb supremum
+  at $\rho$. The original field attains this supremum.
+  Here the infimum of a self-adjoint quadratic expectation, when
+  attained on its operator domain, gives an eigenvector.
+\end{lemma}
+
+% F4 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Variational recovery of all nuclear charges]
+  \label{thm:fermionic-recovery}
+  Let $N\ge1$ and let $\rho$ agree almost everywhere with the density
+  of any normalized ground eigenstate in the antisymmetric sector for
+  finitely many distinct nuclei with positive charges. For each
+  $y\in\mathbb R^3$, consider the set of total nuclear charges at $y$
+  among all finite nuclear fields attaining
+  \[
+    E_N(v)-\int v\rho = F_{\rm Lieb}(\rho).
+  \]
+  This set is a singleton. Its supremum recovers the original charge
+  at $y$ and is zero off the nuclei. This reconstruction permits
+  degeneracy and requires no pointwise lower bound on $\rho$.
+  It is distinct from reading the charge from a first derivative.
+\end{theorem}

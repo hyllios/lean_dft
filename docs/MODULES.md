@@ -5,7 +5,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-184 modules, 33754 lines.
+203 modules, 36042 lines.
+
+### `ForMathlib/Algebra/BigOperators/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `ForMathlib.Algebra.BigOperators.PowerSums` | 68 | Power sums of finite multisets |
 
 ### `ForMathlib/Algebra/MvPolynomial/`
 
@@ -95,6 +101,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.CircleProfile` | 162 | Continuous Fourier profiles on the unit circle |
 | `ForMathlib.Analysis.Fourier.CircleTranslation` | 117 | Translations of scalar fields on the unit circle |
 | `ForMathlib.Analysis.Fourier.CubicLatticeConvolution` | 221 | The convolution of two powers on the cubic lattice |
+| `ForMathlib.Analysis.Fourier.PlancherelIntegral` | 44 | The Fourier integral of an integrable vector in L² |
 | `ForMathlib.Analysis.Fourier.TorusCoeff` | 138 | Square-summable coefficient sequences are `L²` functions on the torus |
 | `ForMathlib.Analysis.Fourier.TorusContinuous` | 178 | Continuous functions on the torus with summable Fourier coefficients |
 | `ForMathlib.Analysis.Fourier.TorusConvolution` | 92 | Convolution of Fourier coefficients on the torus and Young's inequality |
@@ -121,17 +128,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Fourier.TorusTestCoeff` | 190 | Test functions on the torus: Fourier coefficients and pairing with `L¹` functions |
 | `ForMathlib.Analysis.Fourier.TorusTruncatedSymbol` | 154 | The truncated symbol `b_M(P) = min(\|P\|², M²)` |
 | `ForMathlib.Analysis.Fourier.TorusWeakProduct` | 70 | A weak product rule for position-space states on the torus |
+| `ForMathlib.Analysis.Fourier.Wirtinger` | 42 | Wirtinger's inequality on the interval of length 2π -/ |
 
 ### `ForMathlib/Analysis/InnerProductSpace/`
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.InnerProductSpace.Attainment` | 33 | Attainment of the form bound on the operator domain -/ |
 | `ForMathlib.Analysis.InnerProductSpace.BottomSpectrum` | 243 | The bottom of the form of a self-adjoint operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 207 | Eigenvectors and energy cutoffs for a compact positive inverse |
 | `ForMathlib.Analysis.InnerProductSpace.ComplexFormInverse` | 129 | Complex solution operator for a phase-invariant real form |
 | `ForMathlib.Analysis.InnerProductSpace.FormEigenbasis` | 301 | The eigenbasis of a semibounded form with compact domain |
-| `ForMathlib.Analysis.InnerProductSpace.GramIsometry` | 53 | Unitary realization of equal Gram matrices |
+| `ForMathlib.Analysis.InnerProductSpace.GramIsometry` | 122 | Unitary realization of equal Gram matrices |
 | `ForMathlib.Analysis.InnerProductSpace.MinMax` | 188 | Min–max levels on an operator domain |
 | `ForMathlib.Analysis.InnerProductSpace.PositiveTraceSeries` | 203 | Positive operators with summable eigenvalues |
 | `ForMathlib.Analysis.InnerProductSpace.SelfAdjointInverse` | 72 | Self-adjoint inverse on the range of a bounded symmetric injection |
@@ -143,11 +152,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `ForMathlib.Analysis.Matrix.DiagonalInverse` | 174 | Diagonal inversion for decreasing spectral functions |
+| `ForMathlib.Analysis.Matrix.GramRoot` | 140 | Hilbert–Schmidt continuity of square roots of Gram matrices |
 | `ForMathlib.Analysis.Matrix.HermitianCFC` | 231 | The functional calculus of a Hermitian matrix in an eigenbasis |
 | `ForMathlib.Analysis.Matrix.JointEigenbasis` | 88 | Joint orthonormal eigenbases of commuting Hermitian matrices |
 | `ForMathlib.Analysis.Matrix.LogDet` | 53 | Local logarithm of the determinant |
 | `ForMathlib.Analysis.Matrix.RealGram` | 67 | The real Gram determinant of vectors in `𝕜ⁿ` |
 | `ForMathlib.Analysis.Matrix.ReflectionTraceNorm` | 278 | A reflection inequality for the trace norm |
+| `ForMathlib.Analysis.Matrix.SpectralTangent` | 139 | A strict tangent inequality for spectral traces |
 | `ForMathlib.Analysis.Matrix.Spectrum` | 119 | Rank-one spectral decompositions and Rayleigh minimisers of Hermitian matrices |
 
 ### `ForMathlib/Analysis/Normed/`
@@ -156,6 +168,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.Analysis.Normed.AbelSummation` | 29 | A norm bound for finite summation by parts |
 | `ForMathlib.Analysis.Normed.FiniteSchur` | 55 | Schur's test for a nonnegative matrix on finitely supported inputs -/ |
+| `ForMathlib.Analysis.Normed.InjectiveLimit` | 47 | Stability under perturbations of an injective linear system |
 | `ForMathlib.Analysis.Normed.NonnegSeries` | 85 | Cauchy–Schwarz and shift-invariant double sums for nonnegative real series |
 | `ForMathlib.Analysis.Normed.WeightedCompact` | 411 | Compactness in weighted `ℓ²` spaces: Rellich and Arzelà–Ascoli |
 | `ForMathlib.Analysis.Normed.WeightedL2` | 317 | Weighted `ℓ²` series |
@@ -192,8 +205,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.Polynomial.ComplexMatrix` | 112 | Real polynomial descriptions of complex matrix equations |
+| `ForMathlib.Analysis.Polynomial.Elimination` | 176 | Scalar Tarski–Seidenberg projection |
 | `ForMathlib.Analysis.Polynomial.Monotonicity` | 189 | Monotonicity from polynomial comparisons |
+| `ForMathlib.Analysis.Polynomial.ParametricDivision` | 195 | Polynomial division with parameters |
+| `ForMathlib.Analysis.Polynomial.ParametricIndex` | 77 | Sturm–Tarski queries with parameters |
+| `ForMathlib.Analysis.Polynomial.Piecewise` | 229 | Finite branching over polynomial tests |
 | `ForMathlib.Analysis.Polynomial.Projection` | 262 | Projection of polynomial inequalities |
+| `ForMathlib.Analysis.Polynomial.RootIndex` | 208 | Local Cauchy indices for real polynomials |
+| `ForMathlib.Analysis.Polynomial.SignDetermination` | 160 | Sign determination at real roots |
+| `ForMathlib.Analysis.Polynomial.TarskiQuery` | 194 | The Sturm–Tarski query on the real line |
 
 ### `ForMathlib/Analysis/Sobolev/`
 
@@ -207,6 +227,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Sobolev.DenseCore` | 88 | Hilbert-valued Sobolev embedding on a dense form core in three dimensions |
 | `ForMathlib.Analysis.Sobolev.Dilation` | 100 | Dilations of square-integrable functions and their weak derivatives |
 | `ForMathlib.Analysis.Sobolev.FirstDerivatives` | 64 | First-order Sobolev membership from the distributional derivatives |
+| `ForMathlib.Analysis.Sobolev.Glaeser` | 69 | Lipschitz amplitudes for nonnegative compactly supported C² densities -/ |
+| `ForMathlib.Analysis.Sobolev.Lipschitz` | 56 | Lipschitz composition in the weak derivative domain |
 | `ForMathlib.Analysis.Sobolev.PositiveBarrier` | 130 | Strict positivity for a weak differential inequality |
 | `ForMathlib.Analysis.Sobolev.Translation` | 203 | Weak directional derivatives and translations in L² |
 | `ForMathlib.Analysis.Sobolev.Weak` | 278 | Weak derivatives in the plane |
@@ -303,6 +325,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `ForMathlib.MeasureTheory.Function.L1Dual` | 123 | Bounded fields representing real continuous functionals on L¹ |
 | `ForMathlib.MeasureTheory.Function.L1Space` | 76 | Limits of `L¹`-Cauchy sequences of functions |
+| `ForMathlib.MeasureTheory.Function.L2Sections` | 101 | Square-integrable sections on a product space |
 | `ForMathlib.MeasureTheory.Function.WeightedDensity` | 134 | Weighted density interpolation |
 
 ### `ForMathlib/MeasureTheory/Integral/`
@@ -318,6 +341,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.MeasureTheory.Integral.IntervalIntegral.PrimitiveParts` | 147 | Integration by parts for an integral primitive and a differentiable Hilbert curve |
+| `ForMathlib.MeasureTheory.Integral.IntervalIntegral.UniformMesh` | 67 | Uniform quadrature on the unit interval |
 
 ### `ForMathlib/MeasureTheory/L2/`
 
@@ -363,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-500 modules, 119614 lines.
+624 modules, 134079 lines.
 
 ### `QM/`
 
@@ -507,7 +531,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.BosonicCovariance` | 98 | Static Matsubara covariance of a conserved observable |
 | `QM.Finite.BosonicSum` | 194 | Bosonic Matsubara inversion with static transitions |
 | `QM.Finite.ConicalIntersection` | 918 | Conical intersections and repeated eigenvalues |
-| `QM.Finite.DegenerateGroundEnergy` | 247 | Lowest energy near a degenerate ground space |
+| `QM.Finite.DegenerateGroundEnergy` | 253 | Lowest energy near a degenerate ground space |
 | `QM.Finite.DegeneratePerturbation` | 267 | Degenerate ground states in thermal perturbation theory |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
 | `QM.Finite.FluctuationDissipation` | 145 | Equilibrium fluctuation–dissipation relation |
@@ -549,13 +573,23 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Bands.Bloch` | 301 | Bloch's theorem and k-point sampling |
 | `QM.Finite.Bands.Nearsightedness` | 440 | Nearsightedness of gapped density matrices |
 
+### `QM/Finite/Ensemble/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Ensemble.Cooling` | 203 | Entropy selection in finite-dimensional constrained searches |
+| `QM.Finite.Ensemble.Response` | 79 | Static thermal response on finite Hilbert spaces |
+| `QM.Finite.Ensemble.SpectralCooling` | 150 | Resolving the low-energy spectrum by cooling |
+| `QM.Finite.Ensemble.TrialEnergy` | 54 | A trial vector bound on the Gibbs energy |
+| `QM.Finite.Ensemble.Variational` | 253 | Gross–Oliveira–Kohn variational principle |
+
 ### `QM/Finite/Galerkin/`
 
 | Module | Lines | Content |
 |---|---|---|
 | `QM.Finite.Galerkin.GroundError` | 107 | Quadratic error of the lowest Ritz energy |
 | `QM.Finite.Galerkin.Residual` | 88 | Residual bounds for Hermitian eigenvalues |
-| `QM.Finite.Galerkin.Ritz` | 93 | Monotonicity of Ritz values |
+| `QM.Finite.Galerkin.Ritz` | 134 | Monotonicity of Ritz values |
 | `QM.Finite.Galerkin.Spectral` | 132 | Spectral weights and orthogonal compression |
 
 ### `QM/Finite/Topology/`
@@ -567,6 +601,17 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Topology.LatticeChern` | 126 | Lattice Chern number on a finite periodic grid |
 | `QM.Finite.Topology.SSH` | 222 | Berry phase of the Su–Schrieffer–Heeger chain |
 | `QM.Finite.Topology.WannierCentre` | 119 | Wannier centres from the projected position operator |
+
+### `QM/Finite/Topology/Chern/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Topology.Chern.Curvature` | 122 | Curvature from the two triangular traces |
+| `QM.Finite.Topology.Chern.Grid` | 156 | Comparing the lattice integer with the continuum integral |
+| `QM.Finite.Topology.Chern.Plaquette` | 116 | Uniform small-plaquette error for a continuously differentiable band |
+| `QM.Finite.Topology.Chern.Quadrature` | 123 | Tiling the Brillouin torus by uniform plaquettes |
+| `QM.Finite.Topology.Chern.Segment` | 78 | Continuous divided differences of a rank-one band |
+| `QM.Finite.Topology.Chern.Triangle` | 110 | Gauge-free triangular overlaps |
 
 ### `QM/Green/`
 
@@ -632,7 +677,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.Green.Superconductivity.CrossedBands` | 139 | Resolvents in two transverse metallic bands |
+| `QM.Green.Superconductivity.EinsteinCutoff` | 78 | Thermal displacement poles with a finite oscillator cutoff |
 | `QM.Green.Superconductivity.Eliashberg` | 287 | Isotropic Eliashberg equations for a finite fermionic Matsubara grid |
+| `QM.Green.Superconductivity.ForwardVertex` | 149 | Failure of suppression at zero momentum transfer within one band |
+| `QM.Green.Superconductivity.Migdal` | 156 | Migdal scaling for the crossed-band one-loop vertex |
+| `QM.Green.Superconductivity.VertexNormalization` | 64 | Relative vertex from the bare propagators |
 
 ### `QM/Green/TwoMode/`
 
@@ -667,6 +717,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.BogoliubovVacuum` | 160 | Generalized density of a Bogoliubov vacuum |
+| `QM.ManyBody.BoseMode` | 212 | Displaced number basis of a Bose mode |
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
 | `QM.ManyBody.CoordinateScaling` | 161 | Uniform coordinate dilation of fermionic H¹ states |
 | `QM.ManyBody.DensityOperator` | 173 | Vector densities in the trace-class Banach space |
@@ -684,8 +736,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Number` | 109 | The number operator |
 | `QM.ManyBody.OccupationTail` | 269 | A pure-state bound on the tail of the occupation spectrum |
 | `QM.ManyBody.OneBody` | 125 | Second-quantized one-body operators |
-| `QM.ManyBody.Pairing` | 113 | The fermionic pairing matrix and generalized one-body density matrix |
+| `QM.ManyBody.Pairing` | 114 | The fermionic pairing matrix and generalized one-body density matrix |
+| `QM.ManyBody.PairingResponse` | 76 | First-order idempotence of generalized densities |
 | `QM.ManyBody.ParticleHole` | 223 | The particle–hole transformation |
+| `QM.ManyBody.QuadraticFermions` | 380 | Simple ground states of quadratic fermion Hamiltonians |
 | `QM.ManyBody.QuasiFree` | 379 | Slater states and Wick's theorem |
 | `QM.ManyBody.QuasiFreeMixed` | 263 | Mixed quasi-free states |
 | `QM.ManyBody.QuasiFreeNumber` | 206 | Particle-number fluctuations in mixed quasi-free states |
@@ -703,6 +757,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.YukawaInsertion` | 308 | Fixed-density screened self-energy insertion |
 | `QM.ManyBody.YukawaShell` | 217 | Screened interaction of displaced momentum shells |
 | `QM.ManyBody.YukawaVertex` | 308 | Reduction of the screened static exchange vertex |
+
+### `QM/ManyBody/Bose/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Bose.Coherent` | 139 | The coherent vectors of one bosonic mode |
+| `QM.ManyBody.Bose.Displacement` | 149 | Displaced number eigenvectors in the original coordinates |
+| `QM.ManyBody.Bose.Domain` | 135 | Unitary displacement on the ladder domains |
+| `QM.ManyBody.Bose.Fluctuations` | 239 | Phase fluctuations and depletion of the repulsive Bose mode |
+| `QM.ManyBody.Bose.MeanField` | 148 | The repulsive macroscopic Bose mode |
+| `QM.ManyBody.Bose.Order` | 124 | Spontaneous order in a repulsive macroscopic Bose mode |
+| `QM.ManyBody.Bose.Packet` | 190 | Number packets for the interacting Bose mode |
+| `QM.ManyBody.Bose.Squeezing` | 156 | Single-mode squeezed vacuum |
 
 ### `QM/ManyBody/Klyachko/`
 
@@ -842,13 +909,60 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.Order.Grouped.Threshold` | 96 | Ordering from grouped supports and sparse slices |
 | `QM.ManyBody.Lattice.Order.Grouped.Tilt` | 87 | Adjustable travel cost in the grouped expansion |
 
+### `QM/ManyBody/LiebOxford/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.LiebOxford.Decomposition` | 182 | Positive integral decompositions for the Lieb–Oxford inequality |
+| `QM.ManyBody.LiebOxford.Gaussian` | 104 | Gaussian resolution of the Coulomb kernel |
+| `QM.ManyBody.LiebOxford.Indirect` | 66 | The Lieb–Oxford inequality in three dimensions |
+| `QM.ManyBody.LiebOxford.Local` | 116 | Local control of the indirect energy |
+| `QM.ManyBody.LiebOxford.Scale` | 98 | Scalar majorant for the loss at one length scale |
+| `QM.ManyBody.LiebOxford.Wavefunction` | 141 | Indirect energy of an arbitrary normalized spinor |
+
+### `QM/ManyBody/LiebThirring/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.LiebThirring.Contraction` | 176 | Continuum orbital contraction |
+| `QM.ManyBody.LiebThirring.Exchange` | 117 | Adjoining an orbital to an antisymmetric continuum state |
+| `QM.ManyBody.LiebThirring.LowModes` | 157 | Low-frequency exclusion and the kinetic layer bound |
+| `QM.ManyBody.LiebThirring.Pauli` | 157 | Continuum Lieb–Thirring inequality in the momentum representation |
+| `QM.ManyBody.LiebThirring.Rumin` | 132 | Kinetic energy from exclusion by Rumin's layer argument |
+
 ### `QM/ManyBody/Localization/`
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.Localization.Boundary` | 90 | Surface estimate for the mean localization cost across a partition -/ |
+| `QM.ManyBody.Localization.Cubes` | 86 | Area bound at an interface and vanishing cost per volume -/ |
 | `QM.ManyBody.Localization.Geometry` | 179 | Localization in disjoint nearest-neighbour balls |
+| `QM.ManyBody.Localization.Intensity` | 64 | Exact cross interactions of independent, internally correlated cells -/ |
+| `QM.ManyBody.Localization.Joining` | 119 | Kinetic cost of joining two families of localized orbitals -/ |
 | `QM.ManyBody.Localization.Kernel` | 107 | The truncated inverse-square localization kernel in three dimensions |
+| `QM.ManyBody.Localization.Neutral` | 88 | Cancellation of the direct term and the neutral product interface bound -/ |
 | `QM.ManyBody.Localization.RadialOrbital` | 178 | Radial Dirichlet trials for Coulomb localization |
+| `QM.ManyBody.Localization.Readjustment` | 68 | Measurability and positivity of the interface kinetic cost -/ |
+
+### `QM/ManyBody/Pairing/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Pairing.EmptyModes` | 113 | Projecting onto the common kernel of fermionic modes |
+| `QM.ManyBody.Pairing.EnsembleRange` | 99 | Ensemble representability of full generalized density matrices |
+| `QM.ManyBody.Pairing.Exchange` | 123 | An exchange identity for quadratic Gibbs states and their limits |
+| `QM.ManyBody.Pairing.Generator` | 163 | Quadratic generators in the doubled field |
+| `QM.ManyBody.Pairing.GeneratorContinuity` | 89 | Excitation energies modulo additive constants |
+| `QM.ManyBody.Pairing.ModeAlgebra` | 127 | Natural modes of a generalized fermionic density matrix |
+| `QM.ManyBody.Pairing.Moments` | 136 | Many-body moments from natural occupations |
+| `QM.ManyBody.Pairing.OccupationSpectrum` | 55 | Many-body probabilities from generalized occupations |
+| `QM.ManyBody.Pairing.PenaltyModes` | 130 | Number penalties on empty natural modes |
+| `QM.ManyBody.Pairing.ProjectorInverse` | 189 | Realizing generalized projectors with a simple quadratic ground state |
+| `QM.ManyBody.Pairing.Reflection` | 188 | Reflection of the full spectrum of a quadratic Fock Hamiltonian |
+| `QM.ManyBody.Pairing.Source` | 136 | Static pair sources in finite fermion systems |
+| `QM.ManyBody.Pairing.StrictBounds` | 109 | The thermal range of generalized fermionic density matrices |
+| `QM.ManyBody.Pairing.ThermalGenerator` | 128 | Thermal generator on the one-particle space |
+| `QM.ManyBody.Pairing.ThermalInverse` | 205 | Inverting the generalized density by a nonlocal quadratic Hamiltonian |
 
 ### `QM/ManyBody/Response/`
 
@@ -866,7 +980,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.SCF.RoothaanConvergence` | 274 | Convergence criteria for undamped Roothaan iteration |
 | `QM.ManyBody.SCF.RoothaanCycle` | 127 | A Roothaan two-cycle at the gap bound |
 | `QM.ManyBody.SCF.RoothaanLevels` | 392 | Comparing Roothaan updates at different energy levels |
-| `QM.ManyBody.SCF.RoothaanProjection` | 204 | Roothaan convergence from real polynomial projection |
+| `QM.ManyBody.SCF.RoothaanProjection` | 221 | Roothaan convergence from real polynomial projection |
 
 ### `QM/ManyBody/Torus/`
 
@@ -932,7 +1046,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.GridComparison` | 162 | Comparison with a positive orbital on a finite ring |
 | `QM.ManyBody.Torus.Ring.GridConsistency` | 121 | Uniform consistency and quadrature for the unit ring |
 | `QM.ManyBody.Torus.Ring.GroundLimit` | 197 | Continuum limit of the one-particle ring ground state |
-| `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 125 | Continuum limit of the free-ring partition function |
+| `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 132 | Continuum limit of the free-ring partition function |
 | `QM.ManyBody.Torus.Ring.MagneticForm` | 101 | Magnetic kinetic form on the unit ring |
 | `QM.ManyBody.Torus.Ring.OrbitalProducts` | 111 | Products of one-particle orbitals on the ring |
 | `QM.ManyBody.Torus.Ring.SlaterForm` | 132 | Position-space Slater trial states on the ring |
@@ -944,6 +1058,39 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Torus.Square.FilledShell` | 114 | The first filled shell on the square unit torus |
+
+### `QM/ManyBody/UniformGas/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.UniformGas.Approximation` | 111 | Approximation of the local energy by finite lower sums -/ |
+| `QM.ManyBody.UniformGas.BlockLimit` | 95 | Exact integer particle counts inside a macroscopic cell -/ |
+| `QM.ManyBody.UniformGas.Boxes` | 95 | Half-open boxes and splitting off a translated slab -/ |
+| `QM.ManyBody.UniformGas.Complement` | 92 | The enclosing cube gives a lower bound for all particle numbers -/ |
+| `QM.ManyBody.UniformGas.Dilation` | 93 | The uniform gas at general density -/ |
+| `QM.ManyBody.UniformGas.Enclosure` | 96 | Enclosing a bounded sample by a cube of integer mass -/ |
+| `QM.ManyBody.UniformGas.Filling` | 105 | Exact filling at integer mass with nonpositive indirect energy -/ |
+| `QM.ManyBody.UniformGas.Gas` | 71 | Classical gases with bounded, spatially varying intensities -/ |
+| `QM.ManyBody.UniformGas.Grid` | 71 | Countable grids of physical cubes -/ |
+| `QM.ManyBody.UniformGas.Independent` | 137 | Independent products, allowing overlap of the two intensity densities -/ |
+| `QM.ManyBody.UniformGas.Law` | 72 | The classical constrained search at unit density -/ |
+| `QM.ManyBody.UniformGas.Limit` | 93 | The classical uniform gas limit in expanding cubes -/ |
+| `QM.ManyBody.UniformGas.Local` | 61 | Classical local-density upper bound in physical coordinates -/ |
+| `QM.ManyBody.UniformGas.LocalError` | 87 | The finite reference energy and cell error at fixed density -/ |
+| `QM.ManyBody.UniformGas.Lower` | 98 | A volume lower bound for the canonical classical search -/ |
+| `QM.ManyBody.UniformGas.Packing` | 83 | Packing finite canonical trials under the prescribed density -/ |
+| `QM.ManyBody.UniformGas.Product` | 31 | Independent union of two canonical classical gases -/ |
+| `QM.ManyBody.UniformGas.Profile` | 62 | Admissible profiles for classical local-density trials -/ |
+| `QM.ManyBody.UniformGas.Region` | 75 | Flat profiles and almost everywhere interior points -/ |
+| `QM.ManyBody.UniformGas.Rounding` | 71 | Tiling estimates with a fixed reference cube -/ |
+| `QM.ManyBody.UniformGas.Search` | 78 | The classical constrained search for general bounded densities -/ |
+| `QM.ManyBody.UniformGas.Shape` | 66 | The shape-independent canonical thermodynamic limit -/ |
+| `QM.ManyBody.UniformGas.Similarity` | 120 | Similarities of bounded intensity gases -/ |
+| `QM.ManyBody.UniformGas.Tiling` | 97 | Exact and partial tiling at fixed density -/ |
+| `QM.ManyBody.UniformGas.TotalError` | 85 | A quantitative upper bound relative to the finite uniform gas -/ |
+| `QM.ManyBody.UniformGas.Translation` | 91 | Transport by translations -/ |
+| `QM.ManyBody.UniformGas.Uniform` | 87 | The empty gas and a one-particle trial with strictly negative indirect energy -/ |
+| `QM.ManyBody.UniformGas.Variation` | 64 | Variation of the local integrand within one cell -/ |
 
 ### `QM/ManyBody/Wavefunction/`
 
@@ -967,6 +1114,52 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.KatoRellichLowerBound` | 156 | The Kato–Rellich lower bound |
 | `QM.Schrodinger.Kinetic` | 492 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 525 | Kato's theorem: atoms and molecules |
+
+### `QM/Schrodinger/Basis/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Basis.Cartesian` | 102 | Cartesian derivatives of radial orbitals |
+| `QM.Schrodinger.Basis.Cutoff` | 307 | Kinetic cost of a cubic plane-wave cutoff |
+| `QM.Schrodinger.Basis.FourierForm` | 163 | Fourier form domain and cubic projections |
+| `QM.Schrodinger.Basis.HydrogenFourier` | 353 | Fourier decay of a hydrogenic orbital and density |
+| `QM.Schrodinger.Basis.LeadingError` | 176 | Leading error of plane-wave minimization |
+| `QM.Schrodinger.Basis.Periodization` | 123 | Periodization of the hydrogenic orbital on a cubic cell |
+| `QM.Schrodinger.Basis.Variational` | 145 | Variational plane-wave error for an isolated ground orbital |
+| `QM.Schrodinger.Basis.WeakCusp` | 138 | Periodic Fourier tails from a distributional cusp |
+
+### `QM/Schrodinger/Dirac/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Dirac.Angular` | 112 | Averaging the circle estimate over all coordinate orbits -/ |
+| `QM.Schrodinger.Dirac.Circle` | 78 | Spinors along circular orbits -/ |
+| `QM.Schrodinger.Dirac.Clifford` | 77 | The Euclidean Clifford relations for the mass and velocity matrices -/ |
+| `QM.Schrodinger.Dirac.Core` | 142 | Punctured test spinors approximate Schwartz spinors in the first Sobolev norm -/ |
+| `QM.Schrodinger.Dirac.Coulomb` | 80 | The spinor Coulomb multiplier and its Hardy bound -/ |
+| `QM.Schrodinger.Dirac.Coupling` | 121 | Small increments of the nuclear charge on a common core -/ |
+| `QM.Schrodinger.Dirac.Cutoff` | 121 | Cutoffs for the punctured Dirac domain -/ |
+| `QM.Schrodinger.Dirac.Decomposition` | 119 | Radial and angular decomposition of the shifted Dirac square -/ |
+| `QM.Schrodinger.Dirac.Divergence` | 112 | Exact integration by parts on the punctured spinor domain -/ |
+| `QM.Schrodinger.Dirac.Electrostatic` | 101 | Electrostatic multiplication and momentum on Schwartz space -/ |
+| `QM.Schrodinger.Dirac.Essential` | 55 | Essential self-adjointness of Dirac–Coulomb by the Hardy bound -/ |
+| `QM.Schrodinger.Dirac.Expansion` | 96 | The spin–orbit and Darwin parts of the electrostatic double commutator -/ |
+| `QM.Schrodinger.Dirac.Foldy` | 93 | Formal Foldy–Wouthuysen reduction of a static Dirac Hamiltonian |
+| `QM.Schrodinger.Dirac.Fourier` | 55 | Spinor Fourier identities in cycles per unit length -/ |
+| `QM.Schrodinger.Dirac.Free` | 67 | The free Dirac differential operator, Fourier transform and graph norm -/ |
+| `QM.Schrodinger.Dirac.HardyDirac` | 111 | The angular improvement of the Coulomb relative bound -/ |
+| `QM.Schrodinger.Dirac.Massless` | 65 | Exact kinetic norm for the massless Dirac expression -/ |
+| `QM.Schrodinger.Dirac.Operator` | 89 | Operators on the common punctured spinor domain -/ |
+| `QM.Schrodinger.Dirac.Pauli` | 62 | The Pauli product with noncommuting vector components -/ |
+| `QM.Schrodinger.Dirac.Radial` | 84 | The Clifford contraction with the radius vector -/ |
+| `QM.Schrodinger.Dirac.Resolvent` | 87 | The Schwartz resolvent and essential self-adjointness on punctured spinors -/ |
+| `QM.Schrodinger.Dirac.Rotation` | 73 | Coordinate plane rotations and their tangents -/ |
+| `QM.Schrodinger.Dirac.SchwartzPauli` | 48 | Static Pauli Hamiltonian for smooth electrostatic fields of temperate growth -/ |
+| `QM.Schrodinger.Dirac.SpinOrbit` | 83 | The positive block in physical units through order 1/c² -/ |
+| `QM.Schrodinger.Dirac.Standard` | 84 | The standard Dirac representation from Physlib's gamma matrices -/ |
+| `QM.Schrodinger.Dirac.Symbol` | 65 | Squaring the free Dirac symbol -/ |
+| `QM.Schrodinger.Dirac.Unitary` | 38 | Formal unitarity for self-adjoint odd block and electrostatic potential -/ |
+| `QM.Schrodinger.Dirac.Weighted` | 90 | The shifted Hardy–Dirac inequality in three dimensions -/ |
 
 ### `QM/Schrodinger/HVZ/`
 
@@ -1008,7 +1201,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.HVZ.SchwartzCore` | 85 | Molecular ground energy on the Schwartz core |
 | `QM.Schrodinger.HVZ.Split` | 229 | Removing one electron: `ℝ^{3(n+1)} ≅ ℝ³ × ℝ^{3n}` |
 | `QM.Schrodinger.HVZ.Upper` | 530 | The HVZ theorem, upper inclusion (F2) |
-| `QM.Schrodinger.HVZ.Virial` | 526 | Virial identities by finite dilations |
+| `QM.Schrodinger.HVZ.Virial` | 528 | Virial identities by finite dilations |
 | `QM.Schrodinger.HVZ.WavePackets` | 592 | Compact approximate eigenvectors and escaping electron wave packets |
 | `QM.Schrodinger.HVZ.Zhislin` | 387 | Zhislin's binding inequality (H6) |
 | `QM.Schrodinger.HVZ.ZhislinTrial` | 766 | Separated-electron trial functions for Zhislin’s inequality |
@@ -1047,7 +1240,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-599 modules, 120715 lines.
+741 modules, 140560 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1075,6 +1268,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Coulomb.PhysicalPotential` | 192 | Physical potentials on the molecular form domain |
 | `DFT.Continuum.Coulomb.Wilson` | 357 | Wilson's argument: the potential from a Coulombic density |
 
+### `DFT/Continuum/Coulomb/Reconstruction/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Coulomb.Reconstruction.Dual` | 58 | The fermionic ground space at every maximizing nuclear field -/ |
+| `DFT.Continuum.Coulomb.Reconstruction.Residual` | 72 | Cancelling the common kinetic energy and electron repulsion -/ |
+
 ### `DFT/Continuum/General/`
 
 | Module | Lines | Content |
@@ -1082,10 +1282,35 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.CoordinateScaling` | 223 | Uniform coordinate scaling of continuum density functionals |
 | `DFT.Continuum.General.FromLattice` | 141 | The lattice as an instance of the general Hohenberg–Kohn setting |
 | `DFT.Continuum.General.HK` | 275 | Hohenberg–Kohn on a general configuration space (conditional form) |
+| `DFT.Continuum.General.Inversion` | 260 | Inversion of a doubly occupied Euclidean orbital |
+| `DFT.Continuum.General.InversionCusp` | 223 | Inversion of the hydrogenic two-electron density |
+| `DFT.Continuum.General.InversionUnique` | 197 | Uniqueness of the two-electron inverse potential |
 | `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
 | `DFT.Continuum.General.PBEExchange` | 152 | Spin-unpolarized PBE exchange |
+| `DFT.Continuum.General.SpinGradient` | 125 | Noncollinear spin-density gradients |
+| `DFT.Continuum.General.SpinGradientSeries` | 226 | Countably many spin orbitals |
+| `DFT.Continuum.General.Transport` | 269 | Two-electron Coulomb transport and strong coupling |
+| `DFT.Continuum.General.TransportRadial` | 162 | An exact two-electron transport benchmark |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
 | `DFT.Continuum.General.Weizsaecker` | 83 | The Euclidean Hoffmann–Ostenhof inequality |
+
+### `DFT/Continuum/General/Recovery/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.General.Recovery.Approximation` | 139 | Cost control and separated finite-matrix approximation -/ |
+| `DFT.Continuum.General.Recovery.Cost` | 164 | Capped Coulomb costs for localization windows -/ |
+| `DFT.Continuum.General.Recovery.Exchange` | 174 | Optimal finite couplings and two-edge exchanges -/ |
+| `DFT.Continuum.General.Recovery.Existence` | 62 | Nonempty quantum and classical domains from normalization -/ |
+| `DFT.Continuum.General.Recovery.Finite` | 115 | Finite approximation with exact marginals -/ |
+| `DFT.Continuum.General.Recovery.Form` | 94 | L² derivatives and admissibility of the recovered state -/ |
+| `DFT.Continuum.General.Recovery.Limit` | 54 | Exact two-electron strong-coupling and dilute limits |
+| `DFT.Continuum.General.Recovery.Localized` | 147 | A symmetric square root for a finite localized coupling -/ |
+| `DFT.Continuum.General.Recovery.Marginals` | 88 | Exact density and normalization in configuration space -/ |
+| `DFT.Continuum.General.Recovery.Partition` | 124 | A Lipschitz partition by squares for the two-electron transport construction -/ |
+| `DFT.Continuum.General.Recovery.Projection` | 158 | Separating the pair almost surely by a common scalar coordinate -/ |
+| `DFT.Continuum.General.Recovery.Smooth` | 96 | Strong-coupling recovery for smooth two-electron densities |
+| `DFT.Continuum.General.Recovery.Wave` | 126 | Antisymmetry across the empty strip -/ |
 
 ### `DFT/Continuum/HEG/`
 
@@ -1333,6 +1558,48 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.GroundState.UCP.LogEst` | 354 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.GroundState.UCP.Translate` | 169 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.GroundState.UCP.ZeroSet` | 570 | The zero set of a nonnegative ground state is translation invariant |
+
+### `DFT/Continuum/ThomasFermi/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.ThomasFermi.Atoms` | 101 | Dissociation into neutral atoms |
+| `DFT.Continuum.ThomasFermi.Ball` | 128 | Large balls as tests for the screened charge |
+| `DFT.Continuum.ThomasFermi.Charge` | 142 | Screening at zero chemical potential |
+| `DFT.Continuum.ThomasFermi.Comparison` | 133 | Comparison for screened molecular potentials |
+| `DFT.Continuum.ThomasFermi.Direct` | 123 | Finite Coulomb energy and convexity |
+| `DFT.Continuum.ThomasFermi.Energy` | 118 | The Thomas–Fermi functional |
+| `DFT.Continuum.ThomasFermi.Equilibrium` | 77 | Monotonicity at neutrality |
+| `DFT.Continuum.ThomasFermi.Fatou` | 104 | Lower semicontinuity under almost everywhere convergence |
+| `DFT.Continuum.ThomasFermi.Gradient` | 144 | Supporting field of the Thomas–Fermi functional |
+| `DFT.Continuum.ThomasFermi.Kinetic` | 91 | Quantitative convexity of the Thomas–Fermi kinetic energy |
+| `DFT.Continuum.ThomasFermi.Minimum` | 131 | Existence and uniqueness of the relaxed Thomas–Fermi density |
+| `DFT.Continuum.ThomasFermi.MinimumPrinciple` | 75 | A minimum principle by antipodal averaging |
+| `DFT.Continuum.ThomasFermi.Neutral` | 130 | Neutrality and the chemical potential |
+| `DFT.Continuum.ThomasFermi.Potential` | 127 | Control of nuclear attraction |
+| `DFT.Continuum.ThomasFermi.Screening` | 145 | Continuity and decay of the Thomas–Fermi Coulomb field |
+| `DFT.Continuum.ThomasFermi.Shell` | 120 | Shell averages of Coulomb fields |
+| `DFT.Continuum.ThomasFermi.SmallAtom` | 115 | Strict positivity by comparison with small neutral atoms |
+| `DFT.Continuum.ThomasFermi.Splitting` | 116 | Splitting the neutral Thomas–Fermi energy |
+| `DFT.Continuum.ThomasFermi.Stationary` | 175 | Chemical potential and complementary slackness |
+| `DFT.Continuum.ThomasFermi.Teller` | 129 | Teller's theorem for two arbitrary groups of nuclei |
+| `DFT.Continuum.ThomasFermi.Variation` | 75 | Admissible variations and positivity of the Coulomb form |
+
+### `DFT/Continuum/Torus/Grid/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Grid.Cells` | 137 | Cells of a uniform odd mesh on the configuration torus -/ |
+| `DFT.Continuum.Torus.Grid.Compactness` | 73 | Compactness and energy convergence on the fermionic mesh -/ |
+| `DFT.Continuum.Torus.Grid.Counting` | 72 | Exact counting measure normalization of the position grid -/ |
+| `DFT.Continuum.Torus.Grid.Functional` | 118 | The interacting pure constrained search on refining rings -/ |
+| `DFT.Continuum.Torus.Grid.Interaction` | 167 | Interaction and one-body density of grid spinors -/ |
+| `DFT.Continuum.Torus.Grid.Kinetic` | 126 | Lower and upper kinetic estimates for interacting ring meshes -/ |
+| `DFT.Continuum.Torus.Grid.Orthogonal` | 120 | Exact orthogonality of sampled Fourier modes -/ |
+| `DFT.Continuum.Torus.Grid.Projection` | 123 | Normalized Fourier-box projection preserving fermionic symmetry -/ |
+| `DFT.Continuum.Torus.Grid.Recovery` | 177 | The Fourier box parametrizes the entire site space -/ |
+| `DFT.Continuum.Torus.Grid.Sampling` | 97 | Strong convergence of piecewise constant grid samples -/ |
+| `DFT.Continuum.Torus.Grid.Symbol` | 96 | Exact difference symbol and uniform kinetic comparison -/ |
 
 ### `DFT/Continuum/Torus/GroundState/`
 
@@ -1758,19 +2025,118 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Lattice.Bridge.BoseCloud` | 202 | Condensation at fixed density with excited modes |
+| `DFT.Lattice.Bridge.BoseDispersion` | 217 | Condensation in an ideal Bose gas with quadratic radial shells |
+| `DFT.Lattice.Bridge.BoseInteracting` | 84 | Ideal thermal representation of an interacting condensate |
+| `DFT.Lattice.Bridge.BoseLimits` | 243 | Removing a source before and after the volume limit |
+| `DFT.Lattice.Bridge.BoseMode` | 117 | Griffin variables of a linearly driven ideal Bose mode |
+| `DFT.Lattice.Bridge.BoseSqueezing` | 116 | Ground-state Griffin variables with a quadratic pair source |
 | `DFT.Lattice.Bridge.FrustratedSquare` | 285 | Generic Hohenberg–Kohn on the square with one negative bond |
 | `DFT.Lattice.Bridge.FrustratedSquareCertificates` | 661 | The square with one negative bond: exact leading-coefficient certificates |
 | `DFT.Lattice.Bridge.Hubbard` | 119 | Bridge: the hand-typed Hubbard matrices are the general two-species Hamiltonian |
 | `DFT.Lattice.Bridge.HubbardDimer` | 179 | The Hubbard dimer functional at zero site imbalance (K4, first milestone) |
 | `DFT.Lattice.Bridge.HubbardDimerAsymmetric` | 266 | The asymmetric Hubbard dimer at prescribed density |
 | `DFT.Lattice.Bridge.HubbardDimerCertificate` | 156 | A certified value of the Hubbard dimer functional at an asymmetric density (N4) |
+| `DFT.Lattice.Bridge.HubbardDimerEnsemble` | 289 | Singlet ensemble excitations of the asymmetric dimer |
+| `DFT.Lattice.Bridge.HubbardDimerKernel` | 145 | Dynamical Hartree–exchange–correlation kernel of the asymmetric dimer |
 | `DFT.Lattice.Bridge.HubbardDimerResponse` | 239 | Double excitation in the site-imbalance response of an asymmetric Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardDimerXC` | 130 | Exchange–correlation energy and potential of the half-filled Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardTrimerCertificate` | 145 | A finite-basis energy certificate for the open Hubbard trimer |
+| `DFT.Lattice.Bridge.PairedSiteDensities` | 93 | An interacting ground density without a Bogoliubov vacuum |
+| `DFT.Lattice.Bridge.PairedSites` | 285 | An interacting pair source on two spinful sites |
+| `DFT.Lattice.Bridge.PairingBottom` | 121 | From an ordered level spacing to an operator gap |
+| `DFT.Lattice.Bridge.PairingCompletion` | 181 | Projector completion for two paired sites |
+| `DFT.Lattice.Bridge.PairingDegeneracy` | 119 | Degeneracy of quadratic references for the paired sites |
+| `DFT.Lattice.Bridge.PairingEnsemble` | 211 | Ensemble representability of the paired-site data |
+| `DFT.Lattice.Bridge.PairingGap` | 199 | Closing of the auxiliary gap at fixed superconducting data |
+| `DFT.Lattice.Bridge.PairingPerturbation` | 93 | Quadratic loss of idempotence in the paired sector |
+| `DFT.Lattice.Bridge.PairingSelection` | 150 | Three cooling limits for fixed superconducting data |
+| `DFT.Lattice.Bridge.PairingSpectrum` | 182 | Ordered excitations of the paired dimer |
+| `DFT.Lattice.Bridge.PairingStability` | 322 | Stability of the two-site obstruction under hopping |
+| `DFT.Lattice.Bridge.PairingThermal` | 152 | Thermal representation of the paired-site data |
+| `DFT.Lattice.Bridge.PairingWidth` | 246 | Excitations at fixed hopping |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
+| `DFT.Lattice.Bridge.SquareResponse` | 83 | Invisible fields for the two-fermion square |
+| `DFT.Lattice.Bridge.ThermalSquare` | 432 | Cooling two fermions on four sites |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
 | `DFT.Lattice.Bridge.TwoElectron` | 134 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
+
+### `DFT/Lattice/Bridge/BoseCubic/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.BoseCubic.Box` | 102 | Periodic cubic Bose gas in momentum space |
+| `DFT.Lattice.Bridge.BoseCubic.Cloud` | 89 | Bulk thermal density and saturation on the cubic lattice |
+| `DFT.Lattice.Bridge.BoseCubic.Fourier` | 145 | Cubic hopping in site and momentum coordinates |
+| `DFT.Lattice.Bridge.BoseCubic.Gap` | 129 | The gap when the source is removed |
+| `DFT.Lattice.Bridge.BoseCubic.Heat` | 92 | Saturation bound for the cubic lattice |
+| `DFT.Lattice.Bridge.BoseCubic.Inverse` | 75 | Uniform inverse fields for periodic cubic Bose gases |
+| `DFT.Lattice.Bridge.BoseCubic.Limit` | 100 | Thermodynamic limit at fixed positive gap |
+| `DFT.Lattice.Bridge.BoseCubic.Sites` | 88 | From the cubic momentum sum to the full site inverse |
+| `DFT.Lattice.Bridge.BoseCubic.Source` | 71 | Spontaneous order on periodic cubic lattices |
+| `DFT.Lattice.Bridge.BoseCubic.Targets` | 82 | Inverting uniform data from a sequence of growing lattices |
+
+### `DFT/Lattice/Bridge/BoseCubic/Repulsive/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Bath` | 91 | Excited modes with infinite repulsion within each momentum mode |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Capacity` | 52 | Comparing the constrained thermal density with ideal saturation |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Densities` | 65 | An interval of total densities across ideal saturation |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Equation` | 96 | Number equation for the repulsive momentum model |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Finite` | 99 | Finite-volume number equation with repulsion in momentum space |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Inverse` | 109 | A nonzero auxiliary source after removal of the physical source |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Limit` | 153 | Thermodynamic limit of the constrained modes |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Order` | 96 | Condensation at fixed density with repulsive momentum modes |
+| `DFT.Lattice.Bridge.BoseCubic.Repulsive.Removal` | 145 | Removing the physical source at fixed volume |
+
+### `DFT/Lattice/Bridge/BoseLattice/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.BoseLattice.Coherent` | 181 | Totality and Gram kernel of lattice coherent vectors |
+| `DFT.Lattice.Bridge.BoseLattice.Cooling` | 83 | Cooling a stable Bose reference at fixed data |
+| `DFT.Lattice.Bridge.BoseLattice.Domain` | 130 | Common form domain on the Bose occupation lattice |
+| `DFT.Lattice.Bridge.BoseLattice.Fields` | 122 | Normal ordering of the positive form |
+| `DFT.Lattice.Bridge.BoseLattice.Fluctuations` | 109 | Site data after a real mode rotation |
+| `DFT.Lattice.Bridge.BoseLattice.Flux` | 90 | Positive-depletion obstruction from magnetic hopping |
+| `DFT.Lattice.Bridge.BoseLattice.FluxBranch` | 111 | The branch below the magnetic degeneracy |
+| `DFT.Lattice.Bridge.BoseLattice.FluxEnsemble` | 125 | Common ground states at fixed hopping and pairing |
+| `DFT.Lattice.Bridge.BoseLattice.FluxLattice` | 101 | Four-site magnetic hopping and its critical pair Hamiltonian |
+| `DFT.Lattice.Bridge.BoseLattice.FluxRange` | 94 | Sharp uniform depletion threshold at fixed magnetic hopping |
+| `DFT.Lattice.Bridge.BoseLattice.FluxZero` | 92 | Degenerate squeezed ground states carrying magnetic flux |
+| `DFT.Lattice.Bridge.BoseLattice.Ground` | 112 | Positivity and observables of a joint vacuum |
+| `DFT.Lattice.Bridge.BoseLattice.Imaginary` | 81 | Adjustable uniform pairing for imaginary hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Inverse` | 78 | Griffin data for a thermal ideal Bose lattice at fixed hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Kernel` | 98 | Positive weight matrix at prescribed hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Modes` | 121 | Displaced thermal data summed over all mode occupations |
+| `DFT.Lattice.Bridge.BoseLattice.Neighbours` | 113 | An undepleted site constrains its neighbours |
+| `DFT.Lattice.Bridge.BoseLattice.Occupation` | 130 | Extending the Bose function below a positive energy |
+| `DFT.Lattice.Bridge.BoseLattice.OnsiteInverse` | 123 | Uniform onsite pairing in the positive-depletion interior |
+| `DFT.Lattice.Bridge.BoseLattice.OnsiteRange` | 105 | Exact stable range and field uniqueness with fixed uniform pairing |
+| `DFT.Lattice.Bridge.BoseLattice.Pairing` | 124 | Exact ground-state range for Griffin data at fixed hopping |
+| `DFT.Lattice.Bridge.BoseLattice.Phase` | 101 | Site phases on the full Bose ladder domain |
+| `DFT.Lattice.Bridge.BoseLattice.RealModes` | 117 | Real orthogonal modes and their site weights |
+| `DFT.Lattice.Bridge.BoseLattice.Rephase` | 137 | Gauge covariance of the zero-temperature inverse |
+| `DFT.Lattice.Bridge.BoseLattice.Rotation` | 149 | Lifting an orthogonal matrix to the full occupation space |
+| `DFT.Lattice.Bridge.BoseLattice.Transport` | 118 | Transport of the quadratic form and its minimizers |
+| `DFT.Lattice.Bridge.BoseLattice.UniformPair` | 127 | Spectral equation for uniform onsite pairing |
+| `DFT.Lattice.Bridge.BoseLattice.Vacuum` | 163 | A joint displaced squeezed vacuum on any finite lattice |
+
+### `DFT/Lattice/Bridge/Cooling/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Cooling.Absolute` | 160 | Absolute excitation energies of the cooled reference |
+| `DFT.Lattice.Bridge.Cooling.Dual` | 170 | A sharp supporting inequality for the dimer |
+| `DFT.Lattice.Bridge.Cooling.Fields` | 184 | Constraints on the limiting one-body generator |
+| `DFT.Lattice.Bridge.Cooling.Generator` | 193 | The one-body fields selected by cooling at fixed hopping |
+| `DFT.Lattice.Bridge.Cooling.Matrix` | 159 | Generalized density at the hopping optimum |
+| `DFT.Lattice.Bridge.Cooling.Occupations` | 194 | Degenerate natural occupations at the hopping optimum |
+| `DFT.Lattice.Bridge.Cooling.Optimum` | 160 | Exact coherence selected by nonzero hopping |
+| `DFT.Lattice.Bridge.Cooling.Sources` | 127 | Scalar site fields and the induced intersite pair source |
+| `DFT.Lattice.Bridge.Cooling.Spectrum` | 178 | Four surviving configurations of the paired dimer |
 
 ### `DFT/Lattice/Degeneracy/`
 
@@ -1838,7 +2204,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.GrandEnsemble` | 190 | Lattice constrained search over all particle numbers |
 | `DFT.Lattice.KohnSham.Hartree` | 97 | Hartree subtraction for lattice density–density interactions |
 | `DFT.Lattice.KohnSham.Hypersimplex` | 263 | Interior densities are strictly positive mixtures of configurations |
+| `DFT.Lattice.KohnSham.InvisibleFields` | 342 | Invisible fields and the inverse of zero-temperature density response |
 | `DFT.Lattice.KohnSham.Janak` | 147 | Janak's theorem for fractional occupations on a lattice |
+| `DFT.Lattice.KohnSham.KernelPoles` | 306 | Interlacing and finite poles of scalar response kernels |
+| `DFT.Lattice.KohnSham.LocalInverse` | 115 | Local inversion of static density response |
 | `DFT.Lattice.KohnSham.MyksodaEnsemble` | 62 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
 | `DFT.Lattice.KohnSham.RegularizedKS` | 218 | The regularised Kohn–Sham iteration on a lattice |
 | `DFT.Lattice.KohnSham.Representability` | 114 | Ensemble v-representability |
@@ -1846,6 +2215,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.SpinScaling` | 102 | Spin scaling of lattice exchange |
 | `DFT.Lattice.KohnSham.StaticResponse` | 78 | Static density response of a lattice Kohn–Sham branch |
 | `DFT.Lattice.KohnSham.ThermalACFD` | 183 | Thermal adiabatic connection at fixed lattice density |
+| `DFT.Lattice.KohnSham.ThermalInversion` | 349 | Canonical density–potential correspondence on a finite lattice |
+| `DFT.Lattice.KohnSham.ThermalPath` | 108 | Thermal Kohn–Sham path on the full spinless sector |
+| `DFT.Lattice.KohnSham.ThermalSelection` | 133 | Cooling at fixed density |
 | `DFT.Lattice.KohnSham.Uniqueness` | 47 | Generic uniqueness of the Kohn–Sham potential |
 
 ### `DFT/Lattice/PathSum/`
@@ -1936,6 +2308,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Reduction` | 118 | Reduction of scope (stage 3) |
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
+| `DFT.Scope.Thermal` | 230 | Thermal representability in a finite complex scope |
+| `DFT.Scope.ThermalSelection` | 91 | Entropy selection at fixed expectations |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
+| `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 274083 lines of Lean.
+Total: 310681 lines of Lean.

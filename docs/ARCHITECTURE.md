@@ -90,10 +90,12 @@ of Mathlib or Physlib keep the object's namespace (dot notation), e.g. `LinearPM
 7. `Schrodinger` (namespace `QM.Schrodinger`): Schrödinger operators in the continuum, built on Physlib's
    `SpaceDQuantumSystem`: the kinetic energy is essentially self-adjoint with domain `H²` (`Kinetic`); Kato–Rellich
    (`KatoRellich`); the Coulomb bound and hydrogen-like atoms (`Coulomb`, `Hydrogen`); self-adjointness of
-   molecular Hamiltonians (`Molecular`). Then two subfolders:
+   molecular Hamiltonians (`Molecular`). Then three subfolders:
    - `Kato` (`QM.Schrodinger.Kato`): cusp conditions, the cut-off Jastrow gauge, Kato regularity and Kato's theorem,
      the one-electron density and Steiner's cusp.
    - `HVZ` (`QM.Schrodinger.HVZ`, imports `Kato`): the HVZ theorem, Zhislin's theorem and molecular ground states.
+   - `Basis` (namespace `QM.Schrodinger.Basis`) covers Cartesian derivatives of radial orbitals,
+     hydrogenic Fourier transforms and plane-wave cutoff errors. It uses the cusp and flux estimates.
 
    Declarations that take a system `Q : SpaceDQuantumSystem d` as an explicit argument (`Q.kineticSA`,
    `Q.kato_regularity`, ...) stay in Physlib's namespace `QuantumMechanics.SpaceDQuantumSystem`, so that dot notation

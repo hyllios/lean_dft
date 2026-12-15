@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Codex
 -/
 import ForMathlib.Analysis.Polynomial.ComplexMatrix
+import ForMathlib.Analysis.Polynomial.Elimination
 import QM.ManyBody.SCF.RoothaanLevels
 
 /-!
@@ -21,6 +22,8 @@ select one triple at each energy.
   hypothesis, including its value at unattained energies.
 * `roothaan_parity_of_projection` reduces the uniform-gap problem to the general
   one-real-variable projection theorem.
+* `roothaan_parity` applies scalar projection to prove finite length and the fixed-point
+  or two-cycle alternative for every uniformly gapped orbit.
 -/
 
 namespace QM.ManyBody
@@ -200,5 +203,19 @@ theorem roothaan_parity_of_projection (proj : Semialgebraic.Projection) (hγ : 0
       RoothaanStep h V N γ P Q ∧ RoothaanStep h V N γ Q P :=
   roothaan_parity_of_polynomial_comparisons h V hγ D initial initial_proj step
     (fun i => roothaanLevelSelector_signTests h V proj N γ ((Module.finBasis ℝ Triple[M]).coord i))
+
+/-- Uniformly gapped Roothaan iteration converges along both parities with finite
+two-step length. The two limits update to each other. -/
+theorem roothaan_parity (hγ : 0 < γ)
+    (D : ℕ → Mat[M]) (initial : D 0 ∈ hfDensitySet M N) (initial_proj : D 0 * D 0 = D 0)
+    (step : ∀ k, RoothaanStep h V N γ (D k) (D (k + 1))) :
+    Summable (fun k => ‖D k - D (k + 2)‖) ∧
+    ∃ P Q, Tendsto (fun k : ℕ => D (2 * k)) atTop (𝓝 P) ∧
+      Tendsto (fun k : ℕ => D (2 * k + 1)) atTop (𝓝 Q) ∧
+      RoothaanStep h V N γ P Q ∧ RoothaanStep h V N γ Q P ∧
+        ((∃ L, Tendsto D atTop (𝓝 L)) ↔ P = Q) := by
+  obtain ⟨hl, P, Q, he, ho, hp, hq⟩ :=
+    roothaan_parity_of_projection h V scalar_projection hγ D initial initial_proj step
+  exact ⟨hl, P, Q, he, ho, hp, hq, roothaan_converges_iff_equal he ho⟩
 
 end QM.ManyBody

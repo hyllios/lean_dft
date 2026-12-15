@@ -9,9 +9,9 @@ normalized C² eigenvector through any specified unit eigenvector, including in 
 eigenspace. The [atomic milestone of M4](../../QM/Schrodinger/HVZ/Virial.lean) is proved, including the spinless fermionic ground-state application.
 Miguel approved the M2 closedness and local real double-crossing statements on 2026-12-14.
 Miguel approved the remaining M2 statements, including the complex, global and transverse results, on 2026-12-14.
-The [finite-dimensional analytic M3 theorem](../../QM/Finite/HellmannFeynman.lean) awaits human review.
-Miguel approved the [continuum M3 force theorem](../../DFT/Continuum/Coulomb/MolecularForce.lean)
-on 2026-12-14. Miguel approved the corrected sign and statements for the
+Miguel approved both the [finite-dimensional analytic M3 theorem](../../QM/Finite/HellmannFeynman.lean)
+and the [continuum M3 force theorem](../../DFT/Continuum/Coulomb/MolecularForce.lean) on 2026-12-14.
+Miguel approved the corrected sign and statements for the
 [molecular virial theorem](../../DFT/Continuum/Coulomb/MolecularVirial.lean) on 2026-12-14.
 Miguel approved the completed M4 results on 2026-12-14.
 

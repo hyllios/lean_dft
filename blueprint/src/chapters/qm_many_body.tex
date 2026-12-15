@@ -1294,6 +1294,1310 @@ $(N,d)=(1,2)$.
   hence is also positive semidefinite.
 \end{proof}
 
+% G9 vacuum and projector statements approved by Miguel on 2026-12-15.
+\begin{theorem}[Generalized density of a Bogoliubov vacuum]
+  \label{thm:bogoliubov-vacuum-projector}
+  \uses{thm:generalized-rdm}
+  \lean{QM.ManyBody.doubledField_car, QM.ManyBody.nambuMatrix, QM.ManyBody.fockDensity,
+    QM.ManyBody.generalizedRDM_blocks, QM.ManyBody.rotatedField,
+    QM.ManyBody.IsBogoliubovVacuum, QM.ManyBody.IsBogoliubovVacuum.projector}\leanok
+  For $M$ fermion modes let $d=(c,c^\dagger)$ and let $U$ be a
+  unitary $2M\times 2M$ matrix such that $Ud=(b,b^\dagger)$.
+  Let $\Psi$ be a unit vector annihilated by every $b_i$.
+  In the original modes put $\gamma_{ij}=\langle c_i^\dagger c_j\rangle$
+  and $\alpha_{ij}=\langle c_i c_j\rangle$, with expectations in $\Psi$.
+  Then
+  \[
+    \Gamma=\begin{pmatrix}\gamma&\alpha^\dagger\\
+      \alpha&I-\gamma^{\mathsf T}\end{pmatrix},
+    \qquad \Gamma^2=\Gamma .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The upper-left block is the one-body density. Hermiticity determines
+  the upper-right block from the pairing matrix, and the anticommutation
+  relations give the lower-right block. Unitarity preserves the mixed
+  anticommutation relations of the doubled field. In the new modes the
+  generalized density is $\overline U\Gamma U^{\mathsf T}$.
+  Since $b_i\Psi=0$, all entries in its first $M$ rows and columns vanish.
+  The remaining block is the identity by anticommutation and normalization.
+  Conjugating this projector back proves the claim.
+\end{proof}
+
+% G9 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Simple ground states of quadratic fermion Hamiltonians]
+  \label{thm:quadratic-fermion-vacuum}
+  \lean{QM.ManyBody.QuadraticFermion, QM.ManyBody.QuadraticFermion.vacuum,
+    QM.ManyBody.QuadraticFermion.projector}\leanok
+  \uses{thm:bogoliubov-vacuum-projector}
+  On the full Fock space of $M$ fermion modes let $H$ be a Hermitian
+  linear combination of the identity and products $d_i d_j$ of two
+  doubled fields (annihilators or creators). If the lowest eigenvalue
+  is simple, every normalized ground vector is a Bogoliubov vacuum
+  for some unitary transformation with adjoint halves. In particular
+  the generalized one-body density matrix is idempotent.
+\end{theorem}
+
+\begin{proof}\leanok
+  The commutator with $H$ preserves the span of the doubled fields.
+  The canonical anticommutators make the induced matrix Hermitian.
+  In a unitary eigenbasis, each field or its adjoint has nonpositive
+  commutator eigenvalue. It kills the ground vector by the energy
+  bound and simplicity, since every field reverses fermion parity.
+  The trace of the generalized density counts exactly $M$ occupied
+  and $M$ empty modes. Choose the $M$ annihilators and append their
+  adjoints. Anticommutators of two annihilators are scalar and kill
+  the ground state, hence vanish. The resulting transformation is
+  unitary and Theorem~\ref{thm:bogoliubov-vacuum-projector} applies.
+\end{proof}
+
+\begin{theorem}[Two-site projector completion]
+  \label{thm:scdft-projector-completion}
+  \uses{thm:bogoliubov-vacuum-projector}
+  \lean{DFT.Lattice.Bridge.Pairing.onsite, DFT.Lattice.Bridge.Pairing.siteScalar,
+    DFT.Lattice.Bridge.Pairing.projector_iff,
+    DFT.Lattice.Bridge.Pairing.vacuum_condition}\leanok
+  Order four modes by site and then spin. Prescribe spin-summed site
+  densities $n_A,n_B$ and the entire anomalous matrix
+  $\alpha=\operatorname{diag}(k_A J,k_B J)$, where
+  $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+  Assume $k_A,k_B\in\mathbb C$ are nonzero and $|k_A|\ne |k_B|$.
+  For any Hermitian $\gamma$ with onsite block traces $n_A,n_B$,
+  the block matrix $\Gamma$ above is idempotent if and only if
+  \[
+    \gamma=\operatorname{diag}(p_A I_2,p_B I_2),\qquad
+    p_i=n_i/2,\qquad p_i(1-p_i)=|k_i|^2\quad(i=A,B).
+  \]
+  Thus a defect at either site excludes every Bogoliubov vacuum with
+  the prescribed data, even allowing unrestricted normal coherences.
+\end{theorem}
+\begin{proof}\leanok
+  The upper-left and lower-left equations of $\Gamma^2=\Gamma$ give
+  \[
+    \gamma-\gamma^2=\alpha^\dagger\alpha,\qquad
+    \alpha\gamma=\gamma^{\mathsf T}\alpha .
+  \]
+  Thus $\gamma$ commutes with
+  $\operatorname{diag}(|k_A|^2 I_2,|k_B|^2 I_2)$, so its intersite
+  entries vanish. Since both $k_i$ are nonzero, each onsite block $C$
+  satisfies $JC=C^{\mathsf T}J$. Comparing entries shows that $C$ is
+  scalar. Its trace fixes that scalar to $p_i$. Substitution gives the
+  two scalar equations. Conversely, these equations make all four
+  blocks of $\Gamma^2$ equal the corresponding blocks of $\Gamma$.
+\end{proof}
+
+% G10 zero-hopping statement approved by Miguel on 2026-12-15.
+\begin{theorem}[An interacting two-site obstruction]
+  \label{thm:scdft-two-site-example}
+  \uses{thm:scdft-projector-completion}
+  \lean{DFT.Lattice.Bridge.PairedSites.pairA, DFT.Lattice.Bridge.PairedSites.pairB,
+    DFT.Lattice.Bridge.PairedSites.countA, DFT.Lattice.Bridge.PairedSites.countB,
+    DFT.Lattice.Bridge.PairedSites.K, DFT.Lattice.Bridge.PairedSites.raw,
+    DFT.Lattice.Bridge.PairedSites.ground, DFT.Lattice.Bridge.PairedSites.ground_formula,
+    DFT.Lattice.Bridge.PairedSites.ground_energy, DFT.Lattice.Bridge.PairedSites.ground_unique,
+    DFT.Lattice.Bridge.PairedSites.siteA, DFT.Lattice.Bridge.PairedSites.siteB,
+    DFT.Lattice.Bridge.PairedSites.site_densities,
+    DFT.Lattice.Bridge.PairedSites.anomalous_density,
+    DFT.Lattice.Bridge.PairedSites.defects, DFT.Lattice.Bridge.PairedSites.no_completion,
+    DFT.Lattice.Bridge.PairedSites.no_vacuum}\leanok
+  On the full Fock space of modes $A\uparrow,A\downarrow,B\uparrow,B\downarrow$,
+  let $\widehat n_i$ count both spins at site $i$ and
+  $P_i=c_{i\downarrow}c_{i\uparrow}$. The Hamiltonian
+  \[
+    K=-\tfrac54\widehat n_A-\tfrac53\widehat n_B+
+      \tfrac{25}{48}\widehat n_A\widehat n_B
+      -\sum_{i=A,B}(P_i^\dagger+P_i)
+  \]
+  has simple lowest eigenvalue $-5$, with normalized ground vector
+  \[
+    \Psi=\frac{(I+2P_A^\dagger+3P_B^\dagger+
+                  4P_A^\dagger P_B^\dagger)|0\rangle}{\sqrt{30}} .
+  \]
+  Its spin-summed densities are $(4/3,5/3)$ and its anomalous matrix
+  is $\operatorname{diag}((7/15)J,(11/30)J)$ with $J$ as in
+  Theorem~\ref{thm:scdft-projector-completion}.
+  Both defects $p_i(1-p_i)-|k_i|^2$ equal $1/225$.
+  These data admit no Hermitian normal matrix completing them to
+  a generalized projector and hence no representing Bogoliubov vacuum.
+\end{theorem}
+\begin{proof}\leanok
+  Put $L=K+5I$. In the order of the four configurations displayed in
+  $\Psi$, its paired block is
+  \[
+    \begin{pmatrix}
+      5&-1&-1&0\\
+      -1&5/2&0&-1\\
+      -1&0&5/3&-1\\
+      0&-1&-1&5/4
+    \end{pmatrix}.
+  \]
+  It kills $w=(1,2,3,4)^{\mathsf T}$. Each remaining row has diagonal
+  greater than one and at most one off-diagonal entry, equal to $-1$
+  and coupling only to another of those twelve configurations.
+  For an eigenvalue $E\le0$, a largest absolute coefficient among those
+  twelve must therefore vanish.
+
+  On the paired block, taking absolute values in the eigenvalue
+  equations gives $L|x|\le E|x|$ componentwise. Multiplying by
+  $w^{\mathsf T}$ excludes $E<0$ for a nonzero eigenvector.
+  At $E=0$, subtract $x_{\varnothing}w$ from the eigenvector.
+  For the remainder all four inequalities are equalities since their
+  positive weighted sum vanishes. The first row forces both one-pair
+  amplitudes to vanish, and the second forces the last one to vanish.
+  This proves simplicity.
+
+  The norm squared of $w$ is $30$. The site occupations are
+  $2(2^2+4^2)/30$ and $2(3^2+4^2)/30$, while the pair amplitudes are
+  $(2+3\cdot4)/30$ and $(3+2\cdot4)/30$.
+  Removing a pair across sites gives no overlap with $\Psi$.
+  Substitution yields the two positive defects, so
+  Theorem~\ref{thm:scdft-projector-completion} excludes every completion.
+\end{proof}
+
+% G12 statements approved by Miguel on 2026-12-15.
+\begin{theorem}[First-order idempotence]
+  \label{thm:scdft-first-order}
+  \lean{QM.ManyBody.projector_tangent,
+    QM.ManyBody.generalizedRDM_tangent}\leanok
+  \uses{thm:generalized-rdm}
+  Let $\Gamma(\lambda)$ be a finite complex matrix path differentiable
+  at zero in the real parameter $\lambda$, with $0\le\Gamma\le I$ in
+  a two-sided neighbourhood of zero. If $P=\Gamma(0)$ is a projector,
+  then for $D=\Gamma'(0)$,
+  \[
+    PD+DP=D .
+  \]
+  Thus the derivative of $\Gamma-\Gamma^2$ vanishes at zero.
+\end{theorem}
+\begin{proof}\leanok
+  Put $F=\Gamma-\Gamma^2$. Both terms in
+  \[
+     F=(I-\Gamma)\Gamma(I-\Gamma)+\Gamma(I-\Gamma)\Gamma
+  \]
+  are positive semidefinite. Since $F(0)=0$, the right difference
+  quotients are positive semidefinite and the left ones negative
+  semidefinite. Both cones are closed, so the common derivative is
+  zero. The product rule gives $D-PD-DP=0$. The generalized density
+  of any normalized Fock state satisfies the required bounds by
+  Theorem~\ref{thm:generalized-rdm}.
+\end{proof}
+
+\begin{theorem}[Quadratic onset for the paired sites]
+  \label{thm:scdft-second-order}
+  \lean{DFT.Lattice.Bridge.PairedSites.pairedBlock,
+    DFT.Lattice.Bridge.PairedSites.defectA,
+    DFT.Lattice.Bridge.PairedSites.defectB,
+    DFT.Lattice.Bridge.PairedSites.defect_eq_det_sq,
+    DFT.Lattice.Bridge.PairedSites.interaction_identity,
+    DFT.Lattice.Bridge.PairedSites.quadratic_onset}\leanok
+  \uses{thm:scdft-two-site-example}
+  Multiply the intersite interaction in Theorem~\ref{thm:scdft-two-site-example}
+  by $\lambda$. Consider a normalized real eigenbranch $(a,b,c,d)$
+  of the four-dimensional paired block, ordered as vacuum, A, B, AB,
+  with energy $E$. Assume these five functions are continuous at zero,
+  $a(0)d(0)\ne0$ and $2E(0)+35/6\ne0$.
+  Put $p_A=b^2+d^2$, $p_B=c^2+d^2$, $k_A=ab+cd$, $k_B=ac+bd$.
+  Both defects $\delta_i=p_i(1-p_i)-k_i^2$ equal $(ad-bc)^2$, and
+  \[
+    (2E+35/6)(ad-bc)=\tfrac{25}{12}\lambda ad,\qquad
+    \lim_{\lambda\to0}\frac{\delta_i(\lambda)}{\lambda^2}
+       =\left(\frac{25a(0)d(0)}{12(2E(0)+35/6)}\right)^2>0 .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Substitute $1=a^2+b^2+c^2+d^2$ into each defect and expand.
+  With the paired basis in the stated order, the diagonal energies
+  are $0,-5/2,-10/3,-35/6+25\lambda/12$. Each single pair flip has
+  matrix element $-1$. Weight the four rows of the eigenvalue equation
+  by $-d,c,b,-a$ and add. The flip terms cancel, giving the displayed
+  identity. Near zero the denominator stays nonzero. Divide by it
+  and by $\lambda\ne0$, square and take the limit by continuity of
+  $a,d,E$. The nonzero numerator makes the limit positive.
+\end{proof}
+
+% G11 ensemble statement approved by Miguel on 2026-12-15.
+\begin{theorem}[Ensembles for the two-site densities]
+  \label{thm:scdft-ensemble}
+  \lean{DFT.Lattice.Bridge.PairedSites.z,
+    DFT.Lattice.Bridge.PairedSites.witness,
+    DFT.Lattice.Bridge.PairedSites.Matches,
+    DFT.Lattice.Bridge.PairedSites.Source,
+    DFT.Lattice.Bridge.PairedSites.scScope, DFT.Lattice.Bridge.PairedSites.dens_eq_iff,
+    DFT.Lattice.Bridge.PairedSites.full_rank_witness,
+    DFT.Lattice.Bridge.PairedSites.ensemble_exists,
+    DFT.Lattice.Bridge.PairedSites.zero_hopping_scalar}\leanok
+  \uses{thm:scdft-two-site-example, thm:scope-ens-vrep}
+  Prescribe the two charges and the entire complex anomalous density
+  of Theorem~\ref{thm:scdft-two-site-example}. In the same occupation
+  basis let $z=24|0\rangle+26|A\rangle+44|B\rangle+66|AB\rangle$.
+  The density matrix $(I+|z\rangle\langle z|)/7560$ is positive definite
+  and reproduces all these data.
+  For every fixed Hermitian internal Hamiltonian $T$ on this Fock space,
+  in particular any fixed one-body hopping, there are real fields coupling
+  to the site occupations and both quadratures of every pair operator
+  such that a ground-state ensemble of the resulting Hamiltonian
+  reproduces the prescribed data. For $T=0$, every representing
+  Hamiltonian in this class is scalar.
+\end{theorem}
+\begin{proof}\leanok
+  Let $\sigma=(I+|z\rangle\langle z|)/7560$. The identity gives
+  strict positivity, and $16+\langle z|z\rangle=7560$. Each mode
+  occupation has trace $8$ and each pair annihilator has trace zero.
+  Adding the rank-one contributions gives charges $4/3,5/3$, onsite
+  amplitudes $7/15,11/30$, and zero intersite pairing.
+
+  For every density matrix $\tau$, the matrix
+  $\sigma+\epsilon(\sigma-\tau)$ has trace one and remains positive
+  definite for sufficiently small $\epsilon>0$. Apply
+  Theorem~\ref{thm:scope-ens-vrep} to the resulting extension of the
+  observable values, using $A+A^\dagger$ and $i(A^\dagger-A)$ for
+  each pair annihilator $A$. Their expectations recover twice the
+  real and imaginary parts of the pair amplitude.
+
+  When $T=0$, matching all the observables also fixes the energy.
+  Thus $\sigma$ attains the ground energy $E$ whenever any matching
+  state does. The equation $H\sigma=E\sigma$ and invertibility of
+  $\sigma$ give $H=EI$.
+\end{proof}
+
+% G10, G11 and G13 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Small hopping and thermal representability]
+  \label{thm:scdft-hopping-thermal}
+  \lean{DFT.Lattice.Bridge.PairedSites.hop, DFT.Lattice.Bridge.PairedSites.SimpleBottom,
+    DFT.Lattice.Bridge.PairedSites.simple_branch, DFT.Lattice.Bridge.PairedSites.Obstructed,
+    DFT.Lattice.Bridge.PairedSites.Obstructed.no_vacuum,
+    DFT.Lattice.Bridge.PairedSites.movedWitness,
+    DFT.Lattice.Bridge.PairedSites.nearby_representable,
+    DFT.Lattice.Bridge.PairedSites.hopping_stability}\leanok
+  \uses{thm:scdft-two-site-example, thm:scdft-ensemble, thm:scope-thermal,
+    thm:analytic-hellmann-feynman}
+  On the same four modes as in Theorem~\ref{thm:scdft-two-site-example}, put
+  \[
+    T_t=-t\sum_{s\in\{\uparrow,\downarrow\}}
+      (c_{As}^\dagger c_{Bs}+c_{Bs}^\dagger c_{As}),\qquad K_t=K+T_t .
+  \]
+  Write $D(\rho)$ for the two site charges and the full complex matrix
+  $(\operatorname{Tr}(\rho c_i c_j))_{ij}$. Let $V$ range over real
+  linear combinations of the two site occupations and both Hermitian
+  quadratures of every $c_i c_j$.
+
+  There exists $\epsilon>0$ such that for every real $|t|<\epsilon$
+  the ground energy of $K_t$ is simple. Let $\rho_t$ be its rank-one
+  ground projector. Then the following hold on this same interval.
+  \begin{enumerate}
+    \item No Hermitian normal matrix with the prescribed site traces
+      completes $D(\rho_t)$ to an idempotent generalized density matrix.
+      In particular, no Bogoliubov vacuum reproduces these data.
+    \item With $\sigma$ from Theorem~\ref{thm:scdft-ensemble},
+      $\sigma+\rho_t-\rho_0$ is a positive definite density matrix with
+      data $D(\rho_t)$. Some ground-state ensemble of $T_t+V$ has these
+      data for a suitable $V$.
+    \item For every $0<\beta<\infty$ there is a source $V_{\beta,t}$
+      such that, writing $H_{\beta,t}=T_t+V_{\beta,t}$,
+      \[
+        D\left(\frac{e^{-\beta H_{\beta,t}}}
+                       {\operatorname{Tr} e^{-\beta H_{\beta,t}}}\right)
+        =D(\rho_t).
+      \]
+      Any two representing Hamiltonians of this form at the same
+      $\beta,t$ differ by a scalar multiple of the identity.
+  \end{enumerate}
+  The target is always the interacting ground-state data. Only the
+  reference temperature varies at fixed $t$. No restriction to onsite
+  pairing is imposed.
+\end{theorem}
+\begin{proof}\leanok
+  Continue the simple eigenpair analytically with a uniform isolation
+  radius $g>0$. At zero hopping the matrix $K_t-E(t)I+gI/2$ is positive
+  definite. This persists locally, so any lower eigenvalue would lie
+  inside the isolation interval. Thus the branch stays lowest and simple.
+
+  Hermitian Nambu projectors form a compact set. The block identities
+  and idempotence are closed conditions, and $\|P\|^2=\|P\|$ bounds
+  the operator norm. The projection to site traces and anomalous entries
+  has compact image. The data at zero lie outside this closed image.
+  Continuity of the ground vector preserves the exclusion locally,
+  even if intersite pairing appears.
+
+  The translated witness has trace one, stays positive definite by
+  continuity, and matches all data by linearity. Theorems
+  \ref{thm:scope-ens-vrep} and \ref{thm:scope-thermal} applied to this
+  same witness give both representations. The interval of hopping
+  amplitudes is independent of the reference temperature.
+\end{proof}
+
+% G11 and G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+% G9--G11 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Necessary degeneracy of the auxiliary ground space]
+  \label{thm:scdft-degeneracy}
+  \lean{DFT.Lattice.Bridge.PairedSites.SimpleBottom.ensemble,
+    DFT.Lattice.Bridge.PairedSites.hop_quadratic,
+    DFT.Lattice.Bridge.PairedSites.reference_quadratic,
+    DFT.Lattice.Bridge.PairedSites.Obstructed.degenerate,
+    DFT.Lattice.Bridge.PairedSites.degenerate_reference}\leanok
+  \uses{thm:quadratic-fermion-vacuum, thm:scdft-hopping-thermal}
+  Suppose the site charges and complex pair matrix of a normalized
+  four-mode state admit no Hermitian normal block completing a Nambu
+  projector. Any Hermitian quadratic reference Hamiltonian with a
+  ground-state ensemble realizing these data has a degenerate lowest
+  eigenvalue. This includes the reference with the same small hopping
+  as the interacting model in Theorem~\ref{thm:scdft-hopping-thermal}.
+\end{corollary}
+\begin{proof}\leanok
+  The columns of any minimizing density matrix lie in the ground
+  space. For a simple ground level, Hermiticity and normalization
+  therefore force it to be the projector onto the ground vector.
+  Theorem~\ref{thm:quadratic-fermion-vacuum} would complete the data.
+\end{proof}
+
+
+\begin{corollary}[Cooling the two sites at zero hopping]
+  \label{thm:scdft-cooling}
+  \lean{DFT.Lattice.Bridge.PairedSites.reference, DFT.Lattice.Bridge.PairedSites.sources,
+    DFT.Lattice.Bridge.PairedSites.thermal_exists, DFT.Lattice.Bridge.PairedSites.reference_unique,
+    DFT.Lattice.Bridge.PairedSites.thermal_cooling,
+    DFT.Lattice.Bridge.PairedSites.no_fixed_cooling}\leanok
+  \uses{thm:scdft-ensemble, thm:scope-thermal-scaling}
+  For the data of Theorem~\ref{thm:scdft-two-site-example}, the reference
+  with sources alone can reproduce the target at every positive temperature
+  with a single Gibbs state independent of temperature. A choice of fields
+  is $v/\beta$ with fixed $v$. No fixed choice of the fields can even make
+  the data converge to the target as $\beta\to\infty$.
+\end{corollary}
+\begin{proof}\leanok
+  Scale the fields as in Theorem~\ref{thm:scope-thermal-scaling}.
+  For fixed fields the Gibbs variational principle bounds the excess
+  energy by $\log(16)/\beta$. The energy is a linear function of the
+  measured data. Convergence to the target would therefore make the
+  positive definite witness a ground state, forcing a scalar Hamiltonian.
+  Its Gibbs state is $I/16$ at every temperature and has zero pairing.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Cooling forces the lowest two levels together]
+  \label{thm:scdft-gap}
+  \lean{DFT.Lattice.Bridge.PairedSites.Obstructed.gap_bound}\leanok
+  \uses{thm:scdft-degeneracy, thm:scdft-hopping-thermal}
+  Fix the charge and pair data of a normalized four-mode vector
+  admitting no Hermitian projector completion. There is a constant
+  $C>0$ depending only on those data such that for every $\beta>0$
+  and every quadratic reference $H$ matching the data in its Gibbs
+  state at $\beta$, the gap above a simple ground level obeys
+  $g\le C/\beta$. Here $E$ is the ground energy, $P$ its rank-one
+  projector and $g\ge 0$ is any bound with $H-EI\ge g(I-P)$.
+  With multiplicities, the first spacing is already zero for a
+  degenerate ground level. The estimate allows fixed nonzero hopping.
+\end{theorem}
+\begin{proof}\leanok
+  Minimize $\operatorname{Tr}((I-P)\rho)$ over normalized vectors
+  with idempotent generalized density and all density matrices $\rho$
+  with the target data. The sets are compact. A zero minimum would
+  force $\rho=P$ and give a projector completion. Thus the Gibbs state
+  has weight at least $\delta>0$ outside the ground vector. The excess
+  energy lies between $g\delta$ and $\log(16)/\beta$.
+\end{proof}
+
+% G13 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Thermal inverse for the complete superconducting density matrix]
+  \label{thm:sc-rdmft-inverse}
+  \lean{QM.ManyBody.Nambu.Compatible, QM.ManyBody.Nambu.partners,
+    QM.ManyBody.Nambu.reference, QM.ManyBody.Nambu.mode_commutator,
+    QM.ManyBody.Nambu.inverse, QM.ManyBody.Nambu.strict_bounds,
+    QM.ManyBody.Nambu.represents_iff, QM.ManyBody.Nambu.thermal_from_faithful}\leanok
+  On finite fermionic Fock space write $d=(c,c^*)$ and let $i\mapsto\bar i$
+  exchange the two halves. At any $\beta>0$ the attainable matrices
+  $G_{ij}=\operatorname{Tr}(\rho d_i^*d_j)$ of quadratic Gibbs states
+  with arbitrary normal and anomalous fields are exactly the Hermitian
+  matrices satisfying
+  \[
+   0<G<I,\qquad G_{ij}+G_{\bar j\bar i}=\delta_{ij}.
+  \]
+  The same restrictions hold for any faithful state. Given an
+  orthonormal eigenbasis $V$ of $G$ with eigenvalues $p_i$ in $(0,1)$,
+  put $b_i=\sum_k V_{ki}d_k$ and
+  $e_i=\beta^{-1}\log((1-p_i)/p_i)$. A representing Hamiltonian is
+  \[
+    H=\tfrac12\sum_i e_i b_i^* b_i .
+  \]
+  There is no prescribed hopping in this inverse.
+\end{theorem}
+
+\begin{proof}\leanok
+  The anticommutator $\{b_i,b_j\}$ vanishes unless $p_i+p_j=1$.
+  Expanding $b_j$ in the adjoint basis gives $[H,b_j]=-e_j b_j$.
+  Cyclicity of the thermal trace and the mixed anticommutator give
+  $\langle b_i^* b_j\rangle=\delta_{ij}p_j$. Conversely, subtract
+  a small positive scalar multiple of the identity from a faithful state.
+  Its remainder has a positive semidefinite generalized density, and
+  the identity contributes a strictly positive scalar. Exchanging particles
+  and holes gives the strict upper bound.
+\end{proof}
+
+% G9 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Projector realization at zero temperature]
+  \label{thm:sc-projector-inverse}
+  \lean{QM.ManyBody.Nambu.empty_modes, QM.ManyBody.Nambu.penalty,
+    QM.ManyBody.Nambu.penalty_kernel, QM.ManyBody.Nambu.realize_projector,
+    QM.ManyBody.Nambu.projector_iff}\leanok
+  On the full Fock space of $M$ fermion modes, a matrix $G$ is the
+  generalized density of a normalized simple ground state of some
+  Hermitian quadratic Hamiltonian if and only if $G=G^*=G^2$ and
+  $G_{ij}+G_{\bar j\bar i}=\delta_{ij}$. The normal field is unrestricted.
+  In the converse direction one may choose the positive Hamiltonian
+  $\sum_{i:p_i=0} b_i^* b_i$ in natural coordinates. For any subset
+  of $k$ empty modes the orthogonal projection onto their common kernel
+  has trace $2^{M}/2^k$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Compatibility fixes $\operatorname{Tr}G=M$, so exactly $M$ occupations
+  vanish. Their annihilators anticommute. Successive projection with
+  $b_i b_i^*$ halves the remaining trace by cyclicity and the CAR.
+  The final projection has trace one. Its range is the kernel of the
+  penalty Hamiltonian. For each filled mode its adjoint is a linear
+  combination of the empty modes, fixing every two-point function.
+\end{proof}
+
+% G13 and G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Ensemble range and exchange identity under cooling]
+  \label{thm:sc-ensemble-range}
+  \lean{QM.ManyBody.Nambu.ensemble_iff, QM.ManyBody.Nambu.closure_thermal,
+    QM.ManyBody.Nambu.thermal_unique, QM.ManyBody.Nambu.Exchange,
+    QM.ManyBody.Nambu.exchange_gibbs, QM.ManyBody.Nambu.Exchange.eigen,
+    QM.ManyBody.Nambu.exchange_limit}\leanok
+  The full generalized densities of finite fermion ensembles are exactly
+  the particle--hole compatible matrices $0\le G\le I$. They form the
+  closure of the quadratic thermal range at any positive temperature.
+  For a quadratic Gibbs state $\rho$ at any positive inverse temperature
+  and for every limit of such states, put $b(v)=\sum_j v_jd_j$.
+  Then for every complex column $v$,
+  \[
+      b(v)\rho=b(Gv)\rho+\rho b(Gv).
+  \]
+  In particular for $Gv=pv$ we have
+  $(1-p)b(v)\rho=p\rho b(v)$, including at the endpoints $p=0,1$.
+  At fixed positive temperature identical full generalized densities
+  of two quadratic Gibbs states imply identical states and Hamiltonians
+  differing only by a scalar.
+\end{theorem}
+
+\begin{proof}\leanok
+  Mix with $I/2$ in the one-body space. Each interior matrix admits
+  a quadratic inverse and the ensemble image is compact. Two quadratic
+  references with equal data agree on every quadratic expectation,
+  so strict Gibbs response gives uniqueness. Apply the mode exchange
+  formula to the inverse and use linearity in the natural basis.
+  Both sides are continuous in $\rho$.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Finite power sums]
+  \label{lem:finite-power-sums}
+  \lean{Multiset.eq_of_power_sums}\leanok
+  In a characteristic-zero integral domain, two finite multisets with
+  equal sums of $n$th powers for every integer $n\ge0$ coincide.
+\end{lemma}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Fock probabilities from generalized occupations]
+  \label{thm:sc-mode-probabilities}
+  \lean{QM.ManyBody.Nambu.Exchange.moments, QM.ManyBody.Nambu.Exchange.probabilities}\leanok
+  \uses{lem:finite-power-sums, thm:sc-ensemble-range}
+  Let a finite Fock density $\rho$ obey the exchange identity, and
+  suppose that $M$ orthonormal natural modes indexed by $S$ have
+  occupations $0\le p_i<1/2$. Then for all integers $n\ge0$,
+  \[
+   \operatorname{Tr}(\rho^n)=\prod_{i\in S}[(1-p_i)^n+p_i^n].
+  \]
+  The eigenvalues of $\rho$, with multiplicity, are the $2^M$ products
+  $\prod_{i\in T}p_i\prod_{i\in S\setminus T}(1-p_i)$ for $T\subseteq S$.
+  Zero occupations are allowed, with the zeroth power convention $0^0=1$.
+\end{theorem}
+
+\begin{proof}\leanok
+  With $r_i=p_i/(1-p_i)$, commuting $b_i$ through $\rho^n$
+  multiplies by $r_i^n$. In the trace, restricting to the empty state
+  of that mode divides by $1+r_i^n$. The final empty projection
+  has rank one and its range is invariant. Use $n=1$ to normalize its
+  eigenvalue, then expand the product and apply finite power sums.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Exact cooling spectrum of the paired dimer]
+  \label{thm:sc-exact-cooling}
+  \lean{DFT.Lattice.Bridge.PairedSites.Cooling.Root,
+    DFT.Lattice.Bridge.PairedSites.Cooling.exists_root,
+    DFT.Lattice.Bridge.PairedSites.Cooling.feasible,
+    DFT.Lattice.Bridge.PairedSites.Cooling.optimal,
+    DFT.Lattice.Bridge.PairedSites.Cooling.candidate_state,
+    DFT.Lattice.Bridge.PairedSites.Cooling.minimum,
+    DFT.Lattice.Bridge.PairedSites.Cooling.selected_matrix,
+    DFT.Lattice.Bridge.PairedSites.Cooling.multiplicities,
+    DFT.Lattice.Bridge.PairedSites.Cooling.ordered,
+    DFT.Lattice.Bridge.PairedSites.Cooling.rank_four,
+    DFT.Lattice.Bridge.PairedSites.Cooling.excitations}\leanok
+  \uses{thm:sc-mode-probabilities, thm:sc-ensemble-range}
+  Fix the G10 charges and anomalous matrix. For spin-preserving hopping
+  $t\ne0$, put $r=\operatorname{sgn}(t)\sqrt{26}$ and let $q$ have
+  the sign of $t$ and solve $q^2+rq/10=1/225$.
+  Among matching ensembles the least hopping energy is $-4tq$.
+  Every minimizer has the same normal matrix
+  \[
+   \gamma=\begin{pmatrix}(2/3)I_2&q I_2\\qI_2&(5/6)I_2\end{pmatrix}.
+  \]
+  Put $\lambda=(1-\sqrt{1-4rq/5})/2$. The generalized occupations
+  are $0,\lambda,1-\lambda,1$, each twice. The selected cooling state
+  has rank four, with nonzero probabilities
+  $(1-\lambda)^2,\lambda(1-\lambda),\lambda(1-\lambda),\lambda^2$.
+  Thus, counting from zero, the next three excitation energies in
+  units of temperature tend to $L,L,2L$ with
+  $L=\log((1-\lambda)/\lambda)$. All higher excitations diverge
+  in thermal units.
+\end{theorem}
+
+\begin{proof}\leanok
+  Let $T$ exchange the sites, $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$,
+  $R=\left(\begin{smallmatrix}0&J\\-J&0\end{smallmatrix}\right)$, and
+  $S=\left(\begin{smallmatrix}5T&R\\R&5T\end{smallmatrix}\right)$.
+  Then $S^2=26I$. For the proposed generalized matrix $G$,
+  $D(G)=G-G^2=(rq/260)(26I-rS)\ge0$, proving feasibility.
+  The positive matrix $W=26I+rS$ annihilates this defect.
+  For any other feasible completion $G+X$,
+  \[
+   \operatorname{Tr}[(W-WG-GW)X]=
+   \operatorname{Tr}[W(D(G+X)+X^2)]\ge0 .
+  \]
+  The left side is twice $(52q+13r/5)$ times the change of unit-hopping
+  energy. Equality implies $XW=0$. Since $X$ is block diagonal and
+  $R^2=I$, this forces $X=0$. The defect satisfies $D^2=(rq/5)D$.
+  The traces of $G,D,GD$ fix all multiplicities. Apply the exchange
+  formula to the cooling limit and take logarithms of weight ratios.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Stability of injective linear systems]
+  \label{lem:stable-injective-limit}
+  \lean{ContinuousLinearMap.tendsto_of_injective_limit}\leanok
+  Let $F_i\to F$ in operator norm on continuous linear maps from a
+  finite-dimensional normed space over a complete nontrivially normed
+  field to a normed space. If $F$ is injective and $F_i x_i\to F x$,
+  then $x_i\to x$.
+\end{lemma}
+\begin{proof}\leanok
+  Injectivity in finite dimension gives a positive lower bound for
+  $\|Fv\|/\|v\|$. Eventually half of that bound works for every
+  $F_i$. Apply it to $x_i-x$ and use $F_i x\to Fx$.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[The limiting quadratic generator and absolute excitations]
+  \label{thm:sc-cooling-generator}
+  \lean{QM.ManyBody.Nambu.generator,
+    QM.ManyBody.Nambu.generator_action,
+    QM.ManyBody.Nambu.generator_odd,
+    QM.ManyBody.Nambu.reconstruct,
+    QM.ManyBody.Nambu.functional_calculus,
+    QM.ManyBody.Nambu.soft_limit,
+    QM.ManyBody.Nambu.generator_gaps,
+    QM.ManyBody.Nambu.penalty_diagonalizes,
+    QM.ManyBody.Nambu.two_penalty,
+    DFT.Lattice.Bridge.PairedSites.Cooling.fixed_normal,
+    DFT.Lattice.Bridge.PairedSites.Cooling.unique,
+    DFT.Lattice.Bridge.PairedSites.Cooling.generator_limit,
+    DFT.Lattice.Bridge.PairedSites.Cooling.generator_eq,
+    DFT.Lattice.Bridge.PairedSites.Cooling.number_ordered,
+    DFT.Lattice.Bridge.PairedSites.Cooling.absolute}\leanok
+  \uses{lem:stable-injective-limit, thm:sc-exact-cooling}
+  For a Hermitian quadratic Hamiltonian define the one-body generator by
+  $[d_j,H]=\sum_i B_{ij}d_i$. Its entries can be extracted from
+  $\{d_i^*,[d_j,H]\}$, and $B_{ij}=-B_{\bar j\bar i}$.
+  Up to a scalar, $H=\frac12\sum_{ij} B_{ij}d_j^*d_i$.
+  At positive temperature $B$ has the natural basis of $G$ with
+  eigenvalues $\beta^{-1}\log((1-p_i)/p_i)$.
+  Along any cooling family of quadratic Hamiltonians, $B(G-G^2)\to0$.
+  For exact thermal fits to the fixed G10 data and hopping $t\ne0$,
+  let $G$ denote the optimal generalized density and let $r,q,W$ be
+  as in the preceding result. Then
+  \[
+   B_\beta\longrightarrow
+     \frac{t}{52q+13r/5}(W-WG-GW).
+  \]
+  This specifies the site fields and the effective pair source, with
+  redundant source coordinates identified. In absolute energy units
+  the sixteen excitations measured from the ground energy tend to
+  $0,\omega,2\omega$ with multiplicities $4,8,4$, respectively, where
+  $\omega=52t/(52q+13r/5)$.
+\end{theorem}
+\begin{proof}\leanok
+  Use the CAR on quadratic monomials, then the thermal inverse in
+  the natural basis. The function $p(1-p)\log((1-p)/p)$ is bounded
+  with removable endpoint singularities. Thus $B_\beta(G_\beta-G_\beta^2)$
+  tends to zero. Combine this equation with commutation, particle--hole
+  symmetry and the fixed normal block modulo site potentials. At the
+  optimum the homogeneous system forces both site coefficients and the
+  pair block to vanish. The displayed candidate solves the limiting
+  equations, so stability gives convergence. Up to a scalar the limiting
+  Hamiltonian charges $\omega$ for each occupied mode among the two
+  empty natural modes. The traces of powers of the sum of their number
+  projections give the multiplicities. Apply continuity of ordered
+  eigenvalue differences to the reconstructed Hamiltonians.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Fields that survive the collapse of the low levels]
+  \label{cor:sc-cooling-fields}
+  \lean{DFT.Lattice.Bridge.PairedSites.Cooling.omega_exact,
+    DFT.Lattice.Bridge.PairedSites.Cooling.limit_pair,
+    DFT.Lattice.Bridge.PairedSites.Cooling.nonzero,
+    DFT.Lattice.Bridge.PairedSites.Cooling.fields}\leanok
+  \uses{thm:sc-cooling-generator}
+  With the hypotheses of Theorem~\ref{thm:sc-cooling-generator},
+  $\omega=12|t|/\sqrt{10}$. Set $c=\omega/52$.
+  The two scalar site potentials converge to
+  $c(-26/3-10rq)$ and $c(-52/3-10rq)$.
+  In the particle--hole block of $B$ the limiting pair field is
+  \[
+   c\begin{pmatrix}
+    (52\cdot 7/15+2rq)J & (13r/3)J\\
+    (13r/3)J & (52\cdot 11/30-2rq)J
+   \end{pmatrix},\qquad
+   J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+  \]
+  Both scalar potentials and all three singlet coefficients are nonzero.
+  In particular the intersite field persists at zero measured intersite pairing.
+\end{corollary}
+\begin{proof}\leanok
+  Substitution gives $(52q+13r/5)^2=1690/9$. Use $tr>0$ to fix
+  the sign and evaluate the blocks of the limiting generator. The
+  identity $q^2+rq/10=1/225$ bounds the correction $2rq$ in the
+  diagonal singlet coefficients.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Excitations surviving at fixed hopping]
+  \label{thm:scdft-width}
+  \lean{DFT.Lattice.Bridge.PairedSites.levels, DFT.Lattice.Bridge.PairedSites.width,
+    DFT.Lattice.Bridge.PairedSites.width_lower, DFT.Lattice.Bridge.PairedSites.large_spacing,
+    DFT.Lattice.Bridge.PairedSites.width_upper}\leanok
+  \uses{thm:scdft-gap}
+  In the two-site reference with spin-preserving hopping $t$,
+  arbitrary site fields and arbitrary pair sources, the spectral
+  width $W=E_{\max}-E_{\min}$ on the full Fock space satisfies
+  $W\ge 2|t|$. Thus some adjacent spacing is at least $2|t|/15$.
+  If the Gibbs state fits the fixed two-site counterexample data,
+  \[
+    W\le7560\bigl(2|t|\,\|H_{\rm hop}\|+\log(16)/\beta\bigr),
+  \]
+  where $H_{\rm hop}$ denotes the hopping matrix at unit amplitude.
+\end{theorem}
+\begin{proof}\leanok
+  The off-diagonal matrix element between one-particle states at
+  the two sites remains $-t$. The symmetric and antisymmetric
+  combinations have mean energies differing by $2|t|$. The 15
+  successive spacings sum to the width. For the upper bound,
+  $\sigma\ge I/7560$ gives
+  $W\le7560\operatorname{Tr}(\sigma(H-E_{\min}))$.
+  The source term has the same expectation in $\sigma$ and the
+  fitted Gibbs state. The remaining difference costs at most twice
+  the hopping norm and the Gibbs excess is at most $\log(16)/\beta$.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Cooling selects the most entropic ensemble]
+  \label{thm:scdft-entropy-selection}
+  \lean{QM.Finite.Ensemble.Cooling.cooling, DFT.Scope.Selected,
+    DFT.Scope.cooling_selection}\leanok
+  For a finite-dimensional Hamiltonian $H_0$ and finitely many
+  Hermitian observables, fix data in the relative interior of the
+  attainable set. Every choice of source fields giving those data at
+  each $\beta>0$ yields Gibbs states converging as $\beta\to\infty$.
+  Their common limit minimizes the expectation of $H_0$ subject
+  to the data, then uniquely maximizes von Neumann entropy among
+  those minima. The variational selection argument holds for a
+  closed midpoint-convex constraint on density matrices whenever
+  free-energy minimizers are given at all positive temperatures.
+  In the counterexample at arbitrary prescribed reference hopping,
+  the limit is a matching ground-state ensemble of a supporting
+  reference Hamiltonian.
+\end{theorem}
+\begin{proof}\leanok
+  The field contribution cancels on the constraint. Any accumulation
+  point minimizes internal energy by the free-energy bound and
+  continuity. Comparing with each energy minimizer before taking the
+  limit shows that entropy is maximal. Strict entropy concavity at a
+  midpoint follows from the scalar entropy inequality in a midpoint
+  eigenbasis. This gives uniqueness and hence convergence. An ensemble
+  supporting field for the data supports every constrained minimizer.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Dependence of the cooling limit on hopping]
+  \label{thm:scdft-entropy-sign}
+  \lean{DFT.Lattice.Bridge.PairedSites.coolingState, DFT.Lattice.Bridge.PairedSites.cooling_limit,
+    DFT.Lattice.Bridge.PairedSites.cooling_ground, DFT.Lattice.Bridge.PairedSites.cooling_matches,
+    DFT.Lattice.Bridge.PairedSites.limit_posDef_iff, DFT.Lattice.Bridge.PairedSites.limit_eq_iff}\leanok
+  \uses{thm:scdft-entropy-selection,thm:scdft-width}
+  For the fixed counterexample data let $X(t)$ denote this limiting
+  state at reference hopping $t$. It is full rank precisely at $t=0$.
+  The states $X(t)$ and $X(s)$ are equal precisely when $t$ and $s$
+  have the same sign, counting zero separately.
+\end{corollary}
+
+\begin{proof}\leanok
+  Positive rescaling preserves the constrained energy minimizers
+  and their entropy ordering. At $t=0$ the scaled source family has
+  a constant faithful Gibbs state. At nonzero hopping the full-rank
+  witness cannot minimize energy since the supporting Hamiltonian
+  would be scalar. Its hopping expectation therefore lies strictly
+  between the values selected at opposite signs.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Excitation energies in units of temperature]
+  \label{thm:thermal-spectral-selection}
+  \lean{QM.Finite.Galerkin.level_le_of_form_bound, QM.Finite.Galerkin.level_lipschitz,
+    QM.Finite.SpectralCooling.ordered_bound, QM.Finite.SpectralCooling.decreasing_cfc,
+    QM.Finite.SpectralCooling.energy, QM.Finite.SpectralCooling.gibbs_ordered,
+    QM.Finite.SpectralCooling.occupations, QM.Finite.SpectralCooling.leading_pos,
+    QM.Finite.SpectralCooling.scaled_limit, QM.Finite.SpectralCooling.scaled_escape}\leanok
+  Let $H_\beta$ be any family of finite Hermitian matrices of
+  fixed size. Assume that their Gibbs states at inverse temperature
+  $\beta$ converge to $X$ as $\beta\to\infty$. Write the energies
+  $E_i(\beta)$ in increasing order and the eigenvalues $p_i$ of
+  $X$ in decreasing order, both counting multiplicity from zero.
+  Then $p_0>0$ and
+  \[
+   \beta(E_i(\beta)-E_0(\beta))\longrightarrow
+     \begin{cases}
+       \log(p_0/p_i)&p_i>0,\\
+       +\infty&p_i=0.
+     \end{cases}
+  \]
+  The ordered eigenvalues of any two Hermitian matrices of the
+  same size differ at each index by at most the operator norm of
+  their difference.
+\end{theorem}
+
+\begin{proof}\leanok
+  Compare the two quadratic forms on the first $k+1$ eigenvectors,
+  choosing a nonzero combination orthogonal to the first $k$ of the
+  other operator. This gives the operator norm bound and convergence
+  of each ordered occupation. The spectral theorem orders Gibbs
+  occupations oppositely to energies. Take logarithms of their ratios.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Reflection of the full quadratic spectrum]
+  \label{thm:quadratic-reflection}
+  \lean{QM.ManyBody.QuadraticFermion.reflection,
+    QM.ManyBody.QuadraticFermion.mirror_spacing, QM.ManyBody.QuadraticFermion.upper_half}\leanok
+  On the full Fock space of $M$ fermion modes every Hermitian
+  quadratic Hamiltonian, with arbitrary scalar shift and anomalous
+  terms, obeys $E_i+E_{2^M-1-i}=E_0+E_{2^M-1}$ in increasing order
+  with multiplicities. Consequently the highest level spacing
+  equals the lowest and every level in the upper half lies at least
+  half the spectral width above the bottom.
+\end{theorem}
+
+\begin{proof}\leanok
+  Transpose the Hamiltonian and conjugate by particle--hole exchange
+  and a diagonal correction of the Jordan--Wigner signs. The resulting
+  map fixes each basic field and reverses the order of products.
+  Anticommutation takes each quadratic monomial to its negative
+  modulo a scalar. The characteristic polynomial is unchanged, so
+  ordering the roots gives the reflection.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Rank loss at fixed hopping]
+  \label{thm:scdft-half}
+  \lean{DFT.Lattice.Bridge.PairedSites.upper_eight, DFT.Lattice.Bridge.PairedSites.empty_upper,
+    DFT.Lattice.Bridge.PairedSites.rank_bound}\leanok
+  \uses{thm:quadratic-reflection,thm:scdft-width,thm:scdft-entropy-sign,thm:thermal-spectral-selection}
+  For the fixed dimer data and nonzero hopping $t$, each of the
+  upper eight levels lies at least $|t|$ above the bottom. Their
+  limiting Gibbs occupations all vanish. The selected state has
+  rank at most eight.
+\end{corollary}
+
+\begin{proof}\leanok
+  The width is at least $2|t|$. Reflection gives the bound for all
+  eight levels. Their excitation energies diverge in thermal units.
+  A positive limiting occupation would contradict this divergence.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[The first two occupations survive cooling]
+  \label{thm:scdft-first-two}
+  \lean{DFT.Lattice.Bridge.PairedSites.simple_of_spacing,
+    DFT.Lattice.Bridge.PairedSites.secondLevel, DFT.Lattice.Bridge.PairedSites.first_bound,
+    DFT.Lattice.Bridge.PairedSites.probability, DFT.Lattice.Bridge.PairedSites.first_two,
+    DFT.Lattice.Bridge.PairedSites.rank_lower, DFT.Lattice.Bridge.PairedSites.edge_limits}\leanok
+  \uses{thm:scdft-gap,thm:thermal-spectral-selection,thm:quadratic-reflection}
+  For the fixed dimer data and arbitrary fixed hopping, the two
+  largest eigenvalues $p_0,p_1$ of the limiting state are positive.
+  The first and last adjacent spacings of every exact Gibbs fit are
+  equal and, multiplied by $\beta$, tend to $\log(p_0/p_1)$.
+  In particular the limiting state has rank at least two.
+\end{theorem}
+
+\begin{proof}\leanok
+  A positive first spacing implies the sharp operator gap inequality
+  by testing on the eigenbasis. Thus the obstruction bounds the first
+  scaled spacing, including at a crossing where it is zero.
+  The second occupation cannot vanish by the escape criterion.
+  Reflection identifies the two spacings.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Strict thermal response]
+  \label{thm:gibbs-strict-response}
+  \lean{QM.Finite.continuous_gibbs, QM.Finite.gibbs_response_le,
+    QM.Finite.gibbs_eq_of_response_eq, QM.Finite.scalar_of_gibbs_eq}\leanok
+  At fixed $\beta>0$ the Gibbs state $G(H)$ is continuous in the
+  finite Hermitian matrix $H$. For Hermitian $H,K$ one has
+  \[
+   \operatorname{Re}\operatorname{Tr} G(K)(K-H)\le
+   \operatorname{Re}\operatorname{Tr} G(H)(K-H).
+  \]
+  Equality forces $G(K)=G(H)$ and $K-H$ to be scalar.
+\end{theorem}
+
+\begin{proof}\leanok
+  Apply the Gibbs variational principle in each direction and add.
+  Equality saturates both bounds, so uniqueness gives equal states.
+  Taking matrix logarithms recovers the scalar shift. Continuity
+  follows from the exponential and positivity of the partition function.
+\end{proof}
+
+\begin{theorem}[Pair response at finite volume]
+  \label{thm:scdft-source-response}
+  \lean{QM.ManyBody.PairSource.source, QM.ManyBody.PairSource.source_eq_of_pairing_eq,
+    QM.ManyBody.PairSource.negative_work, QM.ManyBody.PairSource.zero_pairing,
+    QM.ManyBody.PairSource.pairing_eq_zero_iff, QM.ManyBody.PairSource.remove_source}\leanok
+  \uses{thm:gibbs-strict-response}
+  Let $H$ be a Hermitian operator on finite fermionic Fock space
+  commuting with total number, and fix $\beta>0$. Write
+  $V=A+A^*$ with $A=\sum_{ij}d_{ij}c_i c_j$ for arbitrary complex
+  coefficients. The anomalous matrix of the Gibbs state for
+  $H+V$ vanishes exactly when $V=0$. For $V\ne 0$ the expectation
+  of $V$ in that state is strictly negative. At fixed volume the
+  anomalous matrix tends to zero as the source goes to zero.
+  More generally, for any fixed Hermitian background, equal
+  anomalous matrices at two pair sources imply equality of the
+  source operators, allowing redundant coefficient arrays.
+\end{theorem}
+
+\begin{proof}\leanok
+  The Gibbs state at zero source inherits number conservation.
+  Pair sources have zero trace and their expectations depend only on
+  the anomalous matrix. Equal pair data saturate the response inequality,
+  so the difference of the sources is scalar, hence zero. Comparing with
+  zero source gives the strict sign. Continuity gives the limiting claim.
+\end{proof}
+
+% G14--G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\subsection{Griffin variables of a displaced Bose mode}
+
+% G14 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Unitary from a total family]
+  \label{lem:bose-gram}
+  \lean{Matrix.exists_unitary_of_total_gram}\leanok
+  Two families with equal pairwise inner products and dense
+  linear spans in a Hilbert space are related by a unitary.
+\end{lemma}
+
+\begin{proof}\leanok
+  Close the span of the pairs of corresponding vectors. On this
+  graph the two coordinates have equal norm by the Gram identity.
+  Both projections are isometries with closed dense range.
+\end{proof}
+
+% G14 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Coherent vectors and displacement]
+  \label{thm:bose-displacement}
+  \lean{QM.ManyBody.BoseMode.Ladder, QM.ManyBody.BoseMode.coherent,
+    QM.ManyBody.BoseMode.inner_coherent, QM.ManyBody.BoseMode.coherent_total,
+    QM.ManyBody.BoseMode.factor, QM.ManyBody.BoseMode.displace,
+    QM.ManyBody.BoseMode.displace_coherent, QM.ManyBody.BoseMode.basisVec,
+    QM.ManyBody.BoseMode.displaced, QM.ManyBody.BoseMode.lower_displaced,
+    QM.ManyBody.BoseMode.raise_displaced}\leanok
+  \uses{lem:bose-gram}
+  In $\ell^2(\mathbb N;\mathbb C)$ the vectors
+  $E(z)_n=z^n/\sqrt{n!}$ have dense linear span and
+  $\langle E(z),E(w)\rangle=\exp(\bar z w)$.
+  For every $\Phi\in\mathbb C$ there is a unitary $U_\Phi$ satisfying
+  \[
+    U_\Phi E(z)=e^{-|\Phi|^2/2-\bar\Phi z} E(z+\Phi).
+  \]
+  For the standard number vectors $e_n$, put $u_n=U_\Phi e_n$.
+  Then the usual coefficientwise ladder operations satisfy
+  \[
+   a u_n=\Phi u_n+\sqrt n\,u_{n-1},\qquad
+   a^*u_n=\bar\Phi u_n+\sqrt{n+1}\,u_{n+1},
+  \]
+  omitting the lowering term for $n=0$. Both resulting sequences
+  belong to the Hilbert space.
+\end{theorem}
+
+\begin{proof}\leanok
+  Sum the exponential series for the kernel. A vector orthogonal
+  to every coherent vector has a vanishing power series, hence
+  vanishing coefficients. The displaced family preserves the
+  kernel and is total. Compare coefficients in the coherent-vector
+  formula for the unitary and its inverse to obtain both actions.
+\end{proof}
+
+% G14 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Displaced eigenbasis in original coordinates]
+  \label{thm:bose-original-eigenvectors}
+  \lean{QM.ManyBody.BoseMode.ham_displaced}\leanok
+  \uses{thm:bose-displacement}
+  On each $u_n$, the coefficientwise Hamiltonian
+  $\epsilon a^*a-\eta a^*-\bar\eta a$ with $\eta=\epsilon\Phi$
+  and real $\epsilon$ acts by $\epsilon(n-|\Phi|^2)$.
+\end{corollary}
+
+\begin{proof}\leanok
+  Substitute the two ladder identities and cancel the off-diagonal terms.
+\end{proof}
+
+% G14 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Displacement on the ladder domains]
+  \label{thm:bose-domain}
+  \lean{QM.ManyBody.BoseMode.Actions, QM.ManyBody.BoseMode.Actions.adjoint,
+    QM.ManyBody.BoseMode.Actions.norm_identity, QM.ManyBody.BoseMode.Actions.shift,
+    QM.ManyBody.BoseMode.Actions.unshift}\leanok
+  \uses{thm:bose-displacement}
+  On the common domain of coefficientwise annihilation and creation
+  in $\ell^2$, displacement maps the domain onto itself and satisfies
+  $a U_\Phi x=U_\Phi(a x+\Phi x)$ and
+  $a^* U_\Phi x=U_\Phi(a^* x+\bar\Phi x)$.
+  On this domain $\|a^*x\|^2=\|a x\|^2+\|x\|^2$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Reindex the absolutely convergent inner products and squared norms.
+  Test against the displaced basis and use the inverse displacement
+  to obtain both directions of the domain identity.
+\end{proof}
+
+% G14 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Depleted ground states with a pair field]
+  \label{thm:bose-squeeze}
+  \lean{QM.ManyBody.BoseMode.Squeezing.coeff, QM.ManyBody.BoseMode.Squeezing.exists_vacuum,
+    QM.ManyBody.BoseMode.Squeezing.unique_vacuum, QM.ManyBody.BoseMode.Squeezing.vacuum_data,
+    DFT.Lattice.Bridge.BoseMode.Squeezed.energy, DFT.Lattice.Bridge.BoseMode.Squeezed.Ground,
+    DFT.Lattice.Bridge.BoseMode.Squeezed.exists_ground,
+    DFT.Lattice.Bridge.BoseMode.Squeezed.unique_ground, DFT.Lattice.Bridge.BoseMode.Squeezed.ground_data,
+    DFT.Lattice.Bridge.BoseMode.Squeezed.strength, DFT.Lattice.Bridge.BoseMode.Squeezed.inverse_strength,
+    DFT.Lattice.Bridge.BoseMode.Squeezed.ground_range}\leanok
+  \uses{thm:bose-domain}
+  For $\Phi\in\mathbb C$ and $0\le t<1$, consider the quadratic form
+  \[
+   Q(x)=\|(a-\Phi)x-t(a^*-\bar\Phi)x\|^2
+  \]
+  on the common ladder domain. Among unit vectors its minimum is
+  zero, with a unique minimizer up to phase. Its amplitude is
+  $\langle x,a x\rangle=\Phi$ and its mean particle number is
+  $\|a x\|^2=|\Phi|^2+t^2/(1-t^2)$.
+  Hence a pair field permits exactly the data $n\ge |\Phi|^2$
+  at zero temperature. One may take
+  $t=\sqrt{d/(1+d)}$ with $d=n-|\Phi|^2$.
+\end{theorem}
+
+\begin{proof}\leanok
+  Undo the displacement. A zero of the form now satisfies
+  $a v=t a^*v$. The recurrence determines every coefficient from
+  $v_0$, with $v_1=0$ and $|v_n|^2\le t^n$ for $v_0=1$.
+  Thus the solution is normalizable and belongs to both domains.
+  Adjointness forces zero amplitude, and the difference of squared
+  norms fixes the depletion. Displace back, then invert the formula.
+  Cauchy--Schwarz gives the necessary bound.
+\end{proof}
+
+\begin{theorem}[Number basis and Gibbs sums of one Bose mode]
+  \label{thm:bose-mode}
+  \lean{QM.ManyBody.BoseMode.ket, QM.ManyBody.BoseMode.lower,
+    QM.ManyBody.BoseMode.raise, QM.ManyBody.BoseMode.number, QM.ManyBody.BoseMode.ham,
+    QM.ManyBody.BoseMode.level, QM.ManyBody.BoseMode.adjoint_entry,
+    QM.ManyBody.BoseMode.commutator, QM.ManyBody.BoseMode.diagonal,
+    QM.ManyBody.BoseMode.strict_levels, QM.ManyBody.BoseMode.ground_data,
+    QM.ManyBody.BoseMode.weight, QM.ManyBody.BoseMode.depletion,
+    QM.ManyBody.BoseMode.partition, QM.ManyBody.BoseMode.normalized,
+    QM.ManyBody.BoseMode.thermal_sums}\leanok
+  \uses{thm:bose-original-eigenvectors}
+  Use the displaced number basis indexed by all $m\in\mathbb N$.
+  Write $a=b+\Phi$ where $b|m\rangle=\sqrt m\,|m-1\rangle$,
+  with the vacuum term zero, and let $a^\dagger=b^\dagger+\bar\Phi$.
+  These matrices are adjoint entry by entry and satisfy the canonical
+  commutator on the number basis. For $\epsilon>0$ and $\eta=\epsilon\Phi$,
+  \[
+     H=\epsilon a^\dagger a-\eta a^\dagger-\bar\eta a,\qquad
+     E_m=\epsilon(m-|\Phi|^2).
+  \]
+  The Hamiltonian acts diagonally with these energies, rising strictly
+  with $m$. The ground level has amplitude $\Phi$ and density $|\Phi|^2$.
+  For $\beta>0$ the relative Boltzmann weights have sum
+  $(1-e^{-\beta\epsilon})^{-1}$. Their normalized averages of $a$ and
+  $a^\dagger a$ are $\Phi$ and $|\Phi|^2+(e^{\beta\epsilon}-1)^{-1}$.
+  All sums run over the untruncated ladder. This formulation takes the
+  displaced representation as given.
+\end{theorem}
+\begin{proof}\leanok
+  Compute each row using the two ladder coefficients, including the
+  row at zero. The diagonal entries of $a$ and $a^\dagger a$ are
+  $\Phi$ and $m+|\Phi|^2$. Sum the geometric series and its first
+  moment with ratio $e^{-\beta\epsilon}$.
+\end{proof}
+
+
+\begin{theorem}[Inverse for the two Griffin variables]
+  \label{thm:griffin-inverse}
+  \lean{DFT.Lattice.Bridge.BoseMode.Thermal, DFT.Lattice.Bridge.BoseMode.Ground,
+    DFT.Lattice.Bridge.BoseMode.gap, DFT.Lattice.Bridge.BoseMode.thermal_inverse,
+    DFT.Lattice.Bridge.BoseMode.thermal_range, DFT.Lattice.Bridge.BoseMode.ground_range,
+    DFT.Lattice.Bridge.BoseMode.cooling}\leanok
+  \uses{thm:bose-mode}
+  For $\beta>0$, a stable one-mode ideal reference with only a linear
+  source represents $(n,\Phi)$ exactly when $d=n-|\Phi|^2>0$.
+  Its unique parameters are
+  \[
+    \epsilon=\frac{\log(1+1/d)}{\beta},\qquad \eta=\epsilon\Phi .
+  \]
+  Both tend to zero on cooling at fixed data. A stable ground level
+  represents exactly the data with $d=0$.
+\end{theorem}
+\begin{proof}\leanok
+  Use uniqueness of the two convergent sums, invert the exponential
+  for positive depletion and evaluate the ground-level diagonal entries
+  separately. At fixed data the logarithm is constant.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Order of source and volume limits for one macroscopic mode]
+  \label{thm:bose-limits}
+  \lean{DFT.Lattice.Bridge.BoseMode.density, DFT.Lattice.Bridge.BoseMode.exists_unique_gap,
+    DFT.Lattice.Bridge.BoseMode.modeGap, DFT.Lattice.Bridge.BoseMode.amplitude,
+    DFT.Lattice.Bridge.BoseMode.number_equation, DFT.Lattice.Bridge.BoseMode.thermal_mode,
+    DFT.Lattice.Bridge.BoseMode.zero_field, DFT.Lattice.Bridge.BoseMode.source_first,
+    DFT.Lattice.Bridge.BoseMode.volume_first, DFT.Lattice.Bridge.BoseMode.gap_limit,
+    DFT.Lattice.Bridge.BoseMode.order_of_limits}\leanok
+  \uses{thm:griffin-inverse}
+  Fix $\rho,\beta>0$ and $|u|=1$. Take the same ideal mode, mean
+  occupation $V\rho$, and source $\eta=\sqrt V\,h u$ with $V>0$ and
+  $h\ge0$. There is a unique positive gap $\epsilon(V,h)$ giving
+  this density. With $A(V,h)=h/\epsilon(V,h)$, the amplitude per
+  $\sqrt V$ is $uA(V,h)$ and
+  \[
+    \rho=A(V,h)^2+\frac1{V(e^{\beta\epsilon(V,h)}-1)},\qquad
+    \lim_{V\to\infty}\lim_{h\downarrow0} A(V,h)=0,\qquad
+    \lim_{h\downarrow0}\lim_{V\to\infty} A(V,h)=\sqrt\rho .
+  \]
+  At fixed $h>0$ the gap tends to $h/\sqrt\rho$. This is a
+  fixed-mean-density calculation for the single macroscopic mode.
+  It includes no dispersive modes or interparticle interactions.
+\end{theorem}
+\begin{proof}\leanok
+  The density is continuous and strictly decreasing with the gap.
+  At the zero-field gap the density is at least $\rho$ and at large
+  gap it tends to zero. Thus a unique positive solution exists and the
+  zero-field gap bounds it below at fixed volume. For $h>0$ the lower
+  bound $h/\sqrt\rho$ is uniform in volume, so the second term in the
+  number equation goes to zero. The first term then tends to $\rho$.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Auxiliary fields for a fixed intensive amplitude]
+  \label{thm:bose-macroscopic-inverse}
+  \lean{DFT.Lattice.Bridge.BoseMode.intensive_inverse, DFT.Lattice.Bridge.BoseMode.endpoint,
+    DFT.Lattice.Bridge.BoseMode.inverse_limits}\leanok
+  \uses{thm:bose-limits}
+  At fixed $\rho,\beta>0$ a prescribed complex amplitude $z$ per
+  square root of volume has a stable thermal representative at each
+  $V>0$ exactly if $d=\rho-|z|^2>0$. Its gap and intensive complex
+  source are $\epsilon_V=\log(1+1/(Vd))/\beta$ and $j_V=\epsilon_V z$.
+  Then $V\epsilon_V\to1/(\beta d)$ and $Vj_V\to z/(\beta d)$.
+  The ordered limiting amplitude of magnitude $\sqrt\rho$ is outside
+  the finite-volume thermal range and belongs to the ground-state range.
+\end{corollary}
+\begin{proof}\leanok
+  Substitute $V\rho$ and $\sqrt V z$ into the one-mode inverse. Use
+  $1-x^{-1}\le\log x\le x-1$ with $x=1+1/(Vd)$ to obtain the limit.
+  At the ordered endpoint the coherent contribution exhausts the density.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Order of limits with a thermal cloud]
+  \label{thm:bose-cloud}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Profile, DFT.Lattice.Bridge.BoseCloud.FiniteProfile,
+    DFT.Lattice.Bridge.BoseCloud.total, DFT.Lattice.Bridge.BoseCloud.gap,
+    DFT.Lattice.Bridge.BoseCloud.amplitude, DFT.Lattice.Bridge.BoseCloud.exists_unique_gap,
+    DFT.Lattice.Bridge.BoseCloud.finite_equation, DFT.Lattice.Bridge.BoseCloud.positive_gap,
+    DFT.Lattice.Bridge.BoseCloud.gap_limit, DFT.Lattice.Bridge.BoseCloud.amplitude_limit,
+    DFT.Lattice.Bridge.BoseCloud.source_first, DFT.Lattice.Bridge.BoseCloud.finite_critical,
+    DFT.Lattice.Bridge.BoseCloud.infinite_critical}\leanok
+  At fixed temperature let $D_n(e)$ be the incoherent particle
+  density at gap $e>0$, including the thermal occupation of the
+  lowest mode. Assume each $D_n$ is nonnegative, continuous,
+  strictly decreasing from infinity to zero, and converges
+  pointwise for $e>0$ to a continuous nonincreasing $D$ tending
+  to zero at infinity. Fix $\rho>0$. For $h\ge0$ the equation
+  \[
+     \rho=(h/e)^2+D_n(e)
+  \]
+  has a unique positive root $e_n(h)$. At fixed $h>0$ it
+  converges to the unique positive root with $D$ replacing $D_n$.
+  If $D(0+)=\rho_c<\infty$, then for $A_n(h)=h/e_n(h)$,
+  \[
+   \lim_{n\to\infty}\lim_{h\downarrow0}A_n(h)=0,\qquad
+   \lim_{h\downarrow0}\lim_{n\to\infty}A_n(h)
+      =\sqrt{\max(\rho-\rho_c,0)}.
+  \]
+  If $D(0+)=+\infty$, both orders give zero.
+\end{theorem}
+
+\begin{proof}\leanok
+  Strict decrease gives uniqueness, and continuity and the endpoint
+  bounds give existence. Compare the finite-volume equation on either
+  side of the positive limiting root to obtain convergence. For any
+  trial amplitude $a>0$, the limiting amplitude at $h>0$ is less
+  than $a$ if $a^2+D(h/a)>\rho$. Send $h$ to zero in this test.
+  The lower bound follows from $D(e)\le\rho_c$. The same test with
+  the divergent finite-volume profile gives zero for the reverse order.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Uniform right-endpoint rule]
+  \label{lem:bose-mesh}
+  \lean{intervalIntegral.tendsto_rightEndpoint}\leanok
+  For continuous real $f$ on $[0,1]$, the mean of $f(j/N)$ for
+  $1\le j\le N$ tends to $\int_0^1 f(x)\,dx$.
+\end{lemma}
+
+\begin{proof}\leanok
+  Uniform continuity bounds the error on each cell by its length
+  times the modulus of continuity at the mesh size. Sum over cells.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[A dispersive ideal Bose gas with radial shells]
+  \label{thm:bose-shells}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Shells.radial, DFT.Lattice.Bridge.BoseCloud.Shells.density,
+    DFT.Lattice.Bridge.BoseCloud.Shells.cloud, DFT.Lattice.Bridge.BoseCloud.Shells.box,
+    DFT.Lattice.Bridge.BoseCloud.Shells.thermodynamic_limit,
+    DFT.Lattice.Bridge.BoseCloud.Shells.critical_bounds, DFT.Lattice.Bridge.BoseCloud.Shells.bulk,
+    DFT.Lattice.Bridge.BoseCloud.Shells.saturation,
+    DFT.Lattice.Bridge.BoseCloud.Shells.order_of_limits}\leanok
+  \uses{thm:bose-cloud,thm:bose-mode,lem:bose-mesh}
+  Take $\beta>0$, volume $N^3$ with $N=n+1$, one zero mode and,
+  for each $1\le j\le N$, $j^2$ modes of energy $(j/N)^2$.
+  The cloud density
+  \[
+    D_n(e)=\frac{b(e)}{N^3}
+      +\frac1N\sum_{j=1}^N (j/N)^2 b(e+(j/N)^2),
+      \qquad b(y)=(\exp(\beta y)-1)^{-1}
+  \]
+  satisfies the preceding hypotheses with
+  $D(e)=\int_0^1 x^2 b(e+x^2)\,dx$.
+  The critical density is $\rho_c=\int_0^1 x^2 b(x^2)\,dx$,
+  strictly positive and at most $1/\beta$.
+\end{theorem}
+
+\begin{proof}\leanok
+  The zero-mode occupation diverges at fixed volume as the gap
+  closes but its density goes to zero at fixed positive gap.
+  Apply the right-endpoint rule to the excited modes. The inequality
+  $e^u-1\ge u$ bounds their radial integrand by $1/\beta$, even
+  as the gap closes. Use dominated convergence at zero and at infinity.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Gibbs energy from an unnormalized trial vector]
+  \label{lem:gibbs-trial-energy}
+  \lean{QM.Finite.gibbs_trial}\leanok
+  For a Hermitian matrix $H$ of dimension $D>0$, $\alpha>0$ and
+  $\langle u,u\rangle=m>0$, the Gibbs energy at inverse temperature
+  $\alpha$ is at most
+  $\Re\langle u,Hu\rangle/m+\log(D)/\alpha$.
+\end{lemma}
+\begin{proof}\leanok
+  Apply the Gibbs variational principle to $uu^*/m$ and bound
+  the equilibrium entropy by $\log D$.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Spontaneous order in a repulsive macroscopic Bose mode]
+  \label{thm:bose-repulsive}
+  \lean{QM.ManyBody.Bose.Repulsive.occupation, QM.ManyBody.Bose.Repulsive.A,
+    QM.ManyBody.Bose.Repulsive.D, QM.ManyBody.Bose.Repulsive.number,
+    QM.ManyBody.Bose.Repulsive.energy, QM.ManyBody.Bose.Repulsive.amplitude,
+    QM.ManyBody.Bose.Repulsive.density, QM.ManyBody.Bose.Repulsive.lower,
+    QM.ManyBody.Bose.Repulsive.packet_norm, QM.ManyBody.Bose.Repulsive.packet_energy,
+    QM.ManyBody.Bose.Repulsive.upper, QM.ManyBody.Bose.Repulsive.solution,
+    QM.ManyBody.Bose.Repulsive.branch, QM.ManyBody.Bose.Repulsive.bulk,
+    QM.ManyBody.Bose.Repulsive.order_of_limits}\leanok
+  \uses{lem:gibbs-trial-energy}
+  Set $V=k^2$ and truncate the number basis to $0\le n\le V^2$.
+  Write $A=a/\sqrt V$ for the compressed lowering operator and
+  $D=A^*A=N/V$. At fixed $\beta>0$ consider the Gibbs state for
+  \[
+    H/V=D^2-\mu D-h(A+A^*),\qquad \mu>0.
+  \]
+  For every $h>0$ let $x>\sqrt{\mu/2}$ be the unique solution of
+  $x(2x^2-\mu)=h$. Then as $k\to\infty$ the real quadrature
+  $\Re\langle A\rangle$ tends to $x$ and $\langle D\rangle$ tends to
+  $x^2$. The quadrature vanishes on source removal at every fixed
+  positive $k$. Removing the source after the volume limit gives
+  $\sqrt{\mu/2}$. The cutoff grows faster than the volume.
+\end{theorem}
+\begin{proof}\leanok
+  Put $u=\Re\langle A\rangle$, $n=\langle D\rangle$. The two
+  variances give $\langle D^2\rangle\ge n^2$ and $n\ge u^2$.
+  Above the minimum $x^4-\mu x^2-2hx$, the energy per volume
+  therefore costs at least $(n-x^2)^2+(2x^2-\mu)(u-x)^2$.
+  Use a flat trial vector on $k$ consecutive number states starting
+  at $\lceil x^2 V\rceil$. It loses just one link in the hopping sum.
+  The trial error and the entropy correction both vanish. The positive
+  solution obeys $0<x-\sqrt{\mu/2}\le h/\mu$.
+  At zero source the Gibbs matrix is diagonal and at finite volume it
+  varies continuously with the source.
+\end{proof}
+
+% G16 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Fluctuations and auxiliary source of the repulsive mode]
+  \label{thm:bose-auxiliary-source}
+  \lean{QM.ManyBody.Bose.Repulsive.depletion, QM.ManyBody.Bose.Repulsive.real_amplitude,
+    QM.ManyBody.Bose.Repulsive.depletion_pos, QM.ManyBody.Bose.Repulsive.fluctuation,
+    DFT.Lattice.Bridge.BoseMode.Interacting.particles,
+    DFT.Lattice.Bridge.BoseMode.Interacting.condensate,
+    DFT.Lattice.Bridge.BoseMode.Interacting.auxiliaryGap,
+    DFT.Lattice.Bridge.BoseMode.Interacting.source,
+    DFT.Lattice.Bridge.BoseMode.Interacting.represents_iff,
+    DFT.Lattice.Bridge.BoseMode.Interacting.small_fields}\leanok
+  \uses{thm:bose-repulsive, thm:thermal-bogoliubov, thm:bose-mode}
+  In the preceding model take $k>0$, $\beta,\mu,h>0$. Then
+  $\langle A\rangle=u$ is real and the total depletion
+  $d=V(\langle D\rangle-u^2)$ is strictly positive. One has
+  $u\le\beta h(2d+1)$. The unique stable ideal thermal reference
+  matching $\langle N\rangle$ and $\langle a\rangle$ has gap
+  $\epsilon=\beta^{-1}\log(1+1/d)$ and intensive source $j=\epsilon u$.
+  For all sufficiently small $h>0$ and all sufficiently large $k$
+  depending on $h$, $0\le j\le 4h$ and
+  $0<\epsilon\le 8h/\sqrt{\mu/2}$. Both fields therefore vanish
+  in this order of limits, although the amplitude stays positive.
+\end{theorem}
+\begin{proof}\leanok
+  Stationarity of $N$ fixes the phase. Faithfulness makes the centered
+  lowering operator's squared norm strictly positive. Apply the thermal
+  Bogoliubov inequality with $N$ and $Y=i(A-A^*)$. At the upper cutoff
+  the correction to $AA^*=D+1/V$ is nonpositive. Subtract the squared
+  mean of the other quadrature to get $\langle Y^2\rangle\le(4d+2)/V$.
+  The commutator and double commutator now give $u\le\beta h(2d+1)$.
+  For small fields and large volumes $u>\sqrt{\mu/2}/2\ge 2\beta h$,
+  so $u\le4\beta hd$. Apply the ideal inverse and $\log(1+1/d)\le 1/d$.
+\end{proof}
+
 \begin{theorem}[Pair occupation in a fixed-number $\eta$-pair state]\label{thm:eta-pair}
   \lean{QM.ManyBody.etaPairState, QM.ManyBody.etaPairMode, QM.ManyBody.onSitePairDensity,
     QM.ManyBody.etaPairOccupation, QM.ManyBody.etaPairState_isNState,
@@ -3812,24 +5116,24 @@ temperature.
   $P$ and $Q$, respectively, with $Q=P_N(F(P))$ and $P=P_N(F(Q))$.
   If $P=Q$, the full iteration converges to a self-consistent projector.
   If $P\ne Q$, the two distinct limits form a period-two orbit.
-  The descent estimate and square summability are formalized. Compactness of the
-  unitary group makes the spectral update relation closed at fixed gap, so every
-  accumulation pair satisfies both spectral updates with the same gap. To obtain the gradient inequality, put
-  $p(X)=3X^2-2X^3$ and extend the energy by $b(A,C)=B(p(A),p(C))$. At a projector $P$,
-  $p(P)=P$ and $Dp(P)[X]=PX+XP-2PXP$. This gives a bound for the ambient
-  derivative of $b$ by the two Fock commutators.
-  In a closed ball around an accumulation pair $x$, take the points
-  minimizing $\|Db\|$ on each nonzero level of $|b-b(x)|$. Compactness
-  supplies a limit point at level zero. Lean proves that an analytic arc
-  entering this set from that point yields the local gradient inequality
-  and hence parity convergence. Existence of the arc remains open in Lean.
+  In fact $\sum_k\|D_{k+2}-D_k\|_{\rm HS}<\infty$.
   \lean{QM.ManyBody.roothaan_descent,QM.ManyBody.roothaan_summable_sq,
     QM.ManyBody.roothaan_pair_energy_limit,QM.ManyBody.roothaan_cluster_pair,
     QM.ManyBody.isClosed_roothaanStep,QM.ManyBody.roothaan_cluster_steps,
     QM.ManyBody.roothaan_parity_of_local_gradient_inequality,QM.ManyBody.roothaan_converges_iff_equal,
     QM.ManyBody.roothaanPolynomialEnergy_cpolynomialAt,QM.ManyBody.roothaan_parity_of_curve_selection,
-    AnalyticAt.exists_abs_rpow_le_abs_deriv,exists_gradient_inequality_of_curve_selection}
+    AnalyticAt.exists_abs_rpow_le_abs_deriv,exists_gradient_inequality_of_curve_selection,
+    QM.ManyBody.roothaan_parity}\leanok
 \end{theorem}
+\begin{proof}\leanok
+  \uses{thm:scf-projection}
+  The occupied--virtual gap gives the descent estimate by comparing
+  the linear Fock energy at $D_k$ and $D_{k+2}$. The projection and
+  level comparison argument below gives finite two-step length. Both
+  subsequences are Cauchy. The spectral relation is closed, so both
+  limiting updates retain the gap. The limits coincide precisely when
+  the entire orbit converges.
+\end{proof}
 
 \begin{theorem}[Roothaan convergence from polynomial comparisons]\label{thm:scf-levels}
   \lean{QM.ManyBody.roothaan_level_comparison,QM.ManyBody.roothaanLevelChoice_spec,
@@ -3880,18 +5184,70 @@ temperature.
   constant thereafter. Summing the displacement bound gives the claim.
 \end{proof}
 
+% N1 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Real root sign queries]
+  \label{thm:sturm-tarski-query}
+  \lean{Polynomial.RootIndex.localIndex, Polynomial.RootIndex.local_derivative,
+    Polynomial.RootIndex.index, Polynomial.RootIndex.index_mod,
+    Polynomial.RootIndex.reciprocity, Polynomial.RootIndex.sturm_tarski}\leanok
+  For real univariate polynomials $p,q$, let $J(p,q)$ be the sum
+  of the jumps of $\operatorname{sgn}(pq)$ at real poles of $q/p$,
+  computed after common factors cancel. Put $J(0,q)=J(p,0)=0$.
+  Then $J(p,q)=J(p,q\bmod p)$ for $p\ne0$, and $J(p,q)+J(q,p)$
+  is the difference of the eventual signs of $pq$ at $+\infty$
+  and $-\infty$. For $p\ne0$,
+  \[
+    J(p,p'q)=2\sum_{x\in\mathbb R:\ p(x)=0}\operatorname{sgn}(q(x)),
+  \]
+  counting distinct roots, including at multiple or common zeros.
+\end{theorem}
+\begin{proof}\leanok
+  Strip common linear factors at each root. The remaining sign jump
+  contributes to the fraction or to its reciprocal. Polynomial summands
+  preserve local indices. Subtract the accumulated jumps from the
+  right-hand sign to obtain a locally constant function on the real line.
+  For a root of multiplicity $m$ the logarithmic derivative has simple
+  pole with positive residue $m$, so only the test sign matters.
+\end{proof}
+
+% N1 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Scalar real projection]
+  \label{thm:scalar-real-projection}
+  \lean{Semialgebraic.Branch, Semialgebraic.RationalFn, Semialgebraic.Family,
+    Semialgebraic.Family.remainder, Semialgebraic.Family.query,
+    Semialgebraic.RootTest.exists_root, Semialgebraic.RootTest.right,
+    Semialgebraic.scalar_projection}\leanok
+  \uses{thm:sturm-tarski-query}
+  For every finite-dimensional real vector space $V$ and finite
+  Boolean combination $P$ of polynomial inequalities on
+  $V\times\mathbb R$, the set of $x$ for which $P(x,t)$ holds
+  for some real $t$ is described by a finite Boolean combination
+  of polynomial inequalities on $V$.
+\end{theorem}
+\begin{proof}\leanok
+  Long division branches on the actual degrees, so all coefficients
+  remain piecewise rational and every sign query uses finitely many
+  polynomial tests. Products of signs are signs of products. Indicators
+  of Boolean combinations therefore expand into linear combinations
+  of signs. Sum them over the roots of each atomic polynomial. Test
+  the value at a root and immediately to its right using successive
+  derivatives. Also test the leftmost interval by the leading terms.
+  If that test fails and the fiber is nonempty, its infimum is a
+  boundary root and one of the two tests there succeeds.
+\end{proof}
+
 \begin{theorem}[Roothaan convergence from scalar projection]\label{thm:scf-projection}
   \lean{Semialgebraic.Projection,Semialgebraic.Projection.exists_vector,
     Semialgebraic.Projection.minimizers,Semialgebraic.Projection.graph_comparison,
     Semialgebraic.Formula.signTest,QM.ManyBody.roothaanStep_formula,
     QM.ManyBody.roothaanLevelSelector_formula,QM.ManyBody.roothaanLevelSelector_signTests,
     QM.ManyBody.roothaan_parity_of_projection}\leanok
-  \uses{thm:scf-levels}
-  Assume that for each finite-dimensional real vector space $E$, projection
-  from $E\times\mathbb R$ to $E$ preserves finite Boolean combinations of
-  polynomial inequalities. Under the uniform-gap iteration hypotheses of
+  \uses{thm:scf-levels,thm:scalar-real-projection}
+  % N1 covered by Miguel's roadmap pre-approval, 2026-12-15.
+  Under the uniform-gap iteration hypotheses of
   Theorem~\ref{thm:roothaan-alternative}, the sum of the two-step distances
-  is finite and both parity subsequences converge to mutually updating projectors.
+  is finite and both parity subsequences converge to mutually updating
+  projectors. The full sequence converges exactly when these limits coincide.
 \end{theorem}
 \begin{proof}\leanok
   Expanding a vector in a fixed basis reduces vector projection to finitely
@@ -4047,6 +5403,68 @@ square is $|b|^2 I$. For density positivity, Fubini transfers positivity
 of the squared joint spinor norm to almost every section.
 \end{proof}
 
+% P1 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Mixed spin-density square roots]
+  \label{thm:spin-gram-root}
+  \lean{Matrix.gramRoot, Matrix.gramRoot_sub_sq_le,
+    MeasureTheory.HasL2DirectionalDerivative.comp_lipschitz,
+    DFT.Continuum.General.Spin.density, DFT.Continuum.General.Spin.density_posSemidef,
+    DFT.Continuum.General.Spin.root, DFT.Continuum.General.Spin.root_distance,
+    DFT.Continuum.General.Spin.spinGradient}\leanok
+  For complex rectangular matrices $X,Y$ of equal finite size,
+  \[
+    \|\sqrt{XX^*}-\sqrt{YY^*}\|_{\rm HS}^2\le2\|X-Y\|_{\rm HS}^2.
+  \]
+  In particular for any finite family of two-component spinors on
+  $\mathbb R^d$, assembled as the columns of $X\in H^1$ with
+  square roots of occupation weights absorbed, the positive square
+  root of the local spin matrix $M=XX^*$ lies in $H^1$ and
+  $\|\partial_j\sqrt M\|_{L^2({\rm HS})}^2
+  \le2\|\partial_j X\|_{L^2({\rm HS})}^2$ for every coordinate $j$.
+  The rank can change in space. More generally the two rows can
+  take values in any complex Hilbert space, with $M_{ij}=\langle
+  X_j,X_i\rangle$ (linear in the second variable). This includes
+  countably many orbitals when the assembled field is in $H^1$.
+  The weak derivative step applies to any Lipschitz map vanishing
+  at zero between real Hilbert spaces, assuming separability of
+  the target $L^2$, and bounds the derivative norm by the Lipschitz
+  constant times the input derivative norm.
+\end{theorem}
+\begin{proof}\leanok
+  For Hermitian $A,B$, expand the nonnegative traces of
+  $(|A|\pm A)(|B|\mp B)$ to obtain
+  $\Re\operatorname{tr}AB\le\Re\operatorname{tr}|A||B|$.
+  Thus taking absolute values contracts Hilbert--Schmidt distance.
+  Apply this to the Hermitian dilation with off-diagonal blocks
+  $X,X^*$ and discard the second diagonal block of the absolute
+  value difference. For Hilbert-valued amplitudes use coordinates
+  in the span of the four rows at the two points. Composition
+  commutes with translations, so the distance bound passes to
+  difference quotients and hence to weak derivatives.
+\end{proof}
+
+% P1 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Countable orbital mixtures]
+  \label{thm:spin-gradient-series}
+  \lean{DFT.Continuum.General.Spin.seriesMatrix, DFT.Continuum.General.Spin.seriesGradient}\leanok
+  \uses{thm:spin-gram-root}
+  Let $u_{in}\in H^1(\mathbb R^d;\mathbb C)$, $i=1,2$ and $n\in\mathbb N$,
+  with $\sum_n\|u_{in}\|_2^2$ and $\sum_n\|\partial_j u_{in}\|_2^2$
+  finite for each $i,j$. Then $M_{ik}=\sum_n u_{in}\overline{u_{kn}}$
+  converges almost everywhere, $\sqrt M\in H^1$, and
+  $\|\partial_j\sqrt M\|_{L^2({\rm HS})}^2\le
+  2\sum_i\sum_n\|\partial_j u_{in}\|_2^2$.
+\end{theorem}
+\begin{proof}\leanok
+  Integrate the sum of squared amplitudes to get almost-everywhere
+  square summability. Assemble the two rows in $\ell^2$. Their inner
+  products give the matrix entries. For translations in direction $j$
+  the squared $L^2$ increments are sums of the orbital increments,
+  bounded by the squared step times the total directional derivative
+  energy. Apply the root distance inequality and the weak derivative
+  criterion by translations.
+\end{proof}
+
 \section{Trial orbitals around sampled centers}
 
 \begin{theorem}[Nearest-neighbour localization and radial electrostatics]
@@ -4076,4 +5494,1239 @@ sine orbital on $[0,r_i]$ has unit mass and derivative energy
 $\pi^2/r_i^2$. Polar integration gives the kernel mass. In the reduced
 Newton kernel $1/\max(t,s)$ all supported radii $s$ satisfy $s\le t$
 outside the ball.
+\end{proof}
+
+% E5a covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Continuum kinetic energy and exclusion}
+
+\begin{lemma}[Integral formula for a square-integrable Fourier transform]
+  \label{lem:plancherel-integral}
+  \lean{MeasureTheory.Lp.fourier_ae_eq_integral}\leanok
+  On a finite-dimensional real Euclidean space, for a complex
+  Hilbert-valued $L^2$ function which also belongs to $L^1$, the
+  Plancherel transform agrees almost everywhere with the ordinary
+  Fourier integral.
+\end{lemma}
+\begin{proof}\leanok
+  Test the distributional identity against compactly supported smooth
+  functions. Fourier duality for integrable functions identifies the
+  resulting pairing, and the fundamental lemma gives equality almost
+  everywhere.
+\end{proof}
+
+% E5a covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Rumin bound with a Hilbert space of spectator variables]
+  \label{thm:rumin}
+  \lean{QM.ManyBody.LiebThirring.Field,
+    QM.ManyBody.LiebThirring.Pauli,
+    QM.ManyBody.LiebThirring.rho,
+    QM.ManyBody.LiebThirring.low,
+    QM.ManyBody.LiebThirring.Pauli.low_bound,
+    QM.ManyBody.LiebThirring.unitVolume,
+    QM.ManyBody.LiebThirring.exponent,
+    QM.ManyBody.LiebThirring.level,
+    QM.ManyBody.LiebThirring.strip,
+    QM.ManyBody.LiebThirring.Pauli.layer,
+    QM.ManyBody.LiebThirring.constant,
+    QM.ManyBody.LiebThirring.constant_pos,
+    QM.ManyBody.LiebThirring.Pauli.rumin}\leanok
+  \uses{lem:plancherel-integral}
+  Let $F\in L^2(\mathbb R^d;\mathcal H)$, $d>0$, with
+  $\|\int f(\xi)F(\xi)\,d\xi\|^2\le\int |f|^2$ for all scalar
+  $f\in L^2$. Put $\rho=\|\mathcal F F\|^2$, using the Fourier
+  convention with $2\pi$ in the exponential, and let $V_d$ be the
+  volume of the unit ball. If $\int|\xi|^2\|F(\xi)\|^2$ is finite,
+  $\rho^{1+2/d}$ is integrable and
+  \[
+     \frac14(4V_d)^{-2/d}\int\rho^{1+2/d}
+         \le \int|\xi|^2\|F(\xi)\|^2\,d\xi.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  At threshold $t>0$ cut in frequency to the ball of radius $\sqrt t$.
+  Exclusion applied to the restricted Fourier character bounds the
+  squared norm of the low part by $V_d t^{d/2}$. Wherever
+  $t<(\rho/(4V_d))^{2/d}$ the squared norm of the high part is
+  therefore at least $\rho/4$. Plancherel bounds the integral on
+  this set by the mass at $|\xi|^2>t$. Integrating over positive
+  thresholds gives the constant and proves integrability by Fubini.
+\end{proof}
+
+% E5a covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Exclusion by adjoining a test orbital]
+  \label{lem:continuum-exchange}
+  \lean{QM.ManyBody.LiebThirring.action,
+    QM.ManyBody.LiebThirring.exchange,
+    QM.ManyBody.LiebThirring.TailSkew,
+    QM.ManyBody.LiebThirring.exchange_bound}\leanok
+  Let $u\in L^2(X^{N+1})$, $N>0$, be antisymmetric in its last
+  $N$ slots for a sigma-finite reference measure. Write $S_{ij}$ for
+  exchange of arguments. Then
+  $N\Re\langle u,S_{01}u\rangle\le\|u\|^2$.
+\end{lemma}
+\begin{proof}\leanok
+  Put $w=u-\sum_{j=1}^N S_{0j}u$. The permutation relations and
+  antisymmetry give $S_{0j}w=-w$. All exchange overlaps agree.
+  Expand $0\le\|w\|^2=(N+1)\Re\langle u,w\rangle$.
+\end{proof}
+
+% E5a covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Square-integrable sections]
+  \label{lem:l2-sections}
+  \lean{MeasureTheory.MemLp.exists_L2_sections}\leanok
+  For sigma-finite measures $\mu,\nu$ with separable $L^2(\nu)$,
+  each strongly measurable complex $f\in L^2(\mu\times\nu)$ has
+  a representative in $L^2(\mu;L^2(\nu))$ whose sections agree with
+  $f(x,\cdot)$ for almost every $x$.
+\end{lemma}
+\begin{proof}\leanok
+  Zero the sections outside a measurable set of full measure.
+  Distances to fixed vectors are measurable by integrating the
+  squared pointwise differences. A countable subcover by metric
+  balls gives strong measurability. Fubini supplies the norm bound.
+\end{proof}
+
+% E5a covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Continuum exclusion and fermionic kinetic energy]
+  \label{thm:continuum-exclusion}
+  \lean{QM.ManyBody.LiebThirring.Skew,
+    QM.ManyBody.LiebThirring.tensor,
+    QM.ManyBody.LiebThirring.tensor_skew,
+    QM.ManyBody.LiebThirring.Sections,
+    QM.ManyBody.LiebThirring.overlap,
+    QM.ManyBody.LiebThirring.occupation,
+    QM.ManyBody.LiebThirring.Wave,
+    QM.ManyBody.LiebThirring.exists_sections,
+    QM.ManyBody.LiebThirring.sections,
+    QM.ManyBody.LiebThirring.scaled,
+    QM.ManyBody.LiebThirring.density,
+    QM.ManyBody.LiebThirring.moment,
+    QM.ManyBody.LiebThirring.kinetic,
+    QM.ManyBody.LiebThirring.pauli,
+    QM.ManyBody.LiebThirring.kinetic_eq,
+    QM.ManyBody.LiebThirring.fermionic}\leanok
+  \uses{lem:continuum-exchange, lem:l2-sections, thm:rumin}
+  Let $\Psi$ be a normalized antisymmetric spinless $N$-particle
+  momentum wavefunction, $N>0$, and $U(\xi)=\Psi(\xi,\cdot)$ its
+  square-integrable field of spectator sections. For scalar
+  $f\in L^2$,
+  \[
+     N\left\|\int f(\xi)U(\xi)\,d\xi\right\|^2\le\|f\|_2^2.
+  \]
+  Consequently in Euclidean dimension $d>0$ the preceding kinetic
+  inequality holds for $F=\sqrt N U$. The density is the squared
+  norm after transforming the first coordinate, times $N$, and the
+  right side is the total squared frequency moment for a state
+  of finite kinetic energy.
+\end{theorem}
+\begin{proof}\leanok
+  Adjoin the conjugate of $f$ in the first slot. The exchange
+  overlap is exactly the squared norm of the contraction, by two
+  applications of Fubini. Apply the exchange estimate and then the
+  Hilbert-valued inequality. All squared frequency moments coincide
+  by antisymmetry and measure preservation.
+\end{proof}
+
+% E5a covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Normalization of the spectator density]
+  \label{cor:rumin-mass}
+  \lean{QM.ManyBody.LiebThirring.density_mass}\leanok
+  \uses{thm:continuum-exclusion}
+  The density of the preceding $N$-particle wavefunction is integrable
+  with mass $N$. This only needs unit norm.
+\end{corollary}
+\begin{proof}\leanok
+  The norm of the section field is the wavefunction norm by Fubini.
+  Apply Plancherel and the factor $\sqrt N$.
+\end{proof}
+
+% E5c covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Indirect Coulomb energy}
+
+\begin{lemma}[Gaussian decomposition and single-scale loss]
+  \label{lem:lo-gaussian}
+  \lean{QM.ManyBody.LiebOxford.g,
+    QM.ManyBody.LiebOxford.mass,
+    QM.ManyBody.LiebOxford.overlap,
+    QM.ManyBody.LiebOxford.coulomb,
+    QM.ManyBody.LiebOxford.bound,
+    QM.ManyBody.LiebOxford.tangent,
+    QM.ManyBody.LiebOxford.bound_nonneg,
+    QM.ManyBody.LiebOxford.bound_le,
+    QM.ManyBody.LiebOxford.scales}\leanok
+  For $t>0$ put $g_{t,z}(x)=\exp(-\pi t^2|x-z|^2)$ in three dimensions.
+  Its integral in the center is $t^{-3}$. For $x\ne y$,
+  \[
+    |x-y|^{-1}=4\int_0^\infty t^3\int g_{t,z}(x)g_{t,z}(y)\,dz\,dt.
+  \]
+  For $a\ge0$ put $B(t,a)=2a-t^3$ for $0<t\le a^{1/3}$ and
+  $B(t,a)=a^2/t^3$ above this interval. Then
+  $\int_0^\infty B(t,a)\,dt=(9/4)a^{4/3}$. For every $0\le s\le1$,
+  $2sa-s^2 t^3\le B(t,a)\le2a$.
+\end{lemma}
+\begin{proof}\leanok
+  Complete the square about $(x+y)/2$ and integrate in the center.
+  This leaves a one-dimensional Gaussian with prefactor $\sqrt2$.
+  Complete the square in $s$ for the second branch of $B$ and use
+  $s\le1$ on the first. Integrate the two powers separately.
+\end{proof}
+
+% E5c covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Lieb--Oxford inequality with an explicit constant]
+  \label{thm:lieb-oxford}
+  \lean{QM.ManyBody.LiebOxford.HasDensity,
+    QM.ManyBody.LiebOxford.single_probe,
+    QM.ManyBody.LiebOxford.direct,
+    QM.ManyBody.LiebOxford.repulsion,
+    QM.ManyBody.LiebOxford.direct_decomposition,
+    QM.ManyBody.LiebOxford.repulsion_decomposition,
+    QM.ManyBody.LiebOxford.loss_decomposition,
+    QM.ManyBody.LiebOxford.lieb_oxford,
+    QM.ManyBody.LiebOxford.indirect}\leanok
+  \uses{lem:lo-gaussian}
+  Let $P$ be an arbitrary probability distribution of $N$ distinct
+  points $X_i$ in three dimensions, with one-body density $\rho\ge0$
+  in $L^1\cap L^{4/3}$. It suffices that the marginal identity
+  $\mathbb E\sum_i g_{t,z}(X_i)=\int g_{t,z}\rho$ holds for the
+  Gaussian probes above. Then
+  \[
+    \frac12\iint \frac{\rho(x)\rho(y)}{|x-y|}\,dx\,dy
+    \le\mathbb E\sum_{i<j}|X_i-X_j|^{-1}
+       +\frac92\int\rho^{4/3}.
+  \]
+  The nonnegative integrals may be interpreted in the extended reals.
+  In particular for finite expected pair energy the Hartree term is
+  finite and the indirect energy is bounded below.
+\end{theorem}
+\begin{proof}\leanok
+  Let $S=\sum_i g(X_i)$, $m=\mathbb E S$ and
+  $W_g=\sum_{i\ne j}g(X_i)g(X_j)$. Since $0<g\le1$,
+  $m^2\le\mathbb E S^2\le\mathbb E W_g+m$.
+  The preceding lemma with $s=\min(m,1)$ gives
+  $\int g B(t,\rho)\ge 2sm-s^2$. This covers $m^2$ for $m\le1$
+  and covers $m$ otherwise. Thus $m^2\le\mathbb E W_g+\int g B$.
+  Integrate with weight $4t^3$ using Tonelli. The error for ordered
+  pairs is $9\int\rho^{4/3}$. Divide by two.
+\end{proof}
+
+% E5c covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Lieb--Oxford for spinor wavefunctions]
+  \label{cor:lo-wave}
+  \lean{QM.ManyBody.LiebOxford.law,
+    QM.ManyBody.LiebOxford.normalized,
+    QM.ManyBody.LiebOxford.no_collisions,
+    QM.ManyBody.LiebOxford.marginal,
+    QM.ManyBody.LiebOxford.wavefunction}\leanok
+  \uses{thm:lieb-oxford}
+  Let $\Psi$ be a normalized $N$-particle wavefunction with finitely
+  many spin components, $N\ge1$. Its position law
+  $\sum_s|\Psi_s|^2\,dX$ has no collisions and its total density
+  (the sum of the coordinate marginals over spin) satisfies the
+  Gaussian test identity. If $\int\rho^{4/3}<\infty$, the bound above
+  follows for this law. No exchange symmetry is required.
+\end{corollary}
+\begin{proof}\leanok
+  Separate one coordinate and apply Fubini to its Gaussian
+  observable times the squared amplitude. A coincidence with any
+  other coordinate restricts this coordinate to a singleton, hence
+  occurs with probability zero. Sum over coordinates and spin.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Surface cost of joining neutral cells}
+\begin{lemma}[Cost of readjusting orbital radii]
+  \label{lem:localization-joining}
+  \lean{QM.ManyBody.Localization.Interface.change_nonneg,
+    QM.ManyBody.Localization.Interface.change_le}\leanok
+  \uses{thm:nearest-neighbour-trials}
+  For two disjoint configurations $a,b$ of distinct centres write
+  $T=\sum_i\pi^2/r_i^2$ for the nearest-neighbour trial kinetic
+  energy. With $w(z)=8\pi^2|z|^{-2}\mathbf 1_{|z|\le1}$,
+  \[
+   0\le T(a\cup b)-T(a)-T(b)\le \sum_{i,j}w(a_i-b_j).
+  \]
+\end{lemma}
+\begin{proof}\leanok
+  A smaller radius requires a new nearest neighbour in the
+  opposite cell. Charge the increase in inverse squared radius to
+  that pair. Each pair can be charged once at each end.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Neutral product interface]
+  \label{thm:localization-interface}
+  \lean{QM.ManyBody.Localization.Interface.cross_integral,
+    QM.ManyBody.Localization.Interface.boundary,
+    QM.ManyBody.Localization.Interface.direct_identity,
+    QM.ManyBody.Localization.Interface.neutral,
+    QM.ManyBody.Localization.Interface.area,
+    QM.ManyBody.Localization.Interface.sublinear}\leanok
+  \uses{lem:localization-joining}
+  Let independent cells have arbitrary internal laws of distinct
+  centres in disjoint measurable regions $A,C\subset\mathbb R^3$,
+  with intensity measures $\rho,\sigma$ bounded by $M\,dx$.
+  If $B$ of finite volume contains all points of $A$ within
+  distance one of any point of $C$, the expected kinetic
+  readjustment plus the mean cross Coulomb energy of the centres
+  minus $\iint |x-y|^{-1}d\rho(x)d\sigma(y)$ belongs to
+  $[0,32\pi^3 M^2|B|]$. The mean cross Coulomb and direct terms
+  are finite and equal. For two neighbouring cubes of side $L$
+  the bound is at most $32\pi^3 M^2L^2$, hence sublinear in volume.
+\end{theorem}
+\begin{proof}\leanok
+  The product law sends the cross sum to the integral against
+  the two intensities. The short-range kernel has mass $32\pi^3$
+  and only centres in $B$ see the other cell. The Coulomb kernel
+  is bounded by one plus this integrable kernel, so its two
+  contributions cancel exactly. For a face of side $L$ one can
+  take a strip of volume $L^2$.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Classical uniform gas}
+\begin{lemma}[Uniform constrained search]
+  \label{lem:gas-join}
+  \lean{QM.ManyBody.UniformGas.Law,
+    QM.ManyBody.UniformGas.Law.lower,
+    QM.ManyBody.UniformGas.Law.energy_join,
+    QM.ManyBody.UniformGas.Law.energy_shift}\leanok
+  \uses{thm:lieb-oxford,thm:localization-interface}
+  On a measurable set $A\subset\mathbb R^3$ of finite volume take
+  collision-free point laws with fixed particle number and intensity
+  $\mathbf1_A dx$. Their indirect Coulomb energy, the mean unordered
+  pair repulsion minus half the direct integral of the intensity,
+  is bounded below by $-9|A|/2$. For finite-energy laws on disjoint
+  regions, the independent product is a law on the union with
+  the sum of the two indirect energies. Translations preserve
+  admissibility and energy.
+\end{lemma}
+\begin{proof}\leanok
+  Test the intensity identity against Gaussians and apply Lieb--Oxford.
+  In a product law the mean cross repulsion is the direct cross term.
+  Translating all coordinates preserves distances and translates the intensity.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Canonical classical uniform gas on cubes]
+  \label{thm:gas-limit}
+  \lean{QM.ManyBody.UniformGas.admissible,
+    QM.ManyBody.UniformGas.particle_count,
+    QM.ManyBody.UniformGas.tile,
+    QM.ManyBody.UniformGas.thermodynamic}\leanok
+  \uses{lem:gas-join}
+  Let $E_n$ be the infimum of indirect energies at unit density
+  in $(0,n]^3$ for positive integer $n$. Admissible laws exist,
+  have $n^3$ particles and satisfy
+  \[
+     -9/2\le e_{\rm cl}=\inf_{m\ge1} E_m/m^3<0,
+     \qquad \lim_{n\to\infty} E_n/n^3=e_{\rm cl}.
+  \]
+  The infimum ranges over the full fixed-number classical search
+  at this density. No regular lattice of particle positions is imposed.
+\end{theorem}
+\begin{proof}\leanok
+  One uniform point in a unit cube has zero repulsion and positive
+  direct energy. Tile a cube of side $n$ by $\lfloor n/k\rfloor^3$
+  independent copies of any trial on a cube of side $k$, filling
+  the remaining strips with unit cubes. The limsup is bounded by
+  every trial energy divided by $k^3$. The infimum bounds the liminf.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Canonical searches and changes of scale]
+  \label{lem:gas-search}
+  \lean{QM.ManyBody.UniformGas.Gas,
+    QM.ManyBody.UniformGas.search,
+    QM.ManyBody.UniformGas.fill,
+    QM.ManyBody.UniformGas.subadditive,
+    QM.ManyBody.UniformGas.antitone,
+    QM.ManyBody.UniformGas.similarity}\leanok
+  \uses{lem:gas-join}
+  Let $E(\mu)$ be the infimum of classical indirect energies for
+  collision-free fixed-number point laws with intensity $\mu$ and
+  finite mean Coulomb cost. For a finite measure of bounded density
+  and integer mass the class is nonempty and $E(\mu)\le 0$.
+  Independent products give $E(\mu+\nu)\le E(\mu)+E(\nu)$, even
+  with overlapping supports. For $s>0$ the map $x\mapsto v+x/s$
+  multiplies $E$ by $s$ when the intensity is pushed forward.
+\end{lemma}
+\begin{proof}\leanok
+  Singletons have zero intensity, so independent configurations
+  almost surely have no common point. Concatenate them and cancel
+  the cross interaction. Independent points sampled from the normalized
+  intensity give the nonpositive trial, also for the difference between
+  two ordered admissible measures. Apply the similarity and its inverse
+  to both terms of the indirect energy.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Uniform gas at arbitrary positive density]
+  \label{thm:gas-scale}
+  \lean{QM.ManyBody.UniformGas.block,
+    QM.ManyBody.UniformGas.block_identity,
+    QM.ManyBody.UniformGas.general_density}\leanok
+  \uses{lem:gas-search,thm:gas-limit}
+  On the cube $v+(0,n/s]^3$ at constant density $\rho=s^3$,
+  the canonical indirect energy divided by the volume tends to
+  $\rho^{4/3} e_{\rm cl}$ as the integer $n$ tends to infinity.
+  The energy per volume for each $n>0$ is bounded below by
+  this limit.
+\end{theorem}
+\begin{proof}\leanok
+  Compression multiplies the energy by $s$ and divides the
+  volume by $s^3$. Thus the finite-volume ratio is exactly $s^4 E_n/n^3$.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Classical local-density upper bound]
+  \label{thm:gas-local}
+  \lean{QM.ManyBody.UniformGas.Profile,
+    QM.ManyBody.UniformGas.finite_cells,
+    QM.ManyBody.UniformGas.packed,
+    QM.ManyBody.UniformGas.high_density,
+    QM.ManyBody.UniformGas.slow_measure,
+    QM.ManyBody.UniformGas.slow_energy,
+    QM.ManyBody.UniformGas.local_density}\leanok
+  \uses{thm:gas-scale,lem:gas-search}
+  Let $\rho$ be a bounded nonnegative measurable function on
+  $\mathbb R^3$, integrable with integer mass and lower semicontinuous
+  almost everywhere. For positive integers $N$ put $R=N^{1/3}$,
+  $\mu=\rho\,dx$ and $\mu_N=(x\mapsto Rx)_\#(N\mu)$, so that
+  $\mu_N$ has density $\rho(x/R)$. Then
+  \[
+    \limsup_{N\to\infty} \frac{E(\mu_N)}{N}
+    =\limsup_{N\to\infty} \frac{E(N\mu)}{N^{4/3}}
+    \le e_{\rm cl}\int_{\mathbb R^3}\rho^{4/3}.
+  \]
+  The two ratios agree at every positive integer. The upper bound
+  means that every real number strictly above the right side is
+  eventually an upper bound. Each finite search has the exact prescribed
+  intensity, including the part left over after filling the uniform cells.
+\end{theorem}
+\begin{proof}\leanok
+  Approximate $\int\rho^{4/3}$ by finite lower sums on a countable
+  grid. The cell infima converge at points of lower semicontinuity,
+  and boundedness and integrability supply domination. On a cell of
+  width $d$ with positive infimum $a$, compress a unit-density cube of
+  integer side $\lfloor d(Na)^{1/3}\rfloor$ by $(Na)^{1/3}$.
+  The resulting intensity lies below $N\rho\,dx$. The leftover
+  measure has integer mass, so filling it can only improve the bound.
+  The finite sum of normalized cell energies tends to the corresponding
+  local expression. The final dilation cancels the density multiplier
+  in the Jacobian and divides the indirect energy by $N^{1/3}$.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Shape independence of the classical gas]
+  \label{thm:gas-shape}
+  \lean{QM.ManyBody.UniformGas.flat,
+    QM.ManyBody.UniformGas.complement_profile,
+    QM.ManyBody.UniformGas.enclosure_bound,
+    QM.ManyBody.UniformGas.shape}\leanok
+  \uses{thm:gas-local,thm:gas-scale}
+  Suppose $A\subset\mathbb R^3$ is bounded and measurable,
+  $|\partial A|=0$, $c>0$, and $m=c|A|$ is an integer.
+  For $\rho=c\mathbf1_A$ and all positive integer mass multipliers $N$,
+  \[
+    \lim_{N\to\infty}\frac{E(N\rho\,dx)}{N^{4/3}}
+      =\lim_{N\to\infty}\frac{E(\rho(x/N^{1/3})\,dx)}{N}
+      =e_{\rm cl}\,|A|c^{4/3}.
+  \]
+  In particular $c=1/|A|$ for positive volume gives a sequence
+  with every particle number. Connectedness is unnecessary.
+\end{theorem}
+\begin{proof}\leanok
+  Place the region inside a cube of integer mass at density $c$.
+  The complementary region has integer mass and almost all its points
+  are interior. Bound its energy from above by the local expression.
+  For the enclosing cube, round the side in unit-density coordinates
+  up to the nearest integer. The volume ratio tends to one and
+  monotonicity gives the lower bound. Subtract the complementary
+  contribution and use the local upper bound on the region itself.
+\end{proof}
+
+% F6 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Finite-scale classical local-density upper error]
+  \label{thm:gas-error}
+  \lean{QM.ManyBody.UniformGas.Slope,
+    QM.ManyBody.UniformGas.occupied_bounds,
+    QM.ManyBody.UniformGas.variation,
+    QM.ManyBody.UniformGas.quantitative,
+    QM.ManyBody.UniformGas.balanced}\leanok
+  \uses{thm:gas-local,thm:gas-limit}
+  With the hypotheses of Theorem~\ref{thm:gas-local}, assume
+  $\rho^{1/3}$ is Lipschitz with constant $L$. Let $k,N$ be
+  positive integers, $e_k=E_k/k^3$, $R=N^{1/3}$, $d>0$.
+  Then
+  \[
+    \frac{E(\rho(x/R)\,dx)}{N}
+      \le e_k \int\rho^{4/3}
+       + |e_k|\left(8Ld+\frac{3k}{dR}\right)\int\rho.
+  \]
+  In particular $d=\sqrt{k/R}$ gives an error at most
+  $\tfrac92(8L+3)\sqrt{k/R}\int\rho$ relative to the local expression
+  with the finite cube coefficient. This does not estimate
+  $e_k-e_{\rm cl}$.
+\end{theorem}
+\begin{proof}\leanok
+  Write $p=\rho^{1/3}$, $u$ for the cube root of the cell infimum
+  and $t$ for the filled unit-density width divided by $dR$,
+  after tiling by cubes of side $k$. Then $0\le t\le u\le p$,
+  $p-u\le2Ld$, $u-t\le k/(dR)$ and
+  $p^4-t^3u\le(4(p-u)+3(u-t))p^3$.
+  Multiply by $|e_k|$ and integrate. Subadditivity gives the
+  bound on every finite grid subset, and the sum of the integrals
+  over the countable grid converges. Finally $|e_k|\le9/2$.
+\end{proof}
+
+% G17 on Miguel's agreed roadmap, 2026-12-15.
+\section{Thermal Bose inversion at fixed hopping}
+\begin{lemma}[Diagonal inversion of a spectral function]
+  \label{lem:bose-diagonal}
+  \lean{Matrix.Spectral.supporting, Matrix.Spectral.existsUnique_field}\leanok
+  Let $T$ be a Hermitian matrix on a finite set and let $f$ be
+  continuous and strictly decreasing on $\mathbb R$. Given real
+  $d_i$ strictly between values of $f$, there is exactly one real
+  vector $v$ with
+  \[
+     [f(T+\operatorname{diag}v)]_{ii}=d_i .
+  \]
+\end{lemma}
+
+\begin{proof}\leanok
+  Write $P(x)=-\int_0^x f(t)\,dt$ and $A=T+\operatorname{diag}v$.
+  Minimize $\operatorname{Tr}P(A)+\sum_i d_i A_{ii}$.
+  Scalar tangent inequalities on either side of $d_i$ bound
+  $P(x)+d_i x$ below by $c_i+\epsilon_i|x|$ with $\epsilon_i>0$.
+  Peierls' inequality in the site basis now bounds every sublevel
+  through the origin inside a compact box.
+  In an eigenbasis of $A$, apply the scalar tangent inequality
+  and Peierls' inequality to a second matrix $B$. This gives
+  \[
+    \operatorname{Tr}P(B)\ge\operatorname{Tr}P(A)
+       -\operatorname{Tr}f(A)(B-A)
+  \]
+  with equality only if $A=B$. At a minimizer perturb $v$ by
+  $t y$ with $y_i=f(A)_{ii}-d_i$. Use the tangent at the perturbed
+  matrix, divide by $t>0$ and take $t\downarrow0$.
+  Continuity gives $\sum_i y_i^2\le0$. Strictness gives uniqueness.
+\end{proof}
+
+% G17 on Miguel's agreed roadmap, 2026-12-15.
+\begin{theorem}[Thermal Griffin data on finite lattices]
+  \label{thm:bose-lattice}
+  \lean{DFT.Lattice.Bridge.BoseLattice.normalized_modes,
+    DFT.Lattice.Bridge.BoseLattice.thermal_data,
+    DFT.Lattice.Bridge.BoseLattice.fit_iff,
+    DFT.Lattice.Bridge.BoseLattice.thermal_iff,
+    DFT.Lattice.Bridge.BoseLattice.thermal_inverse}\leanok
+  \uses{lem:bose-diagonal,thm:bose-mode}
+  Fix $\beta>0$ and Hermitian hopping $T$ on finitely many sites.
+  Write $h=T+\operatorname{diag}v$ and require $h>0$.
+  For site densities $n_i$ and complex amplitudes $\Phi_i$ put
+  $d_i=n_i-|\Phi_i|^2$. The displaced ideal Bose equations
+  \[
+     \eta=h\Phi,\qquad d_i=[f_\beta(h)]_{ii},\qquad
+     f_\beta(x)=(e^{\beta x}-1)^{-1}
+  \]
+  have a solution exactly when all $d_i>0$. The real site
+  potentials $v$ and complex sources $\eta$ are then unique, with
+  the chemical potential absorbed in $v$. Each normal mode uses
+  the full Bose occupation ladder.
+\end{theorem}
+
+\begin{proof}\leanok
+  In displaced normal coordinates, let $u_k$ denote the eigenmodes
+  and $\lambda_k$ their energies. On the occupation vector $m$ take
+  the amplitude $\Phi_i$ and site number
+  $|\Phi_i|^2+\sum_k m_k |u_k(i)|^2$. Products of the geometric
+  probabilities sum to one on the full configuration space.
+  Summing the number gives the spectral formula and strict positivity
+  of every depletion. For the inverse choose $\epsilon>0$ with
+  $f_\beta(\epsilon)=1+\sum_i d_i$. Extend $f_\beta$ to the left
+  of $\epsilon$ by a line of slope $-1$ and apply the diagonal
+  inversion lemma. At a fit each mode occupation is at most the
+  trace $\sum_i d_i$, so every energy exceeds $\epsilon$.
+  This applies to both functions. The fits coincide, and $\eta$
+  follows from $h$ and $\Phi$.
+\end{proof}
+
+% G18 onsite pairing at fixed hopping, agreed roadmap, 2026-12-15.
+\section{A zero-depletion site with onsite pairing}
+\begin{theorem}[Cancellation at an undepleted site]
+  \label{thm:bose-neighbours}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Onsite.cancellation,
+    DFT.Lattice.Bridge.BoseLattice.Onsite.dimer,
+    DFT.Lattice.Bridge.BoseLattice.Onsite.square}\leanok
+  Work on a common invariant complex inner product domain with centered
+  annihilators $b_i=a_i-\Phi_i$ and creators $c_i$ satisfying
+  $[b_i,b_j]=0$, $[b_i,c_j]=\delta_{ij}I$.
+  Take a quadratic Hamiltonian with normal matrix $h$, onsite pairing
+  and linear sources. For a normalized eigenvector $\psi$ with
+  $\langle\psi,b_j\psi\rangle=0$, put $d_i=\|b_i\psi\|^2$.
+  If $d_i=0$, the onsite pair field at $i$ vanishes and
+  $\sum_j h_{ij}b_j\psi=0$. In particular, a coupled dimer with
+  just one undepleted site is impossible. On a square with equal
+  nonzero hopping, $d_1=0$ implies $d_2=d_4$ for cyclic site labels.
+\end{theorem}
+\begin{proof}\leanok
+  Write $z_i$ and $s_i$ for the coefficients of $c_i^2$ and $c_i$
+  after centering. Since $b_i\psi=0$, acting by $b_i$ on the
+  eigenvalue equation gives
+  \[
+    \sum_j h_{ij} b_j\psi + 2z_i c_i\psi+s_i\psi=0 .
+  \]
+  A second application gives $2z_i\psi=0$, and taking the overlap
+  with $\psi$ then gives $s_i=0$. On a dimer only one neighbour
+  contributes. On the square $b_2\psi=-b_4\psi$, so the squared
+  norms agree.
+\end{proof}
+
+% G18 general pairing, agreed roadmap, 2026-12-15.
+\section{General pairing at fixed Bose hopping}
+\begin{theorem}[Ground-state Griffin inverse with intersite pairing]
+  \label{thm:bose-pair-inverse}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Paired.State.adjoint,
+    DFT.Lattice.Bridge.BoseLattice.Paired.State.normal,
+    DFT.Lattice.Bridge.BoseLattice.Paired.State.pair,
+    DFT.Lattice.Bridge.BoseLattice.Paired.exists_vacuum,
+    DFT.Lattice.Bridge.BoseLattice.Paired.unique_vacuum,
+    DFT.Lattice.Bridge.BoseLattice.Paired.fixed_hopping,
+    DFT.Lattice.Bridge.BoseLattice.Paired.mode_bound,
+    DFT.Lattice.Bridge.BoseLattice.Paired.vacuum_data,
+    DFT.Lattice.Bridge.BoseLattice.Paired.expansion,
+    DFT.Lattice.Bridge.BoseLattice.Paired.factorized,
+    DFT.Lattice.Bridge.BoseLattice.Paired.ground_range}\leanok
+  \uses{thm:bose-squeeze}
+  Fix a Hermitian hopping matrix $T$ on a finite lattice. The
+  site data $(n_i,\Phi_i)$ are attainable exactly when
+  $n_i\ge |\Phi_i|^2$ for every $i$. The auxiliary fields are
+  a real diagonal potential, a complex linear source and a complex
+  symmetric pair field. The energy form on the common ladder domain
+  in $\ell^2(\mathbb N^\Lambda)$ is bounded below and has a
+  normalized minimizer unique up to phase. The construction permits
+  arbitrary entangled competitors and has no occupation cutoff.
+\end{theorem}
+\begin{proof}\leanok
+  Necessity follows from Cauchy--Schwarz. For the converse set
+  $d_i=n_i-|\Phi_i|^2$, $t_i=\sqrt{d_i/(1+d_i)}$,
+  $r_i=\Phi_i-t_i\overline{\Phi_i}$ and
+  $q_i=a_i-t_i a_i^\dagger-r_i$. The product of displaced
+  one-mode squeezed vacua lies in the common ladder domain and
+  is killed by every $q_i$. Conversely these equations determine
+  every coefficient recursively from the empty configuration,
+  by induction on total occupation. The adjoint and commutator
+  identities give $\langle a_i\rangle=\Phi_i$ and depletion
+  $t_i^2/(1-t_i^2)$.
+  Choose a positive Hermitian $K$ with off-diagonal entries
+  \[
+    K_{ij}=\frac{T_{ij}-t_i t_j T_{ji}}{1-(t_i t_j)^2}.
+  \]
+  The denominators are positive, and a sufficiently large scalar
+  shift of the diagonal gives strict positivity. The form
+  $\sum_{ij} K_{ij}\langle q_i\psi,q_j\psi\rangle$ is nonnegative
+  configuration by configuration. It vanishes precisely on the
+  joint kernel. Reordering the form on unit vectors gives, up to a
+  constant, normal matrix $h$, symmetric pair field $\Delta$ in
+  the half-sum convention and source $\eta$ with negative sign,
+  \[
+    h_{ij}=K_{ij}+t_i t_j K_{ji},\qquad
+    \Delta_{ij}=-(K_{ij}t_j+K_{ji}t_i),\qquad
+    \eta_i=\sum_j(K_{ij}r_j-t_i K_{ji}\overline{r_j}).
+  \]
+  Thus $h-T$ is real diagonal. The reordering uses identities
+  of inner products of first ladder actions on the full form domain.
+\end{proof}
+
+% G18 without pairing, agreed roadmap, 2026-12-15.
+\begin{theorem}[Stable reference with a linear source alone]
+  \label{thm:bose-linear-inverse}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Paired.linear_inverse,
+    DFT.Lattice.Bridge.BoseLattice.Paired.linear_range}\leanok
+  \uses{thm:bose-pair-inverse}
+  For any positive definite normal matrix $h$ and any source
+  $\eta$ the normalized energy minimizer exists and is unique up
+  to phase. Its amplitude is $\Phi=h^{-1}\eta$ and all its
+  depletions vanish. Conversely, for any fixed Hermitian hopping
+  and data with $n_i=|\Phi_i|^2$ there is such a stable reference.
+\end{theorem}
+\begin{proof}\leanok
+  Set $t=0$ in the factorized form, $K=h$ and
+  $\Phi=h^{-1}\eta$. This removes all pair terms. For the
+  converse a real diagonal shift makes any prescribed Hermitian
+  hopping positive definite. Take $\eta=h\Phi$.
+\end{proof}
+
+% G18 cooling the G17 fit, agreed roadmap, 2026-12-15.
+\begin{theorem}[Cooling with strictly positive site depletions]
+  \label{thm:bose-gap-bounds}
+  \lean{DFT.Lattice.Bridge.BoseLattice.gap_bounds,
+    DFT.Lattice.Bridge.BoseLattice.cooling}\leanok
+  \uses{thm:bose-lattice}
+  On a nonempty finite lattice let $D=\sum_j d_j$.
+  For any stable G17 fit the lowest mode energy satisfies
+  \[
+    \frac{\log(1+1/D)}{\beta}\le\lambda_{\min}
+      \le\frac{\log(1+1/d_i)}{\beta}
+      \quad\text{for every site }i .
+  \]
+  In particular at fixed data the gap goes to zero as
+  $\beta\to\infty$.
+\end{theorem}
+\begin{proof}\leanok
+  The largest mode occupation occurs at the lowest energy.
+  It cannot exceed the sum $D$ of all mode occupations. Each
+  site depletion is a convex combination of those occupations,
+  so it cannot exceed the largest. Invert the decreasing Bose
+  function in the two inequalities and take the limit.
+\end{proof}
+
+% G18 onsite pairing in the interior, agreed roadmap, 2026-12-15.
+\begin{theorem}[Uniform pairing, spectral inverse]
+  \label{thm:bose-pair-spectral}
+  \lean{DFT.Lattice.Bridge.BoseLattice.single_mode,
+    DFT.Lattice.Bridge.BoseLattice.uniform_inverse}\leanok
+  \uses{lem:bose-diagonal,thm:bose-lattice,thm:bose-squeeze}
+  Set $f(x)=(e^{2\operatorname{arcosh} x}-1)^{-1}$ for $x>1$.
+  For any finite Hermitian $T$ and $d_i>0$ there is exactly one
+  real vector $v$ such that $h=T+\operatorname{diag}v$ has
+  spectrum above one and $[f(h)]_{ii}=d_i$.
+  For a single mode $x>1$ the same occupation is the depletion
+  of the squeezed vacuum with normal coefficient $x$ and pair
+  coefficient $-1$.
+\end{theorem}
+\begin{proof}\leanok
+  Continue $g(x)=2\operatorname{arcosh} x$ by $x-1$ below
+  one. The resulting continuous strictly increasing function maps
+  the real line onto itself. Compose the extended Bose function
+  at $\beta=1$ with $g$ and apply the diagonal inversion lemma.
+  Spectral mapping and the trace bound from the thermal inverse
+  show that $g(h)>0$, equivalently the spectrum of $h$ lies
+  above one. For a single mode set $a=e^{\operatorname{arcosh}x}$,
+  $k=a/2$ and $t=1/a$. Then $k(1+t^2)=x$, $2kt=1$ and
+  $t^2/(1-t^2)=f(x)$.
+\end{proof}
+
+% G18 onsite pairing in the interior, agreed roadmap, 2026-12-15.
+\begin{theorem}[Uniform onsite pairing at real hopping]
+  \label{thm:bose-onsite-interior}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Paired.series_unique,
+    DFT.Lattice.Bridge.BoseLattice.Paired.packet_total,
+    DFT.Lattice.Bridge.BoseLattice.Paired.packet_inner,
+    DFT.Lattice.Bridge.BoseLattice.Paired.raised_iff,
+    DFT.Lattice.Bridge.BoseLattice.Paired.lift_exists,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Rotation.apply,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Rotation.apply_back,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Rotation.energy_eq,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Rotation.ground_iff,
+    DFT.Lattice.Bridge.BoseLattice.Paired.orthogonal_fluctuations,
+    DFT.Lattice.Bridge.BoseLattice.Paired.rotated_data,
+    DFT.Lattice.Bridge.BoseLattice.Paired.real_modes,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Rotation.spectral_site,
+    DFT.Lattice.Bridge.BoseLattice.Paired.ground_modes,
+    DFT.Lattice.Bridge.BoseLattice.Paired.uniform_data,
+    DFT.Lattice.Bridge.BoseLattice.Paired.onsite_inverse}\leanok
+  \uses{thm:bose-pair-inverse,thm:bose-pair-spectral}
+  On a finite lattice fix real symmetric hopping $T$ and the
+  onsite pair field $\Delta=-I$. Every complex amplitude profile
+  $\Phi$ and density profile $n$ with $n_i>|\Phi_i|^2$ at every
+  site have a real diagonal potential and complex linear source
+  giving these data in a normalized energy minimizer unique up
+  to phase on the full common ladder domain.
+\end{theorem}
+\begin{proof}\leanok
+  Let $R$ be a real orthogonal eigenbasis of the normal matrix
+  $h=T+\operatorname{diag}v$ given by the spectral inverse.
+  On products of unnormalized coherent vectors the rule
+  $U|z\rangle=|Rz\rangle$ preserves the Gram kernel
+  $\exp(z^\dagger w)$. The family is total. Indeed, varying
+  one coherent coordinate at a time and using uniqueness of
+  convergent power series recovers every occupation coefficient.
+  Thus $U$ is unitary on the full occupation space.
+  Creation becomes multiplication by the corresponding coordinate
+  in coherent overlaps. This transports the creation domain.
+  Testing against number vectors gives annihilation by adjointness.
+  The inverse rotation gives the reverse domain inclusion.
+
+  Since $R$ is real, the pair field stays $-I$. In the eigenbasis,
+  use the one-mode parameters from the spectral inverse and the
+  joint squeezed vacuum at amplitude $R^T\Phi$. For distinct modes
+  the centered inner product $G_{ij}$ of annihilation images
+  satisfies $G_{ij}=t_i t_j \overline{G_{ij}}$. Since $0<t_i<1$,
+  it vanishes. Rotating back gives the source
+  $\eta=h\Phi-\bar\Phi$ and
+  \[
+     n_i-|\Phi_i|^2=\sum_j |R_{ij}|^2 f(\lambda_j)
+                       =[f(h)]_{ii}.
+  \]
+  The energy identity transfers global minimality and uniqueness
+  up to phase against every competitor in the common domain.
+\end{proof}
+
+% G18 range of the uniform onsite reference, agreed roadmap, 2026-12-15.
+\begin{theorem}[Exact range and uniqueness for fixed uniform pairing]
+  \label{thm:bose-onsite-range}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Paired.solve_source,
+    DFT.Lattice.Bridge.BoseLattice.Paired.positive_site,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Uniform,
+    DFT.Lattice.Bridge.BoseLattice.Paired.equations,
+    DFT.Lattice.Bridge.BoseLattice.Paired.onsite_range}\leanok
+  \uses{thm:bose-onsite-interior,thm:bose-pair-spectral}
+  With real symmetric hopping, fix $\Delta=-I$ and require
+  $h=T+\operatorname{diag}v$ to have spectrum above one.
+  There is a fit of $(n,\Phi)$ precisely when all site depletions
+  are positive. Whenever a fit exists the real potential $v$
+  and complex source $\eta$ are unique.
+\end{theorem}
+\begin{proof}\leanok
+  For each source there is a displacement. In a real eigenbasis,
+  the scalar equation $x a-\bar a=b$ has solution
+  $(x b+\bar b)/(x^2-1)$ for $x>1$.
+  The ground-state computation therefore applies to every source.
+  It forces the amplitude to equal this displacement and the
+  depletion to equal the diagonal of $f(h)$, which is positive.
+  The spectral inverse fixes $v$ uniquely. Then the amplitude
+  equation fixes $\eta$.
+\end{proof}
+
+% G18 complex hopping and onsite pairing, agreed roadmap, 2026-12-15.
+\begin{theorem}[Removable phases and onsite pairing]
+  \label{thm:bose-rephase}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Paired.Gauge.rotate,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Gauge.energy_eq,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Gauge.transport,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Gauge.removable}\leanok
+  \uses{thm:bose-onsite-interior}
+  If the hopping is obtained from a real symmetric matrix by
+  site phases $g_i$ of modulus one, every strictly positive
+  depletion profile and arbitrary complex amplitudes admit a fit
+  with onsite pair field $\Delta_{ii}=-g_i^2$.
+\end{theorem}
+\begin{proof}\leanok
+  Multiply the occupation coefficient at $m$ by $\prod_i g_i^{m_i}$.
+  This preserves the norm and maps the common ladder domain onto
+  itself, with inverse given by the conjugate phases. The annihilation
+  image acquires one extra factor $g_i$ and the creation image acquires
+  $\bar g_i$. Thus with $G=\operatorname{diag}(g)$ the energy is
+  unchanged under
+  \[
+     h\mapsto GhG^\dagger,\qquad
+     \Delta\mapsto G\Delta G^T,\qquad
+     \eta\mapsto G\eta .
+  \]
+  Apply the real hopping inverse to $G^\dagger\Phi$ and rotate
+  both the minimizing vector and all competitors back.
+\end{proof}
+
+% G18 flux test, agreed roadmap, 2026-12-15.
+\begin{theorem}[A magnetic obstruction at strictly positive depletion]
+  \label{thm:bose-flux}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Paired.Gauge.triangle_invariant,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.triangle,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.no_real_gauge,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.critical,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.translated,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Average,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.ensemble,
+    DFT.Lattice.Bridge.BoseLattice.Paired.shared_ground,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.obstruction,
+    DFT.Lattice.Bridge.BoseLattice.Paired.imaginary_fit,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.adjustable}\leanok
+  \uses{thm:bose-rephase,thm:bose-pair-inverse}
+  On four sites take $T=iA/4$ with real skew matrix
+  \[
+    A=\begin{pmatrix}
+      0&1&2&2\\-1&0&2&-2\\-2&-2&0&1\\-2&2&-1&0
+    \end{pmatrix}.
+  \]
+  The hopping cannot be made real by site phases. For any complex
+  amplitudes $\Phi$ and any uniform depletion $d>1/3$, the data
+  $n_i=|\Phi_i|^2+d$ have no fit with a unique minimizing state
+  up to phase at fixed $\Delta=-I$, even allowing arbitrary
+  real site potentials and complex linear sources. A ground-state
+  ensemble realizes these data at the same pairing. Allowing
+  adjustment of the uniform onsite pair strength restores a
+  unique minimizing state up to phase.
+\end{theorem}
+\begin{proof}\leanok
+  Site phases cancel in $T_{12}T_{23}T_{31}$, whose imaginary part
+  is $1/16$ (sites numbered from one). Write $B=iA$, so $B^2=9I$.
+  At squeeze ratio $t=1/2$ use $K=I+B/3$. It is positive semidefinite
+  since $K^\dagger K=2K$. The sum of squares still proves minimality
+  of the displaced squeezed product. The fields are
+  $h=T+5I/4$, $\Delta=-I$, $\eta=h\Phi-\bar\Phi$ and the depletion
+  is $1/3$.
+
+  For $b_j=3e_j-Be_j/3$ one has $h b_j=\bar b_j$.
+  The eight displacements $\Phi\pm r b_j$ keep the same source.
+  Their equal mixture has mean $\Phi$ and depletion
+  $1/3+5r^2/2$, since $\sum_j |b_j(i)|^2=10$.
+  For $r>0$ one of the means differs from the target.
+  At fixed hopping and pairing, changes of potential and source cost
+  a linear functional of $(n,\Phi)$. If another reference has a
+  minimizing vector with the ensemble data, the two variational
+  inequalities summed over the mixture force every component to
+  minimize there too.
+
+  More generally, for Hermitian $T$ with $T^T=-T$ and any $d\ge0$,
+  take $t=\sqrt{d/(1+d)}$ and $K=T/(1-t^2)+rI$ with $r$ large
+  enough for strict positivity. The fields are
+  $h=T+r(1+t^2)I$ and $\Delta=-2rtI$. This gives the unique
+  minimizing state up to phase with adjustable strength.
+\end{proof}
+
+% G18 uniform flux threshold, agreed roadmap, 2026-12-15.
+\begin{theorem}[Exact uniform depletion range on the magnetic lattice]
+  \label{thm:bose-flux-range}
+  \lean{DFT.Lattice.Bridge.BoseLattice.Paired.Flux.branch,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.subcritical,
+    DFT.Lattice.Bridge.BoseLattice.Paired.compare_uniform,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.degeneracy,
+    DFT.Lattice.Bridge.BoseLattice.Paired.Flux.uniform_range}\leanok
+  \uses{thm:bose-flux}
+  For the same four-site hopping and fixed $\Delta=-I$, arbitrary
+  $\Phi$ and $n_i=|\Phi_i|^2+d$ admit a unique ground state up to
+  phase for some potential and source exactly when $0<d<1/3$.
+  At $d=1/3$ a single minimizing vector realizes the data, and
+  every realization as a ground vector is degenerate.
+\end{theorem}
+\begin{proof}\leanok
+  For $0<t<1/2$ put $c=3/[4(1-t^2)]$ and take
+  \[
+    K=(1/(2t)-c)I+c(I+B/3)>0.
+  \]
+  This gives $\Delta=-I$, uniform potential $u=(1+t^2)/(2t)$
+  and depletion $t^2/(1-t^2)$. The potential sum $4u$ approaches
+  five from above as $t$ approaches $1/2$, and diverges as $t$
+  approaches zero.
+
+  Suppose a ground vector has amplitude $\Phi$, depletion $d$ and
+  potential sum $S$. Compare it to a ground ensemble at the same
+  amplitude with depletion $e$ and potential sum $S'$. If
+  $(S-S')(e-d)\le0$, the summed variational bounds force every
+  component to minimize at the candidate fields. For $d\ge1/3$
+  and $S\le5$, take the eight translates at $e=d+1$, $S'=5$.
+  For $d\ge1/3$ and $S>5$, take a single product just below the
+  threshold with $4u<S$. In each case a second minimizer has a
+  different amplitude or density, so it lies outside the first ray.
+  The product at $t=1/2$ realizes equality. Finally, for $d\le0$
+  take $t$ small enough that $4u>S$. Its strictly positive
+  depletion precludes a unique fit.
+\end{proof}
+
+% G19 periodic ideal gas, agreed roadmap, 2026-12-15.
+\begin{theorem}[Three-dimensional periodic Bose gas]
+  \label{thm:bose-cubic}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.box,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.minimum,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.heat_bound,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.summable_cubes,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.critical_pos,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.saturation,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.strict,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.expansion,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.thermodynamic_limit}\leanok
+  \uses{thm:bose-cloud,thm:bose-mode,lem:bose-mesh}
+  Work in momentum space on the periodic cubic lattice of side
+  $L=n+1$ with unit nearest-neighbour hopping and the band bottom
+  shifted to zero. Write $w(x)=4\sin^2(\pi x)$ and
+  $\omega(k)=\sum_{j=1}^3 w(k_j/L)$, $1\le k_j\le L$.
+  At inverse temperature $\beta>0$ the incoherent density at gap
+  $e>0$ is
+  \[
+    D_L(e)=L^{-3}\sum_k(\exp(\beta(e+\omega(k)))-1)^{-1}.
+  \]
+  It converges at every positive gap to
+  \[
+    D(e)=\sum_{m=1}^\infty e^{-m\beta e}
+      \left(\int_0^1 e^{-m\beta w(x)}\,dx\right)^3 .
+  \]
+  This series has a finite positive saturation density
+  $\rho_c=D(0)=\lim_{e\downarrow0}D(e)$.
+\end{theorem}
+\begin{proof}\leanok
+  The last point in each coordinate of the mesh represents zero
+  momentum. Its thermal occupation gives a pole at zero gap in
+  every finite box. Expand the Bose occupation as a geometric
+  series. The momentum sum at each positive integer $m$ factors
+  into three copies of the same heat trace. The normalized trace
+  tends to the displayed integral by uniform quadrature and is at
+  most one. For $e>0$ the geometric factor then dominates the series.
+
+  To close the bulk gap, use $\sin(\pi x)\ge 2x$ on $[0,1/2]$
+  and reflect the other half. At time $s=m\beta$ the integral
+  is bounded by $2\sqrt{\pi/(16s)}$ by Gaussian integration.
+  Its cube is summable in $m$. Dominated convergence now applies
+  down to $e=0$, and positivity follows from the first term.
+\end{proof}
+
+% G19 spontaneous order, agreed roadmap, 2026-12-15.
+\begin{theorem}[Source removal on the periodic cubic lattice]
+  \label{thm:bose-cubic-order}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.fixed_source,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.order_of_limits}\leanok
+  \uses{thm:bose-cubic,thm:bose-cloud}
+  At fixed mean density $\rho>0$ and real source $h>0$ of fixed
+  phase, the equation $\rho=(h/e)^2+D_L(e)$ determines a unique
+  positive gap. As $L$ grows the gap, amplitude $h/e$ and depletion
+  converge to the corresponding bulk quantities. Removing the
+  source first gives zero amplitude and depletion $\rho$.
+  Taking volume first and then removing the source gives amplitude
+  $\sqrt{\max(\rho-\rho_c,0)}$ and depletion $\min(\rho,\rho_c)$.
+\end{theorem}
+\begin{proof}\leanok
+  At positive source the total density decreases strictly with gap.
+  Apply the fixed-density convergence theorem to the finite profiles
+  and the limiting series. The zero-mode pole gives zero amplitude
+  on source removal at fixed volume. The finite bulk saturation
+  density gives the stated amplitude in the reverse order.
+  In both cases the depletion equals $\rho-(h/e)^2$.
+\end{proof}
+
+% G19 path-independent limiting energy, agreed roadmap, 2026-12-15.
+\begin{theorem}[Gap along joint volume and source limits]
+  \label{thm:bose-cubic-gap}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.unsaturated,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.edge,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.edge_spec,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.edge_zero,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.joint_gap,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.box_gap,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.zero_gap_limit,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.bulk_gap}\leanok
+  \uses{thm:bose-cubic-order}
+  At fixed $\rho>0$ the two iterated limits of the gap coincide.
+  The same limit holds along any sequence of growing cubic boxes
+  and nonnegative sources tending to zero. It is the positive
+  solution of $D(e)=\rho$ for $\rho<\rho_c$, and zero otherwise.
+\end{theorem}
+\begin{proof}\leanok
+  At each fixed test gap $x>0$ the total density tends to $D(x)$
+  when the source vanishes and the volume grows. Below saturation,
+  continuity and strict decrease give a unique positive root.
+  Test gaps on either side of it bracket the finite-volume root
+  by monotonicity. At or above saturation $D(x)<\rho$ for every
+  $x>0$, so every such $x$ eventually bounds the root from above.
+  The same comparison at fixed volume or directly in the bulk
+  gives both iterated limits.
+\end{proof}
+
+% G19 uniform inverse, agreed roadmap, 2026-12-15.
+\begin{theorem}[Limiting uniform inverse for the cubic gas]
+  \label{thm:bose-cubic-inverse}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.uniform_inverse,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.recover,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.inverse_limit}\leanok
+  \uses{thm:bose-cubic-gap}
+  Prescribe a uniform amplitude $z\in\mathbb C$ and positive
+  depletion $d$ at fixed $\beta>0$. Among uniform references
+  the finite-volume gap and source are uniquely determined by
+  $D_L(e)=d$ and $\eta=e z$. For $d<\rho_c$ the gap tends to
+  the unique positive solution of $D(e)=d$. For $d\ge\rho_c$ the
+  gap and source tend to zero. The onsite coefficient is $6+e$
+  in the convention with hopping $-1$ along each directed bond.
+\end{theorem}
+\begin{proof}\leanok
+  Solve the zero-source number equation at density $d$.
+  Strict decrease gives uniqueness and the amplitude condition gives
+  the source. When the data came from the finite gas itself these
+  fields recover the original gap and source. Apply the zero-source
+  gap limit and continuity of multiplication.
+\end{proof}
+
+% G19 site inverse, agreed roadmap, 2026-12-15.
+\begin{theorem}[Uniform data in the site-resolved cubic inverse]
+  \label{thm:bose-cubic-sites}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.complete,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.diagonalize,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.local_density,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.site_inverse}\leanok
+  \uses{thm:bose-cubic-inverse,thm:bloch,thm:bose-lattice}
+  On $(\mathbb Z/L\mathbb Z)^3$ take hopping $-1$ along each of the
+  six directed nearest-neighbour bonds, counting multiplicities.
+  At $\beta>0$ the unique site potential and source for uniform
+  amplitude $z$ and density $|z|^2+d$ with $d>0$ are $6+e$ and $ez$,
+  where $D_L(e)=d$. This uniqueness holds among arbitrary site fields.
+\end{theorem}
+\begin{proof}\leanok
+  Index the characters of the periodic lattice by the momentum grid.
+  Opposite bonds contribute $-2\cos(2\pi k_j/L)$ per direction.
+  Thus the normalized waves give energies $e+\omega(k)$, all
+  positive, and character orthogonality resolves the identity.
+  Each wave has squared modulus $L^{-3}$ at every site. Functional
+  calculus therefore gives $D_L(e)$ on every diagonal entry of
+  the thermal covariance. The constant amplitude vector has energy
+  parameter $e$, giving the source $ez$. Apply uniqueness of the
+  full thermal lattice inverse.
+\end{proof}
+
+% G19 inverse for volume-dependent data, agreed roadmap, 2026-12-15.
+\begin{theorem}[Uniform target data that vary with volume]
+  \label{thm:bose-cubic-targets}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.target_limit,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.source_ne_zero,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.vanishing_depletion}\leanok
+  \uses{thm:bose-cubic-sites}
+  Let $d_L>0$ tend to $d$ and $z_L$ tend to $z$. If $d>0$, the
+  inverse gaps and sources have the same limits as for fixed data
+  $(d,z)$, including at the threshold. In particular a nonzero
+  limiting amplitude with $0<d<\rho_c$ requires a nonzero limiting
+  auxiliary source. If $d=0$ the inverse gaps diverge.
+\end{theorem}
+\begin{proof}\leanok
+  Strict inequalities between $D(x)$ and $d$ at fixed test gaps
+  persist between $D_L(x)$ and $d_L$ for all large boxes. Repeat
+  the gap comparison and multiply by the converging amplitude.
+  If $d=0$, positivity of $D(x)$ makes every positive test gap
+  an eventual lower bound.
+\end{proof}
+
+% G19 repulsive momentum model, agreed roadmap, 2026-12-15.
+\begin{theorem}[Excited modes with a momentum occupation constraint]
+  \label{thm:bose-hard-modes}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.occupation_eq,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.bath,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.bath_limit,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.population_pos,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.population_mono,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.population_continuous,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.at_zero,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.below_capacity}\leanok
+  \uses{thm:bose-cubic}
+  On the same cubic grid, constrain each nonzero momentum mode
+  to occupations zero and one. At inverse temperature $\beta>0$ its
+  thermal mean is $f_\mu(x)=(1+\exp(\beta(x-\mu)))^{-1}$ at
+  band energy $x$. The sum of these means divided by volume
+  converges to a positive continuous nondecreasing function $B(\mu)$.
+  For every $\beta>0$ there is an interval of positive $\mu$
+  with $B(\mu)<\rho_c$.
+\end{theorem}
+\begin{proof}\leanok
+  The two allowed weights are $1$ and $\exp(\beta(\mu-x))$.
+  Approximate their normalized first moment by polynomials in
+  $\exp(-\beta x)$ uniformly on the band. Each polynomial moment
+  converges by the one-dimensional heat trace formula. Omitting
+  one mode costs at most $1/V$. The occupation is increasing in
+  $\mu$ and Lipschitz in $\exp(\beta\mu)$ with constant one.
+  At $\mu=0$ choose $\delta>0$ with
+  $(\exp(\beta\delta)-1)\exp(12\beta)<2$. Then for $0\le x\le12$,
+  $f_0(x)\le(\exp(\beta(x+\delta))-1)^{-1}$.
+  Hence $B(0)\le D(\delta)<D(0)$. Apply continuity.
+\end{proof}
+
+% G19 repulsive fixed density, agreed roadmap, 2026-12-15.
+\begin{theorem}[Order at fixed density with repulsion in momentum space]
+  \label{thm:bose-hard-order}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.volume,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.target,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.Calibrated,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.zero,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.exists_calibration,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.solution,
+    QM.ManyBody.Bose.Repulsive.upper_uniform,
+    QM.ManyBody.Bose.Repulsive.lower_at,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.fixed_density,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.removal,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.depletion_limit}\leanok
+  \uses{thm:bose-hard-modes,thm:bose-repulsive}
+  Combine the independent excited modes above with zero-mode energy
+  $N_0^2/V-\mu N_0-h\sqrt V(a_0+a_0^\dagger)$, occupation cutoff
+  $V^2$ and side lengths $L=(j+1)^2$, so $V=L^3$.
+  Fix $u>0$ and mean density $\rho=u/2+B(u)$.
+  For every sufficiently small fixed $h>0$ and all sufficiently
+  large boxes one can choose a chemical potential in $[u/2,2u]$
+  giving exactly this density. The amplitude and depletion have
+  volume limits at fixed $h$ for any such choice. Subsequent
+  source removal gives $\sqrt{u/2}$ and $B(u)$, respectively.
+  The source-free finite gas has zero amplitude.
+\end{theorem}
+\begin{proof}\leanok
+  In the bulk choose $\nu\in[u/2,u]$ and $x>0$ solving
+  \[
+    x^2+B(\nu)=\rho,\qquad x(2x^2-\nu)=h .
+  \]
+  Substitute $x=\sqrt{\rho-B(\nu)}$ in the second equation.
+  Its left side is positive at $u/2$ and zero at $u$.
+  At finite volume the two endpoint chemical potentials $u/2,2u$
+  bracket the desired density for all small fixed $h>0$ and all
+  sufficiently large boxes by the separate mode limits.
+  Continuity gives a solution $\mu$ for each such box.
+
+  Write $p$ for the zero-mode density and $a$ for its intensive
+  real amplitude. The trial packet bound is uniform in $\mu\ge0$.
+  Completing squares at the comparison potential $\nu$ yields
+  \[
+     (p-x^2)^2+(2x^2-\nu)(a-x)^2
+     \le o(1)+(\mu-\nu)(p-x^2).
+  \]
+  Since $p=\rho-B_L(\mu)$, monotonicity of $B_L$ bounds the last
+  term above by $2u|B(\nu)-B_L(\nu)|$. Thus $a\to x$ and the
+  depletion tends to $B(\nu)$. Finally $x\ge\sqrt{u/2}$ gives
+  $0\le u-\nu\le h/\sqrt{u/2}$. Pass to the limit by continuity.
+\end{proof}
+
+% G19 auxiliary field at fixed density, agreed roadmap, 2026-12-15.
+\begin{theorem}[Surviving auxiliary source for a repulsive gas]
+  \label{thm:bose-hard-source}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.auxiliary,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.site_fit,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.field_limit,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.survival}\leanok
+  \uses{thm:bose-hard-order,thm:bose-cubic-sites}
+  Under the preceding hypotheses with $B(u)<\rho_c$, the ideal
+  cubic site inverse has a positive limiting gap $e$ determined by
+  $D(e)=B(u)$. The limiting potential is $6+e$ and the auxiliary
+  source tends to $e\sqrt{u/2}>0$ when the physical source is removed
+  after the volume limit.
+\end{theorem}
+\begin{proof}\leanok
+  At fixed small $h>0$ the limiting depletion $B(\nu)$ is positive
+  and at most $B(u)<\rho_c$. Invert the ideal gas in finite volume.
+  Comparison at fixed test gaps on either side of the root gives
+  convergence first to the solution of $D(e_h)=B(\nu)$ and then
+  to the solution of $D(e)=B(u)$. The auxiliary source is the gap
+  times the amplitude. Both factors have strictly positive limits.
+\end{proof}
+
+% G19 reverse order, agreed roadmap, 2026-12-15.
+\begin{theorem}[Removing the source first at fixed density]
+  \label{thm:bose-hard-reverse}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.symmetric_limit,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.small_sources,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.reverse}\leanok
+  \uses{thm:bose-hard-order,thm:bose-cubic-sites}
+  In the repulsive momentum model, every sufficiently large fixed box
+  admits chemical potentials in $[u/2,2u]$ matching $\rho$ for all
+  sufficiently small nonnegative sources. For any such choices the
+  amplitude tends to zero and the depletion to $\rho$ on source removal.
+  The ideal auxiliary source also vanishes in this order.
+\end{theorem}
+\begin{proof}\leanok
+  At zero source the packet bounds give zero-mode density tending
+  to $\mu/2$. This brackets the total density at the same two
+  endpoints. Finite-volume continuity preserves the bracket for
+  sufficiently small sources. The amplitude vanishes at zero and
+  converges to zero uniformly over the compact interval of chemical
+  potentials. The finite-box ideal gap tends to the positive
+  zero-source solution at density $\rho$, so its product with the
+  amplitude vanishes.
+\end{proof}
+
+% G19 density window around saturation, agreed roadmap, 2026-12-15.
+\begin{theorem}[Survival on both sides of ideal saturation]
+  \label{thm:bose-hard-window}
+  \lean{DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.target_strict,
+    DFT.Lattice.Bridge.BoseCloud.Cubic.Repulsive.window}\leanok
+  \uses{thm:bose-hard-source}
+  At each $\beta>0$ an open interval of prescribed total densities
+  containing $\rho_c$ has the nonzero limiting auxiliary source
+  above. In particular this occurs also for total density above the
+  ideal critical density.
+\end{theorem}
+\begin{proof}\leanok
+  The continuous strictly increasing function $u/2+B(u)$ starts
+  below $\rho_c$ at zero and exceeds it at $2\rho_c$.
+  At the crossing $a>0$, $B(a)=\rho_c-a/2<\rho_c$.
+  Choose $v>a$ close enough that $B(v)<\rho_c$.
+  Every density between $B(0)$ and $v/2+B(v)$ then qualifies.
 \end{proof}

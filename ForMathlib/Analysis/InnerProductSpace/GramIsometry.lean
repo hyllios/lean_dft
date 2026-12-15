@@ -12,6 +12,7 @@ import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
 * `Matrix.exists_linearIsometryEquiv_of_gram_eq` extends the correspondence between
   two finite families in the same finite-dimensional inner product space to an isometry.
+* `Matrix.exists_unitary_of_total_gram` allows arbitrary total families in a Hilbert space.
 -/
 
 open Matrix
@@ -51,3 +52,71 @@ theorem Matrix.exists_linearIsometryEquiv_of_gram_eq {𝕜 V ι : Type*} [RCLike
   apply sub_eq_zero.mp
   rw [← map_sub, ← norm_eq_zero, norms, map_sub, right]
   simp [v]
+
+open scoped InnerProductSpace
+open Submodule in
+/-- Equal Gram entries on two total families determine a unitary even for
+infinite, redundant sets of generators. -/
+theorem Matrix.exists_unitary_of_total_gram {𝕜 V ι : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [CompleteSpace V]
+    (x y : ι → V) (h : ∀ i j, ⟪x i, x j⟫_𝕜 = ⟪y i, y j⟫_𝕜)
+    (hx : (span 𝕜 (Set.range x)).topologicalClosure = ⊤)
+    (hy : (span 𝕜 (Set.range y)).topologicalClosure = ⊤) :
+    ∃ U : V ≃ₗᵢ[𝕜] V, ∀ i, U (x i) = y i := by
+  let z := fun i => (x i, y i)
+  let L := span 𝕜 (Set.range z)
+  have he (v : V × V) (hv : v ∈ L) :
+      ∀ w ∈ L, ⟪v.1, w.1⟫_𝕜 = ⟪v.2, w.2⟫_𝕜 := by
+    induction hv using Submodule.span_induction with
+    | mem u hu =>
+      obtain ⟨i, rfl⟩ := hu
+      intro w hw
+      induction hw using Submodule.span_induction with
+      | mem v hv =>
+        obtain ⟨j, rfl⟩ := hv
+        exact h i j
+      | zero => simp
+      | add u v _ _ hu hv => simp only [Prod.fst_add, Prod.snd_add, inner_add_right, hu, hv]
+      | smul a u _ hu => simp only [Prod.smul_fst, Prod.smul_snd, inner_smul_right, hu]
+    | zero => simp
+    | add u v _ _ hu hv =>
+      intro w hw
+      simp only [Prod.fst_add, Prod.snd_add, inner_add_left, hu w hw, hv w hw]
+    | smul a u _ hu =>
+      intro w hw
+      simp only [Prod.smul_fst, Prod.smul_snd, inner_smul_left, hu w hw]
+  let G := L.topologicalClosure
+  have hn : (G : Set (V × V)) ⊆ {v | ‖v.1‖ = ‖v.2‖} := by
+    refine closure_minimal ?_ (isClosed_eq continuous_fst.norm continuous_snd.norm)
+    intro v hv
+    change ‖v.1‖ = ‖v.2‖
+    rw [norm_eq_sqrt_re_inner (𝕜 := 𝕜), norm_eq_sqrt_re_inner (𝕜 := 𝕜) v.2, he v hv v hv]
+  have : IsClosed (G : Set (V × V)) := L.isClosed_topologicalClosure
+  have : CompleteSpace G := IsClosed.completeSpace_coe
+  let p : G →ₗᵢ[𝕜] V :=
+    { (LinearMap.fst 𝕜 V V).comp G.subtype with
+      norm_map' := by
+        intro v
+        change ‖v.val.1‖ = ‖v.val‖
+        rw [Prod.norm_def, show ‖v.val.1‖ = ‖v.val.2‖ from hn v.property, max_self] }
+  let q : G →ₗᵢ[𝕜] V :=
+    { (LinearMap.snd 𝕜 V V).comp G.subtype with
+      norm_map' := by
+        intro v
+        change ‖v.val.2‖ = ‖v.val‖
+        rw [Prod.norm_def, show ‖v.val.1‖ = ‖v.val.2‖ from hn v.property, max_self] }
+  let g (i : ι) : G := ⟨z i, L.le_topologicalClosure (subset_span (Set.mem_range_self i))⟩
+  have surj (r : G →ₗᵢ[𝕜] V) (u : ι → V) (hr : ∀ i, r (g i) = u i)
+      (hu : (span 𝕜 (Set.range u)).topologicalClosure = ⊤) : Function.Surjective r := by
+    suffices LinearMap.range r.toLinearMap = ⊤ from LinearMap.range_eq_top.mp this
+    apply top_unique
+    rw [← hu]
+    refine topologicalClosure_minimal _ (span_le.mpr ?_) r.isometry.isClosedEmbedding.isClosed_range
+    rintro _ ⟨i, rfl⟩
+    exact ⟨g i, hr i⟩
+  let P := LinearIsometryEquiv.ofSurjective p (surj p x (fun _ => rfl) hx)
+  let Q := LinearIsometryEquiv.ofSurjective q (surj q y (fun _ => rfl) hy)
+  refine ⟨P.symm.trans Q, fun i => ?_⟩
+  change Q (P.symm (P (g i))) = y i
+  rw [P.symm_apply_apply]
+  rfl

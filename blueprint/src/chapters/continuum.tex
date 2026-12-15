@@ -510,6 +510,106 @@ transform).
   $|f|$ as $\sqrt{f^2+\varepsilon^2}$ and dominated convergence.
 \end{proof}
 
+% E9 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Inverting a doubly occupied Euclidean orbital}
+
+\begin{definition}[Classical orbital form domain]
+  \label{def:euclidean-inversion}
+  \lean{QM.Schrodinger.Basis.D, DFT.Continuum.General.Inversion.Orbital,
+    DFT.Continuum.General.Inversion.drift, DFT.Continuum.General.Inversion.curvature,
+    DFT.Continuum.General.Inversion.potential, DFT.Continuum.General.Inversion.Trial,
+    DFT.Continuum.General.Inversion.energy, DFT.Continuum.General.Inversion.density,
+    DFT.Continuum.General.Inversion.Ground}\leanok
+  Use real orbitals on $\mathbb R^d$, with $d=3$ for the physical
+  two-electron problem. Let $u>0$ be $C^2$ with $\int u^2=1$,
+  $\partial_i u\in L^2$ and $u\partial_i^2u\in L^1$ for each $i$.
+  Put $b_i=(\partial_i u)/u$, $c_i=(\partial_i^2 u)/u$ and
+  $v_u=\tfrac12\sum_i c_i=\Delta u/(2u)$.
+  Our trial domain consists of real $C^1$ functions $f$ for which
+  $f,\partial_i f,b_i f\in L^2$ and $c_i f^2\in L^1$.
+  For a potential $w$ also require $wf^2\in L^1$ and put
+  \[
+     Q_w(f)=\tfrac12\sum_i\int(\partial_i f)^2+\int wf^2.
+  \]
+  A ground orbital of energy $E$ has unit norm, attains $E$ and
+  satisfies $Q_w(g)\ge E\int g^2$ for all such trials $g$.
+\end{definition}
+
+\begin{theorem}[Two-electron inversion and ground-state transform]
+  \label{thm:euclidean-inversion}
+  \lean{DFT.Continuum.General.Inversion.ground_transform,
+    DFT.Continuum.General.Inversion.energy_nonneg, DFT.Continuum.General.Inversion.energy_zero_iff,
+    DFT.Continuum.General.Inversion.density_inversion}\leanok
+  \uses{def:euclidean-inversion}
+  For every trial in the stated domain,
+  \[
+    Q_{v_u}(f)=\tfrac12\sum_i\int u^2(\partial_i(f/u))^2 \ge 0,
+  \]
+  with equality precisely for $f$ proportional to $u$. In particular
+  $u$ belongs to the domain and is a ground orbital at zero energy.
+  Its double occupation by opposite spins gives density $2u^2$
+  of total mass two.
+\end{theorem}
+
+\begin{proof}\leanok
+  Integrate $b_i\partial_i(f^2)$ by parts using $\partial_i b_i=c_i-b_i^2$.
+  The tail assumptions give absolute integrability of both products
+  and of $b_i f^2$. Completing each square yields the transform.
+  Equality implies all derivatives of the continuous ratio vanish
+  everywhere. The generating orbital attains equality.
+\end{proof}
+
+\begin{theorem}[Uniqueness for continuous representing potentials]
+  \label{thm:euclidean-inversion-unique}
+  \lean{DFT.Continuum.General.Inversion.potential_unique,
+    DFT.Continuum.General.Inversion.represents_iff}\leanok
+  \uses{thm:euclidean-inversion}
+  Suppose a continuous real potential $w$ has a ground orbital
+  of energy $E$ in this domain with doubly occupied density $2u^2$.
+  Then $w=v_u+E$ everywhere. Conversely every such constant shift
+  represents the density.
+\end{theorem}
+\begin{proof}\leanok
+  The density fixes the potential terms. Comparing the two energies
+  transfers minimality to $u$. For compactly supported smooth $g$,
+  insert $u+sg$ into the bound. The transformed part starts at order
+  $s^2$, hence the coefficient of $s$ gives
+  $\int(w-v_u-E)ug=0$. The fundamental lemma, continuity and positivity
+  give pointwise equality. A constant shift adds that constant times
+  the squared norm.
+\end{proof}
+
+% E9 cusp extension covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Hydrogenic two-electron inversion at a nuclear cusp]
+  \label{thm:euclidean-inversion-cusp}
+  \lean{DFT.Continuum.General.Inversion.Cusp.Trial,
+    DFT.Continuum.General.Inversion.Cusp.attraction, DFT.Continuum.General.Inversion.Cusp.orbital,
+    DFT.Continuum.General.Inversion.Cusp.coulomb_transform,
+    DFT.Continuum.General.Inversion.Cusp.orbital_sq,
+    DFT.Continuum.General.Inversion.Cusp.coulomb_inversion,
+    DFT.Continuum.General.Inversion.Cusp.inverse_off_nucleus}\leanok
+  \uses{def:euclidean-inversion, thm:cusp-hydrogen}
+  Let $Z>0$, $r=|x|$ in three dimensions and
+  $u=(Z^3/\pi)^{1/2}e^{-Zr}$. For real $f$ differentiable away from
+  zero with $f,\partial_i f\in L^2$ and $f^2/r\in L^1$,
+  \[
+     Q_{-Z/r}(f)+\tfrac{Z^2}2\int f^2
+       =\tfrac12\sum_i\int(\partial_i f + Z(x_i/r) f)^2 .
+  \]
+  The normalized orbital $u$ attains the lower bound. Its doubly
+  occupied density has mass two. Away from the origin,
+  $\Delta u/(2u)=Z^2/2-Z/r$.
+\end{theorem}
+\begin{proof}\leanok
+  The flux $(x_i/r)f^2$ and its $i$th derivative are integrable.
+  Integrating along almost every coordinate line avoids the nucleus,
+  so its divergence contributes zero. Sum the squares using
+  $\sum_i\partial_i(x_i/r)=2/r$. The hydrogenic orbital solves all
+  three first-order equations off the nucleus. The exponential
+  moments give normalization and integrability of its Coulomb term.
+\end{proof}
+
+
 \section{The von Weizs\"acker kinetic bound on Euclidean space}
 
 \begin{theorem}[Hoffmann--Ostenhof inequality]
@@ -601,4 +701,498 @@ transform).
   $(\gamma^2-\gamma)(T-T_s[\rho])$. Its sign gives both correlation bounds
   upon taking infima. For one particle the pair sum is empty, hence $F^1=F^0$
   and $E_{\rm Hx}=0$.
+\end{proof}
+
+% F7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Two-electron transport bound and strong-coupling limit]
+  \label{thm:two-electron-transport}
+  \lean{DFT.Continuum.General.Scaling.Plan, DFT.Continuum.General.Scaling.trialPlan,
+    DFT.Continuum.General.Scaling.trialPlan_energy, DFT.Continuum.General.Scaling.transport,
+    DFT.Continuum.General.Scaling.interactionInf, DFT.Continuum.General.Scaling.strongCoupling,
+    DFT.Continuum.General.Scaling.recovery_iff}\leanok
+  \uses{thm:euclidean-coordinate-scaling}
+  For the two-electron Coulomb search above suppose the trial set at
+  $\rho$ is nonempty. Let $C[\rho]$ be the infimum of the Coulomb cost
+  over probability measures on ordered pairs with each marginal
+  $\rho(x)\,dx/2$, zero mass on the diagonal and finite Coulomb integral.
+  Every admissible wavefunction induces such a measure with cost $W$.
+  Set $I[\rho]=\inf_{\Psi\mapsto\rho} W[\Psi]$ over the same quantum
+  trial set. For all $\lambda>0$,
+  \[
+    C[\rho]\le I[\rho]\le F^\lambda[\rho]/\lambda,\qquad
+    \lim_{\lambda\to\infty} F^\lambda[\rho]/\lambda
+      =\lim_{\gamma\downarrow0} F^1[\rho_\gamma]/\gamma=I[\rho].
+  \]
+  Equality $I[\rho]=C[\rho]$ holds precisely when for every $\epsilon>0$
+  there is an admissible trial with $W<C[\rho]+\epsilon$.
+\end{theorem}
+\begin{proof}\leanok
+  Integrate $|\Psi|^2$ over each coordinate. Antisymmetry equates
+  the two marginals and forces zero diagonal mass. Thus $W$ is the
+  cost of an admissible plan. Dropping $T/\lambda\ge0$ proves the
+  lower bound. Testing on a fixed near-minimizer for $I$ gives the
+  reverse limiting bound since its kinetic energy is finite. Uniform
+  scaling identifies the two limits. The last equivalence follows
+  by approximation of the infimum.
+\end{proof}
+
+% F7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Complementary radii]
+  \label{thm:transport-radial}
+  \lean{DFT.Continuum.General.Scaling.Plan.moment_lower,
+    DFT.Continuum.General.Scaling.complementary_radii}\leanok
+  \uses{thm:two-electron-transport}
+  Suppose $\mu=\rho\,dx/2$ is a probability measure. If the first
+  radial moment is finite with $R=2\int |x|\,d\mu>0$, every admissible
+  plan costs at least $1/R$. Now let $S$ preserve $\mu$. If $|x-S(x)|=|x|+|S(x)|=R>0$ almost everywhere, then the
+  graph coupling $(x,S(x))_\#\mu$ is optimal and $C[\rho]=1/R$.
+  This covers antipodal directions with reflected radial coordinate
+  whenever the reflection preserves the prescribed law.
+\end{theorem}
+\begin{proof}\leanok
+  Integrate $2R-|x|-|y|\le R^2/|x-y|$, obtained from the triangle
+  inequality and $(R-|x-y|)^2\ge0$. Both marginals give the same
+  first moment. In the graph case the radii are bounded by $R$, their
+  sum fixes the first moment and the cost is constant.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Molecular Thomas--Fermi theory}
+\begin{lemma}[Coercivity in the square root of the kinetic density]
+  \label{lem:tf-convex}
+  \lean{DFT.Continuum.ThomasFermi.root,
+    DFT.Continuum.ThomasFermi.power,
+    DFT.Continuum.ThomasFermi.kinetic_tangent,
+    DFT.Continuum.ThomasFermi.midpoint}\leanok
+  For $a,b\ge0$,
+  \[
+    a^{5/3}-b^{5/3}-\tfrac53 b^{2/3}(a-b)
+      \ge\tfrac23(a^{5/6}-b^{5/6})^2.
+  \]
+  The gap between the average of $a^{5/3},b^{5/3}$ and the
+  $5/3$ power of their average is at least
+  $(a^{5/6}-b^{5/6})^2/6$.
+\end{lemma}
+\begin{proof}\leanok
+  Apply weighted arithmetic--geometric mean with weights $1/5,4/5$
+  to $a^{5/3},a^{5/6}b^{5/6}$. Apply the resulting tangent inequality
+  at the midpoint and sum.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Thomas--Fermi energy on the whole space]
+  \label{lem:tf-energy}
+  \lean{DFT.Continuum.ThomasFermi.Trial,
+    DFT.Continuum.ThomasFermi.Controlled,
+    DFT.Continuum.ThomasFermi.molecule,
+    DFT.Continuum.ThomasFermi.core_bound,
+    DFT.Continuum.ThomasFermi.field,
+    DFT.Continuum.ThomasFermi.coul,
+    DFT.Continuum.ThomasFermi.pair_int,
+    DFT.Continuum.ThomasFermi.coul_avg,
+    DFT.Continuum.ThomasFermi.energy,
+    DFT.Continuum.ThomasFermi.lower_bound,
+    DFT.Continuum.ThomasFermi.convexity}\leanok
+  \uses{lem:tf-convex, lem:lo-gaussian}
+  In $\mathbb R^3$ let $V(x)=\sum_k Z_k/|x-R_k|$ with finitely
+  many nonnegative charges. For $c>0$ define
+  \[
+    E(\rho)=\int(c\rho^{5/3}-V\rho)
+       +\tfrac12\iint\frac{\rho(x)\rho(y)}{|x-y|}\,dx\,dy.
+  \]
+  On nonnegative measurable $\rho\in L^1\cap L^{5/3}$ all terms
+  are finite. For any $\epsilon>0$ the negative part of
+  $c\rho^{5/3}-V\rho+\epsilon\rho$ has an integrable majorant
+  independent of $\rho$. At fixed mass bound the energy is bounded
+  below. Its midpoint deficit dominates
+  $\frac c6\|\rho^{5/6}-\sigma^{5/6}\|_2^2$.
+\end{lemma}
+\begin{proof}\leanok
+  Split each attraction at a finite radius. Young's inequality
+  leaves a local $|x|^{-5/2}$ singularity, which is integrable.
+  The same estimate bounds the electronic field uniformly. Gaussian
+  resolution writes the Coulomb quadratic form as a positive integral
+  of squares of linear functions. Apply the kinetic midpoint bound.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Relaxed Thomas--Fermi minimum]
+  \label{thm:tf-relaxed}
+  \lean{DFT.Continuum.ThomasFermi.Admissible,
+    DFT.Continuum.ThomasFermi.Minimizer,
+    DFT.Continuum.ThomasFermi.mass_limit,
+    DFT.Continuum.ThomasFermi.lower_limit,
+    DFT.Continuum.ThomasFermi.cauchy,
+    DFT.Continuum.ThomasFermi.relaxed,
+    DFT.Continuum.ThomasFermi.Minimizer.unique,
+    DFT.Continuum.ThomasFermi.Minimizer.convergence}\leanok
+  \uses{lem:tf-energy}
+  For each $N\ge0$ there is a minimizer of $E$ on the above class
+  with $\int\rho\le N$, unique up to equality almost everywhere.
+  Every minimizing sequence converges in the $L^2$ metric on
+  $\rho^{5/6}$.
+\end{theorem}
+\begin{proof}\leanok
+  The kinetic amplitudes are Cauchy. Pass to an almost everywhere
+  converging subsequence and use Fatou for the mass. Add $\epsilon\rho$
+  and the integrable majorant to the local energy. Apply lower
+  semicontinuity to the resulting nonnegative terms and let $\epsilon$
+  go to zero. The midpoint estimate also gives uniqueness.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[First variation under the mass bound]
+  \label{lem:tf-variation}
+  \lean{DFT.Continuum.ThomasFermi.gradient,
+    DFT.Continuum.ThomasFermi.action,
+    DFT.Continuum.ThomasFermi.action_int,
+    DFT.Continuum.ThomasFermi.support,
+    DFT.Continuum.ThomasFermi.action_limit,
+    DFT.Continuum.ThomasFermi.Minimizer.variation}\leanok
+  \uses{thm:tf-relaxed}
+  Write $H_\rho(x)=\int\rho(y)/|x-y|\,dy$ and
+  $F_\rho=\frac53 c\rho^{2/3}-V+H_\rho$.
+  If $\rho$ minimizes the relaxed energy then
+  $\int F_\rho\sigma\ge\int F_\rho\rho$ for every admissible $\sigma$.
+  Both integrals are finite.
+\end{lemma}
+\begin{proof}\leanok
+  Apply the supporting inequality at $(1-t)\rho+t\sigma$ against
+  $\rho$. Divide by $t>0$ and use dominated convergence in the
+  kinetic derivative and bilinearity for the Coulomb term.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Thomas--Fermi equation]
+  \label{thm:tf-euler}
+  \lean{DFT.Continuum.ThomasFermi.chemical,
+    DFT.Continuum.ThomasFermi.Stationary,
+    DFT.Continuum.ThomasFermi.Minimizer.test,
+    DFT.Continuum.ThomasFermi.Minimizer.stationary,
+    DFT.Continuum.ThomasFermi.filling,
+    DFT.Continuum.ThomasFermi.euler_iff,
+    DFT.Continuum.ThomasFermi.Minimizer.euler}\leanok
+  \uses{lem:tf-variation}
+  For $N>0$ the relaxed minimizer has a chemical potential
+  $\mu=\int F_\rho\rho/N\le0$, with $\mu(\int\rho-N)=0$, and satisfies
+  \[
+    \rho=\left(\frac{3}{5c}\max\{V-H_\rho+\mu,0\}\right)^{3/2}
+    \quad\text{almost everywhere}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Test against zero and densities scaled to mass $N$. The resulting
+  inequality against indicators yields $F_\rho\ge\mu$ almost everywhere.
+  Equality holds on the occupied set, and the mass constraint is
+  complementary to $-\mu$. Invert the power law.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Sufficiency of the Thomas--Fermi equation]
+  \label{cor:tf-sufficient}
+  \lean{DFT.Continuum.ThomasFermi.Stationary.minimizes}\leanok
+  \uses{thm:tf-euler}
+  An admissible density satisfying the preceding equation for some
+  $\mu\le0$ with $\mu(\int\rho-N)=0$ is a relaxed minimizer.
+\end{corollary}
+\begin{proof}\leanok
+  Integrate the pointwise optimality conditions against any
+  competitor and use the supporting inequality.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Averaging a Coulomb potential on a ball]
+  \label{lem:tf-ball}
+  \lean{DFT.Continuum.ThomasFermi.J_pos,
+    DFT.Continuum.ThomasFermi.ball_upper,
+    DFT.Continuum.ThomasFermi.ball_lower,
+    DFT.Continuum.ThomasFermi.ball_kinetic}\leanok
+  \uses{lem:tf-energy}
+  For $J=\int_{|x|<1}|x|^{-1}dx>0$ and $R>0$,
+  \[
+    J(R^2-2R|y|)\le\int_{|x|<R}|x-y|^{-1}dx\le JR^2.
+  \]
+  The integral of $\rho^{2/3}$ over the ball is bounded by
+  $R(\int\rho+|B_1|)$.
+\end{lemma}
+\begin{proof}\leanok
+  Compare translated balls after subtracting the boundary value
+  $1/R$. For the lower bound include a smaller ball of radius
+  $R-|y|$ when positive. Scale the centered integral, and use
+  $a^{2/3}\le Ra+R^{-2}$ for the kinetic derivative.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[No loss of charge up to neutrality]
+  \label{thm:tf-molecule}
+  \lean{DFT.Continuum.ThomasFermi.screened,
+    DFT.Continuum.ThomasFermi.Minimizer.ion,
+    DFT.Continuum.ThomasFermi.Minimizer.saturated,
+    DFT.Continuum.ThomasFermi.molecular_minimum}\leanok
+  \uses{lem:tf-ball, thm:tf-euler}
+  For $c>0$ and $0<N\le\sum_k Z_k$ the molecular Thomas--Fermi
+  functional has a unique minimizer at exact mass $N$, up to equality
+  almost everywhere. It minimizes also under the relaxed constraint
+  and satisfies the Thomas--Fermi equation. If $N<\sum_k Z_k$ then
+  its chemical potential is strictly negative.
+\end{theorem}
+\begin{proof}\leanok
+  If $\mu=0$, integrate $F_\rho\ge0$ on growing balls. Comparing
+  quadratic coefficients gives $\int\rho\ge\sum_k Z_k$.
+  If $\mu<0$, complementary slackness gives equality in the mass
+  constraint. Apply uniqueness in the relaxed problem.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Screening and comparison]
+  \label{lem:tf-screening}
+  \lean{DFT.Continuum.ThomasFermi.Trial.uniform,
+    DFT.Continuum.ThomasFermi.Trial.field_cont,
+    DFT.Continuum.ThomasFermi.Trial.field_zero,
+    DFT.Continuum.ThomasFermi.interior,
+    DFT.Continuum.ThomasFermi.field_compare,
+    DFT.Continuum.ThomasFermi.minimum_principle,
+    DFT.Continuum.ThomasFermi.comparison}\leanok
+  \uses{lem:tf-energy}
+  The Coulomb field of a trial density is continuous and vanishes
+  at infinity. For a finite collection of positive charges, the
+  screened field $W=V+H_\sigma-H_\rho$ is nonnegative away from the
+  nuclei if $\rho\le\sigma$ almost everywhere on the open region
+  $W<0$ away from the nuclei.
+\end{lemma}
+\begin{proof}\leanok
+  Approximate the field uniformly by capping the kernel. Newton's
+  shell theorem and Fubini give the supermean inequality on each
+  small sphere in the negative region. Cap the nuclear singularities
+  so high that all negative points are unaffected. A negative minimum
+  has a farthest minimizer. The supermean inequality gives antipodal
+  minimizers around it, contradicting maximal distance.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Neutral chemical potential]
+  \label{thm:tf-neutral}
+  \lean{DFT.Continuum.ThomasFermi.coul_asymptotic,
+    DFT.Continuum.ThomasFermi.charge_le,
+    DFT.Continuum.ThomasFermi.Minimizer.negative_charge,
+    DFT.Continuum.ThomasFermi.Minimizer.neutral}\leanok
+  \uses{lem:tf-screening, thm:tf-molecule}
+  For positive charges, $c>0$ and $0<N\le\sum_k Z_k$ the
+  chemical potential of the relaxed molecular minimizer vanishes
+  exactly when $N=\sum_k Z_k$.
+\end{theorem}
+\begin{proof}\leanok
+  When $\mu<0$, choose $b>1$ with
+  $(b-1)\sup H_\rho<-\mu$. If $V<bH_\rho$, the Euler equation
+  gives $\rho=0$. Comparison yields $bH_\rho\le V$ almost everywhere.
+  Average on large balls and use dominated convergence after division
+  by the squared radius. This gives $bN\le\sum_k Z_k$. The converse
+  follows from strict negativity for ions.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Strict positivity of neutral screened potentials]
+  \label{lem:tf-positive}
+  \lean{DFT.Continuum.ThomasFermi.Equilibrium,
+    DFT.Continuum.ThomasFermi.Equilibrium.compare,
+    DFT.Continuum.ThomasFermi.Equilibrium.monotone,
+    DFT.Continuum.ThomasFermi.Equilibrium.positive}\leanok
+  \uses{lem:tf-screening, thm:tf-neutral}
+  For a neutral molecule with at least one positive nucleus and
+  all charges positive, $V-H_\rho>0$ at every point away from the
+  nuclei. Adding positive nuclei to a neutral system and retaining
+  neutrality increases the density almost everywhere.
+\end{lemma}
+\begin{proof}\leanok
+  Apply comparison to the added nuclei and the two electronic
+  fields. On the region where the potential order fails, the
+  monotonicity of the filling formula gives the required density
+  inequality. For strict positivity compare with a single neutral
+  atom of charge $t^3$ at one nucleus. Its electronic field is
+  uniformly $O(t^4)$ by dilation. Take $t$ small at the given point.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Kinetic cost of splitting the density]
+  \label{lem:tf-split}
+  \lean{DFT.Continuum.ThomasFermi.kinetic_split,
+    DFT.Continuum.ThomasFermi.energy_split}\leanok
+  \uses{lem:tf-positive}
+  For $a,b\ge0$ and $p=5/3$,
+  \[
+    (a+b)^p-a^p-b^p\ge pa\big((a+b)^{p-1}-a^{p-1}\big).
+  \]
+  Let $a$ minimize for neutral fragment $A$ and $a+b$ for the
+  neutral union of fragments $A,B$. Then, writing $E_A,E_B,E_{AB}$
+  for the electronic functionals,
+  \[
+    E_A(a)+E_B(b)+\sum_{i\in A} Z_i H_B^{\rm scr}(R_i)
+    \le E_{AB}(a+b)+\sum_{i\in A} Z_i V_B(R_i),
+    \quad H_B^{\rm scr}=V_B-H_b.
+  \]
+  The screened field on the left is nonnegative at the nuclei of $A$.
+\end{lemma}
+\begin{proof}\leanok
+  Put $s=(a+b)^{1/3}$, $u=a^{1/3}$, $v=b^{1/3}$.
+  Then $s(s^2-u^2)\le b$ and $2a\le3s(s^2-v^2)$
+  since $(s-v)^2(s+2v)\ge0$. This gives the power inequality.
+  Apply the Euler equations where $a>0$, integrate and expand the
+  bilinear Coulomb term. The comparison lemma gives the sign.
+\end{proof}
+
+% E5b covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Teller's no-binding theorem]
+  \label{thm:tf-teller}
+  \lean{DFT.Continuum.ThomasFermi.electronic,
+    DFT.Continuum.ThomasFermi.repulsion,
+    DFT.Continuum.ThomasFermi.teller,
+    DFT.Continuum.ThomasFermi.total,
+    DFT.Continuum.ThomasFermi.total_teller,
+    DFT.Continuum.ThomasFermi.atomic,
+    DFT.Continuum.ThomasFermi.atomization}\leanok
+  \uses{lem:tf-split, thm:tf-molecule}
+  At neutrality, split the nuclei into two nonempty groups of
+  positive charges with disjoint sites across groups. The minimum
+  electronic energy of the union plus the intergroup nuclear repulsion
+  is strictly greater than the sum of the two minimum electronic
+  energies. In particular a molecule with at least two distinct
+  nuclei at pairwise distinct positions has total Thomas--Fermi
+  energy strictly greater than the sum of the neutral atomic energies.
+\end{theorem}
+\begin{proof}\leanok
+  The excess $b$ has exactly the mass of $B$. If its energy is
+  strictly above the minimum we are done. Otherwise it is a neutral
+  minimizing density and its screened potential is strictly positive
+  at every nucleus of $A$. Restore the intragroup repulsions and
+  iterate, separating one atom at a time.
+\end{proof}
+
+% F7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Two-electron fermionic recovery}
+\begin{lemma}[Exclusion by a two-edge exchange]
+  \label{lem:recovery-exchange}
+  \lean{DFT.Continuum.General.Scaling.Recovery.Coupled.swap,
+    DFT.Continuum.General.Scaling.Recovery.Coupled.improve,
+    DFT.Continuum.General.Scaling.Recovery.Coupled.symmetric}\leanok
+  For a finite probability vector $m$ and nonnegative cost matrix $C$
+  suppose that for each row and column the marginal weight of entries
+  costing more than $M/3$ is less than $1/2$, with $M>0$.
+  Any transport matrix with both marginals $m$ can be replaced without
+  increasing cost by one supported on entries costing strictly less
+  than $M$. If $C$ is symmetric the replacement can be symmetric.
+\end{lemma}
+\begin{proof}\leanok
+  Minimize on the compact set of matrices with prescribed marginals.
+  For an occupied edge $(i,j)$, the two majority conditions give an
+  occupied edge $(k,l)$ with $C_{il},C_{kj}\le M/3$. Exchanging the
+  smaller of the two weights shows $C_{ij}+C_{kl}\le C_{il}+C_{kj}$.
+  Average with the transpose for symmetric costs.
+\end{proof}
+
+% F7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Projection and localized transport]
+  \label{lem:recovery-projection}
+  \lean{DFT.Continuum.General.Scaling.Recovery.axis,
+    DFT.Continuum.General.Scaling.Recovery.Axis.slabs,
+    DFT.Continuum.General.Scaling.Recovery.tiles,
+    DFT.Continuum.General.Scaling.Recovery.Tiles.estimate,
+    DFT.Continuum.General.Scaling.Recovery.approximate}\leanok
+  \uses{lem:recovery-exchange,thm:two-electron-transport}
+  Let $p$ be a collision-free finite-cost plan on two copies of
+  $\mathbb R^d$, $d>0$, with common marginal $\phi^2 dx$ for a
+  compactly supported Lipschitz amplitude. A linear functional $f$
+  separates the two coordinates almost surely. For every $\epsilon>0$
+  there is a finite family $b_i$ of compactly supported Lipschitz
+  functions with $\sum_i b_i^2=\phi^2$, and a symmetric nonnegative
+  matrix with marginal weights $\int b_i^2$. For each positive
+  entry the two supports of nonzero values have uniformly separated
+  $f$-coordinates. Their Coulomb cost is bounded by an entrywise
+  majorant whose matrix average is less than $E(p)+\epsilon$.
+\end{lemma}
+\begin{proof}\leanok
+  Almost every linear functional separates almost every pair by
+  Fubini, since each exceptional hyperplane is null. Normalize its
+  Lipschitz constant to one. The mass of a sufficiently thin slab is
+  uniformly below a half, by applying continuity from above to two
+  independent samples. Normalize conical windows of radius $r$ in
+  Euclidean length to obtain a partition by squares on the support.
+  Assign cost $1/h$ to centers projecting within $4r$, and otherwise
+  use $1/\max(h,|x_i-x_j|-2r)$. Choose $h$ from the slab bound.
+  The initial independent localization of both particles costs at most
+  \[
+    E(p)+4r/h^2+p\{|f(x)-f(y)|\le 6r\}/h .
+  \]
+  The error vanishes as $r\downarrow0$. Apply the finite exchange
+  lemma to remove every edge of cost $1/h$. On remaining edges the
+  projection gap exceeds $2r$ and the cost bounds the true repulsion.
+\end{proof}
+
+% F7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Fermionic recovery at fixed density]
+  \label{thm:recovery}
+  \lean{DFT.Continuum.General.Scaling.Recovery.Localized.amp_marginal,
+    DFT.Continuum.General.Scaling.Recovery.Localized.psi_sq,
+    DFT.Continuum.General.Scaling.Recovery.Localized.trial,
+    DFT.Continuum.General.Scaling.Recovery.recover,
+    DFT.Continuum.General.Scaling.Recovery.limits}\leanok
+  \uses{lem:recovery-projection,thm:two-electron-transport}
+  For two spinless electrons in $\mathbb R^d$, $d>0$, suppose
+  $\rho=2\phi^2$ with $\phi$ compactly supported and Lipschitz.
+  Given any finite-cost admissible plan $p$ and $\epsilon>0$, there
+  is an antisymmetric $H^1$ wavefunction of density exactly $\rho$
+  with interaction below $E(p)+\epsilon$. Thus for a nonempty plan
+  class the strong-coupling and dilute limits equal the optimal
+  transport cost. This includes smooth radial amplitudes of compact
+  support and applies to the complementary-radius case.
+\end{theorem}
+\begin{proof}\leanok
+  For matrix $B$ and cell masses $m_i$, take the Euclidean length of
+  the vector with entries $\sqrt{B_{ij}/(m_i m_j)}b_i(x)b_j(y)$,
+  setting zero-mass entries to zero. This symmetric amplitude is
+  locally Lipschitz. Its squared marginals are exactly $\phi^2$.
+  Multiply by $(f(x)-f(y))/(2r)$ clipped to $[-1,1]$. The factor is
+  odd and has modulus one wherever the amplitude is nonzero.
+  Compact support and a translation estimate give square-integrable
+  weak derivatives. Integrating the block bounds gives the desired
+  interaction estimate. Approximate the classical infimum and apply
+  the strong-coupling limit.
+\end{proof}
+
+% F7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Nonempty search at normalized density]
+  \label{lem:recovery-normalized}
+  \lean{DFT.Continuum.General.Scaling.Recovery.admissible}\leanok
+  \uses{lem:recovery-exchange,thm:recovery}
+  For $d>0$ and $\rho=2\phi^2$ with $\phi$ compactly supported
+  and locally Lipschitz, $\int\phi^2=1$ implies existence of an
+  admissible two-electron fermionic trial and of a finite-cost plan.
+\end{lemma}
+\begin{proof}\leanok
+  Choose the first coordinate as projection and start with the
+  independent matrix $m_i m_j$. Exchange removes the dangerous edges
+  before passing to the wavefunction. Its squared modulus gives a plan.
+\end{proof}
+
+% F7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Smooth two-electron densities]
+  \label{thm:recovery-smooth}
+  \lean{ContDiff.exists_lipschitzWith_sqrt,
+    DFT.Continuum.General.Scaling.Recovery.sequence,
+    DFT.Continuum.General.Scaling.Recovery.smooth}\leanok
+  \uses{lem:recovery-normalized,thm:recovery}
+  Let $\rho\ge0$ be compactly supported and $C^2$ on $\mathbb R^d$,
+  $d>0$, with integral two. Then $\sqrt{\rho/2}$ is Lipschitz.
+  There are normalized antisymmetric $H^1$ states $u_n$ of this
+  density with $W[u_n]\to C[\rho]$ and $T[u_n]/n\to0$.
+  Both the strong-coupling and dilute limits equal $C[\rho]$.
+\end{theorem}
+\begin{proof}\leanok
+  The derivative of $g=\rho/2$ is Lipschitz with some constant $K$.
+  For $v=y-x$, nonnegativity gives
+  $0\le g(x)+t Dg(x)v+Kt^2\|v\|^2$ for all $t$.
+  The discriminant bound and the same quadratic estimate at $t=1$
+  show $\sqrt{g(y)}\le\sqrt{g(x)}+\sqrt K\|v\|$.
+  Apply recovery and take trials within one unit of the infimum
+  at integer coupling $n$. After division by $n$, nonnegativity of
+  the kinetic energy and the transport lower bound squeeze both terms.
 \end{proof}

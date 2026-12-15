@@ -59,7 +59,8 @@ noncomputable def generalizedRDM (ρ : FockOp M) : Matrix (Fin M ⊕ Fin M) (Fin
 theorem generalizedRDM_inr_inl (ρ : FockOp M) (i j : Fin M) :
     generalizedRDM ρ (.inr i) (.inl j) = pairingMatrix ρ i j := rfl
 
-private lemma doubledField_car (a b : Fin M ⊕ Fin M) :
+/-- The doubled field satisfies the mixed canonical anticommutation relation. -/
+lemma doubledField_car (a b : Fin M ⊕ Fin M) :
     (doubledField a)ᴴ * doubledField b + doubledField b * (doubledField a)ᴴ =
       if a = b then 1 else 0 := by
   cases a with

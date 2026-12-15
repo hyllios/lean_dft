@@ -288,6 +288,47 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
 \end{proof}
 
 
+% D11 approved by Miguel on 2026-12-14.
+\begin{theorem}[Canonical density--potential correspondence]
+  \label{thm:thermal-lattice-inversion}
+  \lean{DFT.Lattice.KohnSham.Thermal.expect_occupation,
+    DFT.Lattice.KohnSham.Thermal.density_interior,
+    DFT.Lattice.KohnSham.Thermal.existsUnique_potential}\leanok
+  Take all configurations of $0<N<M$ spinless fermions on $M$ sites.
+  For any Hermitian internal Hamiltonian $H_0$ and $\beta>0$, set
+  $H(v)=H_0+\sum_i v_i n_i$ and
+  $\Gamma(v)=e^{-\beta H(v)}/\operatorname{Tr}e^{-\beta H(v)}$.
+  The map $v\mapsto(\operatorname{Tr}(\Gamma(v)n_i))_i$
+  takes the real potentials with $\sum_i v_i=0$ bijectively onto
+  $\{\rho:0<\rho_i<1,\ \sum_i\rho_i=N\}$.
+\end{theorem}
+\begin{proof}\leanok
+  Every diagonal entry of the Gibbs state is positive. Each site occurs
+  in some configurations and is absent from others, giving the strict
+  bounds. Summing the occupations gives $N$.
+
+  Write $F(v)$ for the free energy and maximize $F(v)-v\cdot\rho$
+  on the mean-zero hyperplane. Jensen's inequality in a configuration
+  vector bounds $F(v)$ above by the corresponding diagonal energy.
+  Averaging over a mixture of configurations with density $q$ gives
+  $F(v)\le B+v\cdot q$, where $B$ bounds the diagonal of $H_0$.
+  For small fixed $\epsilon>0$ we can use
+  $q=\rho+\epsilon(e_j-e_i)$ for every pair of sites. Thus on the
+  superlevel set through zero, $\epsilon(v_i-v_j)\le B-F(0)$.
+  The gauge bounds each component, so continuity gives a maximizer.
+
+  At a maximizer $v$, let $d=\rho(v)-\rho$ and $w=v+td$ for $t>0$.
+  The Gibbs variational inequality at $w$ gives
+  $F(v)\le F(w)-t d\cdot\rho(w)$. Maximality implies
+  $d\cdot(\rho(w)-\rho)\le0$. Continuity as $t$ decreases to zero
+  gives $\|d\|^2\le0$.
+
+  Equal densities give equality in both Gibbs variational inequalities,
+  so the two Gibbs states agree. Taking matrix logarithms shows that the
+  Hamiltonians differ by a scalar. Exchanging a single occupied site
+  then shows the site potentials differ by a constant, fixed by the gauge.
+\end{proof}
+
 \begin{theorem}[Thermal lattice adiabatic connection and correlation free energy]
   \label{thm:thermal-lattice-acfd}
   \lean{DFT.Lattice.KohnSham.Thermal.integral_pairEnergy,
@@ -315,6 +356,154 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   agrees almost everywhere with the supporting slope. Integration gives
   the first identity. Subtract the initial slope and use bosonic inversion.
   The products $\rho_i\rho_j$ cancel. The support at zero gives the sign.
+\end{proof}
+
+% D12 approved by Miguel on 2026-12-14.
+\begin{theorem}[Thermal Kohn--Sham path at fixed density]
+  \label{thm:thermal-canonical-path}
+  \lean{DFT.Lattice.KohnSham.Thermal.exists_canonical_path,
+    DFT.Lattice.KohnSham.Thermal.canonical_acfd}\leanok
+  \uses{thm:thermal-lattice-inversion, thm:thermal-lattice-acfd}
+  In the full spinless sector $0<N<M$, take Hermitian $T$, the site
+  occupation matrices $n_i$, real coefficients $U_{ij}$ and $\beta>0$.
+  For every interior density of mass $N$ there exists a mean-zero
+  potential $v(t)$ realizing this density at every $t\in[0,1]$ for
+  $T+t\sum_{ij}U_{ij}n_i n_j$. At each coupling the potential is unique
+  in this gauge. For a one-body kinetic operator $T$ the endpoint at zero
+  is the thermal Kohn--Sham system. The coupling integral and the
+  nonpositive correlation free-energy formula of
+  Theorem~\ref{thm:thermal-lattice-acfd} hold along the resulting path.
+\end{theorem}
+\begin{proof}\leanok
+  The occupation matrices are real diagonal, so they commute and
+  $W=\sum_{ij}U_{ij}n_i n_j$ is Hermitian. Apply
+  Theorem~\ref{thm:thermal-lattice-inversion} to $T+tW$ at each $t$.
+  The diagonal entry of the field term in configuration $s$ is
+  $\sum_{i\in s}v_i(t)$, so the resulting Hamiltonian agrees with the
+  one in Theorem~\ref{thm:thermal-lattice-acfd}. The site occupations
+  agree with the corresponding Gibbs expectations. This gives the
+  fixed-density path required there, including its endpoints, and proves
+  pointwise uniqueness on the coupling interval. The adiabatic connection
+  requires no differentiability of $v(t)$.
+\end{proof}
+
+% D13 approved by Miguel on 2026-12-14.
+\begin{theorem}[Cooling at fixed density]
+  \label{thm:thermal-density-selection}
+  \lean{DFT.Lattice.KohnSham.Thermal.stateDensity,
+    DFT.Lattice.KohnSham.Thermal.internalEnergy,
+    DFT.Lattice.KohnSham.Thermal.fixed_density_minimum,
+    DFT.Lattice.KohnSham.Thermal.Selected,
+    DFT.Lattice.KohnSham.Thermal.cooling_selection}\leanok
+  \uses{thm:thermal-lattice-inversion}
+  In the full spinless sector of Theorem~\ref{thm:thermal-lattice-inversion},
+  fix $H_0$ and an interior density $\rho$. Let $\mathcal C_\rho$ be the
+  positive semidefinite matrices $\Gamma$ with trace one and
+  $\operatorname{Tr}(\Gamma n_i)=\rho_i$ for every site. Write
+  $E(\Gamma)=\operatorname{Tr}(\Gamma H_0)$ and
+  $S(\Gamma)=-\sum_j p_j\log p_j$ for the eigenvalues $p_j$ of $\Gamma$,
+  with $0\log 0=0$.
+
+  For each $\beta>0$ let $v_\beta$ be the mean-zero potential giving
+  density $\rho$, and let $\Gamma_\beta$ be its canonical Gibbs state.
+  Then $\Gamma_\beta$ uniquely minimizes $E-S/\beta$ on $\mathcal C_\rho$.
+  Among the minimizers of $E$ on $\mathcal C_\rho$ there is a unique
+  maximizer $\Gamma_*$ of $S$, and $\Gamma_\beta$ converges entrywise
+  to $\Gamma_*$ as $\beta\to\infty$.
+\end{theorem}
+\begin{proof}\leanok
+  The site potential contributes the same energy $v_\beta\cdot\rho$
+  to all competitors. Subtracting it from the Gibbs variational
+  inequality and its equality case gives the constrained minimum.
+
+  Take any cluster point $X$ of $\Gamma_\beta$ in the compact state
+  space. The density constraint is closed. For $Y\in\mathcal C_\rho$,
+  \[
+    E(\Gamma_\beta)-\beta^{-1}S(\Gamma_\beta)
+    \le E(Y)-\beta^{-1}S(Y).
+  \]
+  Continuity gives $E(X)\le E(Y)$. If $Y$ minimizes energy, the same
+  inequality gives $S(\Gamma_\beta)\ge S(Y)$, hence $S(X)\ge S(Y)$.
+
+  Suppose $X$ and $Y$ both attain these extrema. Their midpoint $Z$
+  also minimizes energy. In an eigenbasis of $Z$, apply Jensen's
+  inequality to $-t\log t$ first to the spectral weights of each of
+  $X,Y$, then to their two diagonal entries in each basis vector.
+  Summing gives $S(Z)\ge (S(X)+S(Y))/2$. Maximality forces equality
+  in each step. Strict concavity makes every basis vector an
+  eigenvector of both matrices with the same eigenvalue. Thus $X=Y$.
+  Compactness and uniqueness of the cluster point give convergence.
+\end{proof}
+
+\begin{proposition}[Two particles on four sites]
+  \label{prop:thermal-density-selection}
+  \lean{DFT.Lattice.Bridge.Square.mixture,
+    DFT.Lattice.Bridge.Square.uniform_cooling,
+    DFT.Lattice.Bridge.Square.complementary_minimizer,
+    DFT.Lattice.Bridge.Square.bias,
+    DFT.Lattice.Bridge.Square.biased_cooling,
+    DFT.Lattice.Bridge.Square.bias_tendsto,
+    DFT.Lattice.Bridge.Square.biased_ne_uniform}\leanok
+  \uses{thm:thermal-density-selection}
+  Set $H_0=0$ and order the configurations as $12,13,14,23,24,34$.
+  At uniform half filling, $\Gamma_\beta=I/6$ for every $\beta>0$,
+  although the equal mixture of $12$ and $34$ also minimizes $E$.
+  For $\rho=(8,8,5,5)/13$ and $a_\beta=(\log 2)/(2\beta)$,
+  \[
+    v_\beta=(-a_\beta,-a_\beta,a_\beta,a_\beta),\qquad
+    \Gamma_\beta=\operatorname{diag}(4,2,2,2,2,1)/13 .
+  \]
+  Thus $v_\beta\to 0$ while the limiting state differs from the
+  state $I/6$ obtained by holding the potential at zero throughout.
+\end{proposition}
+\begin{proof}\leanok
+  The Hamiltonian is diagonal. At zero field all six Boltzmann
+  weights are equal. Both mixtures have occupation $1/2$ at each
+  site and energy zero. At the second field the configuration energies
+  are $-2a_\beta,0,0,0,0,2a_\beta$. The Boltzmann weights are
+  $2,1,1,1,1,1/2$. Normalization gives the displayed matrix, and
+  summing its entries over configurations containing each site gives
+  $\rho$. The field has zero sum and tends to zero as $\beta\to\infty$.
+\end{proof}
+
+% D15 approved by Miguel on 2026-12-14.
+\begin{theorem}[Cooling at fixed potentials on the square]
+  \label{thm:thermal-square-inverse}
+  \lean{DFT.Lattice.Bridge.Square.squareInternal,
+    DFT.Lattice.Bridge.Square.firstField,
+    DFT.Lattice.Bridge.Square.secondField,
+    DFT.Lattice.Bridge.Square.separation,
+    DFT.Lattice.Bridge.Square.field_separation,
+    DFT.Lattice.Bridge.Square.square_density_bound,
+    DFT.Lattice.Bridge.Square.inverse_lower_bound}\leanok
+  \uses{thm:thermal-lattice-inversion, thm:hk_fails_square, thm:square_nondeg}
+  For the two-fermion square of Theorem~\ref{thm:hk_fails_square}, let
+  $\rho_\beta(u)$ be the vector of site occupations in the canonical
+  Gibbs state at potential $u$ and inverse temperature $\beta>0$.
+  Put $v=(3,-3,-3,3)/4$, $v'=(5,-1,-5,1)/4$ and $g=527/2000$.
+  In the Euclidean norm,
+  \[
+    \|v-v'\|_2=1,\qquad
+    0<\|\rho_\beta(v)-\rho_\beta(v')\|_2\le 20e^{-\beta g}.
+  \]
+  Consequently any Lipschitz constant for the mean-zero inverse on a
+  set containing these two densities is at least $e^{\beta g}/20$.
+\end{theorem}
+\begin{proof}\leanok
+  Identify the six configurations with the square basis.
+  The two mean-zero potentials are distinct, so their densities
+  differ by Theorem~\ref{thm:thermal-lattice-inversion}.
+  At either potential, expand the density in the real eigenbasis
+  of the square Hamiltonian. For each eigenvector the contribution
+  to a site's occupation lies in $[0,1]$ before Gibbs weighting.
+  The ground vector is the same at both fields. By
+  Theorem~\ref{thm:square_nondeg} each of the five excited weights
+  is at most $e^{-\beta g}$ times the ground weight. Subtracting the
+  ground occupation therefore leaves at most $5e^{-\beta g}$ in
+  absolute value per site and field. Taking the difference and then
+  the Euclidean norm over four sites gives the stated bound. The
+  inverse estimate follows by dividing the unit field separation
+  by the density separation.
 \end{proof}
 
 \begin{theorem}[Ensembles at fractional particle number]
@@ -465,6 +654,145 @@ $\mathcal{D}=\{\sum_c\lambda_cn(c):\lambda\ \text{a probability vector}\}$.
   reference response is $A/(\omega^2-g^2-fA)$ wherever the divisions
   are regular. Substitution of $\omega^2=1/4,1/2,3/4$ excludes agreement
   with the interacting response for every constant $f$.
+\end{proof}
+
+% L7 approved by Miguel on 2026-12-14.
+\begin{theorem}[Dynamical kernel of the asymmetric dimer]
+  \label{thm:dimer-dynamical-kernel}
+  \uses{thm:dimer_response_obstruction}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.Response.response_zero,
+    DFT.Lattice.Bridge.HubbardDimer.Response.kernel_unique,
+    DFT.Lattice.Bridge.HubbardDimer.Response.kernel_residue,
+    DFT.Lattice.Bridge.HubbardDimer.Response.dressed_residues}\leanok
+  Set $z=\omega^2$, $a=419/36$ and $A=2g(187/98)$.
+  Away from $4,49/4,g^2,a$, the unique scalar Hartree--exchange--correlation
+  kernel solving $\chi=\chi_s+\chi_s f\chi$ is
+  \[
+    f(z)=\frac{z-g^2}{A}-\frac7{36}
+    \left(z+a-4-\frac{49}4+\frac{(a-4)(a-49/4)}{z-a}\right).
+  \]
+  Its pole at $a$ is simple. The dressed response
+  $\chi_s/(1-f\chi_s)$ has residues $25/21$ and $8/147$ at
+  the positive frequencies $2$ and $7/2$, respectively.
+\end{theorem}
+\begin{proof}\leanok
+  Combine the two Lehmann terms to get
+  $\chi(z)=(36/7)(z-a)/((z-4)(z-49/4))$ away from the transitions.
+  The Dyson equation determines $f=1/\chi_s-1/\chi$ wherever the
+  responses are regular and nonzero. Polynomial division gives the
+  displayed expression. Multiplying by $z-a$ and taking the limit at $a$
+  gives the positive residue $(7/36)(a-4)(49/4-a)$.
+  In a punctured neighbourhood of each positive transition frequency,
+  the dressed response equals $\chi(\omega^2)$. The two limits now follow
+  from Theorem~\ref{thm:dimer_response_obstruction}.
+\end{proof}
+
+% D18 approved by Miguel on 2026-12-15.
+\begin{theorem}[Singlet ensemble excitations of the dimer]
+  \label{thm:dimer-ensemble-excitations}
+  \uses{thm:gok-ensemble-minimum, thm:dimer-dynamical-kernel}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.Response.singletEmbedding,
+    DFT.Lattice.Bridge.HubbardDimer.Response.singletH,
+    DFT.Lattice.Bridge.HubbardDimer.Response.singlet_restriction,
+    DFT.Lattice.Bridge.HubbardDimer.Response.triplet_dark,
+    DFT.Lattice.Bridge.HubbardDimer.Response.Allowed,
+    DFT.Lattice.Bridge.HubbardDimer.Response.weights,
+    DFT.Lattice.Bridge.HubbardDimer.Response.ensemble_minimum,
+    DFT.Lattice.Bridge.HubbardDimer.Response.optimized,
+    DFT.Lattice.Bridge.HubbardDimer.Response.excitation_residues}\leanok
+  Restrict the interacting Hamiltonian of
+  Theorem~\ref{thm:dimer_response_obstruction} to the singlet space
+  $\{(a,b,b,c):a,b,c\in\mathbb C\}$. For $1-p-q\ge p\ge q\ge0$,
+  the minimum at weights $(1-p-q,p,q)$ is
+  \[
+    \mathcal E(p,q)=-1+2p+\tfrac72q.
+  \]
+  At strict inequalities its partial derivatives are $2$ and $7/2$.
+  At these frequencies the dressed imbalance response has respective
+  residues $25/21$ and $8/147$. The omitted triplet has energy zero
+  and zero imbalance transition weight from the ground state.
+\end{theorem}
+\begin{proof}\leanok
+  Embed $(x,y,z)$ isometrically as $(x,y/\sqrt2,y/\sqrt2,z)$.
+  The restricted Hamiltonian has diagonal $(1/2,0,2)$, adjacent
+  entries $-1$ and zero corner entries. The orthogonal eigenvectors
+  $(2,3,1)$, $(2,-1,-1)$ and $(1,-2,4)$ have energies $-1,1,5/2$.
+  Theorem~\ref{thm:gok-ensemble-minimum} gives the affine formula.
+  At strict weights it holds on a neighbourhood along each axis.
+  Substitute the resulting derivatives into the residue limits of
+  Theorem~\ref{thm:dimer-dynamical-kernel}. The triplet and its vanishing
+  transition weight follow from Theorem~\ref{thm:dimer_response_obstruction}.
+\end{proof}
+
+\begin{corollary}[Fixed-density weight derivatives]
+  \label{cor:dimer-ensemble-correction}
+  \uses{thm:dimer-ensemble-excitations, thm:weighted-density-minimum}
+  \lean{DFT.Lattice.Bridge.HubbardDimer.Response.FixedSearch,
+    DFT.Lattice.Bridge.HubbardDimer.Response.fixed_density_correction}\leanok
+  At strict weights suppose the minimizing singlet density $\rho$
+  is also a minimizing density of a noninteracting singlet reference
+  with levels $-g_s,0,g_s$ at some fixed supporting potential, $g_s>0$.
+  Assume at this fixed $\rho$ that both constrained searches are finite
+  nearby and partially differentiable in the weights at $(p,q)$.
+  Then their difference $E_{\mathrm{Hxc}}^{p,q}(\rho)=
+  F^{p,q}(\rho)-F_s^{p,q}(\rho)$ satisfies
+  \[
+    2=g_s+\partial_p E_{\mathrm{Hxc}}^{p,q}(\rho),\qquad
+    \tfrac72=2g_s+\partial_q E_{\mathrm{Hxc}}^{p,q}(\rho).
+  \]
+  The reference gap here is the one at the prescribed ensemble density.
+\end{corollary}
+\begin{proof}\leanok
+  Fix each system's supporting potential. At the prescribed density,
+  the search plus the potential energy lies above the affine spectral
+  minimum for nearby weights, with equality at the central weights.
+  Their difference has zero derivative along either axis. Thus the
+  fixed-density derivatives are the gaps from the first level in each
+  system. Subtract the reference gaps $g_s,2g_s$ from the interacting
+  gaps $2,7/2$.
+\end{proof}
+
+% L8 approved by Miguel on 2026-12-14.
+\begin{theorem}[Interlacing and poles of the scalar response kernel]
+  \label{thm:scalar-kernel-poles}
+  \lean{DFT.Lattice.KohnSham.ScalarResponse.unique_zero,
+    DFT.Lattice.KohnSham.ScalarResponse.gap_of_zero,
+    DFT.Lattice.KohnSham.ScalarResponse.zero_derivative,
+    DFT.Lattice.KohnSham.ScalarResponse.kernel_residue,
+    DFT.Lattice.KohnSham.ScalarResponse.removable_iff,
+    DFT.Lattice.KohnSham.ScalarResponse.pole_iff,
+    DFT.Lattice.KohnSham.ScalarResponse.single_transition_count}\leanok
+  Let $\chi(z)=\sum_{j=1}^m a_j/(z-b_j)$, with $a_j>0$ and
+  $0<b_1<\cdots<b_m$ for $m\ge1$. There is one simple zero in each
+  gap and no other real zero. Define $r_\chi(x)=1/\chi'(x)$ at
+  regular zeros and $r_\chi(x)=0$ elsewhere. For another such response
+  $\chi_s$, the kernel $f=1/\chi_s-1/\chi$ has residue
+  $r_{\chi_s}(x)-r_\chi(x)$ at each real $x$. It has a finite limit
+  there exactly when this difference vanishes. For a single bright
+  Kohn--Sham transition the kernel has exactly $m-1$ finite real poles.
+\end{theorem}
+\begin{proof}\leanok
+  At each transition $b_j$ the product $(z-b_j)\chi(z)$ tends to
+  $a_j>0$. Thus the response is positive just inside the left end of
+  a gap and negative just inside the right end. Each summand decreases
+  strictly across the gap, giving one zero by continuity. Outside the
+  extreme transitions all terms have the same sign.
+
+  At a regular point $x$ write
+  \[
+    \chi(z)-\chi(x)=(z-x)D_x(z),\qquad
+    D_x(z)=-\sum_j\frac{a_j}{(x-b_j)(z-b_j)} .
+  \]
+  Here $D_x(x)=\chi'(x)<0$. If $\chi(x)=0$, subtracting
+  $1/((z-x)D_x(x))$ from $1/\chi(z)$ gives the difference quotient
+  of $1/D_x$ at $x$, which has a finite limit. At a transition the
+  inverse response tends to zero. At other points where $\chi$ is
+  nonzero it is continuous.
+
+  Subtract the two expansions. The remainder has a finite limit, so
+  the kernel has a finite limit exactly when the residues cancel.
+  A one-transition reference has no zero. Each interacting gap therefore
+  contributes a distinct pole, and these exhaust the finite real poles.
 \end{proof}
 
 \begin{theorem}[Dimer exchange--correlation potential]
@@ -1013,4 +1341,119 @@ the regularisation parameter.
   $\chi_s^{-1}$. This gives
   $f_{\rm Hxc}\delta n=(\chi_s^{-1}-\chi^{-1})\delta n$ for every zero-sum
   $\delta n$. Subtract the Hartree derivative to obtain $f_{\rm xc}$.
+\end{proof}
+
+% D14 approved by Miguel on 2026-12-14.
+\begin{theorem}[Invisible potential directions at zero temperature]
+  \label{thm:static-invisible-fields}
+  \lean{DFT.Lattice.KohnSham.Static.coupling,
+    DFT.Lattice.KohnSham.Static.hamiltonian,
+    DFT.Lattice.KohnSham.Static.shifted,
+    DFT.Lattice.KohnSham.Static.Ground,
+    DFT.Lattice.KohnSham.Static.Ground.form,
+    DFT.Lattice.KohnSham.Static.occupations,
+    DFT.Lattice.KohnSham.Static.Branch,
+    DFT.Lattice.KohnSham.Static.exists_ground_branch,
+    DFT.Lattice.KohnSham.Static.response_form,
+    DFT.Lattice.KohnSham.Static.response_kernel}\leanok
+  \uses{thm:analytic-hellmann-feynman}
+  Let $V=\{w\in\mathbb R^M:\sum_i w_i=0\}$. On a finite-dimensional
+  complex Hilbert space take self-adjoint $H_0,n_1,\ldots,n_M$ with
+  $\sum_i n_i=NI$. Write $W(w)=\sum_i w_i n_i$ and $H(v)=H_0+W(v)$.
+  At $v\in V$ suppose $H(v)$ has a normalized ground vector $\psi$
+  of energy $E$ and a positive gap on $\psi^\perp$.
+
+  Near $v$ the ground state is simple and the density
+  $\rho_i(u)=\langle\psi(u),n_i\psi(u)\rangle$ is real analytic.
+  Write $\chi:V\to V$ for its derivative at $v$, using
+  $\rho(u)-\rho(v)$ as density coordinates. For $w\in V$ put
+  $\eta_w=D\psi(v)[w]$ for a local normalized analytic ground vector
+  through $\psi$. Then
+  \[
+    -w\cdot\chi w=2\operatorname{Re}
+      \langle\eta_w,(H(v)-EI)\eta_w\rangle\ge 0,
+  \]
+  \[
+    \chi w=0\quad\Longleftrightarrow\quad w\cdot\chi w=0
+    \quad\Longleftrightarrow\quad W(w)\psi\in\mathbb C\psi .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Put $A=H(v)-EI$. Removing the component of a vector along $\psi$
+  leaves its quadratic form under $A$ unchanged. The gap therefore
+  makes this form nonnegative with equality exactly on $\mathbb C\psi$.
+  Apply Theorem~\ref{thm:analytic-hellmann-feynman} to obtain a local
+  analytic eigenpair. By compactness of the unit sphere, the gap bound
+  on unit vectors orthogonal to the moving eigenvector persists nearby
+  with half the original constant. The eigenpair thus stays at the
+  bottom of the spectrum. Fixed total occupation makes the centered
+  density take values in $V$.
+
+  Differentiating the eigenvalue equation and the normalization gives
+  \[
+    A\eta_w=DE(v)[w]\psi-W(w)\psi,\qquad
+    \operatorname{Re}\langle\eta_w,\psi\rangle=0 .
+  \]
+  Pair the first equation with $\eta_w$ and use
+  $(\chi w)_i=2\operatorname{Re}\langle\eta_w,n_i\psi\rangle$.
+  This gives the quadratic form identity. Equality forces
+  $\eta_w=c\psi$ with $\operatorname{Re}c=0$, so $\chi w=0$ and
+  $W(w)\psi$ is parallel to $\psi$. Conversely, scalar action puts
+  $A\eta_w$ both along $\psi$ and orthogonal to it, so it vanishes.
+\end{proof}
+
+\begin{theorem}[Local recovery of the potential]
+  \label{thm:static-local-inverse}
+  \lean{DFT.Lattice.KohnSham.siteVector,
+    DFT.Lattice.KohnSham.sitePair,
+    DFT.Lattice.KohnSham.sitePair_eq_sum,
+    DFT.Lattice.KohnSham.response_coercivity,
+    DFT.Lattice.KohnSham.local_inverse_bound,
+    DFT.Lattice.KohnSham.Static.recover_potential}\leanok
+  \uses{thm:static-invisible-fields, thm:lattice-sham-schluter-response}
+  In Theorem~\ref{thm:static-invisible-fields}, suppose that only $w=0$
+  in $V$ satisfies $W(w)\psi\in\mathbb C\psi$. Then $\chi$ is invertible
+  on $V$ and there exists $\mu>0$ with
+  $-w\cdot\chi w\ge\mu\|w\|_2^2$ for all $w\in V$.
+  For every such $\mu$ there is a ball about $v$ in $V$ on which
+  \[
+    \|u-u'\|_2\le (2/\mu)\|\rho(u)-\rho(u')\|_2
+  \]
+  for every pair $u,u'$ in the ball. Thus the scalar-action test
+  for each of the interacting and Kohn--Sham systems suffices for
+  the two invertibility hypotheses in
+  Theorem~\ref{thm:lattice-sham-schluter-response}.
+\end{theorem}
+\begin{proof}\leanok
+  The quadratic form of $-\chi$ is strictly positive on nonzero
+  directions. Compactness of the unit sphere and homogeneity give a
+  uniform $\mu>0$. Injectivity gives bijectivity in finite dimension.
+  Cauchy--Schwarz gives $\|\chi w\|_2\ge\mu\|w\|_2$.
+  Analyticity gives strict differentiability at $v$. Thus for all
+  $u,u'$ in a sufficiently small ball and $w=u-u'$,
+  \[
+    \|\rho(u)-\rho(u')-\chi w\|_2
+    \le (\mu/2)\|w\|_\infty\le(\mu/2)\|w\|_2 .
+  \]
+  The triangle inequality gives the claimed estimate.
+\end{proof}
+
+\begin{proposition}[The invisible direction on the square]
+  \label{prop:static-square-direction}
+  \lean{DFT.Lattice.Bridge.Square.siteOp,
+    DFT.Lattice.Bridge.Square.squareVector,
+    DFT.Lattice.Bridge.Square.scalar_action_iff,
+    DFT.Lattice.Bridge.Square.field_difference}\leanok
+  \uses{thm:static-invisible-fields, thm:square_nondeg}
+  At both square potentials of Theorem~\ref{thm:square_nondeg}, the
+  zero-sum fields whose occupation operator acts as a scalar on
+  $(0,2,1,4,2,0)$ are precisely $t(1,1,-1,-1)$ for $t\in\mathbb R$.
+  This line contains the difference of the two potentials.
+\end{proposition}
+\begin{proof}\leanok
+  In site order $1,2,3,4$ the occupied pairs with nonzero amplitude
+  are $13,14,23,24$. Equal field sums on these pairs give
+  $w_1=w_2$ and $w_3=w_4$. The zero-sum condition gives $w_3=-w_1$.
+  Conversely, every field on this line annihilates the ground vector.
+  The second potential minus the first corresponds to $t=1/2$.
 \end{proof}
