@@ -1117,7 +1117,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-604 modules, 121525 lines.
+606 modules, 121876 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1164,6 +1164,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.InversionUnique` | 197 | Uniqueness of the two-electron inverse potential |
 | `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
 | `DFT.Continuum.General.PBEExchange` | 152 | Spin-unpolarized PBE exchange |
+| `DFT.Continuum.General.SpinGradient` | 125 | Noncollinear spin-density gradients |
+| `DFT.Continuum.General.SpinGradientSeries` | 226 | Countably many spin orbitals |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
 | `DFT.Continuum.General.Weizsaecker` | 83 | The Euclidean Hoffmann–Ostenhof inequality |
 
@@ -2018,4 +2020,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 281156 lines of Lean.
+Total: 281507 lines of Lean.

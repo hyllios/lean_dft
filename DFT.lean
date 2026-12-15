@@ -29,6 +29,8 @@ import DFT.Continuum.General.InversionCusp
 import DFT.Continuum.General.InversionUnique
 import DFT.Continuum.General.Lieb
 import DFT.Continuum.General.PBEExchange
+import DFT.Continuum.General.SpinGradient
+import DFT.Continuum.General.SpinGradientSeries
 import DFT.Continuum.General.VRep
 import DFT.Continuum.General.Weizsaecker
 import DFT.Continuum.HEG.ExchangeGradient.ScreenedResponse
