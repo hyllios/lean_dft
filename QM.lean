@@ -110,6 +110,11 @@ import QM.Finite.BosonicSum
 import QM.Finite.ConicalIntersection
 import QM.Finite.DegenerateGroundEnergy
 import QM.Finite.DegeneratePerturbation
+import QM.Finite.Ensemble.Cooling
+import QM.Finite.Ensemble.Response
+import QM.Finite.Ensemble.SpectralCooling
+import QM.Finite.Ensemble.TrialEnergy
+import QM.Finite.Ensemble.Variational
 import QM.Finite.Evolution
 import QM.Finite.FluctuationDissipation
 import QM.Finite.FreeEnergyCoupling

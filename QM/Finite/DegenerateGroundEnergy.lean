@@ -30,10 +30,13 @@ private lemma threshold [Nonempty d] {A : Matrix d d ℂ} (hA : A.IsHermitian) (
     Finset.le_inf'_iff, hA.spectrum_real_eq_range_eigenvalues]
   simp
 
-private lemma eventually_posDef {α : Type*} {l : Filter α} {M : α → Matrix d d ℂ}
+omit [Fintype d] [DecidableEq d] in
+/-- Hermitian matrices close enough to a positive definite limit remain positive definite. -/
+lemma eventually_posDef [Finite d] {α : Type*} {l : Filter α} {M : α → Matrix d d ℂ}
     {D : Matrix d d ℂ} (hD : D.PosDef) (h : Tendsto M l (𝓝 D))
     (hM : ∀ᶠ t in l, (M t).IsHermitian) : ∀ᶠ t in l, (M t).PosDef := by
   classical
+  let := Fintype.ofFinite d
   rcases isEmpty_or_nonempty d with hd | hd
   · exact Eventually.of_forall fun t => by
       have he : M t = 1 := Subsingleton.elim _ _
@@ -100,7 +103,8 @@ private lemma linear_schur {q : Type*} [Fintype q] [DecidableEq q]
   have he : fromBlocks A (t • B) (t • Bᴴ) (t • D) =
       t • fromBlocks (t⁻¹ • A) B Bᴴ D := by
     rw [fromBlocks_smul]; simp [smul_smul, ht.ne']
-  rw [he, psd_smul ht, schur _ _ hD, ← psd_smul (M := t⁻¹ • A - B * D⁻¹ * Bᴴ) ht]
+  rw [he, psd_smul ht, schur _ _ hD,
+    ← psd_smul (M := t⁻¹ • A - B * D⁻¹ * Bᴴ) ht]
   simp [smul_sub, smul_smul, ht.ne']
 
 omit [Fintype d] [DecidableEq d] in
@@ -109,7 +113,8 @@ private lemma quadratic_schur {q : Type*} [Fintype q] [DecidableEq q]
     {t : ℝ} (ht : 0 < t) :
     (fromBlocks ((t^2) • A) (t • B) (t • Bᴴ) D).PosSemidef ↔
       (A - B * D⁻¹ * Bᴴ).PosSemidef := by
-  rw [show t • Bᴴ = (t • B)ᴴ by simp, schur _ _ hD, ← psd_smul (M := A - B * D⁻¹ * Bᴴ) (sq_pos_of_pos ht)]
+  rw [show t • Bᴴ = (t • B)ᴴ by simp, schur _ _ hD,
+    ← psd_smul (M := A - B * D⁻¹ * Bᴴ) (sq_pos_of_pos ht)]
   simp [smul_sub, Matrix.smul_mul, Matrix.mul_smul, smul_smul, pow_two]
 
 variable {q u : Type*} [Fintype q] [DecidableEq q] [Fintype u] [DecidableEq u]
@@ -161,7 +166,8 @@ private lemma pencil_test (e a θ : ℝ) (D V : Matrix q q ℂ) (T : Matrix u u 
     ((degenerateGroundPencil e a D V T B C t) - scalar _ (e+t*a+t^2*θ)).PosSemidef ↔
       (-(B * (shiftedExcited D V T C θ t)⁻¹ * Bᴴ) - scalar _ θ).PosSemidef := by
   unfold degenerateGroundPencil
-  rw [show scalar _ (e+t*a+t^2*θ) = scalar ((d ⊕ q) ⊕ u) (e+t*a) + scalar _ (t^2*θ) from map_add .., add_sub_add_left_eq_sub, block_sub_scalar, block_sub_scalar]
+  rw [show scalar _ (e+t*a+t^2*θ) = scalar ((d ⊕ q) ⊕ u) (e+t*a) + scalar _ (t^2*θ) from map_add ..,
+    add_sub_add_left_eq_sub, block_sub_scalar, block_sub_scalar]
   have hr : t • T - scalar u (t^2*θ) = t • shiftedRest T θ t := by
     simp [shiftedRest, scalar, Algebra.algebraMap_eq_smul_one, smul_sub, smul_smul, pow_two,
       mul_assoc]

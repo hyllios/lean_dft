@@ -538,11 +538,15 @@ import DFT.Lattice.Bridge.Hubbard
 import DFT.Lattice.Bridge.HubbardDimer
 import DFT.Lattice.Bridge.HubbardDimerAsymmetric
 import DFT.Lattice.Bridge.HubbardDimerCertificate
+import DFT.Lattice.Bridge.HubbardDimerEnsemble
+import DFT.Lattice.Bridge.HubbardDimerKernel
 import DFT.Lattice.Bridge.HubbardDimerResponse
 import DFT.Lattice.Bridge.HubbardDimerXC
 import DFT.Lattice.Bridge.HubbardTrimerCertificate
 import DFT.Lattice.Bridge.Square
 import DFT.Lattice.Bridge.SquareHopping
+import DFT.Lattice.Bridge.SquareResponse
+import DFT.Lattice.Bridge.ThermalSquare
 import DFT.Lattice.Bridge.Triangle
 import DFT.Lattice.Bridge.TwoElectron
 import DFT.Lattice.Degeneracy.Cuboctahedron
@@ -582,7 +586,10 @@ import DFT.Lattice.KohnSham.GapDifferential
 import DFT.Lattice.KohnSham.GrandEnsemble
 import DFT.Lattice.KohnSham.Hartree
 import DFT.Lattice.KohnSham.Hypersimplex
+import DFT.Lattice.KohnSham.InvisibleFields
 import DFT.Lattice.KohnSham.Janak
+import DFT.Lattice.KohnSham.KernelPoles
+import DFT.Lattice.KohnSham.LocalInverse
 import DFT.Lattice.KohnSham.MyksodaEnsemble
 import DFT.Lattice.KohnSham.RegularizedKS
 import DFT.Lattice.KohnSham.Representability
@@ -590,6 +597,9 @@ import DFT.Lattice.KohnSham.ShamSchluter
 import DFT.Lattice.KohnSham.SpinScaling
 import DFT.Lattice.KohnSham.StaticResponse
 import DFT.Lattice.KohnSham.ThermalACFD
+import DFT.Lattice.KohnSham.ThermalInversion
+import DFT.Lattice.KohnSham.ThermalPath
+import DFT.Lattice.KohnSham.ThermalSelection
 import DFT.Lattice.KohnSham.Uniqueness
 import DFT.Lattice.PathSum.Assignment
 import DFT.Lattice.PathSum.FreeFermions
@@ -650,4 +660,7 @@ import DFT.Scope.Ranges
 import DFT.Scope.Reduction
 import DFT.Scope.Representability
 import DFT.Scope.SpinChain
+import DFT.Scope.Thermal
+import DFT.Scope.ThermalSelection
 import DFT.Scope.WeightedPurification
+import DFT.Scope.WeightedSearch

@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-592 modules, 129235 lines.
+597 modules, 129980 lines.
 
 ### `QM/`
 
@@ -531,7 +531,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.BosonicCovariance` | 98 | Static Matsubara covariance of a conserved observable |
 | `QM.Finite.BosonicSum` | 194 | Bosonic Matsubara inversion with static transitions |
 | `QM.Finite.ConicalIntersection` | 918 | Conical intersections and repeated eigenvalues |
-| `QM.Finite.DegenerateGroundEnergy` | 247 | Lowest energy near a degenerate ground space |
+| `QM.Finite.DegenerateGroundEnergy` | 253 | Lowest energy near a degenerate ground space |
 | `QM.Finite.DegeneratePerturbation` | 267 | Degenerate ground states in thermal perturbation theory |
 | `QM.Finite.Evolution` | 190 | Time evolution, the Heisenberg picture and the Ehrenfest theorem |
 | `QM.Finite.FluctuationDissipation` | 145 | Equilibrium fluctuation–dissipation relation |
@@ -572,6 +572,16 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.Finite.Bands.Bloch` | 301 | Bloch's theorem and k-point sampling |
 | `QM.Finite.Bands.Nearsightedness` | 440 | Nearsightedness of gapped density matrices |
+
+### `QM/Finite/Ensemble/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Ensemble.Cooling` | 203 | Entropy selection in finite-dimensional constrained searches |
+| `QM.Finite.Ensemble.Response` | 79 | Static thermal response on finite Hilbert spaces |
+| `QM.Finite.Ensemble.SpectralCooling` | 150 | Resolving the low-energy spectrum by cooling |
+| `QM.Finite.Ensemble.TrialEnergy` | 54 | A trial vector bound on the Gibbs energy |
+| `QM.Finite.Ensemble.Variational` | 253 | Gross–Oliveira–Kohn variational principle |
 
 ### `QM/Finite/Galerkin/`
 
@@ -1193,7 +1203,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-653 modules, 127653 lines.
+666 modules, 130588 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1984,11 +1994,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.HubbardDimer` | 179 | The Hubbard dimer functional at zero site imbalance (K4, first milestone) |
 | `DFT.Lattice.Bridge.HubbardDimerAsymmetric` | 266 | The asymmetric Hubbard dimer at prescribed density |
 | `DFT.Lattice.Bridge.HubbardDimerCertificate` | 156 | A certified value of the Hubbard dimer functional at an asymmetric density (N4) |
+| `DFT.Lattice.Bridge.HubbardDimerEnsemble` | 289 | Singlet ensemble excitations of the asymmetric dimer |
+| `DFT.Lattice.Bridge.HubbardDimerKernel` | 145 | Dynamical Hartree–exchange–correlation kernel of the asymmetric dimer |
 | `DFT.Lattice.Bridge.HubbardDimerResponse` | 239 | Double excitation in the site-imbalance response of an asymmetric Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardDimerXC` | 130 | Exchange–correlation energy and potential of the half-filled Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardTrimerCertificate` | 145 | A finite-basis energy certificate for the open Hubbard trimer |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
+| `DFT.Lattice.Bridge.SquareResponse` | 83 | Invisible fields for the two-fermion square |
+| `DFT.Lattice.Bridge.ThermalSquare` | 432 | Cooling two fermions on four sites |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
 | `DFT.Lattice.Bridge.TwoElectron` | 134 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
 
@@ -2058,7 +2072,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.GrandEnsemble` | 190 | Lattice constrained search over all particle numbers |
 | `DFT.Lattice.KohnSham.Hartree` | 97 | Hartree subtraction for lattice density–density interactions |
 | `DFT.Lattice.KohnSham.Hypersimplex` | 263 | Interior densities are strictly positive mixtures of configurations |
+| `DFT.Lattice.KohnSham.InvisibleFields` | 342 | Invisible fields and the inverse of zero-temperature density response |
 | `DFT.Lattice.KohnSham.Janak` | 147 | Janak's theorem for fractional occupations on a lattice |
+| `DFT.Lattice.KohnSham.KernelPoles` | 306 | Interlacing and finite poles of scalar response kernels |
+| `DFT.Lattice.KohnSham.LocalInverse` | 115 | Local inversion of static density response |
 | `DFT.Lattice.KohnSham.MyksodaEnsemble` | 62 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
 | `DFT.Lattice.KohnSham.RegularizedKS` | 218 | The regularised Kohn–Sham iteration on a lattice |
 | `DFT.Lattice.KohnSham.Representability` | 114 | Ensemble v-representability |
@@ -2066,6 +2083,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.SpinScaling` | 102 | Spin scaling of lattice exchange |
 | `DFT.Lattice.KohnSham.StaticResponse` | 78 | Static density response of a lattice Kohn–Sham branch |
 | `DFT.Lattice.KohnSham.ThermalACFD` | 183 | Thermal adiabatic connection at fixed lattice density |
+| `DFT.Lattice.KohnSham.ThermalInversion` | 349 | Canonical density–potential correspondence on a finite lattice |
+| `DFT.Lattice.KohnSham.ThermalPath` | 108 | Thermal Kohn–Sham path on the full spinless sector |
+| `DFT.Lattice.KohnSham.ThermalSelection` | 133 | Cooling at fixed density |
 | `DFT.Lattice.KohnSham.Uniqueness` | 47 | Generic uniqueness of the Kohn–Sham potential |
 
 ### `DFT/Lattice/PathSum/`
@@ -2156,6 +2176,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Reduction` | 118 | Reduction of scope (stage 3) |
 | `DFT.Scope.Representability` | 167 | Ensemble `v`-representability for a scope |
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
+| `DFT.Scope.Thermal` | 230 | Thermal representability in a finite complex scope |
+| `DFT.Scope.ThermalSelection` | 91 | Entropy selection at fixed expectations |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
+| `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 292930 lines of Lean.
+Total: 296610 lines of Lean.
