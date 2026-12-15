@@ -18,10 +18,15 @@ import DFT.Continuum.Coulomb.MolecularVirial
 import DFT.Continuum.Coulomb.NuclearDensity
 import DFT.Continuum.Coulomb.OneElectron
 import DFT.Continuum.Coulomb.PhysicalPotential
+import DFT.Continuum.Coulomb.Reconstruction.Dual
+import DFT.Continuum.Coulomb.Reconstruction.Residual
 import DFT.Continuum.Coulomb.Wilson
 import DFT.Continuum.General.CoordinateScaling
 import DFT.Continuum.General.FromLattice
 import DFT.Continuum.General.HK
+import DFT.Continuum.General.Inversion
+import DFT.Continuum.General.InversionCusp
+import DFT.Continuum.General.InversionUnique
 import DFT.Continuum.General.Lieb
 import DFT.Continuum.General.PBEExchange
 import DFT.Continuum.General.VRep

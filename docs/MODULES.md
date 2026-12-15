@@ -1117,7 +1117,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-599 modules, 120715 lines.
+604 modules, 121525 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1145,6 +1145,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Coulomb.PhysicalPotential` | 192 | Physical potentials on the molecular form domain |
 | `DFT.Continuum.Coulomb.Wilson` | 357 | Wilson's argument: the potential from a Coulombic density |
 
+### `DFT/Continuum/Coulomb/Reconstruction/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Coulomb.Reconstruction.Dual` | 58 | The fermionic ground space at every maximizing nuclear field -/ |
+| `DFT.Continuum.Coulomb.Reconstruction.Residual` | 72 | Cancelling the common kinetic energy and electron repulsion -/ |
+
 ### `DFT/Continuum/General/`
 
 | Module | Lines | Content |
@@ -1152,6 +1159,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.CoordinateScaling` | 223 | Uniform coordinate scaling of continuum density functionals |
 | `DFT.Continuum.General.FromLattice` | 141 | The lattice as an instance of the general Hohenberg–Kohn setting |
 | `DFT.Continuum.General.HK` | 275 | Hohenberg–Kohn on a general configuration space (conditional form) |
+| `DFT.Continuum.General.Inversion` | 260 | Inversion of a doubly occupied Euclidean orbital |
+| `DFT.Continuum.General.InversionCusp` | 223 | Inversion of the hydrogenic two-electron density |
+| `DFT.Continuum.General.InversionUnique` | 197 | Uniqueness of the two-electron inverse potential |
 | `DFT.Continuum.General.Lieb` | 244 | The Lieb functional on a general configuration space |
 | `DFT.Continuum.General.PBEExchange` | 152 | Spin-unpolarized PBE exchange |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
@@ -2008,4 +2018,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 280346 lines of Lean.
+Total: 281156 lines of Lean.
