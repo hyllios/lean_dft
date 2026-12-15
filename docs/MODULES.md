@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-597 modules, 129980 lines.
+615 modules, 132587 lines.
 
 ### `QM/`
 
@@ -717,6 +717,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.BogoliubovVacuum` | 160 | Generalized density of a Bogoliubov vacuum |
 | `QM.ManyBody.Configurations` | 35 | Spinless lattice fermions: configurations and occupations |
 | `QM.ManyBody.CoordinateScaling` | 161 | Uniform coordinate dilation of fermionic H¹ states |
 | `QM.ManyBody.DensityOperator` | 173 | Vector densities in the trace-class Banach space |
@@ -734,8 +735,10 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Number` | 109 | The number operator |
 | `QM.ManyBody.OccupationTail` | 269 | A pure-state bound on the tail of the occupation spectrum |
 | `QM.ManyBody.OneBody` | 125 | Second-quantized one-body operators |
-| `QM.ManyBody.Pairing` | 113 | The fermionic pairing matrix and generalized one-body density matrix |
+| `QM.ManyBody.Pairing` | 114 | The fermionic pairing matrix and generalized one-body density matrix |
+| `QM.ManyBody.PairingResponse` | 76 | First-order idempotence of generalized densities |
 | `QM.ManyBody.ParticleHole` | 223 | The particle–hole transformation |
+| `QM.ManyBody.QuadraticFermions` | 380 | Simple ground states of quadratic fermion Hamiltonians |
 | `QM.ManyBody.QuasiFree` | 379 | Slater states and Wick's theorem |
 | `QM.ManyBody.QuasiFreeMixed` | 263 | Mixed quasi-free states |
 | `QM.ManyBody.QuasiFreeNumber` | 206 | Particle-number fluctuations in mixed quasi-free states |
@@ -926,6 +929,26 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Localization.Neutral` | 88 | Cancellation of the direct term and the neutral product interface bound -/ |
 | `QM.ManyBody.Localization.RadialOrbital` | 178 | Radial Dirichlet trials for Coulomb localization |
 | `QM.ManyBody.Localization.Readjustment` | 68 | Measurability and positivity of the interface kinetic cost -/ |
+
+### `QM/ManyBody/Pairing/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Pairing.EmptyModes` | 113 | Projecting onto the common kernel of fermionic modes |
+| `QM.ManyBody.Pairing.EnsembleRange` | 99 | Ensemble representability of full generalized density matrices |
+| `QM.ManyBody.Pairing.Exchange` | 123 | An exchange identity for quadratic Gibbs states and their limits |
+| `QM.ManyBody.Pairing.Generator` | 163 | Quadratic generators in the doubled field |
+| `QM.ManyBody.Pairing.GeneratorContinuity` | 89 | Excitation energies modulo additive constants |
+| `QM.ManyBody.Pairing.ModeAlgebra` | 127 | Natural modes of a generalized fermionic density matrix |
+| `QM.ManyBody.Pairing.Moments` | 136 | Many-body moments from natural occupations |
+| `QM.ManyBody.Pairing.OccupationSpectrum` | 55 | Many-body probabilities from generalized occupations |
+| `QM.ManyBody.Pairing.PenaltyModes` | 130 | Number penalties on empty natural modes |
+| `QM.ManyBody.Pairing.ProjectorInverse` | 189 | Realizing generalized projectors with a simple quadratic ground state |
+| `QM.ManyBody.Pairing.Reflection` | 188 | Reflection of the full spectrum of a quadratic Fock Hamiltonian |
+| `QM.ManyBody.Pairing.Source` | 136 | Static pair sources in finite fermion systems |
+| `QM.ManyBody.Pairing.StrictBounds` | 109 | The thermal range of generalized fermionic density matrices |
+| `QM.ManyBody.Pairing.ThermalGenerator` | 128 | Thermal generator on the one-particle space |
+| `QM.ManyBody.Pairing.ThermalInverse` | 205 | Inverting the generalized density by a nonlocal quadratic Hamiltonian |
 
 ### `QM/ManyBody/Response/`
 
@@ -1203,7 +1226,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-666 modules, 130588 lines.
+688 modules, 134467 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1999,12 +2022,39 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.HubbardDimerResponse` | 239 | Double excitation in the site-imbalance response of an asymmetric Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardDimerXC` | 130 | Exchange–correlation energy and potential of the half-filled Hubbard dimer |
 | `DFT.Lattice.Bridge.HubbardTrimerCertificate` | 145 | A finite-basis energy certificate for the open Hubbard trimer |
+| `DFT.Lattice.Bridge.PairedSiteDensities` | 93 | An interacting ground density without a Bogoliubov vacuum |
+| `DFT.Lattice.Bridge.PairedSites` | 285 | An interacting pair source on two spinful sites |
+| `DFT.Lattice.Bridge.PairingBottom` | 121 | From an ordered level spacing to an operator gap |
+| `DFT.Lattice.Bridge.PairingCompletion` | 181 | Projector completion for two paired sites |
+| `DFT.Lattice.Bridge.PairingDegeneracy` | 119 | Degeneracy of quadratic references for the paired sites |
+| `DFT.Lattice.Bridge.PairingEnsemble` | 211 | Ensemble representability of the paired-site data |
+| `DFT.Lattice.Bridge.PairingGap` | 199 | Closing of the auxiliary gap at fixed superconducting data |
+| `DFT.Lattice.Bridge.PairingPerturbation` | 93 | Quadratic loss of idempotence in the paired sector |
+| `DFT.Lattice.Bridge.PairingSelection` | 150 | Three cooling limits for fixed superconducting data |
+| `DFT.Lattice.Bridge.PairingSpectrum` | 182 | Ordered excitations of the paired dimer |
+| `DFT.Lattice.Bridge.PairingStability` | 322 | Stability of the two-site obstruction under hopping |
+| `DFT.Lattice.Bridge.PairingThermal` | 152 | Thermal representation of the paired-site data |
+| `DFT.Lattice.Bridge.PairingWidth` | 246 | Excitations at fixed hopping |
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
 | `DFT.Lattice.Bridge.SquareResponse` | 83 | Invisible fields for the two-fermion square |
 | `DFT.Lattice.Bridge.ThermalSquare` | 432 | Cooling two fermions on four sites |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
 | `DFT.Lattice.Bridge.TwoElectron` | 134 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
+
+### `DFT/Lattice/Bridge/Cooling/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Cooling.Absolute` | 160 | Absolute excitation energies of the cooled reference |
+| `DFT.Lattice.Bridge.Cooling.Dual` | 170 | A sharp supporting inequality for the dimer |
+| `DFT.Lattice.Bridge.Cooling.Fields` | 184 | Constraints on the limiting one-body generator |
+| `DFT.Lattice.Bridge.Cooling.Generator` | 193 | The one-body fields selected by cooling at fixed hopping |
+| `DFT.Lattice.Bridge.Cooling.Matrix` | 159 | Generalized density at the hopping optimum |
+| `DFT.Lattice.Bridge.Cooling.Occupations` | 194 | Degenerate natural occupations at the hopping optimum |
+| `DFT.Lattice.Bridge.Cooling.Optimum` | 160 | Exact coherence selected by nonzero hopping |
+| `DFT.Lattice.Bridge.Cooling.Sources` | 127 | Scalar site fields and the induced intersite pair source |
+| `DFT.Lattice.Bridge.Cooling.Spectrum` | 178 | Four surviving configurations of the paired dimer |
 
 ### `DFT/Lattice/Degeneracy/`
 
@@ -2181,4 +2231,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 296610 lines of Lean.
+Total: 303096 lines of Lean.
