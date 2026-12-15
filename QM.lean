@@ -434,6 +434,14 @@ import QM.ManyBody.YukawaFock
 import QM.ManyBody.YukawaInsertion
 import QM.ManyBody.YukawaShell
 import QM.ManyBody.YukawaVertex
+import QM.Schrodinger.Basis.Cartesian
+import QM.Schrodinger.Basis.Cutoff
+import QM.Schrodinger.Basis.FourierForm
+import QM.Schrodinger.Basis.HydrogenFourier
+import QM.Schrodinger.Basis.LeadingError
+import QM.Schrodinger.Basis.Periodization
+import QM.Schrodinger.Basis.Variational
+import QM.Schrodinger.Basis.WeakCusp
 import QM.Schrodinger.Coulomb
 import QM.Schrodinger.CoulombForm
 import QM.Schrodinger.HVZ.Antisymmetrizer

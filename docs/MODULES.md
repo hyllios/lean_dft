@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-500 modules, 119631 lines.
+508 modules, 121179 lines.
 
 ### `QM/`
 
@@ -579,7 +579,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `QM.Finite.Galerkin.GroundError` | 107 | Quadratic error of the lowest Ritz energy |
 | `QM.Finite.Galerkin.Residual` | 88 | Residual bounds for Hermitian eigenvalues |
-| `QM.Finite.Galerkin.Ritz` | 93 | Monotonicity of Ritz values |
+| `QM.Finite.Galerkin.Ritz` | 134 | Monotonicity of Ritz values |
 | `QM.Finite.Galerkin.Spectral` | 132 | Spectral weights and orthogonal compression |
 
 ### `QM/Finite/Topology/`
@@ -991,6 +991,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.KatoRellichLowerBound` | 156 | The Kato–Rellich lower bound |
 | `QM.Schrodinger.Kinetic` | 492 | The kinetic energy is essentially self-adjoint |
 | `QM.Schrodinger.Molecular` | 525 | Kato's theorem: atoms and molecules |
+
+### `QM/Schrodinger/Basis/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Schrodinger.Basis.Cartesian` | 102 | Cartesian derivatives of radial orbitals |
+| `QM.Schrodinger.Basis.Cutoff` | 307 | Kinetic cost of a cubic plane-wave cutoff |
+| `QM.Schrodinger.Basis.FourierForm` | 163 | Fourier form domain and cubic projections |
+| `QM.Schrodinger.Basis.HydrogenFourier` | 353 | Fourier decay of a hydrogenic orbital and density |
+| `QM.Schrodinger.Basis.LeadingError` | 176 | Leading error of plane-wave minimization |
+| `QM.Schrodinger.Basis.Periodization` | 123 | Periodization of the hydrogenic orbital on a cubic cell |
+| `QM.Schrodinger.Basis.Variational` | 145 | Variational plane-wave error for an isolated ground orbital |
+| `QM.Schrodinger.Basis.WeakCusp` | 138 | Periodic Fourier tails from a distributional cusp |
 
 ### `QM/Schrodinger/HVZ/`
 
@@ -1962,4 +1975,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 276388 lines of Lean.
+Total: 277936 lines of Lean.
