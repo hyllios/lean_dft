@@ -387,7 +387,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-547 modules, 125042 lines.
+581 modules, 127944 lines.
 
 ### `QM/`
 
@@ -891,9 +891,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `QM.ManyBody.Localization.Boundary` | 90 | Surface estimate for the mean localization cost across a partition -/ |
+| `QM.ManyBody.Localization.Cubes` | 86 | Area bound at an interface and vanishing cost per volume -/ |
 | `QM.ManyBody.Localization.Geometry` | 179 | Localization in disjoint nearest-neighbour balls |
+| `QM.ManyBody.Localization.Intensity` | 64 | Exact cross interactions of independent, internally correlated cells -/ |
+| `QM.ManyBody.Localization.Joining` | 119 | Kinetic cost of joining two families of localized orbitals -/ |
 | `QM.ManyBody.Localization.Kernel` | 107 | The truncated inverse-square localization kernel in three dimensions |
+| `QM.ManyBody.Localization.Neutral` | 88 | Cancellation of the direct term and the neutral product interface bound -/ |
 | `QM.ManyBody.Localization.RadialOrbital` | 178 | Radial Dirichlet trials for Coulomb localization |
+| `QM.ManyBody.Localization.Readjustment` | 68 | Measurability and positivity of the interface kinetic cost -/ |
 
 ### `QM/ManyBody/Response/`
 
@@ -989,6 +995,39 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Torus.Square.FilledShell` | 114 | The first filled shell on the square unit torus |
+
+### `QM/ManyBody/UniformGas/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.UniformGas.Approximation` | 111 | Approximation of the local energy by finite lower sums -/ |
+| `QM.ManyBody.UniformGas.BlockLimit` | 95 | Exact integer particle counts inside a macroscopic cell -/ |
+| `QM.ManyBody.UniformGas.Boxes` | 95 | Half-open boxes and splitting off a translated slab -/ |
+| `QM.ManyBody.UniformGas.Complement` | 92 | The enclosing cube gives a lower bound for all particle numbers -/ |
+| `QM.ManyBody.UniformGas.Dilation` | 93 | The uniform gas at general density -/ |
+| `QM.ManyBody.UniformGas.Enclosure` | 96 | Enclosing a bounded sample by a cube of integer mass -/ |
+| `QM.ManyBody.UniformGas.Filling` | 105 | Exact filling at integer mass with nonpositive indirect energy -/ |
+| `QM.ManyBody.UniformGas.Gas` | 71 | Classical gases with bounded, spatially varying intensities -/ |
+| `QM.ManyBody.UniformGas.Grid` | 71 | Countable grids of physical cubes -/ |
+| `QM.ManyBody.UniformGas.Independent` | 137 | Independent products, allowing overlap of the two intensity densities -/ |
+| `QM.ManyBody.UniformGas.Law` | 72 | The classical constrained search at unit density -/ |
+| `QM.ManyBody.UniformGas.Limit` | 93 | The classical uniform gas limit in expanding cubes -/ |
+| `QM.ManyBody.UniformGas.Local` | 61 | Classical local-density upper bound in physical coordinates -/ |
+| `QM.ManyBody.UniformGas.LocalError` | 87 | The finite reference energy and cell error at fixed density -/ |
+| `QM.ManyBody.UniformGas.Lower` | 98 | A volume lower bound for the canonical classical search -/ |
+| `QM.ManyBody.UniformGas.Packing` | 83 | Packing finite canonical trials under the prescribed density -/ |
+| `QM.ManyBody.UniformGas.Product` | 31 | Independent union of two canonical classical gases -/ |
+| `QM.ManyBody.UniformGas.Profile` | 62 | Admissible profiles for classical local-density trials -/ |
+| `QM.ManyBody.UniformGas.Region` | 75 | Flat profiles and almost everywhere interior points -/ |
+| `QM.ManyBody.UniformGas.Rounding` | 71 | Tiling estimates with a fixed reference cube -/ |
+| `QM.ManyBody.UniformGas.Search` | 78 | The classical constrained search for general bounded densities -/ |
+| `QM.ManyBody.UniformGas.Shape` | 66 | The shape-independent canonical thermodynamic limit -/ |
+| `QM.ManyBody.UniformGas.Similarity` | 120 | Similarities of bounded intensity gases -/ |
+| `QM.ManyBody.UniformGas.Tiling` | 97 | Exact and partial tiling at fixed density -/ |
+| `QM.ManyBody.UniformGas.TotalError` | 85 | A quantitative upper bound relative to the finite uniform gas -/ |
+| `QM.ManyBody.UniformGas.Translation` | 91 | Transport by translations -/ |
+| `QM.ManyBody.UniformGas.Uniform` | 87 | The empty gas and a one-particle trial with strictly negative indirect energy -/ |
+| `QM.ManyBody.UniformGas.Variation` | 64 | Variation of the local integrand within one cell -/ |
 
 ### `QM/ManyBody/Wavefunction/`
 
@@ -2103,4 +2142,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 288737 lines of Lean.
+Total: 291639 lines of Lean.
