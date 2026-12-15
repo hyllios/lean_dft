@@ -972,7 +972,7 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
 
 \section{Hellmann--Feynman derivatives}
 
-% M3 analytic branch from the molecular symmetry proposal (statement pending approval).
+% M3 analytic eigenpair statement approved by Miguel on 2026-12-14.
 \begin{theorem}[Analytic perturbation of a simple eigenvalue]
   \label{thm:analytic-hellmann-feynman}
   \lean{QM.Finite.analytic_eigenpair_of_simple}\leanok
@@ -1090,4 +1090,288 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
   By self-adjointness and the eigenvalue equation, the two terms containing
   $\psi'(s_0)$ sum to $E(s_0)$ times the derivative of $\|\psi(s)\|^2$,
   which is zero. The remaining term gives the formula.
+\end{proof}
+
+% J5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{From lattice phases to the continuum Chern number}
+\begin{lemma}[Two triangles in one plaquette]
+  \label{lem:chern-triangle}
+  \lean{QM.Finite.Chern.proj,
+    QM.Finite.Chern.link,
+    QM.Finite.Chern.tri,
+    QM.Finite.Chern.square,
+    QM.Finite.Chern.ratio,
+    QM.Finite.Chern.tri_proj,
+    QM.Finite.Chern.tri_sub,
+    QM.Finite.Chern.square_phase}\leanok
+  \uses{thm:lattice-chern}
+  For four normalized complex column vectors $u_i$ with
+  $P_i=u_i u_i^*$ set $T_{ijk}=\operatorname{tr}(P_iP_jP_k)$.
+  This is the cyclic product of the three overlaps. Its imaginary part
+  equals that of $\operatorname{tr}(P_i(P_j-P_i)(P_k-P_i))$.
+  If $\Re(T_{012}T_{023})>0$ then all four edge overlaps are nonzero
+  and the principal argument of the plaquette ratio equals the
+  principal argument of this product.
+\end{lemma}
+\begin{proof}\leanok
+  Cycle the trace through a one-dimensional matrix. Repeated
+  vertices give real traces. The diagonal contributes a squared
+  modulus, as do the reversed links when moved to the denominator.
+\end{proof}
+
+% J5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Uniform plaquette flux estimate]
+  \label{thm:chern-error}
+  \lean{QM.Finite.Chern.Band,
+    QM.Finite.Chern.chord,
+    QM.Finite.Chern.Band.chord_eq,
+    QM.Finite.Chern.curvature,
+    QM.Finite.Chern.bracket_eq,
+    QM.Finite.Chern.Band.loop_im,
+    QM.Finite.Chern.Band.weight_zero,
+    QM.Finite.Chern.flux,
+    QM.Finite.Chern.Band.plaquette,
+    QM.Finite.Chern.Band.frame_plaquette}\leanok
+  \uses{lem:chern-triangle}
+  Let $P$ be a $C^1$ rank-one orthogonal projector on the unit
+  two-torus in a finite complex orbital space, in particular the
+  occupied projector of a smooth gapped two-band model. Put
+  $F=\Im\operatorname{tr}(P[\partial_1P,\partial_2P])$.
+  For every $\epsilon>0$ and all sufficiently small $h>0$, uniformly
+  in base point in the unit square, the oriented plaquette phase for
+  step $h$ differs from the integral of $F$ over that plaquette by
+  at most $\epsilon h^2$. The corners run counterclockwise from the
+  lower left, with arbitrary normalized local frames.
+\end{theorem}
+\begin{proof}\leanok
+  Write each projector difference as $h$ times the directional
+  derivative averaged along the segment. Antisymmetrize the two
+  triangle traces. The imaginary part of their product divided by
+  $h^2$ extends continuously to $F$ at $h=0$. The real part tends
+  to one. Use the divided difference of the arctangent at zero
+  for the phase. Compactness makes the estimate uniform.
+\end{proof}
+
+% J5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Exact identification on fine grids]
+  \label{thm:chern-continuum}
+  \lean{QM.Finite.Chern.totalFlux,
+    QM.Finite.Chern.continuum,
+    QM.Finite.Chern.Band.sum_flux,
+    QM.Finite.Chern.Samples,
+    QM.Finite.Chern.Regular,
+    QM.Finite.Chern.Band.samples,
+    QM.Finite.Chern.Band.fine,
+    QM.Finite.Chern.Band.converges,
+    QM.Finite.Chern.Band.quantization}\leanok
+  \uses{thm:chern-error, thm:lattice-chern}
+  The integral of $F/(2\pi)$ on the unit square is an integer.
+  For all sufficiently fine uniform $n\times n$ periodic grids
+  all links are nonzero and the lattice Chern number equals this
+  integer, independently of the frames.
+\end{theorem}
+\begin{proof}\leanok
+  Tile the square exactly and use periodicity at the seams. The
+  total phase error tends to zero since there are $n^2$ plaquettes
+  of area $1/n^2$. The grid values are integers. Once within half
+  a unit of the same limit they coincide.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Dirac--Coulomb on the punctured test domain}
+\begin{lemma}[Removing the origin from the core]
+  \label{lem:dirac-core}
+  \lean{QM.Schrodinger.Dirac.cutoff_strong,
+    QM.Schrodinger.Dirac.derivative_strong}\leanok
+  In three dimensions every Schwartz spinor with four complex
+  components is the limit in $L^2$, together with all first
+  derivatives, of smooth compactly supported spinors vanishing
+  near the origin.
+\end{lemma}
+\begin{proof}\leanok
+  Use the difference of two rescaled bumps. Their derivatives are
+  bounded uniformly by $C/|x|$, so Hardy's inequality supplies
+  an integrable majorant for the squared derivative error.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Free Dirac operator]
+  \label{lem:dirac-free}
+  \lean{QM.Schrodinger.Dirac.standard,
+    QM.Schrodinger.Dirac.Frame.fourier_D,
+    QM.Schrodinger.Dirac.Frame.norm_sq,
+    QM.Schrodinger.Dirac.Frame.essential}\leanok
+  \uses{lem:dirac-core}
+  Set $\hbar=1$ and let $c>0$. With the Dirac matrices in the
+  standard representation, $\beta=\gamma^0$, $\alpha_j=\gamma^0\gamma^j$,
+  let $D_c=-ic\sum_j\alpha_j\partial_j+c^2\beta$.
+  The operator on $C_c^\infty(\mathbb R^3\setminus\{0\},\mathbb C^4)$
+  is essentially self-adjoint. On this domain
+  $\|D_c u\|_2^2=c^4\|u\|_2^2+c^2\sum_j\|\partial_j u\|_2^2$.
+\end{lemma}
+\begin{proof}\leanok
+  The Clifford relations give the squared symbol
+  $(c^4+c^2|2\pi\xi|^2)I$. Plancherel gives the norm formula and
+  symmetry. Dividing by $1+c^4+c^2|2\pi\xi|^2$ preserves Schwartz
+  space. Thus both shifts by $\pm i$ have dense range, since the
+  cutoffs converge in graph norm.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Dirac--Coulomb at small coupling]
+  \label{thm:dirac-coulomb}
+  \lean{QM.Schrodinger.Dirac.hardy,
+    QM.Schrodinger.Dirac.Frame.relative,
+    QM.Schrodinger.Dirac.dirac_coulomb}\leanok
+  \uses{lem:dirac-free}
+  For $2|\nu|<c$, the operator $D_c-\nu/|x|$ on the same
+  punctured test domain is essentially self-adjoint. Its closure
+  has the same domain as the closure of the free operator.
+\end{theorem}
+\begin{proof}\leanok
+  Hardy's inequality bounds the singular term by
+  $(2|\nu|/c)\|D_c u\|_2$. Apply Kato--Rellich on the common core.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Static Pauli reduction}
+\begin{lemma}[Formal Foldy--Wouthuysen transformation]
+  \label{lem:dirac-foldy}
+  \lean{QM.Schrodinger.Dirac.Foldy.intertwines,
+    QM.Schrodinger.Dirac.Foldy.inverse_left,
+    QM.Schrodinger.Dirac.Foldy.inverse_right,
+    QM.Schrodinger.Dirac.Foldy.adjoint,
+    QM.Schrodinger.Dirac.Foldy.unitary}\leanok
+  Write $t=1/(4c)$ and scale the Hamiltonian by $c^{-2}$.
+  In any unital ring, for two elements $P,V$, put
+  \[
+    H(t)=\begin{pmatrix}1+16t^2 V&4tP\\4tP&-1+16t^2 V\end{pmatrix},
+    \qquad C=[P,[P,V]].
+  \]
+  There exists an explicit degree-four change of basis $U$, with
+  inverse $W$ modulo $t^5$, such that $HU=UD$ modulo $t^5$.
+  The diagonal entries of $D$ are
+  $\pm1+t^2(16V\pm8P^2)+t^4(\mp32P^4-32C)$.
+  In a star ring with $P,V$ self-adjoint, $W=U^*$ coefficientwise.
+\end{lemma}
+\begin{proof}\leanok
+  Use $U_0=1$, $(U_1)_{21}=2P$, $U_2=-2P^2 I$ and
+  $(U_3)_{21}=-12P^3+16[V,P]$. The upper entries in odd
+  degrees are obtained by changing the sign of the pure momentum
+  term. The diagonal fourth-order terms are $22P^4\pm16C$.
+  Expand each ordered convolution against $W(t)=U(-t)$ and
+  check the intertwining identity in degrees zero through four.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Static Pauli Hamiltonian through order $c^{-2}$]
+  \label{thm:dirac-pauli}
+  \lean{QM.Schrodinger.Dirac.Foldy.Imag.product,
+    QM.Schrodinger.Dirac.Foldy.Imag.double_commutator,
+    QM.Schrodinger.Dirac.Foldy.Imag.pauli}\leanok
+  \uses{lem:dirac-foldy}
+  Let $P=\boldsymbol\sigma\cdot p$ and $V$ be spin independent.
+  Assume the momenta commute, $[p_j,V]=-iG_j$,
+  $[p_j,G_j]=-iF_j$ and $[p_j,G_k]=[p_k,G_j]$ with central
+  $i^2=-1$. Write $p^2=\sum_j p_j^2$.
+  The positive block after the formal transformation, restored
+  to energy units, is
+  \[
+    c^2+V+\tfrac12 p^2+
+    \frac{-p^4+\sum_j F_j+
+      2\boldsymbol\sigma\cdot(G\times p)}{8c^2}.
+  \]
+  These are coefficient identities for a scalar electrostatic
+  potential. No estimate on the unbounded operator remainder is claimed.
+\end{theorem}
+\begin{proof}\leanok
+  The ordered Pauli product gives $P^2=p^2 I$ and
+  $C=-(\sum_j F_j)I-2\boldsymbol\sigma\cdot(G\times p)$.
+  Insert these into the upper block and multiply by $c^2$.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Schwartz electrostatics]
+  \label{cor:dirac-schwartz-pauli}
+  \lean{QM.Schrodinger.Dirac.Electrostatic.commute,
+    QM.Schrodinger.Dirac.Electrostatic.gradient,
+    QM.Schrodinger.Dirac.Electrostatic.pauli}\leanok
+  \uses{thm:dirac-pauli}
+  The Pauli expansion holds on two-component Schwartz functions on
+  $\mathbb R^3$ for every real smooth electrostatic potential with
+  polynomial growth of each derivative. Here $p_j=-i\partial_j$,
+  $G_j$ multiplies by $\partial_j V$ and $F_j$ by $\partial_j^2 V$.
+\end{corollary}
+\begin{proof}\leanok
+  Each derivative remains a Schwartz multiplier. Apply the
+  product rule and symmetry of the second Fr\'echet derivative.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Extending the Dirac--Coulomb range}
+\begin{lemma}[A circle bound for orbital rotations]
+  \label{lem:dirac-orbit}
+  \lean{Interval.wirtinger, QM.Schrodinger.Dirac.circle_bound,
+    QM.Schrodinger.Dirac.turn_integral,
+    QM.Schrodinger.Dirac.angular_bound}\leanok
+  On $[0,2\pi]$ every complex $C^1$ function with equal endpoint
+  values and zero mean satisfies $\int|g|^2\le\int|g'|^2$.
+  For a smooth spinor $f$ of compact support away from the origin,
+  $L_{jk}=x_j\partial_k-x_k\partial_j$, $j\ne k$, and any linear
+  isometry $A$ of the spin space,
+  \[
+   \int |x|^{-2}\operatorname{Re}\langle L_{jk}f,Af\rangle\,dx
+   \le \int |x|^{-2}\|L_{jk}f\|^2\,dx.
+  \]
+\end{lemma}
+\begin{proof}\leanok
+  Apply Parseval after deleting the constant mode. For each
+  circular orbit, subtract the mean from the spinor. The integral of
+  its derivative vanishes, so the mixed integral stays unchanged.
+  Apply the circle bound componentwise and average over rotations,
+  which preserve volume and the radial weight.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Hardy bound with a radial matrix term]
+  \label{lem:dirac-shift}
+  \lean{QM.Schrodinger.Dirac.radial_integral,
+    QM.Schrodinger.Dirac.Frame.pointwise,
+    QM.Schrodinger.Dirac.Frame.hardy_dirac}\leanok
+  \uses{lem:dirac-orbit,lem:dirac-free}
+  In the same domain, with $r=|x|$,
+  \[
+    \|f/r\|_2\le
+    \|\boldsymbol\alpha\cdot\nabla f-
+      (\boldsymbol\alpha\cdot x)f/(2r^2)\|_2.
+  \]
+\end{lemma}
+\begin{proof}\leanok
+  Expand the square and use the exact kinetic norm of the
+  Clifford derivative. For each coordinate pair the angular
+  contribution is nonnegative by the orbit bound with
+  $A=\alpha_k\alpha_j$. Complete the radial square and integrate
+  by parts with $\operatorname{div}(x/r^2)=1/r^2$.
+\end{proof}
+
+% E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Dirac--Coulomb below the critical coupling]
+  \label{thm:dirac-subcritical}
+  \lean{QM.Schrodinger.Dirac.Frame.shift_norm,
+    QM.Schrodinger.Dirac.Frame.control,
+    QM.Schrodinger.Dirac.Frame.step,
+    QM.Schrodinger.Dirac.subcritical}\leanok
+  \uses{lem:dirac-shift,thm:dirac-coulomb}
+  For $c>0$ and $4\nu^2<3c^2$ the operator $D_c-\nu/r$ is
+  essentially self-adjoint on the punctured test domain and its
+  closure has the domain of the free closure.
+\end{theorem}
+\begin{proof}\leanok
+  The imaginary radial matrix term is real-orthogonal to the
+  scalar potential. Thus
+  $(c-\sqrt{\nu^2+c^2/4})\|f/r\|\le
+  \|(D_c-\nu/r)f\|+c^2\|f\|$.
+  Divide the segment of charges from zero to $\nu$ into equal
+  steps shorter than this positive margin. Each step satisfies
+  the Kato--Rellich bound on the same core.
 \end{proof}

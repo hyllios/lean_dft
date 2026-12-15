@@ -90,6 +90,185 @@ theorem for $N$-electron eigenfunctions (Tier~3 in the roadmap) is not proposed 
   applies to $u=\bar\psi_{x_0}$ with $g=-2\mu\bar F$.
 \end{proof}
 
+% N3 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Fourier transform of a hydrogenic orbital and density]
+  \label{thm:hydrogen-fourier}
+  \lean{QM.Schrodinger.Basis.cosine, QM.Schrodinger.Basis.screened,
+    QM.Schrodinger.Basis.screened_relation, QM.Schrodinger.Basis.screened_transform,
+    QM.Schrodinger.Basis.transform, QM.Schrodinger.Basis.hydrogen_transform,
+    QM.Schrodinger.Basis.density_transform, QM.Schrodinger.Basis.density_tail}\leanok
+  \uses{thm:cusp-hydrogen}
+  In $\mathbb R^3$ use the unnormalized transform with phase
+  $e^{-i k\cdot x}$. For $Z>0$ put $h_Z(x)=e^{-Z|x|}$ and
+  $\rho_Z=(Z^3/\pi)h_{2Z}$. Then
+  \[
+    \widehat{h_Z}(k)=\frac{8\pi Z}{(Z^2+|k|^2)^2},\qquad
+    \widehat{\rho_Z}(k)=\frac{16Z^4}{(4Z^2+|k|^2)^2}.
+  \]
+  In particular $|k|^4\widehat{\rho_Z}(k)\to16\pi Z\rho_Z(0)$.
+  These are whole-space transforms.
+\end{theorem}
+\begin{proof}\leanok
+  Write $Y_Z$ for the cosine transform of $h_Z/r$. Cartesian
+  integration by parts off the nucleus gives
+  $(Z^2+|k|^2)\widehat h_Z=2ZY_Z$. Differentiation under the
+  integral gives $\partial_ZY_Z=-\widehat h_Z$, so
+  $(Z^2+|k|^2)Y_Z$ is constant in $Z$. Since
+  $|Y_Z-4\pi/Z^2|\le 8\pi|k|/Z^3$, the constant is $4\pi$.
+  The sine integral vanishes by inversion symmetry.
+\end{proof}
+
+% N3 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Periodic hydrogenic coefficients and kinetic cutoff error]
+  \label{thm:hydrogen-cutoff}
+  \lean{QM.Schrodinger.Basis.wave, QM.Schrodinger.Basis.cell,
+    QM.Schrodinger.Basis.periodize, QM.Schrodinger.Basis.coefficient,
+    QM.Schrodinger.Basis.coefficient_periodize, QM.Schrodinger.Basis.hydrogen_coefficient,
+    QM.Schrodinger.Basis.box, QM.Schrodinger.Basis.shell, QM.Schrodinger.Basis.shell_card,
+    QM.Schrodinger.Basis.term, QM.Schrodinger.Basis.layer, QM.Schrodinger.Basis.tail,
+    QM.Schrodinger.Basis.kinetic_cutoff}\leanok
+  \uses{thm:hydrogen-fourier}
+  On the unit cubic cell periodize $h_Z$ by summing over the integer
+  lattice. For $n\in\mathbb Z^3$ set $k_n=2\pi n$. Its Fourier
+  coefficient $c_n$ equals $\widehat h_Z(k_n)$. Let $B_m$ be the
+  cube $\max_i|n_i|\le m$. The discarded kinetic energy at integer
+  cutoff $K\ge1$ is
+  \[
+     T_K=\sum_{m=K+1}^\infty\sum_{n\in B_m\setminus B_{m-1}}
+                 \tfrac12 |k_n|^2 |c_n|^2 .
+  \]
+  For each $Z>0$ the sum converges and there are constants
+  $0<a_Z\le b_Z$ with $a_Z/K^3\le T_K\le b_Z/K^3$.
+  The estimate concerns Fourier truncation of the specified orbital.
+\end{theorem}
+\begin{proof}\leanok
+  Tile space by translates of the unit cell. Integrability permits
+  summation under the integral, and each reciprocal phase is invariant
+  under lattice translations. On shell $m$ the squared wave number lies
+  between $(2\pi m)^2$ and $3(2\pi m)^2$. Each term is between positive
+  multiples of $m^{-6}$, with exactly $24m^2+2$ terms. Compare the
+  resulting series to the telescoping differences
+  $(m-1)^{-3}-m^{-3}$.
+\end{proof}
+
+% N3 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Periodic Fourier tail from a distributional cusp]
+  \label{thm:periodic-cusp-tail}
+  \lean{QM.Schrodinger.Basis.lap, QM.Schrodinger.Basis.bilaplacian_phase,
+    QM.Schrodinger.Basis.WeakCusp, QM.Schrodinger.Basis.WeakCusp.coefficient_eq,
+    QM.Schrodinger.Basis.coefficient_zero, QM.Schrodinger.Basis.WeakCusp.tail}\leanok
+  \uses{thm:hydrogen-cutoff}
+  On the unit cubic cell let $\rho$ and $g$ be integrable and assume
+  the weak identity $\Delta^2\rho=c\delta_0+g$, tested against smooth
+  periodic functions. Then $|k_n|^4\widehat\rho(n)\to c$ as
+  $|n|\to\infty$. In particular the density cusp source
+  $c=16\pi Z\rho(0)$ gives that coefficient. This places an explicit
+  hypothesis on fourth derivatives beyond a pointwise cusp expansion.
+\end{theorem}
+\begin{proof}\leanok
+  Test the weak identity against a reciprocal wave. Applying the
+  Laplacian twice gives the factor $|k_n|^4$. Extend the remainder
+  by zero outside the cell and apply the Riemann--Lebesgue lemma.
+\end{proof}
+
+% N3 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Kinetic cutoff for a nonzero cusp source]
+  \label{thm:weak-cusp-cutoff}
+  \lean{QM.Schrodinger.Basis.WeakCusp.kinetic_cutoff}\leanok
+  \uses{thm:periodic-cusp-tail}
+  If the orbital $f$ satisfies the preceding weak condition with
+  $c\ne0$, its discarded kinetic series converges and is bounded above
+  and below by positive multiples of $K^{-3}$ for all sufficiently
+  large cubic cutoffs $K$.
+\end{corollary}
+\begin{proof}\leanok
+  Beyond a common radius, $|k_n|^4|\widehat f(n)|$ lies between
+  $|c|/2$ and $2|c|$. Each kinetic term on shell $m$ is then bounded
+  above and below by positive multiples of $m^{-6}$. The shell count
+  and telescoping estimate of Theorem~\ref{thm:hydrogen-cutoff} apply.
+\end{proof}
+
+% N3 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Variational energy error for an isolated ground orbital]
+  \label{thm:plane-wave-ritz}
+  \lean{QM.Schrodinger.Basis.Ritz.mass,
+    QM.Schrodinger.Basis.Ritz.kinetic,
+    QM.Schrodinger.Basis.Ritz.Domain,
+    QM.Schrodinger.Basis.Ritz.Band,
+    QM.Schrodinger.Basis.Ritz.cut,
+    QM.Schrodinger.Basis.Ritz.lost,
+    QM.Schrodinger.Basis.Ritz.mass_cut,
+    QM.Schrodinger.Basis.Ritz.lost_eq,
+    QM.Schrodinger.Basis.Ritz.high_mass,
+    QM.Schrodinger.Basis.Ritz.Ground,
+    QM.Schrodinger.Basis.Ritz.values,
+    QM.Schrodinger.Basis.Ritz.error,
+    QM.Schrodinger.Basis.Ritz.Ground.comparison,
+    QM.Schrodinger.Basis.Ritz.Cubic,
+    QM.Schrodinger.Basis.Ritz.cusp_rate,
+    QM.Schrodinger.Basis.Ritz.hydrogen_rate}\leanok
+  \uses{thm:hydrogen-cutoff, thm:weak-cusp-cutoff}
+  Let $M(v)=\sum_n|v_n|^2$, $T(v)=\sum_n|2\pi n|^2|v_n|^2/2$
+  on the common finite domain and let $P_K$ cut to $B_K$.
+  Let $p$ be the Fourier coefficients of $f$, in this domain with
+  $M(p)>0$. For a shifted energy form $Q=H-E M$ assume, for some
+  $C\ge1$ and every form vector $v$,
+  \[
+    Q(v-zp)=Q(v)\quad(z\in\mathbb C),\qquad
+    T(v)\le C(Q(v)+M(v)),\qquad Q(v)\le C(T(v)+M(v)).
+  \]
+  Assume a gap in the form that for some $z$ depending on $v$,
+  $M(v)=M(v-zp)+|z|^2M(p)$ and $M(v-zp)\le C Q(v)$.
+  Write $e_K$ for the infimum of $Q(v)/M(v)$ over nonzero vectors
+  supported in $B_K$. Then $e_K$ is bounded above and below by
+  positive multiples of $T((1-P_K)p)$ for all sufficiently large $K$.
+  In particular $e_K$ has two-sided order $K^{-3}$ both under the
+  nonzero weak cusp hypothesis and for the periodized hydrogenic
+  orbital, in each case assuming the stated form hypotheses.
+\end{theorem}
+\begin{proof}\leanok
+  Write $w=v-zp$ with the gap choice of $z$. Then
+  $T(w)\le C(1+C)Q(v)$. For a box trial $v$, the high modes of $w$
+  contribute exactly $|z|^2T((1-P_K)p)$. Multiply the mass splitting
+  by the tail and use the gap on $M(w)$ to obtain the lower bound.
+  For the upper bound test with $P_Kp$. Its mass tends to $M(p)$,
+  and the shift identity reduces the numerator to the form on the
+  omitted coefficients. Outside the box the mass is bounded by the
+  kinetic energy divided by $2\pi^2 K^2$. Telescope the box sums to
+  identify this kinetic energy with the shell series.
+\end{proof}
+
+% N3 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Leading plane-wave energy error]
+  \label{thm:plane-wave-leading}
+  \lean{QM.Schrodinger.Basis.Ritz.size,
+    QM.Schrodinger.Basis.Ritz.LowerOrder,
+    QM.Schrodinger.Basis.Ritz.split_kinetic,
+    QM.Schrodinger.Basis.Ritz.lost_zero,
+    QM.Schrodinger.Basis.Ritz.estimate,
+    QM.Schrodinger.Basis.Ritz.leading}\leanok
+  \uses{thm:plane-wave-ritz}
+  Under the preceding ground and gap assumptions, suppose
+  $V=Q-T$ vanishes at zero and satisfies, on the form domain,
+  \[
+    |V(u)-V(v)|^2\le L M(u-v)
+    \big(M(u)+T(u)+M(v)+T(v)\big)
+  \]
+  with $L\ge0$. If $T((1-P_K)p)>0$ eventually then
+  \[
+    \lim_{K\to\infty}\frac{e_K}{T((1-P_K)p)}=\frac1{M(p)}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  For any vector $w$ the difference $|V(w)-V(P_Kw)|$ is bounded
+  by $\sqrt{2L/(2\pi^2K^2)}(M(w)+T(w))$. For the residual of a
+  box trial this is $o(1)Q(v)$ uniformly. Dropping $Q(P_Kw)\ge0$
+  leaves the high kinetic contribution, and the gap controls the
+  mass correction as the kinetic tail tends to zero. Apply the same
+  potential estimate to the omitted part of the ground orbital
+  itself for the matching upper bound.
+\end{proof}
+
 \section{Kato's theorem for molecules (Tier 3)}
 % A6 Tier 3. Statements approved by Miguel 2026-11-30 (Theorem thm:kato-regularity approved as a statement; research scale).
 % Source: Fournais, M. and T. Hoffmann-Ostenhof, Sørensen, Commun. Math. Phys. 255 (2005), arXiv math-ph/0312060,

@@ -579,3 +579,131 @@ These are the repository's kinetic units for the model of
   \leanok
   For a strictly positive periodic $H^1$ density $\rho$ of mass $N$, the supremum of $A^{\rm var}_\beta(w)-\langle w,\rho\rangle$ is attained by a potential with zero pairing against one. At a Gibbs density the constrained Helmholtz minimum and the thermal Lieb supremum equal the internal Helmholtz energy of its Gibbs state. A distribution pairs to the same scalar against every normalized pure-state density exactly when it is a multiple of the integral.
 \end{theorem}
+
+% F2 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Interacting density functionals on refining rings}
+\begin{lemma}[Sampling in the centered Fourier box]
+  \label{lem:ring-grid-sampling}
+  \lean{DFT.Continuum.Torus.Grid.snap,
+    DFT.Continuum.Torus.Grid.mode_orthogonal,
+    DFT.Continuum.Torus.Grid.parseval,
+    DFT.Continuum.Torus.Grid.sample_ae,
+    DFT.Continuum.Torus.Grid.sample_sq,
+    DFT.Continuum.Torus.Grid.sample_congr,
+    DFT.Continuum.Torus.Grid.box_exchange}\leanok
+  On the unit circle take $m=2b+1$ sites. Round each particle
+  coordinate down to its cell's left endpoint. On the box
+  $|k_j|\le b$ the map sending a trigonometric polynomial to its
+  piecewise constant grid samples is an $L^2$ isometry. Composed
+  with box projection the map converges strongly to the identity.
+  Exchange symmetry is preserved.
+\end{lemma}
+\begin{proof}\leanok
+  Translation by one cell is unitary. Two different frequencies
+  in the box have different eigenvalues for some coordinate shift,
+  so the sampled characters are orthogonal. Their moduli are one.
+  Hence sampling after box projection is contractive. Each fixed
+  mode converges in $L^2$ by dominated convergence. Approximation
+  by finite Fourier sums gives strong convergence for every $L^2$
+  function. The symmetric box and the mesh commute with permutations.
+\end{proof}
+
+% F2 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Energy bounds and compactness]
+  \label{lem:ring-grid-energy}
+  \lean{DFT.Continuum.Torus.Grid.differences,
+    DFT.Continuum.Torus.Grid.controlled,
+    DFT.Continuum.Torus.Grid.interaction_limit,
+    DFT.Continuum.Torus.Grid.compactness,
+    DFT.Continuum.Torus.Grid.converging,
+    DFT.Continuum.Torus.Grid.state_recovery}\leanok
+  \uses{lem:ring-grid-sampling}
+  Use normalized antisymmetric spinors with $N\ge1$ particles and
+  finitely many spin values, indexed on the grid by the centered
+  Fourier box. Take the nearest-neighbor kinetic symbol
+  $\sum_j4m^2\sin^2(\pi k_j/m)$ and any nonnegative continuous
+  configuration potential $W$, evaluated at the grid sites.
+  Bounded grid energy implies subsequential strong $L^2$ convergence
+  of the interpolants and samples to the same normalized antisymmetric
+  $H^1$ spinor. The limiting energy is at least the continuum energy
+  whenever the grid energies converge. Every continuum spinor is
+  recovered in energy and in $L^2$ by normalizing box projections.
+\end{lemma}
+\begin{proof}\leanok
+  Diagonalize each nearest-neighbor difference on the sampled
+  characters. The continuum symbol is bounded by four times the
+  grid symbol on the centered box, so Rellich compactness applies
+  to the interpolants. The lower bound follows first on any fixed
+  finite set of modes and then by exhaustion. The squared samples
+  converge in $L^1$, which also gives convergence of the marginals.
+  Boundedness and pointwise convergence of the potential samples
+  give convergence of the interaction. For the upper bound normalize
+  the Fourier projections. Their masses tend to one and the discrete
+  symbol is bounded above by the continuum symbol.
+\end{proof}
+
+% F2 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Interacting ring limit at fixed particle number]
+  \label{thm:ring-grid-limit}
+  \lean{DFT.Continuum.Torus.Grid.Potential,
+    DFT.Continuum.Torus.Grid.continuum,
+    DFT.Continuum.Torus.Grid.lattice,
+    DFT.Continuum.Torus.Grid.liminf_bound,
+    DFT.Continuum.Torus.Grid.recovery,
+    DFT.Continuum.Torus.Grid.ring_limit}\leanok
+  \uses{lem:ring-grid-energy}
+  Let $F_b$ be the pure constrained search on these grids, with
+  density the sum of the one-coordinate marginals of the squared
+  samples, extended constantly over each cell. Let $F$ use the
+  periodic $H^1$ domain and the continuum kinetic symbol
+  $\sum_j(2\pi k_j)^2$. Empty searches have value $+\infty$.
+  For $\rho_b\to\rho$ in $L^1$, $F(\rho)\le\liminf_b F_b(\rho_b)$.
+  For every $\rho$ there exist $\rho_b\to\rho$ in $L^1$ with
+  $F_b(\rho_b)\to F(\rho)$. The interaction may couple all particles.
+\end{theorem}
+\begin{proof}\leanok
+  If the lower bound fails, there is a finite energy ceiling
+  strictly between the lower limit and the continuum infimum.
+  Infinitely many meshes admit trials below that ceiling. Extract
+  a limit, which has the prescribed density and energy at most the
+  ceiling, a contradiction. For a finite continuum infimum, pick
+  a near-minimizer for each tolerance and apply state recovery.
+  Choose the tolerances tending to zero slowly enough to cover every
+  sufficiently fine mesh. If the continuum value is infinite,
+  the lower bound suffices for the constant density sequence.
+\end{proof}
+
+% F2 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Completeness of the mesh search]
+  \label{thm:ring-grid-complete}
+  \lean{DFT.Continuum.Torus.Grid.eval_bijective,
+    DFT.Continuum.Torus.Grid.interpolation,
+    DFT.Continuum.Torus.Grid.site_exchange,
+    DFT.Continuum.Torus.Grid.complete}\leanok
+  \uses{lem:ring-grid-sampling}
+  Every complex array on $N$ copies of the $m$-site grid has a
+  unique trigonometric interpolant in the centered box. With spin
+  labels, simultaneous fermionic exchange on the sites implies the
+  same law at all positions. If the piecewise constant spinor has
+  unit norm, the interpolant belongs to the mesh search.
+\end{theorem}
+\begin{proof}\leanok
+  Exact orthogonality makes the site evaluation map injective.
+  Its domain and codomain both have dimension $m^N$. Uniqueness
+  extends site exchange to the interpolation polynomial at every
+  position. The norm identity then gives an admissible spinor.
+\end{proof}
+
+% F2 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{lemma}[Grid normalization]
+  \label{lem:ring-grid-average}
+  \lean{DFT.Continuum.Torus.Grid.average}\leanok
+  \uses{thm:ring-grid-complete}
+  Integrating any real observable of the $N$ cell labels against
+  configuration Haar probability gives its site sum divided by $m^N$.
+\end{lemma}
+\begin{proof}\leanok
+  At each configuration, all $m^N$ translations by tuples of
+  sites visit each cell once. Integrate the resulting finite sum
+  using translation invariance.
+\end{proof}

@@ -126,6 +126,68 @@ pairing is the dot product.
   $F_e(\rho')\ge E(v)-\rho'\cdot v$ is the subgradient inequality.
 \end{proof}
 
+% G13 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Thermal representability for a finite set of observables]
+  \label{thm:scope-thermal}
+  \lean{DFT.Scope.thermal, DFT.Scope.continuous_thermal,
+    DFT.Scope.mem_intrinsicInterior_of_posDef, DFT.Scope.thermal_range,
+    DFT.Scope.thermal_iff_full_rank, DFT.Scope.gibbs_eq_of_thermal_eq,
+    DFT.Scope.thermal_unique, DFT.Scope.thermal_of_gibbs}\leanok
+  \uses{thm:scope-ens-vrep, thm:gibbs-variational}
+  In a finite complex scope with nonzero Hilbert space, fix $\beta>0$.
+  Write $G_\beta(v)=e^{-\beta H(v)}/\operatorname{Tr}e^{-\beta H(v)}$.
+  A vector of expectations belongs to the relative interior of $B_e$
+  if and only if a positive definite density matrix realizes it, and
+  equivalently if and only if it equals $\rho_{G_\beta(v)}$ for some
+  real field $v$. Two fields realizing the same vector yield the same
+  Gibbs state and their Hamiltonians differ by a scalar.
+  No commutation or linear independence of the observables is required.
+  In particular any interacting Gibbs state at positive temperature
+  admits such a representation for any fixed reference Hamiltonian
+  with these observables, even at a different positive temperature.
+\end{theorem}
+\begin{proof}\leanok
+  For a positive definite state $\sigma$ and any state $\tau$,
+  $\sigma+t(\sigma-\tau)$ remains a state for small positive $t$.
+  Taking $\tau$ with relative-interior data puts $\rho_\sigma$ inside
+  a segment from a relative-interior point to an attainable point,
+  hence in the relative interior. This applies to every Gibbs state.
+
+  Conversely, for a relative-interior target $x$, maximize
+  $F_\beta(H(v))-x\cdot v$. By the Gibbs variational principle this is
+  the minimum over all states $\sigma$ of
+  \[
+    \operatorname{Tr}(\sigma H_0)-\beta^{-1}S(\sigma)
+       +(\rho_\sigma-x)\cdot v.
+  \]
+  Compactness, continuity of entropy and the segment extension property
+  give a maximizer by the same dual attainment lemma as in
+  Theorem~\ref{thm:scope-ens-vrep}. Write $u=\rho_{G_\beta(v)}-x$.
+  Comparing $v$ with $v+tu$ using the Gibbs state at $v+tu$ gives
+  $(\rho_{G_\beta(v+tu)}-x)\cdot u\le0$ for $t>0$. Continuity gives
+  $\|u\|^2\le0$. Equal densities give equality in the two variational
+  inequalities, so the Gibbs states agree. Taking their logarithms
+  leaves only the scalar normalization term.
+\end{proof}
+
+% G15 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{corollary}[Cooling at fixed data with sources alone]
+  \label{thm:scope-thermal-scaling}
+  \lean{DFT.Scope.thermal_scaling}\leanok
+  \uses{thm:scope-thermal}
+  For $H_0=0$ and relative-interior data there exists a field $v$
+  such that at each $\beta>0$ the field $v/\beta$ gives the same
+  Gibbs state as $v$ at $\beta=1$ and realizes those data. Every
+  other representing Hamiltonian differs from $H(v)/\beta$ by a
+  scalar. In particular all excitation energy differences scale as
+  $1/\beta$. This applies to the zero-hopping two-site example.
+\end{corollary}
+\begin{proof}\leanok
+  Choose a representing field at $\beta=1$. Linearity gives
+  $\beta H(v/\beta)=H(v)$. The Gibbs state is unchanged and
+  Theorem~\ref{thm:scope-thermal} gives uniqueness up to a scalar.
+\end{proof}
+
 \begin{theorem}[Lattice DFT as a scope]\label{thm:scope-instance-lattice}
   \uses{thm:scope-ranges, thm:scope-functionals, thm:lieb_duality}
   \lean{DFT.Lattice.KohnSham.latticeScope, DFT.Lattice.KohnSham.latticeScope_ham, DFT.Lattice.KohnSham.latticeScope_E, DFT.Lattice.KohnSham.latticeScope_Bp, DFT.Lattice.KohnSham.latticeScope_Be,
@@ -240,6 +302,133 @@ pairing is the dot product.
   $X=U\sqrt{\Lambda}V^*$ gives both prescribed marginals. Its squared norm
   is $\operatorname{tr}\Gamma=1$. The system marginal preserves all system
   observables and the energy, so the two searches have the same values on each fibre.
+\end{proof}
+
+% D16 approved by Miguel on 2026-12-14.
+\begin{theorem}[Gross--Oliveira--Kohn ensemble minimum]
+  \label{thm:gok-ensemble-minimum}
+  \lean{QM.Finite.Ensemble.Weights, QM.Finite.Ensemble.state, QM.Finite.Ensemble.is_state,
+    QM.Finite.Ensemble.energy, QM.Finite.Ensemble.Fits, QM.Finite.Ensemble.minimum,
+    QM.Finite.Ensemble.equality_iff}
+  \leanok
+  Let $H$ be a Hermitian matrix of dimension $d$ with orthonormal
+  eigenbasis $u_1,\ldots,u_d$ and energies $E_1\le\cdots\le E_d$.
+  Fix $w_1\ge\cdots\ge w_d\ge0$ with $\sum_i w_i=1$.
+  For each orthonormal basis $\phi$ put
+  $\Gamma_\phi=\sum_i w_i|\phi_i\rangle\langle\phi_i|$.
+  Then
+  \[
+    \min_\phi\operatorname{Tr}(\Gamma_\phi H)=\sum_i w_i E_i .
+  \]
+  The basis $u$ attains the minimum. A trial basis attains it exactly
+  when, at every $k<d$ with $w_k>w_{k+1}$, the span of its first $k$
+  vectors contains every eigenspace below $E_k$ and is orthogonal to
+  every eigenspace above $E_k$. Equivalently, the squared overlaps
+  $\sum_{i\le k}|\langle u_j,\phi_i\rangle|^2$ equal one for $E_j<E_k$
+  and zero for $E_j>E_k$. There is no separate condition at a tie in
+  the weights.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Put $P_{ij}=|\langle u_j,\phi_i\rangle|^2$. Both row and column sums
+  are one. For each $k$ put $b_j=\sum_{i\le k}P_{ij}$ and let $a_j$
+  be one for $j\le k$ and zero otherwise. Then $0\le b_j\le1$ and
+  $\sum_j b_j=\sum_j a_j=k$. The excess energy of the first $k$ vectors is
+  \[
+    S_k=\sum_{i\le k}\left(\sum_j P_{ij}E_j-E_i\right)
+       =\sum_j(b_j-a_j)(E_j-E_k).
+  \]
+  Each summand is nonnegative, and vanishes precisely under the stated
+  overlap condition for $j$. Since $S_d=0$, summation by parts gives
+  \[
+    \operatorname{Tr}(\Gamma_\phi H)-\sum_i w_iE_i
+       =\sum_{k<d}(w_k-w_{k+1})S_k.
+  \]
+  Only strict drops require $S_k=0$ for equality. Taking $\phi=u$
+  gives equality at every cutoff.
+\end{proof}
+
+\begin{corollary}[Two ensemble weights]
+  \label{cor:gok-two-weights}
+  \uses{thm:gok-ensemble-minimum}
+  \lean{QM.Finite.Ensemble.twoWeights, QM.Finite.Ensemble.two_weight_minimum}
+  \leanok
+  For $d\ge2$ and $0\le p\le 1/2$, the weights $(1-p,p,0,\ldots,0)$
+  give the minimum $E_1+p(E_2-E_1)$. The equality criterion above
+  applies also when the second energy is degenerate.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  The weights are decreasing for $0\le p\le 1/2$. Substitution gives
+  $(1-p)E_1+pE_2=E_1+p(E_2-E_1)$.
+\end{proof}
+
+% D17 approved by Miguel on 2026-12-15.
+\begin{theorem}[Density minimization at fixed weights]
+  \label{thm:weighted-density-minimum}
+  \uses{thm:scope-weighted-purification, thm:gok-ensemble-minimum}
+  \lean{DFT.Scope.fixedSpectrum, DFT.Scope.compact_spectrum, DFT.Scope.compact_hull,
+    DFT.Scope.search, DFT.Scope.search_fixed, DFT.Scope.search_attained,
+    DFT.Scope.search_empty, DFT.Scope.cost, DFT.Scope.fixed_minimum,
+    DFT.Scope.relaxed_minimum, DFT.Scope.supports_matrix_iff}\leanok
+  In a finite complex scope fix a density matrix $\nu$ with decreasing
+  eigenvalues $w_1,\ldots,w_d$, including multiplicities and zeros.
+  Let $K_w$ be the set of density matrices with the same characteristic
+  polynomial as $\nu$. For $K=K_w$ or $K=\operatorname{conv} K_w$ put
+  \[
+    F_K(\rho)=\inf_{\Gamma\in K,\ \rho_\Gamma=\rho}
+       \operatorname{Tr}(\Gamma H_0).
+  \]
+  Every nonempty fibre attains its infimum. Empty fibres have value
+  $+\infty$. For every potential $v$, writing the eigenvalues of
+  $H(v)$ in increasing order with multiplicity, we have
+  \[
+    \min_\rho\{F_K(\rho)+v\cdot\rho\}
+      =\sum_i w_i E_i(v).
+  \]
+  The minimizing densities are exactly the densities of minimizing
+  matrices in $K$ for $\operatorname{Tr}(\Gamma H(v))$.
+\end{theorem}
+\begin{proof}\leanok
+  Purification realizes $K_w$ as the continuous image of a closed
+  subset of the unit sphere. Both $K_w$ and its convex hull are
+  compact in finite dimension. On each nonempty fibre the internal
+  energy therefore has a minimum, and the potential energy is constant.
+  Minimizing first on fibres and then over densities gives the same
+  minimum as minimizing over $K$, with the stated correspondence of
+  minimizers. Diagonalization identifies $K_w$ with the trial matrices
+  of Theorem~\ref{thm:gok-ensemble-minimum}. Its lower bound extends
+  by linearity to the convex hull, which retains the minimizing matrix.
+\end{proof}
+
+\begin{theorem}[Supporting potentials and convexification]
+  \label{thm:weighted-density-support}
+  \uses{thm:weighted-density-minimum}
+  \lean{DFT.Scope.Supports, DFT.Scope.relaxed_le, DFT.Scope.supports_iff,
+    DFT.Scope.exists_support}\leanok
+  Write $F_w=F_{K_w}$ and $\bar F_w=F_{\operatorname{conv} K_w}$.
+  Say that $v$ supports a density for a functional if the density
+  minimizes that functional plus $v\cdot\rho$.
+  Then $\bar F_w\le F_w$. A potential supports $\rho$ for $F_w$
+  exactly when it supports $\rho$ for $\bar F_w$ and the two values
+  agree there. Every density in the relative interior of the relaxed
+  density set has a supporting potential for $\bar F_w$.
+\end{theorem}
+\begin{proof}\leanok
+  Inclusion of the trial sets gives the inequality. The common minimum
+  at each potential then gives the equivalence. For relative-interior
+  $\rho$, maximize over $v$ the minimum over the relaxed trial set of
+  $\operatorname{Tr}(\Gamma H_0)+(\rho_\Gamma-\rho)\cdot v$.
+  The maximum exists by compactness and the ability to extend a segment
+  from any feasible density slightly past $\rho$.
+  If the maximum were below the fibre minimum, separate the point
+  at $\rho$ with this lower energy from the compact convex image of
+  $\Gamma\mapsto(\rho_\Gamma,\operatorname{Tr}(\Gamma H_0))$.
+  Comparison with the minimizing point on that fibre forces a positive
+  energy coefficient. Dividing by it produces a field with larger
+  minimum, a contradiction.
 \end{proof}
 
 \begin{theorem}[Bloch sphere and ball]\label{thm:scope-examples}

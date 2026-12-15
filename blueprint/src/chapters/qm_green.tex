@@ -1794,3 +1794,158 @@ of $1/R_j$ vanishes and the derivative of $\Delta_j/R_j$ is
 $1/\omega_j$. Differentiating the finite sums and dividing by $Z_i(0)$
 gives the stated matrix. The linearized fixed-point equation is $Ld=d$.
 \end{proof}
+
+% G5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{A one-loop vertex for transverse metallic bands}
+
+\begin{theorem}[Interband triangle with a local Einstein coupling]
+  \label{thm:migdal-bands}
+  \lean{QM.Green.Migdal.lorentz,
+    QM.Green.Migdal.band,
+    QM.Green.Migdal.bulk,
+    QM.Green.Migdal.Axis,
+    QM.Green.Migdal.energy,
+    QM.Green.Migdal.line,
+    QM.Green.Migdal.triangle,
+    QM.Green.Migdal.one_line,
+    QM.Green.Migdal.factorization,
+    QM.Green.Migdal.uniform,
+    QM.Green.Migdal.band_limit}\leanok
+  Measure energies in units of the Fermi energy $E$ (half bandwidth).
+  At half filling take two orbitals with dispersions $\xi_x(k)=e(k_x)$,
+  $\xi_y(k)=e(k_y)$ and a momentum-independent phonon vertex $g$
+  interchanging the orbitals. In each direction use a uniform mesh
+  of paired energies $\pm j/N$, $1\le j\le N$. Momentum translations
+  act by permutations. With $G(a,e)=(ia-e)^{-1}$ and nonzero real
+  imaginary-frequency labels $a,b$, the normalized two-line sum
+  for any translated meshes factors as $-A_N(a)A_N(b)$, where
+  \[
+    A_N(a)=\frac1N\sum_{j=1}^N\frac{a}{a^2+(j/N)^2}.
+  \]
+  One has $|A_N(a)|\le\pi/2$ uniformly, and $A_N(a)\to\arctan(1/a)$.
+\end{theorem}
+\begin{proof}\leanok
+  Opposite energies cancel the real parts and leave the imaginary
+  Lorentzian. Translations permute each sum independently. The positive
+  Lorentzian is decreasing on the positive half band, so its right
+  endpoint mean is bounded by the integral. The primitive is an
+  arctangent. Apply the right endpoint rule and oddness in frequency.
+\end{proof}
+
+% G5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Oscillator number cutoff]
+  \label{thm:migdal-oscillator}
+  \lean{QM.Green.Migdal.partition,
+    QM.Green.Migdal.strength,
+    QM.Green.Migdal.attenuation,
+    QM.Green.Migdal.edge,
+    QM.Green.Migdal.attenuation_bounds,
+    QM.Green.Migdal.attenuation_limit}\leanok
+  At fixed $r=\beta\Omega>0$ put $q=e^{-r}$. For a phonon of frequency
+  $\Omega$ truncated to levels $0,\ldots,L$, the relative weight of
+  the two displacement poles in the free Lehmann sum is
+  \[
+  c_L=\frac{\sum_{j=0}^{L-1}(j+1)(q^j-q^{j+1})}{\sum_{j=0}^Lq^j}
+  =1-\frac{(L+1)q^L}{\sum_{j=0}^Lq^j}.
+  \]
+  It belongs to $[0,1]$ and tends to one.
+\end{theorem}
+\begin{proof}\leanok
+  Telescope the adjacent differences. The partition function is at
+  least one and the numerator of the boundary correction decays
+  geometrically times a linear factor.
+\end{proof}
+
+% G5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Linear suppression of the first vertex correction]
+  \label{thm:migdal-vertex}
+  \lean{QM.Green.Migdal.phonon,
+    QM.Green.Migdal.summand,
+    QM.Green.Migdal.vertex,
+    QM.Green.Migdal.limitVertex,
+    QM.Green.Migdal.slope,
+    QM.Green.Migdal.phonon_sum,
+    QM.Green.Migdal.absolute,
+    QM.Green.Migdal.finite_vertex,
+    QM.Green.Migdal.uniform_vertex,
+    QM.Green.Migdal.remove_cutoffs,
+    QM.Green.Migdal.limit_bound,
+    QM.Green.Migdal.static_limit,
+    QM.Green.Migdal.slope_pos}\leanok
+  \uses{thm:migdal-bands, thm:migdal-oscillator}
+  Set $\epsilon=\Omega/E>0$, $\lambda=2g^2/(\Omega E)$,
+  $D_m=r^2/(r^2+(2\pi m)^2)$ and $a_j=\epsilon(2j+1)\pi/r$.
+  For incoming and outgoing fermionic labels $s,t\in\mathbb Z$
+  consider the relative one-loop vertex in the convention
+  \[
+    P_{N,L}=\frac{\lambda\epsilon}r c_L
+      \sum_{m\in\mathbb Z}D_m A_N(a_{s-m})A_N(a_{t-m}).
+  \]
+  For the full series and every finite frequency subset,
+  $|P_{N,L}|\le|\lambda|\epsilon(\pi/2)^2\sum_m D_m/r$
+  uniformly in $s,t$, mesh and oscillator cutoff. The joint limit
+  as $N,L\to\infty$ has $c_L$ replaced by one and both $A_N$
+  replaced by $\arctan(1/a)$. At $s=t$, the ratio of this limit
+  to $\epsilon$ tends as $\epsilon\downarrow0$ to
+  $\lambda(\pi/2)^2\sum_m D_m/r$.
+\end{theorem}
+\begin{proof}\leanok
+  Compare the phonon weights away from zero with a multiple of
+  $m^{-2}$. The uniform bound on the two electronic factors gives
+  a summable majorant independent of both external labels and the
+  cutoffs. Pass to the limit termwise. At zero transfer the two
+  arctangents coincide, and their square tends to $(\pi/2)^2$
+  for every internal label.
+\end{proof}
+
+% G5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[Normalization by the bare vertex]
+  \label{thm:migdal-normalization}
+  \lean{QM.Green.Migdal.poles,
+    QM.Green.Migdal.displacement,
+    QM.Green.Migdal.displacement_eq,
+    QM.Green.Migdal.normalization}\leanok
+  \uses{thm:migdal-bands, thm:migdal-oscillator, thm:migdal-vertex}
+  In units $E=1$ let $T=\epsilon/r$ and $\nu_m=2\pi m T$.
+  For the truncated oscillator define the free displacement line by
+  summing its adjacent transitions with weights
+  $(j+1)(q^j-q^{j+1})/\sum_{i=0}^Lq^i$, $0\le j<L$,
+  each multiplying
+  $(\epsilon-i\nu_m)^{-1}+(\epsilon+i\nu_m)^{-1}$.
+  In the first relative vertex, $-Tg^2$ times this line times
+  the two-line momentum average equals the $m$-th contribution
+  to $P_{N,L}$ with $\lambda=2g^2/\epsilon$.
+\end{theorem}
+\begin{proof}\leanok
+  Combine the two poles into $2\epsilon/(\epsilon^2+\nu_m^2)$
+  and factor out the finite oscillator weight. Substitute the
+  electronic sum and cancel the factors of $\epsilon$.
+\end{proof}
+
+% G5 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\begin{theorem}[An exceptional forward vertex]
+  \label{thm:migdal-forward}
+  \lean{QM.Green.Migdal.parallel,
+    QM.Green.Migdal.jump,
+    QM.Green.Migdal.forward,
+    QM.Green.Migdal.forwardBulk,
+    QM.Green.Migdal.forward_term,
+    QM.Green.Migdal.forward_cutoffs,
+    QM.Green.Migdal.forward_limit}\leanok
+  \uses{thm:migdal-bands, thm:migdal-oscillator, thm:migdal-vertex}
+  Keep the same Einstein phonon and flat density of states but use
+  an intraband vertex with zero momentum transfer. For the two
+  external fermionic labels $0,-1$, the dimensionless electron
+  factor is the mean of $G(a_{-m},e)G(a_{-1-m},e)$ over the
+  \emph{same} energy mesh. The relative correction with prefactor
+  $-\lambda\epsilon c_L/r$ and phonon weights $D_m$ converges
+  jointly on removing both cutoffs. The result tends to
+  $-\lambda/2$ as $\epsilon\downarrow0$.
+\end{theorem}
+\begin{proof}\leanok
+  Subtract the two resolvents at the same energy and divide by
+  their frequency difference. This cancels the prefactor $\epsilon$.
+  Dominated convergence applies to the difference of the two band
+  means. At $m=0$ the arctangents tend to opposite endpoints, giving
+  a jump of $\pi$. At every other label they tend to the same endpoint.
+\end{proof}
