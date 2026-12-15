@@ -1138,7 +1138,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-632 modules, 125154 lines.
+653 modules, 127653 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1456,6 +1456,32 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Line.GroundState.UCP.LogEst` | 354 | The logarithmic estimate for nonnegative ground states |
 | `DFT.Continuum.Line.GroundState.UCP.Translate` | 169 | Translations of weakly differentiable functions |
 | `DFT.Continuum.Line.GroundState.UCP.ZeroSet` | 570 | The zero set of a nonnegative ground state is translation invariant |
+
+### `DFT/Continuum/ThomasFermi/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.ThomasFermi.Atoms` | 101 | Dissociation into neutral atoms |
+| `DFT.Continuum.ThomasFermi.Ball` | 128 | Large balls as tests for the screened charge |
+| `DFT.Continuum.ThomasFermi.Charge` | 142 | Screening at zero chemical potential |
+| `DFT.Continuum.ThomasFermi.Comparison` | 133 | Comparison for screened molecular potentials |
+| `DFT.Continuum.ThomasFermi.Direct` | 123 | Finite Coulomb energy and convexity |
+| `DFT.Continuum.ThomasFermi.Energy` | 118 | The Thomas–Fermi functional |
+| `DFT.Continuum.ThomasFermi.Equilibrium` | 77 | Monotonicity at neutrality |
+| `DFT.Continuum.ThomasFermi.Fatou` | 104 | Lower semicontinuity under almost everywhere convergence |
+| `DFT.Continuum.ThomasFermi.Gradient` | 144 | Supporting field of the Thomas–Fermi functional |
+| `DFT.Continuum.ThomasFermi.Kinetic` | 91 | Quantitative convexity of the Thomas–Fermi kinetic energy |
+| `DFT.Continuum.ThomasFermi.Minimum` | 131 | Existence and uniqueness of the relaxed Thomas–Fermi density |
+| `DFT.Continuum.ThomasFermi.MinimumPrinciple` | 75 | A minimum principle by antipodal averaging |
+| `DFT.Continuum.ThomasFermi.Neutral` | 130 | Neutrality and the chemical potential |
+| `DFT.Continuum.ThomasFermi.Potential` | 127 | Control of nuclear attraction |
+| `DFT.Continuum.ThomasFermi.Screening` | 145 | Continuity and decay of the Thomas–Fermi Coulomb field |
+| `DFT.Continuum.ThomasFermi.Shell` | 120 | Shell averages of Coulomb fields |
+| `DFT.Continuum.ThomasFermi.SmallAtom` | 115 | Strict positivity by comparison with small neutral atoms |
+| `DFT.Continuum.ThomasFermi.Splitting` | 116 | Splitting the neutral Thomas–Fermi energy |
+| `DFT.Continuum.ThomasFermi.Stationary` | 175 | Chemical potential and complementary slackness |
+| `DFT.Continuum.ThomasFermi.Teller` | 129 | Teller's theorem for two arbitrary groups of nuclei |
+| `DFT.Continuum.ThomasFermi.Variation` | 75 | Admissible variations and positivity of the Coulomb form |
 
 ### `DFT/Continuum/Torus/Grid/`
 
@@ -2077,4 +2103,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 
-Total: 286238 lines of Lean.
+Total: 288737 lines of Lean.
