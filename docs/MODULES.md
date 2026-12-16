@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-1084 modules, 176786 lines.
+1133 modules, 180800 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2638,6 +2638,33 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Memory.Static` | 75 | Intensity error of a static fit to the asymmetric dimer |
 | `DFT.Lattice.Bridge.Memory.Uniqueness` | 60 | Uniqueness and causality of a driven oscillator |
 
+### `DFT/Lattice/Bridge/Mixing/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Mixing.Accuracy` | 85 | Error estimates for the damped density update |
+| `DFT.Lattice.Bridge.Mixing.Affine` | 74 | An affine recurrence with asymptotically constant coefficients |
+| `DFT.Lattice.Bridge.Mixing.Amplitude` | 76 | Global convergence of the absolute density imbalance |
+| `DFT.Lattice.Bridge.Mixing.Controls` | 93 | Quadratic regularization and thermal stabilization |
+| `DFT.Lattice.Bridge.Mixing.Cooling` | 88 | Cooling cannot remove the supercritical cycle at full mixing |
+| `DFT.Lattice.Bridge.Mixing.Cycle` | 63 | Locating the oscillation amplitude |
+| `DFT.Lattice.Bridge.Mixing.Dimer` | 93 | The Hartree density map for two opposite spins |
+| `DFT.Lattice.Bridge.Mixing.Distance` | 69 | Distance to the selected amplitude |
+| `DFT.Lattice.Bridge.Mixing.Excess` | 52 | An energy test cannot detect this density cycle |
+| `DFT.Lattice.Bridge.Mixing.Filling` | 80 | Canonical and grand canonical spin populations |
+| `DFT.Lattice.Bridge.Mixing.Inverse` | 93 | Ground-state inversion on two sites |
+| `DFT.Lattice.Bridge.Mixing.Kinetic` | 85 | Kinetic constrained search and the restricted Hartree energy |
+| `DFT.Lattice.Bridge.Mixing.Law` | 89 | An odd damped density update |
+| `DFT.Lattice.Bridge.Mixing.Levels` | 83 | The two eigenprojections of the biased dimer |
+| `DFT.Lattice.Bridge.Mixing.Orbit` | 92 | Density trajectories and their even and odd subsequences |
+| `DFT.Lattice.Bridge.Mixing.Population` | 81 | Level population differences and their divided values |
+| `DFT.Lattice.Bridge.Mixing.Reciprocal` | 67 | An exact recurrence at full mixing |
+| `DFT.Lattice.Bridge.Mixing.Rounding` | 78 | Closing the hopping gap |
+| `DFT.Lattice.Bridge.Mixing.Schedule` | 95 | Cooling and removing regularization during iteration |
+| `DFT.Lattice.Bridge.Mixing.Spin` | 48 | Spin of a minimizing determinant and the restricted charge cycle |
+| `DFT.Lattice.Bridge.Mixing.Stable` | 67 | The entire stable side, including critical coupling |
+| `DFT.Lattice.Bridge.Mixing.Threshold` | 90 | Sharp mixing thresholds and the spurious density cycle |
+
 ### `DFT/Lattice/Bridge/Natural/`
 
 | Module | Lines | Content |
@@ -2732,6 +2759,43 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Spinor.Sharp` | 70 | Sharpness already on one bond with a single column |
 | `DFT.Lattice.Bridge.Spinor.Support` | 79 | Local spin support of a ground ensemble |
 | `DFT.Lattice.Bridge.Spinor.Transport` | 48 | Transport of local spin-density square roots |
+
+### `DFT/Lattice/Bridge/SquareCooling/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.SquareCooling.Approach` | 67 | Approaching the endpoints while suppressing the second ground level |
+| `DFT.Lattice.Bridge.SquareCooling.Center` | 94 | Selection of the central potential |
+| `DFT.Lattice.Bridge.SquareCooling.Crossover` | 66 | Approaching an endpoint on the thermal scale |
+| `DFT.Lattice.Bridge.SquareCooling.Endpoint` | 142 | Real and complex ground densities at the square crossing |
+| `DFT.Lattice.Bridge.SquareCooling.Error` | 80 | An exponentially small error in the visible density coordinate |
+| `DFT.Lattice.Bridge.SquareCooling.Fit` | 66 | The mean-zero field at the exact square density |
+| `DFT.Lattice.Bridge.SquareCooling.Gibbs` | 73 | Canonical density for two field coordinates on the square |
+| `DFT.Lattice.Bridge.SquareCooling.Ground` | 87 | Closed interval of potentials for a common ground vector |
+| `DFT.Lattice.Bridge.SquareCooling.Leading` | 82 | Leading thermal correction to the selected square potential |
+| `DFT.Lattice.Bridge.SquareCooling.Modes` | 96 | A real eigenbasis for two independent biases on the square |
+| `DFT.Lattice.Bridge.SquareCooling.Paths` | 100 | Fixed fields and variable density targets on the square |
+| `DFT.Lattice.Bridge.SquareCooling.Profile` | 63 | Site charges of the six thermal modes |
+| `DFT.Lattice.Bridge.SquareCooling.Saturation` | 88 | Saturation at large visible bias |
+| `DFT.Lattice.Bridge.SquareCooling.Scaled` | 90 | Thermal weights relative to the visible ground level |
+| `DFT.Lattice.Bridge.SquareCooling.Segment` | 59 | No other centered site potential supports the square density |
+| `DFT.Lattice.Bridge.SquareCooling.Signal` | 112 | The hidden thermal signal near a square crossing |
+
+### `DFT/Lattice/Bridge/ThermalDimer/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.ThermalDimer.Charge` | 88 | Scalar shifts in the two thermal ensembles |
+| `DFT.Lattice.Bridge.ThermalDimer.Conditioning` | 81 | Stability of the inverse at unit filling |
+| `DFT.Lattice.Bridge.ThermalDimer.Divergence` | 70 | Saturation of the dimer populations |
+| `DFT.Lattice.Bridge.ThermalDimer.Freezing` | 74 | Freezing of the particle-number response |
+| `DFT.Lattice.Bridge.ThermalDimer.Joint` | 91 | Simultaneous stability at all fillings |
+| `DFT.Lattice.Bridge.ThermalDimer.Odds` | 77 | Inverting two Fermi occupations |
+| `DFT.Lattice.Bridge.ThermalDimer.Range` | 66 | Thermal representability on the dimer |
+| `DFT.Lattice.Bridge.ThermalDimer.Reconstruction` | 98 | Reconstructing the scalar and bias from both site occupations |
+| `DFT.Lattice.Bridge.ThermalDimer.Scalar` | 96 | A single scalar equation for arbitrary dimer data |
+| `DFT.Lattice.Bridge.ThermalDimer.Susceptibility` | 100 | Static charge and bias response on the dimer |
+| `DFT.Lattice.Bridge.ThermalDimer.Window` | 67 | The minimum Fermi slope in a spectral window |
 
 ### `DFT/Lattice/Degeneracy/`
 
@@ -2960,4 +3024,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 359037 lines of Lean.
+Total: 363051 lines of Lean.

@@ -166,7 +166,7 @@ theorem biased_ne_uniform :
 /-- The square Hamiltonian in the full configuration space. -/
 def squareInternal : Mat := fun s t => (H0sq (e.symm s) (e.symm t) : ℂ)
 
-private lemma square_hermitian : squareInternal.IsHermitian := by
+lemma square_hermitian : squareInternal.IsHermitian := by
   ext s t
   simp only [conjTranspose_apply, squareInternal, Complex.star_def, Complex.conj_ofReal,
     H0sq_isSymm.apply (e.symm s) (e.symm t)]
@@ -183,7 +183,7 @@ private lemma square_entry (v : Fin 4 → ℝ) (i j : Fin 6) :
     show ∀ k j, occF k (e j) = occ4 k j from fun k j => (occ4_eq_occF k j).symm]
   split <;> simp_all
 
-private abbrev Basis6 := OrthonormalBasis (Fin 6) ℝ (EuclideanSpace ℝ (Fin 6))
+abbrev Basis6 := OrthonormalBasis (Fin 6) ℝ (EuclideanSpace ℝ (Fin 6))
 
 private lemma unit_sq (b : Basis6) (j : Fin 6) :
     (b j).ofLp ⬝ᵥ (b j).ofLp = 1 := by
@@ -191,7 +191,7 @@ private lemma unit_sq (b : Basis6) (j : Fin 6) :
   rw [b.orthonormal.1, one_pow] at h
   simpa [dotProduct, sq] using h.symm
 
-private def pop (u : Fin 6 → ℝ) (i : Fin 4) := ∑ k, u k * u k * occ4 i k
+def pop (u : Fin 6 → ℝ) (i : Fin 4) := ∑ k, u k * u k * occ4 i k
 
 private lemma pop_bounds (b : Basis6) (j : Fin 6) (i : Fin 4) :
     pop (b j).ofLp i ∈ Set.Icc (0 : ℝ) 1 := by
@@ -208,7 +208,7 @@ private lemma pop_bounds (b : Basis6) (j : Fin 6) (i : Fin 4) :
     intro k _
     rcases h k with hk | hk <;> rw [hk] <;> nlinarith
 
-private lemma thermal_weights (v : Fin 4 → ℝ) (β : ℝ) (b : Basis6) (E : Fin 6 → ℝ)
+lemma thermal_weights (v : Fin 4 → ℝ) (β : ℝ) (b : Basis6) (E : Fin 6 → ℝ)
     (hb : ∀ j, hamN H0sq occ4 v *ᵥ (b j).ofLp = E j • (b j).ofLp) :
     ∃ p : Fin 6 → ℝ, (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧
       (∀ j k, p j = Real.exp (-β * (E j - E k)) * p k) ∧
