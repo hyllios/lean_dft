@@ -944,6 +944,25 @@ $v$-representability (Theorem~\ref{thm:scope-ens-vrep}). No assumption on the oc
   are strictly positive and reproduce $\rho$.
 \end{proof}
 
+\begin{theorem}[A bound on the spread of a supporting field]
+  \label{thm:field-spread}
+  \lean{DFT.Lattice.KohnSham.field_spread_bound}\leanok
+  Let $H_0$ be real symmetric on the $N$-particle configurations,
+  $H_{0,CC}\le B$, $\sum_k\rho_k=N$, and
+  $\delta\le\rho_k\le1-\delta$ with $\delta\ge0$.
+  For every field $v$ and every two sites $i,j$,
+  \[
+    E(v)-v\cdot\rho\le B-\delta(v_i-v_j).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  \uses{lem:hypersimplex_mixture}
+  The density $\rho-\delta e_i+\delta e_j$ stays in the hypersimplex.
+  Average the variational bound from each configuration against a mixture
+  with this density. The internal part is at most $B$ and the potential
+  part is $v\cdot\rho-\delta(v_i-v_j)$.
+\end{proof}
+
 \begin{theorem}[Existence of Kohn--Sham potentials, textbook form]
   \label{thm:ks_potential_exists_interior}
   \lean{DFT.Lattice.KohnSham.v_representable_interior, DFT.Lattice.KohnSham.ks_potential_exists_interior}
@@ -1456,4 +1475,1956 @@ the regularisation parameter.
   $w_1=w_2$ and $w_3=w_4$. The zero-sum condition gives $w_3=-w_1$.
   Conversely, every field on this line annihilates the ground vector.
   The second potential minus the first corresponds to $t=1/2$.
+\end{proof}
+
+\section{Weight dependence in the singlet dimer}
+
+\begin{theorem}[ED2. Exact ensemble Kohn--Sham inverse]
+  \label{thm:gok-reference}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.eigen,
+    DFT.Lattice.Bridge.Ensemble.Dimer.ref_minimum,
+    DFT.Lattice.Bridge.Ensemble.Dimer.ref_density,
+    DFT.Lattice.Bridge.Ensemble.Dimer.represents_iff,
+    DFT.Lattice.Bridge.Ensemble.Dimer.inverse_iff,
+    DFT.Lattice.Bridge.Ensemble.Dimer.kinetic_minimum,
+    DFT.Lattice.Bridge.Ensemble.Dimer.endpoint_limits,
+    DFT.Lattice.Bridge.Ensemble.Dimer.flat}
+  \leanok
+  Use the singlet basis of the asymmetric dimer and write
+  $D=\operatorname{diag}(1,0,-1)$, $x=(n_L-n_R)/2$.
+  For the noninteracting Hamiltonian with nearest off-diagonal
+  entries $-1$ and diagonal $vD$, put
+  $g=\sqrt{v^2+2}$, $c=1-p-2q$ for ordered weights
+  $(1-p-q,p,q)$. The energies are $-g,0,g$.
+  Every minimizing frame gives $x=-cv/g$.
+  For $c>0$ the finite-potential range is $(-c,c)$ with
+  unique inverse and internal energy
+  \[
+    v_s=-\sqrt{2}\,x/\sqrt{c^2-x^2},\qquad
+    T_s=-\sqrt{2}\sqrt{c^2-x^2}.
+  \]
+  The limits as $v\to\pm\infty$ are $\mp c$.
+  When $c=0$ all three weights are equal and every field
+  represents the same imbalance zero.
+\end{theorem}
+\begin{proof}\leanok
+  The three orthonormal eigenvectors are
+  $(g-v,2,g+v)/(2g)$, $(1,v,-1)/g$ and
+  $(g+v,-2,g-v)/(2g)$. The ordered energy sum is $-cg$.
+  The affine energy of a minimizing trial frame touches this
+  curve from above. Its slope is therefore $-cv/g$.
+  Since $g>|v|$, only the open interval occurs for $c>0$.
+  Solving for $v$ gives the stated inverse. Subtract $vx$ from
+  the minimum to obtain the kinetic energy. The minimizing frame
+  realizes the constrained lower bound. Finally divide numerator
+  and denominator of $v/g$ by $|v|$ at either infinity and use
+  the weight ordering to characterize $c=0$.
+\end{proof}
+
+
+\begin{theorem}[ED3. Fixed searches at the asymmetric benchmark]
+  \label{thm:gok-search}
+  \lean{DFT.Scope.fixedSpectrum_eq_range, DFT.Scope.weights_realization,
+    DFT.Lattice.Bridge.Ensemble.Dimer.rotated_density,
+    DFT.Lattice.Bridge.Ensemble.Dimer.rotated_energy,
+    DFT.Lattice.Bridge.Ensemble.Dimer.compensate,
+    DFT.Lattice.Bridge.Ensemble.Dimer.attainment,
+    DFT.Lattice.Bridge.Ensemble.Dimer.certificate,
+    DFT.Lattice.Bridge.Ensemble.Dimer.squeeze,
+    DFT.Lattice.Bridge.Ensemble.Dimer.interacting_fixed,
+    DFT.Lattice.Bridge.Ensemble.Dimer.free_fixed,
+    DFT.Lattice.Bridge.Ensemble.Dimer.correction}
+  \leanok
+  For $0<q<p<1-p-q$ put
+  \[
+    x=(1-p-q)\frac{3}{14}+p\frac12-q\frac57.
+  \]
+  The benchmark singlet Hamiltonian with diagonal $(1/2,0,2)$
+  represents $x$, and $|x|<c$. Hold this $x$ fixed as the
+  weights vary. Both exact fixed-spectrum searches are finite
+  nearby and differentiable along the weight axes at $(p,q)$.
+  With $F$ the interacting search, $T_s$ the noninteracting one
+  and $g_s=g(v_s)$, one has
+  \[
+     \partial_p(F-T_s)=2-g_s,\qquad
+     \partial_q(F-T_s)=7/2-2g_s .
+  \]
+  The benchmark bias may be included in the internal Hamiltonian
+  since its contribution at fixed density is constant in the
+  weights. In the fixed-spectrum search one may equivalently
+  range over all frames carrying the prescribed ordered weights.
+\end{theorem}
+\begin{proof}\leanok
+  Diagonalize a fixed-spectrum trial state and order its
+  eigenvalues to recover the frame description. Conversely a
+  weighted frame has this spectrum by a unitary change of basis.
+  Compactness gives attainment on any nonempty density fibre.
+
+  The three benchmark imbalances are $3/14,1/2,-5/7$.
+  Write $s=1-2p-q$. Then $c=s+(p-q)$ and
+  $x=3s/14+5(p-q)/7$, so $|x|<c$.
+  To hold $x$ fixed at nearby weights $(P,Q)$, normalize the
+  following three mutually orthogonal vectors.
+  \[
+    (2+2t,3-t,1-t),\quad (14-6t,-7-9t,-7-3t),
+    \quad(1,-2,4).
+  \]
+  Put $S=1-2P-Q$ and let $X$ be the unrotated imbalance.
+  The change in imbalance is $S(35t+6t^2)/(49+21t^2)$
+  and the excess over the spectral minimum is
+  $6St^2/(7+3t^2)$. With $d=(x-X)/S$, choose
+  \[
+    t=\frac{98d}{35+\sqrt{1225+196d(6-21d)}}.
+  \]
+  This solves the constraint and is differentiable near
+  $d=0$. The excess has zero derivative there. Squeeze the
+  exact interacting search between this trial and the affine
+  spectral minimum. The explicit kinetic search is smooth on
+  the open interval, and its inverse realizes the same density.
+  Apply the fixed-density derivative theorem with these searches.
+\end{proof}
+
+
+\begin{theorem}[ED3. One-sided weight derivatives]
+  \label{thm:gok-boundary}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.path_deriv,
+    DFT.Lattice.Bridge.Ensemble.Dimer.kinetic_deriv,
+    DFT.Lattice.Bridge.Ensemble.Dimer.one_sided}
+  \leanok
+  At any ordered weights with $1-p-q>p$, keep the benchmark
+  density $x$ fixed. Along a differentiable weight path with
+  velocity $(u,v)$ staying in the ordered triangle on the
+  right, the right derivative of $F-T_s$ is
+  \[
+     (2-g_s)u + (7/2-2g_s)v .
+  \]
+  In particular one may approach the ground-state corner along
+  both the first-excited ray and the ray giving equal weights to
+  the two excitations.
+\end{theorem}
+\begin{proof}\leanok
+  Along this path $s$ is positive near the base point.
+  The rotation estimate holds on every admissible nearby
+  weight pair. Extend the interacting value by the spectral
+  plane outside the triangle for differentiation, then restrict
+  to the admissible side. The derivative of that plane is
+  $2u+7v/2$. Differentiating the kinetic radical at fixed $x$
+  gives $g_s(u+2v)$. Subtract the two expressions.
+\end{proof}
+
+
+\begin{theorem}[ED4. Exact search on two separated sites]
+  \label{thm:gok-separated}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.bounds,
+    DFT.Lattice.Bridge.Ensemble.Dimer.atomic_lower,
+    DFT.Lattice.Bridge.Ensemble.Dimer.populations,
+    DFT.Lattice.Bridge.Ensemble.Dimer.atomic_range,
+    DFT.Lattice.Bridge.Ensemble.Dimer.atomic_search,
+    DFT.Lattice.Bridge.Ensemble.Dimer.ground_errors}
+  \leanok
+  Turn off the hopping and take on-site repulsion $U\ge0$.
+  At ordered weights $(1-p-q,p,q)$ a singlet ensemble with
+  imbalance $x$ exists exactly for $|x|\le c$. Its minimum
+  internal energy is
+  \[
+    F^{p,q}(x)=U\max\{p+q,|x|+2q\}.
+  \]
+  In particular the zero-weight ground search gives $U|x|$,
+  and substituting this ground search for the ensemble search
+  misses $2Uq$ at $|x|=p-q$ and $U(p+q)$ at $x=0$.
+\end{theorem}
+\begin{proof}\leanok
+  The probabilities of the left doublon, covalent state and
+  right doublon each lie between $q$ and $1-p-q$. Their sum
+  is one. The total doublon probability is at least $p+q$
+  by the upper bound on the covalent state. It is also at
+  least $|x|+2q$ since the doublon probabilities differ by
+  $x$. Their difference cannot exceed $c$ in absolute value.
+  Up to $|x|=p-q$, mix the two doublons while keeping the
+  covalent probability at its maximum. Beyond the plateau,
+  keep the less populated doublon at $q$ and mix the other
+  with the covalent state. Both constructions use orthogonal
+  frames with the prescribed weights.
+\end{proof}
+
+
+\begin{theorem}[ED4. Quadratic ghost term and state densities]
+  \label{thm:gok-ghost}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.ghost,
+    DFT.Lattice.Bridge.Ensemble.Dimer.core_members,
+    DFT.Lattice.Bridge.Ensemble.Dimer.localized,
+    DFT.Lattice.Bridge.Ensemble.Dimer.delocalized,
+    DFT.Lattice.Bridge.Ensemble.Dimer.same_mixture}
+  \leanok
+  Write $H(x)=U(1+x^2)/2$ for the interaction of a doubly
+  occupied spatial orbital with imbalance $x$. For member
+  densities $x_i$ and mean $\bar x$, evaluating this quadratic
+  expression on the mean instead of averaging it gives
+  \[
+    H(\bar x)-\sum_i w_iH(x_i)
+      =-\tfrac U2\sum_i w_i(x_i-\bar x)^2 .
+  \]
+  In a separated minimizing frame with a covalent state and
+  two opposite localized doublons, the variance is
+  $p+q-(p-q)^2$. Replacing each member energy by the
+  ground-state search at its own density is exact for this
+  frame. In the equal superpositions of the doublons all
+  three member imbalances vanish. The quadratic ghost term
+  then vanishes but the memberwise ground search misses
+  $U(p+q)$. For $p=q$ both choices give the same ensemble.
+\end{theorem}
+\begin{proof}\leanok
+  Expand the weighted variance and use that the weights
+  sum to one. The localized frame has imbalances $(0,1,-1)$
+  and the equal superpositions have $(0,0,0)$. Both give the
+  same interaction $U(p+q)$. Evaluate the memberwise ground
+  search $U|x_i|$ in each frame. At $p=q$ the density matrix
+  is $pI+(1-3p)P_{\rm cov}$ for both choices.
+\end{proof}
+
+
+\begin{theorem}[ED5. Charged and neutral slopes at half filling]
+  \label{thm:gok-charged}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.restriction,
+    DFT.Lattice.Bridge.Ensemble.Dimer.sym_eigen,
+    DFT.Lattice.Bridge.Ensemble.Dimer.sectors,
+    DFT.Lattice.Bridge.Ensemble.Dimer.centred_density,
+    DFT.Lattice.Bridge.Ensemble.Dimer.centred_minimum,
+    DFT.Lattice.Bridge.Ensemble.Dimer.singlet_minimum,
+    DFT.Lattice.Bridge.Ensemble.Dimer.gap_slopes,
+    DFT.Lattice.Bridge.Ensemble.Dimer.discontinuities}
+  \leanok
+  In the symmetric Hubbard dimer take $t>0$, $U\ge0$ and
+  $C=\sqrt{U^2+16t^2}$. The one- and three-electron sector
+  minima are $-t$ and $U-t$. Combine these with the two-electron
+  ground energy $(U-C)/2$ in a centred ensemble with probabilities
+  $(\eta,1-2\eta,\eta)$, $0\le\eta\le1/2$. The total density is
+  one electron per site for the symmetric representatives.
+  The derivative in $\eta$ is the fundamental gap $C-2t$.
+  At the same density the neutral singlet ensemble derivatives
+  in $p,q$ are $(U+C)/2,C$. The charged correction to the
+  noninteracting gap $2t$ is $C-4t$. It equals the correction
+  to the neutral double gap and is strictly smaller than the
+  correction to the single singlet gap when $U>0$.
+\end{theorem}
+\begin{proof}\leanok
+  The bonding one-particle state and the lowest one-hole
+  state attain the sector lower bounds with site densities
+  $1/2$ and $3/2$. The middle sector has density one.
+  Combine the three bounds with nonnegative probabilities.
+  In the neutral singlet sector the odd level has energy $U$,
+  and the even block has diagonal $(U,0)$ and hopping $-2t$.
+  Its levels are $(U\pm C)/2$. Every parity eigenstate in
+  this basis has zero imbalance. The ordered energy sum
+  therefore attains the constrained bound. Differentiate the
+  affine sums and set $C=4t$ in the free case. The strict
+  ordering follows from $4t<C<U+4t$ for $U,t>0$.
+\end{proof}
+
+
+\begin{theorem}[DE1. A dark double excitation]
+  \label{thm:gok-parity}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.parity,
+    DFT.Lattice.Bridge.Ensemble.Dimer.probe_table,
+    DFT.Lattice.Bridge.Ensemble.Dimer.upper_continuous,
+    DFT.Lattice.Bridge.Ensemble.Dimer.antibonding_pair,
+    DFT.Lattice.Bridge.Ensemble.Dimer.dark_gap}
+  \leanok
+  At zero bias the upper singlet is even under site exchange
+  and depends continuously on $U$ at fixed $t>0$.
+  At $U=0$ it is the doubly occupied antibonding orbital.
+  The ground state is even and the intermediate singlet odd.
+  Thus the odd imbalance operator has zero ground-to-upper
+  transition amplitude for all $U$, although the upper
+  excitation energy measured by the ensemble derivative is
+  $C>0$.
+\end{theorem}
+\begin{proof}\leanok
+  Normalize $(C-U,4t)$ to $(a,b)$ in the even basis of the
+  symmetric doublon and the covalent state. The upper vector
+  is $(b,-a)$, which at zero interaction gives the singlet
+  coordinates $(1/2,-1/\sqrt2,1/2)$. The normalization is
+  positive at all finite interactions. In the energy basis
+  the only nonzero imbalance entries are the two couplings
+  $a,b$ to the odd state and their transposes. Subtracting
+  the two even eigenvalues gives the double gap $C$.
+\end{proof}
+
+
+\begin{theorem}[DE2. Return of the dark line at small bias]
+  \label{thm:gok-darkline}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.in_parity_basis,
+    DFT.Lattice.Bridge.Ensemble.Dimer.local_branches,
+    DFT.Lattice.Bridge.Ensemble.Dimer.bright_weight,
+    DFT.Lattice.Bridge.Ensemble.Dimer.amplitude_limit,
+    DFT.Lattice.Bridge.Ensemble.Dimer.dark_weight}
+  \leanok
+  Keep $t>0$ fixed and add $vD$ with $D=(n_L-n_R)/2$.
+  There are three local continuous ordered eigenbranches near
+  zero, fixed by setting the corresponding unperturbed component
+  to one. For the squared transition matrix elements between
+  normalized states,
+  \[
+    W_1(v)\longrightarrow a^2,\qquad
+    \frac{W_2(v)}{v^2}\longrightarrow
+       \frac{U^2}{4t^2 C^2}.
+  \]
+  Here $a$ is the ground-state even doublon coefficient and
+  $C=\sqrt{U^2+16t^2}$. The second limit is positive for $U>0$.
+\end{theorem}
+\begin{proof}\leanok
+  In the parity basis the biased Hamiltonian is diagonal plus
+  $vD$. For each simple eigenvalue use a continuous eigenvector
+  whose corresponding component stays equal to one. The other
+  components divided by $v$ converge to $D_{ji}/(E_i-E_j)$
+  by the $j$th row of the eigenvalue equation. In the upper
+  transition the two first-order contributions add to
+  \[
+    ab\left(\frac1{E_2-U}+\frac1{E_0-U}\right)
+      =\frac{U}{2tC}.
+  \]
+  Both norms tend to one. Squaring gives the return of the
+  upper line, while continuity gives the lower weight.
+\end{proof}
+
+
+\begin{theorem}[DE2. Collision of the response zero and the upper line]
+  \label{thm:gok-collision}
+  \lean{DFT.Lattice.Bridge.Ensemble.TwoLines.unique_zero,
+    DFT.Lattice.Bridge.Ensemble.TwoLines.residue_limit,
+    DFT.Lattice.Bridge.Ensemble.Dimer.active,
+    DFT.Lattice.Bridge.Ensemble.Dimer.collision}
+  \leanok
+  Write $A,B$ for the squared gaps and $S,T$ for twice
+  the gaps times their respective transition weights.
+  For $U>0$ and small nonzero bias the response
+  $\chi(z)=S/(z-A)+T/(z-B)$ has a unique zero
+  $d=(SB+TA)/(S+T)$ between the poles. For a continuous
+  inverse reference response $K$ near $d$, the residue of
+  $K-1/\chi$ there is $R=(d-A)(B-d)/(S+T)$. With
+  $T_2=U^2/(2t^2 C)$,
+  \[
+    \frac{B-d}{v^2}\longrightarrow
+      \frac{(B_0-A_0)T_2}{S_0},\qquad
+    \frac R{v^2}\longrightarrow
+      \frac{(B_0-A_0)^2 T_2}{S_0^2}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The two positive strengths put $d$ strictly between $A$ and $B$.
+  Away from the poles the numerator over the common denominator
+  is $(S+T)(z-d)$. Multiply the kernel by $z-d$ and pass to the
+  limit. The regular reference term drops out. Finally use
+  $B-d=(B-A)T/(S+T)$ and $d-A=(B-A)S/(S+T)$ with
+  $T/v^2\to T_2$ and $S\to S_0>0$.
+\end{proof}
+
+
+\begin{theorem}[DE3. Observing the upper singlet after a phase kick]
+  \label{thm:gok-kick}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.two_step,
+    DFT.Lattice.Bridge.Ensemble.Dimer.pulse_zero,
+    DFT.Lattice.Bridge.Ensemble.Dimer.pulse_deriv,
+    DFT.Lattice.Bridge.Ensemble.Dimer.mass_pulse,
+    DFT.Lattice.Bridge.Ensemble.Dimer.upper_population,
+    DFT.Lattice.Bridge.Ensemble.Dimer.after_zero,
+    DFT.Lattice.Bridge.Ensemble.Dimer.after_deriv,
+    DFT.Lattice.Bridge.Ensemble.Dimer.beat,
+    DFT.Lattice.Bridge.Ensemble.Dimer.beat_pos}
+  \leanok
+  At zero static bias write $a,b$ for the even doublon and
+  covalent coefficients of the ground state. The amplitude
+  $\langle 2|D^2|0\rangle=ab=2t/C$ factors through the odd
+  singlet. Apply the ideal instantaneous phase kick
+  $\exp(-i\theta D)$ to the ground state and let the system
+  evolve freely for time $\tau$. The upper population is
+  $a^2b^2(1-\cos\theta)^2$.
+  In particular at $\theta=\pi/2$ the double occupancy is
+  \[
+    \langle D^2\rangle(\tau)
+       =a^2+2a^2b^4(1-\cos(C\tau)).
+  \]
+  Its oscillation amplitude is strictly positive at every
+  finite $U$ for $t>0$. The even observable connects the
+  two even levels directly, while $D$ connects only opposite
+  parities.
+\end{theorem}
+\begin{proof}\leanok
+  The probe matrix has only the odd-even entries $a,b$ and
+  their transposes. Differentiate the normalized vector
+  \[
+    (1+a^2(\cos\theta-1),-ia\sin\theta,ab(\cos\theta-1))
+  \]
+  with respect to the pulse area. It solves the kick equation
+  with generator $-iD$ and starts at the ground state. After
+  the quarter turn, subtract the ground energy and propagate
+  the three components at frequencies $0,(U+C)/2,C$. The
+  odd component of the vector after applying $D$ is now
+  $ab^2(1-e^{-iC\tau})$. The other two components contribute
+  $a^2$ to its squared norm. Since $a,b>0$ the modulation
+  survives for every finite interaction.
+\end{proof}
+
+\begin{theorem}[DE4. The same ensemble corrections with different line strengths]
+  \label{thm:gok-mixed}
+  \lean{DFT.Lattice.Bridge.Ensemble.Dimer.Mix.eigen,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.diag_zero,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.fixed_search,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.corrections,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.weights_eq,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.strengths,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.active,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.pole_lt,
+    DFT.Lattice.Bridge.Ensemble.Dimer.Mix.pole_identifies}
+  \leanok
+  Start with the symmetric singlet dimer at $t>0$ and fix its
+  ground vector and all three energies. In the excited subspace
+  replace the single and double eigenvectors by
+  \[
+    c|1\rangle+i s|2\rangle,\qquad i s|1\rangle+c|2\rangle,
+    \qquad c^2+s^2=1.
+  \]
+  Assign the original energies in this order to define a family
+  of Hermitian singlet Hamiltonians. Keep the physical imbalance
+  $D$ fixed. These Hamiltonians allow complex interactions and
+  need not belong to the real Hubbard family.
+  For every allowed pair of weights the constrained minimum at
+  zero imbalance stays $E_0+p(U+C)/2+qC$. Thus with a common
+  free reference the two weight corrections stay
+  $(U+C)/2-2t$ and $C-4t$.
+  The two transition weights are $a^2 c^2,a^2 s^2$, with $a$
+  the original ground-state even doublon amplitude.
+  For $cs\ne0$ the pole of a regular reference inverse minus
+  the inverse response moves strictly down in squared frequency
+  as $s^2$ increases. Its position determines the mixing
+  fraction. The fixed-density energy data alone leave it free.
+\end{theorem}
+\begin{proof}\leanok
+  The two columns form a unitary rotation. The off-diagonal
+  imbalance in the excited subspace is real, so the two cross
+  terms cancel in each stationary density. The rotated frame
+  thus attains the unrestricted minimum in the zero-imbalance
+  fibre. Subtract the free minimum and differentiate the
+  affine expression in the weights. Only the original odd
+  state couples to the ground state. Its fractions $c^2,s^2$
+  in the two new eigenstates give the stated weights.
+  Writing $L=2a^2(U+C)/2$, $H=2a^2C$ and $u=s^2$, the zero is
+  \[
+    d(u)=\frac{L(1-u)B+HuA}{L(1-u)+Hu},
+    \qquad A=((U+C)/2)^2,\quad B=C^2.
+  \]
+  For $u<v$, clearing the positive denominators in $d(u)-d(v)$
+  gives $LH(B-A)(v-u)>0$. For interior fractions this zero
+  gives a genuine inverse response pole by the two-line formula.
+\end{proof}
+
+\begin{theorem}[DE5. A single and a double on a trimer]
+  \label{thm:gok-trimer}
+  \lean{DFT.Lattice.Bridge.Crossing.orbitals,
+    DFT.Lattice.Bridge.Crossing.isometry,
+    DFT.Lattice.Bridge.Crossing.coordinates,
+    DFT.Lattice.Bridge.Crossing.add_energy,
+    DFT.Lattice.Bridge.Crossing.parity,
+    DFT.Lattice.Bridge.Crossing.probes,
+    DFT.Lattice.Bridge.Crossing.reflection_action,
+    DFT.Lattice.Bridge.Crossing.complete_basis,
+    DFT.Lattice.Bridge.Crossing.diagonalizes,
+    DFT.Lattice.Bridge.Crossing.ground_min,
+    DFT.Lattice.Bridge.Crossing.repulsion,
+    DFT.Lattice.Bridge.Crossing.line_weights,
+    DFT.Lattice.Bridge.Crossing.transfer}
+  \leanok
+  Take a three-site open chain with diagonal $1$ and hopping
+  $-1/\sqrt2$. Label the real orbitals by their energies $0,1,2$.
+  Work in the symmetric two-electron spatial sector, writing
+  $|ij\rangle$ for normalized symmetric orbital products. In this
+  basis add a two-body detuning $2x$ on $|11\rangle$ and a real
+  pair-scattering matrix element $g>0$ between $|02\rangle$ and
+  $|11\rangle$, with all other interaction entries zero. The two
+  configurations are even under reflection. Write
+  $r=\sqrt{x^2+g^2}$ and assume $2+x>r$.
+  The ground state remains $|00\rangle$. The two mixed gaps are
+  $\lambda_\pm=2+x\pm r$. Their separation has minimum $2g$
+  at resonance whenever $g<2$. The odd probe $n_L-n_R$ excites
+  only $|01\rangle$ at gap one with weight one. The even probe
+  $n_L-n_M+n_R$ excites only the mixed pair. Its two weights in
+  increasing energy order are $1+x/r,1-x/r$. They are equal
+  at resonance and exchange dominance across it.
+\end{theorem}
+\begin{proof}\leanok
+  The three normalized orbitals have columns
+  $(1/2,h,1/2)$, $(h,0,-h)$ and $(1/2,-h,1/2)$ with
+  $h=1/\sqrt2$. Represent singlets by symmetric orbital matrices,
+  dividing the off-diagonal coordinates by $\sqrt2$. Reflection
+  has signs $+,-,+$ on orbitals, so both active configurations
+  are even. Applying the odd and even probes to the ground
+  vector gives $|01\rangle$ and $\sqrt2|02\rangle$.
+  The only block requiring diagonalization is
+  \[
+    \begin{pmatrix}2&g\\g&2+2x\end{pmatrix}.
+  \]
+  Its orthonormal columns $(a,-b),(b,a)$ have positive
+  $a,b$ with $2a^2=1+x/r$, $2b^2=1-x/r$ and $2ab=g/r$.
+  In the full rotated basis the other energies are $0,1,3,4$.
+  Thus the two even weights are $2a^2,2b^2$, and the separation
+  $2r$ has equality with $2g$ precisely at zero detuning.
+\end{proof}
+
+
+\begin{theorem}[DE5. One moving pole in the two-channel kernel]
+  \label{thm:gok-trimerkernel}
+  \lean{DFT.Lattice.Bridge.Crossing.interacting,
+    DFT.Lattice.Bridge.Crossing.reference,
+    DFT.Lattice.Bridge.Crossing.strength_sum,
+    DFT.Lattice.Bridge.Crossing.zero_formula,
+    DFT.Lattice.Bridge.Crossing.between,
+    DFT.Lattice.Bridge.Crossing.kernel_formula,
+    DFT.Lattice.Bridge.Crossing.kernel_residue}
+  \leanok
+  Use these odd and even density coordinates in that order.
+  Relative to the free trimer, the inverse response difference
+  $\chi_s^{-1}-\chi^{-1}$ in squared frequency $z$ is
+  \[
+    \begin{pmatrix}0&0\\0&1\end{pmatrix}
+    \left(\frac{g^2(3+x)}{8}
+       +\frac{(4+4x-g^2)g^2(2+x)^2}{8(z-d)}\right),
+    \qquad d=(4+4x-g^2)(1+x).
+  \]
+  The identity holds away from the response poles and zeros.
+  The only pole of this rational extension lies strictly between
+  the two mixed squared gaps, with positive rank-one residue.
+\end{theorem}
+\begin{proof}\leanok
+  Sum over all six singlet levels. The odd response stays
+  $2/(z-1)$ and the free even response is $8/(z-4)$. The
+  interacting even strengths $2\lambda_\pm(1\mp x/r)$
+  sum to eight. Their common numerator is $8(z-d)$, since
+  $\lambda_-\lambda_+=4+4x-g^2$. Both strengths are positive.
+  Invert the diagonal matrices and divide the remaining
+  rational function into its constant and simple pole terms.
+  Multiplying by $z-d$ and taking the punctured limit leaves
+  a single positive diagonal entry, even if $d$ coincides with
+  an excluded frequency of the original inverse formula.
+\end{proof}
+
+\section{Damping and oscillations of a density update}
+
+\begin{theorem}[LB12. The exact damping threshold]
+  \label{thm:mix-iteration}
+  \lean{DFT.Lattice.Bridge.Mixing.invariant,
+    DFT.Lattice.Bridge.Mixing.fixed,
+    DFT.Lattice.Bridge.Mixing.derivative,
+    DFT.Lattice.Bridge.Mixing.radius,
+    DFT.Lattice.Bridge.Mixing.cycle,
+    DFT.Lattice.Bridge.Mixing.closer,
+    DFT.Lattice.Bridge.Mixing.amplitude,
+    DFT.Lattice.Bridge.Mixing.stable,
+    DFT.Lattice.Bridge.Mixing.alternating}
+  \leanok
+  Let $q$ be continuous, positive and strictly decreasing
+  on $[0,1]$, with $q(1)<1$ and $yq(y)$ nondecreasing there.
+  For $0<a\le1$ iterate
+  \[
+    x_{n+1}=G(x_n)=(1-a(1+q(|x_n|)))x_n,\qquad |x_0|\le1.
+  \]
+  The interval is invariant, zero is the only fixed point,
+  and $G'(0)=1-a(1+q(0))$. If $a(1+q(0))\le2$, all orbits
+  converge to zero, including at equality. Above this
+  threshold there is exactly one $r\in(0,1)$ with
+  $a(1+q(r))=2$. The states $r,-r$ form a cycle.
+  Every orbit that never hits zero approaches this cycle,
+  with the two parity subsequences tending to opposite
+  members.
+\end{theorem}
+\begin{proof}\leanok
+  The output magnitude is bounded by $q(1)<1$ by
+  monotonicity of $yq(y)$. The multiplier gives the
+  derivative at zero by continuity. The strictly decreasing
+  function $a(1+q(y))$ crosses two at most once.
+  Take $r=0$ when there is no positive crossing and put
+  $H(y)=(a(1+q(y))-1)y$. Then $H(r)=r$ and $H(y)+y$
+  increases strictly. Below $r$ one has $y<H(y)<2r-y$
+  for $y>0$. Above $r$ one has $2r-y<H(y)<y$.
+  Hence the distance of $|x_n|$ from $r$ decreases
+  strictly except at zero and $r$. Compactness and
+  continuity show every cluster point of the magnitudes
+  has to be one of these two exceptions. If $r>0$ and
+  zero is never hit, approaching zero would eventually
+  give a distance strictly below $r$, excluding it as a
+  cluster point. At positive radius the multiplier tends
+  to $-1$, fixing the sign on each parity subsequence.
+\end{proof}
+
+
+\begin{theorem}[LB01 and LB12. The two-level density update]
+  \label{thm:mix-levels}
+  \lean{DFT.Lattice.Bridge.Mixing.levels,
+    DFT.Lattice.Bridge.Mixing.diagonals,
+    DFT.Lattice.Bridge.Mixing.canonical,
+    DFT.Lattice.Bridge.Mixing.grand,
+    DFT.Lattice.Bridge.Mixing.energy_derivative,
+    DFT.Lattice.Bridge.Mixing.density_range,
+    DFT.Lattice.Bridge.Mixing.bias_iff}
+  \leanok
+  A single spin on two sites with hopping $-t$, $t>0$,
+  and site potentials $v,-v$ has energies $\pm R$,
+  $R=\sqrt{t^2+v^2}$. Its lower level has unit charge
+  and imbalance $-v/R$. Mixing the two projectors with
+  canonical Gibbs weights at inverse temperature $\beta>0$
+  multiplies the imbalance by $\tanh(\beta R)$. Fermi
+  occupations at chemical potential zero give the factor
+  $\tanh(\beta R/2)$ and the same mean particle number.
+  The ground energy derivative is the imbalance. Its inverse
+  on $|x|<1$ is $v=-tx/\sqrt{1-x^2}$.
+\end{theorem}
+\begin{proof}\leanok
+  The square of the centered Hamiltonian is $R^2 I$.
+  The projections are $(I\mp H/R)/2$. Their diagonal
+  differences are $\mp v/R$. The canonical weights are
+  proportional to $\exp(\pm\beta R)$ and the two Fermi
+  occupations sum to one. Subtract the weights, then
+  differentiate $-R$ and solve for the bias with the
+  opposite sign to the imbalance.
+\end{proof}
+
+
+\begin{theorem}[LB12. A restricted Hartree iteration]
+  \label{thm:mix-hartree}
+  \lean{DFT.Lattice.Bridge.Mixing.hartree,
+    DFT.Lattice.Bridge.Mixing.update,
+    DFT.Lattice.Bridge.Mixing.thermal,
+    DFT.Lattice.Bridge.Mixing.dimer_law,
+    DFT.Lattice.Bridge.Mixing.all_converge,
+    DFT.Lattice.Bridge.Mixing.undamped,
+    DFT.Lattice.Bridge.Mixing.onsite,
+    DFT.Lattice.Bridge.Mixing.restricted_min,
+    DFT.Lattice.Bridge.Mixing.cold_cycle}
+  \leanok
+  For two opposite spins with identical site probabilities
+  and repulsive Hubbard coupling $U=2K>0$, subtract the
+  mean site field. The local Hartree field from the opposite
+  spin at trial imbalance $x$ is $v=Kx$. Mix the resulting
+  density with the input, using output fraction $a$.
+  The preceding iteration applies with
+  \[
+    q(y)=K\,p(R)/R,\qquad R=\sqrt{t^2+K^2y^2},
+  \]
+  where $p=1$ for ground-state filling or $p(R)=\tanh(bR)$
+  with $b=\beta$ or $\beta/2$. Thus the exact global
+  convergence condition is $a(1+Kp(t)/t)\le2$. At zero
+  temperature above threshold the oscillation amplitude is
+  \[
+    r=\sqrt{\left(\frac{a}{2-a}\right)^2-(t/K)^2}.
+  \]
+  In particular without damping the instability starts
+  at $U=2t$. The restricted variational energy has its
+  unique minimum at zero imbalance. At the cycle this energy
+  is constant while the densities and site fields alternate.
+\end{theorem}
+\begin{proof}\leanok
+  Multiply the other spin's probabilities $(1\pm x)/2$
+  by $2K$ and subtract $K$. The product $yq(y)$ is
+  increasing because both $Ky/R$ and $p(R)$ increase
+  weakly. For thermal filling $p(R)/R$ decreases strictly
+  by $\sinh(2bR)>2bR$. At zero temperature solve
+  $a(1+K/R)=2$. The kinetic part is minimized at zero
+  imbalance and the interaction is $K(1+x^2)$, strictly
+  larger off center. Both are even in $x$.
+\end{proof}
+
+
+\begin{theorem}[LB12 and LB13. The spin of a minimizing determinant]
+  \label{thm:mix-cycle-spin}
+  \lean{DFT.Lattice.Bridge.Mixing.cycle_spin}
+  \leanok
+  Let $U=2K>2t>0$. The undamped restricted update exchanges
+  $r$ and $-r$ for $r=\sqrt{1-(t/K)^2}$. The collinear
+  minimizing determinant with positive left magnetization
+  has left spin population difference $r$. Every minimizing
+  determinant has unit charge on each site and
+  $\langle\hat{\mathbf S}^2\rangle=r^2$ in units $\hbar=1$.
+\end{theorem}
+\begin{proof}\leanok
+  Take $a=1$ in the charge cycle. The optimal bond order
+  among determinants is $t/K$, so the opposite-spin
+  distortion has size $r$. Equality in the bond inequality
+  fixes the site charges and the total spin squared.
+\end{proof}
+
+\begin{theorem}[LB12. A stopping test and a cubic step]
+  \label{thm:mix-accuracy}
+  \lean{DFT.Lattice.Bridge.Mixing.step_difference,
+    DFT.Lattice.Bridge.Mixing.defect_bounds,
+    DFT.Lattice.Bridge.Mixing.energy_bounds,
+    DFT.Lattice.Bridge.Mixing.cubic_step,
+    DFT.Lattice.Bridge.Mixing.cubic_limit}
+  \leanok
+  For the law of Theorem~\ref{thm:mix-iteration} put
+  $D(x)=|G_1(x)-x|$, where the subscript denotes the output fraction.
+  For $a>0$ and $|x|\le1$,
+  \[
+    |G_a(x)-x|=aD(x),\qquad
+    (1+q(1))|x|\le D(x)\le(1+q(0))|x|.
+  \]
+  The restricted Hartree energy of Theorem~\ref{thm:mix-hartree} satisfies
+  $(t+K)x^2\le E(x)-E(0)\le(2t+K)x^2$.
+  At zero temperature take $a=t/(t+K)$ and $R=\sqrt{t^2+K^2x^2}$.
+  Then
+  \[
+    G_a(x)=\frac{K^3x^3}{(t+K)R(R+t)},\qquad
+    \lim_{x\to0}\frac{G_a(x)}{x^3}=\frac{K^3}{2(t+K)t^2}.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Subtract the input from the mixed output and bound $q(|x|)$
+  by its endpoint values. Put $u=\sqrt{1-x^2}$. The excess
+  is $2t(1-u)+Kx^2$ and $x^2=(1-u)(1+u)$ with $1\le1+u\le2$.
+  At the stated fraction the multiplier is $K(R-t)/((t+K)R)$.
+  Insert $(R-t)(R+t)=K^2x^2$ and use $R\to t$.
+\end{proof}
+
+\begin{theorem}[LB01. Rounding the crossing]
+  \label{thm:mix-rounding}
+  \lean{DFT.Lattice.Bridge.Mixing.kinetic_min,
+    DFT.Lattice.Bridge.Mixing.response,
+    DFT.Lattice.Bridge.Mixing.uniform,
+    DFT.Lattice.Bridge.Mixing.fixed_bias,
+    DFT.Lattice.Bridge.Mixing.scaled,
+    DFT.Lattice.Bridge.Mixing.corner,
+    DFT.Lattice.Bridge.Mixing.flat}
+  \leanok
+  At fixed imbalance $x\in[-1,1]$ the least kinetic energy
+  of one normalized spinor on the two sites is
+  $-t\sqrt{1-x^2}$ for $t\ge0$. At positive hopping the
+  derivative of the imbalance with respect to bias is
+  $-t^2/(t^2+v^2)^{3/2}$. The ground energy tends uniformly
+  to $-|v|$ as $t\downarrow0$, with error at most $t$.
+  At nonzero bias the imbalance tends to the opposite
+  sign. At bias $v=ct$, it stays at $-c/\sqrt{1+c^2}$
+  and the susceptibility scales as $1/t$. At zero hopping
+  the two one-sided energy derivatives at zero bias are
+  $1,-1$, and every imbalance in $[-1,1]$ minimizes there.
+\end{theorem}
+\begin{proof}\leanok
+  For amplitudes $u,w$ the product $2|u||w|$ equals
+  $\sqrt{1-x^2}$. Align the phases to attain the hopping
+  bound. Differentiating $-v/R$ gives the susceptibility.
+  Use $|v|\le R\le |v|+t$ and substitute $v=ct$ before
+  taking the limit. The two restrictions of $-|v|$ are
+  linear. At the crossing itself the entire Hamiltonian
+  vanishes.
+\end{proof}
+
+
+\begin{theorem}[LB12. Three ways of changing the iteration]
+  \label{thm:mix-controls}
+  \lean{DFT.Lattice.Bridge.Mixing.envelope,
+    DFT.Lattice.Bridge.Mixing.optimum,
+    DFT.Lattice.Bridge.Mixing.regular_threshold,
+    DFT.Lattice.Bridge.Mixing.heat_threshold,
+    DFT.Lattice.Bridge.Mixing.critical_decay}
+  \leanok
+  Regularize the quadratic Hartree functional per spin by
+  minimizing $Ky^2/2+(x-y)^2/(2\varepsilon)$ over $y$ at
+  fixed input $x$ and $\varepsilon>0$. This replaces $K$
+  by $K_\varepsilon=K/(1+\varepsilon K)$. Fix
+  $c=2/a-1$ and suppose $K>ct$. All initial densities
+  converge at zero temperature precisely for
+  $\varepsilon\ge1/(ct)-1/K$. At $\varepsilon=0$
+  thermal filling gives convergence precisely for
+  \[
+    b\le\frac{1}{2t}\log\frac{K+ct}{K-ct}.
+  \]
+  At fixed $t>0$ the symmetric solution has density
+  imbalance and centered field zero throughout. At the
+  undamped zero-temperature threshold $K=t$ the unmodified
+  iteration obeys $1/x_n^2=1/x_0^2+n$ for $x_0\ne0$.
+\end{theorem}
+\begin{proof}\leanok
+  Complete the square at $y=x/(1+\varepsilon K)$.
+  The minimum is $K_\varepsilon x^2/2$. Apply the
+  convergence criterion first to $K_\varepsilon$ and
+  then to $K\tanh(bt)$. Invert the latter inequality
+  using exponentials. With full mixing at zero temperature,
+  $1/x_{n+1}^2=1+(t/K)^2/x_n^2$. At $K=t$ the increments
+  are one.
+\end{proof}
+
+
+\begin{theorem}[LB12. Removing regularization while cooling]
+  \label{thm:mix-cooling}
+  \lean{DFT.Lattice.Bridge.Mixing.thermal_limit,
+    DFT.Lattice.Bridge.Mixing.schedule_step,
+    DFT.Lattice.Bridge.Mixing.linear_growth,
+    DFT.Lattice.Bridge.Mixing.cool_stable,
+    DFT.Lattice.Bridge.Mixing.affine_limit,
+    DFT.Lattice.Bridge.Mixing.cool_unstable,
+    DFT.Lattice.Bridge.Mixing.cool_field,
+    DFT.Lattice.Bridge.Mixing.no_limit}
+  \leanok
+  Use the undamped update with arbitrary sequences
+  $\varepsilon_n\ge0$ tending to zero and $b_n>0$ tending
+  to infinity, at fixed $t,K>0$. For any nonzero initial
+  imbalance the sign alternates. If $K\le t$ the imbalances
+  and centered fields converge to zero. If $K>t$ then
+  \[
+    |x_n|\longrightarrow\sqrt{1-(t/K)^2},\qquad
+    |K_{\varepsilon_n}x_n|\longrightarrow\sqrt{K^2-t^2}.
+  \]
+  In this regime neither signed sequence converges, although
+  the restricted ground-state energy functional evaluated
+  at the iterates converges to a value strictly above its
+  minimum. No relative rate of cooling and regularization
+  removal is required.
+\end{theorem}
+\begin{proof}\leanok
+  Put $s_n=1/x_n^2$ and let $p_n$ be the thermal
+  population difference evaluated with the current
+  field. Then
+  \[
+    s_{n+1}=p_n^{-2}(1+(t/K_{\varepsilon_n})^2 s_n).
+  \]
+  The gap parameter stays above $t$, so $p_n\to1$.
+  When $K\le t$ the increments are at least one.
+  Otherwise the affine coefficients tend to $1$ and
+  $(t/K)^2<1$. Subtract the limiting fixed point.
+  The absolute error is eventually bounded at the next
+  step by a fixed fraction of its present value plus
+  an arbitrarily small error. Summing a geometric series
+  gives convergence. Take inverse square roots. The sign
+  changes at every step because all populations and
+  couplings are positive.
+\end{proof}
+
+
+\begin{theorem}[LB12. The energy can settle at the wrong value]
+  \label{thm:mix-energy}
+  \lean{DFT.Lattice.Bridge.Mixing.residual_excess,
+    DFT.Lattice.Bridge.Mixing.cool_energy}
+  \leanok
+  In the supercritical cooling experiment the limiting
+  excess over the minimum of the unregularized restricted
+  energy $-2t\sqrt{1-x^2}+K(1+x^2)$ is exactly
+  $(K-t)(K+3t)/K$. For $K\le t$ the excess tends to zero.
+\end{theorem}
+\begin{proof}\leanok
+  The energy is continuous and even, so substitute the
+  limiting magnitude into the functional. In the oscillatory
+  regime the square root reduces to $t/K$. Subtract
+  $K-2t$ and factor.
+\end{proof}
+
+\section{How cooling selects a potential on the square}
+
+\begin{theorem}[LB15. Two field coordinates on the square]
+  \label{thm:cool-square}
+  \lean{DFT.Lattice.Bridge.SquareCooling.eigen,
+    DFT.Lattice.Bridge.SquareCooling.mode_charge,
+    DFT.Lattice.Bridge.SquareCooling.hyperbolic,
+    DFT.Lattice.Bridge.SquareCooling.formula}
+  \leanok
+  For the two spinless fermions of the square example take
+  the mean-zero field $(u+a,-u+a,-u-a,u-a)$ and write
+  $R_s=\sqrt{1+s^2}$. Relative to energy four the six
+  levels are $-2R_u,-2R_a,0,0,2R_a,2R_u$.
+  Set $Z=2+2\cosh(2\beta R_u)+2\cosh(2\beta R_a)$ and
+  $d_s=2s\sinh(2\beta R_s)/(R_s Z)$.
+  The four canonical occupations are
+  \[
+    \tfrac12(1-d_u-d_a,\ 1+d_u-d_a,\
+             1+d_u+d_a,\ 1-d_u+d_a).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Take the sum and difference of the two opposite-corner
+  configurations. This splits the hopping matrix into two
+  triples. In each triple the characteristic polynomial
+  after centering is $z(z^2-4R_s^2)$. Normalize the three
+  modes and sum their site populations with Gibbs weights.
+  The two zero modes give the constant part of the trace,
+  and the opposite levels combine into hyperbolic functions.
+\end{proof}
+
+
+\begin{theorem}[LB15. Fixed-density cooling selects the central field]
+  \label{thm:cool-selection}
+  \lean{DFT.Lattice.Bridge.SquareCooling.fit_spec,
+    DFT.Lattice.Bridge.SquareCooling.fixed_density,
+    DFT.Lattice.Bridge.SquareCooling.field_limit,
+    DFT.Lattice.Bridge.SquareCooling.leading}
+  \leanok
+  For every $\beta>0$ the unique mean-zero potential giving
+  $(1,4,4,1)/5$ has $a=0$ and $u=u_\beta>3/4$.
+  At zero temperature the whole segment $u=3/4$,
+  $|a|\le3/4$ supports those data. Cooling at fixed
+  density selects its center, with the asymptotic law
+  \[
+    e^{\beta/2}(u_\beta-3/4)\longrightarrow75/64 .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  At $a=0$ the visible contrast at $u=3/4$ falls short
+  of $3/5$, while its limit as $u\to\infty$ is one.
+  Continuity and thermal uniqueness give the fit. Put
+  $R=R_{u_\beta}$, $\rho=u_\beta/R$, $E=\rho-3/5$
+  and $w(y)=e^{-2\beta y}$. Dividing through by the
+  largest weight gives
+  \[
+    E=(\rho+3/5)w(2R)+\tfrac35(2w(R)+w(R-1)+w(R+1)).
+  \]
+  Thus $0<E\le5e^{-\beta/2}$ and $R\to5/4$. Factoring
+  the difference of squares yields $R-5/4=AE$ with
+  $A=(\rho+3/5)R^2(25/16)/(R+5/4)\to75/64$.
+  Hence $\beta(R-5/4)\to0$. Only $w(R-1)$ survives
+  rescaling, giving $e^{\beta/2}E\to3/5$. Multiply
+  by $(u_\beta-3/4)/E=R+3A/5\to125/64$.
+\end{proof}
+
+
+\begin{theorem}[LB15. The exact zero-temperature interval]
+  \label{thm:cool-segment}
+  \lean{DFT.Lattice.Bridge.SquareCooling.wave_dens,
+    DFT.Lattice.Bridge.SquareCooling.ground_iff,
+    DFT.Lattice.Bridge.SquareCooling.segment}
+  \leanok
+  Among all mean-zero site potentials, the square density
+  $(1,4,4,1)/5$ is a real pure ground density precisely
+  for $(u+a,-u+a,-u-a,u-a)$ with $u=3/4$ and $|a|\le3/4$.
+  The same normalized state realizes the entire interval.
+\end{theorem}
+\begin{proof}\leanok
+  The vector $(0,2,1,4,2,0)/5$ has the required density.
+  By the common ground state argument it must also minimize
+  at every other supporting field. Its nonzero rows in the
+  eigenvalue equation force the stated form with $u=3/4$.
+  Its level is lowest exactly when $R_a\le5/4$.
+\end{proof}
+
+
+\begin{theorem}[LB15. Vanishing density errors can select every field]
+  \label{thm:cool-paths}
+  \lean{DFT.Lattice.Bridge.SquareCooling.fixed_interior,
+    DFT.Lattice.Bridge.SquareCooling.fixed_endpoint,
+    DFT.Lattice.Bridge.SquareCooling.all_limits}
+  \leanok
+  Keep $u=3/4$ on the square. For fixed $|a|<3/4$ the
+  thermal densities converge to $(1,4,4,1)/5$ and the
+  hidden coordinate satisfies
+  \[
+    e^{2\beta(5/4-R_a)}d_a\longrightarrow a/R_a .
+  \]
+  At fixed $|a|=3/4$ the two density differences instead
+  tend to $3/10$ and $a/(2R_a)$. Nevertheless every
+  supporting field including both endpoints is the limit
+  of unique thermal inverses for densities tending to
+  $(1,4,4,1)/5$. One such path replaces $a$ by
+  $a(1-1/\sqrt\beta)$ for $\beta\ge1$.
+\end{theorem}
+\begin{proof}\leanok
+  Divide all weights by the visible ground weight.
+  The competing weight $e^{-2\beta(5/4-R_a)}$ vanishes
+  in the interior and equals one at the endpoints. On
+  the moving path the radius difference is at least
+  $9/(40\sqrt\beta)$ for $\beta\ge1$. The competing
+  weight therefore vanishes even for a limiting endpoint.
+  At each positive temperature thermal uniqueness applies
+  to the density generated along the path.
+\end{proof}
+
+\begin{theorem}[LB15. Approaching a crossing on the thermal scale]
+  \label{thm:cool-crossover}
+  \lean{DFT.Lattice.Bridge.SquareCooling.crossing_weight,
+    DFT.Lattice.Bridge.SquareCooling.crossover}
+  \leanok
+  Keep $u=3/4$. Suppose $|a|=3/4$, $a_\beta\to a$ and
+  $\beta(a_\beta-a)\to c$. Write $w=\exp(2ca/R_a)$.
+  The relative weight of the competing level tends to $w$.
+  The limiting occupations have the form in Theorem~\ref{thm:cool-square}
+  with contrasts $(3/5,wa/R_a)/(1+w)$.
+\end{theorem}
+\begin{proof}\leanok
+  Write $R_{a_\beta}-R_a=(a_\beta-a)(a_\beta+a)/(R_{a_\beta}+R_a)$.
+  The exponent $2\beta(R_{a_\beta}-R_a)$ tends to $2ca/R_a$.
+  Divide the Gibbs weights by the weight of the level $-2R_u$.
+  Only that level and $-2R_{a_\beta}$ retain positive limiting weights.
+  Their normalized contributions give the two contrasts.
+\end{proof}
+
+\section{Thermal inversion with and without a particle reservoir}
+
+\begin{theorem}[LB15. Full thermal range on a spinless dimer]
+  \label{thm:thermaldimer-inverse}
+  \lean{DFT.Lattice.Bridge.ThermalDimer.measurement,
+    DFT.Lattice.Bridge.ThermalDimer.solve,
+    DFT.Lattice.Bridge.ThermalDimer.grand_iff,
+    DFT.Lattice.Bridge.ThermalDimer.unit_iff,
+    DFT.Lattice.Bridge.ThermalDimer.unit_moment,
+    DFT.Lattice.Bridge.ThermalDimer.fixed,
+    DFT.Lattice.Bridge.ThermalDimer.bias_iff}
+  \leanok
+  Use hopping $-t$ with $t>0$, site energies $a+v,a-v$
+  relative to the chemical potential and $\beta>0$.
+  Write $R=\sqrt{t^2+v^2}$ and $f(z)=1/(1+e^{\beta z})$.
+  In the grand canonical ensemble put $p=f(a-R)$,
+  $q=f(a+R)$. Total charge and imbalance are
+  $n=p+q$ and $x=-v(p-q)/R$. Every pair satisfying
+  $|x|<\min(n,2-n)$ has exactly one inverse $(a,v)$,
+  and these are all possible pairs.
+  At unit charge $a=0$ and $x=-(v/R)\tanh(\beta R/2)$.
+  With one particle fixed the scalar $a$ is arbitrary,
+  and $x=-(v/R)\tanh(\beta R)$ determines $v$ uniquely
+  for every $|x|<1$.
+\end{theorem}
+\begin{proof}\leanok
+  The two spectral projectors have trace one and opposite
+  imbalances $\mp v/R$. In the canonical weights the factor
+  $e^{-\beta a}$ cancels. In the reservoir the two occupations
+  sum to one exactly when their arguments are opposite.
+
+  For general data put $d=p-q$, $p=(n+d)/2$, $q=(n-d)/2$
+  and $E(s)=\beta^{-1}\log((1-s)/s)$. Solve
+  \[
+    (E(q)-E(p))\sqrt{1-(x/d)^2}=2t
+  \]
+  on $|x|<d<\min(n,2-n)$. Here the level separation is positive
+  and strictly increasing. The square root is positive and
+  nondecreasing. Their product starts at zero (for $x=0$ the
+  level separation vanishes there) and tends to infinity as
+  $q\to0$ or $p\to1$. Recover $a$ as the mean of the levels
+  and $v=-t(x/d)/\sqrt{1-(x/d)^2}$. These steps reverse the
+  forward equations. The canonical case follows from the
+  reservoir at unit charge and twice the inverse temperature.
+\end{proof}
+
+
+\begin{theorem}[LB15. Thermal conditioning]
+  \label{thm:thermaldimer-response}
+  \lean{DFT.Lattice.Bridge.ThermalDimer.slope_eq,
+    DFT.Lattice.Bridge.ThermalDimer.scalar_column,
+    DFT.Lattice.Bridge.ThermalDimer.bias_column,
+    DFT.Lattice.Bridge.ThermalDimer.determinant,
+    DFT.Lattice.Bridge.ThermalDimer.positive,
+    DFT.Lattice.Bridge.ThermalDimer.decouple,
+    DFT.Lattice.Bridge.ThermalDimer.charge_rate,
+    DFT.Lattice.Bridge.ThermalDimer.bias_limit,
+    DFT.Lattice.Bridge.ThermalDimer.stability}
+  \leanok
+  Put $s_p=\beta p(1-p)$ and $s_q=\beta q(1-q)$.
+  The negative Jacobian of $(n,x)$ with respect to $(a,v)$ is
+  \[
+    \chi=\begin{pmatrix}
+      s_p+s_q & -(v/R)(s_p-s_q)\\
+      -(v/R)(s_p-s_q) & t^2(p-q)/R^3+(v/R)^2(s_p+s_q)
+    \end{pmatrix}.
+  \]
+  Its determinant is $(s_p+s_q)t^2(p-q)/R^3+
+  4(v/R)^2s_p s_q>0$. At unit filling the two
+  directions decouple. As $\beta\to\infty$ at fixed bias,
+  $\chi_{aa}\sim 2\beta e^{-\beta R}$ and
+  $\chi_{vv}\to t^2/R^3$.
+  For both unit-charge inversions the inverse bias map
+  on $|v|\le V$ is Lipschitz with constant
+  $(t^2+V^2)^{3/2}/(t^2\tanh(bt))$, with $b=\beta$
+  for fixed particle number and $b=\beta/2$ for the reservoir.
+\end{theorem}
+\begin{proof}\leanok
+  Differentiate the two Fermi functions and $-v/R$.
+  Expanding the determinant gives the positive expression
+  above. At $a=0$ the two slopes coincide. Dividing their
+  sum by $2\beta e^{-\beta R}$ gives $(1-f(R))^2\to1$.
+  Only the rotation of the eigenvectors survives in the
+  bias response. On $|v|\le V$ this term is at least
+  $t^2\tanh(bt)/(t^2+V^2)^{3/2}$. Apply the mean value
+  theorem between the two biases.
+\end{proof}
+
+
+\begin{theorem}[LB15. Simultaneous charge and bias errors]
+  \label{thm:thermaldimer-joint}
+  \lean{DFT.Lattice.Bridge.ThermalDimer.remainder_anti,
+    DFT.Lattice.Bridge.ThermalDimer.joint}
+  \leanok
+  In the grand canonical dimer let both pairs of levels lie
+  in $[-B,B]$ and let $m=\beta e^{\beta B}/(1+e^{\beta B})^2$.
+  Then
+  \[
+     4m^2\big((\Delta a)^2+(\Delta v)^2\big)
+       \le (\Delta n)^2+(\Delta x)^2 .
+  \]
+  The bound holds also away from unit charge. It measures
+  finite differences between any two inversions in this window.
+\end{theorem}
+\begin{proof}\leanok
+  The Fermi slope has smallest magnitude $m$ at the
+  ends of the window. Thus $f(z)+mz$ is nonincreasing.
+  Replacing $f$ by this function changes $(n,x)$ into
+  $(n+2ma,x+2mv)$. The new response has nonpositive
+  scalar product with the change in fields. Indeed the
+  two ordered level shifts each contribute a nonpositive
+  term by scalar monotonicity. The remaining two terms
+  are minus the respective population differences times
+  the tangent errors of the convex function $R(v)$.
+  Rearranging gives
+  $-\Delta a\,\Delta n-\Delta v\,\Delta x
+    \ge 2m((\Delta a)^2+(\Delta v)^2)$.
+  Complete the square to conclude.
+\end{proof}
+
+\section{Fractional particle number and spin in Hubbard systems}
+
+\begin{theorem}[LB10. When can two sectors mix?]
+  \label{thm:fractional-contact}
+  \lean{DFT.Lattice.KohnSham.sectorChord_iff, DFT.Lattice.KohnSham.sectorChord}
+  \leanok
+  For any finite list of sector energies, a mixture giving
+  positive weight to each of two sectors minimizes the energy
+  at its mean number if and only if a common supporting line
+  touches both sector energies from below. In particular
+  optimality at one interior fraction suffices for optimality
+  on the whole chord.
+\end{theorem}
+\begin{proof}\leanok
+  Choose a lower supporting line at the prescribed mean.
+  The weighted sum of the two nonnegative deviations from
+  that line vanishes at an optimal mixture. Both weights
+  are positive, so each deviation vanishes separately.
+  Conversely the same line bounds every mixture below
+  and is attained by interpolating between its contacts.
+\end{proof}
+
+
+\begin{theorem}[LB10. The full charge hull of the Hubbard dimer]
+  \label{thm:fractional-hull}
+  \lean{DFT.Lattice.Bridge.Fractional.all_sectors,
+    DFT.Lattice.Bridge.Fractional.repulsive,
+    DFT.Lattice.Bridge.Fractional.left_pair,
+    DFT.Lattice.Bridge.Fractional.right_pair,
+    DFT.Lattice.Bridge.Fractional.odd_cost,
+    DFT.Lattice.Bridge.Fractional.skip,
+    DFT.Lattice.Bridge.Fractional.odd}
+  \leanok
+  For hopping $-t$, $t>0$, set $C=\sqrt{U^2+16t^2}$
+  and $E=(U-C)/2$. The five ground energies in order
+  of increasing particle number are
+  $0,-t,E,U-t,2U$.
+  For $U\ge0$ the lower hull joins consecutive sectors.
+  For $U<0$ it joins $0,2,4$ in particle number.
+  Every minimizing mixture then assigns zero weight to
+  odd sectors. The energy at either odd integer lies
+  strictly below its fixed-number value by $-t-E/2$.
+\end{theorem}
+\begin{proof}\leanok
+  The vacuum and the filled determinant give the two
+  endpoints. Use the charged doublets and the half-filled
+  singlet for the three inner sectors. For repulsion check
+  the successive slopes using $4t\le C\le U+4t$.
+  For attraction the even interpolation at number $\nu$ is
+  $E\nu/2+(U-E)(\nu-2)_+$. For a probability vector $p$
+  the excess above this graph is
+  \[
+     (-t-E/2)(p_1+p_3)+(U-E)(p_3+2p_4-(\nu-2)_+).
+  \]
+  The second term is nonnegative by the mean number
+  constraint. The first coefficient is strictly positive.
+  The two even chords attain the lower bound.
+\end{proof}
+
+
+\begin{theorem}[LB10. One-particle and pair thresholds]
+  \label{thm:fractional-jump}
+  \lean{DFT.Lattice.Bridge.Fractional.nearby,
+    DFT.Lattice.Bridge.Fractional.jump,
+    DFT.Lattice.Bridge.Fractional.comparison}
+  \leanok
+  At half filling the jump in the slope of the convexified
+  energy is $C-2t$ for $U\ge0$ and $(U+C)/2$ for $U<0$.
+  In the attractive case the jump equals the lowest singlet
+  excitation gap, is smaller than the symmetric free orbital
+  gap $2t$, and is smaller than the unrelaxed addition and
+  removal gap $C-2t$ by twice the odd-sector energy saving.
+\end{theorem}
+\begin{proof}\leanok
+  Subtract the left slope from the right one. For attraction
+  these slopes are $E/2$ and $U-E/2$, giving $U-E$,
+  just the difference of the odd singlet energy $U$ and
+  the ground energy. Compare with the adjacent-sector
+  slopes $E+t$ and $U-t-E$ before convexification.
+\end{proof}
+
+
+\begin{theorem}[LB10. Charge and spin on a single atom]
+  \label{thm:fractional-atom}
+  \lean{DFT.Lattice.Bridge.Fractional.atom_range,
+    DFT.Lattice.Bridge.Fractional.atom_repulsive,
+    DFT.Lattice.Bridge.Fractional.atom_attractive}
+  \leanok
+  For a single Hubbard site let $x,y$ denote the mean occupations
+  of the two spins. Write $n=x+y$ and $m=x-y$. On the square
+  $0\le x,y\le1$ the allowed double occupation is the full interval
+  $[(n-1)_+,\min(x,y)]$, where $s_+=\max(s,0)$.
+  The minimum interaction energy is $U(n-1)_+$ if $U\ge0$
+  and $U(n-|m|)/2$ if $U\le0$. Thus the repulsive atom is flat
+  in spin at fixed charge while attraction gives a cusp at zero spin.
+\end{theorem}
+\begin{proof}\leanok
+  At double occupation $d$ the four probabilities are
+  $1-x-y+d,x-d,y-d,d$. Their nonnegativity gives the
+  interval. Every such distribution is a diagonal state.
+  Minimize $Ud$ at the appropriate endpoint.
+\end{proof}
+
+
+\begin{theorem}[LB10. Two separated fragments with unequal site energies]
+  \label{thm:fractional-fragments}
+  \lean{DFT.Lattice.Bridge.Fractional.independent,
+    DFT.Lattice.Bridge.Fractional.allocation,
+    DFT.Lattice.Bridge.Fractional.fixed_charge,
+    DFT.Lattice.Bridge.Fractional.minimum,
+    DFT.Lattice.Bridge.Fractional.maximal,
+    DFT.Lattice.Bridge.Fractional.reduced,
+    DFT.Lattice.Bridge.Fractional.coexist,
+    DFT.Lattice.Bridge.Fractional.spin_energy}
+  \leanok
+  Take two uncoupled Hubbard sites of energies $-\Delta,+\Delta$
+  with $\Delta,U\ge0$ and common repulsion $U$. Prescribe the
+  total spin populations $0\le x,y\le2$. Put $n=x+y$,
+  $H=\min(x,1)+\min(y,1)$ and $K=\max(1,n-1)$.
+  The minimum over all ensembles is
+  \[
+    \Delta(n-2H)+U(n-2)_+
+      +\min(U,2\Delta)(H-K)_+ .
+  \]
+  The lower site can take charge $H$ if $U\le2\Delta$,
+  and $\min(H,K)$ if $U\ge2\Delta$. At equality
+  the interval between these values is degenerate.
+  At $n=2$ the energy reduces to
+  $\min(0,U-2\Delta)(1-|x-y|/2)$.
+\end{theorem}
+\begin{proof}\leanok
+  All observables are diagonal, so a joint probability
+  distribution suffices. Any two marginals are realized
+  by their product. The lower site can carry up-spin
+  occupation between $x-\min(x,1)$ and $\min(x,1)$,
+  and similarly for the other spin. Its charge $z$
+  therefore ranges over $[n-H,H]$. At fixed $z$ the
+  atom calculation gives the exact curve
+  \[
+    \Delta(n-2z)+U((z-1)_++(n-z-1)_+).
+  \]
+  Reflection about $n/2$ favors the half $z\ge n/2$.
+  On this half the pair count is $(n-2)_++(z-K)_+$.
+  The slopes on either side of $K$ are $-2\Delta$ and
+  $U-2\Delta$. Minimize over the interval, then use
+  $H=2-|x-y|/2$ at two particles.
+\end{proof}
+
+
+\begin{theorem}[LB10. The charge-transfer threshold at separation]
+  \label{thm:fractional-separation}
+  \lean{DFT.Lattice.Bridge.Fractional.transfer_gap,
+    DFT.Lattice.Bridge.Fractional.diagonal_form,
+    DFT.Lattice.Bridge.Fractional.singlets,
+    DFT.Lattice.Bridge.Fractional.spin_zero,
+    DFT.Lattice.Bridge.Fractional.neutral,
+    DFT.Lattice.Bridge.Fractional.ionic,
+    DFT.Lattice.Bridge.Fractional.free_balanced,
+    DFT.Lattice.Bridge.Fractional.free_ionic}
+  \leanok
+  At zero spin the two-fragment slope jump at $n=2$
+  is $|U-2\Delta|$. This equals the splitting of the
+  lowest two neutral singlet configurations counting
+  degeneracy. On the side $U>2\Delta$ there is also a
+  zero-cost spin excitation. The balanced charge is then
+  representable by a free ground ensemble only at zero
+  site bias, with zero orbital gap. On the side $U<2\Delta$
+  both electrons occupy the lower site at zero spin and
+  every strictly positive free bias realizes that density.
+\end{theorem}
+\begin{proof}\leanok
+  At zero spin, evaluate the surface at $n=2\pm\theta$.
+  The right slope minus the left is
+  $U+2\Delta-2\min(U,2\Delta)$. The singlet Hamiltonian
+  is diagonal with entries $U-2\Delta,0,U+2\Delta$.
+  Full spin polarization costs zero in the neutral regime.
+  At two particles the transfer curve is
+  $2\Delta(1-z)+U|z-1|$. Its minimizer is one on the
+  neutral side and two on the ionic side. Setting $U=0$
+  gives the free inverse including the possible degeneracy
+  at zero bias.
+\end{proof}
+
+\begin{theorem}[LB10. Which free gap survives separation?]
+  \label{thm:dimlim-separation}
+  \lean{DFT.Lattice.Bridge.DimerLimit.neutral_charge,
+    DFT.Lattice.Bridge.DimerLimit.threshold_charge,
+    DFT.Lattice.Bridge.DimerLimit.ionic_charge,
+    DFT.Lattice.Bridge.DimerLimit.ionic_tail,
+    DFT.Lattice.Bridge.DimerLimit.selected_bias,
+    DFT.Lattice.Bridge.DimerLimit.selected_gap}
+  \leanok
+  Fix $U>0$ and a potential difference $v=-V$ with $V\geq0$.
+  For $t>0$ let $x(t)$ be the ground-state imbalance of
+  Theorem~\ref{thm:dimlim-inverse}. Let $v_s(t)$ be the
+  noninteracting bias fitting this imbalance at the same hopping.
+  As $t\downarrow0$, $x(t)$ tends to $0$, $1/2$ or $1$
+  according as $V<U$, $V=U$ or $V>U$. In the last case
+  \[
+       \frac{1-x(t)^2}{t^2}\longrightarrow\frac4{(V-U)^2}.
+  \]
+  On all three branches the bias tends to $-\max(V-U,0)$ and
+  the free orbital gap $\sqrt{v_s(t)^2+4t^2}$ tends to
+  $\max(V-U,0)$.
+\end{theorem}
+\begin{proof}\leanok
+  Write $r$ for the fitted coordinate. If $V<U$ bracket $r$
+  between zero and a fixed ratio in $(V/U,1)$, using monotonicity
+  and the fixed-ratio limit. Both bounding charges vanish.
+  If $V\ge U$, comparison with every fixed ratio below one
+  gives $r\to1$. Then $g=2V/r-U\to2V-U$.
+  At equality cancellation gives $x=2r/(2+r+r^2)$.
+  For $V>U$ we have $x\to1$, and the identity
+  \[
+   \frac{1-x^2}{t^2}
+   =\frac{16(g^2-U^2r^2)}{(g^2-U^2)(g-Ur^2)^2}
+  \]
+  gives the stated limit. Substitute into
+  $v_s=-2tx/\sqrt{1-x^2}$ and use continuity of the square root.
+\end{proof}
+
+\section{When can charge move between disconnected fragments?}
+
+\begin{theorem}[LB07. A common chemical potential]
+  \label{thm:transfer-common}
+  \lean{DFT.Lattice.KohnSham.Transfer.support,
+    DFT.Lattice.KohnSham.Transfer.fixed,
+    DFT.Lattice.KohnSham.Transfer.equilibrium}
+  \leanok
+  Let $A_i,B_j$ be arbitrary finite lists of fragment
+  ground energies by particle number. Write $F_A,F_B$
+  for their lower convex envelopes. At separate prescribed
+  mean numbers $a,b$ the exact minimum over joint sector
+  distributions is $F_A(a)+F_B(b)$. If only the total
+  mean $a+b$ is fixed, this value remains optimal exactly
+  when a single $\mu$ satisfies
+  \[
+    A_i\ge F_A(a)+\mu(i-a),\qquad
+    B_j\ge F_B(b)+\mu(j-b)
+  \]
+  for all sectors. This includes boundary numbers and
+  fragments that skip sectors.
+\end{theorem}
+\begin{proof}\leanok
+  A product of minimizing marginal laws attains the sum.
+  Separate supporting lines bound any joint expectation
+  below by the same sum. For the relaxed problem apply
+  a single supporting line in the total particle number.
+  Its existence follows by comparing every secant from
+  the left with every secant from the right. A violation
+  would give a cheaper two-point mixture. At an endpoint
+  only one family of inequalities is needed.
+  Keep one marginal optimal and put the other in any
+  one of its sectors to obtain each of the two claimed
+  support inequalities. Conversely add those inequalities
+  and average over any joint competitor.
+\end{proof}
+
+
+\begin{theorem}[LB07. Transfer slopes and a sharp total number]
+  \label{thm:transfer-slopes}
+  \lean{DFT.Lattice.KohnSham.Transfer.chemical_iff,
+    DFT.Lattice.KohnSham.Transfer.mean_iff,
+    DFT.Lattice.KohnSham.Transfer.sharp_iff,
+    DFT.Lattice.KohnSham.Transfer.directions,
+    DFT.Lattice.KohnSham.Transfer.corner}
+  \leanok
+  At interior integer charges assume both adjacent chords
+  on each fragment support all its sectors. Write $A_-,A_+$
+  for the backward and forward differences of its energies
+  and similarly $B_-,B_+$. As a function of charge moved
+  from B to A the separate-mean energy has left slope
+  $A_--B_+$ and right slope $A_+-B_-$ up to one unit on
+  either side. The original charges minimize at fixed
+  total mean exactly when $[A_-,A_+]$ and $[B_-,B_+]$
+  intersect. The same criterion holds when every occupied
+  pair of sectors must have that exact total number.
+  In this case too, correlated neighboring transfers attain
+  the two slopes. Equality of a directional cost to zero
+  gives a flat interval, and a positive slope jump gives a corner.
+\end{theorem}
+\begin{proof}\leanok
+  A fragment's supporting slopes lie between its neighboring
+  differences, and both endpoints support by hypothesis.
+  The intervals intersect precisely if neither one-electron
+  transfer lowers the energy. A common slope bounds every
+  sharp-total competitor. If the intervals are disjoint one
+  of the transfers improves the energy even with sharp total.
+  For fractional transfer mix the starting pair of sectors
+  with the transferred pair. The two neighboring supports
+  show that each marginal remains optimal. Subtraction gives
+  the stated slopes, whose jump is the sum of the fragment gaps.
+\end{proof}
+
+
+\begin{theorem}[LB07. A mean number can be cheaper than a sharp number]
+  \label{thm:transfer-odd}
+  \lean{DFT.Lattice.Bridge.Fractional.contrast}
+  \leanok
+  Take two identical disconnected attractive Hubbard dimers
+  with hopping $-t$, $t>0$. At exactly one electron in total
+  the minimum is $-t$. At total mean one it is
+  $(U-\sqrt{U^2+16t^2})/4<-t$.
+\end{theorem}
+\begin{proof}\leanok
+  At sharp number one every sector pair has energy $-t$.
+  At mean one, equal fragment means $1/2$ have a common
+  supporting slope by symmetry. Each is realized by a
+  mixture with probability $1/4$ of the two-electron ground
+  state and $3/4$ of vacuum. Twice its cost gives the result.
+\end{proof}
+
+\begin{theorem}[Reversing the preferred fragment]
+  \label{thm:transfer-reversal}
+  \lean{DFT.Lattice.Bridge.Fractional.sharp_split,
+    DFT.Lattice.Bridge.Fractional.mean_split,
+    DFT.Lattice.Bridge.Fractional.charge_reversal}\leanok
+  Take two disconnected Hubbard dimers with $t_A,t_B>0$, $U_A,U_B<0$.
+  Prescribe mean populations $a,1-a$ with $0\le a\le1$.
+  With one electron on every run the minimum is
+  $-a t_A-(1-a)t_B$. Without that restriction it is
+  $[aD_A(2)+(1-a)D_B(2)]/2$, where $D_X(2)$ is the two-electron
+  ground energy of fragment $X$. For $(t_A,U_A)=(2,-6)$ and
+  $(t_B,U_B)=(1,-8)$ the first energy decreases strictly with $a$,
+  while the second increases strictly.
+\end{theorem}
+\begin{proof}\leanok
+  With exact total one the only pairs of sectors are $(1,0)$ and
+  $(0,1)$, with probabilities $a$ and $1-a$. For fixed means alone
+  use the vacuum-to-pair chord on each fragment independently.
+  The two sharp costs are $-2,-1$, whereas the two mean costs are
+  $-4,-2-\sqrt5$. These pairs have opposite order.
+\end{proof}
+
+\section{How accurately must the density of a stretched dimer be known?}
+
+\begin{theorem}[LB08. Parametrizing the exact dimer inverse]
+  \label{thm:dimlim-inverse}
+  \lean{DFT.Lattice.Bridge.DimerLimit.physical,
+    DFT.Lattice.Bridge.DimerLimit.stationary,
+    DFT.Lattice.Bridge.DimerLimit.increasing,
+    DFT.Lattice.Bridge.DimerLimit.decreasing,
+    DFT.Lattice.Bridge.DimerLimit.all_charges,
+    DFT.Lattice.Bridge.DimerLimit.all_fields,
+    DFT.Lattice.Bridge.DimerLimit.ground,
+    DFT.Lattice.Bridge.DimerLimit.components,
+    DFT.Lattice.Bridge.DimerLimit.support_iff,
+    DFT.Lattice.Bridge.DimerLimit.inverse,
+    DFT.Lattice.Bridge.DimerLimit.orbital,
+    DFT.Lattice.Bridge.DimerLimit.reference}
+  \leanok
+  For hopping $-t$, $t>0$, and $U\ge0$, let $x$ denote
+  half the difference of the two site charges and let $v$
+  be the left potential minus the right one. For $-1<r<1$
+  put
+  \[
+    g=\sqrt{U^2+16t^2/(1-r^2)},\qquad
+    z=\frac{g-U}{g-Ur^2},\qquad
+    x=rz,\qquad v=-r(U+g)/2 .
+  \]
+  The density increases strictly through $(-1,1)$ and the
+  potential decreases strictly through the real line.
+  This is the unique inverse in the stated gauge. The
+  kinetic energy and double occupation are
+  $-8t^2/(g-Ur^2)$ and $z(1+r^2)/2$. At the same $x$
+  the KS potential difference, kinetic energy and double
+  occupation are $-2tx/\sqrt{1-x^2}$, $-2t\sqrt{1-x^2}$
+  and $(1+x^2)/2$. A doubly occupied spatial orbital
+  gives the reference without fractional occupation.
+\end{theorem}
+\begin{proof}\leanok
+  Set $r=x/z$ in the scalar stationarity equation.
+  With $D=g-Ur^2$ the identity
+  $(1-r^2)(g-U)(g+U)=16t^2$ gives $S=4t/D$ and
+  verifies stationarity directly. The positive trial
+  state attains the dual energy. Evaluate the hopping
+  and pair terms in it separately. The derivative of the
+  constrained search is $-v$, so any other supporting
+  field has the same difference.
+  Both $g$ and $z$ increase weakly with $|r|$. Multiplying
+  by $r$ gives the strict orders, with $g\to\infty$ and
+  $z\to1$ at the ends. For $U=0$ the state factors as
+  $(a^2,ab,ab,b^2)$ with $a,b$ the positive square roots
+  of $(1+x)/2,(1-x)/2$.
+\end{proof}
+
+
+\begin{theorem}[LB08. Bias interval at finite density resolution]
+  \label{thm:dimlim-window}
+  \lean{DFT.Lattice.Bridge.DimerLimit.field_window,
+    DFT.Lattice.Bridge.DimerLimit.balanced_window,
+    DFT.Lattice.Bridge.DimerLimit.window_example}
+  \leanok
+  For $t>0$ and $U\ge0$, let $V(x)$ denote the unique inverse
+  of Theorem~\ref{thm:dimlim-inverse}. Given $-1<a\le b<1$,
+  a field supports some $x\in[a,b]$ exactly when
+  $V(b)\le v\le V(a)$. For $|x|\le d<1$, $d\ge0$,
+  the range is $|v|\le -V(d)$. At $t=1$, $U=12$ and
+  $d=15/217$ this gives $|v|\le 15/2$.
+\end{theorem}
+\begin{proof}\leanok
+  Strict decrease reverses the endpoints. Every intermediate
+  field occurs by the parametrization, and reflection yields
+  $V(-d)=-V(d)$. Choose $r=3/5$ in the example. Then $g=13$,
+  $z=25/217$, $x=15/217$ and $v=-15/2$.
+\end{proof}
+
+\begin{theorem}[LB08. Linear and nonlinear density resolution]
+  \label{thm:dimlim-scale}
+  \lean{DFT.Lattice.Bridge.DimerLimit.response,
+    DFT.Lattice.Bridge.DimerLimit.free_response,
+    DFT.Lattice.Bridge.DimerLimit.fixed_ratio,
+    DFT.Lattice.Bridge.DimerLimit.resolution,
+    DFT.Lattice.Bridge.DimerLimit.accurate}
+  \leanok
+  At balance write $C=\sqrt{U^2+16t^2}$. The susceptibility
+  $-dx/dv$ is $32t^2/(C(C+U)^2)$, equal to $1/(2t)$
+  at $U=0$. Fix $U>0$ and let $t\downarrow0$. At each
+  fixed $|r|<1$,
+  \[
+    v\to-Ur,\qquad x/t^2\to L(r)=\frac{8r}{U^2(1-r^2)^2}.
+  \]
+  Conversely if $x/t^2\to L(r)$ the exact inverse tends
+  to $-Ur$. In particular $o(t^2)$ imbalance errors at
+  balance give vanishing field errors, while errors of
+  order $t^2$ can select any interior point of the
+  zero-hopping interval.
+\end{theorem}
+\begin{proof}\leanok
+  At fixed hopping the ratio tends to zero with $v$ since
+  $g\ge C$. Divide $x$ by $v$ and pass to $r=0$, then
+  rationalize $C-U$. For fixed ratio and decreasing
+  hopping, $g\to U$ and
+  \[
+    x/t^2=\frac{16r}{(1-r^2)(g+U)(g-Ur^2)}.
+  \]
+  The limit $L$ is strictly increasing. Bracket any
+  varying target of the stated scale by two fixed ratios
+  on either side of $r$. Their ordered charges force the
+  fitted ratio to converge to $r$.
+\end{proof}
+
+
+\begin{theorem}[LB08. The outer part of the density curve]
+  \label{thm:dimlim-outer}
+  \lean{DFT.Lattice.Bridge.DimerLimit.ratio_edge,
+    DFT.Lattice.Bridge.DimerLimit.z_edge,
+    DFT.Lattice.Bridge.DimerLimit.both_edges,
+    DFT.Lattice.Bridge.DimerLimit.correction,
+    DFT.Lattice.Bridge.DimerLimit.fixed_charge}
+  \leanok
+  For fixed $U>0$ and $0<x<1$ the double occupation
+  tends to $x$ and
+  \[
+    \frac{v+U}{t}\ \longrightarrow\
+       \frac{2(1-2x)}{\sqrt{2x(1-x)}} .
+  \]
+  More generally $x\to0^+$ with $x/t^2\to\infty$ selects
+  the endpoint $-U$ as $t\downarrow0$. Reflection gives
+  the other endpoint.
+\end{theorem}
+\begin{proof}\leanok
+  The scaled charge eventually exceeds every fixed-ratio
+  value, so the fitted ratio tends to one. Hence $z=x/r$
+  tends to the limiting charge. The relation
+  $g(1-z)=U(1-zr^2)$ then gives $g\to U$. At a fixed
+  positive imbalance use stationarity to rewrite
+  \[
+    (v+U)/t=\big(4(1-z)/(1+r)-2x\big)/S .
+  \]
+  Now $S\to\sqrt{2x(1-x)}$. The double occupation
+  follows directly. Both charge and field are odd in $r$.
+\end{proof}
+
+
+\begin{theorem}[LB08. Which densities select a given field?]
+  \label{thm:dimlim-selection}
+  \lean{DFT.Lattice.Bridge.DimerLimit.atomic,
+    DFT.Lattice.Bridge.DimerLimit.cluster,
+    DFT.Lattice.Bridge.DimerLimit.interior_iff,
+    DFT.Lattice.Bridge.DimerLimit.endpoint_iff,
+    DFT.Lattice.Bridge.DimerLimit.positive_iff}
+  \leanok
+  At zero hopping and repulsion $U>0$ the balanced charge
+  is supported precisely for $|v|\le U$. For positive
+  hopping tending to zero and any $x(t)\to0$, a finite
+  limit of the fitted potentials belongs to this interval.
+  At each interior field $-Ur$ the law
+  $x(t)/t^2\to L(r)$ is both necessary and sufficient.
+  At the endpoint $-U$ the corresponding condition is
+  $x(t)/t^2\to+\infty$, and at $U$ its negative.
+\end{theorem}
+\begin{proof}\leanok
+  In the separated problem the transfer cost relative to
+  balance is $v x+U|x|$, nonnegative exactly for $|v|\le U$.
+  Compare a vanishing density path with the two fixed
+  imbalances $\pm1/2$ to constrain its limiting field.
+  For an interior limit, compare the fitted field with
+  the fields at neighboring fixed ratios. The reversed
+  charge inequalities and continuity of $L$ squeeze the
+  scaled imbalance to $L(r)$. At $-U$ every fixed ratio
+  smaller than one eventually gives a larger field, so
+  the scaled density exceeds every finite bound.
+  Reflect for the other endpoint.
+\end{proof}
+
+\section{The same correlation energy from pairs and from response}
+
+\begin{theorem}[LB09. An explicit fixed-density adiabatic connection]
+  \label{thm:coupling-integrals}
+  \lean{DFT.Lattice.Bridge.Coupling.simple,
+    DFT.Lattice.Bridge.Coupling.fixed,
+    DFT.Lattice.Bridge.Coupling.free_pair,
+    DFT.Lattice.Bridge.Coupling.adiabatic,
+    DFT.Lattice.Bridge.Coupling.variance,
+    DFT.Lattice.Bridge.Coupling.frequency,
+    DFT.Lattice.Bridge.Coupling.correlation}
+  \leanok
+  On the Hubbard dimer take $t>0$, $U\ge0$ and fix $|x|<1$.
+  At each coupling $sU$, $0\le s\le1$, use the field and
+  normalized state of LB08 giving the charges $1\pm x$.
+  The ground state in the one-up one-down space is simple.
+  Let $D_s$ be its total double occupation and let
+  $\chi_s(i\omega)$ be the left-site charge response.
+  Write $F_t(U,x)$ for the constrained search.
+  Then $D_0=(1+x^2)/2$ and
+  \[
+    F_t(U,x)-F_t(0,x)=\int_0^1 U D_s\,ds,\qquad
+    \int_0^\infty\chi_s(i\omega)\,d\omega=-\pi(D_s-x^2).
+  \]
+  In particular the correlation energy after subtracting
+  $UD_0$ from the first difference is
+  \[
+    -\frac U\pi\int_0^1\left(\int_0^\infty
+      (\chi_s(i\omega)-\chi_0(i\omega))\,d\omega\right)ds .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The two covalent rows of the dimer eigenvalue equation
+  show that the positive ground vector has energy different
+  from the triplet level. At that energy any eigenvector
+  vanishing on the first configuration vanishes everywhere.
+  Subtract a multiple of the ground vector to obtain simplicity.
+
+  The projectors on the explicit states minimize at every
+  coupling, so the coupling integral gives the first identity.
+  In the two-electron space
+  $n_L^2=D+2n_L-1$, with $D$ the operator counting pairs
+  on either site. Thus the left-site variance is $D_s-x^2$.
+  Apply the finite fluctuation--dissipation identity,
+  subtract the free result and integrate in $s$. Monotonicity
+  of the pair number ensures integrability. This argument
+  keeps the frequency integral inside the coupling integral.
+\end{proof}
+
+
+\begin{theorem}[LB09. The coupling curve to infinite repulsion]
+  \label{thm:coupling-strong}
+  \lean{DFT.Lattice.Bridge.Coupling.strict_pair,
+    DFT.Lattice.Bridge.Coupling.estimate,
+    DFT.Lattice.Bridge.Coupling.pair_limit,
+    DFT.Lattice.Bridge.Coupling.area_limit,
+    DFT.Lattice.Bridge.Coupling.strong,
+    DFT.Lattice.Bridge.Coupling.single_costs,
+    DFT.Lattice.Bridge.Coupling.spinor}
+  \leanok
+  At fixed $t>0$ and $|x|<1$ total double occupation is
+  strictly decreasing in repulsion, from $(1+x^2)/2$ at
+  zero to $|x|$ in the limit. The frequency-integrated
+  response therefore tends to $-\pi(|x|-x^2)$.
+  More precisely,
+  \[
+    F_t(U,x)-U|x|\longrightarrow -2t\sqrt{2|x|(1-|x|)} .
+  \]
+  In the one-electron sector the interaction vanishes,
+  so subtracting the spin-summed onsite Hartree energy
+  gives its exact negative and leaves zero correlation.
+\end{theorem}
+\begin{proof}\leanok
+  Exchange the two minimizing states in the variational
+  inequalities for different repulsions. Pair number cannot
+  increase. Equality would fix $z$ through $D=(z+x^2/z)/2$,
+  then fix $U$ by stationarity. To bound the energy from
+  above take trial coordinates tending to $|x|$. This gives
+  $F_t(U,x)\le U|x|-2t\sqrt{2|x|(1-|x|)}$. Comparing
+  with the attained value gives $0\le D-|x|\le2t/U$.
+  Since $(z-|x|)^2=2z(D-|x|)$ the root tends to $|x|$,
+  and the kinetic term squeezes the subtracted energy
+  to the stated limit. In the single-particle sector
+  distinct mode numbers have zero product. Thus every
+  constrained energy is unchanged, and the rank-one
+  exchange term cancels the Hartree term.
+\end{proof}
+
+
+\begin{theorem}[LB09. Onsite exchange and a local approximation]
+  \label{thm:coupling-onsite}
+  \lean{DFT.Lattice.Bridge.Coupling.onsite,
+    DFT.Lattice.Bridge.Coupling.spinor,
+    DFT.Lattice.Bridge.Coupling.scaling,
+    DFT.Lattice.Bridge.Coupling.atomic_error}
+  \leanok
+  With the spin-summed Hartree convention $U\sum_i n_i^2/2$,
+  onsite determinant exchange is $-U\sum_i\mathrm{tr}(\gamma_i^2)/2$
+  for local spin matrices $\gamma_i$. For a single occupied spinor
+  the two terms cancel pointwise. In the collinear case the
+  exchange equals half the sum of spin-balanced exchange at
+  the two doubled spin densities. Hartree plus exchange reduces
+  to $U\sum_i n_{i\uparrow}n_{i\downarrow}$. On one site with
+  repulsion this overestimates the exact interaction by
+  $U\min(n_{i\uparrow}n_{i\downarrow},
+     (1-n_{i\uparrow})(1-n_{i\downarrow}))$.
+\end{theorem}
+\begin{proof}\leanok
+  Wick contraction at the two spin modes gives
+  $U\det\gamma_i$. Write twice the determinant as the
+  square of the trace minus the trace of the square.
+  A rank-one spin matrix has zero determinant. For a
+  diagonal spin matrix insert its two occupations and
+  subtract the one-atom minimum in the two charge regions.
+\end{proof}
+
+
+\begin{theorem}[LB09. A bond correction and a false instability]
+  \label{thm:coupling-bond}
+  \lean{DFT.Lattice.Bridge.Coupling.local_error,
+    DFT.Lattice.Bridge.Coupling.delta_increasing,
+    DFT.Lattice.Bridge.Coupling.local_obstruction,
+    DFT.Lattice.Bridge.Coupling.balanced,
+    DFT.Lattice.Bridge.Coupling.additive,
+    DFT.Lattice.Bridge.Coupling.noninteracting,
+    DFT.Lattice.Bridge.Coupling.separated,
+    DFT.Lattice.Bridge.Coupling.asymptotic,
+    DFT.Lattice.Bridge.Coupling.instability,
+    DFT.Lattice.Bridge.Coupling.failure}
+  \leanok
+  For a two-electron dimer use the site-local approximation
+  $U\sum_i(n_i-1)_+=U|x|$ to the Hartree plus XC energy.
+  At balance its error is
+  $\delta=2t+(U-\sqrt{U^2+16t^2})/2$, strictly increasing
+  in $t>0$ at fixed $U>0$. No function of the two charges
+  alone is exact for all hoppings.
+  On disjoint dimers, add the following term on each bond
+  with hopping $-t$,
+  \[
+     \delta\left(\sqrt{1-x^2}-\sqrt{2|x|(1-|x|)}\right).
+  \]
+  The resulting approximation is additive, exact at balance,
+  at zero hopping and for zero interaction, and has vanishing
+  absolute error as $U\to\infty$ at fixed $|x|<1$.
+  Nevertheless, for every $U,t>0$ the approximate total
+  energy decreases on arbitrarily small departures from balance.
+  Its difference from the balanced value at $x=h^2$ divided
+  by $h$ tends to $-\sqrt2\,\delta$ as $h\downarrow0$.
+  The exact symmetric dimer minimizes at balance.
+\end{theorem}
+\begin{proof}\leanok
+  Subtract the free energy $-2t$ from the exact symmetric
+  value and compare two positive hoppings by squaring.
+  At zero hopping the trial bound and the supporting
+  fields $\pm U$ give $U|x|$. The bond term vanishes
+  there and for $U=0$. Additivity follows by summing
+  over disjoint dimers. As $U\to\infty$ the coefficient
+  tends to $2t$, giving exactly the finite correction above.
+
+  At $x=h^2$ rationalize the change of $\sqrt{1-h^4}$.
+  After dividing by $h$ the kinetic contribution and the
+  atomic term vanish, leaving $-\sqrt2\,\delta<0$.
+  The exact functional has a supporting field zero at
+  balance. Strict monotonicity of the density curve
+  excludes a second minimum at an interior imbalance.
+\end{proof}
+
+
+\begin{theorem}[LB09. Equal densities with different pair populations]
+  \label{thm:coupling-matched}
+  \lean{DFT.Lattice.Bridge.Coupling.center,
+    DFT.Lattice.Bridge.Coupling.matched}
+  \leanok
+  At balance the double occupation is $(1-U/C)/2$.
+  At fixed repulsion it increases strictly with positive hopping
+  although the two occupations stay at unity. The left-site
+  integrated responses therefore differ as well.
+\end{theorem}
+\begin{proof}\leanok
+  Set $r=0$ in the ground-state expression. At positive
+  $U$ increasing $t$ increases $C$, which strictly increases
+  $D$. Apply the variance identity at zero imbalance.
+\end{proof}
+
+\begin{theorem}[LB09. Freezing the balanced trial coordinate]
+  \label{thm:coupling-frozen}
+  \lean{DFT.Lattice.Bridge.Coupling.frozen_bound,
+    DFT.Lattice.Bridge.Coupling.frozen_balance,
+    DFT.Lattice.Bridge.Coupling.frozen_stable,
+    DFT.Lattice.Bridge.Coupling.frozen_free,
+    DFT.Lattice.Bridge.Coupling.frozen_atomic,
+    DFT.Lattice.Bridge.Coupling.frozen_limit,
+    DFT.Lattice.Bridge.Coupling.frozen_response,
+    DFT.Lattice.Bridge.Coupling.frozen_midpoint}
+  \leanok
+  At $t>0$, $U\ge0$, $|x|<1$, put $C=\sqrt{U^2+16t^2}$ and
+  $b=1-U/C$. Freeze the coordinate of the balanced trial state
+  until positivity requires $z=|x|$. Define
+  \[
+    B(x)=\begin{cases}
+     U(b+x^2/b)/2-2t\sqrt{2b-b^2-x^2},& |x|<b,\\
+     U|x|-2t\sqrt{2|x|(1-|x|)},&|x|\ge b .
+    \end{cases}
+  \]
+  This bounds the exact search from above and has its unique
+  minimum at zero, with the exact balanced energy. It is exact
+  for $U=0$ and at $t=0$ (use $b=1$ when both vanish). The
+  absolute error goes to zero at fixed $x$ as $U\to\infty$.
+  At balance $(B(x)-B(0))/x^2\to1/(2\chi)$ with the positive
+  susceptibility of Theorem~\ref{thm:dimlim-scale}. Nevertheless
+  at $t=1,U=3$ we have $2B(2/5)>B(3/10)+B(1/2)$.
+\end{theorem}
+
+\begin{proof}\leanok
+  For $|x|<b$ evaluate the normalized state of LB08 at $z=b$.
+  Outside this interval use the edge trial bound. At zero the
+  coordinate is optimal, so strict minimality follows from the
+  variational bound. At $U=0$ we have $b=1$. At $t=0$ with
+  positive $U$ we have $b=0$. As $U$ increases without bound,
+  $b\to0$ and each fixed nonzero imbalance eventually uses
+  the edge expression of Theorem~\ref{thm:coupling-strong}.
+  To compute the quadratic term rationalize the change of
+  the square root. Its value at balance is $4t/C$, giving
+  $U/(2b)+C/4=1/(2\chi)$. For the midpoint test $b=2/5$.
+  Bound the square roots of $12/25$, $11/20$ and $1/2$
+  from above by $0.70$ for the first and from below by
+  $0.74$ and $0.70$ for the others.
+\end{proof}
+
+\section{Can a finite field pin an occupation?}
+
+\begin{theorem}[LB06. Exact criterion for a finite pinning penalty]
+  \label{thm:pinning-criterion}
+  \lean{DFT.Lattice.KohnSham.Pinning.protect,
+    DFT.Lattice.KohnSham.Pinning.eventual_ground,
+    DFT.Lattice.KohnSham.Pinning.cost,
+    DFT.Lattice.KohnSham.Pinning.mixture}
+  \leanok
+  On a finite real configuration space let $H$ be symmetric,
+  $W=\operatorname{diag}(w)$ with $w\ge0$. Fix all other
+  fields. On the allowed subspace $\ker W$ suppose the
+  lowest energy is $E$, attained by a nonzero vector.
+  A finite nonnegative penalty $\lambda W$ preserves that
+  energy as the full minimum if and only if every minimizing
+  vector of the restriction satisfies $Hx=Ex$ on the full
+  space. For all sufficiently large finite penalties the
+  full ground space then consists precisely of the restricted
+  minimizers. For binary occupations one can take $w$ to be
+  the sum of the occupations required to be empty and the
+  holes required to vanish. A ground mixture gives the pins
+  only if each positively weighted member does.
+\end{theorem}
+\begin{proof}\leanok
+  Subtract $E$. Positivity of the penalized form forces each
+  restricted zero mode into its kernel. Conversely split off
+  the common kernel of the shifted matrix and $W$. On the unit
+  sphere of a complementary subspace restrict attention to
+  vectors of nonpositive shifted energy. Their penalty must be
+  strictly positive, since otherwise the hypothesis would put
+  them in the common kernel. Compactness bounds the ratio of
+  energy gain to penalty. Homogeneity extends the bound to the
+  full space. Any strictly larger coefficient excludes every
+  vector with positive penalty from the minimum.
+  For a normalized vector, summing over configurations gives
+  the sum of the empty-site occupations and full-site holes.
+  Each term in a mixture is nonnegative.
+\end{proof}
+
+
+\begin{theorem}[LB06. An empty middle site by interference]
+  \label{thm:pinning-dark}
+  \lean{DFT.Lattice.KohnSham.Pinning.dark_eigen,
+    DFT.Lattice.KohnSham.Pinning.dark_ground,
+    DFT.Lattice.KohnSham.Pinning.restricted_only}
+  \leanok
+  On three sites set
+  \[
+    H=\begin{pmatrix}0&b&-1\\b&0&-1\\-1&-1&V\end{pmatrix}.
+  \]
+  The state $(1,-1,0)$ is a ground state exactly when
+  $b>0$ and $b(V+b)\ge1$. At $b=0$ it is an eigenstate
+  and minimizes on the restricted subspace with site three
+  empty, yet no finite $V$ makes it a ground state.
+\end{theorem}
+\begin{proof}\leanok
+  The eigenvalue is $-b$. In the shifted quadratic form put
+  $u=x_1+x_2$ and $z=x_3$. The result is
+  $bu^2-2uz+(V+b)z^2$. Setting $z=0$ forces $b\ge0$.
+  If $b=0$, fix $z=1$ and increase $u$. Otherwise completing
+  the square gives the stated threshold. At zero bond all
+  vectors with $z=0$ tie in the restriction, including
+  $(1,1,0)$ which couples to the middle site.
+\end{proof}
+
+
+\begin{theorem}[LB06. Site inversion on a connected graph]
+  \label{thm:pinning-graph}
+  \lean{DFT.Lattice.KohnSham.Pinning.edge_form,
+    DFT.Lattice.KohnSham.Pinning.graph_inverse,
+    DFT.Lattice.KohnSham.Pinning.no_pin}
+  \leanok
+  For one real orbital on a finite connected graph with
+  hopping $-t$, $t>0$, all ground vectors have full support.
+  Conversely take any strictly positive amplitude vector $x$.
+  The field
+  \[
+    v_i=t\sum_{j\sim i} x_j/x_i
+  \]
+  makes it a ground state at zero energy. The field is unique
+  up to a constant at those occupations. The associated
+  quadratic form on $y$ is a sum over bonds of
+  $t x_i x_j(y_i/x_i-y_j/x_j)^2$.
+\end{theorem}
+\begin{proof}\leanok
+  Sum the square over both orientations of every edge with
+  a factor $1/2$. Symmetry gives precisely the diagonal
+  potential and the hopping terms. The form vanishes at $x$.
+  Conversely taking absolute values cannot raise the energy.
+  A zero of a nonnegative ground state propagates to every
+  neighbor by its eigenvalue equation, contradicting
+  connectivity and nonzero norm. Thus common occupations
+  supply a common positive eigenvector, and subtracting the
+  two equations fixes the field differences.
+\end{proof}
+
+
+\begin{theorem}[LB06. Divergence at both ends of a three-site chain]
+  \label{thm:pinning-chain}
+  \lean{DFT.Lattice.KohnSham.Pinning.chain_inverse,
+    DFT.Lattice.KohnSham.Pinning.chain_interior,
+    DFT.Lattice.KohnSham.Pinning.empty_limit,
+    DFT.Lattice.KohnSham.Pinning.full_limit}
+  \leanok
+  Put $b=0$ and let the two hoppings to the middle site
+  be $-t$, $t>0$. For middle occupation $0<p<1$ and
+  equal endpoint occupations $(1-p)/2$ the potential on
+  the middle site relative to the endpoints is uniquely
+  \[
+    V=\sqrt2\,t\,\frac{1-2p}{\sqrt{p(1-p)}}.
+  \]
+  Thus $\sqrt p\,V\to\sqrt2\,t$ as $p\downarrow0$
+  and $\sqrt{1-p}\,V\to-\sqrt2\,t$ as $p\uparrow1$.
+  Neither endpoint admits a finite field.
+\end{theorem}
+\begin{proof}\leanok
+  Order the sites along the chain. For endpoint amplitude
+  $a=\sqrt{1-p}/\sqrt2$ and middle amplitude $d=\sqrt p$,
+  the zero-energy fields are $td/a,2ta/d,td/a$. Subtraction
+  gives the formula. Cancel the vanishing square root before
+  taking each one-sided limit. Strict positivity excludes
+  the two endpoints.
 \end{proof}

@@ -610,6 +610,104 @@ transform).
 \end{proof}
 
 
+% Molecular E9 extension approved on 2026-12-15.
+\begin{theorem}[Two-electron inversion with finitely many cusps]
+  \label{thm:molecular-inversion}
+  \lean{DFT.Continuum.General.Inversion.Molecular.Orbital,
+    DFT.Continuum.General.Inversion.Molecular.Trial,
+    DFT.Continuum.General.Inversion.Molecular.Ground,
+    DFT.Continuum.General.Inversion.Molecular.ground_transform,
+    DFT.Continuum.General.Inversion.Molecular.density_inversion,
+    DFT.Continuum.General.Inversion.Molecular.potential_unique,
+    DFT.Continuum.General.Inversion.Molecular.represents_iff}\leanok
+  \uses{def:euclidean-inversion}
+  In three dimensions let $S$ be a finite set of centres. Retain the
+  positivity, normalization and integrability conditions above, requiring
+  only that $u$ and its first partials be differentiable off $S$, and
+  that trials be differentiable off $S$. On this domain
+  \[
+    Q_{v_u}(f)=\tfrac12\sum_i\int(\partial_i f-b_i f)^2 .
+  \]
+  The density $2u^2$ has mass two. A real potential $w$ represents it
+  almost everywhere by a doubly occupied ground orbital of energy $E$
+  if and only if $w=v_u+E$ almost everywhere.
+\end{theorem}
+\begin{proof}\leanok
+  For each Cartesian direction discard the lines on which a transverse
+  coordinate agrees with that of a centre. These lines form a null set.
+  Integration by parts with $b_i$ and $f^2$ on the remaining lines uses
+  $\partial_i b_i=c_i-b_i^2$ and gives the square above. It vanishes
+  for $u$. If another orbital has the same density and minimizes $Q_w$,
+  comparing kinetic energies shows that $u$ also minimizes $Q_w$.
+  Test with $u(1+sg)$ for smooth compactly supported $g$. The square
+  is quadratic in $s$, so the linear term in the shifted energy gives
+  $\int(w-v_u-E)u^2g=0$. Positivity gives the claimed equality.
+  Constant shifts preserve the variational bound.
+\end{proof}
+
+\begin{theorem}[Cancellation of the nuclear poles]
+  \label{thm:molecular-cancellation}
+  \lean{DFT.Continuum.General.Inversion.Molecular.corrected,
+    DFT.Continuum.General.Inversion.Molecular.divergence,
+    DFT.Continuum.General.Inversion.Molecular.CuspBound,
+    DFT.Continuum.General.Inversion.Molecular.remove_pole,
+    DFT.Continuum.General.Inversion.Molecular.cancellation}\leanok
+  \uses{thm:molecular-inversion}
+  For distinct centres $R_k$ of charges $Z_k$, write
+  $v_{\rm ext}=-\sum_k Z_k/|x-R_k|$. At a given centre $R_k$, assume
+  that the corrected logarithmic gradient
+  $B=\nabla\log u+Z_k(x-R_k)/|x-R_k|$ and its divergence are bounded
+  in a punctured neighbourhood. Then $v_u+E-v_{\rm ext}$ is bounded
+  there after shrinking the neighbourhood.
+\end{theorem}
+\begin{proof}\leanok
+  Since $\Delta |x-R_k|=2/|x-R_k|$ away from the centre,
+  \[
+    v_u=-\frac{Z_k}{|x-R_k|}
+         +\tfrac12\bigl(\mathrm{div}\,B+|\nabla\log u|^2\bigr).
+  \]
+  The gradient differs from $B$ by a vector of length $|Z_k|$.
+  All other nuclear terms are continuous at $R_k$.
+\end{proof}
+
+\begin{theorem}[Neutral two-electron exchange-correlation tail]
+  \label{thm:molecular-xc-tail}
+  \lean{DFT.Continuum.General.Inversion.Molecular.Tail,
+    DFT.Continuum.General.Inversion.Molecular.inverse_tail,
+    DFT.Continuum.General.Inversion.Molecular.nuclear_tail,
+    DFT.Continuum.General.Inversion.Molecular.hartree,
+    DFT.Continuum.General.Inversion.Molecular.hartree_tail,
+    DFT.Continuum.General.Inversion.Molecular.xc,
+    DFT.Continuum.General.Inversion.Molecular.neutral_xc_tail}\leanok
+  \uses{thm:molecular-inversion}
+  Write $r=|x|$, $\hat x=x/r$, $B=\nabla\log u+\kappa\hat x$ with
+  $\kappa>0$. Suppose that as $r\to\infty$,
+  \[
+    r\hat x\cdot B\to 1/\kappa-1,\qquad
+    r|B|^2\to0,\qquad r\,\mathrm{div}\,B\to0.
+  \]
+  Suppose also that $\rho=2u^2$ is continuous, has finite first moment
+  and satisfies $r\rho\to0$. For $\sum_k Z_k=2$ and $E=-\kappa^2/2$,
+  \[
+    r\left(v_u+E-v_{\rm ext}-v_{\rm H}\right)\to-1,\qquad
+    v_{\rm H}(x)=\int\frac{\rho(y)}{|x-y|}\,dy .
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  More generally, if $r\hat x\cdot B\to\beta$, the preceding identity
+  at the origin with coefficient $\kappa$ gives
+  $r(v_u-\kappa^2/2)\to-\kappa(1+\beta)$ by expanding the square.
+  Each nuclear term contributes $-Z_k$ to the scaled limit.
+  To compute $rv_{\rm H}-\int\rho$, the integrand is
+  $(r-|x-y|)\rho(y)/|x-y|$. Outside the unit ball about $x$ it is
+  dominated by $|y|\rho(y)$ and tends to zero. Inside, translate
+  $z=y-x$. The bound becomes $|z|^{-1}|z+x|\rho(z+x)$, which tends
+  to zero almost everywhere and is dominated by a constant times
+  $|z|^{-1}$ on the unit ball. Thus $rv_{\rm H}\to2$. Neutrality
+  cancels the electrostatic contributions and $\beta=1/\kappa-1$
+  gives the result.
+\end{proof}
+
 \section{The von Weizs\"acker kinetic bound on Euclidean space}
 
 \begin{theorem}[Hoffmann--Ostenhof inequality]
@@ -1195,4 +1293,242 @@ transform).
   Apply recovery and take trials within one unit of the infimum
   at integer coupling $n$. After division by $n$, nonnegativity of
   the kinetic energy and the transport lower bound squeeze both terms.
+\end{proof}
+
+\section{The Kohn--Sham step and barrier at dissociation}
+
+We consider the separated-fragment density model of Helbig, Tokatly
+and Rubio (arXiv:0908.0710). Throughout this section the two-electron
+singlet inversion uses atomic units and the additive constant is fixed
+by an orbital energy $E$.
+
+\begin{theorem}[DS1. Exact two-fragment inversion]
+  \label{thm:dissociation_fragments}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.combined_density,
+    DFT.Continuum.General.Inversion.Dissociation.curvature_sum,
+    DFT.Continuum.General.Inversion.Dissociation.fragments,
+    DFT.Continuum.General.Inversion.Dissociation.barrier_nonneg,
+    DFT.Continuum.General.Inversion.Dissociation.barrier_zero}
+  \leanok
+  Suppose the positive real fragment orbitals $u,v$ are twice
+  continuously differentiable near a point. Put
+  $w=\sqrt{(u^2+v^2)/2}$ and $p=u^2/(u^2+v^2)$, so that
+  $2w^2=u^2+v^2$. Write $V[f]=\Delta f/(2f)$.
+  If $V[u]=V_A-E_A$ and $V[v]=V_B-E_B$ there, then
+  \[
+   E+V[w]=p V_A+(1-p)V_B+
+       p(E-E_A)+(1-p)(E-E_B)
+       +\tfrac12 p(1-p)|\nabla\log u-\nabla\log v|^2.
+  \]
+  The last term is nonnegative. It vanishes exactly when the two
+  logarithmic gradients agree.
+\end{theorem}
+\begin{proof}\leanok
+  Differentiate $2w^2=u^2+v^2$ twice in each Cartesian direction.
+  In the second derivative substitute
+  $2w\,\partial_i w=u\,\partial_i u+v\,\partial_i v$.
+  The leftover first derivative terms form the weighted variance
+  $p(1-p)(\partial_i u/u-\partial_i v/v)^2$. Sum over coordinates,
+  divide by two and insert the fragment energies. Both weights
+  are positive, so vanishing requires equality in each component.
+\end{proof}
+
+
+\begin{theorem}[DS2--DS3. Two exponential tails]
+  \label{thm:dissociation_tails}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.crossing,
+    DFT.Continuum.General.Inversion.Dissociation.inversion,
+    DFT.Continuum.General.Inversion.Dissociation.plateaus}
+  \leanok
+  In one dimension take $u=e^{l-\alpha x}$ and $v=e^{r+\beta x}$
+  with $\alpha,\beta>0$. Put $s=\alpha+\beta$,
+  $c=(l-r)/s$, $p=(1+e^{2s(x-c)})^{-1}$ and
+  $I_A=\alpha^2/2$, $I_B=\beta^2/2$.
+  The densities coincide exactly at $c$. The inverted potential
+  at orbital energy zero is
+  \[
+    p I_A+(1-p)I_B+\frac{s^2}{8\cosh^2(s(x-c))}.
+  \]
+  The plateau limits are $I_A$ on the left and $I_B$ on the right.
+  These limits refer to the continued tail model.
+\end{theorem}
+\begin{proof}\leanok
+  The fragment logarithmic derivatives are $-\alpha$ and $\beta$.
+  Dividing the density sum by its first term yields the logistic
+  weight $p$. Use $p(1-p)=1/(4\cosh^2(s(x-c)))$ in the fragment
+  identity. As $x$ runs from left to right the weight decreases
+  from one to zero, giving the two limiting plateaus.
+\end{proof}
+
+
+\begin{theorem}[DS2--DS3. Barrier width and displacement]
+  \label{thm:dissociation_peak}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.wall_maximum,
+    DFT.Continuum.General.Inversion.Dissociation.half_height,
+    DFT.Continuum.General.Inversion.Dissociation.profile_maximum,
+    DFT.Continuum.General.Inversion.Dissociation.aligned_iff,
+    DFT.Continuum.General.Inversion.Dissociation.equal_tails,
+    DFT.Continuum.General.Inversion.Dissociation.step_height}
+  \leanok
+  With the preceding notation, the positive barrier term peaks
+  at $c$ with height $s^2/8$ and has full width at half maximum
+  $2\operatorname{arcosh}(\sqrt2)/s$.
+  The full potential has its unique maximum $I_A+I_B$ at
+  $c+\log(\beta/\alpha)/(2s)$. The two maxima coincide exactly
+  for equal exponents. The plateau difference has magnitude
+  $|I_A-I_B|$. For $\alpha=\beta$ the two plateaus agree and
+  the barrier height above them is $\alpha^2/2$.
+\end{theorem}
+\begin{proof}\leanok
+  The hyperbolic cosine is even and strictly increasing on
+  nonnegative arguments. The half-height points therefore satisfy
+  $s|x-c|=\operatorname{arcosh}(\sqrt{2})$. Completing the square
+  gives the full potential as $I_A+I_B-(sp-\alpha)^2/2$.
+  It is maximal precisely for $p=\alpha/s$. Solving the logistic
+  equation gives the position above and the plateau limits give
+  the step height.
+\end{proof}
+
+
+\begin{theorem}[DS4. Stability in a dilute bond]
+  \label{thm:dissociation_stability}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.corrected_density,
+    DFT.Continuum.General.Inversion.Dissociation.relative_identity,
+    DFT.Continuum.General.Inversion.Dissociation.stable}
+  \leanok
+  Let $u>0$ be a reference orbital and $r>0$ the ratio of
+  the actual density to its reference. Assume both are locally
+  $C^2$. The new orbital is $u\sqrt r$. Then
+  \[
+    V[u\sqrt r]-V[u]=
+     \frac{\Delta r}{4r}
+     +\frac{\nabla\log u\cdot\nabla r}{2r}
+     -\frac{|\nabla r|^2}{8r^2}.
+  \]
+  If $|r-1|\le1/2$ and the componentwise bounds on
+  $\nabla\log u$, $\nabla r$ and the diagonal second derivatives
+  of $r$ are $L,B,C$ respectively, then the absolute change is
+  at most $d(C/2+LB+B^2/2)$ in dimension $d$. It does not depend
+  on a positive lower bound for the reference density.
+\end{theorem}
+\begin{proof}\leanok
+  Differentiate $(\sqrt r)^2=r$ twice. This gives
+  $\partial_i\sqrt r/\sqrt r=\partial_i r/(2r)$ and
+  $\partial_{ii}\sqrt r/\sqrt r=\partial_{ii}r/(2r)-
+  (\partial_i r)^2/(4r^2)$. Apply the second derivative product rule
+  to $u\sqrt r$ and sum. In the bound use $r\ge1/2$ separately
+  on the three terms.
+\end{proof}
+
+
+\begin{theorem}[DS5. Hydrogen midpoint and the missing local estimate]
+  \label{thm:dissociation_hydrogen}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.midpoint,
+    DFT.Continuum.General.Inversion.Dissociation.midpoint_ratio,
+    DFT.Continuum.General.Inversion.Dissociation.midpoint_error}
+  \leanok
+  Place two unit nuclei at $0,2x$ with $R=2|x|>0$. At the
+  midpoint the orbital $u$ from the sum of the two normalized
+  hydrogen $1s$ densities has $\nabla u=0$ and
+  $V[u]=1-2/R$. At orbital energy $-1/2$ this gives
+  $1/2-2/R$. For a positive density ratio $r$ the midpoint
+  correction is exactly $\Delta r/(4r)-|\nabla r|^2/(8r^2)$.
+  With reflection symmetry only the Laplacian term survives.
+\end{theorem}
+\begin{proof}\leanok
+  Each atom has $V=1/2-2/R$ here. The opposite unit logarithmic
+  gradients contribute another $1/2$ by the fragment identity.
+  Inversion through the midpoint fixes the sum and negates its
+  gradient. Apply the ratio identity, also to a symmetric ratio
+  in the last case.
+\end{proof}
+
+
+\begin{theorem}[DS5. Energy control and the bond density]
+  \label{thm:dissociation_trial}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.trial_empty,
+    DFT.Continuum.General.Inversion.Dissociation.energy_and_density}
+  \leanok
+  In the localized correlated singlet trial for molecular hydrogen,
+  the marginal vanishes at every point at least $R/4$ from both
+  nuclei, including the midpoint. The normalized trial therefore
+  has relative density error one there for all sufficiently large
+  $R$, even though its molecular energy and the exact molecular
+  energy tend to the same dissociation threshold. The trial is
+  used only to test what energy convergence can imply.
+\end{theorem}
+\begin{proof}\leanok
+  In each exchange term one of the cutoffs vanishes for every
+  value of the second coordinate. The squared norm is eventually
+  positive and the reference density is positive at the midpoint.
+  The shifted trial quotient multiplied by $R^6$ has a finite
+  limit, so its unscaled value tends to zero. Subtract the exact
+  dissociation limit including the nuclear repulsion.
+\end{proof}
+
+\begin{theorem}[LB32. Resolving the barrier on a finite mesh]
+  \label{thm:resolved-barrier}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.Mesh.local_ratio,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.strict,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.endpoints,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.split,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.uniform,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.all_positions}
+  \leanok
+  Use kinetic operator $-\Delta_h/2$ and let $p\in[0,1]$
+  be the local fraction of the left density in two exponential
+  tails with rates $\alpha,\beta>0$. At an offset $t$ the
+  ratio of the combined orbital to its central value is
+  $R(t)=\sqrt{p e^{-2\alpha t}+(1-p)e^{2\beta t}}$.
+  For $h>0$ the centered inverse
+  \[
+    V_h=\frac{R(h)+R(-h)-2}{2h^2}
+  \]
+  exceeds $p I_h(\alpha)+(1-p)I_h(\beta)$ strictly for
+  $0<p<1$, with equality at the endpoints, where
+  $I_h(a)=(\cosh(ah)-1)/h^2$. Uniformly for all $p$ it
+  converges to $p\alpha^2/2+(1-p)\beta^2/2+
+  p(1-p)(\alpha+\beta)^2/2$. This includes the entire
+  translated crossover, regardless of the total density scale.
+\end{theorem}
+\begin{proof}\leanok
+  Divide by the local orbital before differencing. For
+  $M(t)=p e^{-\alpha t}+(1-p)e^{\beta t}$ the excess
+  $R(t)-M(t)$ is the weighted variance of the two exponentials
+  divided by $R(t)+M(t)$. This proves strict positivity in
+  the interior. Averaging $M$ gives the plateau terms. In the
+  excess, divide each difference of exponentials by $t$
+  before squaring. These secants extend continuously to
+  $t=0$ with difference $-\alpha-\beta$. The plateau terms
+  also extend, by writing each as a squared exponential
+  secant divided by $2e^{at}$. Compactness of $[0,1]$ in
+  the fraction variable gives a common mesh threshold.
+\end{proof}
+
+
+\begin{theorem}[LB32. The step and the information lost on two sites]
+  \label{thm:resolved-coarse}
+  \lean{DFT.Continuum.General.Inversion.Dissociation.Mesh.bias,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.cancellation,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.unit_charges,
+    DFT.Continuum.General.Inversion.Dissociation.Mesh.unbounded}
+  \leanok
+  For a positive two-site orbital $(u,v)$ and hopping $-t$
+  the potential difference is $t(v/u-u/v)$. At equal charges
+  the effective bias vanishes and the correction cancels
+  the entire external bias. On the symmetric interval
+  $[-L,L]$, normalize the two-tail model with equal rates
+  $\alpha>0$ and central crossing to two electrons. Each
+  half has unit charge for every $\alpha$. Yet the midpoint
+  barrier above the common plateau is $\alpha^2/2$,
+  so this two-charge data set leaves the barrier unbounded.
+\end{theorem}
+\begin{proof}\leanok
+  Divide the two eigenvalue equations by their respective
+  amplitudes and subtract. Equal squares imply equal positive
+  amplitudes. In the spatial model, the integral of
+  $e^{-2\alpha x}+e^{2\alpha x}$ over either half is the same
+  positive number by reflection. Division by this number
+  fixes both charges and leaves the inversion unchanged.
+  Evaluate the equal-rate profile at zero and let the rate grow.
 \end{proof}

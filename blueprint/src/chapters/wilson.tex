@@ -13,7 +13,9 @@ $\int\rho$. The nuclei sit at the points where $\rho$ has a cusp. The charge of 
 of the cusp. For normalized molecular eigenstates we reduce these hypotheses to
 a pointwise condition on the wavefunction at each nucleus. We prove that
 condition for unrestricted molecular ground states with any number of
-electrons. For ground states in the antisymmetric sector it remains open.
+electrons. For antisymmetric ground states nuclear positivity remains
+open. The variational reconstruction in Theorem~\ref{thm:fermionic-recovery}
+recovers the molecule without that hypothesis.
 
 Throughout, $\bar\rho_{x}$ is the spherical average of Definition~\ref{def:spherical-avg} and $\bar\rho_x'(0^+)$ is its
 right derivative at $0$.
@@ -309,6 +311,13 @@ orbital itself.
 \section{Variational reconstruction for fermionic molecules}
 \begin{lemma}[Saturation of the molecular dual]
   \label{lem:fermionic-recovery-dual}
+  \lean{DFT.Continuum.Coulomb.Reconstruction.Ground,
+    DFT.Continuum.Coulomb.Reconstruction.Saturates,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.attains,
+    ForMathlib.eigen_of_form_eq,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.transfer}
+  \leanok
+  \uses{thm:molecular-ground-density}
   A normalized $H^2$ spinless fermionic ground state of a molecular
   Coulomb Hamiltonian with density $\rho$ is also a ground eigenvector
   for every finite nuclear field attaining the molecular Lieb supremum
@@ -317,9 +326,34 @@ orbital itself.
   attained on its operator domain, gives an eigenvector.
 \end{lemma}
 
+\begin{proof}\leanok
+  The physical nuclear field attains the dual value, which is the
+  internal energy of the normalized ground vector. All candidate
+  Hamiltonians have the same antisymmetric operator domain.
+  If a second field attains the same dual value, adding its density
+  pairing shows that the original vector attains its spectral lower
+  bound. Equality in the quadratic form bound on the operator domain
+  gives the eigenvalue equation, including at a degenerate minimum.
+\end{proof}
+
 % F4 covered by Miguel's roadmap pre-approval, 2026-12-15.
 \begin{theorem}[Variational recovery of all nuclear charges]
   \label{thm:fermionic-recovery}
+  \lean{DFT.Continuum.Coulomb.Reconstruction.Ground.full,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.cancel,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.patch,
+    DFT.Continuum.Coulomb.Reconstruction.constant_off_centres,
+    DFT.Continuum.Coulomb.Reconstruction.chargeAt,
+    DFT.Continuum.Coulomb.Reconstruction.charge_limit,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.charges,
+    DFT.Continuum.Coulomb.Reconstruction.particles,
+    DFT.Continuum.Coulomb.Reconstruction.candidates,
+    DFT.Continuum.Coulomb.Reconstruction.recoveredCharge,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.recovery,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.charge}
+  \leanok
+  \uses{lem:fermionic-recovery-dual,thm:steiner-cusp,lem:one-density-marginal}
   Let $N\ge1$ and let $\rho$ agree almost everywhere with the density
   of any normalized ground eigenstate in the antisymmetric sector for
   finitely many distinct nuclei with positive charges. For each
@@ -333,3 +367,150 @@ orbital itself.
   degeneracy and requires no pointwise lower bound on $\rho$.
   It is distinct from reading the charge from a first derivative.
 \end{theorem}
+
+\begin{proof}\leanok
+  Subtract the two eigenvalue equations for the common vector.
+  The kinetic and electron repulsion terms cancel. Wherever the
+  wavefunction is nonzero, the sum of the one-body potential
+  differences over the electrons is constant almost everywhere.
+  Continuity and normalization give an open set on which the vector
+  is nonzero and all electron positions avoid the two finite nuclear
+  sets. Continuity makes the equality pointwise there.
+  Hold all but one electron fixed. The difference $v-w$ is constant
+  on a nonempty open patch of three-space.
+
+  Each inverse distance is real analytic off its centre, as is seen
+  by writing the norm as the exponential of half the logarithm of
+  the squared norm. The complement of the two finite sets is connected.
+  The identity theorem therefore makes $v-w$ constant throughout it.
+  At any $y$ the punctured limit of $-|x-y|v(x)$ is the total charge
+  at $y$. Multiplying the constant difference by $|x-y|$ and passing
+  to the limit identifies the charges for the two fields. The original
+  field supplies a candidate, proving the singleton assertion. The
+  argument allows repeated centres and signed charges in the competing
+  field. Only density integrals enter the dual, so null-set changes
+  do not matter.
+\end{proof}
+
+\begin{theorem}[Fermionic molecular identification from the density alone]
+  \label{thm:fermionic-identification}
+  \lean{DFT.Continuum.Coulomb.Reconstruction.trial_mass,
+    DFT.Continuum.Coulomb.Reconstruction.centres,
+    DFT.Continuum.Coulomb.Reconstruction.recoveredPotential,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.count,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.positions,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.potential,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.congr,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.identify,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.identify,
+    DFT.Continuum.Coulomb.Reconstruction.recovery_under_binding}
+  \leanok
+  \uses{thm:fermionic-recovery,thm:fermionic-zhislin}
+  Under the hypotheses of Theorem~\ref{thm:fermionic-recovery}, integrating
+  the supplied density gives the particle number. The nonzero recovered
+  charges locate exactly the nuclear positions. Summing their Coulomb
+  fields recovers the external potential. Two such molecular ground
+  densities equal almost everywhere determine the same particle number
+  and the same nuclei and charges up to relabelling. Binding
+  $\sum_k Z_k>N-1$ suffices for existence of such a ground density.
+\end{theorem}
+
+\begin{proof}\leanok
+  The marginal identity and normalization give $\int\rho=N$.
+  The recovered charge function has support exactly the finite range
+  of the nuclear positions by positivity and injectivity. Summing
+  over this range recovers the nuclear field. Two injective labellings
+  of the same range differ by a bijection, which also preserves
+  the recovered charges. Under binding, the fermionic ground-state
+  existence theorem furnishes a normalized vector in the common domain.
+\end{proof}
+
+\begin{theorem}[Finite mixtures of degenerate fermionic ground states]
+  \label{thm:fermionic-mixture-recovery}
+  \lean{DFT.Continuum.Coulomb.Reconstruction.Mixture,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.mass,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.pairing,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.dual_le,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.at_minimum,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.attains,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.transfer,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.recovery}
+  \leanok
+  \uses{thm:fermionic-identification}
+  The same variational construction recovers the particle number,
+  charges, positions and external field from any finite convex mixture
+  of ground densities for the same molecule. Every positive-weight
+  component is a ground state for each maximizing nuclear field.
+\end{theorem}
+
+\begin{proof}\leanok
+  Let the weights be $w_j$. The expectation at a trial field $v$
+  is the mean internal energy plus $\int v\rho$. The trial infimum
+  cannot exceed this mean, and at the true field equality holds.
+  Thus the mean internal energy equals the dual value.
+  At any other maximizing field, all component energy excesses above
+  the infimum are nonnegative and their weighted sum is zero.
+  Each component with $w_j>0$ therefore attains the infimum and is
+  a ground eigenvector. At least one such component exists, so the
+  common-vector argument identifies every nuclear charge.
+\end{proof}
+
+\begin{theorem}[Which nuclei does the first derivative reveal?]
+  \label{thm:fermionic-visible}
+  \lean{QM.Schrodinger.Kato.hasFDerivAt_oneDensity_zero,
+    DFT.Continuum.Coulomb.Reconstruction.singular_set,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.visible}
+  \leanok
+  \uses{thm:steiner-cusp,lem:density-diff,thm:fermionic-identification}
+  At any zero of the continuous one-electron density of a molecular
+  eigenstate, the density is differentiable with zero derivative, even
+  at a nucleus. For distinct positive nuclei its singular set is
+  precisely the set of nuclei with nonzero density. For a fermionic
+  ground state this is the intersection of the variationally recovered
+  centres with the nonzero set of the continuous density.
+\end{theorem}
+
+\begin{proof}\leanok
+  At a zero of the density every electron slice has zero squared
+  norm almost everywhere in the remaining coordinates. Factor the
+  squared wavefunction as a positive continuous Jastrow factor
+  times the sum of squares of two $C^1$ functions. At a slice zero
+  this sum has a minimum of zero and zero derivative. Its product
+  with the continuous factor still has zero derivative. The same
+  integrable bound on difference quotients as in the off-nuclear
+  differentiability proof allows differentiation of the marginal.
+  The nonnegative density then has zero derivative at its minimum.
+  At a nucleus with nonzero density the spherical cusp contradicts
+  differentiability. Away from the nuclei the density is differentiable.
+  The marginal of the continuous representative agrees almost everywhere
+  with the trial density by Fubini, so the variational reconstruction
+  applies to this representative as well.
+\end{proof}
+
+\begin{theorem}[Comparing only finite nuclear fields]
+  \label{thm:fermionic-score}
+  \lean{DFT.Continuum.Coulomb.Reconstruction.score,
+    DFT.Continuum.Coulomb.Reconstruction.Maximizes,
+    DFT.Continuum.Coulomb.Reconstruction.Saturates.maximizes,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.maximizes_iff,
+    DFT.Continuum.Coulomb.Reconstruction.Recovery.score_lt,
+    DFT.Continuum.Coulomb.Reconstruction.Ground.score_lt,
+    DFT.Continuum.Coulomb.Reconstruction.Mixture.score_lt}
+  \leanok
+  \uses{thm:fermionic-recovery,thm:fermionic-mixture-recovery}
+  For the preceding pure and finite ensemble ground densities, write
+  $N=\int\rho$. Among finite nuclear fields $v$, the score
+  $E_N(v)-\int v\rho$ is maximal at the generating field. Every field
+  giving a different total nuclear charge at even one point has
+  strictly smaller score. Thus comparison among nuclear fields suffices
+  without an independently supplied value of the universal functional.
+\end{theorem}
+
+\begin{proof}\leanok
+  Every nuclear score is bounded above by the Lieb supremum and
+  the original field attains it. A maximizer within the finite
+  nuclear family therefore also saturates the full dual. Equality
+  of its total charges follows from the singleton theorem. A competing
+  field with a different charge has strictly smaller score even if
+  its spectral infimum is not attained.
+\end{proof}

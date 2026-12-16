@@ -349,3 +349,335 @@ configurations of each occupation pattern stay degenerate, and are split only at
   a nonnegative ground state on $G\,\square\,G$ (Theorem~\ref{thm:abs_isGroundState}), hence strictly positive
   (Theorem~\ref{thm:pos_of_nonneg}), since $G\,\square\,G$ is connected.
 \end{proof}
+
+\section{Local spin matrices and spin-dependent hopping}
+
+\begin{theorem}[LB13. Local spin data of a fixed-number ensemble]
+  \label{thm:local-spin-ensemble}
+  \lean{DFT.Lattice.RDMFT.spin_positive,
+    DFT.Lattice.RDMFT.spin_pauli,
+    DFT.Lattice.RDMFT.local_spin_ensemble}
+  \leanok
+  On a finite lattice prescribe a charge $n_i$ and a real magnetization
+  vector $s_i$ at each site. Write $R_i=(n_i I+s_i\cdot\sigma)/2$
+  with Pauli matrices $\sigma$. Then $R_i\ge0$ exactly when
+  $|s_i|\le n_i$, and $0\le R_i\le I$ exactly when
+  $|s_i|\le\min(n_i,2-n_i)$. A fixed-$N$ fermion ensemble with
+  these diagonal site blocks of its one-body matrix exists exactly
+  when this last inequality holds at every site and $\sum_i n_i=N$.
+  There is no restriction on the total spin.
+\end{theorem}
+\begin{proof}\leanok
+  The two eigenvalues have sum $n_i$ and product
+  $(n_i^2-|s_i|^2)/4$. Test positivity for both $R_i$
+  and $I-R_i$. Necessity follows by restriction of the
+  electron and hole one-body matrices to the two modes
+  at each site. For sufficiency, take the direct sum of
+  the prescribed blocks. This positive contraction has
+  trace $N$. Apply Coleman's theorem to its transpose
+  for the convention with the creation index first.
+\end{proof}
+
+\begin{theorem}[LB13. Fields for a prescribed spinor]
+  \label{thm:spinor-schur}
+  \lean{DFT.Lattice.Bridge.Spinor.left_pos,
+    DFT.Lattice.Bridge.Spinor.fields,
+    DFT.Lattice.Bridge.Spinor.positive_overlap,
+    DFT.Lattice.Bridge.Spinor.interpolate,
+    DFT.Lattice.Bridge.Spinor.state_iff}
+  \leanok
+  Give a one-electron dimer any complex hopping matrix $-T$
+  and allow arbitrary Hermitian site fields $A,B$. Shift the
+  eigenvalue to zero. For nonzero local spinors $x,y$ the
+  vector $(x,y)$ is a simple ground state of
+  \[
+    H=\begin{pmatrix}A&-T\\-T^\dagger&B\end{pmatrix}
+  \]
+  if and only if $A>0$, $Ax=Ty$, and
+  $B-T^\dagger A^{-1}T$ is positive semidefinite with kernel
+  precisely $\mathbb C y$. Such fields exist exactly when
+  $x^\dagger Ty$ is strictly positive and real.
+\end{theorem}
+\begin{proof}\leanok
+  A vector supported on the left alone cannot belong
+  to the ground ray, so $A>0$. Eliminate its coordinates
+  from the eigenvalue equation. Positivity reduces by the
+  Schur complement and the eliminated component is uniquely
+  recovered, preserving nullity. Necessarily
+  $a=x^\dagger Ty=x^\dagger Ax>0$. Conversely let $Q_x$
+  be the orthogonal projector onto $x^\perp$. Choose
+  $A=Q_x+(Ty)(Ty)^\dagger/a$. Its two terms have no
+  common zero direction, and $Ax=Ty$. Choose
+  $B=T^\dagger A^{-1}T+Q_y$.
+\end{proof}
+
+
+\begin{theorem}[LB13. What the local matrices determine]
+  \label{thm:spinor-data}
+  \lean{DFT.Lattice.Bridge.Spinor.phase_iff,
+    DFT.Lattice.Bridge.Spinor.representable,
+    DFT.Lattice.Bridge.Spinor.relative_phase,
+    DFT.Lattice.Bridge.Spinor.invisible,
+    DFT.Lattice.Bridge.Spinor.freedom}
+  \leanok
+  At fixed hopping the two nonzero rank-one matrices
+  $xx^\dagger, yy^\dagger$ are simple-ground-state
+  representable if and only if $x^\dagger Ty\ne0$.
+  If they are representable they determine the relative
+  phase and hence the whole ground ray. For spin one half,
+  after subtracting the ground energy the undetermined
+  part of each field is a real multiple of the projector
+  onto the locally unoccupied spin direction. The preceding
+  positivity tests give the allowed range.
+\end{theorem}
+\begin{proof}\leanok
+  A nonzero rank-one block fixes its spinor up to
+  one phase. Exactly one relative phase makes a nonzero
+  overlap positive. Subtract two shifted eigenvalue
+  equations. The field difference at each site kills
+  the occupied spinor and, by Hermiticity, acts within
+  its orthogonal complement. In two dimensions this
+  leaves one real eigenvalue, the trace. Conversely any
+  such difference preserves the eigenvalue equation.
+\end{proof}
+
+
+\begin{theorem}[LB13. Can degeneracy repair a forbidden spin texture?]
+  \label{thm:spinor-ensemble}
+  \lean{DFT.Lattice.Bridge.Spinor.support,
+    DFT.Lattice.Bridge.Spinor.forbidden,
+    DFT.Lattice.Bridge.Spinor.localized,
+    DFT.Lattice.Bridge.Spinor.ensemble_iff,
+    DFT.Lattice.Bridge.Spinor.invertible_iff,
+    DFT.Lattice.Bridge.Spinor.rotation}
+  \leanok
+  Suppose $x,y\ne0$ and $x^\dagger Ty=0$. Even allowing
+  a mixed ground state, the two local blocks $xx^\dagger$
+  and $yy^\dagger$ are representable if and only if
+  $T^\dagger x=Ty=0$. In that case the two site-localized
+  components can both be ground states. In particular with
+  invertible hopping, allowing ground ensembles adds no
+  rank-one local data at positive charge on both sites.
+  Ordinary spin-independent hopping forbids opposite
+  spins and allows parallel spins. A spin rotation by
+  $\pi$ about a transverse axis on the bond exchanges
+  those two conclusions.
+\end{theorem}
+\begin{proof}\leanok
+  Write $C$ for the upper right block of the density.
+  Positivity and $x^\dagger Ty=0$ imply that the density
+  kills $(Ty,0)$, so $C^\dagger Ty=0$. Multiplying the
+  density by the shifted Hamiltonian gives $AC=Tyy^\dagger$.
+  Thus $(Cy)^\dagger A(Cy)=0$, whence $ACy=0$ by positivity.
+  This forces $Ty=0$. Interchange sites for the other
+  condition. Conversely the form $\|Q_x u-Tv\|^2$ has
+  the required hopping and kills both $(x,0)$ and $(0,y)$.
+  For the examples take $T=I$ or
+  $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+  and test the two coordinate spin directions.
+\end{proof}
+
+
+\begin{theorem}[LB13. What the spin-resolved charges miss]
+  \label{thm:spinor-transverse}
+  \lean{DFT.Lattice.Bridge.Spinor.transverse}
+  \leanok
+  Give both sites spinor $(1,1)/2$, then change just the
+  right spinor to $(1,-1)/2$. The total charge and both
+  spin-resolved charges at every site are unchanged.
+  With hopping $-I$ the first pair of local matrices is
+  representable by a unique ground state, while the second
+  pair is impossible even with ground-state mixtures.
+\end{theorem}
+\begin{proof}\leanok
+  All four diagonal entries are $1/4$. The off-diagonal
+  entry on the right changes sign. The hopping overlap
+  changes from $1/2$ to zero while the hopping remains
+  invertible.
+\end{proof}
+
+
+\begin{theorem}[LB13. A sharp spin gradient bound on one bond]
+  \label{thm:spinor-root}
+  \lean{DFT.Lattice.Bridge.Spinor.root_transport,
+    DFT.Lattice.Bridge.Spinor.bond_gradient,
+    DFT.Lattice.Bridge.Spinor.costs,
+    DFT.Lattice.Bridge.Spinor.sharp}
+  \leanok
+  \uses{thm:spin-gram-root}
+  Write $X,Y$ for two rows of orbital amplitudes at each
+  end of a bond, with occupation weights absorbed. For a
+  unitary spin transport $U$ and any unitary change $V$ of
+  the orbital labels,
+  \[
+    \left\|\sqrt{XX^\dagger}-U\sqrt{YY^\dagger}U^\dagger\right\|_{\rm HS}^2
+      \le 2\left\|X-UYV\right\|_{\rm HS}^2 .
+  \]
+  The constant two is optimal even for one column at
+  each end and identity transport.
+\end{theorem}
+\begin{proof}\leanok
+  Unitary transport preserves positivity. Squaring
+  $U\sqrt{YY^\dagger}U^\dagger$ gives the Gram matrix of
+  $UYV$. Apply the Gram estimate to $X,UYV$. For unit
+  columns $(1,0)$ and $(c,s)$ with $c^2+s^2=1$ the Gram
+  matrices are already projections. Their squared distance
+  is $2(1-c^2)$ and the squared column distance is $2(1-c)$.
+  Take $c$ arbitrarily close to one from below.
+\end{proof}
+
+\section{Collinear fields and magnetization plateaux}
+
+\begin{theorem}[LB13. A staggered field and a uniform field]
+  \label{thm:mag-plateau}
+  \lean{DFT.Lattice.Bridge.Magnetization.excess,
+    DFT.Lattice.Bridge.Magnetization.lower,
+    DFT.Lattice.Bridge.Magnetization.ground,
+    DFT.Lattice.Bridge.Magnetization.attained,
+    DFT.Lattice.Bridge.Magnetization.plateau,
+    DFT.Lattice.Bridge.Magnetization.populations}
+  \leanok
+  In the half-filled Hubbard dimer with $t,U>0$ add
+  $-h(S^z_L-S^z_R)-g(S^z_L+S^z_R)$. Write $x>0$ for the
+  solution of $x=4t^2/(U+x)+h^2/x$. The exact ground
+  energy is $-\max(x,|g|)$. Inside $|g|<x$ the unique
+  ground ray is the zero-magnetization ray at $g=0$.
+  Above $g=x$ it is fully up, below $g=-x$ fully down.
+  At either endpoint the entire ground space is spanned
+  by the two adjoining rays. Every ground state has one
+  unit of charge on each site.
+\end{theorem}
+\begin{proof}\leanok
+  Let $p,q$ be the two polarized amplitudes, $L$ the
+  remaining probability and $e=\max(x,|g|)$. Complete
+  squares in the zero-magnetization block as at $g=0$.
+  Above $-e$ this gives the same ionic and neutral errors
+  plus
+  \[
+    (e-x)L+(e-g)|p|^2+(e+g)|q|^2.
+  \]
+  All terms are nonnegative. The errors vanish exactly
+  when, in the order left doublon, right doublon,
+  left-up pair and right-up pair, the four amplitudes
+  are $z(a,a,1+b,1-b)$ with $a=2t/(U+x)$ and $b=h/x$.
+  Only the components with zero coefficient in the
+  displayed expression can remain. Each can be normalized
+  separately. Equal doublon probabilities give unit charges.
+\end{proof}
+
+
+\begin{theorem}[LB13. Recovering a staggered field]
+  \label{thm:mag-inverse}
+  \lean{DFT.Lattice.Bridge.Magnetization.shared,
+    DFT.Lattice.Bridge.Magnetization.strict,
+    DFT.Lattice.Bridge.Magnetization.range_iff,
+    DFT.Lattice.Bridge.Magnetization.unpolarized,
+    DFT.Lattice.Bridge.Magnetization.saturated,
+    DFT.Lattice.Bridge.Magnetization.saturated_down}
+  \leanok
+  The staggered spin $m(h)$ at $g=0$ is strictly increasing.
+  In the open plateau the spin-resolved charges fix $h$ but
+  allow the whole closed interval $[-x,x]$ of uniform
+  fields if degeneracy is allowed. At complete polarization
+  even $h$ is arbitrary provided the corresponding
+  saturation threshold is reached. More generally the
+  possible pairs of total and staggered magnetizations are
+  $(M,(1-|M|)m(h))$. Here $M=0$ inside the plateau,
+  $M=\operatorname{sgn} g$ beyond it and $M$ ranges between
+  those values at a crossing.
+\end{theorem}
+\begin{proof}\leanok
+  Two distinct staggered fields cannot share the
+  unpolarized ray. Its covalent sum fixes $2z$, the ionic
+  coefficient then fixes $x$ and the covalent difference
+  determines $h$. The two strict variational inequalities
+  added together give strict increase. Since $x>0$, at most
+  one of $p,q$ can survive. Hence $|M|=|p|^2+|q|^2$.
+  The neutral weight $1-|M|$ multiplies the staggered
+  spin. Conversely take the square roots of the positive
+  and negative parts of $M$ and scale the neutral ray to
+  the remaining weight. The crossing conditions give the
+  stated intervals.
+\end{proof}
+
+
+\begin{theorem}[LB13. The attainable spin diamond]
+  \label{thm:mag-diamond}
+  \lean{DFT.Lattice.Bridge.Magnetization.binding_lipschitz,
+    DFT.Lattice.Bridge.Magnetization.response_continuous,
+    DFT.Lattice.Bridge.Magnetization.inverse,
+    DFT.Lattice.Bridge.Magnetization.diamond,
+    DFT.Lattice.Bridge.Magnetization.fields,
+    DFT.Lattice.Bridge.Magnetization.mixtures}
+  \leanok
+  With the same half-filled dimer, varying both finite
+  collinear fields gives precisely
+  \[
+    |M|+|m|<1\qquad\text{or}\qquad |M|=1,\quad m=0,
+  \]
+  where $M$ and $m$ are the total and staggered spin.
+  The range is the same for pure states and for ground
+  ensembles. If $|M|<1$, $m/(1-|M|)$ determines the
+  staggered field uniquely. For $0<|M|<1$ the uniform
+  field is then uniquely determined too.
+\end{theorem}
+\begin{proof}\leanok
+  The formula $m(h)=2b/(1+a^2+b^2)$ gives $|m(h)|<1$.
+  Trial ground states at two fields bound the difference of
+  their binding energies by the field difference in absolute
+  value, so the spin response is continuous. Comparison
+  with zero field gives $h m(h)\ge |h|-x(0)$. Thus the
+  range is $(-1,1)$. Choose the appropriate crossing to
+  realize a prescribed fractional $M$. Its sign fixes
+  which threshold is needed. At common fields every
+  ground magnetization has the same weak sign. Consequently
+  $|M|$ averages linearly, preserving the range and the
+  formula for the staggered spin.
+\end{proof}
+
+
+\begin{theorem}[LB13. A circle of pure spins and a disk of mixtures]
+  \label{thm:mag-disk}
+  \lean{DFT.Lattice.Bridge.Magnetization.spin_left,
+    DFT.Lattice.Bridge.Magnetization.spin_right,
+    DFT.Lattice.Bridge.Magnetization.upper_iff,
+    DFT.Lattice.Bridge.Magnetization.crossing_data,
+    DFT.Lattice.Bridge.Magnetization.noncollinear,
+    DFT.Lattice.Bridge.Magnetization.pure_iff,
+    DFT.Lattice.Bridge.Magnetization.disk_bound,
+    DFT.Lattice.Bridge.Magnetization.two_states,
+    DFT.Lattice.Bridge.Magnetization.diagonal}
+  \leanok
+  At the upper crossing $g=x$ put $b=h/x$,
+  $D=1+(2t/(U+x))^2+b^2$. At total spin $0\le M\le1$,
+  the left and right transverse entries
+  $\langle c^\dagger_{i\uparrow}c_{i\downarrow}\rangle$
+  are $-(1-b)w$ and $(1+b)w$ respectively.
+  The possible values of $w$ satisfy
+  \[
+    2D|w|^2=M(1-M)
+      \quad\text{for pure states},\qquad
+    2D|w|^2\le M(1-M)
+      \quad\text{for ground ensembles}.
+  \]
+  The diagonal entries are fixed by $M$. Two pure states
+  with the same diagonal data suffice for every point of
+  the disk. In particular at $0<M<1$, dropping the
+  transverse entries hides an obstruction to pure
+  representability of the collinear spin matrices.
+\end{theorem}
+\begin{proof}\leanok
+  In the mode order $L\uparrow,R\uparrow,L\downarrow,
+  R\downarrow$ the two spin raises have expectations
+  $-\bar p d+\bar c q$ and $\bar p c-\bar d q$, where
+  $c,d$ are the covalent amplitudes. At $g=x$ we have
+  $q=0$, $c=(1+b)z$ and $d=(1-b)z$, so $w=\bar p z$
+  is half the difference of the two measured entries.
+  Normalization gives $|p|^2=M$, $2D|z|^2=1-M$.
+  Vary the phase of $z$ with $p$ real to trace the circle.
+  The squared norm is convex and $M(1-M)$ concave, giving
+  the disk bound even when the ensemble members have
+  different magnetizations. Conversely use the two ends of
+  the diameter through the desired point with the appropriate
+  weights. At positive radius its center requires mixing.
+\end{proof}

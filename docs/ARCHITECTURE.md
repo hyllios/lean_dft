@@ -181,6 +181,9 @@ General continuum results and methods on existing `QM` or `ForMathlib` objects u
 3. `Interaction`, `Spectral`, `Direct`, `PlaneWave`, `SpectralLimit` construct the interacting
    evolution and prove [density representability by a spectral limit](../DFT/Continuum/Torus/TimeDependent/Density/SpectralLimit/Representability.lean).
 4. `Viscosity` treats positive viscosity and `Spin` extends the construction to finite spin.
+5. `Geometric` uses the momentum-space multiplication estimate to prove the
+   [geometric inverse bound](../DFT/Continuum/Torus/TimeDependent/Density/Geometric/Inverse.lean)
+   and convergence of its plane-wave compressions.
 
 **Time-dependent current on the ring.** Within `Torus/TimeDependent/Current/Ring`, `Flow` defines
 the current and feedback field. `Galerkin` constructs cutoff solutions and their limits. The

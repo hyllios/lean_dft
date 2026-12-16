@@ -1178,6 +1178,238 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
 \end{proof}
 
 % E7 covered by Miguel's roadmap pre-approval, 2026-12-15.
+\section{Charge pumping on a dimerized ring}
+
+\begin{theorem}[TP1. Two gapped Rice--Mele cycles]
+  \label{thm:pump_gap}
+  \lean{QM.Finite.Pump.leg_spectrum,
+    QM.Finite.Pump.lowerBand,
+    QM.Finite.Pump.loop_coordinates,
+    QM.Finite.Pump.retract}
+  \leanok
+  Add the diagonal $(\Delta,-\Delta)$ to the SSH Hamiltonian
+  with lower hopping $v+w\chi_k$, $\chi_k=e^{2\pi i k/L}$.
+  Take $\Delta=-\cos t$ and set just one hopping to $-\sin t$,
+  setting the other to zero. Write $z=1$ for an intracell leg
+  and $z=\chi_k$ for an intercell leg. The bands are $\pm1$
+  with normalized lower spinor $(\cos(t/2),z\sin(t/2))$.
+  Both choices give the same Hamiltonians at $0,\pi$.
+  Traverse $[0,\pi]$ on the intracell leg and return on the
+  intercell leg. The pair $(v-w,\Delta)$ goes around the unit
+  circle once, with the opposite orientation on exchanging the
+  hoppings. Retracing the intracell leg gives a loop contractible
+  through gapped Hamiltonians by shortening the excursion.
+\end{theorem}
+\begin{proof}\leanok
+  The characteristic polynomial is $E^2-1$ since $|z|=1$.
+  The half-angle identities give the normalized eigenvector
+  directly. Both endpoint hoppings vanish. With global angle
+  $u$, substitute $t=2\pi-u$ on the return to obtain
+  $(-\sin u,-\cos u)$ on both halves. Exchanging the
+  hoppings negates the first coordinate. For the retraced
+  path use $t=s\min(u,2\pi-u)$ on the intracell leg.
+  As $s$ decreases from one to zero, the loop contracts
+  continuously and the spectrum stays fixed.
+\end{proof}
+
+
+\begin{theorem}[TP2. Winding of the occupied band]
+  \label{thm:pump_winding}
+  \lean{QM.Finite.Pump.band_link,
+    QM.Finite.Pump.lift_continuous,
+    QM.Finite.Pump.lift_phases,
+    QM.Finite.Pump.winding}
+  \leanok
+  For $L\ge3$ each nearest-momentum overlap on an intercell
+  leg is $q(t)=\cos^2(t/2)+e^{2\pi i/L}\sin^2(t/2)$.
+  The continuous real phase $-L\arg q(t)$ lifts both the Berry
+  phase and the Wannier phase sum. It changes from $0$ to
+  $-2\pi$ on the increasing leg. The intracell lift vanishes.
+  Thus on the full cycle, with the lift matched at the turn,
+  the windings are $1,-1,0$ for the original, exchanged and
+  retraced paths respectively.
+\end{theorem}
+\begin{proof}\leanok
+  The character multiplies by $e^{2\pi i/L}$ at every
+  momentum step, including the wraparound. The chord misses
+  the branch cut since its imaginary part is positive except
+  at $1$. Take the argument of its $L$th power modulo $2\pi$
+  and use the Wannier transport identity. The endpoint arguments
+  are $0,2\pi/L$. Subtract the increasing-leg change on the
+  return. This also accounts for the change of frame at the turn.
+\end{proof}
+
+
+\begin{theorem}[TP2. Chern number of the four time slices]
+  \label{thm:pump_chern}
+  \lean{QM.Finite.Pump.links_ne,
+    QM.Finite.Pump.faces,
+    QM.Finite.Pump.chern_eq_winding}
+  \leanok
+  Sample the two legs at the initial point, the two equators
+  and the turn in chronological order. On the periodic
+  $L\times4$ mesh with $L\ge3$ all overlap links are nonzero.
+  In momentum--time orientation the lattice Chern number equals
+  the winding above on each of the three cycles.
+\end{theorem}
+\begin{proof}\leanok
+  Choose the two basis vectors at the poles. For each leg let
+  $z$ be the phase gained on advancing momentum once and
+  $m=(1+z)/2$. The equator link $m$ is nonzero, and temporal
+  overlaps have modulus $1/\sqrt2$. On the outgoing half the
+  two plaquettes are $1/m$ and $m\bar z=\bar m$. On the return
+  they are $z/m=1/\bar m$ and $m$ for that leg's values of
+  $z,m$. When $z=e^{2\pi i/L}$ the argument of $m$ is $\pi/L$,
+  since the half-angle cosine is positive. For $z=1$ it is zero.
+  The real parts of the principal logarithms cancel in pairs.
+  Summing their imaginary parts over momentum gives exactly
+  the two signed phase changes above.
+\end{proof}
+
+
+\begin{theorem}[TP3. Driven dimer and its first correction]
+  \label{thm:pump_solution}
+  \lean{QM.Finite.Pump.rotating_deriv,
+    QM.Finite.Pump.drive,
+    QM.Finite.Pump.propagate_norm,
+    QM.Finite.Pump.first_order}
+  \leanok
+  Set $\theta=2\epsilon t$ with $\epsilon>0$ on a leg, listing
+  the departure site first. Absorb the hopping phase $z$ in
+  the destination amplitude, so that the physical pair is
+  $(x,zy)$. Write $(x,y)=R(\epsilon t)(a,b)$ with the real
+  plane rotation $R$. For initial coefficients $(u,v)$ put
+  \[
+    r=\sqrt{1+\epsilon^2},\qquad
+    A=\cos(rt)+i\sin(rt)/r,\qquad B=\epsilon\sin(rt)/r .
+  \]
+  The exact Schr\"odinger solution in the rotating basis is
+  $(Au+Bv,-Bu+\bar A v)$. The propagator preserves the norm.
+  From the lower state the excited amplitude is $-B$.
+  For $0\le 2\epsilon t\le\pi$ its deviation from
+  $-\epsilon\sin t$ is at most
+  $\epsilon^3/2+\pi\epsilon^2/4$.
+\end{theorem}
+\begin{proof}\leanok
+  In the rotating basis the equations are
+  $\dot a=ia+\epsilon b$, $\dot b=-\epsilon a-ib$.
+  The generator squares to $-r^2 I$. Differentiate the displayed
+  sine and cosine solution and rotate back, using the double-angle
+  identities. Both factors preserve the norm since
+  $|A|^2+B^2=1$. For the error use $r-1\le\epsilon^2/2$ and
+  $|\sin(rt)-\sin t|\le (r-1)t$. The oscillatory term records
+  the choice of initial eigenstate at the start of the drive.
+\end{proof}
+
+
+\begin{theorem}[TP3--TP4. Physical current and reflection]
+  \label{thm:pump_current}
+  \lean{QM.Finite.Pump.schrodinger,
+    QM.Finite.Pump.bond_current,
+    QM.Finite.Pump.integrated,
+    QM.Finite.Pump.join,
+    QM.Finite.Pump.instantaneous_swap,
+    QM.Finite.Pump.reflection,
+    QM.Finite.Pump.density_swap,
+    QM.Finite.Pump.charges,
+    QM.Finite.Pump.quantized}
+  \leanok
+  Fill the lower band at the start of the cycle. Count particle
+  current positively from $B$ to the next $A$ across an intercell
+  bond. At any speed the change in destination probability on
+  a leg equals the time integral of the tight-binding current
+  into that site. The initial state on the return leg is the
+  actual final state from the first leg.
+  With $p=B(\pi/(2\epsilon))^2$ and $L\ge3$ the integrated
+  currents per cell on the original, exchanged and intracell
+  retraced paths are respectively
+  \[
+    (1-p)(1-2p),\qquad -(1-p),\qquad 0.
+  \]
+  Their slow limits agree with the corresponding lattice Chern
+  numbers uniformly in $L$. The two exchanged cycles have the
+  same time-dependent sublattice densities at every speed.
+\end{theorem}
+\begin{proof}\leanok
+  Restore the Bloch phase and exchange the sites on the
+  return. The derivative of the destination probability is
+  $2\operatorname{Im}(\bar\psi_d H_{ds}\psi_s)$. Integrate
+  over each leg. At the turn the physical amplitudes on
+  $(A,B)$ are $(B,z_{\rm out} A)$, where the letters on the
+  right denote the propagator coefficients. Thus the second
+  leg has input $(z_{\rm out}A,z_{\rm back}B)$ in its own
+  frame. The final destination probability is
+  $|z_{\rm out} A^2+z_{\rm back} B^2|^2$. When the hoppings
+  differ the interference term sums to zero over the ring.
+  Subtract the initial destination probability $p$ on this
+  leg. Only intercell hopping crosses the cell boundary, with
+  opposite sign on the outward leg. Now $p\le\epsilon^2$,
+  independently of $L$. Finally reflection $k\mapsto-k$
+  leaves the first amplitude unchanged and multiplies the
+  second by $\bar\chi_k$ at every time. This proves equality
+  of both occupations through the full evolution.
+\end{proof}
+
+
+\begin{theorem}[TP5. Circulation left free by the continuity equation]
+  \label{thm:pump_ring}
+  \lean{QM.Finite.Pump.same_rates_iff,
+    QM.Finite.Pump.integrated_rates,
+    QM.Finite.Pump.one_bond,
+    QM.Finite.Pump.with_mean,
+    QM.Finite.Pump.history,
+    QM.Finite.Pump.endpoints}
+  \leanok
+  On a finite ring two real bond currents give the same site
+  rates exactly when they differ by a spatial constant.
+  The same statement holds for time-integrated currents and
+  density changes. Giving one bond value or the spatial mean
+  removes this ambiguity. Suppose the integrated currents start
+  at zero and vary continuously on a time interval. If the
+  polarization records the spatial mean of the integrated
+  currents modulo one, its full history together with the
+  site changes determines every bond transfer. Endpoint
+  polarization alone cannot distinguish any integer circulation.
+\end{theorem}
+\begin{proof}\leanok
+  Equal discrete divergences make the current difference
+  equal on successive bonds. Integrating preserves the
+  difference equation. One value or the mean fixes the
+  common constant. Two continuous lifts through
+  $\mathbb R\to\mathbb R/\mathbb Z$ that agree initially
+  agree throughout the interval. At a single endpoint one
+  may add an arbitrary integer on every bond.
+\end{proof}
+
+
+% LB25, included in Miguel's roadmap pre-approval.
+\begin{theorem}[LB25. Independent currents on the chords of a graph]
+  \label{thm:pump_graph}
+  \lean{QM.Finite.Pump.Graph.tree_current,
+    QM.Finite.Pump.Graph.reconstruct}
+  \leanok
+  Let $T$ be a spanning tree of a finite graph $G$. Give any site
+  rates $b_i$ of zero sum and any antisymmetric assignment of
+  currents on the chords (edges of $G$ outside $T$). There is
+  exactly one antisymmetric current $J$, zero off $G$, satisfying
+  those chord values and $\sum_j J_{ij}=b_i$, with $J_{ij}$ positive
+  for flow into $i$ from $j$. Thus every chord current can be
+  specified independently at fixed rates. In particular a tree
+  needs no additional data.
+\end{theorem}
+\begin{proof}\leanok
+  Choose a root and send $b_i$ along the tree path from the root to
+  $i$. Internal contributions cancel and the root has the required
+  balance by conservation. The difference of two tree solutions
+  has zero rates. By the tree gauge calculation it has the form
+  $D_{ij}=\chi_j-\chi_i$ on tree edges. Summing
+  $D_{ij}^2=D_{ij}\chi_j-D_{ij}\chi_i$ gives zero by antisymmetry
+  and the vanishing rates. For a graph, extend the given chord values
+  to a current $K$ on the graph, subtract its rates from $b$ and
+  solve for the remaining current on the tree. Adding $K$ back
+  gives the required current, with uniqueness by the tree result.
+\end{proof}
+
 \section{Dirac--Coulomb on the punctured test domain}
 \begin{lemma}[Removing the origin from the core]
   \label{lem:dirac-core}
@@ -1374,4 +1606,95 @@ $h(\psi)_{ij}=\sum_{S\in G}\psi(S)\,H_{(0,i),(S,j)}$.
   Divide the segment of charges from zero to $\nu$ into equal
   steps shorter than this positive margin. Each step satisfies
   the Kato--Rellich bound on the same core.
+\end{proof}
+
+\begin{theorem}[LB14. Removing tree phases]
+  \label{thm:flux-tree}
+  \lean{QM.Finite.Flux.tree_gauge,
+    QM.Finite.Flux.chord,
+    QM.Finite.Flux.gauge_iff}
+  \leanok
+  For any connected graph, any spanning tree, and opposite
+  real angles on reverse edges, one site gauge sets every
+  tree angle to zero. Each remaining directed angle equals
+  the original angle around the loop formed by the edge and
+  the tree path back. Two fields are equivalent by a site
+  gauge modulo $2\pi$ on the edges if and only if all their
+  closed-walk phases agree.
+\end{theorem}
+\begin{proof}\leanok
+  Fix a root. At each vertex take the negative sum of the
+  angles on its unique tree path from the root. Across an
+  edge one path extends the other by one step, which cancels
+  the edge angle. Close any remaining edge along the tree.
+  The gauge terms telescope around the loop, leaving just
+  the transformed angle on that edge. Thus matching loop
+  phases imply matching transformed link phases in the same
+  tree gauge. Subtract the two site gauges. The converse
+  follows by telescoping.
+\end{proof}
+
+
+\begin{theorem}[LB14. Persistent current on a uniform ring]
+  \label{thm:flux-uniform}
+  \lean{QM.Finite.Flux.Uniform.orbital,
+    QM.Finite.Flux.Uniform.physical,
+    QM.Finite.Flux.Uniform.derivative,
+    QM.Finite.Flux.Uniform.energy_sum,
+    QM.Finite.Flux.Uniform.interval_cover,
+    QM.Finite.Flux.Uniform.ground_eq,
+    QM.Finite.Flux.Uniform.lower,
+    QM.Finite.Flux.Uniform.simple,
+    QM.Finite.Flux.Uniform.periodic}
+  \leanok
+  Let $L\ge3$, $t>0$. Give the forward hop from $x$ to
+  $x+1$ coefficient $-t\exp(i\Phi/L)$ and the reverse
+  hop its conjugate. For $m\in\mathbb Z$ the plane wave
+  with wave number $2\pi m/L$ has energy and physical
+  current
+  \[
+    E_m=-2t\cos((\Phi-2\pi m)/L),\qquad
+    I_m=-2t\sin((\Phi-2\pi m)/L)/L=-\partial_\Phi E_m.
+  \]
+  The Fourier expansion gives the energy lower bound on
+  every state. Branch $m$ minimizes for
+  $|\Phi-2\pi m|\le\pi$, uniquely as a ray in the interior.
+  The ground energy has period $2\pi$.
+\end{theorem}
+\begin{proof}\leanok
+  A step multiplies a normalized character by
+  $\exp(2\pi i m/L)$. Taking the real and imaginary parts
+  of the hopping product gives the two formulas. Differentiate
+  the cosine. Subtract any trial energy from the quadratic
+  form and expand by Fourier inversion. Each shifted level
+  has weight $|\widehat u(k)|^2/L$. Reduce $\Phi$ by $2\pi m$
+  to $\phi\in[-\pi,\pi]$ and relabel the modes by $k-m$.
+  Relative to mode zero the level with index $0<j<L$ costs
+  $4t\sin(\pi j/L)\sin((\pi j-\phi)/L)$, nonnegative
+  throughout and positive in the interior. Equality there
+  forces every nonzero mode to vanish. Relabelling by one
+  gives periodicity.
+\end{proof}
+
+
+\begin{theorem}[LB14. Crossing and one-sided currents]
+  \label{thm:flux-crossing}
+  \lean{QM.Finite.Flux.Uniform.at_corner,
+    QM.Finite.Flux.Uniform.density,
+    QM.Finite.Flux.Uniform.crossing,
+    QM.Finite.Flux.Uniform.currents,
+    QM.Finite.Flux.Uniform.current_limits}
+  \leanok
+  At $\Phi=(2m+1)\pi$ both adjacent branches minimize
+  with uniform site densities. The one-sided ground energy
+  derivatives are $2t\sin(\pi/L)/L$ from the left and
+  its negative from the right. The corresponding limiting
+  currents are opposite and nonzero.
+\end{theorem}
+\begin{proof}\leanok
+  The two closed minimizing intervals meet at the stated
+  flux. Their endpoint arguments are $\pi/L$ and $-\pi/L$.
+  Restrict the branch derivatives to the corresponding
+  half-neighbourhoods and use continuity of each sine.
+  Since $0<\pi/L<\pi$, the slopes are distinct.
 \end{proof}

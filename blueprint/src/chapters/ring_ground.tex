@@ -707,3 +707,330 @@ These are the repository's kinetic units for the model of
   sites visit each cell once. Integrate the resulting finite sum
   using translation invariance.
 \end{proof}
+
+\begin{theorem}[LB32. Exact finite-mesh inversion on the unit ring]
+  \label{thm:mesh-inverse}
+  \lean{QM.ManyBody.Torus.Ring.Inverse.scale,
+    QM.ManyBody.Torus.Ring.Inverse.local_iff,
+    QM.ManyBody.Torus.Ring.Inverse.realize,
+    QM.ManyBody.Torus.Ring.Inverse.first_variation,
+    QM.ManyBody.Torus.Ring.Inverse.inverse_iff,
+    QM.ManyBody.Torus.Ring.Inverse.density_inverse,
+    QM.ManyBody.Torus.Ring.Inverse.rigidity}
+  \leanok
+  On $m\ge1$ cyclic sites take $u_j>0$, $\sum u_j^2=m$.
+  The charge on site $j$ is $u_j^2/m$ and the continuum
+  density scale is $u_j^2$. With hopping $-m^2$ and the
+  diagonal kinetic term $2m^2$, $u$ minimizes the one-body
+  energy at value $E$ if and only if
+  \[
+     V_j=E+\frac{\Delta_m u_j}{u_j},\qquad
+     \Delta_m u_j=m^2(u_{j+1}-2u_j+u_{j-1}).
+  \]
+  The minimum is over complex orbitals. Every minimizer
+  differs from $u$ by a constant phase. Thus the density
+  fixes the site potential up to an additive constant.
+\end{theorem}
+\begin{proof}\leanok
+  Factor a trial orbital as $uz$. The shifted quadratic
+  form is the sum of the local energy defect times $|uz|^2$
+  and the nonnegative edge terms
+  $m^2u_ju_{j+1}|z_{j+1}-z_j|^2$, with measure $1/m$.
+  If every defect vanishes the constant ratio minimizes.
+  Conversely rescale a positive trial orbital to remove
+  the mass constraint from the shifted inequality. Vary
+  it in each site direction at $u$ and sum by parts on
+  the cycle. Stationarity gives $(V_j-E)u_j=\Delta_m u_j$.
+  Taking the modulus cannot raise the energy, so the same
+  inversion applies to any complex ground orbital of this
+  density. The edge sum then forces the ratio to be
+  constant and the mass condition fixes its modulus.
+\end{proof}
+
+
+\begin{theorem}[LB32. Which density errors matter for the potential?]
+  \label{thm:mesh-stable}
+  \lean{QM.ManyBody.Torus.Ring.Inverse.uniform_iff,
+    QM.ManyBody.Torus.Ring.Inverse.consistency,
+    QM.ManyBody.Torus.Ring.Inverse.stability}
+  \leanok
+  Sample a positive period-one $C^2$ orbital $u$ on the
+  unit ring. The zero-energy inverse potentials converge
+  uniformly at the sites to $u''/u$. For any positive mesh
+  orbitals $w$ converging uniformly at the sites to $u$,
+  convergence of their zero-energy inverses is equivalent
+  to $\Delta_m(w-u)\to0$ uniformly. Constant rescaling of
+  a mesh orbital has no effect on its inverse.
+\end{theorem}
+\begin{proof}\leanok
+  The centered stencil on the sampled orbital converges
+  uniformly by continuity of $u''$ and periodicity. Write
+  $g=u''/u$ and $v_m(w)=\Delta_m w/w$. The exact identity
+  \[
+    \Delta_m(w-u)=(v_m(w)-g)w-(v_m(u)-g)u+g(w-u)
+  \]
+  proves both directions since $g$ and $u$ are bounded
+  and eventually $w$ is bounded above and away from zero.
+\end{proof}
+
+
+\begin{theorem}[LB32. Alternating density errors and inverse instability]
+  \label{thm:mesh-alternating}
+  \lean{QM.ManyBody.Torus.Ring.Inverse.Alternating.centered,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.unavoidable,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.weak_bound,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.density,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.normalized,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.ground,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.cost,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.first_error,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.admissible,
+    QM.ManyBody.Torus.Ring.Inverse.Alternating.instability}
+  \leanok
+  On an even grid put $\sigma_j=(-1)^j$, $0<d<1$ and
+  $u_j=(1+d\sigma_j)/\sqrt{1+d^2}$. The normalized orbital
+  has density $1+2d\sigma_j/(1+d^2)$ and kinetic energy
+  $4m^2d^2/(1+d^2)$. Its mean-zero potential and ground energy are
+  \[
+     V_j=-A\sigma_j,\qquad A=\frac{4m^2d}{1-d^2},
+     \qquad E=-Ad .
+  \]
+  No constant shift lowers the maximum absolute potential
+  below $A$. Yet for any mesh test $\varphi$,
+  \[
+    \left|m^{-1}\sum_j V_j\varphi_j\right|
+    \le \frac{A}{2m}\sum_j|\varphi_{j+1}-\varphi_j|.
+  \]
+  Taking $d=m^{-3/2}$ sends the density uniformly to one,
+  its scaled first differences uniformly to zero, both
+  energies to zero and the last pairing bound to zero for
+  bounded variation tests. The potential amplitude diverges.
+\end{theorem}
+\begin{proof}\leanok
+  Rotation changes every sign, so their sum is zero.
+  Squaring the orbital gives the density and normalization.
+  The two neighbours at every site have opposite sign to
+  the central site. Substitution in the centered stencil
+  gives $\Delta_m u_j/u_j=Ad-A\sigma_j$, and squaring
+  first differences gives the stated kinetic cost. The two
+  field values differ by $2A$ in every gauge. Shift the
+  pairing sum by one index and average the two expressions
+  to obtain the variation bound. For $d=1/(m\sqrt m)$
+  the scaled density increment is $4md/(1+d^2)$, whereas
+  $A\ge4\sqrt m$. The two energy magnitudes are
+  $4(md)^2/(1\pm d^2)$ and $A/(2m)=2md/(1-d^2)$. These
+  expressions prove all limits.
+\end{proof}
+
+\begin{theorem}[F2 and LB32. Interacting inverse potentials on refining rings]
+  \label{thm:interacting-inverse}
+  \lean{DFT.Continuum.Torus.Grid.Inverse.cost_limit,
+    DFT.Continuum.Torus.Grid.Inverse.cluster_support,
+    DFT.Continuum.Torus.Grid.Inverse.exists_support,
+    DFT.Continuum.Torus.Grid.Inverse.weak_limit,
+    DFT.Continuum.Torus.Grid.Inverse.strong_limit,
+    DFT.Continuum.Torus.Grid.Inverse.interacting,
+    DFT.Continuum.Torus.Grid.Inverse.unique}
+  \leanok
+  Use the interacting pure constrained searches $F_b,F$
+  of the ring limit. Suppose $\rho_b\to\rho$ in $L^1$
+  with $F(\rho)<\infty$. Let $v_b$ be uniformly bounded
+  in the dual of $L^1$, with $F_b(\rho_b)$ finite, and
+  suppose that for every finite-cost $\sigma$,
+  \[
+    F_b(\rho_b)+v_b(\rho_b-\sigma)\le
+      F_b(\sigma)+\varepsilon_b,\qquad \varepsilon_b\to0 .
+  \]
+  Then $F_b(\rho_b)\to F(\rho)$. Every weak-star cluster
+  potential supports $F$ at $\rho$. There is at least one.
+  If $v_b$ vanish on a common reference density and the
+  continuum supporting potential in that gauge is unique,
+  the full sequence converges to it weak-star. If in addition
+  the potentials are relatively compact in dual norm, they
+  converge in norm. The boundedness assumption is in the
+  density dual, stronger than a distributional bound.
+\end{theorem}
+\begin{proof}\leanok
+  Test the finite inequality with a recovery sequence
+  for $\rho$. The norm bound makes the field pairing of
+  the two density sequences tend to zero. This gives
+  the upper cost bound, while the ring limit supplies
+  the lower one. Now use a recovery sequence for $\sigma$.
+  In the field term both moving densities can be replaced
+  by their limits, again with vanishing error. Thus any
+  weak-star cluster point satisfies the continuum support
+  inequality. Banach--Alaoglu gives such a point. The
+  common gauge is weak-star closed, so uniqueness implies
+  convergence by compactness. Every norm cluster point is
+  also a weak-star cluster point, proving the last claim.
+\end{proof}
+
+\subsection{Repulsion without a fixed upper bound}
+
+\begin{theorem}[F2. One limiting state for all truncations]
+  \label{thm:singular-lower}
+  \lean{DFT.Continuum.Torus.Grid.Singular.search,
+    DFT.Continuum.Torus.Grid.Singular.grid_mono,
+    DFT.Continuum.Torus.Grid.Singular.lower_bound}
+  \leanok
+  On a fixed ring let $W_j$ be continuous nonnegative
+  configuration potentials increasing pointwise. Write
+  $E_j=T+\langle W_j\rangle$ and
+  \[
+    F(\rho)=\inf_{u\mapsto\rho}\sup_j E_j(u)
+  \]
+  over normalized fermions, allowing infinity. Let $A_{j,b}$
+  be the mesh search at resolution $b$ with $W_j$. For any
+  $k(b)\to\infty$ and $\rho_b\to\rho$ strongly in $L^1$,
+  $F(\rho)\le\liminf_b A_{k(b),b}(\rho_b)$.
+\end{theorem}
+\begin{proof}\leanok
+  If the lower bound fails, pass to a subsequence and choose
+  trial states on it with costs below one fixed number strictly
+  less than $F(\rho)$. The lowest truncation already bounds
+  the kinetic energy. Compactness gives a single limiting
+  state of density $\rho$. For every fixed $j$, the mesh
+  costs with $W_j$ obey the same bound after discarding a
+  finite prefix. Apply the fixed-potential lower bound to the
+  same limiting state each time. Taking the supremum gives
+  the contradiction.
+\end{proof}
+
+
+\begin{theorem}[F2. A single schedule for the whole density space]
+  \label{thm:singular-limit}
+  \lean{DFT.Continuum.Torus.Grid.Singular.schedule,
+    DFT.Continuum.Torus.Grid.Singular.interchange,
+    DFT.Continuum.Torus.Grid.Singular.ring_limit}
+  \leanok
+  In this setting $F=\sup_j F_j$ where $F_j$ is the continuum
+  search with fixed $W_j$. There is a cutoff schedule $J(b)$
+  tending to infinity such that for every $k(b)\to\infty$
+  eventually below or equal to $J(b)$, the mesh searches
+  $A_{k(b),b}$ $\Gamma$-converge to $F$ for strong $L^1$.
+  The schedule may depend on the potentials, particle number
+  and spin multiplicity. It is independent of the target density.
+\end{theorem}
+\begin{proof}\leanok
+  Put $G=\sup_j F_j\le F$. Choose a countable dense sequence
+  in the strict epigraph of $G$ at finite heights, possible
+  by second countability of $L^1\times\mathbb R$. An empty
+  epigraph needs no upper estimates. At cutoff $j$ the
+  fixed-potential recovery theorem eventually supplies points
+  within $1/(j+1)$ of each of the first $j+1$ densities and
+  below the corresponding heights. At each mesh choose the
+  largest successful $j\le b$, falling back to zero when
+  necessary. These indices tend to infinity. Approximate
+  $(\rho,G(\rho)+\varepsilon/2)$ by an epigraph point and
+  use its estimate to obtain local upper bounds with error
+  $\varepsilon$. Diagonal selection gives recovery for $G$.
+  The preceding lower bound for $F$ now implies $F\le G$.
+  Decreasing the mesh cutoff preserves the upper bounds,
+  and any diverging sequence retains the lower bound.
+\end{proof}
+
+
+\begin{theorem}[F2. The interaction measured by the limit]
+  \label{thm:singular-integral}
+  \lean{DFT.Continuum.Torus.Grid.Singular.potential,
+    DFT.Continuum.Torus.Grid.Singular.cost_eq,
+    DFT.Continuum.Torus.Grid.Singular.congr_ae,
+    DFT.Continuum.Torus.Grid.Singular.soft_inc,
+    DFT.Continuum.Torus.Grid.Singular.repulsion}
+  \leanok
+  Write $W(x)=\sup_j W_j(x)$, with values in $[0,\infty]$.
+  For each state the limiting cost is exactly
+  \[
+    T(u)+\sum_s\int W(x)|u_s(x)|^2\,dx
+  \]
+  with the nonnegative extended integral and $0\cdot\infty=0$.
+  Two monotone regularizations with the same almost-everywhere
+  limit give the same constrained search. For example, taking
+  $W_j=1/(d(x_i,x_l)+1/(j+1))$ on the unit circle gives the
+  inverse separation off the coincidence set and infinity on it.
+  This is a multiplication interaction, with no contact term.
+\end{theorem}
+\begin{proof}\leanok
+  Apply monotone convergence separately to the nonnegative
+  integrand in each spin component. Addition of the finite
+  kinetic energy and the finite spin sum commute with this
+  limit. The resulting integrals depend only on the
+  almost-everywhere values. For inverse distance, take the
+  reciprocal at positive separation. At zero separation
+  the truncated value is $j+1$.
+\end{proof}
+
+
+\begin{theorem}[F2. Resolving a singular pair potential]
+  \label{thm:singular-rate}
+  \lean{DFT.Continuum.Torus.Grid.Singular.mode_error,
+    DFT.Continuum.Torus.Grid.Singular.sample_error,
+    DFT.Continuum.Torus.Grid.Singular.node_dist,
+    DFT.Continuum.Torus.Grid.Singular.dominates,
+    DFT.Continuum.Torus.Grid.Singular.weighted,
+    DFT.Continuum.Torus.Grid.Singular.trial_upper,
+    DFT.Continuum.Torus.Grid.Singular.resolved,
+    DFT.Continuum.Torus.Grid.Singular.linear}
+  \leanok
+  Let $m=2b+1$. For a scalar $H^1$ component $u$ on the
+  $N$-particle torus, let $S_b$ project onto the centered
+  Fourier box, sample at the mesh nodes and extend constantly
+  over each cell. Then
+  \[
+     (b+1)^2\|S_bu-u\|_2^2\le 2(N+1)\|\nabla u\|_2^2 .
+  \]
+  For the inverse-separation regularization above, every
+  $k(b)\to\infty$ with $k(b)+1<m$ eventually gives the
+  strong $L^1$ $\Gamma$-limit. In particular one may take
+  $k(b)=b$. This is a sufficient resolution condition.
+\end{theorem}
+\begin{proof}\leanok
+  Each sampled Fourier character and its original have the
+  same eigenvalues for mesh translations. Thus their
+  differences for distinct frequencies in the box are
+  orthogonal. Bound each phase change by the absolute
+  frequency times the coordinate offset, including $2\pi$.
+  Cauchy--Schwarz gives a squared error at most $N$ times
+  the kinetic symbol divided by $m^2$. Outside the box the
+  symbol is at least $(b+1)^2$. Add the two errors using
+  the squared triangle inequality.
+
+  The two offsets lie in the same interval of width $1/m$,
+  so snapping changes the separation by at most $1/m$.
+  Since $k+1<m$, the softening remaining after this change
+  is at least $1/(m^2+1)$. Compare the mesh potential with
+  the continuum truncation at $m^2$. For any $\delta>0$ use
+  \[
+    |S_bu|^2\le(1+\delta)|u|^2+(1+1/\delta)|S_bu-u|^2.
+  \]
+  The second term costs $O_\delta(1/(b+1))$ by the sampling
+  bound and the cap $2(b+1)$. Sum over spins and normalize
+  the projected state. Its normalization factor tends to one
+  and its kinetic energy converges. Choose $\delta$ small
+  enough to meet any strict energy budget, then take the
+  mesh sufficiently fine. This gives recovery in $L^1$.
+\end{proof}
+
+
+\begin{theorem}[F2. The many-particle pair sum]
+  \label{thm:singular-pairs}
+  \lean{DFT.Continuum.Torus.Grid.Singular.controlled,
+    DFT.Continuum.Torus.Grid.Singular.pair_sum,
+    DFT.Continuum.Torus.Grid.Singular.pair_limit}
+  \leanok
+  The same explicit mesh condition works for a finite
+  nonnegative weighted sum of inverse separations. In
+  particular we may include every unordered pair once.
+  Each denominator is softened by the same $1/(k(b)+1)$.
+  More generally, suppose that a monotone family satisfies
+  $W_{k(b)}(\operatorname{snap}_b x)\le W_{m^2}(x)$
+  and $W_{k(b)}\le C(b+1)$ for some fixed $C\ge0$ on all
+  sufficiently fine meshes. Then $k(b)\to\infty$ suffices.
+\end{theorem}
+\begin{proof}\leanok
+  The preceding trial estimate uses only the comparison
+  and the linear cap. Both inequalities add with nonnegative
+  weights, giving $C$ equal to twice the sum of the weights.
+  The finite sum commutes with the increasing limit, including
+  at coincident configurations.
+\end{proof}

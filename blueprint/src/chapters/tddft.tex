@@ -457,6 +457,48 @@ $o'_j=n_{j\downarrow}$ ($j\ge1$); they carry the same information, and only thei
   Theorem~\ref{thm:schr_unique}.
 \end{proof}
 
+\begin{theorem}[LB22. Speed across a cut and the phase at an empty site]
+  \label{thm:charge-cut}
+  \lean{DFT.Lattice.TDDFT.ChargeCut.regional_flow,
+    DFT.Lattice.TDDFT.ChargeCut.regional_speed,
+    DFT.Lattice.TDDFT.ChargeCut.site_speed,
+    DFT.Lattice.TDDFT.ChargeCut.site_rate,
+    DFT.Lattice.TDDFT.ChargeCut.empty_balance,
+    DFT.Lattice.TDDFT.ChargeCut.empty_dimer,
+    DFT.Lattice.TDDFT.ChargeCut.empty_middle}
+  \leanok
+  Let $H_0$ be real symmetric on the finite configuration space.
+  For a collection $S$ of sites put $d_c=\sum_{i\in S}n_i(c)$,
+  $p_c=|\psi_c|^2$. The total incoming current is
+  \[
+    \sum_{i\in S}j_i=\sum_{c,c'} (d_c-d_{c'})(H_0)_{cc'}
+        \operatorname{Im}(\bar\psi_c\psi_{c'}).
+  \]
+  Its magnitude is bounded by the sum of
+  $|d_c-d_{c'}|\,|(H_0)_{cc'}|\sqrt{p_cp_{c'}}$
+  over the same ordered pairs. For one particle this reduces to
+  $2\sum_{i\in S,j\notin S}|(H_0)_{ij}|\sqrt{p_i p_j}$.
+  The bounds alone do not ensure representability. With unit hopping
+  a one-particle dimer cannot keep its second site empty while the
+  first has nonzero density. On a three-site path with both hoppings
+  equal to $-1$, keeping the middle site empty in a neighborhood of
+  a time forces the endpoint amplitudes to be opposite there, in
+  particular the endpoint densities must coincide.
+\end{theorem}
+\begin{proof}\leanok
+  Write $\psi=x+iy$. Exchange the configuration indices in half of
+  the expression for each incoming current. Symmetry of $H_0$ and
+  antisymmetry of $x_c y_{c'}-y_c x_{c'}$ give the charge difference.
+  Its phase factor has square $p_cp_{c'}-(x_c x_{c'}+y_c y_{c'})^2$.
+  Apply the triangle inequality. For one particle $d$ is the indicator
+  of $S$. The two orientations of each crossing contribute equally.
+  Differentiating the finite sum of occupations gives the current sum.
+  At a persistently empty site both components and both derivatives
+  vanish. The diagonal potential drops out of the corresponding row of
+  the Schr\"odinger equation. Its sole neighbor on the dimer must have
+  zero amplitude, and the two neighbors on the path must cancel.
+\end{proof}
+
 \section{A reality check: the dimer}
 
 One particle on two sites, $H=-T\sigma_x$, $n_i(c)=\delta_{ic}$. Write $b=\mathrm{Re}(\bar\psi_0\psi_1)$ (bond order) and
@@ -498,7 +540,6 @@ $f=-\mathrm{Im}(\bar\psi_0\psi_1)$.
   $\ddot n_0=q_0-2Tb(v_0-v_1)$ and $4T^2n_0n_1-\dot n_0^2=4T^2b^2$. An eigenvector with a zero component vanishes
   when $T\ne0$. The Rabi state has $b=0$.
 \end{proof}
-
 
 
 \begin{lemma}[The density of a trajectory is $C^2$]
@@ -795,4 +836,790 @@ The pair version of Theorem~\ref{thm:generic_ground_mem_omega} (not used elsewhe
 \begin{proof}
   \leanok
   Each entry of $K$ is a commutator expectation that vanishes when $N_i$ and $N_j$ act as scalars on the support.
+\end{proof}
+
+\section{Geometric propagation of a prescribed density}
+Following Cancès and collaborators (arXiv:2601.07719), use the real scalar
+product on complex amplitudes. Write $N_i=\operatorname{diag}(n_i)$,
+$D_i(\psi;u)=\operatorname{Re}\langle N_i\psi,u\rangle$ and
+$S_{ij}(\psi)=D_i(\psi;N_j\psi)$. Put $B_\psi w=\sum_jw_jN_j\psi$.
+
+\begin{theorem}[GT1. Closest compatible velocity]
+  \label{thm:geometric_projection}
+  \lean{DFT.Lattice.TDDFT.Geometric.projection,
+    DFT.Lattice.TDDFT.Geometric.closest,
+    DFT.Lattice.TDDFT.Geometric.multiplier_iff}
+  \leanok
+  For any free velocity $u$ (in particular $-iH\psi$) and prescribed rates
+  $s$, suppose $Sw=s/2-D(\psi;u)$. Then $p=u+B_\psi w$ has rates $s$
+  and every other compatible $v$ satisfies
+  $\|v-u\|^2=\|p-u\|^2+\|v-p\|^2$. The velocity minimizing the
+  squared change is unique. An invertible $S$ gives a unique multiplier.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The adjoint identity $(B_\psi w,v)=w\cdot D(\psi;v)$ implies
+  $D(\psi;B_\psi w)=Sw$. The normal correction is therefore orthogonal
+  to every difference of compatible velocities. Expand the squared norm.
+\end{proof}
+
+\begin{theorem}[GT2. Local geometric evolution]
+  \label{thm:geometric_evolution}
+  \lean{DFT.Lattice.TDDFT.Geometric.local_evolution}
+  \leanok
+  Let $\sum_i N_i=N I$ with $N\ne0$ and let $r(t)$ be continuously
+  differentiable with $\sum_i r_i(t)=N$. At a state with density
+  $r(t_0)$ and invertible $S$, the projected equation with prescribed
+  rates $r'$ has a locally unique solution. It stays normalized and
+  has density $r$. The free velocity may be any smooth function of the
+  state and continuous time parameters, including Schrödinger evolution
+  with fixed Hamiltonian.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Cramer's rule makes the field smooth on the regular set.
+  Apply Picard--Lindelöf there with the density rates as continuous
+  parameters. The derivative of each density error is zero. Summing
+  the resulting identities gives $N\|\psi\|^2=N$.
+\end{proof}
+
+\begin{theorem}[GT3. Invisible fields]
+  \label{thm:geometric_kernel}
+  \lean{DFT.Lattice.TDDFT.Geometric.kernel_iff,
+    DFT.Lattice.TDDFT.Geometric.regular_iff,
+    DFT.Lattice.TDDFT.Geometric.shift,
+    DFT.Lattice.TDDFT.Geometric.shared_eigenstate}
+  \leanok
+  A field belongs to $\ker S$ exactly when its configuration potential
+  vanishes on the support of $\psi$. If two diagonal fields share an
+  eigenstate and $N\ne0$, their difference shifted by the difference
+  of eigenvalues divided by $N$ lies in this kernel.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use $w^TSw=\|B_\psi w\|^2$ and subtract the two eigenvalue equations.
+  A constant field acts as $N$ times that constant.
+\end{proof}
+
+\begin{theorem}[GT4. A regularization at fixed density]
+  \label{thm:geometric_square}
+  \lean{DFT.Lattice.TDDFT.Geometric.dimer_gram,
+    DFT.Lattice.TDDFT.Geometric.dimer_separation,
+    DFT.Lattice.TDDFT.Geometric.square_slater,
+    DFT.Lattice.TDDFT.Geometric.square_density,
+    DFT.Lattice.TDDFT.Geometric.square_gram,
+    DFT.Lattice.TDDFT.Geometric.square_force,
+    DFT.Lattice.TDDFT.Geometric.square_regular,
+    DFT.Lattice.TDDFT.Geometric.square_nearby}
+  \leanok
+  For one particle on the dimer $S=\operatorname{diag}(n_0,n_1)$, including
+  states with zero bond order. On the square, for $a^2+b^2=1$ the real
+  determinant $(2a,2b,1,4,2b,-2a)/5$ has density $(1,4,4,1)/5$ and
+  zero currents. With $w=(1,1,-1,-1)$ we have $Kw=0$ and
+  $Sw=(8a^2/25)w$. For $ab\ne0$ the Gram matrix is invertible.
+  Such determinants approach the common ground state as $(a,b)\to(0,1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the two orbitals $(1,2b,-2a,0)$ and $(0,2a,2b,1)$, each
+  divided by $\sqrt5$. Evaluate their minors and both matrix actions.
+  For $ab\ne0$ all six minors are nonzero and vanishing pair sums force
+  the field to be zero. Set $a=2t/(1+t^2)$ and $b=(1-t^2)/(1+t^2)$
+  and let $t$ decrease to zero.
+\end{proof}
+
+\begin{theorem}[LB23. The geometric inverse at the square determinants]
+  \label{thm:square-inverse}
+  \lean{DFT.Lattice.TDDFT.Geometric.SquareInverse.action,
+    DFT.Lattice.TDDFT.Geometric.SquareInverse.solve,
+    DFT.Lattice.TDDFT.Geometric.SquareInverse.bounded_iff}
+  \leanok
+  Set $w=(1,1,-1,-1)$, $z=(1,-1,1,-1)$, $r=(1,-1,-1,1)$,
+  and $d=(5/2,-5/8,-5/8,5/2)$. At the preceding determinant
+  with $a^2+b^2=1$ the Gram matrix satisfies
+  \[
+    2S(Pw+Qz+Cd)=(16a^2P/25)w+(16b^2Q/25)z+Cr .
+  \]
+  For $ab\ne0$ the unique multiplier with $2S u=Aw+Bz+Cr$
+  is $u=25A w/(16a^2)+25B z/(16b^2)+Cd$.
+  For any family of such regular determinants and prescribed rate
+  differences, the multipliers are uniformly bounded if and only if
+  $A/a^2$, $B/b^2$, and $C$ are uniformly bounded. This is a
+  criterion for the instantaneous inverse along the specified family.
+\end{theorem}
+\begin{proof}\leanok
+  Each configuration $ij$ contributes its probability times
+  $(u_i+u_j)(e_i+e_j)$ to $Su$. The pairs $12,34$ are the only
+  ones contributing for $w$, and $13,24$ for $z$. For $d$ the
+  factor $a^2+b^2$ reduces to one and $2Sd=r$.
+  Invertibility for $ab\ne0$ gives the formula.
+  The coefficients of $w$ and $z$ in the multiplier are obtained
+  by taking scalar products with $w/4$ and $z/4$.
+  Its first and fourth entries sum to $5C$. Thus bounded multipliers
+  imply the three bounds. The converse follows by the triangle
+  inequality in the explicit solution.
+\end{proof}
+
+\begin{theorem}[GT4. Forbidden acceleration at the original state]
+  \label{thm:geometric_acceleration}
+  \lean{DFT.Lattice.TDDFT.Geometric.imbalance_limit,
+    DFT.Lattice.TDDFT.Geometric.forbidden}
+  \leanok
+  At $\psi_{\rm sq}/5$ any trajectory differentiable at the initial
+  time with velocity $-i H_0\psi$ plus arbitrary diagonal real and
+  imaginary fields satisfies $w\cdot n(t_0+h)=o(h^2)$.
+  Thus the square's prescribed acceleration with nonzero $w$ component
+  also fails for a finite geometric multiplier at the same state.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The first and last configuration amplitudes vanish with their
+  first derivatives. Their squared moduli enter the imbalance with
+  coefficients $2$ and $-2$. All other coefficients vanish.
+\end{proof}
+
+\begin{theorem}[GT5. Full-support determinants at prescribed occupations]
+  \label{thm:geometric_full_support}
+  \lean{DFT.Lattice.TDDFT.Geometric.fit,
+    DFT.Lattice.TDDFT.Geometric.scale_slater,
+    DFT.Lattice.TDDFT.Geometric.regular_of_full,
+    DFT.Lattice.TDDFT.Geometric.regular_slater}
+  \leanok
+  Let $0<N<M$ and $0<r_i<1$ with $\sum_i r_i=N$. There is a normalized
+  real Slater determinant of density $r$ with every configuration
+  amplitude nonzero. Its geometric matrix is invertible. More generally
+  any full-support determinant can be brought to these occupations by
+  multiplying the orbitals by a common positive site function.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Begin with a Vandermonde matrix. Its maximal minors $x_c$ are
+  nonzero. Use the canonical thermal inverse at unit temperature with
+  diagonal energies $-\log x_c^2$. The square roots of the probability
+  ratios factor into site weights, including a constant absorbing the
+  partition function. Multiplying orbital rows by these weights gives
+  the required minors. Occupation rigidity gives invertibility.
+\end{proof}
+
+\begin{theorem}[GT5. Approximation at fixed occupations]
+  \label{thm:geometric_approximation}
+  \lean{DFT.Lattice.TDDFT.Geometric.cost_bound,
+    DFT.Lattice.TDDFT.Geometric.nearby_slater}
+  \leanok
+  In the same interior regime every normalized real Slater determinant
+  is a limit of full-support real determinants with exactly its occupations.
+  This statement concerns the real configuration amplitudes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Interpolate the orbitals towards the Vandermonde matrix. Each
+  minor is analytic and nonzero at the far endpoint. Hence arbitrarily
+  small perturbations give full support. Write $x$ for the original
+  amplitudes, $q$ for the perturbation and $y_c=e^{d_c}q_c$ for the
+  refitted amplitudes. Take $0<\eta\le1$ with
+  $x_cq_c\ge(1-\eta)x_c^2$ and $\sum_c q_c^2\le1+\eta$.
+  Since $d$ is a site potential, $\sum_c x_c^2d_c=\sum_c y_c^2d_c$.
+  From $q_c^2\ge y_c^2(1-2d_c)$ this common sum is at least $-\eta/2$.
+  Now $e^{d_c}\ge1+d_c$ gives $\|y-x\|^2\le3\eta$.
+\end{proof}
+
+\begin{corollary}[Local geometric representability for arbitrary interior initial data]
+  \label{cor:geometric_initial}
+  \lean{DFT.Lattice.TDDFT.Geometric.local_tracking,
+    DFT.Lattice.TDDFT.Geometric.interior_tracking}
+  \leanok
+  Given a continuously differentiable density path of total mass $N$
+  with interior initial occupations, $0<N<M$, one may choose the
+  initial determinant so that the geometric equation tracks this path
+  locally for any continuous Hamiltonian in the configuration basis.
+  Any trajectory satisfying the multiplier equation and tracking this
+  path with the same initial state agrees locally in both state and
+  multiplier. No restriction on the initial density velocity beyond
+  conservation of mass is required.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Choose the determinant by Theorem~\ref{thm:geometric_full_support}
+  and apply Theorem~\ref{thm:geometric_evolution} to the real and
+  imaginary Hamiltonian entries. Differentiating the prescribed density
+  forces the unique multiplier until the Gram matrix becomes singular.
+\end{proof}
+
+\begin{theorem}[GT5. Complex orbitals at fixed density]
+  \label{thm:geometric_complex}
+  \lean{DFT.Lattice.TDDFT.Geometric.complex_nearby}
+  \leanok
+  For $0<N<M$, any normalized complex Slater determinant with all site
+  occupations strictly between zero and one admits arbitrarily close
+  normalized complex determinants with full support and exactly the same
+  site occupations. Each approximant has an invertible geometric matrix.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Perturb along a complex line towards a Vandermonde system and
+  refit the moduli by positive site factors. In the overlap argument
+  of Theorem~\ref{thm:geometric_approximation}, replace $x_cq_c$ by
+  $\operatorname{Re}(\overline{x_c}q_c)$ and the squares by squared moduli.
+  This controls the full complex difference.
+\end{proof}
+
+\subsection{Continuation at the poles of the Hubbard dimer}
+Use the two-electron singlet Slater sphere of Cancès and Duez
+(arXiv:2610.33837, equations (2.15) and (4.8)--(4.10)). Put
+$X=(x,y,z)$, $n=(1+z,1-z)$, $r^2=1-z^2$ and let $\tau$ be
+the hopping. With no extra real field the geometric equations are
+\[
+  x'=2wzx,\qquad y'=2\tau z+2wzy,\qquad
+  z'=-2\tau y-2wr^2.
+\]
+
+\begin{theorem}[GT6. Classification on an interval of positive occupations]
+  \label{thm:geometric_branches}
+  \lean{DFT.Lattice.TDDFT.Geometric.Bloch.construct,
+    DFT.Lattice.TDDFT.Geometric.Bloch.classify,
+    DFT.Lattice.TDDFT.Geometric.Bloch.pole_limit}
+  \leanok
+  Suppose $z,r$ are continuously differentiable on an open interval,
+  $r>0$ and $r^2+z^2=1$. Fix $s$ in the interval.
+  Put $F(t)=\exp\int_s^t 2\tau z/r$. The solutions on that interval
+  correspond to points $(u,v)$ of the unit circle. With
+  $D=(1+v)F^2+1-v$, the solution is
+  \[
+    x=\frac{2ruF}{D},\quad y=r\frac{(1+v)F^2-(1-v)}{D},\quad
+    w=-\frac{z'+2\tau y}{2r^2}.
+  \]
+  At any finite endpoint where $r$ tends to zero, both transverse
+  components tend to zero independently of the chosen point.
+\end{theorem}
+\begin{proof}\leanok
+  Divide $x,y$ by $r$. The resulting coordinates $U,V$ satisfy
+  $U'=-kUV$, $V'=k(1-V^2)$ with $k=2\tau z/r$. The rational
+  circle map in the statement has positive denominator, including
+  at $v=\pm1$. Differentiation gives these equations since $F'=kF$.
+  Applying the same map with $1/F$ to any solution gives a pair
+  with zero derivative, hence its initial direction. Restore $r$
+  and use the vertical equation to recover $w$. Finally both
+  transverse coordinates have absolute value at most $r$.
+\end{proof}
+
+\begin{theorem}[GT6. Continuation through an isolated pole]
+  \label{thm:geometric_pole}
+  \lean{DFT.Lattice.TDDFT.Geometric.Bloch.bounds,
+    DFT.Lattice.TDDFT.Geometric.Bloch.continueAtPole}
+  \leanok
+  Suppose $z$ is continuous, $z(c)^2=1$ and both adjacent open
+  intervals have regular profiles as above. Assume $\tau>0$ and
+  $|z'|\le 2\tau r$ there. A branch arriving on the left admits
+  a continuation for every choice of unit direction at a fixed
+  interior time on the right. All solutions have the same pole
+  value and different circle data give different continuations.
+  The state is locally Lipschitz across the pole. The geometric
+  equation holds away from the pole and $|w|r\le 2\tau$ there.
+\end{theorem}
+\begin{proof}\leanok
+  Use the circle formula on the right, retaining the incoming
+  branch on the left. Set $x(c)=y(c)=0$. Both limits agree by
+  the sphere constraint. Reading the vertical equation as
+  $2|w|r^2\le |z'|+2\tau|y|$ gives the field estimate.
+  The three velocities are bounded respectively by $4\tau$,
+  $6\tau$ and $2\tau$. Apply the mean value theorem separately
+  on the two sides and add the estimates across $c$. Since
+  $r(s)>0$ on the right, evaluation at $s$ recovers the choice.
+\end{proof}
+
+\begin{theorem}[GT6. The interacting dimer supplies the speed bound]
+  \label{thm:geometric_speed}
+  \lean{DFT.Lattice.TDDFT.Geometric.Bloch.Singlet.speed,
+    DFT.Lattice.TDDFT.Geometric.Bloch.Singlet.isolated,
+    DFT.Lattice.TDDFT.Geometric.Bloch.Singlet.finite_poles,
+    DFT.Lattice.TDDFT.Geometric.Bloch.Singlet.profile}
+  \leanok
+  Write $(A,B,C)$ for a normalized singlet in the left doublon,
+  covalent singlet and right doublon basis. Suppose the diagonal
+  entries of the Hamiltonian are real functions of time, with
+  nearest off-diagonal entries $-\sqrt{2}\tau$, $\tau>0$, and
+  no direct coupling between doublons. Along a differentiable
+  Schrödinger trajectory the imbalance $z=|A|^2-|C|^2$ satisfies
+  $|z'|\le 2\tau\sqrt{1-z^2}$. The poles $z^2=1$ are isolated
+  and finite on each compact interval of evolution. On each
+  pole-free open subinterval the positive square root supplies
+  the regular radial profile used above.
+\end{theorem}
+\begin{proof}\leanok
+  Differentiating the squared moduli eliminates the real diagonal
+  terms. Thus $|z'|\le 2\sqrt{2}\tau|B|(|A|+|C|)$. Normalization gives
+  \[
+    1-z^2=2|B|^2(|A|+|C|)^2+(|B|^2-2|A||C|)^2.
+  \]
+  At a pole $B=0$ and exactly one doublon has modulus one, so
+  $B'=i\sqrt{2}\tau(A+C)\ne0$. Thus the pole is isolated.
+  The pole set is closed in the compact interval and discrete,
+  hence finite. Off the poles the square root is differentiable.
+\end{proof}
+
+\begin{theorem}[GT6. Global reconstruction on a bounded time interval]
+  \label{thm:geometric_global}
+  \lean{DFT.Lattice.TDDFT.Geometric.Bloch.assemble,
+    DFT.Lattice.TDDFT.Geometric.Bloch.Trajectory.unique,
+    DFT.Lattice.TDDFT.Geometric.Bloch.Singlet.reconstruct}
+  \leanok
+  Take a differentiable interacting singlet on $[a,b]$ as in
+  Theorem~\ref{thm:geometric_speed}. On each connected component
+  of $\{t\in(a,b):z(t)^2\ne1\}$ choose one time and an arbitrary
+  point of the unit circle. There exists a geometric trajectory
+  on $(a,b)$ with those normalized directions at the chosen times.
+  Its three components are $6\tau$-Lipschitz. Among sphere-valued
+  trajectories satisfying the equations off the poles the state
+  is unique for these data. The field is unique off the poles.
+  No equation for the multiplier is imposed at a pole.
+\end{theorem}
+\begin{proof}\leanok
+  Each component is open and the component containing a point is
+  locally constant there. Hence the circle formula defined separately
+  on each component gives the required derivatives. At the poles
+  set $x=y=0$. The sphere constraint implies continuity there.
+  Split any time segment at the finitely many intervening poles
+  and sum the mean value estimates. Uniqueness follows component
+  by component from Theorem~\ref{thm:geometric_branches} and at
+  the poles from the sphere constraint.
+\end{proof}
+
+\subsection{The occupied subspace in geometric Kohn--Sham dynamics}
+
+\begin{theorem}[GT7. Hermitian orbital evolution]
+  \label{thm:geometric_orbital}
+  \lean{DFT.Lattice.TDDFT.Geometric.KS.effective_hermitian,
+    DFT.Lattice.TDDFT.Geometric.KS.horizontal,
+    DFT.Lattice.TDDFT.Geometric.KS.Evolves.projector,
+    DFT.Lattice.TDDFT.Geometric.KS.Evolves.equation,
+    DFT.Lattice.TDDFT.Geometric.KS.Evolves.reverse_time,
+    DFT.Lattice.TDDFT.Geometric.KS.reverse_density}
+  \leanok
+  Let $\Phi$ be the rectangular matrix of occupied orbitals,
+  $P=\Phi\Phi^*$, $h=h^*$, $W=\operatorname{diag}(w)$ real and
+  $K=h+i[W,P]$. Then $K$ is Hermitian. For orthonormal columns
+  \[
+   -iK\Phi=-ih\Phi+(1-P)W\Phi.
+  \]
+  On a connected open interval, a differentiable solution of
+  $\Phi'=-iK\Phi$ with initially orthonormal columns retains them.
+  Thus $P$ remains an orthogonal projector and $P'=-i[K,P]$.
+  Complex conjugation combined with time reversal gives a solution
+  for $\overline{h(-t)}$ and $-w(-t)$ with the occupations reversed
+  in time.
+\end{theorem}
+\begin{proof}\leanok
+  The commutator of two Hermitian matrices is skew-Hermitian.
+  Multiply it by $i$ and use $P\Phi=\Phi$ for orthonormal columns.
+  With $G=-iK$ the derivative of the overlap matrix is
+  $\Phi^*(G^*+G)\Phi=0$, so the columns stay orthonormal.
+  Differentiating $P$ gives $GP-PG$. Entrywise conjugation
+  of $\Phi(-t)$ reverses the sign of $i$, and differentiation
+  reverses the time sign, giving the stated field transformation.
+\end{proof}
+
+\begin{theorem}[GT7. Occupation tracking]
+  \label{thm:geometric_laplacian}
+  \lean{DFT.Lattice.TDDFT.Geometric.KS.density_correction,
+    DFT.Lattice.TDDFT.Geometric.KS.null_iff,
+    DFT.Lattice.TDDFT.Geometric.KS.generator_unique,
+    DFT.Lattice.TDDFT.Geometric.KS.Evolves.velocity,
+    DFT.Lattice.TDDFT.Geometric.KS.Evolves.tracks}
+  \leanok
+  The contribution of the geometric term to $P'_{ii}$ is
+  $2\sum_j |P_{ij}|^2(w_i-w_j)$. The kernel consists precisely of
+  fields equal at the ends of every nonzero matrix element.
+  Two fields producing the same occupation velocity therefore give
+  the same orbital generator. If the velocity equals the prescribed
+  derivative of a target occupation on the interval and the initial
+  values agree, the occupations coincide throughout.
+\end{theorem}
+\begin{proof}\leanok
+  The $ij$ entry of $[W,P]$ is $(w_i-w_j)P_{ij}$.
+  Take the diagonal of $[[W,P],P]$ and use Hermiticity.
+  Pair the resulting vector with $w$ and interchange the two
+  indices to obtain $\sum_{ij}|P_{ij}|^2(w_i-w_j)^2$.
+  Vanishing forces $[W,P]=0$, so a field difference in the
+  kernel has no effect on the generator. Subtract the target
+  occupation and apply constancy for a zero derivative.
+\end{proof}
+
+\begin{theorem}[GT7. Solvability even at a disconnected projector]
+  \label{thm:geometric_orbital_range}
+  \lean{DFT.Lattice.TDDFT.Geometric.KS.solvable,
+    DFT.Lattice.TDDFT.Geometric.KS.solvable_connected}
+  \leanok
+  A requested geometric correction $b$ to the occupation velocity
+  can be realized by a real site field exactly when $d\cdot b=0$
+  for every real $d$ constant along the edges $P_{ij}\ne0$.
+  In particular if those fields are all constant, the sole condition
+  is $\sum_i b_i=0$. This is an instantaneous assertion.
+\end{theorem}
+\begin{proof}\leanok
+  Polarization of the preceding quadratic form gives a symmetric
+  linear map. Its range annihilates its kernel. If $b$ were
+  outside the range, finite-dimensional duality would give a
+  vector $d$ orthogonal to the range with $d\cdot b\ne0$.
+  Symmetry puts this vector in the kernel, a contradiction.
+  For a connected graph it suffices to test the constant field.
+\end{proof}
+
+\subsection{The geometric inverse on the periodic torus}
+
+Consider the unweighted $L^2$ form of the geometric operator in
+Cancès and collaborators (arXiv:2611.21431). For a one-body multiplier
+$W$ put $T_\Psi W=(\sum_j W(x_j))\Psi$. We use the full product
+in the many-body space before forming the Gram operator.
+
+\begin{theorem}[GT8. A gap at fixed total momentum]
+  \label{thm:geometric_torus_gap}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.Geometric.Reference.positive,
+    DFT.Continuum.Torus.TimeDependent.Density.Geometric.Reference.witness,
+    DFT.Continuum.Torus.TimeDependent.Density.Geometric.Reference.gap,
+    DFT.Continuum.Torus.TimeDependent.Density.Geometric.Reference.nearby}
+  \leanok
+  On the periodic torus of dimension $D\le3$, let $N\ge1$ and
+  let $\Psi_0$ be a nonzero finite Fourier sum whose configurations
+  all have the same total momentum. Put
+  $g=\min_{p:\Psi_0(p)\ne0}|\Psi_0(p)|^2$ in Fourier coordinates.
+  Then $\|T_{\Psi_0} W\|_2^2\ge g\|W\|_2^2$ for all complex
+  $L^2$ fields. For $\Psi$ in a sufficiently small $H^2$ ball
+  about $\Psi_0$, the same estimate holds with $g/4$.
+\end{theorem}
+\begin{proof}\leanok
+  For each nonzero transfer $q$ choose a coordinate $i$ with
+  $q_i\ne0$ and a supported configuration $p$ maximizing
+  $p_{0,i}q_i$. Increase the first particle's momentum by $q$.
+  The new first momentum lies outside the support, so only a
+  transfer to this particle can contribute to that output.
+  Conservation of total momentum fixes the transfer to $q$.
+  Its amplitude is exactly $W(q)\Psi_0(p)$. For $q=0$ the
+  amplitude is $N W(0)\Psi_0(p)$. Different transfers give
+  different total output momenta, so summing the selected squares
+  proves the estimate. The torus multiplication bound gives
+  $\|T_{\Psi-\Psi_0}W\|_2^2\le C\|\Psi-\Psi_0\|_{H^2}^2\|W\|_2^2$.
+  Choose the squared radius $g/(4(C+1))$ and use the triangle
+  inequality in squared form.
+\end{proof}
+
+\begin{theorem}[GT8. Uniform Galerkin inverse]
+  \label{thm:geometric_torus_inverse}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.Geometric.multiplication,
+    DFT.Continuum.Torus.TimeDependent.Density.Geometric.variational,
+    DFT.Continuum.Torus.TimeDependent.Density.Geometric.Reference.inverse}
+  \leanok
+  In this neighborhood the Gram form
+  $\langle T_\Psi U,T_\Psi W\rangle$ has a unique variational
+  solution for every $L^2$ right-hand side. On every closed
+  subspace of test fields, including every finite plane-wave
+  cutoff, the compressed problem has a unique solution with
+  the same bound $4/g$ on the inverse norm.
+\end{theorem}
+\begin{proof}\leanok
+  Restrict $T_\Psi$ to the closed test space and call the resulting
+  bounded map $A$. Cauchy--Schwarz and the preceding estimate
+  give $\|A^*A W\|\ge(g/4)\|W\|$. Thus the range is closed.
+  A vector orthogonal to the range has zero image under $A$,
+  hence vanishes. This proves surjectivity. Test the variational
+  equation against the solution to obtain the asserted norm bound.
+\end{proof}
+
+\begin{corollary}[GT8. Strong convergence of the plane-wave fields]
+  \label{thm:geometric_torus_limit}
+  \lean{DFT.Continuum.Torus.TimeDependent.Density.Geometric.cutoff_closed,
+    DFT.Continuum.Torus.TimeDependent.Density.Geometric.best,
+    DFT.Continuum.Torus.TimeDependent.Density.Geometric.plane_wave_limit}
+  \leanok
+  For a fixed wavefunction in the preceding ball and a fixed
+  right-hand side, the solutions in an exhausting family of
+  finite Fourier spaces converge in $L^2$ to the full solution.
+  In the norm $\|T_\Psi\cdot\|_2$ they give best approximation.
+\end{corollary}
+\begin{proof}\leanok
+  Subtract the variational equations on the finite test space.
+  The image of the error under $T_\Psi$ is orthogonal to the
+  image of that space. Pythagoras gives best approximation.
+  Test against the Fourier truncation of the exact field and
+  use boundedness of $T_\Psi$ and the uniform lower estimate.
+\end{proof}
+
+\section{Spectroscopy of a hidden lattice field}
+
+\begin{theorem}[HS1. Time derivatives and moments]
+  \label{thm:spectroscopy_moments}
+  \lean{QM.Finite.Spectroscopy.expectation_derivative,
+    QM.Finite.Spectroscopy.retarded_agrees,
+    QM.Finite.Spectroscopy.moment_derivative,
+    QM.Finite.Spectroscopy.even_derivative,
+    QM.Finite.Spectroscopy.odd_derivative}
+  \leanok
+  Measure energy from a stationary level, so that $H\rho=\rho H=0$.
+  Put $A(t)=e^{itH}Ae^{-itH}$ and
+  $M_n=\operatorname{Tr}(\rho A H^n A)$.
+  The smooth function $-i\operatorname{Tr}(\rho[A(t),A])$
+  agrees with the retarded Kubo kernel on $[0,\infty)$.
+  Its $n$th derivative at zero equals
+  $-i\bigl((-i)^n-i^n\bigr)M_n$.
+  Thus even derivatives vanish and the derivative of order
+  $2m+1$ equals $-2(-1)^m M_{2m+1}$.
+  More generally the $n$th derivative of
+  $\operatorname{Tr}(\rho A(t))$ at zero is the expectation
+  of the $n$-fold iterate of $X\mapsto i[H,X]$ on $A$.
+\end{theorem}
+\begin{proof}\leanok
+  Differentiate the two matrix exponentials to obtain the
+  Heisenberg evolution of $i[H,A]$. Iterate and apply the trace
+  functional. In the first term of the response the leftmost
+  Hamiltonian is killed by $\rho H=0$ at each step. This leaves
+  the factor $(-i)^n$ and $H^n$ on the right of $A$.
+  Cyclicity puts $\rho$ on the other side for the second
+  term, giving $i^n$. The equal-time commutator vanishes.
+\end{proof}
+
+
+\begin{theorem}[HS2. The first field-sensitive site moment]
+  \label{thm:spectroscopy_square}
+  \lean{DFT.Lattice.Bridge.Square.Spectroscopy.normalized,
+    DFT.Lattice.Bridge.Square.Spectroscopy.stationary,
+    DFT.Lattice.Bridge.Square.Spectroscopy.site_moments,
+    DFT.Lattice.Bridge.Square.Spectroscopy.fifth,
+    DFT.Lattice.Bridge.Square.Spectroscopy.fifth_iff}
+  \leanok
+  Use the square with site potentials
+  $(3,-3,-3,3)/4+a(1,1,-1,-1)$, and measure energy from $3/2$.
+  The unit vector $\psi=(0,2,1,4,2,0)/5$ has shifted energy zero
+  for every real $a$. At site zero the odd moments are
+  \[
+   M_1=2/5,\qquad M_3=49/10,\qquad M_5=653/8+16a^2.
+  \]
+  The fifth derivative of the positive-time response therefore
+  determines $|a|$. The calculation is for this eigenstate,
+  with the ground-state interpretation wherever it is a ground state.
+\end{theorem}
+\begin{proof}\leanok
+  Direct multiplication gives $H_a\psi=0$ for the shifted matrix.
+  With $s=\hat n_0\psi$ one obtains
+  \[
+   5H_as=(-2,4,2,-2,-1,2),\quad
+   5H_a^2s=(-10-4a,14,5,-5,-13/2,10-4a).
+  \]
+  Evaluate $M_{2k+1}=\langle H_a^ks,H_a H_a^ks\rangle$
+  for $k=0,1,2$ and apply the odd derivative formula.
+\end{proof}
+
+
+\begin{theorem}[HS3. All linear density responses miss the sign]
+  \label{thm:spectroscopy_sign}
+  \lean{DFT.Lattice.Bridge.Square.Spectroscopy.unitary,
+    DFT.Lattice.Bridge.Square.Spectroscopy.intertwines,
+    DFT.Lattice.Bridge.Square.Spectroscopy.fixes_diagonal,
+    DFT.Lattice.Bridge.Square.Spectroscopy.diagonal_response,
+    DFT.Lattice.Bridge.Square.Spectroscopy.density_response}
+  \leanok
+  In the square let $U$ interchange the first and sixth
+  configurations with a minus sign on both, acting identically
+  on the other four. This unitary intertwines the Hamiltonians
+  for $a$ and $-a$ and fixes every density excitation
+  $\hat n_i\psi$. Consequently the entire retarded density
+  response matrix is identical at opposite fields at all times.
+  The same holds for any two diagonal observables.
+\end{theorem}
+\begin{proof}\leanok
+  Check $UH_a=H_{-a}U$ on vectors. The first and last
+  coordinates of the prepared state vanish, and diagonal
+  observables preserve these zeros. In each term of the
+  stationary commutator only one exponential remains between
+  the probes. Insert $U$ on the probe at one end, pass it
+  through the exponential by intertwining, then remove it on
+  the other probe.
+\end{proof}
+
+
+\begin{theorem}[HS4. A local quench distinguishes opposite fields]
+  \label{thm:spectroscopy_quench}
+  \lean{DFT.Lattice.Bridge.Square.Spectroscopy.odd_zero,
+    DFT.Lattice.Bridge.Square.Spectroscopy.even_orders,
+    DFT.Lattice.Bridge.Square.Spectroscopy.before_six,
+    DFT.Lattice.Bridge.Square.Spectroscopy.sixth_difference,
+    DFT.Lattice.Bridge.Square.Spectroscopy.distinguishes}
+  \leanok
+  Evolve the same prepared square state with $K_a=H_a+g\hat n_0$,
+  where $H_a$ is shifted as above and $g$ is real. Put
+  $n_a(t)=\langle\psi,e^{itK_a}\hat n_0e^{-itK_a}\psi\rangle$.
+  Derivatives at zero of orders zero through five agree for
+  $a$ and $-a$. The sixth derivative difference is
+  \[
+      n_a^{(6)}(0)-n_{-a}^{(6)}(0)=-48ag^2 .
+  \]
+  Thus the two responses differ for every nonzero $a$ and $g$.
+\end{theorem}
+\begin{proof}\leanok
+  Let $e_{ij}=\langle K_a^i\psi,\hat n_0 K_a^j\psi\rangle$.
+  The commutator rule gives the recurrence $i(F_{k+1,l}-F_{k,l+1})$
+  on matrix elements $F_{k,l}$ with arguments $K_a^k\psi,K_a^l\psi$.
+  Transposition kills odd derivatives. The second and fourth
+  derivatives are $2e_{11}-2e_{02}$ and
+  $2e_{04}-8e_{13}+6e_{22}$, both even in $a$. The sixth is
+  $-2e_{06}+12e_{15}-30e_{24}+20e_{33}$. For the four entries
+  in this order the differences under reversal of $a$ are
+  \[
+    \frac{ag^2}{25}\bigl(400+112g,32g,120+48g,160+64g\bigr).
+  \]
+  These follow by multiplying the square matrix on the seed
+  $\hat n_0\psi$ using $K_a\psi=g\hat n_0\psi$. The terms cubic
+  in $g$ cancel in the stated combination.
+\end{proof}
+
+\begin{theorem}[HS5. Equivalence on the subspace reached by probes]
+  \label{thm:spectroscopy_cyclic}
+  \lean{QM.Finite.Spectroscopy.cyclic_iff,
+    QM.Finite.Spectroscopy.restricts,
+    QM.Finite.Spectroscopy.lines_of_components,
+    QM.Finite.Spectroscopy.finite_test,
+    QM.Finite.Spectroscopy.line_spectra}
+  \leanok
+  For two self-adjoint shifted Hamiltonians $H,K$ let $v_i,w_i$
+  be corresponding probe excitations. All cross moments
+  $\langle v_i,H^n v_j\rangle$ and $\langle w_i,K^n w_j\rangle$
+  agree if and only if a unitary between the spans of the
+  respective power orbits takes $H^n v_i$ to $K^n w_i$.
+  It intertwines the two restrictions. For finite line spectra
+  on a common list of $m$ distinct energies this is equivalent
+  to equality of all matrix weights. The first $m$ cross moments
+  suffice. These are the full excitation spectra, including any
+  zero-frequency weights.
+\end{theorem}
+\begin{proof}\leanok
+  Moving powers to the other side of the inner product gives
+  the Gram matrix of the entire family of power orbits. Equal
+  Gram matrices give equal norms for all finite combinations,
+  hence the same linear relations. The correspondence therefore
+  descends to an onto isometry. Increasing each exponent by one
+  proves intertwining. Conversely the isometry preserves every
+  cross moment. On a given finite grid of distinct energies,
+  invert the Vandermonde system for each matrix entry. Resolving
+  a probe into its energy components supplies precisely this
+  representation, with degenerate contributions grouped together.
+\end{proof}
+
+
+\begin{theorem}[HS5. An additional one-body probe]
+  \label{thm:spectroscopy_hopping}
+  \lean{DFT.Lattice.Bridge.Square.Spectroscopy.bond_lift,
+    DFT.Lattice.Bridge.Square.Spectroscopy.bond_first,
+    DFT.Lattice.Bridge.Square.Spectroscopy.bond_slope}
+  \leanok
+  On the same square take the second quantization of
+  $|0\rangle\langle 2|+|2\rangle\langle 0|$. Its first
+  moment is $17/10+6a/5$, so its own linear response
+  distinguishes opposite fields whenever $a\ne0$.
+\end{theorem}
+\begin{proof}\leanok
+  In the ordered occupation basis the hopping couples $01$
+  to $12$ with a minus sign and $03$ to $23$ with a plus sign.
+  The probe therefore produces $(-4,0,0,0,0,1)/5$.
+  Taking the quadratic form of the shifted Hamiltonian gives the
+  stated first moment, and hence a response slope of $-2M_1$.
+\end{proof}
+
+
+\begin{theorem}[HS5. Recovering positive-frequency lines from the response]
+  \label{thm:spectroscopy_positive}
+  \lean{QM.Finite.Spectroscopy.cross_derivative,
+    QM.Finite.Spectroscopy.positive_lines}
+  \leanok
+  Suppose the ordered pair of probes $A,B$ has cross moments
+  $\operatorname{Tr}(\rho A H^n B)=\sum_k a_k\omega_k^n$
+  and the reverse order has weights $b_k$, with $H\rho=\rho H=0$.
+  For two such systems on a common list of $m$ distinct strictly
+  positive frequencies, agreement through order $2m-1$ of the
+  right-hand commutator derivatives is equivalent to equality of
+  both lists of weights. The statement concerns the smooth
+  continuation from positive times. Elastic contributions must
+  be removed or accounted for separately.
+\end{theorem}
+\begin{proof}\leanok
+  Divide the derivative of order $n$ by $-i\,i^n$. The result
+  is $\sum_k((-1)^n a_k-b_k)\omega_k^n$. Even orders give
+  a Vandermonde system for $a_k-b_k$ on the squared frequencies.
+  Odd orders give a second system for $-(a_k+b_k)\omega_k$.
+  Positivity allows division by the frequencies and keeps their
+  squares distinct. The reverse implication follows immediately.
+\end{proof}
+
+\section{Time-domain response of the asymmetric dimer}
+
+\begin{theorem}[Charge memory after a pulse]
+  \label{thm:memory_burst}
+  \lean{DFT.Lattice.Bridge.Memory.solution,
+    DFT.Lattice.Bridge.Memory.unique, DFT.Lattice.Bridge.Memory.causal,
+    DFT.Lattice.Bridge.Memory.feedback, DFT.Lattice.Bridge.Memory.symbol,
+    DFT.Lattice.Bridge.Memory.after_burst, DFT.Lattice.Bridge.Memory.switch_off,
+    DFT.Lattice.Bridge.Memory.echo}
+  \leanok
+  In the full site-imbalance convention, let $X$ be the response from rest,
+  $A=36/7$, $C=419/36$, $B=4+49/4-C$ and $K=(C-4)(49/4-C)$.
+  For continuous drives the equations
+  $X''+BX=-Af+KY$, $Y''+CY=X$ have a unique solution from rest.
+  Thus $Y(t)=\int_0^t \sin(\sqrt C(t-u))X(u)/\sqrt C\,du$.
+  Apply $f(t)=\epsilon(\sin(7t/2)-(8/175)\sin(2t))$ on $[0,T]$
+  with $T=4\pi$ and zero outside. At switch-off $f=X=X'=0$ but
+  $X''=-88\pi\epsilon/49$. For $s\ge0$,
+  \[
+    X(T+s)=\frac{32\pi\epsilon}{147}(\cos(7s/2)-\cos(2s)).
+  \]
+  The half-imbalance coupled to a half-imbalance probe has one quarter
+  of this response.
+\end{theorem}
+\begin{proof}\leanok
+  Resolve the coupled equations into the two normal modes at $2$ and $7/2$.
+  Over the common period all cosine moments vanish, and the two sine
+  moments give $T/2$ times the corresponding drive coefficients.
+  The free motion after switch-off follows by adding the two cosines
+  with the resulting initial displacements. The force equation gives
+  the acceleration at switch-off.
+\end{proof}
+
+\begin{theorem}[Static fit of the lower transition]
+  \label{thm:memory_static}
+  \lean{DFT.Lattice.Bridge.Memory.static_fit}
+  \leanok
+  Write $S=2\Omega(187/98)$ for the Kohn--Sham strength.
+  A constant correction $(4-\Omega^2)/S$ fits the lower frequency.
+  Its residue there is $S/4>25/21$ and the residue at $7/2$ vanishes.
+\end{theorem}
+\begin{proof}\leanok
+  Away from the bare and shifted poles the dressed response reduces to
+  $S/(\omega^2-4)$. Cancel $\omega-2$ at the lower line and use
+  continuity at the upper one. The intensity comparison follows from
+  $\Omega^2=392/187$ and $\Omega>0$.
+\end{proof}
+
+\section{Several charge channels}
+
+\begin{theorem}[Inverse residue and cancellation]
+  \label{thm:matrix_response_pole}
+  \lean{Matrix.InverseResidue.extension, Matrix.InverseResidue.same_iff,
+    DFT.Lattice.KohnSham.MatrixResponse.removable_iff,
+    DFT.Lattice.KohnSham.MatrixResponse.pole_iff}
+  \leanok
+  Let $A,B$ be real analytic matrix functions near squared frequency $x$,
+  symmetric at $x$. Suppose the bilinear form of $A'(x)$ on $\ker A(x)$
+  is nondegenerate, and likewise for $B$. Each inverse has at most a simple
+  pole. The residue $R$ of $A^{-1}$ sends a source $b$ to the unique
+  $v\in\ker A(x)$ such that $u^T A'(x)v=u^Tb$ for every $u\in\ker A(x)$.
+  The difference $B^{-1}-A^{-1}$ has a finite limit precisely when the
+  nullspaces coincide and the two derivative forms agree there.
+  Otherwise it has a simple pole. The number of channels is arbitrary.
+\end{theorem}
+\begin{proof}\leanok
+  Choose a projection $P$ onto $\ker A(x)$. In
+  $L(z)=A(z)(I-P)+[(A(z)-A(x))/(z-x)]P$ the divided difference
+  extends analytically. Testing $L(x)w=0$ against the nullspace gives
+  $Pw=0$, then $A(x)w=0$, hence $w=0$. Now
+  $(z-x)A(z)^{-1}=[P+(z-x)(I-P)]L(z)^{-1}$ near $x$ off the centre.
+  The value at the centre has the stated characterization. Its range
+  recovers the nullspace, and testing on sources $b=A'(x)v$ recovers
+  the restricted form. Taking the divided difference once more gives
+  the regular part.
 \end{proof}

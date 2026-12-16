@@ -52,6 +52,20 @@ pairing is the dot product.
   $B_p$ and $B_e$ are compact and $B_e=\operatorname{conv}B_p$.
 \end{theorem}
 
+\begin{theorem}[Affine identities of the density range]\label{thm:scope-affine-identities}
+  \uses{thm:scope-ranges}
+  \leanok
+  \lean{DFT.Scope.constant_pairing_iff, DFT.Scope.energy_shift}
+  A relation $a\cdot\rho=c$ holds throughout the ensemble range
+  exactly when $\iota(a)=cI$. In nonzero dimension this implies
+  $E(v+a)=E(v)+c$ for all $v$.
+\end{theorem}
+\begin{proof}\leanok
+  Every unit vector has the same expectation of $\iota(a)$, so
+  every eigenvalue is $c$. Conversely take the trace against a
+  density matrix. All variational energies shift equally.
+\end{proof}
+
 \begin{theorem}[Abelian ranges]\label{thm:scope-ranges-abelian}
   \uses{thm:scope-ranges}
   \lean{DFT.Scope.Bp_eq_Be_of_abelian, DFT.Scope.densPure_eq_sum, Matrix.exists_jointEigenbasis,
@@ -349,6 +363,85 @@ pairing is the dot product.
   gives equality at every cutoff.
 \end{proof}
 
+\begin{theorem}[ED1. Common spectral subspaces at fixed weights]
+  \label{thm:gok-common}
+  \lean{DFT.Scope.GOK.cross_fits,
+    DFT.Scope.GOK.common_block,
+    DFT.Scope.GOK.difference_preserves,
+    DFT.Scope.GOK.unique_mod_scalar,
+    DFT.Scope.GOK.flat_weights}
+  \leanok
+  \uses{thm:gok-ensemble-minimum}
+  In a finite complex scope, two minimizing frames at the same
+  weights and density also minimize for each other's potentials.
+  Each therefore satisfies the cumulative overlap conditions
+  for both spectra, including when a multiplet straddles a cutoff.
+  In particular let the two ordered eigenframes have the same
+  ensemble density. At a strict weight drop across which both
+  spectra have a gap, their initial subspaces agree. The potential
+  difference leaves each such subspace invariant. If only scalar
+  potentials preserve all these subspaces, the potentials agree
+  modulo a scalar. With all weights equal the ensemble density
+  is independent of the potential.
+\end{theorem}
+\begin{proof}\leanok
+  The potential terms in the two variational inequalities
+  cancel because the densities agree. Both inequalities must
+  therefore be equalities. Apply the fixed-weight equality
+  criterion twice. At a gapped drop every vector of either
+  initial block has zero overlap with the other frame above
+  the cut. Expanding in the other eigenbasis gives both
+  inclusions. The shared block is invariant under either
+  Hamiltonian, hence under their difference. For flat weights
+  the resolution of the identity gives $\Gamma=I/d$ in every
+  frame.
+\end{proof}
+
+
+\begin{theorem}[ED1. Which square ensembles see the hidden field?]
+  \label{thm:gok-square}
+  \lean{DFT.Lattice.Bridge.Ensemble.SquareGOK.eigen,
+    DFT.Lattice.Bridge.Ensemble.SquareGOK.minimum,
+    DFT.Lattice.Bridge.Ensemble.SquareGOK.imbalance_eq,
+    DFT.Lattice.Bridge.Ensemble.SquareGOK.field_unique,
+    DFT.Lattice.Bridge.Ensemble.SquareGOK.tied,
+    DFT.Lattice.Bridge.Ensemble.SquareGOK.two_state}
+  \leanok
+  For the two-particle square at $v_0+a(1,1,-1,-1)$ with
+  $|a|<3/4$, subtract $3/2$ from the energy and put
+  $r=\sqrt{1+a^2}$. The six ordered levels are
+  \[
+    0,\quad 5/2-2r,\quad 5/2,\quad 5/2,\quad 5/2+2r,\quad 5.
+  \]
+  For decreasing weights $w_0,\ldots,w_5$ every minimizing
+  ensemble has the same imbalance
+  \[
+    n_0+n_1-n_2-n_3=-2(w_1-w_4)a/r.
+  \]
+  If $w_1>w_4$ this determines $a$. If $w_1=w_4$ all
+  minimizing frames at any one interior field minimize at every
+  other interior field, so the sets of densities coincide.
+  Thus even a two-state mixture with any positive first-excited
+  weight up to one half lifts this ground-density ambiguity.
+\end{theorem}
+\begin{proof}\leanok
+  In the configuration order $01,02,03,12,13,23$ three
+  unnormalized eigenvectors are $(0,2,1,4,2,0)$,
+  $(0,3,4,-4,3,0)$ and $(0,2,-4,-1,2,0)$, with energies
+  $0,5/2,5$. The remaining ones are
+  $(r-a,1,0,0,-1,-r-a)$, $(1,a,0,0,-a,1)$ and
+  $(r+a,-1,0,0,1,-r+a)$ in increasing order.
+  Check orthogonality using $r^2=1+a^2$. The ordered energy
+  sum depends on the field only through $-2(w_1-w_4)r$.
+  Any minimizing frame gives an affine upper bound touching
+  this smooth function, so its slope is the derivative.
+  Squaring the equality of two values of $a/r$ gives equality
+  of the squared fields, and the original equality fixes the
+  sign. At tied weights the upper bound and the minimum are
+  both constant on the interval.
+\end{proof}
+
+
 \begin{corollary}[Two ensemble weights]
   \label{cor:gok-two-weights}
   \uses{thm:gok-ensemble-minimum}
@@ -441,6 +534,20 @@ pairing is the dot product.
   convex.
 \end{theorem}
 
+\begin{theorem}[Two spin components]\label{thm:scope-two-spin-components}
+  \uses{thm:scope-examples}
+  \leanok
+  \lean{DFT.Scope.pauli_disk, DFT.Scope.dimer_ellipse}
+  Projecting either qubit range onto $(X,Z)$ gives the closed unit
+  disk. Thus for one electron on a dimer with $t>0$, the pure
+  and ensemble ranges of $(x,u)=(\langle Z\rangle/2,-t\langle X\rangle)$
+  both satisfy exactly $4x^2+(u/t)^2\leq1$.
+\end{theorem}
+\begin{proof}\leanok
+  Complete a point of the disk to the unit sphere by choosing the
+  missing $Y$ component. Rescale the coordinates for the dimer.
+\end{proof}
+
 \begin{theorem}[Double qubit]\label{thm:scope-double-qubit}
   \uses{def:scope-functionals, thm:scope-examples}
   \lean{DFT.Scope.qqScope, DFT.Scope.qqDens, DFT.Scope.qqScope_densPure, DFT.Scope.qq_lower, DFT.Scope.qq_Fp,
@@ -457,6 +564,21 @@ pairing is the dot product.
   $\tfrac14|{\uparrow\uparrow}\rangle\langle{\uparrow\uparrow}|+\tfrac34|\Psi_2\rangle\langle\Psi_2|$ with $\Psi_2=-\sqrt{2/3}\,|{\uparrow\downarrow}\rangle+\tfrac1{\sqrt3}|{\downarrow\uparrow}\rangle$ has density
   $(0,0,\tfrac12,0)$ and energy $-\sqrt2<-\sqrt3/2$. Product states give $(r,\pm1)$ for every unit Bloch vector $r$, so $B_e$ contains the
   Bloch ball times $[-1,1]$.
+\end{proof}
+
+\begin{theorem}[A supporting field for the double qubit]\label{thm:scope-double-support}
+  \uses{thm:scope-double-qubit}
+  \leanok
+  \lean{DFT.Scope.qq_support, DFT.Scope.qq_Fe_exact}
+  At $v=(0,0,-\sqrt2,-\sqrt2/2)$ the ground energy is
+  $-3\sqrt2/2$. The ensemble search at $(0,0,1/2,0)$ has
+  minimum $-\sqrt2$ and this field supports it.
+\end{theorem}
+\begin{proof}\leanok
+  For a normalized vector $(a,b,c,d)$ the energy at this field
+  plus $3\sqrt2/2$ equals $\sqrt2(|b+\sqrt2c|^2+3|d|^2)$.
+  The mixture in Theorem~\ref{thm:scope-double-qubit} saturates
+  the bound. Subtract the field energy at its density.
 \end{proof}
 
 \section{Lie-algebra scopes and the moment map}
@@ -529,6 +651,31 @@ The real-observable criterion below is Corollary~7 of Penz and van~Leeuwen,
   of rank $g\ge3$. The neighbourhood follows as in the preceding theorem.
 \end{proof}
 
+\begin{theorem}[Densities at the positive endpoint of the square interval]
+\label{thm:square-crossing-densities}
+  \lean{DFT.Lattice.Bridge.SquareCooling.endpoint_span,
+    DFT.Lattice.Bridge.SquareCooling.crossing_density,
+    DFT.Lattice.Bridge.SquareCooling.crossing_injective,
+    DFT.Lattice.Bridge.SquareCooling.endpoint_circle,
+    DFT.Lattice.Bridge.SquareCooling.endpoint_disk}\leanok
+  At $s=r=3/4$ the real eigenspace at the ground energy $3/2$ consists of
+  $a A+b B$, with $5A=(0,2,1,4,2,0)$ and $5B=(1,2,0,0,-2,-4)$.
+  Put
+  \[
+    R(p,q)=\tfrac15(1,4-3p,4,1+3p)+\tfrac8{25}q(1,-1,1,-1).
+  \]
+  The parameters are unique. Real normalized ground vectors give precisely
+  $R(p,q)$ with $q^2=p(1-p)$. Complex vectors, represented by their real and
+  imaginary parts $x,y$ in $\psi=x+iy$, give precisely $q^2\le p(1-p)$.
+\end{theorem}
+\begin{proof}\leanok
+  Solve the six linear equations using the 14 and 12 amplitudes.
+  Write $x=aA+bB$, $y=cA+dB$. Summing squares gives $p=b^2+d^2$,
+  $q=ab+cd$ and $p(1-p)-q^2=(ad-bc)^2$. Sites 1 and 2 recover $q$ and $p$.
+  For $p>0$ take $b=\sqrt p$, $d=0$, $a=q/b$, and
+  $c=\sqrt{1-p-a^2}$. Equality permits $c=0$. For $p=0$ take $A$.
+\end{proof}
+
 \begin{theorem}[Three lattice instances of the ground-space exclusion]
 \label{thm:scope-degeneracy-instances}
   \lean{DFT.Lattice.Degeneracy.triangle_open, DFT.Lattice.Degeneracy.fourSites_open,
@@ -573,6 +720,74 @@ The real-observable criterion below is Corollary~7 of Penz and van~Leeuwen,
   the stated exclusion.
 \end{proof}
 
+\begin{theorem}[Field and phase information in the four-site ensemble]
+\label{thm:four-site-ensemble-phase}
+  \lean{DFT.Lattice.Degeneracy.fourSites_field_phase}\leanok
+  In the complex four-site model, every ground density matrix with
+  diagonal $(1/4,1/4,3/8,1/8)$ has a nonreal entry, and its site field
+  is constant.
+\end{theorem}
+\begin{proof}\leanok
+  \uses{thm:scope-degeneracy-instances}
+  Weak Hohenberg--Kohn transfers the ensemble to zero field. Subtract the
+  two ground matrix equations and take diagonal entries. Each occupation
+  is positive, so each field equals the energy shift. At zero field every
+  column lies in the span of the two columns of $W$. A real column in this
+  span must be constant, by entries 4, 1 and 2. Hermiticity would then
+  make the whole matrix constant, contradicting its diagonal.
+\end{proof}
+
+\begin{theorem}[Two searches and all supporting fields on a diameter of the triangle]
+\label{thm:triangle-line}
+  \lean{DFT.Lattice.Degeneracy.TriangleLine.real_search,
+    DFT.Lattice.Degeneracy.TriangleLine.two_vectors,
+    DFT.Lattice.Degeneracy.TriangleLine.trial_cost,
+    DFT.Lattice.Degeneracy.TriangleLine.triangle_squares,
+    DFT.Lattice.Degeneracy.TriangleLine.ensemble_search,
+    DFT.Lattice.Degeneracy.TriangleLine.complex_search,
+    DFT.Lattice.Degeneracy.TriangleLine.strict_interval,
+    DFT.Lattice.Degeneracy.TriangleLine.supporting_fields}\leanok
+  On the real triangle of Theorem~\ref{thm:scope-degeneracy-instances},
+  let $w,r\ge0$, $2w^2+r^2=1$, and $\rho=(w^2+r^2,2w^2,w^2+r^2)$.
+  With the offset in $H_0=3I+uu^\mathsf T$, $u=(1,-1,1)$, the real pure
+  and ensemble minima are
+  \[
+    F_p=3+\min\{r^2,(2w-r)^2\},\qquad F_e=3+\max(0,r-2w)^2.
+  \]
+  The ensemble minimum is attained by the sum of the outer products
+  of $x=(t,r,t)$ and $y=(s,0,-s)$, with $t=\min(w,r/2)$ and
+  $s=\sqrt{w^2-t^2}$. The single complex vector $x+iy$ therefore attains
+  the same energy. The real pure minimum is strictly higher just for $0<r<2w$.
+  In the gauge $v=(0,V,W)$ an ensemble ground state
+  of density $\rho$ exists exactly when $W=0$, $w>0$ and
+  \[
+    \begin{cases}
+      V\le0 & r=0,\\
+      V=0 & 0<r\le 2w,\\
+      rwV=(r-2w)(r+w) & 2w<r.
+    \end{cases}
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  The density fixes the three moduli $w,r,w$. For real amplitudes the
+  two best choices are $(w,r,-w)$ and $(w,r,w)$. For any real density
+  matrix $G$ put $Q(z)=z^\mathsf T G z$. Its cost is $3+Q(u)$. If
+  $r\ge2w$ and $w>0$, expansion using the prescribed diagonal gives
+  \[
+   2rw\big(Q(u)-(r-2w)^2\big)
+    = Q(r,-2w,r)+r(r-2w)Q(1,0,-1)\ge0 .
+  \]
+  At $w=0$ positivity forces both end columns to vanish. The stated
+  two vectors attain the bound everywhere, including $r\le2w$ where
+  $Q(u)=0$ is possible. Any supporting field makes this minimizing
+  matrix a ground matrix. Comparing the diagonal entries of $H(v)G=E G$
+  gives $W=0$ and the stated values of $V$ for $wr>0$. At $r=0$ comparison
+  with $(1,1,0)/\sqrt2$ gives $V\le0$. At $w=0$ the configuration $13$
+  is never an eigenvector. The same quadratic identity, now allowing
+  arbitrary diagonal entries, proves sufficiency on the curved part.
+  On the flat part use $Q(u)\ge0$ and the bound of one on site occupation.
+\end{proof}
+
 \begin{theorem}[Recovery at fixed density]
 \label{thm:scope-pure-recovery}
 \lean{iInf_fiber_le_of_recovery,DFT.Scope.Fp_eq_Fe_iff_recovery}\leanok
@@ -613,3 +828,347 @@ converging to the full ground energy for all real fields and couplings.
   is the constant $vd+jq$. Taking the internal infimum on each nonempty
   density fiber and then over fibers gives the two density principles.
 \end{proof}
+
+\subsection{LB16. Removing the photon source}
+
+\begin{theorem}[Full form domain and displacement]
+  \label{thm:photon-source}
+  \lean{DFT.Scope.Photon.intertwine,
+    DFT.Scope.Photon.translated_densities,
+    DFT.Scope.Photon.translated_energy,
+    DFT.Scope.Photon.eliminate}
+  \leanok
+  Use the unit-frequency oscillator, with zero point subtracted,
+  electronic imbalance $z$ and $q=\langle a+a^\dagger\rangle$.
+  The internal form includes the dipole self-energy $g^2$.
+  The real displacement $D(\alpha)$ on both components preserves
+  the annihilation domain and changes $(z,q)$ to $(z,q+2\alpha)$.
+  With sources $vz+jq$, the ground infimum satisfies
+  \[
+     E(v,j)=E(v-2gj,0)-j^2.
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  Sum the identity for $aD(\alpha)$ on number vectors
+  against the input coefficients. Each output coordinate
+  converges because the input and its lowered vector are
+  square summable and the displacement is unitary.
+  The result is $D(\alpha)au+\alpha D(\alpha)u$.
+  Expanding the two squared norms shows that the Rayleigh
+  quotient changes by
+  $\alpha(q+2gz+2j)+\alpha^2$. Apply the resulting variational
+  inequality in both directions, using translations by $j$
+  and $-j$. No minimum is needed for the infimum identity.
+\end{proof}
+
+
+\begin{theorem}[LB16. The exact cost of a prescribed displacement]
+  \label{thm:photon-functional}
+  \lean{DFT.Scope.Photon.displacement_cost,
+    DFT.Scope.Photon.minimum_bounds}
+  \leanok
+  In the untruncated pure constrained search let $F(z,q)$ be the
+  internal energy at $|z|\le 1$ and any real $q$. Then
+  \[
+      F(z,q)=F(z,-2gz)+(q/2+gz)^2 .
+  \]
+  For $t>0$ the minimum at fixed $z$ satisfies
+  \[
+    -t\sqrt{1-z^2}\le F(z,-2gz)
+       \le -t\sqrt{1-z^2}+g^2(1-z^2).
+  \]
+\end{theorem}
+\begin{proof}\leanok
+  To pass from $q$ to $q'$ translate both components by
+  $(q'-q)/2$. The energy change is $(q'/2+gz)^2-(q/2+gz)^2$
+  for every trial. Compare the two infima in both directions.
+  At the minimum, drop the two oscillator squares and use
+  Cauchy--Schwarz on the hopping for the lower bound. For the
+  upper bound use a common vacuum translated by $-gz$ with
+  electronic amplitudes $\sqrt{(1\pm z)/2}$.
+\end{proof}
+
+\begin{theorem}[Inverse fields and photon cutoffs]
+  \label{thm:photon-balance}
+  \lean{DFT.Scope.Photon.balance_bound,
+    DFT.Scope.Photon.inverse,
+    DFT.Scope.Photon.cutoff_balance,
+    DFT.Scope.Photon.cutoff_pair}
+  \leanok
+  For every nonzero trial vector of Rayleigh energy $R$,
+  \[
+     (q+2gz+2j)^2\le4(R-E(v,j)).
+  \]
+  Thus an exact fit requires $j=-q/2-gz$. For this $j$,
+  a ground-state fit exists exactly when the source-free
+  dimer at $v-2gj$ admits the imbalance $z$.
+  Along any sequence of cutoff trials with vanishing
+  error above the cutoff infimum the residual tends to zero.
+  If $E(\cdot,0)$ is differentiable at $v-2gj$, then
+  both densities converge to the pair determined by the
+  derivative and the balance equation.
+\end{theorem}
+\begin{proof}\leanok
+  Choose $\alpha=-(q+2gz+2j)/2$ in the preceding formula.
+  The displaced trial cannot beat the ground infimum. For
+  exact minimizers the residual vanishes and translation
+  in either direction carries a minimizer into one for the
+  other fields. For cutoff trials use convergence of the
+  cutoff infima. A trial evaluated at a nearby bias gives
+  an upper bound on the new infimum affine in the change
+  of bias, with slope its imbalance. Taking the cutoff limit
+  first brackets the imbalances by the two secant slopes.
+  Differentiability then gives their limit, and the balance
+  bound fixes the displacement.
+\end{proof}
+
+
+\begin{theorem}[The electronic inverse near localization]
+  \label{thm:photon-edge}
+  \lean{DFT.Scope.Photon.all_pairs,
+    DFT.Scope.Photon.below_edges,
+    DFT.Scope.Photon.edge_bound,
+    DFT.Scope.Photon.unique_fields}
+  \leanok
+  Take $t>0$ and real $g$ in the untruncated dimer.
+  Every $|z|\le1$ and real $q$ is a state density.
+  No finite pair of fields attains $|z|=1$ as ground data.
+  Whenever a ground fit exists, it is unique as a pair of
+  fields. More precisely, with $r=\sqrt{1-z^2}$ and
+  $w=v-2gj$,
+  \[
+     |w+tz/r|\le 2g^2 .
+  \]
+  Thus the leading divergence of the reduced bias at either
+  edge is the same as in the bare dimer. Existence is addressed below.
+\end{theorem}
+\begin{proof}\leanok
+  Translate the common vacuum on both sites by $q/2$
+  and choose amplitudes $\sqrt{(1\pm z)/2}$. For the reduced
+  problem a small amplitude on the empty site lowers the
+  energy linearly in the hopping term while the oscillator
+  cost is quadratic. This excludes the endpoints.
+  Write $L,R$ for the two normalized oscillator squares,
+  $-c$ for the hopping energy, and $d=L+R+tr-c$.
+  Cauchy--Schwarz gives $c\le tr$. Translating the common
+  vacuum by $-gz$ gives the upper bound $d\le g^2r^2$.
+  Scale the two components of a minimizer by $1+h$ and $1-h$.
+  The linear term in energy minus the minimum times mass must
+  vanish, hence $(w+tz/r)r^2=zd-L+R$. Its absolute value
+  is at most $2d$. If two reduced biases give the same
+  imbalance, the two variational inequalities force a common
+  minimizer. The identity fixes its bias since $r>0$.
+  Balance then fixes the photon source for a prescribed pair.
+\end{proof}
+
+
+\begin{theorem}[Complete pure-state range in the untruncated photon dimer]
+  \label{thm:photon-range}
+  \lean{DFT.Scope.Photon.number_tail,
+    DFT.Scope.Photon.state_compact,
+    DFT.Scope.Photon.energy_lower,
+    DFT.Scope.Photon.attain,
+    DFT.Scope.Photon.ground_exists,
+    DFT.Scope.Photon.turn_zero,
+    DFT.Scope.Photon.support,
+    DFT.Scope.Photon.electronic_fit,
+    DFT.Scope.Photon.ground_range}
+  \leanok
+  At $t>0$, any real coupling $g$ and any finite pair
+  $(v,j)$ admit a pure ground state. Conversely, for every
+  $-1<z<1$ and every real $q$ there is exactly one pair
+  of fields for which some pure ground state has these data.
+  No differentiability or spectral gap is assumed.
+\end{theorem}
+\begin{proof}\leanok
+  Minimize at unit mass and fixed imbalance, or leave
+  the imbalance free. An energy bound controls the two
+  lowered norms. Beyond level $N$ each probability tail
+  is at most the corresponding squared lowered norm divided
+  by $N+1$. Extract a coordinatewise convergent subsequence.
+  This tail estimate retains both probabilities. Adding
+  $t$ to the normalized hopping term gives the nonnegative
+  square $t\|u_1-u_2\|^2$. Finite partial sums of this
+  and the oscillator squares give lower semicontinuity,
+  hence attainment. Translation restores an arbitrary source.
+
+  For a target $z$ let $e$ be the constrained internal
+  minimum. On unnormalized vectors form
+  $A=H_{\rm int}-eM$ and $B=Z-zM$, where $M$ is mass and
+  $Z$ unnormalized imbalance. Thus $A\ge0$ on $B=0$.
+  A supporting bias needs $A+wB\ge0$. Compare any two
+  vectors giving opposite signs of $B$. Rescale them to
+  cancel their $B$ values. Rotate the pair until the first
+  has $B=0$, possible by continuity. The second then has
+  $B=0$ as well, since the sum is invariant. Thus the
+  original sum of the two $A$ values after rescaling is
+  nonnegative. Every lower bound on $w$ is therefore at
+  most every upper bound. Both families are nonempty
+  because $z$ is interior. Their separation gives a finite
+  bias supporting the pure constrained minimizer. The
+  source reduction and uniqueness complete the result.
+\end{proof}
+
+\begin{theorem}[LB16. Uncoupled reference fields]
+  \label{thm:photon-reference}
+  \lean{DFT.Scope.Photon.ks_reference}
+  \leanok
+  Suppose $t>0$ and $(v,j)$ has ground data $(z,q)$ at coupling $g$.
+  The unique uncoupled fields at the same hopping and data are
+  $v_s=-tz/\sqrt{1-z^2}$ and $j_s=-q/2$.
+  Then $j_s-j=gz$ and $|v-v_s-2gj|\le 2g^2$.
+\end{theorem}
+\begin{proof}\leanok
+  Apply the pure ground range result at zero coupling. Balance
+  fixes $j_s$ and the edge estimate at zero coupling fixes $v_s$.
+  At coupling $g$ the same two identities give the claimed
+  shift and bound.
+\end{proof}
+
+\subsection{LB16. Mixed excitations at the first oscillator cutoff}
+
+\begin{theorem}[Counterterm and avoided crossing]
+  \label{thm:polariton-spectrum}
+  \lean{DFT.Lattice.Bridge.Polariton.coupling,
+    DFT.Lattice.Bridge.Polariton.counterterm,
+    DFT.Lattice.Bridge.Polariton.diagonalize,
+    DFT.Lattice.Bridge.Polariton.orthogonal,
+    DFT.Lattice.Bridge.Polariton.simple,
+    DFT.Lattice.Bridge.Polariton.probes,
+    DFT.Lattice.Bridge.Polariton.gap_product,
+    DFT.Lattice.Bridge.Polariton.avoidance}
+  \leanok
+  In the unbiased model project to photon numbers zero
+  and one. Measure electronic energy from the bonding level,
+  with gap $d=2t>0$. Use coupling $gZQ$, $g>0$, where
+  $Z$ flips the bonding and antibonding orbitals and $Q$
+  flips the oscillator levels. An antisymmetric vibrational
+  coordinate with the same coupling has the same Hamiltonian
+  up to the photon self-energy $g^2 Z^2=g^2 I$.
+  Put $P=\sqrt{(d+1)^2+4g^2}$ and
+  $M=\sqrt{(d-1)^2+4g^2}$. The ground state is simple.
+  Both probes connect it only to the opposite parity sector,
+  with gaps $l=(P-M)/2$ and $h=(P+M)/2$.
+  Their product is $d$ and their splitting has minimum $2g$
+  at $d=1$.
+\end{theorem}
+\begin{proof}\leanok
+  Order the basis by parity, grouping the bonding vacuum
+  with the antibonding one-quantum state. The diagonal pairs
+  are $(0,d+1)$ and $(d,1)$, with off-diagonal $g$ in each.
+  Squaring the charge flip gives the identity. Orthogonal
+  rotations in the two blocks give levels $(1+d\pm P)/2$
+  and $(1+d\pm M)/2$ before the constant shift. Since
+  $P^2-M^2=4d>0$, the even lower level is the unique bottom.
+  Both probes interchange parity. The two gaps sum to $P$
+  and differ by $M$, giving both claims.
+\end{proof}
+
+
+\begin{theorem}[Eliminating the oscillator from the response]
+  \label{thm:polariton-response}
+  \lean{DFT.Lattice.Bridge.Polariton.both_channels,
+    DFT.Lattice.Bridge.Polariton.between,
+    DFT.Lattice.Bridge.Polariton.joint_inverse,
+    DFT.Lattice.Bridge.Polariton.memory,
+    DFT.Lattice.Bridge.Polariton.positive_residue,
+    DFT.Lattice.Bridge.Polariton.no_static}
+  \leanok
+  Write $s$ for squared frequency, $n=(d+1)/P$,
+  $c=1+4g^2/(d+1)$ and $b=d^2+4dg^2/(d+1)$.
+  Off the lines the two-probe Lehmann response is
+  \[
+    \chi(s)=\frac{2}{(s-l^2)(s-h^2)}
+      \begin{pmatrix}dn(s-c)&2dg\\2dg&n(s-b)\end{pmatrix}.
+  \]
+  Both diagonal responses see both lines. The joint inverse
+  is affine in $s$. In the electronic channel alone
+  \[
+    \frac{s-d^2}{2d}-\chi_{ZZ}(s)^{-1}
+    =\frac{s-d^2}{2d}-\frac{s-b}{2dn}
+      +\frac{2g^2}{n^3(s-c)} .
+  \]
+  The pole lies strictly between the two lines. No static
+  scalar kernel applied to the single bare electronic line
+  gives this response. The formulas refer only to this cutoff.
+\end{theorem}
+\begin{proof}\leanok
+  For the two vectors obtained by applying the probes
+  to the ground state, the overlap matrix has unit diagonal
+  and off-diagonal $-2g/P$. The matrix of first moments
+  is $\operatorname{diag}(dn,n)$. Denote these matrices
+  by $S$ and $F$. Combining the Lehmann fractions over
+  the two odd eigenstates gives numerator
+  $2[(s+d)F-dPS]$. Substitution gives the stated entries.
+  The denominator equals $(s-b)(s-c)-4dg^2/n^2$.
+  It is negative at both $b$ and $c$, so both zeros are
+  strictly between the lines. Direct multiplication gives
+  the joint inverse with diagonal entries $(s-b)/(2dn)$
+  and $(s-c)/(2n)$ and off-diagonal $-g/n^2$. Scalar
+  inversion gives the extra pole. At $s=c$ the electronic
+  response vanishes, contradicting the scalar Dyson equation
+  with any finite constant correction.
+\end{proof}
+
+
+\begin{theorem}[Sharing the oscillator strength at resonance]
+  \label{thm:polariton-weight}
+  \lean{DFT.Lattice.Bridge.Polariton.resolved,
+    DFT.Lattice.Bridge.Polariton.transfer_at_resonance}
+  \leanok
+  In the first cutoff the fraction of total electronic
+  oscillator strength at the lower line is
+  $(c-l^2)/(h^2-l^2)$. It is strictly between zero and one,
+  exceeds one half for $d<1$, equals one half at $d=1$
+  and falls below one half for $d>1$. The oscillator
+  channel has the complementary fractions. These are
+  energy-weighted strengths.
+\end{theorem}
+\begin{proof}\leanok
+  Take partial fractions. The two shares add to one and
+  the two channels exchange them since $b+c=l^2+h^2$.
+  Twice the electronic lower share minus one has the sign
+  of $c-b=(1-d)(1+d+4g^2/(1+d))$.
+\end{proof}
+
+\subsection{LB24. Where the double excitation hides in time}
+
+\begin{theorem}[Causal realization of the dimer kernel]
+  \label{thm:memory-realization}
+  In the asymmetric Hubbard benchmark put $L=4$, $H=49/4$,
+  $A=36/7$, $c=419/36$, $b=L+H-c$, $k=(c-L)(H-c)$.
+  For a continuous drive $f$ starting at time zero write
+  \[
+    G_\omega f(t)=\int_0^t
+      \frac{\sin(\omega(t-u))}{\omega}f(u)\,du.
+  \]
+  The electronic response
+  $x=-(100/21)G_2 f-(8/21)G_{7/2}f$ is the unique
+  rest solution of
+  \[
+    x''+bx=-Af+ky,\qquad y''+cy=x.
+  \]
+  Thus $y=G_{\sqrt c}x$. For bare KS gap $\Omega$ and
+  oscillator strength $B=2\Omega(187/98)$, the additional
+  drive in $x''+\Omega^2 x=-B(f+f_{\rm Hxc})$ is
+  \[
+    f_{\rm Hxc}=(1/A-1/B)x''+
+       (b/A-\Omega^2/B)x-(k/A)G_{\sqrt c}x .
+  \]
+  Its frequency symbol is the exact scalar dimer kernel.
+  A constant scalar correction cannot reproduce both lines.
+\end{theorem}
+
+\begin{theorem}[A memory test with a finite pulse]
+  \label{thm:memory-pulse}
+  Apply $f(t)=\sin(7t/2)-(8/175)\sin(2t)$ for
+  $0\le t\le T=4\pi$ and turn the field off.
+  At switch-off $x(T)=x'(T)=0$, just as for no drive,
+  yet $x''(T)=-88\pi/49$. For $t\ge T$,
+  \[
+    x(t)=\frac{32\pi}{147}
+      [\cos(7(t-T)/2)-\cos(2(t-T))].
+  \]
+  In particular $x(6\pi)=-64\pi/147$. The variable $x$
+  is the linear response of the site imbalance.
+\end{theorem}

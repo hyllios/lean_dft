@@ -380,6 +380,47 @@ densities produced by more than one potential (Theorem~\ref{thm:square_shared_de
   $\delta=3/2$, $r=5/2$, $\sigma=0$.
 \end{proof}
 
+\section{Changing the hopping on the square}
+
+\begin{theorem}[Two unequal pairs of opposite bonds]\label{thm:weighted-square-unique}
+  \lean{DFT.Lattice.Bridge.Square.weighted_support,
+    DFT.Lattice.Bridge.Square.weighted_square_hk}
+  \leanok
+  \uses{thm:strong_hk, thm:square_hopping_symmetry}
+  For two spinless fermions take nonzero real hoppings
+  $a,b,c,d$ around the four-cycle, with kinetic matrix elements
+  given by minus the hopping times the fermionic sign. Allow an
+  arbitrary fixed diagonal interaction. If $a^2\ne c^2$ and $b^2\ne d^2$,
+  every real ground vector has support that determines the site
+  potential up to a constant. Equal normalized ground-state
+  densities therefore force a constant potential difference.
+\end{theorem}
+\begin{proof}\leanok
+  The two amplitudes for occupation of opposite sites cannot both
+  vanish. Otherwise a single occupied configuration would minimize
+  the energy despite a nonzero hop out of it. If just one vanishes,
+  all four adjacent pairs occur. If both are present, simultaneous
+  zeros on opposite edges would require a singular two by two
+  hopping matrix. Its determinant is, up to sign, $a^2-c^2$ or
+  $b^2-d^2$. The remaining supported pair sums force a constant.
+\end{proof}
+
+\begin{theorem}[Changing two opposite bonds together]\label{thm:weighted-square-segment}
+  \lean{DFT.Lattice.Bridge.Square.paired_form, DFT.Lattice.Bridge.Square.paired_ground_iff}
+  \leanok
+  \uses{thm:hk_fails_square, lem:H0Fw_square}
+  With $(a,b,c,d)=(1,t,1,t)$, diagonal offset $4I$ and potential
+  $(3/4+r,-3/4+r,-3/4-r,3/4-r)$, the vector $(0,2,1,4,2,0)$
+  is a ground state exactly when $r^2+t^2\leq25/16$.
+\end{theorem}
+\begin{proof}\leanok
+  Complete squares in the quadratic form after subtracting $3/2$.
+  The only coefficient of undetermined sign multiplies the square
+  of the difference of the first and last amplitudes. Fix this
+  difference to one and set all the other squares to zero to
+  see necessity.
+\end{proof}
+
 \begin{definition}[Densities produced by more than one potential]
   \label{def:SharedDens}
   \lean{DFT.Lattice.Genericity.SharedDens, DFT.Lattice.Genericity.EnsDens, DFT.Lattice.Genericity.SharedEnsDens}
