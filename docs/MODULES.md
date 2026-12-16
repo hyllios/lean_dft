@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-1261 modules, 191741 lines.
+1272 modules, 192687 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2589,6 +2589,22 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.DimerLimit.Separation` | 215 | Selection of the free bias on separating two sites |
 | `DFT.Lattice.Bridge.DimerLimit.Support` | 80 | Uniqueness of the field even for ensemble supports |
 
+### `DFT/Lattice/Bridge/Embedding/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Embedding.Chain` | 88 | Occupied projector of a four-site chain |
+| `DFT.Lattice.Bridge.Embedding.Correlation` | 85 | Double occupation separates the two interaction signs |
+| `DFT.Lattice.Bridge.Embedding.Covariance` | 84 | Unitary transport of finite-temperature one-particle data |
+| `DFT.Lattice.Bridge.Embedding.Duality` | 87 | Opposite interactions with the same one-particle data |
+| `DFT.Lattice.Bridge.Embedding.EndSite` | 69 | Resolvent at the end of a four-site chain |
+| `DFT.Lattice.Bridge.Embedding.Fragment` | 84 | Fragment observables of a four-site chain |
+| `DFT.Lattice.Bridge.Embedding.Hybridization` | 136 | Minimum dynamical bath for an end site |
+| `DFT.Lattice.Bridge.Embedding.Impurity` | 67 | A single interacting site in a free bath |
+| `DFT.Lattice.Bridge.Embedding.Samples` | 89 | Three end-site samples determine a connected four-site chain |
+| `DFT.Lattice.Bridge.Embedding.Sign` | 83 | Certifying occupation from a matrix sign |
+| `DFT.Lattice.Bridge.Embedding.Subtraction` | 74 | Interaction subtraction and uniform thermal occupations |
+
 ### `DFT/Lattice/Bridge/Ensemble/`
 
 | Module | Lines | Content |
@@ -3182,4 +3198,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Photon.Translate` | 79 | Translating the two-component Rayleigh quotient |
 | `DFT.Scope.Photon.Variation` | 92 | Varying the relative probabilities of the electronic sites |
 
-Total: 373992 lines of Lean.
+Total: 374938 lines of Lean.

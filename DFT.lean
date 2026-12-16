@@ -795,6 +795,17 @@ import DFT.Lattice.Bridge.DimerLimit.Scale
 import DFT.Lattice.Bridge.DimerLimit.Selection
 import DFT.Lattice.Bridge.DimerLimit.Separation
 import DFT.Lattice.Bridge.DimerLimit.Support
+import DFT.Lattice.Bridge.Embedding.Chain
+import DFT.Lattice.Bridge.Embedding.Correlation
+import DFT.Lattice.Bridge.Embedding.Covariance
+import DFT.Lattice.Bridge.Embedding.Duality
+import DFT.Lattice.Bridge.Embedding.EndSite
+import DFT.Lattice.Bridge.Embedding.Fragment
+import DFT.Lattice.Bridge.Embedding.Hybridization
+import DFT.Lattice.Bridge.Embedding.Impurity
+import DFT.Lattice.Bridge.Embedding.Samples
+import DFT.Lattice.Bridge.Embedding.Sign
+import DFT.Lattice.Bridge.Embedding.Subtraction
 import DFT.Lattice.Bridge.Ensemble.AtomicFrame
 import DFT.Lattice.Bridge.Ensemble.AtomicSearch
 import DFT.Lattice.Bridge.Ensemble.Beat
