@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-1133 modules, 180800 lines.
+1236 modules, 189493 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2472,6 +2472,37 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.BoseLattice.UniformPair` | 127 | Spectral equation for uniform onsite pairing |
 | `DFT.Lattice.Bridge.BoseLattice.Vacuum` | 163 | A joint displaced squeezed vacuum on any finite lattice |
 
+### `DFT/Lattice/Bridge/Collective/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Collective.Bare` | 77 | The unperturbed number penalty |
+| `DFT.Lattice.Bridge.Collective.BoseNumber` | 115 | Sharp number in a single lattice mode |
+| `DFT.Lattice.Bridge.Collective.Charge` | 92 | Number rotations of a pair and of a Bose field |
+| `DFT.Lattice.Bridge.Collective.Condensate` | 87 | A Bose condensate at sharp number |
+| `DFT.Lattice.Bridge.Collective.Dicke` | 90 | The symmetric hard-core sector |
+| `DFT.Lattice.Bridge.Collective.Gibbs` | 93 | Gibbs states in the collective sector |
+| `DFT.Lattice.Bridge.Collective.Joint` | 60 | Removing the source during volume growth and cooling |
+| `DFT.Lattice.Bridge.Collective.Limits` | 95 | Noncommuting source, volume and cooling limits |
+| `DFT.Lattice.Bridge.Collective.Normalized` | 107 | The normalized pair source in the number basis |
+| `DFT.Lattice.Bridge.Collective.Occupation` | 73 | Anomalous response and macroscopic pair occupation |
+| `DFT.Lattice.Bridge.Collective.Pin` | 112 | An extensive energy penalty for changing pair number |
+| `DFT.Lattice.Bridge.Collective.Pinned` | 98 | Pinned Gibbs state in Fock space |
+| `DFT.Lattice.Bridge.Collective.PinnedMode` | 76 | The staggered pair mode survives number pinning |
+| `DFT.Lattice.Bridge.Collective.Pressure` | 83 | Free-energy comparison for a pinned number sector |
+| `DFT.Lattice.Bridge.Collective.Rotation` | 82 | Local rotations of hard-core bits |
+| `DFT.Lattice.Bridge.Collective.Saturation` | 61 | Saturation does not determine the susceptibility |
+| `DFT.Lattice.Bridge.Collective.Scale` | 107 | Resolving the inverse-volume scale |
+| `DFT.Lattice.Bridge.Collective.Selected` | 76 | Differentiating the geometric distribution at a positive source |
+| `DFT.Lattice.Bridge.Collective.Soft` | 109 | Collective order in the presence of a positive energy cost |
+| `DFT.Lattice.Bridge.Collective.Spectrum` | 94 | Collective hard-core source spectrum |
+| `DFT.Lattice.Bridge.Collective.Suppression` | 58 | Response bound under an extensive number penalty |
+| `DFT.Lattice.Bridge.Collective.Symmetry` | 79 | Restricting the Hadamard rotation to collective states |
+| `DFT.Lattice.Bridge.Collective.Tower` | 115 | The staggered source on the fermionic eta tower |
+| `DFT.Lattice.Bridge.Collective.Tuning` | 59 | Prescribing any positive finite longitudinal slope |
+| `DFT.Lattice.Bridge.Collective.Uniform` | 92 | Number-sector mixture at zero field |
+| `DFT.Lattice.Bridge.Collective.Weights` | 87 | Collective Gibbs sums and the zero-field susceptibility |
+
 ### `DFT/Lattice/Bridge/Cooling/`
 
 | Module | Lines | Content |
@@ -2607,6 +2638,32 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Fractional.Surface` | 110 | The competing costs of transfer and double occupation |
 | `DFT.Lattice.Bridge.Fractional.Transfer` | 87 | Exact charge-transfer curve before optimizing the site charge |
 
+### `DFT/Lattice/Bridge/HardCore/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.HardCore.Axis` | 106 | The spectral axis of a hard-core site |
+| `DFT.Lattice.Bridge.HardCore.Blocks` | 107 | Even and odd onsite Hamiltonians |
+| `DFT.Lattice.Bridge.HardCore.Domain` | 78 | Exact onsite domain with particle-number coherence |
+| `DFT.Lattice.Bridge.HardCore.Dressed` | 94 | An exact two-state Hamiltonian for the dressed pair |
+| `DFT.Lattice.Bridge.HardCore.Embedding` | 80 | From hard-core occupations to paired spin configurations |
+| `DFT.Lattice.Bridge.HardCore.Entangled` | 80 | Strict local inequality in a pure two-site state |
+| `DFT.Lattice.Bridge.HardCore.Flux` | 107 | Uniqueness of the compensating flux |
+| `DFT.Lattice.Bridge.HardCore.FullRank` | 87 | Full-rank representatives of local hard-core data |
+| `DFT.Lattice.Bridge.HardCore.Local` | 68 | The one-site density matrix |
+| `DFT.Lattice.Bridge.HardCore.Operators` | 100 | Onsite pairs and hard-core ladder operators |
+| `DFT.Lattice.Bridge.HardCore.Product` | 107 | Product density matrices on the hard-core occupation basis |
+| `DFT.Lattice.Bridge.HardCore.Readout` | 78 | Half-charge and pair readout on a spinful site |
+| `DFT.Lattice.Bridge.HardCore.Reduction` | 108 | Reduction to a single hard-core site |
+| `DFT.Lattice.Bridge.HardCore.Ring` | 76 | The boundary twist for a spinless ring |
+| `DFT.Lattice.Bridge.HardCore.Search` | 92 | Identical constrained searches in the paired sector |
+| `DFT.Lattice.Bridge.HardCore.Sign` | 104 | Hopping signs on an ordered chain |
+| `DFT.Lattice.Bridge.HardCore.StrongCoupling` | 96 | Pair hopping in the attractive Hubbard dimer |
+| `DFT.Lattice.Bridge.HardCore.Thermal` | 96 | Unique thermal fits and cooling of independent hard-core sites |
+| `DFT.Lattice.Bridge.HardCore.Three` | 92 | One-site inversion for three kinds of particles |
+| `DFT.Lattice.Bridge.HardCore.Transfer` | 102 | Transporting mixed states through the paired subspace |
+| `DFT.Lattice.Bridge.HardCore.Variables` | 99 | Density and two quadratures of a hard-core amplitude |
+
 ### `DFT/Lattice/Bridge/Magnetization/`
 
 | Module | Lines | Content |
@@ -2691,6 +2748,37 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Natural.Stationary` | 115 | Stationarity of supporting fields |
 | `DFT.Lattice.Bridge.Natural.Support` | 113 | Support by a real one-body field |
 | `DFT.Lattice.Bridge.Natural.Transfer` | 82 | False fractional charge at zero hopping |
+
+### `DFT/Lattice/Bridge/Onsite/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Onsite.Amplitudes` | 65 | Local charge radii in a two by two amplitude table |
+| `DFT.Lattice.Bridge.Onsite.Balance` | 74 | A shared defect for two locally unpolarized sites |
+| `DFT.Lattice.Bridge.Onsite.Canonical` | 77 | Canonical changes of doubled coordinates |
+| `DFT.Lattice.Bridge.Onsite.Charges` | 77 | Resolving the two local occupations by parity |
+| `DFT.Lattice.Bridge.Onsite.Configurations` | 41 | Four-mode configuration sums in local parity order |
+| `DFT.Lattice.Bridge.Onsite.Criterion` | 65 | Exact criterion for two spin-scalar sites |
+| `DFT.Lattice.Bridge.Onsite.Fields` | 85 | Local coefficients of the weighted doubled generator |
+| `DFT.Lattice.Bridge.Onsite.Fluctuation` | 94 | Two invariants of the local fluctuation matrix |
+| `DFT.Lattice.Bridge.Onsite.LocalData` | 78 | Local data and free intersite blocks |
+| `DFT.Lattice.Bridge.Onsite.Necessity` | 80 | Necessity with no local spin constraint |
+| `DFT.Lattice.Bridge.Onsite.Pairs` | 49 | Resolving the two complex onsite pairs by parity |
+| `DFT.Lattice.Bridge.Onsite.Parameters` | 66 | Choosing real intersite coherences |
+| `DFT.Lattice.Bridge.Onsite.Parent` | 66 | Realization at fixed hopping by purely onsite sources |
+| `DFT.Lattice.Bridge.Onsite.Parity` | 111 | A quadratic onsite fit for every pure state of definite parity |
+| `DFT.Lattice.Bridge.Onsite.Phase` | 88 | Local mode phases preserve completion |
+| `DFT.Lattice.Bridge.Onsite.Polarized` | 103 | A spin-polarized seed with exchanged charge and spin radii |
+| `DFT.Lattice.Bridge.Onsite.Radii` | 102 | Charge and spin in a local Nambu block |
+| `DFT.Lattice.Bridge.Onsite.RealBlocks` | 86 | Real singlet completions of two-site data |
+| `DFT.Lattice.Bridge.Onsite.Recovery` | 61 | An onsite vacuum for the paired two-site ground-state data |
+| `DFT.Lattice.Bridge.Onsite.Rotations` | 94 | Independent onsite Bogoliubov rotations |
+| `DFT.Lattice.Bridge.Onsite.SimpleParity` | 54 | Simple ground states of parity-preserving Hamiltonians |
+| `DFT.Lattice.Bridge.Onsite.SourceOperator` | 63 | The four-mode Hamiltonian with local sources only |
+| `DFT.Lattice.Bridge.Onsite.Subblocks` | 77 | Compressing an eight-mode projector to each physical site |
+| `DFT.Lattice.Bridge.Onsite.Tilt` | 77 | Orienting the two local charge vectors |
+| `DFT.Lattice.Bridge.Onsite.Unrestricted` | 75 | The complete two-site domain without spin constraints |
+| `DFT.Lattice.Bridge.Onsite.Weight` | 82 | Positive excitation weights for the onsite parent |
 
 ### `DFT/Lattice/Bridge/Propagator/`
 
@@ -2780,6 +2868,41 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.SquareCooling.Scaled` | 90 | Thermal weights relative to the visible ground level |
 | `DFT.Lattice.Bridge.SquareCooling.Segment` | 59 | No other centered site potential supports the square density |
 | `DFT.Lattice.Bridge.SquareCooling.Signal` | 112 | The hidden thermal signal near a square crossing |
+
+### `DFT/Lattice/Bridge/Staggered/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Staggered.Blocks` | 89 | Commuting doubled hopping and staggered source |
+| `DFT.Lattice.Bridge.Staggered.Bond` | 65 | Two independent ground vectors of the local quadratic endpoint |
+| `DFT.Lattice.Bridge.Staggered.Branches` | 83 | Nonlinear solutions missed by the linear instability criterion |
+| `DFT.Lattice.Bridge.Staggered.Coherence` | 73 | Constraints on coherent endpoint superpositions |
+| `DFT.Lattice.Bridge.Staggered.Drive` | 81 | The staggered source is conserved |
+| `DFT.Lattice.Bridge.Staggered.Endpoint` | 64 | The four amplitudes of an endpoint ground vector |
+| `DFT.Lattice.Bridge.Staggered.Family` | 84 | An interval separating three notions of representability |
+| `DFT.Lattice.Bridge.Staggered.Fermi` | 89 | The Fermi function of the doubled generator |
+| `DFT.Lattice.Bridge.Staggered.Four` | 79 | Four-dimensional ground projector |
+| `DFT.Lattice.Bridge.Staggered.Ground` | 81 | An exact interacting ground branch |
+| `DFT.Lattice.Bridge.Staggered.Heat` | 63 | Low-temperature limit of a positive shifted Hamiltonian |
+| `DFT.Lattice.Bridge.Staggered.Kernel` | 84 | The ground line with repulsion |
+| `DFT.Lattice.Bridge.Staggered.Landscape` | 82 | Exact relative free energy and its zero-temperature limit |
+| `DFT.Lattice.Bridge.Staggered.Metastability` | 71 | A metastable normal solution in the scalar approximation |
+| `DFT.Lattice.Bridge.Staggered.Mixture` | 87 | A degenerate ground ensemble for every staggered amplitude |
+| `DFT.Lattice.Bridge.Staggered.Pinning` | 86 | Uniqueness of the representing local quadratic fields |
+| `DFT.Lattice.Bridge.Staggered.Pure` | 103 | The exceptional pure amplitude at fixed hopping |
+| `DFT.Lattice.Bridge.Staggered.Ramp` | 67 | A primitive for the level occupation |
+| `DFT.Lattice.Bridge.Staggered.Rows` | 102 | A dimer with opposite pair fields |
+| `DFT.Lattice.Bridge.Staggered.Sectors` | 84 | Four sectors of two commuting involutions |
+| `DFT.Lattice.Bridge.Staggered.Selection` | 111 | Selection by cooling at fixed onsite density |
+| `DFT.Lattice.Bridge.Staggered.Source` | 97 | Inverting the staggered Gibbs response |
+| `DFT.Lattice.Bridge.Staggered.Squares` | 78 | Exact positive form of the shifted dimer |
+| `DFT.Lattice.Bridge.Staggered.Stationary` | 88 | Stationarity in the static pairing approximation |
+| `DFT.Lattice.Bridge.Staggered.Support` | 97 | Every local reference shares both endpoint ground vectors |
+| `DFT.Lattice.Bridge.Staggered.Susceptibility` | 82 | Static staggered susceptibility |
+| `DFT.Lattice.Bridge.Staggered.Thermal` | 67 | Thermal data on the staggered source line |
+| `DFT.Lattice.Bridge.Staggered.Tilt` | 73 | Factoring the Gibbs state near the crossing |
+| `DFT.Lattice.Bridge.Staggered.Transition` | 91 | A first-order change of the static minimum |
+| `DFT.Lattice.Bridge.Staggered.Unique` | 68 | Uniqueness beyond the staggered source line |
 
 ### `DFT/Lattice/Bridge/ThermalDimer/`
 
@@ -3024,4 +3147,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 363051 lines of Lean.
+Total: 371744 lines of Lean.
