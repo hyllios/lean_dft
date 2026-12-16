@@ -388,7 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-698 modules, 140777 lines.
+707 modules, 141985 lines.
 
 ### `QM/`
 
@@ -1054,6 +1054,17 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Localization.RadialOrbital` | 178 | Radial Dirichlet trials for Coulomb localization |
 | `QM.ManyBody.Localization.Readjustment` | 68 | Measurability and positivity of the interface kinetic cost -/ |
 
+### `QM/ManyBody/PairDensity/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.PairDensity.Bounds` | 128 | Lower bounds for three fermions in two triples |
+| `QM.ManyBody.PairDensity.Diagonal` | 124 | Pair, hole and particle-hole tests for diagonal data |
+| `QM.ManyBody.PairDensity.Separate` | 120 | Separating the three two-index conditions |
+| `QM.ManyBody.PairDensity.Six` | 154 | A nonrepresentable pair matrix on six modes |
+| `QM.ManyBody.PairDensity.Tilt` | 110 | Tilting the energy of three particles on two triples |
+| `QM.ManyBody.PairDensity.Triple` | 89 | Diagonal three-index conditions on the Fock space |
+
 ### `QM/ManyBody/Pairing/`
 
 | Module | Lines | Content |
@@ -1073,6 +1084,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Pairing.StrictBounds` | 109 | The thermal range of generalized fermionic density matrices |
 | `QM.ManyBody.Pairing.ThermalGenerator` | 128 | Thermal generator on the one-particle space |
 | `QM.ManyBody.Pairing.ThermalInverse` | 205 | Inverting the generalized density by a nonlocal quadratic Hamiltonian |
+| `QM.ManyBody.Pairing.WeightedModes` | 73 | Quadratic penalties in nonorthogonal empty modes |
+| `QM.ManyBody.Pairing.WeightedParent` | 98 | Changing quasiparticle energies at a prescribed vacuum |
 
 ### `QM/ManyBody/Response/`
 
@@ -1207,11 +1220,12 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Wavefunction.Brillouin` | 412 | Brillouin's theorem |
+| `QM.ManyBody.Wavefunction.CIDCrossing` | 159 | Exact doubles minimum for two disconnected Hubbard dimers |
 | `QM.ManyBody.Wavefunction.Exponential` | 680 | The exponential ansatz |
 | `QM.ManyBody.Wavefunction.MP2` | 284 | Double substitutions in canonical MP2 theory |
 | `QM.ManyBody.Wavefunction.SizeConsistency` | 312 | Size consistency |
 | `QM.ManyBody.Wavefunction.SlaterCondon` | 563 | Slater–Condon rules |
-| `QM.ManyBody.Wavefunction.TwoDimerCID` | 550 | Hubbard dimers in determinant space |
+| `QM.ManyBody.Wavefunction.TwoDimerCID` | 703 | Hubbard dimers in determinant space |
 
 ### `QM/Schrodinger/`
 
@@ -2423,4 +2437,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 317553 lines of Lean.
+Total: 318761 lines of Lean.

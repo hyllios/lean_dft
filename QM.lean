@@ -466,6 +466,12 @@ import QM.ManyBody.NaturalOrbitals
 import QM.ManyBody.Number
 import QM.ManyBody.OccupationTail
 import QM.ManyBody.OneBody
+import QM.ManyBody.PairDensity.Bounds
+import QM.ManyBody.PairDensity.Diagonal
+import QM.ManyBody.PairDensity.Separate
+import QM.ManyBody.PairDensity.Six
+import QM.ManyBody.PairDensity.Tilt
+import QM.ManyBody.PairDensity.Triple
 import QM.ManyBody.Pairing
 import QM.ManyBody.Pairing.EmptyModes
 import QM.ManyBody.Pairing.EnsembleRange
@@ -482,6 +488,8 @@ import QM.ManyBody.Pairing.Source
 import QM.ManyBody.Pairing.StrictBounds
 import QM.ManyBody.Pairing.ThermalGenerator
 import QM.ManyBody.Pairing.ThermalInverse
+import QM.ManyBody.Pairing.WeightedModes
+import QM.ManyBody.Pairing.WeightedParent
 import QM.ManyBody.PairingResponse
 import QM.ManyBody.ParticleHole
 import QM.ManyBody.QuadraticFermions
@@ -586,6 +594,7 @@ import QM.ManyBody.UniformGas.Translation
 import QM.ManyBody.UniformGas.Uniform
 import QM.ManyBody.UniformGas.Variation
 import QM.ManyBody.Wavefunction.Brillouin
+import QM.ManyBody.Wavefunction.CIDCrossing
 import QM.ManyBody.Wavefunction.Exponential
 import QM.ManyBody.Wavefunction.MP2
 import QM.ManyBody.Wavefunction.SizeConsistency

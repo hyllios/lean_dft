@@ -19,6 +19,7 @@ therefore act on their own factors without a fermionic parity string.
 * `ground_state` and `ground_eigenspace` give the energy and the entire ground-state line.
 * `cid_minimum` proves a strict inequality for the minimum over all doubles.
 * `zero_hopping` verifies equality at the boundary.
+* `split_cid` separates the three coupled configurations from the other doubles.
 -/
 
 noncomputable section
@@ -546,5 +547,157 @@ theorem zero_hopping {U : ℝ} (hU : 0 < U) :
     have hz := le_of_tendsto_of_tendsto tendsto_const_nhds
       (hc.continuousWithinAt (x := 0) (s := Set.Ioi 0)).tendsto hp
     simpa [Real.sqrt_sq hU.le] using hz
+
+
+/-! ### Separating the reference and the two local pair substitutions -/
+
+/-- Remove the three configurations coupled to the bonding reference. -/
+def remainder (x : Config → ℂ) (p : Config) :=
+  if p = (G,G) ∨ p = (D,G) ∨ p = (G,D) then 0 else x p
+
+private lemma cid_aux (p : Config) (hp : CID p)
+    (h : ¬ (p = (G,G) ∨ p = (D,G) ∨ p = (G,D))) :
+    kinetic p.1.1 + kinetic p.1.2 + (kinetic p.2.1 + kinetic p.2.2) = 0 ∧
+    ¬ ((partner p.1,p.2) = (G,G) ∨ (partner p.1,p.2) = (D,G) ∨ (partner p.1,p.2) = (G,D)) ∧
+    ¬ ((p.1,partner p.2) = (G,G) ∨ (p.1,partner p.2) = (D,G) ∨ (p.1,partner p.2) = (G,D)) := by
+  have hh : ∀ q : Config, CID q → ¬ (q = (G,G) ∨ q = (D,G) ∨ q = (G,D)) →
+      (virtuals q.1.1 + virtuals q.1.2 + (virtuals q.2.1 + virtuals q.2.2) = 2 ∧
+      ¬ ((partner q.1,q.2) = (G,G) ∨ (partner q.1,q.2) = (D,G) ∨ (partner q.1,q.2) = (G,D)) ∧
+      ¬ ((q.1,partner q.2) = (G,G) ∨ (q.1,partner q.2) = (D,G) ∨ (q.1,partner q.2) = (G,D))) := by
+    intro ⟨⟨a,b⟩,j⟩
+    fin_cases a <;> revert b j <;> decide
+  obtain ⟨hv,hl,hr⟩ := hh p hp h
+  refine ⟨?_,hl,hr⟩
+  have he (i : SpinOcc) : kinetic i = 2*(virtuals i : ℝ) - count i := by
+    fin_cases i <;> norm_num [kinetic,virtuals,count]
+  have hc := hp.1
+  unfold HalfFilled particles at hc
+  have hu := congrArg (Nat.cast : ℕ → ℝ) hv
+  have hn := congrArg (Nat.cast : ℕ → ℝ) hc
+  push_cast at hu hn
+  simp only [he]
+  linarith
+
+private lemma away {x : Config → ℂ} {p : Config} (hp : CID p)
+    (h : ¬ (p = (G,G) ∨ p = (D,G) ∨ p = (G,D))) (t U : ℝ) :
+    fockAction t U x p = fockAction 0 U (remainder x) p := by
+  obtain ⟨hk,hl,hr⟩ := cid_aux p hp h
+  simp only [fockAction,action_eq,localH,diagonal,remainder,ite_eq_right h,
+    ite_eq_right hl,ite_eq_right hr]
+  congr 1
+  · linear_combination t * (x p).re * hk
+  · linear_combination t * (x p).im * hk
+
+/-- Interaction plus hopping quadratic form on the three selected determinants. -/
+def three (t U a b c : ℝ) :=
+  (U-4*t)*a^2 + U*(b^2+c^2) + U*a*(b+c)
+
+def selectedNorm (x : Config → ℂ) :=
+  Complex.normSq (x (G,G)) + Complex.normSq (x (D,G)) + Complex.normSq (x (G,D))
+
+lemma split_norm (x : Config → ℂ) :
+    normSquared x = normSquared (remainder x) + selectedNorm x := by
+  have he (p : Config) : Complex.normSq (x p) = Complex.normSq (remainder x p) +
+      (if p = (G,G) then Complex.normSq (x (G,G)) else 0) +
+      (if p = (D,G) then Complex.normSq (x (D,G)) else 0) +
+      (if p = (G,D) then Complex.normSq (x (G,D)) else 0) := by
+    by_cases h : p = (G,G) ∨ p = (D,G) ∨ p = (G,D)
+    · rcases h with rfl|rfl|rfl <;> simp [remainder,G,D]
+    simp [remainder,not_or.mp h,not_or.mp (not_or.mp h).2]
+  unfold normSquared selectedNorm
+  rw [Finset.sum_congr rfl (fun p _ => he p)]
+  simp [Finset.sum_add_distrib,add_assoc]
+
+private def term (t U : ℝ) (x : Config → ℂ) (p : Config) :=
+  (star (x p)*fockAction t U x p).re
+
+private lemma split_sum {x : Config → ℂ} (hx : Supported CID x) (t U : ℝ) :
+    expectation t U x = expectation 0 U (remainder x) + term t U x (G,G) +
+      term t U x (D,G) + term t U x (G,D) := by
+  have he (p : Config) : term t U x p = term 0 U (remainder x) p +
+      (if p = (G,G) then term t U x (G,G) else 0) +
+      (if p = (D,G) then term t U x (D,G) else 0) +
+      (if p = (G,D) then term t U x (G,D) else 0) := by
+    by_cases h : p = (G,G) ∨ p = (D,G) ∨ p = (G,D)
+    · rcases h with rfl|rfl|rfl <;> simp [term,remainder,G,D]
+    obtain ⟨hg,hd⟩ := not_or.mp h
+    obtain ⟨hl,hr⟩ := not_or.mp hd
+    simp only [ite_eq_right hg,ite_eq_right hl,ite_eq_right hr,add_zero,term,
+      show remainder x p = x p by simp [remainder,h]]
+    by_cases hp : CID p
+    · rw [away hp h]
+    simp [hx p hp]
+  change (∑ p, term t U x p) = (∑ p, term 0 U (remainder x) p) + _ + _ + _
+  rw [Finset.sum_congr rfl (fun p _ => he p)]
+  simp [Finset.sum_add_distrib]
+
+/-- Every other double has zero total kinetic energy. Its interaction
+contribution belongs entirely to the positive zero-hopping remainder. -/
+theorem split_cid {x : Config → ℂ} (hx : Supported CID x) (t U : ℝ) :
+    expectation t U x = expectation 0 U (remainder x) +
+      three t U (x (G,G)).re (x (D,G)).re (x (G,D)).re +
+      three t U (x (G,G)).im (x (D,G)).im (x (G,D)).im := by
+  rw [split_sum hx]
+  have hz : x (D,D) = 0 := hx _ (by decide)
+  norm_num [term,fockAction,Complex.mul_re,action_eq,localH,diagonal,kinetic,count,cross,
+    singly,partner,flip,three,G,D] at hz ⊢
+  rw [hz]
+  simp
+  ring
+
+/-- Opposite parallel-spin pairs give a normalized neutral double at zero energy. -/
+theorem parallel_trial (t U : ℝ) :
+    let k : Config := ((3,0),(0,3))
+    let v := fun p => if p = k then (1 : ℂ) else 0
+    Supported CID v ∧ normSquared v = 1 ∧ expectation t U v = 0 := by
+  intro k v
+  refine ⟨?_,?_,?_⟩
+  · intro p hp
+    have h : p ≠ k := by rintro rfl; exact hp (by decide)
+    simp [v,h]
+  · simp [v,normSquared,apply_ite Complex.normSq]
+  · unfold expectation
+    rw [Finset.sum_eq_single k]
+    · norm_num [v,k,fockAction,action_eq,localH,diagonal,kinetic,count,cross,singly]
+    · intro p _ h
+      simp [v,h]
+    · simp
+
+
+/-! ### Charge compression -/
+
+/-- Site number on one dimer, summed over its two spin species. -/
+def localCharge (right : Bool) (p q : Fragment) : ℝ :=
+  let n := siteNumber (if right then rightAnn else leftAnn)
+  (if p.2 = q.2 then n p.1 q.1 else 0) +
+  (if p.1 = q.1 then n p.2 q.2 else 0)
+
+/-- Specify the fragment, then the site within it. -/
+def siteCharge (second right : Bool) (p q : Config) : ℝ :=
+  if second then (if p.1 = q.1 then localCharge right p.2 q.2 else 0)
+  else (if p.2 = q.2 then localCharge right p.1 q.1 else 0)
+
+private lemma diagonal_charge (right : Bool) (p : Fragment) :
+    localCharge right p p = ((count p.1 : ℝ) + count p.2)/2 := by
+  have he (i : SpinOcc) : (if flip i = i then singly i else 0) = 0 := by
+    fin_cases i <;> norm_num [singly,flip]
+  cases right <;>
+    simp [localCharge,(local_rules _ _).2.1,(local_rules _ _).2.2,he] <;> ring
+
+/-- Site charge is blind to all coherences between the four pair configurations. -/
+theorem paired_charge (second right : Bool) (i j : Fin 4) :
+    siteCharge second right (paired i) (paired j) = if i = j then 1 else 0 := by
+  have hg : localCharge right G G = 1 := by rw [diagonal_charge]; norm_num [G,count]
+  have hd : localCharge right D D = 1 := by rw [diagonal_charge]; norm_num [D,count]
+  have hgd : localCharge right G D = 0 := by simp [localCharge]
+  have hdg : localCharge right D G = 0 := by simp [localCharge]
+  have hn : G ≠ D := by decide
+  fin_cases i <;> fin_cases j <;> cases second <;>
+    norm_num [siteCharge,paired,hg,hd,hgd,hdg,hn,Ne.symm hn]
+
+theorem parallel_charge (second right : Bool) :
+    let k : Config := ((3,0),(0,3))
+    siteCharge second right k k = 1 := by
+  cases second <;> norm_num [siteCharge,diagonal_charge,count]
 
 end QM.ManyBody.TwoDimerCID
