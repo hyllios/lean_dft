@@ -760,6 +760,13 @@ import DFT.Lattice.Bridge.HubbardDimerKernel
 import DFT.Lattice.Bridge.HubbardDimerResponse
 import DFT.Lattice.Bridge.HubbardDimerXC
 import DFT.Lattice.Bridge.HubbardTrimerCertificate
+import DFT.Lattice.Bridge.Memory.Burst
+import DFT.Lattice.Bridge.Memory.Causal
+import DFT.Lattice.Bridge.Memory.Electronic
+import DFT.Lattice.Bridge.Memory.Modes
+import DFT.Lattice.Bridge.Memory.Oscillator
+import DFT.Lattice.Bridge.Memory.Static
+import DFT.Lattice.Bridge.Memory.Uniqueness
 import DFT.Lattice.Bridge.PairedSiteDensities
 import DFT.Lattice.Bridge.PairedSites
 import DFT.Lattice.Bridge.PairingBottom
@@ -839,6 +846,7 @@ import DFT.Lattice.KohnSham.InvisibleFields
 import DFT.Lattice.KohnSham.Janak
 import DFT.Lattice.KohnSham.KernelPoles
 import DFT.Lattice.KohnSham.LocalInverse
+import DFT.Lattice.KohnSham.MatrixResponse
 import DFT.Lattice.KohnSham.MyksodaEnsemble
 import DFT.Lattice.KohnSham.Pinning.Chain
 import DFT.Lattice.KohnSham.Pinning.Criterion

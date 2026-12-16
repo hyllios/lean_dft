@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-949 modules, 164217 lines.
+957 modules, 164955 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2528,6 +2528,18 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Ensemble.SquareSpectrum` | 123 | Complete square spectrum on the family of hidden potentials |
 | `DFT.Lattice.Bridge.Ensemble.Symmetric` | 143 | Symmetric dimer in the singlet sector |
 
+### `DFT/Lattice/Bridge/Memory/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Memory.Burst` | 190 | A finite pulse that separates charge from its history |
+| `DFT.Lattice.Bridge.Memory.Causal` | 56 | One extra oscillator reproduces the complete dimer response |
+| `DFT.Lattice.Bridge.Memory.Electronic` | 61 | The Kohn–Sham drive in the time domain |
+| `DFT.Lattice.Bridge.Memory.Modes` | 88 | Resolving the two coupled oscillators into normal modes |
+| `DFT.Lattice.Bridge.Memory.Oscillator` | 91 | Retarded oscillator response to a continuous drive |
+| `DFT.Lattice.Bridge.Memory.Static` | 75 | Intensity error of a static fit to the asymmetric dimer |
+| `DFT.Lattice.Bridge.Memory.Uniqueness` | 60 | Uniqueness and causality of a driven oscillator |
+
 ### `DFT/Lattice/Bridge/Propagator/`
 
 | Module | Lines | Content |
@@ -2626,6 +2638,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.Janak` | 147 | Janak's theorem for fractional occupations on a lattice |
 | `DFT.Lattice.KohnSham.KernelPoles` | 306 | Interlacing and finite poles of scalar response kernels |
 | `DFT.Lattice.KohnSham.LocalInverse` | 115 | Local inversion of static density response |
+| `DFT.Lattice.KohnSham.MatrixResponse` | 117 | Cancellation of matrix response poles in several charge channels |
 | `DFT.Lattice.KohnSham.MyksodaEnsemble` | 62 | The limit densities of the regularized Kohn–Sham scheme are ground-state-ensemble densities |
 | `DFT.Lattice.KohnSham.RegularizedKS` | 218 | The regularised Kohn–Sham iteration on a lattice |
 | `DFT.Lattice.KohnSham.Representability` | 114 | Ensemble v-representability |
@@ -2780,4 +2793,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 346468 lines of Lean.
+Total: 347206 lines of Lean.
