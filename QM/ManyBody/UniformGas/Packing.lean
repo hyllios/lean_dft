@@ -42,7 +42,8 @@ private lemma within_cell (h : Profile ρ) (hd : 0 < δ) (hz : 0 < level ρ δ z
   have hr := Measure.restrict_mono he (le_refl (volume : Measure X)) s
   exact mul_le_mul_right (mul_le_mul_right hr _ |>.trans (hb s)) _
 
-private lemma finite_search {ι : Type} (F : Finset ι) (μ : ι → Measure X)
+/-- Subadditivity for finitely many admissible intensity measures. -/
+lemma finite_search {ι : Type} (F : Finset ι) (μ : ι → Measure X)
     (ha : ∀ i ∈ F, Available (μ i)) :
     Available (∑ i ∈ F, μ i) ∧ search (∑ i ∈ F, μ i) ≤ ∑ i ∈ F, search (μ i) := by
   classical
