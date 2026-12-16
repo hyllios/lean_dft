@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.85,.64)},x=1.5cm,y=.61cm]
+    \draw[axis] (0,0)--(3.55,0);
+    \draw[axis] (0,0)--(0,7.9);
+    \fill[odd!13] (0,0)--(1,3)--(3,7)--(2,4)--cycle;
+    \draw[guide] (1,3)--(3,7)--(2,4);
+    \draw[lower,->] (0,0)--(1,3) node[above left] {$(1,3)$};
+    \draw[upper,->] (0,0)--(2,4) node[below right] {$(2,4)$};
+    \draw[tick] (1.51,3.5)--(.78,5.8) node[above] {area $2$};
+    \fill (1.51,3.5) circle (1.25pt);
+  \end{scope}
+  \begin{scope}[shift={(7.4,.74)},x=5.1cm,y=3.98cm]
+    \draw[axis] (0,0)--(1.11,0) node[above] {$\lambda$};
+    \draw[axis] (0,0)--(0,1.16) node[right] {$225\,\delta_A$};
+    \draw[guide] (0,1) node[left] {$1$}--(1,1)--(1,0) node[below] {$1$};
+    \draw[upper] plot coordinates \scDeficit;
+    \draw[approx] plot coordinates \scLeading;
+    \fill[even] (1,1) circle (1.7pt);
+    \node[even] at (.66,.57) {exact};
+    \draw[odd,->] (.48,.23) node[above] {quadratic}--(.67,.065);
+    \node[below] at (0,0) {$0$};
+  \end{scope}
+\end{plate}
+\end{document}

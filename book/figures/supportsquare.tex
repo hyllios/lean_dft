@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \tikzset{orb/.style={circle,fill=white,draw=odd,line width=.8pt,
+    inner sep=0pt,minimum size=27pt},amp/.style={orb,minimum size=21pt}}
+  \draw[level] (1.14,4.27)--(4.09,4.27)--(4.09,1.31)--(1.14,1.31)--cycle;
+  \foreach \x/\y/\n/\val/\side in
+   {1.14/4.27/1/1/left,4.09/4.27/2/4/right,4.09/1.31/3/4/right,1.14/1.31/4/1/left}{
+    \node[orb] at (\x,\y) {$\val/5$};
+    \node[\side,inner sep=16pt] at (\x,\y) {$\n$};
+  }
+  \node at (2.615,2.79) {Sites};
+  \coordinate (P) at (9.43,4.84);
+  \coordinate (Q) at (9.43,.74);
+  \foreach \x in {8.36,10.5}
+    \draw[lower,line width=.75pt] (P)--(\x,2.79)--(Q);
+  \draw[lower,line width=.75pt] (P)--(6.22,2.79) (Q)--(12.64,2.79);
+  \draw[upper,dash pattern=on 4pt off 2pt] (P)--(12.64,2.79) (Q)--(6.22,2.79);
+  \foreach \x/\n/\val in {6.22/12/0,8.36/14/1,10.5/23/4,12.64/34/0}{
+    \node[amp] at (\x,2.79) {$\val$};
+    \node[fill=white,inner sep=1pt] at (\x,2.12) {$\n$};
+  }
+  \node[amp] at (P) {$2$};
+  \node[amp] at (Q) {$2$};
+  \node[left,inner sep=14pt] at (P) {$13$};
+  \node[left,inner sep=14pt] at (Q) {$24$};
+\end{plate}
+\end{document}

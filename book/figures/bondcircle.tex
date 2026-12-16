@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(2.48,2.77)}]
+    \draw[level] (-1.46,1.46)--(1.46,1.46) (-1.46,-1.46)--(1.46,-1.46);
+    \foreach \x in {-1.46,1.46}{
+      \draw[upper,line width=1.35pt] (\x,1.46)--(\x,-1.46);
+      \node[even,fill=white] at (\x,0) {$t$};
+      \node[fill=white] at (0,\x) {$1$};
+    }
+    \foreach \x/\y/\n in {-1.46/1.46/1,1.46/1.46/2,1.46/-1.46/3,-1.46/-1.46/4}
+      \node[circle,draw=axisink,fill=white,inner sep=0pt,minimum size=18pt] at (\x,\y) {$\n$};
+  \end{scope}
+  \begin{scope}[shift={(9.36,.81)},x=2.69cm,y=2.69cm]
+    \fill[odd!9] (-1.25,0) arc(180:0:1.25)--cycle;
+    \draw[lower] (-1.25,0) arc(180:0:1.25);
+    \draw[axis] (-1.44,0)--(1.43,0) node[above] {$r$};
+    \draw[axis] (0,-.045)--(0,1.63) node[right] {$t$};
+    \foreach \x in {-.75,.75} \draw[guide] (\x,0)--(\x,1);
+    \draw[upper] (-.75,1)--(.75,1);
+    \foreach \x in {-.75,.75} \fill[even] (\x,1) circle (2pt);
+    \foreach \x/\k in {-1.25/{-\tfrac54},-.75/{-\tfrac34},0/0,.75/{\tfrac34},1.25/{\tfrac54}}
+      \draw[tick] (\x,.015)--(\x,-.015) node[below,number] {$\k$};
+    \node[above left,number] at (0,1.25) {$5/4$};
+    \node[below left,number] at (0,1) {$1$};
+    \node[odd] at (.54,.48) {$\Psi_A$};
+    \fill[axisink] (0,1.25) circle (1.7pt);
+  \end{scope}
+\end{plate}
+\end{document}

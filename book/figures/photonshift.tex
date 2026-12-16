@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(4.85,.85)},x=1.86cm,y=1.76cm]
+    \draw[axis] (-2.44,0)--(2.45,0) node[above] {$q$};
+    \draw[axis] (0,-.12)--(0,2.42) node[left] {$F-G$};
+    \draw[guide] (-.6,0) node[below] {$-0.6$}--(-.6,1)--(1.4,1)--(1.4,0) node[below] {$1.4$};
+    \draw[lower] plot[domain=-2.4:2.37,samples=80] (\x,{.25*(\x+.6)^2});
+    \draw[upper] (.46,.06)--(2.29,1.89);
+    \node[above left] at (0,1) {$1$};
+    \fill[odd] (-.6,0) circle (1.85pt);
+    \fill[even] (1.4,1) circle (2pt);
+    \draw[<->,level] (1.48,.05)--(1.48,.95) node[midway,right] {$1$};
+  \end{scope}
+  \node[odd] at (11.4,4.55) {$z=3/5$};
+  \node[odd] at (11.4,3.98) {$g=1/2$};
+  \draw[even,->] (10.12,3.12)--(8.92,4.03);
+  \node[even,right] at (10.04,3.05) {slope $-j=1$};
+  \draw[->,level] (8.22,1.77)--(9.78,1.77) node[right,align=left] {displacement\\cost};
+\end{plate}
+\end{document}

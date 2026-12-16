@@ -1,0 +1,20 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.77,.67)},x=1.08cm,y=.49cm]
+    \draw[axis] (-.15,0)--(8.65,0) node[below] {$U/t$};
+    \draw[axis] (0,-.2)--(0,9.43) node[right] {gap in units of $t$};
+    \foreach \v in {0,2,4,6,8}{\draw[tick] (\v,0)--(\v,-.15) node[below] {$\v$};}
+    \foreach \v in {2,4,6,8}{\draw[tick] (0,\v)--(-.074,\v) node[left] {$\v$};}
+    \draw[guide] (3,0)--(3,5);
+    \foreach \h in {1,...,5}{\fill (3,\h) circle(1.7pt);}
+    \draw[lower] plot coordinates {\gfEven};
+    \draw[approx] plot coordinates {\gfOdd};
+    \draw[upper] plot coordinates {\gfCharge};
+    \draw[level] (0,2)--(8,2);
+    \draw[odd,line width=.9pt,densely dotted] plot coordinates {\gfTriplet};
+    \foreach \h/\k/\c/\l in {8.944/9.3/odd/{even singlet},8.472/8/odd/{odd singlet},6.944/6.56/even/charged,2/2.5/axisink/KS,.472/1/odd/triplet}{
+      \draw[\c,thin] (8,\h)--(8.53,\k) node[right] {\l};}
+  \end{scope}
+\end{plate}
+\end{document}

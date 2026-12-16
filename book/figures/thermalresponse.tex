@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.1,.68)},x=1.26cm,y=6.85cm]
+    \draw[axis] (0,0)--(9.52,0) node[above] {$\beta R$};
+    \draw[axis] (0,0)--(0,.68);
+    \draw[guide] (0,.36) node[left] {$0.36$}--(9,.36);
+    \draw[lower] plot coordinates \thermalCharge;
+    \draw[upper] plot coordinates \thermalBias;
+    \node[odd] at (4,.055) {charge};
+    \node[even] at (5,.495) {bias};
+    \node[odd] at (6.85,.108) {$2\beta R\,\mathrm e^{-\beta R}$};
+    \draw[odd,->] (6.5,.082)--(6.11,.034);
+    \foreach \y in {.2,.6} \draw[tick] (0,\y)--(-.06,\y) node[left] {$\y$};
+    \foreach \x in {0,2,4,6,8} \draw[tick] (\x,0)--(\x,-.011) node[below] {$\x$};
+  \end{scope}
+\end{plate}
+\end{document}

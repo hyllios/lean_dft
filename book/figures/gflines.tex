@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \y/\u/\r/\w in {3.79/0/2/1,2.23/3/2.5/.9,.67/{4\sqrt3}/4/.75}{
+    \begin{scope}[shift={(7.4,\y)},x=.96cm,y=1cm]
+      \draw[axis] (-5.53,0)--(5.72,0);
+      \node[left] at (-5.65,.3) {$U/t=\u$};
+      \foreach \x in {-5,...,5}{\draw[tick] (\x,.05)--(\x,-.06);}
+      \foreach \e/\col in {1/odd,-1/even}{
+        \foreach \d in {1,-1}{
+          \pgfmathsetmacro{\h}{.5-\e*\d*(\w-.5)}
+          \ifdim\h pt>0pt
+            \draw[\col,line width=1pt] (\e+\d*\r,0)--(\e+\d*\r,\h);
+            \fill[\col] (\e+\d*\r,\h) circle(1.9pt);
+          \fi}}
+    \end{scope}}
+  \node[odd] at (4.45,5.14) {bonding};
+  \node[even] at (9.94,5.14) {antibonding};
+  \foreach \v in {-5,-3,-1,0,1,3,5}{\node[below] at (7.4+.96*\v,.63) {$\v$};}
+  \node[above] at (12.74,.7) {$\zeta/t$};
+\end{plate}
+\end{document}

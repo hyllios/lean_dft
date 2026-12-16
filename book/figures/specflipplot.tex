@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \i/\conf/\amp/\exc in {0/12/0/{-4},1/13/2/0,2/14/1/0,3/23/4/0,4/24/2/0,5/34/0/1}{
+    \pgfmathsetmacro{\xx}{2.42+1.97*\i}
+    \ifnum\amp=0 \def\col{even}\else\def\col{odd}\fi
+    \node[circle,draw=\col,fill=\col!5,minimum size=8mm] (s\i) at (\xx,3.32) {$\conf$};
+    \node[\col] at (\xx,1.99) {$\amp$};
+    \node[\col] at (\xx,.72) {$\exc$};
+  }
+  \node[right] at (0,1.99) {$5\psi$};
+  \node[right] at (0,.72) {$5B\psi$};
+  \draw[guide] (1.75,1.35)--(12.96,1.35);
+  \draw[upper,<->] (s0.north)..controls +(0,1.56) and +(0,1.56).. (s5.north)
+      node[midway,fill=white] {exchange and change sign};
+  \node[odd] at (7.35,4.14) {fixed};
+\end{plate}
+\end{document}

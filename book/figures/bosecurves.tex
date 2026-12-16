@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.62,.76)},x=1.64cm,y=1.49cm]
+    \draw[axis] (0,0)--(3.5,0) node[above] {$x$};
+    \draw[axis] (0,0)--(0,3.03) node[right] {$d$};
+    \draw[guide] (1,0)--(1,2.63);
+    \draw[lower] plot coordinates \boseThermal;
+    \draw[upper] plot coordinates \boseSqueezed;
+    \node[even] at (2,1.99) {squeezed};
+    \draw[odd,<-] (.52,1.54)--(1.57,1.17) node[right] {thermal};
+    \foreach \x in {0,1,2,3} \draw[tick] (\x,0)--(\x,-.057) node[below] {$\x$};
+    \node[left] at (0,1) {$1$};
+  \end{scope}
+  \begin{scope}[shift={(7.48,.76)},x=2.06cm,y=1.73cm]
+    \draw[axis] (0,0)--(2.72,0) node[above] {$d$};
+    \draw[axis] (0,0)--(0,2.64) node[right] {$x$};
+    \draw[guide] (0,1) node[left] {$1$}--(2.53,1);
+    \draw[upper] plot coordinates \boseSqueezeFit;
+    \draw[lower] plot coordinates \boseIdealFit;
+    \node[even] at (1.65,1.44) {$\Delta=-I$};
+    \node[odd] at (1.78,.74) {$\beta=1$};
+    \foreach \x in {0,1,2} \draw[tick] (\x,0)--(\x,-.048) node[below] {$\x$};
+  \end{scope}
+\end{plate}
+\end{document}

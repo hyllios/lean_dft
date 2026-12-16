@@ -1,0 +1,1270 @@
+\parttitle{19}{Superconducting density functional theory}{Reproducing the charge and the pair amplitudes}
+Here are the results of an experiment on two sites, where we have
+measured the mean number of electrons and the amplitude for
+removing a pair on each site,
+\begin{equation}\label{sctable}
+ \begin{array}{c|cc}
+     & A&B\\ \hline
+ n_i=\av{n_{i\uparrow}+n_{i\downarrow}}&4/3&5/3\\
+ k_i=\av{c_{i\downarrow}c_{i\uparrow}}&7/15&11/30
+ \end{array}
+\end{equation}
+We also remove one electron from each site, and all four
+amplitudes $\av{c_{A\sigma}c_{B\tau}}$ vanish.
+
+We ask a colleague to reproduce the measurements with
+noninteracting electrons, and we even allow a pair potential
+between any two spin orbitals. Our colleague can change the
+hopping, mix the spins and choose complex fields, with
+just one condition, namely that the ground state should be nondegenerate.
+
+The answer comes back that this is impossible. We check the
+experimental record and realize that we had never actually
+measured the four intersite amplitudes, since somebody had filled
+in the empty boxes with zeros. We cross out the zeros and
+send back the table, and this time our colleague finds a solution,
+even with a prescribed positive hopping and a single common
+pair potential on the two sites.
+
+We will work out both answers. The distinction between
+\emph{unmeasured} and \emph{measured to be zero} will be
+important throughout this chapter.
+
+\leaf{scvariables}{The density of a superconductor}
+The usual density tells us the mean charge at each site,
+and to describe pair formation Oliveira, Gross and Kohn
+\citetext{ogk} introduced an additional density. In a finite
+basis of spin orbitals we write it as
+\[
+             \alpha_{ij}=\av{c_i c_j}.
+\]
+It is the anomalous density called $\chi$ in Chapter~18,
+and we use $\alpha$ to leave $\chi$ free for the susceptibility.
+It is complex and antisymmetric, $\alpha^t=-\alpha$,\lean{pairingMatrix_transpose}
+so the order of the indices matters. In particular
+$\alpha_{i\downarrow,i\uparrow}=k_i$.
+
+On a lattice an external potential and an external pair
+source contribute
+\begin{equation}\label{scfields}
+    V=\sum_x v_x\hat n_x+
+      \sum_{i<j}\big(z_{ij}c_i c_j+
+                           \bar z_{ij}c_j^\dagger c_i^\dagger\big)
+\end{equation}
+to the Hamiltonian. Here $x$ labels sites and $i,j$ include
+spin, while the chemical potential is included in $v$. The mean
+of $V$ is $\sum_x v_x n_x+2\operatorname{Re}\sum_{i<j}z_{ij}\alpha_{ij}$.
+Both the real and imaginary parts of the anomalous density
+are therefore ordinary measurements of Hermitian operators.
+In the convention of Chapter~18 the coefficient multiplying
+the annihilator was $-\bar c$, and here we call it $z_{ij}$.
+
+For hopping $T$ and interaction $W$ the finite-temperature
+constrained search of Chapter~16 reads
+\[
+ \mathcal F_\beta[n,\alpha]=
+   \min_{\rho\mapsto(n,\alpha)}
+       \left\{\operatorname{Tr}\rho(T+W)+
+                         \beta^{-1}\operatorname{Tr}\rho\log\rho\right\}.
+\]
+The trial states are positive matrices of trace one on Fock
+space, and we minimize $\mathcal F_\beta+\av V$ over attainable
+measurements. At zero temperature we drop the entropy term.
+We use explicit sources in this chapter, so we need no assumption
+of spontaneous symmetry breaking on two sites.
+
+\topic{A second search}
+If we set $W=0$ we obtain the auxiliary search. The difference
+between the two functionals contains the interaction and the
+change in kinetic and entropic contributions. Wherever the
+two functionals are differentiable the slopes of this
+difference give the corrections to the two external fields,
+with the factors of two fixed by Eq.~\eqref{scfields}.
+We can equally well ask for a supporting field as in Chapter~8.
+
+There are two distinct existence problems. The first is whether a state with
+these measurements can minimize the auxiliary energy in the
+presence of suitable fields, and the second is whether we can then obtain it as the
+unique ground state of a quadratic Hamiltonian. At zero
+temperature an ensemble can make the first answer affirmative
+even when the second answer is negative. The representability
+problem of Ref.~\citetext{scObstruction} concerns the
+restrictions imposed by the quasiparticle vacuum.
+
+\leaf{scdouble}{Doubling the number of orbitals}
+Consider a single site and the Hamiltonian
+\[
+     H=v(\hat n-1)-h(P+P^\dagger),\qquad h>0 .
+\]
+In the even basis $\ket0,\ket{\uparrow\downarrow}$ its
+matrix is
+\[
+           \begin{pmatrix}-v&-h\\-h&v\end{pmatrix}.
+\]
+The two odd states have energy zero, while the lower even state
+has energy $-E$ with $E=\sqrt{v^2+h^2}$. We choose its amplitudes
+$u,w$ real and positive, and the occupation of one spin and the
+pair amplitude are
+\[
+   p=w^2=\frac12\left(1-\frac vE\right),\qquad
+   k=uw=\frac h{2E}.
+\]
+The state has an indefinite number of particles and yet
+two very simple operators annihilate it,
+\[
+   b_\uparrow=u c_\uparrow-w c_\downarrow^\dagger,\qquad
+   b_\downarrow=u c_\downarrow+w c_\uparrow^\dagger .
+\]
+For example, the two terms in $b_\uparrow$ produce the
+same one-electron vector with coefficients $uw$ and $-wu$.
+The opposite sign in the other operator comes from moving
+$c_\downarrow$ past $c_\uparrow^\dagger$.
+
+\worked{The excitation energy}
+Expand $b_\uparrow^\dagger b_\uparrow+
+b_\downarrow^\dagger b_\downarrow$ in the original fields.
+\answer The number coefficient is $u^2-w^2=v/E$, the
+pair coefficient is $-2uw=-h/E$ and the constant is $2w^2$.
+Consequently
+\[
+         H=-E+E(b_\uparrow^\dagger b_\uparrow+
+                         b_\downarrow^\dagger b_\downarrow).
+\]
+Adding one quasiparticle costs the energy $E$, and adding two costs
+$2E$, so the even-sector level spacing is twice the first
+excitation energy on the full Fock space.
+
+\topic{The generalized one-body matrix}
+With $M$ spin orbitals, we collect the fields into a column of
+length $2M$,
+\[
+       d=(c_1,\ldots,c_M,c_1^\dagger,\ldots,c_M^\dagger)^t .
+\]
+This is the Nambu representation. The second half of the
+list contains the adjoints of the first, so we have introduced
+no new physical orbitals. For this calculation we put the
+creation index first in $\gamma_{ij}=\av{c_i^\dagger c_j}$,
+which transposes the normal matrix used in Chapter~3.
+The doubled matrix has entries $G_{ij}=\av{d_i^\dagger d_j}$,
+so\lean{generalizedRDM_blocks}
+\begin{equation}\label{scmatrix}
+       G=\begin{pmatrix}
+         \gamma&\alpha^\dagger\\ \alpha&I-\gamma^t
+         \end{pmatrix}.
+\end{equation}
+In the last block we used $c_i c_j^\dagger=\delta_{ij}-
+c_j^\dagger c_i$. The trace is always $M$, irrespective of
+the mean number of electrons. If $\bar i$ labels the partner
+of $i$ in the other half, then
+\[
+                  G_{ij}+G_{\bar j\bar i}=\delta_{ij}.
+\]
+We call this the particle--hole constraint.
+
+For any column $x$ we form $b=\sum_i x_i d_i$, and
+then $x^\dagger Gx=\av{b^\dagger b}\ge0$.\lean{generalizedRDM_posSemidef}
+The anticommutator $\{b,b^\dagger\}=\|x\|^2 I$ also gives
+$x^\dagger(I-G)x=\av{bb^\dagger}\ge0$.\lean{one_sub_generalizedRDM_posSemidef}
+Hence every physical state satisfies $0\le G\le I$.
+
+\topic{The allowed region on a single site}
+In the spin-symmetric case, positivity of the block on
+$c_\uparrow,c_\downarrow^\dagger$ implies
+\[
+       |k|^2\le p(1-p),\qquad
+       (p-\tfrac12)^2+|k|^2\le\tfrac14 .
+\]
+For real $k$ this describes a disk, and our isolated site at
+zero temperature lies on its circumference since
+$u^2+w^2=1$. Both sets of numbers in Eq.~\eqref{sctable}
+lie slightly inside. However, a site coupled to another one is an
+open subsystem, so we cannot exclude a pure state of the
+combined system on this evidence.
+
+\fig{scdisk}{The two measurements in Eq.~\eqref{sctable}
+almost touch the circle, and the right panel magnifies the
+difference at fixed $p$. We plot the allowed squared amplitude
+and the measured squared amplitude in units of $1/900$, and
+both differences are four units.}
+\leaf{scbog}{Matrices that describe quasiparticle vacua}
+A quadratic Hamiltonian is a constant plus products of two
+fields, and a commutator with one field gives a linear combination
+of fields. Indeed
+\[
+             [ab,c]=a\{b,c\}-\{a,c\}b
+\]
+for three fermion fields, and the anticommutators are
+numbers. This observation reduces the excitation problem
+to a matrix of dimension $2M$.
+
+For example, we write the Hamiltonian as
+\[
+ H=\sum_{ij}h_{ij}c_i^\dagger c_j+
+   \tfrac12\sum_{ij}\left(\Delta_{ij}c_i^\dagger c_j^\dagger+
+                       \bar\Delta_{ij} c_j c_i\right)
+\]
+with $h=h^\dagger$ and $\Delta^t=-\Delta$, where we have put
+the pair coefficient on the creation term. Using the commutator we find
+\begin{equation}\label{scbdg}
+ [d,H]=\mathcal H d,\qquad
+ \mathcal H=\begin{pmatrix}
+                h&\Delta\\ -\bar\Delta&-\bar h
+             \end{pmatrix}.
+\end{equation}
+The factor $1/2$ disappears because both orders of the
+creation indices give the same contribution. If
+$\mathcal H(u,v)^t=E(u,v)^t$, the operator
+$b=\sum_i(\bar u_i c_i+\bar v_i c_i^\dagger)$ satisfies
+$[b,H]=Eb$. These are the Bogoliubov--de Gennes equations.
+The vector $(\bar v,\bar u)^t$ has eigenvalue $-E$
+and gives $b^\dagger$, so each pair of signs describes a single
+quasiparticle.
+
+\topic{Empty and filled modes}
+A Bogoliubov vacuum is a normalized state annihilated by
+$M$ canonical quasiparticle annihilators. In their basis
+the doubled density is $\operatorname{diag}(0,I_M)$. In
+fact the first block vanishes because each annihilator annihilates
+the state, and the lower block follows by anticommutation.
+For $d'=Ud$ the matrix transforms as
+$G'=\bar U G U^t$. Since $U$ is unitary we conclude\lean{vacuumProjector}
+\begin{equation}\label{scproject}
+                           G^2=G .
+\end{equation}
+
+This applies to every quadratic Hamiltonian with a
+nondegenerate ground state. A field satisfying $[b,H]=Eb$
+with $E>0$ would lower the ground energy if it acted
+nontrivially on the ground vector, and hence it annihilates it.
+At $E=0$ it would have to remain in the ground space,
+but a single field reverses parity and a simple ground
+vector has definite parity, which again forces annihilation.
+The canonical anticommutators and the adjoint partners
+then give a full set of vacuum modes.\lean{quadVacuum}
+The simplicity assumption refers to the full Fock space.
+
+\topic{Constructing a Hamiltonian from a projector}
+Conversely let a Hermitian $G$ satisfy the particle--hole
+constraint and Eq.~\eqref{scproject}. Since $\operatorname{Tr}G=M$
+there are $M$ empty modes. We choose orthonormal columns $x$
+in the null space and form $b=\sum_i x_i d_i$ for each,
+while the adjoints correspond to the filled space by particle--hole
+symmetry. The empty modes have zero anticommutators with one
+another and unit mixed anticommutators with their own adjoints.
+
+We take $H=\sum_i b_i^\dagger b_i$ and count its ground vectors.
+Each empty-mode constraint cuts the dimension
+in half.\lean{empty_modes} To see this, on the subspace
+where the preceding modes are empty, $b_i^\dagger$ maps
+the empty half isometrically onto the occupied half and
+$b_i$ maps it back. Starting with dimension $2^M$ we end
+with one, and the generalized density is the prescribed $G$.
+This proves sufficiency when all quadratic coefficients are
+free.\lean{nambuProjector} The construction can choose a
+different hopping from the one in our experiment.
+
+\leaf{scthermal}{A useful inverse at positive temperature}
+At positive temperature every Gibbs state in finite dimension
+is positive definite, so the expectation of a nonzero positive
+operator is strictly positive. If we apply this to
+$b^\dagger b$ and $bb^\dagger$ for every nonzero linear
+combination of fields, the bounds become
+\[
+                          0<G<I.
+\]
+Together with Hermiticity and particle--hole compatibility
+these strict bounds are also sufficient for a quadratic
+thermal fit with unrestricted fields.\lean{nambuThermal}
+This is the natural inverse problem if the full normal
+matrix is a basic variable~\citetext{scRDM}.
+
+For each orthonormal eigenvector $x_i$ of $G$ we form
+$b_i=\sum_j(x_i)_j d_j$, denote the occupation by $p_i$
+and invert the Fermi function,
+\[
+      e_i=\frac1\beta\log\frac{1-p_i}{p_i},\qquad
+      H=\frac12\sum_{i=1}^{2M} e_i b_i^\dagger b_i .
+\]
+The factor $1/2$ compensates for listing both members of
+a particle--hole pair. The resulting Gibbs state has exactly
+the required generalized density.\lean{nambuInverse}
+For example an occupation of $1/4$ requires $\beta e=\log3$,
+and its partner has occupation $3/4$ and energy $-e$.
+
+In superconducting DFT we usually prescribe the hopping and
+know just the site traces of the normal matrix. We cannot
+first fill in arbitrary missing entries, take a logarithm
+and expect to recover the prescribed hopping, so we will need
+both the projector test and the constrained search.
+
+\leaf{screal}{An interacting state with the first set of measurements}
+We now produce all the numbers in Eq.~\eqref{sctable},
+including the four zeros. We take two sites with no hopping,
+a local pair source of strength one and a repulsion between
+electrons on different sites,
+\begin{equation}\label{scK}
+ K=-\frac54\hat n_A-\frac53\hat n_B+\frac{25}{48}\hat n_A\hat n_B
+                 -\sum_{i=A,B}(P_i^\dagger+P_i).
+\end{equation}
+We use the pair source to set the unit of energy. The
+operators $P_i^\dagger$ create the same local pairs as in
+Chapter~18. We denote the four configurations containing only
+empty and doubly occupied sites by $0,A,B,AB$ and try the
+state\lean{scVector}
+\begin{equation}\label{scstate}
+   \ket\Psi=\frac{\ket0+2\ket A+3\ket B+4\ket{AB}}{\sqrt{30}} .
+\end{equation}
+In this basis the matrix of $K+5I$ is
+\[
+    \begin{pmatrix}
+    5&-1&-1&0\\-1&5/2&0&-1\\-1&0&5/3&-1\\0&-1&-1&5/4
+    \end{pmatrix}.
+\]
+It annihilates $w=(1,2,3,4)^t$, so our vector has energy
+$-5$.\lean{scEnergy} The choice of site energies and interaction
+may now look less mysterious, since we chose the vector first.
+The first row fixes the energy, the middle two rows give the
+site potentials and the last row determines the repulsion.
+
+\topic{Checking the other fifteen directions}
+We draw an edge for every $-1$ in the upper triangle of this
+matrix and write the components of a trial vector as $w_i y_i$.
+Each diagonal entry equals the sum of the neighboring
+$w_j$ divided by $w_i$, so the quadratic form becomes
+\[
+                \sum_{\{i,j\}\ {\rm edge}} w_iw_j|y_i-y_j|^2 .
+\]
+The graph is connected, so equality requires all four $y_i$
+to be the same. In the remaining twelve configurations at
+least one site is singly occupied, and its pair source cannot
+act. Each row has at most one off-diagonal entry of
+magnitude one and a diagonal strictly larger than one
+after the shift, so these blocks are strictly positive. This
+proves that the ground state is unique.\lean{scUnique}
+
+\fig{scsquare}{The four configurations coupled by the pair
+sources. The numbers in the circles give the amplitudes
+before normalization. Adding the squares at the right gives
+the probability of a pair on $A$ after division by 30,
+while adding products along the horizontal edges gives its amplitude.}
+
+We read off the charges by counting electrons,\lean{site_densities}
+\[
+     n_A=2\,\frac{2^2+4^2}{30}=\frac43,\qquad
+     n_B=2\,\frac{3^2+4^2}{30}=\frac53.
+\]
+To find the pair amplitudes we first remove a pair. For instance
+$\sqrt{30}\,P_A\ket\Psi=2\ket0+4\ket B$, and the overlap
+with the original state gives the first of
+\[
+     k_A=\frac{1\cdot2+3\cdot4}{30}=\frac7{15},\qquad
+     k_B=\frac{1\cdot3+2\cdot4}{30}=\frac{11}{30}.
+\]
+Removing one electron from each site leaves two singly
+occupied sites, so the overlap vanishes.\lean{anomalous_density}
+Thus the first record, including the four zeros, describes
+a perfectly good interacting ground state.
+\leaf{sczero}{Why even arbitrary hopping cannot help}
+Suppose we know the entire anomalous matrix. We order the modes
+as $A\uparrow,A\downarrow,B\uparrow,B\downarrow$, and in this
+order our measurements give
+\[
+  \alpha=\begin{pmatrix}k_A J&0\\0&k_B J\end{pmatrix},
+  \qquad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+The only information we have about the normal matrix is the
+trace of each diagonal site block, so we must allow \emph{every}
+Hermitian matrix with those traces before concluding that a
+quadratic fit is impossible.
+
+Multiplying out the upper-left and lower-left blocks of
+$G^2=G$, we find that they require
+\begin{equation}\label{scconditions}
+ \gamma-\gamma^2=\alpha^\dagger\alpha,\qquad
+                   \alpha\gamma=\gamma^t\alpha.
+\end{equation}
+The left side of the first equation commutes with $\gamma$,
+and hence $\gamma$ must commute with
+$\operatorname{diag}(|k_A|^2 I_2,|k_B|^2 I_2)$. The intersite
+block of this commutator is the corresponding block of
+$\gamma$ times the difference of the two squared magnitudes.
+Since that difference is nonzero, every normal coherence
+between sites must vanish.
+
+On each site we are left with a Hermitian block $C$. Since both
+$k_i$ are nonzero, the second equation reduces to
+$JC=C^t J$, and writing out the four entries gives
+\[
+ \begin{pmatrix}-\bar b&-d\\a&b\end{pmatrix}
+       =\begin{pmatrix}\bar b&-a\\d&-b\end{pmatrix},
+       \qquad C=\begin{pmatrix}a&b\\\bar b&d\end{pmatrix}.
+\]
+Thus $b=0$ and $a=d$, so allowing spin polarization has
+not helped. The measured trace fixes $C=p_i I_2$,
+where $p_i=n_i/2$. Substituting back shows that the remaining
+necessary and sufficient conditions are\lean{pairCompletion}
+\begin{equation}\label{scdeficits}
+             \delta_i=p_i(1-p_i)-|k_i|^2=0,\qquad i=A,B.
+\end{equation}
+We will call $\delta_i$ the local deficit.
+
+\worked{The size of the discrepancy}
+Use the table at the beginning of the chapter.
+\answer The two subtractions are
+\[
+  \delta_A=\frac29-\frac{49}{225}=\frac1{225},\qquad
+  \delta_B=\frac5{36}-\frac{121}{900}=\frac1{225}.
+\]
+Each is positive,\lean{scDefects} so there is no choice of the
+normal matrix that completes the measurements to a
+projector,\lean{no_completion} and consequently there is no
+Bogoliubov vacuum with these densities.\lean{scNoVacuum}
+
+We have excluded a simple quadratic ground state even with
+unrestricted one-body terms, using two facts about
+the measurements which one might have overlooked, namely that the
+intersite anomalous entries vanish and that the two onsite
+magnitudes are different. If either fact is lost, the
+commutation argument has to be reconsidered.
+
+\leaf{scsmall}{Why first-order perturbation theory misses the effect}
+We multiply the interaction in Eq.~\eqref{scK} by $\lambda$.
+At $\lambda=0$ we have two independent sites, so the ground
+state is a product and its generalized matrix is a projector.
+We ask whether we could have detected the difficulty by doing perturbation
+theory to first order in the interaction.
+
+There is a general reason for caution. Let $G(\lambda)$ be
+a differentiable path with $0\le G(\lambda)\le I$ on both
+sides of zero and $G(0)=Q$ a projector. Put
+\[
+                     D(\lambda)=G(\lambda)-G(\lambda)^2.
+\]
+Every eigenvalue of $D$ is of the form $p(1-p)$ with
+$0\le p\le1$. For any fixed vector $x$, the scalar function
+$x^\dagger D(\lambda)x$ has a minimum of zero at the origin,
+so its derivative there vanishes. Since this holds for every
+$x$, $D'(0)=0$. The product rule gives\lean{projector_tangent}
+\begin{equation}\label{sctangent}
+                  QG'(0)+G'(0)Q=G'(0).
+\end{equation}
+In a basis where $Q=\operatorname{diag}(0,I)$ this sets both
+diagonal blocks of $G'(0)$ to zero. To first order we can
+rotate the empty and filled spaces into each other, but we
+cannot move an occupation away from zero or one at a
+nonzero two-sided velocity.
+
+This argument applies to generalized densities of physical
+states in any finite number of modes,\lean{generalizedRDM_tangent}
+and it makes no assumption about the number of pair channels.
+The two-sided hypothesis matters, since on $\lambda\ge0$ alone
+an occupation $p(\lambda)=\lambda$ can leave zero with
+unit slope. Also, a zero derivative alone says nothing
+about the coefficient of $\lambda^2$.
+
+\topic{A determinant that measures the failure}
+We return to the paired block and denote its four normalized
+real amplitudes by $a,b,c,d$. The measurement on $A$ gives
+\[
+          p_A=b^2+d^2,\qquad 1-p_A=a^2+c^2,\qquad
+          k_A=ab+cd .
+\]
+Thus $\delta_A$ is the product of the squared lengths of
+$(a,c)$ and $(b,d)$ minus the square of their scalar product,
+which is the squared area of their parallelogram. Repeating
+the argument with rows instead of columns gives\lean{defect_eq_det_sq}
+\[
+               \delta_A=\delta_B=(ad-bc)^2 .
+\]
+For our vector $ad-bc=(4-6)/30=-1/15$, so the equality of
+the two small discrepancies has a very simple origin.
+
+\fig{scarea}{The two columns for site $A$, before dividing
+by $\sqrt{30}$, span a parallelogram of area two. The right
+panel follows the normalized deficit in the lowest paired
+eigenvector as we increase the intersite repulsion, and the
+dashed curve is its leading quadratic term.}
+
+To see how the area first appears, we write the eigenvalue
+equations of the paired block,
+\[
+ \begin{aligned}
+   Ea&=-b-c,&(E+5/2)b&=-a-d,\\
+   (E+10/3)c&=-a-d,&
+   (E+35/6-25\lambda/12)d&=-b-c .
+ \end{aligned}
+\]
+We multiply the first and last equations by $d$ and $a$ and
+add, and subtract the middle equations multiplied by $c$ and
+$b$. The right sides cancel, and we obtain\lean{interaction_identity}
+\[
+           (2E+35/6)(ad-bc)=\tfrac{25}{12}\lambda ad .
+\]
+Along a continuous normalized real eigenbranch with
+$a(0)d(0)\ne0$ and $2E(0)+35/6\ne0$, division and passage
+to the limit give\lean{quadratic_onset}
+\begin{equation}\label{scquad}
+ \lim_{\lambda\to0}\frac{\delta_i(\lambda)}{\lambda^2}
+    =\left(\frac{25a(0)d(0)}{12[2E(0)+35/6]}\right)^2>0 .
+\end{equation}
+For the product ground state both empty and doubly occupied
+components on each site are nonzero, and its energy is
+$-35/12-\sqrt{1+(5/4)^2}-\sqrt{1+(5/3)^2}$, so the
+denominator is nonzero as well. This time we know the
+leading term, including its sign.
+
+\leaf{scensemble}{How degeneracy changes the answer}
+We now ask whether we can reproduce the original table and all four zeros by
+mixing degenerate ground states. Let us first find a rather
+different state that gives all the same measurements. In
+the full sixteen-dimensional space we put
+\[
+  \ket z=24\ket0+26\ket A+44\ket B+66\ket{AB},\qquad
+  \sigma=\frac{I+\ket z\bra z}{7560}.
+\]
+The four squares add up to $7544$ and the identity supplies
+the other $16$. Each spin orbital occurs in eight of the
+sixteen configurations, and a pair annihilator has trace zero.
+Consequently
+\[
+ \begin{aligned}
+ n_A&=\frac{16+2(26^2+66^2)}{7560},&
+ k_A&=\frac{24\cdot26+44\cdot66}{7560},\\
+ n_B&=\frac{16+2(44^2+66^2)}{7560},&
+ k_B&=\frac{24\cdot44+26\cdot66}{7560}.
+ \end{aligned}
+\]
+These are just the entries of Eq.~\eqref{sctable}, and the
+four intersite amplitudes still vanish, so we have found a
+strictly positive density matrix for the same data.\lean{full_rank_witness}
+
+We added some weight to all sixteen
+states for the following reason. We can now extend any segment of attainable
+measurements slightly beyond our target. Indeed, for any
+density matrix $\tau$, the matrix
+$\sigma+\epsilon(\sigma-\tau)$ has trace one and stays
+positive for sufficiently small $\epsilon>0$. The target
+is therefore in the relative interior of the allowed set, and the
+supporting-field argument of Chapter~8 applies.
+
+For \emph{any} fixed Hermitian hopping there are potentials of
+the form~\eqref{scfields} such that a ground ensemble of
+$T+V$ gives the prescribed data.\lean{scEnsemble} We do
+not claim that $\sigma$ itself minimizes the hopping energy,
+since it served only to locate the data in the interior.
+
+\worked{The degeneracy at zero hopping}
+Set $T=0$ and find how many ground vectors a fit must have.
+\answer The energy is now a linear combination of the
+measurements, so if a matching state attains the lowest energy,
+$\sigma$ does too. Since $\sigma$ has full rank, every vector
+is a ground vector and the Hamiltonian is scalar.\lean{zero_hopping_scalar}
+The zero Hamiltonian is one solution, but such a solution gives
+us very little information about excitations.
+
+\topic{The same hopping in both systems}
+One could suspect that our difficulty is caused by disconnecting
+the two sites, so we add
+\[
+ T_t=-t\sum_\sigma
+   (c_{A\sigma}^\dagger c_{B\sigma}+c_{B\sigma}^\dagger c_{A\sigma})
+\]
+to the interacting Hamiltonian. This changes the measurements,
+and it is no longer legitimate to put the intersite entries equal
+to zero. Yet we can prove that the obstruction persists without recalculating
+a single entry.
+
+The interacting ground projector $\rho_t$ varies continuously
+near the simple ground level at $t=0$. The set of compatible
+generalized projectors is compact, and its image under the
+measurement map is therefore compact too. A point outside
+that image has a strictly positive distance from it, so for
+all sufficiently small $|t|$ the new data remain outside.
+At the same time $\sigma+\rho_t-\rho_0$ stays positive
+definite and has exactly the new data.\lean{hopping_stability}
+Thus a ground ensemble exists at this very hopping, but
+every quadratic Hamiltonian representing the data at zero
+temperature must have a degenerate ground level.\lean{degenerate_reference}
+
+\leaf{scfit}{Fitting the same data at every temperature}
+Now we keep all the original measurements fixed and allow
+a positive temperature in the reference. The same interior
+argument, this time with entropy in the search, gives a
+thermal fit at every $\beta>0$ with any prescribed
+hopping.\lean{scThermal} Two fits at the same hopping and
+temperature have identical expectations of their difference,
+so thermal uniqueness fixes the Hamiltonian up to a scalar.\lean{scReference}
+The interacting target itself can be a zero-temperature
+measurement, since what matters for this conclusion is the
+existence of a full-rank state with its data.
+
+At zero hopping the temperature dependence can be given
+in one line. We find the fields $V_1$ at $\beta=1$ and put
+\[
+                  V_\beta=V_1/\beta.
+\]
+The Gibbs matrix then stays exactly constant.\lean{thermal_cooling}
+The fields go to zero, but their products with $\beta$
+remain finite, which is the same mechanism we found on the
+square in Chapter~16.
+
+\worked{Cooling a fixed reference instead}
+At zero hopping suppose a fixed $V$ gives measurements
+approaching the table and all four zeros, and show that this is impossible.
+\answer The mean energy lies within $\log(16)/\beta$ of
+the ground energy. Since this energy is fixed by the data,
+$\sigma$ must be a ground state in the limit. The resulting
+scalar Hamiltonian has Gibbs state $I/16$ at every temperature,
+with zero pair amplitudes, which is a contradiction.\lean{no_fixed_cooling}
+
+\topic{The gap that has to close}
+Suppose a fitted quadratic Hamiltonian has a simple lowest
+level with spacing $g$ to the next one, so that its Gibbs probability
+outside the ground line is at most $15\exp(-\beta g)$.
+Every measured expectation then differs from the ground
+expectation by at most this probability times twice the
+operator norm. Our fixed data have a positive distance
+from all vacuum data, so the probability outside the ground
+line must exceed a fixed positive lower bound, and
+taking the logarithm gives\lean{scGap}
+\[
+                         g\le C/\beta .
+\]
+The constant depends on the data, and the conclusion applies
+also at fixed nonzero hopping. This is a spacing of the
+\emph{auxiliary} Fock Hamiltonian, and it does not measure the
+energy needed to break a pair in the interacting sample.
+\leaf{sclow}{The levels that remain after cooling}
+We keep the original table with all four zeros and now prescribe
+a hopping $-t$ with $t>0$ in the reference, while keeping
+the target data of the disconnected interacting sites. This
+differs from the small-hopping experiment in which we changed
+the target as well.
+
+At zero temperature the constrained search minimizes the
+hopping energy, and a positive normal coherence between the two
+sites lowers that energy. We might therefore try
+\[
+  \gamma(q)=\begin{pmatrix}
+           (2/3)I_2&q I_2\\q I_2&(5/6)I_2
+          \end{pmatrix},\qquad \av{T_t}=-4tq.
+\]
+We now determine how far we can increase $q$ before violating the Pauli bounds.
+
+\topic{A calculation with the deficit matrix}
+We set $s=\sqrt{26}$ and let $U$ denote the four by four
+site exchange matrix with identity spin blocks off the
+diagonal. To avoid a sign ambiguity we define explicitly
+\[
+ R=\begin{pmatrix}0&J\\-J&0\end{pmatrix},\qquad
+ S=\begin{pmatrix}5U&R\\R&5U\end{pmatrix}.
+\]
+We have $R^2=U^2=I$ and $RU=-UR$, and thus $S^2=26I$.
+Inserting $\gamma(q)$ and the measured $\alpha$ in
+Eq.~\eqref{scmatrix} gives
+\[
+             G-G^2=(1/225-q^2)I-qS/10 .
+\]
+For instance the diagonal normal block has lost $q^2$
+from each deficit and the intersite normal entry is
+$q(1-2/3-5/6)=-q/2$. The smallest eigenvalue of $G-G^2$
+vanishes at the positive root
+\begin{equation}\label{scq}
+                   q^2+\frac{\sqrt{26}}{10}q=\frac1{225}.
+\end{equation}
+This gives $q\simeq0.008572$, a small coherence that nevertheless
+changes the rank of the limiting state.
+
+\topic{Checking the guess against arbitrary spin coherences}
+Let $G$ denote the candidate at this root, and write $G+Y$ for
+any other physical matrix with the same data. The matrix
+$Y$ is block diagonal in particle and hole indices because
+the entire anomalous matrix is fixed. The matrix $W=26I+sS$
+is positive semidefinite and $W(G-G^2)=0$. We expand the
+deficit of $G+Y$ and take its trace against $W$,
+\[
+ \operatorname{Tr}[(W-WG-GW)Y]
+   =\operatorname{Tr}\big[W\big(G+Y-(G+Y)^2+Y^2\big)\big]\ge0 .
+\]
+Only the normal blocks on the left matter, and their onsite
+scalar terms drop out since each change of site trace
+is zero. The remaining term is a positive multiple of
+the change of hopping energy. Equality implies $YW=0$
+from the $Y^2$ term. Its off-diagonal blocks contain the
+two diagonal blocks of $Y$ multiplied by the invertible $R$,
+so $Y=0$. The proposed minimum $-4tq$ is therefore sharp.\lean{scMinimum}
+The entropy-selected state of Chapter~16 has precisely this
+generalized matrix.\lean{selected_matrix}
+
+\topic{From occupations to probabilities}
+The deficit has four zero eigenvalues and four equal to
+$sq/5$. Particle--hole symmetry therefore gives the
+occupations
+\[
+   0,\ \ell,\ 1-\ell,\ 1\quad\text{each twice},\qquad
+       \ell=\frac{1-\sqrt{1-4sq/5}}2\simeq0.008820 .
+\]
+Two independent quasiparticle modes retain fractional
+occupations. At positive temperature the Gibbs probabilities
+of quadratic modes multiply, and passing to the limit leaves
+four nonzero probabilities,\lean{rank_four}
+\[
+            (1-\ell)^2,\quad \ell(1-\ell),\quad
+            \ell(1-\ell),\quad\ell^2 .
+\]
+For a Gibbs state $\beta(E_j-E_0)=\log(w_0/w_j)$ with
+$w_j$ the probability of level $j$, and thus the three lowest
+excitation energies in units of temperature tend to\lean{scExcitations}
+\[
+           L,\quad L,\quad 2L,\qquad
+           L=\log\frac{1-\ell}{\ell}\simeq4.722.
+\]
+All higher excitations diverge in these units, while the small
+weight $\ell^2$ still belongs to a level whose absolute
+spacing goes to zero.
+
+\leaf{sclocaldata}{Erasing the four zeros}
+We now return to the second version of the experiment
+and keep only the data in Eq.~\eqref{sctable}. For the moment
+we also require the local normal blocks to be spin scalars
+$pI_2,qI_2$, where now $p=n_A/2$ and $q=n_B/2$,
+and call the onsite pair amplitudes $a,b$. We want to see what has changed
+in the projector equation.
+
+We look at its diagonal entries. For each orbital $i$ we have
+\[
+             \gamma_{ii}=\sum_j|\gamma_{ji}|^2+
+                                 \sum_j|\alpha_{ji}|^2 .
+\]
+On site $A$ the local entries already account for $p^2+|a|^2$.
+If we sum the two remaining equations over spin and call $C$ and $B$
+the normal and anomalous intersite blocks, we obtain
+\[
+        2\delta_A=\sum_{\sigma\tau}
+                          (|C_{\sigma\tau}|^2+|B_{\sigma\tau}|^2).
+\]
+The sum on site $B$ counts exactly the same entries by
+Hermiticity and antisymmetry, and hence $\delta_A=\delta_B\ge0$.
+Both deficits in our example are equal. We had interpreted
+them as evidence against representability, but with the new
+measurements they tell us exactly how much coherence is
+needed between sites.
+
+\topic{Constructing the missing entries}
+We can make $a,b$ real by independent phase rotations
+and undo them at the end. We try a real spin-preserving
+intersite coherence $x$ and a singlet pair amplitude $y$,
+\[
+   \gamma=\begin{pmatrix}pI&xI\\xI&qI\end{pmatrix},\qquad
+   \alpha=\begin{pmatrix}aJ&yJ\\yJ&bJ\end{pmatrix}.
+\]
+Equation~\eqref{scconditions} now requires
+\begin{equation}\label{scxy}
+ \begin{pmatrix}p+q-1&a+b\\b-a&p-q\end{pmatrix}
+     \binom xy=0,\qquad x^2+y^2=\delta_A .
+\end{equation}
+The determinant is $\delta_B-\delta_A$. When the deficits
+agree, we take a nonzero null vector and adjust its length.
+If both rows vanish any direction works, and if the deficit
+vanishes we choose the zero vector. This proves that equality
+and nonnegativity are sufficient as well as necessary.\lean{localCompletion}
+
+\worked{The missing intersite pair}
+Find a completion of the table.
+\answer The first row is $x/2+5y/6=0$ and the second
+is $-x/10-y/6=0$. The required radius is $1/15$, so we choose
+\[
+                  (x,y)=\frac{(5,-3)}{15\sqrt{34}} .
+\]
+The completed matrix is the generalized density of a
+vacuum,\lean{localRecovery} and it predicts a nonzero intersite
+pair amplitude where the first record prescribed zero.
+
+\fig{sccomplete}{The missing normal and anomalous entries
+lie on a circle, and the two linear conditions select the same
+diameter. The positive hopping strength in our construction
+selects the point with $x>0$. On the right the shaded triangle
+and the entire diagonal give the allowed charge radii when
+the local spin is free.}
+
+\topic{Choosing the hopping too}
+We can construct a Hamiltonian for this very completion
+with hopping $-t$ for any $t>0$. We put $c=1/(15\sqrt{34})$,
+use the pair source $z(P_i+P_i^\dagger)$ on each site
+with the same real $z$ and choose
+\[
+     (v_A,v_B,z)=-\frac{ct}{17}(2895,7230,7800).
+\]
+These numbers give a simple ground state with the prescribed
+completion.\lean{onsiteParent} In particular, a pair amplitude
+between the sites can be induced by strictly onsite pair
+potentials.
+
+There is a way of checking the slightly odd integers. A
+projector fixes the occupied space but leaves us free to
+choose energies in each space. We start with $I-2G$ and give
+the two sites the weight matrix
+\[
+           t\begin{pmatrix}495c&9/17\\9/17&630c\end{pmatrix}
+\]
+repeated on both spins and both halves. It is positive
+definite, since subtracting $9t/17$ times the matrix of ones
+leaves two strictly positive diagonal entries. Direct
+multiplication shows that the weight commutes with $G$,
+so multiplication by this weight preserves the signs of the
+energies. In the product the intersite pair coefficient
+cancels, the normal intersite entry becomes $-t$ and
+the remaining entries give the three fields above.
+All matrices in this check are real.
+
+\leaf{scspinfree}{If the spin was never measured}
+Up to now we have imposed zero spin on each site in the
+onsite construction. When we measure only charge and pair
+amplitudes we can allow the reference to polarize, and we define
+the radii
+\[
+ r_A=\sqrt{(p-1/2)^2+|a|^2},\qquad
+ r_B=\sqrt{(q-1/2)^2+|b|^2}.
+\]
+Since $\delta_i=1/4-r_i^2$, the spin-scalar result is the
+diagonal $r_A=r_B\le1/2$. With free spin and unrestricted
+quadratic fields the exact condition becomes\lean{site_vacuum}
+\begin{equation}\label{scradii}
+     r_A=r_B\le\tfrac12
+       \qquad\text{or}\qquad r_A+r_B\le\tfrac12 .
+\end{equation}
+
+We now explain the origin of the extra triangle. Let $u_i$ denote
+half the splitting of the eigenvalues of the local normal
+spin block. In a local spin basis that diagonalizes it,
+the normal occupations are $p_i\pm u_i$, while the onsite singlet
+amplitude changes at most by a phase. The four eigenvalues
+of the local Nambu block are $1/2\pm r_i\pm u_i$, with all
+sign combinations. Thus $r_i+u_i\le1/2$.
+
+Now we group the rows by site and call the two local Nambu
+blocks $R_A,R_B$ and the block between them $C$. The
+projector identity gives
+\[
+          R_A-R_A^2=CC^\dagger,\qquad
+          R_B-R_B^2=C^\dagger C .
+\]
+Their spectra agree. On either site these eigenvalues
+are $1/4-(r_i+u_i)^2$ and $1/4-(r_i-u_i)^2$, each twice,
+so we know the sum and the absolute difference of $r_i$
+and $u_i$, but we cannot tell which is the spin radius and which
+is the charge radius. Either the charge radii agree or
+the charge radius at each site equals the spin radius of
+its neighbor, and the second choice gives the triangle.
+
+For a construction in the triangle we put
+$w=1/2+r_A+r_B$ and $v=1/2+r_A-r_B$. We give the up spins
+occupations $w,w$ and an intersite pair amplitude
+$\sqrt{w(1-w)}$, and the down spins occupations $v,1-v$
+and normal coherence $\sqrt{v(1-v)}$. The first two modes
+form an empty--pair superposition and the other two hold
+one electron in a single orbital, and these choices give the
+two desired radii along the charge axis. Local rotations
+of the empty and doubly occupied states turn the charge
+vectors to the required directions, and such rotations are
+generated by onsite pair terms and the number operator.
+
+\topic{An unexpected consequence of parity}
+Take any pure state of two spinful sites with definite
+fermion parity. On a given site the two singly occupied
+states contribute neither to $n_i-1$ nor to $k_i$,
+so only the local even sector matters.
+
+For even total parity, we collect the amplitudes of the four
+even--even configurations in a two by two matrix $C$.
+The two local even blocks have the same trace $m$ and
+determinant $|\det C|^2$, so both squared radii are
+$m^2/4-|\det C|^2$. For odd total parity exactly one site
+is locally even, and the radius at each site is bounded by
+half the probability that it is the even one, so their sum
+cannot exceed $1/2$.
+
+Either way we meet Eq.~\eqref{scradii}, and every such pure
+state admits an unrestricted vacuum with the same onsite
+measurements.\lean{parity_vacuum} This includes every simple
+ground state of a parity-preserving Hamiltonian on these
+two sites.\lean{simple_vacuum} We have not kept the hopping
+fixed in this argument, so let us see what happens if we insist
+on doing so.
+\leaf{scstagger}{A pair field that changes sign between sites}
+We keep the hopping $T=T_1$, let $Z_i=\hat n_i-1$ and
+introduce a staggered pair operator
+\[
+             D=P_A+P_A^\dagger-P_B-P_B^\dagger .
+\]
+Our second interacting Hamiltonian is $T+3Z_AZ_B-2D$,
+and its unique ground state has energy $-5$ and is\lean{scBenchmark}
+\[
+      \frac{\ket0+2\ket A-2\ket B-\ket{AB}}{\sqrt{10}} .
+\]
+By the same counting as before we obtain
+\[
+            n_A=n_B=1,\qquad k_A=-k_B=\frac25.
+\]
+We prescribe only these onsite measurements and allow
+spin-independent local potentials and arbitrary complex
+onsite pair sources, while the hopping is the same in both systems.
+
+\topic{A family of interacting targets}
+We can vary the strength of the source and still solve the
+problem exactly. For $d>1$ take
+\begin{equation}\label{scstaggered}
+ H_d=T+(d^2-1)Z_A Z_B-dD,\qquad
+ \ket{\Psi_d}=\frac{\ket0+d\ket A-d\ket B-\ket{AB}}
+                         {\sqrt{2(1+d^2)}}.
+\end{equation}
+Hopping from $\ket A$ and $\ket B$ produces the same split
+singlet, and the opposite coefficients cancel. In the remaining
+four rows the eigenvalue is $-(1+d^2)$.
+
+It is worth checking why no split state can do better.
+We write the amplitudes of the empty and full configurations
+as $e,f$, of the two pairs as $a,b$ and of the split
+configurations $03,12$ as $x,y$ in our mode ordering
+starting at zero, and $c_{02},c_{13}$ for the two
+parallel-spin configurations. In the even sector the
+quadratic form of $H_d+(1+d^2)I$ is
+\[
+ \begin{split}
+ &d^2|e+f|^2+|d(e-f)-(a-b)|^2\\
+ &\quad+|a+b-(x-y)|^2+|x+y|^2\\
+ &\quad+(d^2-1)(|x|^2+|y|^2)
+       +(d^2+1)(|c_{02}|^2+|c_{13}|^2).
+ \end{split}
+\]
+For $d>1$ equality sets all split amplitudes to zero and
+forces $f=-e$, $a=-b=de$. In an odd configuration there
+is a single electron or a single hole, the shifted diagonal
+is $1+d^2$ and the sum of the off-diagonal magnitudes in
+each row is $1+d$, and the difference $d^2-d$ is positive.
+
+We have thus produced a simple interacting ground state
+for every staggered amplitude in the open interval,\lean{scFamily}
+\[
+       r=k_A=-k_B=\frac{d}{1+d^2},\qquad 0<r<1/2.
+\]
+The two charge radii agree, so we know that there is an
+unrestricted vacuum. We will show that there is no simple
+quadratic ground state with the prescribed hopping and
+local fields.\lean{scNoSimple}
+
+\topic{Two states at the crossing}
+At $d=1$ the interaction disappears. The preceding squares
+remain nonnegative, but two independent even vectors now
+give equality, and one of them is the staggered product
+\[
+     \ket S=\tfrac12(\ket0+\ket A-\ket B-\ket{AB}).
+\]
+The other puts both spins in the bonding orbital,
+\[
+     \ket B_{\rm bond}=\tfrac12(c_{A\uparrow}^\dagger+
+      c_{B\uparrow}^\dagger)(c_{A\downarrow}^\dagger+
+      c_{B\downarrow}^\dagger)\ket0 .
+\]
+Both have unit site charges, and their staggered amplitudes
+are $1/2$ and zero. Mixing them with respective probabilities
+$2r$ and $1-2r$ gives exactly the desired data.
+
+Suppose another quadratic Hamiltonian with the allowed
+fields has a ground state with these measurements. The
+difference of the two Hamiltonians has the same expectation
+in the two ground states, so the variational argument of
+Chapter~6 makes the mixture a ground state of the second
+Hamiltonian too. Since both weights are strictly positive, each
+of the two vectors must minimize separately,
+and no such ground level can be simple.
+
+\topic{There is no freedom left in the fields}
+We write the candidate as
+\[
+      T+v_A\hat n_A+v_B\hat n_B+
+                    \sum_{i=A,B}(z_iP_i+\bar z_i P_i^\dagger).
+\]
+The bonding pair requires $z_A+z_B=0$ from the empty
+row, and $2v_A-2=2v_B-2=E$ from the two pair rows.
+The empty and full rows on the staggered product give
+\[
+     z_A-z_B=E,\qquad \bar z_B-\bar z_A-2v_A-2v_B+E=0.
+\]
+Since $E$ is real these equations fix all the fields,\lean{scPinned}
+\[
+                  v_A=v_B=0,\qquad z_A=-1,\quad z_B=1 .
+\]
+The entire open interval of target amplitudes leads to
+the same Hamiltonian $T-D$.
+
+\worked{Pure ground states at the crossing}
+Determine whether a pure ground state suffices at the crossing, trying first a normalized even superposition $u\ket S+v\ket B_{\rm bond}$.
+\answer The interference in the site charges is proportional
+to $\operatorname{Re}(\bar u v)$, while the imaginary part of
+the onsite pair amplitude is proportional to
+$\operatorname{Im}(\bar u v)$. Both must vanish, so we are left
+with one of the endpoints. There are also two odd ground
+vectors, for example
+\[
+  \tfrac12(\ket{A\uparrow}+\ket{B\uparrow}
+                 +\ket{A,B\uparrow}-\ket{A\uparrow,B}).
+\]
+Here a site letter without a spin denotes a pair. This
+state has unit charges and $r=1/4$, and the other spin gives
+the same data, as does any normalized superposition in
+the odd ground space. Thus $1/4$ is the only interior
+amplitude accessible to a pure ground state of definite
+parity.\lean{scPure}
+
+\leaf{scinvert}{Temperature and the crossing}
+We keep $T$ and use a variable field $-\lambda D$, and we seek
+the Gibbs state with a prescribed $0<r<1/2$. For this
+particular pattern the two doubled matrices for $T$ and
+$-D$ commute, and each squares to the identity. One way to
+check the commutation is to note that exchanging the
+sites reverses the pair sign, and that exchanging particles
+and holes reverses the hopping sign, so the two minus signs
+cancel.
+
+We can therefore work in a common eigenbasis, where the energies are
+$s+\lambda t$ with $s,t=\pm1$, each twice. The signed
+occupation of each mode follows from the Fermi function
+$f_\beta(x)=(1+\ee^{\beta x})^{-1}$, and opposite energies
+have complementary occupations. Summing gives unit site
+charges and\lean{scResponse}
+\begin{equation}\label{scrbeta}
+    r_\beta(\lambda)
+       =\tfrac12[1-f_\beta(\lambda+1)-f_\beta(\lambda-1)] .
+\end{equation}
+At fixed $0\le\lambda<1$ cooling gives zero, while at $\lambda>1$
+it gives $1/2$. Exactly at $\lambda=1$ one Fermi factor is
+$1/2$ at every temperature and the other tends to zero,
+so a fixed field at the crossing gives $1/4$.
+
+\fig{scstep}{As the temperature decreases, the response
+develops a step at $\lambda=1$, and the inverse on the right
+shows how different paired densities are maintained by fields
+converging to the same value. Temperature is in units of
+the hopping.}
+
+\topic{Inverting two Fermi functions}
+We absorb the distance from the crossing into the variable
+$x=\exp[\beta(\lambda-1)]$ and put $k=\exp(-2\beta)$, so
+the two Fermi factors are $k/(x+k)$ and $1/(1+x)$.
+On clearing the denominators we find
+\[
+        (1-2r)x^2-2r(1+k)x-(1+2r)k=0 .
+\]
+The constant and leading coefficients have opposite signs,
+and we keep the positive root,\lean{scSource}
+\begin{equation}\label{scroot}
+ x=\frac{r(1+k)+\sqrt{r^2(1+k)^2+(1-4r^2)k}}{1-2r},
+                  \qquad \lambda=1+\frac{\log x}{\beta}.
+\end{equation}
+This fit is unique even if we allow both site potentials
+and independent complex onsite fields to vary.\lean{scUniqueThermal}
+The finite-temperature argument again fixes the difference
+of two fitting Hamiltonians to a scalar, and the empty, one-electron
+and pair matrix elements then fix every coefficient.
+
+Sending $k$ to zero in Eq.~\eqref{scroot}, we obtain\lean{scCooling}
+\[
+          \lambda\to1,\qquad
+          \beta(\lambda-1)\to\log\frac{2r}{1-2r}.
+\]
+For $r=2/5$ the correction is $(\log4)/\beta$ to leading
+order, while for $r=1/10$ the same correction has the opposite
+sign. The limiting Hamiltonian alone has lost this information.
+
+\topic{The resulting mixture}
+There are two soft quasiparticle modes, one for each spin,
+while the other two have energies tending to two. The probability
+for each soft mode to be in the member favored by the
+staggered field tends to $p=2r$, and since their probabilities multiply,
+the four limiting weights are\lean{scSelection}
+\[
+ \begin{array}{c|c|c|c}
+  \text{staggered product}&\text{bonding pair}&
+                       \text{odd up}&\text{odd down}\\ \hline
+   p^2&(1-p)^2&p(1-p)&p(1-p)
+ \end{array}
+\]
+They give $p^2/2+2p(1-p)/4=p/2=r$. The two-member mixture
+used to prove degeneracy has no odd component, so the
+two preparations differ at every interior value of $r$.\lean{scDifferent}
+At $r=1/4$ the cooling limit gives all four vectors equal
+weight, even though a single odd vector would already fit.
+
+\fig{scweights}{Ground ensembles for the same two site charges
+and pair amplitudes. The two-state mixture on the left was
+enough to prove degeneracy, while cooling at fixed data gives the
+weights on the right, where the two odd states each have the weight
+shown by the dashed curve.}
+
+\worked{Counting odd samples}
+At $r=2/5$, find how often a measurement of total parity
+would distinguish the ensembles.
+\answer The two-state ensemble always gives even parity.
+In the cooled sample the odd probability is $2(4/5)(1/5)=8/25$.
+This extra measurement would distinguish the preparations
+despite agreement of all the local data.
+\leaf{scfeedback}{The linearized gap equation and the transition}
+In the inverse problem $r$ was given and we determined
+$\lambda$. Suppose instead that we approximate the effective
+pair field by a constant times the amplitude it produces,
+\begin{equation}\label{scfeedbacklaw}
+                        \lambda=g r_\beta(\lambda),\qquad g>0.
+\end{equation}
+This is an additional static approximation. The response on
+the right is exact for the auxiliary dimer, but we have made
+no derivation of the coefficient $g$ from the interacting
+Hamiltonian in Eq.~\eqref{scstaggered}.
+
+The normal solution $\lambda=0$ always exists. We differentiate
+Eq.~\eqref{scrbeta} at zero, where the two derivatives of the Fermi
+function at $\pm1$ are equal, so
+\[
+           \chi_\beta=r_\beta'(0)=
+                       \frac{\beta\ee^\beta}{(1+\ee^\beta)^2}.
+\]
+The linearized equation has a nonzero solution precisely
+when $g\chi_\beta=1$.\lean{scLinear} But $\chi_\beta$ tends
+to zero on cooling.\lean{cold_slope} For every fixed finite
+$g$ the normal solution is therefore linearly stable at
+sufficiently low positive temperature.
+
+This does not exclude a paired solution. For $g>2$ we choose
+$0<a<1<b<c<g/2<d$. The response tends to zero at $a$ and
+to $1/2$ at the other three points, so at low temperature
+$g r_\beta(\lambda)-\lambda$ has signs $-,+,+,-$ at the
+four points, and continuity gives a solution between $a$ and
+$b$ and a second one between $c$ and $d$.\lean{scCoexist}
+We can make the intervals as small as we like around one
+and $g/2$ by going sufficiently low in temperature.
+
+\topic{A free energy for the static approximation}
+To decide between solutions we need an energy comparison.
+Let $F_\beta(\lambda)$ be the Fock free energy of $T-\lambda D$.
+Since $\av D=4r_\beta(\lambda)$ we have
+$F_\beta'(\lambda)=-4r_\beta(\lambda)$. We add the energy of the
+field and subtract a constant,
+\[
+       \mathcal A_\beta(\lambda)=2\lambda^2/g+
+                           F_\beta(\lambda)-F_\beta(0).
+\]
+Its stationary points are precisely the solutions of
+Eq.~\eqref{scfeedbacklaw}.\lean{scStationary}
+At zero field the curvature is $4(1/g-\chi_\beta)$,
+which gives a second interpretation of the linear test.
+
+To integrate the two Fermi functions we put
+$L_\beta(x)=\log(1+\ee^{\beta x})/\beta$, whose derivative
+is $1-f_\beta(x)$. By matching derivatives and values
+at the origin,
+\[
+ \begin{split}
+ \mathcal A_\beta(\lambda)={}&2\lambda^2/g+2\lambda\\
+ &-2\big[L_\beta(\lambda+1)+L_\beta(\lambda-1)
+                  -L_\beta(1)-L_\beta(-1)\big].
+ \end{split}
+\]
+As we cool, $L_\beta(x)$ tends to $\max(0,x)$, so the limiting
+energy is\lean{cold_landscape}
+\[
+ \mathcal A_\infty(\lambda)=
+  \begin{cases}
+    2\lambda^2/g,&|\lambda|\le1,\\
+    2-g/2+2(|\lambda|-g/2)^2/g,&|\lambda|\ge1.
+  \end{cases}
+\]
+For $g>2$ the outer parabolas have minima in the allowed
+range, and they first tie with the normal solution at $g=4$,
+where the three minima are $0,\pm2$. Below four
+only zero minimizes and above four the minima are
+$\pm g/2$.\lean{scMinima}
+
+\fig{scstatic}{For $g=5$ and $\beta=10$ the straight line
+intersects the exact auxiliary response at zero and at two
+positive fields. The corresponding free energy has a local
+minimum at zero and a lower minimum near $5/2$, and negative
+fields give the reflected energy curve.}
+
+For $g>4$ this discrepancy persists at sufficiently low
+positive temperature, since the curvature at zero is positive
+while $\mathcal A_\beta(g/2)$ tends to $2-g/2<0$.\lean{metastability}
+A calculation confined to infinitesimal departures from
+the normal solution misses the lower free energy here.
+
+\leaf{scfrequency}{A pair field that depends on frequency}
+The scalar calculation isolates a question that also occurs
+in more elaborate gap equations, namely which combinations of the
+components of a small trial gap are reproduced
+by one iteration. We illustrate this with an isotropic
+Eliashberg model~\citetext{carbotte}. For the construction
+of superconducting density functionals and applications to
+metals see Refs.~\citetext{luders} and~\citetext{marquessc}.
+
+We take an even real gap on a finite symmetric fermionic
+Matsubara grid, with positive frequencies
+$\omega_i=(2i+1)\pi/\beta$, $0\le i<m$. We assume one
+Einstein mode of frequency $\Omega>0$, coupling $\ell\ge0$,
+the isotropic band integral and no Coulomb term, and for a
+frequency transfer $\nu$ we put
+\[
+    K(\nu)=\frac{\ell\Omega^2}{\Omega^2+\nu^2},\qquad
+    K^\pm_{ij}=K(\omega_i-\omega_j)\pm K(\omega_i+\omega_j).
+\]
+The partner of $\omega_j$ is $-\omega_j$. A term proportional
+to the frequency changes sign under this replacement while a
+term proportional to the even gap keeps its sign, which is
+why both combinations of the kernel occur.
+
+For $E_j=\sqrt{\omega_j^2+\Delta_j^2}$ the update in this
+model reads
+\[
+ Z_i=1+\frac{\pi}{\beta\omega_i}
+           \sum_j K^-_{ij}\frac{\omega_j}{E_j},\qquad
+ \Delta_i^{\rm new}=\frac{\pi}{\beta Z_i}
+           \sum_j K^+_{ij}\frac{\Delta_j}{E_j}.
+\]
+The factor $Z_i$ renormalizes the frequency, and its first
+derivative in the gap vanishes at zero because $E_j$ is
+even. In the anomalous term the derivative of
+$\Delta_j/E_j$ at zero is $1/\omega_j$, and thus the derivative
+of the update is the matrix\lean{gap_hasFDerivAt_zero}
+\[
+                 M_{ij}=\frac{\pi K^+_{ij}}
+                             {\beta Z_i(0)\omega_j}.
+\]
+The scalar condition $g\chi_\beta=1$ has become the
+requirement that $M$ have eigenvalue one.\lean{linearized_pairing_iff}
+The susceptibility of the staggered dimer does not enter
+this matrix, and the common step is differentiation of the
+specified self-consistency map at its normal solution.
+
+\worked{Keeping a single positive frequency}
+Take $\beta=\pi$ and $\Omega=2$, and find the coupling at which the
+linearized equation has a nonzero solution.
+\answer Now $\omega_0=1$, $K(0)=\ell$ and $K(2)=\ell/2$,
+hence $Z_0(0)=1+\ell/2$ and $M_{00}=(3\ell/2)/(1+\ell/2)$,
+so the threshold in this truncation is $\ell=1$.\lean{one_frequency_threshold}
+Dropping the frequency renormalization would have given
+$2/3$, and neither number is a prediction for a material.
+
+\topic{Returning to the experimental record}
+We can now specify exactly what went wrong with our first
+request. The anomalous zeros fixed entries that the normal
+matrix could no longer compensate, and erasing them allowed
+a nonlocal pair expectation even with local pair fields.
+Changing the preparation to a ground ensemble provided
+another way of fitting the original record. At positive
+temperature the same data determined a unique reference
+Hamiltonian up to a constant at fixed hopping.
+
+For a Bose fluid we will replace the amplitude for removing
+two fermions by the amplitude for removing a single boson,
+and we will again have to specify what the reference Hamiltonian
+may contain. In particular we will need to distinguish a
+linear source from a potential that creates or destroys
+two bosons.

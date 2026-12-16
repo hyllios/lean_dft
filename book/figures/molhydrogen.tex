@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(6.82,2.9)},x=1.088cm,y=1.088cm]
+ \foreach \level/\rad in {1/1.85,2/1.36,3/.9,4/.44}{
+  \foreach \pos in {-4,4}
+  \filldraw[draw=odd!54,fill=odd!\level0,line width=.45pt] (\pos,0) circle (\rad);}
+ \draw[guide] (-4,0)--(4,0);
+ \foreach \pos/\name in {-4/A,4/B}{
+ \fill (\pos,0) circle (2.1pt) node[above=4pt] {$\name$};}
+ \fill (0,0) circle (2.1pt);
+ \draw[upper,->] (0,0)--(-1.31,0) node[midway,above=4pt] {$\nabla\log u_A$};
+ \draw[lower,->] (0,0)--(1.31,0) node[midway,below=4pt] {$\nabla\log u_B$};
+ \node at (0,1.23) {$\rho_0(\mathbf x_0)=2\mathrm e^{-8}/\pi$};
+ \draw[<->] (-4,-1.98)--(4,-1.98) node[midway,fill=white] {$8\,a_0$};
+\end{scope}
+\end{plate}
+\end{document}

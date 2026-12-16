@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \i/\x/\y in {1/.8/4.7,2/5.3/4.7,3/5.3/.85,4/.8/.85}
+      \node[draw=odd,circle,minimum size=7.6mm,fill=odd!5] (s\i) at (\x,\y) {$\i$};
+  \foreach \i/\j/\p in {1/2/1,2/3/2,1/4/2,3/4/1}
+    \draw[lower,->] (s\i)--(s\j) node[midway,fill=white] {$\p$};
+  \draw[upper,->] (s1)--(s3) node[pos=.27,fill=white] {$2$};
+  \draw[upper,->,preaction={draw=white,line width=3pt}] (s4)--(s2) node[pos=.27,fill=white] {$2$};
+  \begin{scope}[shift={(7.21,2.1)},x=7.46cm,y=1.38cm]
+    \draw[axis] (0,0)--(.784,0) node[above] {$t$};
+    \draw[axis] (0,-1.25)--(0,2.34) node[right] {lowest eigenvalue of $K$};
+    \draw[lower] plot[domain=.18:.5,samples=60] (\x,{.5/\x-.75/(1-\x*\x)});
+    \draw[upper] plot[domain=.5:.745,samples=60] (\x,{.5/\x-.75/(1-\x*\x)});
+    \fill (.5,0) circle (1.7pt);
+    \node[below left] at (.5,0) {$1/2$};
+    \node[left] at (0,0) {$0$};
+    \node[odd] at (.416,1.34) {$d<1/3$};
+    \node[even] at (.46,-.98) {$d>1/3$};
+  \end{scope}
+\end{plate}
+\end{document}

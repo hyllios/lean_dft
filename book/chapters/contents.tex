@@ -1,0 +1,594 @@
+\pdfbookmark[0]{Preface}{preface}
+\thispagestyle{start}
+\newcommand{\route}[2]{\par\noindent
+  \hyperref[#1]{#2\hfill\pageref*{#1}}\par}
+\noindent{\color{sea}\sffamily FIRST DRAFT}\par
+\vspace{7pt}
+\noindent{\color{ink}\fontsize{21}{25}\selectfont\bfseries
+The Mathematics of Density\\
+Functional Theory and Related\\
+Approaches on a Lattice\par}
+\vspace{6pt}\noindent{\color{sea}\rule{\linewidth}{.8pt}}\par
+\medskip
+\noindent Suppose we know the mean number of electrons on each
+site of a crystal, and we would like to know how much we can learn
+about the crystal from these numbers alone.
+
+In 1964 Hohenberg and Kohn showed that, under the assumptions
+of their theorem, the ground-state density determines the external
+potential up to a constant~\citetext{hk}. We will examine the
+assumptions of this mapping in detail~\citetext{mapping}.
+A wavefunction depends on the coordinates of every electron,
+while the density depends on just one position.
+
+On a lattice we can write the Hamiltonian as a matrix,
+calculate a density and try to reconstruct the potential.
+Often a few sites suffice to see what can go wrong, since a third site
+allows two amplitudes to cancel, a closed path allows a current
+to circulate, and a second electron makes the probability of
+double occupation an independent quantity.
+
+\topic{A route through the book}
+We assume elementary quantum mechanics and linear algebra.
+Chapters~1--5 start with one electron on two sites and build
+up to a pair measurement on six sites. Chapters~6--13 ask when
+we can reconstruct a potential, why we may need an ensemble
+and how to recognize a calculation that cycles between answers.
+
+Chapters~14--17 add spin, current, temperature and light.
+Chapters~18--21 follow a pair from a number-conserving state
+to a superconductor and compare it with a Bose condensate.
+Chapters~22--26 ask what we can learn by driving a system,
+and the reader can follow the same double excitation from
+Chapter~12 to the pulse experiment in Chapter~25.
+
+Chapters~27--31 return to the ground state with new information
+from orbitals, spectra and measurements on a fragment. In
+Chapters~32 and~33 we add sites in two different ways. First
+we grow a crystal, and then we resolve the space between two
+atoms and ask what keeps an electron on each one.
+
+The \textcolor{sea}{\textsc{Lean}\,\(\nearrow\)} links lead to statements checked by the Lean
+proof assistant, and a \hyperref[guide]{short guide} explains how to read them.
+The calculations can be followed without using Lean.
+
+\clearpage\pdfbookmark[0]{Contents}{contents}\renewcommand{\running}{Contents}
+\begingroup\fontsize{9.9}{11.6}\selectfont\setlength{\parskip}{0pt}
+\renewcommand{\topic}[1]{\par\addvspace{5pt}\noindent
+  {\large\color{ink}\bfseries #1}\par\nobreak\vspace{1pt}}
+\topic{1\quad One electron on a lattice}
+\route{ch:1}{Two quantum dots and a measured density}
+\route{sec:slope}{The energy derivative and the density functional}
+\route{sec:crossing}{Turning off the hopping}
+\route{sec:graph}{Reconstructing a potential on a graph}
+\route{sec:existence}{Existence of the reconstructed potential}
+\route{sec:middle}{Depleting the middle of a chain}
+\route{sec:frustration}{A triangle with an invisible potential}
+\route{sec:threaded}{Flux and persistent currents on a ring}
+
+\topic{2\quad Many particles on a graph}
+\route{ch:2}{Configurations, determinants and Fock space}
+\route{sec:operators}{Creation and annihilation}
+\route{sec:car}{Checking the operator algebra}
+\route{sec:hardcore}{Fermions and hard-core bosons on an open chain}
+\route{sec:pairtriangle}{Closing the three-site chain}
+\route{sec:pinnedpair}{A potential we cannot recover from the density}
+\route{sec:holesearch}{The exact functional and real or complex ground states}
+\route{sec:ringboundary}{The boundary sign, the square and the star}
+\route{sec:squareflux}{Two particles on a four-site ring}
+\route{sec:spinpairs}{The six states of the Hubbard dimer}
+
+\topic{3\quad Reduced density matrices}
+\route{ch:3}{Two singlets, the partial trace and the Schmidt decomposition}
+\route{sec:oneparticle}{Counting particles with a one-body matrix}
+\route{sec:paulibounds}{No natural spin orbital can hold two electrons}
+\route{sec:pairmatrix}{Counting pairs, contraction and the energy}
+\route{sec:singletdata}{Prescribing a complex one-body matrix}
+\route{sec:naturalpairs}{What the natural occupations leave undetermined}
+\route{sec:pureinterval}{The pure and mixed ranges of double occupation}
+
+\topic{4\quad The two-particle density matrix}
+\route{ch:4}{Three fermions on six sites}
+\route{sec:wickpairs}{Wick's theorem and the exchange hole}
+\route{sec:pairvariation}{A variational calculation with pairs}
+\route{sec:pqg}{Removing a pair, adding a pair and moving a particle}
+\route{sec:separatepq}{What each constraint contributes}
+\route{sec:fullpqg}{Checking every direction in G}
+\route{sec:triplecheck}{A test on three sites with pair data}
+
+\topic{5\quad Convexity for physicists}
+\route{ch:5}{From a measured population to a potential}
+\route{sec:ellipse}{The ellipse of the one-electron dimer}
+\route{sec:expectations}{Independent fields and the range of measurements}
+\route{sec:twospinaxes}{Two spin components and a third}
+\route{sec:loweredge}{The information contained in the ground energy}
+\route{sec:support}{Recovering the functional from the energy}
+\route{sec:twospinsearch}{Two spins and the energy gained by mixing}
+
+\clearpage
+\topic{6\quad Hohenberg--Kohn and its exceptions}
+\route{ch:6}{Consequences of equal densities}
+\route{sec:supporttest}{The configurations that determine the potential}
+\route{sec:sixconfigs}{The four sites and the six configurations}
+\route{sec:levelcrossings}{The endpoints of the interval}
+\route{sec:squarelimit}{Ambiguous densities approaching a unique one}
+\route{sec:bondchange}{A change in the hopping}
+\route{sec:generichk}{How often uniqueness fails}
+\route{sec:exceptionaldensity}{The size of the set of ambiguous densities}
+
+\topic{7\quad Representability}
+\route{ch:7}{Real states, complex states and mixtures at a crossing}
+\route{sec:occupationbox}{All densities of spinless fermions}
+\route{sec:interiorfields}{A ground ensemble for every interior density}
+\route{sec:groundtest}{Ruling out every potential at once}
+\route{sec:fourframe}{Four sites that measure a complex phase}
+\route{sec:cuborank}{The number of real vectors that one complex state can replace}
+\route{sec:cuboctahedron}{Two fermions on a cuboctahedron}
+\route{sec:edgefield}{The field needed to empty a site}
+\route{sec:finitecriterion}{A finite field or an infinite limit}
+
+\topic{8\quad Levy search, Lieb duality and degeneracy}
+\route{ch:8}{The cost of a pure state on the triangle}
+\route{sec:mixdiameter}{A whole interval at the ground energy}
+\route{sec:linefields}{Every potential that supports the density}
+\route{sec:endpointdual}{A supremum without a maximizing field}
+\route{sec:changingnumber}{When the number of electrons can fluctuate}
+\route{sec:threecharges}{The quantities held fixed}
+\route{sec:sharedmu}{The chemical potential as a supporting slope}
+\route{sec:transferslopes}{The energy of moving one electron}
+\route{sec:skippedsector}{An integer that the ensemble skips}
+\route{sec:oddtotal}{One electron shared by two dimers}
+
+\topic{9\quad Kohn--Sham inversion}
+\route{ch:9}{Two potentials for the same two dots}
+\route{sec:filling}{Filling the orbitals and fractional occupations}
+\route{sec:freedots}{One orbital for two electrons}
+\route{sec:ratiodots}{Restoring the repulsion}
+\route{sec:densityfit}{From the measured density to the field}
+\route{sec:biaswindow}{The number of digits of the density that we need}
+\route{sec:stretchdots}{Pulling the dots apart}
+\route{sec:invisibleks}{The fields that the density can detect}
+
+\clearpage
+\topic{10\quad Exchange, correlation and approximations}
+\route{ch:10}{Exchange and the energy of avoiding a pair}
+\route{sec:couplingpath}{Turning on the interaction at fixed density}
+\route{sec:pairarea}{Reading the correlation energy from an area}
+\route{sec:fdtcharge}{Counting pairs by shaking the charge}
+\route{sec:strongpair}{The number of pairs that we can remove}
+\route{sec:localten}{An approximation from one isolated site}
+\route{sec:falsebalance}{A bond correction that favours charge transfer}
+\route{sec:frozentrial}{Approximating the wavefunction instead}
+
+\topic{11\quad Fractional charge, spin and the gap}
+\route{ch:11}{Four answers for one gap}
+\route{sec:fourgaps}{An electron transferred between two copies}
+\route{sec:chargejump}{A fractional change of particle number}
+\route{sec:janak}{The derivative with respect to an occupation}
+\route{sec:constantjump}{A jump which is constant in space}
+\route{sec:atomeleven}{Fractional spin on a single site}
+\route{sec:spintransfer}{Two separated atoms}
+\route{sec:separationgap}{The charge and spin sections of the surface}
+\route{sec:freechoice}{The Kohn--Sham gap in the separation limit}
+
+\topic{12\quad Excitation energies from ensembles}
+\route{ch:12}{The Hubbard dimer and its three singlets}
+\route{sec:parity}{The two equivalent sites}
+\route{sec:weights}{The variational principle for an ensemble}
+\route{sec:ks}{The weight dependence of the functional}
+\route{sec:bias}{An example in which the density changes}
+\route{sec:fixed}{Taking a derivative at fixed density}
+\route{sec:inversion}{The Kohn--Sham potential of the ensemble}
+\route{sec:separated}{Two sites without hopping}
+\route{sec:degenerate}{Two descriptions of the same ensemble}
+\route{sec:ghost}{The interaction of two members of an ensemble}
+
+\topic{13\quad Self-consistency and convergence}
+\route{ch:13}{The energy has stopped changing}
+\route{sec:scfbuild}{One trip through the self-consistent loop}
+\route{sec:scfenergy}{The energy of the input density}
+\route{sec:scfmix}{Putting back a fraction of the output}
+\route{sec:scfthreshold}{The exact mixing threshold}
+\route{sec:scfamplitude}{The fate of an arbitrary initial density}
+\route{sec:scfcubic}{Choosing the mixing fraction}
+\route{sec:scfparity}{Why the even and odd iterates converge separately}
+\route{sec:scftemperature}{Changing the occupations}
+\route{sec:scfregular}{Softening the Hartree term}
+\route{sec:scfmy}{A convergent Kohn--Sham iteration on a finite lattice}
+
+\clearpage
+\topic{14\quad Spin-density functional theory}
+\route{ch:14}{The direction of the spin}
+\route{sec:spinblock}{Measuring three components of spin}
+\route{sec:spinallowed}{Local spin matrices that can coexist}
+\route{sec:collinear}{Two constants at fixed spin populations}
+\route{sec:magplateau}{Changing the field at constant charge}
+\route{sec:spindistort}{A spin instability at constant charge}
+\route{sec:spinexact}{Solving the four-dimensional block}
+\route{sec:maginverse}{Reconstructing the two magnetic fields}
+\route{sec:magcircle}{A circle of pure states and a disk of mixtures}
+\route{sec:spinorfield}{Constructing a field for a prescribed spinor}
+\route{sec:spinorblocks}{From two local matrices to a ground state}
+\route{sec:spintransport}{Turning the spin on the bond}
+
+\topic{15\quad Currents, gauge freedom and orbital magnetism}
+\route{ch:15}{The flux that gives this current}
+\route{sec:phasefield}{The phase of a hop}
+\route{sec:treephase}{The number of independent fluxes}
+\route{sec:bondflow}{The current across a bond}
+\route{sec:ringinverse}{Reading the flux on a uniform ring}
+\route{sec:complexbond}{The information lost in measuring a current}
+\route{sec:ringcut}{Why a ring has at most two answers}
+\route{sec:trianglecurrent}{Reconstructing the two triangles}
+\route{sec:secondflux}{One linear solve for the second solution}
+\route{sec:currentdft}{The current that enters a density functional}
+\route{sec:fluxsquare}{The flux preferred by a square}
+\route{sec:fluxpaths}{Two loops that share bonds}
+
+\topic{16\quad Thermal DFT and cooling}
+\route{ch:16}{The state selected by cooling}
+\route{sec:thermalcounting}{One electron per dimer}
+\route{sec:thermalfactor}{A factor of two in the temperature}
+\route{sec:thermalinverse}{Finding both site energies}
+\route{sec:thermalerrors}{The accuracy of the recovered fields}
+\route{sec:gibbsvariation}{Why the equilibrium state is unique}
+\route{sec:thermalfields}{What we can infer from the measurements}
+\route{sec:thermalrange}{The densities that occur at positive temperature}
+\route{sec:thermalselection}{Cooling at fixed density}
+\route{sec:thermalzero}{A field that disappears on cooling}
+\route{sec:thermalsquare}{Returning to the square}
+\route{sec:thermalfit}{The rate at which the potential approaches the midpoint}
+\route{sec:thermalhidden}{A measurement that resolves the interval}
+\route{sec:thermalcrossing}{Approaching the level crossing}
+
+\clearpage
+\topic{17\quad Electrons coupled to light and vibrations}
+\route{ch:17}{The degrees of freedom that move with the electron}
+\route{sec:photonstate}{Two amplitudes become two wavefunctions}
+\route{sec:photonmodel}{A vibration and a photon}
+\route{sec:photontranslate}{Moving the oscillator without moving the charge}
+\route{sec:photonbalance}{Reading the force from the two measurements}
+\route{sec:photonfunctional}{The part of the functional that is known exactly}
+\route{sec:photonminimum}{Attaining the minimum with infinitely many oscillator levels}
+\route{sec:photonrotation}{Finding a bias for a prescribed imbalance}
+\route{sec:photonuniqueness}{Why the fields are unique}
+\route{sec:photoncutoff}{The number of oscillator states to keep}
+\route{sec:polarparity}{What we can learn from just four states}
+\route{sec:polarprobes}{The intensity of each line}
+\route{sec:polarstrength}{Following the intensity through resonance}
+\route{sec:polarkernel}{A moving oscillator at zero charge response}
+\route{sec:slowpath}{When the electron can follow a vibration}
+\route{sec:nuclearhop}{When the nuclei move as well}
+
+\topic{18\quad Order and particle number}
+\route{ch:18}{Order in a number-conserving state}
+\route{sec:pairtransfer}{Moving a pair without losing any electrons}
+\route{sec:etawave}{How the occupation grows with the crystal}
+\route{sec:etafull}{The pair in the full two-particle matrix}
+\route{sec:phaseorder}{Rotating the phase}
+\route{sec:pairsource}{What a finite sample can tell us}
+\route{sec:etalevels}{One state for each pair number}
+\route{sec:etaslope}{The slope of the response at zero field}
+\route{sec:etawindow}{Three ways of removing a field}
+\route{sec:etatune}{The same amplitude with different slopes}
+\route{sec:etacost}{The energy cost of changing the number}
+\route{sec:etapin}{A large pair occupation with a vanishing response}
+\route{sec:boseorder}{A Bose mode with repulsion}
+\route{sec:boseproof}{Why the classical minimum gives the quantum answer}
+
+\clearpage
+\topic{19\quad Superconducting density functional theory}
+\route{ch:19}{Reproducing the charge and the pair amplitudes}
+\route{sec:scvariables}{The density of a superconductor}
+\route{sec:scdouble}{Doubling the number of orbitals}
+\route{sec:scbog}{Matrices that describe quasiparticle vacua}
+\route{sec:scthermal}{A useful inverse at positive temperature}
+\route{sec:screal}{An interacting state with the first set of measurements}
+\route{sec:sczero}{Why even arbitrary hopping cannot help}
+\route{sec:scsmall}{Why first-order perturbation theory misses the effect}
+\route{sec:scensemble}{How degeneracy changes the answer}
+\route{sec:scfit}{Fitting the same data at every temperature}
+\route{sec:sclow}{The levels that remain after cooling}
+\route{sec:sclocaldata}{Erasing the four zeros}
+\route{sec:scspinfree}{If the spin was never measured}
+\route{sec:scstagger}{A pair field that changes sign between sites}
+\route{sec:scinvert}{Temperature and the crossing}
+\route{sec:scfeedback}{The linearized gap equation and the transition}
+\route{sec:scfrequency}{A pair field that depends on frequency}
+
+\topic{20\quad Griffin's two-density theory}
+\route{ch:20}{The location of the other bosons}
+\route{sec:bosedepletion}{The meaning of the difference}
+\route{sec:boseideal}{Solving the inverse at positive temperature}
+\route{sec:bosesqueeze}{A vacuum that contains extra particles}
+\route{sec:bosethermallattice}{From a single gap to a potential on every site}
+\route{sec:bosediagonal}{Why the diagonal inverse works}
+\route{sec:boseground}{What remains on cooling}
+\route{sec:bosefullpair}{Keeping every hopping matrix element}
+\route{sec:boseuniform}{The reach of a common onsite field}
+\route{sec:boseedge}{A vanishing depletion}
+\route{sec:bosemagnetic}{A magnetic lattice with a threshold at one third}
+\route{sec:bosegrow}{The fitted source and the applied source}
+\route{sec:bosecube}{The number of particles that fit in the excited modes}
+\route{sec:bosemomentum}{A physical source that vanishes and a fitted one that remains}
+\route{sec:boselocal}{A repulsion that acts on each site}
+\route{sec:bosecell}{A larger box or a finer mesh}
+
+\clearpage
+\topic{21\quad Onsite pairs and hard-core bosons}
+\route{ch:21}{When a Cooper pair is a boson}
+\route{sec:hclocal}{The number of pairs on a site}
+\route{sec:hcsign}{The fate of the fermion signs}
+\route{sec:hcsearch}{Agreement of the two density functionals}
+\route{sec:hcball}{The possible pairs of densities}
+\route{sec:hcspin}{Turning a down electron into a hole}
+\route{sec:hcbroken}{The motion of an attractive pair}
+\route{sec:hcweight}{What a photograph would show}
+\route{sec:hctherm}{Fitting every point inside the ball}
+\route{sec:hcthree}{Three thermometers and the same densities}
+\route{sec:hcice}{Keeping the data while cooling}
+\route{sec:hcsummary}{The experiment that we specified}
+
+\topic{22\quad Density spectroscopy}
+\route{ch:22}{What density spectroscopy can see}
+\route{sec:specpulse}{The site we perturb and the site we watch}
+\route{sec:speclines}{The origin of the lines}
+\route{sec:specfluct}{The same lines without a drive}
+\route{sec:specsum}{Checking the spectrum with one ground-state measurement}
+\route{sec:speccheck}{Detecting a missing weak line}
+\route{sec:specderiv}{What the first few instants tell us}
+\route{sec:specsquare}{The first measurement of the hidden field}
+\route{sec:specsym}{Another pair of sites and the sign}
+\route{sec:specbondprobe}{Changing the probe}
+\route{sec:specquench}{Keeping the density probe and increasing its strength}
+\route{sec:specspace}{The part of a Hamiltonian that spectra can determine}
+\route{sec:specrecover}{Moments from retarded data}
+\route{sec:specgreen}{Adding or removing an electron}
+
+\clearpage
+\topic{23\quad Conventional time-dependent DFT}
+\route{ch:23}{Prescribing the motion of the charge}
+\route{sec:tdphase}{What the initial density leaves out}
+\route{sec:tdvoltage}{How the voltage enters one derivative later}
+\route{sec:tdrabi}{A singular solution that is still physical}
+\route{sec:tdcut}{How fast charge can enter a region}
+\route{sec:tdempty}{Sufficiency of the cuts on a tree}
+\route{sec:tdaccel}{Force balance on an arbitrary graph}
+\route{sec:tdgauge}{A constant that can depend on time}
+\route{sec:tdode}{From an instantaneous solution to a density history}
+\route{sec:tdcontinue}{How long we can follow the movie}
+\route{sec:tdsquare}{An impossible acceleration at a ground state}
+\route{sec:tdfrozen}{A density that ignores every bias}
+\route{sec:tdtransfer}{The same movie with another interaction}
+\route{sec:tdensemble}{Propagating an ensemble with a common potential}
+\route{sec:tdspins}{Two spin populations and two arbitrary constants}
+
+\topic{24\quad Geometric time-dependent DFT}
+\route{ch:24}{The smallest change of the motion}
+\route{sec:geodimer}{Two matrices for the same electron}
+\route{sec:geonormal}{The shortest change of velocity}
+\route{sec:geolocal}{From one instant to a short time interval}
+\route{sec:geoinvisible}{A field which the state cannot see}
+\route{sec:geosquare}{Changing the state at fixed density and current}
+\route{sec:georates}{The size of the multiplier}
+\route{sec:geofixed}{Starting exactly at the exceptional state}
+\route{sec:geofit}{Preparing a regular determinant on a larger lattice}
+\route{sec:geonear}{How much we must change a given determinant}
+\route{sec:geoocc}{Propagating just the occupied orbitals}
+\route{sec:geograph}{The sites that can exchange charge}
+\route{sec:geosphere}{When a site empties}
+\route{sec:geopoles}{Two departures from the same pole}
+\route{sec:georeal}{The conditions for an interacting singlet}
+\route{sec:geotorussec}{The inverse with a plane-wave cutoff}
+
+\clearpage
+\topic{25\quad Double excitations in the dimer}
+\route{ch:25}{The missing line and the selection rule}
+\route{sec:singlets}{What remains of the double excitation at finite interaction}
+\route{sec:retarded}{How an excitation enters the density response}
+\route{sec:residues}{A line, its position and its weight}
+\route{sec:weak}{Making the upper line visible}
+\route{sec:weakline}{A small weight at a finite energy}
+\route{sec:onepole}{The number of lines a static kernel can produce}
+\route{sec:zero}{The frequency at which the charge stands still}
+\route{sec:vanish}{Restoring the symmetry}
+\route{sec:history}{From a pole to a memory integral}
+\route{sec:timedrive}{The potential needed by the Kohn--Sham system}
+\route{sec:memorypulse}{A pulse that leaves the charge unchanged at switch-off}
+\route{sec:initial}{The role of the initial state}
+\route{sec:kickstate}{Exciting the upper singlet without a static bias}
+\route{sec:beat}{Measuring the double occupation}
+
+\topic{26\quad Polarization and charge pumping}
+\route{ch:26}{The number of electrons that went round the ring}
+\route{sec:pumpssh}{Two ways of pairing neighboring sites}
+\route{sec:pumpberry}{A phase from neighboring momenta}
+\route{sec:pumpwannier}{The center of the occupied orbital}
+\route{sec:pumploop}{A cycle with a constant gap}
+\route{sec:pumpfollow}{Counting whole turns}
+\route{sec:pumpfaces}{Four photographs of a band}
+\route{sec:pumpfine}{When a coarse mesh can be trusted}
+\route{sec:pumpmotion}{Turning on the clock}
+\route{sec:pumpcounter}{What a counter on the bond records}
+\route{sec:pumpfull}{What filling the band does}
+\route{sec:pumpcamera}{What the camera misses}
+\route{sec:pumpring}{The additional information that is enough}
+\route{sec:pumptree}{Two loops sharing a bond}
+
+\clearpage
+\topic{27\quad Reduced density-matrix functional theory}
+\route{ch:27}{Knowing the whole one-particle matrix}
+\route{sec:rdmsearch}{What remains of the pair search}
+\route{sec:rdmsix}{Three fermions in six orbitals}
+\route{sec:rdmfour}{Building a pure state from the list}
+\route{sec:rdmpin}{What near equality tells us about a wavefunction}
+\route{sec:rdmseven}{Adding just one orbital}
+\route{sec:rdmgilbert}{Whether the matrix determines the Hamiltonian}
+\route{sec:rdmks}{Reproducing the matrix with independent particles}
+\route{sec:rdmpairhop}{A four-orbital calculation}
+\route{sec:rdmdisk}{The interacting dimer as an inverse problem}
+\route{sec:rdmsupport}{The planes that support the graph}
+\route{sec:rdminvert}{The complete inverse on the disk}
+\route{sec:rdmroot}{Testing a square-root approximation}
+\route{sec:rdmtransfer}{A charge that moves when it should stay in place}
+
+\topic{28\quad Correlated wavefunctions}
+\route{ch:28}{Solving for two molecules at once}
+\route{sec:wfconnect}{The determinants connected by the Hamiltonian}
+\route{sec:wfbrillouin}{Why the reference does not couple to singles}
+\route{sec:wfspin}{The limitations of a single determinant}
+\route{sec:wfci}{One double substitution repairs the singlet}
+\route{sec:wfrestore}{When to restore the spin}
+\route{sec:wfstretch}{Pulling the two sites apart}
+\route{sec:wfdenom}{The denominator in perturbation theory}
+\route{sec:wfsmall}{A correction larger than the energy}
+\route{sec:wfexp}{The reason for an exponential}
+\route{sec:wfresidual}{Determining the amplitudes}
+\route{sec:wfapart}{Two fragments at infinite separation}
+\route{sec:wfcrossing}{The loss of the binding}
+\route{sec:wfdiagnosis}{Whether a density plot reveals the error}
+
+\clearpage
+\topic{29\quad Green's functions and self-energies}
+\route{ch:29}{Where an extra electron can go}
+\route{sec:gfexperiment}{Two ways of returning to the initial state}
+\route{sec:gfinverse}{What the inverse measures}
+\route{sec:gfoccupied}{Getting the density and energy back}
+\route{sec:gfpair}{Where to find the two-particle matrix}
+\route{sec:gfchannels}{Four lines from two orbitals}
+\route{sec:gfzeros}{A pole of the self-energy}
+\route{sec:gflocalzero}{A zero that disappears on changing basis}
+\route{sec:gfmoment}{The Hamiltonian behind the spectrum}
+\route{sec:gfcorner}{What a local measurement can tell us}
+\route{sec:gfss}{From a self-energy to a local potential}
+\route{sec:gfscreen}{Changing the spectrum at fixed density}
+\route{sec:gfgrid}{What a pair of imaginary frequencies discards}
+\route{sec:gffunctional}{The origin of a screened self-energy}
+\route{sec:gfstationary}{Why stationarity gives Dyson's equation}
+\route{sec:gfbranch}{Whether the source can always be inverted}
+
+\topic{30\quad Strong correlation and magnetism}
+\route{ch:30}{The energy of a spin flip}
+\route{sec:exbond}{The energy gained by a singlet}
+\route{sec:exhop}{The paths an electron can take}
+\route{sec:exbound}{The accuracy of the spin calculation}
+\route{sec:excharge}{A charge gap with no charge pattern}
+\route{sec:exuniform}{Why each site can have exactly one electron}
+\route{sec:exlieb}{Counting sites to find a spin}
+\route{sec:exsign}{Why the spin model gives the same count}
+\route{sec:exfield}{Measuring the staggered response}
+\route{sec:exscale}{The scale of a small field}
+\route{sec:exhole}{Removing a single electron}
+\route{sec:exthermal}{A spin rotation of very low energy}
+\route{sec:exquestions}{The magnetic questions we have answered}
+
+\clearpage
+\topic{31\quad Embedding and fragment functionals}
+\route{ch:31}{The size of the bath we need}
+\route{sec:bathcut}{Cutting an occupied projector}
+\route{sec:bathmodes}{One partner for each fractional occupation}
+\route{sec:bathminimum}{Whether fewer orbitals suffice}
+\route{sec:bathcore}{The rest of the electrons}
+\route{sec:bathchain}{The occupied matrix of a four-site chain}
+\route{sec:bathleft}{Keeping the first two sites}
+\route{sec:bathend}{Measuring at the end of the chain}
+\route{sec:bathsample}{Recovering three bonds from three numbers}
+\route{sec:bathmethods}{What is matched in an embedding calculation}
+\route{sec:bathsign}{An attraction disguised as a repulsion}
+\route{sec:bathpair}{A measurement that distinguishes the two fits}
+
+\topic{32\quad The thermodynamic limit}
+\route{ch:32}{Whether the boundary still matters}
+\route{sec:volcells}{What grows with the sample}
+\route{sec:volboundary}{The energy change on closing a chain}
+\route{sec:volwalk}{The distance of a site from the disturbance}
+\route{sec:volstep}{Why a gap on one side suffices}
+\route{sec:voledge}{How an edge can remain sensitive}
+\route{sec:volprobe}{Cooling a finite metal}
+\route{sec:volmetal}{The longest wave on the ring}
+\route{sec:volratio}{When a constant shift gives a different answer}
+\route{sec:volinsulator}{The inverse in an insulator}
+\route{sec:volorder}{What a bulk density leaves undetermined}
+
+\topic{33\quad From a lattice to a molecule}
+\route{ch:33}{The precision a density requires}
+\route{sec:meshunits}{A shorter bond on the same ring}
+\route{sec:meshone}{The potential of a positive orbital}
+\route{sec:meshnoiseexample}{A density that looks flat}
+\route{sec:meshinteract}{An interacting ring on finer meshes}
+\route{sec:meshsupport}{The potentials that remain under refinement}
+\route{sec:meshdouble}{Two electrons in one spatial orbital}
+\route{sec:meshstep}{The step and the barrier}
+\route{sec:meshresolved}{The mesh needed to resolve the barrier}
+\route{sec:meshrelative}{The error that matters in a dilute bond}
+\route{sec:meshh}{The midpoint of a hydrogen molecule}
+
+\clearpage
+\topic{Annotated references}
+\route{reading}{The density as a variable}
+\route{sec:graphreading}{Graphs and currents}
+\route{sec:manyreading}{Exchange statistics}
+\route{sec:rdmreading}{Reduced density matrices}
+\route{sec:pairreading}{Two-particle matrices}
+\route{sec:convexreading}{Convexity and observables}
+\route{sec:ensemblereading}{Hubbard model and ensembles}
+\route{sec:scfreading}{Self-consistent calculations}
+\route{sec:spinreading}{Spin-density functional theory}
+\route{sec:fluxreading}{Currents, gauge freedom and orbital magnetism}
+\route{sec:thermalreading}{Thermal DFT and cooling}
+\route{sec:photonreading}{Light, vibrations and slow nuclear motion}
+\route{sec:orderreading}{Order and particle number}
+\route{sec:screading}{Superconducting density functional theory}
+\route{sec:bosereading}{Griffin's two-density theory}
+\route{sec:hardreading}{Onsite pairs and hard-core bosons}
+\route{sec:specreading}{Density spectroscopy}
+\route{sec:inversereading}{Conventional time-dependent DFT}
+\route{sec:georeading}{Geometric time-dependent DFT}
+\route{sec:timereading}{Time-dependent DFT}
+\route{sec:pumpreading}{Polarization and charge pumping}
+\route{sec:matrixreading}{Reduced density-matrix functional theory}
+\route{sec:wfreading}{Correlated wavefunctions}
+\route{sec:gfreading}{Green's functions and self-energies}
+\route{sec:exreading}{Strong correlation and magnetism}
+\route{sec:bathreading}{Embedding and fragment functionals}
+\route{sec:volreading}{The thermodynamic limit}
+\route{sec:meshreading}{From a lattice to a molecule}
+
+\clearpage
+\topic{Lean statements}
+\route{guide}{How to read a Lean statement}
+\route{proof:orbital}{1\quad One electron}
+\route{proof:basis}{2\quad Many particles}
+\route{proof:trace}{3\quad Reduced density matrices}
+\route{proof:pairwick}{4\quad The two-particle matrix}
+\route{proof:fieldgauge}{5\quad Convexity}
+\route{proof:sharing}{6\quad Hohenberg--Kohn}
+\route{proof:crossingdens}{7\quad Representability}
+\route{proof:triline}{8\quad Levy search and duality}
+\route{proof:ksfill}{9\quad The Kohn--Sham state}
+\route{proof:exchangeten}{10\enspace Exchange and correlation}
+\route{proof:chargeproof}{11\enspace Charge, spin and the gap}
+\route{proof:levels}{12\enspace Excitation energies}
+\route{proof:iterations}{13\enspace Self-consistency}
+\route{proof:spinblocks}{14\enspace Spin-density theory}
+\route{proof:fluxgauge}{15\enspace Currents, gauge freedom and orbital magnetism}
+\route{proof:thermalfree}{16\enspace Thermal DFT and cooling}
+\route{proof:photondimer}{17\enspace Electrons coupled to light and vibrations}
+\route{proof:pairorder}{18\enspace Order and particle number}
+\route{proof:nambu}{19\enspace Superconducting density functional theory}
+\route{proof:griffin}{20\enspace Griffin's two-density theory}
+\route{proof:hardcore}{21\enspace Onsite pairs and hard-core bosons}
+\route{proof:spectroscopy}{22\enspace Density spectroscopy}
+\route{proof:tdinverse}{23\enspace Conventional time-dependent DFT}
+\route{proof:geoinverse}{24\enspace Geometric time-dependent DFT}
+\route{proof:response}{25\enspace Double excitations}
+\route{proof:pumpstart}{26\enspace Polarization and charge pumping}
+\route{proof:matrixsearch}{27\enspace Reduced density-matrix functional theory}
+\route{proof:wfstart}{28\enspace Correlated wavefunctions}
+\route{proof:greenstart}{29\enspace Green's functions and self-energies}
+\route{proof:spinexchange}{30\enspace Strong correlation and magnetism}
+\route{proof:bathstart}{31\enspace Embedding and fragment functionals}
+\route{proof:bulkstart}{32\enspace The thermodynamic limit}
+\route{proof:meshstart}{33\enspace From a lattice to a molecule}
+
+\endgroup

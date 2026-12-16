@@ -1,0 +1,15 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\n/\val in {1.87/0/.48,8.48/1/.18}{
+    \begin{scope}[shift={(\x,.74)},x=.565cm,y=2.49cm]
+      \draw[axis] (-1.64,0)--(7.72,0) node[above] {$x/t$};
+      \draw[axis] (-1.5,-.04)--(-1.5,1.84) node[right] {$t\,A(x)$};
+      \foreach \v in {0,2,4,5,6}{\draw[tick] (\v,0)--(\v,-.04) node[below] {$\v$};}
+      \foreach \v in {.5,1,1.5}{\draw[tick] (-1.6,\v) node[left] {$\v$}--(-1.5,\v);}
+      \node at (4.34,1.29) {$\eta=\val\,t$};
+      \ifnum\n=0 \draw[lower] plot coordinates {\gfWide};
+      \else \draw[upper] plot coordinates {\gfNarrow};\fi
+    \end{scope}}
+\end{plate}
+\end{document}

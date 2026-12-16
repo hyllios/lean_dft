@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\title in {.83/{different initial density},7.65/{different initial current}}{
+    \begin{scope}[shift={(\sx,.68)},x=.84cm,y=3.85cm]
+       \node at (3.14,1.151) {\title};
+       \draw[axis] (0,0)--(6.6,0) node[above] {$\tau$};
+       \draw[axis] (0,0)--(0,1.04) node[right] {$n$};
+       \draw[lower] plot[domain=0:6.25,samples=101] (\x,{.36+.198*sin(deg(\x))});
+       \ifdim \sx pt<2pt
+          \draw[upper] plot[domain=0:6.25,samples=101] (\x,{.67+.198*sin(deg(\x))});
+          \foreach \x in {1.57,4.71} \draw[tick,<->] (\x,{.37+.198*sin(deg(\x))})--(\x,{.66+.198*sin(deg(\x))});
+       \else
+          \draw[upper] plot[domain=0:6.25,samples=101] (\x,{.36+.09*\x+.198*sin(deg(\x))});
+          \foreach \x in {1.57,4.71} \draw[tick,<->] (\x,{.37+.198*sin(deg(\x))})--(\x,{.35+.09*\x+.198*sin(deg(\x))});
+       \fi
+       \node[below] at (0,0) {$\tau_0$};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1,.76)},x=10.95cm,y=5.1cm]
+    \draw[axis] (0,0)--(1.075,0) node[above] {$r$};
+    \draw[axis] (0,0)--(0,.881) node[right] {$d_r$};
+    \draw[guide] (.75,0) node[below] {$3/4$}--(.75,.8);
+    \draw[guide] (0,.3) node[left] {$0.3$}--(.75,.3);
+    \draw[upper] plot coordinates \squareHiddenWarm;
+    \draw[axisink,line width=.9pt,dashed] plot coordinates \squareHiddenCool;
+    \draw[lower] plot coordinates \squareHiddenCold;
+    \node[even] at (.293,.137) {$\beta=4$};
+    \node at (.49,.223) {$12$};
+    \draw[->] (.507,.199)--(.626,.092);
+    \node[odd] at (.851,.124) {$40$};
+    \draw[odd,->] (.836,.127)--(.736,.133);
+    \fill[axisink] (.75,.3) circle (1.6pt);
+    \foreach \x in {0,.25,.5,1} \draw[tick] (\x,0)--(\x,-.016) node[below] {$\x$};
+    \draw[tick] (0,.6)--(-.007,.6) node[left] {$0.6$};
+  \end{scope}
+\end{plate}
+\end{document}

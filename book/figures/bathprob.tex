@@ -1,0 +1,16 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\h/\txt/\col in {1/.15/{repulsive}/even,7.78/.35/{attractive}/odd}{
+    \begin{scope}[shift={(\x,.9)},x=1.39cm,y=10.6cm]
+      \draw[axis] (0,-.01)--(0,.41);
+      \draw[guide] (0,.25) node[left] {$1/4$}--(3.83,.25);
+      \draw[axis] (0,0)--(3.85,0);
+      \foreach \i/\j/\v in {.61/\h/0,1.55/{.5-\h}/\uparrow,2.49/{.5-\h}/\downarrow,3.43/\h/{\uparrow\downarrow}}{
+        \draw[\col,line width=1.03pt] (\i,0)--(\i,\j);
+        \fill[\col] (\i,\j) circle(2.45pt);
+        \node[below] at (\i,-.003) {$|\v\rangle$};}
+      \node[\col] at (1.95,.408) {\txt};
+    \end{scope}}
+\end{plate}
+\end{document}

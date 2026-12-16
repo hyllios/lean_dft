@@ -1,0 +1,29 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x in {2.65,9.42}{
+    \draw[lower,fill=odd!7] (\x,3.45) circle (1.75);
+  }
+  \begin{scope}[shift={(4.225,1.35)},rotate=36.869898]
+    \draw[upper] (-1.84,0)--(2.42,0);
+    \draw[level] (0,-.875)--(0,.875);
+    \draw[tick] (0,.16)--(.16,.16)--(.16,0);
+    \draw[guide] (-1.95,.875)--(2.15,.875);
+  \end{scope}
+  \draw[level] (3.70,2.05)--(1.75,3.78);
+  \foreach \x/\y/\n/\a in {3.70/2.05/Q/above,4.75/.65/P/right,1.75/3.78/R/above}{
+    \fill[axisink] (\x,\y) circle (1.8pt) node[\a,inner sep=6pt] {$\n$};
+  }
+  \begin{scope}[shift={(9.42,3.45)}]
+    \draw[guide] (0,0)--(1.75,-2.5);
+    \draw[level] (1.75,0)--(1.75,-2.5);
+    \draw[upper] (.08,-2.8746)--(3.35,-.5856);
+    \draw[level] (1.0036,-1.4337)--(1.75,-2.5);
+    \fill[axisink] (1.0036,-1.4337) circle (1.8pt) node[above,inner sep=5pt,xshift=4pt] {$Q$};
+    \fill[axisink] (1.75,-2.5) circle (1.8pt) node[below right,number] {$P$};
+    \fill[odd] (1.75,0) circle (1.8pt) node[above right,number] {$(\rho,F_e(\rho))$};
+    \draw[<->,thin] (2.14,-2.5)--(2.14,0) node[pos=.29,right] {$\epsilon$};
+    \draw[guide] (1.81,-2.5)--(2.23,-2.5) (1.81,0)--(2.23,0);
+  \end{scope}
+\end{plate}
+\end{document}

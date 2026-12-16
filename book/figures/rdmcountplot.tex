@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.1,.78)},x=1.27cm,y=.035cm]
+    \draw[axis] (0,0)--(6.68,0) node[above] {$M$};
+    \draw[axis] (0,0)--(0,130);
+    \foreach \y in {20,40,60,80,100,120}{\draw[tick] (.04,\y)--(-.04,\y) node[left] {$\y$};}
+    \draw[guide] (2.5,0)--(2.5,127);
+    \foreach \x/\m/\d/\f in {0/4/4/10,1/5/10/15,2/6/20/21,3/7/35/28,4/8/56/36,5/9/84/45,6/10/120/55}{
+      \draw[tick] (\x,1.35)--(\x,-1.35) node[below] {$\m$};
+      \draw[black!42] (\x,\d)--(\x,\f);
+      \fill[even] (\x,\f) circle(2.4pt);
+      \fill[odd] (\x,\d) circle(1.65pt);}
+    \node[right,odd] at (6.1,120) {determinants};
+    \node[right,even] at (6.1,55) {fields};
+    \node[odd] at (7.14,102) {$\binom{M}{3}$};
+    \node[even] at (7.51,40) {$M(M+1)/2$};
+    \node at (1.35,87) {ambiguity};
+    \node at (1.35,73) {guaranteed};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,438 @@
+\parttitle{12}{Ensemble density functional theory}{Excitation energies from ensembles}
+In 1988, Gross, Oliveira and Kohn showed how to calculate excitation
+energies by minimizing an energy functional of the ensemble
+density~\citetext{gok}. We will illustrate their construction
+with two electrons moving between two equivalent sites. The Hubbard dimer~\citetext{case} has a curious property, namely that we can vary the populations of the
+three singlet states at will and we will always find, on average,
+one electron on each site. However, we will be able to calculate
+both excitation energies by keeping this density fixed.
+
+\topic{A basis of three states}
+In Chapters~12 and~25 we use the spin singlets of the Hubbard
+dimer~\citetext{hubbard}. We derived their Hamiltonian on
+page~\pageref{sec:spinwave}. With $L$ and $R$ the two site
+orbitals, the symmetric spatial basis is
+\begin{equation}
+ \ket{L L},\qquad
+ \ket{\Sg}=\frac{\ket{L R}+\ket{R L}}{\sqrt{2}},\qquad
+ \ket{R R}.
+\end{equation}
+In $\Sg$ each site holds one electron, while in $LL$ and $RR$ both
+electrons occupy the same site and have the interaction energy $U\geq0$.
+We measure the imbalance by
+\begin{equation}\label{imbalance}
+ \opD=\frac{\hat n_L-\hat n_R}{2},\qquad
+ x=\av{\opD},\qquad n_L=1+x,\quad n_R=1-x .
+\end{equation}
+With potentials $v/2$ on L and $-v/2$ on R the bias contributes
+$v\opD$. A hop of either electron has amplitude $-t$ ($t>0$),
+and the two paths from $LL$ to $\Sg$ give $-\sqrt2\,t$. Thus\lean{restriction}
+\begin{equation}\label{siteH}
+ H(v)=\begin{pmatrix}
+ U+v&-\sqrt{2}\,t&0\\
+ -\sqrt{2}\,t&0&-\sqrt{2}\,t\\
+ 0&-\sqrt{2}\,t&U-v
+ \end{pmatrix}.
+\end{equation}
+
+\leaf{parity}{The two equivalent sites}
+We set $v=0$, so that interchanging L and R leaves the Hamiltonian
+invariant. It is then convenient to replace the two doubly
+occupied states by their symmetric and antisymmetric combinations,
+\[
+ \ket{\mathrm{I}_{\pm}}=
+ \frac{\ket{L L}\pm\ket{R R}}{\sqrt{2}}.
+\]
+We will call these states ionic, as we would in a discussion of
+the hydrogen molecule. In the basis $\ket{\Sg},\ket{\Ip},\ket{\Imn}$
+we obtain
+\begin{equation}\label{parityH}
+ H(0)=\begin{pmatrix}0&-2t&0\\-2t&U&0\\0&0&U\end{pmatrix}.
+\end{equation}
+The odd state $\ket{\Imn}$ has energy $U$, while the two remaining
+energies are the roots of $E(E-U)=4t^2$. If we define
+$C=\sqrt{U^2+16t^2}$, the singlet energies in increasing order are\lean{sym_eigen}
+\begin{equation}\label{levels}
+ E_0=\frac{U-C}{2},\qquad E_1=U,\qquad E_2=\frac{U+C}{2}.
+\end{equation}
+Each state has definite parity. Since the operator $\opD$ changes
+sign under interchange of the sites, its expectation value vanishes
+in all three states.\lean{probe_table}
+
+\fig{gaps}{The singlet gaps $\omega_j=E_j-E_0$ increase with the repulsion $U$.
+At $U=3t$ we have $E_0=-t$, $E_1=3t$ and $E_2=4t$.
+The arrows on the right show how we obtain the two gaps from these levels.}
+
+\worked{A check on the density}
+Compare $\ket{\Sg}$ and $\ket{\Imn}$. Both have $n_L=n_R=1$.
+Calculate the probability of finding both electrons on the same site.
+\answer The operator $\opD^2$ has eigenvalues $1,0,1$ in the
+original basis, so it gives zero for $\ket{\Sg}$ and one for
+$\ket{\Imn}$. We will use this difference to detect an excitation
+in Chapter~25.
+\leaf{weights}{The variational principle for an ensemble}
+Consider a large number of identical dimers. We prepare a fraction
+$p$ of them in the first excited singlet and a fraction $q$ in the
+second, while the others are in the ground state. We choose these fractions
+ourselves, and in particular we do not have to find a temperature that
+gives the desired populations.
+
+Suppose for the moment that we do not know the eigenstates.
+We take three orthonormal trial singlets $\psi_0,\psi_1,\psi_2$
+and denote their energy expectation values by $h_0,h_1,h_2$.
+We can write the energy per dimer as
+\begin{align}
+ \mathcal E_{\rm trial}
+ &= (1-p-q)h_0+p h_1+q h_2 \notag\\
+ &= (1-2p-q)h_0+(p-q)(h_0+h_1)+q\,{\rm Tr}\,H .
+ \label{variational}
+\end{align}
+Here the trace is over the three singlets. Since $h_2$ cannot exceed
+the highest eigenvalue $E_2$, we have
+\[
+ h_0+h_1={\rm Tr}\,H-h_2\ \geq\ {\rm Tr}\,H-E_2=E_0+E_1 .
+\]
+We also know from the usual variational principle that $h_0\geq E_0$.
+
+Now we choose the weights in decreasing order,
+$1-p-q\geq p\geq q\geq0$, so that both coefficients multiplying the
+quantities we have just bounded in Eq.~\eqref{variational} are
+nonnegative, while the eigenstates give equality in both bounds. We have
+thus proved the ensemble variational principle for our dimer~\citetext{gokmin},\lean{minimum}
+\begin{equation}\label{weighted}
+ \min\mathcal E_{\rm trial}= E_0+p(E_1-E_0)+q(E_2-E_0).
+\end{equation}
+This little proof also explains the ordering of the weights, since if
+we gave a larger population to a higher level, we could lower the
+energy simply by interchanging two states.
+
+\worked{An excitation energy from two measurements}
+Set $U=3t$ and measure energies in units of $t$. From
+Eq.~\eqref{levels} we find $E_0=-1$, $E_1=3$ and $E_2=4$.
+Take $p=0.20$ and increase $q$ from $0.05$ to $0.10$, taking the
+additional dimers from the ground state. Find the change in energy
+per dimer and the change in the left occupation.
+\answer In units of $t$ we obtain
+\[
+  {\cal E}^{0.20,q}= -1+0.20\times4+5q=-0.20+5q .
+\]
+The energy therefore increases from $0.05$ to $0.30$, and
+dividing the difference by $0.05$ gives $5$, the second excitation
+energy. The left occupation is exactly one in both preparations.
+
+\leaf{ks}{The weight dependence of the functional}
+In the preceding calculation we used the eigenvalues of the
+interacting Hamiltonian. This would be of little use in a
+density functional calculation, as these are precisely the
+quantities we want to determine. Let us therefore repeat the
+minimization in two steps~\citetext{levy}.
+
+First, we keep the ensemble imbalance $x$ fixed and minimize the
+expectation value of the hopping and interaction terms. We call
+the result $F^{p,q}(x)$, where the states are orthonormal and their
+weights are the same as in Eq.~\eqref{variational}. We then minimize
+over $x$,
+\begin{equation}\label{two-stage}
+ {\cal E}^{p,q}(v)=\min_x\{F^{p,q}(x)+vx\}.
+\end{equation}
+At $v=0$ we already know the minimizing density, $x=0$, for
+every choice of the weights. Consequently,\lean{singlet_minimum}
+\begin{equation}\label{symmetricF}
+ F^{p,q}(0)=\frac{U-C}{2}+p\,\frac{U+C}{2}+qC .
+\end{equation}
+This is an example of an explicit dependence of the universal
+functional on the weights~\citetext{weight}. In fact, all the information on the
+two excitation energies in Eq.~\eqref{symmetricF} comes from this
+dependence.
+
+\topic{The noninteracting reference}
+For $U=0$ the bonding and antibonding orbitals have energies
+$-t$ and $t$. We can put both electrons in the bonding orbital,
+one in each orbital, or both in the antibonding orbital, with
+corresponding singlet energies $-2t$, $0$ and $2t$.
+The noninteracting kinetic energy at the same density is therefore
+\[
+ T_{\s}^{p,q}(0)=-2t+2tp+4tq.
+\]
+We define the Hartree, exchange and correlation energy by
+$E_{\Hxc}^{p,q}=F^{p,q}-T_{\s}^{p,q}$. Subtracting the two
+expressions and differentiating at fixed $x=0$, we obtain\lean{gap_slopes}
+\begin{align}
+ \omega_1&=2t+\partial_p E_{\Hxc}^{p,q}(0)
+           =2t+\left(\frac{U+C}{2}-2t\right),\notag\\
+ \omega_2&=4t+\partial_q E_{\Hxc}^{p,q}(0)
+           =4t+(C-4t).
+ \label{corrections}
+\end{align}
+For $U=3t$, the corrections to the two energies are $2t$
+and $t$, respectively. Note that doubling the first corrected excitation
+energy would give $8t$ instead of $5t$.
+
+\leaf{bias}{An example in which the density changes}
+For inequivalent sites a change of weights will in general modify
+the density, and it is then important to specify what we keep fixed
+when we differentiate~\citetext{levels}. We choose
+$t=1/\sqrt{2}$, $U=5/4$ and $v=-3/4$, a somewhat peculiar
+choice of parameters that allows us to do all the algebra by hand.
+In the original basis of Eq.~\eqref{siteH} we find
+\[
+ H=\begin{pmatrix}1/2&-1&0\\-1&0&-1\\0&-1&2\end{pmatrix}.
+\]
+The reader can check each row of the following table by multiplying
+the vector by this matrix, and to obtain the last column we subtract
+the squared modulus of the third component from that of the first.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+ \toprule
+ Singlet & Energy & Normalized vector & $\av{\opD}$ \\ \midrule
+ $0$ & $-1$ & $(2,3,1)/\sqrt{14}$ & $3/14$\\
+ $1$ & $1$ & $(2,-1,-1)/\sqrt{6}$ & $1/2$\\
+ $2$ & $5/2$ & $(1,-2,4)/\sqrt{21}$ & $-5/7$\\
+ \bottomrule
+\end{tabular}
+\end{center}
+For example, the ground state has $n_L=17/14$ and $n_R=11/14$, and
+weighting the last column gives\lean{central_state}
+\begin{equation}\label{biased-x}
+ x(p,q)=(3+4p-13q)/14.
+\end{equation}
+At fixed external potential the two slopes of the total energy
+are again the gaps, in this case $2$ and $7/2$. However,
+differentiating $F^{p,q}(x(p,q))$ with respect to $q$ gives
+$7/2-v\,\partial_q x$, since we have subtracted the external
+energy $vx$. Inserting $v=-3/4$ and $\partial_q x=-13/14$ yields
+\[
+ \frac{\dd}{\dd q}F^{p,q}(x(p,q))=\frac72-\frac{39}{56}=\frac{157}{56}.
+\]
+We would underestimate the excitation energy by almost $20\%$
+if we used this derivative.
+
+\worked{Keeping the density fixed}
+Start with $p=1/5$ and $q=1/10$, and increase $q$ by a small
+amount $\epsilon$, keeping $p$ fixed. Find how much charge we have
+to transfer back to the left site to recover the original density.
+\answer The initial imbalance is $5/28$, and Eq.~\eqref{biased-x}
+gives a decrease of $13\epsilon/14$. Moving the same amount of
+charge from right to left restores $x$, since transferring one
+electron changes $x$ by one.
+
+\leaf{fixed}{Taking a derivative at fixed density}
+It is instructive to see how we can compensate the change in
+density without changing the excitation energy to first order.
+Let us rotate the first two states of the table through a small
+angle $\theta$,
+\begin{align*}
+ \ket{0'}&=\cos\theta\,\ket{0}+\sin\theta\,\ket{1},\\
+ \ket{1'}&=-\sin\theta\,\ket{0}+\cos\theta\,\ket{1}.
+\end{align*}
+Since $H$ is diagonal in its eigenbasis, the increase in the
+ensemble energy at the new weights is exactly\lean{rotated_energy}
+\[
+ (1-2p-q-\epsilon)(E_1-E_0)\sin^2\theta .
+\]
+On the other hand, $\opD$ has a nonzero matrix element between
+these states, and using the vectors of the table we obtain
+\[
+ \bra{0}\opD\ket{1}=\frac{2\times 2-1\times(-1)}{\sqrt{14}\sqrt{6}}
+ =\frac{5}{\sqrt{84}}.
+\]
+The derivative of the rotated imbalance at $\theta=0$ is
+$2(1-2p-q-\epsilon)\,5/\sqrt{84}$, so as long as the first two
+weights are different, an angle of order $\epsilon$ restores
+the original density. To first order this angle is
+\[
+ \theta=\frac{13\epsilon}{14}
+         \frac{\sqrt{84}}{10(1-2p-q)}+O(\epsilon^2).
+\]
+The energy cost is therefore of order $\epsilon^2$.
+
+The minimum without the density constraint is a lower bound to the
+constrained minimum, while our rotated state gives an upper bound which
+differs from it only to second order. Since $vx$ is constant in the
+constrained calculation, we conclude that\lean{path_deriv}
+\begin{equation}
+ \left.\frac{\partial F^{p,q}(x)}{\partial q}\right|_{x=x_*}
+ =\frac72,\qquad x_*=\frac{3+4p-13q}{14}.
+\end{equation}
+Here we evaluate $x_*$ once, at the initial weights, and keep it
+fixed during the differentiation. Note that we assumed strictly ordered,
+positive weights so that we can vary $q$ in both directions.
+
+The same argument for $p$ gives $2$. We used only one off-diagonal
+density matrix element in the proof, and in Chapter~25 we will see
+that this same matrix element determines the intensity of a line
+in the charge spectrum.
+\leaf{inversion}{The Kohn--Sham potential of the ensemble}
+We complete the asymmetric example by finding the potential $v_{\s}$ of a
+noninteracting dimer with the prescribed ensemble imbalance~\citetext{ks}, keeping
+$t$ arbitrary for the moment. The one-electron Hamiltonian
+and its two energies are
+\[
+ h_{\s}=\begin{pmatrix}v_{\s}/2&-t\\-t&-v_{\s}/2\end{pmatrix},
+ \qquad \varepsilon_{\pm}=\pm\frac{\Omega}{2},\qquad
+ \Omega=\sqrt{4t^2+v_{\s}^2}.
+\]
+Putting both electrons in the lower orbital gives an energy
+$-\Omega$, whose derivative with respect to $v_{\s}$ is
+$-v_{\s}/\Omega$. By the Hellmann--Feynman theorem this is the
+imbalance, since the derivative of the Hamiltonian is $\opD$.
+Putting both electrons in the upper orbital reverses the sign,
+while with one electron in each orbital the two contributions cancel.
+
+Weighting these three answers, we find
+\[
+ x=-(1-p-2q)\frac{v_{\s}}{\Omega}.
+\]
+Let $m=1-p-2q$ be the difference between the populations of the
+lowest and highest singlets. For $m>0$ the attainable imbalances
+satisfy $|x|<m$. Solving for $v_{\s}$ gives\lean{inverse_iff}
+\begin{equation}\label{inverse}
+ v_{\s}=-\frac{2tx}{\sqrt{m^2-x^2}},\qquad
+ \Omega=\frac{2tm}{\sqrt{m^2-x^2}} .
+\end{equation}
+The minus sign in the first equation is important. A positive
+imbalance means that more charge resides on the left, so we have
+to lower the potential on that site to obtain this result.
+
+The ensemble energy is $-m\Omega$, and subtracting $v_{\s}x$
+gives $T_{\s}^{p,q}(x)=-2t\sqrt{m^2-x^2}$, whose derivatives at
+fixed $x$ are $\Omega$ and $2\Omega$. In our asymmetric example
+the corrections are therefore $2-\Omega$ and $7/2-2\Omega$.\lean{correction}
+
+\worked{Equal populations}
+Put $p=q=1/3$. Determine the potential for $x=0$.
+\answer Here $m=0$, so each orbital contains one electron on average
+and all finite values of $v_{\s}$ give $x=0$.\lean{flat} We would have lost
+this perfectly good ensemble had we divided by $m$ at the outset.
+\leaf{separated}{Two sites without hopping}
+We now set $t=0$ and keep $U>0$. This limit allows us to solve
+the constrained search at every density, and it also brings out a
+difficulty in constructing approximations for ensembles.
+
+Let $l$, $s$ and $r$ be the probabilities of finding the ensemble
+in the configurations $LL$, $\Sg$ and $RR$. We then have
+\[
+ l+s+r=1,\qquad x=l-r,\qquad
+ \av{\hat W}=U(l+r).
+\]
+The three probabilities are diagonal entries of a density matrix
+with eigenvalues $1-p-q,p,q$. For instance,
+$l=\sum_j w_j|\langle LL|\psi_j\rangle|^2$, where the squared overlaps
+add to one, so each diagonal entry is between the smallest
+and largest eigenvalues, $q$ and $1-p-q$. In particular,
+$|x|\leq 1-p-2q=m$.
+
+There are two lower bounds on the double occupation. First,
+$s\leq1-p-q$ gives $l+r\geq p+q$. Second, for $x\geq0$ we have
+$l+r=x+2r\geq x+2q$, while for $x<0$ we interchange L and R. Taking the
+larger bound gives the exact answer,\lean{atomic_minimum}
+\begin{equation}\label{atomicF}
+ F^{p,q}(x)=U\max\{p+q,|x|+2q\},\qquad |x|\leq m.
+\end{equation}
+
+\topic{Reaching the bound}
+For $0\leq x\leq p-q$ we assign weight $1-p-q$ to $\ket{\Sg}$
+and rotate the remaining two states in the $LL,RR$ plane. The sum
+$l+r=p+q$ stays fixed while $l-r=(p-q)\cos 2\theta$ varies
+continuously from $p-q$ to zero.
+
+For $p-q\leq x\leq m$, we give $\ket{RR}$ weight $q$ and rotate
+$\ket{LL}$ and $\ket{\Sg}$ into one another, so that we can increase
+$l$ from $p$ to $1-p-q$ while $r=q$, which gives the second
+branch of Eq.~\eqref{atomicF}. Interchanging the sites completes
+the construction. When $m>0$ the two endpoints are now attainable,
+while at positive hopping we could only approach them by increasing
+the magnitude of the Kohn--Sham bias without bound.
+
+\fig{atomic}{For $p=3/10$ and $q=1/10$ we can vary $x$ between
+$-1/5$ and $1/5$ at fixed energy. The dots mark the two extreme
+attainable densities, and the dashed curve gives the ground-state search.}
+
+\leaf{degenerate}{Two descriptions of the same ensemble}
+At zero bias the configurations $\ket{LL}$ and $\ket{RR}$ have
+the same energy $U$, so any orthonormal pair spanning this subspace
+can serve as excited states. Let us assign both the same weight $w$,
+where $0<w\leq1/3$, while the remaining weight $1-2w$ belongs to
+$\ket{\Sg}$. Using $P_\psi=\ket{\psi}\bra{\psi}$, we have
+\begin{align*}
+ \hat\Gamma &=(1-2w)P_{\Sg}+w(P_{LL}+P_{RR})\\
+            &=(1-2w)P_{\Sg}+w(P_{\Ip}+P_{\Imn}).
+\end{align*}
+The cross terms cancel when we add the last two projectors, and
+the equality holds for the entire density matrix.\lean{same_mixture}
+Consequently \emph{every} observable has the same expectation in
+the two descriptions.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+ \toprule
+ Choice of states & Imbalances & Mean $x$ & Mean energy\\
+ \midrule
+ $\Sg, LL, RR$ & $0,1,-1$ & $0$ & $2wU$\\
+ $\Sg,\Ip,\Imn$ & $0,0,0$ & $0$ & $2wU$\\
+ \bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Trying a ground-state functional}
+We know the exact ground-state functional of the separated sites.
+Putting $p=q=0$ in Eq.~\eqref{atomicF} gives $F^{0,0}(x)=U|x|$.
+A tempting procedure is to evaluate this functional at each
+member's density and then average the three energies.
+
+In the first row we obtain $wU+wU=2wU$, while in the second row we
+obtain zero, which loses the entire interaction energy.\lean{delocalized}
+For example, $\ket{\Ip}$ has zero mean imbalance, but both
+electrons are always on the same site, and the ground-state search at
+$x=0$ is free to replace it by $\ket{\Sg}$, which has no double
+occupation.
+
+\worked{An excitation energy from the common weight}
+Find the excitation energy from the derivative with respect to $w$.
+\answer Increasing $w$ by $\dd w$ transfers $2\,\dd w$ out of
+the ground state, so the energy per promotion is
+$\tfrac12\dd(2wU)/\dd w=U$, while using the second row in the
+ground-state prescription would give zero.
+
+\leaf{ghost}{The interaction of two members of an ensemble}
+Squaring the average density produces terms involving two
+different members of the ensemble, which give rise to the
+ghost interaction problem~\citetext{ghost}.
+
+Consider first a doubly occupied spatial orbital with imbalance
+$x$. The probabilities for either electron to occupy L and R
+are $(1+x)/2$ and $(1-x)/2$, and the interaction energy of this
+determinant is
+\[
+ J(x)=U\left[\left(\frac{1+x}{2}\right)^2+
+             \left(\frac{1-x}{2}\right)^2\right]
+     =\frac{U}{2}(1+x^2).
+\]
+We will test two ways of using this expression for an ensemble,
+neither of which is assumed to give the exact energy of a general singlet.
+
+Let $x_i$ be the imbalance of member $i$ and
+$\bar x=\sum_i w_i x_i$. The two prescriptions differ by\lean{ghost}
+\begin{align*}
+ J(\bar x)-\sum_i w_i J(x_i)
+ &=\frac{U}{2}\left[\bar x^2-\sum_i w_i x_i^2\right]\\
+ &=-\frac{U}{2}\sum_i w_i(x_i-\bar x)^2 .
+\end{align*}
+For this choice of interaction the difference is negative,
+where the sign follows from the convexity of $J$.
+
+\worked{An equal mixture of the two ionic configurations}
+Prepare half the dimers in $LL$ and half in $RR$, find the exact
+interaction and compare the two prescriptions. Here we simply
+prepare a mixture, without imposing the energy ordering of the
+variational principle.
+\answer Each dimer has a doubly occupied site, so the exact energy
+and the average of $J(1)$ and $J(-1)$ are both $U$, while
+the average density gives $J(0)=U/2$.
+
+\topic{An investigation}
+Rewrite this last mixture using $\Ip$ and $\Imn$ and calculate the
+variance of the member imbalances again. Explain why eliminating
+the variance term alone cannot supply an ensemble functional
+that is independent of the choice of degenerate eigenvectors. Compare the treatment of ensemble Hartree and exchange by Gould and Pittalis~\citetext{exchange}.

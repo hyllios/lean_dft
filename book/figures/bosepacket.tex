@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x in {0,...,5}{
+    \draw[tick] (.7+.96*\x,3.55)--(1.38+.96*\x,3.55);
+    \draw[tick] (.7+.96*\x,1.62)--(1.38+.96*\x,1.62);
+  }
+  \foreach \x in {1,...,5}{
+    \fill[odd] (1.04+.96*\x,3.55) circle (2.6pt);
+    \fill[even] (.08+.96*\x,1.62) circle (2.6pt);
+    \draw[->,black!68] (.98+.96*\x,3.36)--(.14+.96*\x,1.82);
+  }
+  \node[odd] at (3.92,4.55) {number packet};
+  \node[even] at (2.96,.6) {lowered packet};
+  \node at (2,3.96) {$m$};
+  \node at (5.84,3.96) {$m+4$};
+  \draw[guide] (1.57,1.34) rectangle (5.31,3.8);
+  \begin{scope}[shift={(7.93,.77)},x=3.14cm,y=3.16cm]
+    \draw[axis] (0,0)--(1.62,0) node[above] {$h$};
+    \draw[axis] (0,0)--(0,1.43) node[right] {$\alpha$};
+    \draw[lower] plot coordinates \boseRoot;
+    \fill[odd] (0,1) circle (1.85pt);
+    \node[left] at (0,1) {$1$};
+    \node[odd] at (.91,.98) {volume first};
+    \fill[even] (0,0) circle (1.85pt);
+    \draw[even,<-] (.04,.045)--(.27,.34) node[right] {field first};
+    \foreach \x in {0,1} \draw[tick] (\x,0)--(\x,-.023) node[below] {$\x$};
+  \end{scope}
+\end{plate}
+\end{document}

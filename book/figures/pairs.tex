@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \tikzset{site/.style={draw=axisink,line width=.6pt,circle,minimum size=8mm,
+                         fill=white,inner sep=0pt}}
+  \draw[level] (.64,2.95) -- (4.39,2.95);
+  \foreach \x/\n in {.64/1,1.89/2,3.14/3,4.39/4}
+    \node[site] at (\x,2.95) {$\n$};
+  \node at (2.515,.47) {Four sites};
+  \begin{scope}[shift={(9.25,2.95)}]
+    \draw[level] (0,1.65) -- (1.85,0) -- (0,-1.65);
+    \draw[level] (1.85,0) -- (3.45,0);
+    \draw[lower] (0,1.65) -- (-1.85,0) -- (0,-1.65);
+    \draw[lower] (-1.85,0) -- (-3.45,0);
+    \foreach \x/\y/\n in {-3.45/0/12,0/1.65/14,0/-1.65/23,1.85/0/24,3.45/0/34}
+      \node[site] at (\x,\y) {$\n$};
+    \node[site,draw=odd,fill=odd,text=white] at (-1.85,0) {$13$};
+    \node at (0,-2.48) {Six configurations};
+  \end{scope}
+\end{plate}
+\end{document}

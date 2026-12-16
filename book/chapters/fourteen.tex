@@ -1,0 +1,1151 @@
+\parttitle{14}{Spin-density functional theory}{The direction of the spin}
+Let us put one electron on two sites and measure the occupations
+of the up and down spin orbitals on each site. After many
+repetitions we find
+\[
+ \begin{array}{c@{\qquad}cc}
+ \toprule
+ &L&R\\ \midrule
+ \uparrow&1/4&1/4\\
+ \downarrow&1/4&1/4\\ \bottomrule
+ \end{array}
+\]
+Consider two possible explanations. The spin may point
+along the positive $x$ axis on both sites, or it may
+point along the positive $x$ axis on the left and the
+negative $x$ axis on the right. Our apparatus measured
+spin along $z$, so it could not distinguish the two
+preparations.
+
+Suppose we also know that the electron is in the ground
+state and that hopping preserves the spin, with the same
+nonzero amplitude for both spin directions. The first
+explanation is then possible, while the second is impossible, even
+if we allow a mixture of degenerate ground states. This
+conclusion holds for arbitrary local magnetic fields,
+as we will prove below.
+
+\leaf{spinblock}{Measuring three components of spin}
+In spin-density functional theory we can choose how much
+of the spin information to retain~\citetext{barthhedin},
+\citetext{gunnarsson}. Let us begin with the complete
+one-body data on one site, using the convention of
+Chapter~3, and put
+\begin{equation}\label{localspin}
+  (R_i)_{\sigma\tau}=
+  \av{c^\dagger_{i\tau}c_{i\sigma}},\qquad
+  R_i=\begin{pmatrix}
+         n_{i\uparrow}&\overline{u_i}\\
+         u_i&n_{i\downarrow}
+       \end{pmatrix},\qquad
+  u_i=\av{c^\dagger_{i\uparrow}c_{i\downarrow}} .
+\end{equation}
+The operator defining $u_i$ removes a down electron and
+creates an up electron, so its expectation can be complex.
+The two diagonal entries add to the charge $n_i$, while their
+difference is the magnetization $s_i^z$ in units where
+an up electron contributes one. With $\hbar=1$ the mean
+spin is $\mathbf s_i/2$.
+
+To find the real part of $u_i$, we measure the occupation
+of the orbital with spinor $(1,1)/\sqrt2$, and expanding
+its number operator gives
+\[
+       n_{i,+x}=\tfrac12(n_{i\uparrow}+n_{i\downarrow})
+                     +\mathrm{Re}\,u_i .
+\]
+The opposite direction changes the sign of the last term,
+while for the positive $y$ direction the spinor is
+$(1,\ii)/\sqrt2$ and the corresponding term is
+$\mathrm{Im}\,u_i$. We can therefore reconstruct the
+matrix from the charge and the three population differences,
+\begin{equation}\label{pauliblock}
+ R_i=\tfrac12\begin{pmatrix}
+ n_i+s_i^z&s_i^x-\ii s_i^y\\
+ s_i^x+\ii s_i^y&n_i-s_i^z
+ \end{pmatrix}
+ =\tfrac12\big(n_i I+\mathbf s_i\cdot\boldsymbol\sigma\big),
+\end{equation}
+where $\boldsymbol\sigma$ are the Pauli matrices.\lean{spinDensity_pauli}
+These measurements require separate preparations for the
+different axes.
+
+In the opening example the two possible local matrices are
+\[
+     R_+=\frac14\begin{pmatrix}1&1\\1&1\end{pmatrix},
+     \qquad
+     R_-=\frac14\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Each has trace $1/2$. Conditioned on finding the electron
+at the site, a measurement along $x$ has a definite result,
+which for $R_+$ is always positive and for $R_-$ always
+negative. Thus zero magnetization along $z$ is compatible with
+complete polarization along $x$.
+
+\topic{The fields conjugate to the measurements}
+A scalar potential and a local magnetic field contribute
+the one-body matrix $A_i=v_i I-\mathbf B_i\cdot
+\boldsymbol\sigma$. We absorb the magnetic moment into
+$\mathbf B_i$ and neglect orbital coupling to the field.
+The contribution to the energy is
+\begin{equation}\label{spinpairing}
+  \sum_i\mathrm{Tr}(A_iR_i)
+       =\sum_i\big(v_i n_i-\mathbf B_i\cdot\mathbf s_i\big).
+\end{equation}
+When the fields are all parallel to one axis we can use
+that axis for quantization, and the potential then couples
+only to the two diagonal entries. The off-diagonal
+entries can still be present, as we will see at a crossing.
+
+\leaf{spinallowed}{Local spin matrices that can coexist}
+We start with the question of existence before specifying a
+Hamiltonian, and prescribe $n_i$ and $\mathbf s_i$ at every
+site of a lattice with a single spatial orbital per site.
+We want an ensemble with exactly $N$ electrons in each
+member, and we place no constraint on the total spin.
+
+The eigenvalues of Eq.~\eqref{pauliblock} are
+\[
+                \lambda_{i\pm}=\frac{n_i\pm|\mathbf s_i|}{2}.
+\]
+For example, if we rotate the spin axis to point along
+$\mathbf s_i$, the two eigenvalues are
+the populations along and against the local magnetization.
+Alternatively, the trace is $n_i$ and the determinant is
+$(n_i^2-|\mathbf s_i|^2)/4$.
+
+Positivity requires $|\mathbf s_i|\leq n_i$.\lean{spin_positive}
+The Pauli bound of Chapter~3 also requires $I-R_i\geq0$,
+which is the same positivity test with charge $2-n_i$
+and magnetization $-\mathbf s_i$. Combining them gives\lean{spin_pauli}
+\begin{equation}\label{spinball}
+          |\mathbf s_i|\leq\min(n_i,2-n_i).
+\end{equation}
+A site with 1.8 electrons can have a magnetization of at
+most 0.2, since even if one spin orbital is full, the other
+one must accommodate at least 0.8 electrons.
+
+\fig{spinbound}{On the left the allowed length of the
+magnetization is limited by the number of electrons up
+to half filling and by the number of holes beyond it.
+On the right the three bars show the occupations of the
+two local spin orbitals in the example below.}
+
+\topic{Why there is no further ensemble constraint}
+Suppose all the local tests pass and $\sum_i n_i=N$.
+We are free to choose the unmeasured entries connecting
+different sites, and we set them all to zero. The resulting
+one-body matrix is a direct sum,
+\[
+                     G=R_1\oplus R_2\oplus\cdots\oplus R_L ,
+\]
+where $L$ is the number of sites. All its eigenvalues
+lie between zero and one and its trace is $N$, so
+Coleman's theorem~\citetext{coleman} gives a fixed-$N$
+ensemble with this one-body matrix.\lean{coleman}
+Thus the local inequalities and the total particle count
+are necessary and sufficient.\lean{local_spin_ensemble}
+
+We can see how to construct the ensemble. We diagonalize
+each local matrix in its own spin basis, so that the list of
+$2L$ eigenvalues is a list of orbital occupations summing
+to $N$. By the construction of Chapter~7 it is a convex
+combination of lists of zeros and ones with exactly $N$
+ones. For each list we form a Slater determinant of the
+indicated orbitals and use the coefficients of the convex
+combination as probabilities. Every determinant has the
+right number of particles, although the spin directions
+at different sites can be quite different.
+
+\worked{Three electrons on three sites}
+Prescribe charges $3/2,1,1/2$ and magnetizations
+$\mathbf e_x/2,\mathbf e_y,\mathbf e_z/2$, respectively,
+and find a preparation with these data.
+\answer The two occupations in the three local bases are
+$(1,1/2)$, $(1,0)$ and $(1/2,0)$. We always occupy $+x$ on
+site 1 and $+y$ on site 2, and put the third electron in
+$-x$ on site 1 in half of the runs and in $+z$ on site 3
+in the other half. We have constructed the desired
+ensemble without choosing a hopping matrix.
+
+There are two further questions, namely whether a single wavefunction
+can give the same local matrices, and whether we can obtain them as
+ground-state data by adjusting the local fields while keeping
+the hopping and interaction fixed. We will see examples
+in which the distinction between these questions matters.
+
+\leaf{collinear}{Two constants at fixed spin populations}
+For now we let hopping preserve the two spin species and
+let every field point along $z$ or $-z$, with $B_i=B_i^z$.
+Equation~\eqref{spinpairing} gives the two potentials
+\begin{equation}\label{zeeman14}
+          v_{i\uparrow}=v_i-B_i,\qquad
+          v_{i\downarrow}=v_i+B_i .
+\end{equation}
+Suppose we perform the calculation in a sector with
+$N_\uparrow$ and $N_\downarrow$ fixed. Then increasing $v_i$
+by $a$ and $B_i$ by $b$ at every site adds
+\[
+       a(N_\uparrow+N_\downarrow)-b(N_\uparrow-N_\downarrow)
+\]
+to every energy in this sector, so the ground space stays
+unchanged.\lean{groundState_field_shift}
+In particular the two spin densities cannot tell us the
+uniform part of the magnetic field~\citetext{eschrig},
+\citetext{capellefield}.
+
+The qualification about the sector is important. If
+we fix only the sum $N_\uparrow+N_\downarrow$, a uniform
+field changes the relative energies of different
+spin sectors, and we may be able to vary it over a finite
+interval before another sector becomes the ground sector.
+The width of that interval has a direct spectroscopic
+meaning in the dimer.
+
+\topic{What remains of the Hohenberg--Kohn argument}
+Consider a connected graph with real symmetric hopping
+of one common sign on its edges and a fixed interaction
+diagonal in the occupation basis, and assume
+$0<N_\uparrow,N_\downarrow<L$. We can repeat the two
+variational inequalities of Chapter~6, so that equal spin
+densities for two pairs of potentials imply a common
+ground state. Subtracting the eigenvalue equations for
+that state, for every configuration $(A,B)$ on which
+the state has nonzero amplitude we get
+\[
+         \sum_{i\in A}\delta v_{i\uparrow}
+        +\sum_{j\in B}\delta v_{j\downarrow}=\text{constant}.
+\]
+Here $A$ lists the sites occupied by up electrons and
+$B$ those occupied by down electrons.
+
+If all configurations occur, we hold $B$ fixed and exchange
+one occupied and one empty site in $A$, so the two associated
+up potentials must have equal changes. Repeating the
+argument for $B$ leaves exactly one constant for each
+spin.\lean{rigid_occS} If a species is absent, its whole
+potential is invisible, while if a species fills every site,
+only the sum of its site potentials enters the energy.
+
+For the stated graph and filling assumptions the exceptional
+potentials that admit more freedom than the two constants
+are contained in a closed set of measure zero with empty
+interior.\lean{generic_hk_spin_field} The proof uses the
+Krylov determinants of Chapter~6 for the configurations
+of the two species. The result concerns generic fields,
+so at a symmetric field we still have to check which
+configurations occur.
+
+\topic{Exchange with two spin populations}
+The spin distinction also changes how we evaluate
+exchange. Consider a spin-independent interaction between
+distinct sites, with symmetric coefficients $V_{ij}$ and
+$V_{ii}=0$, and a Slater determinant or a number-conserving
+quasi-free state with spin blocks $G_\uparrow,G_\downarrow$
+and no coherence between them. Wick's rule gives
+\[
+ \av{\hat n_{i\sigma}\hat n_{j\tau}}=
+ n_{i\sigma}n_{j\tau}
+     -\delta_{\sigma\tau}|(G_\sigma)_{ij}|^2,\qquad i\ne j .
+\]
+The first term summed over spins gives $n_i n_j$, and
+subtracting the Hartree energy leaves\lean{collinearExchange_eq}
+\[
+ E_{\rm x}[G_\uparrow,G_\downarrow]=-\frac12\sum_{ij}V_{ij}
+ \left(|(G_\uparrow)_{ij}|^2+|(G_\downarrow)_{ij}|^2\right).
+\]
+If we duplicate each spin block in turn, each contribution
+occurs twice, giving the spin-scaling relation
+of Oliver and Perdew~\citetext{oliver},\lean{collinearExchange_spin_scaling}
+\begin{equation}\label{spinscaling14}
+ E_{\rm x}[A,B]=\tfrac12 E_{\rm x}[A,A]+\tfrac12 E_{\rm x}[B,B] .
+\end{equation}
+Here the arguments are one-body matrices, and duplicating
+a block can change the total particle number. We have
+also excluded the on-site Hubbard term from this sum,
+since for that term we already calculated the opposite-spin
+pair probability in Chapter~10.
+\leaf{magplateau}{Changing the field at constant charge}
+We take the half-filled Hubbard dimer with zero electric
+bias, $t>0$ and $U>0$, and keep two electrons, but let the
+system choose its spin sector. We denote the local spin
+operator by
+\[
+             \hat S_i^z=\frac{\hat n_{i\uparrow}
+                                  -\hat n_{i\downarrow}}{2}.
+\]
+It is convenient to use the sum and the difference
+\begin{equation}\label{totalstaggered}
+ \hat M=\hat S_L^z+\hat S_R^z,\qquad
+ \hat m=\hat S_L^z-\hat S_R^z,\qquad
+ \hat H_{\rm field}=-g\hat M-h\hat m .
+\end{equation}
+We write $M,m$ for the expectation values. A nonzero uniform
+field $g$ favours parallel spins, while a positive staggered
+field $h$ favours up on the left and down on the right.
+In the notation of Eq.~\eqref{zeeman14} we have
+$B_L=(g+h)/2$ and $B_R=(g-h)/2$, where the factors of two
+arise because $g,h$ couple to spin, whereas $B_i$ couples
+to the population difference.
+
+\topic{A choice of signs}
+We use the six states of Chapter~2. It is convenient to put the
+creation operator for the up electron first in both
+configurations with opposite spins, and to write
+\[
+ \ket C=c^\dagger_{L\uparrow}c^\dagger_{R\downarrow}\ket0,
+ \qquad
+ \ket D=c^\dagger_{R\uparrow}c^\dagger_{L\downarrow}\ket0 .
+\]
+Thus $\ket C=\ket A$ and $\ket D=-\ket B$ in the table
+on page~\pageref{sec:spinpairs}. The singlet with one
+electron per site is now $(\ket C+\ket D)/\sqrt2$, and
+this change of sign makes all the nonzero hopping
+matrix elements in the following block equal to $-t$.
+
+The states $\ket{T_+}$ and $\ket{T_-}$ are already
+eigenstates with energies $-g$ and $g$, while in the sector
+with $\hat M$ eigenvalue zero the term containing $g$ vanishes. In the order
+$D_L,D_R,C,D$ we obtain from Eq.~\eqref{fullpair}
+\begin{equation}\label{spinham14}
+ H_0(h)=
+ \begin{pmatrix}
+ U&0&-t&-t\\
+ 0&U&-t&-t\\
+ -t&-t&-h&0\\
+ -t&-t&0&h
+ \end{pmatrix}.
+\end{equation}
+The two diagonal entries $-h,h$ are the only ones that
+distinguish the opposite orientations of the spins.
+
+\leaf{spindistort}{A spin instability at constant charge}
+Before solving the matrix problem, let us go back to
+the calculation of Chapter~13 with $h=g=0$. We put both
+electrons in the same spatial orbital, and within that
+restriction the bonding orbital gives the lowest energy,
+$U/2-2t$.\lean{restrictedSpin} The charge on each site
+is one, and we now ask whether we can lower the energy while leaving both
+charges unchanged.
+
+We let the two spins use different spatial orbitals, as
+in unrestricted Hartree--Fock theory~\citetext{case},
+and choose the normalized orbitals
+\[
+  \phi_\uparrow=(u,v),\qquad \phi_\downarrow=(v,u),\qquad
+  u=\sqrt{\frac{1+m}{2}},\qquad v=\sqrt{\frac{1-m}{2}} .
+\]
+The two spins prefer opposite sites, since the up electron
+moves to the left by exactly the amount the down
+electron moves to the right. Thus $n_L=n_R=1$,
+$M=0$ and the staggered spin is $m$.\lean{trial_data}
+We write $q=2uv=\sqrt{1-m^2}$ for the bond order, and
+the amplitudes in the order of Eq.~\eqref{spinham14}
+are $uv,uv,u^2,v^2$.
+
+Each electron contributes $-2tuv$ to the hopping energy,
+and the probability that both occupy the same site is
+$2u^2v^2=q^2/2$. Consequently\lean{trial_energy}
+\[
+ E_{\rm det}(m)=-2tq+\frac U2 q^2,\qquad
+ E_{\rm det}(m)-E_{\rm det}(0)
+       =(1-q)\left[2t-\frac U2(1+q)\right].
+\]
+For $U>2t$ the square bracket is negative when $q$ is
+sufficiently close to one, so an arbitrarily small spin
+distortion lowers the energy.\lean{spinInstability}
+Exactly at $U=2t$ the energy cost is\lean{critical}
+\[
+             t(1-q)^2=\frac{t m^4}{(1+q)^2}.
+\]
+It is positive for $m\ne0$, even though the quadratic
+term has vanished.
+
+\topic{The lowest energy of a determinant}
+Minimizing the quadratic in $q$ on $[0,1]$ gives
+$q=1$ up to $U=2t$ and $q=2t/U$ above it. Hence\lean{minimum_formula}
+\[
+              E_{\rm min}=
+       \begin{cases}
+           U/2-2t & U\leq 2t,\\
+           -2t^2/U & U>2t .
+       \end{cases}
+\]
+We now show that a more general determinant cannot do better.
+We allow two arbitrary spin orbitals and denote the amplitudes in the
+middle sector by $\ell,r_{\rm d},c,d$ and those of the polarized
+states by $p_+,p_-$. The six amplitudes of a determinant
+are the two-row minors of the matrix of occupied orbitals.
+Expanding the products of minors gives\lean{pluckerSpin}
+\[
+                       cd=\ell r_{\rm d}-p_+p_- .
+\]
+Thus $2|cd|\leq|\ell|^2+|r_{\rm d}|^2+|p_+|^2+|p_-|^2$, and
+adding $|c|^2+|d|^2$ and using normalization we obtain
+$|c+d|^2\leq1$.\lean{covalent}
+
+The hopping term, read from Eq.~\eqref{spinham14},
+is $-2tq$ with
+$q=\mathrm{Re}[(\bar\ell+\bar r_{\rm d})(c+d)]$. It follows that\lean{bond_bound}
+\[
+        q^2\leq|\ell+r_{\rm d}|^2|c+d|^2
+                      \leq2(|\ell|^2+|r_{\rm d}|^2).
+\]
+The double occupation is therefore at least $q^2/2$, and
+also $|q|\leq1$ since $2|\ell+r_{\rm d}||c+d|\leq
+|\ell+r_{\rm d}|^2+|c+d|^2\leq2$. We recover the same quadratic
+as a lower bound, whose minimum occurs at positive $q$,
+where our two orbitals attain the bound. This proves
+optimality among all determinants.\lean{determinant_min}
+
+\worked{The oscillation of Chapter~13}
+Take $t=3$ and $U=10$, so $K=5$. Compare the lowest energies of the restricted
+and unrestricted calculations.
+\answer The bonding determinant has energy $5-6=-1$.
+Allowing opposite spin distortions gives $q=3/5$,
+$m=\pm4/5$ and energy $-9/5$, and for $m=4/5$ the up
+and down occupations on the left are $9/10$ and $1/10$.
+
+The number $4/5$ already appeared in Chapter~13, where
+the charge imbalance alternated between $4/5$ and
+$-4/5$ on successive iterations. Here the opposite
+imbalances belong to two spin species in a single
+determinant, and the total charge stays uniform. Damping
+can make the restricted iteration converge, but it
+cannot lower the energy of its fixed point.
+
+The agreement holds for every $U=2K>2t$. Putting $a=1$
+in Eq.~\eqref{scfswing} and using the optimal bond order
+$q=2t/U$, we obtain
+\[
+             r=\sqrt{1-(t/K)^2}=\sqrt{1-q^2}=|m|.
+\]
+We can even compare with a determinant whose spin axis
+we do not know. In units with $\hbar=1$, every minimizing
+determinant has\lean{cycle_spin}
+\[
+               n_L=n_R=1,\qquad
+               \av{\hat{\mathbf S}^2}=r^2 .
+\]
+To see this, equality in the bond bound requires
+$\ell=r_{\rm d}$ and $|c+d|=1$, since the optimal
+bond order is positive. The double occupation
+is $q^2/2$, and the singlet with one electron on each site
+has probability $|c+d|^2/2=1/2$, which leaves probability
+$(1-q^2)/2$ for the triplet, for which the eigenvalue
+of total spin squared is two.
+
+\leaf{spinexact}{Solving the four-dimensional block}
+We now remove the determinant restriction and restore
+the staggered field $h$, and we use $r$ for the
+amplitude on $D_R$. We write the lowest energy as $-X$ and denote the amplitudes
+by $\ell,r,c,d$. The first two rows of the eigenvalue
+equation give
+\[
+                 \ell=r=\frac{t(c+d)}{U+X}.
+\]
+Subtracting the fourth row from the third, we get
+$X(c-d)=h(c+d)$, and we define
+\begin{equation}\label{raydata14}
+       z=\frac{c+d}{2},\qquad
+       a=\frac{2t}{U+X},\qquad b=\frac hX,\qquad
+       D_0=1+a^2+b^2 .
+\end{equation}
+Then the four amplitudes are
+\[
+                  (\ell,r,c,d)=z(a,a,1+b,1-b).
+\]
+Adding the last two rows and taking $z\ne0$ gives
+one scalar equation,\lean{field_spec}
+\begin{equation}\label{binding14}
+                  X=\frac{4t^2}{U+X}+\frac{h^2}{X}.
+\end{equation}
+For $X>0$ the right side is strictly decreasing, starts
+above the left side and tends to zero, so there is exactly
+one positive solution.\lean{field_unique}
+It satisfies $X>|h|$ since $X^2=h^2+4t^2X/(U+X)$.
+
+We can check directly that we have found the lowest
+energy. We take any four amplitudes, put $z=(c+d)/2$ as
+before and complete the squares in the expectation of
+$H_0(h)+XI$. The result is\lean{excess}
+\begin{equation}\label{spinsquares}
+ (U+X)\big(|\ell-az|^2+|r-az|^2\big)
+           +\frac X2\,|c-d-2bz|^2 .
+\end{equation}
+To verify the identity, the first two squares supply
+the two hopping terms and the last one supplies
+$-h(|c|^2-|d|^2)$, while the coefficient of $|z|^2$ simplifies
+using Eq.~\eqref{binding14}. Every term is nonnegative, and
+all three vanish together only on the ray just found.\lean{loss_zero}
+Normalization gives $2D_0|z|^2=1$.\lean{ray_mass}
+
+\topic{The first spin flip}
+We have only to compare $-X,-g,g$, so the exact
+ground energy is\lean{groundMag}
+\begin{equation}\label{magenergy14}
+                 E(h,g)=-\max\{X(h),|g|\}.
+\end{equation}
+For $|g|<X(h)$ the four-component ground vector is
+unchanged as we vary $g$. For $g>X(h)$ the ground state
+is $\ket{T_+}$, and for $g<-X(h)$ it is $\ket{T_-}$.
+At equality the ground space is spanned by the two
+adjoining ground vectors.\lean{plateau}
+
+At $h=0$ Eq.~\eqref{binding14} is quadratic and gives\lean{binding_zero}
+\[
+                 X(0)=\frac{\sqrt{U^2+16t^2}-U}{2}.
+\]
+At $h=g=0$ we have $b=0$, so $c=d$ and the polarized
+amplitudes vanish, and the exact ground state is a singlet
+even above $U=2t$. In the preceding example it has
+$\av{\hat{\mathbf S}^2}=0$, while the best determinant
+has $\av{\hat{\mathbf S}^2}=16/25$.
+
+The polarized triplets have zero energy at zero field,
+so $X(0)$ is the triplet excitation energy of Chapter~11.
+The plateau of zero total magnetization extends from
+$-X(0)$ to $X(0)$, and its half width measures the energy
+needed to flip a spin in zero field.
+
+\fig{spinplateau}{Uniform field at fixed $h=2$, with $t=3$
+and $U=8$. The horizontal energy belongs to the sector
+$M=0$ and the two sloping energies belong to the polarized
+states, while the thick line follows the ground energy. At a
+crossing the vertical segment on the right gives all
+ground-state values of $M$.}
+
+\worked{A plateau with unequal spin densities}
+Set $t=3$, $U=8$ and $h=2$, and find the spin populations at
+$g=0$ and at $g=3$.
+\answer Equation~\eqref{binding14} has the solution $X=4$,
+since $36/12+4/4=4$, so $a=b=1/2$ and $D_0=3/2$.
+The probabilities for $D_L,D_R,C,D$ are
+$1/12,1/12,3/4,1/12$, and the up electron is on the left
+with probability $5/6$ and on the right with probability
+$1/6$, while for the down electron the probabilities are
+interchanged. The answers are the same at both fields.
+The total magnetization vanishes, but the left and right
+sites carry opposite local magnetizations.
+
+\leaf{maginverse}{Reconstructing the two magnetic fields}
+In every state of the four-component ground ray the two
+double occupations have equal probabilities, and each of the
+other configurations has one electron per site, so
+$n_L=n_R=1$. The polarized states have the same charges, and
+there are no cross terms in a number measurement between
+different spin sectors. Even at the crossing every ground
+state therefore has the same two site charges.\lean{populations}
+
+The spin measurements give us two numbers instead,
+\begin{equation}\label{spinpop14}
+   n_{L\uparrow}=\frac{1+M+m}{2},\qquad
+   n_{R\uparrow}=\frac{1+M-m}{2},
+\end{equation}
+with the two down populations obtained by subtracting
+from one. We will reconstruct the fields within the
+family of Eq.~\eqref{totalstaggered}, keeping $t,U$ fixed
+and the electric bias zero.
+
+\topic{First find the staggered field}
+We denote the staggered spin on the $M=0$ plateau by
+$m_0(h)$. Only $C$ and $D$ contribute, and their probability
+difference is\lean{moment_family}
+\begin{equation}\label{mresponse14}
+           m_0(h)=|c|^2-|d|^2=\frac{2b}{1+a^2+b^2}.
+\end{equation}
+This expression contains $h$ both explicitly and through
+$X(h)$, but we can prove that it increases strictly without
+differentiating a root of a cubic.
+
+Two distinct staggered fields cannot share the same
+plateau state. From $c+d$ we recover $z$, from $\ell/z$
+we recover $a$ and hence $X$, and from $(c-d)/(2z)$ we
+recover $b$ and hence $h$.\lean{shared}
+Therefore using either ground state as a trial state
+at the other field gives a strict inequality, and for $k>h$
+we get
+\[
+ \begin{aligned}
+ -X(k)&<-X(h)-(k-h)m_0(h),\\
+ -X(h)&<-X(k)+(k-h)m_0(k).
+ \end{aligned}
+\]
+Adding gives $(k-h)[m_0(k)-m_0(h)]>0$.\lean{strict}
+
+We also need the range, and at finite $h$ we have
+$|m_0(h)|<1$, since $1+a^2+b^2-2|b|=a^2+(1-|b|)^2>0$.
+The same trial-state inequalities give
+$|X(k)-X(h)|\leq |k-h|$.\lean{binding_lipschitz}
+Consequently $m_0$ is continuous.\lean{response_continuous}
+Finally the lower of the two trial energies of $C,D$
+is $-|h|$, whereas the zero-field part of the energy
+in any normalized state is at least $-X(0)$. Therefore
+\[
+              -X(0)-h m_0(h)\leq-X(h)\leq-|h| .
+\]
+For positive $h$ this gives $m_0(h)\geq1-X(0)/h$, while
+reversing the field interchanges the sites. Thus $m_0$
+runs through the whole open interval $(-1,1)$ exactly
+once.\lean{spinInverse}
+
+\topic{Then find the uniform field}
+At a crossing a ground state can contain a polarized
+component, whose weight is $|M|$, since the two polarized
+states cannot both be ground states. The remaining
+weight $1-|M|$ belongs to the sector with zero total
+magnetization,\lean{middle_weight} which alone contributes to
+the staggered spin. Hence\lean{range_iff}
+\begin{equation}\label{magline}
+                        m=(1-|M|)m_0(h).
+\end{equation}
+For $|M|<1$ we divide by $1-|M|$ and invert the response
+of Eq.~\eqref{mresponse14}, which gives $h$.
+
+If $M=0$, the uniform field can be anywhere in
+$[-X(h),X(h)]$. We include the endpoints because the
+plateau state is still a ground state there.\lean{unpolarized}
+If $0<|M|<1$, two sectors must be degenerate, and the sign
+of $M$ selects which crossing we are at. Thus
+$g=\operatorname{sgn}(M)X(h)$, and both fields are now
+fixed.\lean{fieldsMag}
+
+If $M=1$, the staggered field may take any value provided
+$g\geq X(h)$.\lean{saturated} Similarly $M=-1$ requires
+$g\leq-X(h)$.\lean{saturated_down} In both cases $m=0$, and
+at saturation a whole family of spatially varying fields
+gives the same spin densities.
+
+\fig{spindiamond}{The left panel shows the strictly increasing
+response on the plateau for $t=3$ and $U=8$, while on the right
+each fixed staggered field gives two segments joining its
+plateau value to the two saturated states. The dashed edges
+apart from the two solid tips require infinite fields.}
+
+\topic{The range in the plane}
+Equation~\eqref{spinpop14} alone allows $|M|+|m|\leq1$.
+With finite fields and positive hopping the attainable
+set of ground-state measurements is precisely\lean{diamond}
+\begin{equation}\label{diamag}
+              |M|+|m|<1
+              \quad\text{or}\quad |M|=1,\quad m=0 .
+\end{equation}
+Indeed, every interior point gives a staggered response
+strictly between $-1$ and $1$, so we choose the corresponding
+field, go to the required crossing and put weight $|M|$
+in the polarized component.
+
+We can do this with a pure superposition or with an
+incoherent mixture. Conversely, for a mixture of ground
+states of the same Hamiltonian, all the $M$ values have
+the same weak sign, so averaging preserves
+Eq.~\eqref{magline}, including the absolute value.\lean{mixtures}
+The accessible regions agree for the two preparations
+as long as we measure only the diagonal entries.
+
+\worked{A measurement at the crossing}
+At $t=3$, $U=8$ we find $n_{L\uparrow}=11/12$ and
+$n_{R\uparrow}=7/12$, with one electron on each site
+on average. Find both fields.
+\answer Equation~\eqref{spinpop14} gives $M=1/2$ and
+$m=1/3$, so the staggered response is $m/(1-|M|)=2/3$.
+We already computed this value at $h=2$, and strict
+monotonicity excludes every other $h$. The positive
+value of $M$ places us at $g=X(2)=4$.
+\leaf{magcircle}{A circle of pure states and a disk of mixtures}
+Let us make one more measurement on the system of the
+last example, keeping the two $z$ populations at each site
+and asking for the transverse components of the spin.
+Until now a coherent superposition and an incoherent
+mixture have given identical answers.
+
+At the upper crossing $g=X(h)$ the wavefunction has the form\lean{upper_iff}
+\begin{equation}\label{crossing14}
+ \ket\Psi=p\ket{T_+}
+    +z\big[a(\ket{D_L}+\ket{D_R})+(1+b)\ket C+(1-b)\ket D\big].
+\end{equation}
+The two terms have different total spin projections, and
+measuring $\hat M$ gives one with probability $|p|^2$
+and zero with probability $2D_0|z|^2$. Therefore
+\[
+             |p|^2=M,\qquad 2D_0|z|^2=1-M .
+\]
+Neither measurement fixes the relative phase of $p$ and
+$z$, but a local spin flip connects the two sectors and can
+detect that phase.
+
+\topic{A sign from exchanging two electrons}
+We apply $c^\dagger_{L\uparrow}c_{L\downarrow}$ to $\ket D$.
+The annihilation operator passes the creation operator
+for the up electron on the right, and creating the up electron
+on the left then gives $-\ket{T_+}$.\lean{spin_left}
+On the right the corresponding operator acting on $\ket C$
+gives $+\ket{T_+}$, since restoring the order of the two
+up electrons introduces a second minus sign.\lean{spin_right}
+A spin flip on a double occupation gives zero.
+
+Consequently, in the notation of Eq.~\eqref{localspin},
+the two complex entries are\lean{crossing_data}
+\begin{equation}\label{spinw}
+      u_L=-(1-b)w,\qquad u_R=(1+b)w,\qquad
+      w=\bar p z=\frac{u_R-u_L}{2}.
+\end{equation}
+All the phase information is in one complex number that
+we can read directly from the two measured matrices, and
+for $0<M<1$ we cannot make both entries vanish in a
+pure ground state.\lean{noncollinear}
+
+\topic{Varying the phase}
+At fixed $M$, normalization fixes the length of $w$.
+Conversely, taking $p=\sqrt M$ and varying the phase of $z$,
+we obtain every point of the circle\lean{pure_iff}
+\begin{equation}\label{spincircle}
+                       2D_0|w|^2=M(1-M).
+\end{equation}
+At $M=0$ and $M=1$ the circle has shrunk to one point,
+while for intermediate values we can have the same four
+diagonal entries and infinitely many different spin
+matrices.
+
+Now we allow a mixture of ground states, whose members need
+not have the same $M$. We write their probabilities as
+$\lambda_j$ and their data as $M_j,w_j$. The measured
+values are $M=\sum_j\lambda_j M_j$ and
+$w=\sum_j\lambda_j w_j$. By convexity of the squared
+norm and concavity of $M(1-M)$,\lean{disk_bound}
+\[
+  2D_0|w|^2\leq 2D_0\sum_j\lambda_j |w_j|^2
+       =\sum_j\lambda_j M_j(1-M_j)\leq M(1-M).
+\]
+Every point of this disk is attainable, since we can draw a diameter
+through the desired point and mix the two pure states at
+its ends, and we can choose both of them with the same $M$
+as the target.\lean{two_states}
+
+\fig{spindisk}{At the upper crossing the radius of the
+circle depends on the total spin projection $M$, for
+$t=3$, $U=8$ and $h=2$. On the right we fix $M=1/2$, and
+the two marked pure states have opposite transverse
+spins. A mixture in the proportions three to one gives
+the interior point halfway from the center to the
+positive end of the diameter.}
+
+\worked{The missing measurement}
+Return to $M=1/2$, $m=1/3$, and determine the two local
+matrices for a pure ground state with real positive $w$.
+Then remove both transverse components without changing
+the diagonal entries.
+\answer Here $D_0=3/2$, so $w=1/\sqrt{12}$. Since $b=1/2$,
+Eq.~\eqref{spinw} gives
+\[
+  R_L=\frac1{12}\begin{pmatrix}
+         11&-\sqrt3\\-\sqrt3&1
+       \end{pmatrix},\qquad
+  R_R=\frac1{12}\begin{pmatrix}
+          7&3\sqrt3\\3\sqrt3&5
+       \end{pmatrix}.
+\]
+Changing the sign of $z$ reverses both transverse
+components, and mixing the two states in equal proportions
+cancels the off-diagonal entries. We could also have
+mixed the polarized state with the normalized $M=0$
+state in equal proportions, and these preparations give the
+same local matrices.
+
+\topic{No other field gives the center of the disk}
+For $0<M<1$ a diagonal pair of local matrices with these
+populations corresponds to $w=0$, which is a ground-ensemble
+density at the crossing, while Eq.~\eqref{spincircle}
+excludes every pure ground state there.\lean{diagonal}
+
+Suppose we try an entirely different pair of local fields,
+even allowing transverse components, while we keep the hopping and
+interaction fixed. If a pure ground state in the new fields
+gave the two diagonal matrices, its expectation of the
+change in Hamiltonian would be exactly that of the original
+mixture, by Eq.~\eqref{spinpairing}. We apply the
+\hyperlink{lean.weak_hk_ens}{two variational inequalities}
+of Chapter~6, treating the pure state as a one-member
+ensemble, and both inequalities must be equalities. The
+proposed pure state would therefore also be a ground state
+at the original crossing, which we have just excluded.
+
+This example explains why we had to specify what the
+experiment measured. If we give only the diagonal
+populations, a pure ground state can reproduce them, but
+if we add the information that the transverse spin
+vanishes on both sites, the same answer requires an
+ensemble.
+
+\leaf{spinorfield}{Constructing a field for a prescribed spinor}
+We can solve a different inverse problem completely
+for one electron. We return to the opening experiment,
+allow the hopping itself to act on spin and write
+\begin{equation}\label{spinorham}
+       H=\begin{pmatrix}A&-T\\-T^\dagger&B\end{pmatrix},
+       \qquad
+       \Psi=\begin{pmatrix}x\\y\end{pmatrix}.
+\end{equation}
+The two-component spinors $x$ and $y$ include the
+amplitudes for finding the electron on the left and
+right. We assume both are nonzero and
+$\|x\|^2+\|y\|^2=1$. Each of $A,B$ is an arbitrary
+Hermitian two-by-two matrix, hence a scalar potential
+and a magnetic field, while the hopping matrix $T$ is fixed.
+
+We first prescribe the entire vector, including the relative
+phase between sites, and seek fields for which it is the
+unique ground state up to phase. We subtract the ground
+energy from both site matrices, so that the shifted Hamiltonian
+must be positive semidefinite with kernel spanned by
+$\Psi$.\lean{simple_kernel} The eigenvalue equation reads
+\begin{equation}\label{spinoreq}
+                  Ax=Ty,\qquad By=T^\dagger x .
+\end{equation}
+
+\topic{A necessary sign}
+For any nonzero spinor $u$ the vector $(u,0)$ lies
+outside the prescribed ground ray, since $y\ne0$. Its
+energy $u^\dagger A u$ must therefore be strictly
+positive.\lean{left_pos} In particular
+\begin{equation}\label{positivebond}
+                     x^\dagger Ty=x^\dagger Ax>0 .
+\end{equation}
+This statement includes the requirement that the overlap
+be real.\lean{positive_overlap} There is a simple physical
+reason for the sign. Multiplying $y$ by a phase leaves
+both local energies unchanged but changes the hopping
+energy $-2\mathrm{Re}(x^\dagger Ty)$, and a ground state
+chooses the phase that makes this energy as low as
+possible. If the overlap vanished, every relative phase
+would have the same energy.
+
+\topic{All fields giving this ground state}
+For $A>0$ we complete the square in the energy of an arbitrary
+pair $(u,v)$,
+\begin{align*}
+ \begin{pmatrix}u\\v\end{pmatrix}^{\!\dagger}
+ H\begin{pmatrix}u\\v\end{pmatrix}
+      &=(u-A^{-1}Tv)^\dagger A(u-A^{-1}Tv)\\
+      &\quad+v^\dagger(B-T^\dagger A^{-1}T)v .
+\end{align*}
+The second matrix is the Schur complement. At fixed $v$
+we can make the first term vanish by choosing
+$u=A^{-1}Tv$, so positivity is equivalent to positivity
+of the Schur complement, and every vector in its kernel
+determines exactly one zero-energy vector of $H$.
+We have obtained a complete test,\lean{fieldsSpinor}
+\begin{equation}\label{schur14}
+ \begin{gathered}
+ A>0,\quad Ax=Ty,\qquad S=B-T^\dagger A^{-1}T\geq0,\\
+                        \ker S=\mathbb C y .
+ \end{gathered}
+\end{equation}
+
+\topic{A construction when the sign is right}
+For any nonzero $x$ let $Q_x=I-xx^\dagger/\|x\|^2$, which
+projects onto the unused spin direction on the left, and
+define $Q_y$ similarly. Suppose $a=x^\dagger Ty$ is
+real and positive. In a chosen unit of energy we take
+\begin{equation}\label{parentspin}
+           A=Q_x+\frac{(Ty)(Ty)^\dagger}{a},
+           \qquad B=T^\dagger A^{-1}T+Q_y .
+\end{equation}
+Both terms in $A$ are positive semidefinite. The first
+annihilates only multiples of $x$ and the second cannot annihilate
+a nonzero multiple of $x$, since $a>0$, and hence $A>0$.
+Multiplication by $x$ gives $Ax=Ty$,\lean{interpolate}
+and the Schur complement is $Q_y$ by construction. Thus the
+sign condition in Eq.~\eqref{positivebond} is also
+sufficient.\lean{state_iff}
+
+\topic{The freedom remaining in the field}
+We take two solutions, both shifted to zero ground energy.
+Subtracting Eq.~\eqref{spinoreq} shows that the changes
+in $A$ and $B$ must annihilate $x$ and $y$, respectively.
+In a basis with first vector $x/\|x\|$ a Hermitian
+matrix annihilating $x$ has first row and first column zero,
+which leaves just one real diagonal entry.\lean{invisible}
+Therefore all variations preserving the eigenvector and
+eigenvalue are\lean{freedom}
+\[
+                     \delta A=\alpha Q_x,\qquad
+                     \delta B=\beta Q_y,\qquad
+                     \alpha,\beta\in\mathbb R .
+\]
+To keep the state as a simple ground state we must also
+retain Eq.~\eqref{schur14}. Positive shifts of the empty
+spin directions are always allowed, while lowering their
+energies can eventually introduce a competing state. This
+freedom is associated with local saturation of the
+spin~\citetext{ullrichspin}.
+\leaf{spinorblocks}{From two local matrices to a ground state}
+We can now return to the data of the opening experiment.
+For a pure one-electron state the local matrices are
+\[
+                        R_L=xx^\dagger,\qquad R_R=yy^\dagger .
+\]
+They have rank one when both sites carry charge.
+The first matrix fixes the direction and length of $x$
+but leaves its phase free, and the same holds for $y$,\lean{phase_iff}
+so we have lost the relative phase between the sites.
+
+We choose any representatives $x,y$ and calculate
+$\alpha=x^\dagger Ty$. If $\alpha\ne0$, we multiply $y$
+by $\bar\alpha/|\alpha|$, which makes the new overlap
+positive, and Eq.~\eqref{parentspin} gives fields with
+the desired simple ground state. If $\alpha=0$, a phase
+cannot help. The test on the two local matrices is
+therefore\lean{representable}
+\begin{equation}\label{overlap14}
+       \text{simple ground state possible}
+                     \quad\Longleftrightarrow\quad x^\dagger Ty\ne0 .
+\end{equation}
+Only one relative phase makes a nonzero overlap positive,
+so the two matrices together with the hopping determine
+the entire ground ray.\lean{relative_phase} We have just
+seen how much freedom still remains in the potential.
+
+\topic{Allowing degeneracy}
+The sign argument used uniqueness, so we must check whether
+a mixture of ground states can realize the forbidden
+case. Suppose $x^\dagger Ty=0$ and write the most general
+one-electron density matrix with the measured blocks as
+\[
+               \Gamma=\begin{pmatrix}
+                  xx^\dagger&C\\ C^\dagger&yy^\dagger
+               \end{pmatrix}\geq0 .
+\]
+We have shifted the ground energy to zero, so a ground
+ensemble satisfies $H\Gamma=0$, since each vector in its
+support has zero energy.
+
+For any positive semidefinite matrix $P$, a vector $v$
+with $v^\dagger P v=0$ satisfies $Pv=0$. Indeed,
+$\|\sqrt P v\|^2=0$. We apply this fact to $\Gamma$ and
+the vector $(Ty,0)$, whose quadratic form is
+$|x^\dagger Ty|^2=0$, and the lower component of the result
+gives $C^\dagger Ty=0$.\lean{spinSupport}
+
+The upper right block of $H\Gamma=0$ gives
+$AC=Tyy^\dagger$. Applying this equation to $y$ and taking
+the scalar product with $Cy$, we find
+\[
+       (Cy)^\dagger A(Cy)=\|y\|^2 y^\dagger C^\dagger Ty=0 .
+\]
+Since $A\geq0$, we also have $ACy=0$. But $ACy=\|y\|^2Ty$
+and $y\ne0$, so $Ty=0$, and interchanging the sites gives
+$T^\dagger x=0$.\lean{forbidden}
+
+These two conditions suffice. To see this, we choose a
+Hamiltonian whose energy on $(u,v)$ in our energy units is
+\[
+                         \|Q_xu-Tv\|^2 .
+\]
+The cross term gives exactly the desired hopping since
+$Q_xT=T$, and both $(x,0)$ and $(0,y)$ have zero energy.\lean{localized}
+We can mix the corresponding normalized states with
+weights $\|x\|^2$ and $\|y\|^2$, while the coherent vector
+$(x,y)$ also has zero energy. The complete ensemble
+criterion for nonzero rank-one blocks is\lean{ensemble_iff}
+\begin{equation}\label{spinensemble14}
+           x^\dagger Ty\ne0
+           \quad\text{or}\quad
+           \big(T^\dagger x=0\ \text{and}\ Ty=0\big).
+\end{equation}
+For invertible hopping the second possibility is excluded,
+so allowing even an arbitrary ground-state ensemble adds no
+new pairs of such local matrices.\lean{invertible_iff}
+
+\topic{Answer to the opening experiment}
+We put $x=(1,1)^{\mathrm T}/2$ and on the right choose either
+$y_+=(1,1)^{\mathrm T}/2$ or $y_-=(1,-1)^{\mathrm T}/2$.
+All the up and down populations in the original basis
+are $1/4$, while for $T=I$ the two overlaps are $1/2$ and
+zero, respectively.\lean{transverse}
+Thus the parallel preparation can be a simple ground
+state, while the antiparallel preparation cannot be a ground
+state of any local fields, even allowing degeneracy.
+
+Both are perfectly good normalized one-electron
+wavefunctions, and the obstruction comes from requiring
+a ground state for a specified hopping. The local
+positivity test in Eq.~\eqref{spinball} contains no
+information about this hopping.
+
+\leaf{spintransport}{Turning the spin on the bond}
+For spin-independent hopping the preceding test compares
+the spin directions at the two sites directly. With
+spin--orbit coupling, however, an electron can change its spin
+direction as it moves between sites. The spinor that
+arrives on the left is proportional to $Ty$, and we must
+compare that spinor with $x$.
+
+We take the two hoppings, in the same energy units,
+\[
+               T_0=I,\qquad
+               T_1=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The second matrix is a spin rotation by a half turn about
+the $y$ axis, which sends down to up and up to minus down.
+We keep the left spin up. With $T_0$ we can realize up on
+the right but we cannot realize down there, while with $T_1$
+we can realize down on the right but we cannot realize
+up there.\lean{rotation}
+
+\fig{spintransport}{The left spin points up in all four
+experiments, and at each end of the bond we show the local
+spin in the laboratory frame. The smaller arrow in the
+middle shows the right spin after transport to the left.
+A zero overlap rules out even a ground ensemble for
+these invertible hoppings.}
+
+A rotation of the spin basis on the right can remove a
+unitary factor from the hopping on a single bond, but such a
+change of coordinates rotates the right spin matrix and
+the right magnetic field at the same time. In the four
+experiments we have kept the measurement axes fixed in
+the laboratory.
+
+\topic{A quantitative measure of the change in spin}
+With several occupied orbitals the local matrix may have
+rank two. We collect the amplitudes on the left in a matrix
+$X$ with two spin rows and one column per orbital, including
+the square root of the occupation in each column, and write
+$Y$ for the matrix on the right. Then
+\[
+                        R_L=XX^\dagger,\qquad R_R=YY^\dagger .
+\]
+For a scalar density the square root of the occupation
+is the length of the row of amplitudes, and the reverse
+triangle inequality bounds the change in that length
+by the change in the row itself. We would like a similar
+bound for the positive matrix square root.
+
+Let $U$ be the unitary spin rotation on the bond. We
+can also change the column basis by a unitary $V$ without
+changing $YY^\dagger$. The positive square root of the
+transported matrix is\lean{root_transport}
+\[
+      \sqrt{(UYV)(UYV)^\dagger}=U\sqrt{R_R}\,U^\dagger .
+\]
+Indeed the right side is positive semidefinite and
+squaring it gives $UR_RU^\dagger$. With the
+Hilbert--Schmidt norm we have\lean{bond_gradient}
+\begin{equation}\label{spingrad14}
+        \|\sqrt{R_L}-U\sqrt{R_R}\,U^\dagger\|^2
+                      \leq2\|X-UYV\|^2 .
+\end{equation}
+The left side depends only on the measured spin matrices
+and the transport, while with $V=I$ the right side uses the
+orbital differences across the same bond.
+
+\topic{Where the factor two enters}
+We put $Z=UYV$, and to work with Hermitian matrices we form
+\[
+        A=\begin{pmatrix}0&X\\X^\dagger&0\end{pmatrix},
+        \qquad
+        B=\begin{pmatrix}0&Z\\Z^\dagger&0\end{pmatrix}.
+\]
+For Hermitian $A,B$ we have $\||A|-|B|\|\leq\|A-B\|$
+in the Hilbert--Schmidt norm, where $|A|=\sqrt{A^2}$.
+To prove this we choose an eigenbasis $u_i$ for $A$ and
+another eigenbasis $v_j$ for $B$, with eigenvalues
+$\alpha_i,\beta_j$, and evaluate a matrix element between
+these two bases,
+\[
+  \bra{u_i}(|A|-|B|)\ket{v_j}
+        =\big(|\alpha_i|-|\beta_j|\big)\langle u_i|v_j\rangle .
+\]
+The corresponding entry for $A-B$ has the factor
+$\alpha_i-\beta_j$, and we apply the scalar reverse triangle
+inequality, square and sum over $i,j$.
+
+Now $|A|$ has diagonal blocks $\sqrt{XX^\dagger}$ and
+$\sqrt{X^\dagger X}$, and similarly for $|B|$. We keep
+only the first block of the squared distance on the
+left, while on the right both off-diagonal blocks contribute
+$\|X-Z\|^2$. This gives the factor two in
+Eq.~\eqref{spingrad14}.\lean{gramRoot_sub_sq_le}
+
+\worked{Whether the constant can be improved}
+Take one real column on each site, $X=(1,0)^{\mathrm T}$
+and $Y=(c,s)^{\mathrm T}$, where $c^2+s^2=1$, with
+identity transport and no change of the column basis, and
+determine whether the constant two can be lowered.
+\answer The two local matrices are rank-one projectors,
+so taking their positive square roots leaves them
+unchanged. Direct multiplication gives\lean{costs}
+\[
+      \|\sqrt{R_L}-\sqrt{R_R}\|^2=2(1-c^2),\qquad
+      \|X-Y\|^2=2(1-c).
+\]
+The ratio is $1+c$ for $c<1$, and we can make it as close
+to two as we wish by taking two almost parallel spins,
+so the constant is sharp.\lean{sharp}
+
+\topic{From a bond to a derivative}
+In continuous space finite kinetic energy imposes a
+regularity condition in addition to positivity and
+normalization~\citetext{gontierspin}. Consider an array
+$X(\mathbf r)$ of spin amplitudes whose entries and
+first weak derivatives are square integrable, and set
+$R(\mathbf r)=X(\mathbf r)X(\mathbf r)^\dagger$.
+The two rows of $X$ may even be infinite sequences of
+amplitudes, but to compare two points we only need the
+two rows at each point. These four vectors span a
+space of dimension at most four, and if we choose an orthonormal
+basis of that space, the coordinates in this basis
+give two ordinary finite matrices with all the original
+scalar products. Hence the same bond estimate applies.\lean{root_distance}
+
+We write $F=\sqrt R$ and take a step of length $\delta$
+in direction $j$. For any function $f$ we put
+\[
+  D_\delta f(\mathbf r)=
+    \frac{f(\mathbf r+\delta\mathbf e_j)-f(\mathbf r)}{\delta}.
+\]
+Applying Eq.~\eqref{spingrad14} without spin rotation at
+the two points, dividing by $\delta^2$ and integrating,
+in the $L^2$ norm we get
+\[
+                \|D_\delta F\|_2^2\leq 2\|D_\delta X\|_2^2 .
+\]
+The right side stays bounded as $\delta$ tends to zero
+because $X$ has square-integrable first derivatives.
+
+The bound is useful even if we do not yet know that
+$F$ has a derivative. We take a smooth test function $\phi$
+of compact support, and a change of variable gives, entry
+by entry,
+\[
+     \int (D_\delta F)\phi\,\dd\mathbf r
+                  =-\int F(D_{-\delta}\phi)\,\dd\mathbf r .
+\]
+On the right the difference quotient acts on a smooth
+function, while on the left the bounded family of quotients
+has a weakly convergent subsequence in $L^2$ as
+$\delta\to0$. Its limit therefore acts on every $\phi$
+as the derivative of $F$, which is precisely the meaning
+of a weak derivative, and its norm cannot exceed the lower
+limit of the norms along the subsequence. Since
+$D_\delta X\to\partial_j X$ in $L^2$, we obtain\lean{spinGradient}
+\[
+        \int\|\partial_j\sqrt R\|^2\,\dd\mathbf r
+                    \leq2\int\|\partial_j X\|^2\,\dd\mathbf r .
+\]
+This argument avoids differentiating eigenvectors at a
+point where a local occupation vanishes, and it also explains
+the role of the square root, since in the scalar case a single
+row gives precisely the familiar derivative of $\sqrt n$.
+
+The upper bound $R_i\leq I$ on our lattice used the fact
+that a site contains just two normalized modes. A continuum
+density, however, is a number per unit volume and
+has no analogous pointwise upper bound of one.
+
+On a single bond we could move the spin rotation into
+the definition of the basis at one end. On a closed
+path, however, the basis at the final site must agree with the
+one we started with, and even for a scalar phase this adds a
+constraint. We turn to phases and currents in Chapter~15.

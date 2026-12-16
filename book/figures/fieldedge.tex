@@ -1,0 +1,31 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.94,2.78)},x=4.8cm,y=.40cm]
+    \draw[axis] (0,-5.65)--(0,5.75) node[left] {$V$};
+    \draw[axis] (-.06,0)--(1.13,0) node[above] {$p$};
+    \draw[guide] (1,-5.4)--(1,5.4);
+    \foreach \x/\lab in {.5/{\frac12},1/1}
+      \draw[tick] (\x,.10)--(\x,-.10) node[below right] {$\lab$};
+    \node[below left] at (0,0) {$0$};
+    \foreach \y in {-4,4} \draw[tick] (.01,\y)--(-.01,\y) node[left] {$\y$};
+    \draw[lower] plot[domain=.059:.941,samples=121] (\x,{sqrt(2)*(1-2*\x)/sqrt(\x*(1-\x))});
+    \node at (.52,-6.15) {Open chain, $b=0$};
+  \end{scope}
+  \begin{scope}[shift={(7.68,3.98)},x=1.04cm,y=1.14cm]
+    \draw[axis] (-.62,0)--(4.66,0) node[above] {$V$};
+    \draw[axis] (0,-2.84)--(0,.82) node[left] {$E$};
+    \draw[guide] (1.5,-.5)--(1.5,0) node[above] {$\tfrac32$};
+    \draw[odd,dashed] plot[domain=1.5:4.3,samples=65] (\x,{(.5+\x-sqrt((\x-.5)^2+8))/2});
+    \draw[lower] plot[domain=-.58:1.5,samples=55] (\x,{(.5+\x-sqrt((\x-.5)^2+8))/2});
+    \draw[even,dashed] (-.58,-.5)--(1.5,-.5);
+    \draw[upper] (1.5,-.5)--(4.3,-.5);
+    \fill[axisink] (1.5,-.5) circle (1.9pt);
+    \node[even,below] at (3.4,-.54) {$-b$};
+    \node[odd,right] at (.26,-1.61) {symmetric};
+    \node[above left] at (0,0) {$0$};
+    \draw[tick] (.04,-2)--(-.04,-2) node[left] {$-2$};
+    \node at (2.1,-3.22) {Closed triangle, $b=\tfrac12$};
+  \end{scope}
+\end{plate}
+\end{document}

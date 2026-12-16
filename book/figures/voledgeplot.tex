@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\foreach \j/\a/\b in {0/0/1,1/1/{-r},2/2/{r^2},3/3/{-r^3},4/4/{r^4}}{
+ \pgfmathsetmacro{\xx}{1+2.55*\j}
+ \ifnum\j<4 \draw[level,line width=1.8pt] (\xx+1.1,2.68)--++(1.45,0);\fi
+ \draw[guide] (\xx,2.68)--++(1.1,0);
+ \fill[odd] (\xx,2.68) circle (.118) node[below=4pt] {$A_{\a}$};
+ \fill[even] (\xx+1.1,2.68) circle (.118) node[below=4pt] {$B_{\a}$};
+ \draw[odd,->] (\xx,4.07) node[above] {$\b$}--(\xx,2.98);}
+\draw[even,->] (1,.94) node[below] {$v$}--(1,1.7);
+\draw[guide] (.95,2.5)--(.56,2.11)--(.56,.42)--(6,.42) (12.39,2.49)--(12.81,2.11)--(12.81,.42)--(7.42,.42);
+\node at (6.7,.42) {cut};
+\node at (4.11,3.05) {$r$}; \node at (5.41,3.05) {$1$};
+\node[odd] at (6.7,5.15) {weights in the sum};
+\end{plate}
+\end{document}

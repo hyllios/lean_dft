@@ -1,0 +1,24 @@
+% Finished size equals the text width. All dimensions below are in cm.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=134mm,paperheight=56mm,margin=0mm,noheadfoot]{geometry}
+\usepackage{lmodern,amsmath,tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\input{curves}
+\definecolor{even}{HTML}{A43321}
+\definecolor{odd}{HTML}{165287}
+\definecolor{axisink}{HTML}{202023}
+\tikzset{
+  axis/.style={draw=axisink,line width=.45pt,->,>=stealth},
+  tick/.style={draw=axisink,line width=.4pt},
+  level/.style={draw=axisink,line width=.7pt},
+  upper/.style={draw=even,line width=1.05pt,line join=round},
+  lower/.style={draw=odd,line width=1.05pt,line join=round},
+  guide/.style={black!55,dash pattern=on 1.6pt off 1.6pt,line width=.42pt},
+  approx/.style={odd,line width=.8pt,dash pattern=on 4pt off 2pt},
+  number/.style={font=\small,inner sep=2pt}
+}
+\newenvironment{plate}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,text=axisink]
+  \path[use as bounding box] (0,0) rectangle (13.39,5.58);
+}{\end{tikzpicture}}

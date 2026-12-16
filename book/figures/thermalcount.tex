@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\q/\p in {2/0/3,5/1/9,8/1/1,11/2/3}{
+    \node at (\x,5.08) {$N=\q$};
+    \draw[level] (\x-.6,4.1)--(\x+.6,4.1) (\x-.6,3)--(\x+.6,3);
+    \node at (\x,2.1) {$\p/16$};
+    \foreach \k in {1,...,\p}{
+      \fill[odd] ({\x-.3+.30*mod(\k-1,3)},{1.44-.3*floor((\k-1)/3)}) circle (2.65pt);
+    }
+  }
+  \node[left] at (1.35,4.1) {$+R$};
+  \node[left] at (1.35,3) {$-R$};
+  \foreach \x/\y in {5/3,8/4.1,11/3,11/4.1}
+    \fill[even] (\x,\y) circle (4pt);
+  \draw[even,thick] (3.83,.7)--(3.83,.39)--(9.17,.39)--(9.17,.7);
+  \node[even,fill=white,inner sep=2pt] at (6.5,.39) {one electron};
+\end{plate}
+\end{document}

@@ -1,0 +1,23 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.05,2.8)},x=.54cm,y=.54cm]
+    \foreach \r/\col in {4/5,3/13,2/24,1/46,0/84}{
+      \fill[odd!\col] (-\r-.49,-\r-.49) rectangle (\r+.49,\r+.49);}
+    \foreach \i in {-4,...,4}{\foreach \j in {-4,...,4}{
+      \fill[odd] (\i,\j) circle(1.13pt);}}
+    \fill[white] (0,0) circle(1.87pt);
+    \draw[even,thick] (-2,-2) rectangle (2,2);
+  \end{scope}
+  \begin{scope}[shift={(6.77,.76)},x=.49cm,y=3.93cm]
+    \draw[axis] (-.2,0)--(12.94,0) node[above] {$r$};
+    \draw[axis] (0,-.04)--(0,1.15) node[right] {$f(r)/f(0)$};
+    \foreach \v in {0,2,4,6,8,10,12}{\draw[tick] (\v,0)--(\v,-.022) node[below] {$\v$};}
+    \foreach \v in {.5,1}{\draw[tick] (0,\v)--(-.177,\v) node[left] {$\v$};}
+    \draw[lower] plot[mark=*,mark size=1.1pt] coordinates {\exHarmLarge};
+    \draw[upper] plot[mark=*,mark size=1.1pt] coordinates {\exHarmSmall};
+    \node[odd] at (6,.57) {$R=12$};
+    \node[even] at (1.77,.093) {$R=4$};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,29 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.1,4.74)},x=4.82cm,y=3.63cm]
+    \draw[axis] (-.035,0)--(1.11,0) node[below] {$q$};
+    \draw[axis] (0,-1.12)--(0,.15) node[right] {$E/t$};
+    \foreach \v/\h/\l in {.5/-1/{1/2},.66667/-.667/{2/3},1/-.5/1}{
+      \draw[guide] (\v,\h)--(\v,0) node[above] {$\l$};}
+    \draw[guide] (0,-1) node[left] {$-1$}--(.5,-1);
+    \draw[upper] plot coordinates {\wfDet};
+    \draw[lower] plot coordinates {\wfSing};
+    \draw[even,fill=white] (.66667,-.66667) circle(2.2pt);
+    \draw[->,level] (.66667,-.698)--(.66667,-.916);
+    \fill[odd] (.5,-1) circle(2.2pt);
+    \node[even] at (.58,-.38) [fill=white,inner sep=1pt] {determinant};
+    \node[odd] at (.32,-1.15) {singlet};
+  \end{scope}
+  \begin{scope}[shift={(7.68,.7)},x=.61cm,y=3.98cm]
+    \draw[axis] (-.2,0)--(8.65,0) node[above] {$U/t$};
+    \draw[axis] (0,-.05)--(0,1.17) node[right] {$q$};
+    \foreach \v in {0,2,4,6,8}{\draw[tick] (\v,0)--(\v,-.02) node[below] {$\v$};}
+    \foreach \v in {.5,1}{\draw[tick] (0,\v)--(-.13,\v) node[left] {$\v$};}
+    \draw[lower] plot coordinates {\wfVAP};
+    \draw[upper] plot coordinates {\wfHF};
+    \node[even] at (4.4,.69) {$q_*$};
+    \node[odd] at (2.1,.37) {$q_0$};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.01,2.77)},x=4.18cm,y=4.18cm]
+    \fill[odd!9] (.5,0) circle[radius=.5];
+    \draw[axis] (-.1,0)--(1.22,0) node[above] {$m$};
+    \draw[axis] (0,-.58)--(0,.61) node[right] {$\Phi$};
+    \draw[lower] (.5,0) circle[radius=.5];
+    \draw[guide] (.5,0)--(.5,.5)--(0,.5) node[left] {$1/2$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (.5,0) {$1/2$};
+    \node[below right] at (1,0) {$1$};
+    \fill[odd] (1,0) circle(1.7pt);
+    \node[odd] at (.5,-.28) {hard core};
+  \end{scope}
+  \begin{scope}[shift={(7.68,.74)},x=4.63cm,y=4.12cm]
+    \draw[axis] (0,0)--(1.19,0) node[above] {$m$};
+    \draw[axis] (0,0)--(0,1.105) node[right] {$|\Phi|$};
+    \draw[guide] (1,0)--(1,1)--(0,1) node[left] {$1$};
+    \draw[upper] plot[domain=0:1.04,samples=91] ({\x*\x},\x);
+    \draw[lower] plot[domain=0:180,samples=91] ({.5+.5*cos(\x)},{.5*sin(\x)});
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (1,0) {$1$};
+    \fill[odd] (1,0) circle(1.7pt);
+    \fill[even] (1,1) circle(1.7pt);
+    \node[even] at (.32,.839) {ordinary};
+    \node[odd] at (.5,.25) {hard core};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.29,1.23)},x=2.64cm,y=2.3cm]
+    \draw[axis] (-1.05,0)--(1.17,0) node[above] {$x$};
+    \draw[axis] (0,-.37)--(0,1.73) node[right] {energy};
+    \draw[lower] (-1,1.6)--(0,0)--(1,.4);
+    \draw[upper] plot[domain=-1:1,samples=60] (\x,{\x*\x-.6*\x});
+    \fill[even] (.3,-.09) circle(1.8pt);
+    \fill[odd] (0,0) circle(1.8pt);
+    \node[below] at (.3,-.19) {$0.3$};
+    \node[odd] at (.57,.62) {exact};
+    \node[even] at (-.69,.35) {M\"uller};
+    \foreach \x in {-1,1}{\draw[tick] (\x,.028)--(\x,-.028) node[below] {$\x$};}
+    \draw[tick] (-.023,1)--(.023,1) node[right] {$1$};
+  \end{scope}
+  \begin{scope}[shift={(10,2.77)},x=2.64cm,y=3.91cm]
+    \draw[axis] (-1.14,0)--(1.2,0) node[above] {$k$};
+    \draw[axis] (0,-.61)--(0,.62) node[right] {$x$};
+    \foreach \x/\y/\s in {-1/-.5/{-1/2},1/.5/{1/2}}{
+      \draw[guide] (\x,0) node[below right] {$\x$}--(\x,\y)--(0,\y) node[left,fill=white,inner sep=1pt] {$\s$};}
+    \draw[lower] (-1,0)--(1,0);
+    \draw[upper] (-1,-.5)--(1,.5);
+    \draw[guide] (.6,0)--(.6,.3);
+    \fill[odd] (.6,0) circle(1.8pt);
+    \fill[even] (.6,.3) circle(1.8pt);
+    \node[below] at (.6,0) {$0.6$};
+  \end{scope}
+\end{plate}
+\end{document}

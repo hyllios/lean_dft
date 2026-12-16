@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.72,2.75)}]
+    \foreach \y/\w in {1.95/3,0/4,-1.95/5}{
+      \draw[lower] (0,0)--(2.58,\y) node[midway,above] {$1$};
+      \draw[upper] (2.58,\y)--(5.16,0) node[midway,above] {$\w$};
+      \filldraw[draw=axisink,fill=white,line width=.9pt] (2.58,\y) circle (3.4pt);
+    }
+    \foreach \x in {0,5.16} \fill[axisink] (\x,0) circle (3.55pt);
+  \end{scope}
+  \begin{scope}[shift={(8.58,4.4)},scale=.7]
+    \draw[lower,->] (0,0)--(3,0) node[midway,above] {$3$};
+    \draw[upper,->] (3,-.48)--(-1,-.48) node[midway,below] {$-4$};
+    \draw[lower,->] (-1,-1.51)--(4,-1.51) node[midway,below] {$5$};
+    \draw[guide] (0,0)--(0,.63) (3,0)--(3,-.48) (-1,-.48)--(-1,-1.51)
+       (4,-1.51)--(4,.63);
+    \draw[level,<->] (0,.63)--(4,.63) node[midway,above] {sum $4$};
+  \end{scope}
+  \begin{scope}[shift={(8.43,.57)},scale=.51]
+    \draw[lower,->] (0,0)--(3,0) node[midway,below] {$3$};
+    \draw[upper,->] (3,0)--(3,4) node[midway,right] {$4\mathrm i$};
+    \draw[lower,->] (3,4)--(0,0) node[midway,above left] {$-3-4\mathrm i$};
+    \node[right] at (4.39,1.89) {sum $0$};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,961 @@
+\parttitle{15}{Currents, gauge freedom and orbital magnetism}{The flux that gives this current}
+An electron moves on a triangle, and we know the magnitude
+of the hopping between any two sites, which in our units
+is $7\sqrt2$ on all three bonds. We also know that the
+ground state is nondegenerate. We measure the occupations
+and the particle currents and obtain
+\[
+  \begin{array}{c@{\qquad}ccc}
+    \toprule
+    i & 0 & 1 & 2\\
+    \midrule
+    n_i & 1/7 & 1/7 & 5/7\\
+    J_{i,i+1} & 2 & 2 & 2\\
+    \bottomrule
+  \end{array}
+\]
+The last current flows from site 2 back to site 0. We
+would like to know the magnetic flux through the triangle
+and the differences between the three site potentials,
+and we suppose we can measure all six numbers to arbitrary
+accuracy.
+
+There are exactly two answers, and even a friend who knows
+the ground-state wavefunction and gives us all three
+complex amplitudes may be unable to tell us which answer
+is correct. We will construct both Hamiltonians.
+
+\leaf{phasefield}{The phase of a hop}
+In Chapter~14 we studied the coupling of the magnetic
+field to the spin, while we now keep the spin fixed and study
+what the field does to the orbital motion. We use units
+with $\hbar=1$ and include the charge of the particle in
+the definition of the phase.
+
+Choose a direction on a bond joining sites $i$ and $j$.
+A hop from $i$ to $j$ acts on amplitude $u_i$ and contributes to $(Hu)_j$.
+We write its matrix element as
+\begin{equation}\label{peierls15}
+       H_{ji}=-t_{ij}\ee^{\ii\theta_{ij}},\qquad
+       t_{ji}=t_{ij}>0,\qquad \theta_{ji}=-\theta_{ij}.
+\end{equation}
+The indices on $\theta$ follow the direction of travel,
+while those on $H$ follow the rules of matrix multiplication.
+The reverse hop is the complex conjugate of the forward
+hop.\lean{peierlsHopping_isHermitian} We put $H_{ii}=v_i$ and
+set the remaining entries to zero.
+
+In the Peierls prescription~\citetext{peierls} the angle
+is proportional to the line integral of the vector
+potential along the bond. We hold the magnitudes
+$t_{ij}$ fixed, which is a model assumption, since a sufficiently
+strong magnetic field could also change the spatial
+orbitals we used to calculate the hopping.
+
+\topic{A choice we make independently at each site}
+We multiply every amplitude $u_i$ by $\ee^{\ii\chi_i}$ and
+denote the corresponding diagonal unitary matrix by $D$.
+If $Hu=Eu$, then
+\[
+               (DHD^\dagger)Du=E Du .
+\]
+Thus the same physics can be described with the new
+amplitudes provided we also change the hopping
+angles according to\lean{peierlsHopping_gauge}
+\begin{equation}\label{gauge15}
+            \theta'_{ij}=\theta_{ij}+\chi_j-\chi_i .
+\end{equation}
+This freedom is called a site gauge. Every occupation
+is unchanged, as is the entire spectrum.\lean{spectrum_peierlsHopping_gauge}
+A common shift of all $v_i$ is a separate freedom, which
+shifts every one-electron energy by the same amount.
+
+Consider a path from $s$ to $r$. The product of its phase
+factors is the exponential of $\ii$ times the sum of
+the angles along the path.\lean{peierlsWalkPhase_eq_exp}
+Under Eq.~\eqref{gauge15} the interior site phases cancel,
+and only $\chi_r-\chi_s$ remains.\lean{peierlsWalkAngle_gauge}
+In particular the sum around a closed path is unchanged.
+We call the directed sum $\Phi$ the flux in phase units, and
+the quantity that enters the hopping problem is
+$\ee^{\ii\Phi}$,\lean{peierlsLoopPhase_gauge}
+so fluxes differing by $2\pi$ give the same phase.\lean{peierlsPhase_eq_iff}
+
+\leaf{treephase}{The number of independent fluxes}
+Take a finite connected graph. We start at one site and
+keep adding a bond to a site we have yet to visit,
+stopping when all sites have been visited. The bonds we
+have kept form a spanning tree, and there is a unique path
+on the tree from the starting site to any other site.
+
+We give the starting site phase zero. If we reached $j$
+from $i$, we set $\chi_j=\chi_i-\theta_{ij}$. By
+Eq.~\eqref{gauge15} every angle on the tree is now
+zero.\lean{tree_gauge} There can be no contradiction
+between two prescriptions for $\chi_j$ because each new
+site was reached only once.
+
+Each bond we omitted closes a loop with the path on
+the tree joining its endpoints. If we go along the omitted
+bond and return on the tree, the angle left on this
+bond is exactly the original flux around that
+loop.\lean{chord} With $L$ sites we used $L-1$ tree
+bonds, so a graph with $B$ bonds needs
+$B-L+1$ independent fluxes.
+
+\fig{treephase}{A square with a diagonal, where the arrows give
+the directions in which we read the angles. On the right
+we have removed the phases on the three blue bonds, and
+the two remaining angles are the fluxes through the
+triangles, taken in the same sense.}
+
+\worked{The diagonal of a square}
+Go around the square in the order $0,1,2,3,0$, with
+successive angles $a,b,c,d$, while the diagonal from 0
+to 2 has angle $f$. Remove the phases on $01,02,03$.
+\answer We choose
+$\chi_0=0$, $\chi_1=-a$, $\chi_2=-f$, $\chi_3=d$.
+The remaining two angles are
+\[
+       \theta'_{12}=a+b-f,\qquad
+       \theta'_{23}=f+c+d .
+\]
+Their sum is the flux through the perimeter. Even if
+the sum vanishes, the two smaller loops may carry
+opposite fluxes, so a measurement of the perimeter alone
+misses this information.
+
+This construction also proves the converse of gauge
+invariance. Suppose two assignments give the same phase
+on every loop. If we remove the angles on the same tree for
+both assignments, the remaining factors agree bond
+by bond, and undoing the second change of gauge gives
+a change of gauge from the first assignment to the
+second.\lean{gauge_iff} It suffices to check the loops
+made with a single omitted bond.
+
+\leaf{bondflow}{The current across a bond}
+Let $u$ depend on time with $\ii\dot u=Hu$. Direct
+differentiation gives
+\[
+    \dot n_i=2\mathrm{Re}(\bar u_i\dot u_i)
+            =2\sum_j\mathrm{Im}(\bar u_i H_{ij}u_j).
+\]
+The term $j=i$ vanishes because $v_i$ is real. For
+each neighbour we define the current from $i$ to $j$ by
+\begin{equation}\label{current15}
+     J_{ij}=2\mathrm{Im}(\bar u_j H_{ji}u_i),
+     \qquad \dot n_i=-\sum_j J_{ij}.
+\end{equation}
+Hermiticity gives $J_{ji}=-J_{ij}$, and a positive current
+on a bond decreases the occupation at its starting
+site and increases it at its endpoint. The particle
+current has units of inverse time, and to get the electric
+current we multiply by the particle charge.
+
+We write $u_i=\sqrt{n_i}\ee^{\ii\varphi_i}$ wherever
+$n_i>0$. Inserting Eq.~\eqref{peierls15} gives
+\begin{align}
+  \delta_{ij}&=\varphi_j-\varphi_i-\theta_{ij},\nonumber\\
+  J_{ij}&=2t_{ij}\sqrt{n_i n_j}\sin\delta_{ij},\label{phasecurrent}\\
+  E_{ij}&=-2t_{ij}\sqrt{n_i n_j}\cos\delta_{ij}.\label{phaseenergy}
+\end{align}
+Here $E_{ij}$ is the contribution of the two matrix
+elements on this bond to the expectation of the energy.
+Both measurements are gauge invariant, since the
+change of the two orbital phases cancels the change of
+the hopping angle in $\delta_{ij}$.
+
+\topic{The continuity equation at equilibrium}
+At a stationary density every site must receive exactly
+as much as it sends out. A terminal site has only one
+bond, so its current must vanish, and we can remove that site and
+repeat the argument. This proves that every stationary
+current on a finite tree vanishes.
+
+On a ring we get $J_{i-1,i}=J_{i,i+1}$, so a single
+number $J$ gives every current. Our opening experiment
+therefore gives only one independent current and two
+independent occupations, while there are three unknowns,
+two potential differences and one flux. The count looks
+promising, but Eq.~\eqref{phasecurrent} already suggests
+the difficulty, since measuring a sine leaves two possible
+signs for the cosine.
+
+\topic{Differentiating a phase}
+We vary $\theta_{ij}$ with the state held fixed, so that only
+$E_{ij}$ changes, and obtain\lean{bond_derivative}
+\begin{equation}\label{currentder}
+   \frac{\partial}{\partial\theta_{ij}}
+       \av{u|H|u}=-J_{ij}.
+\end{equation}
+For a differentiable normalized eigenvector the same
+formula gives the derivative of its energy, since the two
+terms from differentiating the vector add to
+$E\,\partial_{\theta_{ij}}\av{u|u}=0$.
+In a ring we can put the whole flux on one bond, or
+alternatively we can distribute it equally among all
+$L$ bonds, in which case each bond gives
+$-J/L$ and their sum is again $-J$.
+
+For a simple eigenvalue this calculation is justified
+locally, since the matrix elements depend analytically on the
+angle and we can choose a normalized eigenvector
+analytically near the angle of interest.\lean{analytic_eigenpair_of_simple}
+At a crossing we must decide which level to follow.
+
+\leaf{ringinverse}{Reading the flux on a uniform ring}
+Let us first solve an easier experiment, with $L\geq3$
+sites, equal hoppings $t>0$ and equal site potentials,
+which we set to zero, and with the flux distributed uniformly.
+We saw in Chapter~1 that the normalized plane waves
+are eigenvectors,\lean{ringOrbital}
+\[
+ u^{(m)}_k=\frac{\ee^{2\pi\ii mk/L}}{\sqrt L},\qquad
+ E_m(\Phi)=-2t\cos\left(\frac{\Phi-2\pi m}{L}\right).
+\]
+Each gives density $1/L$,\lean{density}
+so even a perfect measurement of these densities tells us
+nothing about the flux.
+
+We choose the integer $m$ such that
+$-\pi\leq\Phi-2\pi m\leq\pi$, which gives the lowest
+plane-wave energy.\lean{branch_min} To check that a
+localized orbital cannot do better, we expand an arbitrary
+orbital $u$ in the plane waves with coefficients
+$c_k$.\lean{decompose} In the energy expectation every
+term containing two different plane waves vanishes by
+orthogonality, and we are left with\lean{energy_sum}
+\[
+   \av{u|(H-E_m I)|u}
+              =\sum_{k=0}^{L-1}|c_k|^2(E_k-E_m)\geq0 .
+\]
+This is the variational bound.\lean{lower}
+Inside the open interval only the term $k=m$ modulo $L$
+has a vanishing energy difference, so we have a unique
+ground ray there.\lean{simple} Advancing $\Phi$ by $2\pi$
+advances the minimizing winding by one, and the ground energy
+is periodic.\lean{periodic}
+
+\topic{A single-valued inverse between crossings}
+The phase difference in Eq.~\eqref{phasecurrent} is
+$(2\pi m-\Phi)/L$ on every bond, and we get\lean{ringPhysical}
+\[
+             J=-\frac{2t}{L}\sin\left(\frac{\Phi-2\pi m}{L}\right).
+\]
+The agreement with the \hyperlink{lean.derivative}{negative
+energy derivative} is the origin of the persistent current
+of Chapter~1~\citetext{persistent}. On the ground branch
+the argument lies between $-\pi/L$ and $\pi/L$, and for
+$L\geq3$ the sine is strictly increasing on that interval,
+so we can read off the flux modulo $2\pi$,
+\begin{equation}\label{arcsin15}
+             \Phi-2\pi m=-L\arcsin\left(\frac{LJ}{2t}\right).
+\end{equation}
+The branch test matters, since a measured current of magnitude
+greater than $(2t/L)\sin(\pi/L)$ cannot come from a
+ground plane wave of this ring, even if the argument
+of the inverse sine is less than one in magnitude.
+
+\worked{Four sites}
+For $L=4$ and $t=1$ the current is $-1/4$. Find the flux
+if the electron occupies a nondegenerate ground state.
+\answer The argument of the inverse sine is $-1/2$, and
+hence $\Phi=2\pi/3$ modulo $2\pi$. Each bond carries
+phase $\pi/6$ in the uniform gauge with $m=0$.
+
+\topic{The two slopes at half a flux quantum}
+At $\Phi_*=(2m+1)\pi$ two adjacent plane waves minimize
+the energy. With $J_*=(2t/L)\sin(\pi/L)>0$, the ground
+energy has different one-sided derivatives,\lean{crossing}
+\[
+            E'_-(\Phi_*)=J_*,\qquad E'_+(\Phi_*)=-J_* .
+\]
+Approaching the crossing from below therefore gives
+current $-J_*$, whereas approaching from above gives
+$+J_*$.\lean{current_limits} If we keep the initial
+plane wave as we pass through the crossing, its own
+current varies continuously and we end up in an excited
+state.
+
+At the crossing itself we can prepare a statistical
+mixture, giving the first wave probability $p$ and the
+second probability $1-p$. The current is then $(1-2p)J_*$
+and the occupation remains $1/L$ everywhere. For example,
+the four-site experiment also admits $\Phi=\pi$ if we
+allow a degenerate ground ensemble. Here $J_*=\sqrt2/4$,
+and choosing $p=(1+1/\sqrt2)/2$ gives the same $-1/4$.
+
+\fig{fluxinverse}{On a uniform four-site ring the blue curve
+gives the current of the lowest plane wave for
+$-\pi<\Phi<\pi$, while the vertical segments show the mixtures
+at the crossing, drawn at both ends of a period. The
+horizontal line represents one measurement, and the endpoints
+$\Phi=-\pi,\pi$ describe the same flux.}
+
+When we allow the site potentials to vary, even insisting
+on a nondegenerate ground state will leave room for two
+answers. To see how this happens we need to keep track of
+the energy on each bond.
+
+\leaf{complexbond}{The information lost in measuring a current}
+We return to an arbitrary finite graph, subtract the ground
+energy $E$ from the Hamiltonian and form the matrix
+\begin{equation}\label{weighted15}
+       K=D_u^\dagger(H-EI)D_u,\qquad
+                  D_u=\operatorname{diag}(u_0,\ldots,u_{L-1}).
+\end{equation}
+For $i\ne j$ we have $K_{ij}=\bar u_i H_{ij}u_j$,
+which is the product of a hopping and the entry $G_{ji}$
+of the one-body matrix in the convention of Chapter~3.
+The phases of the three factors cancel under a change
+of site gauge. Recalling the order of the indices, the
+current from $i$ to $j$ is twice the imaginary part of
+$K_{ji}$, so
+\begin{equation}\label{parts15}
+      K_{ij}=-a_{ij}-\ii J_{ij}/2,\qquad
+      a_{ij}=-E_{ij}/2 .
+\end{equation}
+Hermiticity makes $a_{ij}=a_{ji}$.
+
+The length of this complex number follows from the
+hopping magnitude and the two occupations. Thus measuring the current fixes\lean{sign_choice}
+\begin{equation}\label{bondsize15}
+   |a_{ij}|=A_{ij}=
+   \sqrt{t_{ij}^2n_i n_j-(J_{ij}/2)^2}.
+\end{equation}
+Geometrically we intersect a circle of known radius with
+a horizontal line. If the line misses the circle, the
+data are inconsistent, while if it touches the circle, the
+bond has zero energy. Otherwise we have two possible
+bond energies of opposite sign.
+
+\fig{bondphase}{On the left the measured current fixes the
+height of $K_{ij}$ in the complex plane, and the two points
+have the same modulus. On the right we use the data of
+the opening experiment, where the smaller circle belongs to
+bond $01$ and the larger one to each of the other bonds.
+The ground-state condition will eliminate the open point.}
+
+\topic{How the potential enters}
+Since $D_u\mathbf 1=u$, the eigenvalue equation gives
+$K\mathbf 1=0$, so each row must add to zero. Its imaginary
+part is the continuity equation, while its real part gives
+\begin{equation}\label{onsite15}
+        n_i(v_i-E)=K_{ii}=\sum_{j\sim i}a_{ij}.
+\end{equation}
+Once we know the off-diagonal entries we also know the
+diagonal.\lean{determined} For strictly positive occupations
+we can read off every $v_i-E$ by division.
+
+We can also recover all hopping phases. In the gauge
+in which $u_i=\sqrt{n_i}>0$ we have
+\[
+           H_{ji}=\frac{K_{ji}}{\sqrt{n_i n_j}},\qquad
+           \ee^{\ii\theta_{ij}}=
+           \frac{a_{ij}-\ii J_{ij}/2}{t_{ij}\sqrt{n_i n_j}} .
+\]
+Multiplying the second formula around any loop gives its
+flux, while choosing another phase for each $u_i$ simply
+changes the site gauge.\lean{partial_gauge}
+Thus on \emph{any} graph, the occupations and all the
+complex hopping-weighted bond entries determine the
+Hamiltonian up to a site gauge and a common energy
+shift, provided the orbital is nonzero everywhere.\lean{gauge_of_bonds}
+We can see exactly which divisions fail at an empty site.
+
+\topic{A test for the lowest energy of the reconstructed orbital}
+The row sums only test the eigenvalue equation, so we must
+still compare with every other state. We write an arbitrary
+trial vector as $D_u z$, which we can do since $u$ has
+full support. Then\lean{weighted_form}
+\begin{equation}\label{groundtest15}
+         \av{D_u z|(H-EI)|D_u z}=z^\dagger Kz .
+\end{equation}
+A constant $z$ gives a multiple of the proposed ground
+orbital. We have a simple ground state precisely when
+\begin{equation}\label{strict15}
+   K=K^\dagger,\qquad K\mathbf 1=0,\qquad
+       z^\dagger Kz>0\quad\text{for every nonconstant }z .
+\end{equation}
+This equivalence is a change of variables in a quadratic
+form.\lean{simple_iff} The matrix $D_u$ generally changes
+lengths, so we should not use the other eigenvalues of $K$
+as excitation energies of $H$.
+
+Conversely, given a matrix passing Eq.~\eqref{strict15},
+we choose a normalized orbital with the measured occupations
+and set\lean{realization}
+\begin{equation}\label{realize15}
+                H_{ij}=\frac{K_{ij}}{\bar u_i u_j}
+\end{equation}
+for all entries, including the diagonal, where we have chosen
+$E=0$. This constructs a Hamiltonian with the required
+simple ground orbital, and the freedom to choose phases of
+$u$ will let us put two different solutions in exactly
+the same orbital gauge.
+\leaf{ringcut}{Why a ring has at most two answers}
+Take one electron on a ring with $L\geq3$, and allow the
+hopping magnitudes to vary from bond to bond, but suppose
+we know them. We seek \emph{simple} ground states with
+strictly positive density at every site, and write $a_i$
+and $A_i$ for the signed weight and its magnitude on the
+bond from $i$ to $i+1$. Every current has the same value
+$J$, and Eq.~\eqref{bondsize15} leaves as many as $2^L$
+sign choices.
+
+We choose two distinct bonds $p$ and $q$, cut the ring at
+these bonds and let $z$ equal one on one of the resulting
+segments and zero on the other. The quadratic form
+$z^\dagger Kz$ adds all entries with both indices inside
+the first segment. If instead we add the entire rows of this
+segment, we get zero, and we have added just two extra
+nonzero entries across the cuts. Their imaginary parts
+cancel, since the current enters the segment at one end
+and leaves it at the other. Thus\lean{cut}
+\begin{equation}\label{cut15}
+                 z^\dagger Kz=a_p+a_q .
+\end{equation}
+This vector is nonconstant even if one segment consists
+of a single site. The ground-state test gives\lean{positive_pair}
+\begin{equation}\label{pair15}
+               a_p+a_q>0\quad\text{for all }p\ne q .
+\end{equation}
+
+\fig{ringcut}{The trial vector is one on the blue segment
+and zero on the rest of the ring, so only the two bonds
+crossing its boundary enter the energy. Moving the cuts
+lets us compare any two bonds, including neighbours.}
+
+\topic{A single sign to determine}
+We choose $p$ where $A_i$ is smallest. If any other weight
+$a_q$ were nonpositive, we would have
+\[
+           a_p+a_q\leq A_p-A_q\leq0 .
+\]
+Therefore $a_q=A_q>0$ for every $q\ne p$.\lean{forced}
+Only $a_p$ can have either sign. Note that the weakest
+bond in this argument is the one with smallest $A_i$,
+which need not have the smallest hopping magnitude.
+
+With the sign at $p$ specified, all entries of $K$ are
+fixed.\lean{fixed_sign} This leaves at most two matrices
+and hence at most two Hamiltonians up to gauge and energy
+shift.\lean{at_most_two} If two bonds share the minimum,
+we apply the argument first to one and then to the other,
+so all weights must be positive and the solution, if it
+exists, is unique.\lean{unique_tied} This explains why
+equal charges and equal hoppings made the inverse problem
+particularly simple on the uniform ring.
+
+If $A_p=0$ there is only one possible value of $a_p$,
+while if two $A_i$ vanish, Eq.~\eqref{pair15} rules out a
+simple ground state altogether. In all cases a remaining
+candidate still has to pass the complex quadratic-form
+test, since the segment trials used only real vectors.
+
+\leaf{trianglecurrent}{Reconstructing the two triangles}
+We return to the opening experiment. The three square roots
+in Eq.~\eqref{bondsize15} give
+\[
+     A_{01}=\sqrt{98/49-1}=1,\qquad
+     A_{12}=A_{20}=\sqrt{490/49-1}=3 .
+\]
+Now we see the origin of the unequal circles in the
+figure on page~\pageref{bondphase}, since the hopping
+magnitudes are equal but the endpoint occupations differ.
+The bonds with the larger radius require $a_{12}=a_{20}=3$ by the
+segment test, so we must try $a_{01}=1$ and $a_{01}=-1$.
+
+\topic{A ground-state test with two variables}
+Let us carry out the test once for any triangle. We write
+$a,b,c$ for the signed weights in cyclic order and
+$j=J/2$. The row sums fix the matrix,\lean{represented}
+\begin{equation}\label{triangleK}
+       K=\begin{pmatrix}
+          a+c&-a-\ii j&-c+\ii j\\
+          -a+\ii j&a+b&-b-\ii j\\
+          -c-\ii j&-b+\ii j&b+c
+         \end{pmatrix}.
+\end{equation}
+Subtracting a constant from all three entries of $z$
+leaves $z^\dagger Kz$ unchanged, so we can put the last component
+equal to zero by taking $x=z_0-z_2$ and $y=z_1-z_2$.
+The remaining two-by-two matrix has determinant
+\[
+         \Delta=(a+c)(a+b)-|a+\ii j|^2
+                         =ab+bc+ca-j^2 .
+\]
+A direct completion of the square gives\lean{triangleSquare}
+\[
+  (a+c)z^\dagger Kz=
+         |(a+c)x-(a+\ii j)y|^2+\Delta |y|^2 .
+\]
+Taking $y=0$ shows that we need $a+c>0$, and given this inequality
+we can make the first square vanish for any $y$. Thus
+the complete test for a simple ground state is\lean{triangleSimple}
+\begin{equation}\label{trianglecheck}
+                      a+c>0,\qquad \Delta>0 .
+\end{equation}
+The current enters the second inequality through $j^2$,
+a term that is invisible in every trial with $x,y$ real.
+
+\topic{The two answers}
+Here $b=c=3$ and $j=1$, and the two determinants, $14$
+and $2$, are both strictly positive. Choosing the same
+normalized orbital $u=(1,1,\sqrt5)^{\mathrm T}/\sqrt7$
+in Eq.~\eqref{realize15}, we obtain
+\begin{equation}\label{equaltriangle}
+ H(a)=7\begin{pmatrix}
+ a+3 & -a-\ii & (-3+\ii)/\sqrt5\\
+ -a+\ii & a+3 & (-3-\ii)/\sqrt5\\
+ (-3-\ii)/\sqrt5 & (-3+\ii)/\sqrt5 & 6/5
+ \end{pmatrix},\qquad a=\pm1 .
+\end{equation}
+Every off-diagonal entry has magnitude $7\sqrt2$, and
+both matrices have $u$ as their unique ground ray with
+energy zero and current 2 around the triangle.\lean{equal_hopping}
+Multiplication of either matrix by $u$ is a useful
+check on the signs of the imaginary parts.
+
+The site potentials are $(28,28,42/5)$ and
+$(14,14,42/5)$, and their difference cannot be removed by
+changing the energy zero. To compare fluxes we use the
+forward hopping phases,
+\[
+           \ee^{\ii\Phi(a)}=
+             \frac{a-\ii}{\sqrt2}
+             \left(\frac{3-\ii}{\sqrt{10}}\right)^2 .
+\]
+The ratio of the first factor at $a=-1$ to the one at
+$a=1$ is $-\ii$, so the two fluxes differ by
+a quarter of a flux quantum.\lean{distinct_flux}
+Going once around the loop removes every possible site
+phase, so the two Hamiltonians are physically distinct.
+
+\topic{The data that distinguish them}
+In the chosen basis both one-body density matrices are
+$G=uu^\dagger$, so even the complex off-diagonal entries
+of $G$ agree. The products $H_{ij}G_{ji}$, however, differ on
+the first bond, whose energy is $-2$ in one experiment
+and $+2$ in the other. Measuring this one real number
+would tell us which Hamiltonian we have.
+
+We can exchange the roles of the unequal charges and
+unequal hopping magnitudes. We keep the two matrices $K$
+but take $u=(1,1,1)^{\mathrm T}/\sqrt3$, and
+Eq.~\eqref{realize15} now gives $H=3K$. Both
+systems have uniform density, with hopping magnitudes
+$3\sqrt2,3\sqrt{10},3\sqrt{10}$ and the same current
+2.\lean{same_data} The loop phases again differ and the
+potentials still differ by more than a constant.\lean{different_fields}
+Equalizing the hopping magnitudes and equalizing the
+occupations simultaneously would remove the ambiguity.
+
+\topic{The size of the region with two solutions}
+We relabel the vertices so that the absolute weights satisfy
+$0\leq A\leq B\leq C$, reversing the current convention
+if necessary. The two candidates have $a=\pm A$, $b=B$
+and $c=C$.\lean{classify} We need $A>0$ for these to be
+distinct, and the more demanding determinant test is the
+one with the negative sign, which reads
+\begin{equation}\label{twotriangle}
+                         j^2<BC-A(B+C).
+\end{equation}
+This inequality already implies $A<B$ and hence
+$C-A>0$, so $A>0$ and Eq.~\eqref{twotriangle} are
+necessary and sufficient for two solutions.\lean{two_iff}
+The opening example lies strictly inside this region.
+
+\fig{branchregion}{The number of simple solutions on a
+triangle with $B=C=3$ and $0\leq A\leq3$, where we plot
+$j=J/2\geq0$ and the point $(1,1)$ is the opening experiment.
+At the lower curve the negative choice becomes degenerate,
+and at $A=0$ the two signs coincide. Each point describes
+a separate set of bond data.}
+
+\worked{A test that misses the current}
+Keep $a=-1$ and $b=c=3$ and take $j=2$. Determine whether this matrix
+still has the constant vector as a ground state.
+\answer All three pair sums remain positive, but
+$\Delta=3-4=-1$. Choosing $y=1$ and $x=(-1+2\ii)/2$
+to cancel the first square, the energy of this trial
+vector is negative. The constant vector is an eigenvector
+of energy zero and there is a lower level.
+\leaf{secondflux}{One linear solve for the second solution}
+On a larger ring we could construct the two matrices
+and diagonalize both, but there is a useful alternative.
+Suppose the solution with positive weights is known, and
+let $p$ and $q=p+1$ be the endpoints of a weakest
+bond with $a_p=A>0$. We want to know whether changing
+this one weight to $-A$ preserves the ground state.
+
+We write $d=e_p-e_q$, where $e_p$ and $e_q$ are coordinate
+vectors. The required change of matrix is
+\begin{equation}\label{flip15}
+                      K'=K-2A\,dd^\dagger .
+\end{equation}
+The two off-diagonal entries increase by $2A$, which
+reverses the real weight.\lean{reverse_sign}
+Each diagonal entry at the ends decreases by $2A$, so
+the row sums remain zero, while the imaginary
+parts and all the hopping magnitudes are unchanged.
+If the new matrix passes the strict test, we can use
+exactly the same $u$ in Eq.~\eqref{realize15}.\lean{construct}
+The two site potentials change by\lean{diagonal_change}
+\[
+               v_p'-v_p=-2A/n_p,\qquad v_q'-v_q=-2A/n_q .
+\]
+All other site potentials remain fixed in the convention
+$E=0$, and in our example the change at each end is $-14$.
+
+\topic{A source at one site and a sink at another}
+We solve the linear equations
+\begin{equation}\label{pin15}
+                       Kx=d,\qquad x_p=0 .
+\end{equation}
+The right side sums to zero. Since $K$ is Hermitian and
+its kernel consists precisely of the constant vectors,
+its range is the space of vectors with zero sum, so a
+solution exists, and adding a constant allows us to set
+$x_p=0$, which fixes it uniquely.\lean{ringSolve}
+In practice we delete row and column $p$ and solve for
+the remaining entries.
+
+We form the difference $R=x_p-x_q$. Even if $K$ and $x$
+are complex, this number is real and positive,\lean{drop}
+\[
+               R=d^\dagger x=x^\dagger Kx>0 .
+\]
+The strict inequality follows since a constant vector
+cannot solve Eq.~\eqref{pin15}. For a real matrix with
+positive bond weights the equations have a familiar
+interpretation, in which we connect the sites by conductances $a_i$
+and pass unit current from $p$ to $q$, so that $x$ gives
+the potentials up to an additive constant and $R$ is the
+effective resistance. With a circulating quantum current
+we must use the full complex matrix in the linear solve.
+
+\topic{The cost of changing one sign}
+Let $Q(z)=z^\dagger Kz$ and temporarily replace $2A$ in
+Eq.~\eqref{flip15} by a nonnegative number $\lambda$.
+The new energy is\lean{subtract_form}
+\[
+                 Q_\lambda(z)=Q(z)-\lambda|z_p-z_q|^2 .
+\]
+The first vector to try is $x$, which gives\lean{response_value}
+\[
+                     Q_\lambda(x)=R(1-\lambda R).
+\]
+Thus we need $\lambda R<1$ for a simple ground state.
+To see that this suffices, put $s=z_p-z_q$. From $Kx=d$
+we have $x^\dagger Kz=s$. Completing the square gives\lean{complete}
+\[
+      Q_\lambda(z)=Q(z-\lambda s x)
+                          +\lambda(1-\lambda R)|s|^2 .
+\]
+For $0<\lambda R<1$ the second term is positive whenever
+$s\ne0$, while for $s=0$ the original form is unchanged. This
+proves the strict test.\lean{stability}
+At $\lambda R=1$ the new matrix is still nonnegative,
+but $x$ is a second independent zero mode.\lean{criticalFlux}
+For $\lambda R>1$ it gives a negative trial energy.\lean{unstable}
+
+Returning to $\lambda=2A$ we have our answer,\lean{second_solution}
+\begin{equation}\label{second15}
+     \text{a second simple solution exists}
+                          \quad\Longleftrightarrow\quad 2AR<1 .
+\end{equation}
+The proof has two ingredients. The segment trials on the
+ring tell us which change to try, and the linear solve tells
+us whether it works. The latter calculation applies on
+any graph once we specify the bond to change.
+
+\worked{The linear solve on the triangle}
+In Eq.~\eqref{triangleK} take $a=1$, $b=c=3$, $j=1$,
+set $x_0=0$ and use a source at site 0 and a sink at site 1.
+Find $R$ without diagonalizing either Hamiltonian.
+\answer The two remaining equations are
+\[
+  \begin{pmatrix}4&-3-\ii\\-3+\ii&6\end{pmatrix}
+  \begin{pmatrix}x_1\\x_2\end{pmatrix}
+               =\begin{pmatrix}-1\\0\end{pmatrix}.
+\]
+The determinant is $24-10=14$, hence $x_1=-6/14$,
+$R=3/7$ and $2AR=6/7$, and we recover the second solution.
+If we keep the three positive weights fixed and let $j$
+increase, the determinant becomes $15-j^2$, and the threshold
+$2AR=1$ occurs at $j^2=3$, in agreement with
+Eq.~\eqref{twotriangle}.
+
+\leaf{currentdft}{The current that enters a density functional}
+In the proof of the Hohenberg--Kohn theorem we compared
+the same trial state in two different potentials. For
+scalar fields the change of energy is
+$\sum_i(v_i'-v_i)n_i$, so knowing the occupations of the
+trial state suffices to evaluate this expression for
+every new scalar potential.
+
+We repeat the experiment with a change $\alpha$ in just
+one hopping angle, keeping the trial orbital fixed. The
+angle in Eq.~\eqref{phaseenergy} changes from
+$\delta_{ij}$ to $\delta_{ij}-\alpha$. Expanding the
+cosine gives\lean{phase_change}
+\begin{equation}\label{finitephase}
+       E_{ij}'-E_{ij}
+          =E_{ij}(\cos\alpha-1)-J_{ij}\sin\alpha .
+\end{equation}
+To first order we need only the current, but for a finite
+change we need the old bond energy as well. A particularly
+simple test is $\alpha=\pi$, for which the current term disappears
+altogether and the change is $-2E_{ij}$. The information
+lost by measuring just the current is precisely the
+information needed in this trial.
+
+This calculation explains one difficulty with repeating
+the scalar variational argument using the physical
+current~\citetext{totalcurrent}, \citetext{magmapping}.
+In addition, the operator whose expectation gives
+$J_{ij}$ itself contains the hopping phase. Using the
+same wavefunction in two different fields need not give
+the same current.
+
+\topic{Variables whose operators stay fixed}
+The one-body matrix of Chapter~3 gives another choice.
+With $G_{ij}=\av{c_j^\dagger c_i}$ we write
+$G_{ji}=X_{ij}+\ii Y_{ij}$ in a chosen site basis.
+Adding both directions of the bond gives
+\[
+       H_{ij}G_{ji}+H_{ji}G_{ij}
+       =-2t_{ij}(X_{ij}\cos\theta_{ij}
+                              +Y_{ij}\sin\theta_{ij}) .
+\]
+Here $X_{ij}$ and $Y_{ij}$ are expectations of fixed
+Hermitian operators, and this formula applies to interacting
+states as well, since the kinetic energy still involves just
+the one-body matrix, as in Eq.~\eqref{rdmenergy}.
+
+For example, one can perform the constrained search of
+Chapter~8 at fixed occupations and fixed complex entries
+of $G$ on all bonds. For a fixed interaction $W$ let
+$\mathcal F(n,X,Y)$ be the minimum of $\av{W}$ over the
+chosen class of states with these data. The ground energy
+in that class is
+\[
+ \min_{n,X,Y}\left\{
+   \mathcal F(n,X,Y)+\sum_i v_i n_i
+    -2\sum_{\{i,j\}}t_{ij}
+    \big(X_{ij}\cos\theta_{ij}+Y_{ij}\sin\theta_{ij}\big)
+                     \right\}.
+\]
+Here we take one direction on each unordered bond and minimize
+only over attainable data. At fixed $t_{ij}$ the two
+coefficients of the bond observables move on a circle, so
+they cannot be varied independently. Our triangle shows
+that the same $G$ can minimize the energy for two
+distinct sets of fields.
+
+In continuum current-density functional theory one often
+uses the paramagnetic current, defined by a field-independent
+operator~\citetext{vignalerasolt}. The lattice analogue of
+setting the angle to zero in the current operator gives
+$2t_{ij}Y_{ij}$. At a finite angle the physical current is
+\[
+          J_{ij}=2t_{ij}(Y_{ij}\cos\theta_{ij}
+                                     -X_{ij}\sin\theta_{ij}).
+\]
+A site gauge rotates the pair $(X_{ij},Y_{ij})$, and
+a corresponding change of $\theta_{ij}$ leaves the
+physical current invariant. When reading a calculation
+of a persistent current in lattice DFT~\citetext{dzierzawa},
+it is useful to check which quantities are held fixed
+while the boundary phase changes.
+\leaf{fluxsquare}{The flux preferred by a square}
+Suppose we can vary the flux through a sample, and we look for the
+flux at which the electronic energy is lowest. So far we have used
+a single electron, whose lowest energy on the uniform four-site
+ring between $-\pi$ and $\pi$ is
+$-2t\cos(\Phi/4)$, with its minimum at zero flux.
+
+We now put two electrons of the same spin on this ring and
+neglect their interaction, so we must occupy two different
+orbitals. For $0\leq\Phi\leq\pi$ the first two levels
+in Eq.~\eqref{ringdisp} give
+\begin{equation}\label{squareenergy}
+     E_2(\Phi)=-2t\big(\cos(\Phi/4)+\sin(\Phi/4)\big).
+\end{equation}
+At zero flux the second electron has a choice of two
+states of energy zero. A small positive flux lowers
+one of them linearly, while the bottom level rises
+only quadratically, so the sum falls from $-2t$ at zero
+flux to $-2\sqrt2\,t$ at $\pi$, and the minimum has moved
+by half a flux quantum.
+
+\fig{squareflux}{The left panel shows the four levels of
+the square, of which the two lowest are occupied for one spin
+species at half filling. On the right we compare the
+energies for one and two electrons of this spin. The
+first orbital alone favours zero flux, while the sum favours
+half a flux quantum.}
+
+The calculation is an example of the flux-phase
+problem~\citetext{liebloss}, \citetext{liebflux}.
+We minimize the electronic energy at fixed hopping
+magnitudes, and the energy of the magnetic field itself has
+not been included, so a preference for $\pi$ in this
+calculation alone does not establish a spontaneous
+magnetic field in a material.
+
+\topic{A square with four different bonds}
+We colour alternate vertices black and white and group the
+black vertices first and the white ones second. With
+no site potentials the one-electron matrix takes the
+block form
+\[
+          H=\begin{pmatrix}0&B\\B^\dagger&0\end{pmatrix}.
+\]
+The minus signs of all hoppings can be removed at once
+by changing the sign of the white orbitals, which works
+because every bond joins unlike colours.
+
+For any such bipartite graph, changing the sign on one
+sublattice sends $H$ to $-H$, so the nonzero energies occur
+in opposite pairs. If $BB^\dagger x=s^2 x$ with $s>0$,
+we put $y=B^\dagger x/s$, and then $(x,y)$ and $(x,-y)$ have
+energies $s$ and $-s$. Let $E_-$ denote the sum of all
+negative energies, counting each orbital once.\lean{fermiSeaEnergy_eq_sum}
+For a spin-degenerate problem with both spins present
+we can fill each negative orbital twice, but we give
+energies per spin throughout this calculation.
+
+It follows that $E_-$ is minus the sum of the singular
+values of $B$,\lean{fermiSeaEnergy_bipartite} while zero levels
+give no contribution. If the black sublattice contains
+two sites, the matrix $P=BB^\dagger$ has only two
+eigenvalues $s_1^2,s_2^2$, and squaring $s_1+s_2$ gives a
+useful formula,\lean{fermiSeaEnergy_twoRows}
+\begin{equation}\label{gramflux}
+                  E_-=-\sqrt{\mathrm{Tr}\,P+2\sqrt{\det P}} .
+\end{equation}
+At fixed hopping magnitudes the trace is fixed, so we have
+only to maximize the determinant.
+
+We use a tree gauge on the square and put the entire phase
+on the fourth bond. We can even attach one extra white
+site to the first black site by a hopping $p$,
+\[
+           B=\begin{pmatrix}a&b&p\\c&d w&0\end{pmatrix},
+      \qquad |w|=1,\qquad a,b,c,d>0 .
+\]
+Setting $p=0$ recovers the square with an inert zero
+level, and multiplying out gives
+\[
+  \det P=a^2d^2+b^2c^2+p^2(c^2+d^2)-2abcd\,\mathrm{Re}\,w .
+\]
+The determinant is largest precisely at $w=-1$.\lean{pendant_flux_minimum}
+The extra bond changes the energy, yet leaves the
+preferred flux unchanged.
+
+\leaf{fluxpaths}{Two loops that share bonds}
+On a ladder, each square has two bonds along the legs
+and two rungs. Suppose corresponding bonds on the legs
+have equal magnitude, while the magnitudes can vary along the
+ladder and from rung to rung. Then a flux of $\pi$ through
+each square minimizes the free-electron energy at half
+filling.\lean{ladder_flux_phase}
+
+We now give the reflection argument behind this statement.
+We choose a gauge making all rungs real and nonnegative, and
+write $A$ and $C$ for the Hamiltonians of the two legs
+and $D$ for the diagonal matrix of rung hoppings. For
+these zero-trace legs the reflection inequality
+gives\lean{fermiSeaEnergy_reflection}
+\begin{align*}
+  2E_-\begin{pmatrix} A&D\\D&C\end{pmatrix}
+  &\geq E_-\begin{pmatrix} A&D\\D&-A\end{pmatrix}
+         +E_-\begin{pmatrix} -C&D\\D&C\end{pmatrix}.
+\end{align*}
+In the first matrix on the right the two legs
+have the same hopping phases apart from an extra minus
+sign. In going around a square we traverse the two legs
+in opposite directions, so their phases cancel except for
+that sign, and the flux is $\pi$. The second matrix gives
+the same fluxes. Since the leg magnitudes agree, the
+two reflected matrices have the same energy by gauge
+equivalence. The inequality gives the desired minimum.
+
+\topic{Three paths between two sites}
+Now we connect two black sites by three paths, each passing
+through one white site, with one path drawn above the middle
+one and one below, so that both bounded faces have four bonds.
+This is the smallest change to the preceding square
+with an extra site, since we connect the free end of the extra
+bond to the second black site.
+
+\fig{threepaths}{The three paths on the left join the
+same two black sites, and the first hop on each path has
+magnitude one. On the right we add the three contributions
+from the second row of $B$. The upper sum leaves a
+remainder of four, while the lower sum closes a right triangle.}
+
+Take the two hopping blocks
+\[
+       B_1=\begin{pmatrix}1&1&1\\3&-4&5\end{pmatrix},
+       \qquad
+       B_2=\begin{pmatrix}1&1&1\\3&4\ii&-3-4\ii\end{pmatrix}.
+\]
+For $B_1$ the products around the two bounded faces
+are $-12$ and $-20$, so both fluxes are $\pi$.\lean{theta_face_products}
+On the middle path the second block replaces $-4$ by
+$4\ii$, and on the bottom path it replaces 5 by $-3-4\ii$.
+Since $|-3-4\ii|=5$, all six hopping magnitudes are
+unchanged.\lean{theta_same_moduli}
+The row scalar products are
+\[
+ B_1B_1^\dagger=\begin{pmatrix}3&4\\4&50\end{pmatrix},
+ \qquad
+ B_2B_2^\dagger=\begin{pmatrix}3&0\\0&50\end{pmatrix}.
+\]
+The determinants are 134 and 150, and using Eq.~\eqref{gramflux}
+we find\lean{theta_flux_counterexample}
+\[
+           -\sqrt{53+2\sqrt{150}}<-\sqrt{53+2\sqrt{134}} .
+\]
+The second choice gives the lower energy. We can see why
+directly from the determinant, since at fixed row lengths we
+want the two rows to be orthogonal, and three complex numbers
+of lengths 3, 4 and 5 can sum to zero, while three real numbers
+of those lengths cannot.
+
+There are five sites and a zero level here, and the comparison
+is for the two occupied negative levels per spin, since filling
+or emptying the zero level makes no difference to the
+energy. The example shows why we must specify how the
+squares are joined before applying a result about the
+flux through each face.
+
+\worked{The loop around the outside}
+Suppose both bounded faces have flux $\pi$. Find the
+flux around the perimeter and use it to explain why
+the first and third paths reinforce each other.
+\answer We go around each face in the same sense, so the two
+traversals of the middle path cancel and the perimeter
+flux is $2\pi$, equivalent to zero. We saw
+the same cancellation for the diagonal of a square at
+the beginning of the chapter.
+
+In the gauge with first row $(1,1,1)$ the three entries
+in the second row are the three complex path amplitudes
+from one black site to the other in $H^2$. The first
+and third have the same phase, so their magnitudes add to
+$3+5=8$, and the middle path can cancel only four of these
+eight units. Allowing the two inner fluxes to change
+lets us close the triangle of amplitudes in the figure
+on page~\pageref{threepaths}, so that we can eliminate the
+two-step amplitude between the black sites completely.
+
+We began with a single occupied orbital and ended with a
+sum over occupied levels. At zero temperature the choice
+of levels can change abruptly when we vary the field.
+In Chapter~16 we let the temperature be positive and
+ask again which fields we can infer from the occupations.

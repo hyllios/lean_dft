@@ -1,0 +1,842 @@
+\parttitle{7}{Representability}{The densities that exist}
+Let us return to the square at the end of Chapter~6, set $s=r=3/4$
+and prepare the two ground states $A$ and $B$ equally often.
+Their densities are
+\[
+ \rho_A=\tfrac15(1,4,4,1),\qquad \rho_B=\tfrac15(1,1,4,4).
+\]
+On averaging the measurements we find
+\begin{equation}\label{crossmean}
+ \bar\rho=\tfrac12(\rho_A+\rho_B)
+          =(\tfrac15,\tfrac12,\tfrac45,\tfrac12).
+\end{equation}
+We now ask whether we could have obtained these four numbers by preparing the
+same wavefunction every time.
+
+For $(A+B)/\sqrt2$ the amplitudes on configuration $13$
+add and those on $24$ cancel, so we increase the occupation of
+site 1 and decrease that of site 2. Changing the plus sign to
+a minus sign simply interchanges the two effects. However, for
+$(A+\ii B)/\sqrt2$ we find
+\[
+ \left|\frac{A_C+\ii B_C}{\sqrt2}\right|^2
+       =\frac{A_C^2+B_C^2}{2}
+\]
+for \emph{every} configuration $C$, since both vectors are
+real, so we reproduce even the probabilities of the six pairs.
+
+To decide whether we needed the imaginary unit, or whether a more
+judicious choice of the two real coefficients would also work,
+we need to see what information the four sites carry.
+
+\leaf{crossingread}{What the square measures}
+In the order $12,13,14,23,24,34$ our two orthonormal vectors are
+\[
+ A=\tfrac15(0,2,1,4,2,0)^{\mathrm T},\qquad
+ B=\tfrac15(1,2,0,0,-2,-4)^{\mathrm T}.
+\]
+They span the ground space.\lean{endpoint_span} We found them
+by diagonalizing two blocks, but we could also have solved the
+six equations at energy $3/2$ directly. The amplitudes on
+$14$ and $12$ give the coefficients of $A$ and $B$ after
+multiplication by five.
+
+We write a normalized pure ground state as $\alpha A+\beta B$,
+where only two combinations of the coefficients will occur,
+\[
+ p=|\beta|^2,\qquad q=\operatorname{Re}(\overline\alpha\beta).
+\]
+The population $p$ tells us how much of $B$ we have, while the
+number $q$ describes the interference. For example, the
+probability of $13$ is
+\[
+ \tfrac4{25}|\alpha+\beta|^2=\tfrac4{25}(1+2q)
+\]
+and that of $24$ is $4(1-2q)/25$, and these are the only
+configurations shared by $A$ and $B$. Adding the probabilities
+of the pairs containing each site gives\lean{crossing_density}
+\begin{equation}\label{crossmap}
+ \rho(p,q)=(1-p)\rho_A+p\rho_B+\tfrac8{25}q(1,-1,1,-1).
+\end{equation}
+The last term transfers charge between the two diagonals.
+
+We can recover both numbers from the measurements. We take the
+difference between sites 4 and 2, and then the total occupation
+of sites 1 and 3 measured from one electron, and obtain
+\begin{equation}\label{readpq}
+ D=\rho_4-\rho_2=\tfrac35(2p-1),\qquad
+ Q=\rho_1+\rho_3-1=\tfrac{16}{25}q .
+\end{equation}
+Here $Q$ denotes a measured excess charge, and each measurement
+isolates one unknown.\lean{crossing_injective} In particular
+Eq.~\eqref{crossmean} requires $p=1/2$ and $q=0$.
+
+\topic{A circle, a disk and a line segment}
+For real coefficients $q=\alpha\beta$, and hence
+\begin{equation}\label{realrim}
+ q^2=p(1-p),\qquad (p-\tfrac12)^2+q^2=\tfrac14 .
+\end{equation}
+We can reach the entire circle by taking $\alpha=\cos\theta$
+and $\beta=\sin\theta$.\lean{endpoint_circle} However, our measured
+density is at its centre, so no choice of real coefficients reproduces it.
+
+For complex coefficients we choose the overall phase to make
+$\alpha$ real and nonnegative and put
+$\beta=\sqrt p\,\ee^{\ii\phi}$. Then
+\[
+ q=\sqrt{p(1-p)}\cos\phi .
+\]
+Changing the phase at fixed $p$ moves us along a vertical
+chord of the circle, so every point of the closed disk is
+accessible.\lean{endpoint_disk} In the measured coordinates
+of Eq.~\eqref{readpq} the disk becomes a filled ellipse.
+
+\fig{crossdens}{The same densities in two sets of coordinates.
+The blue boundary comes from real ground vectors. On the red
+chord $p=1/4$, and the top, middle and bottom points correspond to
+relative phases $0,\pi/2,\pi$. Mixing $A$ and $B$ alone gives
+the horizontal diameter.}
+
+In the last chapter we asked when a superposition agrees
+with a mixture of $A$ and $B$ with the same populations.
+For $0<p<1$ the answer is now immediate, since the interference
+must vanish, so the phase must be $\pi/2$ or $3\pi/2$
+modulo $2\pi$. At either end of the diameter only one
+coefficient remains and its phase is immaterial.
+
+We now allow mixtures of \emph{any} real ground vectors.
+We draw the chord through the desired point as in
+Fig.~\ref{crossdens}, whose endpoints correspond to the real
+vectors $\sqrt{1-p}\,A\pm\sqrt p\,B$, and mix these in proportions
+$(1+\cos\phi)/2$ and $(1-\cos\phi)/2$. The resulting $q$
+has exactly the required value, while every mixture stays inside
+the disk by convexity. Thus a real ensemble and a single
+complex ground state have the same range of site densities
+in this example.
+
+\worked{Recovering the preparation}
+Find the two measured charges at the upper red point of Fig.~\ref{crossdens}
+and determine whether a mixture of $A$ and $B$ can give them.
+\answer We have $p=1/4$ and $q=\sqrt3/4$, and consequently
+$D=-3/10$ and $Q=4\sqrt3/25$. Any mixture of $A$ and $B$
+has $Q=0$, so it cannot give this point. To reproduce this point using real vectors we
+can prepare $(\sqrt3 A+B)/2$ on every run.
+
+\leaf{threequestions}{Three questions about one density}
+So far we have kept the potential fixed, while a density functional
+calculation usually starts with a density and asks whether
+\emph{some} potential will do. We must therefore be careful about which
+conditions we impose on the preparation.
+
+\topic{Preparing a state}
+If there is a normalized $N$-particle wavefunction with
+density $\rho$, we call the density pure-state
+$N$-representable. Allowing a density matrix of trace one
+in the same particle sector gives ensemble
+$N$-representability. Note that no Hamiltonian enters either question.
+
+\topic{Preparing a ground state}
+We now specify the hopping and interaction and ask whether we can choose finite
+site potentials $v_i$ such that a ground vector has density
+$\rho$. This is pure-state $v$-representability. If we allow
+a statistical mixture of ground vectors at the \emph{same}
+potential we have ensemble $v$-representability, and we are free
+to choose the weights within the ground space. Simply cooling
+a Gibbs state at fixed field need not give the weights we want.
+
+\topic{Recovering the field from the density}
+After establishing existence we can ask about uniqueness up
+to a constant. For $\rho_A$ we found an entire interval of
+fields, while for the average in Eq.~\eqref{crossmean} there is
+only one field in the mean-zero gauge.
+
+To see this, suppose a second potential gives the average.
+The equal mixture of $A$ and $B$ must minimize there as well,
+by the trace argument of Chapter~6, and thus both $A$ and $B$
+minimize there. Between them they occupy all six configurations,
+and the same energy shift $\kappa$ occurs in both equations, so
+$w_i+w_j=\kappa$ for every pair. Comparing pairs with one site
+in common makes $w$ constant. We have therefore recovered the potential
+from a density for which no single real ground vector exists.
+The distinction between counting potentials and counting
+densities is especially important at degeneracies
+\citetext{ullrich},~\citetext{geometry}.
+
+\leaf{occupationbox}{All densities of spinless fermions}
+Consider $N$ spinless fermions on $M$ sites, one orbital
+per site. We claim that all the information needed for
+$N$-representability of the site occupations is
+\begin{equation}\label{boxseven}
+ 0\leq\rho_i\leq1,\qquad \sum_{i=1}^M\rho_i=N .
+\end{equation}
+We can even insist on a single real wavefunction. Note how
+much more difficult this question became for a table of pair
+occupations in Chapter~4.
+
+The necessity follows immediately by counting. Every
+configuration $C$ contributes zeros and ones, with exactly
+$N$ ones, and a density is an average of these lists with
+nonnegative weights summing to one. In a pure state the
+weights are $|\Psi_C|^2$, while in an ensemble they are the
+diagonal entries of its density matrix in the occupation basis.
+
+For sufficiency we must run the averaging process backwards.
+The set in Eq.~\eqref{boxseven} is the slice of a unit cube
+by a plane of fixed particle number, which is called a
+\emph{hypersimplex}. We start at any point in the slice. If one
+entry is fractional, at least one other must be fractional
+since the sum is an integer, so we pick two such sites $i,j$ and
+transfer charge from $j$ to $i$ until one reaches a bound.
+We then start again at the original point and transfer in the
+opposite direction. The two distances we can travel are
+\[
+ u=\min(1-\rho_i,\rho_j),\qquad
+ w=\min(\rho_i,1-\rho_j).
+\]
+Both are positive. With $e_i$ the unit vector at site $i$,
+the two stopping points are
+$\rho^+=\rho+u(e_i-e_j)$ and $\rho^-=\rho-w(e_i-e_j)$.
+The original point lies between them,
+\[
+ \rho=\frac{w}{u+w}\rho^++\frac{u}{u+w}\rho^- .
+\]
+Each new point has fewer fractional entries, and we repeat on each
+branch until only lists of zeros and ones remain. We have then
+written the original density as a mixture of configurations
+with probabilities $\mu_C$.\lean{hypersimplex_mixture}
+
+Now we take
+\begin{equation}\label{sqrtweights}
+             \ket\Psi=\sum_C\sqrt{\mu_C}\ket C .
+\end{equation}
+The normalization is $\sum_C\mu_C=1$. Since the site
+occupations are diagonal, all cross terms disappear and the
+density is exactly $\rho$.\lean{latticeScope_Bp} This short
+last step explains why real pure states, complex pure states
+and ensembles have identical density ranges before we ask
+for a ground state.
+
+\worked{A different way to prepare the square density}
+Give a real vector with density $\bar\rho$ in
+Eq.~\eqref{crossmean} without using the ground-state equations.
+\answer We put probabilities $1/5$, $3/10$ and $1/2$ on
+$12$, $23$ and $34$, respectively, so that the orbital at site~3
+has occupation $3/10+1/2=4/5$, while the other three entries
+follow by inspection. Taking square roots gives the requested
+vector, whose amplitude on $14$ vanishes while its amplitude on
+$23$ does not, so it cannot be in the span of $A,B$.
+\leaf{interiorfields}{A ground ensemble for every interior density}
+We now specify a real symmetric configuration Hamiltonian
+$H_0$ and ask for a field. In the interior, where
+$0<\rho_i<1$ for every $i$, we can always find one if we
+allow ground ensembles~\citetext{chayes},~\citetext{graphs}.
+We will give two ways to understand the role of the strict
+inequalities, and throughout this discussion $0<N<M$.
+
+\topic{A little of every configuration}
+The uniform mixture of all configurations has occupation
+$N/M$ on every site by symmetry, and we denote this density by
+$\rho_*$. If we set aside a fraction $\epsilon$ of the probability
+for this mixture, the remainder has to supply the rest, and
+solving $\rho=\epsilon\rho_*+(1-\epsilon)\sigma$ gives
+\[
+             \sigma_i=\frac{\rho_i-\epsilon N/M}{1-\epsilon}.
+\]
+As long as $\epsilon>0$ is small enough, every $\sigma_i$
+is between zero and one and the sum is still $N$. We apply the
+construction of the preceding section to $\sigma$ and put
+back the uniform mixture, so that each configuration carries at
+least $\epsilon/\binom MN$ of the probability.\lean{interior_positive_mixture}
+
+This gives a direct test of the interior condition used in
+Chapter~5. We pick any other attainable density $\tau$ and
+choose probabilities $\nu_C$ for it. If $\mu_C$ are our
+strictly positive probabilities, the numbers
+\[
+              \mu_C+\eta(\mu_C-\nu_C)
+\]
+are still nonnegative for sufficiently small $\eta>0$ and
+sum to one. Thus the line from $\tau$ to $\rho$ continues a
+little beyond $\rho$ while staying in the attainable set,
+and the supporting-plane argument of Chapter~5 supplies the
+potential.\lean{ensemble_v_representable} The probabilities
+$\mu_C$ helped us prove existence, but we have no reason to
+expect that the diagonal mixture we constructed will itself
+minimize the energy.
+
+\topic{Why the maximizing field stays finite}
+There is a useful physical way to see the same result.
+Consider the function of the field
+\[
+              L(v)=E(v)-v\cdot\rho .
+\]
+We want to maximize it at fixed $\sum_i v_i=0$. Let $i$ be a
+site of highest potential and $j$ one of lowest potential.
+We can move a fixed small amount of charge
+\[
+          \delta=\min_k\{\rho_k,1-\rho_k\}>0
+\]
+from $i$ to $j$ without leaving the hypersimplex, and prepare a
+diagonal mixture of configurations with this new density.
+Its internal energy is an average of the diagonal entries
+of $H_0$, hence at most $B=\max_C(H_0)_{CC}$, while its potential
+energy is $v\cdot\rho-\delta(v_i-v_j)$. Using the mixture
+as a trial state gives\lean{field_spread_bound}
+\begin{equation}\label{fieldbound}
+          L(v)\leq B-\delta(\max_i v_i-\min_i v_i).
+\end{equation}
+In our gauge a field can diverge only if its
+spread becomes unbounded, and along such a sequence $L(v)$
+falls below $L(0)$. We can therefore restrict the maximization to a
+closed bounded set, on which the continuous function $L$
+attains its maximum. In fact, any maximizing potential satisfies
+\[
+        \max_i v_i-\min_i v_i\leq\frac{B-E(0)}{\delta}.
+\]
+The bound deteriorates as one site becomes empty or full,
+and we will see examples where the required field diverges and
+others where it stays finite.
+
+At a smooth maximum the energy derivatives give exactly
+$\rho$, while at a corner we use the ground ensemble supplied by
+the variational principle of Chapter~5.\lean{ens_of_maximiser}
+For the graph
+Hamiltonian with a fixed hopping $t$ and any diagonal
+interaction $W(C)$ we have proved existence of an
+interacting ground ensemble.\lean{v_representable_interior}
+Repeating the argument at $W=0$, we find a noninteracting
+ensemble with the very same site occupations, possibly at
+another potential.\lean{ks_potential_exists_interior}
+
+This is an existence result for the lattice Kohn--Sham
+problem~\citetext{ks}. It leaves us with two practical
+questions, namely whether one determinant suffices, and which combinations and
+occupations we need if several orbitals
+at the Fermi energy are degenerate. Even two noninteracting electrons
+will give us an example where every pure state fails.
+
+\leaf{groundtest}{Ruling out every potential at once}
+Suppose we know one potential $v$ and a ground ensemble
+there with the desired density. We then have an economical test
+for pure-state $v$-representability, since it suffices to look through the pure
+ground states at this \emph{one} field. If none of them has the desired density, we
+are finished, since any pure ground state at another potential
+with the same density would also have to minimize at
+$v$.\lean{isGS_of_same_ensemble_density} This is precisely
+the weak Hohenberg--Kohn theorem used in the opposite
+direction.
+
+\topic{The triangle revisited}
+For the two spinless fermions of Chapter~2 the ground
+equation at zero field was $a-b+c=0$ in the basis
+$12,13,23$. At uniform occupation $2/3$, all three pair
+probabilities must be $1/3$. Three real numbers of equal
+nonzero magnitude cannot satisfy this equation, but a real
+mixture can, if we give equal weight to the normalized versions of
+\[
+             (1,1,0),\qquad (1,0,-1),\qquad (0,1,1).
+\]
+The three vectors together occupy every configuration, so
+the field is unique up to a constant by the same reasoning
+as for the square. No change of field can therefore help a real pure
+state, while complex amplitudes solve the problem by closing the
+equilateral triangle of Fig.~\ref{holes}.
+
+\topic{The dimension of the ground space}
+Let $U$ be the matrix whose columns form an orthonormal
+basis of a $g$-dimensional ground space, so that we can do the rest of
+the calculation with matrices of size $g$. We put
+\begin{equation}\label{compresssite}
+ T_i=U^\dagger\hat n_i U,\qquad
+ \rho_i=\operatorname{Tr}(T_i R).
+\end{equation}
+Here $R$ is a positive matrix of trace one, and the density
+matrix in the original basis is $URU^\dagger$. A pure state
+has $R=cc^\dagger$ for a unit vector $c$, while the equally weighted
+mixture has $R=I/g$.
+
+Suppose the measurements in Eq.~\eqref{compresssite}
+determine every entry of $R$. For a pure state to give the
+density of the equal mixture we would need
+$cc^\dagger=I/g$. However, the matrix on the left has rank one,
+whereas the one on the right has rank $g$. For $g\geq2$
+this is impossible.\lean{centralDensity_not_isPureVRep}
+
+Moreover, the unit sphere of coefficients $c$ is compact, and
+its continuous image under the density map is compact as
+well, so a point outside this image is at a strictly positive
+distance from it. Consequently the exclusion persists in
+a neighbourhood \emph{among the ground-ensemble densities
+at this field}.\lean{exists_ball_not_isPureVRep} The italicized
+qualification matters, since a small displacement in the full
+density space may take us outside this family altogether.
+
+\leaf{fourframe}{Four sites that measure a complex phase}
+On the square we could change the imaginary part of
+$\overline\alpha\beta$ without the sites detecting it.
+To arrange for the occupations to detect it too,
+we need two independent interference measurements.
+Consider a single particle on four sites and the matrix
+\begin{equation}\label{frameseven}
+ W=\begin{pmatrix}
+  1&1\\1&\ii\\1&-1-\ii\\1&0
+ \end{pmatrix},\qquad H_0=-WW^\dagger .
+\end{equation}
+The two columns have squared norm four and are orthogonal,
+so $U=W/2$ has orthonormal columns and $H_0=-4UU^\dagger$.
+At zero external field the ground energy is $-4$, twice
+degenerate, while the two remaining levels are zero. The fixed
+matrix $H_0$ includes its diagonal entries, and the external
+field adds a real diagonal matrix to it.
+
+We write the density matrix in the two-dimensional ground space
+as
+\[
+ R=\begin{pmatrix}1-p&x+\ii y\\ x-\ii y&p\end{pmatrix}.
+\]
+Site 4 sees only the first column of $U$, site 1 adds the
+two columns with the same phase and site 2 inserts a relative
+phase $\ii$. Taking the corresponding diagonal entries of
+$URU^\dagger$ gives
+\begin{equation}\label{readframe}
+ 4\rho_4=1-p,\qquad 4\rho_1=1+2x,\qquad 4\rho_2=1+2y .
+\end{equation}
+For instance, the two cross terms at site 2 are
+$-\ii(x+\ii y)$ and $\ii(x-\ii y)$ before division by four,
+and their sum is $2y$. Site 3 supplies the remainder of the unit
+charge, and we can now read off all three unknowns.
+
+\worked{The equal mixture}
+Take the density
+\begin{equation}\label{fourseven}
+             \rho=(\tfrac14,\tfrac14,\tfrac38,\tfrac18).
+\end{equation}
+Find the ground-state matrix that produced it and determine whether it could come from a
+single orbital with a suitable phase.
+\answer Equation~\eqref{readframe} gives $p=1/2$ and
+$x=y=0$, and thus $R=I/2$. For a pure state we would need
+$\det R=p(1-p)-x^2-y^2=0$, while here the determinant is $1/4$,
+so even a complex orbital fails. Note that a single particle already
+suffices for this example.
+
+We can see how much room surrounds this point if we substitute
+$p=1-4\rho_4$, $x=2\rho_1-1/2$ and $y=2\rho_2-1/2$
+in the condition
+\[
+         (p-\tfrac12)^2+x^2+y^2\leq\tfrac14 .
+\]
+The ball becomes an ellipsoid in the three independent
+occupations, whose surface consists of pure ground densities,
+while every interior point requires an ensemble, at any choice of
+field. In particular there is an entire neighbourhood of
+Eq.~\eqref{fourseven} in the plane $\sum_i\rho_i=1$ with
+this property.\lean{fourSites_open}
+
+\topic{Mixtures of real orbitals}
+Keep the complex Hamiltonian of Eq.~\eqref{frameseven}.
+A ground orbital is proportional to
+\[
+        (a+b,\ a+\ii b,\ a-(1+\ii)b,\ a)^{\mathrm T}.
+\]
+If all entries are real, the last makes $a$ real, the first
+makes $b$ real and the second forces $b=0$. Every real ground
+orbital therefore gives the uniform density, and mixing them
+cannot produce Eq.~\eqref{fourseven}. In fact, any real ground
+density matrix has real columns in this same span, so every
+column would be constant and Hermiticity would make all the
+diagonal entries equal.
+
+Finally, suppose a potential $v$ gives the measured density.
+Its ground ensemble $\Gamma$ also minimizes at zero field, and
+subtracting the two matrix equations gives
+\[
+       \operatorname{diag}(v)\Gamma=(E(v)-E(0))\Gamma .
+\]
+Take diagonal entries. Since every $\Gamma_{ii}$ is positive,
+every $v_i$ equals the same energy shift.\lean{fourSites_field_phase}
+The field is uniquely determined even though we cannot use
+a single ground orbital or a mixture of real ones.
+
+A complex hopping was essential to this last calculation, and one
+might suspect that allowing complex wavefunctions always
+solves the pure-state problem for \emph{real} Hamiltonians.
+To test this idea we need one more ground vector.
+\leaf{cuborank}{The number of real vectors that one complex state can replace}
+Suppose the Hamiltonian and all the occupation operators
+are real in the configuration basis, and choose the ground basis
+real too. If we write a complex unit vector of coefficients as
+$c=u+\ii w$ with $u,w$ real, then
+\[
+ cc^\dagger=uu^{\mathrm T}+ww^{\mathrm T}
+               +\ii(wu^{\mathrm T}-uw^{\mathrm T}).
+\]
+Each $T_i$ is real symmetric, while the imaginary part of this
+expression is antisymmetric and drops out of every trace.
+The sites see just
+\begin{equation}\label{visiblerank}
+           S=uu^{\mathrm T}+ww^{\mathrm T}.
+\end{equation}
+This matrix is positive, has trace one and has rank at most
+two. We can think of the real and imaginary parts as two
+real preparations, whose probabilities are the squared norms
+of $u$ and $w$.
+
+Conversely, given a real positive matrix of trace one and rank
+at most two, we take its orthonormal eigenvectors, multiply
+them by the square roots of their eigenvalues and use the resulting
+vectors as $u$ and $w$, taking $w=0$ if the rank is one.
+We have then constructed a single complex state with exactly the
+same occupations.
+
+This explains our success on the square and on the triangle.
+In two dimensions every real ground ensemble passes this
+rank test, while in three dimensions the equally weighted ensemble
+has rank three. To exclude a complex pure representative we
+must still check that the site measurements can distinguish
+$I/3$ from every matrix of rank two or less. A sufficient
+condition is that they determine the entire real symmetric
+matrix $S$.\lean{centralDensity_not_isPureVRep_of_real}
+The following example of Penz and van Leeuwen gives us the
+opportunity to do the reconstruction by hand~\citetext{graphs}.
+
+\leaf{cuboctahedron}{Two fermions on a cuboctahedron}
+We take a cube with corners $(\pm1,\pm1,\pm1)$, put a site at
+the midpoint of each edge and join two midpoints when their
+edges meet at a corner and lie on the same face. There are
+twelve sites, each with four neighbours, and the sites are all
+the permutations of $(\pm1,\pm1,0)$. A useful check on the
+geometry is that two sites $x,y$ are neighbours exactly
+when $x\cdot y=1$.
+
+\fig{cuboverts}{The cuboctahedron and one of its three
+coordinate planes. The shaded face joins three edge midpoints
+near the same corner of the original cube. On the right the
+coloured lines pair opposite sites for the measurement, and
+are not hopping bonds.}
+
+\topic{The orbitals occupied by the fermions}
+We take the one-particle graph Laplacian,
+\[
+           (Lf)(x)=4f(x)-\sum_{y\sim x}f(y).
+\]
+Its constant orbital $\varphi_0=1/\sqrt{12}$ has energy zero,
+and we consider next the three functions
+\[
+              \varphi_a(x)=\frac{x_a}{\sqrt8},
+              \qquad a=1,2,3 .
+\]
+Each coordinate is nonzero at eight sites, and changing its sign
+pairs terms of opposite sign in its sum and in its scalar
+product with another coordinate, which proves normalization and
+orthogonality.\lean{orbital_orthogonal}
+
+At $(1,1,0)$ the neighbours are $(1,0,\pm1)$ and
+$(0,1,\pm1)$, with vector sum $(2,2,0)$. By symmetry
+$\sum_{y\sim x}y=2x$ at every vertex, so each coordinate
+orbital has energy two.\lean{laplacian_orbital}
+To make sure that we have filled the lowest orbitals, we
+must also check the other eight levels, and the complete
+diagonalization gives\lean{spectral_resolution}
+\[
+\begin{array}{c|rrrr}
+ \text{energy} & 0 & 2 & 4 & 6\\
+ \text{multiplicity} &1&3&3&5
+\end{array}
+\]
+The trace is $48$, as it should be for twelve diagonal
+entries of four.
+
+For two noninteracting spinless fermions we must use two
+different orbitals, so one electron occupies $\varphi_0$ and
+the other has three choices at energy two. Thus the ground
+space has the orthonormal basis
+\[
+                A_a=\varphi_0\wedge\varphi_a,\qquad a=1,2,3 .
+\]
+Every superposition of these determinants is itself a
+determinant, since they share the first orbital. If we use
+coefficients $c_a$ with $\sum_a|c_a|^2=1$, the second orbital
+is $\sum_a c_a\varphi_a$.\lean{orbital_low}
+
+\topic{Reading a matrix from twelve occupations}
+By the one-body rule for a determinant the occupation is the
+sum of the squared moduli of the two occupied orbitals.
+Equivalently we can evaluate the number operator
+$a_x^\dagger a_x$ in our three-dimensional space.\lean{site_number}
+We get
+\begin{equation}\label{cubodensity}
+ \rho(x)=\frac1{12}+\frac18\left|\sum_a c_ax_a\right|^2
+        =\frac1{12}+\frac18 x^{\mathrm T}Sx .
+\end{equation}
+Here $S$ is the matrix in Eq.~\eqref{visiblerank}, and for
+a mixture we use the weighted average of these matrices.
+The constant contribution is the electron in $\varphi_0$.
+
+For the equal mixture of the three determinants, $S=I/3$.
+Since every vertex satisfies $x^{\mathrm T}x=2$, we obtain
+$\rho(x)=1/6$ at all twelve sites. Let us now work backwards
+from the measurements and define
+\[
+                    m(x)=8\big(\rho(x)-1/12\big).
+\]
+At opposite vertices we get the same value, so we use the four
+vertices on the right of Fig.~\ref{cuboverts}, where the two
+independent readings are
+\[
+ \begin{aligned}
+ m_+&=m(1,1,0)=S_{11}+S_{22}+2S_{12},\\
+ m_-&=m(1,-1,0)=S_{11}+S_{22}-2S_{12}.
+ \end{aligned}
+\]
+Their difference divided by four gives $S_{12}$ and their
+average gives $d_{12}=S_{11}+S_{22}$. Repeating in the planes
+$x_2=0$ and $x_1=0$, we obtain all three off-diagonal
+entries and three sums of diagonal entries. For example,
+\[
+            S_{11}=\tfrac12(d_{12}+d_{13}-d_{23}).
+\]
+We have reconstructed the whole matrix from six numbers.
+
+\worked{A single complex determinant cannot be uniform}
+Find what a meter reading $1/6$ at each site tells us.
+\answer Each $m$ equals $2/3$. All differences vanish,
+all three $d_{ab}$ equal $2/3$, and every diagonal entry is
+$1/3$. Therefore $S=I/3$, which has rank three, while even using
+both the real and imaginary parts of the second orbital we
+can only reach rank two.
+
+We have thus found a density that requires a mixture of
+ground states even when complex coefficients are allowed,
+and no other potential can give it a pure ground state.
+The exclusion holds also for nearby densities in the
+zero-field family.\lean{uniform_exclusion} This time the
+qualification about the neighbourhood has visible content,
+since opposite sites have identical densities throughout this
+family. In the full plane $\sum_x\rho(x)=2$ we can change
+one occupation and compensate at the opposite site, and even
+an arbitrarily small such change takes us out of the family.
+
+\topic{The potential of the uniform density}
+All three real determinants must remain ground states at
+any other representing potential. In the site basis the
+coefficient of the pair $x,y$ in determinant $A_a$ is
+\[
+ \varphi_0(x)\varphi_a(y)-\varphi_a(x)\varphi_0(y)
+                 =\frac{y_a-x_a}{\sqrt{96}} .
+\]
+Two different vertices differ in at least one coordinate, and
+hence every pair occurs in at least one of the three
+determinants. The field difference must therefore satisfy
+$w(x)+w(y)=\kappa$ for all distinct $x,y$, and keeping one
+vertex fixed and varying the other shows that $w$ is
+constant. The inverse problem again has a unique answer.
+
+\leaf{compareground}{The effect of complex amplitudes}
+The table compares our four systems. For the
+square we include the density of $A$ as well as the average
+at the crossing. In every case a real pure \emph{state}
+exists by Eq.~\eqref{sqrtweights}, while the four middle columns
+ask for \emph{ground states} at some finite field. A real
+ensemble means a mixture of vectors real in the given site
+or configuration basis, and the Hamiltonian is kept fixed apart
+from its site potential, even in the complex four-site example.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Real} & \multicolumn{2}{c}{Complex} & Unique\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Density & Pure & Ensemble & Pure & Ensemble & field\\
+\midrule
+Square, $\rho_A$        & Yes & Yes & Yes & Yes & No\\
+Square, $\bar\rho$      & No  & Yes & Yes & Yes & Yes\\
+Triangle, $2/3$         & No  & Yes & Yes & Yes & Yes\\
+Four sites, Eq.~\eqref{fourseven} & No & No & No & Yes & Yes\\
+Cuboctahedron, $1/6$    & No  & Yes & No  & Yes & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two different mechanisms prevent a complex pure representative.
+In the four-site example the sites detect both parts of the
+coherence, so the measurements fix a mixed matrix of size two.
+On the cuboctahedron the sites are blind to the imaginary
+part of the matrix, but the real part they demand has rank
+three. In both examples we know exactly what extra freedom
+a complex wavefunction provides and why it is not sufficient.
+
+\leaf{edgefield}{The field needed to empty a site}
+All the densities in the table are interior points. When
+one occupation approaches zero or one, however, the
+estimate in Eq.~\eqref{fieldbound} loses its force, and we will
+find the feature of the Hamiltonian that decides whether a
+finite potential can reach the boundary.
+
+We take a single electron on the chain of Chapter~1 with unit
+hopping and label the two ends 1 and 2 and the middle site 3,
+changing the order of the sites to keep the two ends
+together in the matrix. For occupations
+$((1-p)/2,(1-p)/2,p)$ the potential of the middle site
+relative to the two ends is, by Eq.~\eqref{chainbias},
+\[
+          V(p)=\sqrt2\,\frac{1-2p}{\sqrt{p(1-p)}} .
+\]
+As $p$ approaches zero the leading term is $\sqrt{2/p}$,
+and as $p$ approaches one it is $-\sqrt{2/(1-p)}$. A finite
+bias can bring us arbitrarily close to either limit, but
+no finite field reaches it, since every ground vector on a
+connected graph with hopping $-t<0$ has positive occupation
+at every site.\lean{no_pin} A mixture retains this property.
+
+\topic{Two ways into the same empty site}
+Now we connect the ends with an amplitude $b$ and set
+\begin{equation}\label{triangleb}
+ H(b,V)=\begin{pmatrix}
+ 0&b&-1\\ b&0&-1\\ -1&-1&V
+ \end{pmatrix}.
+\end{equation}
+The antisymmetric vector $d=(1,-1,0)^{\mathrm T}/\sqrt2$
+has no amplitude at the third site, since the two hops into it
+cancel for every $b$ and every $V$.\lean{dark_eigen}
+The energy of this vector is $-b$. In particular the
+cancellation works even on the open chain, and we have to understand why the
+open chain nevertheless required an infinite potential.
+
+For this we must compare energies. For a real trial vector $(x,y,z)$
+we set $u=x+y$ and subtract the candidate ground energy from the
+Hamiltonian, whose quadratic form becomes\lean{triangle_form}
+\begin{equation}\label{darkcost}
+           b u^2-2uz+(V+b)z^2 .
+\end{equation}
+If $b<0$, we take $z=0$ and $u\ne0$, and if $b=0$, we take $u=1$
+and a sufficiently small positive $z$. In either case
+we get a negative answer. For $b>0$ we complete the square,
+\[
+             b(u-z/b)^2+(V+b-1/b)z^2 .
+\]
+We conclude that $d$ is a ground state precisely
+when\lean{dark_ground}
+\begin{equation}\label{darkthreshold}
+                     b>0,\qquad V\geq1/b-b .
+\end{equation}
+At equality a symmetric state reaches the same energy, while
+above the threshold the antisymmetric state is the unique
+ground state up to phase.
+
+To draw the crossing, we use the basis
+$(1,1,0)^{\mathrm T}/\sqrt2$ and $(0,0,1)^{\mathrm T}$ for
+the symmetric sector. Its matrix and lower eigenvalue are
+\[
+ \begin{pmatrix}b&-\sqrt2\\-\sqrt2&V\end{pmatrix},\qquad
+ E_-=\frac{b+V-\sqrt{(b-V)^2+8}}2 .
+\]
+At $b=1/2$ this gives $E_-=-1/2$ when $V=3/2$.
+
+\fig{fieldedge}{On the left, the field needed to obtain
+occupation $p$ at the middle site of the open chain. On
+the right, the lowest symmetric level crosses the
+antisymmetric level when the ends are coupled by $b=1/2$.
+Solid lines follow the ground energy, and beyond the crossing
+the third site stays empty.}
+
+\worked{The smallest closing bond}
+Fix $V=0$ and determine whether a weak positive closing bond can empty the third
+site. Repeat the question when we can adjust $V$.
+\answer At $V=0$ we need $b^2\geq1$ and $b>0$. If $V$ is
+adjustable, every positive $b$ empties the third site at a sufficiently
+large finite field. As $b$ tends to zero the threshold grows
+as $1/b$, while at $b=1$ the threshold is zero. Changing the sign
+of the third orbital gives the frustrated triangle of
+Chapter~1.
+\leaf{finitecriterion}{A finite field or an infinite limit}
+We can now ask the same question for many particles.
+We choose a set $S$ of sites that must be empty and a disjoint
+set $T$ of sites that must be full, hold the remaining
+fields and the interaction fixed and call the resulting real
+symmetric configuration Hamiltonian $H$. For each
+configuration $C$ count the violations,
+\[
+        w_C=\sum_{i\in S}n_i(C)+\sum_{i\in T}(1-n_i(C)).
+\]
+Let $P$ be the diagonal matrix with entries $w_C$.
+Adding $\lambda P$ raises the potential by $\lambda$ on
+$S$ and lowers it by $\lambda$ on $T$, apart from the
+constant $\lambda|T|$. In a normalized state this gives an
+average penalty per unit field of\lean{cost}
+\[
+            \langle P\rangle
+            =\sum_{i\in S}\rho_i+\sum_{i\in T}(1-\rho_i).
+\]
+Since every term is nonnegative, for the penalty of a mixture to
+vanish, each component of positive weight must be supported
+entirely on allowed configurations.\lean{mixture}
+
+\topic{A test using only the restricted problem}
+We delete the forbidden rows and columns and assume at least one
+configuration remains. We find the lowest energy $E$ of this
+smaller matrix and extend its ground vectors by zeros on
+the deleted configurations. Our question is whether a finite
+$\lambda$ can make $E$ the ground energy of $H+\lambda P$.
+
+The answer is yes precisely when \emph{every} extended
+ground vector $x$ of the restricted problem already satisfies
+$Hx=Ex$ in the full space.\lean{protect} In practice we
+need to check only the deleted rows, that is, whether
+the amplitudes hopping into each forbidden configuration
+sum to zero, and a basis of the restricted ground space suffices.
+
+\topic{Why every vector must pass the test}
+Suppose some finite field empties the sites. Each restricted ground
+vector still has energy expectation $E$ since $Px=0$, and
+this is now the minimum in the full space. Every such vector
+must therefore be an eigenvector of $H+\lambda P$ at $E$.
+Removing the term $\lambda Px=0$ proves the necessity.
+
+The open chain gives a useful warning. At $b=0$ and with the
+third site removed, the two ends are disconnected and both
+have energy zero, so every vector $(x,y,0)$ minimizes the
+restricted energy. The antisymmetric one solves the full
+equation, but the symmetric one has a third component
+$-x-y\ne0$ after application of $H$.\lean{restricted_only}
+An arbitrarily small amplitude on the forbidden site can
+therefore lower the energy, since in Eq.~\eqref{darkcost} the gain
+is linear in $z$ and the penalty is quadratic.
+
+\topic{Why a single finite number suffices}
+Conversely, assume every restricted minimizer passes the
+test. We subtract $E I$ and write $K=H-EI$. The restricted
+ground space is now annihilated by both $K$ and $P$, so
+it cannot couple to its orthogonal complement through
+either matrix, and we need to control only that complement.
+
+We look at its unit vectors $y$ with $\langle K\rangle_y\leq0$.
+If there are none we are done, and otherwise they form a compact
+set, on which $\langle P\rangle_y$ is strictly positive.
+In fact, a zero would place $y$ in the allowed space, where its
+energy could be no lower than $E$, so it would itself
+be a restricted ground vector, in contradiction with
+orthogonality. Consequently the ratio
+\[
+           \frac{-\langle K\rangle_y}{\langle P\rangle_y}
+\]
+has a finite maximum.\lean{compact_bound} If we choose $\lambda$
+larger than this maximum, every vector in the complement
+has positive energy after the shift, and the ground space
+consists exactly of the extended restricted minimizers.
+The same is true for every still larger field.\lean{eventual_ground}
+
+This test tells us when we can impose the specified empty
+and full sites at fixed remaining fields. However, if we also prescribe
+occupations on the remaining sites, we must still find a
+restricted ground state or mixture with those occupations.
+
+\topic{Back to the measured density}
+At the square crossing we could prepare the average density
+with a complex ground state. On the cuboctahedron we could
+prepare the uniform density with a real wavefunction, but
+only a mixture could attain the ground energy at that density.
+To find the energy cost of insisting on a single wavefunction,
+we will minimize in Chapter~8 the internal energy twice
+at the same density, first over vectors and then over density
+matrices.

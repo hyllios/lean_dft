@@ -1,0 +1,1042 @@
+\parttitle{22}{Density spectroscopy}{What density spectroscopy can see}
+A colleague has prepared the square of Chapter~6. We
+know the four potentials up to one real number $a$,
+\begin{equation}\label{specpotential}
+       v=(3/4,-3/4,-3/4,3/4)+a(1,1,-1,-1).
+\end{equation}
+We also know that $-3/4<a<3/4$. We are allowed to
+measure any occupation, as often and as accurately as
+we like, and we want to find $a$.
+
+The density is $(1,4,4,1)/5$ throughout this interval.
+We ask for the pair probabilities too, but they do not
+help. We ask for the entire wave function, but by
+Eq.~\eqref{squarewave} we get the same answer for
+every $a$.
+
+We negotiate a little more freedom. We can now increase
+the potential on any site by a small amount and watch
+the density on any other site as a function of time.
+This experiment gives us $|a|$. We try a different pair
+of sites, hoping to find the sign, and then all sixteen
+pairs. Even if we measure for an arbitrarily long time,
+the sign remains undetermined in linear response.
+
+There are two ways out. In one we keep the disturbance
+weak and change what we couple to, while in the other we keep
+the same apparatus and pay attention to a small correction
+quadratic in the applied potential. We will work out
+both experiments, and along the way we will see just what a
+line in a density spectrum measures.
+
+\leaf{specpulse}{The site we perturb and the site we watch}
+Let $H$ be the unperturbed Hamiltonian and $\rho$ a
+stationary state, $[H,\rho]=0$. We set $\hbar=1$ and
+use $\tau$ for time. At $\tau=0$ we start applying a
+field of known shape $f$,
+\begin{equation}\label{specdrive}
+                  H_g(\tau)=H+g f(\tau) B .
+\end{equation}
+Here $B$ is a Hermitian observable, and we measure another
+Hermitian observable $A$. For example we can choose
+$B=\hat n_1$ and $A=\hat n_3$, so that the drive acts on
+site~1 and the detector watches site~3. We write the
+detector index first.
+
+We take $f$ continuous on the interval from zero to the
+last measurement time, and can choose $f=1$ on this
+interval to describe a sudden step at zero. In finite
+dimension the propagator $U_g$ exists throughout the
+interval.\lean{exists_drivenPropagator} The signal is
+\[
+           a_g(\tau)=\operatorname{Tr}
+                (\rho U_g^\dagger(\tau) A U_g(\tau)).
+\]
+To isolate linear response we take the derivative with
+respect to $g$ at zero. In an experiment we might run
+two pulses of opposite sign and divide the difference
+of the signals by twice the strength.
+
+\topic{A derivation of the response formula}
+We write $U_g(\tau)=\ee^{-\ii H\tau}V_g(\tau)$ and
+$B(s)=\ee^{\ii Hs}B\ee^{-\ii Hs}$. The Schr\"odinger
+equation for $V_g$ now reads
+\[
+             \ii\dot V_g(s)=g f(s)B(s)V_g(s),\qquad V_g(0)=I.
+\]
+At zero strength $V_0(s)=I$, and integrating once and
+differentiating at $g=0$ gives
+\[
+             \left.\partial_g V_g(\tau)\right|_0
+                  =-\ii\int_0^\tau f(s)B(s)\,\dd s .
+\]
+In the expectation of $V_g^\dagger A(\tau)V_g$ we
+obtain one contribution from the ket and one from the
+bra, which have opposite signs and in which the operators occur
+in opposite order.\lean{hasDerivAt_kubo} Their sum is
+\begin{equation}\label{speckubo}
+ \left.\partial_g a_g(\tau)\right|_0
+    =-\ii\int_0^\tau f(s)\av{[A(\tau),B(s)]}_\rho\,\dd s.
+\end{equation}
+
+Since $\rho$ commutes with $H$ we can move the time
+origin of both observables back by $s$. This is Kubo's
+formula \citetext{kubo} for a stationary state,
+\lean{hasDerivAt_kubo_stationary}
+\begin{align}
+  \left.\partial_g a_g(\tau)\right|_0
+       &=\int_0^\tau \chi_{AB}(\tau-s) f(s)\,\dd s,
+       \label{specconvolution}\\
+  \chi_{AB}(u)&=-\ii\theta(u)\av{[A(u),B]}_\rho .
+       \label{specret}
+\end{align}
+We set $\theta(u)=1$ for $u>0$ and zero otherwise,
+since its value at zero is irrelevant in the integral.
+The kernel is called \emph{retarded}, because a pulse applied
+tomorrow has no influence on today's measurement.
+
+\fig{specpulseplot}{A pulse applied at time $s$ has
+acted for $\tau-s$ when we make the measurement. The
+right panel shows the impulse response of one transition
+and the response to a step, in the same time units.
+The slope of the step response gives the impulse
+response.}
+
+\worked{From a step to an impulse}
+We only have a switch. Find a way to measure
+$\chi_{AB}$ without producing a very short pulse.
+\answer We put $f=1$ in Eq.~\eqref{specconvolution} and change
+the integration variable to $u=\tau-s$. The result
+is $\int_0^\tau\chi_{AB}(u)\,\dd u$. Differentiating
+the linear part of the step signal with respect to the
+observation time gives $\chi_{AB}(\tau)$ for $\tau>0$.
+This time derivative is distinct from the derivative
+with respect to $g$ that selected the linear part.
+
+\leaf{speclines}{The origin of the lines}
+We start in a nondegenerate ground state $\ket0$, let
+$H\ket j=E_j\ket j$ and put $\omega_j=E_j-E_0$.
+Inserting the identity $\sum_j\ket j\bra j$ between the
+operators, for the first order of the two probes we get
+\begin{equation}\label{specordered}
+ \av{A(\tau)B}_0=\sum_j
+           \ee^{-\ii\omega_j\tau}A_{0j}B_{j0}.
+\end{equation}
+For $\av{BA(\tau)}_0$ we interchange $A$ and $B$ in
+the product of matrix elements and reverse the sign
+in the exponential. The two $j=0$ terms cancel in
+the difference.
+
+When the drive and the detector use the same observable
+$A$ we get the particularly simple expression
+\begin{equation}\label{specsine}
+ \chi_{AA}(\tau)=-2\sum_{j>0} W_j\sin(\omega_j\tau),
+ \qquad W_j=|\bra j A\ket0|^2,\qquad \tau>0 .
+\end{equation}
+A peak requires two things, namely an excited
+state at the right energy and a component of the vector $A\ket0$
+along that state. If several states
+have the same energy, the measured weight is the
+squared norm of the projection of $A\ket0$ onto the
+whole eigenspace, so rotating the basis within it leaves
+the result unchanged.
+
+\topic{The sign and the factor of two}
+Each sine in Eq.~\eqref{specsine} comes from a pair
+of exponentials. With the convention $+g f B$ in
+Eq.~\eqref{specdrive} their difference is multiplied
+by $-\ii$, and the product $(-\ii)(-2\ii)$ is $-2$.
+Thus a positive step in the potential conjugate to
+$A$ initially bends its expectation downwards whenever
+there is a line of positive weight. We can use this as
+a sign check on a computed response.
+
+If we record the oscillation at complex frequency
+$\zeta$ with $\operatorname{Im}\zeta>0$, the integral
+of $\ee^{\ii\zeta\tau}\chi_{AA}(\tau)$ from zero to
+infinity gives
+\begin{equation}\label{specpoles}
+       \chi_{AA}(\zeta)=
+        \sum_{j>0}W_j\left(\frac1{\zeta-\omega_j}
+                        -\frac1{\zeta+\omega_j}\right).
+\end{equation}
+A positive imaginary part damps the long-time tail.
+The pole at a positive frequency carries the weight
+$W_j$, summed over any degeneracy. Combining the
+fractions gives a numerator $2\omega_j W_j$ over
+$\zeta^2-\omega_j^2$. When comparing two tables of
+residues we therefore need to know whether the independent
+variable was frequency or frequency squared.
+
+\leaf{specfluct}{The same lines without a drive}
+Imagine recording the fluctuations of a system in
+thermal equilibrium. At positive temperature an
+excited level can already be occupied when the
+measurement begins. We put
+\[
+           p_m=\frac{\ee^{-\beta E_m}}{\sum_j\ee^{-\beta E_j}} .
+\]
+In place of Eq.~\eqref{specordered} we have an
+average over initial levels. We group all pairs with the
+same energy difference and define the ordered weight
+\begin{equation}\label{specS}
+       S_{AB}(\omega)=
+       \sum_{E_n-E_m=\omega}p_m A_{mn} B_{nm}.
+\end{equation}
+The equilibrium correlation is
+$\sum_\omega\ee^{-\ii\omega\tau}S_{AB}(\omega)$.
+\lean{orderedCorrelation_eq_gapSum} We use weights of
+discrete lines, so there is no factor $2\pi$ in this
+definition. For the correlation of fluctuations we
+would first subtract the mean from each observable,
+which changes only the zero-frequency term.
+
+\topic{Comparing upward and downward transitions}
+We interchange $m$ and $n$ in the sum for $S_{BA}(-\omega)$,
+so that the matrix elements return to the order in
+Eq.~\eqref{specS}. Where we had $p_m$ we now have
+$p_n=\ee^{-\beta\omega}p_m$. We have derived detailed
+balance,\lean{orderedWeight_detailedBalance}
+\begin{equation}\label{specbalance}
+             S_{BA}(-\omega)=\ee^{-\beta\omega}S_{AB}(\omega).
+\end{equation}
+The commutator measures the difference between the
+two ordered weights, which we write as\lean{commutatorWeight_eq_thermalFactor}
+\[
+ C_{AB}(\omega)=S_{AB}(\omega)-S_{BA}(-\omega)
+               =(1-\ee^{-\beta\omega})S_{AB}(\omega).
+\]
+The complete thermal response at positive times
+is therefore\lean{retardedSusceptibility_eq_gapSum}
+\[
+         \chi_{AB}(\tau)=-\ii\sum_\omega
+                         C_{AB}(\omega)\ee^{-\ii\omega\tau}.
+\]
+The sign of the frequency tells us the direction of
+the transition. A state of lower energy has greater
+thermal weight, so for $A=B$ the commutator weight
+is positive at every contributing positive frequency.
+
+\topic{Fluctuation and dissipation}
+Instead of subtracting the ordered weights we take their
+average. For $\omega\ne0$ it satisfies
+\begin{equation}\label{specfdt}
+ \frac{S_{AB}(\omega)+S_{BA}(-\omega)}2
+       =\frac12\coth\left(\frac{\beta\omega}2\right)C_{AB}(\omega).
+\end{equation}
+This follows by dividing the sum $1+\ee^{-\beta\omega}$
+by the difference $1-\ee^{-\beta\omega}$.
+\lean{symmetrizedWeight_eq_coth}
+Equation~\eqref{specfdt} is the fluctuation-dissipation
+relation \citetext{callen} for the individual lines of
+our finite system. For $A=B$ the same difference of
+upward and downward weights sets the net absorption
+from a weak oscillating field.
+
+\worked{A two-level thermometer}
+Take a system with levels $0,\Omega$ and an observable
+with unit off-diagonal matrix elements and zeros on
+the diagonal. Suppose the negative-frequency line in
+the ordered correlation has a quarter of the weight
+of the positive one. Find the temperature and the
+commutator weight at $\Omega$.
+\answer The ratio is $\ee^{-\beta\Omega}=1/4$, and
+hence $\beta\Omega=\log4$. The populations are $4/5$
+and $1/5$, so the commutator weight is $3/5$.
+The average of the two line weights is $1/2$, which we
+recover from Eq.~\eqref{specfdt} since
+$\coth(\log2)=5/3$.
+
+\fig{specweights}{The two-level thermometer. On the left
+the ordered weights give the probability that the initial
+level is occupied. On the right a positive and a negative
+line of equal magnitude give the commutator, where the sign of
+the red line matters.}
+
+\topic{The missing line at zero}
+At $\omega=0$ detailed balance makes the difference
+zero.\lean{commutatorWeight_zero} However, it places no such
+restriction on either of the ordered weights. Even the
+identity in a one-dimensional Hilbert space has ordered
+weight one at zero.\lean{orderedWeight_zero_singleLevel}
+For a case where subtracting the mean still leaves a
+line, we use the projector onto the upper level in our
+thermometer, which commutes with $H$. Its equilibrium
+fluctuation is constant in time, with variance
+$(1/5)(4/5)=4/25$, and its self-response vanishes
+identically. The quotient used to obtain
+Eq.~\eqref{specfdt} lost precisely this information.
+\leaf{specsum}{Checking the spectrum with one ground-state measurement}
+Suppose an experiment finds a strong line and several
+weak ones, and we want to check whether we have
+missed any weight. We multiply each positive-frequency
+weight by its excitation energy and add,
+\begin{equation}\label{specmoment}
+ M_1=\sum_{j>0}\omega_j W_j
+    =\bra0 A(H-E_0)A\ket0 .
+\end{equation}
+Inserting the eigenstates between the two $A$'s proves
+the second equality. We can evaluate the right side if
+we know the ground state alone.
+
+It is instructive to put this identity into a form
+that does not even contain the ground energy. We expand
+\[
+           [A,[H,A]]=2AHA-A^2H-HA^2 .
+\]
+In the ground-state expectation each of the last two
+terms contributes $-E_0\av{A^2}$. Consequently
+\begin{equation}\label{specfsum}
+               M_1=\frac12\av{[A,[H,A]]}_0 .
+\end{equation}
+This is the energy-weighted sum rule, also called the
+$f$-sum rule. It has a thermal version, which we obtain by repeating the same
+calculation starting in each state $m$ and averaging with
+$p_m$. Combining the transitions in opposite directions
+gives\lean{thermal_f_sum_rule}
+\begin{equation}\label{specthermal}
+ \sum_{E_n>E_m}(p_m-p_n)(E_n-E_m)|A_{mn}|^2
+                      =\frac12\av{[A,[H,A]]}_\beta .
+\end{equation}
+Degenerate levels can be left out of the sum because
+their energy difference is zero.
+
+\topic{A density probe on a lattice}
+Take $A=\sum_i w_i\hat n_i$ with real $w_i$. In an
+occupation configuration $c$ the measured number is
+$d_c=\sum_i w_i n_i(c)$. Thus
+\[
+        [H,A]_{cc'}=H_{cc'}(d_{c'}-d_c).
+\]
+Commuting again from the left gives
+$-H_{cc'}(d_{c'}-d_c)^2$, so all diagonal terms disappear.
+This includes the potential and any interaction diagonal
+in the occupation basis. With a real symmetric Hamiltonian
+and a real normalized ground vector $\psi$ we obtain
+\begin{equation}\label{specbondsum}
+    M_1=-\frac12\sum_{c,c'}H_{cc'}\psi_c\psi_{c'}
+                                      (d_c-d_{c'})^2 .
+\end{equation}
+Both orientations are included. For one particle
+hopping from $j$ to $i$ we simply use $(w_i-w_j)^2$,
+and a potential constant over the entire lattice at fixed
+particle number gives zero.
+
+This is why the kinetic energy appears in the lattice
+sum rule \citetext{dimerresponse}. For a spin-independent
+hopping Hamiltonian $T=\sum_{i<j}T_{ij}^{\rm bond}$
+where $T_{ij}^{\rm bond}$ includes both orientations
+and all spins, and a diagonal interaction, we have
+\begin{equation}\label{specbond}
+      M_1=-\frac12\sum_{i<j}(w_i-w_j)^2
+                                    \av{T_{ij}^{\rm bond}}_0 .
+\end{equation}
+A site probe measures a sum over all bonds incident on
+that site, while choosing $w_i=1$ inside a region and zero
+outside selects exactly the bonds crossing its boundary.
+The interaction still affects the answer through the
+ground state in which we measure the bond energies.
+
+\fig{speccut}{The same lattice and three choices of
+potential. Red bonds contribute to the first moment.
+A single site selects a star, a group of sites selects
+its boundary, and a uniform shift selects no bonds.
+The hopping amplitudes themselves have been kept fixed.}
+
+\topic{A matrix we will need again}
+For a real state $\psi$, we define $K(\psi)$ through the
+quadratic form\lean{kMat_form}
+\begin{equation}\label{specK}
+ w^{\rm T}K(\psi)w=\sum_{c,c'} H_{cc'}\psi_c\psi_{c'}
+                                  (d_c-d_{c'})^2.
+\end{equation}
+To check the sign, we expand the square. In the two terms
+containing $d_c^2$ or $d_{c'}^2$ we use $H\psi=E\psi$,
+and together they give $2E\|A\psi\|^2$.\lean{sum_sq_eigen}
+The cross term gives $-2\av{A\psi,H A\psi}$, so for
+any real eigenstate\lean{kMat_form_eigen}
+\[
+      w^{\rm T}K(\psi)w=-2\av{A\psi,(H-E)A\psi}.
+\]
+In a ground state $H-E$ is positive semidefinite and
+$K$ is negative semidefinite.\lean{kMat_nonpos}
+For a sudden step of amplitude $g$ in direction $w$,
+Eq.~\eqref{specsine} gives an initial acceleration of
+$\av A$ equal to $-2gM_1$ to first order in $g$.
+We have just identified its coefficient with
+$w^{\rm T}K(\psi)w$. In the next chapter we will need
+to invert this relation to find the potential.
+
+\leaf{speccheck}{Detecting a missing weak line}
+Take the asymmetric Hubbard dimer of Chapter~12 with
+$t=1/\sqrt2$, $U=5/4$ and $v=-3/4$. We perturb and
+measure the half-imbalance
+$\opD=(\hat n_L-\hat n_R)/2$. The kinetic matrix
+in the singlet basis and the ground state are
+\[
+ T=\begin{pmatrix}0&-1&0\\-1&0&-1\\0&-1&0\end{pmatrix},
+ \qquad \ket0=\frac1{\sqrt{14}}\begin{pmatrix}2\\3\\1\end{pmatrix}.
+\]
+There is only one bond and the change in $\opD$ across
+it is one. The kinetic expectation is
+$-2(2\cdot3+3\cdot1)/14=-9/7$, so before looking at any
+excited state we can predict
+\[
+                             M_1=9/14 .
+\]
+
+Now we take the two excited singlets from Chapter~12,
+whose normalized vectors are $(2,-1,-1)^t/\sqrt6$ and
+$(1,-2,4)^t/\sqrt{21}$. The triplet is orthogonal to
+$\opD\ket0$ and completes the one-up, one-down
+basis.\lean{spectra_complete} Since
+$\opD\ket0=(2,0,-1)^t/\sqrt{14}$, we obtain
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+ \toprule
+ State & Gap $\omega_j$ & Weight $W_j$ & $\omega_j W_j$\\
+ \midrule
+ Triplet & $1$ & $0$ & $0$\\
+ Lower excited singlet & $2$ & $25/84$ & $25/42$\\
+ Upper excited singlet & $7/2$ & $2/147$ & $1/21$\\
+ \bottomrule
+\end{tabular}
+\end{center}
+The two nonzero entries in the last column add to
+$27/42=9/14$, as required. The electronic occupation
+difference used in the linked calculation is $2\opD$,
+which multiplies both matrix elements by two and both
+residues by four.\lean{frequency_residues}
+
+\worked{An incomplete spectrum}
+Suppose the first singlet is the only line we resolve.
+Calculate the fraction of the first moment that is missing and,
+if we also know that all the missing weight lies at $7/2$,
+the size of that weight.
+\answer The deficit is $9/14-25/42=1/21$, a fraction
+$2/27$ of the first moment. Dividing by $7/2$ gives the
+missing weight $2/147$. Without knowledge of its
+frequency the deficit would only give an energy-weighted
+sum, since a small weight high in the spectrum can account
+for the same deficit as a large weight at low energy.
+
+\topic{A sum that closes with one line}
+We restore reflection symmetry by setting $v=0$. Now
+$\opD$ is odd while the ground and highest singlet
+are even, so their transition matrix element vanishes.
+The upper excitation still has the energy
+$C=\sqrt{U^2+16t^2}$. The odd singlet at gap
+$(C+U)/2$ exhausts the sum with weight $(C-U)/(2C)$,
+\[
+                 M_1=\frac{C+U}{2}\frac{C-U}{2C}
+                     =\frac{4t^2}{C}.
+\]
+At $U=3t$ this gives $4t/5$ from a single line at
+$4t$, and no deficit reveals the other singlet at $5t$.
+We will calculate how its weight returns on breaking
+the symmetry in Chapter~25.
+
+\leaf{specderiv}{What the first few instants tell us}
+We now have two ways to get $M_1$. We can sum over a
+whole spectrum or use the initial slope of the impulse
+response, $\chi'_{AA}(0^+)=-2M_1$. The next powers of
+the frequency can be obtained by differentiating
+again, but we must first specify which side of zero we
+mean, since a causal signal vanishes before zero and can
+have a corner there.
+
+We use the smooth function
+\[
+           F(\tau)=-\ii\av{[A(\tau),A]}
+\]
+for all real $\tau$. It agrees with the physical
+response for $\tau\ge0$, including the common value
+zero at the origin.\lean{retarded_agrees}
+Its ordinary derivatives at zero are the right
+derivatives we want. From here on we measure energies
+from the prepared eigenvalue $E$ and write $H'=H-EI$.
+For a pure eigenstate we set
+\begin{equation}\label{specmoments}
+        s=A\psi,\qquad M_k=\av{s,(H')^k s}.
+\end{equation}
+More generally we can use $\operatorname{Tr}(\rho A
+(H')^k A)$ for a mixture supported on this level.
+The condition $H'\rho=\rho H'=0$ eliminates one
+exponential in each ordered correlation, and differentiating
+the other gives\lean{moment_derivative}
+\[
+              F^{(k)}(0)=-\ii\big[(-\ii)^k-\ii^k\big]M_k .
+\]
+All even derivatives vanish.\lean{even_derivative}
+For the odd ones the result is
+\begin{equation}\label{specodd}
+              F^{(2l+1)}(0)=-2(-1)^l M_{2l+1}.
+\end{equation}
+In particular the first three signs are minus, plus,
+minus.\lean{odd_derivative} We will need the fifth
+derivative shortly.
+
+\topic{Calculating moments by hand}
+We can work with vectors of the original dimension,
+even if the list of transitions is long. Starting
+with $s$, we calculate $s_1=H's$, then $s_2=H's_1$.
+Self-adjointness lets us move factors from one side
+to the other,
+\[
+    M_1=\av{s,H's},\quad M_3=\av{s_1,H's_1},\quad
+    M_5=\av{s_2,H's_2}.
+\]
+The important choice in such a calculation is the
+starting vector, since it already contains the information
+about which transitions our apparatus can excite.
+The same idea enters numerical methods for dynamical
+correlation functions \citetext{gagliano}.
+\leaf{specsquare}{The first measurement of the hidden field}
+Let us return to Eq.~\eqref{specpotential}. We use the
+same order $12,13,14,23,24,34$ of configurations as in
+Chapter~6. The linked calculations count from zero, so
+site~1 here is site~0 there. We write
+\[
+           \psi=(0,2,1,4,2,0)^t/5,\qquad
+           H_a=H(v(a))-\tfrac32 I .
+\]
+The sum of the four nonzero squares in the numerator
+is 25. We prepare the pure state $\rho=\psi\psi^\dagger$.
+\lean{specNormalized} The field $a$ enters only the
+first and last diagonal entries of $H_a$, as $2a$
+and $-2a$ added to $5/2$. The corresponding amplitudes
+are zero and $H_a\psi=0$ for every $a$.\lean{specStationary}
+The calculations below therefore apply to the same
+prepared eigenstate even outside the interval in
+Eq.~\eqref{squareends}, although outside that interval it has
+ceased to be a ground state.
+
+We drive and observe site~1, so our probe is
+$A=\hat n_1=\operatorname{diag}(1,1,1,0,0,0)$.
+Let us write out the vectors of the moment calculation,
+multiplying each by five to keep the entries small,
+\begin{equation}\label{specvectors}
+\begin{array}{c|rrrrrr}
+    &12&13&14&23&24&34\\ \hline
+ 5s       &0&2&1&0&0&0\\
+ 5H_as    &-2&4&2&-2&-1&2\\
+ 5H_a^2s  &-10-4a&14&5&-5&-13/2&10-4a .
+\end{array}
+\end{equation}
+The first multiplication already creates amplitudes on
+both configurations where $a$ acts. However, the field only gets
+a chance to act on those amplitudes in the second
+multiplication.
+
+\topic{A cancellation}
+For $M_1$ we take the scalar product of the first two
+rows and divide by 25, and find $(8+2)/25=2/5$.
+For $M_3$ we take the second and third rows. The terms
+depending on $a$ contribute
+\[
+                 \frac{(-2)(-4a)+2(-4a)}{25}=0 .
+\]
+The two configurations contribute equally and with
+opposite signs. The remaining terms give $49/10$.
+
+For $M_5$ we need the quadratic form of $H_a$ on the
+third row. One can do the multiplication with
+Eq.~\eqref{squarematrix}. In the diagonal part we keep
+the two squares
+\[
+       (5/2+2a)(-10-4a)^2+(5/2-2a)(10-4a)^2 .
+\]
+They contribute $400a^2$ in addition to the constant
+term. The hoppings from the two end configurations to
+the middle four have opposite signs and the changes
+$-4a$ in their two amplitudes are equal, so their
+field-dependent contributions cancel. Dividing by 25
+we obtain\lean{site_moments}
+\begin{equation}\label{specsquaremom}
+       M_1=\frac25,\qquad M_3=\frac{49}{10},\qquad
+       M_5=\frac{653}{8}+16a^2 .
+\end{equation}
+
+\fig{specsites}{Left, the response of the first site to
+its own potential, where opposite fields give the same red
+curve. Right, the first derivative that separates the
+curves at the origin, plotted as $-F^{(5)}(0)/2$.
+The points at $a=\pm1/2$ lie at the same height.}
+
+The fifth derivative of the impulse response is
+$-653/4-32a^2$.\lean{specFifth}
+Once we know it we can solve for the magnitude,
+\[
+                 |a|=\sqrt{\frac{-F^{(5)}(0)-653/4}{32}}.
+\]
+Equality of the fifth derivatives is exactly equality
+of the magnitudes.\lean{fifth_iff}
+For example, a measured derivative $-685/4$ would give
+$|a|=1/2$. Extracting a fifth derivative from noisy
+data is a different matter, since here we are asking which
+information the exact time trace contains. The left
+panel of Fig.~\ref{specsites} suggests why one might
+prefer fitting that trace over a longer interval.
+
+\leaf{specsym}{Another pair of sites and the sign}
+We have so far considered only one diagonal element of
+the response matrix and only its first few derivatives.
+The following symmetry settles the question for every
+element and every time. We define
+\begin{equation}\label{specflip}
+      U(x_1,x_2,x_3,x_4,x_5,x_6)^t
+             =(-x_6,x_2,x_3,x_4,x_5,-x_1)^t.
+\end{equation}
+This signed permutation preserves norms and is its own
+inverse.\lean{specUnitary} On the two outer configurations
+the diagonal energies exchange when $a$ changes sign.
+In the first and last rows of the hopping matrix
+in Eq.~\eqref{squarematrix} the entries in the
+middle four columns differ by a minus sign, which is
+precisely the sign we included in $U$. Hence
+\begin{equation}\label{specunit}
+                         UH_a=H_{-a}U .
+\end{equation}
+We have related the two Hamiltonians by a unitary
+transformation.\lean{specFlip}
+
+Equal energies alone would hardly be sufficient,
+since we also need the probabilities with which each level
+is reached. Let $A$ be any observable diagonal in
+the occupation basis. Then $A\psi$ still has zero
+entries in the first and last positions. Consequently
+\begin{equation}\label{specfix}
+                         UA\psi=A\psi .
+\end{equation}
+We only require this equality on the excited
+vector.\lean{fixes_diagonal} In general $UA$ and $AU$
+act differently on other vectors. For instance $U$
+interchanges a configuration containing site~1 with
+one in which site~1 is empty.
+
+\fig{specflipplot}{The transformation $U$ on the six
+configurations, where the middle four stay fixed. A diagonal
+probe multiplies each amplitude by a number and cannot
+fill either empty end, while the hopping from 1 to 3 and its
+reverse move weight into both ends.}
+
+For two Hermitian diagonal probes $A,B$ the first
+ordered correlation can be written as a single
+propagation between these excited vectors since
+$H_a\psi=0$.\lean{stationary_signal} We insert $U$ on
+both sides of the inner product,
+\begin{align*}
+ \av{A(\tau) B}_{a}
+  &=\av{A\psi,\ee^{-\ii H_a\tau}B\psi}\\
+  &=\av{UA\psi,\ee^{-\ii H_{-a}\tau}UB\psi}\\
+  &=\av{A\psi,\ee^{-\ii H_{-a}\tau}B\psi}.
+\end{align*}
+For the reverse order we use the same argument with the
+opposite sign in the exponential. Subtracting gives
+identical retarded response for \emph{every} pair
+of diagonal observables.\lean{diagonal_response}
+In particular
+\begin{equation}\label{specsame}
+               \chi_{ij}^{a}(\tau)=\chi_{ij}^{-a}(\tau),
+                  \qquad i,j=1,\ldots,4 .
+\end{equation}
+No linear combination of site potentials and site
+measurements can separate the two signs.
+\lean{specDensity} Even coupling the field to a
+configuration projector or measuring a pair probability
+in linear response would leave this ambiguity.
+
+\leaf{specbondprobe}{Changing the probe}
+Let us try modulating the hopping across a diagonal of the
+square. We choose the operator
+\[
+                  B=c_1^\dagger c_3+c_3^\dagger c_1
+\]
+with a plus sign. In the two-particle space it couples
+$12$ to $23$ with sign minus and $14$ to $34$ with
+sign plus.\lean{bond_lift} For the first hop the
+electron passes the electron on site~2 in our ordered
+list, while for the second hop the other electron is on site~4.
+We get
+\begin{equation}\label{specseedbond}
+                       B\psi=(-4,0,0,0,0,1)^t/5 .
+\end{equation}
+This vector lives entirely on the two configurations
+that were absent from the stationary state. Moreover,
+the two probabilities are very different.
+
+\worked{The field from an initial slope}
+Perturb and measure $B$. Calculate the first moment
+without diagonalizing a matrix, and find the field
+if the initial slope is $-23/5$.
+\answer There is no matrix element of $H_a$ between
+$12$ and $34$, since they differ by two electron moves.
+Consequently\lean{bond_first}
+\[
+       M_1^B=\frac{16(5/2+2a)+(5/2-2a)}{25}
+             =\frac{17}{10}+\frac65a .
+\]
+The initial slope is $-2M_1^B=-17/5-12a/5$.
+\lean{bond_slope} The measurement gives $a=1/2$,
+including its sign. Choosing the negative of $B$ for
+both drive and detector would leave the answer
+unchanged.
+
+\fig{spechops}{A hopping probe between opposite corners
+of the square. The two initial slopes are already
+different. The short straight segments give the tangents
+at the origin and the curves give the full linear
+response.}
+
+\leaf{specquench}{Keeping the density probe and increasing its strength}
+Suppose modulating a hopping is difficult. We can
+still use a local potential, and switch on a constant
+shift $g$ on the first site and leave it on. The
+Hamiltonian and the measured occupation after this
+sudden change, or \emph{quench}, are
+\begin{equation}\label{specstep}
+ K_a=H_a+gA,\qquad
+ n_a(\tau)=\av{\psi,\ee^{\ii K_a\tau}A\ee^{-\ii K_a\tau}\psi},
+ \qquad A=\hat n_1 .
+\end{equation}
+From now on we keep all powers of $g$. Equation~\eqref{specunit}
+would still settle the question if $U$ commuted with
+$A$. However, the added potential raises the energy of
+$12$ by $g$ and leaves $34$ alone, so the extra term
+spoils the exchange of these two energies.
+
+Losing a symmetry does not yet show that the
+measurement distinguishes the two signs, and we have
+to calculate a difference. Let us do this at short
+times, keeping the dependence on $g$ exact.
+
+\topic{A way of calculating six derivatives}
+The first time derivative of an observable in the
+Heisenberg picture replaces $A$ by $\ii[K_a,A]$,
+and we iterate this operation to obtain the higher derivatives
+at the switch.\lean{expectation_derivative}
+It is easier to organize the calculation in terms of
+vectors. We set
+\[
+      u_j=K_a^j\psi,\qquad e_{jk}=\av{u_j,A u_k}.
+\]
+In each commutation we put one extra $K_a$ either
+on the left, with factor $\ii$, or on the right, with
+factor $-\ii$.\lean{entry_succ} After $l$ steps this gives
+\begin{equation}\label{specbinom}
+     n_a^{(l)}(0)=\ii^l\sum_{j=0}^l
+                    (-1)^{l-j}\binom lj e_{j,l-j}.
+\end{equation}
+All matrices and the initial vector are real. Hence
+$e_{jk}=e_{kj}$ and all odd derivatives vanish.
+\lean{specOdd}
+Pairing the terms in Eq.~\eqref{specbinom} gives the
+first three even derivatives,\lean{even_orders}
+\begin{align*}
+ n_a''(0)&=2e_{11}-2e_{02},\\
+ n_a^{(4)}(0)&=2e_{04}-8e_{13}+6e_{22},\\
+ n_a^{(6)}(0)&=-2e_{06}+12e_{15}-30e_{24}+20e_{33}.
+\end{align*}
+
+\topic{Where the sign can enter}
+Since $H_a\psi=0$ we have $u_1=g s$. The next two
+vectors are $u_2=gX$ and $u_3=gY$ with
+\[
+           X=H_as+g s,\qquad Y=H_a^2s+gH_as+g A H_as+g^2s.
+\]
+We used $As=s$. All the ingredients are in
+Eq.~\eqref{specvectors}. In particular $X$ is
+independent of $a$, and only the outer components of $Y$
+depend on it,
+\[
+           5Y_{12}=-10-4a-4g,\qquad
+           5Y_{34}=10-4a+2g .
+\]
+The second derivative reduces to $-2gM_1=-4g/5$.
+For the fourth derivative $e_{22}$ involves only $X$,
+and $e_{13}$ samples $Y$ only on the support of $s$.
+Finally $e_{04}=g\av{X,Y}$ has equal and opposite
+contributions from the changes in the two outer
+components of $Y$. Thus the occupations at opposite
+fields agree through order five.\lean{before_six}
+
+We can do the last step without writing any sixth power
+of a matrix. We put $\Delta e_{jk}=e_{jk}(a)-e_{jk}(-a)$
+and use $e_{06}=g\av{Y,K_aY}$, $e_{15}=g^2\av{Y,Y}$,
+$e_{24}=g^2\av{X,A K_aY}$ and $e_{33}=g^2\av{Y,A Y}$.
+For example only $Y_{12}$ contributes to the difference
+in $e_{33}$ because $A$ annihilates the component on $34$.
+Subtracting the squares gives
+\[
+        25\Delta e_{33}=g^2[(10+4g+4a)^2-(10+4g-4a)^2].
+\]
+The four differences are
+\[
+ \begin{array}{c|rrrr}
+ jk&06&15&24&33\\ \hline
+ 25\Delta e_{jk}
+   &ag^2(400+112g)&32ag^3&ag^2(120+48g)&ag^2(160+64g).
+ \end{array}
+\]
+We multiply the entries by $-2,12,-30,20$, respectively,
+and add, so that the cubic terms in $g$ drop out. We find
+\begin{equation}\label{specsix}
+                   n_a^{(6)}(0)-n_{-a}^{(6)}(0)=-48ag^2 .
+\end{equation}
+The factor $g^2$ explains why no improvement in the
+accuracy of a \emph{linear} response measurement could
+have detected the effect.\lean{sixth_difference}
+For every $g\ne0$ and $a\ne0$ the two occupation
+histories are different.\lean{specDistinguish}
+
+\fig{specsteps}{Left, the site occupations after a step
+of strength one. Right, the difference between the two
+signs divided by $g^2$, at two step strengths. Both
+curves begin as $-\tau^6/30$, and they separate later
+because we have retained all orders in the step.}
+
+Dividing Eq.~\eqref{specsix} by $6!=720$ gives the
+actual leading difference in the measured occupations,
+\begin{equation}\label{specleading}
+       n_a(\tau)-n_{-a}(\tau)
+                      =-\frac{ag^2}{15}\tau^6+O(\tau^8).
+\end{equation}
+For $a=1/2$, $g=1$ and $\tau=0.1$ the first term is
+only about $-3.3\,10^{-8}$. This is an example where a
+perfectly well-defined inverse problem can be very
+unfavorable experimentally.
+\leaf{specspace}{The part of a Hamiltonian that spectra can determine}
+Consider a more general experiment. We have several
+probes $A_i$ and for each we prepare the excited vector
+$v_i=A_i\psi$. We measure energies from the prepared level
+and denote the shifted Hamiltonian by $H$. Suppose
+for a moment that we know all the cross moments
+\begin{equation}\label{speccross}
+                M_{ij}^{(n)}=\av{v_i,H^n v_j},\qquad n\ge0 .
+\end{equation}
+This is more than the odd moments of a single response,
+and in particular it includes overlaps at order zero.
+
+We now ask which parts of $H$ have entered our equations. We start
+with the vectors $v_i$ and apply the Hamiltonian again
+and again, and take the linear span of all the vectors
+so obtained,
+\[
+            \mathcal V=\operatorname{span}
+                    \{v_i,Hv_i,H^2v_i,\ldots\}_i .
+\]
+This is called the cyclic subspace generated by the
+probes. In a finite space adding further powers
+eventually stops increasing the dimension. By
+construction $H$ takes $\mathcal V$ into itself, so a
+change of the Hamiltonian confined to its orthogonal
+complement leaves every entry of Eq.~\eqref{speccross}
+unchanged.
+
+\topic{A converse from scalar products}
+Suppose somebody offers us a different description,
+with Hamiltonian $K$ and starting vectors $w_i$, which
+reproduces every cross moment. We check whether it can describe
+different dynamics even within the space we can reach.
+Consider two vectors in our spanning list. We know
+their inner product because
+\[
+           \av{H^p v_i,H^q v_j}=M_{ij}^{(p+q)} .
+\]
+We therefore know the entire Gram matrix. If we take a linear
+combination of our vectors and form the corresponding
+combination of the other list with exactly the same
+coefficients, the two norms are equal. In particular
+if one combination is zero, the other is zero as well.
+
+This is precisely what we need to define a linear map
+by $U H^p v_i=K^p w_i$, since all possible ways of writing
+the same input give the same output. The map is an
+isometry onto the space generated by the second list.
+Conversely such an isometry preserves the moments.
+\lean{cyclic_iff} Increasing $p$ by one shows that
+$UH=KU$ on the first space.\lean{specRestrict}
+The dynamics we can reach are determined up to a
+unitary change of description that respects the
+starting vectors. On the square we found such a
+unitary explicitly in Eq.~\eqref{specflip}.
+
+\topic{The number of moments we need}
+Let $\lambda_1,\ldots,\lambda_m$ be the distinct
+energies on a known common grid and $P_k$ the
+corresponding spectral projections. For each pair
+of probes we have
+\begin{equation}\label{specgrid}
+         M_{ij}^{(n)}=\sum_{k=1}^m \lambda_k^n W_{ij,k},
+    \qquad W_{ij,k}=\av{P_k v_i,P_k v_j}.
+\end{equation}
+This expression groups every degenerate eigenspace
+into a single matrix of weights.\lean{lines_of_components}
+The first $m$ equations, with $n=0,\ldots,m-1$, form
+a Vandermonde system, whose determinant is a product
+of differences of distinct energies and is nonzero.
+Those $m$ moments therefore suffice to compare all
+the weights.\lean{finite_test}
+In particular equality of the matrix weights on
+this grid is equivalent to the correspondence between
+the two cyclic spaces.\lean{line_spectra}
+If we do not know the energies beforehand, we still
+have to locate the grid.
+
+\worked{Two lines with known positions}
+A probe has inelastic lines at energies 2 and $7/2$.
+The sum of their weights is $61/196$ and their first
+moment is $9/14$. Find each weight.
+\answer We subtract twice the total weight from the first
+moment, so that the lower line disappears and the remainder is
+$(3/2)W_2=1/49$. Thus $W_2=2/147$ and $W_1=25/84$,
+and we have recovered the asymmetric dimer spectrum.
+Including the elastic weight in the first equation
+would have changed the answer.
+
+\leaf{specrecover}{Moments from retarded data}
+Suppose now that after accounting for any elastic
+contribution the ordered correlations have $m$ known
+distinct positive frequencies $\omega_k$. This is
+the situation for a ground state after we remove
+the ground-space projection. We denote the weights for
+the order $A,B$ by $a_k$ and for $B,A$ by $b_k$.
+The positive-time commutator is
+\[
+         -\ii\sum_k(a_k\ee^{-\ii\omega_k\tau}
+                         -b_k\ee^{\ii\omega_k\tau}).
+\]
+Its $n$th right derivative divided by $-\ii\,\ii^n$
+is\lean{cross_derivative}
+\begin{equation}\label{specEO}
+                 \sum_k[(-1)^n a_k-b_k]\omega_k^n .
+\end{equation}
+For $n=0,2,\ldots,2m-2$ we obtain a Vandermonde
+system in $\omega_k^2$ for the differences $a_k-b_k$,
+while for $n=1,3,\ldots,2m-1$ we get the same matrix
+for $-\omega_k(a_k+b_k)$. Since every frequency is
+positive, we can divide by it and recover the sums.
+Together these determine both ordered spectra.
+\lean{positive_lines}
+
+This is where positivity matters. Opposite frequencies
+would give identical columns after squaring, and a zero
+frequency would multiply its unknown sum by zero.
+Neither difficulty can be removed by measuring more
+derivatives of the same form. In thermal equilibrium
+we used detailed balance to relate the two signs,
+but the elastic term still required separate attention.
+
+\leaf{specgreen}{Adding or removing an electron}
+A short local potential keeps the number of electrons
+fixed, and even our hopping probe stayed in the two-electron
+space. In photoemission, however, an electron leaves the sample,
+and the propagation then takes place in a different
+particle-number sector. We can already see the
+consequence on the free square, before developing the
+full Green's function theory in Chapter~29.
+
+Let $h_a$ be the one-electron matrix with hopping $-1$
+around the square and diagonal $2+v_i(a)$. The shift by
+two per electron gives precisely the $4I$ of
+Eq.~\eqref{squarematrix} on lifting to the two-electron
+space.\lean{square_lift} For a free system the
+one-electron Green's function is the resolvent
+\[
+                  G(z)=(zI-h_a)^{-1}.
+\]
+It includes both occupied and empty orbitals. We are
+going to use just its first diagonal element at $z=2$,
+in the energy convention just specified.
+
+\worked{One column of an inverse}
+Multiply $2I-h_a$ by the column
+$x=(a-3/4,1,0,-1)^t$ and explain what we learn.
+\answer The first row gives $-(a+3/4)(a-3/4)+1-1$,
+while the three remaining rows give zero. In the open
+interval $|a|<3/4$ the matrix is invertible and the
+first column of the inverse is $x/(9/16-a^2)$.
+In particular\lean{single_sample}
+\begin{equation}\label{specsample}
+                  G_{11}(2)=-\frac1{a+3/4}.
+\end{equation}
+The two fields $1/2$ and $-1/2$ give $-4/5$ and
+$-4$, respectively. This is a value of the resolvent
+between levels, not the height of a photoemission
+peak at energy two. Reconstructing it from a spectrum
+requires the positions and weights of the poles.
+
+\topic{The first moment again}
+We expand the free resolvent at large $z$. Its first two
+terms are $I/z+h_a/z^2$, and the local first moment is
+therefore the diagonal element of $h_a$ itself,
+\begin{equation}\label{specgreenmom}
+        \lim_{\eta\to\infty}z\big(zG_{11}(z)-1\big)
+           =\frac{11}{4}+a,\qquad z=\ii\eta .
+\end{equation}
+Here the onsite energy remains in the first moment,
+\lean{local_moment} whereas in the density response of
+Eq.~\eqref{specbondsum} a diagonal energy dropped
+out of the double commutator.
+
+There is even a comparison we can make with a fixed
+density-density interaction. Suppose we have normalized
+eigenstates at fields $a$ and $b$ with equal site
+occupations. The diagonal interaction contribution to
+the first one-electron moment depends only on these
+occupations, so it cancels on subtraction. The difference
+of the local first moments at site~1 is exactly $a-b$.
+\lean{interaction_difference} This assertion is
+conditional on equal occupations. We have made no
+assumption that adding an interaction preserves the
+whole family of common ground states.
+
+\topic{What we learned from the square}
+We can now compare five measurements on the same
+prepared free square.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+ \toprule
+ Measurement & Information about $a$\\
+ \midrule
+ Entire stationary wave function & The whole interval remains\\
+ Linear density response & $|a|$ from the fifth derivative\\
+ Linear response of the diagonal hopping & $a$ from the slope\\
+ Density after a finite step & Sign from the sixth derivative at fixed $|a|$\\
+ Local one-electron resolvent at $2$ & $a$ from one value\\
+ \bottomrule
+\end{tabular}
+\end{center}
+\worked{Reading three laboratory notebooks}
+One notebook gives $M_5=685/8$ for the response on
+site~1. A second reports $G_{11}(2)=-4$, and a third
+reports that the initial slope of the hopping response
+is $-23/5$. Determine whether they could all refer to the same field,
+and which pair of notes we would compare first.
+\answer The density moment gives
+$16a^2=(685-653)/8=4$, or $|a|=1/2$, and either sign
+is consistent with it. The resolvent gives
+$a+3/4=1/4$, hence $a=-1/2$, while the hopping slope
+gives $a=1/2$. Each of these last two entries agrees
+with the first, yet they disagree with one another.
+We should therefore compare the two sign-sensitive measurements.
+
+One check would be to repeat the step experiment with
+the preparation used for the hopping measurement and
+then with the preparation used for the resolvent.
+If both notebooks are correct about their own samples,
+the difference in this order should start as
+$-g^2\tau^6/30$. Reversing the sign of the applied
+step leaves this leading difference unchanged, while
+exchanging the two samples reverses it.
+
+The last experiment uses a different particle-number
+sector, while the middle three ask how the prepared state
+changes under different perturbations. In all three
+we knew the Hamiltonian up to a single parameter.
+In the next chapter we will instead prescribe the
+entire density history and look for the potential as
+a function of time. The first obstacle already appears
+on two sites, since there is a limit to how fast a particle
+can get across a bond.

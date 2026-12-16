@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\draw[axis] (.47,2.7)--(13.13,2.7) node[below] {$x$};
+\draw[guide] plot[domain=0:12,samples=81] ({.71+\x},{2.7+1.92*cos(30*\x)});
+\foreach \j in {0,...,5}{
+ \pgfmathsetmacro{\xa}{1.21+2*\j}
+ \pgfmathsetmacro{\ya}{2.7+1.92*cos(30*(2*\j+.5))}
+ \pgfmathsetmacro{\yb}{2.7+1.92*cos(30*(2*\j+1.5))}
+ \pgfmathsetmacro{\yc}{.5*(\ya+\yb)}
+ \draw[lower] (\xa-.21,\yc)--(\xa+1.21,\yc);
+ \draw[upper] (\xa,\ya)--(\xa,\yc) (\xa+1,\yb)--(\xa+1,\yc);
+ \fill[even] (\xa,\ya) circle (.075) (\xa+1,\yb) circle (.075);}
+\draw[odd,<-] (5.82,1.17)--(4.73,1.59) node[left] {cell average};
+\draw[even,<-] (9.17,2.49)--(8.35,3.8) node[above] {deviation};
+\end{plate}
+\end{document}

@@ -1,0 +1,32 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\scale/\y/\lab in {.76/3.32/1/x,7.42/1.66/2/{G_{\rm s}}}{
+    \begin{scope}[shift={(\x,.61)},x=1.285cm,y=\scale cm]
+      \draw[axis] (-.07,0)--(4.38,0) node[above] {$V$};
+      \draw[axis] (0,-.04)--(0,{4/\scale}) node[right] {$\lab$};
+      \draw[guide] (2,0)--(2,\y);
+      \foreach \v in {0,2,4}
+        \draw[tick] (\v,0)--++(0,-.07cm) node[below] {$\v$};
+      \draw[tick] (0,\y)--++(-.07cm,0) node[left] {$\y$};
+      \ifdim\x pt<5pt
+        \draw[tick] (0,.5)--++(-.07cm,0) node[left] {$\frac12$};
+        \draw[upper] plot coordinates {\chargeWide};
+        \draw[lower] plot coordinates {\chargeNarrow};
+        \draw[axisink,thick,dashed] (0,0)--(2,0) (2,1)--(4,1);
+        \fill[axisink] (2,.5) circle (2.1pt);
+        \foreach \y in {0,1}
+          \draw[axisink,thick,fill=white] (2,\y) circle (1.7pt);
+      \else
+        \draw[guide] (0,2)--(4,2)--(4,0);
+        \draw[upper] plot coordinates {\splitWide};
+        \draw[lower] plot coordinates {\splitNarrow};
+        \draw[axisink,thick,dashed] (0,0)--(2,0)--(4,2);
+      \fi
+    \end{scope}
+  }
+  \foreach \x/\c/\lab in {2.01/upper/{t=0.25},6.15/lower/{t=0.06},10.29/{axisink,thick,dashed}/{t\to0}}{
+    \draw[style/.expand once=\c] (\x,5.17)--++(.81,0) node[right] {$\lab$};
+  }
+\end{plate}
+\end{document}

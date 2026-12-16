@@ -1,0 +1,23 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.99,.75)},x=16cm,y=10.4cm]
+    \fill[even!13] (0,.1)--(0,.4)--(.3,.4)--cycle;
+    \fill[odd!13] (0,0)--(0,.1)--(.3,.4)--(.4,.4)--cycle;
+    \draw[axis] (-.015,0)--(.44,0) node[above] {$\lambda_5$};
+    \draw[axis] (0,-.013)--(0,.438) node[right] {$\lambda_4$};
+    \draw[level] (0,0)--(.4,.4)--(0,.4);
+    \draw[lower] (0,.1)--(.3,.4);
+    \foreach \k/\v in {0/.1,.1/.2,.2/.3,.3/.4,.4/.5}{
+      \draw[tick] (\k,.006)--(\k,-.006) node[below] {$\v$};
+      \draw[tick] (.004,\k)--(-.004,\k) node[left] {$\v$};}
+    \fill[even] (.05,.30) circle(2.15pt) node[right] {$(.15,.40)$};
+    \fill[odd] (.1,.2) circle(2.15pt);
+  \end{scope}
+  \foreach \y/\col/\name in {4.43/even/{ensemble only},3.41/odd/{pure or ensemble}}{
+    \filldraw[draw=\col,fill=\col!13] (8.69,\y-.17) rectangle (9.26,\y+.17);
+    \node[right] at (9.42,\y) {\name};}
+  \node[odd] at (10.68,1.9) {$\lambda_4=\lambda_5+.10$};
+  \node at (10.69,1.15) {$\lambda_6=.10$};
+\end{plate}
+\end{document}

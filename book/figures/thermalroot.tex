@@ -1,0 +1,29 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.05,2.82)},x=2.46cm,y=1.99cm]
+    \fill[odd!7] (0,0)--(1,1)--(2,0)--(1,-1)--cycle;
+    \draw[axis] (0,0)--(2.23,0) node[above] {$n$};
+    \draw[axis] (0,-1.15)--(0,1.15) node[right] {$x$};
+    \draw[odd,dashed,thick] (0,0)--(1,1)--(2,0)--(1,-1)--cycle;
+    \draw[guide] (.85,0) node[above] {$0.85$}--(.85,-.52)--(0,-.52) node[left] {$-.52$};
+    \draw[upper] (1,-1)--(1,1);
+    \foreach \y in {-1,1}
+      \filldraw[fill=white,draw=even,line width=.8pt] (1,\y) circle (1.7pt);
+    \node[above,even] at (1,1) {$N=1$};
+    \fill[axisink] (.85,-.52) circle (2pt);
+    \node[below left] at (0,0) {$0$};
+    \node[below right] at (2,0) {$2$};
+  \end{scope}
+  \begin{scope}[shift={(.22,.78)},x=14cm,y=.224cm]
+    \draw[axis] (.52,0)--(.893,0) node[above] {$d$};
+    \draw[axis] (.52,0)--(.52,19.65) node[right] {$[E(q)-E(p)]\sqrt{1-x^2/d^2}$};
+    \draw[guide] (.85,0) node[below] {$0.85$}--(.85,18.7);
+    \draw[lower] plot coordinates \thermalProjection;
+    \draw[upper] (.52,6) node[left] {$2t$}--(.85,6);
+    \draw[guide] (.65,6)--(.65,0) node[below] {$0.65$};
+    \node[below] at (.52,0) {$0.52$};
+    \fill[axisink] (.65,6) circle (2pt);
+  \end{scope}
+\end{plate}
+\end{document}

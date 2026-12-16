@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(6.99,0)},x=3.08cm]
+    \foreach \y in {1.17,3.54}{\draw[axis] (-1.84,\y)--(1.9,\y) node[right] {$z$};}
+    \node[odd,left] at (-1.87,3.54) {$G$};
+    \node[even,left] at (-1.87,1.17) {$\Delta$};
+    \foreach \p/\w in {-1.618034/.55,-.618034/1.45,.618034/1.45,1.618034/.55}{
+      \draw[lower] (\p,3.54)--(\p,3.54+\w);
+      \fill[odd] (\p,3.54+\w) circle(2.15pt);}
+    \foreach \p/\w/\l in {-1.414214/.8/{-\sqrt2},0/1.6/0,1.414214/.8/{\sqrt2}}{
+      \draw[guide] (\p,3.54)--(\p,1.17+\w);
+      \draw[upper] (\p,1.17)--(\p,1.17+\w);
+      \fill[even] (\p,1.17+\w) circle(2.15pt);
+      \draw[fill=white,even] (\p,3.54) circle(2.5pt);
+      \node[below] at (\p,1.04) {$\l$};}
+    \node[odd] at (0,4.76) {poles};
+    \node[even] at (.7,2.4) {bath levels};
+  \end{scope}
+\end{plate}
+\end{document}

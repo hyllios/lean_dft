@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \d/\titletext in {0/{Spin preserved, $T_0$},6.75/{Half turn, $T_1$}}{
+    \node at (3.32+\d,5.08) {\titletext};
+  }
+  \foreach \d/\z/\r/\t/\result in {0/3.62/1/1/allowed,0/1.26/-1/-1/forbidden,
+                                   6.75/3.62/1/-1/forbidden,6.75/1.26/-1/1/allowed}{
+    \begin{scope}[shift={({\d+.91},\z)}]
+      \draw[black!42,line width=.6pt] (0,0)--(2.97,0);
+      \foreach \x/\s in {0/1,2.97/\r}{
+        \filldraw[fill=odd!7,draw=odd!42] (\x,0) circle (.56);
+        \draw[odd,->,line width=1.35pt] (\x,-.4*\s)--(\x,.43*\s);
+      }
+      \fill[white] (1.485,0) circle (.22);
+      \draw[even,->,line width=1.1pt] (1.485,-.28*\t)--(1.485,.31*\t);
+      \draw[even,->,line width=.52pt] (2.72,.59) to[bend right=21] (1.62,.45);
+      \node[right] at (3.72,0) {\result};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

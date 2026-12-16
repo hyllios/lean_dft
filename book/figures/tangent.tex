@@ -1,0 +1,35 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.29,3.03)},x=5.1cm,y=1.82cm]
+    \fill[odd!8] (0,0) ellipse [x radius=.5,y radius=1];
+    \draw[axis] (-.59,0)--(.625,0) node[above] {$x$};
+    \draw[axis] (0,-1.47)--(0,1.25) node[left] {$u$};
+    \draw[odd,line width=.58pt] plot[domain=0:180,samples=101] ({.5*cos(\x)},{sin(\x)});
+    \draw[lower] plot[domain=180:360,samples=101] ({.5*cos(\x)},{sin(\x)});
+    \node[above left,number] at (-.5,0) {$-\tfrac12$};
+    \node[above right,number] at (.5,0) {$\tfrac12$};
+    \draw[guide] (.3,0)--(.3,-.8)--(0,-.8);
+    \node[above,number] at (.3,0) {$\tfrac3{10}$};
+    \node[above left,number] at (0,1) {$1$};
+    \node[left,number,odd] at (0,-.8) {$-\tfrac45$};
+    \draw[upper] (-.14,-1.46)--(.565,-.4025);
+    \node[below right,number,even] at (0,-1.25) {$-\tfrac54$};
+    \fill[even] (.3,-.8) circle (2.1pt);
+    \node[odd] at (-.29,-1.03) {$F_t(x)$};
+  \end{scope}
+  \begin{scope}[shift={(10,4.62)},x=.85cm,y=2.04cm]
+    \draw[axis] (-3.31,0)--(3.67,0) node[above] {$w$};
+    \draw[axis] (0,-2.05)--(0,.35) node[right] {$e$};
+    \foreach \x/\k in {-3/-3,-1.5/{-\tfrac32},3/3}
+      \draw[tick] (\x,.02)--(\x,-.02) node[above,number] {$\k$};
+    \draw[guide] (-1.5,0)--(-1.5,-1.25)--(0,-1.25);
+    \draw[lower] plot[domain=-3.27:3.27,samples=111] (\x,{-sqrt(1+\x*\x/4)});
+    \draw[upper] (-3.25,-1.775)--(2.45,-.065);
+    \node[even,above left,number] at (0,-.8) {$-\tfrac45$};
+    \node[right,number] at (0,-1.32) {$-\tfrac54$};
+    \fill[even] (-1.5,-1.25) circle (2.1pt);
+    \node[odd] at (1.58,-1.86) {$E_-(w)$};
+  \end{scope}
+\end{plate}
+\end{document}

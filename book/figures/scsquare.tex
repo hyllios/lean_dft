@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\y/\n/\lab in {1.6/1.1/1/0,6/1.1/2/A,1.6/4.4/3/B,6/4.4/4/AB}{
+    \node[draw=odd,circle,minimum size=8mm,fill=odd!5] (s\n) at (\x,\y) {$\n$};
+    \node[anchor=east] at (\x-.46,\y) {$|\lab\rangle$};
+  }
+  \foreach \i/\j/\p in {1/2/2,3/4/12}
+      \draw[upper] (s\i)--(4.52,0 |- s\j) node[midway,above,even] {$\p$};
+  \foreach \i/\j/\p in {1/3/3,2/4/8}
+      \draw[lower] (s\i)--(s\j) node[midway,right,odd] {$\p$};
+  \node[anchor=west] at (7.55,4.4) {Pair probabilities};
+  \node[anchor=west] at (7.55,3.57) {$30p_A=2^2+4^2$};
+  \node[anchor=west] at (7.55,2.24) {Pair amplitudes};
+  \node[anchor=west,even] at (7.55,1.53) {$30k_A=2+12$};
+  \node[anchor=west,odd] at (7.55,.82) {$30k_B=3+8$};
+\end{plate}
+\end{document}

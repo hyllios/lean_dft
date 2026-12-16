@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.94,2.77)},x=.308cm,y=2.19cm]
+    \draw[axis] (-.15,0)--(17.25,0) node[above] {$n$};
+    \draw[axis] (0,-1.03)--(0,1.12) node[right] {$x_n$};
+    \foreach \y in {-.8,.8}
+      \draw[guide] (0,\y) node[left] {$\pgfmathprintnumber{\y}$}--(16,\y);
+    \foreach \v in {4,8,12,16}
+      \draw[tick] (\v,0)--++(0,-.07cm) node[below] {$\v$};
+    \draw[lower,mark=*,mark size=1.6pt] plot coordinates {\scfEven};
+    \draw[upper,mark=*,mark size=1.6pt] plot coordinates {\scfOdd};
+    \node[text=odd] at (10.3,1) {even};
+    \node[text=even] at (10.3,-1) {odd};
+    \node[below left] at (0,0) {$0$};
+  \end{scope}
+  \begin{scope}[shift={(7.75,1.44)},x=.301cm,y=.716cm]
+    \draw[axis] (-.06,0)--(17.17,0) node[above] {$n$};
+    \draw[axis] (0,-1.38)--(0,5.25) node[right] {$E(x_n)$};
+    \draw[guide] (0,4.6) node[left] {$4.6$}--(16,4.6);
+    \draw[even,thin] (0,-1) node[left] {$-1$}--(16,-1);
+    \node[left] at (0,0) {$0$};
+    \foreach \v in {4,8,12,16}
+      \draw[tick] (\v,0)--++(0,-.07cm) node[below] {$\v$};
+    \draw[lower,mark=*,mark size=1.32pt] plot coordinates {\scfEnergy};
+  \end{scope}
+\end{plate}
+\end{document}

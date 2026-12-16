@@ -1,0 +1,35 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.46,.75)},x=2.12cm,y=2.65cm]
+    \draw[axis] (-1.24,0)--(1.48,0) node[above] {$r$};
+    \draw[axis] (-1.24,0)--(-1.24,1.70) node[left] {$E$};
+    \foreach \x/\lab in {-.75/{-\tfrac34},0/0,.75/{\tfrac34}}
+      \draw[tick] (\x,.014)--(\x,-.014) node[below,number] {$\lab$};
+    \foreach \y/\lab in {0/{1/2},.5/1,1/{3/2},1.5/2}
+      \draw[tick] (-1.26,\y)--(-1.22,\y) node[left=2pt,number] {$\lab$};
+    \draw[guide] (-.75,0)--(-.75,1) (.75,0)--(.75,1);
+    \draw[lower] (-1.24,1)--(1.24,1);
+    \draw[upper,dash pattern=on 4pt off 2pt]
+      plot[domain=-1.24:1.24,samples=121] (\x,{3.5-2*sqrt(1+\x*\x)});
+    \foreach \x in {-.75,.75} \fill[axisink] (\x,1) circle (2pt);
+    \node[odd] at (.03,.82) {$A$};
+    \node[even] at (.74,1.44) {$B$};
+  \end{scope}
+  \begin{scope}[shift={(10,2.77)},x=1.84cm,y=1.84cm]
+    \fill[odd!10] (-1.2,-1.2)--(-1.2,1.2)--(1.2,-1.2)--(1.2,1.2)--cycle;
+    \fill[even!8] (-1.2,1.2)--(1.2,1.2)--(-1.2,-1.2)--(1.2,-1.2)--cycle;
+    \draw[axis] (-1.36,0)--(1.55,0) node[above] {$s$};
+    \draw[axis] (0,-1.36)--(0,1.43) node[right] {$r$};
+    \draw[black!60,line width=.6pt] (-1.2,-1.2)--(1.2,1.2) (-1.2,1.2)--(1.2,-1.2);
+    \foreach \x in {-1,1}{
+      \node[odd] at (\x,.28) {$A$};
+      \node[even] at (-.28,\x) {$B$};
+    }
+    \draw[axisink,line width=1.35pt] (.75,-.75)--(.75,.75);
+    \foreach \y in {-.75,.75} \fill[axisink] (.75,\y) circle (2.1pt);
+    \node[below left,number] at (.75,0) {$\tfrac34$};
+    \draw[fill=white] (0,0) circle (1.8pt);
+  \end{scope}
+\end{plate}
+\end{document}

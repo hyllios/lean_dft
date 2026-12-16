@@ -1,0 +1,673 @@
+\parttitle{11}{Fractional charge, spin and the gap}{Four answers for one gap}
+Let us take the two equivalent dots of Chapter~10, with $t=1$
+and $U=3$, and put two electrons in their ground state. We
+can excite the spin at an energy cost of one, while the gap
+between the occupied and empty Kohn--Sham orbitals is two.
+Removing an electron from one copy of the dimer and adding
+it to a second copy costs three, and the first excited singlet
+lies four above the ground state.
+
+All four numbers refer to the same system and the same
+ground-state density. To understand why they differ we
+will specify what is allowed to change in each experiment.
+For the first we change spin, while for the third we have to
+know the energies of systems with different numbers of
+electrons. For the last we remain in the two-electron
+singlet sector, and only the second number comes from a
+one-electron Hamiltonian.
+
+\leaf{fourgaps}{An electron transferred between two copies}
+Let $E_N$ be the lowest energy with exactly $N$ electrons
+at a specified external potential, where at first we let the
+spin take whatever value gives this minimum. We start with
+two identical, independent copies, both with $N$ electrons,
+transfer one electron and let each copy relax in its new
+sector. The energy cost is
+\begin{equation}\label{canonicalgap}
+ G_1=E_{N-1}+E_{N+1}-2E_N=I-A ,
+\end{equation}
+where $I=E_{N-1}-E_N$ and $A=E_N-E_{N+1}$ are the
+ionization energy and electron affinity in the chosen
+energy reference. We have kept the same potential on
+both copies. Shifting every site potential by $c$ adds
+$cN$ to $E_N$, so the individual values of $I$ and $A$
+change by $-c$, while their difference is unchanged.\lean{fundamentalGap_gauge}
+
+For the symmetric dimer we use the
+\hyperlink{lean.all_sectors}{sector energies} calculated in
+Chapter~8. With $C=\sqrt{U^2+16t^2}$, the three energies
+we need are
+\[
+           E_1=-t,\qquad E_2=(U-C)/2,\qquad E_3=U-t .
+\]
+Thus $G_1=C-2t$. At $t=1$ and $U=3$ we have $C=5$, so
+the initial energy is $2(-1)=-2$, the final energy is
+$-1+2=1$ and the transfer costs three.
+
+\topic{Keeping both electrons on one dimer}
+Every triplet has one electron on each site and energy
+zero. By Eq.~\eqref{fullpair} the odd singlet
+$(LL-RR)/\sqrt2$ has energy $U$, while the remaining excited
+singlet has energy $(U+C)/2$. For positive $U$ the lowest
+triplet and first excited singlet therefore cost
+\[
+       \Omega_T=\frac{C-U}{2},\qquad
+       \Omega_S=\frac{C+U}{2}.
+\]
+Both excitations are neutral. However, a spin-independent electric
+potential preserves the total spin, so that, starting from the
+singlet, such a perturbation cannot reach the triplet.
+This distinction will be important when we look at
+spectra in Chapter~25.
+
+Finally the occupied and empty spatial orbitals of the
+Kohn--Sham dimer are the bonding and antibonding combinations,
+and since the sites are equivalent their energies differ by
+$G_{\s}=2t$. An additive constant in the auxiliary potential
+drops out of this difference as well.
+
+\fig{fourcosts}{Four experiments at $t=1$ and $U=3$. Each
+arrow starts at the appropriate initial energy, which we have
+chosen as zero separately for each experiment.
+Only the charge transfer uses two copies.}
+
+\worked{Turning off the repulsion}
+Repeat the comparison at $U=0$.
+\answer Now $C=4t$ and every cost in Fig.~\ref{fourcosts}
+becomes $2t$, and the triplet and the first excited singlet are
+degenerate. Exciting the other singlet still costs $4t$,
+since both electrons have to change orbitals.
+
+\leaf{chargejump}{A fractional change of particle number}
+In a second experiment we have a large collection of copies,
+and we transfer one electron on only a fraction $\theta$ of the
+runs, so that one collection has mean number $N-\theta$ and the other
+$N+\theta$. If we mix the two adjacent sectors on each
+side, the total cost per pair of copies is $\theta G_1$.
+We should check whether this is the preparation with the lowest energy
+at the two specified means.
+
+Let $\mathcal E(\nu)$ be the minimum energy at mean
+particle number $\nu$, with no further restriction on the
+sector probabilities. We recall the construction of
+Chapter~8~\citetext{pplb}. For any two integers $i<j$ we draw
+a straight line through $(i,E_i)$ and $(j,E_j)$. If
+\begin{equation}\label{supporteleven}
+         E_k\geq E_i+\frac{E_j-E_i}{j-i}(k-i)
+                     \qquad\text{for every }k ,
+\end{equation}
+averaging this inequality gives a lower bound at any mean
+number, and a mixture of $i$ and $j$ attains the bound between
+the two contacts.\lean{sectorChord}
+
+Conversely, if a mixture with both probabilities positive
+is optimal, we take a supporting line to the lower convex hull
+at its mean. The average distance in energy above the
+line must vanish, and since both distances are nonnegative,
+both vanish. This \hyperlink{lean.sectorChord_iff}{test}
+at a single interior point settles the whole segment.
+Note the word \emph{every} in Eq.~\eqref{supporteleven},
+since even a sector far from $N$ can affect the answer.
+
+\topic{When neighbouring sectors suffice}
+Suppose both chords joining $N$ to $N-1$ and $N+1$
+pass the test. The left and right slopes are
+\begin{equation}\label{musides}
+ \mu_- = E_N-E_{N-1}=-I,\qquad
+ \mu_+ = E_{N+1}-E_N=-A .
+\end{equation}
+The change in slope $G_\mu=\mu_+-\mu_-$ equals $G_1$.
+There is an alternative way of measuring the same change,
+in which we couple the system to a reservoir at chemical potential
+$\mu$ and minimize $E_k-\mu k$ over $k$. Sector $N$
+is a ground sector precisely while $\mu$ is a supporting
+slope there, and this interval has width $G_\mu$.
+At either endpoint different particle numbers can coexist.
+
+\topic{When the reservoir supplies pairs}
+The attractive dimer of Fig.~\ref{oddsectors} lets us
+separate the two measurements. With $U<0$ the two chords
+through the even sectors lie below the odd sectors, and the
+vertical distance at both odd integers is
+\[
+                        d=-t-E_2/2>0 .
+\]
+If $p_k$ is the probability of $k$ electrons, replacing
+an odd sector by its two even neighbours in equal parts
+preserves the mean and saves $d$ per replacement. Hence
+at the original mean $\nu$ we have\lean{odd_cost}
+\[
+                \sum_k p_k E_k\geq
+                  \mathcal E(\nu)+d(p_1+p_3).
+\]
+Every minimizing preparation excludes both odd sectors.\lean{skip}
+At half filling the slopes are now $E_2/2$ and $U-E_2/2$,
+where each slope is an energy change \emph{per electron}, even
+though the two configurations differ by a pair.
+
+For either sign of $U$, and any $0\leq\theta\leq1$, the
+two branches near half filling can be written\lean{nearby}
+\[
+       \mathcal E(2\pm\theta)
+           =E_2\pm\frac{\theta}{2}(U\pm G_\mu) ,
+\]
+using the upper signs together or the lower signs together.
+For attraction this gives\lean{comparison}
+\begin{equation}\label{attractjump}
+          G_\mu=\frac{U+C}{2}=\Omega_S<2t,\qquad
+          G_1-G_\mu=2d .
+\end{equation}
+The coincidence with the singlet gap follows here from
+the five sector energies and the odd singlet energy, but
+the two experiments still change different quantum numbers.
+
+\worked{Changing the sign of the interaction}
+Use $t=1$ and $U=-3$, and compare the costs of transferring one
+electron and of prescribing mean numbers one and three
+on the two copies.
+\answer We have $E_2=-4$, and a transfer with definite final
+numbers costs $G_1=5-2=3$. With only the means prescribed
+we can use sectors 0 and 2 on the first copy and 2 and 4
+on the second, with mean energies $-2$ and $-5$.
+We started at $-8$, so the cost is one, since each copy saves
+one unit by avoiding its odd sector.
+
+\leaf{janak}{The derivative with respect to an occupation}
+We next connect a change in particle number to the
+Kohn--Sham levels, where two kinds of derivative enter.
+We first vary the occupations on a differentiable branch
+of stationary orbitals~\citetext{janak}, and then we compare
+the derivatives on the two sides of an integer.
+
+Let $h$ include the hopping and external potential. For
+orthonormal orbitals $\varphi_j$ and occupations $f_j$
+consider an energy of the form
+\begin{equation}\label{orbitalenergy}
+ {\cal A}=\sum_j f_j\bra{\varphi_j}h\ket{\varphi_j}
+             +B[\rho],\qquad
+ \rho_i=\sum_j f_j|\varphi_j(i)|^2 .
+\end{equation}
+The functional $B$ contains the remaining terms, usually
+Hartree, exchange and correlation. At the point in question
+we assume that it has a derivative $w_i=\partial B/\partial\rho_i$
+and that the orbitals solve
+\[
+        (h+\mathrm{diag}\,w)\varphi_j=\epsilon_j\varphi_j .
+\]
+We allow both the occupations and orbitals to change along
+a differentiable path, and differentiate the density first,
+\[
+  \dot\rho_i=\sum_j\dot f_j|\varphi_j(i)|^2
+       +2\,\mathrm{Re}\sum_j f_j\varphi_j(i)^*\dot\varphi_j(i).
+\]
+In $\dot{\cal A}$ the terms with $\dot f_j$ now multiply
+$\bra{\varphi_j}(h+\mathrm{diag}\,w)\ket{\varphi_j}
+=\epsilon_j$. The remaining terms are
+\[
+    2\,\mathrm{Re}\sum_j f_j\epsilon_j
+                   \langle\dot\varphi_j|\varphi_j\rangle=0
+\]
+by differentiation of the normalizations. Thus\lean{hasDerivAt_fractionalOrbitalEnergy}
+\begin{equation}\label{janakpath}
+                       \dot{\cal A}=\sum_j\epsilon_j\dot f_j .
+\end{equation}
+Changing a single occupation at unit speed gives Janak's
+relation $\partial{\cal A}/\partial f_j=\epsilon_j$.\lean{janak_occupation_derivative}
+Moving charge at unit speed from orbital $i$ to orbital
+$j$ gives $\epsilon_j-\epsilon_i$. Both statements are
+local, since along a finite change of occupations the levels
+can move.
+
+\leaf{constantjump}{A jump which is constant in space}
+At fixed particle number we dropped the constant part of
+the potential, but we now have a reason to keep it. Raising
+all orbital energies by $c$ changes the right hand side of
+Eq.~\eqref{janakpath} by $c\sum_j\dot f_j$, which vanishes
+for a redistribution of charge but not if we add
+an electron.
+
+Consider a real symmetric hopping matrix and a pair
+interaction between occupations. Let $\rho$ be a ground-state
+density at integer particle number $N$, with $0<\rho_i<1$
+in every spin orbital. Assume that the exact ensemble
+exchange-correlation energy, defined also at neighbouring
+particle numbers, has two one-sided density differentials
+$w^-$ and $w^+$ at $\rho$. The sides are specified by
+$\sum_i\rho_i'\leq N$ and $\sum_i\rho_i'\geq N$.
+
+We move a small amount of charge from mode $j$ to mode $i$.
+The path $\rho+s(e_i-e_j)$ belongs to both sides, so the
+derivative along it has to agree in the two descriptions.
+Consequently
+\[
+                  w_i^+-w_j^+=w_i^--w_j^- .
+\]
+This holds for every pair of modes, and hence the jump is a
+constant in space,\lean{densityDifferential_jump}
+\begin{equation}\label{xcpotentialjump}
+                       w_i^+=w_i^-+\Delta_{\rm xc}.
+\end{equation}
+An ordinary quadratic Hartree functional has a continuous
+derivative and does not contribute to this jump. The
+interior condition allowed us to vary both occupations, and
+it deserves particular attention when a site becomes
+exactly empty or full.
+
+\topic{The frontier levels that enter the gap}
+We also assume that both adjacent chords support the sector
+energies. Write $\epsilon_{\rm H}^-$ and $\epsilon_{\rm L}^-$
+for the highest occupied and lowest unoccupied levels of
+the lower-side Kohn--Sham Hamiltonian. For $N$ occupied
+spin orbitals these are the $N$th and $(N+1)$st levels,
+counted with multiplicity, so a partially filled shell can
+give two equal levels.
+
+For ordered free levels the energy is the sum of the
+occupied levels. The last occupied level supplies the
+left slope and the next level supplies the right slope
+for that same one-body Hamiltonian.\lean{frontier_support}
+\topic{Why the two slopes agree on each side}
+There is a step here which is easy to overlook. The
+orbitals of the free problem minimize a different energy,
+so we must show that its slope really is the slope of the
+interacting problem on the chosen side. We can do so
+without assuming a smooth path of orbitals.
+
+Consider addition of charge, and call the two total energy
+functionals, including their respective external potentials,
+$A[\rho']$ and $B[\rho']$. In both searches we allow mixtures
+of particle numbers, and we choose the free potential to be the
+external potential plus the upper-side Hartree and
+exchange-correlation derivative at $\rho$. Then the
+first-order change of $A-B$ vanishes along every segment
+from $\rho$ to a density $y$ with at least $N$ particles.
+
+Let $a$ be the interacting right slope and set
+$\rho_s=(1-s)\rho+sy$. The supporting-line inequality gives
+\[
+ A[\rho_s]-A[\rho]\geq s\,a\left(\sum_i y_i-N\right).
+\]
+Replacing $A$ by $B$ on the left changes the difference by
+$o(s)$, while by convexity $B[\rho_s]-B[\rho]$ is at most
+$s(B[y]-B[\rho])$. Dividing by $s$ and letting $s$ decrease to
+zero, we obtain
+\[
+                 B[y]-B[\rho]\geq a\left(\sum_i y_i-N\right).
+\]
+For $N$ particles this proves that $\rho$ minimizes the
+noninteracting energy at that number. For a free ground density at
+$N+1$ it says that the free right slope is at least $a$.
+Interchanging the roles of the two systems gives the
+opposite inequality, and for removal we repeat the argument
+on the other side. The two slopes on each side therefore agree.\lean{adjacent_slope_eq}
+
+For the interacting slopes we must therefore use a
+different Kohn--Sham Hamiltonian on each side, and on crossing
+the integer from below, all its levels shift by $\Delta_{\rm xc}$. This gives the familiar
+gap relation~\citetext{perdewlevy},~\citetext{shamschluter},\lean{fundamentalGap}
+\begin{equation}\label{fundeleven}
+ \begin{aligned}
+        -I&=\epsilon_{\rm H}^-,\qquad
+        -A=\epsilon_{\rm L}^-+\Delta_{\rm xc},\\
+        I-A&=\underbrace{\epsilon_{\rm L}^--\epsilon_{\rm H}^-}
+                       _{G_{\s}}+\Delta_{\rm xc}.
+ \end{aligned}
+\end{equation}
+The absolute levels here use the constants supplied by
+the one-sided derivatives, while independently setting the mean
+of each potential to zero would remove the very difference
+we want to measure.
+
+For the repulsive symmetric dimer we obtain
+$G_1-G_{\s}=C-4t$, which for $U>0$ is positive and smaller
+than the correction $\Omega_S-2t$ needed for the first
+singlet excitation.\lean{discontinuities} In the example of
+Fig.~\ref{fourcosts} we need a correction of one for the
+charge gap and two for the singlet. For the attractive
+dimer the adjacent chords fail the supporting-line test,
+and we cannot substitute the pair slopes into a proof that
+uses addition and removal of one electron.
+
+\leaf{atomeleven}{Fractional spin on a single site}
+Consider now a single site with one spatial orbital and
+zero external field, and let $a$ and $b$ be the mean numbers
+of up and down electrons. We will use the two coordinates
+\begin{equation}\label{chargespin}
+                    n=a+b,\qquad m=a-b .
+\end{equation}
+In units with $\hbar=1$ the mean spin projection is $m/2$.
+Note that specifying $m$ does not specify the total spin quantum
+number $S$, since even a singlet and a triplet can have the
+same $m=0$.
+
+For example, if we prepare an up electron with probability $3/4$
+and a down electron with probability $1/4$, we have
+$n=1$ and $m=1/2$. Every measurement of the number gives
+one, while every measurement of the spin projection gives
+$+1/2$ or $-1/2$, and the value $1/4$ is the mean of the
+latter measurements.
+
+The constraints $0\leq a,b\leq1$ become
+\[
+             0\leq n\leq2,\qquad |m|\leq\min(n,2-n).
+\]
+These inequalities define the diamond in Fig.~\ref{spinplanes},
+and we can read off the allowed double occupation $p$ from
+the four probabilities of Chapter~10,\lean{atom_range}
+\[
+            (n-1)_+\leq p\leq\frac{n-|m|}{2}.
+\]
+Varying $p$ through this interval gives every possible
+interaction energy at the specified $n,m$.
+
+\topic{Repulsion}
+The lowest energy is obtained at the lower end,\lean{atom_repulsive}
+\begin{equation}\label{repflat}
+                 {\cal E}_U(n,m)=U(n-1)_+,\qquad U\geq0 .
+\end{equation}
+For $n\leq1$ we mix the empty site with the two one-electron
+states, and for $n\geq1$ we mix the two one-electron states with
+the doubly occupied site. At each fixed $n$ we can move
+through the allowed spin interval at no cost, and at $n=1$
+this is the fractional-spin constancy condition for two
+degenerate ground states~\citetext{yangdeg},~\citetext{fracspin}.
+Together with the straight segments in charge it gives two
+planes meeting along $n=1$~\citetext{flatplane}.
+
+\topic{Attraction}
+A negative $U$ favours the largest possible pair probability,
+so we put every minority-spin electron in a pair, while the excess
+majority-spin population $|m|$ has no partner.
+The minimum is\lean{atom_attractive}
+\begin{equation}\label{attrflat}
+                {\cal E}_U(n,m)=\frac U2(n-|m|),\qquad U<0 .
+\end{equation}
+The line along which the slope changes has turned through
+a right angle in the $(n,m)$ plane and now lies at $m=0$.
+
+\fig{spinplanes}{The allowed mean charge and spin on one
+site. Each triangle carries one affine expression for the
+energy, and the heavy line marks the change of slope. Its ends
+are the two one-electron states on the left, and
+the vacuum and the pair on the right.}
+
+\worked{The same mean charge and spin}
+At $n=1$, $m=0$, compare an equal mixture of the two
+spin states with an equal mixture of vacuum and pair.
+\answer The first preparation has energy zero and the second
+has energy $U/2$, so the lower one changes as $U$ passes
+through zero. With attraction we can still mix the
+degenerate one-electron spin states at no cost if we
+require exactly one electron. However, with only the mean number
+prescribed, the one-electron states no longer minimize at
+$m=0$, which accounts for the cusp without violating the
+constancy result.
+
+\leaf{spintransfer}{Two separated atoms}
+Let us put two such sites next to each other, with no
+hopping, the same repulsion $U\geq0$ and site energies
+$-\Delta$ and $+\Delta$, where $\Delta\geq0$, so that the left
+site is lower. For clarity we write
+\[
+                          V=2\Delta .
+\]
+Our signed bias of Chapter~9 is $v=-V$, and the energy gained
+by moving one electron from right to left is $V$ before
+we pay for any additional pair.
+
+We prescribe the mean numbers $a$ and $b$ of up and down
+electrons in the whole system, each of which now ranges from zero
+to two, and keep the notation $n=a+b$ and $m=a-b$. We denote
+the mean number on the lower site by $z$, so that in this section
+$z$ is a site occupation. All the operators involved are
+diagonal in the occupation basis, and we only need the
+probabilities of the sixteen configurations.
+
+\topic{The charge that fits on the lower site}
+At most $\min(a,1)$ up electrons and $\min(b,1)$ down
+electrons can go there on average. We define
+\[
+                     H=\min(a,1)+\min(b,1).
+\]
+The right site has the same capacity, and therefore
+$n-H\leq z\leq H$. To see that no intermediate value
+is missing, we distribute the up electrons first. The up
+occupation of the left site can take any value between
+$\max(0,a-1)$ and $\min(a,1)$, and the analogous interval
+holds for the down electrons. Adding two intervals gives
+the entire interval between the sums of their ends.\lean{allocation}
+
+For example, for $a=1.6$ and $b=0.4$ the total number
+is two, yet only 1.4 electrons can go on the lower site,
+and the remaining 0.6 up electrons have to occupy the higher
+site, however large the bias.
+
+\topic{The cost at each split}
+For any allowed allocation we apply Eq.~\eqref{repflat} on
+each site. The two minimum costs depend only on the site
+charges, and we can realize both minima simultaneously by
+taking the product of the two local probability laws.\lean{independent}
+This construction uses our freedom to fix only the means,
+and it need not conserve the total number on every run.
+
+The potential energy is $-\Delta z+\Delta(n-z)$, and
+consequently the exact cost at the prescribed split is\lean{splitCharge}
+\begin{equation}\label{splitcurve}
+ {\cal C}(z)=\Delta(n-2z)
+               +U\big[(z-1)_++(n-z-1)_+\big].
+\end{equation}
+Only one variable remains to be minimized. Exchanging the
+sites preserves the pair cost and favours the more heavily
+occupied site on the left, so we can restrict the minimization
+to $n/2\leq z\leq H$.
+
+\topic{When a transfer makes a pair}
+If $n\leq2$ we can avoid pairs until $z$ reaches one,
+while if $n>2$ at least $n-2$ pairs are unavoidable on average.
+Moving charge to the left leaves that number unchanged
+until the right occupation drops below one, at $z=n-1$.
+Thus with $K=\max(1,n-1)$ the pair count on this half of
+the interval is
+\[
+                    (n-2)_++(z-K)_+ .
+\]
+Up to $K$ the slope of the cost is $-V$, and beyond $K$ it
+is $U-V$. If $U<V$, we gain energy by filling the lower site up to
+its capacity $H$.\lean{maximal}
+If $U>V$, we can stop at $\min(H,K)$.\lean{reduced}
+For $U=V$ every charge between $\min(H,K)$ and $H$
+minimizes the energy.\lean{coexist}
+
+Substituting the optimal split gives the entire surface
+for $0\leq a,b\leq2$,\lean{fragmentMinimum}
+\begin{equation}\label{fragmentsurface}
+ {\cal E}(a,b)=
+    \Delta(n-2H)+U(n-2)_+ +\min(U,V)(H-K)_+ .
+\end{equation}
+One way to remember the last term is to try to put $H$
+electrons on the left. Each unit of the excess above $K$
+can be accommodated by paying $U$ for a pair or by losing
+$V$ in potential energy when we move it back to the right,
+and we take the option with the lower energy.
+
+\worked{A fractional spin population on two sites}
+Use $a=1.6$, $b=0.4$ and $V=2$, and find the best split for
+$U=1$ and $U=3$.
+\answer Here $K=1$ and $H=1.4$. At $U=1$ we put one up
+electron on the left in every run, and mix a pair on the left
+with probability 0.4 and one up electron on each site
+with probability 0.6, which gives the mean energy $-0.4$.
+At $U=3$ we avoid pairs, and mix the configuration with an up
+electron on the left and a down electron on the right
+with probability 0.4 and the two up electrons with
+probability 0.6, which gives the energy zero. In this particular
+example both preparations have exactly two particles.
+
+\leaf{separationgap}{The charge and spin sections of the surface}
+We first hold $n=2$. Inserting $H=2-|m|/2$ and $K=1$
+in Eq.~\eqref{fragmentsurface} gives\lean{spin_energy}
+\begin{equation}\label{spinsection}
+             {\cal E}=\min(0,U-V)(1-|m|/2).
+\end{equation}
+When $U>V$ the two electrons occupy separate sites at
+$m=0$.\lean{neutral} Aligning their spins costs nothing,
+since there is no hopping.\lean{spin_zero}
+When $U<V$ the two electrons at $m=0$ occupy the lower
+site.\lean{ionic} To polarize them fully we have to break
+the pair and promote one electron to the higher site,
+at an energy cost of $V-U$.
+
+\fig{fragmentcuts}{Cuts through the energy surface of two
+separated sites at $V=2$. On the left we hold $m=0$
+and on the right we hold $n=2$. The charge slope changes by
+one for both $U=1$ and $U=3$, while the cost of spin polarization
+distinguishes the two cases.}
+
+Now we hold $m=0$. For a change $\theta$ in mean number,
+$0\leq\theta\leq1$, we put $M=\min(U,V)$, and Eq.~\eqref{fragmentsurface}
+gives\lean{around}
+\[
+ \begin{aligned}
+   {\cal E}(2-\theta)&=-\Delta(2-\theta)+M(1-\theta),\\
+   {\cal E}(2+\theta)&=-\Delta(2-\theta)+M(1-\theta)+U\theta .
+ \end{aligned}
+\]
+Here the argument of $\mathcal E$ denotes the total number
+along this cut. The left slope is $M-\Delta$ and the right
+slope $\Delta+U-M$, so their difference is\lean{transfer_gap}
+\begin{equation}\label{atomjump}
+                   G_\mu=U+V-2M=|U-V| .
+\end{equation}
+In the neutral singlet sector the Hamiltonian is diagonal
+in the basis $LL,\Sg,RR$, with entries $U-V,0,U+V$.\lean{diagonal_form}
+The lowest two entries differ by precisely $|U-V|$,
+counting levels with multiplicity.\lean{singlets}
+The charge and singlet gaps coincide here, although the cost of
+flipping a spin can still be zero.
+\leaf{freechoice}{The Kohn--Sham gap in the separation limit}
+We keep two electrons and $m=0$. Suppose that we know the
+density on the separated sites and want to reconstruct the
+potential of a free system. We have to distinguish two
+ways of doing this experiment.
+
+We first set the hopping equal to zero. One electron on each
+site then requires equal free site energies,\lean{free_balanced}
+since if either site were even slightly lower, both
+electrons could occupy it, and the orbital gap is zero.
+
+Now suppose both electrons are on the left. We can
+reproduce this result with any free potential that puts
+the left site lower, and also with equal site energies,
+since the pair on the left is then one of the ground
+states.\lean{free_ionic} We may therefore choose any orbital gap from
+zero to infinity, and measuring the site occupations more
+accurately will do nothing to narrow this interval.
+
+In the second experiment we keep a small hopping $t>0$,
+measure the density and invert it before reducing $t$
+further, while the interacting bias $v=-V$ and the repulsion
+$U>0$ remain fixed. At each step the free potential
+difference is unique, and from Chapter~9 we have
+\begin{equation}\label{fitgap}
+ x=\frac{n_L-n_R}{2},\qquad
+ v_{\s}=-\frac{2tx}{\sqrt{1-x^2}},\qquad
+ G_{\s}=\frac{2t}{\sqrt{1-x^2}} .
+\end{equation}
+The last equality follows from $G_{\s}^2=v_{\s}^2+4t^2$,
+and the whole problem is now to find how $x$ approaches its
+limiting value.
+
+\topic{A fixed potential difference}
+We recall the ratio $r$ of the odd and even ionic amplitudes
+in Eqs.~\eqref{paramfield} and~\eqref{paramcharge}. With the
+lower site on the left, $0\leq r<1$ and
+\[
+  g=\sqrt{U^2+\frac{16t^2}{1-r^2}},\qquad
+  V=\frac r2(U+g),\qquad x=r\,\frac{g-U}{g-Ur^2}.
+\]
+It would be easy to take the limit at fixed $r$, which
+gives $g\to U$ and $V\to rU$. However, we would then miss
+every bias at which a pair can occupy the lower site in
+the ground state.
+
+For $V<U$ we have $r\leq V/U<1$, since $g\geq U$.
+Consequently $g\to U$, and the denominator in $x$ stays
+away from zero, so that $x\to0$.\lean{neutral_charge}
+
+For $V\geq U$ we choose any trial ratio $r_0<1$ between zero
+and one, whose bias tends to $r_0U<V$. At sufficiently small
+$t$ the actual ratio must exceed $r_0$, since the bias
+increases with $r$, and we can make $r_0$ as close to one as
+we please. Thus $r\to1$ and $g=2V/r-U\to2V-U$.
+
+At $V=U$ both $g-U$ and $g-Ur^2$ tend to zero, so we
+substitute $g=2U/r-U$ before taking the limit. A common
+factor $1-r$ cancels and leaves\lean{threshold_charge}
+\[
+               x=\frac{2r}{2+r+r^2}\longrightarrow\frac12 .
+\]
+At zero hopping the separated singlet and the pair on the
+left have the same energy, and their mixtures allow every
+left occupation from one to two. An arbitrarily small
+hopping selects the middle of this interval in the limit.
+
+\fig{selectedgap}{The sites are separated at fixed bias, with
+$U=2$. Each vertical cut follows one experiment as $t$
+decreases, and the dot at $V=2$ marks the limiting half
+imbalance. To its right the limiting density is the same
+at every bias, while the orbital splitting increases.}
+
+\topic{The nearly empty site}
+For $V>U$ we have $g\to2V-U>U$, and direct substitution now
+gives $x\to1$,\lean{ionic_charge} which tells us that the
+right site empties. However, to find the gap in Eq.~\eqref{fitgap}
+we need the rate at which it empties.
+
+Squaring the expression for $x$ gives a useful cancellation,
+\[
+ (g-Ur^2)^2-r^2(g-U)^2=(1-r^2)(g^2-U^2r^2).
+\]
+Using $(1-r^2)(g^2-U^2)=16t^2$ to eliminate the first
+factor, we obtain\lean{ionic_tail}
+\begin{equation}\label{tailgap}
+ \frac{1-x^2}{t^2}
+ =\frac{16(g^2-U^2r^2)}{(g^2-U^2)(g-Ur^2)^2}
+ \longrightarrow \frac{4}{(V-U)^2}.
+\end{equation}
+Since $n_R=1-x=(1-x^2)/(1+x)$, the right site carries
+approximately $2t^2/(V-U)^2$ electrons, and the coefficient of
+this small population measures the cost of breaking the pair.
+
+Returning to Eq.~\eqref{fitgap} gives the signed potential
+difference $v_{\s}\to-(V-U)_+$.\lean{selected_bias}
+The orbital gap selected by the second experiment is\lean{selected_gap}
+\begin{equation}\label{selectedeleven}
+              \lim_{t\downarrow0}G_{\s}=(V-U)_+ .
+\end{equation}
+
+\worked{Two measurements on a nearly empty site}
+Compare $V=3$ and $V=4$ at $U=2$ and determine whether we can distinguish the
+two experiments from the right occupation.
+\answer At separation both readings are zero. With a small
+hopping the readings are approximately $2t^2$ and $t^2/2$,
+respectively, whose ratio tends to four. For example, for $t=0.01$
+we expect about $0.0002$ electrons on the right in the
+first experiment and $0.00005$ in the second, and a measurement
+rounded to three decimal places would give zero in both.
+Yet the corresponding orbital gaps tend to one and two.
+
+On the neutral side, $V<U$, the orbital gap closes even
+though the charge gap in Eq.~\eqref{atomjump} is $U-V$.
+On the ionic side the selected orbital gap accounts for
+the entire charge gap. We can obtain different gaps at the same limiting
+density $(2,0)$ because at that density neither site allows a
+two-sided variation of its occupation, while the argument
+leading to Eq.~\eqref{xcpotentialjump} assumed precisely
+this freedom. Here we must say how we approach the boundary
+to specify the gap.
+
+Throughout our transfer experiment the particle number of
+each copy could change. However, to measure the fourth arrow of
+Fig.~\ref{fourcosts} we must keep two electrons on one
+dimer and change the population of an excited singlet.
+We take up that experiment in Chapter~12.

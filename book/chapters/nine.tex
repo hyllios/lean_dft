@@ -1,0 +1,742 @@
+\parttitle{9}{Kohn--Sham inversion}{Two potentials for one density}
+Suppose that we have measured the occupations of two coupled
+quantum dots. We put two electrons in the dots and find, on
+average, 1.069 electrons on the left and 0.931 on the right,
+a small difference from which we would like to infer the voltage
+that we applied to the dots.
+
+We measure energies in units of the hopping and take the
+repulsion between two electrons on the same dot to be 12,
+and we will find that the potential on the left is lower by about
+7.5. If we repeat the calculation with two electrons that do
+not interact, however, we have to lower
+the potential on the left by only 0.139 to obtain the same occupations.
+
+The second calculation is a Kohn--Sham inversion~\citetext{ks},
+where we change the interaction, keep the hopping and adjust the
+potential until we recover the density. Here we can carry out
+both inversions exactly, and we will also see what we can infer
+if the last digit of the measured density is uncertain.
+
+\leaf{ksground}{What we ask of the auxiliary system}
+Let $\hat T$ describe hopping on a finite lattice, and for the
+moment take $N$ spinless fermions on $M$ sites. We compare
+\begin{equation}\label{twooperators}
+ \hat H=\hat T+\hat W+\sum_i v_i\hat n_i,\qquad
+ \hat H_{\s}=\hat T+\sum_i v_{\s i}\hat n_i .
+\end{equation}
+The subscript s denotes the noninteracting system. The first
+Hamiltonian supplies a ground-state density $\rho$, while in the
+second system we are given $\rho$ and have to find $v_{\s}$.
+In both systems a constant added to the potential simply
+shifts the energy by $N$ times that constant.
+
+It is useful to stop here and specify just how much of the
+first ground state we want to reproduce. We ask for the same
+$M$ numbers $\av{\hat n_i}$, but we have imposed no condition on
+the off-diagonal elements of the one-body matrix. In particular,
+the expectation of the hopping operator can change even though
+the operator is exactly the same in both Hamiltonians.
+
+\topic{A second use of the supporting plane}
+Let $F$ denote the ensemble search of Chapter~8 and let
+$T_{\s}$ denote the same search with $\hat W=0$. If we consider
+all density matrices $\Gamma$ giving $\rho$, minimizing
+$\mathrm{Tr}\,\Gamma\hat T$ over these matrices gives
+$T_{\s}(\rho)$. In order that a minimizer also be a ground
+ensemble of $\hat H_{\s}$ we need
+\begin{equation}\label{supportks}
+ T_{\s}(\rho')\geq T_{\s}(\rho)
+          -\sum_i v_{\s i}(\rho'_i-\rho_i)
+\end{equation}
+for every allowed $\rho'$. In fact, adding the external
+energy at $\rho'$ to both sides leaves the trial energy
+on the left and the proposed ground energy on the right.
+Conversely a ground ensemble gives precisely this inequality.
+
+Chapter~7 supplies such a plane whenever
+\[
+             0<\rho_i<1,\qquad \sum_i\rho_i=N .
+\]
+If we apply the \hyperlink{lean.ks_potential_exists_interior}{interior
+existence theorem} to the hopping Hamiltonian alone, we obtain
+an ensemble Kohn--Sham potential on the same graph with the
+same hopping~\citetext{chayes},~\citetext{graphs}. Note that we did not have to
+find the interacting wavefunction to prove this statement.
+On a face of the allowed set, however, we have to check separately
+that a finite potential suffices, as in Chapter~7.
+
+Where both functionals are differentiable we can subtract
+their slopes. In a common gauge, or after projecting away
+the constant direction, we obtain
+\begin{equation}\label{ksdiff}
+ v_{\s}-v=\nabla(F-T_{\s})(\rho).
+\end{equation}
+This difference is the Hartree, exchange and correlation
+potential, where the sign follows from the minus sign in
+Eq.~\eqref{supportks}. If there are several supports we can
+still take the difference of two chosen potentials, while writing
+a unique gradient in that case would lose information.
+
+\leaf{filling}{Filling the orbitals}
+We now have to produce a ground state with the prescribed
+density. We diagonalize the one-electron matrix $h_{\s}$ and
+call the orbitals $\varphi_j$ and their energies $\epsilon_j$.
+For a set $S$ of $N$ different orbitals the normalized
+determinant $\Phi_S$ satisfies\lean{slaterSub_eigen}
+\[
+ \hat H_{\s}\Phi_S=\left(\sum_{j\in S}\epsilon_j\right)\Phi_S .
+\]
+Each term in the one-body Hamiltonian acts on one factor
+in the antisymmetrized product, which accounts for the sum.
+The determinants form an orthonormal basis, so that the
+energy of a normalized superposition is an average of these
+sums, and we can reach the lowest energy with a single
+determinant.\lean{aufbau}
+
+We arrive at the Aufbau rule. An occupied orbital cannot
+lie above an empty one, since we could then lower the
+energy by exchanging them. Conversely, if no such exchange
+lowers the energy, replacing any number of occupied orbitals
+cannot lower it either.\lean{aufbau_lowest}
+
+When $\epsilon_N<\epsilon_{N+1}$, with the levels numbered
+from one in increasing order, every orbital below the gap
+is occupied. Rotating the occupied orbitals changes the
+determinant only by a phase, and the density is fixed,
+\[
+                 \rho_i=\sum_{j=1}^N|\varphi_j(i)|^2 .
+\]
+A degeneracy wholly below the gap causes no difficulty.
+
+\topic{A partially filled level}
+Suppose instead that two or more choices are possible for
+the last electron. The Aufbau prescription fixes the energy
+for all these choices, but it leaves open the question of which
+choice gives the prescribed $\rho$.
+
+The cuboctahedron of Fig.~\ref{cuboverts} gives a simple
+example~\citetext{graphs}. One spinless electron occupies the
+constant orbital of energy zero, while a second electron can occupy
+any of three coordinate orbitals of energy two. The equal
+mixture of the three determinants has occupations
+\begin{equation}\label{fillthree}
+              f_0=1,\qquad f_1=f_2=f_3=\tfrac13 .
+\end{equation}
+At every vertex $y$ the sum of the three squared coordinates
+is two, so the density is
+\[
+             \rho(y)=\frac1{12}+\frac13\,\frac2{8}=\frac16 .
+\]
+All three preparations have exactly two particles, and the
+fractions tell us how often we use each orbital.
+
+\fig{shellfill}{Two ground preparations on the noninteracting
+cuboctahedron with the same energy. We show only the two
+lowest levels. Filling the first coordinate orbital on the
+left distinguishes the four sites with $y_1=0$ from the
+other eight. On the right each run uses one of three
+determinants, with equal probability. The areas of the dots
+in the bottom row give the occupations of the twelve sites.}
+
+One might try to replace the three fractions by a single
+orbital with equal coefficients. In that case, however, the square
+of the sum contains cross terms. For instance, the real
+combination proportional to $y_1+y_2+y_3$ vanishes at
+$(1,-1,0)$ and is largest at $(1,1,0)$. Allowing complex
+coefficients still leaves the \hyperlink{lean.uniform_exclusion}{rank
+obstruction} of Chapter~7. In this example no single ground
+vector of any site potential can give the uniform density.
+
+More generally, in a basis that diagonalizes the one-body
+matrix within the partially filled level we can write
+\[
+       \rho_i=\sum_j f_j|\varphi_j(i)|^2,\qquad
+       0\leq f_j\leq1,\qquad \sum_j f_j=N .
+\]
+All lower levels are full and all higher ones empty in every
+ground determinant, so only the occupations within the last
+level can vary. The construction on page~\pageref{sec:occupationbox}
+writes these numbers as a mixture of integer fillings.
+This explains how a ground determinant can always exist
+while a particular ground density requires fractional
+occupations.
+
+\leaf{freedots}{One orbital for two electrons}
+We return to the two dots and restore spin, so that each spatial
+orbital can now carry two electrons with opposite spins.
+We write
+\[
+  x=\frac{n_L-n_R}{2},\qquad (n_L,n_R)=(1+x,1-x),\qquad
+  v=v_L-v_R .
+\]
+We use potentials $v/2$ and $-v/2$, so that the potential energy
+is $vx$. A positive $x$ means that the left dot contains
+more charge, and with $t>0$ its potential must be lower.
+
+In the noninteracting system the one-electron matrix and
+the normalized occupied orbital are
+\[
+ h_{\s}=\begin{pmatrix}v_{\s}/2&-t\\-t&-v_{\s}/2\end{pmatrix},
+ \qquad
+ \varphi=\binom{p}{q},\qquad
+ p=\sqrt{\frac{1+x}{2}},\quad q=\sqrt{\frac{1-x}{2}} .
+\]
+The two spins occupy the same spatial orbital, and we chose the
+two square roots positive since that lowers the hopping
+energy. For $|x|<1$ we can divide the first row by $p$ and
+the second by $q$, and equating the two expressions for the
+orbital energy gives
+\begin{equation}\label{vsfree}
+ v_{\s}=t\left(\frac qp-\frac pq\right)
+       =-\frac{2tx}{\sqrt{1-x^2}} .
+\end{equation}
+The gap between the two spatial orbitals is
+$\sqrt{v_{\s}^2+4t^2}$, so there is no ambiguity in the filling.
+
+The spatial part of the two-electron state, in the order
+$LL,LR,RL,RR$, is $(p^2,pq,pq,q^2)$.\lean{orbital}
+If $P$ denotes the probability that the two electrons
+occupy the same dot, in the auxiliary state we find
+\begin{equation}\label{freepairnine}
+   T_{\s}=-4tpq=-2t\sqrt{1-x^2},\qquad
+   P_{\s}=p^4+q^4=\frac{1+x^2}{2}.
+\end{equation}
+The \hyperlink{lean.reference}{three formulas} already
+appeared in our discussion of a doubly occupied orbital in
+Chapter~1. At balance the auxiliary state puts the two
+electrons together in half the measurements, even if the
+true repulsion is very large.
+\leaf{ratiodots}{Restoring the repulsion}
+For the interacting calculation we use the spin singlet
+of Chapter~2~\citetext{case} and write its spatial part as
+\[
+             \Psi=A\,LL+B\,(LR+RL)+C\,RR .
+\]
+The products $LR$ and $RL$ are orthogonal and each has
+norm one. Thus normalization, imbalance
+and double occupation give
+\begin{equation}\label{ABCpair}
+ A^2+2B^2+C^2=1,\qquad x=A^2-C^2,\qquad P=A^2+C^2 .
+\end{equation}
+We can take all three amplitudes positive. Replacing them by
+their moduli leaves the diagonal energy unchanged and makes
+the hopping energy as low as possible for the given moduli.
+If a component of a nonnegative ground vector vanished,
+its eigenvalue equation would force its neighbours to vanish
+as well, while the hopping connects all three configurations.
+We will find $E<0$, below all three triplets.
+
+For convenience we keep both $LR$ and $RL$ in the expansion,
+so that the rows of the Schrödinger equation are
+\begin{equation}\label{abcrows}
+ \begin{aligned}
+ (U+v-E)A&=2tB,\\
+      -EB&=t(A+C),\\
+ (U-v-E)C&=2tB .
+ \end{aligned}
+\end{equation}
+The factor of two appears only in the first and last rows,
+since there are two ways out of $LL$, whereas a given $LR$ has
+one neighbour $LL$ and one $RR$.
+
+\topic{A ratio that removes the bias}
+The two end rows have the same right hand side, so we subtract
+them and introduce
+\begin{equation}\label{ratioAC}
+        r=\frac{A-C}{A+C},\qquad z=(A+C)^2 .
+\end{equation}
+We obtain $v=-r(U-E)$, and the density is particularly simple,
+$x=rz$. The parameter $r$ measures the asymmetry of the
+two amplitudes for double occupation, while the density also
+depends on how large these amplitudes are.
+
+Adding the end rows now gives
+\[
+        (U-E)(1-r^2)(A+C)=4tB .
+\]
+Using the middle row to eliminate $B$, we find that the energy satisfies
+\[
+        (-E)(U-E)=\frac{4t^2}{1-r^2} .
+\]
+Since $-E=t(A+C)/B>0$, the sign of the square root is
+fixed, and we find
+\begin{equation}\label{paramfield}
+ g=\sqrt{U^2+\frac{16t^2}{1-r^2}},\qquad
+ E=\frac{U-g}{2},\qquad v=-\frac r2(U+g).
+\end{equation}
+Finally $A=(1+r)\sqrt z/2$, $C=(1-r)\sqrt z/2$ and
+$B=2t\sqrt z/(g-U)$. Dividing the normalization by $z$, we get
+\[
+ \frac1z=\frac{1+r^2}{2}+\frac{8t^2}{(g-U)^2}.
+\]
+Using $(g-U)(g+U)=16t^2/(1-r^2)$ we arrive at
+\begin{equation}\label{paramcharge}
+       z=\frac{g-U}{g-Ur^2},\qquad
+       x=r\,\frac{g-U}{g-Ur^2}.
+\end{equation}
+
+\topic{Checking the solution}
+For $-1<r<1$, $t>0$ and $U\geq0$ we have $g>U$, and
+the denominator in Eq.~\eqref{paramcharge} exceeds the
+numerator by $U(1-r^2)$. Hence $|x|<z\leq1$,\lean{physical}
+which gives positive amplitudes and a normalized eigenstate
+for every $r$. A lower singlet could be chosen nonnegative
+by the same argument as before, and then it could not be orthogonal
+to this state. We have therefore found a ground state and
+its density.\lean{ground}
+
+The two contributions to its internal energy follow by
+taking the expectation values in this state. We get\lean{components}
+\begin{equation}\label{componentsnine}
+ T=-4tB(A+C)=\frac{-8t^2}{g-Ur^2},\qquad
+ P=\frac{z}{2}(1+r^2),\qquad F=T+UP .
+\end{equation}
+In particular $E=F+vx$. The linked proof uses potentials
+$(v,0)$, which for two electrons adds $v$ to $E$ and leaves
+$F$, $x$ and all the amplitudes unchanged.
+
+\leaf{densityfit}{From the measured density to the field}
+So far we have used $r$ as the independent variable,
+while in an inversion we have $x$ instead. On the positive half
+of the curve we write
+\[
+             z=\frac{1}{1+U(1-r^2)/(g-U)} .
+\]
+As $r$ increases, $1-r^2$ decreases and $g$ increases,
+so $z$ cannot decrease. Since it is positive, $rz$ increases
+strictly. Reflection gives the same order on the negative
+half.\lean{increasing}
+
+For the potential, both $r$ and the positive factor
+$(U+g)/2$ increase on the positive half, and their product
+enters with a minus sign. Thus the bias decreases strictly by
+Eq.~\eqref{paramfield}.\lean{decreasing}
+
+As $r$ tends to one, $g$ tends to infinity and $z$ tends to
+one, while the other end follows by changing the sign of $r$.
+Every $x$ between $-1$ and $1$ occurs once,\lean{all_charges}
+and so does every finite bias.\lean{all_fields}
+For a numerical inversion we need only bisect an interval.
+For example, for $x>0$ we try $r=1/2$. If Eq.~\eqref{paramcharge}
+gives too small an imbalance, we retain the interval $(1/2,1)$,
+and otherwise $[0,1/2]$. We repeat until the two values of
+$v$ at the retained ends agree to the desired accuracy,
+using the limiting value $-\infty$ at $r=1$.
+
+\topic{The same calculation as a constrained search}
+We can also start with $x$ fixed, which gives a useful check
+on which potential we have reconstructed. With
+$S=\sqrt{2z-z^2-x^2}$, Eqs.~\eqref{ABCpair} and
+\eqref{ratioAC} give
+\[
+     (A,B,B,C)=\frac{1}{2\sqrt z}(z+x,S,S,z-x).
+\]
+Its internal energy at the prescribed density is\lean{dimerTrial_spec}
+\begin{equation}\label{searchknine}
+          {\cal F}(x,z)=\frac U2\left(z+\frac{x^2}{z}\right)-2tS .
+\end{equation}
+The stationary equation in $z$ reads
+\begin{equation}\label{stationnine}
+     \frac U2\left(1-\frac{x^2}{z^2}\right)S=2t(1-z).
+\end{equation}
+For $0<|x|<1$ the left hand side increases weakly on
+$[|x|,1]$ and starts at zero, while the right hand side decreases
+strictly to zero, which fixes a unique solution.\lean{existsUnique_dimerRoot}
+For $x=0$ the left hand side becomes $U\sqrt{2z-z^2}/2$
+and the same argument applies from $z=0$, while at $U=0$
+the solution is $z=1$.
+
+Substitution of Eq.~\eqref{paramcharge} gives $S=4t/(g-Ur^2)$
+and verifies Eq.~\eqref{stationnine}.\lean{stationary}
+At this $z$ we already know a ground state for a field giving
+$x$, and a mixture lowering its energy at the same $x$ would
+lower the ground energy in that field. Consequently
+$\mathcal F(x,z)$ gives the ensemble functional as well.\lean{lieb_hubD_asymmetric}
+
+At the minimum the first-order change due to varying $z$
+vanishes, so differentiating with respect to the measured
+coordinate gives\lean{gradient}
+\[
+             F'(x)=U\frac{x}{z}+2t\frac{x}{S}=-v .
+\]
+We can justify this step without differentiating the minimizing
+$z$. The supporting line of slope $-v$ bounds $F$ from
+below, while the trial energy with $z$ held fixed bounds it from
+above in a neighbourhood of $x$, since $|x|<z$. Both bounds
+touch at $x$ and have the same derivative, so every supporting
+field must therefore have this bias, even if we allow
+ground ensembles.\lean{inverse}
+
+\leaf{dotnumbers}{The two dots in numbers}
+We can now reproduce the opening experiment without a
+numerical root finder. We take $t=1$, $U=12$ and $r=3/5$,
+so that $1-r^2=16/25$ and $g=\sqrt{144+25}=13$. We obtain
+\begin{equation}\label{numbersnine}
+ z=\frac{25}{217},\qquad x=\frac{15}{217},\qquad
+ v=-\frac{15}{2},\qquad E=-\frac12 .
+\end{equation}
+The normalized spatial state is especially simple,
+\[
+                 \Psi=\frac{4\,LL+10\,LR+10\,RL+RR}{\sqrt{217}} .
+\]
+For every 217 runs we expect, on average, 16 with both
+electrons on the left, 200 with one electron on each dot
+and one with both on the right, and counting the electrons on
+the left gives $(32+200)/217=1.06912\ldots$.
+
+\worked{An energy check}
+Evaluate the three terms of the Hamiltonian separately.
+\answer The hopping term is $-4(10)(4+1)/217=-200/217$.
+The repulsion contributes $12(16+1)/217=204/217$, so
+the internal energy is positive. Adding the
+potential energy $-(15/2)(15/217)$ gives $-1/2$.
+
+Now we use $x=15/217$ in Eqs.~\eqref{vsfree} and
+\eqref{freepairnine} and compare the two states at exactly
+the same density, keeping the hopping as our unit of energy,
+\[
+\begin{array}{lrr}
+ \toprule
+ &\text{Interacting}&\text{Kohn--Sham}\\
+ \midrule
+ \text{Bias}&-7.5000&-0.1386\\
+ \text{Hopping energy}&-0.9217&-1.9952\\
+ \text{Probability of double occupation}&0.0783&0.5024\\
+ \bottomrule
+\end{array}
+\]
+The two densities agree to every digit, while the two probabilities
+of double occupation differ by more than a factor of six.
+In the interacting system the electrons avoid each other,
+while in the auxiliary state they occupy the same spatial orbital
+independently. The potential difference $v_{\Hxc}=v_{\s}-v$
+is about $+7.36$ and nearly compensates the difference
+between the external potentials on the two dots.
+\leaf{biaswindow}{The number of digits of the density that we need}
+We have treated $15/217$ as an exact number. However, real data may
+come from a measurement or from a many-body calculation with
+a limited accuracy, and in either case we should propagate this
+uncertainty through the inversion~\citetext{jensen},
+\citetext{shiinverse}.
+
+We write $V(x)$ for the interacting inverse at given $t,U$
+and suppose the data tell us only that $a\leq x\leq b$, with
+both ends strictly inside $(-1,1)$. Since $V$ decreases
+continuously, the full set of possible biases is\lean{field_window}
+\begin{equation}\label{windowbias}
+                    V(b)\leq v\leq V(a).
+\end{equation}
+Every point in this interval occurs. For example, a reading
+$n_L=1.069$ rounded to three decimal places allows us to use
+$a=0.0685$ and $b=0.0695$. Inverting the two ends gives,
+rounding the bounds outwards,
+\[
+ \begin{aligned}
+           -7.51436 &\ \leq v\leq -7.47592 ,\\
+           -0.13934 &\ \leq v_{\s}\leq -0.13732 .
+ \end{aligned}
+\]
+The width of the first interval is about 19 times the width
+of the second. Note that rounding the answer to more digits cannot
+recover information lost in the input.
+
+\topic{A reading consistent with balance}
+Now suppose that the apparatus cannot distinguish $x$ from
+zero within an error $d$, where $0\leq d<1$. Reflection
+gives $V(-d)=-V(d)$, and Eq.~\eqref{windowbias} becomes\lean{balanced_window}
+\begin{equation}\label{balancebounds}
+        |v|\leq -V(d),\qquad
+        |v_{\s}|\leq\frac{2td}{\sqrt{1-d^2}} .
+\end{equation}
+We choose $d=15/217$ to reuse the calculation of the previous
+section, so that $15/217$ is now the largest possible imbalance.
+The bias can then be anywhere between $-7.5$ and $+7.5$,\lean{window_example}
+while in the auxiliary system the corresponding interval extends
+only from about $-0.139$ to $+0.139$.
+
+\fig{biasrange}{The two inversions at $t=1$ and $U=12$.
+The shaded density interval is the same in both panels,
+and following its ends to the curve and then to the vertical axis
+gives the allowed biases. The potentials have very
+different vertical scales.}
+
+\topic{The slope at balance}
+For small errors one usually estimates the uncertainty
+from a derivative. Define the positive susceptibility
+$\chi=-\dd x/\dd v$ at $v=0$. There is no need to differentiate
+a cubic equation, since we can divide Eq.~\eqref{paramcharge} by the
+last expression in Eq.~\eqref{paramfield} and take $r\to0$.
+With $G=\sqrt{U^2+16t^2}$ we obtain\lean{response}
+\begin{equation}\label{chinine}
+ \chi=\frac{2(G-U)}{G(G+U)}
+     =\frac{32t^2}{G(G+U)^2},\qquad
+ \chi_{\s}=\frac1{2t}.
+\end{equation}
+The second equality uses $G^2-U^2=16t^2$, and the
+\hyperlink{lean.free_response}{free value} follows by setting
+$U=0$. Close to balance the error in the field is, to first
+order, the error in $x$ divided by $\chi$.
+
+\worked{Testing linear response}
+At $t=1$ and $U=12$, estimate the maximum bias for $d=0.001$
+and for $d=15/217$.
+\answer Equation~\eqref{chinine} gives $1/\chi\simeq240$, so
+for the smaller error we predict 0.240, and inverting the two
+ends gives 0.240 to three decimal places. For the larger
+error the same rule gives about 16.6, while we already know that
+the exact answer is 7.5. The central tangent has ceased to
+describe the curve well before we reach the edge of the
+shaded region in Fig.~\ref{biasrange}.
+
+\leaf{stretchdots}{Pulling the dots apart}
+We represent separation by reducing $t$ at fixed $U>0$,
+and first set $t=0$ exactly. The possible energies of the three
+charge arrangements $LL$, one electron on each dot, and $RR$
+are $U+v$, zero and $U-v$. The state with one electron on
+each dot is a ground state for an entire interval,\lean{atomic}
+\begin{equation}\label{atomicbiasnine}
+                        -U\leq v\leq U .
+\end{equation}
+At either end we can also mix it with a state having both
+electrons on one dot. However, at every positive hopping, however
+small, $x=0$ selects $v=0$ uniquely.
+
+Before setting $t$ to zero we consider the two derivatives
+in Eq.~\eqref{chinine}. As $t$ decreases,
+\[
+          \chi\sim\frac{8t^2}{U^3},\qquad
+          \chi_{\s}=\frac1{2t}.
+\]
+In the physical system the repulsion keeps one electron on
+each dot, and a modest bias moves very little charge. In the
+auxiliary system the bonding and antibonding orbitals approach
+one another in energy, so that even a small bias can localize the
+occupied orbital. At a fixed, small density error the linear
+estimate for the uncertainty in $v$ grows as $1/t^2$.
+Equation~\eqref{atomicbiasnine} suggests that we should
+examine the range of validity of this estimate.
+
+\topic{Resolving the interval}
+The natural small quantity is $(t/U)^2$, as we can see
+without a series expansion if we rationalize the numerator of
+Eq.~\eqref{paramcharge} to obtain
+\begin{equation}\label{ratnine}
+ \frac{x}{t^2}=
+ \frac{16r}{(1-r^2)(g+U)(g-Ur^2)} .
+\end{equation}
+We hold $r$ fixed strictly between $-1$ and $1$. As $t$ goes
+to zero, $g$ tends to $U$, and therefore\lean{fixed_ratio}
+\begin{equation}\label{scalednine}
+       v\longrightarrow -Ur,\qquad
+       \frac{x}{(t/U)^2}\longrightarrow
+       \frac{8r}{(1-r^2)^2}\equiv L(r).
+\end{equation}
+Every one of these experiments ends with the same density,
+one electron per dot, but they retain different biases. The
+information distinguishing them is in the coefficient of
+the small imbalance.
+
+\fig{dotscale}{The bias required to produce a positive
+imbalance as the hopping decreases. The left panel uses
+the measured $x$, while the right panel enlarges the region
+near balance by plotting the same biases against $x(U/t)^2$.
+The dashed line is the limit in Eq.~\eqref{scalednine}, and
+the point at $64/9$ selects half the repulsion.}
+
+A measured imbalance will usually come to us as a function
+of $t$, without any knowledge of $r$, so we need
+the converse. The function $L$ increases strictly from
+$-\infty$ to $+\infty$.\lean{strict_scale} Suppose the
+scaled measurements tend to $L(r)$, and choose two fixed ratios
+$r_-<r<r_+$ inside $(-1,1)$. Eventually the scaled measurements
+lie between the two scaled charges calculated at $r_-$
+and $r_+$, and at each $t$ the common positive scale cancels.
+Monotonicity then puts the fitted ratio between $r_-$ and
+$r_+$, which we can bring as close to $r$ as we please.
+
+Conversely, if the bias tends to $-Ur$ in the interior
+of the interval, the biases at $r_-$ and $r_+$ bracket it
+in reverse order, so the fitted ratio tends to $r$ and
+Eq.~\eqref{ratnine} gives the scaled charge. For $x(t)\to0$
+we have proved\lean{interior_iff}
+\begin{equation}\label{iffnine}
+       v(t)\to -Ur
+       \quad\Longleftrightarrow\quad
+       x(t)(U/t)^2\to L(r),\qquad |r|<1 .
+\end{equation}
+
+\worked{Two calculations that both converge to balance}
+Suppose one calculation returns $x=0$ for every $t$ and
+a second returns $x=(64/9)(t/U)^2$ for all sufficiently
+small $t$. Find the limiting biases.
+\answer The first gives zero and, since $L(1/2)=64/9$, the
+second gives $-U/2$, while both Kohn--Sham biases tend to zero.
+Thus agreement of the limiting densities and of the
+limiting Kohn--Sham potentials still leaves a difference of
+$U/2$ in the external biases.
+
+\topic{The accuracy needed}
+For a reading $|x|\leq d(t)$ with $d(t)\to0$, we apply
+Eq.~\eqref{iffnine} to the positive end of the error interval.
+By Eq.~\eqref{balancebounds} the largest compatible $|v|$
+tends to zero precisely when
+\[
+                       d(t)=o\big((t/U)^2\big).
+\]
+If $d(t)(U/t)^2$ tends to a positive constant, the possible
+biases retain a finite width. In contrast, the exact upper
+bound for $|v_{\s}|$ tends to zero even at fixed $d<1$.
+
+There is one more possibility, namely that $x(t)$ tends to zero
+from above, but more slowly than $(t/U)^2$. Its scaled
+value then eventually exceeds $L(r)$ for every fixed $r<1$
+in the interval, and the fitted ratio tends to one.
+We also need to check $g$ in Eq.~\eqref{paramfield}, since
+its denominator now tends to zero. From $z=x/r\to0$ and
+Eq.~\eqref{paramcharge} we obtain
+\[
+                  g-U=\frac{Uz(1-r^2)}{1-z}\to0 .
+\]
+Hence $v\to-U$, and reflection gives $+U$ for the opposite
+sign.\lean{both_edges} The interval of uncertainty in the
+bias can therefore approach the full width $2U$ while the
+error in the density tends to zero.
+
+\topic{Keeping a finite charge transfer}
+Finally we keep $0<x<1$ fixed as $t\to0$. Again $r\to1$,
+but now $z=x/r\to x$, and thus $P\to x$. We can interpret
+this result directly at $v=-U$, where the two degenerate charge
+arrangements have one electron on each dot or both on the
+left, and a probability $x$ for the latter gives both the
+prescribed imbalance and a double occupation of $x$.
+
+The way in which the potential approaches $-U$ also
+contains information. Combining the slope of the search
+with Eq.~\eqref{stationnine} gives\lean{outerCorrection}
+\[
+  \frac{v+U}{t}=\frac{4(1-z)/(1+r)-2x}{S}.
+\]
+We can take the limit directly since $S$ tends to
+$\sqrt{2x(1-x)}>0$, and obtain\lean{fixed_charge}
+\begin{equation}\label{outerbiasnine}
+         v=-U+t\,\frac{2(1-2x)}{\sqrt{2x(1-x)}}+o(t).
+\end{equation}
+For $x<1/2$ we approach the crossing from the side that
+favours one electron on each dot, while for $x>1/2$ we approach
+it from the side that favours a pair on the left. The
+coefficient diverges as $x\to0$, which is why the expansion
+at fixed $x$ cannot describe the central part of
+Fig.~\ref{dotscale}.
+\leaf{invisibleks}{The fields that the density can detect}
+On a larger lattice the experiment with the two dots can
+be repeated in several independent directions. We can raise
+the potential on one sublattice and lower it on the other,
+or change two neighbouring sites while leaving the others
+alone. A density may respond strongly to one perturbation
+and barely change under another.
+
+We take a finite system at fixed particle number, use the gauge
+$\sum_i v_i=0$ and let $w$ be a perturbation with
+$\sum_i w_i=0$. We define
+\[
+       \hat W_w=\sum_i w_i\hat n_i,\qquad
+       Rw=\left.\frac{\dd}{\dd\lambda}
+          \rho(v+\lambda w)\right|_{\lambda=0}.
+\]
+Here $R$ includes the sign of the derivative, while the positive
+scalar $\chi$ in Eq.~\eqref{chinine} was defined with an
+extra minus sign. We assume that the normalized ground vector
+$\Psi$ is unique up to phase and separated by a positive
+gap from the other states, so that we can follow it analytically
+for small changes of all the potentials.\lean{exists_ground_branch}
+
+\topic{A test using just the ground vector}
+We write a dot for the derivative along $w$. Differentiating
+$\hat H\Psi=E\Psi$ gives
+\[
+       (\hat H-E)\dot\Psi=-(\hat W_w-\dot E)\Psi .
+\]
+We multiply on the left by $\bra{\dot\Psi}$ and take the real
+part, where normalization gives
+$\mathrm{Re}\,\langle\dot\Psi|\Psi\rangle=0$. The derivative
+of $\av{\hat W_w}$ is $w\cdot Rw$, so\lean{response_form}
+\begin{equation}\label{respformnine}
+       -w\cdot Rw=2\bra{\dot\Psi}(\hat H-E)\ket{\dot\Psi}
+                 \geq 0 .
+\end{equation}
+Equality forces $\dot\Psi$ to lie in the ground space,
+where its only possible effect is a change of phase. Substituting
+back into the differentiated equation shows that $\Psi$
+must be an eigenvector of $\hat W_w$. Conversely, if it is
+an eigenvector, adding $\lambda\hat W_w$ shifts its energy
+and leaves it a ground vector for sufficiently small
+$\lambda$, by the gap. Thus\lean{response_kernel}
+\begin{equation}\label{invisiblenine}
+        Rw=0\quad\Longleftrightarrow\quad
+        \hat W_w\Psi=c\Psi\quad\text{for some }c .
+\end{equation}
+This is the support test of Chapter~6 in differential form,
+since for every configuration of nonzero amplitude the sum of
+the $w_i$ on its occupied sites must be the same, counting
+multiplicity. At positive hopping all three charge arrangements
+of our singlet occur, with sums $2w_L$, $w_L+w_R$
+and $2w_R$, and equality leaves only a constant potential.
+
+\topic{From a small response to a large error}
+Suppose that the test eliminates every nonzero $w$ in our
+gauge. Then $-w\cdot Rw$ has a positive minimum $\mu$ on
+the unit sphere,\lean{response_coercivity} and by the Cauchy--Schwarz inequality
+\[
+            \mu\|w\|^2\leq -w\cdot Rw\leq \|w\|\,\|Rw\|.
+\]
+We use the ordinary Euclidean norm of the site values.
+The derivative maps the zero-sum space into itself and has
+no kernel, so it is invertible on this space.
+
+To compare two nearby potentials $u$ and $z$, we expand the
+density difference as $R(u-z)$ plus a remainder. By continuity
+of the derivative we can choose a ball around $v$ so small
+that the remainder has norm at most $\mu\|u-z\|/2$ for any
+two points in it. The triangle inequality then gives\lean{local_inverse_bound}
+\begin{equation}\label{boundnine}
+           \|u-z\|\leq\frac{2}{\mu}\,\|\rho(u)-\rho(z)\| .
+\end{equation}
+The factor of two comes from reserving half the lower bound
+for the remainder. Note that the estimate is local, and gives no
+uniform radius or accuracy as the hopping goes to zero.
+
+We can apply the same test to the interacting and auxiliary
+Hamiltonians separately.\lean{recover_potential}
+A gap makes the derivative well defined, while whether the
+derivative has a kernel depends on the ground vector.
+Even with no kernel, a small $\mu$ can make an inversion
+very sensitive to the data. In the dimer the interacting
+ground state remains unique at every positive hopping, however small its charge
+response becomes.
+
+\worked{The factor of two in the dimer}
+Use a small change $\delta v$ in the bias to find the constant
+$\mu$ at balance, and compare it with the scalar susceptibility.
+\answer The perturbation is $w=(\delta v/2,-\delta v/2)$, and
+the density change to first order is
+$Rw=(-\chi\,\delta v,\chi\,\delta v)$. Hence
+\[
+       -w\cdot Rw=\chi(\delta v)^2,\qquad
+       \|w\|^2=(\delta v)^2/2 .
+\]
+There is only one independent direction, and dividing the two
+expressions gives $\mu=2\chi$. The scalar and vector
+conventions agree once we account for the two site values
+in each norm. In particular at small hopping the interacting
+$\mu$ goes to zero as $16t^2/U^3$, while the auxiliary
+$\mu$ grows as $1/t$.
+
+\topic{The energy at fixed density}
+Our two dots also leave us with a question about the energy, since at the
+same density the auxiliary state gains hopping energy and
+puts both electrons on one site much more often. In
+Chapter~10 we will increase the repulsion gradually, adjusting
+the potential at every step to keep the occupations fixed, and
+the changing probability of double occupation will give us
+the energy missing from the noninteracting calculation.

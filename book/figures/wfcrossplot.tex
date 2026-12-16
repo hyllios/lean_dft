@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\u/\v/\y in {.93/0/12/.79,7.69/6/10/2.09}{
+    \begin{scope}[shift={({\x-4.95*\u/(\v-\u)},3.94)},x={4.95/(\v-\u)*1cm},y=\y cm]
+      \draw[axis] (\u,0)--(\v+.065*\v-.065*\u,0) node[above] {$U/t$};
+      \draw[axis] (\u,{-3.47/\y})--(\u,{1.44/\y}) node[right] {$E/t$};
+      \draw[guide] (8,0)--(8,{-3.23/\y}) node[below] {$8$};
+      \ifnum\u=0
+        \foreach \j in {-4,-2,1}{\draw[tick] (0,\j)--(-.16,\j) node[left] {$\j$};}
+        \node[odd] at (5,-2.6) {product};
+        \node[even] at (3.67,-.4) {CID};
+      \else
+        \foreach \j in {-1,-.5}{\draw[tick] (6,\j)--(5.94,\j) node[left] {$\j$};}
+        \node[above] at (6.28,0) {$6$};
+        \node[below] at (10,-.01) {$10$};
+        \node[odd] at (8.85,-1.24) {product};
+        \node[even] at (8.97,-.25) {CID};
+      \fi
+      \clip (\u,{-3.4/\y}) rectangle (\v,{1.44/\y});
+      \draw[lower] plot coordinates {\wfBoth};
+      \draw[approx,even] plot coordinates {\wfPair};
+      \draw[upper] plot coordinates {\wfCID};
+      \fill[even] (8,0) circle(2pt);
+    \end{scope}}
+\end{plate}
+\end{document}

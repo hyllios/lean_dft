@@ -1,0 +1,1122 @@
+\parttitle{20}{Griffin's two-density theory}{The location of the other bosons}
+We prepare a single bosonic mode and make two measurements,
+\[
+                 \av{a^\dagger a}=5,\qquad \av a=2 .
+\]
+The mean occupation is five, while the coherent part of the
+field accounts for four. We now ask where the remaining particle is.
+
+At positive temperature we have an immediate candidate.
+We displace a thermal oscillator so that its mean field is two,
+and choose its frequency so that the mean number of thermal
+quanta is one. At zero temperature this recipe fails, since the
+displaced oscillator is in its vacuum and gives exactly
+four particles. Increasing the displacement would give us
+the missing particle, but only by changing the second
+measurement.
+
+This is the simplest representability problem in Griffin's
+density functional theory for Bose-condensed fluids
+\citetext{griffin}. In the notation of Chapter~18 the
+two variables on a lattice are
+\begin{equation}\label{griffindata}
+     n_i=\av{a_i^\dagger a_i},\qquad \Phi_i=\av{a_i}.
+\end{equation}
+One is real and the other complex. The corresponding terms
+in the external energy are
+\[
+           \sum_i v_i n_i-2\operatorname{Re}\sum_i\bar\eta_i\Phi_i.
+\]
+We can carry out a constrained search over states giving
+both measurements. However, to turn the search into an auxiliary
+one-body problem we must still specify which terms are
+allowed in the reference Hamiltonian. Griffin allowed
+off-diagonal potentials, and we will see why this is important
+even with just one mode.
+
+\leaf{bosedepletion}{The meaning of the difference}
+Subtract the mean field and write $b_i=a_i-\Phi_i$. Then
+\begin{equation}\label{bosedifference}
+      d_i=n_i-|\Phi_i|^2=\av{b_i^\dagger b_i}\ge0 .
+\end{equation}
+We will call $d_i$ the depletion. In a pure state it is the
+squared norm of $(a_i-\Phi_i)\ket\Psi$, so it measures how
+much the vector obtained by removing a particle differs
+from a multiple of the original vector. In our experiment
+this squared norm is one. Note that no particular particle carries
+the label of the missing boson.
+
+There is a convention worth remembering. In a state of
+definite particle number every $\Phi_i$ vanishes, and the
+quantity in Eq.~\eqref{bosedifference} then equals the
+entire density, even when all particles occupy one orbital.
+In Chapter~18 we identified just such a number condensate
+from its one-body matrix, while here we are comparing a density
+with a field expectation in a specified preparation.
+
+\topic{A displaced oscillator}
+We begin with an ideal mode with gap $\epsilon>0$ and a
+linear source. Completing a square gives
+\begin{equation}\label{bosedisplaced}
+ \begin{split}
+ H&=\epsilon a^\dagger a-\eta a^\dagger-\bar\eta a\\
+  &=\epsilon(a^\dagger-\bar\phi)(a-\phi)
+                                -\epsilon|\phi|^2,\qquad
+                       \phi=\eta/\epsilon.
+ \end{split}
+\end{equation}
+We use lower-case $\phi$ for the displacement chosen in the
+Hamiltonian and upper-case $\Phi$ for the measured amplitude.
+Let $\ket{m,\phi}$ denote the number states of $a-\phi$.
+Their ladder relation reads\lean{lower_displaced}
+\[
+      a\ket{m,\phi}=\phi\ket{m,\phi}+\sqrt m\,\ket{m-1,\phi}.
+\]
+It follows that the field mean is $\phi$ in every one of
+these states, and orthogonality gives a mean number $|\phi|^2+m$.
+Their energies are $\epsilon(m-|\phi|^2)$.\lean{ham_displaced}
+
+\topic{Why the sign of the gap matters}
+For negative $\epsilon$ we can lower the energy without
+bound by adding quanta. For $\epsilon=0$ and nonzero source,
+a coherent state of arbitrarily large amplitude along the
+source lowers it without bound. At $\epsilon=\eta=0$ every
+state is a ground state and there is no normalized thermal
+state. We therefore insist on $\epsilon>0$ when we speak of a stable
+ideal mode. The full infinite occupation ladder makes this
+a physical restriction, while an occupation cutoff could conceal
+the instability.
+
+\leaf{boseideal}{Solving the inverse at positive temperature}
+Put $q=\exp(-\beta\epsilon)$ with $\beta>0$. The common
+energy shift in Eq.~\eqref{bosedisplaced} cancels from the
+probabilities, and the weights on the displaced ladder are
+$(1-q)q^m$. Their mean is
+\[
+             (1-q)\sum_{m=0}^\infty m q^m
+                 =\frac{q}{1-q}=\frac1{\ee^{\beta\epsilon}-1}.
+\]
+The amplitude measurement fixes $\phi=\Phi$, and the number
+measurement fixes the mean of the ladder index to $d$.
+Inverting gives\lean{modeInverse}
+\begin{equation}\label{bosemodeinverse}
+   \epsilon=\frac1\beta\log(1+1/d),\qquad \eta=\epsilon\Phi.
+\end{equation}
+The thermal range consists of all $d>0$.\lean{modeThermal}
+The stable ground-state range consists of $d=0$ alone,
+since only $\ket{0,\Phi}$ minimizes.\lean{modeGround}
+
+\worked{The missing particle}
+Find the fields that keep $n=5,\Phi=2$ while cooling.
+\answer Put $\epsilon=(\log2)/\beta$ and
+$\eta=2(\log2)/\beta$. The probabilities are $1/2,1/4,1/8,\ldots$
+at every temperature, and the source and the gap tend to zero
+together.\lean{modeCooling} This explains how the thermal fit
+can persist down to arbitrarily low temperatures while a
+stable ideal ground-state fit is impossible.
+
+\fig{boseladder}{Two ways of supplying one particle of
+depletion in the frame displaced by two. The thermal state
+on the left has weight at every integer, while the squeezed vacuum
+on the right is a pure superposition of even numbers.
+Only the first nine probabilities are shown.}
+
+Let us compare with the fermion calculation in Chapter~19. There
+a fractional occupation $p$ fixed the scaled energy
+$\beta e=\log[(1-p)/p]$, which may have either sign.
+Here $d$ fixes $\beta\epsilon=\log[(1+d)/d]$, which is always
+positive. The reason is already visible in the sums for
+the partition functions, since a fermionic orbital has only
+two allowed occupations.
+
+\leaf{bosesqueeze}{A vacuum that contains extra particles}
+A displaced vacuum is annihilated by $a-\Phi$. Let us try
+a vacuum of a different annihilator. In terms of
+$b=a-\Phi$ we put
+\[
+               Q=b-t b^\dagger,\qquad 0\le t<1 .
+\]
+The commutator is $[Q,Q^\dagger]=1-t^2$, and thus
+$Q/\sqrt{1-t^2}$ is a canonical boson annihilator.
+The energy $Q^\dagger Q$ is nonnegative. Expanding it,
+\begin{equation}\label{bosesq}
+ Q^\dagger Q=(1+t^2)b^\dagger b
+             -t\big((b^\dagger)^2+b^2\big)+t^2 .
+\end{equation}
+In addition to creating and destroying single particles by
+displacement, we now create and destroy pairs. This is a
+quadratic Hamiltonian of the type familiar from Bogoliubov
+theory~\citetext{bogBose}, which we use here to solve an
+inverse problem.
+
+\topic{Constructing the state}
+We work in the displaced basis and write the vacuum amplitudes
+as $u_m$. The equation $Q\ket\Psi=0$ gives
+\[
+  \sqrt{m+1}\,u_{m+1}=t\sqrt m\,u_{m-1}.
+\]
+At $m=0$ it sets $u_1=0$, and every odd coefficient therefore
+vanishes. The first even coefficients are
+\[
+     u_2=\frac{t}{\sqrt2}u_0,\qquad
+     u_4=t^2\sqrt{\frac{3}{8}}u_0,\qquad
+     u_6=t^3\sqrt{\frac{5}{16}}u_0 .
+\]
+Each step of two multiplies the probability by at most
+$t^2$, so the norm and the first number moment are finite
+for $t<1$.\lean{squeezeExists} Since the recurrence fixes
+all coefficients in terms of $u_0$, normalization leaves
+only a common phase.\lean{squeezeUnique}
+
+We can find the number without summing the series. Only
+even displaced occupations occur, so $\av b=0$. Taking
+the squared norm of $b\ket\Psi=t b^\dagger\ket\Psi$ gives
+$d=t^2(d+1)$, where the extra one comes from the boson commutator.
+Thus the two measurements are\lean{squeezeData}
+\begin{equation}\label{bosesqt}
+           \av a=\Phi,\qquad
+           n=|\Phi|^2+\frac{t^2}{1-t^2}.
+\end{equation}
+For any $d\ge0$ we take $t=\sqrt{d/(1+d)}$. This exhausts
+the entire allowed range of Eq.~\eqref{bosedifference} at
+zero temperature.\lean{squeezeRange}
+
+\worked{Distinguishing two solutions}
+Take $t=1/\sqrt2$ and $\Phi=2$. Determine whether we can distinguish this
+pure ground state from the thermal state in Fig.~\ref{boseladder}
+by another quadratic measurement.
+\answer Both have $d=1$. In the displaced thermal state
+$\av{b^2}=0$ since $b^2$ changes the ladder index, while
+in the new vacuum $\av{b^2}=t\av{bb^\dagger}=\sqrt2$.
+The two states therefore have different fluctuations of
+the quadratures $(b+b^\dagger)/\sqrt2$ and
+$(b-b^\dagger)/(\ii\sqrt2)$. In the vacuum the variances
+are $3/2+\sqrt2$ and $3/2-\sqrt2$, and their product is
+$1/4$. The reduction of one variance at the expense of
+the other gives this state its name, a \emph{squeezed vacuum}.
+
+\topic{Approaching the stability boundary}
+For a centered mode with energy
+$x b^\dagger b-\kappa[(b^\dagger)^2+b^2]/2$, take
+$\kappa>0$. Equation~\eqref{bosesq} gives
+$x/\kappa=(1+t^2)/(2t)$, and the stable branch has $x>\kappa$.
+Indeed in quadratures the coefficients of the two squares
+are $(x-\kappa)/2$ and $(x+\kappa)/2$. At equality one
+quadrature is free, and the normalized vacua spread without
+bound as $t\uparrow1$. Below the threshold the energy has
+a negative quadratic direction. However, a finite matrix obtained by
+cutting off the ladder would still have a lowest eigenvector.
+
+\leaf{bosethermallattice}{From a single gap to a potential on every site}
+Fix a finite set of sites and a Hermitian hopping matrix
+$T$. We put $h=T+\operatorname{diag}v$, absorbing the chemical
+potential into $v$, and first retain just the linear source,
+\begin{equation}\label{boseham}
+ H=\sum_{ij} h_{ij}a_i^\dagger a_j-
+               \sum_i(\eta_i a_i^\dagger+\bar\eta_i a_i).
+\end{equation}
+We require $h>0$. The displacement $a_i=b_i+\Phi_i$ removes
+the linear terms in $b$ if $\eta=h\Phi$, and in the eigenbasis
+of $h$ the remaining Hamiltonian is a sum of independent
+oscillators.
+
+Let $u_k$ be orthonormal eigenvectors with energies
+$\epsilon_k>0$. For the occupation vector $(m_1,\ldots,m_L)$
+the Gibbs probability is the product
+\[
+             \prod_k (1-\ee^{-\beta\epsilon_k})
+                                     \ee^{-\beta\epsilon_k m_k}.
+\]
+Each factor sums to one. There are finitely many factors
+but no cutoff on any $m_k$.\lean{normalized_modes}
+The contribution from mode $k$ to the density at $i$ is
+its occupation times $|u_k(i)|^2$. Thus\lean{boseThermalData}
+\begin{equation}\label{bosespectral}
+ \eta=h\Phi,\qquad d_i=\sum_k |u_k(i)|^2 f_\beta(\epsilon_k)
+      =[f_\beta(h)]_{ii},\qquad
+ f_\beta(x)=\frac1{\ee^{\beta x}-1}.
+\end{equation}
+Each $d_i$ is strictly positive. We now ask whether we can obtain every list
+of positive numbers by adjusting just the diagonal of $h$.
+This is not obvious, since changing one potential usually changes every eigenvector.
+
+\worked{Two equal sites}
+Take hopping $-t$ with $t>0$, equal potentials $v>t$ and
+$\beta=1$. Calculate the depletion.
+\answer The symmetric and antisymmetric orbitals have energies
+$v-t$ and $v+t$ and equal weight at both sites. Hence
+\[
+                  d_A=d_B=\tfrac12[f_1(v-t)+f_1(v+t)].
+\]
+The right side decreases from infinity to zero as $v$ goes
+from $t$ to infinity, so every positive uniform depletion
+occurs. For unequal depletions the orbitals themselves must
+change, and the following argument handles this case too.
+
+\leaf{bosediagonal}{Why the diagonal inverse works}
+We will use the argument twice, for a thermal gas and for
+a squeezed ground state. Let $f$ for the moment be continuous
+and strictly decreasing on the whole real axis, and suppose each
+$d_i$ lies strictly between two values of $f$. Define
+\[
+       P(x)=-\int_0^x f(s)\,\dd s,\qquad
+       J(v)=\operatorname{Tr}P(h)+\sum_i d_i h_{ii}.
+\]
+Since $-f$ is increasing, $P$ is strictly convex. For an
+isolated site the derivative of $P(x)+d_i x$ vanishes just
+when $f(x)=d_i$, and the trace will allow us to retain that
+condition in the presence of hopping.
+
+\topic{First make sure a minimum exists}
+We choose two points where $f$ lies on opposite sides of
+$d_i$. The tangents to $P(x)+d_i x$ there have respectively
+negative and positive slopes, and together they give a lower
+bound $c_i+\epsilon_i|x|$ with $\epsilon_i>0$.
+In an eigenbasis of $h$, $h_{ii}$ is a convex combination
+of the eigenvalues, so by convexity
+$P(h_{ii})\le[P(h)]_{ii}$. Hence
+\[
+              J(v)\ge\sum_i(c_i+\epsilon_i|T_{ii}+v_i|).
+\]
+No potential can escape to infinity in a minimizing sequence,
+and in finite dimension continuity gives a minimum.
+
+\topic{How to differentiate without following eigenvectors}
+For Hermitian $A,B$ we work in an eigenbasis of $A$.
+We apply the diagonal inequality to $B$ and the scalar tangent
+inequality at each eigenvalue of $A$. Summing gives\lean{spectralSupport}
+\[
+ \operatorname{Tr}P(B)-\operatorname{Tr}P(A)
+                    \ge-\operatorname{Tr}[f(A)(B-A)] .
+\]
+Strict convexity makes equality possible only at $A=B$.
+Interchanging $A,B$ we obtain the opposite bound with $f(B)$
+in place of $f(A)$. We set $B=A+t\operatorname{diag}w$, and
+in the limit the two bounds on the difference quotient
+agree by continuity of $f(A)$. We obtain
+\[
+        \frac{\dd}{\dd t}J(v+tw)\bigg|_{t=0}
+             =\sum_i\big(d_i-[f(h)]_{ii}\big)w_i .
+\]
+At the minimum each coefficient vanishes, while the strict
+tangent inequality excludes a second solution.\lean{existsUnique_field}
+Note that we never had to choose eigenvectors continuously at a
+degenerate eigenvalue.
+
+\fig{bosetangent}{The scalar function $P(x)+dx$ has a
+minimum where $f(x)=d$, and the two tangents bound the potential
+on either side. For the Bose function we continue the
+occupation itself to the left of $\epsilon$ before applying
+the argument. The fit lies to the right of that point.}
+
+\topic{The pole of the Bose function}
+We still have a problem, since the Bose function in
+Eq.~\eqref{bosespectral} is defined only for positive energies.
+We put $D=\sum_i d_i$ and choose $\epsilon>0$ such that
+$f_\beta(\epsilon)=1+D$. Below $\epsilon$ we continue the
+function with a straight line of slope $-1$.
+This continuous decreasing function is positive everywhere
+and takes every desired value, so we can apply the result just proved.
+
+At the solution the sum of all mode occupations equals
+$D$ by invariance of the trace, and each occupation is therefore at most
+$D$. A mode at or below $\epsilon$ would contribute at
+least $1+D$ by itself, so we never use the extension
+in the fitted matrix.\lean{boseExtension} The same argument
+applies to any solution of the original equation. This
+proves existence and uniqueness of $v$ and hence of
+$\eta=h\Phi$ at every $\beta>0$ exactly when all $d_i>0$,
+for arbitrary fixed Hermitian hopping.\lean{latticeBoseInverse}
+\leaf{boseground}{What remains on cooling}
+We keep $n,\Phi$ fixed, with all $d_i>0$, and let $\epsilon_0$
+be the smallest eigenvalue of the fitted $h$ on a nonempty
+finite lattice. Its occupation is the largest of the mode
+occupations, while each $d_i$ is an average of them and $D$ is
+their sum. Hence $d_i\le f_\beta(\epsilon_0)\le D$.
+Inverting these two inequalities gives\lean{boseGapBounds}
+\begin{equation}\label{bosegapbound}
+    \frac{\log(1+1/D)}{\beta}\le\epsilon_0\le
+                        \frac{\log(1+1/d_i)}{\beta}.
+\end{equation}
+The lowest mode must soften on cooling.\lean{latticeBoseCooling}
+However, the estimate does not require the other modes to soften,
+nor does it force every component of $h\Phi$ to vanish.
+A component of $\Phi$ in a mode of finite energy can still
+require a finite source.
+
+If we insist instead on a fixed positive definite $h$ at
+zero temperature, the centered energy is a sum of positive
+mode energies times number operators. The minimizing state
+is their joint vacuum, which has $\Phi=h^{-1}\eta$ and every
+$d_i=0$.\lean{boseLinear} Conversely we can always add a
+sufficiently large scalar to the prescribed hopping to
+make $h$ positive and choose $\eta=h\Phi$. Thus the entire
+ground range with a linear source is the coherent boundary
+$n_i=|\Phi_i|^2$ at all sites.\lean{boseLinearRange}
+
+This is a sharper restriction than the one we encountered
+for electrons. In the fermion problem there could be
+unobserved normal and anomalous entries which completed
+a projector, while here even a single positive depletion rules
+out the stable displaced ideal ground state. Let us therefore enlarge
+the set of reference fields.
+
+\leaf{bosefullpair}{Keeping every hopping matrix element}
+We add the term
+\begin{equation}\label{bosepairenergy}
+        \frac12\sum_{ij}\big(\Delta_{ij}a_i^\dagger a_j^\dagger+
+                                  \bar\Delta_{ij} a_j a_i\big)
+\end{equation}
+to Eq.~\eqref{boseham}. Boson creation operators commute,
+so $\Delta$ is symmetric, in contrast with the antisymmetric matrix
+in Eq.~\eqref{scbdg}. We will choose $\Delta$ to fit
+$n,\Phi$. Note that we have put no constraint on the expectation
+$\av{a_i a_j}$. If we included it in the experimental record
+we would be solving a different inverse problem.
+
+Suppose $d_i\ge0$ on every site. From the one-mode solution
+we know the annihilators we would like to have,
+\[
+   t_i=\sqrt{\frac{d_i}{1+d_i}},\qquad
+   r_i=\Phi_i-t_i\bar\Phi_i,\qquad
+   Q_i=a_i-t_i a_i^\dagger-r_i .
+\]
+The product of the displaced squeezed vacua is annihilated by
+every $Q_i$ and gives exactly the desired data.
+The joint kernel is one-dimensional.\lean{productUnique}
+For example, the equations $Q_i\Psi=0$ in the number basis
+determine each coefficient with an extra particle at $i$
+from coefficients with smaller total particle number, so
+once the empty coefficient is specified none are free.
+
+We could take $\sum_i Q_i^\dagger Q_i$, but this loses
+the hopping. Instead we choose a positive definite Hermitian
+matrix $K$ and form
+\begin{equation}\label{bosefactor}
+         \sum_{ij}K_{ij}\langle Q_i\Psi\mid Q_j\Psi\rangle .
+\end{equation}
+The normal coefficient between different sites is
+$K_{ij}+t_it_j K_{ji}$, where the second term comes from putting
+the two creation and annihilation operators back in normal
+order. We want this coefficient to be $T_{ij}$. Interchanging
+$i$ and $j$ and solving the two linear equations we obtain
+\lean{boseHopping}
+\begin{equation}\label{boseweight}
+          K_{ij}=\frac{T_{ij}-t_it_j T_{ji}}{1-(t_it_j)^2}
+                         \quad(i\ne j).
+\end{equation}
+The denominators are strictly positive, and we are still free
+to make the diagonal of $K$ large enough for strict positivity.
+
+On expanding Eq.~\eqref{bosefactor}, the complete list of
+coefficients apart from an additive constant is\lean{boseExpansion}
+\begin{equation}\label{boseexpand}
+ \begin{split}
+ h_{ij}&=K_{ij}+t_i t_j K_{ji},\\
+ \Delta_{ij}&=-(K_{ij}t_j+K_{ji}t_i),\\
+ \eta_i&=\sum_j(K_{ij}r_j-t_i K_{ji}\bar r_j).
+ \end{split}
+\end{equation}
+Notice that $h-T$ is real diagonal and $\Delta_{ij}=\Delta_{ji}$.
+The off-diagonal entries of the pair potential allowed us to
+retain the prescribed normal hopping.
+
+\topic{Why an entangled state cannot do better}
+We constructed one product state, but the search also contains
+entangled states on the whole bosonic Fock space. For any
+normalized vector in the common ladder domain the energy
+in Eq.~\eqref{bosefactor} is bounded below by
+\[
+                 \lambda_{\min}(K)\sum_i\|Q_i\Psi\|^2 .
+\]
+The product state attains zero and any other minimizer
+must lie in the same joint kernel.\lean{boseFactor}
+We use the energy as a quadratic form, so that each ladder
+operator acts only once on the trial vector. The argument
+requires finite norms of all these images, but it does not
+require a finite occupation cutoff.
+
+In summary, for any fixed finite Hermitian hopping, the
+ground-state range with arbitrary symmetric pairing and
+linear sources is exactly\lean{bosePairRange}
+\[
+                         n_i\ge|\Phi_i|^2\quad\text{for all }i .
+\]
+We have proved uniqueness of the ground ray for the fields
+constructed here. However, the inverse fields themselves need not
+be unique, since we could have chosen several different positive
+diagonals for $K$.
+
+\worked{An undepleted site coupled to a depleted one}
+Take two sites with $T_{12}=-1$, $\Phi_1=\Phi_2=0$,
+$d_1=0$ and $d_2=1/3$. Construct the fields explicitly.
+\answer We have $t_1=0,t_2=1/2$, and Eq.~\eqref{boseweight}
+gives $K_{12}=-1$. We choose both diagonal entries equal to
+two, so that the eigenvalues of $K$ are one and three. We find
+\[
+        h=\begin{pmatrix}2&-1\\-1&5/2\end{pmatrix},\qquad
+        \Delta=\begin{pmatrix}0&1/2\\1/2&-2\end{pmatrix},
+        \qquad\eta=0.
+\]
+We needed an intersite pair term in this construction, and
+it remains to be seen whether another choice could avoid it.
+
+\leaf{boseuniform}{The reach of a common onsite field}
+We first take real symmetric hopping and assume all $d_i>0$.
+We will use the \emph{same} pair potential $\Delta=-I$
+on every site, so the unit of energy is now fixed by
+the pair field. The potential $v$ and linear source $\eta$
+remain adjustable.
+
+For a real orthogonal change of basis $a_i=\sum_k O_{ik}c_k$
+we have
+\[
+ \sum_i a_i^2=\sum_{k\ell}\Big(\sum_i O_{ik}O_{i\ell}\Big)c_k c_\ell
+                         =\sum_k c_k^2 .
+\]
+Consequently the rotation that diagonalizes $h$ leaves
+the pair field diagonal as well. We choose $\eta=h\Phi-\bar\Phi$
+to remove the linear terms, and each centered mode of energy
+coefficient $x$ then has the form discussed after
+Eq.~\eqref{bosesqt}, with $\kappa=1$.
+
+We require $x>1$ and solve $2xt=1+t^2$ for the root $t<1$.
+Then $t=x-\sqrt{x^2-1}=\exp(-\operatorname{arcosh} x)$, and
+the occupation of a centered mode is\lean{boseSingle}
+\begin{equation}\label{boseuniformf}
+      f_{\rm sq}(x)=\frac{t^2}{1-t^2}
+       =\frac12\left(\frac{x}{\sqrt{x^2-1}}-1\right),\quad x>1.
+\end{equation}
+This strictly decreasing function goes from infinity to zero.
+Exactly as for the thermal Bose function we can extend it
+below an energy where it exceeds $\sum_i d_i$ and invert
+the diagonal equation $[f_{\rm sq}(h)]_{ii}=d_i$.\lean{boseSpectral}
+
+\fig{bosecurves}{The same depletion can arise thermally
+in a displaced ideal gas or at zero temperature with
+$\Delta=-I$. Each curve diverges at its own stability edge.
+The right panel gives the normal coefficient required to
+obtain a specified positive depletion in each case.}
+
+The spectral equation is only part of the proof, since we also
+have to realize the mode rotation on the occupation space.
+A real orthogonal matrix acts on an $N$-boson wavefunction
+by the same matrix on each of its $N$ arguments. This is
+unitary on the symmetric subspace and preserves $N$, so
+summing over $N$ preserves both the norm and the
+finite first number moment. In the rotated product vacuum
+different centered modes have zero cross expectation, and
+rotating back gives precisely the diagonal used in the
+inverse.\lean{boseReal}
+
+At fixed $\Delta=-I$ and $h>I$ the positive-depletion
+condition is necessary too. For any given source the
+displacement exists, since in a real normal mode
+$x\phi-\bar\phi=\eta$ determines the real and imaginary
+parts with denominators $x-1$ and $x+1$, respectively.
+Every mode then has strictly positive occupation in
+Eq.~\eqref{boseuniformf}. Hence the range is exactly $d_i>0$
+and both $v$ and $\eta$ are unique.\lean{boseOnsite}
+
+\topic{Complex phases that do no harm}
+If $T=G T_{\rm real}G^\dagger$ with diagonal unitary
+$G=\operatorname{diag}(g_i)$, we can first solve the real
+problem and then rotate the fields. A configuration with
+occupations $m_i$ acquires the factor $\prod_i g_i^{m_i}$,
+so the amplitude and linear source acquire $g_i$ and the
+onsite pair field becomes $-g_i^2$.\lean{boseGauge}
+This is precisely the difference between charge one and
+charge two in Chapter~18. Insisting on the original real
+pair coefficient after the rotation would impose another
+restriction.
+
+\leaf{boseedge}{A vanishing depletion}
+Let us allow arbitrary onsite pair coefficients. We work
+with an eigenvector on a common invariant domain of the
+centered operators $b_i=a_i-\Phi_i$ and their adjoints,
+a hypothesis that permits the following applications of
+the commutators. Suppose $d_i=0$, so that $b_i\Psi=0$.
+We act with $b_i$ on the eigenvalue equation, and write $z_i$
+for the coefficient of $(b_i^\dagger)^2$ and $s_i$ for
+that of $b_i^\dagger$ after centering. We obtain
+\[
+      \sum_j h_{ij} b_j\Psi+2z_i b_i^\dagger\Psi+s_i\Psi=0.
+\]
+Applying $b_i$ again, the only term left is $2z_i\Psi$,
+so the local pair field at $i$ has to vanish. Taking
+the inner product of the first equation with $\Psi$ gives
+$s_i=0$. We are left with the vector identity\lean{boseCancel}
+\begin{equation}\label{bosecancel}
+                \sum_{j\ne i}T_{ij}b_j\Psi=0.
+\end{equation}
+
+On a dimer with a nonzero bond the sum has just one term,
+so the other site must be undepleted as well.\lean{boseDimer}
+Thus the data of our worked example really do require
+more freedom than onsite pair fields under these
+hypotheses. On a square with equal nearest-neighbor bonds,
+$d_1=0$ gives $b_2\Psi=-b_4\Psi$ and hence
+$d_2=d_4$.\lean{boseSquare} Two nonzero vectors could now
+cancel, but equality of their norms alone does not guarantee
+cancellation.
+
+\fig{bosecancelgraph}{An empty circle marks a site of zero
+depletion. On a single link the neighboring fluctuation
+must vanish, while on the square two neighboring fluctuation
+vectors can enter the sum at site 1. Their magnitudes have
+to agree for equal hopping.}
+\leaf{bosemagnetic}{A magnetic lattice with a threshold at one third}
+The real-mode argument used $O^t O=I$. A complex unitary
+matrix satisfies $U^\dagger U=I$, but the pair term involves
+$U^t U$. A change of basis which diagonalizes the normal
+matrix can therefore couple the pair modes. We now check whether this
+technical difference actually affects the answer.
+
+Consider the following Hermitian hopping on four sites,
+\begin{equation}\label{bosefluxmatrix}
+ T=B/4,\qquad
+ B=\ii\begin{pmatrix}
+ 0&1&2&2\\-1&0&2&-2\\-2&-2&0&1\\-2&2&-1&0
+ \end{pmatrix}.
+\end{equation}
+The product $T_{12}T_{23}T_{31}=\ii/16$ is unchanged by
+any choice of site phases, so by the loop test of Chapter~15
+there is no real gauge.\lean{no_real_gauge} Direct multiplication
+gives $B^2=9I$. We will keep $\Delta=-I$, allow arbitrary
+complex $\Phi_i$ and require the same depletion $d$ on
+all four sites. Note that the densities $|\Phi_i|^2+d$ need not be
+uniform.
+
+\topic{Increasing the squeezing}
+We try the same squeeze ratio $t$ at every site. Since
+$B^t=-B$, Eq.~\eqref{boseweight} fixes the off-diagonal
+entries of $K$ to those of $B/[4(1-t^2)]$, and its diagonal
+must be $1/(2t)$ to give $\Delta_{ii}=-1$. Thus
+\[
+        K=\frac1{2t}I+\frac B{4(1-t^2)},\qquad
+        h=T+uI,\qquad u=\frac{1+t^2}{2t}.
+\]
+The two eigenvalues of $B$ are $\pm3$, and positivity of $K$
+therefore requires
+\[
+            \frac1{2t}>\frac3{4(1-t^2)}
+             \quad\Longleftrightarrow\quad 0<t<\frac12 .
+\]
+This construction gives a unique ground ray throughout
+$0<d=t^2/(1-t^2)<1/3$.\lean{fluxBelow}
+The loss of positivity tells us that the construction
+stops. However, we must still exclude all other choices of $v$
+before claiming that the fit fails.
+
+\fig{bosemag}{The oriented bonds on the left have
+$T_{ij}=\ii w_{ij}/4$ along an arrow from $i$ to $j$, and
+the loop through sites 1, 2 and 3 cannot be made real.
+On the right the smallest eigenvalue of the weight reaches
+zero at $t=1/2$, where the corresponding depletion is $1/3$.}
+
+\topic{The endpoint}
+At $t=1/2$ we have $K=I+B/3\ge0$, and the squeezed product
+still has the minimum energy. It gives $d=1/3$ at
+$h=T+5I/4$ and $\eta=h\Phi-\bar\Phi$.\lean{fluxEndpoint}
+However, the null space of $K$ now allows other minimizing vectors.
+
+To find them, we take the four site unit vectors $e_j$ and
+put $b_j=3e_j-Be_j/3$. These are ordinary columns of four
+complex numbers. Using $B^2=9I$ gives
+\[
+           h b_j=3e_j+Be_j/3=\bar b_j .
+\]
+Consequently the displacements $\Phi\pm r b_j$ with real
+$r$ require exactly the same linear source, and they give
+additional minimizing states.\lean{fluxShift} We can increase
+the field expectation in a null direction at no energy cost.
+
+We mix these eight states with equal weights, so that the contributions
+linear in $r$ cancel. Since $\sum_j|b_j(i)|^2=10$ at each
+site, the mean amplitude is $\Phi$ and the depletion becomes
+\[
+                          d=\frac13+\frac52 r^2 .
+\]
+We have found a ground ensemble for every $d>1/3$ without
+changing the hopping, the pairing or even the site
+potentials.\lean{fluxMixture}
+
+\topic{Nonuniform potentials and a unique minimum}
+Suppose some other fields have a minimizing vector with the
+same measurements. The difference of the two Hamiltonians
+is a linear combination of the measured quantities, since
+we kept the pair field fixed. The variational inequalities
+of Chapter~6 then force every member of our mixture to
+minimize for the new fields too, and at least two have different
+amplitudes. This excludes a unique ground ray above the
+threshold.\lean{fluxNoUnique}
+
+At $d=1/3$ the mixture we just constructed has $r=0$, so
+this last argument needs a refinement. Let $S=\sum_i v_i$
+for the proposed fit. We compare a ground vector of uniform
+depletion $d$ with a ground ensemble of uniform depletion
+$e$ at potentials of sum $S'$, keeping $\Phi$ fixed. The
+sum of the two variational energy excesses is
+\[
+                            (S-S')(e-d)\ge0 .
+\]
+The linear source drops out because the amplitudes agree.
+If $S\le5$, we choose the mixture above with $S'=5$ and
+$e>d$. If $S>5$, we take a product with $t$ just below $1/2$,
+so $5<4u=S'<S$ and $e<d$. In either case the product
+is nonpositive. Equality would give an additional minimizer
+with different measurements, while strict negativity is impossible.
+
+For $d=0$ we can instead take $t$ so small that $4u>S$
+and $e>0$, which excludes that endpoint too. Thus the
+complete interval for a unique ground ray is\lean{fluxRange}
+\[
+                              0<d<1/3 .
+\]
+It refers to the fixed pair field $-I$. If we allow a
+common adjustable strength, we choose
+$K=B/[4(1-t^2)]+rI$ with $r$ sufficiently large, and the
+resulting pair field is $-2rtI$. Every $0\le t<1$ now
+works and we recover all $d\ge0$.\lean{fluxAdjust}
+
+The distinction should sound familiar from Chapter~19.
+There we had to specify which anomalous entries were
+measured, while here we had to specify which anomalous fields
+we were prepared to vary.
+
+\leaf{bosegrow}{The fitted source and the applied source}
+Suppose we study a sequence of larger boxes. We use a
+small physical source to give the Bose field a phase,
+take the volume limit and then remove that source. In
+each box we fit the resulting measurements by a displaced
+ideal gas at the same positive temperature. We want to know whether the
+\emph{auxiliary} source must vanish too.
+
+We start with just the uniform mode, and write $V$ for the volume,
+$\rho$ for the mean number per volume, $\sqrt V\,j$ for
+the source and $\sqrt V\,z$ for the amplitude. Inverting
+Eq.~\eqref{bosemodeinverse} in the forward direction gives
+\[
+          z=j/e,\qquad
+          \rho=|j/e|^2+\frac1{V(\ee^{\beta e}-1)}
+\]
+with $e>0$ the mode gap. At fixed volume the thermal term
+alone can accommodate any positive density, and turning off
+$j$ gives $z=0$. At fixed $j>0$, however, $e\ge j/\sqrt\rho$,
+and the thermal term then tends to zero as $V$ grows. Thus
+volume first and source removal second give $\sqrt\rho$
+for the amplitude.\lean{boseModeLimits}
+
+Now we work backwards and prescribe a fixed intensive depletion
+$d=\rho-|z|^2>0$. The fitted gap and source obey\lean{boseInverseLimits}
+\[
+           e_V=\frac1\beta\log\left(1+\frac1{Vd}\right),
+      \qquad V e_V\to\frac1{\beta d},\qquad
+             V j_V\to\frac z{\beta d}.
+\]
+For a single macroscopic mode both fitted fields vanish.
+However, when there are $V$ different modes, each can contribute
+a little to the density, and the combined effect can stay
+finite. We therefore need to count the excited states.
+
+\leaf{bosecube}{The number of particles that fit in the excited modes}
+Take a periodic cubic lattice of side $L$ and volume $L^3$
+with hopping $-1$ along each of the six directed bonds.
+A constant potential $6+e$ puts the band minimum at $e$.
+The Fourier waves have equal weight $1/L^3$ at every site
+and energies $e+\omega(k)$ with
+\[
+    \omega(k)=4\sum_{j=1}^3\sin^2(\pi k_j/L),\qquad
+                            k_j=0,\ldots,L-1.
+\]
+At inverse temperature $\beta$ the ideal thermal depletion is
+\begin{equation}\label{bosecloud}
+            D_L(e)=\frac1{L^3}\sum_k
+              \frac1{\exp[\beta(e+\omega(k))]-1}.
+\end{equation}
+For target amplitude $z$ and depletion $d>0$ we solve $D_L(e)=d$
+and put $\eta_i=ez$. The diagonal inverse proves uniqueness
+even among nonuniform site potentials and sources.\lean{cubeSites}
+
+At every finite $L$ the term $k=0$ diverges as $e\downarrow0$,
+but its total weight is only $1/L^3$. To see what remains in the
+volume limit, we fix $e>0$, expand each Bose factor in a geometric
+series and separate the three momentum directions. We obtain
+in the limit\lean{cubeLimit}
+\begin{equation}\label{boseheat}
+ \begin{split}
+ D(e)&=\sum_{m=1}^\infty \ee^{-m\beta e} I(m\beta)^3,\\
+ I(s)&=\int_0^1\exp[-4s\sin^2(\pi x)]\,\dd x .
+ \end{split}
+\end{equation}
+For positive $e$ the geometric factor alone controls the
+tail, so the mesh sums may be taken to their limits term by
+term.
+
+\topic{Why three dimensions matter}
+For $0\le x\le1/2$ the sine is above the chord $2x$.
+We reflect the second half of the interval and extend the
+Gaussian integral to infinity, and get\lean{cubeHeat}
+\[
+                 I(s)\le2\int_0^\infty\ee^{-16sx^2}\,\dd x
+                       =\frac{\sqrt\pi}{4\sqrt s}.
+\]
+The cube is bounded by a constant times $m^{-3/2}$ at
+$s=m\beta$, and the series is therefore summable even at $e=0$.
+We call the positive finite limit
+$\rho_c(\beta)=D(0)$ the saturation density.\lean{cubeSaturation}
+A finite box had no such upper limit.
+
+\fig{bosecloudplot}{The thermal density at $\beta=1$ on
+periodic cubic lattices. The small boxes still have a pole
+at zero gap, while taking the volume limit at a fixed positive
+gap gives the limiting curve with a finite endpoint. The
+right panel shows how the inverse distinguishes target
+depletions above and below that endpoint.}
+
+\topic{The forward experiment}
+For an ideal gas with mean density $\rho$ and a positive
+uniform physical source $j$ we solve
+$\rho=(j/e)^2+D_L(e)$, whose right side decreases strictly
+from infinity to zero. At fixed $j$ our lower bound
+$e\ge j/\sqrt\rho$ allows us to take the volume limit.
+If $\rho>\rho_c$, the thermal cloud can account for at
+most $\rho_c$ when the field is removed, and the rest must
+remain in the coherent field. If $\rho<\rho_c$, a positive
+gap already supplies the whole density thermally. Including
+the equality case gives\lean{cubeOrder}
+\[
+       \lim_{j\downarrow0}\lim_{L\to\infty}|z_L|=
+                   \sqrt{\max(\rho-\rho_c,0)},\qquad
+       \lim_{j\downarrow0}\lim_{L\to\infty} d_L
+                        =\min(\rho,\rho_c).
+\]
+Removing the source at fixed volume gives zero amplitude
+and depletion $\rho$ for every $\rho$. The distinction
+between a condensate and a chosen phase therefore remains important
+even for this ideal gas~\citetext{dalfovo}.
+
+\topic{The inverse experiment}
+Our target can now come from an interacting gas. Suppose
+$z_L\to z$ and $d_L\to d>0$, and solve $D_L(e_L)=d_L$.
+If $0<d<\rho_c$, we take two positive test gaps on opposite
+sides of the solution of $D(e)=d$. Eventually the finite
+sums at these gaps are on opposite sides of $d_L$ too,
+and squeezing gives convergence to that solution. If $d\ge\rho_c$,
+every positive test gap eventually gives less than $d_L$,
+so $e_L\to0$. Thus\lean{cubeTargets}
+\begin{equation}\label{boseinversecube}
+    \lim_{L\to\infty}\eta_L=
+        \begin{cases}
+           zD^{-1}(d),&0<d<\rho_c,\\
+           0,&d\ge\rho_c .
+        \end{cases}
+\end{equation}
+A nonzero amplitude with depletion strictly below saturation
+requires a nonzero limiting source.\lean{cubeResidual}
+Note that the comparison is with the \emph{depletion}, and using the
+total density in this test could reverse the conclusion.
+
+If $d_L\to0$ at fixed temperature, $D(e)>0$ at every fixed
+positive test gap. Now all such gaps become lower bounds
+on $e_L$, so $e_L\to\infty$.\lean{vanishing_depletion}
+For a simultaneously vanishing amplitude the product
+$e_Lz_L$ needs its own estimate.
+\leaf{bosemomentum}{A physical source that vanishes and a fitted one that remains}
+The first line of Eq.~\eqref{boseinversecube} suggests an
+experiment. We need an interacting system which develops
+a coherent amplitude when we remove its source, while
+leaving less than $\rho_c$ in its thermal cloud. We can
+arrange this by penalizing high occupations of the
+individual momentum modes.
+
+In a periodic cube of volume $V$ we take the zero mode of
+Chapter~18 with energy
+\[
+           N_0^2/V-\mu N_0-h\sqrt V(a_0+a_0^\dagger).
+\]
+We keep the cutoff $N_0\le V^2$ and take side lengths that
+are perfect squares so that the packet construction applies.
+In every nonzero momentum mode we allow only occupations zero
+and one. This restriction is imposed in momentum space,
+and it would be a highly nonlocal interaction in the site
+basis.
+
+The two allowed weights of a mode of energy $\omega$ are
+one and $\exp[\beta(\mu-\omega)]$, and the mean is therefore
+\[
+                   \frac1{1+\ee^{\beta(\omega-\mu)}} .
+\]
+There has been no change of particle statistics, since we have
+simply removed all the higher occupation states of each
+excited mode. Let $B(\mu)$ be the limit of the sum of
+these means divided by $V$.\lean{bath_limit} It is positive,
+continuous and increasing. At $\mu=0$ the occupation at
+every positive energy is smaller than the corresponding
+Bose occupation. Hence $B(0)<\rho_c$ and the strict
+inequality persists for small positive $\mu$.\lean{below_capacity}
+
+\topic{Keeping the total density fixed}
+We choose $u>0$ with $B(u)<\rho_c$ and prescribe the mean
+density
+\[
+                        \rho=u/2+B(u).
+\]
+At a small positive field let the bulk chemical potential
+be $\nu$ and the coherent amplitude be $x$. Chapter~18
+and the excited-mode sum give two equations,
+\[
+                 x(2x^2-\nu)=h,\qquad x^2+B(\nu)=\rho .
+\]
+In the first we substitute $x=\sqrt{\rho-B(\nu)}$.
+At $\nu=u$ the left side vanishes, while at $\nu=u/2$ it is
+strictly positive. On this interval $x$ decreases with
+$\nu$ and so does $2x^2-\nu$, which is nonnegative.
+There is therefore one solution for sufficiently small $h>0$.
+
+At finite volume we adjust the chemical potential to
+give exactly the same total density. For large boxes the
+choices $u/2$ and $2u$ bracket the required density,
+and since the Gibbs mean is continuous such a choice exists.
+The packet estimate of Chapter~18 was uniform in nonnegative
+chemical potential. Together with the monotonicity of the
+excited-mode population it gives the same bulk data for
+any of these fits in $[u/2,2u]$.\lean{cubeDensity}
+
+As $h\downarrow0$ the bulk solution has $\nu\to u$ and
+$x\to\sqrt{u/2}$. The final depletion is $B(u)$.\lean{cubeDepletion}
+We fit an ideal gas to the two measurements in each finite
+box at positive field, take the volume limit and then
+remove the physical field. By Eq.~\eqref{boseinversecube}
+the auxiliary field has the limit\lean{cubeSurvival}
+\begin{equation}\label{boseresidual}
+             \eta\longrightarrow D^{-1}(B(u))\sqrt{u/2}>0 .
+\end{equation}
+The fitted source must remain because the ideal gas would
+put too many particles in the excited modes at zero gap.
+The positive gap reduces that population, and maintaining the
+coherent amplitude at this gap requires a source.
+
+\worked{A total density above ideal saturation}
+The example began with small positive $u$. Determine whether the effect
+persists above $\rho_c$.
+\answer The continuous function $u/2+B(u)$ starts below
+$\rho_c$ and exceeds it at $u=2\rho_c$. At its crossing
+$a>0$ we have $B(a)=\rho_c-a/2<\rho_c$, and this strict
+inequality holds on both sides of $a$. We obtain an open
+interval of total densities containing $\rho_c$ with a
+nonzero limiting fitted source.\lean{cubeWindow}
+
+If we reverse the two limits the effect disappears. At fixed
+volume the amplitude goes to zero with $h$ and the entire
+density becomes depletion, so the fitted ideal source then
+goes to zero too.\lean{cubeReverse}
+
+\leaf{boselocal}{A repulsion that acts on each site}
+In the Bose--Hubbard model it costs energy to put two
+particles on the same \emph{site}, while the preceding example
+made it impossible to put two particles in the same excited
+\emph{momentum mode}. We now ask whether we can still obtain a residual
+source. We have a partial answer at low temperature and
+at fillings strictly between zero and one.
+
+We split a site off from its six neighbors, allowing occupations
+$0,\ldots,K$ on the site with $K\ge2$. We call its annihilator
+$a$ and write
+\[
+ \begin{split}
+ H&=\tfrac U2\hat n(\hat n-1)-\mu\hat n
+          -a^\dagger F-F^\dagger a+H_{\rm bath},\\
+ F&=h+\sum_{j=1}^6 a_j .
+ \end{split}
+\]
+Take $U>0$ and a real source $|h|\le1$. The bath Hamiltonian
+acts only on the other sites. Suppose the site and each
+neighbor have the same mean density $0<\rho<1$ and the
+same real amplitude $z$. We want a lower bound on
+$d=\rho-z^2$ independent of both $K$ and the size of the
+bath, since a strictly positive bound will eventually exceed
+the saturation density of a sufficiently cold ideal gas.
+
+\topic{Testing a nearly coherent site}
+Write $r=\sqrt d$ and $f=h+6z$. In the state seminorm
+$\|X\|_\rho^2=\av{X^\dagger X}$ the fluctuation of $a$
+is $r$, and the triangle inequality bounds that of $F$ by
+$6r$. We take the vacuum projection $P=\ket0\bra0$ on this
+site and let
+\[
+    p=\av P,\qquad b=\operatorname{Re}\av{Pa},\qquad
+                  c=\operatorname{Re}\av{Pa^2}.
+\]
+The mean occupation is at least the probability of finding
+a nonempty site, and thus $p\ge1-\rho$. This is where the
+restriction to $\rho<1$ enters.
+
+If the field were exactly coherent we would have $b=zp$
+and $c=zb$. For small depletion, Cauchy--Schwarz gives
+$|b-zp|,|c-zb|\le2r$. We now use stationarity against the
+two transitions $Pa=\ket0\bra1$ and
+$Pa^2=\sqrt2\,\ket0\bra2$, whose energy differences
+are $-\mu$ and $U-2\mu$. Retaining the mean $f$ in the
+coupling and bounding the fluctuation terms gives
+\[
+     |-\mu b-fp|\le64r,\qquad
+     |(U-2\mu)c-2fb|\le76r .
+\]
+The constants are generous. What matters is that they are
+independent of the local occupation cutoff, since these tests
+only involve the first few rows of the ladder.
+
+We multiply the second expression by $b$ and subtract twice
+the first multiplied by $c$, so that the chemical potential cancels.
+The field now multiplies $b^2-pc$, which is small by the
+two approximate recurrences. The resulting bound is
+$|Ubc|\le520r$. For $r$ very small we would have
+$|z|\simeq\sqrt\rho$, $p\ge1-\rho$, and neither $b$ nor
+$c$ could be small, which the repulsion prevents.
+
+More explicitly we put $a_*=\rho(1-\rho)$. For $r<a_*/16$
+the recurrences imply $|b|,c\ge a_*/4$, and substitution gives
+$U a_*^2/16\le520r$. Combining the two cases gives
+\lean{hubbardDepletion}
+\begin{equation}\label{boselower}
+              d\ge\min\left\{\frac{a_*}{16},
+                         \frac{U a_*^2}{8320}\right\}^{\!2}>0.
+\end{equation}
+The bound holds for the stated homogeneous stationary data
+with an arbitrary bath Hamiltonian.\lean{hubbardStationary}
+In particular it holds for Gibbs states, since their density
+matrices commute with $H$.\lean{hubbardGibbs}
+
+\topic{Comparing with the fitted cloud}
+By Eq.~\eqref{boseheat} the ideal saturation density tends
+to zero on cooling.\lean{critical_cooling} We choose an inverse
+temperature $\beta_*$ large enough that $\rho_c(\beta_*)$
+is below the right side of Eq.~\eqref{boselower}. At any
+colder temperature the ideal inverse gap is bounded above
+by the gap at $\beta_*$ for this minimum depletion, and the
+latter tends to zero with increasing volume. Since
+$|z|\le\sqrt\rho<1$, the fitted source vanishes as
+well.\lean{hubbardSource}
+The bound is uniform in the local cutoff. It also applies
+to limits of the local data under the stated convergence
+conditions at interior filling.\lean{cutoff_first}
+
+\worked{The meaning of sufficiently cold}
+Set $U=1$ and $\rho=1/2$. Decide whether we would use Eq.~\eqref{boselower}
+to estimate a transition temperature.
+\answer The smaller quantity before squaring is
+$1/133120$, so the guaranteed depletion is only about
+$5.6\,10^{-11}$. This proves that a cold regime exists
+but gives a very poor estimate of its extent. At intermediate
+temperature we would need to compare the actual depletion
+in the ordered state with $\rho_c(\beta)$, and the local bound
+does not decide that comparison. It also does not prove
+that an ordered state exists.
+
+\leaf{bosecell}{A larger box or a finer mesh}
+Throughout the cubic calculation we added sites at fixed
+lattice spacing. A continuum limit on a fixed periodic
+cell is a different experiment, since as we make the mesh finer,
+the high-energy end of the band extends without bound.
+Two examples indicate which conclusions need another proof.
+
+\topic{A prescribed thermal density}
+On a ring of circumference one the continuum ideal inverse
+at positive temperature admits a precise formulation.
+A depletion with one square-integrable weak derivative
+and a strictly positive minimum determines a unique real
+periodic potential in $H^{-1}$ with positive one-particle
+spectrum.\lean{boseRingRange} Here $H^{-1}$ means that the
+potential may act on a test function in $H^1$ by duality.
+Point values of a continuous periodic $H^1$ representative
+make sense in one dimension.
+
+For periodic boxes through dimension three there is also
+a local result around a positive constant depletion $d_*$.
+If the change in depletion is sufficiently small in $H^2$,
+there is a unique nearby scalar potential in an $L^2$
+neighborhood of the constant solution. For any amplitude
+$\Phi\in H^1$ the fitted source is the weak expression
+\lean{local_griffin}
+\[
+                         \eta=(-c\nabla^2+v)\Phi,\qquad c>0 .
+\]
+This theorem controls a neighborhood of a constant profile.
+However, the finite-lattice proof for arbitrary positive lists of
+numbers does not by itself give a global continuum inverse.
+
+\topic{Counting particles and counting energy}
+At zero temperature we take energies $E_p=g+c|2\pi p|^2$ on
+a periodic cell, with $p\in\mathbb Z^D$ and $g,c>0$,
+and let the pair strength be a constant $0<\delta<g$. At high
+momentum Eq.~\eqref{boseuniformf} with $x=E_p/\delta$
+gives a depletion asymptotic to $\delta^2/(4E_p^2)$.
+The particle sum therefore has a tail like
+$\sum_{p\ne0}|p|^{-4}$. The free Hamiltonian multiplies
+each term by $E_p$ and leaves a tail like
+$\sum_{p\ne0}|p|^{-2}$.
+
+The first sum converges for $D<4$, the second only for
+$D<2$.\lean{contact_thresholds} In two and three dimensions
+the joint vacuum is normalizable and has finite depletion,
+yet its free kinetic energy is infinite. In the unrenormalized
+model the ground energies with a momentum cutoff tend to
+minus infinity.\lean{contact_collapse} Taking the pair
+strength to be $\delta g/E_p$ instead makes both energy
+sums converge through dimension three.\lean{decaying_ground}
+
+\worked{Where we lose control}
+In three dimensions an ideal Bose gas can accommodate only
+a finite density in the excited modes at a fixed positive
+temperature and zero gap. We just found a squeezed gas of
+finite density and infinite kinetic energy. Identify the modes
+that we would need to resolve better in each calculation.
+\answer In the large cube we need to distinguish the zero
+mode from its neighbors. The occupation at small nonzero
+wave number $k$ goes as $1/(\beta k^2)$, in lattice units,
+and a spherical shell has volume $4\pi k^2\,\dd k$. The first
+few shells therefore contribute a finite amount, tending
+to zero with their combined thickness, and we have to count
+the single zero mode separately.
+
+In the fixed cell we need to keep track of the last shells
+we add. At large wave number $k$ the kinetic energy per
+mode falls as $1/k^2$, and multiplying by the shell volume
+again leaves a constant times $\dd k$. This time, however, we
+integrate all the way to infinity. The same cancellation
+of two powers of $k$ gives opposite answers at the two
+ends of the spectrum.
+
+\topic{A check before changing the reference}
+For a finite lattice with fixed hopping we can collect
+the tests on $d_i=n_i-|\Phi_i|^2$, where we vary the scalar
+potential and the linear source in every row.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Reference & Range at every site\\
+\midrule
+Thermal, no pair term, $h>0$ & $d_i>0$\\
+Ground state, no pair term, $h>0$ & $d_i=0$\\
+Ground state, real hopping, $\Delta=-I$, $h>I$ & $d_i>0$\\
+Ground state, arbitrary symmetric pair field & $d_i\ge0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let us try $d_1=0$ and $d_2=1$ on a dimer with real nonzero
+hopping. Only the last row works, since even allowing both
+onsite pair strengths to vary fails by the cancellation
+test on site~1. The successful construction uses a pair
+field across the bond.
+
+We can now return to the comparison with superconductivity.
+In each theory a second density carries a phase. For
+fermions we examined the projector condition and the
+entries left free by the measurements, while for bosons we had
+to decide whether the reference could squeeze its vacuum
+and whether that vacuum had finite energy. There is one
+particularly direct way to compare the two problems, namely to
+restrict each fermion site to the empty and doubly occupied
+states. We will see exactly which kind of boson is left.

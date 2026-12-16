@@ -1,0 +1,741 @@
+\parttitle{5}{Convexity for physicists}{Convexity for physicists}
+We measure the number of particles on the first three sites of
+the system of Chapter~4 and find one particle. We repeat the
+experiment a hundred times and always obtain the same result.
+We would like to deduce the potential applied to these sites from
+this result, and to know whether the
+answer would be different if we found one particle half the time and
+two particles the other half.
+
+We keep the three fermions, the interaction of
+Eq.~\eqref{groupH} and the zero hopping. We set the potential
+on group $B$ to zero and apply a potential $v$ to each site
+of group $A$, and prepare a ground state at this potential. As
+usual we suppose that we know the probabilities exactly, so the
+hundred measurements simply illustrate the question.
+
+Let $k$ be the number of particles in $A$, so that there are $3-k$
+in $B$. Each pair in the same group costs one unit, so the
+internal energy is $\binom{k}{2}+\binom{3-k}{2}$, while the external
+potential contributes $vk$. We obtain
+\begin{equation}\label{fourprices}
+\begin{array}{c|rrrr}
+ k&0&1&2&3\\ \hline
+ \text{Internal energy}&3&1&1&3\\
+ \text{Total energy}&3&1+v&1+2v&3+3v .
+\end{array}
+\end{equation}
+At $v=1$ the second column has the lowest energy. We can lower $v$ all the way
+to zero before the third column reaches the same energy, and we can raise it
+to two before the first column does. Thus the observation
+of one particle in every preparation is compatible with every
+$v$ in $[0,2]$.
+
+To observe both one and two, the corresponding columns must
+have the same energy, which requires $1+v=1+2v$, so $v=0$.
+In this example a density with fluctuations determines the
+potential uniquely, while the density without fluctuations does not.
+
+\leaf{tilt}{A ruler and a sheet of paper}
+We can solve both problems using Fig.~\ref{groupbound}.
+Write $m=\av{\hat M}$ for the mean population and $u$ for
+the mean internal energy. Mixing two preparations gives
+\[
+ (m,u)=(1-\lambda)(m_1,u_1)+\lambda(m_2,u_2),
+ \qquad 0\leq\lambda\leq1 .
+\]
+As we vary $\lambda$ we draw the segment between the two
+points. A set containing the whole segment between any two
+of its points is called \emph{convex}. If we start with the four
+dots in Fig.~\ref{groupbound} and take all mixtures, we obtain
+the shaded trapezoid, the \emph{convex hull} of the four dots.
+
+\topic{A vertical cut}
+Let us hold the ruler vertical at $m=1/2$ and look for the point on this line
+with the least energy. We can mix the first two columns of
+Eq.~\eqref{fourprices} in equal proportions, giving $u=2$.
+To see that we cannot do better, note that $u\geq3-2m$
+at each of the four dots. Multiplying these four inequalities
+by the probabilities of the four outcomes and adding gives the
+same inequality for the mean, which at $m=1/2$ reads $u\geq2$.
+
+We have used the line through the first two dots to bound
+the energy of \emph{every} mixture. Repeating the argument
+with the other two lines gives the constrained minimum\lean{population_floor}
+\begin{equation}\label{populationF}
+ F(m)=\max\{3-2m,1,2m-3\},\qquad 0\leq m\leq3.
+\end{equation}
+On each of the three intervals between consecutive integers
+we attain the bound by mixing those two integers. For instance,
+at $m=1.7$ we take the second column with probability $0.3$ and
+the third with probability $0.7$.
+
+\topic{An inclined ruler}
+Now we fix $v$ and ask for the ground energy $E(v)$. The points
+of total energy $e$ lie on a straight line,
+\[
+ u=e-vm .
+\]
+The line has slope $-v$ and intercept $e$ on the vertical axis.
+We start with the line well below the trapezoid and raise it without
+changing its inclination. At the first contact we have found
+the smallest attainable $e$, and we read $E(v)$ on the vertical axis
+and the minimizing populations on the horizontal axis.
+
+\fig{ruler}{On the left the red line has slope $-1$, first
+touches the allowed set at $(1,1)$ and cuts the vertical axis at
+$E(1)=2$. On the right every point of the staircase is a
+ground-state pair $(v,m)$. The vertical segments include all
+the mixtures at a crossing.}
+
+In algebraic terms the answer is
+\begin{equation}\label{tiltE}
+ E(v)=\min_m\{F(m)+vm\}=\min\{3,1+v,1+2v,3+3v\}.
+\end{equation}
+The three successive slopes of $F(m)+vm$ are $v-2$, $v$ and
+$v+2$. We move to the right as long as the energy decreases,
+and if a slope vanishes we can stop anywhere on the corresponding
+interval. The complete answer is\lean{tilt_contacts}
+\[
+\begin{array}{c|ccccccc}
+ v & v<-2 & -2 & -2<v<0 & 0 & 0<v<2 & 2 & v>2\\ \hline
+ m & 3 &[2,3]&2&[1,2]&1&[0,1]&0 .
+\end{array}
+\]
+A vertical line in the right panel of Fig.~\ref{ruler}
+solves the forward problem, while a horizontal line
+solves the inverse problem. In particular we now see that the
+\emph{mean} $m=1$ alone suffices to obtain the interval
+$[0,2]$ in our opening question.
+
+\worked{The two slopes at a crossing}
+Estimate the derivative of $E(v)$ at zero by making a small
+change of bias, first positive and then negative, and compare with
+a symmetric difference.
+\answer For $0<h<2$ we have $E(h)=1+h$ and $E(-h)=1-2h$, so
+the right derivative is one and the left derivative is two.
+The symmetric difference gives $3/2$, which is an
+allowed population, although there is no reason for the
+experiment to select precisely this mixture.
+
+\leaf{ellipse}{The same construction with hopping}
+Let us return to the single electron of Chapter~1, with our
+convention $x=(n_L-n_R)/2$, so that the contribution of the
+potential is $vx$. We now allow a complex wavefunction, which
+apart from an overall phase we can write as
+\[
+ \ket\psi=\sqrt{\tfrac12+x}\ket L+
+        \ee^{\ii\phi}\sqrt{\tfrac12-x}\ket R.
+\]
+At fixed $x$, varying the relative phase gives a range of
+kinetic energies,
+\[
+ u=-t\sqrt{1-4x^2}\cos\phi .
+\]
+Thus for $t>0$ the attainable pairs fill an ellipse,\lean{dimer_ellipse}
+\begin{equation}\label{ellipsepair}
+ 4x^2+(u/t)^2\leq1 .
+\end{equation}
+Every point, including the centre, has a pure preparation.
+If we insist on real amplitudes only the boundary remains, while
+mixing the two real states at the same $x$ fills the vertical
+segment between them. The lower boundary is the same in all
+three calculations, namely $F_t$ of Eq.~\eqref{oneF}.
+
+\fig{tangent}{Two ways of reading the same experiment. The
+red line on the left has slope $-v$ and cuts the vertical axis
+at $E_-(v)$. On the right the tangent to the energy has slope
+$x$ and intercept $F_t(x)$. The dots correspond to a left-site
+occupation of $4/5$, and we set $t=1$.}
+
+\worked{Recovering the first experiment of the book}
+With $t=1$, find the point of contact for $n_L=4/5$ and write
+the equation of the ruler in each panel of Fig.~\ref{tangent}.
+\answer We have $x=3/10$, $u=-4/5$ and
+$F_t'(x)=3/2$, so the potential is $v=-3/2$. On the left we
+draw $u=-5/4+3x/2$, and on the right, using $w$ for the running
+potential, we draw $e=-4/5+3w/10$. The first line lies below
+the ellipse, while the second lies above the ground energy, since
+we can use this same wavefunction as a trial state at any $w$.
+
+\topic{A point without a finite potential}
+At $x=1/2$ the vertical cut gives just one point, where the electron
+is entirely on the left. This state cannot be a ground state, since hopping
+takes $\ket L$ to a vector with a nonzero component on the
+right, and no diagonal potential can cancel this component.
+
+In the drawing the only tangent at this point is vertical,
+while the slopes of our rulers are finite. Nevertheless we can
+come arbitrarily close. We set $v=-V$ with $V>0$, and at the
+prescribed density the height of the ruler is
+\[
+ E_-(-V)+V/2
+ =-\frac{2t^2}{\sqrt{V^2+4t^2}+V}
+ \longrightarrow 0=F_t(1/2).
+\]
+We can therefore recover the value of the functional even when there
+is no maximizing potential, which is the reason for using a
+supremum in the inverse formula below.
+\leaf{expectations}{The measurements that we can prescribe}
+So far we have used the number of electrons in a group and the
+charge imbalance between two dots. We could equally well couple
+a magnetic field to a spin or vary the hopping across a bond.
+We would like to do the geometry once for all these
+problems~\citetext{scopepaper}.
+
+Consider a finite Hilbert space of dimension $d\geq1$, a
+fixed Hamiltonian $H_0$ and $p$ Hermitian matrices $B_i$.
+The Hamiltonians available in the experiment have the form
+\begin{equation}\label{fieldsH}
+ H(v)=H_0+\sum_{i=1}^p v_i B_i,\qquad v\in\mathbb R^p .
+\end{equation}
+For a density matrix $\Gamma$ we record
+\[
+ \rho_i=\operatorname{Tr}(\Gamma B_i),\qquad
+ u=\operatorname{Tr}(\Gamma H_0),\qquad
+ \operatorname{Tr}(\Gamma H(v))=u+v\cdot\rho .
+\]
+Here and in the following $\Gamma$ is positive semidefinite
+and has trace one, and we use the word \emph{density} for the whole
+list $\rho$ of expectation values. We may have to prepare
+several copies of the system, measuring one observable on
+each copy, since nothing requires the $B_i$ to commute.
+
+\topic{A first check on the fields}
+For $N$ electrons on a lattice we take $B_i=\hat n_i$. On the
+$N$-particle space we have $\sum_i B_i=NI$, and it follows that
+every density lies in the plane $\sum_i\rho_i=N$. A uniform
+field shifts the energy of every state by the same amount, so
+counting its strength as an unknown in the inverse problem
+would leave one more unknown than we could possibly determine.
+
+There is a way of finding all such relations, even for
+observables that have no simple interpretation as charges.
+We form the matrix $A=\sum_i a_iB_i$, and then\lean{constant_pairing_iff}
+\begin{equation}\label{affinegauge}
+ a\cdot\rho=c\ \text{for every state}
+ \quad\Longleftrightarrow\quad A=cI .
+\end{equation}
+One direction follows by taking the expectation value of $cI$.
+For the converse, we prepare each normalized eigenvector of $A$
+in turn, and its eigenvalue has to be $c$. Since $A$ is Hermitian,
+these eigenvectors span the space.
+
+To find the redundant fields in practice, we subtract
+$(\operatorname{Tr} B_i/d)I$ from each $B_i$ and find the linear
+dependencies of the resulting matrices over the reals. Each
+dependency supplies a vector $a$ in Eq.~\eqref{affinegauge},
+including the case $A=0$. Along this direction
+$E(v+a)=E(v)+c$,\lean{energy_shift} and the ground states are
+unchanged. We can keep one representative from each class
+of fields differing by such a vector.
+
+\worked{Three knobs on the dimer}
+Suppose we can vary the left and right site energies and also
+apply a bias multiplying $\opD$. Find the number of independent fields
+for a single electron.
+\answer The triple $(a,b,c)$ gives diagonal entries $a+c/2$
+and $b-c/2$, which are equal whenever $a-b+c=0$. Two independent
+redundancies are $(1,1,0)$ and $(-1,1,2)$, where the first shifts the
+energy and the second leaves the Hamiltonian exactly unchanged.
+Only the difference of the two diagonal entries matters.
+
+This check concerns all states. However, a perturbation which changes
+some states can still leave one particular ground state
+unchanged, as we saw on the triangle in Chapter~1, and this
+is a separate obstacle to the inverse problem.
+
+\topic{Pure states and mixtures}
+Denote the densities of normalized vectors by $\mathcal B_p$
+and those of all density matrices by $\mathcal B_e$. Both
+sets are compact. The first is the continuous image of
+the unit sphere. For the second we observe that the eigenvalues
+of $\Gamma$ lie between zero and one and the defining
+conditions are closed, so the set of density matrices is
+closed and bounded in finite dimension, and its image under the
+expectation map is compact as well.\lean{isCompact_Be}
+
+The spectral decomposition gives\lean{exists_decomp}
+\[
+ \Gamma=\sum_\alpha w_\alpha\ket{\psi_\alpha}\bra{\psi_\alpha},
+ \qquad w_\alpha\geq0,\qquad\sum_\alpha w_\alpha=1.
+\]
+Every expectation is the corresponding weighted average.
+Conversely any finite list of normalized vectors and
+probabilities defines a density matrix by this formula, even
+if the vectors are not orthogonal. We conclude that\lean{Be_eq_convexHull_Bp}
+\begin{equation}\label{rangehull}
+ \mathcal B_e=\operatorname{conv}\mathcal B_p .
+\end{equation}
+Exactly the same argument applies if we add $H_0$ to the list
+of observables, and we then get the convex hull of all attainable
+pure-state pairs $(\rho,u)$. It is this second set that we
+were drawing in the first two figures.
+
+\topic{Commuting observations}
+Suppose the $B_i$ have a common orthonormal eigenbasis
+$\ket k$, and write $\lambda_k$ for the list of their eigenvalues
+on $\ket k$. The vector $\sum_k c_k\ket k$ gives density
+$\sum_k|c_k|^2\lambda_k$, where we can choose the moduli squared to
+be \emph{any} probability distribution. Thus\lean{Bp_eq_Be_of_abelian}
+\[
+ \mathcal B_p=\mathcal B_e=\operatorname{conv}\{\lambda_k\}.
+\]
+This explains why the trapezoid of Fig.~\ref{groupbound} was
+already filled by pure states. Both the population operator
+and the internal Hamiltonian were diagonal in the occupation
+basis, so a coherent superposition of configurations with the
+appropriate weights gives exactly the desired point.
+
+Now let us restore hopping. The site occupations continue to commute
+with each other, but in general they no longer commute with $H_0$.
+We can still reproduce the density of every ensemble by a pure
+state, but whether we can reproduce its energy at the same time
+requires a new argument.
+
+\leaf{twospinaxes}{Two spin components and a third}
+Let us choose $B_1=X$ and $B_2=Z$ for a spin one-half, measuring
+spin in units of $\hbar/2$. In the basis of eigenvectors of $Z$
+the Pauli matrices are
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+If we obtain zero for both mean values, the spin need not be in a
+mixed state. Certainly $\Gamma=I/2$ gives these results,
+but the vector $(1,\ii)/\sqrt2$ also gives zero for
+both. Measuring $Y$ resolves the ambiguity between these
+two preparations, since the mixture gives zero and the vector
+gives one.
+
+For a normalized spinor $(a,b)$ we find
+\[
+ r_x=2\operatorname{Re}(\bar a b),\qquad
+ r_y=2\operatorname{Im}(\bar a b),\qquad
+ r_z=|a|^2-|b|^2 .
+\]
+Adding the squares gives $(|a|^2+|b|^2)^2=1$. Conversely
+at any point on the unit sphere with $r_z>-1$ we take
+$a=\sqrt{(1+r_z)/2}$ and $b=(r_x+\ii r_y)/(2a)$, and
+at the south pole we take $(0,1)$. Thus for three components
+the pure range is the Bloch sphere.\lean{blochScope_Bp}
+Mixing two antipodal points in arbitrary proportions fills
+a diameter, and all such mixtures fill the closed ball, which is
+therefore the ensemble range.\lean{blochScope_Be}
+
+With only $X$ and $Z$ measured, any point in the disk
+$r_x^2+r_z^2\leq1$ admits the pure completion
+$r_y=\sqrt{1-r_x^2-r_z^2}$. The projection of the sphere
+and the projection of the ball coincide.\lean{pauli_disk}
+Noncommuting observables can therefore have the same pure
+and ensemble ranges. In fact, Fig.~\ref{tangent} already
+illustrates this result, since if we identify the two sites with the
+two spin states and put $x=r_z/2$ and $u=-t r_x$, we recover
+the ellipse of Eq.~\eqref{ellipsepair}.
+
+\worked{The information from one more measurement}
+We know $r_x=0$ and $r_z=3/5$. Find the possible values
+of $r_y$.
+\answer A pure spinor requires $r_y=\pm4/5$, while mixtures give
+the whole interval $[-4/5,4/5]$. An experimental value
+$r_y=0$ would therefore exclude a pure state of this spin, although the spin
+could of course belong to a larger system in a pure state,
+as we saw in the partial trace of Chapter~3.
+\leaf{loweredge}{The information contained in the ground energy}
+We can now ask precisely which part of the attainable set
+is determined by a knowledge of $E(v)$ for all fields.
+At fixed $\rho$ the field energy $v\cdot\rho$ is constant, so
+only the lowest internal energy can matter. Let us distinguish
+the two possible searches~\citetext{levy},~\citetext{lieb},
+\begin{align}
+ F_p(\rho)&=\min_{\psi\mapsto\rho}\bra\psi H_0\ket\psi ,
+ \label{puresearch}\\
+ F_e(\rho)&=\min_{\Gamma\mapsto\rho}\operatorname{Tr}(\Gamma H_0).
+ \label{mixedsearch}
+\end{align}
+The arrow means that every prescribed expectation value has
+to agree. For a feasible pure density the first minimum is
+attained on a closed subset of the unit sphere.\lean{Fp_attained}
+For the second search the prescribed expectation values cut
+out a closed subset of the compact set of density matrices.
+Here too the minimum is attained at every feasible density.\lean{Fe_attained} If a search has no admissible
+states we assign it the value $+\infty$, so that such a density can
+never be selected by a minimization at finite field.
+
+\topic{How mixing affects the minimum}
+Every pure state is available in the second search, so
+$F_e\leq F_p$.\lean{Fe_le_Fp} If we take two minimizing density
+matrices at $\rho$ and $\sigma$, their mixture is a trial
+state at the intermediate density, and we get\lean{convexOn_Fe}
+\begin{equation}\label{mixconvex}
+ F_e((1-\lambda)\rho+\lambda\sigma)
+ \leq (1-\lambda)F_e(\rho)+\lambda F_e(\sigma).
+\end{equation}
+This inequality for $0\leq\lambda\leq1$ is the definition of
+a convex function, whose graph lies below every chord between
+two of its points. Equality along the middle segment of
+Fig.~\ref{ruler} tells us that mixing the two endpoints
+already gives a minimizing state at every intermediate density.
+
+There is a useful converse. Suppose we have found a convex
+function $G$ on $\mathcal B_e$ which bounds $F_p$ from below
+on $\mathcal B_p$. If we decompose a minimizing $\Gamma$ at $\rho$
+into pure states of densities $\rho_\alpha$ and energies
+$u_\alpha$, repeated use of the chord inequality gives
+\[
+ G(\rho)\leq\sum_\alpha w_\alpha G(\rho_\alpha)
+ \leq\sum_\alpha w_\alpha F_p(\rho_\alpha)
+ \leq\sum_\alpha w_\alpha u_\alpha=F_e(\rho).
+\]
+Thus $F_e$ is the greatest convex lower bound of $F_p$ on
+the ensemble domain,\lean{le_Fe_of_convexOn} and we call it the
+\emph{convex envelope}. To construct it graphically we may
+discard all pure-state energies above $F_p$ at each density
+before taking mixtures.
+
+\topic{Two searches, one ground energy}
+A ground vector of $H(v)$ must also
+minimize $H_0$ at its density, since lowering the internal energy at unchanged
+density would lower the total energy. Conversely every
+constrained minimizer is a trial state for the original
+Hamiltonian. This gives\lean{E_eq_iInf_Fp}
+\[
+ E(v)=\min_\rho\{F_p(\rho)+v\cdot\rho\}.
+\]
+An ensemble can only average the energies of its members, so
+it cannot lower the ground energy. Hence also\lean{E_eq_iInf_Fe}
+\begin{equation}\label{forwardvari}
+ E(v)=\min_\rho\{F_e(\rho)+v\cdot\rho\}.
+\end{equation}
+We have two candidates for the function that determines the
+energy at every field. If they differ, we have to ask which of them,
+if any, we can recover by reversing the calculation.
+
+\leaf{support}{Recovering the functional from the energy}
+For every field the last equation gives a lower bound,
+\begin{equation}\label{belowFe}
+ E(v)-v\cdot\rho\leq F_e(\rho).
+\end{equation}
+For a single variable these are precisely the inclined rulers
+we have been using. Among all these lower estimates we take the
+best one, and for every $\rho\in\mathcal B_e$ we have\lean{Fe_eq_iSup}
+\begin{equation}\label{reversevari}
+ \boxed{F_e(\rho)=\sup_v\{E(v)-v\cdot\rho\}.}
+\end{equation}
+Equations~\eqref{forwardvari} and~\eqref{reversevari} are
+the Legendre--Fenchel relations in the sign convention of
+density functional theory~\citetext{lieb},~\citetext{variations}.
+
+\topic{Why the rulers can come arbitrarily close}
+Let us prove Eq.~\eqref{reversevari}. We need just one fact
+about a closed convex set in finite dimensions, namely that if a point
+lies outside the set, we can pass a plane strictly between
+the point and the set. To construct it, we find the point
+$Q$ of the set nearest to the outside point $P$, since for a compact
+set the distance has a minimum. For any other point $R$ of
+the set, the segment $Q+s(R-Q)$, $0\leq s\leq1$, belongs to
+the set, and we cannot decrease the squared distance to $P$ by
+starting along this segment. Differentiating at $s=0$ gives
+\[
+ (Q-P)\cdot(R-Q)\geq0 .
+\]
+Thus the plane through the midpoint of $PQ$ perpendicular to
+$Q-P$ separates $P$ from the entire set. For a closed unbounded
+set the same proof works after restricting the search for $Q$
+to a large closed ball containing a point of the set.
+
+\fig{separation}{On the left, $Q$ is the nearest allowed point
+to $P$. The entire set lies on the same side of the dashed
+tangent as $R$, and the red line bisects $PQ$. On the right, $P$
+has been placed directly below the prescribed point on the
+graph. In general the nearest point $Q$ has a different density.}
+
+We apply this construction to the compact convex set of all
+ensemble pairs $(\sigma,u)$ and choose the outside point
+$P=(\rho,F_e(\rho)-\epsilon)$ with $\epsilon>0$. We obtain
+coefficients $a,b$ such that for every attainable pair
+\[
+ a\cdot\rho+b(F_e(\rho)-\epsilon)<a\cdot\sigma+bu .
+\]
+The important step is to try the pair $(\rho,F_e(\rho))$
+on the right, which has exactly the same density, and we learn
+that $b>0$. Dividing by $b$, setting $v=a/b$ and minimizing the
+right side over all pairs gives\lean{exists_lt_E_sub}
+\[
+ F_e(\rho)-\epsilon<E(v)-v\cdot\rho\leq F_e(\rho).
+\]
+The strict inequality persists after minimization because the
+minimum is attained. Since $\epsilon$ was arbitrary, we have
+proved Eq.~\eqref{reversevari}. Note that the field we constructed can
+depend on $\epsilon$, as for the localized electron on the
+dimer.
+
+\worked{The slope of the separating line}
+In the right panel of Fig.~\ref{separation} use the dimer with
+$t=1$ and choose $z=2x$ as the density, so that the ellipse becomes
+the unit disk in the $(z,u)$ plane. Place $P$ at $(1,-\epsilon)$
+and find $Q$ and the slope of the red line.
+\answer The nearest point lies on the radius through $P$,
+so $Q=(1,-\epsilon)/\sqrt{1+\epsilon^2}$. The radius has
+slope $-\epsilon$ and its perpendicular has slope $1/\epsilon$,
+so the corresponding field multiplying $z$ is $-1/\epsilon$.
+Since the laboratory bias multiplies $x=z/2$, we need
+$v=-2/\epsilon$. As $P$ approaches the disk the separating
+line becomes vertical. We have recovered the infinite bias of
+the localized electron by elementary geometry.
+
+\topic{Contact of the ruler}
+Suppose equality holds in Eq.~\eqref{belowFe}. A minimizing
+density matrix in Eq.~\eqref{mixedsearch} then has total
+energy $E(v)$, so we have actually prepared $\rho$ as the density
+of a ground-state ensemble.\lean{exists_isEnsGS_of_isMax}
+Conversely any ensemble ground state gives equality at its
+density, so a field producing the prescribed density exists
+precisely when we can replace the supremum by a maximum.
+
+To describe the contact without referring to $E$ at all,
+we subtract the equality at $\rho$ from the bound at $\sigma$,
+which gives
+\begin{equation}\label{supportineq}
+ F_e(\sigma)\geq F_e(\rho)-v\cdot(\sigma-\rho)
+ \qquad\text{for every }\sigma\in\mathcal B_e .
+\end{equation}
+Conversely, adding $v\cdot\sigma$ and minimizing proves the
+equality at $\rho$. A vector $g$ for which the plane of slope
+$g$ through the graph lies below it everywhere is called a
+\emph{subgradient}, and the set of these vectors is the
+\emph{subdifferential} $\partial F_e(\rho)$. With our plus
+sign in the Hamiltonian the representing fields satisfy
+\[
+                    -v\in\partial F_e(\rho).
+\]
+For the corner at $m=1$ the left and right slopes are $-2$
+and zero, and every slope between them supports the graph. The
+minus sign then recovers our interval $0\leq v\leq2$.
+
+\topic{The relevant interior}
+In the relative interior of $\mathcal B_e$ a supporting field
+always exists.\lean{ensemble_vrep} The word \emph{relative}
+is essential, since at fixed particle number the density has no
+interior in the space of all site occupations. We must first
+restrict to the affine space determined by
+Eq.~\eqref{affinegauge}. A point of the relative interior
+has a small ball about it within this space that consists
+entirely of allowed densities.
+
+To see why this helps, we take the fields constructed above for
+$\epsilon$ tending to zero and remove the redundant components
+so that the fields lie in the space of density differences.
+For a nonzero remaining field we try the density
+$\sigma=\rho-\delta v/\|v\|$, with $\delta>0$ small enough
+that the ball of this radius is allowed. Then
+\[
+ \delta\|v\| < F_e(\sigma)-F_e(\rho)+\epsilon
+ \leq E_{\max}(H_0)-E_{\min}(H_0)+\epsilon .
+\]
+Our fields therefore stay bounded. A subsequence converges, and taking
+the limit in the inequalities for every trial density gives
+Eq.~\eqref{supportineq}. This proof also shows exactly what
+fails at the edge, where we may no longer be able to take the step
+of length $\delta$ in the required direction. The endpoints
+of Fig.~\ref{ruler} do have finite supporting fields, while those
+of the dimer with hopping do not.
+\topic{Looking from the energy side}
+For any trial state the energy varies linearly with the field,
+apart from a constant, and taking the minimum of these straight
+lines gives a concave function. In fact, for each state its
+energy at $(1-\lambda)v+\lambda w$ is the weighted mean of
+its energies at $v$ and $w$, and replacing each by the respective
+ground energy can only decrease this mean. Minimizing over
+states therefore gives
+\[
+ E((1-\lambda)v+\lambda w)\geq(1-\lambda)E(v)+\lambda E(w).
+\]
+The sense of the chord inequality has reversed.
+
+Keeping a ground state at $v$ as a trial state at $w$ gives
+the upper supporting plane
+\[
+ E(w)\leq E(v)+(w-v)\cdot\rho .
+\]
+This says exactly that $v$ maximizes $E(w)-w\cdot\rho$.
+Consequently every slope of an upper supporting plane is
+itself a ground-state ensemble density, and in the terminology of
+convex analysis the densities form the \emph{superdifferential}
+of $E$ at $v$. When $E$ is differentiable its gradient gives
+the unique density, even if several states give that density.
+
+\worked{The direction of charge transfer}
+Determine whether the ground-state occupation of the left dot can increase
+if we raise its potential, allowing a degeneracy at either end of the
+experiment.
+\answer We write the last inequality once with density $\rho_v$
+and once with $v$ and $w$ interchanged and density $\rho_w$.
+Addition gives
+\[
+ (w-v)\cdot(\rho_w-\rho_v)\leq0 .
+\]
+If the only positive change is on the left dot and all other
+potentials are fixed, its occupation can only decrease or stay
+the same, and the statement holds for any choice of minimizing
+ensemble at either end.
+
+\leaf{twospinsearch}{When a mixture lowers the energy}
+For a single spin the centre of the Bloch ball has no pure
+representative if we prescribe all three components, and we might
+then expect that the only role of ensembles is to supply
+missing densities. However, let us examine a case where a pure state
+has exactly the required density and we can nevertheless lower
+its energy by mixing.
+
+We use the two spins of Wang and collaborators~\citetext{scopepaper}.
+Take
+\begin{equation}\label{xyham}
+ H_0=X_1X_2+Y_1Y_2,\qquad
+ \rho=(\av{X_1},\av{Y_1},\av{Z_1},\av{Z_2}).
+\end{equation}
+We prescribe $\rho_*=(0,0,1/2,0)$, so that the first spin points
+on average along the positive $z$ axis, with half the full
+polarization, while on the second spin we measure only the $z$
+component. The density lies in the interior of the ensemble
+range.\lean{qq_mem_interior} To see this, we prepare the first
+spin anywhere in the Bloch ball and independently choose the
+second spin with any mean $z$ component between $-1$ and one,
+and the product density matrix realizes both choices.
+
+In the basis $\uparrow\uparrow,\uparrow\downarrow,
+\downarrow\uparrow,\downarrow\downarrow$ write the wavefunction
+as $(a,b,c,d)$. The two terms in $H_0$ cancel on the parallel
+spins, while on the antiparallel spins they add, so
+\[
+ H_0=\begin{pmatrix}
+ 0&0&0&0\\0&0&2&0\\0&2&0&0\\0&0&0&0
+ \end{pmatrix},\qquad
+ u=4\operatorname{Re}(\bar b c).
+\]
+We gain energy by making $b$ and $c$ large and opposite in
+phase, and we now look at what prevents us from doing so.
+
+\topic{One wavefunction}
+We set $A=|a|^2$, $B=|b|^2$, $C=|c|^2$ and $D=|d|^2$. The
+probabilities of finding the first and second spins up are
+$3/4$ and $1/2$, respectively. Consequently
+\[
+ A+B=3/4,\qquad A+C=1/2,\qquad A+B+C+D=1 .
+\]
+The two transverse measurements together require
+$\bar a c+\bar b d=0$, and taking the squared moduli gives
+$AC=BD$. Eliminating three unknowns, we obtain
+\[
+ A(1/2-A)=(3/4-A)(A-1/4).
+\]
+The quadratic terms cancel, leaving $A=3/8$. Thus
+$(A,B,C,D)=(3,3,1,1)/8$, and the energy is bounded below by
+$-4\sqrt{BC}=-\sqrt3/2$. The normalized vector
+$(\sqrt3,-\sqrt3,1,1)/\sqrt8$ satisfies the transverse
+condition and attains the bound, so we have found\lean{qq_Fp}
+\[
+ F_p(\rho_*)=-\sqrt3/2 .
+\]
+
+\topic{Two preparations}
+This time choose the two normalized states
+\[
+ \ket P=\ket{\uparrow\uparrow},\qquad
+ \ket Q=-\sqrt{\tfrac23}\ket{\uparrow\downarrow}
+               +\frac1{\sqrt3}\ket{\downarrow\uparrow}.
+\]
+Each gives zero for both transverse measurements, so we can
+keep just two columns for the spin measurements,
+\[
+\begin{array}{c|rrr}
+  &\av{Z_1}&\av{Z_2}& u\\ \hline
+ P&1&1&0\\
+ Q&1/3&-1/3&-4\sqrt2/3\\
+ \tfrac14 P,\ \tfrac34 Q&1/2&0&-\sqrt2
+\end{array}
+\]
+The last row refers to a random choice of preparation and
+gives $F_e(\rho_*)\leq-\sqrt2$,\lean{qq_Fe_le} which is
+already strictly below the best pure energy.
+
+\worked{A superposition of the two states}
+Try $\ket P/2+\ee^{\ii\phi}\sqrt3\,\ket Q/2$ and determine whether we can choose
+$\phi$ so that all four measurements agree with the mixture.
+\answer The longitudinal measurements and the energy agree
+for every $\phi$. However, $\bar a c+\bar b d=\ee^{\ii\phi}/4$, and
+changing the phase only rotates the transverse polarization, whose
+length remains $1/2$, whereas the prescribed length is zero.
+The mixture eliminates precisely this interference term.
+
+\topic{Finding a field that proves optimality}
+A third preparation might lower the energy further. We can
+exclude this possibility by making $P$ and $Q$ ground states of
+the same Hamiltonian, which is the construction with the ruler,
+now in a space of four densities.
+
+We turn on fields $v_1 Z_1+v_2 Z_2$. The state $P$ has energy
+$v_1+v_2$, while on the antiparallel pair the matrix is
+\[
+ \begin{pmatrix}\delta&2\\2&-\delta\end{pmatrix},
+ \qquad\delta=v_1-v_2 .
+\]
+The vector of the two nonzero amplitudes of $Q$ is proportional
+to $(-\sqrt2,1)$, and the two rows give the same eigenvalue if
+$\delta-\sqrt2=-2\sqrt2-\delta$. Thus $\delta=-\sqrt2/2$
+and the common energy must be $-3\sqrt2/2$. Solving for the
+fields we obtain
+\[
+ v_*=(0,0,-\sqrt2,-\sqrt2/2).
+\]
+However, we still have to check that no state lies below these two
+eigenvectors. For any normalized $(a,b,c,d)$, completing
+the square gives\lean{qq_support}
+\begin{equation}\label{spinsquare}
+ \av{H(v_*)}+\frac{3\sqrt2}{2}
+ =\sqrt2\left(|b+\sqrt2 c|^2+3|d|^2\right)\geq0 .
+\end{equation}
+Both $P$ and $Q$ make the right side vanish, and so does their mixture.
+At the prescribed density the field energy is
+$-\sqrt2/2$, and subtracting it leaves the exact answer\lean{qq_Fe_exact}
+\begin{equation}\label{spingap}
+ F_e(\rho_*)=-\sqrt2
+ \quad<\quad F_p(\rho_*)=-\sqrt3/2 .
+\end{equation}
+
+Even with all four fields at our disposal, Eq.~\eqref{reversevari}
+recovers only the smaller number, since any plane below $P$ and $Q$
+also lies below the segment joining them.
+
+\topic{Three questions about the same density}
+For a given density we ask whether we can prepare it, whether a ground state can realize it and whether the bias
+is unique. For one electron we take $t=1$.
+\[
+\begin{array}{llc}
+ \text{System}&\text{Prescribed density}&\text{Possible biases}\\ \hline
+ \text{One electron}&x=3/10&-3/2\\
+ \text{One electron}&x=1/2&\text{none}\\
+ \text{Two triples}&m=1&[0,2]\\
+ \text{Two triples}&m=3/2&0
+\end{array}
+\]
+Every row admits a pure preparation. For $m=3/2$ we superpose
+with equal weights two configurations with one and two
+particles in $A$. Both minimize at zero bias, so their
+superposition does too.
+
+For the two spins the mixture at $\rho_*$ is a ground state
+at $v_*$, while no pure state at $\rho_*$ can minimize at any of
+our fields.\lean{Fp_eq_Fe_of_isGS} The field contributes equally to
+both preparations, so the mixture always has an energy lower by at least
+$\sqrt2-\sqrt3/2$.
+
+\topic{An investigation}
+Vary the weights of $P$ and $Q$ at $v_*$ and determine which densities
+a pure ground state can reproduce, using Eq.~\eqref{spinsquare}
+to find all ground vectors. Repeat without measuring $X_1$
+and $Y_1$.
+
+Whether two potentials that share a ground-state density must also
+share a ground state is the question we take up in Chapter~6.

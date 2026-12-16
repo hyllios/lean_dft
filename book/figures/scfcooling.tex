@@ -1,0 +1,31 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.2,.83)},x=.046cm,y=.443cm]
+    \draw[axis] (0,0)--(109,0) node[above] {$n$};
+    \draw[axis] (0,0)--(0,10) node[right] {$|x_n|$};
+    \foreach \n in {20,60,100}
+      \draw[tick] (\n,0)--++(0,-.07cm) node[below] {$\n$};
+    \node[left] at (0,9) {$1$};
+    \foreach \y in {2,4,6,8}
+      \draw[tick] (0,{9-\y})--++(-.07cm,0) node[left] {$10^{-\y}$};
+    \begin{scope}[shift={(0,9)}]
+      \draw[lower] plot coordinates {\coldAbs};
+      \fill[odd] (17,-8.6816) circle (1.9pt);
+      \draw[tick] (17,-8.5)--(17,-5.7) node[above] {$n=17$};
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(7.78,2.78)},x=.045cm,y=.503cm]
+    \draw[axis] (0,0)--(110,0) node[above] {$n$};
+    \draw[axis] (0,-4.55)--(0,4.9) node[right] {$h_n$};
+    \foreach \y in {4,-4}
+      \draw[guide] (0,\y) node[left] {$\y$}--(100,\y);
+    \foreach \n in {20,60,100}
+      \draw[tick] (\n,0)--++(0,-.07cm) node[below] {$\n$};
+    \draw[lower,mark=*,mark size=.8pt] plot coordinates {\coldEven};
+    \draw[upper,mark=*,mark size=.8pt] plot coordinates {\coldOdd};
+    \node[text=odd] at (51,3.15) {even};
+    \node[text=even] at (51,-3.15) {odd};
+  \end{scope}
+\end{plate}
+\end{document}

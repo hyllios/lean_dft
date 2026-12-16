@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1,2.7)},x=.54cm,y=2.03cm]
+    \draw[axis] (0,-1.17)--(0,1.27) node[right] {$Q$};
+    \draw[axis] (0,0)--(10.65,0) node[above] {$d$};
+    \foreach \x in {2,4,6,8,10}{\draw[tick] (\x,.035)--(\x,-.035) node[below] {$\x$};}
+    \foreach \y in {-1,1}{\draw[guide] (0,\y) node[left] {$\y$}--(10,\y);}
+    \draw[lower] plot coordinates {\pumpForwardAll};
+    \draw[upper] plot coordinates {\pumpReverseAll};
+    \draw[guide] (1.732,-1)--(1.732,1);
+    \node[odd] at (6,.67) {$Q_+$};
+    \node[even] at (6,-.67) {$Q_-$};
+  \end{scope}
+  \begin{scope}[shift={(7.88,.75)},x=4.72cm,y=9.6cm]
+    \draw[axis] (0,0)--(1.1,0) node[above] {$d$};
+    \draw[axis] (0,0)--(0,.46) node[right] {error};
+    \foreach \y in {.1,.2,.3,.4}{\draw[tick] (.01,\y)--(-.01,\y) node[left] {$\y$};}
+    \begin{scope}[shift={(-1.25,0)}]
+      \foreach \x/\lab in {1.25/1.25,1.732/{\sqrt3},2.25/2.25}{\draw[tick] (\x,.006)--(\x,-.006) node[below] {$\lab$};}
+      \draw[lower] plot coordinates {\pumpForwardDetail};
+      \draw[upper] plot coordinates {\pumpReverseDetail};
+    \end{scope}
+    \node[odd] at (.66,.31) {$1-Q_+$};
+    \node[even] at (.66,.21) {$1+Q_-$};
+  \end{scope}
+\end{plate}
+\end{document}

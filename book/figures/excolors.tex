@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\title/\spin/\d in {2.16/{chain}/0/0,6.69/{star}/1/2,11.19/{path}/{1/2}/1}{
+    \begin{scope}[shift={(\x,0)}]
+      \node at (0,5.06) {\title};
+      \node at (0,1.08) {$d=\d$};
+      \node at (0,.49) {$S=\spin$};
+    \end{scope}}
+  \draw[level] (.48,3.35)--(3.84,3.35);
+  \foreach \x/\col in {.48/odd,1.6/even,2.72/odd,3.84/even}{\fill[\col] (\x,3.35) circle(5.15pt);}
+  \foreach \a in {90,210,330}{
+    \draw[level] (6.69,3.09)--++(\a:1.28) node[fill=even,circle,inner sep=0pt,minimum size=10.3pt]{};}
+  \fill[odd] (6.69,3.09) circle(5.15pt);
+  \draw[level] (9.84,3.35)--(12.54,3.35);
+  \foreach \x/\col in {9.84/even,11.19/odd,12.54/even}{\fill[\col] (\x,3.35) circle(5.15pt);}
+\end{plate}
+\end{document}

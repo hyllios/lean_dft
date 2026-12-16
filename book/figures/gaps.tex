@@ -1,0 +1,33 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.68,.64)},x=1.04cm,y=.545cm]
+    \draw[axis] (0,0) -- (6.58,0) node[above left] {$U/t$};
+    \draw[axis] (0,0) -- (0,8.75);
+    \foreach \x in {0,...,6}
+      \draw[tick] (\x,.10) -- (\x,-.10) node[below,number] {$\x$};
+    \foreach \y in {2,4,6,8}
+      \draw[tick] (.052,\y) -- (-.052,\y) node[left,number] {$\y$};
+    \draw[guide] (3,.1) -- (3,5);
+    \draw[upper] plot coordinates {\upperpath};
+    \draw[lower] plot coordinates {\oddpath};
+    \fill[even] (3,5) circle (2pt);
+    \draw[odd,fill=white,line width=.9pt] (3,4) circle (1.9pt);
+    \node[even] at (1.6,5.08) {$\omega_2/t$};
+    \node[odd] at (4.62,4.36) {$\omega_1/t$};
+  \end{scope}
+  % Energies in units of t are -1, 3 and 4 for U/t = 3.
+  \begin{scope}[shift={(8.36,.64)},y=.775cm]
+    \node at (1.48,5.89) {$U=3t$};
+    \foreach \i/\y/\parity in {0/0/even,1/4/odd,2/5/even}{
+      \draw[level] (0,\y) -- (2.96,\y);
+      \node[right] at (3.02,\y) {$\lvert\i\rangle$\enspace\parity};
+    }
+    \draw[lower,->] (.72,0) -- (.72,4) node[midway,right,odd] {$4t$};
+    \draw[upper,->,preaction={draw=white,line width=3pt,shorten >=3pt,shorten <=1pt}]
+      (2.1,0) -- (2.1,5) node[midway,right,even] {$5t$};
+    \draw[odd,fill=white,line width=.9pt] (.72,0) circle (1.9pt);
+    \fill[even] (2.1,0) circle (2pt);
+  \end{scope}
+\end{plate}
+\end{document}

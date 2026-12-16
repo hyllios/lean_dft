@@ -1,0 +1,25 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \newcommand{\sites}[4]{%
+    \begin{scope}[shift={(#1,#2)}]
+      \draw[black!38,line width=.6pt] (0,0)--(2.4,0);
+      \foreach \i in {0,...,3} {
+        \draw[fill=white,tick] (.8*\i,0) circle (.14);
+        \node[below=4pt] at (.8*\i,0) {$\i$};
+      }
+      \fill[odd] (.8*#3,0) circle (.15);
+      \ifnum#4<4 \fill[even] (.8*#4,0) circle (.15);\fi
+    \end{scope}}
+  \node at (1.72,5.04) {remove at $0$};
+  \node at (11.67,5.04) {remove at $1$};
+  \node[odd] at (6.7,5.04) {remaining pair};
+  \foreach \y/\j/\p/\q in {3.72/2/+1/-1,1.45/3/-1/+1}{
+    \sites{.52}{\y}{\j}{0}
+    \sites{5.5}{\y}{\j}{4}
+    \sites{10.47}{\y}{\j}{1}
+    \draw[upper,->] (3.3,\y)--(5.1,\y) node[midway,above] {$\p/\sqrt6$};
+    \draw[upper,->] (10.08,\y)--(8.28,\y) node[midway,above] {$\q/\sqrt6$};
+  }
+\end{plate}
+\end{document}

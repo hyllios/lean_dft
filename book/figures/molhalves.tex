@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\foreach \offset/\yval/\functionname/\ylabel in {0/.975/Density/{\rho},6.66/1.95/Wall/{B}}{
+ \begin{scope}[shift={(\offset cm,0cm)}]
+ \begin{scope}[shift={(3.45,.78)},x=2.55cm,y=\yval cm]
+ \draw[axis] (-1.13,0)--(1.16,0) node[above] {$x$};
+ \draw[axis] (0,0)--(0,{4.38/\yval}) node[left] {$\ylabel$};
+ \foreach \x in {-1,0,1}\node[below] at (\x,0) {$\x$};
+ \draw[lower] plot coordinates {\csname mol\functionname One\endcsname};
+ \draw[upper] plot coordinates {\csname mol\functionname Two\endcsname};
+ \end{scope}\end{scope}}
+\node[even] at (1.87,4.28) {$\alpha=2$};\draw[even,->] (1.4,4.07)--(1.13,3.73);
+\node[odd] at (4.74,2.69) {$\alpha=1$};\draw[odd,->] (5.15,2.5)--(5.52,2.31);
+\node[even] at (11.52,4.36) {$\alpha=2$};\draw[even,->] (10.91,4.26)--(10.47,4.08);
+\node[odd] at (8.35,2.51) {$\alpha=1$};\draw[odd,->] (8.64,2.3)--(9.49,1.68);
+\end{plate}
+\end{document}

@@ -1,0 +1,34 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  % A dot stands for one electron. Site labels match the Hamiltonian.
+  \begin{scope}[shift={(.84,0)}]
+    \node at (0,5.08) {L};
+    \node at (1.38,5.08) {R};
+    \node at (2.91,5.08) {$\hat D^2$};
+    \draw[tick] (-.52,4.72) -- (3.4,4.72);
+    \foreach \y/\value in {3.94/1,2.52/0,1.10/1}{
+      \draw[tick] (.4,\y) -- (.98,\y);
+      \foreach \x in {0,1.38} \draw[level] (\x,\y) circle (.4);
+      \node at (2.91,\y) {$\value$};
+    }
+    \foreach \x/\y in {-.146/3.94,.146/3.94,1.234/1.1,1.526/1.1}
+      \fill[even] (\x,\y) circle (.099);
+    \foreach \x in {0,1.38} \fill[axisink] (\x,2.52) circle (.099);
+  \end{scope}
+  \begin{scope}[shift={(5.95,.68)},x=3.12cm,y=5.28cm]
+    \draw[axis] (0,0) -- (2.23,0) node[below,number] {$\tau/T$};
+    \draw[axis] (0,0) -- (0,.86) node[right] {$\langle\hat D^2\rangle$};
+    \foreach \x in {0,1,2}
+      \draw[tick] (\x,.011) -- (\x,-.011) node[below,number] {$\x$};
+    \foreach \x in {.5,1.5}
+      \draw[tick] (\x,.011) -- (\x,-.011);
+    \foreach \y/\value in {.2/{1/5},.712/{89/125}}
+      \draw[tick] (.018,\y) -- (-.018,\y) node[left,number] {$\value$};
+    \draw[guide] (0,.712) -- (.5,.712);
+    \draw[upper] plot coordinates {\kickpath};
+    \fill[even] (0,.2) circle (2pt) (.5,.712) circle (2pt);
+    \node at (1.49,.841) {$T=2\pi/(5t)$};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,1275 @@
+\parttitle{17}{Electrons coupled to light and vibrations}{The degrees of freedom that move with the electron}
+We have one electron on two sites, and a measurement of the
+ground state gives the occupations
+\[
+                    n_L=0.8,\qquad n_R=0.2 .
+\]
+The hopping is $-4$, and in Chapter~1 we would have written
+down the orbital $(2,1)/\sqrt5$ and found the two site
+energies to be $-3$ and $3$, up to a common constant.
+Indeed
+\[
+          \begin{pmatrix}-3&-4\\-4&3\end{pmatrix}
+          \begin{pmatrix}2\\1\end{pmatrix}
+          =-5\begin{pmatrix}2\\1\end{pmatrix}.
+\]
+
+Suppose now that the two sites are two molecules.
+Putting the electron on a molecule changes its preferred
+bond length, so as the electron moves, a vibration can
+carry information about the site it came from. Even
+the first step of our reconstruction becomes doubtful,
+since it is no longer clear that we can describe the electron by two amplitudes.
+
+We measure the displacement of the vibration as well
+and obtain $1.4$ in units we specify below. We will
+find the external force on the oscillator, bound the
+bias on the electron and construct the uncoupled
+Kohn--Sham system that gives exactly these measurements.
+
+The same calculation applies to an electron interacting
+with one mode of the electromagnetic field. In the
+second half of the chapter we will drive the electron
+with a weak alternating voltage. Even though we have
+only one electron and two sites, we will see two
+excitation lines in the simplest model that allows the
+oscillator to move.
+
+\leaf{photonstate}{Two amplitudes become two wavefunctions}
+We write $\ket L$ and $\ket R$ for the site states. Two
+operators will occur repeatedly,
+\[
+ Z=\ket L\bra L-\ket R\bra R,\qquad
+ X=\ket L\bra R+\ket R\bra L .
+\]
+Thus $Z$ measures the site imbalance and $X$ moves the
+electron. We use $-tX+vZ$ with $t>0$, so the left site
+is higher by $2v$ when $v>0$.
+
+For the oscillator we take $\hbar=1$, use the quantum
+of oscillator energy as our unit and subtract the zero-point
+energy. In the number basis the Hamiltonian is $a^\dagger a$,
+with eigenvalues $0,1,2,\ldots$ and
+\[
+          a\ket n=\sqrt n\,\ket{n-1},\qquad a\ket0=0 .
+\]
+Our dimensionless displacement operator is $Q=a+a^\dagger$,
+whose mean in the vacuum is zero and whose mean square is one,
+so a displacement of $1.4$ means $1.4$ times the root
+mean square displacement of the vacuum.
+
+The state of the combined system is
+\begin{equation}\label{photonvector}
+   \ket\Psi=\ket L\ket u+\ket R\ket w,\qquad
+   \|u\|^2+\|w\|^2=1 .
+\end{equation}
+For instance $u_3$ is the amplitude to find the electron
+on the left and three quanta in the oscillator.
+The two oscillator wavefunctions need not be orthogonal,
+and their squared norms are the two site occupations. Our
+measurements are
+\begin{equation}\label{photonmeasure}
+ \begin{split}
+ z&=\av{Z}=\|u\|^2-\|w\|^2,\\
+ q&=\av{Q}=2\operatorname{Re}(\langle u|au\rangle+
+                                      \langle w|aw\rangle).
+ \end{split}
+\end{equation}
+In particular $-1\le z\le1$.\lean{charge_range}
+The electronic one-body matrix of Chapter~3 becomes
+\[
+       \gamma=\begin{pmatrix}
+             \|u\|^2&\langle w|u\rangle\\
+             \langle u|w\rangle&\|w\|^2
+             \end{pmatrix}.
+\]
+Knowing the diagonal tells us nothing about the overlap.
+For example, $u=2\ket0/\sqrt5$ and $w=\ket1/\sqrt5$
+give the occupations on the opening page with zero hopping
+energy, while if we replace $\ket1$ by $\ket0$ the
+hopping energy becomes $-4t/5$ at the same occupations.
+In both examples $q=0$.
+
+\leaf{photonmodel}{A vibration and a photon}
+For a simple model of the two molecules, we give each site
+a local vibration of the same frequency. A term of the
+Holstein form couples a local displacement to the local
+occupation~\citetext{holsteindimer},
+\[
+          \lambda(\hat n_L Q_L+\hat n_R Q_R).
+\]
+We introduce $a_\pm=(a_L\pm a_R)/\sqrt2$ and the corresponding
+displacements $Q_\pm$. The number terms add up to
+$a_+^\dagger a_++a_-^\dagger a_-$, and the interaction becomes
+\[
+ \frac{\lambda}{\sqrt2}
+     [(\hat n_L+\hat n_R)Q_++(\hat n_L-\hat n_R)Q_-].
+\]
+The first coefficient is fixed by the particle number.
+For one electron the symmetric oscillator feels the same
+force wherever the electron sits, so we can shift it to its
+minimum independently of the electron. Keeping only the
+antisymmetric mode and putting $g=\lambda/\sqrt2$, we obtain
+\begin{equation}\label{vibration17}
+        H_{\rm vib}=-tX+a^\dagger a+gZQ+vZ+jQ .
+\end{equation}
+Here $j$ is an external source, and with the plus sign in
+$jQ$ the corresponding applied force is $-j$.
+
+\topic{The square of the dipole}
+We put the two sites in a cavity, with the origin halfway
+between them. In a two-site description the electric
+dipole along the bond is proportional to $Z$, and we absorb the
+charge, separation and mode normalization in $g$. In the
+length gauge and dipole approximation we use the
+single-mode Hamiltonian~\citetext{rabidft}
+\begin{equation}\label{photonmodel17}
+ \begin{split}
+ H(v,j)&=-tX+(a+gZ)^\dagger(a+gZ)+vZ+jQ\\
+       &=H_{\rm vib}+g^2 Z^2 .
+ \end{split}
+\end{equation}
+The electronic and oscillator operators act on different
+factors of the state space and commute. The quadratic
+term $g^2Z^2$ is the dipole self-energy, in which the square of
+the dipole operator enters, and replacing it by the square
+of its expectation would give a different theory.
+
+On the one-electron space $Z^2=I$, so at fixed $g$ the
+self-energy adds $g^2$ to every level, and all the states and
+excitation gaps of these two models agree for matching
+parameters. This simplification depends on the electronic
+space, since for two electrons an occupation difference can
+be zero or $\pm2$, and its square already distinguishes
+configurations. For the role of the quadratic term in
+more general models see Ref.~\citetext{selfpolar}.
+
+\topic{The energy of a trial state}
+We keep the self-energy from now on and denote the internal
+energy of a normalized state by
+\begin{equation}\label{photonform}
+ U(\Psi)=-2t\operatorname{Re}\langle u|w\rangle
+         +\|(a+g)u\|^2+\|(a-g)w\|^2 .
+\end{equation}
+The total energy is $U(\Psi)+vz+jq$, and to make sense of
+every term it suffices to require
+\[
+           \sum_{n\ge0} n(|u_n|^2+|w_n|^2)<\infty .
+\]
+This is the number form domain, which says that the mean
+number of oscillator quanta is finite. We can then take
+the norm of $au$ because its square is precisely
+$\sum_n n|u_n|^2$. We never have to take the norm of
+$a^\dagger a u$, which would impose a condition on the
+second moment.
+
+\leaf{photontranslate}{Moving the oscillator without moving the charge}
+We take the oscillator vacuum and translate it by a real
+amplitude $\alpha$. The resulting coherent state has
+coefficients
+\[
+        \langle n|\alpha\rangle=
+        \ee^{-\alpha^2/2}\frac{\alpha^n}{\sqrt{n!}} .
+\]
+The exponential series gives norm one, and lowering the
+index gives $a\ket\alpha=\alpha\ket\alpha$, so its
+displacement is $2\alpha$. The factor two will appear
+throughout the inverse problem.
+
+We prepare the same coherent state on both sites,
+\[
+   u=\sqrt{\frac{1+z}{2}}\ket\alpha,\qquad
+   w=\sqrt{\frac{1-z}{2}}\ket\alpha .
+\]
+The norm is one and the imbalance is $z$.\lean{photonTrial}
+Choosing $\alpha=q/2$ realizes every pair in the strip
+\begin{equation}\label{photonstrip}
+                    -1\le z\le1,\qquad q\in\mathbb R .
+\end{equation}
+These are all the densities of pure states,\lean{all_pairs}
+and we will find that the two vertical edges disappear when
+we require a ground state at finite fields.
+
+\topic{Translating an arbitrary state}
+We need the same operation on oscillator wavefunctions
+that may have very little resemblance to the vacuum.
+For a real amplitude we write
+\[
+       D(\alpha)=\exp[\alpha(a^\dagger-a)] .
+\]
+In the coordinate representation this is a translation,
+which is unitary and satisfies
+\begin{equation}\label{photonmove}
+         aD(\alpha)u=D(\alpha)(au+\alpha u).
+\end{equation}
+For example, in the coordinate $x$ for which $Q=\sqrt2 x$
+and $a=(x+\partial_x)/\sqrt2$, translating the argument
+of the wavefunction to $x-\sqrt2\alpha$ leaves the
+derivative unchanged and produces just the extra
+$\alpha$ in Eq.~\eqref{photonmove}.
+
+There is a point of analysis here, since the operator $a$
+is unbounded. To extend the identity from finite sums
+of number states, we approximate $u$ by the sum through
+level $K$. Both this sum and its lowered vector converge
+in norm on the form domain, so the right side
+converges. In each output coordinate the left side only
+uses one coefficient of the translated vector, multiplied
+by $\sqrt{n+1}$, and these coefficients converge as well.
+This proves Eq.~\eqref{photonmove} on the whole
+domain.\lean{intertwine}
+
+We translate both components of Eq.~\eqref{photonvector} by
+the same amplitude, so their norms and overlap stay fixed, and
+the two measurements change according to\lean{translated_densities}
+\[
+                         (z,q)\mapsto(z,q+2\alpha).
+\]
+If we expand the two oscillator squares in Eq.~\eqref{photonform},
+the cross terms with $a$ give $\alpha q$, and those
+with $g$ give $2\alpha gz$. Including the source, the
+change in the total trial energy is\lean{translated_energy}
+\begin{equation}\label{photonchange}
+       \Delta E_{\rm trial}=
+           \alpha(q+2gz+2j)+\alpha^2 .
+\end{equation}
+This holds even when the two oscillator wavefunctions
+are completely different.
+
+\leaf{photonbalance}{Reading the force from the two measurements}
+We choose $\alpha=-(q/2+gz+j)$, which lowers the trial energy
+by $(q/2+gz+j)^2$. We write $E(v,j)$ for the infimum of
+the total energy, and since the translated trial still lies above
+or at this infimum,\lean{balance_bound}
+\begin{equation}\label{photonbalancebound}
+       (q/2+gz+j)^2\le E_{\rm trial}-E(v,j) .
+\end{equation}
+A large residual certifies a poor trial energy, while a small
+residual only says that translating the oscillator as a
+whole would gain little.
+
+For a ground state the right side vanishes, and we obtain
+the force balance equation\lean{balance}
+\begin{equation}\label{photonsource17}
+                       j=-q/2-gz .
+\end{equation}
+We return to the first experiment with $g=1/2$. We have
+$z=0.6$ and $q=1.4$, so $j=-0.7-0.3=-1$. The displacement
+alone would have suggested an applied force of $0.7$, and
+we need another $0.3$ to compensate the coupling to the
+electron.
+
+\topic{One electronic problem for a whole family of fields}
+We translate a trial at fields $(v,j)$ by $\alpha=j$ and
+evaluate the translated state at fields $(v-2gj,0)$.
+The change in internal energy is $jq+2gjz+j^2$, while
+the field energy changes by $(v-2gj)z-(vz+jq)$, so
+adding the two changes leaves just $j^2$. We can undo the translation, so the two infima
+satisfy\lean{eliminate}
+\begin{equation}\label{photoneliminate}
+             E(v,j)=E(v-2gj,0)-j^2 .
+\end{equation}
+We did not have to assume that either infimum is attained.
+
+We put $b=v-2gj$ and call it the reduced bias. To reconstruct
+the fields for $(z,q)$, we first compute $j$ from
+Eq.~\eqref{photonsource17} and find a ground state with
+imbalance $z$ at zero source and bias $b$. Translating
+it by $-j$ restores the desired displacement, and the
+original bias is $v=b+2gj$.\lean{photonInverse}
+
+This also tells us what we lose if we measure only the
+charge. If we keep $b$ fixed and vary $j$ freely, the same
+source-free state generates an entire line of field pairs
+with the same imbalance, while the displacement varies along
+that line. This mechanism is especially simple to see
+in density-to-potential maps of electron--photon
+models~\citetext{photonmaps}.
+\leaf{photonfunctional}{The part of the functional that is known exactly}
+We have managed to eliminate one of the external fields,
+and we would now like to eliminate one of the variables in the
+constrained search as well. We define the pure-state functional
+\[
+             F(z,q)=\inf_{\Psi\mapsto(z,q)} U(\Psi)
+\]
+on the strip of Eq.~\eqref{photonstrip}. Grouping trial
+states according to their two measurements gives the
+density variational principle\lean{groundEnergy_densitySearch}
+\[
+       E(v,j)=\inf_{z,q}\{F(z,q)+vz+jq\}.
+\]
+We fix $z$ and compare two displacements $q$ and $q'$.
+Every trial in the first search can be used in the
+second after translation by $(q'-q)/2$. By
+Eq.~\eqref{photonchange} at zero source its internal
+energy changes by
+\[
+       \frac{q'-q}{2}(q+2gz)+\frac{(q'-q)^2}{4}
+        =\left(\frac{q'}2+gz\right)^2
+                  -\left(\frac q2+gz\right)^2 .
+\]
+This change is independent of every other detail of
+the trial, and translating back gives the reverse inequality.
+Putting $G(z)=F(z,-2gz)$, we obtain\lean{displacement_cost}
+\begin{equation}\label{photoncost17}
+                  F(z,q)=G(z)+(q/2+gz)^2 .
+\end{equation}
+All the difficulty of the interacting search is in the
+function of one variable $G$, and in particular the minimum
+over $q$ at zero source occurs at $-2gz$. Compare the
+displacement rule for the quantum Rabi model in
+Ref.~\citetext{rabidft}.
+
+\fig{photonshift}{The energy above the minimum at the
+measured imbalance of the opening example. Moving the
+oscillator from $-0.6$ to $1.4$ costs one unit of
+internal energy, and at the final displacement the tangent
+has slope one, so adding the external term $-q$ makes this
+point the new minimum.}
+
+\topic{A lower and an upper bound}
+We write $r=\sqrt{1-z^2}=2\|u\|\|w\|$. The hopping energy
+cannot be lower than $-tr$ by Cauchy--Schwarz. Dropping
+the two nonnegative squares in Eq.~\eqref{photonform}
+therefore gives a lower bound.\lean{lower_terms}
+
+For an upper bound we choose the same coherent state on
+both sites with $\alpha=-gz$, so the hopping energy is
+$-tr$, and the oscillator contribution is\lean{photonEnergy}
+\[
+     \frac{1+z}{2}(-gz+g)^2
+      +\frac{1-z}{2}(-gz-g)^2=g^2(1-z^2) .
+\]
+We have proved\lean{minimum_bounds}
+\begin{equation}\label{photongbounds}
+              -tr\le G(z)\le -tr+g^2r^2 .
+\end{equation}
+The lower bound is hard to reach. To gain the most hopping energy,
+the two oscillator wavefunctions should be proportional,
+while to make both squares vanish, the left component should
+have coherent amplitude $-g$ and the right one $+g$, and
+at strong coupling the oscillator can distinguish the
+two sites rather well.
+
+\worked{An energy interval from two measurements}
+Use $t=4$, $g=1/2$, $z=3/5$ and $q=7/5$ to bound the
+internal energy of a constrained minimizer.
+\answer We have $r=4/5$, so $-3.20\le G(z)\le-3.04$.
+The displacement costs exactly one, so
+$-2.20\le F(z,q)\le-2.04$, and the entire uncertainty
+comes from the electronic search at the relaxed
+displacement.
+
+\leaf{photonminimum}{Attaining the minimum with infinitely many oscillator levels}
+We should establish that the infima used above are
+attained. In earlier chapters the unit sphere was
+compact, but here the sequence $\ket0,\ket1,\ket2,\ldots$
+has no convergent subsequence, since each vector has norm one
+and any two are a distance $\sqrt2$ apart.
+
+However, these vectors also have higher and higher energies.
+For a source-free trial at bias $b$, let the total energy
+be bounded above by $C$, and assume $t>0$. The hopping
+contributes at least $-t$ and the bias at least $-|b|$.
+The sum of the two oscillator squares in
+Eq.~\eqref{photonform} is therefore at most $C+t+|b|$.
+The triangle inequality gives\lean{number_bound}
+\[
+          \|au\|,\ \|aw\|\le\sqrt{C+t+|b|}+|g| .
+\]
+This bound gives the compactness we need, since every discarded
+level above $K$ costs at least $K+1$ quanta. Hence
+\lean{number_tail}
+\[
+    \sum_{n>K}|u_n|^2
+       \le \frac{1}{K+1}\sum_{n>K}n|u_n|^2
+       \le \frac{\|au\|^2}{K+1} .
+\]
+The same estimate holds for $w$, so if we choose $K$ large
+enough the omitted probability is small for
+\emph{every} trial in a minimizing sequence.
+
+\topic{Taking the limit}
+We extract a subsequence on which the first coefficient
+converges, extract a further subsequence for the second
+coefficient and continue through both lists. Taking
+the diagonal subsequence gives convergence of every
+coefficient, and the uniform tail estimate upgrades this
+to norm convergence. In particular both site occupations
+and the normalization persist in the limit.\lean{state_compact}
+
+The energy requires more care, since the lowered vectors need not
+converge in norm. However, for any fixed $K$ the first
+$K$ terms in a squared oscillator norm converge, and each
+partial sum is bounded by the full sum. We can therefore
+take the limit of finite sums first and then let $K$
+increase, so the limiting oscillator energy cannot exceed
+the lower limit of the oscillator energies in the sequence, while the
+hopping and bias terms converge by norm continuity.
+This is the lower semicontinuity we need.\lean{energy_lower}
+
+We can carry out the argument with $z$ fixed or let it
+vary over a closed set of allowed imbalances.\lean{attain}
+In the first case, minimizing over displacements puts
+$q$ at $-2gz$ by Eq.~\eqref{photoncost17}, and translation
+then supplies a constrained minimizer for any $q$. In
+the second case, taking the entire interval and restoring
+the source gives a pure ground state for every pair
+of finite fields.\lean{ground_exists}
+
+\leaf{photonrotation}{Finding a bias for a prescribed imbalance}
+We still have to solve the converse problem. We take
+$-1<z<1$ and a pure state that minimizes the internal
+energy at this imbalance with displacement free, whose
+energy is $e=G(z)$, and we want to find a bias $b$ for which
+it minimizes the total energy among \emph{all} states.
+
+A mixture would give us a familiar convexity argument,
+but here we can keep a pure state throughout. The idea
+is to rotate two trial vectors while keeping track of
+the sum of their energies.
+
+\topic{What a single trial tells us}
+We allow the trial vector $\Phi$ to have arbitrary norm,
+write $m(\Phi)=\|\Phi\|^2$ and use the quadratic
+expression in Eq.~\eqref{photonform} for $U(\Phi)$
+without dividing by $m$. Define two quadratic forms
+\[
+  A(\Phi)=U(\Phi)-e\,m(\Phi),\qquad
+  B(\Phi)=\bra\Phi Z\ket\Phi-z\,m(\Phi).
+\]
+For a normalized trial, $B$ measures the error in
+the imbalance and $A$ the excess internal energy.
+By construction $A\ge0$ whenever $B=0$, and this holds
+also at the zero vector.
+
+We seek a single $b$ such that $A+bB\ge0$ for every
+trial, which after normalization is exactly the
+ground-state inequality at bias $b$. Each trial with
+$B>0$ supplies a lower bound $b\ge-A/B$, while each trial
+with $B<0$ supplies an upper bound $b\le-A/B$, and
+the two localized site states show that both lists
+are nonempty. We must check that every lower bound
+lies below or at every upper bound.
+
+\topic{Making two trials satisfy the constraint}
+We pick arbitrary trials $u_0$ and $v_0$ from opposite
+lists, each of which is a complete electron--oscillator
+vector, and rescale them to $u,v$ with $B(u)=1$ and
+$B(v)=-1$, which preserves the ratios. We then rotate the pair,
+\[
+   u'=u\cos\theta+v\sin\theta,\qquad
+   v'=v\cos\theta-u\sin\theta .
+\]
+The cross terms cancel when we add the two values of
+any quadratic form. In particular\lean{turn_law}
+\[
+     B(u')+B(v')=0,\qquad A(u')+A(v')=A(u)+A(v).
+\]
+As $\theta$ goes from zero to $\pi/2$, $B(u')$ goes
+continuously from $1$ to $-1$, so somewhere it vanishes,
+and at the very same angle $B(v')$ vanishes as well.
+
+\fig{photonturn}{A rotation in the plane of the two
+coefficients, where the shaded sectors have positive $B$ and
+the dashed directions have $B=0$. On the right the two
+values of $B$ are opposite throughout the rotation and
+pass through zero together. The original trial vectors
+need not be orthogonal.}
+
+Both rotated trials now have nonnegative $A$, and thus
+$A(u)+A(v)\ge0$.\lean{turn_zero} With the chosen scaling
+this says precisely
+\[
+              -\frac{A(u)}{B(u)}
+                    \le -\frac{A(v)}{B(v)} .
+\]
+We can take the supremum of all lower bounds as our
+finite bias.\lean{photonSupport} The original constrained
+minimizer attains equality in $A+bB\ge0$, so we have found
+a pure ground state with the prescribed imbalance at zero
+source.\lean{electronic_fit} The source reduction then
+gives every displacement we want.
+
+\leaf{photonuniqueness}{Why the fields are unique}
+First let us examine the edges of the strip. At $z=1$
+the electron is entirely on the left, and the best
+source-free energy is $b$, attained by the coherent
+state of amplitude $-g$. We keep this oscillator state
+and add a small real electronic amplitude $\eta>0$ on
+the right. Before normalization the energy is
+\[
+                b-2t\eta+(4g^2-b)\eta^2 .
+\]
+We subtract $b(1+\eta^2)$ to compare with the localized
+state. The linear term is negative and dominates the
+quadratic term for sufficiently small $\eta$, however
+large the finite bias may be. Interchanging sites
+excludes the other edge as well.\lean{below_edges}
+
+\topic{Changing the relative amplitudes}
+For an interior source-free ground state at bias $b$
+denote the left and right oscillator costs by $L$ and
+$R$, and write $-C$ for the hopping energy. If we rescale
+the left component by $1+h$ and the right by $1-h$,
+the new mass is $1+2zh+h^2$, the new unnormalized
+imbalance is $z+2h+zh^2$ and the hopping is multiplied
+by $1-h^2$.
+
+We subtract the ground energy $L+R-C+bz$ times the new
+mass from the new energy. This quadratic polynomial
+is nonnegative for both signs of $h$ and vanishes at
+zero, so its linear coefficient must vanish. Dividing by
+two and rearranging gives\lean{photonStationary}
+\begin{equation}\label{photonstationary}
+            b(1-z^2)=z(L+R-C)-L+R .
+\end{equation}
+For a given ground vector the right side is known,
+and $1-z^2>0$, so this fixes the bias.
+
+Suppose two biases gave the same imbalance using
+different ground states. We use each ground state as a
+trial for the other bias. The change in field energy
+is the same for the two states, so both inequalities
+are equalities and either vector minimizes at both biases.
+Equation~\eqref{photonstationary} then forces the two
+biases to coincide, while balance fixes $j$ and hence also
+$v$.\lean{unique_fields}
+
+We can now summarize the ground-state mapping for the
+full oscillator. For $t>0$ and any real $g$,
+\begin{equation}\label{photonrange17}
+ \begin{gathered}
+   \text{Exactly one field pair has ground data }(z,q)\\
+                   \Longleftrightarrow\quad -1<z<1,
+                         \qquad q\in\mathbb R .
+ \end{gathered}
+\end{equation}
+Here we asked for at least one pure ground state with these
+data.\lean{ground_range} The proof of field uniqueness
+never required a simple ground level. For a wider
+class of spin--oscillator systems see
+Ref.~\citetext{dickedft}.
+
+\topic{A bound on the shift of the bias}
+The bare electronic inverse is $-tz/r$, where
+$r=\sqrt{1-z^2}$. To compare, we let
+$\delta=L+R+tr-C$, where each of $L,R,tr-C$ is nonnegative,
+and the bound on $G$ gives\lean{defect_bound}
+\[
+                  0\le L+R\le\delta\le g^2r^2 .
+\]
+Adding $tzr$ to Eq.~\eqref{photonstationary}, we obtain
+\[
+       (b+tz/r)r^2=z\delta-L+R .
+\]
+The right side has magnitude at most $2\delta$. Even
+arbitrarily close to localization we therefore have
+the uniform estimate\lean{edge_bound}
+\begin{equation}\label{photonbias17}
+            \left|v-2gj+\frac{tz}{\sqrt{1-z^2}}\right|
+                           \le2g^2 .
+\end{equation}
+For fixed coupling the leading divergence at either
+edge is entirely electronic.
+
+\topic{The uncoupled reference}
+For a Kohn--Sham system we keep the hopping and oscillator
+frequency and set the coupling to zero. At $g=0$ the
+right side of Eq.~\eqref{photonbias17} vanishes, and together
+with the force balance this gives the unique fields
+reproducing the two measurements,\lean{ks_reference}
+\[
+              v_{\s}=-\frac{tz}{\sqrt{1-z^2}},\qquad
+              j_{\s}=-q/2=j+gz .
+\]
+Our initial reconstruction gave exactly the electronic
+Kohn--Sham bias, and we can now say how far it was from the
+applied bias.
+
+\worked{Finishing the opening experiment}
+Recover the reference fields and bound the applied bias.
+\answer With $t=4$, $z=3/5$ and $q=7/5$ the reference
+fields are $v_{\s}=-3$ and $j_{\s}=-0.7$, and we already
+found $j=-1$. Since $g=1/2$, Eq.~\eqref{photonbias17}
+gives $|v+4|\le1/2$, and thus $-4.5\le v\le-3.5$. The value
+$-3$ lies outside the interval, and no diagonalization of the
+coupled problem was needed to decide this.
+\leaf{photoncutoff}{The number of oscillator states to keep}
+Suppose we want a numerical value for the applied bias.
+An oscillator has infinitely many levels, so a natural
+approximation is to keep $\ket0,\ldots,\ket K$ on
+each site, giving a matrix of dimension $2(K+1)$.
+We would like to know whether we can use the exact force equation in this smaller
+space.
+
+Already at $K=0$ the displacement is identically zero,
+whatever the external force. At $K=1$ the projected
+operator is
+\[
+        Q_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Its largest eigenvalue is one, so we cannot even prepare
+the $q=1.4$ of the opening experiment. Translating a
+vacuum by any nonzero amount gives nonzero coefficients
+at arbitrarily high oscillator numbers, so our proof
+of the force equation leaves the trial space.
+
+A constrained search still works at each cutoff, but
+we must restrict both the admissible measurements
+and the trials used to compute the functional to
+the same space.\lean{cutoff_densitySearch} In particular,
+inserting the full functional into a minimization over
+a smaller strip would give the wrong variational problem.
+
+\topic{First check the energy}
+Let $P_K$ project onto the retained states. Then the two
+errors relevant to the quadratic form satisfy\lean{photonTail}
+\[
+  \|u-P_Ku\|^2+\|au-aP_Ku\|^2
+       =\sum_{n>K}(1+n)|u_n|^2 .
+\]
+This tends to zero on our form domain, and the same
+argument applies to $w$. The projected trial, after normalization,
+therefore has energy tending to the original trial
+energy.\lean{rayleigh_cut_tendsto}
+
+We write $E_K$ for the lowest eigenvalue at cutoff $K$.
+Every old trial remains available when we add a level,
+so $E_K$ decreases and is bounded below by the full
+infimum $E$. Conversely, if we take a full trial of energy
+less than $E+\varepsilon$, for large $K$ its projection
+has energy less than $E+2\varepsilon$. This proves
+$E_K\downarrow E$.\lean{cutoff_groundEnergy}
+
+\topic{Then check what we measure}
+Let the state returned by a solver have energy
+$E_K+\eta_K$, where $\eta_K\to0$, and we can regard it as
+a full trial by filling the omitted amplitudes with zeros.
+Equation~\eqref{photonbalancebound} then gives
+\[
+        |j+gz_K+q_K/2|
+           \le\sqrt{E_K-E+\eta_K}\longrightarrow0 .
+\]
+This proves convergence of one combination of the
+two measurements,\lean{cutoff_balance} but it gives no
+separate error bar on either one.
+
+\fig{photoncut}{Direct diagonalization with $t=1/2$,
+$g=1$, $v=1$ and $j=1/2$. Each dot on the left gives
+a ground energy, while on the right each dot gives the two
+measurements in the same calculation, and the labels indicate
+$K$. By $K=2$ the point is already close to the dashed
+line of exact force balance, but it is still far from its
+limit along the line.}
+
+We now give enough information to reproduce
+Fig.~\ref{photoncut}. We make a diagonal matrix $N_K$
+with entries $0,\ldots,K$ and put $\sqrt{n+1}$ in
+entries $(n,n+1)$ and $(n+1,n)$ of $Q_K$, starting
+with $n=0$, while all other entries of $Q_K$ vanish. We set
+$A=N_K+g^2 I+jQ_K$ and $B=vI+gQ_K$ and diagonalize
+\begin{equation}\label{photoncutmatrix}
+       \begin{pmatrix}A+B&-tI\\-tI&A-B\end{pmatrix}.
+\end{equation}
+For the lowest normalized eigenvector we compute the two
+numbers in Eq.~\eqref{photonmeasure}. The results below
+are rounded numerical values.
+\[
+ \begin{array}{r@{\quad}rrrr}
+ \toprule
+ K&E_K&z_K&q_K& j+gz_K+q_K/2\\
+ \midrule
+ 0&-0.11803&-0.89443& 0.00000&-0.39443\\
+ 2&-0.34374&-0.84455& 0.68089&-0.00410\\
+ 4&-0.36857&-0.55733& 0.17638& 0.03086\\
+ 6&-0.39070&-0.13585&-0.68888& 0.01971\\
+ 8&-0.39720&-0.01395&-0.96568& 0.00321\\
+12&-0.39794&-0.00003&-0.99991& 0.00001\\
+ \bottomrule
+ \end{array}
+\]
+A tolerance of $0.005$ on the force residual would
+have accepted $K=2$, where even the sign of the displacement
+differs from that at $K=12$. Moreover, the residual
+increases in magnitude between $K=2$ and $K=4$ while
+the energy improves.
+
+\topic{A second test using two nearby biases}
+We put $e(b)=E(b,0)$ and let
+$\varepsilon_K=E_K+\eta_K-E(v,j)$. We use the computed
+state as a trial after changing $v$ by a small amount
+$h$, so that its energy changes by $hz_K$, and the source
+elimination formula then gives\lean{compare_bias}
+\[
+           e(b+h)-e(b)\le\varepsilon_K+hz_K .
+\]
+Applying this argument at both $h$ and $-h$, for $h>0$
+we obtain
+\[
+ \frac{e(b+h)-e(b)-\varepsilon_K}{h}
+      \le z_K\le
+ \frac{e(b)-e(b-h)+\varepsilon_K}{h}.
+\]
+We take $K$ to infinity at fixed $h$ first, since otherwise
+$\varepsilon_K/h$ could be large. If $e$ is differentiable
+at $b$, we let $h$ tend to zero to squeeze the two bounds
+together, and the balance equation now fixes the second
+limit as well,\lean{cutoff_pair}
+\begin{equation}\label{photoncutpair}
+              z_K\to e'(b),\qquad q_K\to-2ge'(b)-2j .
+\end{equation}
+We used differentiability here, whereas the earlier conclusion
+about the force residual required only that the trial
+energies approach the infimum.
+
+\leaf{polarparity}{What we can learn from just four states}
+The first oscillator cutoff is convenient for a different
+question, namely how an electronic excitation can share its
+intensity with a vibration or a photon. We will solve
+the four-state problem exactly. The line positions and
+weights we obtain belong to $K=1$, and the preceding
+calculation warns us against carrying their numerical
+values over to the full oscillator.
+
+We set $v=j=0$, take $g>0$ and use the bonding and
+antibonding orbitals
+\[
+       \ket+=\frac{\ket L+\ket R}{\sqrt2},\qquad
+       \ket-=\frac{\ket L-\ket R}{\sqrt2}.
+\]
+We measure electronic energy from the bonding level, so the
+bare gap is $d=2t$. Now $Z$ interchanges $\ket+$ and
+$\ket-$, while $Q_1$ interchanges $\ket0$ and $\ket1$.
+For the rest of the four-state calculation write $Q$
+for $Q_1$.
+
+Starting from $\ket{+,0}$, the interaction $gZQ$
+changes both labels to give $g\ket{-,1}$, and a second
+application returns us to the original state with
+coefficient $g^2$. Starting instead from $\ket{-,0}$
+we reach $\ket{+,1}$, and there is no way to get from the
+first pair to the second using $gZQ$. The conserved
+parity is the product of the electronic exchange sign
+and $(-1)^n$.
+
+\fig{polarblocks}{The four states before diagonalization,
+arranged by parity. The coupling $gZQ$ acts inside each
+box, while the two measurements $Z$ and $Q$ take us from one
+box to the other. The energies shown exclude the common
+self-energy.}
+
+We order the states as in Fig.~\ref{polarblocks}. Dropping
+the common self-energy for the moment we obtain\lean{coupling}
+\begin{equation}\label{polarblocks17}
+       H_+=\begin{pmatrix}0&g\\g&d+1\end{pmatrix},
+       \qquad
+       H_-=\begin{pmatrix}d&g\\g&1\end{pmatrix}.
+\end{equation}
+The photon Hamiltonian adds $g^2 I$ to both blocks.\lean{counterterm}
+We have retained the coupling between $\ket{+,0}$ and
+$\ket{-,1}$, since neglecting it would leave the ground state
+unchanged by the interaction. The oscillator cutoff and
+that further approximation have different effects.
+
+\topic{Two gaps that cannot cross}
+Both matrices have trace $d+1$. We put
+\[
+       P=\sqrt{(d+1)^2+4g^2},\qquad
+       M=\sqrt{(d-1)^2+4g^2}.
+\]
+The two blocks can be diagonalized by real orthogonal
+rotations.\lean{orthogonal} The energies before the
+constant shift are\lean{diagonalize}
+\[
+       E_{\rm even}=\frac{d+1\pm P}{2},\qquad
+       E_{\rm odd}=\frac{d+1\pm M}{2}.
+\]
+Since $P^2-M^2=4d>0$, the lower even state is the
+unique ground state,\lean{polarGround} which we denote by
+$\ket G$ and write as
+\[
+  \ket G=A\ket{+,0}-B\ket{-,1},\qquad
+  A^2+B^2=1,\quad A^2-B^2=\frac{d+1}{P},\quad AB=\frac gP ,
+\]
+where $A,B>0$. These relations follow by substituting
+the lower eigenvalue in the first row of $H_+$.
+
+The two probes act very simply,\lean{probes}
+\[
+      Z\ket G=A\ket{-,0}-B\ket{+,1},\qquad
+      Q\ket G=-B\ket{-,0}+A\ket{+,1}.
+\]
+Neither vector has an even component, so the upper even
+state at excitation energy $P$ is dark for either probe.
+The two candidates for visible lines have gaps
+\begin{equation}\label{polargaps17}
+                \ell=\frac{P-M}{2},\qquad
+                h=\frac{P+M}{2}.
+\end{equation}
+Their product is $\ell h=d$,\lean{gap_product}
+and their separation is $M$, with minimum $2g$ at $d=1$,
+which is the avoided crossing.\lean{avoidance} We call
+the two mixed excitations polaritons when the oscillator
+is a photon mode.
+
+\worked{The spectrum at resonance}
+Take $d=1$ and $g=3/4$, find the three excitation
+energies and identify the dark level.
+\answer We have $P=5/2$ and $M=3/2$, so the odd levels
+are $1/2$ and $2$ above the ground state. The remaining
+level is at $5/2$, an energy equal to the sum of the two
+visible gaps, and neither the voltage nor the oscillator
+source can reach it in linear response.
+
+\leaf{polarprobes}{The intensity of each line}
+Let us apply small fields $\delta v$ and $\delta j$ at
+frequency $\omega$ and measure the changes in $z$ and $q$.
+There are four responses~\citetext{lightresponse},
+\[
+  \begin{pmatrix}\delta z\\\delta q\end{pmatrix}
+  =\begin{pmatrix}\chi_{ZZ}&\chi_{ZQ}\\
+                   \chi_{QZ}&\chi_{QQ}\end{pmatrix}
+    \begin{pmatrix}\delta v\\\delta j\end{pmatrix}.
+\]
+The first index tells us what we measure and the second
+tells us which field we turn on. In particular
+$\chi_{QZ}$ measures the displacement induced by an
+alternating voltage.
+
+\topic{Two ways to reach an excited state}
+For a real probe $Y$ and a perturbation
+$f(\tau)Y$, first-order time-dependent perturbation
+theory gives the amplitude in excited state $k$,
+\[
+   -\ii\bra{k}Y\ket G\int_{-\infty}^{\tau}
+                    \ee^{\ii\omega_k u} f(u)\,\dd u ,
+\]
+in the interaction picture, where $\omega_k$ is the
+excitation energy. The change in the expectation of a
+probe $X'$ contains the product of this amplitude with
+$\bra G X'\ket k\ee^{-\ii\omega_k\tau}$ and its complex
+conjugate. Since the matrices and eigenvectors are real,
+the time dependence combines to give
+$-2\sin[\omega_k(\tau-u)]$.
+
+For a drive switched on slowly from the remote past
+we put $\zeta=\omega+\ii\eta$ with $\eta>0$. Integrating this
+factor against $\ee^{\ii\zeta(\tau-u)}$ gives
+$1/(\zeta-\omega_k)-1/(\zeta+\omega_k)$, and Chapter~25
+derives the same expression starting at a finite time.
+With $s=\zeta^2$ we obtain
+\begin{equation}\label{polarresponse17}
+  \chi_{X'Y}(s)=\sum_{k=\ell,h}
+        \frac{2\omega_k\bra G X'\ket k\bra k Y\ket G}
+             {s-\omega_k^2}.
+\end{equation}
+We take $\eta$ to zero after integration, and in the
+following calculations we use real $s$ away from the
+poles.
+
+\topic{Avoiding a second rotation}
+We know the probe vectors in the original odd basis.
+To calculate the four response functions we could
+resolve them along the two odd eigenvectors, but there is
+a shorter way. We call the two probe vectors $x_Z$ and
+$x_Q$ and, in the order $Z,Q$, form the two matrices
+\[
+   S_{ij}=x_i^{\mathrm T}x_j,\qquad
+   F_{ij}=x_i^{\mathrm T}(H_--E_G I)x_j ,
+\]
+where $E_G=(d+1-P)/2$. The first matrix contains the
+overlaps and the second weights each contribution by
+the excitation energy.
+
+For example, $x_Z=(A,-B)^{\mathrm T}$ has norm one, and
+its first moment is
+\[
+         dA^2+B^2-2gAB-E_G=d\,\frac{d+1}{P}.
+\]
+We used $E_G=(d+1)B^2-2gAB$ from the even block.\lean{charge_moment}
+Interchanging $A$ and $B$ gives the other diagonal
+entry $(d+1)/P$.\lean{position_moment} The mixed entry
+is $g-(d+1-2E_G)AB=0$, while the ordinary overlap is
+$-2AB=-2g/P$.\lean{mixed_moment} Thus with $n=(d+1)/P$
+we have
+\[
+       S=\begin{pmatrix}1&-2g/P\\-2g/P&1\end{pmatrix},
+       \qquad F=\begin{pmatrix}dn&0\\0&n\end{pmatrix}.
+\]
+Here $n$ denotes the difference $A^2-B^2$ of the
+electronic orbital populations.
+
+We put the fractions of Eq.~\eqref{polarresponse17} over
+the common denominator $\mathcal D(s)=(s-\ell^2)(s-h^2)$,
+so that the coefficient of $2s$ in the numerator is $F$.
+For the constant term, let the two transition products
+in one entry be $a_\ell$ and $a_h$. We need
+\[
+ \ell h^2a_\ell+h\ell^2a_h
+    =d[ P(a_\ell+a_h)-(\ell a_\ell+h a_h)] .
+\]
+Here we used $\ell h=d$ and $\ell+h=P$, and we can read
+both combinations on the right from $S$ and $F$.
+The complete numerator is therefore
+$2[(s+d)F-dPS]$.\lean{two_lines}
+
+For brevity put
+\[
+        b=d^2+\frac{4dg^2}{d+1},\qquad
+        c=1+\frac{4g^2}{d+1}.
+\]
+We use $b$ here for a squared frequency, since the static
+biases have been set to zero. Substitution gives\lean{both_channels}
+\begin{equation}\label{polarmatrix17}
+   \chi(s)=\frac{2}{\mathcal D(s)}
+       \begin{pmatrix}
+             dn(s-c)&2dg\\
+             2dg&n(s-b)
+       \end{pmatrix}.
+\end{equation}
+A useful check is $s=0$. The electronic diagonal is
+negative, as a positive bias favours the right site,
+while the off-diagonal entry is positive, so as the charge moves
+to the right, the oscillator moves in the positive
+direction.
+\leaf{polarstrength}{Following the intensity through resonance}
+We first ask whether either of the two allowed transitions can have zero
+intensity. Expanding the denominator, we can check the identity
+\lean{factor}
+\begin{equation}\label{polarden17}
+      \mathcal D(s)=(s-b)(s-c)-4dg^2/n^2 .
+\end{equation}
+It is negative at both $b$ and $c$, and since it is a
+quadratic with positive leading coefficient and roots
+$\ell^2,h^2$, both $b$ and $c$ lie strictly between
+the roots.\lean{between} Neither diagonal numerator can
+cancel a pole, so we can detect both lines by measuring
+either the charge or the displacement.
+
+To compare the intensities we split the first diagonal
+entry into partial fractions and obtain
+\begin{equation}\label{polarfrac17}
+ \chi_{ZZ}(s)=2dn\left(\frac{f}{s-\ell^2}
+                      +\frac{1-f}{s-h^2}\right),
+ \qquad f=\frac{c-\ell^2}{h^2-\ell^2}.
+\end{equation}
+The coefficient of each fraction contains the excitation
+energy times a squared matrix element, so $f$ is the
+fraction of the \emph{energy-weighted} electronic strength
+in the lower line. In the oscillator channel $2dn$ is
+replaced by $2n$ and the two fractions exchange their
+weights, since $b+c=\ell^2+h^2$.\lean{resolved}
+
+\fig{polartransfer}{Tuning the bare electronic gap $d$
+through the oscillator frequency at $g=0.2$. On the
+left the two gaps avoid each other, and the dashed lines
+are the uncoupled energies. On the right we follow
+the lower line alone, which loses electronic strength
+and gains displacement strength as $d$ increases.}
+
+To find which line carries most of the electronic strength,
+we subtract one half from $f$. The sign is that of
+\[
+           2c-\ell^2-h^2=c-b
+           =(1-d)\left(1+d+\frac{4g^2}{1+d}\right).
+\]
+Thus the lower line dominates when the bare electronic
+excitation energy is lower than an oscillator quantum. At
+$d=1$ the strength divides equally, whatever the positive
+coupling, while for $d>1$ the upper line dominates.\lean{transfer_at_resonance}
+
+\worked{Equal strengths and unequal matrix elements}
+Return to $d=1$, $g=3/4$, and find the two squared
+electronic transition matrix elements.
+\answer We have $n=4/5$ and $f=1/2$, so the coefficient
+of each fraction in Eq.~\eqref{polarfrac17} is $4/5$.
+Dividing by twice the gap, for $\ell=1/2$ we get $4/5$
+and for $h=2$ we get $1/5$. The lower transition has four
+times the squared matrix element, and the energy factor
+compensates exactly.
+
+\leaf{polarkernel}{A moving oscillator at zero charge response}
+If we set $s=c$ in Eq.~\eqref{polarmatrix17}, the electronic
+response to an alternating voltage vanishes, since the two
+terms of Eq.~\eqref{polarfrac17} have opposite signs
+and cancel. However, at the same frequency
+\[
+             \chi_{QZ}(c)=\frac{4dg}{\mathcal D(c)}
+                           =-\frac{n^2}{g}.
+\]
+The voltage drives the oscillator even though the
+measured imbalance has zero linear response.
+
+\fig{polarzero}{Between the two poles at $d=1$ and
+$g=3/4$ the two diagonal responses coincide, and at
+$s=17/8$ both vanish, while a voltage still produces a
+displacement with amplitude $-64/75$ times the drive.
+The horizontal coordinate is squared frequency.}
+
+This cancellation differs from the dark even level,
+for which the matrix element itself vanishes.
+Here both transitions contribute, with opposite signs,
+and there is no excitation at the cancellation frequency.
+
+\topic{Reconstructing two fields}
+Given both responses, we can ask which two sources
+produced them. We use Eq.~\eqref{polarden17} to invert
+the matrix, where a factor $\mathcal D(s)$ cancels, and
+we obtain\lean{joint_inverse}
+\begin{equation}\label{polarjoint17}
+    \chi(s)^{-1}=
+      \begin{pmatrix}
+          (s-b)/(2dn)&-g/n^2\\
+          -g/n^2&(s-c)/(2n)
+      \end{pmatrix}.
+\end{equation}
+This matrix remains regular at $s=c$. The two diagonal
+entries are linear functions of $s$ plus constants,
+while the off-diagonal coupling is independent of frequency.
+
+Now we set $\delta j=0$ and keep only the electronic
+density, and the second row gives
+\[
+                \delta q=\frac{2g}{n(s-c)}\delta z
+                          \qquad (s\ne c).
+\]
+Inserting this in the first row, the voltage per unit
+imbalance is
+\begin{equation}\label{polaronly17}
+      \frac{1}{\chi_{ZZ}(s)}
+            =\frac{s-b}{2dn}-\frac{2g^2}{n^3(s-c)} .
+\end{equation}
+A pole has appeared in the inverse response, while in the
+two-variable description the second row at $s=c$
+simply requires $\delta z=0$. Dividing by $s-c$
+when solving for $\delta q$ is precisely where we
+lose the ability to describe that experiment with
+$\delta z$ alone.
+
+\topic{What an electronic Kohn--Sham calculation misses}
+In the absence of the coupling the bonding orbital
+is occupied and $Z$ takes it into the antibonding orbital
+with matrix element one, so the electronic Kohn--Sham
+response is $\chi_{\s}(s)=2d/(s-d^2)$. We define the
+effective electronic kernel by
+$\delta v_{\s}=\delta v+K(s)\delta z$, and solving
+$\delta z=\chi_{\s}\delta v_{\s}$ gives\lean{memory}
+\[
+ K(s)=\chi_{\s}^{-1}-\chi_{ZZ}^{-1}
+      =\frac{s-d^2}{2d}-\frac{s-b}{2dn}
+                +\frac{2g^2}{n^3(s-c)} .
+\]
+The pole has strictly positive residue,\lean{positive_residue}
+and the exact electronic kernel also has a term linear in
+$s$ because the coupling changes the total electronic
+strength from $2d$ to $2dn$ in this cutoff.
+
+A constant $K_0$ would move the single bare pole to
+$s=d^2+2dK_0$, so it could fit either excitation energy,
+but it cannot give both or reproduce the zero between
+them.\lean{no_static} This example requires no
+electron--electron interaction, since simply leaving out the
+oscillator generates a dependence on frequency. In
+Chapter~25 we will encounter a related pole when two
+electrons can be excited together.
+
+\leaf{slowpath}{When the electron can follow a vibration}
+So far we have treated the vibration as a quantum
+degree of freedom, with equal status in the wavefunction
+to the electron. At the other extreme we could specify
+the nuclear positions as functions of time and solve
+only for the electron, and we distinguish two questions
+that arise when the nuclei move slowly.
+
+First suppose we prescribe a path $R(s)$, $0\le s\le1$,
+of nuclear configurations, where $s$ denotes the fraction
+of the path traversed. We run the experiment in a time
+$\mathcal T$ so that physical time is $\tau=\mathcal T s$.
+The electronic propagator satisfies
+\[
+        \ii\,\frac{\dd U}{\dd s}
+                =\mathcal T H(R(s))U,\qquad U(0)=I .
+\]
+We start in the ground eigenspace and want to know how much
+probability lies outside the final ground eigenspace at the end.
+
+For a finite matrix let $E(s)$ be the ground energy
+and $P(s)$ its spectral projector. Assume that the
+Hamiltonian along the path and $E$ are continuously
+differentiable, that $P$ is twice continuously
+differentiable and that a positive gap separates this
+space from the rest of the spectrum throughout the path.
+The adiabatic theorem~\citetext{bornfock} gives an
+especially useful answer for a slow experiment.
+
+\topic{Where the inverse time enters}
+The operator $U^\dagger P U$ measures the current ground
+space in the initial frame, and its derivative is
+$U^\dagger P' U$ because $P$ commutes with $H$.
+To see the small parameter, we differentiate $P^2=P$,
+which gives $PP'P=0$ and
+$(I-P)P'(I-P)=0$, so $P'$ only connects the chosen
+space to its complement.
+
+On these pairs of states the energy differences are
+bounded away from zero, so we can solve $[H,Y]=P'$ by
+dividing the corresponding matrix elements of $P'$
+by energy differences. Equivalently we set
+\[
+  R_\perp=(H-EI+P)^{-1}(I-P),\qquad
+  Y=R_\perp P'P-PP'R_\perp .
+\]
+The added $P$ makes the inverse well defined on the
+ground space, and multiplication gives the required
+commutator.\lean{commutator_eq} Now
+\[
+ \frac{\dd}{\dd s}(U^\dagger Y U)
+        = U^\dagger Y'U+\ii\mathcal T U^\dagger P'U .
+\]
+We integrate from zero to one. The endpoints of $Y$ and
+the integral of $\|Y'\|$ are bounded independently of
+$\mathcal T$, and hence $U(1)^\dagger P(1)U(1)-P(0)$
+has norm of order $1/\mathcal T$. Applying it to a
+normalized initial ground state $\psi$ and squaring
+the norm gives\lean{adiabatic_transition_probability}
+\[
+        \|(I-P(1))U(1)\psi\|^2\le C/\mathcal T^2 .
+\]
+This is a probability bound, and it gives no equation
+of motion for the nuclei, since we supplied their entire
+trajectory at the outset.
+
+\leaf{nuclearhop}{When the nuclei move as well}
+Now let the nuclei move on a finite set of configurations
+$x$. We call the Hermitian matrix of nuclear motion $T$
+and multiply it by $1/M$ for a large mass $M$. In a
+fixed electronic basis the full Hamiltonian acts as
+\[
+    (H_{\rm full}\Psi)_x=H_x\Psi_x+
+                  \frac1M\sum_y T_{xy}\Psi_y .
+\]
+The vector $\Psi_x$ contains the electronic amplitudes
+at nuclear configuration $x$, and even if the electron is
+initially in a ground orbital at every $x$, a hop
+can carry it to a nuclear configuration where the
+ground orbital looks different.
+
+We choose one normalized eigenvector $u_x$ of $H_x$ with
+eigenvalue $E_x$ at each configuration and embed a nuclear
+wavefunction $\phi$ as $(J\phi)_x=u_x\phi_x$.
+After a nuclear hop from $y$ to $x$ the overlap with
+the selected orbital at $x$ is $\langle u_x|u_y\rangle$.
+Hence the projected hopping is\lean{hopping_entry}
+\[
+                 B_{xy}=T_{xy}\langle u_x|u_y\rangle .
+\]
+The Hamiltonian acting on the nuclear amplitudes is
+the compression\lean{compression}
+\begin{equation}\label{nuclearcomp17}
+   H_{\rm eff}=J^\dagger H_{\rm full}J
+                 =\operatorname{diag}(E_x)+B/M .
+\end{equation}
+This finite version of the Born--Oppenheimer
+construction~\citetext{bornopp} retains more information
+than a list of electronic energies.
+
+\worked{Two nuclear positions with identical ground energies}
+Take $H_A=-4X+3Z$, $H_B=-4X-3Z$ and $T_{AB}=-\kappa$, and
+find how much of the nuclear hopping remains after projection.
+\answer Both ground energies are $-5$, with orbitals
+$u_A=(1,2)/\sqrt5$ and $u_B=(2,1)/\sqrt5$, whose
+overlap is $4/5$. Thus the projected hopping in
+the Hamiltonian is $-4\kappa/(5M)$. A calculation
+using only the two equal ground energies would miss
+this reduction.
+
+\fig{vibhop}{On the left the electronic ground vectors
+at the two nuclear positions have a projection of $4/5$
+onto each other. On the right the solid arrow joins
+the two selected states, while the dashed arrow shows the
+magnitude of the coupling to the excited state at the
+other configuration. Both hopping entries still have to
+be divided by the nuclear mass.}
+
+We can change each $u_x$ by a phase $\ee^{\ii\theta_x}$,
+and then $B_{xy}$ acquires the factor
+$\ee^{\ii(\theta_y-\theta_x)}$,\lean{berry_gauge}
+while the nuclear amplitude acquires the inverse local phase
+to leave $J\phi$ unchanged. We meet again the gauge
+freedom of Chapter~15, although here the phases arise from the
+choice of electronic basis.
+
+\topic{The time over which the projected motion is reliable}
+A compression is an identity between matrices, whereas
+approximating the evolution requires an estimate.
+We write $H$ for the block diagonal electronic operator,
+$K=T\otimes I$ for the nuclear term, $D=\operatorname{diag}(E_x)$
+and $\varepsilon=1/M$. Then $HJ=JD$. The difference
+between evolving and embedding in the two orders is
+governed by
+\[
+      (H+\varepsilon K)J-J(D+\varepsilon B)
+                         =\varepsilon(KJ-JB).
+\]
+Over times of order $M$ an error of order $1/M$ per
+unit time might accumulate to order one.
+
+The right side has no component in the selected space,
+since $J^\dagger KJ=B$. Suppose that whenever a hop
+connects a selected state at $y$ to a discarded state
+at $x$, the two electronic energies are different.
+We can then solve
+\[
+                      HY-YD=JB-KJ .
+\]
+In the local electronic eigenbases we divide each nonzero
+entry on the right by the energy of the discarded state
+minus $E_y$.\lean{coupled_reduction} In our two-position
+example the denominator is ten. The separation
+assumption concerns states at \emph{different} positions
+whenever the hop changes position, and a gap at each single
+position alone would leave this question open.
+
+We replace $J$ temporarily by $J+\varepsilon Y$, and multiplying
+out leaves\lean{residual}
+\[
+ \begin{split}
+ &(H+\varepsilon K)(J+\varepsilon Y)
+                 -(J+\varepsilon Y)(D+\varepsilon B)\\
+ &\hspace{35mm}=\varepsilon^2(KY-YB).
+ \end{split}
+\]
+Let $U$ and $V$ denote the full and effective propagators.
+If we differentiate $U(\tau)^\dagger(J+\varepsilon Y)V(\tau)$,
+the identity just proved and unitarity bound the norm
+of the derivative by $\varepsilon^2\|KY-YB\|$.
+Integration up to time $M$ introduces a factor of at most
+$M$, and removing the two endpoint corrections adds at
+most $2\|Y\|/M$. Thus for every normalized nuclear
+wavefunction on this fixed finite grid,\lean{physical_time}
+\[
+     \|U(\tau)J\phi-JV(\tau)\phi\|\le C/M,
+                   \qquad 0\le\tau\le M .
+\]
+The constant depends on the electronic energies and
+the hopping matrix, and refining the nuclear grid could
+change both the denominators and the hopping norm.
+
+\worked{An error estimate for two positions}
+Set $\kappa=1$ in the hopping example and take both
+diagonal entries of $T$ to be zero. Estimate the error
+at mass $M=100$.
+\answer Each column of $Y$ has one nonzero entry, where
+the discarded overlap has magnitude $3/5$ and the
+energy denominator is ten. The columns are orthogonal,
+so $\|Y\|=3/50$, and with $\|K\|=1$ and $\|B\|=4/5$ we can
+use $C=(2+1+4/5)(3/50)=0.228$. The norm error is at
+most $0.00228$ throughout the interval $0\le\tau\le100$.
+
+Our first experiment measured only diagonal electronic
+occupations, and the missing quantity was the overlap of
+two oscillator wavefunctions, one for each site.
+Here the roles are reversed, since to predict the mobility
+of the nuclei we need the overlap of two electronic
+wavefunctions, one for each nuclear position.

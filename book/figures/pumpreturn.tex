@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.68,.74)}]
+    \draw[guide] (0,0)--(4.65,1.363);
+    \draw[lower,->] (0,0)--(2.6,3.8) node[above] {$u_k$};
+    \draw[level,->] (0,0)--(4.65,1.363) node[right] {$u_{k+1}$};
+    \draw[guide] (2.6,3.8)--(3.419,1.002);
+    \draw[upper,->] (0,0)--(3.419,1.002);
+    \draw[tick] (3.17,.93)--(3.096,1.177)--(3.345,1.25);
+    \node[even] at (2.54,.08) {projection};
+  \end{scope}
+  \begin{scope}[shift={(10,2.72)}]
+    \foreach \i in {0,...,5}{
+       \draw[lower,->] ({60*\i+6}:1.91) arc({60*\i+6}:{60*\i+54}:1.91);
+       \fill ({60*\i}:1.91) circle(2pt);\node at ({60*\i}:2.33) {$\i$};
+    }
+    \node at (0,0) {$\bar Z$};
+  \end{scope}
+\end{plate}
+\end{document}

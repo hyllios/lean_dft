@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\sgn/\col/\how in {.83/{-}/odd/cancellation,7.78/{+}/even/addition}{
+    \begin{scope}[shift={(\x,2.83)}]
+       \node at (2.32,2.14) {\how};
+       \foreach \i in {0,1,2}
+           \node[circle,draw=axisink,fill=white,minimum size=9mm] (s\i) at (2.32*\i,0) {};
+       \draw[level] (s0)--(s1) (s1)--(s2);
+       \node at (2.32,0) {$0$};
+       \draw[lower,->] (-.31,0)--(.31,0);
+       \ifdim \x pt < 2pt
+         \draw[upper,->] (4.95,0)--(4.33,0);
+         \node[odd] at (2.32,-1.99) {$\dot u_2=0$};
+       \else
+         \draw[lower,->] (4.33,0)--(4.95,0);
+         \node[even] at (2.32,-1.99) {$\dot u_2=\mathrm i\sqrt2$};
+       \fi
+       \node at (0,1) {$1/\sqrt2$};
+       \node at (4.64,1) {$\sgn 1/\sqrt2$};
+       \draw[guide,->] (0,-.5)..controls +(0,-1) and +(-.9,0)..(2.24,-1.28);
+       \draw[guide,->] (4.64,-.5)..controls +(0,-1) and +(.9,0)..(2.4,-1.28);
+    \end{scope}
+  }
+\end{plate}
+\end{document}

@@ -1,0 +1,34 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \tikzset{limit/.style={draw=axisink,line width=.58pt,densely dotted}}
+  \begin{scope}[shift={(3.48,.67)},x=.63cm,y=1.69cm]
+    \draw[axis] (-4,-.01) -- (4.72,-.01) node[above,number] {$v$};
+    \draw[axis] (-4,0) -- (-4,2.69) node[right,number] {$E_-(v)$};
+    \foreach \x in {-4,-2,0,2,4}
+      \draw[tick] (\x,.02) -- (\x,-.04) node[below,number] {$\x$};
+    \foreach \y/\n in {.36/{-2},1.36/{-1},2.36/0}
+      \draw[tick] (-3.92,\y) -- (-4.08,\y) node[left,number] {$\n$};
+    \draw[limit] (-4,.36) -- (0,2.36) -- (4,.36);
+    \draw[upper] plot[domain=-4:4,samples=161] (\x,{2.36-sqrt(1+(\x/2)^2)});
+    \draw[approx] plot[domain=-4:4,samples=161] (\x,{2.36-sqrt(.0625+(\x/2)^2)});
+    \node[even] at (0,1.04) {$t=1$};
+    \node[odd] at (2.24,2.02) {$t=1/4$};
+  \end{scope}
+  \begin{scope}[shift={(10.26,2.73)},x=.63cm,y=3.63cm]
+    \draw[axis] (-4,0) -- (4.69,0) node[above left] {$v$};
+    \draw[axis] (-4,-.55) -- (-4,.66) node[right] {$x(v)$};
+    \foreach \x in {-2,2,4}
+      \draw[tick] (\x,.014) -- (\x,-.014) node[below,number] {$\x$};
+    \node[below left,number] at (-4,0) {$-4$};
+    \node[below left,number] at (0,0) {$0$};
+    \foreach \y/\n in {-.5/{-1/2},.5/{1/2}}
+      \draw[tick] (-3.92,\y) -- (-4.08,\y) node[left,number] {$\n$};
+    \draw[limit] (-4,.5) -- (0,.5) (0,-.5) -- (4,-.5);
+    \draw[upper] plot[domain=-4:4,samples=161] (\x,{-.5*\x/sqrt(4+\x*\x)});
+    \draw[approx] plot[domain=-4:4,samples=161] (\x,{-.5*\x/sqrt(.25+\x*\x)});
+    \node[even] at (-2.32,.19) {$t=1$};
+    \node[odd] at (1.93,.27) {$t=1/4$};
+  \end{scope}
+\end{plate}
+\end{document}

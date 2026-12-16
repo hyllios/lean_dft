@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(3.29,2.63)},x=2.27cm,y=.456cm]
+ \draw[axis] (-1.28,0)--(1.28,0) node[below] {$x$};
+ \draw[axis] (0,-5.24)--(0,5.63);
+ \draw[lower] (-1.2,2.4)--(1.2,-2.4);
+ \draw[upper] (-1.2,-4.8)--(1.2,4.8);
+ \fill (0,0) circle (2pt);
+ \node[odd] at (-.87,3.54) {$\log u^2$};\node[even] at (.6,5.18) {$\log v^2$};
+ \node[below right] at (0,-.8) {$c=0$};
+\end{scope}
+\begin{scope}[shift={(10,1)},x=2.22cm,y=3.73cm]
+ \draw[axis] (-1.32,0)--(1.4,0) node[below] {$x$};
+ \draw[axis] (-1.25,0)--(-1.25,1.18) node[left] {$p$};
+ \draw[guide] (0,0)--(0,1.09) (-1.25,.5)--(0,.5);
+ \node[left] at (-1.25,.5) {$1/2$};\node[left] at (-1.25,1) {$1$};
+ \draw[lower] plot coordinates {\molFraction};
+ \fill (0,.5) circle (2pt);
+ \node[below] at (0,0) {$c$};
+ \node at (.68,.74) {$\alpha=1$};
+ \node at (.68,.56) {$\beta=2$};
+\end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,46 @@
+\renewcommand{\running}{Lean statements}
+\phantomsection\label{guide}
+\topic{How to read a Lean statement}
+Let us take the result we used to calculate the two excitation
+energies at zero imbalance. Follow the
+\hyperlink{lean.singlet_minimum}{link to the constrained minimum}.
+The first line names the theorem and lists the assumptions.
+For instance,
+\[
+ \texttt{(ht : 0 < t)}\qquad \texttt{(U : }\mathbb R\texttt{)}
+ \qquad \texttt{(h : Allowed p q)}
+\]
+says that the hopping is positive, $U$ is real and the weights
+satisfy $1-p-q\geq p\geq q\geq0$. The letters \texttt{ht} and
+\texttt{h} name the two assumptions so that we can use them again
+in the proof. Some variables, here $t$, $p$ and $q$, have already
+been declared in the surrounding section of the Lean file.
+
+\topic{Reading the conclusion}
+After the final colon we find
+\begin{center}
+\texttt{IsLeast (fibre (symH t U) (weights h) 0) (neutral t U p q)}
+\end{center}
+Lean writes the arguments of a function after its name,
+and the first argument of \texttt{IsLeast} is a set, which here contains
+the energies of the orthonormal triples that have the required
+weights and zero mean imbalance. The second argument is a number,
+the expression on the right of Eq.~\eqref{symmetricF}.
+
+The conclusion contains two assertions, namely that every energy in
+this set is at least as large as the proposed minimum and that there
+is a triple that attains it. We would lose this last assertion
+if we replaced the minimum by a lower bound.
+
+\topic{Finding the proof}
+Each entry gives the file and the line where the theorem begins.
+The statement is extracted from that file when the book is built,
+and the proof follows the statement in the Lean source. For example,
+the first step in this proof supplies the three eigenstates as a
+trial basis.
+
+Each margin link covers a specific mathematical claim. The text
+also contains physical interpretations, calculations in particular
+units and exercises. For instance, Lean verifies the driven
+oscillator equations, while we evaluate the finite pulse of
+Eq.~\eqref{pulsehistory} by hand.

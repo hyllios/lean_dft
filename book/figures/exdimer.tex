@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\title/\s/\out/\col in {3.23/{singlet}/+/{-\sqrt{2}\,t}/odd,10.06/{triplet}/-/0/even}{
+    \begin{scope}[shift={(\x,0)}]
+      \node[\col] at (0,5.12) {\title};
+      \foreach \i/\a/\b in {-1/\uparrow/\downarrow,1/\downarrow/\uparrow}{
+        \node at (1.64*\i,4.27) {$|\a,\b\rangle$};
+        \node at (1.64*\i,1.35) {$\out$};
+        \draw[->,level] (1.64*\i,3.8)--(1.64*\i,1.87);
+        \draw[->,\col,line width=.85pt] (1.29*\i,3.8)--(-1.3*\i,1.87);}
+      \node at (0,4.29) {$\s$};
+      \node[left] at (-1.68,2.77) {$-t$};
+      \node[right] at (1.68,2.77) {$-t$};
+      \node at (-1.64,.52) {$|\uparrow\downarrow,0\rangle$};
+      \node at (1.64,.52) {$|0,\uparrow\downarrow\rangle$};
+    \end{scope}}
+\end{plate}
+\end{document}

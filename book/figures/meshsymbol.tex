@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(6.65,.83)},x=10.72cm,y=.423cm]
+ \draw[axis] (-.55,0)--(.57,0) node[above] {$k/m$};
+ \draw[axis] (0,0)--(0,10.8);
+ \draw[guide] (-.5,4)--(.5,4);
+ \draw[upper] plot[domain=-.5:.5,samples=151] (\x,{(2*pi*\x)^2});
+ \draw[lower] plot[domain=-.5:.5,samples=151] (\x,{4*sin(180*\x)^2});
+ \node[below] at (0,0) {$0$};\node[below] at (-.5,0) {$-1/2$};
+ \node[below] at (.5,0) {$1/2$};
+ \node[left] at (0,9.87) {$\pi^2$};\node[left,fill=white] at (0,4) {$4$};
+ \node[even] at (.255,9) {continuum};
+ \draw[even,->] (.335,8.7)--(.432,7.6);
+ \draw[odd,<-] (-.31,2.9)--(-.247,6.45) node[above] {mesh};
+\end{scope}
+\end{plate}
+\end{document}

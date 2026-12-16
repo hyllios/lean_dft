@@ -1,0 +1,32 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.95,2.75)},x=4.72cm,y=1.04cm]
+    \draw[axis] (0,-2.33)--(0,2.35) node[right] {$E_m/t$};
+    \draw[axis] (0,0)--(1.14,0) node[above left,xshift=-24pt] {$\Phi/\pi$};
+    \draw[guide] (1,-2.1)--(1,2.1);
+    \foreach \y in {-2,-1,0,1,2} \draw[tick] (.01,\y)--(-.01,\y) node[left] {$\y$};
+    \node[below] at (1,-2.1) {$1$};
+    \draw[approx] plot[domain=0:1,samples=50] (\x,{2*sin(45*\x)});
+    \draw[approx] plot[domain=0:1,samples=50] (\x,{2*cos(45*\x)});
+    \draw[lower] plot[domain=0:1,samples=50] (\x,{-2*cos(45*\x)});
+    \draw[upper] plot[domain=0:1,samples=50] (\x,{-2*sin(45*\x)});
+    \node[odd,above] at (.33,-1.92) {$m=0$};
+    \node[even,above] at (.48,-.52) {$m=1$};
+  \end{scope}
+  \begin{scope}[shift={(7.86,.75)},x=4.52cm,y=2.33cm]
+    \draw[axis] (0,0)--(1.14,0) node[above] {$\Phi/\pi$};
+    \draw[axis] (0,0)--(0,1.91) node[right] {$E/t$};
+    \draw[guide] (1,0) node[below] {$1$}--(1,1.5858)--(0,1.5858) node[left] {$-\sqrt2$}
+      (0,.17157) node[left] {$-2\sqrt2$}--(1,.17157);
+    \node[left] at (0,1) {$-2$};
+    \node[below] at (0,0) {$0$};
+    \draw[lower] plot[domain=0:1,samples=51] (\x,{3-2*cos(45*\x)});
+    \draw[upper] plot[domain=0:1,samples=51] (\x,{3-2*cos(45*\x)-2*sin(45*\x)});
+    \node[odd,above] at (.34,1.25) {one electron};
+    \node[even,above] at (.68,.57) {two electrons};
+    \fill[odd] (0,1) circle (1.85pt);
+    \fill[even] (1,.17157) circle (1.85pt);
+  \end{scope}
+\end{plate}
+\end{document}

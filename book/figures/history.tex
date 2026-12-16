@@ -1,0 +1,35 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  % s is the time elapsed since switch-off, plotted in units of pi.
+  \foreach \origin in {.84,7.63}{
+    \begin{scope}[shift={(\origin,2.52)},x=2.40cm,y=.94cm]
+      \draw[axis] (0,-2.28) -- (0,2.53);
+      \draw[axis] (0,0) -- (2.31,0) node[above left,number,yshift=9pt] {$s/\pi$};
+      \foreach \y in {-2,-1,1,2}
+        \draw[tick] (.022,\y) -- (-.022,\y) node[left,number] {$\y$};
+      \draw[tick] (1,.05) -- (1,-.05) node[below right,number] {$1$};
+      \draw[tick] (2,.05) -- (2,-.05) node[below right,number] {$2$};
+      \node[below left,number] at (0,0) {$0$};
+    \end{scope}
+  }
+  \begin{scope}[shift={(.84,2.52)},x=2.40cm,y=.94cm]
+    \node[odd] at (.51,2.39) {$-\cos(2s)$};
+    \node[even] at (1.55,2.39) {$\cos(7s/2)$};
+    \draw[approx] (.14,2.02) -- (.88,2.02);
+    \draw[upper] (1.18,2.02) -- (1.92,2.02);
+    \draw[upper] plot[domain=0:2,samples=281] (\x,{cos(630*\x)});
+    \draw[approx,line width=1pt] plot[domain=0:2,samples=281] (\x,{-cos(360*\x)});
+    \fill[even] (0,1) circle (2pt);
+    \draw[odd,fill=white,line width=.9pt] (0,-1) circle (1.9pt);
+    \draw[guide] (2,0) -- (2,-1);
+  \end{scope}
+  \begin{scope}[shift={(7.63,2.52)},x=2.40cm,y=.94cm]
+    \node at (1,2.39) {$X(T+s)/X_0$};
+    \draw[guide] (2,0) -- (2,-2) -- (0,-2);
+    \draw[level,line width=1.05pt] plot[domain=0:2,samples=281]
+      (\x,{cos(630*\x)-cos(360*\x)});
+    \fill[axisink] (0,0) circle (2pt) (2,-2) circle (2pt);
+  \end{scope}
+\end{plate}
+\end{document}

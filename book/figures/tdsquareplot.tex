@@ -1,0 +1,17 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\title in {1.75/{null direction},8.54/{attainable direction}}{
+    \begin{scope}[shift={(\sx,.9)}]
+      \node at (1.5,4.15) {\title};
+      \draw[level] (0,0) rectangle (3,3);
+      \foreach \i/\x/\y in {1/0/3,2/3/3,3/3/0,4/0/0}{
+        \pgfmathtruncatemacro{\plus}{\i==1 || (\sx<2 && \i==2) || (\sx>2 && \i==3)}
+        \ifnum\plus=1 \def\shade{odd}\def\sgn{+1}\else\def\shade{even}\def\sgn{-1}\fi
+        \node[draw=\shade,fill=\shade!8,text=\shade,circle,minimum size=9.7mm] at (\x,\y) {$\sgn$};
+        \node at ({1.5+1.6*(\x-1.5)},\y) {$\i$};
+      }
+    \end{scope}
+  }
+\end{plate}
+\end{document}

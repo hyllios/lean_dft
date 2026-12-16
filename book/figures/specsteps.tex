@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.06,.77)},x=3.05cm,y=28.7cm]
+    \draw[axis] (0,0)--(0,.155) node[right] {$n_a$};
+    \draw[axis] (0,0)--(1.82,0) node[below] {$\tau$};
+    \foreach \y/\lab in {0/.06,.04/.10,.14/.20} \draw[tick] (0,\y)--(-.02,\y) node[left] {$\lab$};
+    \draw[tick] (1,0)--(1,-.0024) node[below] {$1$};
+    \begin{scope}[shift={(0,-.06)}]
+      \draw[lower] plot coordinates \specOccPlus;
+      \draw[upper] plot coordinates \specOccMinus;
+    \end{scope}
+    \draw[even,<-] (1.31,.04)--(1.31,.082) node[above] {$a=-1/2$};
+    \draw[odd,<-] (.91,.019)--(.52,.01) node[left] {$a=1/2$};
+  \end{scope}
+  \begin{scope}[shift={(8.04,3.68)},x=2.9cm,y=116cm]
+    \draw[axis] (0,-.026)--(0,.013) node[right] {$(n_{1/2}-n_{-1/2})/g^2$};
+    \draw[axis] (0,0)--(1.8,0) node[below] {$\tau$};
+    \draw[tick] (1,0)--(1,.0006) node[above] {$1$};
+    \node[left] at (0,0) {$0$};
+    \node[left] at (0,-.02) {$-.02$};
+    \draw[lower] plot coordinates \specDeltaFull;
+    \draw[upper] plot coordinates \specDeltaSmall;
+    \node[odd] at (1.17,-.0046) {$g=1$};
+    \node[even] at (.758,-.0215) {$g=1/2$};
+  \end{scope}
+\end{plate}
+\end{document}

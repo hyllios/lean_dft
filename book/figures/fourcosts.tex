@@ -1,0 +1,17 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\h/\name/\energy/\colour in
+    {1.66/1/Triplet/{\Omega_T}/odd,5/2/Orbitals/{G_{\rm s}}/odd,
+     8.34/3/Transfer/{G_1}/even,11.68/4/Singlet/{\Omega_S}/odd}{
+    \begin{scope}[shift={(\x,.84)},y=.94cm]
+      \fill[\colour!7] (-.87,0) rectangle (.87,\h);
+      \draw[level] (-.87,0)--(.87,0);
+      \draw[\colour,line width=1pt] (-.87,\h)--(.87,\h);
+      \draw[\colour,line width=1.1pt,->] (0,.05)--(0,{\h-.06});
+      \node[above,text=\colour] at (0,\h) {$\energy=\h$};
+      \node[below=2pt] at (0,0) {\name};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

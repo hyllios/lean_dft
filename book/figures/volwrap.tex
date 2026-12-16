@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\foreach \y/\s in {4.1/1,1.48/2}{
+ \begin{scope}[shift={(6.65,\y)}]
+ \node[left] at (-5,0) {$s=\s$};
+ \draw[guide] (0,-1.03)--(0,1.1);
+ \foreach \k in {-3,-2,-1,0,1,2,3,4}{
+  \pgfmathsetmacro{\t}{\k+\s}
+  \ifdim\t pt<4.5pt
+    \pgfmathparse{\k<=0 && \t>0}
+    \ifnum\pgfmathresult=1 \def\pen{upper}\else\def\pen{lower}\fi
+    \draw[\pen] ({1.4*(\k-.5)},0) to[bend left=41] ({1.4*(\t-.5)},0);
+  \fi}
+ \foreach \k/\name in {-3/L-3,-2/L-2,-1/L-1,0/L,1/1,2/2,3/3,4/4}{
+ \fill ({1.4*(\k-.5)},0) circle (.075) node[below=4pt] {$\name$};}
+ \end{scope}}
+\node[even] at (6.65,5.31) {cut};
+\end{plate}
+\end{document}

@@ -1,0 +1,23 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \h/\label/\a/\b in {3.15/{\mathrm{S}}/1/0,9.78/{\mathrm{I}_{+}}/0/1}{
+    \begin{scope}[shift={(\h,2.42)}]
+      \node at (0,2.67) {$\lvert\label\rangle$};
+      \draw[tick] (-1.6,1.42) -- (2.24,1.42);
+      \draw[tick] (-1.6,-1.19) -- (2.24,-1.19);
+      \draw[tick] (-1.6,1.42) -- (-1.6,-1.19);
+      \draw[tick] (1.13,1.42) -- (1.13,-1.19);
+      \foreach \x/\n in {0/L,1/R}{
+        \node at ({1.35*\x-.91},1.82) {$\n\downarrow$};
+        \node at (-2.22,{.76-1.3*\x}) {$\n\uparrow$};
+        \node at (1.8,{.76-1.3*\x}) {$1/2$};
+      }
+      \node at (1.8,1.82) {Sum};
+      \fill[odd] ({1.35*\a-.91},.76) circle (4.6pt);
+      \fill[odd] ({1.35*\b-.91},-.54) circle (4.6pt);
+      \node at (-.23,-1.82) {$d=\b$};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

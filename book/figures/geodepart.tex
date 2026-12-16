@@ -1,0 +1,33 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\lab in {1/{n},5.37/{y},9.68/{w/(2T)}}{
+    \begin{scope}[shift={(\sx,.88)},x=.925cm,y=1cm]
+      \draw[axis] (0,0)--(0,4.39) node[right] {$\lab$};
+      \draw[axis] (0,0)--(3.62,0) node[below] {$2T\tau$};
+      \draw[tick] (3.1416,.06)--(3.1416,-.06) node[below left] {$\pi$};
+      \ifdim\sx pt<3pt\node[below left] at (0,0) {$0$};\fi
+      \ifdim \sx pt<3pt
+        \draw[level] plot[domain=0:3.14159,samples=60] (\x,{1.9*(1+cos(deg(\x)))});
+        \draw[black!75,dashed] plot[domain=0:3.14159,samples=60] (\x,{1.9*(1-cos(deg(\x)))});
+        \node[left] at (0,3.8) {$2$};
+        \node[left] at (0,1.9) {$1$};
+        \node at (.68,3) {$L$};
+        \node at (2.6,3) {$R$};
+      \else
+       \ifdim\sx pt<7pt
+        \draw[guide] (0,1.9) node[left] {$0$}--(3.14,1.9);
+        \draw[lower] plot[domain=0:3.14159,samples=60] (\x,{1.9+1.9*sin(deg(\x))});
+        \draw[upper] plot[domain=0:3.14159,samples=60] (\x,{1.9-1.9*sin(deg(\x))});
+        \node[left] at (0,3.8) {$1$};
+        \node[left,fill=white] at (0,.03) {$-1$};
+       \else
+        \draw[upper] plot[domain=.234:2.907,samples=101] (\x,{.95/sin(deg(\x))});
+        \draw[lower] (.04,0)--(3.1,0);
+        \foreach \i in {1,2,3,4}{\draw[tick] (.06,{.95*\i})--(-.06,{.95*\i}) node[left] {$\i$};}
+       \fi
+      \fi
+    \end{scope}
+  }
+\end{plate}
+\end{document}

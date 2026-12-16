@@ -1,0 +1,24 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.1,.76)},x=26cm,y=7.72cm]
+    \draw[axis] (0,0)--(.454,0) node[above] {$h$};
+    \draw[axis] (0,0)--(0,.59) node[right] {$M_D$};
+    \draw[guide] (0,.5) node[left] {$1/2$}--(.402,.5);
+    \draw[guide] (.1,0)--(.1,.4284);
+    \draw[approx] plot coordinates \softMid;
+    \draw[lower] plot coordinates \softLarge;
+    \draw[upper,dashed,line width=.8pt] plot coordinates \hardMid;
+    \draw[upper] plot coordinates \hardLarge;
+    \node[odd] at (.31,.324) {$\Delta_L=\sqrt L$};
+    \node[even] at (.31,.217) {$\Delta_L=L$};
+    \node[odd] at (.099,.474) {$256$};
+    \node[odd] at (.155,.244) {$16$};
+    \node[even] at (.417,.24) {$16$};
+    \node[even] at (.416,.156) {$256$};
+    \fill[odd] (.1,.4284) circle (1.65pt);
+    \fill[even] (.1,.0501) circle (1.65pt);
+    \foreach \x in {0,0.1,0.2,0.3,0.4} \draw[tick] (\x,0)--(\x,-.01) node[below] {$\x$};
+  \end{scope}
+\end{plate}
+\end{document}

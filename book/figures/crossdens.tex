@@ -1,0 +1,36 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.05,2.77)}]
+    \fill[odd!9] (0,0) circle (1.95);
+    \draw[axis] (-2.46,0)--(2.6,0) node[above] {$p$};
+    \draw[axis] (-1.95,-2.16)--(-1.95,2.3) node[left] {$q$};
+    \draw[lower] (0,0) circle (1.95);
+    \draw[upper] (-.975,-1.689)--(-.975,1.689);
+    \foreach \y in {-1.689,0,1.689} \fill[even] (-.975,\y) circle (2pt);
+    \node[below left] at (-1.95,0) {$0$};
+    \node[below right] at (1.95,0) {$1$};
+    \node[below right] at (-.975,0) {$\tfrac14$};
+    \draw[guide] (-1.95,1.95) node[left] {$\tfrac12$} --(0,1.95);
+    \draw[guide] (-1.95,-1.95) node[left] {$-\tfrac12$} --(0,-1.95);
+    \node[odd] at (.82,.85) {$\frac{A+B}{\sqrt2}$};
+    \draw[odd] (.52,1.07)--(.10,1.88);
+    \node at (0,-2.46) {Ground-space coordinates};
+  \end{scope}
+  \begin{scope}[shift={(9.75,2.77)}]
+    \fill[odd!9] (0,0) ellipse (2.43 and 1.296);
+    \draw[axis] (-3.05,0)--(3.12,0) node[above] {$D$};
+    \draw[axis] (0,-1.95)--(0,1.98) node[right] {$Q$};
+    \draw[lower] (0,0) ellipse (2.43 and 1.296);
+    \draw[upper] (-1.215,-1.12237)--(-1.215,1.12237);
+    \foreach \y in {-1.12237,0,1.12237} \fill[even] (-1.215,\y) circle (2pt);
+    \node[below left] at (-2.43,0) {$-\tfrac35$};
+    \node[below right] at (2.43,0) {$\tfrac35$};
+    \node[above left] at (0,1.296) {$\tfrac8{25}$};
+    \node[below right] at (0,-1.296) {$-\tfrac8{25}$};
+    \node[above left,odd] at (-2.43,0) {$A$};
+    \node[above right,odd] at (2.43,0) {$B$};
+    \node at (0,-2.46) {Measured occupations};
+  \end{scope}
+\end{plate}
+\end{document}

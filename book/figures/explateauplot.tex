@@ -1,0 +1,24 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(2.88,2.83)},x=.847cm,y=.73cm]
+    \fill[odd!10] (2,-2.81) rectangle (6,2.83);
+    \draw[axis] (-2.23,-2.81)--(10.68,-2.81) node[above] {$\mu/t$};
+    \draw[axis] (-2,-2.92)--(-2,3.28) node[right] {$(E_N-\mu N+2\mu)/t$};
+    \foreach \x in {-2,0,2,4,6,8,10}{\draw[tick] (\x,-2.81)--(\x,-2.94) node[below] {$\x$};}
+    \foreach \v in {-2,0,2}{\draw[tick] (-2,\v)--(-2.09,\v) node[left] {$\v$};}
+    \begin{scope}
+      \clip (-2,-2.78) rectangle (10,3.08);
+      \draw[guide] plot coordinates {\exGrandEmpty} plot coordinates {\exGrandFull};
+      \draw[upper] plot coordinates {\exGrandOne};
+      \draw[upper] plot coordinates {\exGrandThree};
+      \draw[lower] plot coordinates {\exGrandTwo};
+    \end{scope}
+    \foreach \x in {.52786,7.47214}{\fill[odd] (\x,-.47214) circle(2.35pt);}
+    \node[even] at (1.83,1.89) {$N=1$};
+    \node[even] at (6.17,1.89) {$N=3$};
+    \node[odd] at (4,-.08) {$N=2$};
+    \node[odd] at (4,-1.91) {guaranteed};
+  \end{scope}
+\end{plate}
+\end{document}

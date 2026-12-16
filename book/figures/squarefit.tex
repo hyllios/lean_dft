@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.99,-3.165)},x=.25cm,y=5.8cm]
+    \draw[axis] (0,.675)--(21.8,.675) node[right] {$\beta$};
+    \draw[axis] (0,.675)--(0,1.455) node[right] {$s_\beta$};
+    \draw[guide] (0,.75) node[left] {$3/4$}--(20,.75);
+    \draw[lower] plot coordinates \squareFit;
+    \foreach \y in {1,1.25} \draw[tick] (0,\y)--(-.26,\y) node[left] {$\y$};
+    \foreach \x in {1,5,10,15,20} \draw[tick] (\x,.675)--(\x,.66) node[below] {$\x$};
+  \end{scope}
+  \begin{scope}[shift={(7.75,-3.21)},x=.235cm,y=6.6cm]
+    \draw[axis] (0,.6)--(22.2,.6) node[above] {$\beta$};
+    \draw[axis] (0,.6)--(0,1.29) node[right] {$\mathrm e^{\beta/2}(s_\beta-3/4)$};
+    \draw[guide] (0,1.171875) node[left] {$75/64$}--(20,1.171875);
+    \draw[upper] plot coordinates \squareRescale;
+    \foreach \y in {.7,1} \draw[tick] (0,\y)--(-.26,\y) node[left] {$\y$};
+    \foreach \x in {1,5,10,15,20} \draw[tick] (\x,.6)--(\x,.588) node[below] {$\x$};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\a/\b/\c/\l in {1.62/0/1/2/o,4.99/1/0/2/x,8.35/1/2/0/y,11.72/0/2/1/o}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[level] (0,4.54)--(-1.06,2.01)--(1.06,2.01)--cycle;
+      \node[above] at (0,4.77) {$o$};
+      \node[below] at (-1.06,1.73) {$x$};
+      \node[below] at (1.06,1.73) {$y$};
+      \node at (0,.58) {$\l$};
+      \foreach \p/\q/\s in {0/4.54/\a,-1.06/2.01/\b,1.06/2.01/\c}{
+        \draw[fill=white] (\p,\q) circle(6pt);
+        \ifcase\s \fill[black!14] (\p,\q) circle(5.5pt);
+          \or \draw[->,odd,line width=1.05pt] (\p,\q-.162)--(\p,\q+.162);
+          \or \draw[->,even,line width=1.05pt] (\p,\q+.162)--(\p,\q-.162);\fi}
+    \end{scope}}
+  \foreach \x in {3.31,6.67,10.03}{\draw[->,level] (\x-.47,3.09)--(\x+.47,3.09);}
+\end{plate}
+\end{document}

@@ -1,0 +1,36 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.04,.84)},x=1.56cm,y=7.24cm]
+    \fill[odd!12] (0,.5)--(3,.5)--(3,.2)--
+      plot[domain=3:0,samples=100] (\x,{.5*(1-\x/sqrt(16+\x*\x))})--cycle;
+    \fill[even!21] (0,.2)--(0,.5)--
+      plot[domain=0:3,samples=100] (\x,{.5*(1-\x/sqrt(16+\x*\x))})--cycle;
+    \draw[axis] (0,0)--(3.43,0) node[above] {$u$};
+    \draw[axis] (0,0)--(0,.606) node[right] {$P(u)$};
+    \foreach \x in {0,1,2,3}
+      \draw[tick] (\x,.005)--(\x,-.005) node[below] {$\x$};
+    \foreach \y in {0.2,0.5}
+      \draw[tick] (.02,\y)--(-.02,\y) node[left] {$\y$};
+    \draw[guide] (0,.5)--(3,.5)--(3,0) (0,.2)--(3,.2);
+    \draw[level] plot[domain=0:3,samples=101] (\x,{.5*(1-\x/sqrt(16+\x*\x))});
+    \node[odd] at (2.12,.404) {$-E_{\rm c}$};
+    \node[even] at (.6,.299) {$T_{\rm c}$};
+    \fill[axisink] (3,.2) circle (1.9pt) (0,.5) circle (1.9pt);
+  \end{scope}
+  \begin{scope}[shift={(7.78,.84)},x=.394cm,y=7.24cm]
+    \draw[axis] (0,0)--(0,.606) node[right] {$-\chi_u(\mathrm i\omega)$};
+    \draw[axis] (0,0)--(13.36,0) node[above] {$\omega$};
+    \foreach \x in {0,4,8,12}
+      \draw[tick] (\x,.005)--(\x,-.005) node[below] {$\x$};
+    \foreach \y in {0.1,0.5}
+      \draw[tick] (.07,\y)--(-.07,\y) node[left] {$\y$};
+    \draw[lower] plot[domain=0:12,samples=130] (\x,{2/(\x*\x+4)});
+    \draw[upper] plot[domain=0:12,samples=130] (\x,{1.6/(\x*\x+16)});
+    \node[odd] at (5.1,.38) {$u=0$};
+    \draw[odd] (4.1,.344)--(1.95,.258);
+    \node[even] at (8.3,.206) {$u=3$};
+    \draw[even] (7.95,.167)--(6.6,.027);
+  \end{scope}
+\end{plate}
+\end{document}

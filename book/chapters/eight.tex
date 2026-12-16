@@ -1,0 +1,806 @@
+\parttitle{8}{Levy search, Lieb duality and degeneracy}{The energy cost of a pure state}
+Let us take the two spinless fermions on the triangle once more,
+with the same hopping $-1$ on every bond. We want an
+occupation of $2/3$ at every site, and we ask how much energy
+we can save by mixing two preparations.
+
+The answer depends on which wavefunctions we can prepare.
+If the amplitudes must be real, the saving is one third
+of the hopping energy, while if we can control the relative phases,
+the saving is zero. However, in either experiment a measurement of the
+ground energy as a function of the three site potentials gives
+exactly the same data, and we have to understand how the two answers can differ.
+
+We will calculate the energy at every point on a line
+through the uniform density, and we will also find every field
+that can hold the system at each point. Then we will cut the
+connection between two pieces of a system and let them
+exchange charge, where we will encounter a different way in
+which the energy can depend on what we allow to fluctuate.
+
+\leaf{fixedhole}{Prescribing the position of a hole}
+We use the configuration basis $12,13,23$ of Chapter~2. It
+is easy to keep track of the sign due to exchange
+if we write the internal Hamiltonian as
+\begin{equation}\label{triangleeight}
+ H_0=\begin{pmatrix}4&-1&1\\-1&4&-1\\1&-1&4\end{pmatrix}
+    =3I+uu^{\mathrm T},\qquad u=(1,-1,1)^{\mathrm T}.
+\end{equation}
+We have added $4I$ to the hopping matrix of Chapter~2, as
+in the linked proofs, and subtracting four from all energies in the
+triangle calculation recovers the earlier convention.
+The lowest energy is three, attained by every unit vector
+orthogonal to $u$.
+
+There is one hole. We specify the probability $q$ of finding
+it at site 2 and distribute the remaining probability equally
+between sites 1 and 3, so that the electron occupations are
+\begin{equation}\label{linedensity}
+       \rho(q)=\left(\frac{1+q}{2},1-q,\frac{1+q}{2}\right),
+          \qquad 0\leq q\leq1 .
+\end{equation}
+At $q=0$ site 2 is full, at $q=1$ it is empty, and the
+uniform density is at $q=1/3$. In the density triangle of
+Fig.~\ref{holes} we are moving from the midpoint of one side
+to the opposite vertex.
+
+For a normalized state $(a,b,c)^{\mathrm T}$ the probability
+of the pair $13$ is precisely the probability of the hole at
+site 2. Thus
+\begin{equation}\label{modulieight}
+ |a|=|c|=w=\sqrt{\frac{1-q}{2}},\qquad |b|=r=\sqrt q .
+\end{equation}
+All freedom left in the wavefunction is in the phases, and
+according to Eq.~\eqref{triangleeight} its energy is
+\[
+                    3+|a-b+c|^2 .
+\]
+This is a particularly small Levy constrained
+search~\citetext{levy}, where we hold the measured density fixed
+and minimize the internal energy over the preparations
+consistent with it.
+
+\topic{If only signs can change}
+We start with real vectors. We can choose $b=r$ by an overall
+sign, and the sum $a+c$ can then be $2w$, $0$ or $-2w$, of which
+we need the number closest to $r$. The last is never
+better than the first, while the first and the second exchange
+roles when $r=w$, that is, at $q=1/3$. We obtain\lean{real_search}
+\begin{equation}\label{realtrianglecost}
+ F_p^{\mathbb R}(q)=3+
+ \begin{cases}
+     q,&0\leq q\leq1/3,\\
+     \big(\sqrt q-\sqrt{2(1-q)}\big)^2,&1/3\leq q\leq1 .
+ \end{cases}
+\end{equation}
+On the first branch we can use $(w,r,-w)^{\mathrm T}$, and
+interchanging the roles of the two ends gives the other
+choice $(-w,r,w)^{\mathrm T}$. On the second branch we use
+$(w,r,w)^{\mathrm T}$, and at $q=1/3$ all three choices
+minimize. For $r,w>0$ these exhaust the possibilities up
+to overall sign, with the appropriate branch understood.
+
+\worked{The cost at the uniform density}
+Find the minimum directly without using the piecewise
+formula.
+\answer Every entry has modulus $1/\sqrt3$, so the sum
+$a-b+c$ is an odd multiple of $1/\sqrt3$. We can attain
+the smallest absolute value by taking all signs positive,
+and the minimum is therefore $3+1/3$. Each of the three real
+ground vectors used in Chapter~7 has energy only three, and their
+equal mixture gives the required density and saves $1/3$.
+
+\leaf{mixdiameter}{A whole interval at the ground energy}
+There is a simpler preparation using just two real vectors.
+The zero-field ground space has the orthonormal basis
+\[
+        D=\frac{(1,0,-1)^{\mathrm T}}{\sqrt2},\qquad
+        S=\frac{(1,2,1)^{\mathrm T}}{\sqrt6}.
+\]
+The hole probabilities at site 2 are $0$ and $2/3$, and
+both vectors give equal occupations at the two ends.
+Consequently the density matrix
+\begin{equation}\label{mixDS}
+       G(q)=(1-3q/2)\ket D\bra D+(3q/2)\ket S\bra S
+\end{equation}
+gives $\rho(q)$ for every $0\leq q\leq2/3$, with
+energy three throughout. No state can have a lower energy, because
+three is the lowest eigenvalue of $H_0$.
+
+At $q=1/3$ we need equal weights, and we might try to replace
+the mixture by $(D+S)/\sqrt2$. If we check site 1, however,
+the amplitudes on $12$ interfere constructively and those
+on $23$ interfere destructively, so the two end occupations
+cease to be equal. The complex vector $(S+\ii D)/\sqrt2$
+gives the correct density, just as on the square.
+
+\topic{A preparation that works along the whole line}
+To go beyond $q=2/3$ we need a prescription that keeps the
+weights nonnegative. We put
+\[
+        t=\min(w,r/2),\qquad s=\sqrt{w^2-t^2},\qquad
+        x=(t,r,t)^{\mathrm T},\quad y=(s,0,-s)^{\mathrm T}.
+\]
+Here $t$ is an amplitude, while the hopping is still one in
+magnitude. We form\lean{two_vectors}
+\begin{equation}\label{trialeight}
+         G=xx^{\mathrm T}+yy^{\mathrm T}.
+\end{equation}
+The vectors $x$ and $y$ are orthogonal, and their squared norms
+are their weights and add to one. The diagonal is
+$(w^2,r^2,w^2)$, exactly as required, and the energy is
+particularly simple since $u^{\mathrm T}y=0$.\lean{trial_cost}
+\[
+               \operatorname{Tr}(H_0G)=3+(r-2t)^2 .
+\]
+When $r\leq2w$, $x$ is proportional to $S$ and $y$ to
+$D$, giving Eq.~\eqref{mixDS}. When $r>2w$, $s=0$ and
+the prescription leaves just the real pure state $(w,r,w)$.
+
+\topic{No other mixture lowers the second branch}
+For a proof, let $G$ now be \emph{any} density matrix with
+the specified occupations. Each configuration is identified
+by its hole, so its diagonal is fixed. We write
+$Q(z)=z^\dagger Gz$, where positivity gives $Q(z)\geq0$, and we
+want to minimize $3+Q(u)$.
+
+For $r>2w$ and $w>0$ the useful identity is\lean{triangle_squares}
+\begin{equation}\label{trianglecertificate}
+ \begin{aligned}
+  2rw\big[Q(u)-(r-2w)^2\big]
+   &=Q(r,-2w,r)\\
+   &\quad +r(r-2w)Q(1,0,-1).
+ \end{aligned}
+\end{equation}
+Here we list the three components of a vector as arguments
+of $Q$. To verify the identity, we expand the two forms on the
+right. The terms involving $G_{12}$ and $G_{23}$ come only
+from the first form, and the coefficient of $2\operatorname{Re}
+G_{13}$ is $r^2-r(r-2w)=2rw$. The remaining terms use
+$G_{11}=G_{33}=w^2$ and $G_{22}=r^2$. Both terms on the
+right are nonnegative, and for our trial state the two vectors
+appearing there are orthogonal to $(w,r,w)$, so equality
+holds.
+
+At $w=0$ we cannot divide by $2rw$, but the first and last
+diagonal entries vanish, and positivity forces the corresponding
+rows and columns to vanish as well, since
+$|G_{ij}|^2\leq G_{ii}G_{jj}$. Only the configuration $13$
+then remains, and its energy is four.
+
+\topic{The two curves}
+We have proved the ensemble result on the closed interval
+\lean{ensemble_search}
+\begin{equation}\label{ensembletrianglecost}
+       F_e(q)=3+\left[\max\left(0,\sqrt q-\sqrt{2(1-q)}\right)\right]^2.
+\end{equation}
+Every complex pure state is included in the ensemble lower
+bound. Conversely $x+\ii y$ from Eq.~\eqref{trialeight}
+has the same energy and occupations as $G$. In particular
+$F_p^{\mathbb C}(q)=F_e(q)$ everywhere.\lean{complex_search}
+A real vector has a strictly higher energy precisely on the open
+interval $0<q<2/3$.\lean{strict_interval}
+
+\fig{trianglecost}{On the left the shaded area lies between
+the real pure search and the ensemble search, where the latter
+coincides with the complex pure search. On the right each
+point gives a field $(0,V,0)$ supporting the density at $q$.
+The downward arrow at $q=0$ includes every negative $V$, and
+the marked point on the curved branch is at $q=8/9$.}
+
+We should check whether the lower curve is also the convex envelope of the upper
+curve \emph{on this line}, since in general
+mixing two densities outside a line can produce one on it, and
+restricting a search to a line before taking the convex
+envelope may therefore miss a cheaper preparation.
+
+Here the two curves agree at $q=0$ and $q=2/3$ and from
+$2/3$ to one. Any convex function below the upper curve
+must stay below the horizontal chord joining the two
+contacts, while the ensemble curve itself is convex by the mixing
+argument of Chapter~5. Thus we have the exact envelope even
+if we use only densities on the line.
+
+\leaf{linefields}{Every potential that supports the density}
+We will now recover the right panel of Fig.~\ref{trianglecost}.
+We first fix the energy gauge by setting $v_1=0$, so that we are free
+to choose $v=(0,V,W)$. The density is symmetric between the
+ends, but we cannot immediately set $W=0$, since that inference would
+assume uniqueness, one of the things we want to test.
+
+If any field supports $\rho(q)$, \emph{every} minimizing
+preparation of the ensemble search at this density must be
+a ground preparation there, and all of them acquire the same
+potential energy. It therefore suffices to test the explicit minimizer
+we just found.
+
+\topic{From the full site to the last point of the flat segment}
+For $0<q<2/3$ both $D$ and $S$ occur with positive weight,
+while at $q=2/3$ we have $S$ alone. The three entries of $S$ are
+nonzero, and since it is a ground state at zero field, the
+potential on all three configurations must have the same
+value. Those values, in order, are
+\[
+                      V,\qquad W,\qquad V+W.
+\]
+Equality forces $V=W=0$, and zero field does support the density, as we know
+from Eq.~\eqref{mixDS}.
+
+At $q=0$ only $D$ remains. It compares the first and third
+configuration energies, forcing $W=0$, and its energy is then
+$3+V$. The ground vector $S$ of the unperturbed problem has
+expectation $3+V/3$, so positive $V$ is impossible. Every
+$V\leq0$ supports the density because $D$ already minimizes the internal
+energy and has the largest possible occupation of site 2.
+
+\topic{On the curved part}
+For $2/3<q<1$ we put $d=r-2w>0$ and apply $H_0$ to the real
+minimizer,
+\[
+              H_0(w,r,w)^{\mathrm T}
+              =3(w,r,w)^{\mathrm T}-d(1,-1,1)^{\mathrm T}.
+\]
+The first and third rows of the eigenvalue equation again
+give $W=0$. Dividing the first two rows by $w$ and $r$
+respectively gives
+\[
+                  E=3+V-d/w=3+d/r .
+\]
+Thus the only possible field is
+\begin{equation}\label{fieldcurveeight}
+        V=d\left(\frac1w+\frac1r\right)
+         =\frac rw-1-\frac{2w}{r}.
+\end{equation}
+
+We have found an eigenvector. To check that it minimizes,
+we take any real trial vector $(a,b,c)^{\mathrm T}$,
+subtract $E$ times its squared norm from the energy
+expectation and multiply by $2rw$. After collecting terms
+the result is
+\[
+          \big[r(a+c)-2wb\big]^2+rd(a-c)^2 .
+\]
+Both terms are nonnegative and both vanish at $(w,r,w)$.
+Complex trial vectors give the sum of the same expressions
+for their real and imaginary parts, which proves sufficiency.
+
+Finally at $q=1$ the only preparation is $\ket{13}$ up to
+phase. The two off-diagonal entries in its column of
+$H_0$ cannot be cancelled by adding any diagonal matrix,
+so no finite field supports this density. Collecting all cases, in our gauge
+$W=0$ whenever a solution exists and the complete set of
+values of $V$ is\lean{supporting_fields}
+\begin{equation}\label{fieldtableeight}
+ \begin{cases}
+   (-\infty,0] & q=0,\\
+   \{0\} & 0<q\leq2/3,\\
+   \{(r-2w)(1/w+1/r)\} & 2/3<q<1,\\
+   \varnothing & q=1 .
+ \end{cases}
+\end{equation}
+
+\worked{A check of the sign}
+Take $q=8/9$ and find the field and the ground energy.
+\answer We have $r=4w$ and $w^2=1/18$, and Eq.~\eqref{fieldcurveeight}
+gives $V=5/2$. The internal energy is $3+2/9$ and the potential
+energy is $(5/2)(1/9)=5/18$, whose sum is $7/2$, in agreement
+with $3+d/r$. Raising the energy of site 2 has made it
+nearly empty.
+\leaf{endpointdual}{A supremum without a maximizing field}
+We have just met a density with a perfectly finite internal
+energy and no supporting field, and we now check whether it is lost in the
+Lieb construction~\citetext{lieb}. We recall the result of
+Chapter~5 for diagonal lattice occupations,\lean{lieb_eq_Fe}
+\begin{equation}\label{liebeight}
+       F_e(\rho)=\sup_v\{E(v)-v\cdot\rho\}.
+\end{equation}
+For every field the expression in braces lies below the
+constrained minimum, and it reaches that minimum at a density
+of a ground state of the field.\lean{lieb_duality}
+
+On our line the potential energy is $V(1-q)$ when $W=0$, so each
+value of $V$ therefore gives an affine lower bound
+\[
+                \ell_V(q)=E(0,V,0)-V+Vq .
+\]
+Note the positive slope, since the variable on the horizontal
+axis is the \emph{hole} probability, while with the electron
+occupation as variable the slope would be $-V$.
+As a check, on the curved branch $dr/dq=1/(2r)$ and
+$dw/dq=-1/(4w)$. Differentiating $3+(r-2w)^2$ gives
+exactly Eq.~\eqref{fieldcurveeight}.
+
+For each $q_0$ between $2/3$ and one we choose the field
+$V(q_0)$ that supports the density there and follow its
+line to $q=1$. The potential term at that endpoint
+vanishes, so we only need the ground energy already calculated,
+\[
+ \ell_{V(q_0)}(1)=3+\frac{r_0-2w_0}{r_0}
+                 =4-\frac{2w_0}{r_0}.
+\]
+It approaches four from below as $q_0$ tends to one, so
+even the fields with $W=0$ suffice to recover the
+endpoint from below, although no line in this family touches it.
+Allowing $W\ne0$ cannot produce contact either, by
+Eq.~\eqref{fieldtableeight}.
+
+\topic{The upper curve is invisible in the ground energy}
+The real and complex experiments in the opening paragraph
+have identical ground energies for every potential, since
+the Hamiltonian is real symmetric, so a real ground vector
+can always be chosen. Yet a real wavefunction can have a higher energy
+at a prescribed density. Every affine lower bound on
+$F_p^{\mathbb R}$ lies below the chord in
+Fig.~\ref{trianglecost}. Even perfect knowledge of $E(v)$
+therefore leaves us unable to reconstruct the red part of
+the curve.
+
+At the uniform point the excess is exactly $1/3$, and in the
+unshifted convention of Chapter~2 the two energies are
+$-2/3$ and $-1$. Restoring a hopping magnitude $t>0$
+multiplies the saving by $t$, which answers the opening
+question in the original energy units.
+
+\leaf{changingnumber}{When the number of electrons can fluctuate}
+So far every preparation on the triangle has contained
+exactly two particles. Let us consider a different experiment,
+with two pieces of matter $A$ and $B$ far enough apart
+that we can neglect hopping and interactions between them.
+We can distribute a prescribed number of electrons between
+the pieces before each measurement. Imagine that on half
+the runs there is an extra electron on $A$ and on half
+there is an extra electron on $B$.
+
+Each piece has gained half an electron on average, while in
+every individual run we have added exactly one electron
+to the combined system. We would like to know whether we could obtain a lower energy
+if even the \emph{total} were fixed only on average.
+Before tackling two pieces, let us see what information
+we need about one of them.
+
+\topic{The sector table}
+Let a finite fragment accommodate at most $M$ electrons, and
+write $A_k$ for its lowest energy with exactly $k$ electrons,
+including its fixed external potential. We assume that the
+Hamiltonian conserves particle number. A preparation
+with probabilities $p_k$ of finding $k$ electrons has energy
+at least $\sum_k p_k A_k$. To see this, we condition on the
+outcome of a number measurement, so that the conditional energy in
+sector $k$ is at least $A_k$. Coherences between different
+number sectors do not enter either the energy or the mean
+number.
+
+Conversely, we can prepare a sector ground state with
+probability $p_k$. Thus the minimum at mean number $\nu$
+is exactly the finite problem\lean{numberEnsembleEnergy_isLeast_sectorHamiltonians}
+\begin{equation}\label{numberenvelope}
+ \mathcal A(\nu)=
+ \min\left\{\sum_{k=0}^M p_k A_k:
+      p_k\geq0,\ \sum_k p_k=1,\ \sum_k k p_k=\nu\right\}.
+\end{equation}
+The distinction between $A_k$ and $\mathcal A(k)$ will be
+important even at integer $k$.
+
+\topic{Drawing the lower boundary}
+We plot the points $(k,A_k)$. A mixture gives the centre of
+mass of these points with masses $p_k$, so the possible pairs
+of mean number and energy in Eq.~\eqref{numberenvelope}
+fill their convex hull. At the prescribed $\nu$ we read off
+the lowest point on the vertical line, which gives the lower
+convex envelope of the sector table.\lean{numberEnsembleEnergy_lowerConvexEnvelope}
+The construction is closely related to our earlier mixing
+of degenerate ground states~\citetext{yangdeg}.
+
+The lower boundary consists of vertices and straight edges.
+At a vertex we can use a single sector, while on an edge we need
+at most two sectors, say $i<j$.\lean{exists_two_sector_minimizer}
+The probabilities are fixed by the mean,
+\[
+        p_i=\frac{j-\nu}{j-i},\qquad p_j=\frac{\nu-i}{j-i}.
+\]
+They remain optimal along the entire edge, and if more points
+lie on this edge the minimizing distribution need not be
+unique.
+
+To check a proposed pair, we draw the line through
+$(i,A_i)$ and $(j,A_j)$, continuing it in both directions.
+For a strict mixture to minimize, every point of the sector
+table must lie on or above this line.\lean{sectorChord_iff}
+In fact, if the mixture is on the lower boundary, a
+supporting line there must touch both endpoints since both
+probabilities are positive. Conversely averaging the line
+inequality proves minimality.
+
+\topic{When neighbouring integers are enough}
+If the line through $k$ and $k+1$ passes this test, then
+for $0\leq\theta\leq1$ we have\lean{numberEnsembleEnergy_adjacent}
+\begin{equation}\label{adjacentchord}
+       \mathcal A(k+\theta)=(1-\theta)A_k+\theta A_{k+1}.
+\end{equation}
+This is the familiar straight line between integers in the
+theory of fractional particle number~\citetext{pplb}.
+Note that the hypothesis concerns the \emph{whole} table, since one can
+have a straight edge that passes below an intervening
+integer, as we will see explicitly for a dimer. A continuum
+example with fractional nuclear charges is discussed by
+Di Marino, Lewin and Nenna~\citetext{nonconvexnumber}.
+
+\leaf{threecharges}{The quantities held fixed}
+Now we bring in fragment $B$, with energies $B_l$ and envelope
+$\mathcal B$, and assume the energy in sector $(k,l)$ is
+additive, $A_k+B_l$. Let $P_{kl}$ be the joint probability
+of the two particle counts. We will compare three experiments.
+
+\topic{Two separate means}
+We prescribe mean charges $a$ on $A$ and $b$ on $B$. The
+marginals $p_k=\sum_l P_{kl}$ and $s_l=\sum_k P_{kl}$
+satisfy the separate number constraints, and consequently
+\[
+ \sum_{kl}P_{kl}(A_k+B_l)
+ =\sum_k p_k A_k+\sum_l s_l B_l
+ \geq\mathcal A(a)+\mathcal B(b).
+\]
+Choosing minimizing marginals and taking $P_{kl}=p_k s_l$
+attains the bound.\lean{fixed} Independence is a
+convenient construction, but any correlations preserving the
+two marginals give the same energy.
+
+\topic{One total mean}
+We now release the separate constraints and prescribe only
+$\sum_{kl}(k+l)P_{kl}=\nu$. Every previous preparation
+with $a+b=\nu$ is still admissible.\lean{relax} Conversely
+any new preparation has some pair of means with this sum.
+Hence
+\begin{equation}\label{meantotal}
+       E_{\rm mean}(\nu)=\min_{a+b=\nu}
+                          \{\mathcal A(a)+\mathcal B(b)\}.
+\end{equation}
+Only feasible splits enter the minimum, and both the individual
+numbers and their sum may fluctuate.
+
+\topic{One exact total}
+We now require $k+l=N$ on every run. When we are free to choose
+the split, the minimum is particularly simple,
+\begin{equation}\label{sharptotal}
+       E_{\rm sharp}(N)=\min_{k+l=N}(A_k+B_l).
+\end{equation}
+We can put all the probability on the best pair. If we also
+prescribe the mean of $A$, we can be forced to mix several
+pairs along this same diagonal, but in either case the exact
+total is preserved.
+
+\worked{The same marginal occupations in two different experiments}
+Each fragment can hold zero or one extra electron. Both
+mean extra occupations are $1/2$. Compare independent
+preparations with a sharp total of one extra electron.
+\answer The two joint tables, with rows and columns in
+order $0,1$, are
+\[
+      P_{\rm ind}=\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix},
+      \qquad
+      P_{\rm sharp}=\tfrac12\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The mean occupations and energies agree, while the probability
+of finding no extra electron at all is $1/4$ on the left
+and zero on the right. To distinguish these preparations
+we can count both fragments on the same run.
+
+\leaf{sharedmu}{The chemical potential as a supporting slope}
+At mean number $a$ let a line of slope $\mu$ pass through
+$(a,\mathcal A(a))$. It supports the table from below
+precisely when
+\begin{equation}\label{mutest}
+           A_k\geq\mathcal A(a)+\mu(k-a)
+           \qquad\text{for every }k.
+\end{equation}
+There is at least one such slope at every feasible mean,
+including the endpoints of the finite table.\lean{support}
+In the interior of a straight edge there is only one,
+while at a corner there is an interval. This is the sense in
+which we use the term \emph{chemical potential} here.
+
+The sign is worth checking. If we subtract $\mu k$ from both
+sides of Eq.~\eqref{mutest}, we see that the supporting sectors minimize
+$A_k-\mu k$, while adding a constant $v$ to the potential of
+every orbital on this fragment adds $vk$ to the energy.
+Thus the field that implements this tilt is $v=-\mu$.
+
+\topic{A criterion for equilibrium}
+Suppose $\mu$ supports $A$ at $a$ and $B$ at $b$, and average
+the two support inequalities over any other preparation
+with means $a',b'$.\lean{average_le} Its energy is at least
+\[
+      \mathcal A(a)+\mathcal B(b)+\mu(a'+b'-a-b).
+\]
+For a fixed total mean the last term vanishes, so no transfer
+can lower the energy.
+
+For the converse, suppose the split $a,b$ is optimal at
+total mean $a+b$. We plot the combined table with points
+$(k+l,A_k+B_l)$, take a supporting line at the optimum and
+call its slope $\mu$. Its inequality reads
+\[
+   A_k+B_l\geq\mathcal A(a)+\mathcal B(b)
+                          +\mu(k+l-a-b).
+\]
+Holding $k$ fixed and averaging over a minimizing distribution
+of $B$ at mean $b$ cancels $\mathcal B(b)$ and gives
+Eq.~\eqref{mutest} for $A$, while interchanging the fragments
+gives the same slope for $B$. Thus the split is optimal
+exactly when the two sets of supporting chemical potentials
+intersect.\lean{equilibrium}
+
+Note that at a corner equilibrium need not select a single common
+number, and the next calculation shows how the width of the
+overlap enters a charge-transfer experiment.
+\leaf{transferslopes}{The energy of moving one electron}
+We start at integer populations $i$ and $j$, each at least one
+away from the ends of its sector table, and assume that the two
+chords to the neighbouring integers support each table at
+the chosen population. We define
+\begin{align*}
+ \mu_A^-&=A_i-A_{i-1}, &\mu_A^+&=A_{i+1}-A_i,\\
+ \mu_B^-&=B_j-B_{j-1}, &\mu_B^+&=B_{j+1}-B_j .
+\end{align*}
+If the ionization energy is $I_A=A_{i-1}-A_i$ and the
+electron affinity is $\mathcal E_A=A_i-A_{i+1}$, the two
+slopes are $-I_A$ and $-\mathcal E_A$, so removing an electron
+costs $-\mu_A^-$ and adding one costs $\mu_A^+$.
+
+To find the allowed slopes at $i$, we apply
+Eq.~\eqref{mutest} at $i-1$ and $i+1$ and obtain
+$\mu_A^-\leq\mu\leq\mu_A^+$. Both endpoints are
+supporting slopes by assumption, and every intermediate slope
+is supporting by interpolation.\lean{chemical_iff} The same argument
+applies at $j$.
+
+\topic{A transfer that conserves the total on every run}
+Let $x$ be the mean number transferred from $B$ to $A$.
+The new means are $i+x$ and $j-x$. For $0\leq x\leq1$
+we can prepare
+\[
+ \begin{array}{c|cc}
+     & (i,j)&(i+1,j-1)\\ \hline
+   \text{probability}&1-x&x
+ \end{array}
+\]
+and no other pair of sectors. This preparation has exactly
+$i+j$ electrons on every run.\lean{correlated} Moreover,
+each marginal uses a supporting chord, so it attains the
+minimum even among all preparations with these two means.
+Correlation has allowed us to impose a sharp total at
+no extra energy cost.
+
+We transfer in the opposite direction by mixing $(i,j)$ and
+$(i-1,j+1)$ with probabilities $1+x$ and $-x$ for
+$-1\leq x\leq0$. The exact energy change in the two
+directions is therefore\lean{directions}
+\begin{equation}\label{transfercost}
+ \Delta E(x)=
+ \begin{cases}
+  x(\mu_A^- -\mu_B^+) & -1\leq x\leq0,\\
+  x(\mu_A^+ -\mu_B^-) & 0\leq x\leq1 .
+ \end{cases}
+\end{equation}
+For $x=1$ the cost is $I_B-\mathcal E_A$, and for $x=-1$ it
+is $I_A-\mathcal E_B$. These expressions contain no
+electrostatic attraction between the charged fragments, since
+we have assumed complete separation.
+
+\topic{A corner and a flat segment}
+Subtracting the left slope from the right one, we find the jump
+\begin{equation}\label{transferjump}
+         (\mu_A^+-\mu_A^-)+(\mu_B^+-\mu_B^-).
+\end{equation}
+Both terms are nonnegative, and a gap on either fragment
+produces a corner.\lean{corner} However, one of the two slopes can
+still vanish, in which case every transfer along the
+corresponding segment costs zero.
+
+The original split is optimal if moving one electron in
+either direction has nonnegative cost, which in terms of
+the slopes of the graph reads
+\[
+           \mu_A^- -\mu_B^+\leq0\leq\mu_A^+-\mu_B^- .
+\]
+These are exactly the two conditions for the intervals of
+chemical potentials to overlap.\lean{intersects}
+They certify global optimality at fixed total mean by the
+common supporting line,\lean{mean_iff} and they also certify it
+at sharp total number. Conversely, if the intervals are
+disjoint, one of the two adjacent transfers lowers the
+energy while preserving that total.\lean{sharp_iff}
+
+\topic{An example with two orbitals}
+We give each fragment one spatial orbital with two spin states.
+An orbital of energy $\epsilon$ has sector energies
+$0,\epsilon,2\epsilon+U$ if double occupation costs an
+additional $U$. We choose $U=2$ on both fragments, start
+with one electron on each and take $\epsilon_A=-3$ and
+$\epsilon_B=-2$. The entire calculation fits in the table
+\[
+ \begin{array}{c|rrr|rr}
+ &0&1&2&\mu^-&\mu^+\\ \hline
+ A&0&-3&-4&-3&-1\\
+ B&0&-2&-2&-2&0
+ \end{array}
+\]
+The common interval is $[-2,-1]$. A complete transfer
+from $B$ to $A$ costs one unit, while the reverse costs three,
+so the graph has left slope $-3$ and right slope $1$.
+
+We now lower $\epsilon_A$ by one unit and call the modified
+fragment $A'$. Its sector energies are $0,-4,-6$ and
+its allowed interval is $[-4,-2]$, which meets that of
+$B$ at just one point. The states with occupations $(1,1)$
+and $(2,0)$ now both have energy $-6$, and every mixture
+between them has the same energy.
+
+\fig{exchangefield}{On the left, the chemical potentials
+of the two fragments overlap in an interval above and touch
+at one point below. On the right each curve gives the energy
+relative to its own value at $x=0$. Lowering the first
+orbital energy by one changes the transfer cost by $-x$.}
+
+\worked{The range of the fragment levels}
+Starting again with $A$ and $B$, add a constant potential
+$\lambda$ on $A$ alone and find the values for which the split
+$(1,1)$ remains optimal.
+\answer The interval of $A$ becomes
+$[-3+\lambda,-1+\lambda]$. Its upper end must reach $-2$
+and its lower end must stay at or below zero, so
+$-1\leq\lambda\leq3$. At the lower endpoint the right
+branch in Eq.~\eqref{transfercost} is flat, while at the upper
+endpoint the left branch is flat. Throughout the open
+interval, the charge on each fragment is unchanged.
+
+\leaf{skippedsector}{An integer that the ensemble skips}
+In deriving Eq.~\eqref{transfercost} we made an assumption
+about adjacent sectors, which we now remove. We will use the
+symmetric Hubbard dimer with hopping $-t$, $t>0$, onsite
+interaction $U$ and zero site potentials~\citetext{hubbard},~\citetext{case}.
+We now allow either sign of $U$.
+
+We write $D_k$ for the lowest energy of a dimer with $k$
+electrons, and the full sector table is\lean{all_sectors}
+\begin{equation}\label{sectorstable}
+ \begin{array}{c|ccccc}
+ k&0&1&2&3&4\\ \hline
+ D_k&0&-t&\displaystyle\frac{U-\sqrt{U^2+16t^2}}2&U-t&2U
+ \end{array}
+\end{equation}
+The empty and filled dimers allow no hop, and one electron
+occupies the bonding orbital. With three electrons exactly
+one site is doubly occupied and the hole can gain the
+bonding energy $-t$. For two electrons we recall the even
+singlet block of Chapter~2, which in the basis of the covalent
+singlet and the symmetric ionic singlet it is
+\[
+                     \begin{pmatrix}0&-2t\\-2t&U\end{pmatrix}.
+\]
+Its lower eigenvalue gives the middle entry.
+
+\topic{Repulsion}
+For $U\geq0$ the four slopes between successive entries
+are ordered. With $R=\sqrt{U^2+16t^2}$, the first two
+slopes are $-t$ and $D_2+t$, and their difference is
+$(U+4t-R)/2\geq0$. The jump at two is $R-2t>0$, and
+the last jump equals the first. Thus every adjacent chord
+supports the table and Eq.~\eqref{adjacentchord} applies
+throughout.\lean{repulsive}
+
+\topic{Attraction}
+For $U<0$, $D_2<-2t$. If we prepare the vacuum and the
+two-electron ground state with equal probabilities, the
+mean is one electron and the average energy is $D_2/2<-t$,
+which is already below the best one-electron state. We now
+look for a still lower energy.
+
+We join sectors 0 and 2, and then 2 and 4. The slopes are
+$D_2/2$ and $U-D_2/2$, which are ordered because
+$U-D_2=(U+R)/2>0$. At one electron the first chord lies
+below $D_1$ by $-t-D_2/2$. At three electrons the second
+lies below $D_3$ by exactly the same amount.\lean{odd}
+Hence this broken line is convex and below the table, and
+each of its points is attainable. We have proved
+\begin{equation}\label{pairchords}
+ \mathcal D(\nu)=
+ \begin{cases}
+   \nu D_2/2 & 0\leq\nu\leq2,\\
+   D_2+(\nu-2)(U-D_2/2) & 2\leq\nu\leq4 .
+ \end{cases}
+\end{equation}
+On the first segment the probability of the two-electron
+state is $\nu/2$,\lean{left_pair} and on the second the
+probability of the filled dimer is $(\nu-2)/2$ and the
+remaining weight belongs to the two-electron state.\lean{right_pair}
+
+\fig{oddsectors}{The sector energies of one dimer at $t=1$
+and their lower convex envelope. At $U=3$ each integer
+lies on the envelope, while at $U=-3$ the odd sectors lie one
+energy unit above it. The arrows give the saving when only
+the mean number is fixed.}
+
+\topic{The gap that we measure}
+The change in slope of $\mathcal D$ at two is
+\[
+         \mathcal D'_+(2)-\mathcal D'_-(2)
+           =\begin{cases}R-2t & U\geq0,\\
+                         U-D_2 & U<0.
+             \end{cases}
+\]
+These slopes can be obtained from finite differences of any
+step up to one on each side.\lean{jump} However, for attraction
+the expression $D_3+D_1-2D_2=R-2t$ still gives the cost
+of adding and removing \emph{one} electron in two separate
+experiments on the two-electron dimer, while the slopes of the
+envelope now come from transfers of \emph{two} electrons,
+divided by two. At $t=1$, $U=-3$ the two answers are
+three and one, respectively.
+
+\leaf{oddtotal}{One electron shared by two dimers}
+We take two identical attractive dimers with no coupling
+between them, which allows us to answer our question about the
+total number. With exactly one electron, the only choices
+of sector are $(1,0)$ and $(0,1)$, both with energy $-t$, and
+the electron may be delocalized over both fragments without
+altering this energy.
+
+For a mean total of one, we prepare the vacuum with probability
+$1/2$, and a pair on either dimer with probability $1/4$
+each. The two mean fragment numbers are $1/2,1/2$ and
+the mean energy is $D_2/2$. The slope $D_2/2$ supports
+both fragments there, so no other split of the mean can
+give a lower energy. We have found the exact comparison\lean{contrast}
+\begin{equation}\label{oneortwo}
+       E_{\rm mean}(1)=\frac{U-\sqrt{U^2+16t^2}}4
+                     < -t=E_{\rm sharp}(1).
+\end{equation}
+At $t=1$ and $U=-3$ we obtain $-2$ and $-1$ for the
+same mean charges on the two fragments. In the preparation with lower energy
+the probability of finding exactly one
+electron in the entire system is zero.
+
+\topic{The dimer that receives the charge}
+We now make the dimers different and write $a$ for the mean number
+on $A$ and $1-a$ for that on $B$. With exactly one electron
+the probabilities of $(1,0)$ and $(0,1)$ must be $a$ and
+$1-a$. The minimum at that split is\lean{sharp_split}
+\[
+               -a t_A-(1-a)t_B .
+\]
+With only the means prescribed, each attractive dimer can
+use its own vacuum-to-pair chord, and the minimum becomes\lean{mean_split}
+\[
+               a\,D_A(2)/2+(1-a)D_B(2)/2 .
+\]
+Here $D_X(2)$ is the energy of two electrons on dimer $X$.
+Both expressions are straight lines in $a$, and their
+slopes can have opposite signs.
+
+For example, we take $(t_A,U_A)=(2,-6)$ and $(t_B,U_B)=(1,-8)$. The
+one-electron energies are $-2$ and $-1$, while the energies per
+electron in a pair are $-4$ and $-2-\sqrt5$. Since
+$2+\sqrt5>4$, the order has reversed.\lean{charge_reversal}
+With one electron on every run it goes to $A$, while at mean
+number one the best preparation leaves $A$ empty, with half
+the runs having a pair on $B$ and half having no electrons.
+The answer to a question about the direction of charge
+transfer has changed solely because we changed the
+number constraint.
+
+\topic{Two ways of lowering the energy}
+Compare this last experiment with the triangle at the start
+of the chapter. On the triangle every member of every
+mixture had exactly two particles, and the energy saving
+disappeared as soon as we allowed a complex wavefunction.
+For the two dimers, however, even arbitrary phases cannot put a
+pair into a one-electron state, and the saving comes from
+allowing the total particle number to fluctuate.
+
+In Chapter~9 we will keep the total fixed and change the
+interaction, and ask whether, given the density of an interacting system,
+we can find the site potentials of a noninteracting system
+with the same hopping and density. The distinction between
+a single ground vector and a ground ensemble will follow
+us into the Kohn--Sham construction.

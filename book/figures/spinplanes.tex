@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\sign in {3.37/>,10.02/<}{
+    \begin{scope}[shift={(\x,2.77)},x=2.49cm,y=1.91cm]
+      \ifdim\x pt<5pt
+        \fill[odd!9] (-1,0)--(0,1)--(0,-1)--cycle;
+        \fill[even!12] (1,0)--(0,1)--(0,-1)--cycle;
+        \draw[upper] (0,1)--(0,-1);
+        \node at (-.42,0) {$0$};
+        \node at (.414,0) {$U(n-1)$};
+      \else
+        \fill[odd!9] (-1,0)--(0,1)--(1,0)--cycle;
+        \fill[even!12] (1,0)--(0,-1)--(-1,0)--cycle;
+        \draw[upper] (-1,0)--(1,0);
+        \node at (0,.39) {$U(n-m)/2$};
+        \node at (0,-.39) {$U(n+m)/2$};
+      \fi
+      \draw[level] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+      \node[above] at (0,1) {$(1,1)$};
+      \node[below] at (0,-1) {$(1,-1)$};
+      \node[above left] at (-.83,.16) {$(0,0)$};
+      \node[above right] at (.83,.16) {$(2,0)$};
+      \node[text=odd] at (-.89,.98) {$U\sign0$};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

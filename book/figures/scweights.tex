@@ -1,0 +1,23 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \a/\u/\lab in {.62/1/two even states,7.44/2/cooling at fixed data}{
+    \begin{scope}[shift={(\a,.76)},x=5.04cm,y=3.93cm]
+      \draw[axis] (0,0)--(1.136,0) node[above] {$p$};
+      \draw[axis] (0,0)--(0,1.13) node[right] {\lab};
+      \node[left] at (0,1) {$1$};
+      \draw[guide] (.5,0)--(.5,{.5^\u});
+      \draw[lower] plot[domain=0:1,samples=60] (\x,{(1-\x)^\u});
+      \draw[upper] plot[domain=0:1,samples=60] (\x,{\x^\u});
+      \ifnum\u=2
+        \draw[axisink,dashed,line width=.9pt] plot[domain=0:1,samples=60] (\x,{\x*(1-\x)});
+        \node at (.5,.38) {odd};
+      \fi
+      \node[odd] at (.35,.86) {bond};
+      \node[even] at (.65,.86) {$S$};
+      \fill (.5,{.5^\u}) circle (1.65pt);
+      \foreach \x in {0,0.5,1} \draw[tick] (\x,0)--(\x,-.02) node[below] {$\x$};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

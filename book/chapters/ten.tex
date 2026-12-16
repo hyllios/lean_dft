@@ -1,0 +1,748 @@
+\parttitle{10}{Exchange, correlation and approximations}{The energy of avoiding a pair}
+Let us put two electrons on two equivalent sites and set the hopping
+to one and the repulsion to three. If we switch off the
+repulsion we find both electrons on the same site half
+the time, while when we switch it on, this probability falls to
+one fifth. Throughout the experiment we find, on average,
+one electron on each site.
+
+We could now estimate how much energy the electrons save
+by avoiding each other. In the noninteracting state the
+repulsion would cost $3/2$, while in the interacting state it costs
+$3/5$, so the saving is $9/10$. However, the correlation energy
+is only $-1/2$, since we have to account for the change in the
+hopping energy as well.
+
+We will calculate the missing $2/5$ directly, and we will then
+recover the whole correlation energy by counting pairs at
+several interaction strengths and, independently, by studying
+the response of the charge to a potential. Each calculation
+suggests a way of approximating the functional, and two rather
+plausible approximations will give us an opportunity to
+see what can go wrong.
+
+\leaf{pairconvention}{The part that we call exchange}
+On a lattice the electron on a site can interact with
+another electron on that site, and in the Hubbard model this
+is the only interaction~\citetext{hubbard}. With one spatial
+orbital per site we write
+\[
+  \hat W=U\sum_i\hat n_{i\uparrow}\hat n_{i\downarrow}
+   =\frac U2\sum_i\hat n_i(\hat n_i-1).
+\]
+The two expressions agree on each of the four local states,
+since we count the pair once if the site is doubly occupied and
+zero times otherwise.
+
+Let $n_i=\av{\hat n_i}$. We adopt the spin-summed Hartree
+convention
+\begin{equation}\label{hartreeten}
+                 E_{\rm H}=\frac U2\sum_i n_i^2 .
+\end{equation}
+This is the classical energy of a continuous charge on each
+site with the same onsite interaction, and it includes a
+self-interaction. In particular it is positive for a single
+electron if $U>0$, and we will see explicitly how that term
+is cancelled. Some authors include only the product of opposite
+spin densities in the mean-field energy, so we have to specify
+the convention before comparing exchange energies.
+
+\topic{A two by two matrix on each site}
+We take a Slater determinant and keep the two spin indices of
+its one-body density matrix at site $i$. Suppressing the site
+index for a moment, we write
+\[
+              \gamma=\begin{pmatrix}a&c\\c^*&b\end{pmatrix},
+              \qquad n=a+b .
+\]
+Here $a$ and $b$ are the spin occupations, while the off-diagonal
+entry describes coherence between the two spin components.
+The determinant rule of Chapter~4 gives
+\[
+       \av{\hat n_\uparrow\hat n_\downarrow}
+                         =ab-|c|^2=\det\gamma .
+\]
+Twice the determinant of a two by two matrix equals the
+square of its trace minus the trace of its square, so the
+interaction energy in the determinant is\lean{onsite}
+\begin{equation}\label{wickten}
+     E_{\rm H}+E_{\rm x}
+       =\frac U2\sum_i n_i^2-\frac U2\sum_i
+                          \mathrm{tr}(\gamma_i^2).
+\end{equation}
+We call the second term on the right exchange. Note that the identity
+uses the determinant pair matrix, and a correlated state can
+have exactly the same local spin matrices and a different
+interaction energy.
+
+For collinear spins we can take $c=0$ at every site, so that the
+contribution to exchange is $-U(a^2+b^2)/2$, and Hartree plus
+exchange gives $Uab$. For equal spin populations
+let $e_{\rm x}^{\,0}(n)=-Un^2/4$. We can then write the general
+collinear result as\lean{scaling}
+\[
+      e_{\rm x}(a,b)=
+      \frac{e_{\rm x}^{\,0}(2a)+e_{\rm x}^{\,0}(2b)}{2}.
+\]
+This is the spin scaling of exchange~\citetext{oliver},
+and the argument works site by site.
+
+\topic{A single electron}
+A single occupied spinor gives a local matrix
+$\gamma_i=\psi_i\psi_i^\dagger$, where $\psi_i$ has two
+components. Its trace is $n_i$ and its rank is at most one,
+hence $\mathrm{tr}(\gamma_i^2)=n_i^2$, and exchange cancels
+the Hartree energy on each site separately.\lean{spinor}
+
+\worked{Rotating the spin}
+Localize the electron on one site and prepare the spinor
+$(1,1)/\sqrt2$. Compute the double occupation and then repeat
+the calculation after dropping the off-diagonal entries.
+\answer All four matrix elements are $1/2$, so the determinant
+is zero, while dropping the off-diagonal entries gives $1/4$.
+This last number would be the pair probability for two
+independently occupied modes. However, such a preparation includes
+sectors with zero and two electrons, and rotating a single
+spin cannot produce either of them.
+
+There is an even simpler check on the full functional. The
+operator $\hat W$ annihilates every one-electron vector, so
+whatever additional constraints we impose on that vector, the set
+of possible energies is the same with and without
+$\hat W$.\lean{single_costs} Thus for a pure one-electron
+reference $E_{\rm H}+E_{\rm x}=0$ and $E_{\rm c}=0$.
+Fractional spin mixtures will require a separate discussion
+in Chapter~11.
+
+\leaf{twosavings}{The two contributions to correlation}
+We return to the density of Chapter~9. Let $\Phi$ be the
+noninteracting ground determinant and $\Psi$ the interacting
+ground state, both giving that density, and use $T_{\s}$
+and $T$ for their hopping energies. With $W_0$ and $W_1$
+the expectations of the \emph{same} operator $\hat W$ in
+the two states, we define
+\begin{equation}\label{correlationparts}
+ \begin{aligned}
+   W_0&=E_{\rm H}+E_{\rm x},\\
+   T_{\rm c}&=T-T_{\s},\qquad W_{\rm c}=W_1-W_0,\\
+   E_{\rm c}&=F-T_{\s}-W_0=T_{\rm c}+W_{\rm c}.
+ \end{aligned}
+\end{equation}
+In $W_0$ we evaluate the full interaction in the state
+prepared at zero interaction, while setting $U=0$ in the operator
+at this step would give a different quantity.
+
+Minimizing the hopping energy at fixed density gives
+$T_{\s}\leq T$, and minimizing the sum of hopping and interaction
+gives $T+W_1\leq T_{\s}+W_0$. Together these imply\lean{correlation_energy_signs}
+\begin{equation}\label{corsigns}
+             T_{\rm c}\geq0,\qquad
+             W_{\rm c}\leq E_{\rm c}\leq0 .
+\end{equation}
+The comparison applies on any finite lattice, and it also holds
+for constrained minimizing ensembles if we define $W_0$
+by the chosen noninteracting ensemble. In a degenerate shell
+that choice matters, since applying the determinant formula to
+an averaged one-body matrix can introduce interactions
+between different members of the ensemble, as we will see
+in Chapter~12.
+
+\topic{Accounting for the missing energy}
+We write $P$ for the total probability of double occupation
+on the two dots, as in Chapter~9. At balance the one-body
+density has $n_L=n_R=1$, and Eq.~\eqref{wickten} gives
+$E_{\rm H}=U$ and $E_{\rm x}=-U/2$ in the spin singlet
+reference. For $t=1$ and $U=3$, $g=5$ and $z=2/5$ in
+Eqs.~\eqref{paramfield} and~\eqref{paramcharge}. With $r=0$
+the interacting spatial state is
+\[
+           \Psi=\frac{LL+2LR+2RL+RR}{\sqrt{10}} .
+\]
+Its double occupation is $2/10$ and its hopping energy is
+$-4(2)(1+1)/10=-8/5$, and we can now complete the calculation
+at the beginning of the chapter.
+\[
+ \begin{array}{lrrr}
+ \toprule
+   &\av{\hat T}&\av{\hat W}&\av{\hat T+\hat W}\\
+ \midrule
+ \Phi & -2 & 3/2 & -1/2\\
+ \Psi & -8/5 & 3/5 & -1\\
+ \midrule
+ \text{Change} & +2/5 & -9/10 & -1/2\\
+ \bottomrule
+ \end{array}
+\]
+To move from $LR$ to $LL$ an electron has to create a pair, so
+suppressing the amplitude of $LL$ also reduces the hopping
+matrix element between these parts of the wavefunction
+in the energy expectation. The kinetic contribution is therefore positive
+although both hopping energies are negative.
+
+\leaf{couplingpath}{Turning on the interaction at fixed density}
+We will now recover the last entry in the table using only
+pair probabilities. For $0\leq\lambda\leq1$ let
+\begin{equation}\label{tenpath}
+ F_\lambda[n]=\min_{\Gamma\to n}
+    \mathrm{Tr}\,\Gamma(\hat T+\lambda\hat W).
+\end{equation}
+The set of allowed density matrices is the same at every
+$\lambda$, and at the ends of the interval $F_0=T_{\s}$ and
+$F_1=F$. This construction is called the adiabatic
+connection~\citetext{gunnarsson},~\citetext{langreth}.
+Note that the parameter labels ground-state problems, so we do not have
+to carry out a slow time evolution.
+
+On the asymmetric dimer the instruction to keep the density
+fixed requires some work~\citetext{case},~\citetext{giarrusso}.
+For each $u=\lambda U$ we insert $u$ in place of $U$ in
+Eq.~\eqref{paramcharge}, solve for $r$ at the prescribed $x$
+and use Eq.~\eqref{paramfield} to find the required bias.
+The ground vector is unique up to phase for $t>0$ and
+$|x|<1$ on this entire path.\lean{fixedDimer}
+
+For example, we set $t=1$ and require $n_L=1.4$, $n_R=0.6$.
+At zero interaction $v_{\s}=-0.873$ to three decimals,
+while at $u=3$ we need $v=-2.868$ and at $u=12$ we need
+$v=-11.520$. As we increase the cost of a pair we have to
+pull the electrons more strongly towards the left to keep
+the same excess of charge there.
+
+\fig{pairpath}{An imbalance $x=0.4$ followed at $t=1$.
+On the left the bias compensates for the increasing repulsion,
+and on the right the pair probability decreases towards $0.4$.
+For comparison we show the balanced dimer, for which the
+bias remains zero and the pair probability tends to zero.}
+\topic{A derivative without a wavefunction derivative}
+For each density matrix in the search we draw the line
+\[
+        L_\Gamma(\lambda)=\mathrm{Tr}\,\Gamma\hat T+
+                   \lambda\,\mathrm{Tr}\,\Gamma\hat W .
+\]
+At a given $\lambda$ we choose the lowest line, and the lower
+envelope is concave in $\lambda$.\lean{lieb_concaveOn_coupling}
+This is perfectly consistent with convexity in $n$, since we have
+changed the variable on the horizontal axis.
+
+Let $\Gamma_\lambda$ attain the minimum and put
+$W_\lambda=\mathrm{Tr}\,\Gamma_\lambda\hat W$. By trying
+this state at $\lambda+h$, then reversing the roles of the
+two states, we find for $h>0$
+\begin{equation}\label{sandwichpair}
+ W_{\lambda+h}\leq
+ \frac{F_{\lambda+h}-F_\lambda}{h}
+ \leq W_\lambda .
+\end{equation}
+The interaction expectation can therefore only decrease. Wherever
+$F_\lambda$ is differentiable its derivative is the slope
+of every touching line, $W_\lambda$.\lean{deriv_lieb_coupling_eq_trv}
+
+There is a useful way of obtaining the integral even in the
+presence of crossings. We divide the unit interval into $m$
+equal parts, multiply Eq.~\eqref{sandwichpair} by $1/m$
+and sum. The middle terms telescope to $F_1-F_0$, while the
+upper and lower sums differ by $(W_0-W_1)/m$, which tends
+to zero. We have proved\lean{integral_trv_lieb_coupling}
+\begin{equation}\label{generalac}
+            F_1-F_0=\int_0^1 W_\lambda\,\dd\lambda .
+\end{equation}
+There is no derivative of the fitted potential in this
+formula, since in Eq.~\eqref{tenpath} the fitted potential served
+only to find the minimizing state, and its energy was excluded
+from the outset.
+
+\leaf{pairarea}{Reading the correlation energy from an area}
+For the dimer we write $P(u)$ for the pair probability at
+repulsion $u$, always at the chosen $x$, so that
+$W_\lambda=U P(\lambda U)$. Thus\lean{adiabatic}
+\[
+      F_t(U,x)-F_t(0,x)=\int_0^U P(u)\,\dd u .
+\]
+Here $F_t(u,x)$ denotes the constrained energy at hopping
+$t$ and repulsion $u$. In the free state the two spins
+occupy the same spatial orbital, giving
+$P(0)=(1+x^2)/2$.\lean{free_pair}
+Subtracting $UP(0)$ gives
+\begin{equation}\label{ecarea}
+           E_{\rm c}=\int_0^U [P(u)-P(0)]\,\dd u .
+\end{equation}
+The area between the horizontal line $P(0)$ and the curve
+$P(u)$ gives the magnitude of the correlation energy, while
+the area between the curve and the lower horizontal line
+$P(U)$ gives the kinetic contribution,
+\[
+           T_{\rm c}=\int_0^U [P(u)-P(U)]\,\dd u .
+\]
+The two areas together give the rectangle of height
+$P(0)-P(U)$ and width $U$, whose area is $-W_{\rm c}$.
+
+\fig{pairareas}{Two ways of measuring charge fluctuations
+at balance, with $t=1$. The upper shaded area on the left
+gives $-E_{\rm c}=1/2$ and the lower one $T_{\rm c}=2/5$
+at $U=3$. On the right each curve extends to infinite
+frequency, and its full area divided by $\pi$ gives the pair
+probability at the corresponding end of the left panel.}
+
+\topic{The integral at balance}
+At $x=0$ we have $r=0$ for every $u$, and the solution of
+Chapter~9 gives\lean{center}
+\begin{equation}\label{pairbalance}
+        P(u)=\frac12\left(1-\frac{u}{\sqrt{u^2+16t^2}}\right).
+\end{equation}
+The second term is particularly convenient, since apart from
+the prefactor it is the derivative of the square root, and
+Eq.~\eqref{ecarea} yields
+\begin{equation}\label{ecbalance}
+        E_{\rm c}(t,U,0)=2t-\frac12\sqrt{U^2+16t^2}.
+\end{equation}
+At $t=1$ and $U=3$ we recover $2-5/2=-1/2$ without
+evaluating the hopping in the interacting state.
+
+\worked{An asymmetric check}
+Use the two dots of Eq.~\eqref{numbersnine} to find the
+area under $P(u)$ between zero and twelve.
+\answer The internal energy at the upper end is $4/217$
+and at the lower end it is $-2\sqrt{1-(15/217)^2}$, so the area
+is about $2.014$. Subtracting the rectangle
+$12[1+(15/217)^2]/2$ gives $E_{\rm c}\simeq-4.015$.
+Note that the potential energy $vx$ belongs to neither area.
+
+\leaf{fdtcharge}{Counting pairs by shaking the charge}
+Imagine that we cannot measure double occupation directly.
+We can still apply a small oscillating potential to the left
+site and measure the change in its occupation, and to understand
+why this helps, we first consider the outcome of a single
+charge measurement.
+
+The possible values of $n_L$ are 0, 1 and 2, and hence
+$(n_L-1)^2$ is one precisely when both electrons occupy
+the same dot, whichever dot that may be. Taking expectations
+and using $\av{\hat n_L}=1+x$ gives\lean{variance}
+\begin{equation}\label{varpair}
+       \mathrm{Var}(\hat n_L)=
+       \av{(\hat n_L-1)^2}-\av{\hat n_L-1}^2=P(u)-x^2.
+\end{equation}
+At balance the variance itself counts pairs, while away from
+balance we have to add back the square of the mean
+imbalance.
+
+\topic{From a spectrum to a variance}
+Let $\ket0$ denote the ground state at interaction $u$
+and its fitted bias, and let $\ket m$ run over the excited
+states. We write $\Omega_m=E_m-E_0>0$ and
+$w_m=|\bra m\hat n_L\ket0|^2$ and insert the identity between
+the two number operators in $\av{\hat n_L^2}$. The ground
+term cancels the square of the mean, leaving
+\[
+                      \mathrm{Var}(\hat n_L)=\sum_{m>0}w_m .
+\]
+These same weights occur in the linear response, whose
+frequency dependence we will derive in Chapter~25. For the
+present purpose we need the expression at an imaginary
+frequency, in units with $\hbar=1$,
+\begin{equation}\label{imagten}
+ \chi_u(\ii\omega)=-\sum_{m>0}
+           \frac{2\Omega_m w_m}{\omega^2+\Omega_m^2}.
+\end{equation}
+Here $\chi_u$ is the signed response of the left occupation
+to a potential on the left, and at balance $\chi_u(0)$ is the
+negative of the positive susceptibility of Chapter~9.
+Within the two-electron sector $\hat n_L=1+\opD$, and
+the constant has no transition matrix elements, so we
+obtain the same formula using $\opD$ at both ends.
+
+An imaginary frequency is a convenient way of evaluating
+the spectral sum, while in an experiment we would determine
+the excitation energies and weights at real frequencies.
+On the imaginary axis there are no resonances, and each term
+has an elementary integral,
+\[
+         \int_0^\infty\frac{2\Omega}{\omega^2+\Omega^2}\,
+                    \dd\omega
+            =2\left[\arctan(\omega/\Omega)\right]_0^\infty
+            =\pi .
+\]
+Thus the frequency integral retains the weight of each
+line independently of its position, which is the form of
+the fluctuation--dissipation relation we need.\lean{pairOccupation_sub_eq_integral}
+For our two dots it reads\lean{frequency}
+\begin{equation}\label{fluctten}
+          \int_0^\infty\chi_u(\ii\omega)\,\dd\omega
+                  =-\pi[P(u)-x^2] .
+\end{equation}
+The derivation assumes a nondegenerate ground state, since a
+transition of zero energy within a degenerate ground space
+would invalidate the integral we just used.
+
+\topic{A single line at balance}
+At zero bias the ground state is even under interchange
+of the dots, so acting with $\opD$ leaves only the odd
+combination $(LL-RR)/\sqrt2$, which has energy $u$.
+The gap is $\Omega=(u+\sqrt{u^2+16t^2})/2$ and the whole
+weight is $P(u)$. For the two ends of our example the
+functions plotted in Fig.~\ref{pairareas} are therefore
+\[
+      -\chi_0(\ii\omega)=\frac{2}{\omega^2+4},\qquad
+      -\chi_3(\ii\omega)=\frac{8/5}{\omega^2+16}.
+\]
+The zero-frequency values are $1/2$ and $1/10$, while
+the areas divided by $\pi$ are $1/2$ and $1/5$.
+The static response changes both because the weight falls
+and because the excitation moves up in energy.
+
+\topic{The correlation energy from the response}
+We subtract the free result from Eq.~\eqref{fluctten}. Both
+systems have the same $x$, so the two $x^2$ terms cancel.
+Inserting the difference in Eq.~\eqref{ecarea} gives the
+adiabatic connection fluctuation--dissipation formula
+for the dimer~\citetext{langreth},\lean{correlation}
+\begin{equation}\label{acfdt}
+ E_{\rm c}=-\frac U\pi\int_0^1\dd\lambda\,
+        \int_0^\infty\dd\omega\,
+        [\chi_{\lambda U}(\ii\omega)-\chi_0(\ii\omega)] .
+\end{equation}
+We first integrate over frequency at one coupling and then
+over the coupling. At balance the inner integral
+is $\pi u/(2\sqrt{u^2+16t^2})$ with $u=\lambda U$, and
+carrying out the second integral gives Eq.~\eqref{ecbalance}
+once more. The two spectra at the ends alone would give
+the change in pair number, but to recover the energy we need
+the intervening spectra as well.
+\leaf{strongpair}{The number of pairs that we can remove}
+The two curves on the right of Fig.~\ref{pairpath} have
+different limits. To see the reason, let $p_L$ and $p_R$
+be the probabilities of finding both electrons on the
+left or both on the right. Then
+\[
+           P=p_L+p_R,\qquad x=p_L-p_R .
+\]
+At $x=0.4$ we need at least 40 pairs on the left per
+hundred runs on average, and a pair on the right would require
+an additional pair on the left. Hence $P\geq |x|$,
+regardless of the wavefunction or mixture.
+
+Equation~\eqref{sandwichpair} already tells us that increasing
+the repulsion cannot increase $P$. For $t>0$ the decrease
+is strict at every interior density.\lean{strict_pair}
+In fact, in the coordinates of Chapter~9
+\[
+             P=\frac12\left(z+\frac{x^2}{z}\right),\qquad
+             |x|<z\leq1 .
+\]
+At fixed $x$ the right hand side is strictly increasing in
+$z$, so equal pair numbers at two couplings would imply equal
+$z$, and Eq.~\eqref{stationnine} then fixes the coupling
+uniquely since both $1-x^2/z^2$ and $S$ are positive.
+
+\topic{A trial state with the fewest pairs}
+For $x>0$ we take the normalized spatial state
+\[
+     \sqrt x\,LL+\sqrt{1-x}\,\frac{LR+RL}{\sqrt2}.
+\]
+It has $P=x$ and its hopping energy is
+$-2t\sqrt{2x(1-x)}$. For $x<0$ we interchange the dots,
+and at $x=0$ we use just the second term. This gives an upper
+bound at every interaction strength,\lean{edge_trial}
+\begin{equation}\label{edgecost}
+         F_t(U,x)\leq U|x|-2t\sqrt{2|x|(1-|x|)} .
+\end{equation}
+On the other hand the hopping energy cannot be less than
+$-2t$. Comparing the two bounds gives, for $U>0$,\lean{estimate}
+\[
+                   0\leq P(U)-|x|\leq 2t/U .
+\]
+Thus $P(U)$ tends to $|x|$.\lean{pair_limit}
+By Eq.~\eqref{fluctten} the frequency integral tends to
+$-\pi(|x|-x^2)$.\lean{area_limit} Strong repulsion suppresses
+all charge fluctuations at balance, while at a fractional site
+occupation the charge must still fluctuate.
+
+\topic{The finite part of the energy}
+Multiplying $P(U)\to|x|$ by $U$ is insufficient to find
+the limiting energy after subtracting $U|x|$, and we need
+one more observation. The identity
+\[
+              (z-|x|)^2=2z[P(U)-|x|]
+\]
+forces $z\to|x|$ since $z\leq1$, so the hopping energy $-2t\sqrt{2z-z^2-x^2}$ tends to the hopping
+energy of our trial state. This gives a lower bound on
+$F_t(U,x)-U|x|$, because the remaining interaction energy
+is nonnegative, while the upper bound in Eq.~\eqref{edgecost}
+has the same limit. We conclude that\lean{strong}
+\begin{equation}\label{strongten}
+    \lim_{U\to\infty}\big[F_t(U,x)-U|x|\big]
+               =-2t\sqrt{2|x|(1-|x|)} .
+\end{equation}
+For $x=0$ this term vanishes, while for $x=1/2$ it is
+$-\sqrt2\,t$. A hop can still connect two configurations
+with appreciable amplitudes even at very large $U$, provided
+we adjust the bias to maintain the charge transfer.
+
+\leaf{localten}{An approximation from one isolated site}
+We now use these results to test approximations, and begin
+with a site that can hold an up and a down electron. Suppose
+we know only their mean occupations $a$ and $b$, and denote the
+probability of a pair by $p$. The four probabilities are
+\[
+ \begin{array}{c|cccc}
+     &0&\uparrow&\downarrow&\uparrow\downarrow\\ \hline
+     \text{probability}&1-a-b+p&a-p&b-p&p .
+ \end{array}
+\]
+Nonnegativity allows every $p$ between $\max(0,a+b-1)$
+and $\min(a,b)$. At positive $U$ the smallest energy is
+$U\max(0,a+b-1)$, and the product estimate $Uab$ exceeds it
+by\lean{atomic_error}
+\[
+                 U\min\{ab,(1-a)(1-b)\}.
+\]
+For $a=b=1/2$ the error is $U/4$, since we can put a single
+electron on the site in every run and choose its spin
+with equal probability, while an independent sampling of the
+two spin occupations would sometimes leave the site empty
+and sometimes produce a pair.
+
+\topic{Using the atomic energy on a lattice}
+With $(y)_+=\max(y,0)$, a simple approximation to
+$F-T_{\s}$ is to sum the isolated-site minima,
+\begin{equation}\label{atomlocal}
+       A[n]=U\sum_i(n_i-1)_+ .
+\end{equation}
+We keep the exact noninteracting hopping energy and take
+$F^{\rm loc}=T_{\s}+A$. This is a particularly crude local
+approximation, and one can choose a much richer reference
+system, for example the homogeneous one-dimensional Hubbard
+model~\citetext{lima}.
+
+On the two dots $A=U|x|$, which gives the exact energy when
+$t=0$.\lean{atomic_search} At balance it predicts zero for
+$F-T_{\s}$ at every $t$, while from the exact energy in Chapter~2
+we find the missing amount\lean{local_error}
+\begin{equation}\label{deltaten}
+       \delta(t,U)=2t+\frac{U-\sqrt{U^2+16t^2}}2 .
+\end{equation}
+For $U>0$ this increases strictly with hopping,\lean{delta_increasing}
+since its derivative is $2-8t/\sqrt{U^2+16t^2}>0$.
+Since $\delta(0,U)=0$, the local approximation gives too
+low an energy at balance for every positive $t$.
+
+\worked{The same occupations on two different bonds}
+Set $U=12$ on both dimers, choose $t=5/4$ on the first
+and $t=4$ on the second, and keep $n_L=n_R=1$. Compare
+the pair probabilities and the corrections to $T_{\s}$.
+\answer The square roots in Eq.~\eqref{deltaten} are 13
+and 20, and Eqs.~\eqref{pairbalance} and~\eqref{deltaten}
+give
+\[
+ \begin{array}{c|ccc}
+ t&P(12)&F-T_{\s}&E_{\rm c}\\ \hline
+ 5/4&1/26&2&-4\\
+ 4&1/5&4&-2
+ \end{array}
+\]
+The two left-site response integrals differ by the same
+factor as the pair probabilities.\lean{matched}
+
+This comparison tells us precisely what input is missing.
+No single rule fed only the two charges and $U$ can return
+both answers for $F-T_{\s}$.\lean{local_obstruction}
+The exact functional is defined for a specified hopping
+operator, and changing that operator changes the functional,
+so there is no contradiction with density functional theory.
+A local approximation fitted separately at each hopping
+is also not affected by this particular test.
+
+\leaf{falsebalance}{A bond correction that favours charge transfer}
+We can include the hopping explicitly, since the exact correction
+to the atomic answer is $\delta(t,U)$ at $x=0$. At strong
+repulsion Eq.~\eqref{strongten} gives
+\[
+      F-T_{\s}-U|x|\ \longrightarrow\
+        2t\left(\sqrt{1-x^2}-\sqrt{2|x|(1-|x|)}\right).
+\]
+Since $\delta(t,U)\to2t$, we are led to try
+\begin{equation}\label{bondten}
+ \begin{aligned}
+   F^{\rm bond}(x)&=-2t\sqrt{1-x^2}+U|x|+\delta(t,U)\,q(x),\\
+   q(x)&=\sqrt{1-x^2}-\sqrt{2|x|(1-|x|)} .
+ \end{aligned}
+\end{equation}
+Here the bond is the single link of a two-electron dimer.
+We have made a choice about the dependence on charge at
+intermediate interaction strengths, which neither limiting
+calculation fixes.
+
+\topic{Checking the energy}
+At balance $q(0)=1$, so we reproduce the exact value.\lean{balanced}
+At $U=0$ the coefficient $\delta$ and the atomic contribution
+vanish, leaving $T_{\s}$.\lean{noninteracting}
+At $t=0$ only the atomic term remains.\lean{separated}
+For every fixed interior $x$ the absolute error tends to
+zero at large $U$.\lean{asymptotic}
+Finally, we take disjoint dimers with two electrons prescribed
+on each and sum Eq.~\eqref{bondten} over the dimers. Combining
+two collections adds their energies exactly,\lean{additive}
+which is a size consistency check at fixed fragment numbers.
+It leaves open the separate question of optimizing the
+fragment charges at a fixed total, discussed in Chapter~8.
+
+\topic{Letting the density relax}
+We now remove the external bias. The exact functional has a strict
+minimum at balance for positive hopping.\lean{exactBalance}
+We should check whether the approximation gives the same
+answer when the density is free to change.
+
+We write $x=h^2$ with $h>0$, abbreviate $\delta(t,U)$ by
+$\delta$, subtract the value at zero and divide by $h$.
+Rationalizing $1-\sqrt{1-h^4}$ gives
+\[
+ \frac{F^{\rm bond}(h^2)-F^{\rm bond}(0)}h
+   =(2t-\delta)\frac{h^3}{1+\sqrt{1-h^4}}
+      +Uh-\delta\sqrt{2(1-h^2)} .
+\]
+The first two terms vanish in the limit, while the last tends to
+$-\sqrt2\,\delta$.\lean{instability} Hence for every
+$t,U>0$ and all sufficiently small $h>0$ we have\lean{failure}
+\[
+    F^{\rm bond}(h^2)<F^{\rm bond}(0),\qquad
+    F_t(U,h^2)>F_t(U,0).
+\]
+The approximation favours charge transfer in either
+direction even though the sites are equivalent. Importing
+the square root from the strong-coupling limit introduced
+an energy gain of order $\sqrt{|x|}$ next to balance,
+which the atomic term $U|x|$ cannot compensate there.
+
+\fig{bondtests}{Two tests at $t=1$ and $U=3$, where we subtract
+the exact balanced energy $-1$ throughout. On the left the
+first bond approximation falls below its value at zero.
+On the right the trial state of Eq.~\eqref{frozendef}
+stays above the exact curve, but its middle point
+lies above the straight line joining the two outer points.}
+
+\leaf{frozentrial}{Approximating the wavefunction instead}
+There is a simple way to avoid the false instability. We choose
+a normalized trial state with the right density at each
+$x$, whose energy bounds the exact energy from above. If the
+state at balance is exact, we cannot lower the energy by
+moving away from balance.
+
+In Chapter~9 we wrote $z=(A+C)^2$ in terms of the two
+amplitudes for double occupation. At balance the optimal
+value is $b=1-U/G$ with $G=\sqrt{U^2+16t^2}$, and we
+keep $z=b$ as we change $x$. This is possible only up to
+$|x|=b$, where the smaller of the two amplitudes goes to
+zero, and beyond this point we choose the state with the smallest
+pair number. Our prescription is therefore simply $z=\max(b,|x|)$,
+and using Eq.~\eqref{searchknine} we find
+\begin{equation}\label{frozendef}
+ B(x)=\begin{cases}
+  \dfrac U2\left(b+\dfrac{x^2}{b}\right)
+       -2t\sqrt{2b-b^2-x^2},& |x|<b,\\[6pt]
+  U|x|-2t\sqrt{2|x|(1-|x|)},& |x|\geq b .
+ \end{cases}
+\end{equation}
+The two expressions agree at the join. At zero hopping
+and positive repulsion we use only the second, and if both
+$t$ and $U$ vanish the energy is identically zero.
+
+\topic{The minimum and its curvature}
+The variational argument gives $F_t(U,x)\leq B(x)$.\lean{frozen_bound}
+At zero we have equality, $B(0)=F_t(U,0)$.\lean{frozen_balance}
+Together with strict minimality of the exact energy, this
+proves $B(x)>B(0)$ for $0<|x|<1$ and $t>0$.\lean{frozen_stable}
+The trial prescription is exact for free electrons since
+$b=1$,\lean{frozen_free} and for separated sites since we
+can avoid all unnecessary pairs.\lean{frozen_atomic}
+At fixed nonzero $x$ and large enough $U$ we always use
+the second expression, whose error tends to zero by
+Eq.~\eqref{strongten}.\lean{frozen_limit}
+
+There is a further check we can make without any numerical
+differentiation. Near zero we put $S_0=\sqrt{2b-b^2}=4t/G$, and
+for $0<|x|<b$ we obtain
+\[
+   \frac{B(x)-B(0)}{x^2}=\frac{U}{2b}+
+          \frac{2t}{S_0+\sqrt{S_0^2-x^2}} .
+\]
+Taking $x\to0$ gives\lean{frozen_response}
+\begin{equation}\label{frozencurv}
+      \frac U{2b}+\frac G4
+       =\frac{G(G+U)^2}{64t^2}=\frac1{2\chi}.
+\end{equation}
+Here $\chi$ is the exact susceptibility in Eq.~\eqref{chinine}.
+To interpret the factor of two, we minimize the quadratic
+energy $B(0)+x^2/(2\chi)+vx$, whose minimum is at $x=-\chi v$.
+The frozen coordinate therefore gives the exact response
+to first order at balance.
+
+\topic{An experiment with two preparations}
+For an ensemble functional, mixing preparations of densities
+$x_1$ and $x_2$ in equal proportions gives a trial state
+at their midpoint. Consequently the minimum at the midpoint
+cannot exceed the average of the two energies.\lean{lieb_convexOn}
+However, our prescription chooses just one trial state at each
+density, and it may discard a mixture of lower energy.
+
+We take $t=1$, $U=3$, so $b=2/5$, and evaluate Eq.~\eqref{frozendef}
+at the three equally spaced charges in Fig.~\ref{bondtests}.
+\[
+ \begin{array}{ccl}
+ x & B(x) & \\ \hline
+ 3/10 &15/16-2\sqrt{11/20}&\simeq-0.5457\\
+ 2/5  &6/5-2\sqrt{12/25}&\simeq-0.1856\\
+ 1/2  &3/2-2\sqrt{1/2}&\simeq\phantom{-}0.0858
+ \end{array}
+\]
+The mixture of the first and third preparations has energy
+about $-0.2300$, gives exactly the middle density and
+has a lower energy than the prescribed trial state there. In fact,
+the strict inequality holds before rounding,\lean{frozen_midpoint}
+\[
+                2B(2/5)>B(3/10)+B(1/2).
+\]
+We have therefore lost convexity. Any external bias adds $vx$ to the
+three energies and leaves the inequality unchanged, so
+no bias can select the middle density as a minimum of
+this approximation.
+
+\worked{An attempt to restore the missing density with a bias}
+In Fig.~\ref{pairpath} the interacting bias for $x=0.4$
+and $U=3$ was about $-2.868$. Apply this bias to the three
+trial states and compare their energies.
+\answer We add the potential energy $-2.868x$ to each
+entry of the table, and in order of increasing imbalance we get
+\[
+           -1.4061,\qquad -1.3328,\qquad -1.3482 .
+\]
+Both neighbours have lower energy than the state we were
+trying to select. Increasing the bias lowers the first
+neighbour relative to the middle point, while decreasing it
+lowers the last, and their average always lies below the middle
+point by approximately $0.0443$.
+
+There is a useful distinction here between two energies
+at the same density. The mixture gives an upper bound
+on the exact search at $x=0.4$, while the bias calculated from
+Chapter~9 gives a lower bound through the dual principle,
+which is attained at the exact fitted bias. Before
+adding the potential energy the three values are
+\[
+ \underbrace{-0.3511}_{\text{exact}}\quad<\quad
+ \underbrace{-0.2300}_{\text{mixture}}\quad<\quad
+ \underbrace{-0.1856}_{\text{single trial}} .
+\]
+Allowing mixtures improves this particular trial search,
+although the exact search at this density already has a pure
+minimizer, as we saw in Chapter~9.
+
+\topic{Two tests of a density functional}
+The two tests in Fig.~\ref{bondtests} probe different
+questions. At zero bias the first approximation moves
+charge when it should leave the sites equivalent, while the
+second gives the right density and even the right initial
+slope as we turn on a bias. However, at a larger imbalance we find
+a density it cannot produce in a ground-state minimization.
+In Chapter~11 we will allow the particle number and spin
+to vary and use mixtures to find which straight portions
+of an energy curve are required by the variational principle.

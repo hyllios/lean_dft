@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(2.83,1.49)}]
+    \coordinate (P) at (-1.6,0);
+    \coordinate (Q) at (1.6,0);
+    \coordinate (R) at (0,2.7713);
+    \draw[lower,->] (P) -- node[below] {$a$} (Q);
+    \draw[lower,->] (Q) -- node[right] {$-b$} (R);
+    \draw[lower,->] (R) -- node[left] {$c$} (P);
+    \node at (0,.68) {$a-b+c=0$};
+    \node at (0,-1.13) {Configuration amplitudes};
+  \end{scope}
+  \begin{scope}[shift={(9.41,2.28)}]
+    \fill[odd!10] (0,0) circle (1.265);
+    \draw[level] (90:2.53) -- (210:2.53) -- (330:2.53) -- cycle;
+    \draw[lower] (0,0) circle (1.265);
+    \foreach \a in {30,150,270} \fill[odd] (\a:1.265) circle (2pt);
+    \node[above] at (90:2.53) {$(1,1,0)$};
+    \node[left] at (210:2.53) {$(1,0,1)$};
+    \node[right] at (330:2.53) {$(0,1,1)$};
+    \fill[even] (0,0) circle (2.1pt);
+    \node[even,above] at (0,.05) {$\bar n$};
+    \node at (0,-1.92) {Site occupations};
+  \end{scope}
+\end{plate}
+\end{document}

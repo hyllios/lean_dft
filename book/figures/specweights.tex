@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\title/\neg/\pos in {3.23/ordered/.2/.8,10.05/commutator/-.6/.6}{
+    \begin{scope}[shift={(\sx,2.42)},x=1.9cm,y=2.85cm]
+      \node at (0,.975) {\title};
+      \draw[axis] (-1.53,0)--(1.57,0) node[above] {$\omega$};
+      \draw[axis] (0,-.8)--(0,.82);
+      \draw[upper] (-1,0)--(-1,\neg);
+      \fill[even] (-1,\neg) circle(1.9pt);
+      \draw[lower] (1,0)--(1,\pos);
+      \fill[odd] (1,\pos) circle(1.9pt);
+      \node[below] at (1,0) {$\Omega$};
+      \ifdim \sx pt<5pt
+        \node[below] at (-1,0) {$-\Omega$};
+        \node[even,above] at (-1,\neg) {$1/5$};
+        \node[odd,above] at (1,\pos) {$4/5$};
+      \else
+        \node[above] at (-1,0) {$-\Omega$};
+        \node[even,below] at (-1,\neg) {$-3/5$};
+        \node[odd,above] at (1,\pos) {$3/5$};
+      \fi
+    \end{scope}
+  }
+\end{plate}
+\end{document}

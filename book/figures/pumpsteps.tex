@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\dir/\name in {.93/1/{+},7.74/-1/{-}}{
+   \begin{scope}[shift={(\x,.54)},x=.91cm,y=1cm]
+    \node at (2.5,4.7) {cycle $\name$};
+    \draw[guide] (1.5,-.35)--(1.5,4.48);
+    \foreach \row/\y in {0/3.64,1/1.82,2/0}{
+      \draw[black!54] (-.52,\y)--(5.52,\y);
+      \foreach \i in {0,...,5}{
+        \pgfmathtruncatemacro{\full}{mod(\i+\row,2)}
+        \ifnum\full=0
+          \fill[axisink] (\i,\y) circle(.131);
+          \ifnum\row<2
+            \ifnum\row=0 \def\pen{odd}\else\def\pen{even}\fi
+            \begin{scope}\clip (-.51,-.4) rectangle (5.51,4);
+              \draw[\pen,line width=1.05pt,->] (\i+.135*\dir,\y-.25)--(\i+.865*\dir,\y-1.57);
+            \end{scope}
+          \fi
+        \else \draw[level,fill=white] (\i,\y) circle(.131);\fi}
+      }
+    \foreach \i in {0,2,4}{
+      \node at (\i,4.1) {$A$};
+      \node at (\i+1,4.1) {$B$};}
+   \end{scope}
+  }
+\end{plate}
+\end{document}

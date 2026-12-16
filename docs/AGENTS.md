@@ -58,6 +58,9 @@ Status of the gates (update when a report-only gate becomes enforcing):
 
 ## 4. Statements need a human
 
+- **Book workflow.** When a chapter needs a new Lean proof, pause manuscript writing. Follow the statement
+  review process below, prove and check the result, then resume writing and link the claim to its declaration.
+
 - **Definitions and theorem statements are approved by Miguel before they are proved or changed.** Propose them in the
   blueprint marked `(statement pending approval)`. The kernel checks proofs; only a human can check that a statement means
   what it claims.

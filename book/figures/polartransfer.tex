@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.67,.76)},x=2.36cm,y=1.81cm]
+    \draw[axis] (0,0)--(2.42,0) node[above] {$d$};
+    \draw[axis] (0,0)--(0,2.52) node[right] {gap};
+    \draw[guide] (0,1) node[left] {$1$}--(2.2,1) (0,0)--(2.2,2.2);
+    \draw[lower] plot coordinates \polarLow;
+    \draw[upper] plot coordinates \polarHigh;
+    \draw[tick,<->] (1,.82)--(1,1.22);
+    \node[even] at (1.49,1.93) {$h$};
+    \node[odd] at (1.87,.69) {$\ell$};
+    \node[fill=white,inner sep=.8pt] at (1.25,1.18) {$2g$};
+    \foreach \x in {0,1,2} \draw[tick] (\x,0)--(\x,-.043) node[below] {$\x$};
+    \draw[tick] (0,2)--(-.03,2) node[left] {$2$};
+  \end{scope}
+  \begin{scope}[shift={(7.42,.76)},x=2.37cm,y=4.05cm]
+    \draw[axis] (0,0)--(2.42,0) node[above] {$d$};
+    \draw[axis] (0,0)--(0,1.115) node[right] {lower line};
+    \draw[guide] (0,.5) node[left] {$1/2$}--(1,.5)--(1,0);
+    \draw[lower] plot coordinates \polarElectron;
+    \draw[upper] plot coordinates \polarMode;
+    \fill[axisink] (1,.5) circle (1.6pt);
+    \node[odd] at (.39,.73) {$Z$};
+    \node[even] at (.39,.28) {$Q$};
+    \foreach \x in {0,1,2} \draw[tick] (\x,0)--(\x,-.019) node[below] {$\x$};
+    \draw[tick] (0,1)--(-.03,1) node[left] {$1$};
+  \end{scope}
+\end{plate}
+\end{document}

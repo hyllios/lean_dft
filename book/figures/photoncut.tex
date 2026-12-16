@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.1,6.12)},x=.391cm,y=12.65cm]
+    \draw[axis] (0,-.424)--(13.45,-.424) node[above] {$K$};
+    \draw[axis] (0,-.424)--(0,-.059) node[right] {$E_K$};
+    \foreach \y in {-.1,-.2,-.3,-.4}
+      \draw[tick] (0,\y)--(-.15,\y) node[left] {$\y$};
+    \draw[guide] (0,-.397946)--(12,-.397946);
+    \foreach \x in {0,2,4,6,8,10,12} \draw[tick] (\x,-.424)--(\x,-.43) node[below] {$\x$};
+    \draw[lower] plot[mark=*,mark size=1.25pt] coordinates \photonEnergy;
+  \end{scope}
+  \begin{scope}[shift={(12.15,3.07)},x=4.34cm,y=2.27cm]
+    \draw[axis] (-1.18,0)--(.183,0) node[above] {$z$};
+    \draw[axis] (0,-1.18)--(0,1) node[right] {$q$};
+    \draw[guide] (-.97,.94)--(.05,-1.1);
+    \draw[upper] plot[mark=*,mark size=1.35pt] coordinates \photonPath;
+    \node[below right,even] at (-.894,0) {$0$};
+    \node[above,even] at (-.844,.681) {$2$};
+    \node[above right,even] at (-.557,.176) {$4$};
+    \node[above right,even] at (-.136,-.689) {$6$};
+    \node[right] at (0,-1) {$-1$};
+    \node[rotate=-46] at (-.591,-.50) {$q=-1-2z$};
+    \node[below] at (-1.04,0) {$-1$};
+  \end{scope}
+\end{plate}
+\end{document}

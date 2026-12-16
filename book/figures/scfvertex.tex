@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.43,.97)},x=3.63cm,y=2.96cm]
+    \draw[axis] (-.08,0)--(3.12,0) node[above] {$s$};
+    \draw[axis] (0,0)--(0,1.44) node[right] {energy};
+    \draw[guide] (0,.65)--(1,.65)--(1,0) node[below] {$s_*$};
+    \draw[guide] (0,1.15)--(1,1.15);
+    \draw[upper,domain=0:2.22,samples=60] plot (\x,{1.15-\x+.5*\x*\x});
+    \draw[lower,domain=0:2.95,samples=60] plot (\x,{1.15-\x+.25*\x*\x});
+    \draw[<->,axisink] (1,.67)--(1,1.13);
+    \node[anchor=east] at (.97,.91) {decrease};
+    \fill[even] (1,.65) circle (2pt);
+    \fill[axisink] (0,1.15) circle (2pt);
+    \fill[odd] (1,.40) circle (2pt);
+    \node[below] at (0,0) {$0$};
+    \node[right,text=even] at (2.12,1.15) {upper bound};
+    \node[text=odd] at (2.12,.42) {$G(z+sd)$};
+  \end{scope}
+\end{plate}
+\end{document}

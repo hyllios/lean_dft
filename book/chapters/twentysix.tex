@@ -1,0 +1,993 @@
+\parttitle{26}{Polarization and charge pumping}{The number of electrons that went round the ring}
+Put one spinless electron in each of $L$ cells of
+a ring. A cell contains two sites, $A$ on the left
+and $B$ on the right. Initially every $A$ is full
+and every $B$ is empty.
+
+We first move each electron from $A$ to $B$ in its
+own cell, and then from $B$ to $A$ in the next
+cell. Our ring looks exactly as it did at the
+beginning, while a counter on any bond between cells
+has recorded the passage of one electron to the right.
+
+We repeat the experiment starting with a move to the
+left. Each electron goes to the $B$ of the preceding
+cell and then to the $A$ of that cell. At the end
+of the first step all the $B$ sites are full, just
+as in the first experiment, and at the end of the second
+all the $A$ sites are full. Our counter now reads
+minus one.
+
+\fig{pumpsteps}{One particle per cell. The three rows
+give the initial configuration, the configuration at
+the turn and the final one, with occupied sites filled.
+The dotted line marks the same counting bond in both
+experiments. An arrow crossing it to the right counts
+as $+1$.}
+
+We may ask whether a very fast camera could distinguish these two
+experiments by measuring the occupations \emph{during}
+each step. We will construct two Hamiltonians for
+which even a continuous recording gives identical
+results. We will also see something unexpected at finite speed,
+namely that the two counters can disagree even in the absolute
+value of the charge they record.
+
+This is an example of a Thouless pump
+\citetext{thoulesspump}. We will calculate the
+transported particle number in two ways. First we
+will follow the ground state of each instantaneous
+Hamiltonian and compute a winding number. Then we
+will solve the time-dependent Schr\"odinger equation
+and integrate the current. Only the second experiment
+requires a clock. For an introduction to the physics
+and to experimental realizations see Citro and
+Aidelsburger \citetext{pumpreview}.
+
+\leaf{pumpssh}{Two ways of pairing neighboring sites}
+We label the cells $j=0,\ldots,L-1$, with $j+L$
+identified with $j$, and denote the matrix element
+between $A_j$ and $B_j$ by $v$ and that between
+$B_j$ and $A_{j+1}$ by $w$. We take both real.
+With equal site energies set to zero this is the
+Su--Schrieffer--Heeger model \citetext{sshorig}.
+
+For a Bloch wave we put $\chi_k=\exp(2\pi\ii k/L)$
+and take the amplitudes in cell $j$ to be
+$\chi_k^j(u_A,u_B)^t/\sqrt L$. At $B_j$ the electron
+can arrive from $A_j$ or from $A_{j+1}$, where the
+latter contribution carries one more power of
+$\chi_k$. In the order $A,B$ we therefore obtain
+\begin{equation}\label{pumpsshmatrix}
+      H_k=\begin{pmatrix}0&\bar h_k\\ h_k&0\end{pmatrix},
+      \qquad h_k=v+w\chi_k .
+\end{equation}
+The energies are $E_\pm(k)=\pm|h_k|$.\lean{ssh_spectrum}
+Take $v,w>0$ for the moment. For $v\ne w$ the
+origin lies off the circle of radius $w$ about $v$
+and we have $|h_k|\ge|v-w|$. A normalized spinor
+in the lower band is\lean{sshFrame_lowerBand}
+\[
+               u_k=\frac1{\sqrt2}\binom{1}{-\eta_k},
+                  \qquad \eta_k=h_k/|h_k| .
+\]
+The two sublattices have equal weight at every
+momentum, so filling the lower band puts half an
+electron on every site for either ordering of
+$v$ and $w$.
+
+\fig{pumpcircles}{The lower-left matrix element as
+the momentum goes round the Brillouin zone. Dots
+mark the eight allowed momenta on a short ring. The
+two chains have the same energies and occupations,
+but only the circle on the right encloses the origin.}
+
+In the limit $w=0$ the occupied orbitals are
+confined to single cells, while in the limit $v=0$ they
+straddle cell boundaries. We now look for a way to detect the
+difference when both hoppings are present and the
+orbitals extend throughout the ring.
+
+\leaf{pumpberry}{A phase from neighboring momenta}
+We can multiply each $u_k$ by any phase, so the
+phase of one particular spinor is of little use to
+us. Instead we take the product of the overlaps all
+the way round the momentum grid, including the last
+step back to the start,
+\begin{equation}\label{pumpproduct}
+     Z=\prod_{k=0}^{L-1}\av{u_k,u_{k+1}},\qquad
+                   \gamma=-\arg Z\pmod{2\pi}.
+\end{equation}
+We use this definition only when all the overlaps
+are nonzero. The minus sign fixes our convention
+for the Berry phase of a band, often called the
+Zak phase \citetext{zakphase} in one dimension.
+
+Under $u_k\mapsto\ee^{\ii\alpha_k}u_k$ the link
+acquires $\exp[\ii(\alpha_{k+1}-\alpha_k)]$.
+Every phase occurs once with each sign, so even the
+complex product $Z$ is unchanged. For several
+occupied bands we take an orthonormal matrix of
+columns $U_k$ and use $\det(U_k^*U_{k+1})$ in
+place of the overlap.\lean{berryOverlapProduct_gauge}
+The determinants of changes of basis cancel in
+the same way. Any two orthonormal frames of the
+same occupied projector are related by a unitary
+matrix, so the phase depends only on the family of
+projectors.\lean{discreteBerryPhase_eq_of_projector_eq}
+
+\topic{A calculation on an even ring}
+We can evaluate the phase exactly without going to
+the limit of many cells. Let $L=2m$. In the spinor
+of Eq.~\eqref{pumpsshmatrix} each overlap is
+\[
+           q_k=\frac{1+\bar\eta_k\eta_{k+1}}{2}.
+\]
+Suppose these links are nonzero. At the two real
+momenta we have $\eta_0=1$ and
+$\eta_m=\operatorname{sgn}(v-w)$, and also
+$\eta_{L-k}=\bar\eta_k$. Reflection reverses the order
+of the link as well as conjugating it. Consequently
+$q_{L-1-k}=q_k$, and if we call the product over the first half
+of the grid $b$, we obtain $Z=b^2$.
+
+Now we use $q_k=\bar q_k\,\bar\eta_k\eta_{k+1}$,
+which follows by multiplying out the right hand
+side. Most factors in the product telescope,
+\[
+           b=\bar b\,\bar\eta_0\eta_m,\qquad
+           Z=|b|^2\operatorname{sgn}(v-w).
+\]
+We have proved\lean{ssh_berryPhase}
+\begin{equation}\label{pumptwovalues}
+      \gamma=
+      \begin{cases}
+           0 & v>w,\\
+           \pi & w>v
+      \end{cases}
+                       \pmod{2\pi}.
+\end{equation}
+Although we used a convenient spinor to do the
+calculation, any other normalized spinor of that
+band gives the same answer.\lean{ssh_berryPhase_of_projector_eq}
+Note that the definition of the cell matters, since starting the
+cell one site later would exchange $v$ and $w$.
+
+\worked{A ring too short for the phase}
+Take $L=2$ and $w>v>0$. Identify the step in this
+calculation that fails.
+
+\answer The two momenta have $\eta_0=1$ and
+$\eta_1=-1$, so both links are zero. Each occupied
+state is perfectly well defined and gapped, but
+the two samples are too far apart for their
+overlap to carry a phase.
+
+\leaf{pumpwannier}{The center of the occupied orbital}
+Position on a ring requires a convention at the
+seam. If we use the labels $0,\ldots,L-1$ as
+ordinary coordinates, an electron moving one step
+from the last cell to the first seems to have moved
+backwards by $L-1$ cells. The phase
+\[
+                            R=\ee^{2\pi\ii X/L}
+\]
+has no such discontinuity. Here $X$ denotes the
+cell index and we assign the same cell coordinate
+to both sublattices, so we are measuring the part of
+the position associated with motion between cells.
+For the modern theory of polarization see King-Smith
+and Vanderbilt \citetext{modernpol} and for position
+under periodic boundary conditions see Resta
+\citetext{restapos}.
+
+We multiply a Bloch wave by $R$. In every cell the
+factor $\chi_k^j$ becomes $\chi_{k+1}^j$, so the
+wave moves forward one step in momentum.\lean{dft_positionPhase}
+Its spinor is still $u_k$, and projecting into the
+occupied space there gives $u_{k+1}\av{u_{k+1},u_k}$.
+If $P$ projects onto the entire occupied band, then
+after $L$ applications of $PRP$ we are back at the
+starting momentum with coefficient $\bar Z$.
+
+\fig{pumpreturn}{One momentum step followed by a
+projection. The spinor arriving at $k+1$ still
+points in the old direction, and its component along
+the new occupied direction enters the return
+amplitude. On the right each arrow includes one
+such projection, including the step across the seam.}
+
+For several bands the matrix for one step is
+$U_{k+1}^*U_k$, and the matrix for the circuit is the
+ordered product with the last step on the left.
+\lean{projectedPositionShift_circuit} Its determinant
+is the conjugate of the product in
+Eq.~\eqref{pumpproduct}.\lean{det_wannierTransport_circuit}
+Taking arguments gives
+\[
+               \sum_\nu\arg\lambda_\nu=\gamma
+                                 \pmod{2\pi},
+\]
+where $\lambda_\nu$ are its eigenvalues counted
+with multiplicity.\lean{wannierCentre_phase_sum}
+The moduli can be less than one because we have
+projected at each step. The phases in units of
+$2\pi$ give the Wannier centers modulo a cell in
+this convention.
+
+\worked{A bond across the boundary}
+Let $v=0$, $w>0$ and $L\ge3$. Find the position that we
+assign to the occupied bond between $B_j$ and $A_{j+1}$.
+
+\answer Its two sites have equal weights, and the
+projected position phase of this isolated bond is
+\[
+      \frac{\ee^{2\pi\ii j/L}+\ee^{2\pi\ii(j+1)/L}}2
+          =\cos(\pi/L)\,\ee^{2\pi\ii(j+1/2)/L}.
+\]
+The cosine is positive, so the center is at $j+1/2$,
+including for the bond from $L-1$ to zero. A
+bond entirely inside the cell gives $j$, which
+accounts for the half-cell difference in
+Eq.~\eqref{pumptwovalues}.
+\leaf{pumploop}{A cycle with a constant gap}
+To turn our first type of bond into the second we
+might try to decrease $v$ and increase $w$. For
+positive hoppings this would take us through
+$v=w$, where the gap closes at momentum $\pi$
+on an even ring. The Rice--Mele model
+\citetext{ricemele} gives us another way to move
+the electron, since we may lower the energy of one
+sublattice while raising that of the other,
+\[
+           H_k=\begin{pmatrix}
+               \Delta&v+w\bar\chi_k\\
+               v+w\chi_k&-\Delta
+           \end{pmatrix}.
+\]
+In particular we can turn off both hoppings at a
+nonzero $\Delta$ and still have a gap.
+
+We will use two very simple paths. We take
+$0\le\theta\le\pi$, set $\Delta=-\cos\theta$ and
+choose just one hopping equal to $-\sin\theta$,
+while the other vanishes. We use the usual negative
+hopping convention here, since changing the signs of
+both hoppings amounts to a constant change of sign
+of the $B$ orbital. Let $z=1$ for hopping within
+a cell and $z=\chi_k$ for hopping between cells.
+Then\lean{pumpLeg}
+\begin{equation}\label{pumph}
+  H_z(\theta)=\begin{pmatrix}
+   -\cos\theta&-\bar z\sin\theta\\
+   -z\sin\theta&\cos\theta
+  \end{pmatrix}.
+\end{equation}
+The square of this matrix is the identity and its
+trace is zero, so the two energies are $-1,1$
+at all momenta throughout the motion.\lean{leg_spectrum}
+In these energy units the gap is two. The normalized
+lower state is\lean{pumpBand}
+\begin{equation}\label{pumpbandstate}
+           u_z(\theta)=\binom{\cos(\theta/2)}
+                               {z\sin(\theta/2)} .
+\end{equation}
+At $\theta=0$ it lives on $A$ and at $\theta=\pi$
+it lives on $B$, where the physical orbital is
+independent of the phase $z$.
+
+\topic{Three ways of going out and coming back}
+We increase $\theta$ from zero to $\pi$ on the first
+leg and decrease it from $\pi$ to zero on the
+second. At the turn either choice of hopping gives
+the same diagonal Hamiltonian, which permits the
+following cycles,
+\[
+\begin{array}{c|cc}
+     &\text{outward }(A\to B)&\text{return }(B\to A)\\ \hline
+   + &\text{within}&\text{between}\\
+   - &\text{between}&\text{within}\\
+   0 &\text{within}&\text{within}
+\end{array}
+\]
+The labels anticipate the signs of the slow transfers.
+For the first cycle we use a single angle $\alpha$
+increasing from zero to $2\pi$, with $\theta=\alpha$
+on the way out and $\theta=2\pi-\alpha$ on the
+way back. On both legs
+\[
+             (v-w,\Delta)=(-\sin\alpha,-\cos\alpha).
+\]
+Exchanging the bonds reverses the first coordinate.
+\lean{loop_coordinates} In the third experiment we
+trace out the very same semicircle twice in opposite
+directions. We can shorten the excursion continuously
+by replacing $\theta$ by $s\theta$ and reducing $s$
+from one to zero, and the gap stays equal to two even
+as the loop shrinks to a point.\lean{pumpRetract}
+
+\fig{pumploops}{Outward paths in blue and return
+paths in red. The top of each circle is the turn, where the lower
+state lies entirely on $B$. In the last experiment the
+two paths coincide. The short black arrow shows a shortened
+excursion.}
+
+At every value of $\theta$ the instantaneous
+occupations in the filled lower band are
+\[
+             n_A=\cos^2(\theta/2),\qquad
+             n_B=\sin^2(\theta/2)
+\]
+for all three experiments.\lean{instantaneous_swap}
+We have followed the eigenstates, but we still have to
+check what a camera would see in an actual evolution
+at nonzero speed.
+
+\leaf{pumpfollow}{Counting whole turns}
+For an intracell leg the spinor is independent of
+momentum, so each link is one and we can use $\gamma=0$
+along the whole leg. On an intercell leg we write
+$\zeta=\exp(2\pi\ii/L)$. We have
+$\chi_{k+1}=\zeta\chi_k$ even in the last step back
+to zero.\lean{pumpStep} Thus every link equals
+\begin{equation}\label{pumpq}
+        q(\theta)=\cos^2(\theta/2)+\zeta\sin^2(\theta/2).
+\end{equation}
+This is a point on the chord from $1$ to $\zeta$.
+\lean{band_link} We take $L\ge3$ from now on. Since
+$\sin(2\pi/L)>0$, the chord stays in the upper
+half-plane except at its starting point, so it misses
+zero and the cut of the principal argument.
+\lean{chord_slit}
+
+The product $q^L$ may cross the cut, but we have
+no need to take its principal argument. We use the real
+function\lean{pumpLift}
+\begin{equation}\label{pumplift}
+                    g(\theta)=-L\arg q(\theta).
+\end{equation}
+This is a continuous choice of phase, often called
+a \emph{lift}. Reducing it modulo $2\pi$ gives both
+the Berry phase and the Wannier phase sum.
+\lean{lift_phases} As $\theta$ increases from zero
+to $\pi$, $\arg q$ increases from zero to $2\pi/L$,
+and thus $g$ goes from zero to $-2\pi$.\lean{lift_endpoints}
+
+\fig{pumpchord}{For four cells the link follows the
+straight segment from $1$ to $\ii$. The phase of
+the product of the four links, with our minus sign,
+decreases by a whole turn. Taking the principal
+argument of the product would introduce the jump
+shown in grey.}
+
+For cycle $+$ we have zero phase on the way out.
+We start the return at $\theta=\pi$ and must join
+the phase continuously to zero, and therefore we use
+$g(\theta)+2\pi$ on the return. When we arrive
+back at $\theta=0$ the phase has increased by
+$2\pi$. For cycle $-$ we reach $-2\pi$ on the
+way out and stay there on the return, while for the
+retraced cycle the phase stays zero throughout.
+Thus the three windings, in the order of the
+table, are\lean{pumpWinding}
+\begin{equation}\label{pumpwind}
+                       \nu_+=1,\quad \nu_-=-1,\quad \nu_0=0 .
+\end{equation}
+All three final phases agree modulo $2\pi$, so
+discarding the path would have discarded the answer.
+
+\leaf{pumpfaces}{Four photographs of a band}
+It is useful to learn how to obtain the same
+integer when the eigenvectors come from separate
+diagonalizations, each of which may have
+returned a different choice of phase. We sample the
+momentum and the time along a closed cycle on a
+periodic grid. Let $a_{kj}$ be the overlap for a
+forward momentum step and $b_{kj}$ that for a
+forward time step, and assume the links are nonzero.
+Around an elementary square we form the ratio
+\[
+              F_{kj}=\frac{a_{kj}b_{k+1,j}}{a_{k,j+1}b_{kj}} .
+\]
+The numerator advances momentum first and then
+time, while the denominator takes the same two steps in
+the opposite order.
+
+\fig{pumpmeshplot}{Two routes between the same vertices
+of a momentum and time mesh, whose ratio cancels
+the arbitrary phases at the endpoints. On the right
+the four sampled states are shown at a single
+momentum. The upper endpoint is identified with
+the initial point of the cycle.}
+
+The prescription of Fukui, Hatsugai and Suzuki
+\citetext{fhs} can be written
+\begin{equation}\label{pumpchern}
+               {\cal C}=\frac1{2\pi\ii}
+                             \sum_{kj}\log F_{kj}
+\end{equation}
+using principal logarithms. Multiplying all the
+ratios gives one because every link occurs once
+above and once below a fraction bar. The sum of
+the logarithms is therefore an integer multiple
+of $2\pi\ii$.\lean{latticeChernNumber_integral}
+Keeping the moduli of the overlaps or dividing them
+out gives the same answer, since the real parts of
+the logarithms sum to zero.
+
+Changing the spinor phases leaves each ratio
+unchanged. With several occupied bands we again
+use determinants of overlaps and the same cancellation
+holds for unitary changes of basis.
+\lean{latticeChernNumber_gauge} Thus any two sets of
+orthonormal frames spanning the same occupied spaces
+give the same lattice Chern number.
+\lean{latticeChernNumber_eq_of_projector_eq}
+
+\topic{Doing the sum by hand}
+We take just four times in the cycle. At the start and
+turn we use the basis spinors $e_A,e_B$, and halfway along
+each leg we use $(1,z)^t/\sqrt2$ with the appropriate
+$z$. For a given leg denote by $\lambda$ the factor
+gained by $z$ on a momentum step, which is $1$ or
+$\zeta$. At the midpoint the momentum link is
+$m=(1+\lambda)/2$. The four momentum links in order
+are\lean{klinks}
+\[
+                         1,\ m_{\rm out},\ 1,\ m_{\rm back}.
+\]
+The four time links are
+$1,\bar z_{\rm out},z_{\rm back},1$, each divided
+by $\sqrt2$.\lean{tlinks} The midpoint of the
+chord is nonzero for $L\ge3$, so the entire mesh
+satisfies the nonzero link condition.
+\lean{pumpLinks}
+
+We substitute these numbers in $F_{kj}$. The first
+two faces at a fixed momentum give $1/m$ and
+$m\bar\lambda=\bar m$ for the outward leg, while the
+last two give $\lambda/m=1/\bar m$ and $m$ for
+the return leg.\lean{pumpFaces} In particular the
+two outgoing arguments are both $-\arg m$ and the
+two returning ones are both $+\arg m$, each with
+its own choice of hopping.
+
+For hopping between cells,
+\[
+              m=\ee^{\ii\pi/L}\cos(\pi/L),\qquad
+                         \arg m=\pi/L .
+\]
+The cosine is positive, which fixes the branch.
+\lean{mid_arg} For hopping within the cell $\arg m=0$.
+Multiplying the sum at one momentum by $L$ and dividing
+by $2\pi$, the result is one for an intercell
+return minus one for an intercell outward leg,
+exactly the winding in Eq.~\eqref{pumpwind}.
+\lean{chern_eq_winding}
+
+\worked{The smallest mesh used here}
+Take three cells and cycle $+$. Identify the elementary
+squares that carry the phase.
+
+\answer The six outward faces have argument zero.
+On the return there are six faces, each of argument
+$\pi/3$, which contribute $2\pi$ altogether.
+We have obtained an integer on a grid with only
+twelve points.
+
+\leaf{pumpfine}{When a coarse mesh can be trusted}
+An integer on a coarse mesh by itself tells us
+little about the motion between samples. Imagine
+inserting a full extra circuit between two successive
+observations. The samples would be unchanged. For
+our particular cycle we verified the four-slice
+calculation independently by following the phase
+along each leg.
+
+There is also a useful general result for a smooth
+band. We rescale the parameters to a unit square and
+suppose the rank-one projector $P(x,y)$ is periodic
+in both variables with continuous first derivatives.
+The curvature in the orientation used here is
+\[
+             {\cal F}=\operatorname{Im}\operatorname{Tr}
+                P[\partial_x P,\partial_y P] .
+\]
+We can evaluate this expression from the projector
+without choosing differentiable eigenvectors over
+the entire square.\lean{pumpCurv} In fact, there may
+be no continuous periodic choice of spinor.
+
+On a sufficiently fine square grid the links are
+nonzero, since neighboring projectors are uniformly close,
+so their occupied lines cannot be orthogonal.
+\lean{pumpFine} For mesh spacing $h$ the phase around
+each square differs from the curvature integrated
+over it by $o(h^2)$ uniformly.\lean{pumpLocal} The uniformity is
+essential, since there are $1/h^2$ squares. Adding the
+errors gives $o(1)$ and the lattice numbers converge
+to\lean{pumpConverges}
+\[
+                   \frac1{2\pi}\int_0^1\!\!\int_0^1
+                                    {\cal F}(x,y)\,\dd x\,\dd y .
+\]
+A converging sequence of integers is eventually
+constant. The integral in these units is therefore
+itself an integer and every sufficiently fine grid
+gives it exactly.\lean{pumpInteger} This argument
+assumes a continuously differentiable projector.
+For the two legs joined at the turn we used the
+direct calculation, which requires no derivative
+there.
+\leaf{pumpmotion}{Turning on the clock}
+In the instantaneous lower state of Eq.~\eqref{pumpbandstate}
+the current on the active bond is zero, since we can
+remove the phase $z$ and make both the hopping and
+the amplitudes real. We must therefore explain how the integral of
+the current can approach one.
+
+For a small driving speed the evolving state differs
+slightly from the instantaneous eigenstate. Even
+a current of order $\epsilon$ has time to transport
+a finite charge if it flows for a time of order
+$1/\epsilon$. Our two-leg pump allows us to keep
+this small difference exactly.
+
+We start a local clock $t$ at zero on each leg and let
+the angular speed be $2\epsilon$ with $\epsilon>0$.
+The duration of one leg is
+\[
+                        t_*=\frac{\pi}{2\epsilon}.
+\]
+We order the two sites with the departure site first.
+On the outward leg the physical spinor in $A,B$
+order is $(x,zy)^t$, while on the return it is
+$(\bar z y,x)^t$ because we leave from $B$ and
+arrive at $A$. With this choice the equations for
+$x,y$ are the same on both legs,
+\begin{equation}\label{pumpreal}
+        \ii\frac{\dd}{\dd t}\binom{x}{y}
+                         =H_1(2\epsilon t)\binom{x}{y}.
+\end{equation}
+For example, on the return the diagonal of the
+physical Hamiltonian is $(\cos(2\epsilon t),-\cos(2\epsilon t))$,
+and putting $B$ first restores the diagonal used on
+the way out.
+
+\topic{A basis which follows the bond}
+We introduce the plane rotation
+\[
+          R(\phi)=\begin{pmatrix}
+                    \cos\phi&-\sin\phi\\
+                    \sin\phi&\cos\phi
+                  \end{pmatrix},\qquad
+          \binom{x}{y}=R(\epsilon t)\binom{a}{b}.
+\]
+Its columns are the instantaneous lower and upper
+states, so the first term in the moving basis is
+diagonal. The second comes from the
+derivative of the basis itself,
+\[
+ R^t\dot R=\begin{pmatrix}0&-\epsilon\\ \epsilon&0\end{pmatrix},
+ \qquad
+ \frac{\dd}{\dd t}\binom{a}{b}
+     =\underbrace{\begin{pmatrix}
+              \ii&\epsilon\\-\epsilon&-\ii
+       \end{pmatrix}}_{G}\binom{a}{b}.
+\]
+Here the superscript $t$ on $R$ denotes transpose.
+The coupling of the two levels in this basis is
+constant.\lean{rotating_deriv}
+
+Since $G^2=-(1+\epsilon^2)I$, the exponential is
+particularly simple. We put
+\[
+ r=\sqrt{1+\epsilon^2},\qquad
+ A(t)=\cos(rt)+\ii\frac{\sin(rt)}r,\qquad
+ B(t)=\epsilon\frac{\sin(rt)}r .
+\]
+For arbitrary initial amplitudes $(u,v)$ we get
+\begin{equation}\label{pumpprop}
+     \binom{a(t)}{b(t)}
+      =\begin{pmatrix}A(t)&B(t)\\-B(t)&\bar A(t)\end{pmatrix}
+                        \binom{u}{v}.
+\end{equation}
+Rotating back gives the solution of
+Eq.~\eqref{pumpreal}.\lean{pumpDrive} The squared
+norm $|x|^2+|y|^2$ is conserved for every input.
+\lean{propagate_norm} To check this directly, we take the inner product of the
+two columns, which are orthogonal since $B$ is real.
+The squared length of either is $|A|^2+B^2=1$.\lean{amp_norm}
+
+\topic{The size of the upper component}
+We start the first leg in the ground state, $(u,v)=(1,0)$.
+The excited amplitude in the moving basis is
+$-B(t)$, bounded in absolute value by $\epsilon$
+at all times.\lean{pumpMix} To first order it is
+$-\epsilon\sin t$. An expansion at fixed $t$ would
+be dangerous here because $t_*$ diverges as the
+speed tends to zero. We can check the entire leg
+using $r-1=\epsilon^2/(r+1)\le\epsilon^2/2$ and
+$|\sin(rt)-\sin t|\le(r-1)t$. Hence\lean{pumpFirst}
+\[
+  |B(t)-\epsilon\sin t|
+    \le\epsilon(1-1/r)+\epsilon(r-1)t
+    \le\frac{\epsilon^3}{2}+\frac{\pi\epsilon^2}{4}.
+\]
+The rapid oscillation reflects the fact that we started in an
+exact eigenstate at a definite time.
+
+\leaf{pumpcounter}{What a counter on the bond records}
+On restoring the phases and the site order,
+Eq.~\eqref{pumpprop} gives a solution of the physical
+Schr\"odinger equation for each momentum.
+\lean{pumpSchrodinger} The current into the destination
+site from the source site is, with our sign convention,
+\[
+ \begin{split}
+      J(t)&=2\operatorname{Im}
+                   \bigl(\bar\psi_{\rm d} H_{\rm ds}\psi_{\rm s}\bigr)\\
+          &=2\operatorname{Im}
+                   \bigl[-\bar y\sin(2\epsilon t)\,x\bigr].
+ \end{split}
+\]
+The phase from the bond cancels the one from the
+wave function.\lean{pumpCurrent} Differentiating the
+destination probability using Eq.~\eqref{pumpreal}
+gives $\dd |y|^2/\dd t=J$.\lean{pumpContinuity}
+
+At $t_*$ the rotation angle is $\pi/2$, so
+$x(t_*)=-b(t_*)$ and $y(t_*)=a(t_*)$.
+\lean{pumpFinish} We write $A_*=A(t_*)$ and $B_*=B(t_*)$.
+For any incident amplitudes we now know the integral
+without carrying out a trigonometric integration,
+\begin{equation}\label{pumpexact}
+     \int_0^{t_*} J(t)\,\dd t
+                   =|A_* u+B_* v|^2-|v|^2 .
+\end{equation}
+The subtraction matters when there is already some
+charge on the destination at the start of the leg.
+\lean{pumpIntegrated}
+
+\topic{The turn}
+At the end of the outward leg the physical spinor
+in $A,B$ order is
+\[
+                       \binom{B_*}{z_{\rm out}A_*}.
+\]
+If we were to put every electron on $B$ at this
+point, we would be making a second preparation in
+the middle of the evolution. The probability left
+on $A$ is
+\begin{equation}\label{pumploss}
+             p=B_*^2=\frac{\epsilon^2}{1+\epsilon^2}
+                      \sin^2\left(\frac{\pi\sqrt{1+\epsilon^2}}
+                                              {2\epsilon}\right).
+\end{equation}
+We also have to retain the relative phase.
+
+Recall that at the start of the return leg the
+physical spinor is $(\bar z_{\rm back}v,u)^t$.
+Equating the two spinors gives\lean{pumpJoin}
+\[
+                 u=z_{\rm out} A_*,\qquad v=z_{\rm back} B_* .
+\]
+It follows from Eq.~\eqref{pumpexact} that the
+probability on $A$ at the end of the cycle is
+\begin{equation}\label{pumpfinal}
+              |z_{\rm out} A_*^2+z_{\rm back} B_*^2|^2 .
+\end{equation}
+The two terms are amplitudes, and replacing them by
+probabilities before squaring would throw away
+an interference term at each momentum.
+
+\leaf{pumpfull}{What filling the band does}
+For either of the two exchanged cycles one of
+the phases in Eq.~\eqref{pumpfinal} is $1$ and
+the other is $\chi_k$. When all momenta are occupied,
+the interference term disappears for a physical
+reason, namely that the sum of the $L$ equally spaced roots of
+unity vanishes.\lean{pumpSum} In fact, for any
+complex numbers $c,d$ we have\lean{pumpMean}
+\[
+                \frac1L\sum_k |c+\chi_k d|^2=|c|^2+|d|^2.
+\]
+Thus the final $A$ occupation is $(1-p)^2+p^2$,
+and that on $B$ is $2p(1-p)$. The Hamiltonian has
+come back to its starting value, while in general the
+state has not.
+
+Our counter is on the intercell bond from $B_j$
+to $A_{j+1}$, and it counts a particle crossing to the
+right as positive. Translation invariance makes
+the answer the same for each cell. Each normalized
+Bloch wave contributes a factor $1/L$ at a chosen
+bond, which explains the average over the filled band.
+
+In cycle $+$ this bond is active only on the return,
+where the occupation on the destination $A$ increases
+from $p$ to $(1-p)^2+p^2$. In cycle $-$ the bond
+is active only on the outward leg, when a particle
+moves to the left with probability $1-p$. In cycle
+$0$ the counter bond is never turned on. We have
+therefore obtained the exact transfers\lean{pumpCharges}
+\begin{equation}\label{pumpcharges}
+       Q_+=(1-p)(1-2p),\qquad
+       Q_-=-(1-p),\qquad Q_0=0 .
+\end{equation}
+These are particle numbers. To obtain electric
+charge we multiply by the electron charge $-e$.
+
+\fig{pumpchargesplot}{Both active pumps start in
+the same ground state. The horizontal coordinate $d=2t_*/\pi$ gives the
+duration of one leg in units of $\pi/2$. The
+upper and lower curves approach $+1$ and $-1$.
+At special finite durations the mixing amplitude
+vanishes exactly. The right panel shows the error
+near one such duration.}
+
+\worked{An exact transfer in finite time}
+Find a speed for which no population is left behind
+at the turn, and determine whether the system remains in the lower
+band throughout the motion.
+
+\answer We set $rt_*=\pi$, which gives $\epsilon=1/\sqrt3$
+and $t_*=\pi\sqrt3/2$, so the sine in Eq.~\eqref{pumploss}
+vanishes. Halfway along this leg, however, $rt=\pi/2$
+and $B(t)=1/2$, so one quarter of the population is
+in the upper band. A final counter reading of one
+cannot establish that the motion was adiabatic.
+
+\topic{Two limits which we need not exchange}
+Since $p\le\epsilon^2$, the probability left behind
+goes to zero as the drive slows.\lean{loss_tends}
+For $0\le p\le1$ we have
+\[
+              |Q_+-1|=3p-2p^2\le3\epsilon^2,\qquad
+              |Q_-+1|=p\le\epsilon^2 .
+\]
+There is no $L$ in either bound. At each fixed
+$L\ge3$, or even if we choose a different such $L$
+at each speed, the transported number approaches
+the Chern number calculated from the four time
+slices.\lean{pumpLimit} This uniformity follows
+from the special form of our pump, while in a general
+band one has to examine the size dependence of
+the gap and the momentum sum.
+
+\leaf{pumpcamera}{What the camera misses}
+We have compared the occupations at the beginning,
+the turn and the end, but there is a stronger statement.
+We exchange the hoppings and at the same time replace
+$k$ by $-k$. Each leg phase transforms as
+\[
+                    z_{\rm exchanged}(-k)=\bar\chi_k z(k).
+\]
+Indeed $1$ goes to $\bar\chi_k$ and $\chi_k$ goes
+to one.\lean{pumpFlip} On the outward leg the $A$
+component is unchanged while the $B$ component
+acquires $\bar\chi_k$. At the turn both input
+amplitudes $u,v$ for the return acquire this same
+factor, and the evolution is linear in them. When we
+restore the physical order the extra factor in the
+$A$ component cancels against the change in
+$\bar z_{\rm back}$.
+
+Consequently on both legs, at every time,
+\begin{equation}\label{pumpidentity}
+        \psi^-_A(-k,t)=\psi^+_A(k,t),\qquad
+        \psi^-_B(-k,t)=\bar\chi_k\psi^+_B(k,t).
+\end{equation}
+This holds at any speed.\lean{pumpReflect} Taking
+the squared moduli and summing over the occupied
+momenta gives identical site occupations throughout
+the cycle.\lean{density_swap}
+
+\fig{pumpcamerafig}{An experiment at $\epsilon=1/2$.
+Time runs continuously in units of one leg. The left
+panel shows the $B$ occupation, where the two
+pumps give exactly the same curve. On the right a counter between cells
+is idle during one leg in each experiment. Its
+two final readings differ in magnitude because the
+final $B$ occupation is positive.}
+
+\topic{Why the two transfers are unequal in magnitude}
+Reflection takes a bond between cells to a bond
+within a cell. In cycle $+$ the integrated current
+from $A_j$ to $B_j$ is $1-p$, and the integrated
+current from $B_j$ to $A_{j+1}$ is $Q_+$. Their
+difference must be the accumulation on $B_j$,
+\[
+                     (1-p)-Q_+=2p(1-p).
+\]
+The reflected counter reads $-(1-p)$, just as
+Eq.~\eqref{pumpcharges} predicts. Only when the
+accumulation vanishes can we expect opposite
+readings of the same magnitude.
+
+Both experiments start with all $A$ orbitals
+occupied, and they also have identical time-dependent
+site energies. What we change is which bonds carry
+the time-dependent hopping. The scalar-potential
+mapping in Chapter~23 holds the hopping fixed,
+so our pair of experiments lies outside its
+hypotheses. The example tells us exactly which
+information a density measurement can lose when
+we have freedom to drive the bonds.
+\leaf{pumpring}{The additional information that is enough}
+Let us forget the two sites per cell for a moment and
+number all the sites of a ring consecutively. Let
+$J_j$ be the current from site $j$ to the next site.
+The continuity equation reads
+\[
+                        \dot n_j=J_{j-1}-J_j .
+\]
+If two sets of currents give the same rates, we subtract
+these equations, and the difference on each bond equals
+the difference on the preceding bond. Thus\lean{same_rates_iff}
+\[
+                J_j-\widetilde J_j=c
+                       \quad\text{for all }j .
+\]
+The number $c$ may change with time. A current
+circulating uniformly around the ring can have any
+value as far as the continuity equation is concerned.
+
+We integrate from zero to $t$ and denote the accumulated
+transfer across bond $j$ by $Q_j(t)$. The same
+equation relates $n_j(t)-n_j(0)$ to $Q_{j-1}-Q_j$.
+\lean{integrated_rates} One counter fixes the
+constant.\lean{one_bond} Alternatively we can give
+the mean $\bar Q$ of the transfers, since adding $c$
+on every bond changes the mean by exactly $c$.
+\lean{with_mean}
+
+\worked{Three counters}
+On a ring the changes are $(1/4,-1/2,1/4)$. Give the three transfers in
+order if the counter from site 1 to site 2 reads
+$3/4$, and determine whether we could have obtained the same result from
+the mean.
+
+\answer The second site has lost half a particle
+despite receiving $3/4$, so it has sent $5/4$ on to
+site 3. That site has retained $1/4$, so the last
+counter reads one. The mean is one. Any other
+solution would add the same constant to all three
+numbers and change that mean.
+
+\topic{A measurement modulo a whole particle}
+Suppose instead that the apparatus records $\bar Q$
+modulo one. We call this the transport polarization
+in the chosen ring units. If we have a continuous
+record starting at zero we can still recover $\bar Q$.
+Indeed the difference between any two continuous
+choices for its real value is an integer at every
+time, and a continuous integer-valued function on an
+interval is constant. Since the choices agree
+initially they agree everywhere. Together with
+the occupations this fixes all the transfers.
+\lean{pumpHistory}
+
+With just the final value, adding one, two or any
+integer to each counter changes neither the occupation
+differences nor the reported polarization.
+\lean{pumpEndpoints} We have used a definition
+in terms of integrated physical currents here.
+Identifying this polarization with a Berry phase
+of instantaneous eigenstates would require a
+dynamical argument, and Eq.~\eqref{pumpcharges}
+illustrates why we must specify the speed in making
+that comparison.
+
+\leaf{pumptree}{Two loops sharing a bond}
+We return to an arbitrary connected finite graph and use
+$J_{ij}$ for the current into $i$ from $j$, which
+satisfies $J_{ij}=-J_{ji}$ and vanishes on absent
+bonds. We are given all site rates $b_i$ with
+$\sum_i b_i=0$, and we want to know how many counters are needed to
+solve
+\begin{equation}\label{pumpratesgraph}
+                            \sum_j J_{ij}=b_i .
+\end{equation}
+
+On a tree we can start at any leaf, whose rate fixes
+its only bond current. We subtract the contribution
+from the rate at the neighbor and remove the leaf,
+and proceed until just one vertex is left, whose equation
+holds by conservation. This gives existence and
+uniqueness on a tree.\lean{tree_current}
+
+Another useful construction is to designate a root
+and send $b_i$ from the root to vertex $i$ along the
+tree path, where a negative value sends current in the
+opposite direction. Every intermediate vertex has
+one entering and one leaving contribution of equal
+size, and the root automatically has the required
+rate. This is the construction in the linked proof.
+
+\fig{pumptreeplot}{The four sites form two triangles
+sharing the central bond. The path $1,2,3,4$ is the spanning tree, and the
+chords are $13$ and $24$.
+Sending unit current along either chord and returning
+along the tree produces a circulation. The two
+circulations run in opposite directions on the
+shared bond.}
+
+We choose a spanning tree as in Chapter~15 and give each
+edge outside the tree, called a chord, an arbitrary
+current. We subtract the rates due to these currents
+from the required rates, and the remainder still has
+zero sum. We have just seen that there is exactly
+one way of carrying it on the tree.\lean{pumpGraph}
+Thus there is one independent current per chord
+at fixed site rates, which for $m$ sites and $e$ bonds
+gives $e-m+1$ numbers.
+
+\worked{Two invisible currents}
+Take the tree path $1,2,3,4$ and add bonds $1,3$
+and $2,4$. Give every site rate zero, and send $a$
+from 1 to 3 and $b$ from 4 to 2. Find the currents
+needed on the tree, measured in the direction
+of increasing site number.
+
+\answer We return $a$ from 3 through 2 to 1 and
+$b$ from 2 through 3 to 4. The three tree currents
+are $-a,b-a,b$. Even a counter on the shared bond
+can read zero when there is substantial circulation
+in both triangles, as happens for $a=b$.
+
+In Chapter~15 one phase per chord remained after
+we removed all the phases on a tree by a gauge
+transformation. Here one current per chord remains
+after we specify all the site rates. Both statements
+refer to the same loops, but the second is a result
+about the continuity equation. Whether a prescribed
+Hamiltonian and initial state can realize those
+currents is a further physical question.
+
+\topic{A measurement which distinguishes the pumps}
+Before putting away the pump, let us see how to
+distinguish the two preparations without counting
+any particles as they cross a bond. We stop halfway
+along the first leg and measure the occupation of
+the bonding orbital
+\[
+                       g_j=(A_j+B_j)/\sqrt2
+\]
+within a cell. We first consider the instantaneous
+ground state. In cycle $+$ the orbitals $g_j$ are
+precisely the occupied orbitals, one in each cell,
+so the result is one. In cycle $-$ the two sites of
+$g_j$ belong to different occupied bonds. Its
+overlap with each of the two occupied orbitals has
+modulus $1/2$, so the result is $1/4+1/4=1/2$.
+
+We can make the same calculation at finite speed.
+On the first leg the occupied spinor at momentum
+$k$ is $(x,zy)^t$, where $x,y$ are independent of
+$k$. Summing the probabilities in the bonding
+orbital gives
+\[
+      n_g=\frac1{2L}\sum_k |x+z y|^2
+       =\begin{cases}
+           1/2+\operatorname{Re}(\bar x y)&\text{cycle }+,\\
+           1/2 &\text{cycle }- .
+         \end{cases}
+\]
+In the second line the cross term vanishes by the
+same sum of roots of unity that we used to calculate
+the transported particle number. At the midpoint
+of the first leg in cycle $+$ we have
+$(x+y)/\sqrt2=a$, so $n_g=1-B(t_*/2)^2$. For the
+finite-time example with $\epsilon=1/\sqrt3$ the
+two answers are $3/4$ and $1/2$, while all site occupations
+still agree between the two experiments.
+
+For our pump the missing information can also be
+seen directly in Eq.~\eqref{pumpidentity}, since we lost
+a relative phase on taking the squared moduli.
+Keeping the off-diagonal entries of the one-particle
+density matrix retains information about coherence
+on the bonds. In the next chapter we will ask what
+we can determine if we use that entire matrix as
+the basic variable.

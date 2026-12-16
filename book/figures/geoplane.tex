@@ -1,0 +1,13 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \filldraw[fill=odd!5,draw=odd!57] (.45,.32)--(10.24,.32)--(12.96,2.8)--(3.17,2.8)--cycle;
+  \node[odd] at (3.15,.84) {$Dv=s/2$};
+  \draw[upper,->] (5.85,4.86)--(5.85,1.56) node[midway,left] {$Bw$};
+  \draw[lower,->] (5.85,1.56)--(10.04,1.56) node[midway,below] {$v-p$};
+  \draw[level,->] (5.85,4.86)--(10.04,1.56) node[pos=.33,above right] {$v-u$};
+  \draw[tick] (5.85,1.85)--(6.14,1.85)--(6.14,1.56);
+  \foreach \x/\y/\s/\pos in {5.85/4.86/u/above,5.85/1.56/p/below,10.04/1.56/v/right}{
+    \fill (\x,\y) circle(1.6pt) node[\pos] {$\s$};}
+\end{plate}
+\end{document}

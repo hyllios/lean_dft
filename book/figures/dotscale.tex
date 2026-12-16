@@ -1,0 +1,41 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.03,.86)},x=7.1cm,y=3.41cm]
+    \draw[axis] (0,0)--(.758,0) node[above] {$x$};
+    \draw[axis] (0,0)--(0,1.29) node[right] {$-v/U$};
+    \foreach \x in {0.2,0.4,0.6}
+      \draw[tick] (\x,.012)--(\x,-.012) node[below] {$\x$};
+    \node[below left] at (0,0) {$0$};
+    \draw[guide] (0,1) node[left] {$1$} --(.69,1);
+    \draw[tick] (.006,.5)--(-.006,.5) node[left] {$\tfrac12$};
+    \draw[upper] plot coordinates {\neardots};
+    \draw[lower] plot coordinates {\fardots};
+    \node[odd] at (.29,1.15) {$t/U=1/32$};
+    \draw[odd] (.225,1.095)--(.16,.929);
+    \node[even] at (.408,.52) {$t/U=1/8$};
+    \draw[even] (.33,.59)--(.232,.806);
+  \end{scope}
+  \begin{scope}[shift={(7.68,.86)},x=.155cm,y=3.41cm]
+    \draw[axis] (0,0)--(35,0) node[above left] {$x(U/t)^2$};
+    \draw[axis] (0,0)--(0,1.29) node[right] {$-v/U$};
+    \node[below left] at (0,0) {$0$};
+    \foreach \x in {16,24,32}
+      \draw[tick] (\x,.012)--(\x,-.012) node[below] {$\x$};
+    \draw[tick] (.28,1)--(-.28,1) node[left] {$1$};
+    \draw[guide] (0,.5) node[left] {$\tfrac12$} --(7.111,.5)--(7.111,0)
+      node[below] {$\frac{64}{9}$};
+    \draw[upper] plot coordinates {\neardetail};
+    \draw[lower] plot coordinates {\fardetail};
+    \draw[axisink,line width=.68pt,dash pattern=on 3pt off 2pt]
+      plot coordinates {\dotslimit};
+    \fill[axisink] (7.111,.5) circle (1.85pt);
+    \node[even] at (16,1.09) {$1/8$};
+    \draw[even] (15,1.03)--(13,.78);
+    \node[odd] at (18,.43) {$1/32$};
+    \draw[odd] (17,.49)--(16,.647);
+    \node at (27,.54) {limit};
+    \draw[axisink] (27,.60)--(26,.715);
+  \end{scope}
+\end{plate}
+\end{document}

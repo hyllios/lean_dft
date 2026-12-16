@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\y in {1/1,7.75/.0625}{
+    \begin{scope}[shift={(\x,.72)},x=9.6cm,y=\y cm]
+      \draw[axis] (-.012,0)--(.55,0) node[above] {$t/U$};
+      \foreach \v in {0,.1,.2,.3,.4,.5}{\draw[tick] (\v,0)--++(0,-.08cm) node[below] {$\v$};}
+      \ifdim\y pt=1pt
+        \draw[axis] (0,-.12)--(0,4.62) node[right] {$-EU/t^2$};
+        \foreach \v in {2,3,4}{\draw[tick] (0,\v)--(-.008,\v) node[left] {$\v$};}
+        \draw[lower] plot coordinates {\wfBind};
+        \draw[upper] plot coordinates {\wfProject};
+        \draw[level] (0,2)--(.5,2);
+        \foreach \v in {2,4}{\draw[level,fill=white] (0,\v) circle(2pt);}
+        \node at (.3,1.58) {unrestricted};
+        \node[odd] at (.415,3.38) {exact};
+        \node[even] at (.128,2.77) {projected};
+      \else
+        \draw[axis] (0,-2)--(0,73) node[right] {$[E_{\rm proj}(q_*)-E_0]\,U^5/t^6$};
+        \foreach \v in {16,32,48,64}{\draw[tick] (0,\v)--(-.008,\v) node[left] {$\v$};}
+        \draw[upper] plot coordinates {\wfError};
+        \draw[even,fill=white] (0,64) circle(2pt);
+      \fi
+    \end{scope}}
+\end{plate}
+\end{document}

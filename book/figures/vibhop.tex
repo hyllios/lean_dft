@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.2,.95)},x=3.12cm,y=3.12cm]
+    \draw[axis] (0,0)--(1.35,0) node[above] {$L$};
+    \draw[axis] (0,0)--(0,1.35) node[right] {$R$};
+    \draw[guide] (1,0) arc(0:90:1);
+    \draw[lower,->] (0,0)--(.4472,.8944) node[above] {$u_A$};
+    \draw[upper,->] (0,0)--(.8944,.4472) node[right] {$u_B$};
+    \draw[guide] (.8944,.4472)--(.3578,.7155);
+    \fill[axisink] (.3578,.7155) circle (1.6pt);
+    \node[odd] at (.20,.58) {$4/5$};
+  \end{scope}
+  \begin{scope}[shift={(6.65,.95)}]
+    \foreach \x/\name/\col in {1.05/A/odd,5.04/B/even}{
+      \node[\col] at (\x,-.44) {$\name$};
+      \draw[\col,line width=1.1pt] (\x-.86,0)--(\x+.86,0)
+         (\x-.86,3.54)--(\x+.86,3.54);
+      \node[above,\col] at (\x,0) {$-5$};
+      \node[above,\col] at (\x,3.54) {$+5$};
+    }
+    \draw[<->,level] (1.99,0)--(4.1,0) node[midway,above] {$-4\kappa/5$};
+    \draw[guide,->] (1.77,.16)--(4.37,3.39)
+      node[midway,above,sloped,axisink] {$3|\kappa|/5$};
+  \end{scope}
+\end{plate}
+\end{document}

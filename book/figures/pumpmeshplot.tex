@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.43,1.11)}]
+    \draw[lower,->] (0,0)--(3.83,0) node[midway,below] {$a_{kj}$};
+    \draw[lower,->] (3.83,0)--(3.83,3.4) node[midway,right] {$b_{k+1,j}$};
+    \draw[upper,->] (0,0)--(0,3.4) node[midway,left] {$b_{kj}$};
+    \draw[upper,->] (0,3.4)--(3.83,3.4) node[midway,above] {$a_{k,j+1}$};
+    \foreach \x/\y in {0/0,0/3.4,3.83/0,3.83/3.4}{\fill (\x,\y) circle(1.75pt);}
+    \node[below left] at (0,0) {$(k,j)$};
+    \node at (1.91,1.7) {$F_{kj}$};
+  \end{scope}
+  \draw[axis] (8,.36)--(8,5.24) node[right] {time};
+  \foreach \i/\q in {0/e_A,1/{(1,z_{\rm out})^t/\sqrt2},2/e_B,3/{(1,z_{\rm back})^t/\sqrt2},4/e_A}{
+    \fill[odd] (8,{.48+1.11*\i}) circle(2.2pt);
+    \node[right] at (9.4,{.48+1.11*\i}) {$\q$};}
+  \draw[guide] (12.52,.48)--(12.81,.48)--(12.81,4.92)--(12.52,4.92);
+\end{plate}
+\end{document}

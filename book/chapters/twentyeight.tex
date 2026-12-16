@@ -1,0 +1,1019 @@
+\parttitle{28}{Correlated wavefunctions}{Solving for two molecules at once}
+Take two identical molecules so far apart that we
+can drop every term coupling them. We calculate the
+energy of the first molecule and multiply by two,
+and then put both molecules in the same calculation
+without changing the Hamiltonian of either one.
+One would hope to get the same answer. In this chapter we will meet
+a method which gives the exact answer for either
+molecule separately and can lose the entire binding
+energy when we put them together. In the combined
+calculation we will allow 37 determinants, while one
+more, chosen appropriately, will remove the problem.
+
+We can already see where to look for the missing
+determinant. Suppose a single molecule needs two
+configurations $G$ and $B$, and its ground state
+is proportional to $\ket G+r\ket B$. The product
+of the two states is
+\begin{equation}\label{wfproduct}
+     \ket{GG}+r\ket{BG}+r\ket{GB}+r^2\ket{BB}.
+\end{equation}
+If $B$ differs from $G$ by two orbital replacements,
+the last configuration differs from $GG$ by four.
+A prescription to allow at most two replacements
+keeps every term we needed on either molecule in
+isolation, but it drops the term in which the electrons
+on both molecules rearrange at the same time.
+
+\fig{wfproductplot}{A square of configurations for
+two disconnected molecules, where each arrow changes
+one fragment. Both paths lead to the same fourth
+configuration, whose coefficient in the product is
+the product of the two single-fragment coefficients.}
+
+We will use two independent Hubbard dimers as our
+molecules, with hopping $-t$, $t>0$, repulsion
+$U\ge0$ and zero site bias. Our starting point
+will be the determinant calculation of Chapter~14.
+We will ask what we gain by restoring its spin
+symmetry, by adding excited determinants, by treating
+the interaction perturbatively and by exponentiating
+the excitation operator. Finally we will return to
+Eq.~\eqref{wfproduct} and calculate the energy lost
+by dropping its last term.
+
+\leaf{wfconnect}{The determinants connected by the Hamiltonian}
+We fix an orthonormal basis of spin orbitals and choose
+a set $O$ of $N$ occupied orbitals for the reference
+determinant $\Phi$. We call the remaining orbitals
+virtual. A single substitution removes an electron
+from an occupied orbital $i$ and puts it into a
+virtual orbital $a$. We denote the resulting
+determinant by $\Phi_i^a$. Similarly $\Phi_{ij}^{ab}$
+denotes a double substitution. In this chapter
+a single or a double refers to this counting
+relative to a specified determinant and says
+nothing about the position of a spectral line.
+
+We use the general Hamiltonian
+\[
+      H=\sum_{pq} h_{pq}c_p^\dagger c_q+
+       \frac12\sum_{pqrs} V_{pq,rs}
+                    c_p^\dagger c_q^\dagger c_s c_r .
+\]
+We act with one term at a time. An annihilator acting
+on an empty orbital gives zero, and so does a creator
+acting on an already occupied orbital. The remaining terms supply the Slater--Condon
+rules \citetext{slaterorig}, \citetext{wftext}.
+
+\topic{No substitution}
+To get back to the original determinant we have
+to put the particles back in the same orbitals.
+For two particles we can do this in either order.
+The exchange of the creation operators gives
+the minus sign in\lean{slaterCondon_diag}
+\[
+       \av{\Phi,H\Phi}=\sum_{i\in O}h_{ii}
+            +\frac12\sum_{i,j\in O}(V_{ij,ij}-V_{ij,ji}).
+\]
+This is the Hartree--Fock energy written in
+occupied orbitals, and it is the same Wick contraction
+we carried out with the one-body matrix in Chapter~4.
+
+\topic{One substitution}
+For a matrix element between $\Phi$ and
+$\Phi_i^a$ the second electron in a two-body
+term must return to the orbital it came from.
+It is useful to collect both orders of the
+indices into a single expression,
+\begin{equation}\label{wfantisym}
+  \av{ab\Vert ij}=
+  \tfrac12\bigl(V_{ab,ij}-V_{ab,ji}-V_{ba,ij}+V_{ba,ji}\bigr).
+\end{equation}
+For an interaction symmetric under exchange
+of particle labels this reduces to $V_{ab,ij}-V_{ab,ji}$.
+The single-substitution matrix element is
+\[
+          \av{\Phi_i^a,H\Phi}=\sigma_i^a F_{ai},\qquad
+          F_{ai}=h_{ai}+\sum_{j\in O}\av{aj\Vert ij}.
+\]
+Here $\sigma_i^a$ is the sign required to bring
+$c_a^\dagger c_i\Phi$ back to our chosen ordering.
+\lean{slaterCondon_single} The matrix $F$ is the
+Fock matrix of the reference.
+
+\topic{Two substitutions}
+The one-body term now has too few annihilators,
+while the two-body term has just enough. It must remove
+$i,j$ and put the particles in $a,b$. We find
+\[
+               \av{\Phi_{ij}^{ab},H\Phi}
+                                 =\sigma_{ij}^{ab}\av{ab\Vert ij},
+\]
+where the sign is that of $c_a^\dagger c_b^\dagger
+c_jc_i\Phi$ in our ordered basis.\lean{slaterCondon_double}
+Three or more substitutions give zero.
+\lean{slaterCondon_eq_zero} Of course, two successive
+applications of $H$ can take us to a quadruple
+substitution via a double. We saw both possible
+routes in the first figure.
+
+\leaf{wfbrillouin}{Why the reference does not couple to singles}
+We rotate one occupied and one virtual orbital,
+replacing orbital $i$ by
+\[
+                     \cos\theta\,\phi_i+
+                         \ee^{\ii\alpha}\sin\theta\,\phi_a .
+\]
+while all other occupied orbitals stay fixed. By
+multilinearity the rotated determinant is
+\[
+                 \Phi(\theta)=\cos\theta\,\Phi+
+                   \sigma_i^a\ee^{\ii\alpha}\sin\theta\,\Phi_i^a .
+\]
+The tangent to the set of determinants is a
+single substitution. At a stationary determinant
+the derivative of the energy must vanish,
+\[
+  0=2\sigma_i^a\operatorname{Re}
+           \left(\ee^{-\ii\alpha}\av{\Phi_i^a,H\Phi}\right).
+\]
+Taking $\alpha=0,\pi/2$ tests the real and imaginary
+parts separately. Thus all the matrix elements
+between the reference and its singles vanish.
+This is Brillouin's theorem.\lean{brillouin}
+Returning to the single-substitution rule, we see
+that the occupied--virtual block of the Fock
+matrix vanishes.\lean{fockMatrix_eq_zero}
+
+We needed stationarity under the rotations being
+tested. If we have minimized only within a symmetry
+class we must check what happens in the omitted
+directions. There is also a distinction between
+a stationary point and a minimum, since a vanishing
+first derivative tells us little about the sign
+of the second derivative.
+
+\worked{Lowering the energy with singles}
+Suppose the matrix element between $\Phi$ and
+$\Phi_i^a$ vanishes. Determine whether it follows
+that the lowest energy in their span is the reference
+energy.
+
+\answer The two by two matrix is diagonal, so its
+lowest energy is the lower of the two diagonal
+entries. If the single has a lower diagonal energy
+the reference is already unstable against a
+rotation in this plane. Even when the reference
+has the lower energy, singles can still couple to other configurations
+in a larger calculation.
+
+\leaf{wfspin}{The limitations of a single determinant}
+For the dimer we write $q$ for the bond order of
+Chapter~14 and $D$ for the probability of finding
+a doubly occupied site. The energy of any state
+in the two-electron sector is\lean{wfEnergy}
+\begin{equation}\label{wfenergy}
+                          E=UD-2tq .
+\end{equation}
+A closed shell in a normalized spatial orbital
+$(u,v)$ has $D=|u|^4+|v|^4\ge1/2$. In fact this
+lower bound holds for every singlet determinant.
+\lean{singlet_ionic} Putting both electrons in
+the bonding orbital achieves the bound and at
+the same time maximizes $q$. The restricted
+Hartree--Fock energy is $U/2-2t$.
+
+An unrestricted determinant can reduce $D$ by
+favoring opposite sites for the two spins. We use
+the real reflected orbitals of Chapter~14,
+\[
+   \phi_\uparrow=(u,v),\quad\phi_\downarrow=(v,u),\qquad
+   u^2=(1+m)/2,\quad v^2=(1-m)/2 ,
+\]
+where $u,v\ge0$ and $q=2uv=\sqrt{1-m^2}$.
+Their product with the indicated spin functions
+gives two orthonormal spin orbitals.\lean{trial_det}
+With the up coordinate first, their determinant
+has spatial amplitudes
+\begin{equation}\label{wftrial}
+      \frac12(q,\,1+m,\,1-m,\,q)^t
+                  \quad\text{in the order }LL,LR,RL,RR.
+\end{equation}
+The two end probabilities sum to $D=q^2/2$, and
+each site carries exactly one electron on average.
+
+This reduction in double occupation is not
+obtained without a penalty. The difference between the two middle
+amplitudes is $m$. The amplitude of the normalized
+triplet with spin projection zero is $m/\sqrt2$.
+Since $S(S+1)=2$ for a triplet, the expectation
+of $\hat S^2$ in units of $\hbar^2$ is $m^2$.
+For general normalized amplitudes $c,d$ on the
+two opposite-spin covalent configurations the
+corresponding identity is\lean{spin_split}
+\[
+                       \av{\hat S^2}=2(1-D)-|c+d|^2 .
+\]
+It includes the two parallel-spin configurations
+in the triplet weight.
+
+\topic{The minimum over all determinants}
+Recall the result $q^2\le2D$ proved for arbitrary
+complex spin orbitals in Chapter~14. At equality
+and positive $q$ both charges are one and
+$\av{\hat S^2}=1-q^2$.\lean{wfSaturation}
+The reflected orbitals achieve equality for
+each $0\le q\le1$. Minimizing
+$Uq^2/2-2tq$ therefore solves the unrestricted
+problem. The answer for every minimizing
+determinant is\lean{optimal_data}
+\begin{equation}\label{wfuhf}
+  q_*=\begin{cases}
+       1& U\le2t,\\
+       2t/U& U>2t,
+      \end{cases}\qquad
+  D_*=\frac{q_*^2}{2},\qquad
+  \av{\hat S^2}_*=1-q_*^2 .
+\end{equation}
+At $U=0$ the maximal bond order already forces
+the bonding state. For $U>2t$ the optimized
+energy is $-2t^2/U$.
+
+\fig{wfspinplot}{At the onset of the spin distortion
+the double occupation starts to fall below one half.
+The unrestricted state acquires triplet weight.
+The exact state stays a singlet and its double
+occupation decreases from the outset. Site charges
+are one on both sites for every curve.}
+
+The onset is the dimer version of the Coulson--Fischer
+point \citetext{coulsonfischer}. In terms of the
+spin distortion the change in energy is
+\[
+            E(m)-E(0)=(1-q)\,[2t-U(1+q)/2] .
+\]
+The first derivative at zero vanishes for all
+$U$. For $U>2t$ the energy change of a small distortion
+is negative, while right at the threshold it
+is $t(1-q)^2=t m^4/(1+q)^2$. This gives us a
+concrete stationary state whose stability changes
+while all its single-substitution couplings stay
+zero.
+
+\leaf{wfci}{One double substitution repairs the singlet}
+Let $g=(L+R)/\sqrt2$ and $u=(L-R)/\sqrt2$ now
+denote the bonding and antibonding spatial
+orbitals. We call the doubly occupied determinants
+$G$ and $B$, respectively. We choose the signs
+used in Chapter~25,
+\[
+         \ket G=\frac{\ket{\Ip}+\ket{\Sg}}{\sqrt2},\qquad
+         \ket B=\frac{\ket{\Ip}-\ket{\Sg}}{\sqrt2}.
+\]
+They are orthonormal,\lean{basis_orthogonal} each
+has double occupation $1/2$, and their kinetic energies
+are $-2t$ and $2t$. The repulsion connects them
+because they have the same ionic component.
+Their span is invariant, with matrix\lean{block_action}
+\begin{equation}\label{wfblock}
+                 H_{\rm pair}=\begin{pmatrix}
+                         U/2-2t&U/2\\ U/2&U/2+2t
+                       \end{pmatrix}.
+\end{equation}
+
+Diagonalizing the Hamiltonian in a selected space
+of determinants is called configuration interaction
+(CI). Here we have kept the reference and a double
+substitution, hence the abbreviation CID. We write
+$C=\sqrt{U^2+16t^2}$. The lower eigenvalue and
+the corresponding vector, scaled to have reference
+coefficient one, are
+\begin{equation}\label{wfexact}
+      E_0=\frac{U-C}{2},\qquad
+       \ket G+r\ket B,\qquad r=-\frac{U}{C+4t}.
+\end{equation}
+The second row of the eigenvalue equation gives
+this expression for $r$ without division by $U$.
+The vector is the ground state we obtained in
+the site basis in Chapter~2.\lean{ci_ground}
+For $t>0$ its energy is negative, while the triplets
+have zero energy and the odd doublon has energy $U$.
+
+\topic{The importance of a minus sign}
+In the site basis the two ionic amplitudes are
+proportional to $1+r$, whereas the two covalent
+ones are proportional to $1-r$, so a negative $r$
+suppresses both doublons by interference. All
+real $r$ give a singlet with charges $(1,1)$ and,
+after normalization,\lean{all_ratios}
+\[
+                         D(r)=\frac{(1+r)^2}{2(1+r^2)} .
+\]
+At the physical ratio this reduces to\lean{wfExact}
+\begin{equation}\label{wfdouble}
+                         D_0=\frac12\left(1-\frac U C\right).
+\end{equation}
+In Chapter~27 we varied precisely this relative
+phase to minimize the interaction at fixed natural
+occupations, whereas here the Hamiltonian has determined
+the occupations as well.
+
+\worked{A pair with a probability of one tenth}
+Take $U=3t$. Find the probability of the doubly
+excited determinant and the probability of double
+occupation in the ground state.
+
+\answer We have $C=5t$, $E_0=-t$ and $r=-1/3$.
+The normalized coefficient of $B$ is $-1/\sqrt{10}$,
+so its probability is $1/10$. The double occupation
+is $1/5$. These probabilities refer to measurements
+in two different orbital bases, and in particular
+the reference $G$ alone has double occupation
+$1/2$ even though it contains no double excitation.
+\leaf{wfrestore}{When to restore the spin}
+There is another way to generate the same family
+of singlets. We go back to the determinant in
+Eq.~\eqref{wftrial} and remove its triplet component.
+The two middle entries then become equal to their
+average.\lean{wfProject} We are left with
+\[
+             P_0\Phi=\tfrac12(q,1,1,q)^t,\qquad
+             \|P_0\Phi\|^2=\frac{1+q^2}{2}.
+\]
+The norm squared gives the probability of measuring
+total spin zero.\lean{weight_sq} Even if we put
+the up electron entirely on the left and the down
+electron entirely on the right, this probability
+is still one half.
+
+After dividing by the norm, the resulting singlet still
+has one electron per site on average.\lean{projected_data}
+To find its double occupation we must divide the
+old ionic probability by the singlet probability.
+This gives\lean{projected_ionic}
+\[
+                      D_{\rm proj}=\frac{q^2}{1+q^2}.
+\]
+It has gone \emph{up} for $0<q<1$, since none of the
+ionic amplitude was removed by the projection
+and we divided it by a number smaller than one.
+
+We now turn to the hopping. Each of the two end
+configurations connects to both middle ones.
+Adding the four products of amplitudes and their
+complex conjugates gives the kinetic energy
+$-4tq/(1+q^2)$. Thus\lean{projected_energy}
+\begin{equation}\label{wfprojected}
+                  E_{\rm proj}(q)=\frac{Uq^2-4tq}{1+q^2}.
+\end{equation}
+The same normalization factor multiplies both
+parts of the original energy, as it must, since
+we removed a triplet of zero energy. Whenever
+the original energy is negative we have lowered it.
+
+\topic{Two ways of choosing the orbitals}
+We can minimize the energy of the determinant
+and project the resulting state, which is called projection
+after variation. Alternatively we can project each trial
+state, normalize it and minimize its energy, which
+is called variation after projection \citetext{phf}.
+In the first calculation we insert $q_*$ from
+Eq.~\eqref{wfuhf} into Eq.~\eqref{wfprojected}.
+In the second we still have $q$ at our disposal.
+
+We subtract the exact energy from the projected
+one. Multiplication by $1+q^2$ leaves a quadratic
+with coefficients $(U+C)/2$, $-4t$ and $(C-U)/2$.
+Since $(C-U)(C+U)=16t^2$ it is a perfect square,
+\begin{equation}\label{wfsquare}
+   E_{\rm proj}(q)-E_0=
+        \frac{U+C}{2(1+q^2)}(q-q_0)^2,\qquad
+                        q_0=\frac{4t}{U+C}.
+\end{equation}
+We can reach $q_0$ for every $U\ge0$.\lean{wfVariation}
+At this value the projected state is the ground
+state.\lean{wfLine} Indeed, the ratio of ionic to
+covalent amplitudes in the site basis is exactly
+$(1+r)/(1-r)=q_0$.
+
+\fig{wfprojectplot}{The two optimizations at $U=3t$.
+The open circle marks the optimum of the determinant
+energy. Projecting it lowers the energy at fixed $q$,
+and reoptimizing the orbitals moves the minimum to the
+left. The right panel follows both choices of $q$
+as we increase the repulsion.}
+
+For arbitrarily small positive $U$ we have $q_0<1$.
+Thus the best determinant to project already has
+opposite spin polarizations on the two sites.
+\lean{intrinsic_order} The projected state, however, has no
+local spin polarization. A plot of the magnetization
+of the orbitals used in a calculation can be
+misleading unless we also know which many-body
+state we use to evaluate observables.
+
+\worked{Projecting the minimum at $U=3t$}
+Calculate the energy lost by optimizing the
+determinant first.
+
+\answer The determinant minimum is at $q_*=2/3$
+and has energy $-2t/3$. Its singlet probability
+is $13/18$. After projection the energy is
+$-12t/13$. The minimum of the projected energy
+is at $q_0=1/2$ and has energy $-t$, so we have
+lost $t/13$. The double occupation of the
+determinant, $2/9$, increased to $4/13$ when
+we projected it. Reoptimization reduces it to
+the correct value $1/5$.
+
+\leaf{wfstretch}{Pulling the two sites apart}
+Let the hopping tend to zero at fixed $U>0$.
+This is our model of dissociation. We should
+first decide what accuracy to demand, since an
+energy that tends to zero does not by itself mean
+that we have described the bond correctly.
+
+The restricted determinant has half an ionic
+pair even at infinite separation, so its energy
+tends to $U/2$. In contrast, the unrestricted
+energy is eventually $-2t^2/U$. The exact energy
+is also small. Rationalizing the square root
+in Eq.~\eqref{wfexact} gives
+\[
+                   E_0=-\frac{8t^2}{U+C}.
+\]
+To compare the two vanishing energies we divide
+by $t^2$ before taking the limit.\lean{wfLimit}
+We obtain
+\[
+      \lim_{t\downarrow0}\frac{E_{\rm UHF}}{t^2}=-\frac2U,
+      \qquad
+      \lim_{t\downarrow0}\frac{E_0}{t^2}=-\frac4U .
+\]
+The unrestricted calculation recovers half the
+binding at large distances. Both double occupations
+go to zero, but the unrestricted spin square goes
+to one.\lean{dissociation_data} Half the state by
+weight has become a triplet, which contributes
+nothing to the binding.
+
+\topic{The accuracy gained by projection}
+For $0<U\le2t$ the optimized determinant is still
+a singlet, and projecting it changes nothing. Above
+this threshold we insert $q_*=2t/U$ in the
+square in Eq.~\eqref{wfsquare}.\lean{after_projection}
+The difference between the two optimal parameters is
+\[
+             \frac{2t}{U}-\frac{4t}{U+C}
+                          =\frac{32t^3}{U(U+C)^2}.
+\]
+This is positive. Consequently projection after
+variation raises the energy for every $U>0$.\lean{penalty_pos}
+We can also calculate the size of the error.
+Squaring the difference and collecting the
+factors on the broken branch gives\lean{penalty_formula}
+\[
+            E_{\rm proj}(q_*)-E_0=
+              \frac{512t^6}{(U^2+4t^2)(C+U)^3}.
+\]
+Dividing by $t^6$ now gives the finite limit
+$64/U^5$.\lean{penalty_limit} The orbitals give
+the wrong answer at order $t^3$ in their parameter,
+and stationarity squares this error in the energy.
+
+\fig{wfseparateplot}{Dissociation at fixed repulsion.
+On the left we resolve the binding by dividing
+by $t^2/U$, while on the right we divide the much smaller
+error of the projected minimum by $t^6/U^5$.
+The open circles give the limits from positive
+hopping.}
+
+\leaf{wfdenom}{The denominator in perturbation theory}
+We now return to the general many-electron problem.
+We have seen that doubles couple directly to a
+stationary reference. Rather than diagonalizing a
+matrix containing all of them, we can ask how the
+energy starts to change when we turn on these
+couplings. This gives the second-order
+M\o ller--Plesset energy, usually called MP2
+\citetext{mporig}.
+
+Diagonalizing the Fock matrix within the occupied
+and virtual spaces gives canonical orbitals
+with energies $\epsilon_p$. We write
+\[
+           \hat F=\sum_p\epsilon_p c_p^\dagger c_p,\qquad
+           W=H-\hat F,\qquad H(\lambda)=\hat F+\lambda W .
+\]
+We keep the particle number fixed and assume that
+each occupied energy is strictly below each
+virtual one. Every substitution then requires
+positive energy. The reference $\Phi$ is the
+unique ground determinant of $\hat F$ and its
+eigenvalue is simple.\lean{canonical_det_gap}
+Equal energies within either group cause no
+difficulty.
+
+Let $E(\lambda)$ be the ground energy near zero.
+We choose the scale and phase of the eigenvector
+$\Psi(\lambda)$ so that
+$\av{\Phi,\Psi(\lambda)}=1$. At $\lambda=0$ we
+have $\Psi(0)=\Phi$. On differentiating the
+eigenvalue equation at zero we obtain
+\[
+  (\hat F-E(0))\Psi'(0)=-(W-E'(0))\Phi.
+\]
+Taking the scalar product with $\Phi$ gives
+$E'(0)=\av{\Phi,W\Phi}$. Thus the sum of the
+zeroth and first orders already gives the
+Hartree--Fock energy. The sum of occupied
+orbital energies alone would count each
+interacting pair twice.
+
+For any other determinant $K$ with Fock energy
+$F_K$ we obtain
+\[
+           \av{K,\Psi'(0)}
+                   =-\frac{\av{K,W\Phi}}{F_K-E(0)} .
+\]
+The denominator is the energy required for this
+particular substitution. The projection of the
+eigenvalue equation onto $\Phi$ reads
+$E(\lambda)=E(0)+\lambda\av{\Phi,W\Psi(\lambda)}$.
+Its second-order coefficient is therefore
+\begin{equation}\label{wfsum}
+       \frac{E''(0)}2=\av{\Phi,W\Psi'(0)}
+                     =-\sum_{K\ne\Phi}
+                         \frac{|\av{K,W\Phi}|^2}{F_K-E(0)} .
+\end{equation}
+
+\topic{The terms that remain}
+The off-diagonal matrix elements of $W$ agree
+with those of $H$, so singles vanish by Brillouin's
+theorem. The Slater--Condon rules remove triples
+and all higher substitutions.\lean{mp2_spectral_sum}
+For a double the ordering sign disappears on
+taking the absolute square.\lean{norm_ham_double}
+We can sum once over each determinant by requiring
+$i<j$ and $a<b$.\lean{mp2_determinant_sum} Alternatively,
+we let the indices run independently. Interchanging
+either pair reverses the sign of the integral,
+so the four orderings give equal contributions,
+while repeated indices give zero.\lean{mp2_ordered_sum}
+We must therefore divide the unrestricted sum
+by four. Putting the substitution energies back
+in gives the canonical formula\lean{canonical_mp2}
+\begin{equation}\label{wfmp}
+     E^{(2)}=-\frac14\sum_{\substack{i,j\ {\rm occupied}\\
+                                      a,b\ {\rm virtual}}}
+            \frac{|\av{ab\Vert ij}|^2}
+                 {\epsilon_a+\epsilon_b-\epsilon_i-\epsilon_j}.
+\end{equation}
+Every nonzero term is negative.\lean{mp2_nonpos}
+The resulting energy estimate is the Hartree--Fock
+energy plus $E^{(2)}$. We have calculated derivatives
+at zero, and using this polynomial at $\lambda=1$
+requires us to judge the size of the neglected
+terms.
+
+\leaf{wfsmall}{A correction larger than the energy}
+For the bonding reference of the Hubbard dimer
+the average occupation of the opposite spin on
+each site is $1/2$, so both orbital energies shift
+by $U/2$. They are $-t+U/2$ and $t+U/2$, each
+with two spins. The shift cancels in the energy of
+a substitution, so the double requires $4t$ and couples
+with strength $U/2$. Thus\lean{second_formula}
+\[
+                         E^{(2)}=-\frac{U^2}{16t}.
+\]
+For comparison, we subtract the restricted energy
+from Eq.~\eqref{wfexact} and rationalize again,
+\lean{wfCorrelation}
+\[
+             E_0-E_{\rm RHF}=-\frac{U^2}{2(C+4t)} .
+\]
+The two numerators agree, and all the difference lies
+in the denominator.
+
+\fig{wfmpplot}{The same pair correction in two
+experiments. At fixed hopping the two curves
+start with the same curvature, while at fixed repulsion
+the second-order correction leaves the
+frame as the hopping goes to zero. The exact
+correction tends to $-U/2$.}
+
+If we divide both corrections by $U^2$ and let $U$
+decrease at fixed $t$, both ratios tend to
+$-1/(16t)$.\lean{wfWeak} If we instead hold $U$ fixed
+and decrease $t$, the MP2 correction becomes
+unbounded below, while the exact amplitude
+$r$ tends to $-1$.\lean{wfDiverges} The two
+configurations then become equally important.
+
+\worked{A check on a computed energy}
+For $U=8t$ the restricted energy is $2t$ and
+the second-order correction is $-4t$. Determine
+whether $-2t$ can be the expectation value of $H$
+in some normalized state at this coupling.
+
+\answer The lowest eigenvalue is
+$(4-2\sqrt5)t$, approximately $-0.472t$, so no
+normalized state can have energy $-2t$. The
+second-order polynomial has gone below the
+ground energy. In contrast, minimizing in any
+subspace of determinants always gives an upper
+bound. This distinction matters when comparing
+tables of energies from different methods.
+\leaf{wfexp}{The reason for an exponential}
+We want the product in Eq.~\eqref{wfproduct}
+to come out automatically. We start with two
+operators $X_1$ and $X_2$, each replacing a
+bonding pair by an antibonding pair on one
+molecule. On a given molecule we can do this
+only once, while on different molecules we can do
+it in either order. Hence
+\[
+           X_1^2=X_2^2=0,\qquad X_1X_2=X_2X_1 .
+\]
+For $T=rX_1+rX_2$ we have
+\[
+       1+T+\tfrac12T^2=1+rX_1+rX_2+r^2X_1X_2 .
+\]
+The two possible orders of the replacements
+have canceled the factorial, which gives precisely
+the polynomial we need. For three fragments
+the $3!$ orders of three different replacements
+would cancel the factorial in $T^3/3!$. This
+is the idea behind the coupled-cluster form
+$\ee^T\Phi$ \citetext{cizek}, \citetext{bartlett}.
+
+\topic{A finite polynomial}
+For a general reference $\Phi$ we define $T$ to be
+a linear combination of excitation strings
+\[
+        c_{a_1}^\dagger\cdots c_{a_k}^\dagger
+                         c_{i_k}\cdots c_{i_1},\qquad k\ge1 ,
+\]
+where the $i$'s are occupied in $\Phi$ and
+the $a$'s are virtual. Two such strings commute.
+\lean{clusterSpace_commute} Indeed, on interchanging
+them the number of fermionic interchanges is even.
+Since an occupied label can never equal a virtual one,
+we get no contraction, and repetitions among
+creators or among annihilators give zero.
+
+Each factor of $T$ uses up at least one of the
+$N$ occupied labels, and no term can supply it again.
+Consequently $T^{N+1}=0$ and\lean{pow_card_succ_eq_zero}
+\[
+                      \ee^T=\sum_{j=0}^N\frac{T^j}{j!}.
+\]
+The exponential here involves no convergence
+assumption, however large the coefficients.
+
+\topic{What is lost by this change of variables}
+Take any state in the $N$-particle sector with
+nonzero reference coefficient and rescale it to
+make the coefficient one. Every other determinant
+can be reached by removing the occupied orbitals
+missing from it and inserting the virtual ones
+it contains. Thus we can write the state as
+$(1+A)\Phi$ with $A$ a sum of excitation
+operators.\lean{exists_mem_clusterSpace_mulVec}
+
+We can solve $\ee^T=1+A$ in order of increasing
+number of substitutions.\lean{exists_exp_eq_one_add}
+We write $T_k$ and $A_k$ for the parts that make
+$k$ substitutions. Comparing first the singles,
+then the doubles and finally the triples gives
+\[
+      T_1=A_1,\qquad
+      T_2=A_2-\tfrac12T_1^2,\qquad
+      T_3=A_3-T_1T_2-\tfrac16 T_1^3 .
+\]
+At each step the unknown of highest rank occurs
+just once with coefficient one. Continuing up to
+rank $N$ gives a bijection between the full cluster
+operators and states with reference coefficient
+one.\lean{exp_bijOn} A state orthogonal to the
+reference requires a different starting point.
+
+This argument also tells us what it means to stop
+at doubles. In CI we set $A_3,A_4,\ldots$ to zero,
+while in coupled cluster we set $T_3,T_4,\ldots$ to zero.
+Even if $T_1=0$ we still have $A_4=T_2^2/2$.
+The coefficient of a quadruple excitation need
+not be an independent unknown.
+
+\fig{wfclusterplot}{Acting on four occupied
+orbitals, where each pair can be promoted once.
+A doubles cluster operator generates the last
+configuration through its square, and its coefficient
+is fixed as soon as the two pair amplitudes are
+known.}
+
+\leaf{wfresidual}{Determining the amplitudes}
+We insert $\ee^T\Phi$ in the eigenvalue equation
+and multiply from the left by $\ee^{-T}$. With
+$\bar H=\ee^{-T}H\ee^T$ this gives
+\[
+         E=\av{\Phi,\bar H\Phi},\qquad
+             0=\av{K,\bar H\Phi}\quad(K\ne\Phi).
+\]
+Here $K$ runs through all other determinants in
+the same number sector. If $H$ conserves particle
+number, these equations together are equivalent
+to the original eigenvalue equation.\lean{exp_eigen_iff}
+The off-diagonal entries in the reference column
+are called residuals. In a truncated calculation
+we normally set to zero the residuals corresponding
+to the excitations kept in $T$. Since the
+transformation need not be unitary, the reference
+entry of $\bar H$ has no general interpretation
+as a variational upper bound.
+
+For one of our molecules there is only one possible
+double substitution. In the $(G,B)$ block we take
+$X=\ket B\bra G$ and $T=rX$. The trial vector is
+again $\ket G+r\ket B$.\lean{exponential_ci}
+Writing the entries of Eq.~\eqref{wfblock} as
+$a=U/2-2t$, $b=U/2+2t$, $c=U/2$, we multiply out
+the first column,\lean{wfSimilarity}
+\[
+       \begin{pmatrix}1&0\\-r&1\end{pmatrix}
+       \begin{pmatrix}a&c\\c&b\end{pmatrix}
+       \binom1r
+       =\binom{a+cr}{c+4tr-cr^2}.
+\]
+Thus coupled-cluster doubles (CCD) requires us
+to solve a quadratic equation. The solution
+approaching zero with $U$ is precisely $r$ in
+Eq.~\eqref{wfexact}, and its reference entry gives
+$E_0$.\lean{wfCCD} For $U>0$ the other root
+gives the upper eigenvalue of the same block,
+so a small residual alone cannot tell us which
+state we have found.
+
+\worked{MP2 within this equation}
+Drop the quadratic term in the residual and find
+the resulting energy.
+
+\answer The linear equation gives $r=-c/(4t)$
+and the reference entry becomes $a-c^2/(4t)$.
+This is the restricted energy plus the MP2
+correction. As $t$ tends to zero the term we
+dropped is essential, since the full equation tends
+to $c(1-r^2)=0$ and permits a finite negative
+amplitude.
+
+\leaf{wfapart}{Two fragments at infinite separation}
+Take a determinant built from occupied orbitals
+on two disjoint fragments. Suppose $H_1$ and
+$H_2$ act only on their respective fragments,
+and assume that the separate cluster operators
+$T_1,T_2$ solve the two eigenvalue problems.
+Here the subscripts label fragments. Each local
+Hamiltonian commutes with the excitations on
+the other fragment. For instance
+\[
+        H_1\ee^{T_1+T_2}\Phi
+          =\ee^{T_2}H_1\ee^{T_1}\Phi
+          = E_1\ee^{T_1+T_2}\Phi.
+\]
+Adding the analogous equation for $H_2$ gives
+an eigenstate of energy $E_1+E_2$.\lean{sizeConsistent}
+The unique cluster operator of this product
+is $T_1+T_2$. We have used exact fragment
+equations, and in applying this argument one has
+to specify which fragment states one intends
+to combine.
+
+For the two dimers, the quadratic term calculated
+above gives exactly $r^2\ket{BB}$.\lean{wfDisconnected}
+The product has eigenvalue $2E_0$, and for
+$U>0$ its last coefficient is nonzero.\lean{product_line}
+The calculation on one dimer was exact with
+doubles alone, and its product therefore still
+requires only doubles in the cluster operator.
+
+\topic{Counting the alternatives}
+We should check whether some other combination of
+doubles could do just as well in CI. On the two
+fragments together we have eight spin orbitals,
+among which we must distribute four electrons. This gives
+$\binom84=70$ determinants. With $GG$ as reference,
+CID keeps\lean{determinant_counts}
+\[
+                 1+\binom42\binom42=37 .
+\]
+We choose two occupied orbitals to empty and
+two virtual ones to fill. We include all such
+substitutions, even those which change the
+particle number of either fragment.\lean{cid_iff_substitutions}
+Singles are excluded throughout this comparison.
+
+\fig{wfcountsplot}{The 70 four-electron determinants
+grouped by the number of substitutions. CID
+keeps the reference and the entire middle group,
+and the circles mark its two local pair
+substitutions. The missing product term is the one
+determinant at the far right.}
+
+We order all orbitals of the first molecule before
+those of the second. In the invariant space
+$(GG,BG,GB,BB)$ the Hamiltonian acts as\lean{paired_action}
+\begin{equation}\label{wffour}
+      \begin{pmatrix}
+          U-4t & U/2 & U/2 & 0\\
+          U/2 & U & 0 & U/2\\
+          U/2 & 0 & U & U/2\\
+          0 & U/2 & U/2 & U+4t
+      \end{pmatrix}.
+\end{equation}
+The zero in the upper right corner reminds us
+that we can change only one fragment at a time.
+CID removes the last configuration,\lean{cid_paired}
+and its paired block is the leading three by three
+matrix.\lean{cid_paired_matrix} The lowest
+energy of this smaller matrix is strictly above
+$2E_0$ for $U>0$.\lean{groundOne_two_lt_cidTwo}
+Indeed the full block has a simple lowest
+eigenvalue and its eigenvector has the missing
+component.
+
+\topic{Whether charge transfer lowers the energy}
+The product is an eigenstate in the full
+four-electron space.\lean{wfGround} To prove
+that it is the ground state there, we must
+compare it with all the other charge sectors.
+Here a chemical potential keeps track of the
+charges. On each molecule we subtract $(U/2)(\hat N-2)$,
+and the two subtractions cancel for four electrons
+in total.
+
+The empty and full molecules now both have
+energy $U$, while the one-electron minimum becomes
+$U/2-t$. The three-electron minimum is the same,
+since one doublon is unavoidable and the remaining
+hole gains $t$ from hopping. In the two-electron
+sector the subtraction vanishes, and we have
+\[
+                  E_0=\frac U2-\frac C2
+                              <\frac U2-t,\qquad E_0<0.
+\]
+Hence each shifted molecule has a unique ground
+state with two electrons. Equality in the bound
+$H_1+H_2\ge2E_0$ requires the product of those
+two states.\lean{wfGroundBound} The unit sphere
+of the CID space is compact and contains no
+ground state, so its minimum is therefore
+strictly higher.\lean{cid_minimum}
+
+\leaf{wfcrossing}{The loss of the binding}
+We still have to minimize over the 37 configurations.
+We form the symmetric and antisymmetric combinations
+of $BG$ and $GB$. The latter has energy $U$, while
+the former couples to $GG$ with strength $U/\sqrt2$.
+The lower eigenvalue in the paired space is thus
+\begin{equation}\label{wfe}
+             e=U-2t-\sqrt{4t^2+U^2/2}.
+\end{equation}
+For $U$ sufficiently large this is \emph{positive}.
+Before accepting this answer we must examine
+the other 34 configurations.
+
+Each double substitution leaves two bonding and
+two antibonding orbitals occupied, so its kinetic
+energy is zero. In this basis the kinetic energy
+is diagonal, so the same holds for any linear
+combination of doubles. The paired space in
+Eq.~\eqref{wffour} is invariant. Consequently
+the remaining 34 configurations have no matrix
+elements to the retained paired block. Their
+contribution to the energy of an arbitrary trial
+vector is exactly their interaction energy.
+\lean{split_cid} It is nonnegative, since each
+site repulsion is nonnegative.\lean{wfZero}
+
+Both bounds can be attained. In the paired block
+a vector proportional to
+\[
+               \left(1,-\frac{U}{2(U-e)},-\frac{U}{2(U-e)}\right)
+\]
+has energy $e$.\lean{pair_trial} Outside it,
+we put two up electrons on the first fragment and
+two down electrons on the second. Each pair
+fills both spatial orbitals of its fragment,
+so the Pauli principle excludes double occupation
+on every site and this determinant has zero energy.
+It replaces one down orbital on the first
+fragment and one up orbital on the second, so it
+is an allowed double.\lean{parallel_trial}
+
+The full answer, even allowing complex
+coefficients, is therefore\lean{wfMin}
+\begin{equation}\label{wfcid}
+                   E_{\rm CID}=\min\{e,0\}.
+\end{equation}
+For $U<2t$ the sign of $e$ is already negative.
+For $U\ge2t$ we compare the squares of the two
+nonnegative terms in Eq.~\eqref{wfe}. Their
+difference is $U(U-8t)/2$, so the crossing is
+at $U=8t$.\lean{wfCross}
+
+\fig{wfcrossplot}{Two disconnected dimers. The
+paired calculation continues to positive energies
+above $U=8t$, while the minimum over all doubles
+switches to zero. The exact product stays bound
+for every finite $U/t$. The right panel magnifies
+the loss of binding around the crossing.}
+
+\worked{Two exact calculations and one wrong answer}
+Take the value $U=8t$ used in the perturbation
+example. Calculate each dimer separately with
+CID and then calculate them together.
+
+\answer The separate calculations give a sum
+$(8-4\sqrt5)t$, approximately $-0.944t$, while together
+they give zero. The error is precisely the entire
+binding relative to four singly occupied sites.
+The Hamiltonian has acquired no new interaction
+in the second calculation, and only our prescription
+for selecting configurations has changed what
+the wavefunction can do.
+
+\leaf{wfdiagnosis}{Whether a density plot reveals the error}
+We measure a site occupation in the space of the
+four paired configurations. Each determinant has
+one electron per site on average. A number operator
+is a one-body operator and two distinct paired
+configurations differ by at least two substitutions,
+so all off-diagonal matrix elements vanish. The
+compression of each site number is therefore the
+identity.\lean{paired_charge} This covers the exact
+product and the entire paired CI calculation,
+including its excited eigenvectors.
+
+The competing parallel-spin determinant also
+has unit charge at every site.\lean{parallel_charge}
+On either side of the crossing we have found
+a CID minimum with the exact charges, and at the
+crossing we can choose either state.
+
+The exact constrained search at these very
+charges allows us to vary the coefficient of
+$BB$, while CID forbids this variation. The two
+searches therefore give different energies at the same
+density. To distinguish the parallel-spin state
+from the exact product we could measure the
+spin of one fragment or its double occupation.
+
+\topic{A comparison at one geometry}
+It is useful to collect a few numbers from the
+chapter before leaving the two-site problem.
+We set $U=3t$ again. Each line in the table has
+charges $(1,1)$. The entries for the spin refer
+to the state in which we evaluate the energy.
+\[
+\begin{array}{lccc}
+ &E/t&D&\av{\hat S^2}\\[2pt]\hline
+ \text{Restricted determinant} &-1/2&1/2&0\\
+ \text{Unrestricted determinant}&-2/3&2/9&5/9\\
+ \text{Projection after variation}&-12/13&4/13&0\\
+ \text{Variation after projection}&-1&1/5&0\\
+ \text{CID or CCD on one dimer}&-1&1/5&0
+\end{array}
+\]
+The unrestricted determinant comes closer to
+the correct double occupation than the projection
+of this determinant does. Nevertheless the
+projected energy is considerably better, and from
+$E=UD-2tq$ we can read off the reason, namely that
+the bond order rises from $2/3$ to $12/13$.
+Here $q$ denotes the bond order measured in the
+final state. The orbital parameter held fixed
+during projection was $2/3$.
+
+\worked{The weight of the missing configuration}
+At this same coupling normalize the exact product
+in Eq.~\eqref{wfproduct}. Calculate the fraction of its
+norm squared that CID discards and the change in
+the energy after minimization.
+
+\answer Each molecule has probability $1/10$
+of occupying $B$. The probability of $BB$ is
+therefore only $1/100$. The two-fragment CID
+energy is $(1-\sqrt{17/2})t$ instead of $-2t$.
+The error is about $0.085t$. The weight alone
+would give us no energy scale, and we needed the
+matrix elements in Eq.~\eqref{wffour} as well.
+
+In the next chapter we will put an extra electron
+into a chosen orbital and try to take it out again.
+Its initial occupation tells us how much room
+there is for the electron, and we will study how
+this weight is distributed over the energies of the
+enlarged system.

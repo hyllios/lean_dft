@@ -1,0 +1,24 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.24,2.73)},x=2.45cm,y=.865cm]
+    \draw[axis] (-1.15,0)--(1.24,0) node[above] {$p$};
+    \draw[axis] (0,-2.81)--(0,2.97) node[right] {$h$};
+    \foreach \x in {-1,1}{
+       \draw[guide] (\x,-2.77)--(\x,2.77);
+       \node[below right] at (\x,0) {$\x$};}
+    \foreach \y in {-2,-1,1,2}{\draw[tick] (-.03,\y)--(.03,\y) node[right] {$\y$};}
+    \draw[lower] plot[domain=-2.76:2.76,samples=120] ({2*\x/sqrt(1+4*\x*\x)},\x);
+    \fill[even] (.8,.666667) circle(1.8pt);
+  \end{scope}
+  \begin{scope}[shift={(9.98,2.73)},x=.95cm,y=2.08cm]
+    \draw[axis] (-2.99,0)--(3.21,0) node[above] {$h$};
+    \draw[axis] (0,-1.21)--(0,1.23) node[right] {$p$};
+    \foreach \y in {-1,1}{\draw[guide] (-2.93,\y)--(2.94,\y);
+                            \node[above left] at (0,\y) {$\y$};}
+    \foreach \x in {-2,-1,1,2}{\draw[tick] (\x,.031)--(\x,-.031) node[below] {$\x$};}
+    \draw[lower] plot[domain=-2.94:2.94,samples=120] (\x,{2*\x/sqrt(1+4*\x*\x)});
+    \fill[even] (.666667,.8) circle(1.8pt);
+  \end{scope}
+\end{plate}
+\end{document}

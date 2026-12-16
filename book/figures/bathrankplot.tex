@@ -1,0 +1,29 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\k in {.74/0,7.53/1}{
+    \begin{scope}[shift={(\x,1.14)},x=1.65cm,y=3.69cm]
+      \draw[axis] (-.075,0)--(3.35,0);
+      \draw[axis] (0,-.045)--(0,1.14);
+      \foreach \v in {0,1,2,3}{\draw[tick] (\v,0)--(\v,-.022) node[below] {$\v$};}
+      \node at (1.55,-.225) {$b/(a+c)$};
+      \ifnum\k=0
+        \draw[guide] (0,.5)--(3,.5);
+        \draw[lower] plot coordinates {\bathPlus};
+        \draw[upper] plot coordinates {\bathMinus};
+        \fill[odd] (0,1) circle(2pt);
+        \fill[even] (0,0) circle(2pt);
+        \node[odd] at (1.81,.913) {bonding};
+        \node[even] at (2.24,.148) {antibonding};
+        \foreach \v in {.5,1}{\draw[tick] (0,\v)--(-.05,\v) node[left] {$\v$};}
+        \node[right] at (0,1.101) {occupation};
+      \else
+        \draw[guide] (0,1) node[left] {$ .5$}--(3,1);
+        \draw[lower,y=7.38cm] plot coordinates {\bathSingular};
+        \node[right] at (0,1.11) {singular value};
+        \fill[odd] (0,0) circle(2pt);
+        \node[odd] at (1.71,.56) {$s/2$};
+      \fi
+    \end{scope}}
+\end{plate}
+\end{document}

@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(6.65,.83)},x=1.35cm,y=4.05cm]
+    \draw[axis] (-4.1,0)--(4.44,0) node[right] {$c$};
+    \draw[axis] (0,0)--(0,1.11);
+    \draw[guide] (-4,1)--(4,1);
+    \draw[guide] (-4,.5)--(4,.5);
+    \draw[guide] (-4,.25)--(-.91551,.25)--(-.91551,0);
+    \draw[lower] plot coordinates \squareOdds;
+    \draw[upper,xscale=-1] plot coordinates \squareOdds;
+    \foreach \y/\s in {1/1,.5/{1/2},.25/{1/4}} \node[left] at (-4.03,\y) {$\s$};
+    \node[odd] at (2.99,.827) {block $B$};
+    \node[even] at (-2.99,.827) {block $A$};
+    \foreach \x in {-4,-2,0,2,4} \draw[tick] (\x,0)--(\x,-.02) node[below] {$\x$};
+    \fill[odd] (-.91551,.25) circle (2pt);
+    \fill[even] (-.91551,.75) circle (2pt);
+    \fill[axisink] (0,.5) circle (2pt);
+    \node[below] at (-.91551,-.02) {$c_*$};
+  \end{scope}
+\end{plate}
+\end{document}

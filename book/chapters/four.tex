@@ -1,0 +1,522 @@
+\parttitle{4}{The two-particle density matrix}{The pairs that can occur together}
+We have six sites and three spinless fermions, and we divide the sites
+into two groups, $A=\{1,2,3\}$ and $B=\{4,5,6\}$. Every pair
+of fermions in the same group costs one unit of energy. We set
+the hopping and all site potentials to zero, so that the Hamiltonian is
+\begin{equation}\label{groupH}
+ \opH=\sum_{\substack{i<j\\i,j\in A}}\hat n_i\hat n_j+
+       \sum_{\substack{i<j\\i,j\in B}}\hat n_i\hat n_j .
+\end{equation}
+To find the lowest possible energy, note that we can put one fermion in
+each group at no energy cost. The third must join one
+of the first two, which costs one unit, while putting all three in the
+same group costs three units. These exhaust the possibilities,
+so $E_0=1$.
+
+Now suppose a calculation gives us the following data. Every
+site has occupation $1/2$, and for any two different sites we are
+given the probability of finding both occupied,
+\begin{equation}\label{impossiblepairs}
+ p_{ij}=\begin{cases}
+ 1/8 & \text{if the two sites belong to the same group},\\
+ 1/4 & \text{if they belong to different groups}.
+ \end{cases}
+\end{equation}
+The site occupations add up to three, and each row of the pair
+table sums to $2/8+3/4=1$, which is precisely $(N-1)n_i$,
+as required by the contraction in Chapter~3. The total number
+of unordered pairs is $6/8+9/4=3$, so far in agreement with the data.
+
+However, there are six pairs within groups, whose contribution to
+the energy is $6/8=3/4$. We have therefore found an energy below the
+ground state, in apparent violation of the variational principle.
+
+\leaf{paircontent}{What we learn by detecting two particles}
+Let us start with the information in a pair measurement. In the
+notation of Chapter~3 the two-particle reduced density matrix,
+usually abbreviated to 2-RDM, is
+\[
+ P_{ij,k\ell}=\av{c_k^\dagger c_\ell^\dagger c_j c_i}.
+\]
+It is Hermitian.\lean{rdm2_isHermitian} For distinct $i,j$ we have
+$p_{ij}=P_{ij,ij}$, and we put $p_{ii}=0$. This last convention
+means that we count two distinct particles. If we measure the
+same number operator twice, we obtain
+$\av{\hat n_i^2}=n_i$.
+
+\fig{sixsites}{Each line joins a pair that costs one unit. A particle is detected at site 1, and the numbers at the
+other sites are the conditional occupations predicted by
+Eq.~\eqref{impossiblepairs}. They add up to two, the correct
+number of remaining particles.}
+
+For $n_i>0$ the occupation at $j$ conditional on detecting one
+particle at $i$ is $p_{ij}/n_i$, with the detected particle
+removed. Subtracting the original occupation, we obtain the
+exchange-correlation hole in the spin-orbital basis,
+\begin{equation}\label{pairhole}
+ h_i(j)=\frac{p_{ij}}{n_i}-n_j,\qquad
+ \sum_j h_i(j)=(N-1)-N=-1 .
+\end{equation}
+The term \emph{hole} refers to the integrated deficit of one
+particle, although some entries can be positive.
+
+\worked{The hole on the dimer}
+Detect an up electron on the left in each of the two states
+of Eq.~\eqref{opposites} and find the hole.
+\answer In the order $L\uparrow,L\downarrow,R\uparrow,R\downarrow$
+all four initial occupations are $1/2$, while the remaining electron
+occupies mode 4 in $\Sg$ and mode 2 in $\Ip$. Therefore
+\[
+ h_1^{\Sg}=\tfrac12(-1,-1,-1,1),\qquad
+ h_1^{\Ip}=\tfrac12(-1,1,-1,-1).
+\]
+The two holes have the same integral, but their values at the
+opposite spin on the same site predict entirely different
+interaction energies.
+
+\topic{A measurement of the relative phase}
+Consider the two states $(\ket{12}\pm\ket{34})/\sqrt2$ in
+the mode notation. Both have $p_{12}=p_{34}=1/2$ and all
+other pair probabilities zero, and yet
+\[
+ P_{12,34}=\av{c_3^\dagger c_4^\dagger c_2c_1}=\pm1/2 .
+\]
+An operator that transfers the pair from one site to the other
+can therefore distinguish the signs. This off-diagonal entry will become
+particularly important when we study superconductivity.
+
+For exactly two particles we can recover the entire state
+density operator from $P$. In fact, if $i<j$, the operator
+$c_jc_i$ acting on $\sum_{k<\ell}a_{k\ell}\ket{k\ell}$ gives
+$a_{ij}\ket{\varnothing}$. In the ordered basis $i<j$, $k<\ell$
+we therefore obtain $P_{ij,k\ell}=a_{ij}\bar a_{k\ell}$.
+Averaging gives the corresponding identity for mixtures, and
+restricting to increasing pairs removes the factor of two in
+the trace.
+
+\worked{Adding a third particle}
+Determine whether we can distinguish $(\ket{123}+\ket{456})/\sqrt2$ from
+$(\ket{123}-\ket{456})/\sqrt2$ using the complete 2-RDM.
+\answer We cannot. Removing two particles from the first configuration
+leaves one in $A$, while removing two from the second leaves one in
+$B$. These remaining states are orthogonal, so every cross term
+vanishes, and both preparations have the same 2-RDM as an
+incoherent mixture with equal weights.
+
+\leaf{wickpairs}{When the one-body matrix suffices}
+For a Slater determinant we can calculate every pair matrix
+element from $G_{ij}=\av{c_j^\dagger c_i}$. We start in a basis
+where the occupied orbitals are basis vectors, so that
+$G_{ij}=\delta_{ij}n_i$ with $n_i$ equal to zero or one.
+Both annihilated modes have to be occupied, and to recover the
+original determinant we must recreate precisely those two
+particles. We can do so in either order, with opposite signs.
+
+Thus in this basis $P_{ij,k\ell}=
+n_i n_j(\delta_{ik}\delta_{j\ell}-\delta_{i\ell}\delta_{jk})$.
+We now expand each creation and annihilation operator in a new
+orthonormal basis. The direct term collects the two factors
+$G_{ik}$ and $G_{j\ell}$, while in the exchange term the two final
+indices change places. We obtain\lean{rdm2_slater}
+\begin{equation}\label{wicktwo}
+ P_{ij,k\ell}=G_{ik}G_{j\ell}-G_{i\ell}G_{jk}.
+\end{equation}
+The right side is a two-by-two determinant, and for a string with
+$m$ creations followed by $m$ annihilations in reverse order,
+the same reasoning gives an $m$-by-$m$ determinant of one-body
+contractions.\lean{wick_slater} This is Wick's theorem for a
+Slater determinant~\citetext{wickref}.
+
+On the diagonal, $p_{ij}=n_i n_j-|G_{ij}|^2$. The exchange
+hole of this determinant is therefore
+\[
+ h_i^{\rm x}(j)=-\frac{|G_{ij}|^2}{n_i}.
+\]
+It is everywhere nonpositive, and its sum is $-(G^2)_{ii}/n_i=-1$
+because the one-body matrix of a determinant is a projector.\lean{rdm1_slater_proj}
+For instance, on the three-site chain of Chapter~3 the hole
+about site 1 is $(-3/4,-1/6,-1/12)$, so even on an open chain
+it extends as far as the opposite end.
+
+\topic{What remains after subtracting the determinant expression}
+For a general state define the second cumulant~\citetext{cumulant}
+by
+\[
+ K_{ij,k\ell}=P_{ij,k\ell}-
+                 (G_{ik}G_{j\ell}-G_{i\ell}G_{jk}).
+\]
+If we contract the second index, the three terms give $(N-1)G$,
+$-NG$ and $G^2$, respectively. Hence
+\begin{equation}\label{cumulantsum}
+ \sum_j K_{ij,kj}=(G^2-G)_{ik}.
+\end{equation}
+For $G=I/2$ the contraction equals $-I/4$, and the two terms in
+the hole, $-|G_{ij}|^2/n_i$ and $K_{ij,ij}/n_i$, now each
+integrate to $-1/2$. It therefore matters which matrix we use when we
+speak of exchange.
+
+In density functional theory we often define exchange using
+a reference determinant with the same density, whose exchange
+hole integrates to $-1$. The difference between the physical
+hole and this reference hole, the correlation hole, then
+integrates to zero. This division differs from the cumulant
+decomposition when the physical $G$ is nonidempotent.
+
+\worked{A correlation hole that integrates to zero}
+Use the doubly occupied bonding orbital as the reference for
+$\Sg$ and $\Ip$, and condition again on $L\uparrow$.
+\answer The down electron is equally likely to be on either site.
+The reference hole is $(-1/2,0,-1/2,0)$. Subtraction
+gives correlation holes $(0,-1/2,0,1/2)$ and
+$(0,1/2,0,-1/2)$. In the first state correlation moves the
+partner away, while in the second it brings the partner closer.
+
+\leaf{pairvariation}{A variational calculation with pairs}
+Take $N\geq2$ and allow mixtures at fixed $N$. We denote by
+$\mathcal R_N$ the set of two-particle matrices of these
+states, so that every member of this set has at least one many-body
+state that produces it, and we call such a matrix ensemble
+$N$-representable. Mixing the states mixes their matrices,
+so the segment joining any two members also belongs to the set.
+
+If we substitute the contraction of Eq.~\eqref{contractpair} into
+Eq.~\eqref{rdmenergy}, we can calculate the ground energy from
+a linear function of just one matrix~\citetext{garrod},
+\begin{equation}\label{pairvari}
+ E_0=\min_{P\in\mathcal R_N}
+ \left[\frac1{N-1}\sum_{ijk}h_{ij}P_{jk,ik}
+       +\frac12\sum_{ijk\ell}V_{ij,k\ell}P_{k\ell,ij}\right].
+\end{equation}
+This expression is exact, since every trial matrix in $\mathcal R_N$ gives
+the expectation value of the Hamiltonian in a physical state,
+and no such expectation can fall below $E_0$. Conversely a ground
+state supplies a matrix attaining $E_0$.
+
+\topic{Two directions for an approximation}
+If we restrict the wavefunction to a few determinants, we have
+discarded some trial states and the minimum can only go up.
+Now let us start again and impose on $P$ only conditions we know are
+necessary. If these conditions leave extra matrices in the
+search, the minimum can only go down. Thus
+\[
+ E_{\rm relaxed}\leq E_0\leq E_{\rm trial}.
+\]
+In each case we use the exact energy expression, and the difference
+lies in which objects we admit to the search.
+
+The appeal of Eq.~\eqref{pairvari} is easy to understand. For
+$M$ modes, the increasing pairs index a matrix of dimension
+$\binom M2$. The corresponding $N$-particle matrix has dimension
+$\binom MN$. With $M=20$ and $N=10$ these dimensions are $190$
+and $184\,756$. However, we have moved the hard part of the problem
+into deciding membership in $\mathcal R_N$.
+
+\leaf{pqg}{Three tests that use only pairs}
+Consider an arbitrary operator $B$. The number
+$\av{B^\dagger B}$ is nonnegative, since for a pure state it
+is $\|B\Psi\|^2$, and the same inequality holds after averaging.
+We will apply it to three families of operators, whose
+coefficients $b_{ij}$ are arbitrary complex numbers.
+
+To keep the indices aligned with the operators and with the
+Lean statements, write $D_{ij,k\ell}=P_{k\ell,ij}$ and
+$\gamma_{ij}=G_{ji}$ in this section, where $\gamma$ includes
+all spin orbitals. We use calligraphic letters for the three
+test matrices, particularly $\mathcal G$, which has two indices
+on each side.
+
+\topic{Removing a pair}
+For $B=\sum_{ij}b_{ij}c_jc_i$, expanding the norm gives
+\[
+ \av{B^\dagger B}=\sum_{ijk\ell}\bar b_{ij}
+           \mathcal P_{ij,k\ell} b_{k\ell},\qquad
+ \mathcal P_{ij,k\ell}=\av{c_i^\dagger c_j^\dagger c_\ell c_k}
+                      =D_{ij,k\ell}.
+\]
+This is the $\mathcal P$ condition, $\mathcal P\geq0$.\lean{rdm2_posSemidef}
+It checks coherent superpositions of pair removals. For
+example, using only two possible pairs bounds their coherence
+by $|P_{12,34}|^2\leq p_{12}p_{34}$, and the two ionic states
+above attain equality.
+
+\topic{Adding a pair}
+For $B=\sum_{ij}b_{ij}c_j^\dagger c_i^\dagger$ the matrix
+of the quadratic form is now
+$\mathcal Q_{ij,k\ell}=\av{c_i c_j c_\ell^\dagger c_k^\dagger}$.
+It is positive semidefinite for the same reason.\lean{qMat_posSemidef}
+For different $i,j$ the diagonal entry is
+\[
+ \mathcal Q_{ij,ij}=\av{(1-\hat n_i)(1-\hat n_j)}
+                  =1-n_i-n_j+p_{ij}.
+\]
+It gives the probability that both modes are empty.
+
+To obtain all the other entries, we first replace
+$c_jc_\ell^\dagger$ by $\delta_{j\ell}-c_\ell^\dagger c_j$
+and continue until both creation operators are on the left.
+Each time we use a delta we remove two operators, while with no
+deltas we retain a two-body term. The result is\lean{qMat_eq_inner}
+\begin{align}
+ \mathcal Q_{ij,k\ell}
+ &=\delta_{ik}\delta_{j\ell}-\delta_{i\ell}\delta_{jk}
+   -\delta_{j\ell}\gamma_{ki}+\delta_{jk}\gamma_{\ell i}
+   \notag\\
+ &\quad+\delta_{i\ell}\gamma_{kj}-\delta_{ik}\gamma_{\ell j}
+       +D_{k\ell,ij} .\label{twoholes}
+\end{align}
+
+\topic{Moving a particle}
+Finally we take $B=\sum_{ij}b_{ij}c_j^\dagger c_i$, which removes
+one particle and creates another. Here a single interchange
+in the middle of the product suffices,\lean{gMat_eq_inner}
+\begin{equation}\label{particlehole}
+ \mathcal G_{ij,k\ell}
+ =\av{c_i^\dagger c_j c_\ell^\dagger c_k}
+ =\delta_{j\ell}\gamma_{ik}-D_{i\ell,kj}.
+\end{equation}
+Again $\mathcal G\geq0$.\lean{gMat_posSemidef}
+For $i\ne j$ its diagonal element is $n_i-p_{ij}$, the
+probability that a hop from $i$ to $j$ is possible. The rows
+labelled $ii$ have a different meaning, and their common block is
+\[
+ \mathcal G_{ii,kk}=\av{\hat n_i\hat n_k}.
+\]
+It contains all second moments of linear combinations of
+occupation numbers, and we will use this block to calculate a
+lower bound without any numerical minimization.
+
+\topic{Passing to ensembles}
+Both $\mathcal P$ and $\mathcal G$ are linear in the measured
+matrices, so positivity of $\mathcal P$ is preserved by any sum with
+nonnegative weights.\lean{rdm2Ens_posSemidef}
+For $\mathcal G$ the quadratic form of the mixture is again a
+weighted sum of nonnegative numbers.\lean{gMatEns_posSemidef}
+In Eq.~\eqref{twoholes} there is also a constant term, but
+for normalized weights it occurs precisely once in the
+average, and we obtain $\mathcal Q\geq0$ for the ensemble.\lean{qMatEns_posSemidef}
+The contraction continues to hold because every member has
+the same $N$.\lean{sum_rdm2Ens_contract}
+
+We refer to the search that imposes these three positivity
+conditions, together with the exact linear identities of
+Chapter~3, as the PQG relaxation. Its objective is linear, and
+each test requires a matrix depending affinely on the entries
+of $P$ to have nonnegative eigenvalues, which defines a semidefinite
+program. We can now return to the six sites.
+
+\leaf{separatepq}{The contribution of each constraint}
+Let us begin with P and Q alone. We set all occupations to $1/2$
+and give every pair within a group weight $a$ and every pair between
+groups weight $b$, keeping a diagonal matrix on increasing pairs.
+To obtain the full matrix on ordered pairs we put
+\begin{equation}\label{diaglift}
+ D_{ij,k\ell}=p_{ij}(\delta_{ik}\delta_{j\ell}
+                          -\delta_{i\ell}\delta_{jk}) .
+\end{equation}
+For each pair the rows $ij,ji$ give a block
+$\left(\begin{smallmatrix}p&-p\\-p&p\end{smallmatrix}\right)$
+with eigenvalues $0,2p$, while repeated indices give zero. This
+explains why checking $p\geq0$ suffices for P in this family.
+
+The hole matrix has the same blocks with weight
+$1-n_i-n_j+p_{ij}$, which at these occupations is just $p_{ij}$,
+so P and Q give identical tests here. Contraction requires
+\[
+ 2a+3b=1 .
+\]
+We can take $a=0$, $b=1/3$, so that the energy $6a$ is zero.
+It cannot be negative because P makes every pair probability
+nonnegative.\lean{pq_minimum}
+
+\topic{A measurement that makes G indispensable}
+Let $\hat M=\sum_{i\in A}\hat n_i$ and put
+$\hat X=\sum_{i\in A}\hat n_i-\sum_{i\in B}\hat n_i$.
+The operator $\hat X$ is one of the trial operators in the G
+condition, with a diagonal coefficient matrix with entries
+$1,1,1,-1,-1,-1$. Thus $\av{\hat X^2}\geq0$.
+
+When we square $\hat X$, the six single-site terms add up to
+three. Every pair in the same group contributes twice with
+a plus sign and every pair in different groups twice with a
+minus sign, and there are three pairs in total. If $E$ denotes
+the expected number within groups, we find
+\begin{equation}\label{groupvariance}
+ 0\leq\av{\hat X^2}=3+2E-2(3-E)=4E-3 .
+\end{equation}
+We have proved $E\geq3/4$.\lean{move_bound}
+Only the trace, contraction and exchange identities and G
+entered this argument, so it holds for arbitrary matrices in the
+search. The P and Q example with $E=0$ would have given
+$\av{\hat X^2}=-3$.\lean{without_move}
+
+\leaf{fullpqg}{Checking every direction in G}
+One choice of operator gave us the bound, but to show that the
+minimum equals $3/4$ we have to check \emph{all} operators
+for the proposed matrix. We return to $a=1/8$, $b=1/4$, for which we have
+already checked P, Q and contraction. Inserting
+Eq.~\eqref{diaglift} into Eq.~\eqref{particlehole} splits
+$\mathcal G$ into two parts.
+
+For the rows $ij$ with $i\ne j$ only the diagonal entry
+$n_i-p_{ij}$ remains, which is $3/8$ or $1/4$. For the six
+rows $ii$ we obtain the matrix of second moments
+\[
+ M_{ik}=\begin{cases}
+ 1/2 & i=k,\\
+ 1/8 & i\ne k\ \text{in the same group},\\
+ 1/4 & \text{different groups}.
+ \end{cases}
+\]
+We write $J_m$ for the $m$-by-$m$ matrix of ones, so that a useful way
+of recognizing this matrix is
+\begin{equation}\label{momentlap}
+ M=\frac14 J_6+\frac18
+ \begin{pmatrix}3I_3-J_3&0\\0&3I_3-J_3\end{pmatrix}.
+\end{equation}
+The first term gives $|\sum_i z_i|^2/4$ on a vector $z$, and
+each three-site block contributes
+$\sum_{i<j}|z_i-z_j|^2/8$ within its group. Since all contributions
+are nonnegative, this completes the full PQG check.\lean{witness_pqg}
+
+For the group difference vector both kinds of squares vanish, and
+Eq.~\eqref{groupvariance} is saturated. The six weights
+of $1/8$ give precisely $3/4$,\lean{witness_price}
+so the PQG minimum is $3/4$.\lean{pqg_minimum}
+We can now resolve the paradox on the first page, since we minimized
+over a set containing matrices that no state can produce. The
+variational principle for physical states is intact.
+
+\topic{The difference between P and Q}
+To separate the two tests we have to leave the symmetric
+example. We keep three particles on six sites, give the first
+two sites occupation $1/4$ each and the other four occupation
+$5/8$ each, and try the following entries in Eq.~\eqref{diaglift},
+\[
+\begin{array}{lcc}
+ &p_{ij}&1-n_i-n_j+p_{ij}\\ \hline
+ \text{both among the first two}&-1/8&3/8\\
+ \text{one in each group}&5/32&9/32\\
+ \text{both among the last four}&5/16&1/16
+\end{array}
+\]
+The right column is nonnegative, while the first entry in the left
+column is impossible. We now check whether G could already have detected it.
+
+Let $n$ denote the vector of the six occupations. As before,
+the off-diagonal modes of G give $n_i-p_{ij}\geq0$, and the
+density block $M$ has diagonal $n_i$ and off-diagonal $p_{ij}$.
+Subtracting the product of the means gives
+\[
+ M-nn^{\mathrm T}=
+ \begin{pmatrix}
+ \tfrac{3}{16}(2I_2-J_2)&0\\
+ 0&\tfrac{5}{64}(4I_4-J_4)
+ \end{pmatrix}.
+\]
+Both blocks are positive semidefinite by the same sum of squares
+as before. Thus Q and G together allow a negative probability
+of finding the first two sites occupied.\lean{without_particle}
+
+Now we exchange particles and holes. The occupations become
+$3/4$ and $3/8$, respectively, and the two probability columns
+in the table exchange places, while the covariance matrix stays the
+same and the hopping probabilities reverse direction. Thus
+P and G together allow a negative probability of finding the
+first two sites empty.\lean{without_hole}
+Each of the three tests has now excluded data that passed
+the other two.
+
+\leaf{triplecheck}{A test on three sites with pair data}
+Let us return to the original partition into two triples.
+In a physical configuration $\hat X$ can take only the values
+$-3,-1,1,3$, so its square is at least one, while our PQG minimizer
+gave zero. In terms of the first group's population this would
+mean exactly $3/2$ particles in every measurement.
+To see the problem in a graph, put $m=\av{\hat M}$.
+Using $\hat X=2\hat M-3$ in Eq.~\eqref{groupvariance} gives
+\[
+ E=(m-3/2)^2+3/4+\av{(\hat M-m)^2}.
+\]
+At $m=3/2$ the last term is at least $1/4$, since every
+integer is at least half a unit from the mean, while the PQG
+minimizer assigns zero to this variance.
+
+\fig{groupbound}{Each dot gives a possible population of group A
+and the corresponding energy. Mixing the two lowest configurations
+gives energy one at mean population $3/2$. The open circle is the
+PQG minimum, and the dashed curve uses only nonnegative variance.}
+
+We can express the missing restriction entirely in terms of
+pair data. We choose three distinct modes $i,j,k$ and consider
+the probability that all three are occupied or all three
+are empty. Expanding the second product cancels the triple
+occupation,
+\begin{align}
+ 0&\leq\av{\hat n_i\hat n_j\hat n_k+
+     (1-\hat n_i)(1-\hat n_j)(1-\hat n_k)}\notag\\
+  &=1-n_i-n_j-n_k+p_{ij}+p_{ik}+p_{jk}.
+ \label{diagT}
+\end{align}
+This is a diagonal member of the $T_1$ conditions.\lean{triple}
+In a mixture we average the probability of the same two events,
+so the inequality still holds.\lean{triple_ensemble}
+For either triple in our proposed matrix the right side is
+$1-3/2+3/8=-1/8$, so the matrix cannot be the reduction of any
+three-particle ensemble.\lean{not_representable}
+
+Applying Eq.~\eqref{diagT} once to $A$ and once to $B$
+and adding gives $0\leq2-3+E$, or $E\geq1$.\lean{triple_bound}
+Consequently even a mixture of configurations and their
+superpositions costs at least one unit.\lean{ensemble_bound}
+The configuration $124$ has two particles in $A$ and one in
+$B$, and its energy is one, the exact minimum.\lean{physical_minimum}
+It passes PQG, as does every physical three-particle
+state.\lean{physical_pqg} The two additional inequalities
+therefore close the entire gap for this Hamiltonian.\lean{strengthened_minimum}
+\[
+\begin{array}{lc}
+ \text{Constraints in addition to the linear identities}&
+       \text{Minimum energy}\\ \hline
+ P,\ Q&0\\
+ P,\ Q,\ G&3/4\\
+ P,\ Q,\ G\text{ and the two triple tests}&1
+\end{array}
+\]
+Equality of the last energy with the physical minimum is
+specific to the interaction we chose, since one energy gives us
+only one direction in which to test the admissible set.
+
+\topic{From a single triple to the three-index conditions}
+The cancellation in Eq.~\eqref{diagT} illustrates a useful
+idea of the reduced density matrix method~\citetext{erdahl},~\citetext{zhao}.
+For $T_1$ one takes linear combinations of operators that
+remove three particles, while for $T_2$ one uses two annihilations
+and one creation. In both cases one tests
+$\av{B^\dagger B+BB^\dagger}$. In normal ordering, bringing
+three operators past three others gives the sign $(-1)^9$,
+so the terms with six operators cancel. Every remaining term
+has at least one contraction, so the test uses at most the
+two-particle matrix.
+
+\worked{A diagonal test of the second kind}
+Set $B=c_k^\dagger c_j c_i$ for distinct modes and find what
+$T_2$ tests in this case.
+\answer The forward process needs $i,j$ occupied and $k$ empty,
+while the reverse needs $i,j$ empty and $k$ occupied. Adding their
+probabilities gives\lean{diagonal_T2}
+\[
+ 0\leq p_{ij}+n_k-p_{ik}-p_{jk}.
+\]
+For our PQG minimizer this expression is at least
+$1/8+1/2-1/4-1/4=1/8$. Thus these particular diagonal $T_2$
+tests miss the example.\lean{witness_T2} However, this calculation says nothing about
+the remaining directions of the $T_2$ matrix. For the use of
+stronger conditions in the Hubbard model see Ref.~\citetext{lifting}.
+
+\topic{An investigation}
+Let $m=\av{\hat M}$ and add a potential $v$ on the first
+three sites. In Fig.~\ref{groupbound} every point changes its
+energy by $vm$. Find the values of $v$ at which the minimizing
+population changes, and the mean populations that minimize at the
+crossings. We will use the same construction in Chapter~5 to
+recover a potential from a density.

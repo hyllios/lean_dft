@@ -1,0 +1,20 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\foreach \offset/\m/\pathdata in {0/8/meshEight,6.6/16/meshSixteen}{
+ \begin{scope}[shift={(\offset cm,0cm)}]
+ \begin{scope}[shift={(.63,.88)},x=5.39cm,y=2.14cm]
+ \foreach \j in {1,...,\m}{
+ \pgfmathsetmacro{\heightcell}{1+.68*\m*(sin(360*\j/\m)-sin(360*(\j-1)/\m))/(2*pi)}
+ \filldraw[draw=odd!34,fill=odd!6] ({(\j-1)/\m},0) rectangle ({\j/\m},\heightcell);}
+ \draw[axis] (0,0)--(1.09,0) node[above] {$x$};
+ \draw[axis] (0,0)--(0,2);
+ \node[left] at (0,1) {$1$};
+ \node[below] at (0,0) {$0$};\node[below] at (1,0) {$1$};
+ \draw[lower] plot coordinates {\csname\pathdata\endcsname};
+ \draw[upper,densely dotted] plot[domain=0:1,samples=101] (\x,{1+.68*cos(360*\x)});
+ \node at (.5,1.81) {$m=\m$};
+ \end{scope}\end{scope}}
+\end{plate}
+\end{document}

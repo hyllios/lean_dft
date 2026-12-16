@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(1,.77)},x=11.4cm,y=4.09cm]
+ \fill[odd!7] (.39,0) rectangle (.61,1.08);
+ \draw[axis] (0,0)--(1.05,0) node[above] {$y$};
+ \draw[axis] (0,0)--(0,1.14);
+ \foreach \x/\l in {0/0,.5/{1/2},1/1} \node[below] at (\x,0) {$\l$};
+ \node[left] at (0,1) {$1$};
+ \draw[level] (0,1)--(.5,1) (.5,0)--(1,0);
+ \draw[guide] (.5,0)--(.5,1);
+ \draw[lower] plot coordinates {\volpoly};
+ \draw[upper,dashed] plot coordinates {\volenv};
+ \draw[odd,<-] (.38,.83)--(.28,.65) node[left] {$p_{12}$};
+ \draw[even,<-] (.586,.71)--(.711,.78) node[right] {$b_{12}$};
+\end{scope}
+\end{plate}
+\end{document}

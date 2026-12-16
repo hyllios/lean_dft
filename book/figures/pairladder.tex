@@ -1,0 +1,20 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \node[anchor=west] at (.3,4.92) {Number basis};
+  \node[anchor=west] at (.3,2.36) {Field basis};
+  \foreach \i/\a in {0/2,1/\sqrt6,2/\sqrt6,3/2}{
+    \draw[lower,<->] (2.67+2.25*\i,3.8)--(4.23+2.25*\i,3.8)
+      node[midway,above=2pt] {$\a$};
+  }
+  \foreach \i/\b in {0/4,1/2,2/0,3/-2,4/-4}{
+    \node[draw=odd,circle,fill=odd!6,minimum size=.56cm,inner sep=0pt] at (2.32+2.25*\i,3.8) {$\i$};
+    \node[even] at (2.32+2.25*\i,1.16) {$\b$};
+    \draw[upper] (1.97+2.25*\i,.85)--(2.67+2.25*\i,.85);
+    \node[below] at (2.32+2.25*\i,.85) {$\i$};
+  }
+  \node[odd] at (.81,3.8) {$m$};
+  \node[even] at (.81,1.16) {$X_k$};
+  \node[below] at (.81,.85) {$k$};
+\end{plate}
+\end{document}

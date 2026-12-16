@@ -1,0 +1,35 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.16,2.72)},x=.334cm,y=1.97cm]
+    \draw[axis] (-8.65,0)--(8.7,0) node[right] {$h$};
+    \draw[axis] (0,-1.16)--(0,1.22) node[right] {$m_0$};
+    \foreach \i in {-1,1}{
+      \draw[guide] (-8,\i)--(8,\i);
+      \ifnum\i=1 \node[above left] at (0,1) {$1$};\else \node[below right] at (0,-1) {$-1$};\fi
+    }
+    \draw[lower] plot coordinates {\magResponse};
+    \draw[guide] (2,0) node[below] {$2$}--(2,.66667)--(0,.66667) node[left] {$2/3$};
+    \fill[even] (2,.66667) circle (1.8pt);
+    \foreach \x in {-8,8} \draw[tick] (\x,.04)--(\x,-.04) node[below] {$\x$};
+  \end{scope}
+  \begin{scope}[shift={(9.93,2.72)},x=2.59cm,y=2.1cm]
+    \fill[odd!6] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+    \draw[guide] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+    \draw[axis] (-1.19,0)--(1.2,0) node[above] {$M$};
+    \draw[axis] (0,-1.18)--(0,1.19) node[right] {$m$};
+    \draw[lower] (-1,0)--(1,0);
+    \foreach \s in {-1,1}{
+      \draw[upper] (-1,0)--(0,.66667*\s)--(1,0);
+      \fill[even] (0,.66667*\s) circle (1.6pt);
+      \fill[axisink] (\s,0) circle (1.9pt);
+    }
+    \node[below left] at (-1,0) {$-1$};
+    \node[below right] at (1,0) {$1$};
+    \node[even] at (.72,.72) {$h=2$};
+    \node[even] at (.72,-.72) {$h=-2$};
+    \node[odd,above] at (-.35,0) {$h=0$};
+    \draw[guide] (.62,.63)--(.39,.407) (.62,-.63)--(.39,-.407);
+  \end{scope}
+\end{plate}
+\end{document}

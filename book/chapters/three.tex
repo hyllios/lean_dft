@@ -1,0 +1,671 @@
+\parttitle{3}{Reduced density matrices}{What remains after a partial trace}
+We prepare two electrons in a singlet and find the spin-up
+electron on the left, and we would like to know where the spin-down electron is.
+
+For the two states at the end of Chapter~2 we can answer with
+certainty. Suppressing the common singlet spin factor, we have
+\begin{equation}\label{opposites}
+ \ket{\Sg}=\frac{\ket{LR}+\ket{RL}}{\sqrt2},\qquad
+ \ket{\Ip}=\frac{\ket{LL}+\ket{RR}}{\sqrt2}.
+\end{equation}
+In $\Sg$ the second electron is on the right, while in $\Ip$ it is
+on the left. Yet if we record the positions of the up electrons
+alone, we get the same list of frequencies in a long series of
+measurements, with half on the left and half on the right.
+
+Perhaps we chose the wrong measurement. We could combine the
+amplitudes from the two sites, as we did at the ends of the
+chain in Chapter~2, and look for a difference in the occupation
+of the bonding orbital. However, we will show that even if we could
+measure the occupation of \emph{every} one-electron orbital, we
+would still be unable to tell these two preparations apart
+from their mean occupations. We denote the probability of
+double occupation by $d$, which is zero for $\Sg$ and one for $\Ip$.
+
+\topic{A table of amplitudes}
+We label rows by the position of the up electron and columns
+by the position of the down electron. The coefficient $C_{ij}$
+multiplies $c_{i\uparrow}^\dagger c_{j\downarrow}^\dagger
+\ket{\varnothing}$, where we always put the up creation operator
+first. In particular $c_{R\uparrow}^\dagger
+c_{L\downarrow}^\dagger\ket{\varnothing}=-\ket B$ in the
+ordering of Chapter~2, which accounts for the two plus signs
+in the spatial function of $\Sg$.
+\[
+ C_{\Sg}=\frac{1}{\sqrt2}\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad
+ C_{\Ip}=\frac{1}{\sqrt2}\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+The squared moduli give the joint probabilities, and summing
+these probabilities along a row gives the probability of
+finding the up electron on the corresponding site.
+
+\fig{joint}{Each filled circle represents probability $1/2$.
+The first row gives the position of the down electron when
+the up electron is on the left. The row totals agree even
+though the occupied cells are different.}
+
+\leaf{tracing}{Adding amplitudes and adding probabilities}
+Consider a normalized orbital $f=f_L L+f_R R$. In
+Fig.~\ref{joint} we kept the position of the up electron,
+and we now measure whether it occupies $f$ instead.
+
+The amplitude to find the up electron in $f$ and the down
+electron at $j$ is $\bar f_L C_{Lj}+\bar f_R C_{Rj}$,
+so the two paths interfere.
+If we ignore the down electron, however, its two possible positions
+are orthogonal final states, and we add their probabilities,
+\begin{align}
+ P_\uparrow(f)&=\sum_j\left|\sum_i\bar f_i C_{ij}\right|^2
+       =\sum_{ik}\bar f_i\left(\sum_j C_{ij}\bar C_{kj}\right)f_k
+       =f^\dagger\gamma f, \label{measuref}\\
+ \gamma_{ik}&=\sum_j C_{ij}\bar C_{kj},\qquad
+ \gamma=CC^\dagger .\label{traceup}
+\end{align}
+The sum over the unobserved index is a \emph{partial trace}.
+We can read off the same formula from the full density operator
+$\ket\Psi\bra\Psi$, whose matrix element between $ij$ and $k\ell$
+is $C_{ij}\bar C_{k\ell}$. We set $\ell=j$ and sum over $j$,
+leaving $i$ and $k$ free.\lean{traceRight_pure_m}
+Tracing over the up electron instead gives
+$\gamma_\downarrow=C^{\mathrm T}\bar C$.\lean{traceLeft_pure_m}
+For the singlets of interest $C=C^{\mathrm T}$ and the two
+matrices agree.
+
+Multiplying $C_{\Sg}$ and $C_{\Ip}$ by their
+respective adjoints gives $I/2$ in both cases. Thus
+$P_\uparrow(f)=1/2$ for every normalized $f$, including the
+bonding and antibonding orbitals, each of which has mean occupation one
+when we count both spins.
+
+\worked{The missing measurement}
+Determine what happens if we measure the number of electrons on
+the left in each run and keep the whole histogram.
+\answer In $\Sg$ we would always find one, while in $\Ip$ we would
+find zero or two with equal probability. The variances are
+therefore zero and one. The second moment involves a pair of electrons,
+since
+\[
+ \hat n_L^2=\hat n_L+
+       2\hat n_{L\uparrow}\hat n_{L\downarrow}.
+\]
+A measurement of the mean and a measurement of the fluctuations
+therefore answer different questions.
+
+\leaf{schmidtpairs}{Choosing the orbitals in which to take the trace}
+We temporarily allow any two finite systems, A and B, so that the rows
+and columns of $C$ need not have the same number of entries.
+The matrix $CC^\dagger$ is positive, since
+$f^\dagger CC^\dagger f=\|C^\dagger f\|^2$, and its trace is the
+sum of all $|C_{ij}|^2$, which equals one. Let $u_k$ be its
+orthonormal eigenvectors with eigenvalues $\lambda_k$.
+
+If we project A onto $u_k$, the vector left on B has components
+$w_k(j)=\sum_i\bar u_k(i) C_{ij}$, whose squared norm is the
+probability $\lambda_k$ in Eq.~\eqref{measuref}. More generally,
+\[
+ \langle w_\ell|w_k\rangle=u_k^\dagger CC^\dagger u_\ell
+                    =\lambda_k\delta_{k\ell}.
+\]
+For $\lambda_k>0$ put $v_k=w_k/\sqrt{\lambda_k}$. Expanding
+each column of $C$ in the basis $u_k$ gives the Schmidt
+decomposition~\citetext{schmidtref},\lean{schmidt}
+\begin{equation}\label{schmidtform}
+ \ket\Psi=\sum_{\lambda_k>0}\sqrt{\lambda_k}\,
+              \ket{u_k}_{\rm A}\ket{v_k}_{\rm B}.
+\end{equation}
+The partners $v_k$ are orthonormal, so tracing over either system
+removes all cross terms. The two reduced matrices consequently
+have the same nonzero eigenvalues, even when their dimensions
+differ.
+
+With only one term the joint state is a product and either
+reduced state is pure. Conversely a pure reduction has just one
+nonzero eigenvalue, so the joint pure state is a product.\lean{isProd_iff_traceRight_pure}
+For both states of Eq.~\eqref{opposites} we have two equal
+weights. However, in a site measurement the partner of $L$ is $R$ in
+one case and $L$ in the other, and the reduced matrix has lost this
+pairing information.
+
+\topic{The two separated systems}
+In the dimer we have exactly one particle of each spin, so we can
+use the up and down sectors as A and B, since the antisymmetry is
+already in the creation operators. A partition into the left
+and right sites would answer another question. For example,
+in $\Ip$ the left site is either empty or doubly occupied, and
+its local Hilbert space must allow both particle numbers.
+
+\leaf{oneparticle}{Counting particles with a one-body matrix}
+For $N$ fermions in $M$ spin orbitals we use the convention
+\begin{equation}\label{oneRDM}
+ G_{ij}=\av{c_j^\dagger c_i},\qquad
+ G_{ii}=n_i,\qquad \operatorname{Tr}G=N .
+\end{equation}
+Taking the complex conjugate of an expectation value exchanges
+the indices, so $G$ is Hermitian.\lean{rdm1_isHermitian}
+Summing the diagonal entries gives the expectation of the
+total number operator, hence the trace is $N$.\lean{trace_rdm1}
+For a singlet dimer, grouping all up modes before the down
+modes, we have
+\[
+ G=\begin{pmatrix}\gamma&0\\0&\gamma\end{pmatrix},\qquad
+ \operatorname{Tr}\gamma=1 .
+\]
+An off-diagonal spin block would connect states with different
+numbers of up electrons, which is why the equality of the two
+matrices in Eq.~\eqref{traceup} suffices even for measurements
+involving a rotation of the spin.
+
+For a one-body operator $\hat h=\sum_{ij}h_{ij}c_i^\dagger c_j$
+we now obtain
+\begin{equation}\label{onetrace}
+ \av{\hat h}=\sum_{ij}h_{ij}G_{ji}=\operatorname{Tr}(hG).
+\end{equation}
+A local scalar potential selects only the site occupations,
+while a nonlocal potential can also probe the off-diagonal entries.
+This is the setting of Gilbert's extension of density functional
+theory~\citetext{gilbert}.
+
+\topic{A transpose worth checking}
+Many authors put the index of the creation operator first.
+The Lean function \texttt{rdm1} uses this convention, so its
+matrix is $G^{\mathrm T}$. To check which convention we have,
+we can put one electron in $(L+\ii R)/\sqrt2$, which gives
+\[
+ G=\frac12\begin{pmatrix}1&-\ii\\ \ii&1\end{pmatrix},\qquad
+ \av{c_L^\dagger c_R}=G_{RL}=\ii/2 .
+\]
+A transpose leaves the density unchanged and reverses the sign
+of the imaginary part, so using the wrong entry in a current
+formula would reverse the direction of motion.
+
+\leaf{paulibounds}{No natural spin orbital can hold two electrons}
+For a normalized orbital $f$ the operator
+$c_f=\sum_i\bar f_i c_i$ removes one electron from $f$.
+The expectation of its number operator is
+\[
+ f^\dagger G f=\av{c_f^\dagger c_f}=\|c_f\Psi\|^2 .
+\]
+This proves positivity.\lean{quad_rdm1} The anticommutation
+relation gives $c_fc_f^\dagger+c_f^\dagger c_f=1$, and hence
+\[
+ 1-f^\dagger G f=\|c_f^\dagger\Psi\|^2\geq0 .
+\]
+The missing occupation is the squared norm available for adding
+a particle.\lean{quad_one_sub_rdm1} The two inequalities hold
+for every $f$, so $0\leq G\leq I$. For a statistical mixture
+we average the two nonnegative squared norms with the same
+weights, and the bounds remain valid.
+
+Löwdin called the eigenvectors of $G$ natural spin
+orbitals~\citetext{lowdin}, whose occupations lie between zero
+and one. If we sum the two spin blocks of the dimer we obtain
+$2\gamma$, whose eigenvectors are spatial natural orbitals with
+occupations that can reach two. The distinction accounts for
+many apparent factors of two in the literature.
+
+\worked{A check on a larger lattice}
+For the two spinless fermions on the open three-site chain of
+Chapter~2, put $(a,b,c)=(1,\sqrt2,1)/2$ in the basis
+$12,13,23$. Calculate $G$ and its eigenvalues.
+\answer The product $\bar b c$ gives $\av{c_1^\dagger c_2}$.
+The end-to-end entry has the minus sign of
+Eq.~\eqref{endcorrelation}. We find
+\[
+ G=\frac14\begin{pmatrix}
+ 3&\sqrt2&-1\\ \sqrt2&2&\sqrt2\\ -1&\sqrt2&3
+ \end{pmatrix}
+ =I-\ket u\bra u,\qquad
+ u=\tfrac12(1,-\sqrt2,1)^{\mathrm T}.
+\]
+The eigenvalues are $1,1,0$, so the three fractional site
+occupations come from filling two orbitals completely. In
+contrast, $G=I/2$ for either state of Eq.~\eqref{opposites},
+and no change of orbital basis can turn those four halves into
+zeros and ones.
+
+\leaf{pairmatrix}{Counting a pair}
+To calculate the probability of double occupation we have to
+keep two indices on each side of the density matrix. We choose
+ordered pairs and set
+\begin{equation}\label{twoRDM}
+ P_{ij,k\ell}=\av{c_k^\dagger c_\ell^\dagger c_j c_i}.
+\end{equation}
+As before, the Lean matrix \texttt{rdm2} has the two groups of
+indices transposed. Note that exchanging $i$ and $j$ changes the sign,
+as does exchanging $k$ and $\ell$.\lean{rdm2_swap_left}
+Since $P_{ij,k\ell}=\langle c_\ell c_k\Psi|c_j c_i\Psi\rangle$,
+the diagonal entries are squared norms.\lean{rdm2_eq_inner}
+In particular $P_{ij,ij}=\av{\hat n_i\hat n_j}$ for $i\ne j$,
+whereas $P_{ii,ii}=0$.
+
+\topic{Tracing out one member of a pair}
+If we sum over the second index in both groups, the two middle
+operators give the total number operator $\hat N$,
+\begin{align}
+ \sum_j P_{ij,kj}
+ &=\av{c_k^\dagger\hat N c_i}
+   =(N-1)G_{ik}. \label{contractpair}
+\end{align}
+The factor $N-1$ occurs because $c_i$ has already removed one
+electron when $\hat N$ acts.\lean{sum_rdm2_contract}
+This operation is called contraction. Setting $k=i$, summing over
+the remaining index and using $\operatorname{Tr}G=N$ gives\lean{sum_rdm2_trace}
+\[
+ \operatorname{Tr} P=\sum_{ij}P_{ij,ij}=N(N-1).
+\]
+For $N=2$ we get two, although there is only one unordered
+pair. A convention that sums over $i<j$ counts the same pair
+once, so we must choose the prefactor in the energy accordingly.
+
+\worked{Contracting the dimer by hand}
+Use the mode order of Chapter~2 and find the terms that contribute to
+$G_{11}$ in $\Sg$ and $\Ip$.
+\answer In $\Sg$ only $P_{14,14}=1/2$ contributes, while in $\Ip$
+only $P_{12,12}=1/2$ contributes. Since $N-1=1$, contraction
+gives the same $G_{11}=1/2$, so it has erased the position of
+the partner.
+
+\leaf{pairenergy}{The part of the density matrix that enters the energy}
+Consider a Hamiltonian with one-body terms and pair interactions,
+and let $V_{ij,k\ell}=\bra{ij}V\ket{k\ell}$ in the ordinary product
+basis before antisymmetrization. Its expectation value is\lean{energy_eq_rdm}
+\begin{equation}\label{rdmenergy}
+ E=\sum_{ij}h_{ij}G_{ji}+
+       \frac12\sum_{ijk\ell} V_{ij,k\ell}P_{k\ell,ij}.
+\end{equation}
+The factor $1/2$ compensates for counting both orders of the
+pair. On the Hubbard dimer each opposite-spin pair on the same
+site contributes twice to the sum, and we are left with
+\[
+ E_{\rm int}=U d,\qquad
+ d=P_{12,12}+P_{34,34}.
+\]
+Since there are only two electrons, the events of double occupation
+on the two sites are mutually exclusive, so $d$ is the
+probability of finding both electrons on the same site.
+
+For $N\geq2$, Eq.~\eqref{contractpair} gives $G$ from $P$, and
+consequently we could evaluate the entire energy from $P$
+alone. The difficulty with minimizing over such matrices is
+to decide which of them can come from an $N$-electron state.
+This is the $N$-representability problem~\citetext{coleman}.
+
+\topic{The inverse question}
+Suppose instead that we know $G$ and would like to know $P$.
+We have already seen that the answer can be ambiguous, and we now
+quantify that ambiguity. We prescribe the entire complex
+one-body matrix of a two-electron singlet on two sites and
+ask for the smallest and largest possible $d$, and also
+whether every value in between is attainable.
+
+We will do the calculation twice. First we allow a single
+wavefunction with arbitrary complex amplitudes, and then we allow
+a statistical mixture of singlets. The distinction matters
+even at zero temperature, where degenerate states can be
+mixed without changing the energy.
+\leaf{singletdata}{Prescribing the one-body matrix}
+Write the normalized spatial singlet as
+\[
+ \ket\Psi=a\ket{LL}+b\ket{\Sg}+c\ket{RR},\qquad
+ |a|^2+|b|^2+|c|^2=1 .
+\]
+The three coefficients can be complex, while the symmetry of the
+spatial wavefunction fixes the two off-diagonal entries of
+$C$ to be equal.\lean{singlet} To find the one-body matrix of the
+up electron we sum over the two positions of the down electron,
+which gives\lean{reduction}
+\begin{equation}\label{dimerreduction}
+ C=\begin{pmatrix}a&b/\sqrt2\\ b/\sqrt2&c\end{pmatrix},
+ \qquad
+ \gamma=CC^\dagger=
+ \frac12\begin{pmatrix}1+x&p+\ii q\\ p-\ii q&1-x\end{pmatrix},
+\end{equation}
+where
+\begin{equation}\label{threecoordinates}
+ x=|a|^2-|c|^2,\qquad
+ p+\ii q=\sqrt2(a\bar b+b\bar c),\qquad d=|a|^2+|c|^2 .
+\end{equation}
+As before, $x=(n_L-n_R)/2$. The real part of the coherence
+determines the hopping energy, while the imaginary part determines
+the current for a real hopping. In the conventions of Chapter~2
+the energy is\lean{energy}
+\begin{equation}\label{totaldimer}
+ E=-2tp+vx+Ud .
+\end{equation}
+Thus a measurement of $\gamma$ fixes the first two terms, and our
+problem concerns the last one.
+
+\topic{Removing one phase}
+We abbreviate
+\[
+ r=\sqrt{p^2+q^2},\qquad R=r^2+x^2 .
+\]
+The two eigenvalues of $\gamma$ are
+$\lambda_\pm=(1\pm\sqrt R)/2$, and positivity requires $R\leq1$.
+If $p+\ii q=r\ee^{\ii\alpha}$, we multiply $C$ on both sides by
+$W=\operatorname{diag}(\ee^{-\ii\alpha},1)$. The new coefficient
+matrix remains symmetric and its reduction is
+$W\gamma W^\dagger$, where the upper off-diagonal entry becomes
+$r/2$, while neither $x$ nor $d$ changes. If $r=0$ we take $\alpha=0$.
+
+For the purposes of finding $d$ we can therefore work with a
+real one-body matrix. However, we must allow the \emph{wavefunction} to
+remain complex. When computing the hopping energy in
+Eq.~\eqref{totaldimer} we use the original $p$.
+
+\leaf{naturalpairs}{What the natural occupations leave undetermined}
+Let $R>0$ and choose real normalized eigenvectors
+$\phi_+,\phi_-$ of the rephased matrix, and in this basis let $K$
+be the symmetric coefficient matrix. We know that
+\[
+ KK^\dagger=\operatorname{diag}(\lambda_+,\lambda_-)=\Lambda .
+\]
+Since $K$ is symmetric, $K^\dagger K=\overline{KK^\dagger}
+=\Lambda$ as well, and associativity gives $\Lambda K=K\Lambda$.
+Since the eigenvalues are different, both off-diagonal entries
+of $K$ vanish. We have just derived the two-orbital form of
+the Löwdin--Shull expansion~\citetext{shull},
+\begin{equation}\label{pairphase}
+ \ket\Psi=A\ket{\phi_+\phi_+}+B\ket{\phi_-\phi_-},
+ \qquad |A|^2=\lambda_+,\quad |B|^2=\lambda_- .
+\end{equation}
+Every relative phase gives the same one-body matrix.\lean{orbital_data}
+Conversely we can start with any allowed $\lambda_\pm$ and
+construct a state in this way, and when the two eigenvalues coincide
+we may choose the site basis for this construction. Thus the
+condition $R\leq1$ is sufficient as well as necessary.\lean{pure_domain}
+
+\topic{Returning to the site basis}
+Set $s=r/\sqrt R$ and $k=x/\sqrt R$, so that $s^2+k^2=1$. The
+projectors onto the natural orbitals are\lean{projectors}
+\[
+ Q_\pm=\frac12\left[I\pm
+ \begin{pmatrix} k&s\\s&-k\end{pmatrix}\right].
+\]
+Indeed the matrix multiplying the sign squares to $I$, and
+$\gamma=\lambda_+Q_++\lambda_-Q_-$ in this gauge.
+The orbitals are real, so the coefficient matrix of
+Eq.~\eqref{pairphase} in the site basis is $A Q_++B Q_-$,
+whose off-diagonal entry is $s(A-B)/2$. Equating it to
+$b/\sqrt2$ gives\lean{phase_cost}
+\[
+ d=1-|b|^2=1-\frac{s^2}{2}|A-B|^2 .
+\]
+This is where the relative phase reappears. The partial trace
+discarded it, but a measurement involving two particles can detect it.
+
+\leaf{pureinterval}{All pure-state interaction energies}
+Choose the common phase so that $A=\sqrt{\lambda_+}$ and write
+$B=\ee^{\ii\theta}\sqrt{\lambda_-}$. Since
+$2\sqrt{\lambda_+\lambda_-}=\sqrt{1-R}$, we have
+\begin{equation}\label{dtheta}
+ d(\theta)=1-\frac{r^2}{2R}
+                   \left(1-\sqrt{1-R}\cos\theta\right).
+\end{equation}
+Opposite signs give the smallest double occupation\lean{phase_min}
+and equal signs give the largest, while all intermediate values occur
+as we vary $\theta$. Restoring the original site phases, the
+pure-state interval is $[d_-,d_+]$, with\lean{full_pure}
+\begin{align}
+ d_-&=1-\frac{r^2}{2R}\left(1+\sqrt{1-R}\right),\label{dpuremin}\\
+ d_+&=1-\frac{r^2}{2(1+\sqrt{1-R})}.\label{dpuremax}
+\end{align}
+We rationalized the expression for $d_+$ so that it remains
+well defined at the centre. For $R>0$ the interval has width\lean{pure_width}
+\[
+ d_+-d_-=\frac{r^2}{R}\sqrt{1-R}.
+\]
+On the surface $R=1$ the smaller natural occupation is zero, and
+there is just one doubly occupied natural orbital. Its two
+electrons have site probabilities $(1\pm x)/2$, so
+$d=[(1+x)/2]^2+[(1-x)/2]^2=(1+x^2)/2$, as predicted.
+
+\topic{The exceptional point}
+At $x=r=0$ the expression for $d_-$ is indeterminate, since
+the eigenvectors of $\gamma=I/2$ can be chosen freely and the
+argument that forced $K$ to be diagonal no longer applies.
+For any $0\leq d\leq1$ take\lean{centre_range}
+\[
+ \ket{\Psi_d}=\sqrt{1-d}\ket{\Sg}
+             +\sqrt d\,\frac{\ket{LL}-\ket{RR}}{\sqrt2}.
+\]
+The two terms in $a\bar b+b\bar c$ cancel, so the state has
+$\gamma=I/2$ and double occupation $d$. Thus the interval at
+the centre is $[0,1]$. Note the minus sign between the two
+ionic configurations, since with a plus sign this particular real
+superposition would generally have a nonzero bond expectation.
+
+\worked{An abrupt change at the centre}
+Take $r=0$ and $x\ne0$, however small, and find the pure-state
+interval.
+\answer Both endpoints are one, since the natural orbitals are the
+sites themselves and every pure state with these data has
+$b=0$. Along this line the pure minimum jumps from one to
+zero when we arrive at the centre. Along $x=0$, on the other
+hand, $d_-=(1-\sqrt{1-r^2})/2$ tends continuously to zero,
+although both paths end at the same one-body matrix.
+
+\leaf{mixingpair}{The range of a mixture}
+If the observed coherence vanishes, an easy way of arranging
+$x>0$ is to prepare $LL$ with probability $x$ and $\Sg$ with
+probability $1-x$, which gives a mixture with $d=x$. For example, at
+$x=1/10$ the electrons are together in only one run out of
+ten, while every pure singlet at this same one-body matrix puts them
+together in \emph{every} run.
+
+To find the exact range for a mixture, we turn the problem
+around. If we know both $x$ and $d$, then we already
+know the three probabilities,
+\begin{equation}\label{threeweights}
+ P_L=\frac{d+x}{2},\qquad P_{\Sg}=1-d,\qquad P_R=\frac{d-x}{2}.
+\end{equation}
+In particular $|x|\leq d\leq1$. We now ask for the largest coherence
+that we can obtain with these probabilities.
+
+For a pure state Eq.~\eqref{threecoordinates} adds two complex
+numbers with lengths $\sqrt{2P_L P_{\Sg}}$ and
+$\sqrt{2P_R P_{\Sg}}$, whose sum is longest when they point
+in the same direction. We denote the maximum length by
+\begin{align}
+ f_x(d)&=\sqrt{1-d}\left(\sqrt{d+x}+\sqrt{d-x}\right),\label{capacity}\\
+ f_x(d)^2&=2(1-d)\left(d+\sqrt{d^2-x^2}\right).\label{capacitysq}
+\end{align}
+
+The same upper bound holds for every mixture. To see this,
+we denote averaging over preparations by $\mathbb E$, and the
+Cauchy--Schwarz inequality gives
+\[
+ |\mathbb E(a\bar b)|^2\leq\mathbb E(|a|^2)\,\mathbb E(|b|^2)
+ =P_L P_{\Sg}.
+\]
+The other product is bounded in the same way, and adding the two
+bounds on the moduli gives $r\leq f_x(d)$. Note that no assumption about
+the number of states in the mixture entered the argument.
+
+\leaf{twopreparations}{Two equally probable preparations suffice}
+We now show that \emph{every} value $0\leq r\leq f_x(d)$ occurs
+in a mixture. First take
+\[
+ a=\ee^{\ii\beta}\sqrt{P_L},\qquad b=\sqrt{P_{\Sg}},\qquad
+ c=\ee^{-\ii\beta}\sqrt{P_R}.
+\]
+Both terms in $a\bar b+b\bar c$ have phase $\beta$, so the
+coherence $p+\ii q$ is $f_x(d)\ee^{\ii\beta}$. In a second
+preparation we use the complex conjugate coefficients, so that the
+probabilities remain unchanged while the imaginary part of the
+coherence reverses sign.
+
+Mixing the two states with equal weights gives the real
+coherence $f_x(d)\cos\beta$.\lean{conjugate_range}
+We choose $\cos\beta=r/f_x(d)$, and if $f_x(d)=0$ the only possible
+$r$ is zero and either preparation alone suffices.
+Finally we undo the common change of site phases and obtain the
+original complex matrix with two equally weighted states that
+have the same $x$ and the same $d$.\lean{equal_pair}
+
+\fig{conjugates}{The two blue dots give the coherences of the
+individual preparations, and their midpoint gives the measured
+coherence. Restoring the original phase rotates all three points
+together. Here $x=d=2/3$, $\beta=\pi/3$ and $\cos\alpha=3/5$.}
+
+We should distinguish this construction from mixing two
+solutions of the pure-state search, where we would require
+each state separately to have the prescribed $\gamma$. Here
+only their average must have that matrix, and the individual
+states can carry opposite currents in the gauge used in
+Fig.~\ref{conjugates}. This freedom explains why the minimum
+can decrease.
+
+\leaf{mixedrange}{Reading off the two endpoints}
+We have reduced the ensemble problem to two inequalities,
+\[
+ |x|\leq d\leq1,\qquad r\leq f_x(d).
+\]
+We put $u=|x|$. For $u<d<1$ we can differentiate
+Eq.~\eqref{capacitysq}, and the logarithmic derivative is
+\[
+ \frac{\dd}{\dd d}\log f_x(d)^2
+    =-\frac{1}{1-d}+\frac{1}{\sqrt{d^2-u^2}} .
+\]
+It changes sign where $\sqrt{d^2-u^2}=1-d$, or
+$d_*=(1+u^2)/2$. The curve starts at
+$f_x(u)=\sqrt{2u(1-u)}$, rises to $\sqrt{1-u^2}$ and falls
+to zero at $d=1$, while if $u=1$ the sole possibility is $d=1$.
+
+\fig{allowed}{At fixed $x=2/3$, a horizontal line selects the
+allowed double occupations. The shading includes mixtures, while pure
+states occupy the region between the two curves. At $r=1/3$
+the dashed curve sets the pure minimum and the left edge sets
+the ensemble minimum.}
+
+For a pure state the two arrows of lengths
+$\sqrt{2P_LP_{\Sg}}$ and $\sqrt{2P_RP_{\Sg}}$ can also point
+in opposite directions. The smallest possible coherence is
+therefore
+\[
+ g_x(d)=\sqrt{1-d}\left|\sqrt{d+x}-\sqrt{d-x}\right| .
+\]
+It decreases from $f_x(u)$ to zero for $0<u<1$. Mixtures
+remove this lower bound on $r$, but they retain the upper bound.
+
+\topic{Assigning the roots to the curves}
+At either boundary $r=f_x(d)$ or $r=g_x(d)$, squaring
+$r^2-2d(1-d)=\pm2(1-d)\sqrt{d^2-x^2}$ gives
+\[
+ 4R(1-d)^2-4r^2(1-d)+r^4=0 .
+\]
+For $R>0$ its roots are precisely $d_-$ and $d_+$, and
+the larger root is on the falling branch of $f_x$.
+If $r>f_x(u)$ the smaller root is on the rising branch, while
+if $r<f_x(u)$ it belongs to $g_x$, so only the pure search
+stops there. For a mixture we can go all the way down to $u$.
+
+We have thus obtained the complete ensemble interval
+$[d_{\rm e},d_+]$, where\lean{full_ensemble}
+\begin{equation}\label{ensemblebottom}
+ d_{\rm e}=
+ \begin{cases}
+ |x|,& r^2\leq2|x|(1-|x|),\\
+ d_-,& r^2>2|x|(1-|x|).
+ \end{cases}
+\end{equation}
+At $R=0$ this gives $[0,1]$, and the two minima differ strictly
+when $0<R<2|x|-x^2$.\lean{gap_iff}
+At equality the two expressions for the lower endpoint agree
+for $R>0$, while the upper endpoint always agrees with the pure one.
+
+\topic{The interaction functional}
+For repulsive $U$ the constrained search selects $U d_-$
+for pure singlets and $U d_{\rm e}$ for ensembles, taking
+$d_-=0$ at the centre. Allowing mixtures gives the lower
+convex envelope of the pure search~\citetext{schilling}.
+In fact, mixing preparations averages both the matrix entries
+and the interaction energy, so minimizing the height at a
+specified matrix gives the lower boundary of the
+convex hull. The dimer lets us see exactly where this changes
+the answer~\citetext{cohen},~\citetext{liebert}.
+For attractive $U$ both searches select $U d_+$, and the common
+maximum of $d$ then determines the minimum energy.
+
+\leaf{complexexample}{An example with a current}
+Suppose we are given the following one-spin matrix,
+\[
+ \gamma=\begin{pmatrix}
+ 5/6&1/10+2\ii/15\\
+ 1/10-2\ii/15&1/6
+ \end{pmatrix}.
+\]
+Its trace is one, and reading off the coordinates gives
+$x=2/3$, $p=1/5$, $q=4/15$, so $r=1/3$ and $R=5/9$.
+The square root in Eq.~\eqref{dpuremin} is $2/3$, and substitution
+gives
+\[
+ \begin{array}{c|cc}
+     &\text{smallest }d&\text{largest }d\\ \hline
+ \text{pure singlets}&5/6&29/30\\
+ \text{mixtures of singlets}&2/3&29/30
+ \end{array}
+\]
+To prepare the lower endpoint for mixtures, we set
+$\ee^{\ii\alpha}=(3+4\ii)/5$ and use the two normalized states
+\[
+ \ket{\Psi_\pm}=\sqrt{2/3}\,\ee^{\ii(\alpha\pm\pi/3)}
+                          \ket{LL}+\sqrt{1/3}\ket{\Sg}.
+\]
+Each gives $x=d=2/3$, and the two coherences average to
+$(2/3)\ee^{\ii\alpha}\cos(\pi/3)=1/5+4\ii/15$.
+At $U=6t$ the two minima of the interaction energy differ by
+$t$, while the kinetic and potential energies are identical in the
+two searches, namely $-2t/5$ and $2v/3$.
+
+\worked{The saving of the mixture}
+Find how often we find both electrons on the less populated site
+in each minimizing preparation.
+\answer The probability on the right is $(d-x)/2$. The minimizing
+pure state puts both electrons there once in twelve runs, while the
+mixture never does. Its probability of finding both on the
+left also drops by $1/12$, and the sum of the two reductions is
+$1/6$, as required by the energy difference.
+
+\leaf{backtodensity}{From the one-body matrix back to the density}
+We have worked at fixed $x,p,q$. In ordinary lattice DFT, however, we
+prescribe only $x$, and we must then minimize over the remaining
+matrix entries as well. For the repulsive singlet dimer with
+real hopping $-t$, $t>0$, the ensemble functional is
+\[
+ F(x)=\min_{p^2+q^2\leq1-x^2}
+       \big[-2tp+U d_{\rm e}(r,x)\big].
+\]
+At a given $r$ the interaction is independent of the direction
+of $(p,q)$, so the kinetic energy selects $p=r$, $q=0$.
+Moreover, at fixed $x$ the interaction is constant for
+$0\leq r\leq\sqrt{2|x|(1-|x|)}$, and in this interval increasing
+$r$ lowers the energy. Thus the minimum can always be taken
+where the pure and ensemble costs agree, and their difference at a
+prescribed one-body matrix need not persist in the search at a
+prescribed density.
+
+\worked{Recovering the unbiased ground state}
+Set $x=0$, minimize over $r$ and compare with Chapter~2.
+\answer The quantity to minimize on $[0,1]$ is
+\[
+ -2tr+\frac U2\big(1-\sqrt{1-r^2}\big).
+\]
+For $U>0$ its derivative increases from $-2t$ to $+\infty$
+and vanishes at $r=4t/\sqrt{U^2+16t^2}$. For $U=0$ the same
+expression gives the endpoint $r=1$. Substitution gives
+\[
+ F(0)=\frac{U-\sqrt{U^2+16t^2}}2 ,
+\]
+the energy of the singlet found by diagonalizing the Hamiltonian.
+At $U=3t$ we have $r=4/5$ and $d=1/5$, where this last number is
+the probability of double occupation in the ground state.
+
+\topic{An investigation}
+Keep the density fixed at $x=0$ and increase $U$ from zero.
+Draw the minimizing point in the plane with coordinates $r$
+and $d$. The lines of constant energy have slope $2t/U$ for
+$U>0$. Determine which one first touches the allowed set when we raise
+the energy from below. This construction will give us a way
+to discuss minimization even when a derivative does not exist.

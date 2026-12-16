@@ -1,0 +1,619 @@
+\parttitle{25}{Double excitations}{Double excitations in the dimer}
+Consider a sample of identical dimers with $U=3t$ and two equivalent
+sites. We found two singlet excitation energies in Chapter~12, namely
+$4t$ and $5t$. If we now apply a weak alternating voltage and
+measure the charge on the left site, we will find a resonance at $4t$.
+However, we can sweep the frequency through $5t$ without seeing a second
+resonance. The ensemble calculation and the response calculation are both exact.
+
+We will see how to recover the missing line by making the sites
+slightly inequivalent~\citetext{dimerresponse}. This small change will also
+allow us to study why the time-dependent Kohn--Sham potential depends
+on the past history of the density. Throughout this chapter we put
+$\hbar=1$ and denote time by $\tau$, reserving $t$ for the hopping.
+
+\topic{A double excitation}
+Let us first turn off the interaction. At $v=0$ the two orbitals are
+$g=(L+R)/\sqrt2$ and $u=(L-R)/\sqrt2$. Multiplying them out gives
+\[
+ \ket{gg}=\frac{\ket{\Ip}+\ket{\Sg}}{\sqrt2},\qquad
+ \ket{uu}=\frac{\ket{\Ip}-\ket{\Sg}}{\sqrt2}.
+\]
+The remaining singlet has one electron in each orbital,
+\[
+ \frac{\ket{gu}+\ket{ug}}{\sqrt2}=\ket{\Imn}.
+\]
+In this basis the ground state has energy $-2t$, the middle
+singlet has energy zero and the upper one has energy $2t$.
+
+We can reach $\ket{uu}$ from the ground state only by promoting both
+electrons. We call this a double excitation.\lean{antibonding_pair}
+
+Each term in $\opD$ acts on one electron. If it acts on the first,
+the integral over the second gives $\langle u|g\rangle=0$, and the other
+term vanishes for the same reason. Consequently,
+$\bra{uu}\opD\ket{gg}=0$. This argument works for any pair of
+orthogonal orbitals, even on inequivalent sites.
+
+\worked{The energy of the promotion}
+Take $v=0$ and $U=0$. Find the energy needed to promote the first
+electron and then the second.
+\answer Each promotion requires the energy $t-(-t)=2t$, so the upper line would
+therefore occur at $4t$ if the probe could excite it.
+
+\leaf{singlets}{What remains of the double excitation at finite interaction}
+We return to the symmetric dimer with $t>0$. The even block of
+Eq.~\eqref{parityH} has a negative off-diagonal element $-2t$,
+so we can choose both ground-state coefficients positive. We write
+\begin{equation}\label{mixing}
+ \ket{0}=b\ket{\Sg}+a\ket{\Ip},\quad
+ \ket{1}=\ket{\Imn},\quad
+ \ket{2}=-a\ket{\Sg}+b\ket{\Ip}.
+\end{equation}
+The first row of the eigenvalue equation gives $-2ta=E_0b$.
+Using $a^2+b^2=1$ and $C=\sqrt{U^2+16t^2}$ we obtain
+\[
+ a^2=\frac{C-U}{2C},\qquad b^2=\frac{C+U}{2C},\qquad
+ ab=\frac{2t}{C}.
+\]
+As we increase $U$, the ground state gradually loses its ionic
+component, while in the upper state the opposite happens.
+We can follow this state continuously from $\ket{uu}$ at
+$U=0$.\lean{upper_continuous} In fact,
+\[
+ \ket{2}=\frac{b+a}{\sqrt2}\ket{uu}
+         +\frac{b-a}{\sqrt2}\ket{gg}.
+\]
+The name double excitation refers here to the origin of the state,
+since at finite $U$ it contains both determinants.
+
+\topic{The selection rule}
+The imbalance annihilates $\ket{\Sg}$ and interchanges
+$\ket{\Ip}$ and $\ket{\Imn}$. Hence
+\begin{equation}\label{Dtable}
+ \opD\ket{0}=a\ket{1},\quad
+ \opD\ket{1}=a\ket{0}+b\ket{2},\quad
+ \opD\ket{2}=b\ket{1}.
+\end{equation}
+Both $\ket{0}$ and $\ket{2}$ are even under exchange of the sites,
+so the odd operator $\opD$ has a vanishing matrix element between them.
+However, the derivative of the ensemble energy with respect to $q$
+is still $C$.\lean{dark_gap}
+
+\worked{Two different probabilities}
+For $U=3t$ find the probability of double occupation in $\ket{2}$
+and the probability of finding both electrons in $u$.
+\answer We have $a=1/\sqrt5$ and $b=2/\sqrt5$. The answers are
+$b^2=4/5$ and $(a+b)^2/2=9/10$, respectively.
+
+\leaf{retarded}{How an excitation enters the density response}
+We derive the linear response~\citetext{kubo} by preparing the ground state of $H(v)$ and adding a small potential
+$f(\tau)\opD$ at time zero. We define $\delta x$ as the change of
+$x=\av{\opD}$ to first order in $f$. Expanding the wavefunction as
+$\sum_j c_j(\tau)\exp(-\ii E_j\tau)\ket{j}$, we find
+\[
+ \ii\dot c_j(\tau)=f(\tau)\sum_k
+  \ee^{\ii(E_j-E_k)\tau}D_{jk}\,c_k(\tau),\qquad
+ D_{jk}=\bra{j}\opD\ket{k}.
+\]
+There is already one power of $f$ on the right, so we can
+replace $c_k$ there by its initial value, $\delta_{k0}$. For $j>0$
+the first-order amplitude is
+\[
+ c_j^{(1)}(\tau)=-\ii D_{j0}\int_0^\tau
+                  \ee^{\ii\omega_j s}f(s)\,\dd s,\qquad
+ \omega_j=E_j-E_0.
+\]
+The correction to $c_0$ is purely imaginary and drops out of
+$\delta x$. The cross term between the ground state and state $j$
+is $2\operatorname{Re}[D_{0j}\ee^{-\ii\omega_j\tau}c_j^{(1)}(\tau)]$.
+Inserting the amplitude, we obtain
+\begin{equation}\label{retarded}
+ \delta x(\tau)=-2\sum_{j>0} W_j
+   \int_0^\tau \sin[\omega_j(\tau-s)]f(s)\,\dd s,
+ \qquad W_j=|D_{j0}|^2 .
+\end{equation}
+This response is causal, since only values of the field up to the time of
+the measurement enter the integral. The two factors of $D$ have
+different origins, as one comes from applying the field and the other
+from measuring the imbalance.
+
+\worked{A sudden increase of the left potential}
+Switch on a small constant bias $f_0>0$ at $\tau=0$ in the symmetric
+dimer. Determine the sign of the initial acceleration.
+\answer Only $W_1=a^2$ contributes. Integrating the sine gives
+\[
+ \delta x(\tau)=-\frac{2a^2 f_0}{\omega_1}(1-\cos\omega_1\tau).
+\]
+Thus $\delta\ddot x(0^+)=-2a^2 f_0\omega_1<0$. Charge starts to
+leave the site whose potential we have raised.
+
+\leaf{residues}{A line, its position and its weight}
+To measure a spectrum we drive the dimer at a frequency $\omega$,
+using fields proportional to $\ee^{-\ii\omega\tau}$ and take the
+real part at the end. To avoid a sudden switch we start in the
+remote past and multiply the field by $\ee^{\eta\tau}$, with $\eta>0$.
+The frequency is then $\zeta=\omega+\ii\eta$. With $u=\tau-s$ the
+integral that multiplies each $W_j$ in Eq.~\eqref{retarded} becomes
+\[
+ -2\int_0^\infty \ee^{\ii\zeta u}\sin(\omega_j u)\,\dd u
+ =\frac{1}{\zeta-\omega_j}-\frac{1}{\zeta+\omega_j}.
+\]
+The positive $\eta$ ensures convergence, and taking $\eta$ down to zero
+after the integration gives the retarded prescription.
+
+It will be convenient to write $z=\zeta^2$. The ratio of the density
+amplitude to the applied field is then
+\begin{equation}\label{spectral}
+ \chi(z)=\sum_{j>0}\frac{2\omega_j W_j}{z-\omega_j^2}.
+\end{equation}
+A transition contributes a pole only if $W_j$ is nonzero.
+The residue at $\zeta=\omega_j$ is $W_j$ for an isolated transition,
+while in the variable $z$ it is $2\omega_j W_j$. This distinction will
+matter when we invert the response.
+
+\topic{A numerical check with the asymmetric dimer}
+We use the table in Chapter~12 with $t=1/\sqrt2$, $U=5/4$ and $v=-3/4$.
+Since $\opD$ is diagonal with entries $1,0,-1$, we obtain
+\[
+ W_1=\frac{(2\cdot2-1\cdot(-1))^2}{14\cdot6}=\frac{25}{84},
+ \qquad
+ W_2=\frac{(2\cdot1-1\cdot4)^2}{14\cdot21}=\frac{2}{147}.
+\]
+The gaps are $2$ and $7/2$. Consequently,\lean{interacting_spectrum}
+\begin{equation}\label{chi}
+ \chi(z)=\frac{25/21}{z-4}+\frac{2/21}{z-49/4}.
+\end{equation}
+The upper line has only $8/175$ of the weight of the lower one.
+Using the full occupation difference in both the field coupling and
+the measurement multiplies both weights by four.
+
+\leaf{weak}{Making the upper line visible}
+Let us now start at $v=0$ and increase the static bias slightly.
+The three levels are distinct for $t>0$, so we can follow them
+locally in order.\lean{local_branches} We choose the phases so that the
+eigenvectors are real and vary continuously with $v$.
+
+To find the first-order change in the ground state, we project
+$(H(0)+v\opD)\ket{0(v)}=E_0(v)\ket{0(v)}$ onto $\bra{1}$.
+Keeping terms linear in $v$ gives
+\[
+ (E_1-E_0)\langle 1|0(v)\rangle=-va+O(v^2).
+\]
+The upper state mixes with the same odd state, but the energy denominator
+now has the opposite sign. Using Eq.~\eqref{Dtable}, we have
+\begin{align*}
+ \ket{0(v)}&=\ket{0}-\frac{va}{E_1-E_0}\ket{1}+O(v^2),\\
+ \ket{2(v)}&=\ket{2}+\frac{vb}{E_2-E_1}\ket{1}+O(v^2).
+\end{align*}
+Both corrections contribute to the transition amplitude. Inserting
+them on the two sides of the operator gives
+\begin{align*}
+ \bra{2(v)}\opD\ket{0(v)}
+ &=vab\left(\frac{1}{E_2-E_1}-\frac{1}{E_1-E_0}\right)+O(v^2)\\
+ &=v\,\frac{2t}{C}
+   \left(\frac{2}{C-U}-\frac{2}{C+U}\right)+O(v^2)\\
+ &=v\,\frac{U}{2tC}+O(v^2).
+\end{align*}
+Here we used $C^2-U^2=16t^2$. At $U=0$ the two contributions
+cancel, which is the one-electron selection rule we obtained at the
+beginning of the chapter.
+
+\topic{Changing the sign of the bias}
+Exchanging the sites sends $v$ to $-v$ and changes the sign of
+$\opD$, so its squared matrix element is unchanged. The simple
+eigenvalues are analytic near zero by the implicit function theorem
+applied to the characteristic polynomial. The spectral projectors
+are also analytic, since
+$P_j=\prod_{k\ne j}(H-E_k I)/(E_j-E_k)$.
+Thus $W_2=\operatorname{Tr}(P_2\opD P_0\opD)$ is even and analytic.
+The next possible term after $v^2$ is of order $v^4$.
+\leaf{weakline}{A small weight at a finite energy}
+Squaring the amplitude gives our result for the upper
+line,\lean{dark_weight}
+\begin{equation}\label{weakweight}
+ W_2(v)=\frac{U^2}{4t^2(U^2+16t^2)}\,v^2+O(v^4).
+\end{equation}
+For $U=3t$ a bias of $0.1t$ gives an estimated weight of $0.0009$.
+The lower line has weight $1/5$ at zero bias, so even with perfect
+energy resolution we would need considerable sensitivity to detect
+the second line.
+
+\fig{dark}{We diagonalize the singlet Hamiltonian at $U=3t$.
+At $v=0$ the excitation energy is $5t$ (left) and its weight vanishes
+(right). The dashed curve gives the first term of
+Eq.~\eqref{weakweight}, and the weight is multiplied by 100.}
+
+\worked{An independent check on the two weights}
+Insert a complete set of singlets between the two factors of
+$\opD^2$. Use the result to check the asymmetric dimer of
+Eq.~\eqref{chi} without calculating either excited state.
+\answer The ground state itself contributes $|\bra{0}\opD\ket{0}|^2$.
+We obtain
+\[
+  W_1+W_2=\av{\opD^2}_0-\av{\opD}_0^2
+  =\frac{4+1}{14}-\left(\frac{3}{14}\right)^2
+  =\frac{61}{196}.
+\]
+Indeed $25/84+2/147=61/196$. Thus the total weight measures
+the ground-state fluctuations of the imbalance, while a measurement
+of the mean charge alone does not give these fluctuations.
+
+\leaf{onepole}{The number of lines a static kernel can produce}
+We now construct the ground-state Kohn--Sham system for the asymmetric
+example. Equation~\eqref{inverse} with $p=q=0$ and $x=3/14$ gives
+\[
+ v_{\s}=-3\sqrt{2/187},\qquad \Omega=14\sqrt{2/187}.
+\]
+The two systems have the same site occupations.\lean{dimer_density_match}
+The noninteracting state with both electrons in the upper orbital
+has zero transition weight, and we can calculate the remaining weight
+directly from the occupied orbital.
+
+Each electron has probability $(1+x)/2$ of occupying the left site
+and $(1-x)/2$ of occupying the right site. Its contribution to
+$\opD$ is $\pm1/2$, with variance $(1-x^2)/4$. The two electrons
+in the doubly occupied orbital have independent positions, so
+$W_{\s}=(1-x^2)/2=187/392$. Hence\lean{response_formulas}
+\begin{equation}\label{bareks}
+ \chi_{\s}(z)=\frac{A_{\s}}{z-\Omega^2},\qquad
+ A_{\s}=2\Omega W_{\s}=\frac{187}{196}\Omega.
+\end{equation}
+
+\topic{A frequency-independent correction}
+In linear response we write the change of the Kohn--Sham potential
+as $f+K\,\delta x$, where $K$ includes the Hartree, exchange and
+correlation terms~\citetext{casida}. Solving $\delta x=\chi_{\s}(f+K\,\delta x)$
+with $K$ constant gives
+\[
+ \chi_K(z)=\frac{A_{\s}}{z-\Omega^2-A_{\s}K}.
+\]
+We can move the pole, but we still have only one pole in $z$.
+An adiabatic approximation that evaluates a differentiable static
+functional at the instantaneous density has exactly this
+limitation~\citetext{double}.\lean{no_static_kernel}
+
+\worked{Fit the lower line exactly}
+Choose $K$ so that the first transition occurs at $\omega=2$.
+Calculate its weight.
+\answer We need $K=(4-\Omega^2)/A_{\s}$. The residue in frequency
+is $A_{\s}/4\simeq0.345$, whereas the interacting value is
+$25/84\simeq0.298$. Fitting the energy leaves an error in the
+intensity as well as a missing line. For the calculation of oscillator strengths with a frequency-dependent kernel see Ref.~\citetext{strengths}.
+
+\leaf{zero}{The frequency at which the charge stands still}
+Between the two poles of Eq.~\eqref{chi} the two terms have opposite
+signs, and they cancel at one frequency. To see the cancellation,
+we put the two fractions over a common denominator,
+\begin{equation}\label{zeroform}
+ \chi(z)=A\,\frac{z-c}{(z-L)(z-H)},\quad
+ L=4,\quad H=\frac{49}{4},\quad A=\frac97 .
+\end{equation}
+The coefficient of $z$ in the numerator is $25/21+2/21=A$.
+The constant term gives\lean{response_zero}
+\[
+ c=\frac{25H+2L}{27}=\frac{419}{36}.
+\]
+At $\omega=\sqrt c\simeq3.412$ the steady oscillation of the
+imbalance vanishes in the limit of zero broadening. Both transitions
+contribute to the wavefunction, but their contributions to the measured
+charge cancel.
+
+\topic{Inverting the response}
+Away from the zeros and poles we can solve for the kernel required
+to reproduce the interacting response,\lean{kernel_unique}
+\begin{equation}\label{invkernel}
+ K(z)=\frac{1}{\chi_{\s}(z)}-\frac{1}{\chi(z)}.
+\end{equation}
+The first term stays finite at $z=c$, while the second diverges there.
+To find its coefficient, we set $b_0=L+H-c$ and $k=(c-L)(H-c)$.
+Multiplying out gives
+\[
+ (z-L)(z-H)=(z-c)(z-b_0)-k.
+\]
+We therefore have the exact result
+\begin{equation}\label{fullkernel}
+ K(z)=\left(\frac{1}{A_{\s}}-\frac1A\right)z
+      +\frac{b_0}{A}-\frac{\Omega^2}{A_{\s}}
+      +\frac{k/A}{z-c}.
+\end{equation}
+Since $L<c<H$, the residue $k/A$ is positive.\lean{kernel_residue}
+The pole of the kernel lies at a zero of the density response.
+Assigning the excitation energy $\sqrt c$ to this pole would give
+the wrong answer, since the measured excitation energies remain $2$ and
+$7/2$.
+
+\leaf{vanish}{Restoring the symmetry}
+We can now understand how the second resonance disappears when we
+restore site symmetry. Consider two positive strengths $S$ and $T$
+at squared frequencies $L<H$. All four quantities can depend on
+the bias. Repeating the preceding calculation gives
+\[
+ \chi(z)=\frac{S}{z-L}+\frac{T}{z-H},\qquad
+ c=\frac{SH+TL}{S+T}.
+\]
+Thus $L<c<H$ as long as both lines are present.\lean{unique_zero}
+In particular,
+\begin{equation}\label{merging}
+ H-c=\frac{T(H-L)}{S+T},\qquad
+ \frac{k}{S+T}=\frac{ST(H-L)^2}{(S+T)^3}.
+\end{equation}
+The second expression is the kernel residue whenever the inverse
+reference response stays finite and continuous at $c$.\lean{residue_limit}
+
+For the repulsive dimer $T=2\omega_2 W_2$ tends to zero quadratically
+with $v$, while $S$ tends to a strictly positive value.
+Both quantities in Eq.~\eqref{merging} therefore vanish as $v^2$.
+At $v=0$ the numerator $z-c$ in Eq.~\eqref{zeroform} cancels the
+factor $z-H$ in the denominator. The remaining response has only
+one line, although the upper eigenstate is still present.
+
+\worked{The distance between the zero and the upper pole}
+Set $U=3t$ and work in units with $t=1$. Find the leading term of
+$H(v)-c(v)$ for small $v$.
+\answer At zero bias $L=16$, $H=25$ and $S=2\cdot4/5=8/5$.
+Equation~\eqref{weakweight} gives $T=2\cdot5\cdot9v^2/100+O(v^4)$.
+Substitution yields
+\[
+ H(v)-c(v)=\frac{81}{16}v^2+O(v^4).
+\]
+Here we subtract the zero from the \emph{moving} upper pole.
+The change of the upper excitation energy itself also contributes
+at second order if we measure from $H(0)$.
+
+\topic{An investigation}
+Keep $t$ fixed and decrease $U$ towards zero, and use
+Eq.~\eqref{weakweight} to determine how rapidly the coefficient
+of $v^2$ vanishes. Explain the result in terms of the two orbital
+promotions at the beginning of the chapter.
+\leaf{history}{From a pole to a memory integral}
+We return to the asymmetric dimer of Eq.~\eqref{chi}. We want to
+calculate the charge at time $\tau$ for a field that we can switch
+on and off. Let us first solve the simpler problem of a harmonic
+oscillator starting at rest. For a continuous force $f$ define
+\begin{equation}\label{wave}
+ (G_\omega f)(\tau)=\int_0^\tau
+      \frac{\sin[\omega(\tau-s)]}{\omega}f(s)\,\dd s .
+\end{equation}
+The first derivative replaces the sine divided by $\omega$ with a
+cosine. The upper endpoint contributes zero since $\sin 0=0$, while
+on differentiating again the endpoint contributes $f(\tau)$.
+Thus $r=G_\omega f$ satisfies\lean{solve}
+\[
+ \ddot r+\omega^2r=f,\qquad r(0)=\dot r(0)=0.
+\]
+There is only one such solution, since the difference of any two solves
+the unforced equation with zero initial energy and remains zero.
+
+\topic{Two oscillators and one measured charge}
+We write $X=\delta x$, $r_1=G_2f$ and $r_2=G_{7/2}f$.
+By Eq.~\eqref{retarded},
+\[
+ X=-\frac{25}{21}r_1-\frac{2}{21}r_2 .
+\]
+Knowing $X$ at one instant gives us only one combination of the
+two displacements, so let us keep track of their difference as well.
+We introduce $Y=A(r_2-r_1)/(H-L)$, with $A,L,H$ from
+Eq.~\eqref{zeroform}. Using the oscillator equations twice gives
+\begin{equation}\label{coupled}
+ \ddot X+b_0X=-Af+kY,\qquad \ddot Y+cY=X .
+\end{equation}
+For example, $\ddot Y=A(Lr_1-Hr_2)/(H-L)$ since the common
+force cancels, and adding $cY$ gives exactly $X$.
+Since both $Y$ and $\dot Y$ start at zero, we conclude that\lean{causal}
+\[
+ Y(\tau)=(G_{\sqrt c}X)(\tau).
+\]
+We can store the previous values of $X$ and evaluate the integral.
+Equivalently we can propagate just two additional numbers,
+$Y$ and $\dot Y$, together with the charge.
+
+\leaf{timedrive}{The potential needed by the Kohn--Sham system}
+The Kohn--Sham system has one active transition. Its driven equation
+follows from Eq.~\eqref{bareks} and the same oscillator calculation,
+\[
+ \ddot X+\Omega^2 X=-A_{\s}(f+f_{\Hxc}).
+\]
+We know the external field $f$ required in the interacting system
+from Eq.~\eqref{coupled}. Subtracting it from the total field needed
+by the Kohn--Sham system gives\lean{feedback}
+\begin{equation}\label{timefeedback}
+ f_{\Hxc}=
+ \left(\frac1A-\frac1{A_{\s}}\right)\ddot X+
+ \left(\frac{b_0}A-\frac{\Omega^2}{A_{\s}}\right)X
+ -\frac{k}{A}G_{\sqrt c}X .
+\end{equation}
+We can check each term by using a sinusoidal field with an
+adiabatic switch. Two time derivatives give $-z$, while
+the oscillator $G_{\sqrt c}$ multiplies the field by $1/(c-z)$.
+We recover Eq.~\eqref{fullkernel}, including the sign of the pole.
+
+\topic{The acceleration term}
+The coefficient of $\ddot X$ may look surprising. In fact, even before
+any density has had time to accumulate, a sudden field $f_0$
+produces the acceleration $-Af_0$ in the interacting system.
+The same field in the reference system gives $-A_{\s}f_0$,
+and the two accelerations differ on this lattice.
+
+At the instant of switching, $X$ and $Y$ are both zero. Inserting
+$\ddot X=-Af_0$ in Eq.~\eqref{timefeedback} gives
+\[
+ f_0+f_{\Hxc}(0^+)=\frac{A}{A_{\s}}f_0.
+\]
+The reference system now has the required acceleration, while
+at later times the integral term samples the earlier density.
+To separate these two effects we will prepare a particularly
+simple density history.
+
+\worked{An initial condition for the integral}
+Suppose we restart the propagation at $\tau_0>0$.
+Determine the part of $Y(\tau_0+s)$ lost if we reset the lower
+integration limit to $\tau_0$.
+\answer The omitted part solves the homogeneous oscillator equation
+and is $Y(\tau_0)\cos(\sqrt c\,s)+
+\dot Y(\tau_0)\sin(\sqrt c\,s)/\sqrt c$.
+
+\leaf{memorypulse}{A pulse that leaves the charge unchanged at switch-off}
+Let us apply the following weak potential up to time $T=4\pi$,
+in the energy units of the asymmetric example,
+\[
+ f(\tau)=\epsilon\left[\sin(7\tau/2)-\frac{8}{175}\sin(2\tau)\right],
+ \qquad 0\leq\tau\leq T .
+\]
+We put $f=0$ afterwards, and all results below refer to the coefficient
+linear in the small amplitude $\epsilon$. We will derive the fraction
+$8/175$ by requiring $X(T)=0$.
+
+At time $T$ the lower oscillator has completed four periods and the
+upper one seven. For either frequency $\omega$,
+$\sin[\omega(T-s)]=-\sin(\omega s)$. The two sines are orthogonal
+on $[0,T]$, and the integral of each squared sine is $T/2$. Consequently
+\[
+ r_1(T)=\epsilon\,\frac{8}{175}\frac{T}{4},\qquad
+ r_2(T)=-\epsilon\,\frac{T}{7}.
+\]
+Both velocities vanish because each cosine is orthogonal to both
+sines. For the two contributions to $X(T)$ to cancel we need
+$(25/21)(8/175)/4=(2/21)/7$, which fixes the relative amplitude
+of the drive.
+
+\topic{After the field is switched off}
+Each oscillator now moves freely from its own displacement. With
+$s=\tau-T\geq0$ we obtain
+\begin{equation}\label{pulsehistory}
+ X(T+s)=\epsilon\,\frac{8\pi}{147}
+      [\cos(7s/2)-\cos(2s)] .
+\end{equation}
+At switch-off we have $X=\dot X=f=0$, just as in a dimer that has
+never been driven. Nevertheless,
+\[
+ \ddot X(T)=-\epsilon\,\frac{22\pi}{49},\qquad
+ X(T+2\pi)=-\epsilon\,\frac{16\pi}{147}.
+\]
+We can therefore distinguish the two preparations by waiting and
+measuring the charge. The zero initial data for $X$ alone would
+have given the identically zero solution of any homogeneous linear
+oscillator equation with constant coefficients.
+
+\leaf{initial}{The role of the initial state}
+\fig{history}{After switch-off, the lower and upper transitions
+contribute equal and opposite displacements at $s=0$ (left).
+At $s=2\pi$ the two displacements have the same sign, and
+their sum gives the change in the charge on the left site (right).
+We measure all displacements in units of $X_0=8\pi\epsilon/147$.}
+
+We can start our calculation before the pulse, when the dimer is in
+its ground state, or at switch-off, using the
+wavefunction prepared by the pulse. In the first description we
+need the history of the density, while in the second the initial state
+contains the information about the preparation~\citetext{memory}.
+For our linear equations the two extra initial data are $Y(T)$
+and $\dot Y(T)$. In fact, $kY(T)=\ddot X(T)$.
+
+\topic{Choosing the initial Kohn--Sham state}
+The time-dependent density-to-potential mapping fixes the initial
+state~\citetext{rg}. On a lattice the initial state also enters
+the conditions for the existence of the potential~\citetext{latticetd}.
+There is a further choice in a Kohn--Sham calculation. Let us consider the
+symmetric noninteracting dimer with two electrons in $g$, or both
+in $u$. Both preparations have $x=\dot x=0$, and we apply a small bias
+$f_0$ at time zero. From the ground state there is one allowed
+transition of energy $2t$ and weight $1/2$, while from the upper state
+the same matrix element connects to a state \emph{below} it.
+Repeating Eq.~\eqref{retarded} with the signed energy difference gives
+\[
+ \ddot x_{gg}(0^+)=-2t f_0,\qquad
+ \ddot x_{uu}(0^+)=+2t f_0 .
+\]
+To obtain the same prescribed initial acceleration we must reverse
+the bias when we change the initial orbital. Specifying the initial
+density and its first derivative leaves this choice open.
+
+\leaf{kickstate}{Exciting the upper singlet without a static bias}
+Let us return to two equivalent sites. This time we apply a short,
+strong pulse and keep its area $\theta=\int f(\tau)\,\dd\tau$
+fixed as its duration goes to zero. During the pulse the integral
+of the bounded dimer Hamiltonian tends to zero. In the interaction
+picture of the pulse its norm is unchanged, so the error in the
+state is bounded by the pulse duration times $\|H(0)\|$.
+The limiting evolution operator is $\exp(-\ii\theta\opD)$.
+
+The eigenvalues of $\opD$ are $0$ and $\pm1$. Inserting these
+three values verifies the operator identity
+\[
+ \ee^{-\ii\theta\opD}
+ =I-\ii\sin\theta\,\opD+(\cos\theta-1)\opD^2 .
+\]
+By Eq.~\eqref{Dtable} we have
+$\opD^2\ket{0}=a^2\ket{0}+ab\ket{2}$. The state immediately
+after the pulse is therefore
+\begin{align*}
+ \ket{\psi(0^+)}={}&(b^2+a^2\cos\theta)\ket{0}
+     -\ii a\sin\theta\ket{1}\\
+ &+ab(\cos\theta-1)\ket{2}.
+\end{align*}
+A single action of $\opD$ takes the ground state to the odd
+singlet, and acting a second time produces an even component along
+$\ket{2}$. Its population is\lean{upper_population}
+\begin{equation}\label{population}
+ P_2=a^2b^2(1-\cos\theta)^2
+    =\frac{a^2b^2}{4}\theta^4+O(\theta^6).
+\end{equation}
+The amplitude is of second order and the probability of fourth
+order, so we would miss this population in a first-order calculation.
+
+\worked{A complete transfer}
+Find the largest attainable $P_2$ with one pulse. Evaluate it at
+$U=0$ and $U=3t$.
+\answer We choose $\theta=\pi$ and get $4a^2b^2=16t^2/C^2$,
+which gives $1$ and $16/25$, respectively. At $U=0$ each electron
+changes orbital under the same one-body pulse.
+
+\leaf{beat}{Measuring the double occupation}
+We choose $\theta=\pi/2$ and set the origin of energy at $E_0$.
+After the pulse the three coefficients acquire their respective
+phases,\lean{after_zero}
+\[
+ \ket{\psi(\tau)}=b^2\ket{0}-\ii a\,\ee^{-\ii\omega_1\tau}\ket{1}
+                       -ab\,\ee^{-\ii C\tau}\ket{2}.
+\]
+On applying $\opD$, the odd term becomes an even vector of
+squared norm $a^2$. The other two terms give the same odd vector
+$\ket{1}$ with a combined amplitude $ab^2(1-\ee^{-\ii C\tau})$.
+Adding the squared norms gives\lean{beat}
+\begin{equation}\label{signal}
+ \av{\opD^2}(\tau)=a^2+2a^2b^4(1-\cos C\tau).
+\end{equation}
+
+\fig{kick}{Each dot represents one electron. The operator $\opD^2$
+has eigenvalue one when both electrons occupy the same site.
+For $U=3t$ the probability of double occupation oscillates between
+$1/5$ and $89/125$ with period $T=2\pi/(5t)$.}
+
+\begin{samepage}
+We have now measured the same energy twice. In Chapter~12 we
+transferred population between two stationary states and divided
+the energy change by the transferred fraction, while here we prepared a
+coherent superposition and measured its period. In both experiments
+we obtained $5t$.
+\par\end{samepage}
+
+\topic{What the second moment measures}
+For two electrons $\opD$ takes the values $1,0,-1$, so its square counts double occupation, just as in Chapter~3.
+In particular, at $\tau=0$ we recover the ground-state value
+$d=1/5$ for $U=3t$. The pulse changes the phases of $LL$ and
+$RR$ without changing their probabilities at the instant of
+the kick.
+
+Half a period later we find $d=89/125$, and the probability of
+finding one electron on each site has fallen from $4/5$ to
+$36/125$. By recording the three outcomes of the imbalance
+measurement in repeated runs we can extract both $\av{\opD}$
+and $\av{\opD^2}$ from exactly the same data.
+
+\topic{An investigation}
+Keep the pulse area at $\pi/2$ and measure $\av{\opD}$ in place
+of $\av{\opD^2}$. Use Eq.~\eqref{Dtable} to list the frequencies
+that can occur. Determine which matrix element would be needed
+to observe $C$ directly. Finally set $U=0$ and check the result
+by propagating a single orbital.

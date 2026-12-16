@@ -1,0 +1,36 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.91,1.56)},x=2.33cm,y=1.01cm]
+    \draw[axis] (0,0)--(2.35,0) node[above] {$n$};
+    \draw[axis] (0,-1.23)--(0,3.55) node[right] {$\mathcal E$};
+    \draw[guide] (0,3)--(2,3)--(2,0) (1,0)--(1,-1);
+    \foreach \y in {-1,0,3}
+      \node[left] at (0,\y) {$\y$};
+    \draw[upper] (0,-1)--(1,0)--(2,3);
+    \draw[lower] (0,-1)--(1,-1)--(2,0);
+    \node[above right] at (0,0) {$1$};
+    \node[above left] at (1,0) {$2$};
+    \node[below] at (2,0) {$3$};
+    \node[text=even] at (1.1,1.7) {$U=3$};
+    \node[text=odd] at (.56,-1.24) {$U=1$};
+    \node at (.76,3.28) {$m=0$};
+    \fill[even] (1,0) circle (1.8pt);
+    \fill[odd] (1,-1) circle (1.8pt);
+  \end{scope}
+  \begin{scope}[shift={(10,3.79)},x=1.22cm,y=2.9cm]
+    \draw[axis] (-2.15,0)--(2.53,0) node[above] {$m$};
+    \draw[axis] (0,-1.16)--(0,.43) node[right] {$\mathcal E$};
+    \draw[upper] (-2,0)--(2,0);
+    \draw[lower] (-2,0)--(0,-1)--(2,0);
+    \foreach \x in {-2,2}
+      \node[above] at (\x,0) {$\x$};
+    \node[above left] at (0,0) {$0$};
+    \node[text=even,above] at (1,0) {$U=3$};
+    \node[text=odd] at (1.36,-.68) {$U=1$};
+    \node[left] at (0,-1.06) {$-1$};
+    \node at (-1.23,.37) {$n=2$};
+    \fill[odd] (0,-1) circle (1.8pt);
+  \end{scope}
+\end{plate}
+\end{document}

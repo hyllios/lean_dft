@@ -1,0 +1,41 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\title in {3.43/{One determinant},10.02/{Equal mixture}}{
+    \begin{scope}[shift={(\x,0)}]
+      \node at (0,5.15) {\title};
+      \draw[axis] (-2.32,2.1)--(-2.32,4.72) node[left] {$E$};
+      \foreach \h/\e in {2.53/0,3.98/2}{
+        \draw[tick] (-2.38,\h)--(-2.26,\h);
+        \node[left] at (-2.39,\h) {$\e$};
+      }
+      \draw[level] (-.52,2.53)--(.52,2.53);
+      \fill[odd] (0,2.53) circle (4.1pt);
+      \node[right] at (.55,2.53) {$\varphi_0$};
+      \foreach \j in {1,2,3}{
+        \begin{scope}[shift={({1.49*(\j-2)},3.98)}]
+          \draw[level] (-.53,0)--(.53,0);
+          \node at (0,-.42) {$\varphi_{\j}$};
+          \draw[even,fill=white] (0,0) circle (4.1pt);
+          \ifdim\x pt<5pt
+            \ifnum\j=1 \fill[even] (0,0) circle (4.1pt);\fi
+          \else
+            \fill[even] (0,0)--(90:4.1pt) arc (90:-30:4.1pt)--cycle;
+            \node at (0,.43) {$\tfrac13$};
+          \fi
+        \end{scope}
+      }
+      \foreach \i in {0,...,11}{
+        \pgfmathsetmacro{\pos}{.375*(\i-5.5)}
+        \ifdim\x pt<5pt
+          \ifnum\i<4 \fill[odd] (\pos,1.35) circle (2.65pt);
+          \else \fill[odd] (\pos,1.35) circle (4.19pt);\fi
+        \else \fill[odd] (\pos,1.35) circle (3.75pt);\fi
+      }
+    \end{scope}
+  }
+  \draw[tick] (1.19,1.01)--(2.61,1.01) node[midway,below] {$1/12$};
+  \draw[tick] (2.75,1.01)--(5.65,1.01) node[midway,below] {$5/24$};
+  \draw[tick] (7.8,1.01)--(12.24,1.01) node[midway,below] {$1/6$};
+\end{plate}
+\end{document}

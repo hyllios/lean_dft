@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.73,.7)},x=14.75cm,y=4.03cm]
+    \draw[axis] (-.008,0)--(.39,0) node[above] {$h/U$};
+    \draw[axis] (0,-.045)--(0,1.151) node[right] {$m$};
+    \foreach \v in {0,.1,.2,.3}{\draw[tick] (\v,0)--(\v,-.022) node[below] {$\v$};}
+    \foreach \v in {.5,1}{\draw[tick] (0,\v)--(-.006,\v) node[left] {$\v$};}
+    \draw[lower] plot coordinates {\exFieldSlow};
+    \draw[level] plot coordinates {\exFieldMedium};
+    \draw[upper] plot coordinates {\exFieldFast};
+    \node[odd] at (.21,1.09) {$t/U=.08$};
+    \node at (.081,.835) {$ .2$};
+    \node[even] at (.214,.403) {$ .4$};
+  \end{scope}
+  \begin{scope}[shift={(7.49,.7)},x=2.48cm,y=4.03cm]
+    \draw[axis] (-.05,0)--(2.16,0) node[above] {$h/J$};
+    \draw[axis] (0,-.045)--(0,1.151) node[right] {$m$};
+    \foreach \v in {0,.5,1,1.5,2}{\draw[tick] (\v,0)--(\v,-.022) node[below] {$\v$};}
+    \foreach \v in {.5,1}{\draw[tick] (0,\v)--(-.033,\v) node[left] {$\v$};}
+    \draw[lower] plot coordinates {\exScaleSlow};
+    \draw[level] plot coordinates {\exScaleMedium};
+    \draw[upper] plot coordinates {\exScaleFast};
+    \draw[approx,black] plot coordinates {\exScaleLimit};
+    \node[even] at (.98,.614) {$t/U=.4$};
+    \node at (.66,1.02) {limit};
+    \draw[tick] (.66,.96)--(.66,.805);
+  \end{scope}
+\end{plate}
+\end{document}

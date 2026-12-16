@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\title in {2.4/hard core,6.72/electrons,11.08/oscillator} {
+    \node at (\x,5.14) {\title};
+    \draw[lower] (\x-1.09,.61)--(\x+1.09,.61) node[right] {$0$};
+  }
+  \draw[guide] (1.31,2.19)--(7.86,2.19);
+  \draw[lower] (1.31,2.19)--(3.49,2.19) node[above,midway] {$\log 3$};
+  \foreach \x/\spin in {6.1/\uparrow,7.34/\downarrow}
+     \draw[upper] (\x-.47,2.19)--(\x+.47,2.19) node[midway,above] {$\spin$};
+  \draw[lower] (5.63,3.77)--(7.81,3.77) node[above,midway] {$2\log 3$};
+  \draw[lower] (9.99,2.32)--(12.17,2.32) node[midway,above] {$\log(23/7)$};
+  \draw[lower] (9.99,4.03)--(12.17,4.03);
+  \draw[guide] (11.08,4.17)--(11.08,4.74);
+  \draw[axis] (.47,.61)--(.47,4.63) node[above] {$\beta E$};
+\end{plate}
+\end{document}

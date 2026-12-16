@@ -1,0 +1,25 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \y/\l/\p/\a/\b in {3.89/A/0/1/1,1.31/B/1/2/0}{
+    \begin{scope}[shift={(0,\y)}]
+      \node at (.52,0) {$\l$};
+      \foreach \j in {0,1,2}{
+        \draw[level] (1.57+1.68*\j,0) circle(5.5pt);
+        \pgfmathtruncatemacro{\k}{\j+1}
+        \node[below] at (1.57+1.68*\j,-.25) {$\k$};}
+      \fill[odd] (1.57+1.68*\p,0) circle(5.5pt);
+      \draw[upper,->] (4.93,.98)--(4.93,.33);
+      \draw[guide] (1.57,.31)--(1.57,.8)--(4.58,.8);
+      \node[above] at (3.08,.82) {$V_{13}=1$};
+      \node at (8,0) {$\a+\b=2$};
+      \draw[axis] (10.02,-.46)--(13,-.46);
+      \draw[upper] (12.36,-.46)--(12.36,.63);
+      \draw[lower] (10.45,-.46)--(10.45,.63);
+      \node[below] at (10.45,-.51) {$0$};
+      \node[below] at (12.36,-.51) {$2$};
+    \end{scope}}
+  \node at (8,5.08) {cost at site 3};
+  \node at (11.4,5.08) {line positions};
+\end{plate}
+\end{document}

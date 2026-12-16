@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.15,3.98)},x=.44cm,y=.55cm]
+    \draw[axis] (-6.6,0)--(6.65,0) node[right] {$g$};
+    \draw[axis] (0,-6.27)--(0,2.1) node[right] {$E$};
+    \draw[guide] (-6,-4)--(6,-4) (-4,0)--(-4,-4) (4,0)--(4,-4);
+    \draw[tick] (-6,-6)--(2,2) (-2,2)--(6,-6);
+    \draw[lower] (-6,-6)--(-4,-4)--(4,-4)--(6,-6);
+    \node[above] at (-4,0) {$-4$};
+    \node[above] at (4,0) {$4$};
+    \node[below left] at (0,-4) {$-4$};
+    \node[above left] at (-2,-2) {$g$};
+    \node[above right] at (2,-2) {$-g$};
+  \end{scope}
+  \begin{scope}[shift={(10,2.69)},x=.44cm,y=1.83cm]
+    \draw[axis] (-6.6,0)--(6.65,0) node[above] {$g$};
+    \draw[axis] (0,-1.23)--(0,1.31) node[right] {$M$};
+    \draw[guide] (-4,-1)--(0,-1) node[right] {$-1$}
+         (4,1)--(0,1) node[left] {$1$};
+    \draw[lower] (-6,-1)--(-4,-1) (-4,0)--(4,0) (4,1)--(6,1);
+    \draw[upper] (-4,-1)--(-4,0) node[above] {$-4$}
+                        (4,1)--(4,0) node[below] {$4$};
+    \foreach \x/\y in {-4/-1,-4/0,4/0,4/1}
+      \fill[even] (\x,\y) circle (1.65pt);
+  \end{scope}
+\end{plate}
+\end{document}

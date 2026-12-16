@@ -1,0 +1,865 @@
+\parttitle{6}{Hohenberg--Kohn and its exceptions}{When the density fixes the potential}
+Two spinless fermions hop around a square. We know the hopping
+amplitude on every bond, and we also know that the particles do
+not interact and that the ground state is nondegenerate. A
+measurement of the four occupations gives
+\begin{equation}\label{fourrho}
+ \rho=\tfrac15(1,4,4,1).
+\end{equation}
+We would like to find the four site potentials.
+
+We can already remove one unknown, since adding a constant to all
+four potentials merely shifts the energy of the two particles
+by twice that constant. We choose $\sum_i v_i=0$ and are left
+with three unknowns and three independent density data, since
+the occupations add up to two. Note that every site is occupied some of
+the time and every site is empty some of the time.
+
+For unit hopping, both
+\[
+ v=\tfrac14(3,-3,-3,3),\qquad
+ v'=\tfrac14(5,-1,-5,1)
+\]
+give precisely Eq.~\eqref{fourrho}. In fact we can move
+continuously from one potential to the other without changing
+even the wavefunction. We will find all the potentials giving
+this density, including the two at which the ground state
+becomes degenerate. The example is due to Penz and van
+Leeuwen~\citetext{graphs}.
+
+\leaf{sharedstate}{Consequences of equal densities}
+Before doing the calculation let us return to the
+Hohenberg--Kohn argument~\citetext{hk},~\citetext{mapping}.
+We keep the hopping, the interaction and the particle number
+fixed, so that only the site potentials can change, and write
+\[
+ H(v)=H_0+\sum_i v_i\hat n_i .
+\]
+Let $\Psi$ be a normalized ground state at $v$ and $\Phi$ a
+normalized ground state at $v'$, and suppose they have the same
+site density $\rho$. We use each as a trial state for the other
+Hamiltonian,
+\begin{align*}
+ E(v)&\leq\bra\Phi H(v)\ket\Phi=E(v')+(v-v')\cdot\rho,\\
+ E(v')&\leq\bra\Psi H(v')\ket\Psi=E(v)+(v'-v)\cdot\rho .
+\end{align*}
+Addition gives equality. Since neither inequality can be
+strict, $\Phi$ minimizes the first Hamiltonian and $\Psi$
+minimizes the second. Both states are ground states of both
+Hamiltonians.\lean{weak_hk}
+
+This is often called the weak Hohenberg--Kohn theorem, and
+it requires no assumption about degeneracy. If both ground
+states are nondegenerate, the two vectors must agree up to a
+phase. More generally the two ground spaces have a nonempty
+intersection of normalized vectors, but they need not be identical.
+
+\topic{A mixture in one or both experiments}
+The argument also works if we use a density matrix for each
+preparation, replacing the two expectation values by traces.
+Equality in the first inequality says that the entire second
+density matrix is a minimizing ensemble for $H(v)$, and
+conversely.\lean{weak_hk_ens} In any decomposition of a
+minimizing ensemble, every state of positive weight must
+itself minimize the energy, since otherwise the average would
+exceed the minimum. Thus we can always extract a common
+ground vector, although its individual density can differ from the
+density of the mixture.
+
+\worked{A pair of degenerate ground spaces}
+Consider one electron on three disconnected sites with zero
+hopping and potentials $(0,0,1)$ and $(1,0,0)$. Find the
+ground-state density that the two Hamiltonians share.
+\answer The first allows any normalized vector on sites 1 and
+2 and the second any normalized vector on sites 2 and 3.
+Only $(0,1,0)$ occurs in both, and the intersection of the two
+ground spaces is one-dimensional although each space has
+dimension two.
+
+\leaf{supporttest}{Fields that leave the ground state unchanged}
+We subtract the two Schrödinger equations for a common ground
+vector and put $w=v'-v$ and $\kappa=E(v')-E(v)$. We obtain
+\begin{equation}\label{sharedvector}
+ \sum_i w_i\hat n_i\ket\Psi=\kappa\ket\Psi .
+\end{equation}
+In the occupation basis a configuration $C$ specifies the
+occupied sites, and for spinless fermions it is an $N$-element
+subset of our $M$ sites. Writing $\Psi_C=\langle C\vert\Psi\rangle$,
+Eq.~\eqref{sharedvector} reads
+\[
+ \left(\sum_{i\in C}w_i-\kappa\right)\Psi_C=0 .
+\]
+Hence\lean{support_const_of_shared}
+\begin{equation}\label{supportsum}
+             \sum_{i\in C}w_i=\kappa
+             \qquad\text{whenever }\Psi_C\ne0 .
+\end{equation}
+The configurations with nonzero amplitude constitute the
+\emph{support} of the wavefunction. We get one equation for
+each such configuration, while a zero amplitude removes an entire
+equation. This is where the proof can lose information about
+the potential~\citetext{nodes},~\citetext{graphs}.
+
+\topic{Full support}
+Suppose $0<N<M$ and every configuration occurs. We choose two
+sites $i$ and $j$ and place $N-1$ particles on sites different
+from both, for which there is room since $N-1\leq M-2$. We put the last
+particle first on $i$ and then on $j$ and subtract
+Eq.~\eqref{supportsum} for these two configurations, so that all
+terms cancel except $w_i-w_j$. Thus $w_i=w_j$ for every
+pair.\lean{rigid_occF}
+
+At zero filling and at full filling there is just one
+configuration, whose density is independent of every site
+potential. These are precisely the two particle numbers
+excluded in this argument.
+
+\topic{The number of equations needed}
+We form a matrix $A$ with one row per supported configuration
+and one column per site, where the entry $A_{Ci}$ is one if $i$
+is occupied in $C$ and zero otherwise. The question is whether
+$Aw=\kappa\mathbf1$ has a nonconstant solution. We subtract the
+first row from all the others to eliminate $\kappa$, and note that the
+constant vector always lies in the kernel of this difference
+matrix. If its rank is $M-1$, we have already proved uniqueness
+up to a constant.\lean{strong_hk} This is the strong form of
+the Hohenberg--Kohn conclusion.
+
+\worked{One missing configuration}
+For two particles on four sites suppose only the amplitude
+of $\ket{12}$ vanishes, and determine whether this gives an undetermined field.
+\answer Comparing $13$ with $23$ gives $w_1=w_2$, and comparing
+$13$ with $14$ gives $w_3=w_4$. Finally $14$ and $34$
+give $w_1=w_3$, so the five remaining rows suffice and no field is undetermined.
+
+\topic{When an undetermined field really leaves the ground state unchanged}
+Suppose we do find a nonconstant $w$ solving
+Eq.~\eqref{supportsum}. For every real $\epsilon$ we have
+\[
+ H(v+\epsilon w)\ket\Psi=(E(v)+\epsilon\kappa)\ket\Psi .
+\]
+We have kept an eigenvector, but another state could have a
+lower energy, a possibility that matters even for the tiny
+matrices of this chapter.
+
+Assume first that the original ground state is simple, with
+gap $g>0$ to the next level. Subtract $\epsilon\kappa I$
+from the perturbed Hamiltonian to hold the energy of $\Psi$
+fixed. The remaining perturbation is diagonal, and its largest
+absolute entry is $|\epsilon|B$, where
+\[
+ B=\max_C\left|\sum_{i\in C}w_i-\kappa\right|.
+\]
+The maximum now runs over \emph{all} configurations. Each
+normalized vector orthogonal to $\Psi$ originally had energy at
+least $E(v)+g$, and it can gain at most $|\epsilon|B$. Since
+$\Psi$ remains an eigenvector, it has no matrix element
+coupling it to this orthogonal space. Consequently\lean{persist_of_gap}
+\begin{equation}\label{safeinterval}
+ |\epsilon|B\leq g\quad\Longrightarrow\quad
+ \Psi\text{ is a ground state at }v+\epsilon w .
+\end{equation}
+For a simple ground state the rank test therefore answers the
+uniqueness question in both directions. At a degeneracy, however, one
+has to examine the competing states even for an infinitesimal
+change.
+
+\leaf{sixconfigs}{The four sites and the six configurations}
+We number the sites consecutively around the square and take the
+hopping term $-(c_i^\dagger c_j+c_j^\dagger c_i)$ on each
+bond and no interaction. We add $4I$ to the two-particle
+Hamiltonian to use the energy zero of Ref.~\citetext{graphs}.
+In the order
+\[
+                 12,\ 13,\ 14,\ 23,\ 24,\ 34
+\]
+the part independent of $v$ is\lean{H0F_square}
+\begin{equation}\label{squarematrix}
+ H_0=4I+\begin{pmatrix}
+ 0&-1&0&0&1&0\\
+ -1&0&-1&-1&0&1\\
+ 0&-1&0&0&-1&0\\
+ 0&-1&0&0&-1&0\\
+ 1&0&-1&-1&0&-1\\
+ 0&1&0&0&-1&0
+ \end{pmatrix}.
+\end{equation}
+To enter the potential we add $v_i+v_j$ to the diagonal in row
+$ij$.\lean{occ4_eq_occF} The two positive hopping elements
+above the diagonal come from crossing the end of our ordered
+list of sites. For example, hopping from 1 to 4 in $\ket{12}$
+gives $-c_4^\dagger c_2^\dagger\ket{\varnothing}=\ket{24}$,
+where the sign is the boundary sign of Chapter~2.
+
+\fig{supportsquare}{On the left, the four sites and their
+mean occupations. On the right, each vertex represents a
+pair of occupied sites and a line represents one allowed hop.
+The numbers inside the vertices are five times the amplitudes
+of the state in Eq.~\eqref{squarewave}. Red dashed lines
+carry a positive matrix element.}
+
+We try the normalized vector
+\begin{equation}\label{squarewave}
+ \Psi_A=\tfrac15(0,2,1,4,2,0)^{\mathrm T}.
+\end{equation}
+To compute $n_1$ we add the squares on $12,13,14$, which gives
+$(0+4+1)/25=1/5$. For $n_2$ we use $12,23,24$, giving
+$(0+16+4)/25=4/5$, and the other two sites give $4/5$ and
+$1/5$.\lean{wave_dens} We have recovered the measured
+density, although two of the six configurations never occur.
+
+\topic{Why the zeros persist}
+In the row of $\ket{12}$ in Eq.~\eqref{squarematrix}
+the amplitude arriving from $\ket{13}$ is $-2/5$ and that
+from $\ket{24}$ is $2/5$, so they cancel. At $\ket{34}$ the
+same two terms occur with the signs reversed. Changing the
+diagonal entries of these two rows cannot affect the
+cancellation.
+
+On the four remaining configurations the potential difference
+must satisfy
+\[
+ w_1+w_3=w_1+w_4=w_2+w_3=w_2+w_4.
+\]
+We obtain $w_1=w_2$ and $w_3=w_4$, which in the mean-zero gauge
+leaves just the direction $(1,1,-1,-1)$. Physically
+every supported configuration has one particle in $\{1,2\}$
+and one in $\{3,4\}$, so raising the first pair of sites and
+lowering the second pair by equal amounts leaves its energy unchanged.
+
+We start at the first potential on the opening page of this
+chapter and move a distance $r$ in this direction,
+\begin{equation}\label{squareline}
+ v(r)=(3/4+r,-3/4+r,-3/4-r,3/4-r).
+\end{equation}
+Its six diagonal contributions are
+$(2r,0,3/2,-3/2,0,-2r)$. Direct multiplication gives\lean{wave_eq}
+\[
+                   H(v(r))\Psi_A=\tfrac32\Psi_A
+                   \qquad\text{for all }r .
+\]
+For example, row $14$ gives
+$[(4+3/2)-2-2]/5=3/10$. The opening potentials correspond
+to $r=0$ and $r=1/2$. However, we still have to check that $3/2$ is
+the lowest energy at each of them.
+\leaf{levelcrossings}{The endpoints of the interval}
+It is useful to solve a slightly more general problem. We replace
+$3/4$ in Eq.~\eqref{squareline} by $s$ and write
+\begin{equation}\label{squareplane}
+ v(s,r)=(s+r,-s+r,-s-r,s-r).
+\end{equation}
+The two rows $13$ and $24$ still have the same diagonal entry.
+The configurations $14$ and $23$ couple to their sum, while
+$12$ and $34$ couple to their difference, so we introduce the
+normalized combinations
+\[
+ \ket{+}=(\ket{13}+\ket{24})/\sqrt2,\qquad
+ \ket{-}=(\ket{13}-\ket{24})/\sqrt2 .
+\]
+We now have two blocks of size three, and in each block we use
+the following order of basis vectors,
+\[
+ A:\quad \ket{14},\ \ket{+},\ \ket{23},\qquad
+ B:\quad \ket{12},\ \ket{-},\ -\ket{34}.
+\]
+The minus sign in the last vector gives both matrices the
+same form. After subtracting $4I$ we get $K(s)$ in the
+first space and $K(r)$ in the second, where
+\begin{equation}\label{tripleblock}
+ K(z)=\begin{pmatrix}
+ 2z&-\sqrt2&0\\
+ -\sqrt2&0&-\sqrt2\\
+ 0&-\sqrt2&-2z
+ \end{pmatrix}.
+\end{equation}
+Let us check one element. From $\ket{+}$ to $\ket{14}$ we
+add $-1/\sqrt2$ and $-1/\sqrt2$, while from $\ket{-}$ to the
+same configuration the two terms cancel. The two sectors
+are distinguished by this relative sign.
+
+\topic{A competition between two levels}
+Expansion along the first row gives
+\[
+ \det(\lambda I-K(z))=\lambda[\lambda^2-4(1+z^2)] .
+\]
+With $R(z)=\sqrt{1+z^2}$, the three levels of each block are
+$4-2R(z),4,4+2R(z)$.\lean{eigen} In particular the lowest
+level is simple within each block, and the two lowest candidates
+in the full problem belong to orthogonal subspaces.\lean{gram}
+Therefore
+\[
+ E(s,r)=4-2\max\{R(s),R(r)\}.
+\]
+At $s=3/4$ the first block gives $3/2$, and this level is the ground level
+exactly when\lean{ground_iff}
+\begin{equation}\label{squareends}
+              -3/4\leq r\leq3/4 .
+\end{equation}
+
+\fig{squarelevels}{On the left, the lowest level in each sector
+at $s=3/4$, where the ground energy follows the lower of the two.
+On the right the two sectors compete in the $(s,r)$ plane.
+The black segment gives all the mean-zero potentials of
+Eq.~\eqref{fourrho}, and its endpoints lie on the two crossing lines.}
+
+Inside this interval the ground state is unique up to phase,
+while at each endpoint it is exactly twofold degenerate. The information
+about nondegeneracy in our opening question therefore excludes
+both endpoints. For example,
+at $r=3/4$ a second normalized ground vector is
+\[
+ \Psi_B=\tfrac15(1,2,0,0,-2,-4)^{\mathrm T}.
+\]
+At $r=-3/4$ it is $\tfrac15(4,2,0,0,-2,-1)^{\mathrm T}$, and
+multiplying by the matrix is a quick check on both signs.
+Beyond either crossing $\Psi_A$ is still an eigenvector at
+energy $3/2$, but the system can lower its energy by entering
+sector $B$.
+
+\worked{The quality of the estimate using the gap}
+Start at $r=0$, $s=3/4$ and find the interval that we could have guaranteed
+from Eq.~\eqref{safeinterval} alone.
+\answer The second level has energy $4-2R(0)=2$, giving
+$g=1/2$. The field $(1,1,-1,-1)$ has configuration values
+$2,0,0,0,0,-2$. Hence $\kappa=0$, $B=2$ and the estimate gives
+$|r|\leq1/4$, while the actual interval is three times as long.
+The estimate allowed the entire competing state to occupy
+whichever configuration gained the most from the field.
+
+\topic{All the potentials}
+We have worked in a two-dimensional plane, while a general mean-zero
+potential on four sites has three independent components.
+Perhaps some potential outside this plane could reproduce the
+same density with an entirely different state.
+
+This possibility is excluded by the weak theorem. Any such
+potential would also have to admit $\Psi_A$ as a ground state,
+so we can compare it with $v(3/4,0)$ and apply Eq.~\eqref{supportsum}.
+The four nonzero components already forced the difference to
+be a multiple of $(1,1,-1,-1)$,\lean{shape} so we must
+be on the line we have just solved. The complete answer is\lean{segment}
+\[
+ \{v:\textstyle\sum_i v_i=0,\ \rho\text{ is a ground density}\}
+ =\{v(3/4,r): |r|\leq3/4\}.
+\]
+Allowing a mixture at the unknown potential cannot enlarge
+this set, since we can use the pure state $\Psi_A$ at the known
+potential in the trace argument at the start of the chapter.
+
+\leaf{squarelimit}{Ambiguous densities approaching a unique one}
+We keep $s$ variable. In the first sector the normalized lowest
+vector in the original basis is
+\begin{equation}\label{squarefamily}
+ \Psi_A(s)=\frac{1}{2R(s)}
+  \big(0,1,R(s)-s,R(s)+s,1,0\big)^{\mathrm T}.
+\end{equation}
+In fact, $(R-s)(R+s)=1$ gives the first and third rows of
+Eq.~\eqref{tripleblock}, and the middle row uses their sum.
+The ground-state condition is $|r|\leq |s|$.\lean{square_segment_plus}
+For $s\ne0$ we have a whole interval and for $s=0$ only
+one point, while in sector $B$ the roles of the two fields are
+interchanged.\lean{square_segment_minus}
+
+Adding the squared amplitudes as before gives
+\begin{equation}\label{rhoofbias}
+ \rho_A(s)=(p,1-p,1-p,p),\qquad
+ p=\frac12\left(1-\frac{s}{\sqrt{1+s^2}}\right).
+\end{equation}
+For $s=3/4$ we recover $p=1/5$, and as $s$ approaches zero the
+density tends to $(1/2,1/2,1/2,1/2)$. Throughout the approach
+we can take $r=0$ and $r=s/2$ to obtain two different potentials
+for exactly the same density.\lean{psiSq_mem_sharedDens}
+
+At the limit the uniform density has the known ground vector
+$\Psi_A(0)$ at the zero potential,\lean{dens_psiSq_zero} whose
+support still contains the same four configurations. Any other
+mean-zero potential producing this density would therefore have to be
+$v(0,r)$. However, $4-2R(r)<2$ whenever $r\ne0$, so $\Psi_A(0)$
+would no longer minimize. The uniform density determines its
+potential uniquely, even if the second preparation is an
+ensemble.\lean{psiSq_zero_not_mem_sharedEnsDens}
+
+Thus a convergent sequence of densities with ambiguous
+potentials can have a limit with a unique potential, or, in
+mathematical language, the set of densities with more than
+one representing potential is not closed.\lean{square_sharedEnsDens_not_closed}
+For a real Hamiltonian the conclusion remains valid for
+complex vectors, since the real and imaginary parts of a complex
+ground vector are real ground vectors whenever nonzero, and
+their squared norms give the weights of a real ensemble with
+the same density.\lean{ensDensC_eq_ensDens}
+
+\topic{Exceptional potentials}
+We call a potential exceptional if it shares a ground vector
+with another potential differing by more than a constant.
+Every nonzero point in the plane of Fig.~\ref{squarelevels}
+is exceptional.\lean{square_plane_exceptional} For $|s|\geq|r|$
+we can move within the vertical segment obtained
+by holding $s$ fixed and varying $r$, while for $|r|\geq|s|$ we
+hold $r$ fixed instead.
+
+At the origin we have just proved uniqueness for one particular
+density. However, to check whether the potential is exceptional we must
+test \emph{every} ground vector, and a general one is a linear
+combination of $\Psi_A(0)$ and the lowest vector in sector $B$,
+\[
+ \Psi_B(0)=\tfrac12(1,1,0,0,-1,-1)^{\mathrm T}.
+\]
+For either vector
+alone the allowed interval has shrunk to a point. If both
+coefficients are nonzero, all four adjacent pairs occur,
+together with at least one of $13,24$. The four side sums
+give $w_1=w_3$ and $w_2=w_4$, and either diagonal then forces all
+four entries equal. A constant potential is consequently not
+exceptional.\lean{square_const_not_exceptional} If we approach the origin
+along either axis of Fig.~\ref{squarelevels}, every point on the
+way is exceptional while the limit is not, so the set of
+exceptional potentials is not closed.\lean{square_exceptional_not_closed}
+\leaf{bondchange}{A change in the hopping}
+The square might appear rather special, since we made all four
+bonds identical and then arranged for two amplitudes to arrive
+at a configuration with equal magnitudes and opposite signs.
+Whether a small error in the hopping destroys the ambiguity
+depends on which bonds we change.
+
+\topic{Changing two opposite bonds together}
+We keep the hopping magnitudes on $12$ and $34$ equal to one,
+change those on $23$ and $41$ to the same positive number $t$
+and return to $s=3/4$. The two paths into configuration $12$
+now contribute $-2t/5$ and $2t/5$, so the cancellation remains,
+as does the one at $34$. In fact, the entire block $A$ stays
+unchanged, while in block $B$ the two entries $-\sqrt2$ above
+the diagonal of Eq.~\eqref{tripleblock} become $-\sqrt2\,t$,
+as do their transposes. The lowest competing level then becomes
+$4-2\sqrt{r^2+t^2}$. The exact condition for $\Psi_A$ to
+remain a ground state is therefore\lean{paired_ground_iff}
+\begin{equation}\label{pairdisk}
+                      r^2+t^2\leq25/16 .
+\end{equation}
+
+\fig{bondcircle}{The red bonds have hopping $t$. Every point
+of the shaded half disk retains the same ground vector and the
+same density. A horizontal cut at $t=1$ gives the segment in
+Fig.~\ref{squarelevels}, and at $t=5/4$ this segment has shrunk
+to one point.}
+
+\worked{An experiment at fixed bias}
+At $r=1/2$, find how far we can increase the two hoppings from one
+before the level crossing, and what happens if we decrease them.
+\answer The crossing occurs at $t=\sqrt{21}/4\simeq1.146$, while
+reducing $t$ increases the gap to the other sector. The four
+site occupations stay exactly the same throughout. Note that in each
+inverse problem the hoppings are given, and we are comparing the
+answers to a family of such problems.
+
+\topic{A second proof without diagonalization}
+We can check Eq.~\eqref{pairdisk} by completing squares, as
+we did for the spins in Chapter~5. We let $x_{ij}$ be arbitrary
+real amplitudes and put
+\[
+ S=x_{13}+x_{24},\quad D=x_{13}-x_{24},\qquad
+ U=x_{12}+x_{34},\quad V=x_{12}-x_{34}.
+\]
+In the quadratic form of $H-3I/2$ the terms involving the
+first sector give
+\[
+ 4x_{14}^2+x_{23}^2-2S(x_{14}+x_{23})+\tfrac54 S^2
+ =(2x_{14}-S/2)^2+(x_{23}-S)^2 .
+\]
+The remaining terms are
+$\tfrac54(U^2+V^2+D^2)+2rUV-2tDV$.
+Completing the squares in $U$ and $D$ gives\lean{paired_form}
+\begin{equation}\label{secondsquares}
+ \tfrac54(U+4rV/5)^2+\tfrac54(D-4tV/5)^2
+ +\tfrac45(25/16-r^2-t^2)V^2 .
+\end{equation}
+Inside the circle all terms are nonnegative. Outside, the
+trial vector with $V=1$, $U=-4r/5$, $D=4t/5$ and $S=x_{14}=x_{23}=0$
+gives a negative value, while on the circle the
+same vector gives zero and is independent of $\Psi_A$. In
+this way we see the additional ground state appear precisely
+when the last square loses its coefficient.
+
+\topic{Breaking both equalities}
+Now let the hoppings on $12,23,34,41$ be $a,b,c,d$,
+respectively. We allow either sign, require all four numbers
+to be real and nonzero and use the same hopping in both
+directions. The six diagonal entries can now contain any
+fixed interaction in addition to the site potentials, and we replace
+the hopping part of Eq.~\eqref{squarematrix} by\lean{H0Fw_square}
+\[
+ \begin{pmatrix}
+ 0&-b&0&0&d&0\\
+ -b&0&-c&-a&0&d\\
+ 0&-c&0&0&-a&0\\
+ 0&-a&0&0&-c&0\\
+ d&0&-a&-c&0&-b\\
+ 0&d&0&0&-b&0
+ \end{pmatrix}.
+\]
+We will show that if
+\begin{equation}\label{unbalanced}
+             |a|\ne |c|,\qquad |b|\ne |d|,
+\end{equation}
+then \emph{every} ground-state density of the two spinless
+fermions determines its potential up to a constant. We give
+the proof for real ground vectors, and we need
+no gap assumption. In particular we can start with unit
+hopping and make arbitrarily small independent changes to
+two adjacent bonds to restore uniqueness.
+
+We first need a simple observation about the lowest eigenvalue
+$E$ of a Hermitian matrix. If a column $i$ has a nonzero
+off-diagonal element, then $E<H_{ii}$. In fact, the corresponding
+basis vector gives the variational bound $E\leq H_{ii}$, and in
+case of equality it would itself be a ground vector, which
+is impossible since the Hamiltonian takes it out of its own
+span.\lean{offdiag_zero_of_diag_ground}
+
+Let $X=\Psi_{13}$ and $Y=\Psi_{24}$. These amplitudes cannot
+both vanish, since otherwise each occupied configuration would
+be an adjacent pair, whose row in the Schrödinger equation
+would contain only its own diagonal contribution, giving
+$E=H_{ii}$ for that row. However, every such column has a
+nonzero hop.
+
+If $\Psi_{12}=\Psi_{34}=0$, the corresponding two rows
+require
+\[
+ \begin{pmatrix}-b&d\\d&-b\end{pmatrix}
+ \begin{pmatrix}X\\Y\end{pmatrix}=0 .
+\]
+Since $(X,Y)\ne(0,0)$ we would need $b^2=d^2$.\lean{square_zero_pattern_hopping}
+Similarly the simultaneous absence of $14$ and $23$ would
+require $a^2=c^2$. Under Eq.~\eqref{unbalanced} at least
+one configuration therefore remains in each opposite pair of edges.
+
+It remains to check the rank, for which there are only two possibilities.
+If both $X$ and $Y$ are nonzero, we have both diagonals and
+at least two adjacent sides of the square, for example
+$12$ and $14$, whose equal sums give $w_2=w_4$. Comparison
+with $13$ and $24$ then makes all four values equal.
+The other choices follow by rotating the labels.
+
+If only one of $X,Y$ is nonzero, each of the four adjacent
+pairs receives one nonzero hopping contribution, so none of their
+amplitudes can vanish, and the four sides and one diagonal again
+suffice. This exhausts the possibilities for the
+support.\lean{weighted_support}
+
+For every possible ground vector the supported configurations
+therefore force $w_1=w_2=w_3=w_4$, which proves uniqueness for
+all site potentials.\lean{weighted_square_hk}
+If we start with two ensembles of the same density, the trace
+argument gives a common ground vector, and since the matrices are
+real, we can take a nonzero real or imaginary part and apply
+the same test.
+
+The proof separates two issues. Equality of opposite hopping
+magnitudes can allow a cancellation, but to decide whether a
+particular cancellation gives a shared ground state we still
+have to compare energies, as in Eq.~\eqref{pairdisk}. If
+only one pair of opposite magnitudes is equal, the argument
+using Eq.~\eqref{unbalanced} gives no verdict.
+\leaf{generichk}{How often uniqueness fails}
+Suppose we return to identical hoppings and allow an
+experimentalist to vary the four site potentials independently.
+We found an entire plane of examples in the three-dimensional
+space of mean-zero potentials, apart from the origin, and we now
+ask how likely we are to encounter an ambiguous potential if we do
+not deliberately tune the fields to that plane.
+
+The distinction between two kinds of connectivity is useful
+here. The square of sites is connected, and so is the graph of
+configurations in Fig.~\ref{supportsquare}. On a connected
+graph with nonpositive off-diagonal matrix elements the
+argument of Chapter~1 makes a ground vector strictly positive.
+It applies to the graph of configurations too, provided we
+can choose the signs of its basis vectors appropriately.
+
+Consider the cycle
+\[
+             12\longrightarrow13\longrightarrow14
+             \longrightarrow24\longrightarrow12 .
+\]
+The product of its four hopping elements is negative, while changing
+the sign of a basis vector changes two signs on the cycle
+and leaves the product unchanged. Since four negative elements
+would give a positive product, the fermionic problem
+on this graph is not covered by the positivity argument, even though the original
+site hoppings all have the same sign.
+
+\topic{Looking for zeros without finding the ground state}
+We can test for a missing configuration in a different way.
+Let $L=\binom MN$ be the number of configurations and $e_C$
+the unit vector of one of them. Starting with $e_C$, we apply
+the Hamiltonian repeatedly to form the $L$ columns
+\begin{equation}\label{hkkr}
+ \mathcal K_C(v)=\big[e_C,\ H(v)e_C,\ H(v)^2e_C,\ldots,
+                                      H(v)^{L-1}e_C\big].
+\end{equation}
+This is called a Krylov matrix, and if an eigenvector $\Psi$
+of energy $E$ has $\Psi_C=0$, then
+\[
+ \bra\Psi H(v)^j\ket C=E^j\langle\Psi\vert C\rangle=0
+ \qquad (j=0,\ldots,L-1).
+\]
+Every column lies in the same proper subspace, so the
+determinant vanishes.\lean{det_kry_eq_zero} We can therefore detect
+a possible node without knowing which eigenvalue to look at,
+although a node of an excited state also triggers
+the test.
+
+Each matrix entry in $H(v)$ depends at most linearly on the
+site potentials. Hence $P_C(v)=\det\mathcal K_C(v)$ is a
+polynomial in those potentials.\lean{eval_krylovPoly}
+If a potential is exceptional, some ground state must be
+missing at least one configuration, by the full-support
+argument, and for this configuration $P_C(v)=0$.\lean{nonUV_imp_krylov_zero}
+We conclude that all exceptional potentials lie among the
+zeros of the single polynomial
+\begin{equation}\label{hkpoly}
+                       P(v)=\prod_C P_C(v).
+\end{equation}
+There is one serious qualification, since if just one factor
+vanishes identically, we have learned nothing.
+
+\worked{Testing all six polynomials in one calculation}
+On the square take $v=(-3,-3,-2,0)$ and retain the offset
+$4I$. Compute the first two columns of $\mathcal K_{12}$ and
+find the number of choices of $v$ needed to establish that $P$ is
+a nonzero polynomial.
+\answer The first column is $(1,0,0,0,0,0)^{\mathrm T}$ and
+the next is $(-2,-1,0,0,1,0)^{\mathrm T}$. To get the next
+one we multiply this column by the same Hamiltonian. Repeating
+the operation and taking the determinants gives
+\[
+ \begin{array}{c|rrrrrr}
+ C&12&13&14&23&24&34\\ \hline
+ P_C(v)&64&-432&-448&-448&-432&64 .
+ \end{array}
+\]
+The one field suffices. Every factor is nonzero there, so
+none can vanish identically.\lean{hstar_sq}
+
+\topic{Why the exceptional potentials have zero volume}
+In one variable a nonzero polynomial has only finitely many
+roots. With two variables we write it as a polynomial in $v_2$
+with coefficients depending polynomially on $v_1$ and choose a
+coefficient which is not identically zero. Except at its
+finitely many roots in $v_1$, every vertical line meets the
+zero set in only finitely many points. Inside any bounded
+rectangle the total area is therefore zero, since the exceptional
+vertical lines have zero area themselves.
+
+Induction gives the same conclusion for volume in any finite
+number of dimensions.\lean{volume_zeroSet} The zero set is
+closed by continuity and contains no open ball, since every
+ball has positive volume. We have therefore proved that almost every
+potential on the square is uniquely determined up to a
+constant by its ground density.\lean{square_generic_hk_ae}
+
+There is a small point about the gauge, since we used four independent
+variables even though a uniform shift is irrelevant. Replacing
+$H$ by $H+cI$ adds to each Krylov column a combination of
+earlier columns by the binomial theorem, so the determinant is
+unchanged. We can therefore subtract the mean from our test
+potential and obtain precisely the same nonzero numbers in
+the three independent coordinates.
+
+The zero set is an upper estimate of the exceptional set.
+In fact, the latter cannot itself be this zero set, since
+we just saw that it is not closed. A random choice from a
+distribution with a probability density in the full potential
+space misses the exceptional set with probability one, while if we
+restrict the experiment to the plane of
+Eq.~\eqref{squareplane} the answer changes completely.
+
+\topic{From the square to a connected graph}
+The six determinants were small enough to evaluate explicitly,
+but on an arbitrary graph even the number of determinants grows
+as $\binom MN$. The general result is the following
+one~\citetext{formalhk}.
+
+Take $0<N<M$ spinless fermions on a connected graph of $M$
+sites with nonzero real symmetric hopping amplitudes of a
+common sign on the edges, whose magnitudes may differ, and add
+any fixed interaction diagonal in the occupation basis.
+Then each Krylov polynomial is nonzero as a polynomial in
+the site potentials.\lean{hstar_lattice_fermions_w} Their
+product gives a nonzero polynomial vanishing at every
+exceptional potential.\lean{exists_poly_lattice_fermions_w}
+As a consequence the exceptional potentials lie in a closed,
+nowhere dense set of Lebesgue measure zero.\lean{generic_hk_lattice_fermions_w}
+
+\topic{Why this is a many-particle result}
+We now sketch the idea behind the nonvanishing step. One might try
+to assign every configuration a separate diagonal energy and
+then vary these energies independently to remove accidental
+cancellations. However, that would solve a different problem, since we have
+only $M$ site potentials. On the square, for example, the
+sums on $12$ and $34$ together must equal the sums on $13$
+and $24$ together, however we choose the four fields.
+
+Instead we take a large potential $\lambda u$. After division
+by $\lambda$ we have a diagonal matrix with entries
+$U_C=\sum_{i\in C}u_i$, plus $H_0/\lambda$. We can choose
+the $u_i$ to make all the $U_C$ different, for instance by
+taking successive powers of two. At infinite $\lambda$ the
+eigenvectors are individual configurations, while at large finite
+$\lambda$ the eigenvector starting at $C$ acquires a small
+amplitude on neighbouring configurations. For a neighbour
+$D$ the first term is
+\[
+          \frac{(H_0)_{DC}}{\lambda(U_C-U_D)} .
+\]
+To reach a more distant configuration we must hop several
+times, and at the first possible order each shortest route
+contributes a product of hoppings divided by energy differences.
+Note that the fixed diagonal interaction cannot move a particle.
+
+The difficulty is cancellation between routes, precisely the
+effect we saw at $12$ and $34$. In the proof one groups the
+shortest processes according to the assignment of initial to
+final sites and then brings selected pairs of site energies
+close together, so that after multiplication by the small denominators
+a chosen assignment remains in the limit. The common sign
+of the hopping prevents cancellation in the relevant
+single-particle sums, which establishes that the leading
+coefficients are nonzero rational functions of the site
+energies. A single generic choice avoids the zeros and poles
+of the finitely many functions. The detailed argument,
+including the fermionic signs, is given in
+Ref.~\citetext{formalhk}.
+
+To see the last step, we express the columns of
+Eq.~\eqref{hkkr} in an orthonormal eigenbasis, where row $\alpha$
+reads
+\[
+ \langle\Psi_\alpha\vert C\rangle
+ (1,E_\alpha,E_\alpha^2,\ldots,E_\alpha^{L-1}).
+\]
+After removal of the overlaps this is a Vandermonde matrix,
+whose determinant is a product of differences of distinct
+energies. Hence a field with simple spectrum and all these
+overlaps nonzero is enough, and we can then forget the large
+field, since the resulting polynomial test applies at arbitrary
+field strength.
+
+The common-sign assumption is sufficient for this proof.
+For the square a separate calculation covers every choice
+of nonzero real symmetric bond hoppings, including a negative
+product around the cycle.\lean{generic_hk_square_of_ne_zero}
+Compare this statement about almost every potential with
+Eq.~\eqref{unbalanced}, which for two fermions covers every
+potential under the two inequalities on the magnitudes.
+
+\leaf{exceptionaldensity}{The size of the set of ambiguous densities}
+We have been counting potentials, while a density measurement
+presents us with the opposite question, namely how many densities
+can come from more than one potential. A set of zero volume
+in potential space need not have an image of zero volume if
+we allow a whole family of densities at a degeneracy~\citetext{geometry}.
+
+Let us first take densities that have at least one
+\emph{nondegenerate} ground-state representative, and require
+a second potential differing by more than a constant, but
+allow degeneracy at this second potential. For the connected
+graphs with common-sign hopping just considered, the set of
+these densities has Hausdorff dimension at most\lean{dimH_nonUVDens_lattice_fermions_w}
+\begin{equation}\label{densitydimension}
+                              M-3
+\end{equation}
+for $M\geq3$. Hausdorff dimension agrees with the familiar
+dimension of smooth curves, surfaces and volumes, but it also
+allows us to give a bound for a set that need not itself be
+smooth. Since the densities lie in the $(M-1)$-dimensional plane
+$\sum_i\rho_i=N$, we have lost at least two dimensions.
+
+\topic{The two missing dimensions}
+The square gives a particularly transparent answer. In the
+three-dimensional space of mean-zero fields we first tuned
+one relation, $v_1+v_3=v_2+v_4$, which left two coordinates
+$s,r$. In the region $|r|<|s|$ the density in
+Eq.~\eqref{rhoofbias} depends only on $s$, so we can vary $r$
+without moving the density at all, and the whole region maps to
+part of a line. As $s$ varies over positive values, $p$ runs
+over $(0,1/2)$, and the one-dimensional bound is attained.
+
+This counting works more generally as follows. We fix the
+support $S$ of a shared, simple ground state and let $K_S$ be
+the space of fields satisfying Eq.~\eqref{supportsum} on
+$S$, with any value of $\kappa$. Its dimension is at least
+two, since it contains the uniform shifts and a nonconstant
+field difference. Varying the potential a little along any
+of these directions leaves the ground state unchanged, by
+the gap estimate of Eq.~\eqref{safeinterval}.
+
+We choose coordinates $a$ along $K_S$ and $b$ perpendicular to
+it, so that on the square $a$ would contain the arbitrary energy
+zero and the field $r$. In a small neighbourhood of our
+potential we can move all the representatives with support
+$S$ and gap at least $g$ onto a single slice $a=a_0$.
+We choose the neighbourhood small enough that the gap estimate
+allows every move, so that we keep all the densities and are left with
+at most $M-2$ coordinates $b$.
+
+There is a subtle point here. The shifted potentials are still
+exceptional, so they satisfy $P(a_0,b)=0$, but this equation
+need not eliminate another coordinate. For $P(a,b)=ab$, for example,
+if we happen to choose $a_0=0$, the equation says nothing
+at all about $b$.
+
+Fortunately we are free to move the slice a little. We can
+always find a nearby $a_0$ for which $P(a_0,b)$ is a nonzero
+polynomial in $b$, since otherwise $P$ would vanish on an open set.
+In $d$ variables the zeros of a nonzero polynomial occupy at
+most $d-1$ dimensions.\lean{dimH_zeroSet_le} At a zero where
+one derivative is nonzero we can solve for that coordinate
+locally, while the remaining zeros lie among the zeros of the
+derivative itself. Choosing a derivative that is not identically
+zero lets us repeat the argument with a polynomial of lower
+degree. Thus our slice needs at most $M-3$ dimensions to
+represent all the densities under consideration.
+
+\topic{The density map does not increase the dimension}
+For a simple ground state with a gap the density varies
+at most linearly with a small perturbation of the potential.
+More precisely, for each such $v$ there are numbers $K$
+and $\delta>0$ such that\lean{dens_lipschitz_of_gap}
+\[
+ \|\rho(v')-\rho(v)\|\leq K\|v'-v\|
+ \qquad\text{if }\|v'-v\|<\delta .
+\]
+Imagine covering the representatives in our slice by little
+balls of radius $h$. The densities from one such ball fit in
+a ball of radius $Kh$ centred on the corresponding density,
+and multiplying all radii by a fixed factor leaves the Hausdorff
+dimension unchanged, which gives an upper bound on the dimension
+of the image.\lean{dimH_image_le_of_pointwise_lipschitz}
+
+The constant $K$ can become very large as the gap closes. We therefore group
+the points according to $K\leq n$ and $\delta\geq1/n$ for
+positive integers $n$, so that every point belongs to some group,
+and the dimension of a countable union is the supremum of the
+individual dimensions. We can likewise use countably many
+neighbourhoods and gap bounds $1,1/2,1/3,\ldots$, and there
+are only finitely many possible supports. This proves
+Eq.~\eqref{densitydimension}.\lean{dimH_nonUVDens_le}
+The restriction to a simple representative matters at this
+step, and the argument does not bound the full set obtained by
+mixing arbitrary degenerate ground states.
+
+\topic{An investigation}
+Keep the square at $s=3/4$ and $r=3/4$, where we have the
+two orthonormal ground vectors $\Psi_A$ and $\Psi_B$. Compare
+the site densities of
+\[
+ \sqrt{1-p}\,\Psi_A+\ee^{\ii\phi}\sqrt p\,\Psi_B
+\]
+with those of the mixture of the same two vectors with
+weights $1-p$ and $p$. Find the configurations that contribute the
+interference terms and the phases for which the occupations
+agree with the mixture. We have spent this chapter finding
+all the fields that give one density. In Chapter~7 we will
+draw all the densities that belong to one field.

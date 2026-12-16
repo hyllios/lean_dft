@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \y/\dy/\col/\name/\a/\b in {3.20/1.48/even/{N+2}/{c^\dagger}/c,.4/0/odd/N/c/{c^\dagger}}{
+    \begin{scope}[shift={(0,\y)}]
+      \draw[guide] (.48,0)--(12.9,0);
+      \draw[level] (.48,0)--(2.07,0) (11.29,0)--(12.9,0);
+      \foreach \x in {1.23,12.14}{\node[above] at (\x,0) {$N$};}
+      \draw[\col,line width=.9pt] (2.07,.74)--(5.15,.74) node[midway,above] {$N+1$}
+         --(5.15,\dy)--(8.21,\dy) node[midway,above] {$\name$}
+         --(8.21,.74)--(11.29,.74) node[midway,above] {$N+1$};
+      \draw[\col,->] (2.07,0)--(2.07,.74) node[midway,right] {$c^\dagger$};
+      \draw[\col,->] (11.29,.74)--(11.29,0) node[midway,right] {$c$};
+      \draw[\col,->] (5.15,.74)--(5.15,\dy) node[midway,left] {$\a$};
+      \draw[\col,->] (8.21,\dy)--(8.21,.74) node[midway,right] {$\b$};
+    \end{scope}}
+\end{plate}
+\end{document}

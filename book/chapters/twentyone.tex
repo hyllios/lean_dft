@@ -1,0 +1,863 @@
+\parttitle{21}{Onsite pairs and hard-core bosons}{When a Cooper pair is a boson}
+Suppose we could watch two electrons move from one atom
+to the next. In the first picture both are on the left,
+and in the last both are on the right. We would like to know what we would see in
+between.
+
+If the Hamiltonian moves a pair as a unit, we could find
+the pair on either atom, but we would never find one electron
+on each. If instead the only way to travel is by hopping
+one electron at a time, we should allow for a picture with
+the two electrons apart. Even a very strong attraction
+leaves a small probability for this outcome, which we will
+calculate.
+
+There is a second question, namely whether we can use Griffin's two densities
+once we decide to count pairs. Let us write down the
+data of Eq.~\eqref{sctable} again, this time in units of
+pairs,
+\begin{equation}\label{hctable}
+ \begin{array}{c|cc}
+     & A&B\\ \hline
+ m_i=\av{\hat n_i}/2 &2/3&5/6\\
+ \Phi_i=\av{c_{i\downarrow}c_{i\uparrow}}&7/15&11/30 .
+ \end{array}
+\end{equation}
+We could give this table to somebody studying bosons.
+We will find three quite different Hamiltonians whose
+thermal states give exactly the same entries. However, an extra
+measurement, even on a single atom, can tell the
+preparations apart.
+
+\leaf{hclocal}{The number of pairs on a site}
+We work with one spatial orbital per site, which can hold an
+up electron and a down electron. We define the onsite pair by
+\[
+ P_i^\dagger=c_{i\uparrow}^\dagger c_{i\downarrow}^\dagger,
+ \qquad P_i=c_{i\downarrow}c_{i\uparrow}.
+\]
+Putting a pair on an empty site works once, while a second
+attempt gives zero by the Pauli principle. On the other
+hand we can put a pair on $A$ and then on $B$, or first
+on $B$ and then on $A$. Exchanging the two creation
+operators on the first site with the two on the second
+takes four fermionic interchanges, whose signs multiply
+to $+1$.
+
+These are precisely the rules for \emph{hard-core bosons}.
+On different sites the operators commute, while on the same
+site we have, in the order empty, occupied,
+\begin{equation}\label{hcbit}
+ b=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ b^\dagger=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad
+ \hat m=b^\dagger b=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\end{equation}
+If we apply $bb^\dagger$ to each of the two states,
+we get back the empty state and annihilate the occupied
+one. Thus $[b,b^\dagger]=1-2\hat m$, so the commutator
+even changes sign as we fill the site. For the ordinary
+Bose mode of Chapter~20 it was the identity throughout
+the ladder.
+
+\fig{hcsite}{One orbital can hold four electronic configurations.
+The arrows give the action of pair creation, and keeping the two
+states joined by the arrow gives one hard-core site. A second
+ordinary boson, on the right, can occupy a further state.}
+
+The same matrices describe a spin of length $1/2$.
+If we identify the occupied state with spin up, then
+$b^\dagger=S^+$, $b=S^-$ and $\hat m=1/2+S^z$.
+In particular $\Phi=\av{S^x}-\ii\av{S^y}$.
+Matsubara and Matsuda \citetext{matsudamodel} used this
+connection in a lattice description of liquid helium.
+A hop $b_i^\dagger b_j$ raises one spin and lowers
+another.
+
+\topic{A restriction on the pair wave function}
+We have chosen a very special pair, whose two electrons
+occupy the same spatial orbital. A Cooper pair can extend
+over many sites, and two such pairs can even have overlapping
+wave functions. The two-state argument depends on the
+particular onsite creation operator above, and we will keep
+that restriction explicit.
+
+\leaf{hcsign}{The fate of the fermion signs}
+Let $S$ be the set of occupied hard-core sites. Starting
+from the electronic vacuum we create one pair at each
+site of $S$. We have just checked that the order of the
+pairs makes no difference. However, to use the occupation basis
+of Chapter~2 we have to sort the individual electrons,
+with all up orbitals first and all down orbitals second,
+each in increasing site order.
+
+\worked{The second pair}
+Take $A<B$. Express $P_A^\dagger P_B^\dagger\ket0$
+in the ordered occupation basis.
+\answer We start with the sequence
+$A\uparrow,A\downarrow,B\uparrow,B\downarrow$.
+Moving $B\uparrow$ past $A\downarrow$ gives one minus
+sign. Creating the pairs in the opposite order gives the
+same result, since swapping the two pairs changes the number
+of interchanges by an even number.
+
+For $s$ pairs, the first down electron has to pass $s-1$
+up electrons, the next $s-2$, and so on. Denote by
+$\ket{U,D}$ the ordered configuration with occupied up
+sites $U$ and down sites $D$. Our change of basis is
+\begin{equation}\label{hcembed}
+           J\ket S=(-1)^{s(s-1)/2}\ket{S,S},
+           \qquad s=|S|.
+\end{equation}
+Every column has norm one and different columns are
+orthogonal. Hence $J^\dagger J=1$.\lean{hcIsometry}
+In the reverse order $JJ^\dagger$ is the projection onto
+the \emph{paired subspace}, which annihilates every configuration
+with even one singly occupied site.\lean{hcProjector}
+For $L$ sites we have kept $2^L$ of the $4^L$ electronic
+configurations.
+
+\fig{hcsigns}{There are three interchanges when we sort
+three onsite pairs into spin order. Following each down
+electron to the right, we count the up electrons it
+crosses. The minus sign belongs to the occupation basis,
+while the three pairs themselves can be created in any order.}
+
+Now we put another pair on a previously empty site. To
+reach the sorted configuration the new down electron has
+to cross all $s$ old up electrons, while sorting within each
+spin gives the same sign twice. The extra factor
+$(-1)^s$ is precisely the change in Eq.~\eqref{hcembed}
+from $s$ to $s+1$.\lean{hcCreate}
+An attempt to add a pair at an occupied site gives zero
+on both sides. Removing a pair reverses the sorting
+operation.\lean{hcDestroy} Altogether,
+\begin{equation}\label{hcintertwine}
+ P_i^\dagger J=J b_i^\dagger,\qquad P_iJ=Jb_i,\qquad
+ \hat n_i J=2J\hat m_i .
+\end{equation}
+The last factor of two counts the up and down electron
+on each occupied site.\lean{hcCharge}
+
+It is useful to compare with the hard-core chain of
+Chapter~2. There we tried to replace \emph{one} fermion
+by one hard-core boson, and closing the chain into a ring
+exposed a sign that depended on the number of particles.
+Here we have kept two fermions together. Equation~\eqref{hcintertwine}
+makes no assumption on the bonds, so it works just as well
+across a ring closure or on a triangular lattice.
+\leaf{hcsearch}{Agreement of the two density functionals}
+A state in the hard-core problem is a positive matrix
+$\rho$ of trace one. We form the electronic matrix
+\[
+             \Gamma=J\rho J^\dagger .
+\]
+It is positive and has trace one by cyclicity. It is
+supported on the paired subspace, which we can express
+as $\Pi\Gamma\Pi=\Gamma$ with $\Pi=JJ^\dagger$.
+Conversely any state satisfying this condition comes
+from exactly one hard-core state, $\rho=J^\dagger\Gamma J$.
+Indeed, going there and back gives
+$JJ^\dagger\Gamma JJ^\dagger=\Gamma$.\lean{hcBijection}
+
+Suppose the electronic operator $A$ and the hard-core
+operator $B$ satisfy $AJ=JB$. This equation says that we can
+act on a vector before or after changing its description.
+For a mixed state the corresponding statement is
+\begin{equation}\label{hctrace}
+ \operatorname{Tr}(\Gamma A)=\operatorname{Tr}(\rho J^\dagger A J)
+                            =\operatorname{Tr}(\rho B).
+\end{equation}
+The equality includes the imaginary part.\lean{hcExpectation}
+We need it for $b_i$, whose mean gives a complex number.
+
+\topic{A Hamiltonian we can use on either side}
+Take the hard-core model
+\begin{align}
+ H_b={}&\sum_i(v_i\hat m_i+z_i b_i^\dagger+\bar z_i b_i)
+ \nonumber\\
+ &+\sum_{ij}(T_{ij}b_i^\dagger b_j+W_{ij}\hat m_i\hat m_j).
+ \label{hcmodel}
+\end{align}
+Here $T$ is Hermitian, $v,W$ are real and $z$ is
+complex. In $H_{\rm f}$ we replace $b_i$ by $P_i$ and
+$\hat m_i$ by $\hat n_i/2$. To check the hopping term we
+apply the two identities in Eq.~\eqref{hcintertwine}
+one at a time,
+\[
+           P_i^\dagger P_jJ=P_i^\dagger Jb_j
+                             =Jb_i^\dagger b_j .
+\]
+The same calculation works for the density interaction.
+Thus $H_{\rm f}J=JH_b$.\lean{hcModel} In particular we
+can leave out $v$ and $z$ when we define the internal
+Hamiltonian in a density functional.
+
+\worked{The factor of four}
+Find the hard-core Hamiltonian that corresponds to the paired
+part of the interacting example in Chapter~19.
+\answer Each charge contributes a factor two. Therefore
+the answer is
+\[
+   -\frac52\hat m_A-\frac{10}3\hat m_B+
+    \frac{25}{12}\hat m_A\hat m_B-
+      \sum_{i=A,B}(b_i+b_i^\dagger).
+\]
+In the order $\ket{00},\ket{10},\ket{01},\ket{11}$
+its ground vector is $(1,2,3,4)^t/\sqrt{30}$. The
+fourth component was written using the pair creators
+in Chapter~19. If we list individual spin orbitals in
+canonical order on the electronic side we must include
+the sign in Eq.~\eqref{hcembed}.
+
+\topic{Before taking the minimum}
+We fix $m_i$ and $\Phi_i$ at every site. By
+Eq.~\eqref{hctrace}, $\rho$ gives these data exactly
+when $\Gamma$ gives the charges $2m_i$ and the onsite
+pair amplitudes $\Phi_i$.\lean{hcData} For every state
+in one search we now have a state in the other with
+the same energy. We can make a list of the possible
+energies on each side, and the two lists will be
+identical.\lean{hcEnergies} In particular the ensemble
+functionals obey
+\begin{equation}\label{hcfunctional}
+         F_{\rm f}^{\rm paired}[2m,\Phi]=F_b[m,\Phi] .
+\end{equation}
+This holds also when both lists are empty and both
+infima are $+\infty$.\lean{hcSearch}
+
+The superscript in Eq.~\eqref{hcfunctional} matters.
+For example, the full electronic search at
+$m=1/2,\Phi=0$ on one site includes the state
+$\ket{\uparrow}$, to which no hard-core state maps.
+Even if another state gives the same data we still
+have to compare their energies.
+
+\leaf{hcball}{The possible pairs of densities}
+On one hard-core site there are only two diagonal
+probabilities. The trace gives their sum and the
+occupation gives the second. Multiplying a general
+matrix by $b$ in Eq.~\eqref{hcbit} and taking the trace
+picks out the lower left entry, so we know the
+entire local state,
+\begin{equation}\label{hclocalmatrix}
+ R=\begin{pmatrix}1-m&\bar\Phi\\ \Phi&m\end{pmatrix}.
+\end{equation}
+The determinant has to be nonnegative, and this condition is also
+sufficient. In fact, direct multiplication gives
+$R=R^\dagger R+(\det R)I$, a sum of two positive
+matrices when $\det R\ge0$.\lean{hcLocal}
+The condition can be written in two useful ways,
+\begin{equation}\label{hcdisk}
+ |\Phi|^2\le m(1-m),\qquad
+ (m-1/2)^2+(\operatorname{Re}\Phi)^2+
+                  (\operatorname{Im}\Phi)^2\le1/4 .
+\end{equation}
+The second form is a ball of radius $1/2$, whose south
+and north poles, along the occupation axis, are the
+empty and the full site. The largest possible amplitude
+has modulus $1/2$ and occurs at half filling.
+
+\fig{hcballplot}{The imaginary part of the amplitude is set
+to zero. Every point in the disk on the left can be prepared
+on a hard-core site. On the right we compare the largest
+allowed modulus of the amplitude with that of an ordinary
+Bose mode. At $m=1$ the
+hard-core amplitude has to vanish, while the ordinary mode
+can still have amplitude one.}
+
+On a larger lattice the site can be entangled with the
+rest. To obtain $R_i$, we hold the occupations of all the
+other sites fixed, take the corresponding two by two
+block of $\rho$ and sum over those occupations. The
+entries are again given by Eq.~\eqref{hclocalmatrix}
+with the measured $m_i,\Phi_i$.\lean{hcReduction}
+Each block is positive, so each site separately has
+to satisfy Eq.~\eqref{hcdisk}.\lean{hcNecessary}
+
+\topic{Independence of the different sites}
+We choose any list of points in the ball, one for each
+site, and make the product
+\[
+ \rho=R_1\otimes\cdots\otimes R_L,\qquad
+ \rho_{u,v}=\prod_i (R_i)_{u_i v_i}.
+\]
+It is positive.\lean{hcPos} Its trace is the product
+of the local traces and equals one. Taking the reduction
+at site $i$ multiplies $R_i$ by the traces of all the
+other factors, so we get back $R_i$.\lean{hcReduced}
+This verifies the two measurements at every site and
+realizes the entire list simultaneously.\lean{hcProduct}
+
+We have solved the ensemble representability problem for
+these two local densities, and the domain is a product of
+balls.\lean{hcDomain} Note that we have allowed superpositions of
+different particle numbers and left the total number
+unspecified, since fixing the number would already force
+every $\Phi_i$ to vanish. For electrons restricted to
+the paired space we simply put $m_i=n_i/2$ in each of
+the balls.\lean{hcPaired}
+
+\topic{The meaning of a point strictly inside}
+On the surface $\det R=0$ and $R^2=R$. For example, take
+\[
+ \ket{\psi_i}=\sqrt{1-m_i}\ket0+
+                   \ee^{\ii\theta_i}\sqrt{m_i}\ket1 .
+\]
+Its amplitude is $\ee^{\ii\theta_i}\sqrt{m_i(1-m_i)}$.
+If every point lies on the surface, our product
+representative is pure.\lean{hcPure}
+
+Now we put one pair on two sites in the state
+\begin{equation}\label{hcbell}
+             \ket+=\frac{\ket{10}+\ket{01}}{\sqrt2}.
+\end{equation}
+Both sites have $m_i=1/2$ and $\Phi_i=0$, since each lowering
+operator gives a multiple of the vacuum, orthogonal
+to the original state.\lean{hcStrict} We are right at
+the center of each ball although the joint state is
+pure. Its matrix of amplitudes has determinant $-1/2$,
+while a product would give determinant zero.\lean{hcEntangled}
+
+\worked{Measuring the bond}
+Compare Eq.~\eqref{hcbell} with the mixture giving
+probability $1/2$ to each of $\ket{10}$ and $\ket{01}$.
+Both preparations contain exactly one pair. Determine whether we could
+tell them apart by measuring a hopping energy.
+\answer The operator $b_A^\dagger b_B$ maps $\ket{01}$
+to $\ket{10}$ and annihilates $\ket{10}$. Its mean is $1/2$
+in $\ket+$ and zero in the mixture. A term
+$-J_p(b_A^\dagger b_B+b_B^\dagger b_A)$ therefore has
+mean $-J_p$ in the first state and zero in the second.
+This is one reason to minimize over the full many-site
+state even when a product realizes all the local data.
+
+\topic{Removing the hard core}
+For an ordinary boson we found $|\Phi|^2\le m$.
+The two upper bounds differ by $m^2$, which is strictly positive
+for every $m>0$.\lean{hcBose} At low occupation the
+relative reduction of the bound is just $m$, while at high
+occupation it is the dominant effect. The coherent state with
+$m=1$ and $\Phi=1$ is a one-site example that we cannot
+reproduce with a hard-core pair. At these data the
+ordinary state needs access to states with more than
+one particle, even though its \emph{mean} is only one.
+\leaf{hcspin}{Turning a down electron into a hole}
+There is another way of relating spins and pairs in the
+Hubbard model, where this time we keep all four states on
+every site. We split the lattice into two sublattices and
+write $\epsilon_i=+1$ on the first and $-1$ on the
+second. The partial particle-hole transformation, often
+called the Shiba transformation \citetext{shiba}, is a
+unitary change of basis on the full Fock space.\lean{phDn_mul_conjTranspose}
+It leaves the up electrons alone and makes the replacement
+\begin{equation}\label{hcshiba}
+ c_{i\uparrow}\longmapsto c_{i\uparrow},\qquad
+ c_{i\downarrow}\longmapsto\epsilon_i c_{i\downarrow}^\dagger .
+\end{equation}
+The sign specifies the phase convention for a
+hole.\lean{phDn_ann_dnM} In particular the down occupation
+becomes $c_{i\downarrow}c_{i\downarrow}^\dagger
+=1-n_{i\downarrow}$.\lean{phDn_num_dnM}
+
+Let us record the change of occupations, suppressing
+the phases in this table.
+\[
+ \begin{array}{c|cccc}
+ \text{before}&0&\uparrow&\downarrow&\uparrow\downarrow\\ \hline
+ \text{after}&\downarrow&\uparrow\downarrow&0&\uparrow
+ \end{array}
+\]
+The two states of our hard-core problem turn into the
+two singly occupied spin states. The two discarded
+states are still there, but they now describe a doubly
+occupied and an empty site.
+
+The spin component $S_i^z=(n_{i\uparrow}-n_{i\downarrow})/2$
+becomes $(\hat n_i-1)/2$. For the transverse components
+it is convenient to use the raising operator,
+\[
+       \sum_i c_{i\uparrow}^\dagger c_{i\downarrow}
+       \longmapsto \sum_i\epsilon_i P_i^\dagger .
+\]
+A uniform spin raising operator therefore creates a pair
+with alternating signs.\lean{phDn_spinPlus} Conversely
+a staggered transverse spin pattern maps to uniform
+pairing.
+
+\topic{Why the sublattices matter}
+On a bond with $i\ne j$ the down-spin hopping transforms
+as
+\[
+ c_{i\downarrow}^\dagger c_{j\downarrow}\longmapsto
+ -\epsilon_i\epsilon_j c_{j\downarrow}^\dagger c_{i\downarrow}.
+\]
+Anticommuting the operators supplied the minus sign.
+For opposite sublattices the two signs cancel. If the
+hopping is real and symmetric, summing over the reverse
+bonds gives back the original kinetic energy.
+\lean{phDn_spinOneBody}
+On a triangle we would have to alternate the sign three
+times and come back to our starting sign, which is
+impossible on all three bonds.
+
+We write the interaction in the centered convention
+\[
+      \sum_i U_i(n_{i\uparrow}-1/2)(n_{i\downarrow}-1/2).
+\]
+Only the second factor changes sign. For the bipartite
+hopping just described the transformation takes the
+entire Hamiltonian at $U$ into the one at $-U$.
+\lean{phDn_hubbardHamPH}
+If we start with $U_i n_{i\uparrow}n_{i\downarrow}$
+we must keep the extra one-body term
+$U_i n_{i\uparrow}$ as well as the interaction with
+the opposite sign.
+
+This argument tells us how to translate a calculation
+with repulsion into one with attraction. However, the dimension
+of the problem stays $4^L$, and to reduce it to $2^L$ as
+in Eq.~\eqref{hcembed} we still have to justify what
+happens to singly occupied sites.
+
+\leaf{hcbroken}{The motion of an attractive pair}
+Let us return to the two pictures at the start of the
+chapter. We have two electrons in a singlet and two
+equivalent sites. A doubly occupied site gains an energy
+$V>0$, and an electron hops between the sites with matrix
+element $-t$, where $t>0$. In the order left doublon
+$\ket L$, separated singlet $\ket S$, right doublon
+$\ket R$, we have
+\begin{equation}\label{hcattractive}
+       H=\begin{pmatrix}
+       -V&-\sqrt2t&0\\
+       -\sqrt2t&0&-\sqrt2t\\
+       0&-\sqrt2t&-V
+       \end{pmatrix}.
+\end{equation}
+If we simply cross out the middle row and column we get
+$-V$ times the identity, and the pair cannot move. Yet
+$H\ket L$ contains $-\sqrt2t\ket S$.\lean{hcLeaves}
+We have thrown away the only state through which the
+pair can travel.
+
+\fig{hcroute}{A single hop connects a doublon to the
+separated singlet, and the two possible spin hops give
+the magnitude $\sqrt2t$. In the even combination the
+two paths add, while in the odd one they cancel.}
+
+\topic{The energy needed to separate the electrons}
+We set $\ket{D_\pm}=(\ket L\pm\ket R)/\sqrt2$. The odd
+state $\ket{D_-}$ has energy $-V$, and in the even basis
+$\ket{D_+},\ket S$ we have to diagonalize only
+\[
+          H_+=\begin{pmatrix}-V&-2t\\-2t&0\end{pmatrix}.
+\]
+We introduce the two energies
+\begin{equation}\label{hcC}
+      C=\sqrt{V^2+16t^2},\qquad J_p=\frac{C-V}{4}.
+\end{equation}
+In increasing order the singlet energies are
+\[
+              -V-2J_p,\qquad -V,\qquad 2J_p .
+\]
+The spacing within the lower pair is $2J_p$, while going from
+the odd state to the upper singlet requires $(C+V)/2>V$.
+\lean{hcLevels} We have compared singlets throughout,
+so that, for instance, the triplets at zero energy do not enter
+this last spacing.
+
+\topic{The two states to keep}
+Let $\ket g$ denote the lowest even state with its phase
+chosen to have positive overlap with $\ket{D_+}$, and
+call the odd state $\ket o=\ket{D_-}$. We can go back
+to a left and a right state by the inverse rotation,
+\begin{equation}\label{hcdress}
+  \ket{\widetilde L}=\frac{\ket g+\ket o}{\sqrt2},\qquad
+  \ket{\widetilde R}=\frac{\ket g-\ket o}{\sqrt2}.
+\end{equation}
+The tildes remind us that these are \emph{dressed} states,
+since both contain some separated singlet. They are orthonormal,
+so a vector with coefficients $a,b$ still has squared
+norm $|a|^2+|b|^2$.\lean{hcNorm}
+
+The diagonal matrix element is the mean of the two low
+energies, and the off-diagonal element is half their
+difference. Thus in this basis
+\begin{equation}\label{hceff}
+    H_{\rm eff}=\begin{pmatrix}
+     -V-J_p&-J_p\\-J_p&-V-J_p
+    \end{pmatrix}.
+\end{equation}
+This two-state Hamiltonian is exact on the low singlet
+space. Applying it to $(a,b)$ and then using
+Eq.~\eqref{hcdress} gives the same state as applying
+the original three by three matrix to the dressed
+vector.\lean{hcEffective}
+We have obtained a particle that hops with amplitude
+$-J_p$ and has also gained the energy $J_p$ on each
+site. Keeping only the hopping would give the correct
+splitting but an incorrect total energy.
+
+\topic{Two hops and one energy denominator}
+In the limit $t\ll V$ we could have anticipated the
+answer by visiting $\ket S$ once. The contribution for
+a round trip $L\to S\to L$ is
+\[
+          \frac{(-\sqrt2t)(-\sqrt2t)}{-V-0}
+          =-\frac{2t^2}{V}.
+\]
+The trip $L\to S\to R$ has exactly the same weight,
+which explains the equal corrections on and off the
+diagonal. Pair motion in the strong-attraction regime
+of the Hubbard model is discussed in the review by
+Micnas, Ranninger and Robaszkiewicz \citetext{micnas}.
+
+To estimate the error we use
+$(C-V)(C+V)=16t^2$ twice, and find
+\begin{equation}\label{hcerror}
+  J_p=\frac{4t^2}{C+V},\qquad
+  0<\frac{2t^2}{V}-J_p
+    =\frac{32t^4}{V(C+V)^2}\le\frac{8t^4}{V^3}.
+\end{equation}
+The second-order expression always overestimates the
+hopping.\lean{hcError} The inequality holds for all
+$t,V>0$, although it becomes useful only when $t/V$
+is small.
+
+\leaf{hcweight}{What a photograph would show}
+We write $\ket g=a\ket{D_+}+b\ket S$. The first row of the
+even eigenvalue equation gives $b/a=J_p/t$, and normalizing
+the two amplitudes gives the probability of finding the
+electrons apart,
+\begin{equation}\label{hcleak}
+ p_{\rm sep}=|b|^2=\frac{J_p^2}{t^2+J_p^2}
+       =\frac{C-V}{2C}=\frac{8t^2}{C(C+V)} .
+\end{equation}
+The last fraction avoids subtracting two nearly equal
+numbers when the attraction is large.\lean{hcBroken}
+Replacing both occurrences of $C$ in the denominator by
+the smaller number $V$ gives the upper bound $4t^2/V^2$.\lean{hcBound}
+
+\fig{hcaccuracy}{The exact pair hopping and the probability
+of finding the electrons apart, in blue. The red curves
+give the second-order hopping and the upper bound on the
+probability. The dots mark $V=10t$. The scales on the two
+vertical axes differ.}
+
+The odd state has no separated component, and thus in
+$\alpha\ket g+\gamma\ket o$ the probability is
+$|\alpha|^2p_{\rm sep}$. For a normalized vector it
+can never exceed the ground-state value.
+\lean{hcLeakage} In particular each of the dressed
+states in Eq.~\eqref{hcdress} has half the probability
+in Eq.~\eqref{hcleak}.
+
+\worked{A pair at $V=10t$}
+Calculate the speed of the pair in units of $t$, and the
+number of times we expect to see the electrons on different
+sites if we prepare the ground state a thousand times.
+\answer We have $C/t=\sqrt{116}$. The pair hopping is
+$J_p/t=0.19258\ldots$ compared with the second-order
+value $0.2$. The probability is
+$(1-10/\sqrt{116})/2=0.03576\ldots$, so we expect about
+36 pictures with separated electrons. The bound would
+allow a mean of up to 40.
+
+\topic{Transforming the measuring apparatus}
+Suppose we keep the exact two by two matrix and measure
+the probability of separation. If we simply assign zero
+to this observable on every hard-core state, the answer
+will be wrong even in the ground state. In the basis
+$\ket g,\ket o$ its matrix is
+$\operatorname{diag}(p_{\rm sep},0)$, and rotating it back
+as in Eq.~\eqref{hcdress} gives
+\[
+       \frac{p_{\rm sep}}2
+            \begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+We have to change the observables along with the basis.
+This is the distinction between the two calculations
+of this chapter. In Eq.~\eqref{hcfunctional} we used the
+empty and doubly occupied configurations themselves,
+while in Eq.~\eqref{hceff} even the state we call a pair on
+the left contains configurations with a single electron
+on the right.
+\leaf{hctherm}{Fitting every point inside the ball}
+At positive temperature a finite Hamiltonian gives a
+Gibbs matrix of full rank, and every local state must then
+be positive definite. To see this, we take the expectation
+in any nonzero local vector while keeping the other
+occupations fixed, so that each contribution to the partial
+trace is strictly positive. For our two by two matrix
+the test becomes\lean{hcInterior}
+\begin{equation}\label{hcstrict}
+                 |\Phi_i|^2<m_i(1-m_i).
+\end{equation}
+Conversely, if every inequality is strict the product
+of the local states is invertible, and we can write its
+inverse as a product of the local inverses.
+\lean{hcFull}
+
+We fix any Hermitian internal Hamiltonian on the full
+hard-core space. In addition let us vary the real
+coefficients of the following three operators on each
+site,
+\[
+   \hat m_i,\qquad X_i=\frac{b_i+b_i^\dagger}{2},\qquad
+   Y_i=\frac{b_i-b_i^\dagger}{2\ii}.
+\]
+Their means are $m_i,\operatorname{Re}\Phi_i$ and
+$\operatorname{Im}\Phi_i$, so we are in the setting of
+Chapter~16. The finite Gibbs inverse theorem says that
+a full-rank representative suffices for a thermal fit.
+Consequently Eq.~\eqref{hcstrict} gives the exact
+thermal range for every $\beta>0$.\lean{hcThermal}
+It is independent of the hopping and interactions
+that we fixed at the start.
+
+\topic{The absence of an arbitrary constant}
+Suppose a combination of the three fields on all
+sites gives a scalar operator. Its vacuum expectation
+is zero, and occupying one site then shows that the
+corresponding density coefficient vanishes. At the
+same site we try $(\ket0+\ket1)/\sqrt2$ and
+$(\ket0+\ii\ket1)/\sqrt2$, keeping all others empty.
+The two tests set the coefficients of $X_i$ and
+$Y_i$ to zero in turn.\lean{hcScalar} Since there is
+no scalar ambiguity, the thermal fields are unique.
+\lean{hcInverse}
+
+This conclusion includes the uniform density field.
+Our space contains the vacuum as well as sectors of
+positive particle number, and a uniform change of the
+potential changes the relative weight of these sectors.
+
+If the internal Hamiltonian vanishes we can follow
+the fields on cooling without doing any further
+minimizations. We divide the fields fitted at $\beta=1$
+by $\beta$, so that the exponent in the Gibbs matrix and
+hence the whole state remain unchanged. By uniqueness
+these are the fitted fields.\lean{hcCooling}
+For a fixed nonzero internal Hamiltonian the same
+rescaling would change the relative strength of the
+interaction, and we cannot infer the same cooling law.
+
+\leaf{hcthree}{Three thermometers and the same densities}
+We can now do a particularly simple experiment. We give
+three colleagues the numbers $m,\Phi$ of a single site
+satisfying Eq.~\eqref{hcstrict} and an inverse temperature
+$\beta$. The first has a hard-core site, the second has
+one electronic orbital for each spin, and the third has an
+ordinary oscillator. We ask each of them to choose fields
+and tell us the energy of the first excitation, counting
+a degeneracy of the lowest level as a zero splitting.
+
+\topic{The hard-core site}
+Define the dimensionless radius
+\[
+             r=\sqrt{(1-2m)^2+4|\Phi|^2}.
+\]
+It runs from zero at the center to one at the boundary,
+and the two eigenvalues of $R$ are $(1+r)/2$ and $(1-r)/2$.
+We write $P$ for the projection onto the more probable
+direction and $Q=I-P$. At the center either direction
+can be used.\lean{hcAxis} We want the less probable
+state to have a Boltzmann weight smaller by the factor
+\[
+              u=\frac{1-r}{1+r}.
+\]
+Consequently the required splitting is\lean{hcRatio}
+\begin{equation}\label{hcG}
+        G=\frac1\beta\log\frac{1+r}{1-r}.
+\end{equation}
+It is positive except at the center.\lean{hcGap}
+We set the lower energy to zero, so that the Hamiltonian
+$GQ$ has energies zero on $P$ and $G$ on $Q$.
+\lean{hcEigen} Its Gibbs state is $(P+uQ)/(1+u)=R$.
+
+\topic{The spinful site}
+Our second colleague has two extra states,
+$\ket{\uparrow}$ and $\ket{\downarrow}$, and has to decide
+their energy. A spin-independent quadratic
+Hamiltonian with a pair source has the form
+\[
+          K=c+v\hat n+z P_{\rm pair}^\dagger+
+                            \bar z P_{\rm pair},
+\]
+where $P_{\rm pair}=c_\downarrow c_\uparrow$.
+The even block on $\ket0,\ket{\uparrow\downarrow}$
+has diagonal entries $c,c+2v$ and off-diagonal entries
+$\bar z,z$. Each odd state has energy $c+v$, the mean
+of the two even energies. We are free to choose the
+whole even block, and the midpoint rule fixes the rest.
+
+Let us try twice the hard-core splitting in the even block.
+We then have
+\[
+           K_{\rm even}=2GQ,\qquad K_{\rm odd}=GI .
+\]
+The two odd states lie one hard-core splitting above
+the lowest even state.\lean{hcSectors} The weights are
+$1,u^2$ in the even sector and $u,u$ in the odd sector,
+and the partition function is $(1+u)^2$.\lean{hcWeights}
+
+\fig{hcladders}{Three spectra giving $m=1/2$ and
+$\Phi=1/4$, with energies measured in units of temperature.
+The odd electronic levels coincide, and the even electronic
+splitting is twice the hard-core splitting. The oscillator
+ladder continues indefinitely.}
+
+We now compare the density matrices. Each odd state
+contributes half a pair to $m=\av{\hat n}/2$ and zero
+to $\Phi$. For these two measurements we can count its
+probability half in the empty state and half in the
+doubly occupied state.\lean{hcReadout} The effective
+two by two matrix seen by our measurements is therefore
+\begin{equation}\label{hcreadout}
+ \frac{P+u^2Q+uI}{(1+u)^2}
+     =\frac{(1+u)P+u(1+u)Q}{(1+u)^2}
+     =\frac{P+uQ}{1+u}.
+\end{equation}
+This is precisely the hard-core answer.\lean{hcEqual}
+Taking only the even block and renormalizing it would
+have given the ratio $u^2$ and spoiled the agreement.
+
+\topic{The ordinary Bose mode}
+The third colleague chooses a stable mode of energy
+$e$ with source $\eta$, in the convention
+$e a^\dagger a-\eta a^\dagger-\bar\eta a$. Its depletion
+is $d=m-|\Phi|^2$. The strict hard-core bound gives
+$d>m^2$, so the thermal inverse of Chapter~20 applies,
+\begin{equation}\label{hcbosegap}
+              e=\frac1\beta\log(1+1/d),\qquad
+              \eta=e\Phi .
+\end{equation}
+We have constructed all three fits at every positive
+temperature.\lean{hcThree} However, only the first two have a
+common lowest splitting. For instance, at the center
+of the hard-core ball $G=0$ whereas $e=(\log3)/\beta$.
+
+\worked{An extra measurement}
+Take $m=1/2$, $\Phi=1/4$ real. Calculate how often we find a
+single electron in the spinful preparation, and determine whether an
+average of half a pair means that we find a doubly
+occupied orbital half the time.
+\answer Here $r=1/2$, $u=1/3$ and $\beta G=\log3$.
+The two odd states have combined probability
+$2u/(1+u)^2=3/8$, and they already contribute $3/16$ to
+the half-charge. The doubly occupied probability is
+therefore $1/2-3/16=5/16$, and the empty probability is
+also $5/16$. In the hard-core preparation the occupied
+probability is $1/2$. In the ordinary Bose preparation
+$d=7/16$ and $\beta e=\log(23/7)$, and there we can also
+find two or more particles on the site.
+
+\leaf{hcice}{Keeping the data while cooling}
+At fixed interior data both logarithms in
+Eqs.~\eqref{hcG} and \eqref{hcbosegap} are fixed.
+The hard-core and spinful matrices, the Bose gap and
+the Bose source all tend to zero as $\beta$ tends
+to infinity.\lean{hcThreeLimits} For the oscillator
+we have kept a strictly positive gap at every finite
+temperature, but in the limit we lose the stable oscillator.
+
+For a hard-core site we can take the zero Hamiltonian
+literally. Its whole two-dimensional space is the
+ground space, and the prescribed mixed $R$ is a
+ground ensemble. A simple ground state would be pure,
+and it cannot give an interior point since we have measured
+the entire local state. On the surface we can choose
+any positive splitting above the desired pure state.
+
+\topic{Return to the two atoms}
+For Eq.~\eqref{hctable} the local determinants are
+both $1/225$. Thus on both sites
+\[
+      r=\sqrt{1-4/225}=\frac{\sqrt{221}}{15}.
+\]
+Two independent hard-core sites fitted at positive
+temperature have the same splitting and different
+directions $P$, and on cooling we lose both splittings.
+Yet the interacting problem in Eq.~\eqref{scK} gives
+these very data in a unique ground state, since entanglement
+has allowed each local state to be mixed.
+
+We can even fit the two charges and the onsite
+amplitudes by a simple electronic quasiparticle vacuum,
+as we saw in Chapter~19, at the price of a change in the
+intersite anomalous matrix. Requiring all four intersite
+entries to vanish makes that fit impossible. However, no
+measurement in Eq.~\eqref{hctable} asks for those
+entries.
+
+\worked{The same splitting on both atoms}
+Determine whether the ordinary Bose fit on two independent sites also
+gives equal splittings for Eq.~\eqref{hctable}.
+\answer The determinant $D_i$ fixes the radius through
+$r_i^2=1-4D_i$, while the oscillator measures a different
+combination,
+\[
+  d_i=m_i-|\Phi_i|^2=D_i+m_i^2,\qquad
+  d_A=\frac{101}{225},\quad d_B=\frac{629}{900}.
+\]
+The two depletions differ. The fitted mode on $B$ has
+the lower energy since it has to accommodate more thermal
+particles. We can check this directly by taking the
+ratio of the two occupation probabilities for successive
+levels in each oscillator.
+
+\leaf{hcsummary}{The experiment that we specified}
+The following table collects the tests we can use
+without solving another inverse problem. In the first
+three rows $m$ is the hard-core occupation, on an
+electronic site it means half the charge, and for the
+ordinary mode it means the total occupation.
+We abbreviate $D=m(1-m)-|\Phi|^2$ and $d=m-|\Phi|^2$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.29\linewidth}p{.29\linewidth}p{.35\linewidth}@{}}
+\toprule
+Reference & Test & A way to see the restriction\\
+\midrule
+\raggedright Hard-core ensemble, any number sector allowed
+& \raggedright $D_i\ge0$ at every site
+& \raggedright One full site cannot carry an amplitude.\tabularnewline[7pt]
+\raggedright Hard-core Gibbs state, fixed internal Hamiltonian
+& \raggedright $D_i>0$ at every site
+& \raggedright An empty site would need a zero Boltzmann weight.\tabularnewline[7pt]
+\raggedright One hard-core site, simple ground state
+& \raggedright $D=0$
+& \raggedright The center needs two states in the ensemble.\tabularnewline[7pt]
+\raggedright Spinful quadratic vacuum, full generalized density
+& \raggedright Compatible Nambu projector
+& \raggedright A fractional natural occupation with zero pairing fails the projector test.\tabularnewline[7pt]
+\raggedright Spinful quadratic vacuum, charges and full anomalous matrix
+& \raggedright A projector completion with the required data and an allowed parent
+& \raggedright Eq.~\eqref{sctable} with four intersite zeros fails even with free hopping.\tabularnewline[7pt]
+\raggedright Ordinary stable mode with linear source
+& \raggedright $d>0$ thermally, $d=0$ in the ground state
+& \raggedright A single mode with $m=1$, $\Phi=0$ needs depletion.\tabularnewline[7pt]
+\raggedright Ordinary lattice, unrestricted symmetric pairing, ground state
+& \raggedright $d_i\ge0$ at every site
+& \raggedright A dimer with $d_1=0$, $d_2=1$ can require pairing across the bond.\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the electronic rows an allowed parent means a quadratic
+Hamiltonian in the prescribed class having that projector
+as its simple ground-state density. With unrestricted
+coefficients we can build one from the projector. However, the table
+gives no general site-by-site test for a prescribed electronic
+hopping, nor does the product construction tell us which
+lists can occur in a simple ground state with a fixed
+hard-core interaction.
+
+There is a way of learning more without adding another
+static variable, namely to apply a weak, short potential to one site
+and watch the density on another. The hopping measurement
+after Eq.~\eqref{hcbell} suggests why this might work,
+since two states with the same instantaneous site occupations can
+have different coherences on a bond. We will now see where
+these coherences enter a density spectrum.

@@ -1,0 +1,25 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\y/\name in {1/8/D,7.66/4/{\langle\hat S^2\rangle}}{
+    \begin{scope}[shift={(\x,.74)},x=.62cm,y=\y cm]
+      \draw[axis] (-.15,0)--(8.7,0) node[above] {$U/t$};
+      \draw[axis] (0,-.045)--(0,4.48/\y) node[right] {$\name$};
+      \draw[guide] (2,0)--(2,4/\y);
+      \foreach \v in {0,2,4,6,8}{\draw[tick] (\v,0)--++(0,-.07cm) node[below] {$\v$};}
+      \ifnum\y=8
+        \draw[lower] plot coordinates {\wfExact};
+        \draw[upper] plot coordinates {\wfDouble};
+        \foreach \v in {.25,.5}{\draw[tick] (0,\v)--++(-.07cm,0) node[left] {$\v$};}
+        \node[even] at (4,.32) {UHF};
+        \node[odd] at (1.05,.21) {exact};
+      \else
+        \draw[lower] (0,0)--(8,0);
+        \draw[upper] plot coordinates {\wfSpin};
+        \foreach \v in {.5,1}{\draw[tick] (0,\v)--++(-.07cm,0) node[left] {$\v$};}
+        \node[odd] at (5.7,.1) {exact};
+        \node[even] at (5,.63) {UHF};
+      \fi
+    \end{scope}}
+\end{plate}
+\end{document}

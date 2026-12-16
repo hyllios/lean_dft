@@ -1,0 +1,1015 @@
+\parttitle{30}{Strong correlation and magnetism}{The energy of a spin flip}
+Take two sites with one electron on each. Suppose
+we have made the repulsion so large that we can
+hardly ever find both electrons on the same site.
+If we forbid them to share a site altogether, the
+hopping operator has no effect, and every arrangement
+of the two spins has the same energy.
+
+If we now allow the smallest admixture of configurations
+with a doubly occupied site, the energies separate.
+For two up spins the Pauli principle still prevents
+either electron from moving, while a singlet, on the
+other hand, can lower its energy by hopping.
+We are going to calculate the gain and then repeat
+the calculation on a whole lattice.
+
+Two different energy scales will emerge. One gives
+the energy needed to add an electron, while the other
+gives the energy needed to rearrange
+the spins of the electrons already there. In a
+density-functional calculation the site charges
+can remain equal to one throughout both the
+development of a large charge gap and the collapse
+of the magnetic energy scale.
+
+\leaf{exbond}{The energy gained by a singlet}
+Consider the repulsive Hubbard dimer with zero
+bias, $U,t>0$, where every triplet has energy zero.
+\lean{triplet_energy} For the state with both
+spins up this follows by inspection, while for the
+triplet with spin projection zero the two ways
+of making each doublon cancel. The lowest singlet
+instead has energy $-J$,\lean{singlet_zero}
+\begin{equation}\label{exgap}
+          J=\frac{\sqrt{U^2+16t^2}-U}{2}
+            =\frac{8t^2}{\sqrt{U^2+16t^2}+U}.
+\end{equation}
+This $J$ is the energy of the lowest spin
+excitation. We shall keep track of the difference
+between $J$ and its large-$U$ approximation.
+
+\fig{exdimer}{We order the up coordinate before the down
+coordinate, as in Chapter~28. In the normalized
+spin singlet the two hopping
+amplitudes into each doubly occupied site add.
+The matrix element from the covalent singlet to
+the symmetric ionic state is $-2t$. The neutral
+triplet has no such matrix element.}
+
+With the covalent amplitude set to one the
+singlet equations for the symmetric ionic
+amplitude $a$ are
+\[
+                        J=2ta,\qquad (U+J)a=2t.
+\]
+Eliminating $a$ leaves\lean{exGap}
+\[
+                         J(U+J)=4t^2 .
+\]
+This tells us how to estimate the error without
+expanding a square root. We divide by $U$ and
+rearrange. Since $0<J<4t^2/U$ we find
+\lean{exGapError}
+\begin{equation}\label{exgaperr}
+                   0<\frac{4t^2}{U}-J=\frac{J^2}{U}
+                                      \le\frac{16t^4}{U^3}.
+\end{equation}
+The same repulsion which gives a real doublon
+a high energy gives the triplet excitation a low one.
+
+\topic{A spin Hamiltonian for the four low states}
+For two spins of length $1/2$ we have
+$\mathbf S_i^2=\mathbf S_j^2=3/4$ in units where
+$\hbar=1$. Expanding $(\mathbf S_i+\mathbf S_j)^2$
+gives eigenvalues $-3/4$ and $1/4$ for
+$\mathbf S_i\cdot\mathbf S_j$ in the singlet and
+triplet, respectively. Thus
+\[
+                 P^{(0)}_{ij}=\tfrac14-\mathbf S_i\cdot\mathbf S_j
+\]
+is the singlet projector in the space with a single
+electron on each site. The spin operator
+$-J P^{(0)}_{ij}$ gives exactly the four lowest
+energies on the dimer. Its lowest vector lies
+entirely in the spin space, whereas the actual Hubbard
+singlet also contains the ionic amplitude $a$.
+Matching the energies alone would not have told
+us how to evaluate the double occupation.
+
+\worked{The accuracy of the exchange energy}
+At $U=10t$ compare the spin splitting, the leading
+approximation and its error bound. Also compute
+the energy gap for adding and removing charge.
+
+\answer We have $J/t=(\sqrt{116}-10)/2\simeq0.3852$.
+The leading estimate is $0.4t$, with an error
+smaller than $0.016t$ by Eq.~\eqref{exgaperr}.
+The charge gap of Chapter~29 is
+$(\sqrt{116}-2)t\simeq8.77t$. An experiment at
+an energy of order $t$ can excite the spins long
+before it can transfer a whole electron from
+one such dimer to another.
+
+\leaf{exhop}{The paths an electron can take}
+Take $M$ sites, $M$ electrons and
+\begin{equation}\label{exhub}
+   H=T+UD,\qquad
+   T=\sum_{ij}t_{ij}A_{ij},\quad
+   A_{ij}=\sum_\sigma c_{i\sigma}^\dagger c_{j\sigma},
+   \qquad D=\sum_i\hat n_{i\uparrow}\hat n_{i\downarrow}.
+\end{equation}
+The hopping matrix is real and symmetric with zero
+diagonal, and we include the sign in $t_{ij}$, so that
+on the preceding dimer $t_{12}=t_{21}=-t$.
+We let $\mathcal P$ be the space spanned by all
+configurations with exactly one electron per site.
+It has dimension $2^M$, and we write $p,q$ for vectors
+in this space, allowing arbitrary superpositions
+of spin configurations.
+
+The hop $A_{ij}$ changes the charge at site $x$
+by $\delta_{xi}-\delta_{xj}$.\lean{transfer_charge}
+If the result is nonzero it has a single doublon
+at $i$ and a hole at $j$. Thus all terms in
+$Tp$ have the same interaction energy,\lean{cost_one}
+\[
+                              DTp=Tp.
+\]
+In particular they are orthogonal to the starting
+space and $\av{q,Tp}=0$.\lean{exFirst} Projecting
+the hopping directly onto $\mathcal P$ has
+removed every trace of the coupling.
+
+\fig{expaths}{After a hop from $j$ to $i$ the
+charge pattern has two defects. Only the reverse
+bond restores both in one more hop, and either electron
+can return. Hopping onward moves one of the
+defects to a different site.}
+
+To see an effect we can hop a second time.
+For a nonzero matrix element between $p$ and
+$q$ we must remove both charge defects, which
+forces the second hop to use the reverse bond.
+\lean{return_pair} This leaves a choice of spin.
+The electron which has just arrived can go back,
+or the other electron can take its place.
+
+\topic{The sign of exchange}
+It is worth doing the short operator calculation.
+We write $N_i=\hat n_{i\uparrow}+\hat n_{i\downarrow}$
+and take $i\ne j$. Using the anticommutator on
+site $j$ gives
+\[
+    A_{ij}A_{ji}=N_i-\sum_{\sigma\tau}
+        (c_{i\sigma}^\dagger c_{i\tau})
+        (c_{j\tau}^\dagger c_{j\sigma}).
+\]
+In the sum, equal spins contribute
+$N_iN_j/2+2S_i^z S_j^z$, while opposite spins give
+$S_i^+S_j^-+S_i^-S_j^+$. Combining them gives
+the operator identity\lean{return_operator}
+\begin{equation}\label{exreturn}
+        A_{ij}A_{ji}=N_i-\tfrac12 N_iN_j
+                                  -2\mathbf S_i\cdot\mathbf S_j .
+\end{equation}
+On the singly occupied space the right side is
+twice the singlet projector.\lean{bond_action}
+The other orientation gives the same answer.
+Summing once over each \emph{unordered} bond
+therefore gives\lean{exSecond}
+\begin{equation}\label{exnorm}
+        \av{Tq,Tp}
+                  =\sum_{i<j}4t_{ij}^2\av{q,P^{(0)}_{ij}p}.
+\end{equation}
+The factor four is the product of two factors
+of two, one from spin algebra and one
+from the two possible intermediate doublons.
+
+This is the origin of antiferromagnetic exchange
+\citetext{andersonexchange}, \citetext{macdonald}.
+The spin Hamiltonian suggested by the dimer is
+\begin{equation}\label{exheis}
+       H_{\rm spin}=\sum_{i<j}\frac{4t_{ij}^2}{U}
+                         \left(\mathbf S_i\cdot\mathbf S_j-\tfrac14\right).
+\end{equation}
+The constant per bond matters when we compare
+total energies. The minus sign in front of the
+singlet projector means that a bond gains energy
+when its endpoints have singlet weight. A spin
+shared between two bonds cannot form a pure
+singlet with each neighbor independently.
+
+\worked{The effect of changing a hopping sign}
+Reverse the sign of one hopping on a square,
+leaving its magnitude fixed. Determine whether we can
+tell from Eq.~\eqref{exheis} which bond changed.
+
+\answer Every term contains the square of a real
+hopping, so the exchange Hamiltonian is unchanged.
+However, the product of hoppings around the square
+has changed sign. Chapter~15 showed why the
+loop phase is physical. The two-hop calculation
+has only included a bond traversed in both directions,
+and no such path encloses the square.
+
+\leaf{exbound}{The accuracy of the spin calculation}
+We now compare the spin ground energy with the
+ground energy $E$ of the half-filled Hubbard
+model. We assume from here through the error
+estimate that the graph is bipartite, and call the
+sublattices $A,B'$ for the moment. Every hop
+increases or decreases the charge on $A$ by one,
+so after three hops we cannot be back at the initial
+charge.\lean{no_triangle} In particular
+\[
+                          \av{Tp,T^2p}=0 .
+\]
+This cancellation is what improves the order
+of the estimate.\lean{exThird} The two-hop
+identity itself needed no bipartition.
+
+We define two numbers
+\[
+             K=\|T\|,\qquad
+             B=\max_{\substack{p\in\mathcal P\\\|p\|=1}}\|Tp\|^2 .
+\]
+Here $K$ is the operator norm of the many-body
+hopping on Fock space. The maximum exists by
+compactness.\lean{exMaximum} The spin vectors form a subset of the unit sphere
+when normalized. Maximizing over the whole sphere
+could only increase the answer, so $0\le B\le K^2$.\lean{exBounds} By Eq.~\eqref{exnorm}
+the minimum energy of Eq.~\eqref{exheis} is
+$-B/U$. To test this prediction we need bounds
+on the Hubbard energy from both sides.
+
+\topic{An upper bound from one virtual hop}
+We take a maximizing vector $p$ and try
+\[
+                               \psi=p-\frac1U Tp .
+\]
+Its two terms are orthogonal. The interaction
+energy of the second term is $B/U$, and its kinetic
+cross term with $p$ is $-2B/U$. The kinetic
+energy within the second term vanishes by the
+three-hop cancellation. We obtain\lean{exTrial}
+\[
+            \|\psi\|^2=1+B/U^2,\qquad
+              \av{\psi,H\psi}=-B/U .
+\]
+After dividing by the norm squared we have an
+upper bound on $E$. In particular the uncorrected
+spin value $-B/U$ itself has no such variational
+guarantee.
+
+\topic{A lower bound for every wavefunction}
+Let $\psi$ now be any normalized half-filled
+state, and write it as $p+q$ with $p$ its projection
+onto $\mathcal P$.\lean{exDecompose} Here we
+use $q$ for the orthogonal remainder. Every
+configuration in this remainder has at least
+one doublon, since at half filling a hole forces
+a doublon somewhere else. Therefore
+$\av{q,Dq}\ge\|q\|^2$.\lean{exCharged}
+
+The trial state suggests measuring the error in
+the charged part relative to $-Tp/U$. We write
+$q=b-Tp/U$, where $b$ is still orthogonal to
+$\mathcal P$, and expand the energy using $DTp=Tp$.
+The term $2\operatorname{Re}\av{b,Tp}$ from the
+hopping cancels the corresponding interaction
+term. We are left with\lean{exCentered}
+\[
+ \av{\psi,H\psi}=
+ -\frac{\|Tp\|^2}{U}+\av{b,(T+UD)b}
+                 -\frac2U\operatorname{Re}\av{b,T^2p}.
+\]
+The term quadratic in $b$ is at least
+$(U-K)\|b\|^2$. The last term is bounded below
+by $-2K\|b\|\|Tp\|/U$. For $U>K$ we complete the
+square in $\|b\|$.\lean{shifted_lower} The two
+terms together are at least
+$-K^2\|Tp\|^2/[U^2(U-K)]$. Since
+$\|Tp\|^2\le B\|p\|^2\le B$, both bounds now
+refer to the same $B$,\lean{exEnergy}
+\begin{equation}\label{exbounds}
+             -\frac BU-\frac{K^2B}{U^2(U-K)}
+                   \le E\le -\frac{B/U}{1+B/U^2}.
+\end{equation}
+
+\fig{exboundsplot}{The two bounds on the dimer.
+Here $K=2t$ and $B=4t^2$. Multiplication by
+$U/(4t^2)$ makes the spin prediction a horizontal
+line. The variational bound approaches it from
+above, while the lower bound deteriorates as $U$
+approaches $K$.}
+
+For $U\ge2K$, $U>0$ the interval gives
+\lean{exError}
+\begin{equation}\label{exerror}
+                          \left|E+\frac BU\right|
+                                  \le\frac{2K^4}{U^3}.
+\end{equation}
+This is an estimate on a fixed cluster, while the
+norm of the many-body hopping can grow with
+the number of sites. Keeping $U/t$ fixed and
+increasing the cluster size can take us outside
+the hypothesis $U\ge2K$. Nor does an error
+estimate for the ground energy give the same
+estimate for each excited level.
+\leaf{excharge}{A charge gap with no charge pattern}
+We turn to a different experiment on the same
+cluster. We keep $U>0$ and let $E_N$ be the lowest
+energy with $N$ electrons. We will allow the
+cluster to exchange particles with a reservoir.
+For the moment we can drop the bipartite
+assumption.
+
+We first see how much we can learn just by counting
+doublons. If we have $M+3$ electrons we must put a second
+electron on at least three sites. More generally
+every configuration in sector $N$ contains at
+least $(N-M)_+=\max(0,N-M)$ pairs.\lean{exCount}
+For a superposition we average this diagonal
+inequality with the configuration probabilities.
+Since no kinetic expectation in a normalized
+state is less than $-K$, we have\lean{sector_floor}
+\[
+                         E_N\ge U(N-M)_+-K .
+\]
+On the other hand $E_M\le0$, as we see by
+putting one up electron on every site.
+\lean{neutral_trial} This comparison is already
+enough to find a plateau.
+
+We subtract $\mu N$ from each energy. For $N<M$
+the difference from the half-filled grand
+energy is at least $\mu(M-N)-K$, while for $N>M$
+it is at least $(U-\mu)(N-M)-K$. Both are
+strictly positive for\lean{exPlateau}
+\begin{equation}\label{explateau}
+                         K<\mu<U-K .
+\end{equation}
+This interval is nonempty for $U>2K$, and we have
+checked every particle number, including states
+that would transfer several electrons at once.
+The actual half-filled plateau can be larger.
+
+\fig{explateauplot}{On the dimer at $U=8t$ the
+many-body hopping norm is $2t$, and the shaded
+interval is guaranteed by the norm estimate.
+The actual plateau extends to the two crossings
+of the half-filled grand energy with the adjacent
+sectors.}
+
+We can bound the charge gap on a nonempty
+cluster from the other side as well. If we remove
+an up electron from our polarized configuration,
+the remaining energy expectation is zero, while if
+we add a down electron instead, the energy expectation
+is $U$. In each case hopping changes the
+configuration and contributes nothing on the
+diagonal.\lean{adjacent_trials} Thus
+\[
+           E_{M-1}\le0,\qquad E_{M+1}\le U,\qquad -K\le E_M\le0 .
+\]
+Together with the sector floors this gives
+\lean{exChargeGap}
+\begin{equation}\label{exchargegap}
+        U-2K\le\Delta_{\rm c}
+              = E_{M+1}+E_{M-1}-2E_M\le U+2K .
+\end{equation}
+We obtained a large gap without asking for any
+periodic modulation of the charge density.
+
+\topic{Looking for the gap in a density functional}
+In Chapter~11 we saw the gap as a change of
+slope of the energy with respect to particle
+number, using Eq.~\eqref{supporteleven}. We can now make a test that even allows
+for the possibility that some particle numbers
+are skipped by the lower convex envelope. At
+zero external field we minimize the ensemble
+functional over densities of prescribed total
+charge $\nu$, allowing mixtures of number
+sectors, and denote the minimum by $\mathcal E(\nu)$.
+For every $\mu$ in Eq.~\eqref{explateau} the
+sector inequalities imply
+\[
+                 \mathcal E(\nu)\ge E_M+\mu(\nu-M).
+\]
+Indeed we need only average the inequalities
+with the probabilities of the sectors. At $M$
+equality is attained, and therefore the subdifferential
+at $M$ contains the whole interval. The test
+consists in varying a spatially constant chemical
+potential and recording the range of slopes
+supporting the same charge. The adjacent difference
+in Eq.~\eqref{exchargegap} gives the width between
+the two adjacent slopes. Identifying those slopes
+with the actual endpoints requires that the
+adjacent sectors set the thresholds.
+
+\leaf{exuniform}{Why each site can have exactly one electron}
+We return to real hopping on a bipartite graph
+with sublattices $A$ and $B$, write $\eta_i=1$
+on $A$ and $\eta_i=-1$ on $B$, and apply particle--hole
+conjugation to both spin species,
+\[
+                  c_{i\sigma}\longmapsto
+                              \eta_i c_{i\sigma}^\dagger .
+\]
+It sends $N_i$ to $2-N_i$.\lean{flip_charge}
+On a bond $ij$ we get the factor $\eta_i\eta_j=-1$.
+Reordering the two operators supplies a second
+minus sign and reverses the bond, so the real symmetric
+hopping is unchanged.\lean{flip_kinetic}
+For the repulsion we have
+\[
+      (1-\hat n_{i\uparrow})(1-\hat n_{i\downarrow})
+                    =1-N_i+\hat n_{i\uparrow}\hat n_{i\downarrow}.
+\]
+Thus $H$ acquires the term $U(M-\hat N)$.\lean{flip_hubbard}
+The half-filled sector maps to itself and the
+extra term vanishes there.
+
+If a half-filled eigenstate has mean charges
+$n_i$, its image is an eigenstate of the same
+energy with charges $2-n_i$.\lean{mirror_eigen}
+The equal mixture has exactly one electron
+per site.\lean{mirror_average} No assumption
+of site equivalence has entered, and the statement
+applies even when some sites have a single
+neighbor and others have many.
+
+If the ground line is unique, its image must
+be the same line, and then we have the uniform
+density in the pure ground state itself. We
+will now see when we can make this last step.
+
+\leaf{exlieb}{Counting sites to find a spin}
+We color the sites of a finite connected bipartite
+graph black and white, count the two colors
+and take the absolute difference $d$. For real
+symmetric hopping supported on the edges, at
+half filling, Lieb's theorem \citetext{liebhub}
+gives the following result for the centered
+repulsive Hamiltonian\lean{lieb_hubbard}
+\[
+             H_{\rm c}=T+\sum_i U_i
+              (\hat n_{i\uparrow}-\tfrac12)(\hat n_{i\downarrow}-\tfrac12),
+               \qquad U_i>0 .
+\]
+The entire ground space has spin $S=d/2$ and
+dimension $d+1$, so there is precisely one spin
+multiplet. The sizes of the nonzero hoppings
+can differ from bond to bond.
+
+For $U_i=U$ the difference between $H$ and
+$H_{\rm c}$ is $U\hat N/2-MU/4$, constant on
+a sector of fixed particle number. We therefore
+have the same result for Eq.~\eqref{exhub}.
+\lean{lieb_hubbard_const} For unequal $U_i$ the
+linear term depends on where the particles are,
+and we must keep the centered interaction or include
+its associated site potential.
+
+\fig{excolors}{Three connected bipartite clusters
+at half filling. A four-site chain and a four-site
+star have the same number of electrons, but their
+ground spins differ. A three-site path has an
+odd number of electrons and a doublet.}
+
+On the dimer $d=0$ and we recover a unique
+singlet.\lean{hubbardDimer_lieb} On the path
+of three sites both endpoints have the same
+color, and with hopping $-1$ and centered couplings
+$(1,2,3)$, for instance, $d=1$ and the ground
+space is a doublet.\lean{hubbardPath3_lieb}
+On a star with three leaves $d=2$ and $S=1$.
+We did not have to diagonalize any of the
+many-electron matrices.
+
+On a balanced connected lattice with constant
+$U>0$ the mirror argument now proves
+\lean{exBalanced}
+\[
+                   n_i=1\quad\text{for all }i,\qquad S=0
+\]
+for every normalized half-filled ground vector.
+We can vary $U$ at fixed hopping without changing
+a single one of these charges. At sufficiently
+large $U$ we have also proved the plateau in
+Eq.~\eqref{explateau}. A plot of the charge
+density alone would not show its growth at all.
+
+\topic{Why sublattice imbalance enters}
+A useful way to follow the proof of Lieb's
+theorem is to transform only the down spins
+into holes. In the centered Hamiltonian this
+changes the sign of the interaction, and a half-filled
+sector with $a$ up spins and $M-a$ down spins
+becomes a sector with $a$ particles of each
+species. The attractive problem has a unique
+sector ground state whose coefficient matrix
+between the two species can be chosen positive
+definite.
+
+Suppose $|A|\le |B|$. We pair each site of $A$
+with a different site in $B$, put the pair
+in a singlet and put an up spin on each remaining
+site. This comparison state has spin $d/2$.
+The pairs need not follow edges, since we are using
+the state to identify a spin, with no estimate
+of its energy. After the one-spin particle--hole
+transformation its nonzero coefficients have
+a common sign on the diagonal of the coefficient
+matrix, and consequently its overlap with the sector
+ground state is nonzero. Since the sector ground
+line is invariant under total spin squared,
+orthogonality of different spins fixes its spin.
+
+Lowering the comparison state gives the same
+overlap test down to the opposite extremal
+projection, and the spin ladder connects the sector
+ground states throughout this range. Outside
+it a state of equal or lower energy would give
+an extra ground vector on lowering or raising
+into the range, which sector simplicity excludes.
+This is the step that turns the count of
+unpaired sites into a ground-space statement.
+
+\leaf{exsign}{Why the spin model gives the same count}
+Consider the antiferromagnetic spin Hamiltonian
+in Eq.~\eqref{exheis} on this graph. In a basis
+of up and down spins, each off-diagonal term
+exchanges opposite spins on an edge. We multiply
+each basis state by $(-1)^{n_A^\downarrow}$,
+where $n_A^\downarrow$ counts the down spins
+on one sublattice. Each exchange changes this
+count by one, so all off-diagonal elements become
+nonpositive.
+
+At fixed magnetization the exchange moves connect
+the configurations, and taking absolute values of
+the transformed amplitudes can only lower the
+energy. A zero amplitude in a nonnegative ground
+vector would force zeros at all its neighbors
+by the eigenvalue equation, which connectivity forbids. These observations lead to the strict
+Marshall signs and a simple ground line in each
+magnetization sector.\lean{exMarshall}
+
+The Lieb--Mattis ordering theorem
+\citetext{liebmattis} compares sectors of definite
+\emph{total spin}. For equal site spins $s$
+and positive exchange across a connected
+bipartition, we put $S_0=s\,d$. The lowest energies
+at total spin $S$ increase strictly as we go
+from $S_0$ to $S_0+1$ and onward.\lean{lieb_mattis}
+The second part of the theorem rules out any
+lower spin at the same energy, so only $S_0$ occurs at the
+absolute minimum.
+\lean{ground_spin} In particular for $s=1/2$
+we recover exactly the spin given by Lieb's
+Hubbard theorem.
+
+These results concern different properties. The
+Hubbard theorem determines the spin for every
+positive $U$ with its stated hypotheses. The
+spin calculation gives an approximation to the
+energy at large $U$ and has its own ordering
+theorem, while the energy of the first spin excitation
+is a further question. On a balanced graph
+the ground spin remains zero even when the
+first triplet is extremely close.
+
+\worked{Why the lowest energies at fixed spin
+projection can be equal}
+The four-site star has $S_0=1$ for site spins
+$1/2$. Suppose we diagonalize in the $S^z=0$
+and $S^z=1$ sectors and obtain the same lowest
+energy. Determine whether this contradicts the strict
+ordering.
+
+\answer It does not, since the ground triplet contributes
+a vector to both sectors. The comparison in the ordering
+theorem is between $S=1$ and $S=2$ here. A
+calculation restricted to $S^z=0$ includes a
+component of every integer spin present.
+
+\leaf{exfield}{Measuring the staggered response}
+A calculation with opposite spins localized on
+the two sites can give a good picture of the
+energy required to separate charges and a poor picture
+of the spin, as we saw in Chapter~28. Above $U=2t$
+the best unrestricted determinant on a dimer
+has $\av{\mathbf S^2}=1-4t^2/U^2$, while the exact
+ground state has $\av{\mathbf S^2}=0$. A better
+test of how readily these electrons polarize
+is to apply a known field and measure their
+response.
+
+We keep two particles and add
+$-h(S_L^z-S_R^z)$ with no uniform field. The
+conjugate moment is
+$m=\av{S_L^z-S_R^z}$, whose largest possible
+value is one. Recall Eq.~\eqref{binding14} for
+the positive binding energy $X$,
+\begin{equation}\label{exbinding}
+                    X=\frac{4t^2}{U+X}+\frac{h^2}X .
+\end{equation}
+The first term comes from mixing in the ionic
+singlet and the second from mixing in the
+triplet. The right side decreases and the left
+side increases, and at $X=J$ the right side is at
+least $J$, while at $X=J+|h|$ it is at most $J+|h|$.
+Thus the unique positive root lies in this
+interval.\lean{exRoot} Multiplication by $X$
+also gives $X\ge|h|$, so\lean{field_sandwich}
+\[
+                   \max(J,|h|)\le X\le J+|h| .
+\]
+
+\topic{The amplitudes that carry the response}
+We put $a=2t/(U+X)$ and $b=h/X$. In the order
+symmetric ionic state, covalent singlet and
+neutral triplet, the ground amplitudes are
+proportional to $(a,1,b)$. To check the minimum,
+let $d_L,d_R$ be the two ionic amplitudes and
+$u,v$ the two opposite-spin covalent amplitudes
+in spin-block order, with $z=(u+v)/2$.
+The shifted quadratic form of Chapter~14 is
+\lean{field_square}
+\[
+          (U+X)\sum_{j=L,R}|d_j-az|^2
+                 +\tfrac X2|u-v-2bz|^2+X p_{\parallel},
+\]
+where $p_{\parallel}$ is the total parallel-spin
+weight. The form is nonnegative, so the energy
+is at least $-X$.\lean{field_bound} Equality
+forces $d_L=d_R=az$, $u=(1+b)z$, $v=(1-b)z$
+and zero parallel weight.\lean{exGround}
+We still need to show that the lower bound is
+attained. Choosing $2|z|^2(1+a^2+b^2)=1$ gives
+a normalized state of the required energy.\lean{exExists}
+
+Subtracting the two opposite-spin probabilities
+and adding up the site charges, we find
+\lean{field_data}
+\begin{equation}\label{exresponse}
+           m=\frac{2b}{1+a^2+b^2},\qquad n_L=n_R=1 .
+\end{equation}
+It is the interference of the singlet and triplet
+that produces the moment, while the two ionic
+probabilities are equal at every field.
+
+\topic{The slope of the initial rise}
+We divide $m$ by $h$ before letting $h$ go to zero.
+The bounds on $X$ imply $X\to J$ and $b\to0$.
+Since $4t^2=J(U+J)$, the limiting value of $a^2$
+is $J/(U+J)$. Consequently\lean{response_deriv}
+\begin{equation}\label{exchi}
+               \chi_{\rm stag}=\left.\frac{\dd m}{\dd h}\right|_{h=0}
+                            =\frac2J\,\frac{U+J}{U+2J}.
+\end{equation}
+The last factor is the covalent probability in
+the zero-field singlet, which reduces the response
+because the staggered field has no effect on a
+doubly occupied site. At fixed $U>0$ and
+$t\downarrow0$ we have $J\chi_{\rm stag}\to2$.
+\lean{scaled_susceptibility} The response becomes
+large while the zero-field moment stays zero.
+
+\leaf{exscale}{The scale of a small field}
+Let $t$ tend to zero in a fixed positive field.
+The bounds force $X$ to approach $h$, so $a\to0$ and
+$b\to1$, and the moment tends to one,\lean{fixed_field}
+while removing the field at any fixed $t>0$ gives zero.
+We therefore have\lean{exLimits}
+\[
+        \lim_{h\downarrow0}\lim_{t\downarrow0}m(t,U,h)=1,\qquad
+        \lim_{t\downarrow0}\lim_{h\downarrow0}m(t,U,h)=0 .
+\]
+We have used just two sites, and here it is the
+closing of a finite-system gap at dissociation
+that makes the order matter, with no thermodynamic
+limit involved.
+
+\fig{exmoment}{At fixed repulsion the moment rises
+more steeply as the hopping decreases. Measuring
+the field in units of the actual triplet gap
+brings the curves close together. The dashed
+curve gives the limiting response at fixed $h/J$.}
+
+To resolve the entire transition we set $h=cJ$.
+Although this field vanishes with $t$, its
+effect need not vanish. We divide Eq.~\eqref{exbinding}
+by $J$ and put $y=X/J$, $r=(U+J)/(U+X)$. Then
+\[
+                        y=r+\frac{c^2}{y},\qquad
+                        y=\frac{r+\sqrt{r^2+4c^2}}2 .
+\]
+The upper bound on $X$ is now $(1+|c|)J$,
+so $r\to1$. Inserting $b=c/y$ and $a\to0$
+into Eq.~\eqref{exresponse} gives\lean{field_scale}
+\begin{equation}\label{exscale}
+                \lim_{t\downarrow0}m(t,U,cJ)
+                                  =\frac{2c}{\sqrt{1+4c^2}} .
+\end{equation}
+The slope at the origin is two, as predicted
+by Eq.~\eqref{exchi} in these units.
+
+\worked{A moment of one half}
+Choose the field so as to retain half
+the maximal moment as the hopping tends to zero.
+
+\answer We need $4c^2/(1+4c^2)=1/4$ and $c>0$.
+Thus $h=J/(2\sqrt3)$ is the required field. A field that
+looks negligible compared with $U$ can still
+be large on the scale relevant to the spins.
+\leaf{exhole}{Removing a single electron}
+At half filling, forbidding every doublon removed
+all hopping between allowed configurations. If we now
+remove one electron from the lattice, a neighbor
+can hop into the vacancy without ever making a
+doublon, and this single change restores a kinetic
+energy already at first order in the hopping.
+
+We take $N+1$ sites and $N$ electrons and project out
+all double occupations, which gives the one-hole
+model at infinite repulsion. We specify the sign
+carefully. In the electron Hamiltonian we use real
+symmetric off-diagonal entries $+t_{xy}$ with
+$t_{xy}\ge0$ and zero diagonal. On a bipartite
+graph a sign change on one sublattice reverses
+all the hoppings, while on a triangle it cannot do so.
+The sign in this problem is essential
+\citetext{nagaoka}, \citetext{tasakireview}.
+
+\topic{Following the hole}
+We choose a reference site $o$ and label the other
+$N$ sites by slots. When the hole is at $o$,
+each electron occupies its own slot. When the
+hole is at $x$, we exchange sites $o$ and $x$ in
+this assignment, so that each occupied site has
+exactly one slot.\lean{exOccupied} We denote a spin
+configuration by the subset $D$ of slots carrying
+down spins.
+
+A hop from $y$ into $x$ moves the hole to $y$.
+Comparing the two slot assignments shows that
+the spins must be permuted by $\tau_{xy}$, the
+interchange of slots $x,y$ if neither endpoint
+is $o$, and the identity otherwise.\lean{site_transport}
+There is also a fermionic sign. In a wavefunction
+with labeled electrons let $\pi$ be the permutation
+assigning them to slots. We include the factor
+$\epsilon_x\operatorname{sgn}(\pi)$, where
+$\epsilon_o=1$ and $\epsilon_x=-1$ elsewhere.
+For $x\ne y$ we have
+$\epsilon_y\operatorname{sgn}(\tau_{xy})=-\epsilon_x$.
+Thus the projected hopping in these signed
+coordinates is\lean{projected_encode}
+\begin{equation}\label{exholeham}
+            (Hu)(x,D)=-\sum_y t_{xy}\,u(y,\tau_{xy}D).
+\end{equation}
+All nonzero off-diagonal entries have the same
+negative sign.
+
+\fig{exvacancy}{The hole goes once around a
+triangle. On its return the up and down electrons
+have exchanged places, and the labels beneath each
+triangle mark the position of the vacancy. A
+sequence of such paths can connect different
+spin configurations at a fixed hole position.}
+
+\topic{A kinetic route to ferromagnetism}
+Suppose the graph of positive hoppings is
+connected. The matrix $-t$ has a strictly positive
+lowest eigenvector $p(x)$, which we lift to the full
+configuration space by setting $u(x,D)=p(x)$.
+The permutation of $D$ in Eq.~\eqref{exholeham}
+has no effect, and we have an eigenstate of energy
+$\lambda_{\min}(-t)$.
+
+To see that this is the ground energy, note that a real ground
+vector can be replaced by its absolute value
+without increasing its energy. The resulting
+nonnegative vector has positive overlap with
+our strictly positive eigenvector, whereas eigenvectors
+of different energies would be orthogonal. We
+can also restrict the lift to $D=\varnothing$,
+since the number of down spins is conserved.
+Thus a fully polarized ground state exists.
+\lean{nagaoka}
+
+More generally we put $u_k(x,D)=p(x)$ for $|D|=k$
+and zero otherwise. For each $k=0,\ldots,N$
+this is a ground vector.\lean{ground_levels}
+In the unnormalized convention the total
+lowering operator satisfies\lean{lower_level}
+\[
+                         S^-u_k=(k+1)u_{k+1}.
+\]
+Each target with $k+1$ down spins has $k+1$
+possible parents, and these states belong to the
+multiplet of maximal spin $N/2$.
+
+\topic{Why ordinary connectivity is insufficient}
+To exclude additional ground states we need
+a stronger assumption. Any two configurations
+with the same number of down spins must be
+connected by allowed hole moves. The positivity
+argument then gives a simple lowest line in
+each such sector. The whole ground space consists
+of the functions\lean{nagaoka_multiplet}
+\[
+                           u(x,D)=p(x)c_{|D|},
+\]
+with $N+1$ independent complex constants. This
+is the saturated multiplet of Nagaoka's theorem.
+
+For an instructive sufficient condition, we join a
+hub $o$ to every vertex of a connected graph.
+Starting with the hole at the hub we can make
+a tour through the endpoints of any edge of
+the remaining graph and return to the hub.
+This exchanges the two spins on that edge, and
+edge exchanges on a connected graph generate
+all the permutations we need.\lean{hub_connectivity}
+In contrast, on an open chain with no doublons
+electrons cannot pass each other, and moving the
+hole preserves the ordered sequence of spins.
+Knowing only that the hole can visit every site would
+not reveal this obstruction.
+
+We now have two calculations giving very different
+spins. For a balanced bipartite lattice at half
+filling and any finite positive $U$ we found
+a singlet, while for a single hole in the projected
+problem a saturated ground state is possible.
+We changed both the particle number and the
+space of allowed states, and extrapolating the second
+answer to finite repulsion or to a finite density
+of holes needs further work.
+
+\leaf{exthermal}{A spin rotation of very low energy}
+A large spin on a finite cluster leads to a
+further question, namely whether a macroscopic sample
+can retain a magnetization after we remove a small
+uniform field at positive temperature.
+
+To make the question precise take a finite set
+of sites in the square lattice, possibly all on
+one line. We now study an isotropic spin model
+in its own right, using the ordered-pair convention
+\[
+           H=-\sum_{xy}J_{xy}\mathbf S_x\cdot\mathbf S_y
+                                -h\sum_x Z_x .
+\]
+The components are $\mathbf S_x=(X_x,Y_x,Z_x)$
+and their norms are bounded by $s$. We allow
+either sign of $J_{xy}$, with $|J_{xy}|\le u$,
+and assume a common interaction range $L$ in
+the maximum norm. We use actual distances in
+the plane, without identifying opposite boundaries
+when measuring them.
+
+\topic{Rotating a neighborhood}
+We pick a site $o$, let $f$ be a real function
+on the sites and use the generator $C=\sum_x f(x)Y_x$
+to rotate spins about the $y$ axis. If two
+neighbors rotate through the same angle their
+scalar product is unchanged. The double commutator
+makes the energy of a relative rotation explicit,
+\lean{exRotation}
+\begin{align*}
+ [C,[H,C]]
+   ={}&\sum_{xy}J_{xy}(f(x)-f(y))^2(X_xX_y+Z_xZ_y)\\
+     &+h\sum_x f(x)^2Z_x .
+\end{align*}
+Here we use the spin commutators and commutation
+of operators at distinct sites. The field term
+depends on the absolute rotation.
+
+The thermal Bogoliubov inequality with $X_o$
+as the test observable contains
+$[C,X_o]=-\ii f(o)Z_o$ on its left side. Bounding
+the expectations on the right by operator norms
+gives, at fixed inverse temperature $\beta>0$,
+\lean{rotation_bound}
+\begin{align}
+  f(o)^2|\av{Z_o}|^2\le\beta s^2\bigg(&2s^2
+       \sum_{xy}|J_{xy}|(f(x)-f(y))^2\nonumber\\
+       &+|h|s\sum_x f(x)^2\bigg).\label{exrotate}
+\end{align}
+We want the rotation to be large at $o$, to
+vary very slowly from site to site and to vanish
+outside a finite region. We must meet these
+three requirements without a bound that grows with
+the size of the whole sample.
+
+\topic{Why the harmonic series enters}
+Let $H_R=\sum_{k=1}^R1/k$, with $H_0=0$,
+and put $r_x=\|x-o\|_\infty$ and choose
+\[
+                     f(x)=H_R-H_{\min(r_x,R)} .
+\]
+At the center the profile has value $H_R$, and
+across successive shells its change is
+$1/(r+1)$. The shell of radius $r>0$ contains
+at most $8r$ sites. Thus the number of sites
+grows linearly while the squared change falls
+quadratically, and their product has a harmonic sum.
+
+\fig{exshells}{A rotation centered at one site,
+where the shells are squares in the maximum norm. On
+the right we divide the profile by its central
+value. Increasing the radius reduces the energy
+required to rotate the center through a fixed angle.}
+
+More precisely, if $r_x\le r_y$ on an interacting
+pair, the difference is at most $L/(r_x+1)$.
+Each site has at most $(2L+1)^2$ possible partners.
+We include both orders and bound the shell size
+by $8(r+1)$ even at the center. The exchange
+sum in Eq.~\eqref{exrotate} is bounded by
+$16L^2(2L+1)^2 u H_R$. For the field sum we use
+$(2R+1)^2 H_R^2$. After division by $H_R^2$,
+for $R\ge1$ this gives\lean{exFinite}
+\begin{equation}\label{exmw}
+        |\av{Z_o}|^2\le
+           \frac{32\beta s^4 L^2(2L+1)^2u}{H_R}
+                            +\beta s^3|h|(2R+1)^2 .
+\end{equation}
+
+We first make the first term small by choosing a
+large but finite $R$, and then hold $R$ fixed and
+make $|h|$ small. The bound is independent of
+the sample and the choice of center, so we have
+proved uniform decay of the local moment.
+\lean{uniform_local} In particular for any
+sequence of such nonempty samples $\Lambda_k$
+we have\lean{mermin_wagner}
+\[
+       \lim_{h\to0}\limsup_{k\to\infty}
+           \frac1{|\Lambda_k|}\left|\sum_{x\in\Lambda_k}
+                                      \av{Z_x}\right|=0 .
+\]
+This is the uniform magnetization conclusion of
+the Mermin--Wagner argument in this setting
+\citetext{merminwagner}. We kept $\beta$ finite,
+and the estimate deteriorates on cooling. In three
+dimensions the number of sites in a shell grows
+quadratically and the same profile also loses
+its advantage.
+
+\leaf{exquestions}{The magnetic questions we have answered}
+It is useful to say what we would actually compute
+in each case. The following experiments all begin
+with a lattice of electrons or spins.
+\begin{itemize}
+\item To measure a charge gap we compare three
+particle numbers, and to test a plateau against
+all other sectors we vary a chemical potential.
+\item To identify a ground spin we keep the number
+fixed and determine the eigenvalue of
+$\mathbf S^2$, since a spin multiplet can have a member
+with zero spin projection.
+\item To find the energy of a spin excitation
+we compare two spin sectors at fixed number.
+Knowing the ground spin alone supplies no
+numerical value for this energy.
+\item To measure a staggered susceptibility we vary
+a field of opposite signs on the two sublattices,
+and the field scale in the dimer is set by $J$.
+\item To test for spontaneous uniform magnetization
+we compare samples of increasing size before
+removing a uniform field, and the range, symmetry,
+dimension and temperature all enter the estimate.
+\end{itemize}
+
+\worked{Reading the output of a calculation}
+A calculation on a connected balanced cluster
+finds one electron per site, a large interval of
+chemical potentials at which the number does
+not change and a zero total spin. A second
+calculation on the same cluster finds a large
+staggered response. Determine whether the results
+are consistent.
+
+\answer They are consistent. Consider the dimer and
+set $t=1$ and $U=100$. The whole interval $2<\mu<98$
+lies on the half-filled plateau, and the ground state
+is a singlet and each site carries unit charge.
+The spin gap is approximately $0.040$ and
+Eq.~\eqref{exchi} gives a susceptibility of
+about $50$ in inverse hopping units, so the small
+spin gap makes the large response possible.
+The charge gap exceeds $98$ in the same energy
+units, since $\sqrt{100^2+16}-2>98$.
+
+Now suppose the calculation reports two opposite
+nonzero site moments \emph{in zero field} on the
+same isolated dimer. This additional claim is
+inconsistent with the exact nondegenerate
+singlet. We should check whether the calculation
+allowed the two spins to use different orbitals
+and stopped at the determinant of Chapter~28.
+
+The singlet ground state of a finite system can
+have strong correlations between opposite spins.
+It is natural to ask what we would see if we retained
+only a few sites and represented the remaining electrons by
+a smaller auxiliary system. In the next chapter
+we will construct such a system, starting from
+an occupied one-particle projector.

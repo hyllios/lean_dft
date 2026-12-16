@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \j/\name/\coef in {0/{\Phi}/1,1/{X_1\Phi}/{r_1},2/{X_2\Phi}/{r_2},3/{X_1X_2\Phi}/{r_1r_2}}{
+    \begin{scope}[shift={(1.68+3.33*\j,0)}]
+      \node at (0,5) {$\name$};
+      \node at (0,.55) {$\coef$};
+      \foreach \i/\col in {0/odd,1/even}{
+        \pgfmathtruncatemacro{\h}{mod(floor(\j/(1+\i)),2)}
+        \foreach \z in {0,1}{
+          \foreach \s in {-.245,.245}{
+            \pgfmathsetmacro{\p}{1.3*\i-.65+\s}
+            \draw[axisink!65] (\p,1.71+2.17*\z) circle(3.2pt);
+            \ifnum\z=\h \fill[\col] (\p,1.71+2.17*\z) circle(3.35pt);\fi}}
+        \ifnum\h=1 \draw[->,\col,line width=.8pt] (1.3*\i-.65,2.04)--(1.3*\i-.65,3.55);\fi}
+      \draw[guide] (-1.25,2.795)--(1.25,2.795);
+    \end{scope}}
+\end{plate}
+\end{document}

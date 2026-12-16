@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.05,2.75)},scale=2.04]
+    \draw[axis] (-1.28,0)--(1.43,0) node[above] {$15x$};
+    \draw[axis] (0,-1.16)--(0,1.25) node[left] {$15y$};
+    \draw[lower] (0,0) circle (1);
+    \draw[upper] (-1.19,.714)--(1.19,-.714);
+    \fill[even] (.85749,-.5145) circle (.035);
+    \draw[even,fill=white] (-.85749,.5145) circle (.035);
+    \node[even] at (.45,.32) {$3x+5y=0$};
+    \node at (.52,-1.12) {$(5,-3)/\sqrt{34}$};
+  \end{scope}
+  \begin{scope}[shift={(7.87,.74)},scale=7.76]
+    \fill[odd!12] (0,0)--(.5,0)--(0,.5)--cycle;
+    \draw[lower] (.5,0)--(0,.5);
+    \draw[upper] (0,0)--(.5,.5);
+    \draw[axis] (0,0)--(.65,0) node[above] {$r_A$};
+    \draw[axis] (0,0)--(0,.58) node[left] {$r_B$};
+    \node[left] at (0,.5) {$1/2$};
+    \node[below] at (.5,0) {$1/2$};
+    \node[even,rotate=45] at (.332,.405) {equal radii};
+    \node[odd] at (.111,.244) {free spin};
+    \fill[even] (.5,.5) circle (.009);
+  \end{scope}
+\end{plate}
+\end{document}

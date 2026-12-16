@@ -1,0 +1,24 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\foreach \shiftX/\label/\maxval in {0/{\rho_j-1}/64,6.65/{V_j}/64}{
+ \begin{scope}[shift={(\shiftX cm,0cm)}]
+ \node at (3.4,5.08) {$\label$};
+ \draw[axis] (.47,2.77)--(6.32,2.77) node[above] {$j$};
+ \foreach \m/\col in {16/odd,64/even}{
+  \ifdim\shiftX pt=0pt
+   \pgfmathsetmacro{\amp}{61*2/(\m^1.5*(1+(1/\m)^3))}
+  \else
+   \pgfmathsetmacro{\amp}{-1.88*sqrt(\m/64)/(1-(1/\m)^3)}
+  \fi
+  \foreach \j in {0,...,7}{
+   \pgfmathsetmacro{\sx}{.88+.695*\j}
+   \pgfmathsetmacro{\sy}{2.77+\amp*(-1)^\j}
+   \ifnum\j>0 \draw[\col,line width=.62pt] (\sx,\sy)--++(-.695,{-2*\amp*(-1)^\j});\fi
+   \fill[\col] (\sx,\sy) circle (.069);}
+ }
+ \end{scope}}
+\node[odd] at (5.46,.4) {$m=16$}; \node[even] at (7.94,.4) {$m=64$};
+\end{plate}
+\end{document}

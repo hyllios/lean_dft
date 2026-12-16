@@ -1,0 +1,899 @@
+\parttitle{18}{Order and particle number}{Order in a number-conserving state}
+We put four electrons on four sites, and every time we look we
+find two doubly occupied sites and two empty sites. We repeat
+the experiment many times, and each of the six possible arrangements
+occurs with probability $1/6$.
+
+There are two ways of preparing the sample. We can choose one
+of the six arrangements at random, or alternatively we can prepare
+the same wavefunction every time, giving the six arrangements
+amplitudes of magnitude $1/\sqrt6$. We can even change the signs
+of some of these amplitudes without affecting any of our counts.
+
+In Chapter~4 we distinguished two such preparations by moving a
+pair of electrons, and we will do the experiment again, first on
+four sites and then on a crystal of increasing size. This time
+we want to know whether a pair on one side of the crystal can
+retain a definite phase relation with a pair on the other side.
+
+One might try to measure a pair amplitude at each site and
+compare the phases. Denote the annihilator of an on-site pair by
+\[
+                 P_i=c_{i\downarrow}c_{i\uparrow}.
+\]
+We first compute $\av{P_i}$. In our sample $P_i$ leaves two electrons,
+whose state is orthogonal to every four-electron state, so both
+preparations give
+\[
+                 \av{P_i}=0\qquad\text{at every site}.
+\]
+It is not obvious how to compare the phases of two zeros.
+
+\leaf{pairtransfer}{Moving a pair without losing any electrons}
+We remove a pair at $i$ and put it back at $j$, and the matrix
+we need is
+\begin{equation}\label{onsiteorder}
+                 K_{ij}=\av{P_j^\dagger P_i}.
+\end{equation}
+On the diagonal we recover the probability of double occupation,
+while off the diagonal we compare two ways of reaching the same
+two-electron state. Indeed, for a pure state,
+\[
+           K_{ij}=\langle P_j\Psi\mid P_i\Psi\rangle .
+\]
+This overlap can be large even when both vectors are
+orthogonal to $\ket\Psi$.
+
+We number the sites from zero and write $\ket{ij}$ for the state
+$P_i^\dagger P_j^\dagger\ket{\varnothing}$, with $i\ne j$.
+Interchanging the two pairs requires four fermion exchanges,
+so $\ket{ji}=\ket{ij}$. We choose signs alternating from site to
+site, $s_i=(-1)^i$, so that the amplitude of $\ket{ij}$ has sign
+$s_i s_j$. Our coherent preparation is
+\[
+  \ket{\eta_2}=\frac1{\sqrt6}\big(
+  -\ket{01}+\ket{02}-\ket{03}-\ket{12}+\ket{13}-\ket{23}\big).
+\]
+To find $K_{01}$ we need only two short vectors. With $\ket j$
+now denoting a single pair on site $j$, they are
+\[
+ \begin{split}
+ \sqrt6\, P_0\ket{\eta_2}&=-\ket1+\ket2-\ket3,\\
+ \sqrt6\, P_1\ket{\eta_2}&=-\ket0-\ket2+\ket3 .
+ \end{split}
+\]
+The two common terms contribute $-1/6$ each, and thus $K_{01}=-1/3$.
+
+\fig{pairpaths}{A pair is removed from site 0 or site 1, and each filled
+circle stands for two electrons. Only the two rows shown lead
+to common final states. On each row the two amplitudes have
+opposite signs, while the two products have the same sign.}
+
+For the random preparation we must take the expectation in
+each arrangement before averaging. A successful transfer leaves
+an arrangement different from the one we started with, so every
+off-diagonal entry vanishes, and we obtain
+\[
+ K_{\rm random}=\tfrac12 I,\qquad
+ K_{\rm coherent}=\tfrac16
+ \begin{pmatrix}
+ 3&-2&2&-2\\-2&3&-2&2\\2&-2&3&-2\\-2&2&-2&3
+ \end{pmatrix}.
+\]
+Both traces equal two, as they must. The normalized wave
+$u=(1,-1,1,-1)^t/2$ has occupation $u^\dagger K u=1/2$
+in the random sample and $3/2$ in the coherent one, while the
+remaining three eigenvalues in the latter are all $1/6$.
+To see this directly, we write $K_{\rm coherent}=I/6+4uu^\dagger/3$.
+
+\worked{A pair occupation larger than one}
+Identify the step of the Pauli bound of Chapter~3 that fails here.
+\answer We put $b=\sum_i\bar u_i P_i$, so that we have measured
+$\av{b^\dagger b}$. For a single normalized electron orbital
+the anticommutator with its adjoint is the identity, while pair
+operators on different sites commute. On the same site
+$P_iP_i^\dagger$ projects onto an empty site and
+$P_i^\dagger P_i$ onto a doubly occupied one. In particular
+\[
+       [b,b^\dagger]=\sum_i |u_i|^2
+                  (1-n_{i\uparrow}-n_{i\downarrow}).
+\]
+We have neither the fermion anticommutation rule for one
+orbital nor the boson commutation rule, and the value $3/2$ is
+quite consistent with the exclusion principle for each electron.
+
+\leaf{etawave}{How the occupation grows with the crystal}
+On $L$ sites we choose $m$ different sites to hold pairs, let
+$S$ denote the chosen set and put
+\begin{equation}\label{etastate}
+ \ket{\eta_m}=\binom Lm^{-1/2}
+ \sum_{|S|=m}\Big(\prod_{i\in S}s_i\Big)
+            \prod_{i\in S}P_i^\dagger\ket{\varnothing}.
+\end{equation}
+There are $\binom Lm$ orthogonal terms, each with $2m$
+electrons.\lean{etaPairState_isNState} This is Yang's
+$\eta$-pairing construction~\citetext{etaYang}, which we use here
+as an explicit wavefunction, while whether it minimizes the energy
+of a particular Hubbard Hamiltonian is a separate question.
+
+Every anomalous expectation $\av{c_a c_b}$ vanishes by particle
+counting.\lean{etaPairState_anomalous_eq_zero} To compute $K_{ij}$
+for $i\ne j$ we can count again. The initial arrangement must
+contain $i$ and leave $j$ empty, and we may choose the other $m-1$
+occupied sites anywhere among the remaining $L-2$. In the product
+of the two amplitudes all signs on these spectator sites square
+to one, and for $0<m<L$ this gives
+\[
+ K_{ii}=\frac mL,\qquad
+ K_{ij}=s_i s_j\,\frac{\binom{L-2}{m-1}}{\binom Lm}
+        =s_i s_j\,\frac{m(L-m)}{L(L-1)} .
+\]
+The last expression also gives zero for an empty or full
+lattice, provided $L>1$. The distance between $i$ and $j$
+has disappeared from the magnitude, and as $m/L\to\nu$ it tends
+to $\nu(1-\nu)$, even for sites whose separation grows with $L$.
+This is a particularly simple example of \emph{off-diagonal
+long-range order}~\citetext{yangOrder}.
+
+\topic{A measurement in one normalized wave}
+The staggered vector $u_i=s_i/\sqrt L$ has unit norm.\lean{norm_etaPairMode}
+If we multiply a row by this vector, all $L-1$ off-diagonal terms
+have the same sign as the diagonal contribution, and we find
+\begin{equation}\label{etalambda}
+      Ku=\lambda_m u,\qquad
+      \lambda_m=\frac mL+(L-1)\frac{m(L-m)}{L(L-1)}
+               =\frac{m(L-m+1)}{L}.
+\end{equation}
+This is the occupation of the staggered wave.\lean{etaPairDensity_mulVec}
+All waves orthogonal to it see only the diagonal part of
+$K$ after we subtract the multiple of $uu^\dagger$, and their
+common eigenvalue is $m(m-1)/[L(L-1)]$.
+
+For a random mixture with the very same configuration
+probabilities every eigenvalue is $m/L$. If we divide the largest
+occupation by the volume, the random result goes to zero,
+while for the coherent state we obtain\lean{tendsto_etaPairOccupation_per_site}
+\begin{equation}\label{etalimit}
+                 \frac{\lambda_m}{L}\longrightarrow\nu(1-\nu).
+\end{equation}
+We call an occupation \emph{macroscopic} if it grows in
+proportion to the volume. Near full filling there are many
+pairs but few empty sites to receive one, and at full filling
+$K=I$ and the macroscopic occupation disappears.
+
+\leaf{etafull}{The pair in the full two-particle matrix}
+Equation~\eqref{onsiteorder} uses only $L$ rows of the
+two-particle matrix of Chapter~4. Knowing an eigenvector
+of a principal submatrix does not in general give us an
+eigenvector of the whole matrix, so we have to check the missing
+rows.
+
+If we remove one electron from each of two different doubly
+occupied sites, two singly occupied sites remain, while removing
+an on-site pair leaves none. The two sets of final states
+are orthogonal, so the omitted rows cannot couple these
+two kinds of removal.
+
+There is one more point about normalization. In the convention
+$\operatorname{Tr}P=N(N-1)$ we include both orders of the
+spin orbitals, and reversing the order of the annihilators gives
+a minus sign. The relevant block of $P$ and our vector are
+\[
+       \begin{pmatrix} K&-K\\-K&K\end{pmatrix},
+       \qquad U=\frac1{\sqrt2}\binom{u}{-u}.
+\]
+The factor $1/\sqrt2$ restores unit norm,\lean{norm_etaTwoBodyMode}
+and extending $U$ by zeros on all other rows we obtain the full
+eigenvalue equation\lean{rdm2_etaPairState_mulVec}
+\[
+                    PU=2\lambda_m U .
+\]
+The eigenvalue divided by $L$ now tends to
+$2\nu(1-\nu)$,\lean{tendsto_rdm2_etaPair_eigenvalue_per_site}
+where the factor of two comes entirely from listing a pair twice.
+
+\worked{Four electrons again}
+Find the fraction of the full trace in this wave on our four sites.
+\answer The eigenvalue is $3$ and the trace is $4\cdot3=12$, while
+if we list each pair once, the corresponding numbers are $3/2$
+and $6$, so either convention gives $1/4$. At fixed interior filling
+the full trace grows as $L^2$, so a macroscopic eigenvalue can
+account for a vanishing fraction of this trace.
+This is why we divided by the volume in Eq.~\eqref{etalimit}.
+\leaf{phaseorder}{Rotating the phase}
+For bosons we can do the experiment with one particle at a
+time. We put $N$ bosons in a normalized orbital $u$ and write
+\[
+  \ket{N:u}=\frac1{\sqrt{N!}}
+      \Big(\sum_i u_i a_i^\dagger\Big)^N\ket{\varnothing}.
+\]
+Applying $a_i$ gives $\sqrt N\,u_i\ket{N-1:u}$, and consequently
+\[
+      \av{a_i}=0,\qquad
+      \gamma_{ij}=\av{a_j^\dagger a_i}=N u_i\bar u_j.
+\]
+There is just one occupied orbital and its occupation is
+$N$.\lean{number_condensate} This is the simplest instance
+of the Penrose--Onsager criterion for Bose condensation
+\citetext{penroseOrder}, and we need no cutoff on the number of
+bosons to make this calculation.
+
+Now allow a superposition of different particle numbers.
+We rotate the state by multiplying every component containing
+$n$ particles by $z^n$, with $z=\exp(\ii\theta)$, and denote this
+unitary operator by $R$.\lean{gauge_iso} We specify which way
+we rotate because both conventions for the sign of $\theta$
+occur in the literature.
+
+On an $n$-particle vector, $c_iR$ gives the factor $z^n$
+and $Rc_i$ gives $z^{n-1}$, and hence $R^\dagger c_iR=zc_i$.
+The same reasoning applies to a boson annihilator, while a creation
+operator gives $\bar z$, and the two factors cancel in the normal electron
+matrix.\lean{normal_phase} In the anomalous electron matrix the
+two factors multiply,\lean{fermion_phase}
+\[
+      \av{c_a c_b}_{R\Psi}=z^2\av{c_a c_b}_{\Psi}.
+\]
+For the Bose condensate amplitude we have only one factor
+of $z$, while the normal matrix again stays fixed.\lean{boson_phase}
+
+\fig{pairangle}{A rotation of the state by $\theta=60^\circ$
+turns the Bose amplitude by $60^\circ$ and the pair amplitude
+by $120^\circ$. The shorter arrow in each circle represents
+the corresponding external field, and the energy depends on the
+angle between the two arrows.}
+
+\topic{A phase reference}
+Let $A$ stand for $a_i$ or $P_i$. To compare the phase of
+$p=\av A$ with a known phase we add a term
+\[
+            -c A^\dagger-\bar c A
+\]
+to the Hamiltonian. This term is called a \emph{source}, and
+its mean energy is $-2\operatorname{Re}(\bar c p)$.
+At fixed magnitudes this energy is lowest when $c$ and $p$
+have the same phase. To leave the energy unchanged upon
+rotating the state, we rotate the coefficient of the creation
+operator in the same way as $p$,\lean{source_turn}
+so for a pair source the required rotation is twice the one
+for a single boson.
+
+\worked{A half turn}
+Take $z=-1$ and find what can distinguish the rotated state.
+\answer A nonzero Bose amplitude changes sign, while a pair
+amplitude is unchanged since $(-1)^2=1$, and both normal
+densities are unchanged. In a superposition of even particle
+numbers the entire wavefunction is unchanged, and the pair source
+can mix different particle numbers and still preserve their
+parity.
+
+\leaf{pairsource}{What a finite sample can tell us}
+Let $H$ act on the fermionic Fock space of a finite lattice
+and commute with the particle number. We take a Gibbs state
+at inverse temperature $\beta>0$ and use $k_{\rm B}=1$.
+The Gibbs matrix commutes with the number too, so its anomalous
+matrix $\chi_{ab}=\av{c_a c_b}$ vanishes.\lean{zero_pairing}
+Allowing the sample to exchange particles with a reservoir
+by including $-\mu\hat N$ in $H$ has no effect on this
+argument, since fluctuations of the number can be quite large even
+in a mixture diagonal in number.
+
+We add a source $S$ made up of pair annihilators and their
+adjoints, absorbing the sign and the field strength into $S$,
+and denote by $\rho_0$ and $\rho_S$ the two equilibrium states.
+The Gibbs variational principle of Chapter~16 gives
+\[
+ \operatorname{Tr}(\rho_S S)\le F(H+S)-F(H)
+                    \le \operatorname{Tr}(\rho_0 S)=0 .
+\]
+The right inequality follows by using $\rho_0$ as a trial
+state for $H+S$, and for the left one we interchange their roles.
+
+For $S\ne0$ the expectation on the left is strictly
+negative.\lean{negative_work} Indeed, equality throughout would
+make both states minimize the same free energy, while at positive
+temperature the minimizer is unique. Taking the logarithm
+of the common Gibbs matrix would then make $S$ a multiple
+of the identity, but $S$ has zero diagonal in a number basis,
+so this multiple would be zero.
+
+It follows that $\chi=0$ precisely when the source operator
+vanishes.\lean{pairing_eq_zero_iff} The word \emph{operator}
+matters, since a symmetric array of coefficients multiplying
+$c_a c_b$ sums to zero by anticommutation.
+
+\topic{Reconstructing the applied source}
+Suppose two sources give the same entire anomalous matrix.
+Then their difference has the same expectation in the two
+states, and if we repeat the variational argument with this difference
+in place of $S$, we have equality throughout, so the sources
+must be identical as operators.\lean{source_eq_of_pairing_eq}
+This gives a first example of a density-to-potential mapping
+for an anomalous density, where the other terms of the Hamiltonian
+and the temperature were held fixed throughout.
+
+Finally we decrease the source continuously to zero. The
+matrix exponential is continuous, the partition function
+is positive and the measurement is linear in the state,
+so $\chi$ goes to zero along every path.\lean{remove_source}
+We can have a large response to a small source, yet nothing
+remains when we switch it off.
+
+\topic{Two experiments with different orders of limits}
+Consider a real field $h>0$ with a fixed spatial pattern.
+Let $M_L(h)$ be the corresponding real amplitude per site.
+For the finite thermal systems just discussed we have
+\[
+            \lim_{L\to\infty}\lim_{h\downarrow0}M_L(h)=0.
+\]
+Instead we can keep a small positive field while we enlarge
+the sample, and decrease the field only after taking the volume
+limit. The resulting quantity, when the limits exist,
+\begin{equation}\label{quasiorder}
+            \lim_{h\downarrow0}\lim_{L\to\infty}M_L(h),
+\end{equation}
+is a \emph{quasiaverage} in the sense of Bogoliubov
+\citetext{bogOrder}, and it can retain the phase of the field.
+To see how this happens we need a family of Hamiltonians,
+one for each size, since a sequence of wavefunctions such as
+Eq.~\eqref{etastate} gives no information about the energy
+needed to add or remove a pair.
+
+\leaf{etalevels}{One state for each pair number}
+We keep just the $L+1$ orthonormal states $\ket{\eta_m}$ with
+$m=0,\ldots,L$, and call their span the \emph{collective
+sector}.\lean{number_columns} We will take the entire thermal
+trace in this space. The restriction is substantial, since even
+after we have excluded singly occupied sites the unrestricted
+space still has dimension $2^L$.
+
+We use the staggered source
+\[
+     X=\sum_i s_i(P_i+P_i^\dagger),\qquad
+     H_0(h)=-hX,\qquad M_L(h)=\frac{\av X}{2L}.
+\]
+Here the subscript on $H_0$ means that at zero field we have
+assigned the same energy to every pair number. The factor of
+two in $M_L$ accounts for the creation term, so $M_L$ is
+the site average of $s_i\operatorname{Re}\av{P_i}$.
+
+We first find how $X$ acts. The creation part can reach each
+configuration with $m+1$ pairs from $m+1$ different parents,
+whose signs agree, while the normalization changes by the factor
+$\sqrt{\binom L{m+1}/\binom Lm}$. Multiplying gives
+\begin{equation}\label{etahop}
+ \begin{split}
+ X\ket{\eta_m}={}&\sqrt{(m+1)(L-m)}\,\ket{\eta_{m+1}}\\
+     &+\sqrt{m(L-m+1)}\,\ket{\eta_{m-1}} .
+ \end{split}
+\end{equation}
+At an endpoint we omit the term whose coefficient vanishes.
+The second term follows by taking the adjoint. Note that
+its squared coefficient is $L\lambda_m$, exactly
+the number we met in the pair measurement.
+
+\fig{pairladder}{The collective sector for four sites. The
+upper row gives the matrix of $X$ in the number basis,
+while the lower row gives the eigenvalues of the same operator,
+all five of which have multiplicity one in this sector.}
+
+\topic{Diagonalization without solving a polynomial}
+We include $s_i$ in our definition of the local pair state.
+In the local basis of an empty site and a signed pair,
+the $i$th term in $X$ simply interchanges the two states,
+so its normalized eigenvectors are their sum and difference
+divided by $\sqrt2$, with eigenvalues $+1$ and $-1$.
+
+Products with $k$ minus signs have the eigenvalue
+$L-2k$, and all $\binom Lk$ placements of the minus signs
+give orthogonal vectors. Only their normalized symmetric
+sum belongs to the collective sector, since our original
+states have equal coefficients at each fixed pair number
+in this signed basis. The local change of basis is the same
+at every site and preserves this permutation symmetry.
+
+We have thus found $L+1$ orthonormal vectors in a space
+of dimension $L+1$.\lean{modes_iso} The spectrum is
+exactly\lean{tower_spectrum}
+\[
+                      X_k=L-2k,\qquad 0\le k\le L.
+\]
+A common error is to keep the multiplicity $\binom Lk$
+in the thermal sum, which would describe a different system.
+
+\worked{A check at the smallest size}
+For $L=1$ the two levels have energies $-h$ and $h$.
+Find $M_1$.
+\answer The difference of their Gibbs probabilities is
+$\tanh(\beta h)$, so $M_1=\tfrac12\tanh(\beta h)$.
+For $L$ independent sites the Gibbs probabilities factor
+and we obtain this same expression per site for every $L$.
+We will see a quite different size dependence after the
+restriction to the collective sector.
+\leaf{etaslope}{The slope of the response at zero field}
+In the field basis the Hamiltonian is diagonal with entries
+$-h(L-2k)$.\lean{etaCompression} We can compute its Gibbs
+matrix here and use the basis vectors to put it back into
+Fock space, and the resulting density matrix is positive and
+has trace one.\lean{ensemble_density}
+
+We cancel a common factor $\exp(\beta h L)$ in the Boltzmann
+weights and write
+\[
+  w_k=\ee^{-2\beta h k},\qquad
+  Z=\sum_{k=0}^L w_k,\qquad
+  \bar k=\frac1Z\sum_{k=0}^L k w_k .
+\]
+The mean of $X_k$ is $L-2\bar k$, so our measurement
+reduces to a mean of integers,\lean{readout}
+\begin{equation}\label{etamean}
+                    M_L(h)=\frac12-\frac{\bar k}{L}.
+\end{equation}
+At $h=0$ the Gibbs state is the uniform mixture in any
+orthonormal basis of the sector.\lean{uniform} Each integer between zero and $L$ thus has probability
+$1/(L+1)$. Their mean is $\bar k=L/2$, giving $M_L(0)=0$.\lean{unbiased}
+
+A small positive $h$ reduces the weights of the larger $k$
+more rapidly. Differentiating the numerator and denominator
+of $\bar k$ separately, since $w_k'=-2\beta k w_k$, we obtain
+\[
+   \frac{\dd\bar k}{\dd h}=-2\beta
+          \left(\overline{k^2}-\bar k^2\right),\qquad
+   M_L'(h)=\frac{2\beta}{L}\operatorname{Var}(k).
+\]
+At zero field the uniform average of $k^2$ is $L(2L+1)/6$, and
+subtracting $L^2/4$ leaves $L(L+2)/12$. Thus the static
+susceptibility is\lean{slope}
+\begin{equation}\label{etaresponse}
+                    M_L'(0)=\beta\,\frac{L+2}{6}.
+\end{equation}
+For $L=1$ we recover $\beta/2$, while for large $L$ even a field
+of order $1/L$ can have an appreciable effect.
+
+\topic{A second interpretation of the slope}
+In the number basis the very same zero-field state assigns
+weight $1/(L+1)$ to each $\ket{\eta_m}$. Every one has a
+vanishing anomalous density and the same
+staggered eigenvector of the pair matrix, whose mean occupation is
+\[
+ \bar\lambda=\frac1{L+1}\sum_{m=0}^L\frac{m(L-m+1)}{L}
+       =\frac{L+1}{2}-\frac{2L+1}{6}=\frac{L+2}{6}.
+\]
+It follows that $M_L'(0)=\beta\bar\lambda$.\lean{ordered}
+In this mixture the occupation per site approaches
+$1/6$,\lean{occupation_limit} whereas if we had prepared the single
+state at half filling we would have obtained $1/4$.
+
+We have used the degeneracy of the entire sector, which allowed
+us to calculate the derivative by changing the probabilities
+in a fixed eigenbasis of $X$. When different pair numbers
+have different energies, a change of $h$ also rotates the
+energy eigenvectors. We will see why it would be dangerous
+to use Eq.~\eqref{etaresponse} in that case.
+
+\leaf{etawindow}{Three ways of removing a field}
+Let $h>0$. Our weights form a geometric progression with
+ratio $\exp(-2\beta h)$, and we first bound the distance of the mean from $k=0$.
+We multiply the first moment by $\exp(2\beta h)$ and shift the
+summation index down by one, and subtracting the original sum gives
+\[
+  (\ee^{2\beta h}-1)\sum_{k=0}^L k w_k
+                        = Z-(L+1)w_L.
+\]
+Dropping the last term gives a useful bound,\lean{bound}
+\begin{equation}\label{etadeficit}
+       0\le\frac12-M_L(h)\le\frac1{L(\ee^{2\beta h}-1)} .
+\end{equation}
+
+\fig{pairwindow}{On the left we hold $\beta=1$ fixed and
+increase the number of sites, while on the right we let the field
+decrease as the sample grows, and each point gives a different
+limiting amplitude, with $c=\beta h(L+1)$ held fixed.}
+
+We can now perform three experiments. First we switch off the
+field at fixed size and positive temperature, and the finite sum
+is continuous and gives zero.\lean{remove} Next we increase $L$
+at fixed $h,\beta>0$, and the right side of Eq.~\eqref{etadeficit}
+goes to zero,\lean{volume} so the answer is $1/2$ however small
+the positive field was. The quasiaverage of Eq.~\eqref{quasiorder}
+is therefore $1/2$.
+
+Finally we keep $L$ fixed and cool the sample in the presence
+of the field. The same bound tends to zero as
+$\beta\to\infty$,\lean{cool} so only the state $k=0$ remains.
+It is the product of the local plus states, so each site has
+equal amplitudes for being empty and carrying a signed pair.
+Here the degeneracy at $h=0$ is exact even at finite size,
+which explains why cooling first can select a phase already
+on a single site.
+
+\topic{Decreasing the field during growth}
+We can also arrange for the factor $\beta h L$ to remain
+finite, and then we cannot discard the last term of
+the geometric sum. Evaluating $Z$ and retaining both endpoints,
+we find\lean{closed}
+\begin{equation}\label{etageom}
+ M_L(h)=\frac12-\frac1{L(\ee^{2\beta h}-1)}
+              +\frac{L+1}{L(\ee^{2\beta h(L+1)}-1)} .
+\end{equation}
+Each correction diverges at $h=0$, but their difference has
+a finite limit. For a numerical calculation near zero the
+original sum in Eq.~\eqref{etamean} is much better behaved.
+
+We put $h=c/[\beta(L+1)]$ with $c>0$. In the first denominator
+we can use $\exp(x)-1\simeq x$, while in the second the exponential
+has the fixed argument $2c$. The limit is\lean{etaScale}
+\[
+      \frac12-\frac1{2c}+\frac1{\ee^{2c}-1}
+          =\frac12\left(\coth c-\frac1c\right).
+\]
+At small $c$ this is $c/6+O(c^3)$, in agreement with the
+zero-field slope, and at $c=1$ it is about $0.157$. The field
+goes to zero in all these experiments, while its product with the
+volume tells us which part of the curve we see.
+
+\leaf{etatune}{The same amplitude with different slopes}
+Suppose $\beta$ is fixed, $h_L\downarrow0$ and $Lh_L\to\infty$.
+Equation~\eqref{etadeficit} gives $M_L(h_L)\to1/2$.
+One might expect the slope also to approach the slope of a horizontal
+line, but we have to specify where we measure it. At each size
+we vary $h$ a little around $h_L$ with $L$ fixed.
+
+We introduce the function
+\[
+             g(x)=\frac{x^2\ee^x}{(\ee^x-1)^2}.
+\]
+We differentiate Eq.~\eqref{etageom} before inserting the
+chosen value of $h$, and multiplication by $2\beta Lh^2$
+leaves a simple difference,\lean{scaled_slope}
+\[
+  2\beta Lh^2 M_L'(h)=g(2\beta h)-g(2\beta h(L+1)).
+\]
+As $x\downarrow0$ the two powers of $x$ cancel and $g(x)\to1$,
+while as $x\to\infty$ we have $g(x)\sim x^2\exp(-x)\to0$.
+Our choice of $h_L$ samples these two limits, and consequently
+\lean{selection}
+\begin{equation}\label{etaselect}
+      M_L(h_L)\to\tfrac12,\qquad
+      M_L'(h_L)\sim\frac1{2\beta L h_L^2}.
+\end{equation}
+The amplitude depends on $Lh_L$ and the slope still resolves
+the smaller scale $Lh_L^2$.
+
+\worked{Choosing a susceptibility}
+Show that we can make the limiting slope equal to any prescribed $s>0$.
+\answer We take $h_L=1/\sqrt{2\beta s L}$, so that $Lh_L$ grows
+like $\sqrt L$ and $2\beta Lh_L^2=1/s$. The limiting amplitude
+is $1/2$ and the limiting slope is $s$.\lean{prescribed}
+At $\beta=1$ a field $L^{-1/3}$ gives a slope tending to zero,
+while $L^{-2/3}$ gives a diverging slope, and all three sequences
+lead to the same amplitude. Differentiating the limiting
+amplitude would lose this information.
+
+\leaf{etacost}{The energy cost of changing the number}
+So far we could change the pair number at no energy cost. Let us
+assign an energy cost $D$ within the collective sector, choosing
+the energy origin so that $D\ge0$. For instance, we can
+choose a preferred pair number $m$ and assign the energy $\Delta_L$
+to every other number,
+\begin{equation}\label{etapenalty}
+       D=\Delta_L(I-\Pi),\qquad
+       \Pi=\ket{\eta_m}\bra{\eta_m}.
+\end{equation}
+For every $\Delta_L>0$ we have the same unique ground state
+at zero field, and in particular we know its complete pair matrix
+without knowing $\Delta_L$.
+
+We apply a positive field and let $M_D(h)$ denote the expectation
+of $X/(2L)$ in the Gibbs state of $D-hX$. We would like to know whether we can still obtain
+a quasiaverage of $1/2$. The largest possible gain in source
+energy is $Lh$, and we would like to compare it with the energy needed
+to prepare a state with a large pair amplitude.
+
+\topic{A trial state we already know}
+We take the flat model at \emph{half} the applied field, call
+its Gibbs state $\sigma$ and compute just one number,
+\[
+                     C_L(h)=\operatorname{Tr}(\sigma D).
+\]
+For the penalty in Eq.~\eqref{etapenalty} this is at most
+$\Delta_L$, and we need no diagonalization of the system with
+the penalty present.
+
+To see why this works, we call the actual Gibbs state $\rho$.
+The two Hamiltonians are $D-hX$ and $-hX/2$, and by the two
+variational inequalities used earlier,
+\[
+ \operatorname{Tr}\rho(D-hX/2)
+          \le\operatorname{Tr}\sigma(D-hX/2).
+\]
+The first term on the left is nonnegative, and dropping it and
+moving the two field terms to the same side gives
+\[
+             Lh\,[M_L(h/2)-M_D(h)]\le C_L(h).
+\]
+Using the full field in the trial Hamiltonian would have
+cancelled the two source operators in the difference, whereas using
+half leaves a measurement of the amplitude on both sides.
+
+For the trial state Eq.~\eqref{etadeficit} gives
+\[
+        Lh\,[\tfrac12-M_L(h/2)]
+            \le\frac h{\ee^{\beta h}-1}\le\frac1\beta .
+\]
+Adding and using $X\le LI$ gives our estimate\lean{soft_bound}
+\begin{equation}\label{etasoft}
+          0\le\frac12-M_D(h)
+            \le\frac{\beta^{-1}+C_L(h)}{Lh}.
+\end{equation}
+This argument works for every positive semidefinite $D$
+in this sector, even when it fails to commute with $X$,
+and it suffices for the right side to tend to zero to obtain
+saturation.\lean{soft_limit} Both temperature and field can
+vary along the sequence.
+
+\worked{A diverging cost}
+Take $\Delta_L=\sqrt L$ in fixed energy units, and determine whether an
+arbitrarily weak field can overcome a cost that grows without bound.
+\answer For any fixed $\beta,h>0$ the right side of
+Eq.~\eqref{etasoft} is at most $1/(\beta Lh)+1/(h\sqrt L)$,
+and both terms go to zero, so the quasiaverage is still $1/2$.
+Even a decreasing field $h_L=L^{-1/4}$ suffices. For a
+penalty $\Delta_L=L$, however, this reasoning gives no useful estimate
+at small field, and we need a different argument.
+\leaf{etapin}{A large pair occupation with a vanishing response}
+We choose $\Delta_L=L$. At zero field one state has energy
+zero and the remaining $L$ states have energy $L$. With
+$q=\exp(-\beta L)$ the partition function is $1+Lq$, and
+it is convenient to write the Gibbs state as\lean{pinned_mixture}
+\[
+      (1-r)\Pi+r\,\frac I{L+1},\qquad
+                   r=\frac{(L+1)q}{1+Lq}.
+\]
+Indeed each of the other levels has probability $r/(L+1)$.
+Both terms have zero anomalous matrix, and the staggered pair
+occupation is\lean{pinned_order}
+\[
+              (1-r)\lambda_m+r\,\frac{L+2}{6}.
+\]
+At fixed positive temperature $r\to0$, and for $m/L\to\nu$
+the occupation per site approaches $\nu(1-\nu)$, exactly as
+in the pure number state.\lean{pinned_limit} At half filling
+this is even larger than the value $1/6$ in the flat model.
+
+\fig{pairprice}{The same zero-field ground vector at half
+filling with two different energy costs for changing the number.
+We diagonalize the tridiagonal matrix of Eq.~\eqref{etahop}
+with the penalty of Eq.~\eqref{etapenalty}, at $\beta=1$, and
+at $L=256$ and $h=0.1$ the two amplitudes are $0.428$ and
+$0.050$.}
+
+We now bound the energy that the field can gain. We write $B=X/L$ and
+$W=I-\Pi$, so that in units of the penalty per site the Hamiltonian
+divided by $L$ is $W-hB$. We need only two facts. First,
+$\Pi B\Pi=0$ since $X$ changes the pair number.\lean{zero_diag}
+Second, $B^2\le I$ by the spectrum we found above.\lean{contraction}
+
+\topic{Why the energy gain is at most quadratic}
+For any operator $A$ of norm at most one, the following
+two terms are positive semidefinite,
+\[
+   (W-hA)^\dagger(W-hA)+h^2(I-A^\dagger A)
+               = W-h(WA+A^\dagger W)+h^2I .
+\]
+Here we used $W^2=W$. If we try $A=B$, the middle coefficient
+$WB+BW=2B-\Pi B-B\Pi$ has two unwanted terms, while
+for $A=B\Pi$ the coefficient is
+$WB\Pi+\Pi BW=B\Pi+\Pi B$, precisely the missing part.
+Taking the mean of the two identities gives
+$W-hB+h^2 I\ge0$. Returning to the total energy,\lean{pinCost}
+\[
+                    D-hX\ge -Lh^2 I .
+\]
+The trial state $\ket{\eta_m}$ has expectation zero at every
+field, so the ground energy per site lies between $-h^2$
+and zero, while in the flat model it was $-h$ for $h>0$.
+This change from a linear to a quadratic bound is the essential difference.
+
+\topic{From energy to amplitude}
+The entropy of a state in this sector is at most $\log(L+1)$,
+and consequently the free energy satisfies\lean{lower_free}
+\[
+         -Lh^2-\frac{\log(L+1)}\beta\le F(h)\le0 .
+\]
+We use the equilibrium state at $h$ as a trial state at
+$h+\delta$, with $\delta>0$, so that the change of its energy is
+$-\delta\av{X}_h=-2L\delta M_D(h)$. It follows that
+\[
+  2L\delta M_D(h)\le F(h)-F(h+\delta).
+\]
+Using the upper bound at $h$ and the lower bound at $h+\delta$,
+after dividing by $L$ we have\lean{increment}
+\begin{equation}\label{etaincrement}
+  2\delta M_D(h)\le(h+\delta)^2+\frac{\log(L+1)}{\beta L}.
+\end{equation}
+The response is nonnegative for $h\ge0$ by comparison
+with the zero-field state. Taking $\delta=h>0$ gives\lean{suppression}
+\[
+        0\le M_D(h)\le 2h+\frac{\log(L+1)}{2\beta hL}.
+\]
+At fixed $h$ the upper limit as $L\to\infty$ is at most
+$2h$, and if we let $h$ go to zero, even the upper limit vanishes.
+This conclusion needs no assumption about convergence at
+each fixed field.
+
+\worked{Cooling and the order parameter}
+Let $h_L\ge0$ tend to zero so fast that $Lh_L$ may tend to
+zero too, and allow $\beta_L$ to grow. Show how to avoid dividing
+by the small number $h_L$.
+\answer We keep $\delta>0$ fixed in Eq.~\eqref{etaincrement}.
+Provided $\beta_L$ stays bounded away from zero, the right
+side tends to $\delta^2$, so the upper limit of $M_D(h_L)$
+is at most $\delta/2$ for every $\delta>0$, and the amplitude
+therefore tends to zero.\lean{joint_limit}
+
+\topic{What we changed}
+The two choices $\Delta_L=\sqrt L$ and $\Delta_L=L$ have
+the same number eigenstates, the same source matrix and
+the same zero-field ground state. They even give the same
+limiting pair occupation per site at fixed positive temperature.
+To check the last statement we simply replace $q$ by
+$\exp(-\beta\sqrt L)$ in the zero-field calculation,
+and again $Lq\to0$.
+
+The difference lies in the energy of the states that the
+source connects. In the second experiment we gave a single change of pair number
+an energy cost proportional to the entire volume, which
+is a highly nonlocal interaction, and
+in addition we restricted the trace to $L+1$ states.
+The example tells us what we can infer from the pair
+matrix alone, while for local Hamiltonians the existence and
+energies of nearby states require a separate argument.
+Koma and Tasaki~\citetext{komaOrder} and Tasaki~\citetext{towerOrder}
+give such arguments for quantum lattice systems. Our
+equally spaced levels were the eigenvalues of the source,
+while the low-lying levels in their work refer to the unperturbed
+Hamiltonian.
+
+\leaf{boseorder}{A Bose mode with repulsion}
+Let us return to bosons. In a number condensate we found
+$\av a=0$ and $\av{a^\dagger a}=N$, and we would like to see
+a nonzero $\av a$ emerge by the same source experiment.
+This time we can let the interaction determine the density
+of the occupied mode.
+
+Consider a single mode in a box of volume $V$. We put
+$\hat n=a^\dagger a$ and take
+\begin{equation}\label{boseenergy}
+    H=\frac{\hat n^2}{V}-\mu\hat n-h\sqrt V(a+a^\dagger),
+                 \qquad \mu>0 .
+\end{equation}
+We use units in which the repulsion coefficient is one.
+If the occupation is proportional to $V$, the first two
+terms are extensive, and since the matrix element of $a$ between
+neighboring number states is $\sqrt n$, the factor
+$\sqrt V$ also makes the source energy extensive.
+
+For precision we take $V=k^2$ and retain occupations
+$0,\ldots,k^4$, so the largest allowed density grows
+like $V$ and the cutoff moves away as we enlarge the box.
+We use the compressed lowering operator and its adjoint,
+and define
+\[
+ A=a/\sqrt V,\qquad D=A^\dagger A=\hat n/V,\qquad
+ \alpha=\operatorname{Re}\av A,\quad d=\av D.
+\]
+Here $D$ denotes the density operator for this mode.
+The Gibbs weight is $\exp[-\beta V(D^2-\mu D-h(A+A^\dagger))]$.
+At fixed $k$ taking the source to zero gives
+$\alpha\to0$,\lean{source_first} since at zero field the Gibbs
+state is diagonal in the number basis.
+
+\topic{A candidate for the limiting amplitude}
+We temporarily replace $A$ by a complex number of modulus $x$.
+For $h>0$ the energy is smallest at phase zero, and the resulting
+energy per volume and its stationarity equation are
+\begin{equation}\label{bosequartic}
+  f_h(x)=x^4-\mu x^2-2hx,\qquad x(2x^2-\mu)=h.
+\end{equation}
+At $h=0$ the minimum for $x\ge0$ is at $r=\sqrt{\mu/2}$.
+For $h>0$ the left side of the equation is nonpositive up
+to $r$ and increases strictly from zero to infinity above
+$r$, so we have a unique positive root $x_h>r$.\lean{solution}
+
+\fig{bosepacket}{On the left the trial state has equal
+amplitudes on five consecutive numbers, and lowering by one
+leaves four common terms. On the right the limiting amplitude
+for $\mu=2$ approaches one as $h\downarrow0$, while at every
+finite volume removing the field first gives the isolated
+point at zero.}
+
+Replacing an operator by a number was a guess. We would like to prove
+that the quantum Gibbs state gives exactly this answer in
+the volume limit, and for this model we can do so with two
+inequalities, which also show what fails if we set $h=0$
+too early.
+
+\leaf{boseproof}{Why the classical minimum gives the quantum answer}
+We write $x=x_h$ and $b=2x^2-\mu=h/x>0$. By positivity of
+the variance, $\av{D^2}\ge d^2$, and Cauchy--Schwarz gives
+$\alpha^2\le\av{A^\dagger A}=d$. We can therefore write
+\[
+ \begin{split}
+  \av H/V-f_h(x)
+    &\ge d^2-\mu d-2h\alpha-f_h(x)\\
+    &=(d-x^2)^2+b(d-2x\alpha+x^2)\\
+    &\ge(d-x^2)^2+b(\alpha-x)^2 .
+ \end{split}
+\]
+An upper bound tending to zero on the energy excess will
+force both measurements to converge,\lean{boseLower}
+while at zero field $b=0$ and we lose all control of the amplitude
+in the last line.
+
+\topic{A packet of neighboring numbers}
+A single number state near $Vx^2$ would give just the
+right density but zero source energy, so we choose instead
+\[
+   m=\lceil k^2x^2\rceil,\qquad
+   \ket{\psi_k}=\frac1{\sqrt k}\sum_{j=0}^{k-1}\ket{m+j}.
+\]
+For large $k$ the whole packet fits below the cutoff, and
+its densities are between $x^2$ and $x^2+1/k$. Lowering
+the packet by one step leaves $k-1$ overlaps with the
+original packet, each contributing at least $x/k$ to
+the mean of $A$. Its energy per volume is therefore at most
+\[
+       (x^2+1/k)^2-\mu x^2-2h(1-1/k)x .
+\]
+The interval of numbers in the packet grows, while the
+interval of densities shrinks, and both features are essential
+to this trial calculation.
+
+The Gibbs free energy is at most this pure trial energy, and
+to bound the Gibbs \emph{mean energy} we add back the
+entropy divided by $\beta$. There are $k^4+1$ states, so
+the extra term per volume is at most
+$\log(k^4+1)/(\beta k^2)$. Using $\log(k^4+1)\le8k$ for
+$k\ge1$ we obtain, for sufficiently large $k$,\lean{upper}
+\[
+  0\le\av H/V-f_h(x)
+        \le \frac{2x^2+2hx+8/\beta}{k}+\frac1{k^2}.
+\]
+At each fixed $h,\beta>0$ the two squared errors must
+then vanish,\lean{bulk}
+\[
+                \alpha\longrightarrow x_h,\qquad
+                d\longrightarrow x_h^2 .
+\]
+Only now do we turn off the field. Factoring the cubic equation
+as $h=2x_h(x_h+r)(x_h-r)$, since $x_h>r>0$ we have
+$x_h\to r$.\lean{branch_limit} The two experiments therefore give different answers at the
+same chemical potential and temperature,\lean{order_of_limits}
+\[
+ \lim_{h\downarrow0}\lim_{k\to\infty}\alpha=\sqrt{\mu/2},
+ \qquad
+ \lim_{k\to\infty}\lim_{h\downarrow0}\alpha=0 .
+\]
+The single mode has vanishing entropy per volume, while a gas
+with many thermally occupied modes needs additional analysis.
+For the relation between Bose condensation and symmetry
+breaking in a Bose gas see Lieb, Seiringer and Yngvason
+\citetext{liebOrder}.
+
+\topic{The choice of density}
+We started with two four-electron samples. Even a complete
+record of their site occupations could not distinguish them,
+while a measurement of pair transfer could. We then held the entire
+zero-field ground state fixed and changed the energy needed
+to reach other particle numbers, and the pair transfer measurement
+stayed the same while the response to a source changed.
+
+In superconducting density functional theory we take the
+anomalous amplitude itself as a basic variable alongside
+the ordinary density, while for bosons the corresponding second
+variable is the expectation of the field. In both cases we
+must specify how we prepared the state. There is also a
+question about the auxiliary system, namely whether, given the two densities
+of an interacting state, a noninteracting system can produce
+both at once. We will start with the electrons.

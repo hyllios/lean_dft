@@ -1,0 +1,29 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.05,2.77)},x=4.32cm,y=4.32cm]
+    \draw[axis] (-.62,0)--(.66,0) node[above] {$b$};
+    \draw[axis] (0,-.59)--(0,.61) node[right] {$f$};
+    \draw[level] (0,0) circle[radius=.5];
+    \draw[guide] (-.51,.25) node[left] {$1/4$}--(.48,.25);
+    \foreach \x/\col/\theta in {.433/odd/{\pi/6},-.433/even/{5\pi/6}}{
+      \draw[\col,line width=1.05pt,->] (0,0)--(\x,.25);
+      \fill[\col] (\x,.25) circle(1.7pt);
+      \node[\col] at (\x,.437) {$\theta$};
+    }
+    \node[below right] at (.48,0) {$1/2$};
+  \end{scope}
+  \begin{scope}[shift={(7.67,1)},x=1.63cm,y=3.67cm]
+    \draw[axis] (0,0)--(3.46,0) node[above] {$\theta$};
+    \draw[axis] (0,0)--(0,1.14) node[right] {$\dot n_L/T$};
+    \draw[guide] (0,.5) node[left] {$1/2$}--(2.618,.5);
+    \draw[level] plot[domain=0:3.14159,samples=81] (\x,{sin(deg(\x))});
+    \foreach \x/\col/\lab in {.5236/odd/{\pi/6},2.618/even/{5\pi/6}}{
+       \draw[\col] (\x,0) node[below] {$\lab$}--(\x,.5);
+       \fill[\col] (\x,.5) circle(1.8pt);}
+    \node[left] at (0,1) {$1$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (3.14159,0) {$\pi$};
+  \end{scope}
+\end{plate}
+\end{document}

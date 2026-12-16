@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\kind/\title in {.6/0/one site,5.17/1/six sites,9.74/2/all sites}{
+    \begin{scope}[shift={(\sx,1.17)},x=1cm,y=1cm]
+      \node at (1.5,3.78) {\title};
+      \foreach \x in {0,...,3} \foreach \y in {0,...,3}{
+        \pgfmathtruncatemacro{\act}{(\kind==0 && \x==1 && \y==1) || (\kind==1 && \x<2 && \y>0) || \kind==2}
+        \ifnum\act=1 \def\shade{odd}\else\def\shade{white}\fi
+        \node[draw=odd,fill=\shade,circle,minimum size=3.0mm,inner sep=0pt] (p\x\y) at (\x,\y) {};
+      }
+      \foreach \x [evaluate=\x as \j using int(\x+1)] in {0,...,2} \foreach \y in {0,...,3}
+        \draw[black!55,line width=.55pt] (p\x\y)--(p\j\y) (p\y\x)--(p\y\j);
+      \ifnum\kind=0
+        \foreach \x in {01,10,12,21} \draw[upper,line width=1.6pt] (p11)--(p\x);
+        \node at (1.5,-.74) {four bonds};
+      \fi
+      \ifnum\kind=1
+        \foreach \y in {1,2,3} \draw[upper,line width=1.6pt] (p1\y)--(p2\y);
+        \foreach \x in {0,1} \draw[upper,line width=1.6pt] (p\x0)--(p\x1);
+        \node at (1.5,-.74) {five bonds};
+      \fi
+      \ifnum\kind=2 \node at (1.5,-.74) {zero bonds};\fi
+    \end{scope}
+  }
+\end{plate}
+\end{document}

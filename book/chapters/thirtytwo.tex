@@ -1,0 +1,761 @@
+\parttitle{32}{The thermodynamic limit}{Whether the boundary still matters}
+Take an open chain with a million sites and join
+the two ends by a hopping of one electron volt.
+We would like to know how much the ground energy
+per site, and how much the occupation of the first
+site, can change.
+
+For spin-$1/2$ electrons the change in the energy
+per site is at most two microelectronvolts, and
+we do not even need to know the interaction to
+give this bound. A bound on the occupation requires
+more information. An exponentially small change
+in a potential at one end of a chain can change
+the local occupation by more than three quarters
+of an electron for a single spin species.
+
+In this chapter we keep the lattice spacing fixed
+and increase the number of cells. We will compare
+open and periodic samples, follow a local
+measurement as we move away from the boundary
+and finally study how the response changes as
+we cool larger and larger systems. A density can
+have an unambiguous limit while the derivative
+used to invert it depends on how we took that
+limit.
+
+\leaf{volcells}{What grows with the sample}
+Consider $L$ copies of the same cell arranged
+in a ring, with the cell spacing set to one for now.
+An orbital has a cell label $x$ and an internal
+label $\alpha$. A translation-invariant one-body
+Hamiltonian has the form
+\[
+           (H\psi)_{x\alpha}
+             =\sum_{s,\gamma}h_{\alpha\gamma}(s)\psi_{x-s,\gamma}.
+\]
+Periodic boundary conditions allow the momenta
+$k=2\pi j/L$. Substituting
+$\psi_{x\alpha}=L^{-1/2}\ee^{\ii kx}u_\alpha$
+gives a vector with the same spatial factor and
+cell amplitudes\lean{mulVec_blochWave}
+\[
+                      h(k)u,\qquad h(k)=\sum_s h(s)\ee^{-\ii ks}.
+\]
+The complete Fourier transformation therefore
+reduces $H$ to one small matrix for each allowed
+momentum.\lean{mul_blochMatrix} For a fixed
+finite-range hopping rule the matrix size stays
+the same as we add cells, while the allowed momenta
+sample the same Brillouin zone more densely.
+
+This observation also tells us what happens
+to energy scales. For a single band with hopping
+$-t$ the dispersion $-2t\cos k$ always lies
+between $-2t$ and $2t$. Increasing $L$ changes
+the level spacing but leaves the bandwidth
+bounded. In Chapter~33 we will increase $L$
+while keeping the physical length fixed and
+will need a different hopping on each mesh.
+
+\fig{volmesh}{More cells at fixed lattice spacing.
+The momenta shown lie on a single dispersion.
+The distance between successive momenta is
+halved when we double the number of cells,
+while the energy unit remains the same.}
+
+\leaf{volboundary}{The energy change on closing a chain}
+For this calculation we allow interactions and
+drop translation invariance. We compare two
+Hamiltonians on the same variational space,
+for instance the same particle-number sector,
+which differ only by a list of hopping terms.
+We first estimate the change due to one bond.
+
+We take two different spin orbitals $i,j$ and put
+$n_i=\|c_i\Psi\|^2$ in a normalized many-body
+state. Cauchy--Schwarz gives
+\[
+      |\av{c_i^\dagger c_j}|\le\sqrt{n_i n_j}
+                                         \le\frac{n_i+n_j}{2}.
+\]
+This bound is poor if both orbitals are
+almost full, and in that case we use holes. Since
+$i\ne j$ we can anticommute the operators
+and use $\|c_i^\dagger\Psi\|^2=1-n_i$.
+\lean{volHole} The same absolute value is at
+most $(2-n_i-n_j)/2$. The two upper bounds
+sum to one, and taking the smaller gives
+\lean{volCoherence}
+\[
+                         |\av{c_i^\dagger c_j}|\le\tfrac12 .
+\]
+The bonding orbital on a dimer attains the bound.
+Adding the reverse hop and summing over two spin
+species, a bond of real amplitude $t_b$ changes the
+expectation by at most $2|t_b|$.\lean{two_spins}
+
+\topic{The minimizing state can change}
+Let $H'=H+V$ and denote the normalized minimizers
+by $\Psi',\Psi$. Using $\Psi$ as a trial state
+for $H'$ and $\Psi'$ as a trial state for $H$,
+we obtain\lean{volEnergy}
+\[
+                       \av{V}_{\Psi'}\le E'-E\le\av{V}_{\Psi}.
+\]
+We have not assumed the two ground states have
+a large overlap. The bond estimate holds in
+both states, so\lean{volClosing}
+\begin{equation}\label{volclosing}
+                     |E'-E|\le2\sum_b|t_b|.
+\end{equation}
+All interactions common to the two Hamiltonians
+were allowed in this argument. If we also add
+an interaction across the cut, we must bound
+that extra term separately.
+
+\fig{volwrap}{The bonds missing from an open
+chain. At separation one only the last site
+needs a partner across the cut, while at separation
+two the last two sites do. The counting continues
+up to the hopping range.}
+
+For a hopping over $s$ sites, we label the sites
+$0,\ldots,L-1$. The missing forward bonds are
+$(L-s+j,j)$ for $0\le j<s$. The two endpoints
+are distinct for $0<s<L$.\lean{volDistinct}
+The reverse directions are already included
+in the bond estimate. For fixed range $R<L$
+we obtain\lean{volSite}
+\begin{equation}\label{volper}
+           \left|\frac{E_{\rm ring}}L-\frac{E_{\rm open}}L\right|
+                      \le\frac2L\sum_{s=1}^R s|t_s|.
+\end{equation}
+At fixed $R,t_s$ the right side tends to zero.
+\lean{volLimit} Thus if one sequence of energy
+densities has a limit, the other has the same
+limit. Existence of either limit in a general
+interacting model requires a separate argument.
+
+\worked{Closing a chain with two hopping ranges}
+Suppose $t_1=-1$ and $t_2=1/4$ in the same energy
+unit. Find a chain length that guarantees an
+energy difference per site of at most $10^{-3}$.
+
+\answer The numerator is $2(1+2/4)=3$, so $L=3000$
+suffices. The sign of $t_2$ did not help, since we
+bounded the two ranges independently, allowing
+the most unfavorable sign of each expectation.
+
+\leaf{volwalk}{The distance of a site from the disturbance}
+We turn now to a one-particle Hamiltonian and
+the occupation of an individual orbital. We
+will compare two Hermitian matrices $H$ and $K$
+whose entries differ only near the boundary.
+We assign each site a nonnegative integer depth
+$d_x$, such that both ends of every changed entry must
+have depth zero and a nonzero matrix element of
+either Hamiltonian can change the depth by at
+most one. For a chain with longer hopping we
+can group several sites into each layer.
+
+Consider the products contributing to
+$(H^\ell)_{xy}$, each of which is a walk of $\ell$ steps.
+Before it uses a changed entry a walk starting
+at $x$ must take at least $d_x$ steps. It needs
+one step for the changed entry itself, even if
+this is a diagonal potential. It then needs at
+least $d_y$ further steps to reach $y$.
+This counting is preserved under composition of
+the matrices.\lean{volMul} Taking the same site
+for the start and the end of the walk gives
+\lean{volPow}
+\begin{equation}\label{volmoments}
+               (H^\ell)_{xx}=(K^\ell)_{xx}
+                           \qquad(0\le\ell\le2d_x).
+\end{equation}
+We know the first $2d_x$ moments at $x$ agree
+without computing a single eigenvector.
+
+\fig{volwalkplot}{A site at depth three. A walk
+that samples the changed potential and returns
+must take at least seven steps, so the first six
+local moments are insensitive to this
+change. The middle step stays on the boundary
+site.}
+
+To turn this into a density estimate, we diagonalize
+$H$ with eigenvectors $\phi_j$ and eigenvalues
+$e_j$. For any real function $F$ on the spectrum,
+\lean{local_average}
+\[
+              [F(H)]_{xx}=\sum_j|\phi_j(x)|^2 F(e_j).
+\]
+The weights add to one. We denote this weighted
+average by $\mathcal A_H(F)$, keeping $x$ fixed,
+and define $\mathcal A_K$ in the same way, using
+the eigenvectors and eigenvalues of $K$. At
+depth at least $n$ we now know
+$\mathcal A_H(p)=\mathcal A_K(p)$ for every
+polynomial of degree at most $2n$. The occupation
+at zero temperature is an average of a step
+function, and we need a way to handle its jump.
+
+\leaf{volstep}{Why a gap on one side suffices}
+Assume both spectra lie in $[\mu-W,\mu+W]$
+with $W>0$. Suppose only the reference $H$
+has a gap, so $|e_j-\mu|\ge\delta>0$ with
+$\delta\le W$. Cutting the periodic reference
+open may have produced new levels in the gap,
+and for the second matrix $K$ we even allow levels
+at $\mu$, with occupations anywhere between
+zero and one.
+
+The basic idea behind nearsightedness
+\citetext{prodan}, \citetext{benziproj} is that
+a polynomial in a short-range matrix can only
+probe a finite neighborhood. Here we will use
+two polynomials. One approximates the occupation
+step, while the other bounds the error and can itself
+be transported between the two systems.
+
+\topic{A polynomial made of coin tosses}
+We write $y=(e-\mu+W)/(2W)$, so that $0\le y\le1$,
+and toss a coin with probability $y$ of heads
+$2n$ times. The probability of fewer than
+$n$ heads is
+\[
+                   p_n(y)=\sum_{j=0}^{n-1}
+                           \binom{2n}{j}y^j(1-y)^{2n-j}.
+\]
+The complementary tail starts at $j=n$ and
+the two sum to one.\lean{bernsteinLow_add_high}
+If $y>1/2$ we want occupation zero, and every
+product in the lower tail is at most
+$[y(1-y)]^n$, because moving one factor from
+$y$ to $1-y$ can only decrease the product.
+The binomial coefficients sum to at most
+$2^{2n}$, which bounds the error by
+$[4y(1-y)]^n$.
+
+If $y<1/2$ we want occupation one, and the same
+argument applied to the upper tail gives the
+same bound on $1-p_n$. At $y=1/2$ the bound
+equals one, enough for any allowed occupation.
+Thus for each level with occupation $a(e)$,
+\lean{volStep}
+\begin{equation}\label{volenvelope}
+   |a(e)-p_n(y)|\le b_n(e),\qquad
+          b_n(e)=\left(1-\frac{(e-\mu)^2}{W^2}\right)^n .
+\end{equation}
+At the threshold the pointwise estimate is poor,
+but we have yet to take the local average.
+
+\fig{volstepplot}{The occupation step, its
+binomial approximation and the error envelope
+at $n=12$. The shaded strip contains no spectrum
+of the reference, while the second Hamiltonian may
+have levels anywhere in this strip.}
+
+\topic{Transferring the error}
+Let $\rho_H,\rho_K$ be the local occupations.
+At a site with $d_x\ge n$, the two averages of
+$p_n$ agree since it has degree at most $2n$.
+\lean{volApprox} The triangle inequality gives
+\[
+                  |\rho_H-\rho_K|
+                         \le\mathcal A_H(b_n)+\mathcal A_K(b_n).
+\]
+The crucial point is that $b_n$ also has degree
+$2n$, so its averages agree too.\lean{volEnvelope}
+Thus we need to estimate just the first one.
+Every eigenvalue of $H$ is at least $\delta$
+from $\mu$, hence\lean{gapped_weight}
+\[
+               \mathcal A_H(b_n)\le(1-\delta^2/W^2)^n.
+\]
+We conclude that\lean{edge_filling}
+\begin{equation}\label{volonegap}
+                 |\rho_H-\rho_K|\le 2(1-\delta^2/W^2)^n .
+\end{equation}
+This includes the usual comparison of the two
+projectors strictly below $\mu$.\lean{one_gap}
+It also explains why an edge level at $\mu$
+can be harmless far inside the sample, since its
+local weight there must be small. The bound
+puts no useful restriction on a site of depth
+zero.
+
+\leaf{voledge}{How an edge can remain sensitive}
+Take an alternating chain of $N+1$ cells, each
+with sites $A_j,B_j$, $0\le j\le N$, and work in
+units where the strong hopping is one. The weak
+hopping $0<r<1$ joins $A_j$ to $B_j$ and the
+strong hopping joins $B_j$ to $A_{j+1}$.
+\lean{volAction} These are the two bonds of
+the SSH chain of Chapter~26 \citetext{sshorig},
+\citetext{asboth}. We use positive real hopping
+in the following site equations.
+
+We close the last strong bond to make the ring.
+For the open problem we remove it and put a site
+potential $v$ on $A_0$. Both matrices are
+Hermitian.\lean{volHermitian} If we give both sites
+of cell $j$ depth $\min(j,N-j)$, all changes
+have depth zero.\lean{local_change}
+For $|v|\le1$ the absolute row sums bound both
+spectra by $|e|\le3$.\lean{volWindow}
+
+We can see the gap on the ring without a Fourier
+transform. We pick a component of maximum absolute
+value $M>0$ in an eigenvector. The equation at
+its strong partner has a term of modulus $M$
+and one of modulus at most $rM$, while the left side
+has modulus at most $|e|M$. Thus
+$|e|\ge1-r$.\lean{ring_gap} Applying
+Eq.~\eqref{volonegap} with chemical potential
+zero bounds the difference from the periodic
+density on either site of cell $j$ by
+\lean{volBulk}
+\[
+                2\left(1-\frac{(1-r)^2}{9}\right)^{\min(j,N-j)} .
+\]
+The bound at the middle of the chain tends to
+zero, and we now calculate what can happen at its
+left endpoint.
+
+\topic{A weighted sum of the site equations}
+For an open-chain eigenvector denote the two
+components in cell $j$ by $A_j,B_j$ as well.
+Its first set of equations reads
+\[
+        (e-v)A_0=rB_0,\qquad eA_j=B_{j-1}+rB_j\quad(1\le j\le N).
+\]
+We multiply the equation of cell $j$ by $(-r)^j$
+and add. The coefficient of each $B_j$ except
+the last is $r(-r)^j+(-r)^{j+1}=0$. This gives
+\lean{edge_identity}
+\begin{equation}\label{voledgeid}
+            (e-v)A_0+e\sum_{j=1}^N(-r)^j A_j=(-r)^NrB_N .
+\end{equation}
+The small term at the far end will set the scale
+of the field we need.
+
+\fig{voledgeplot}{The end-site potential and
+the cut strong bond. The weights on sublattice
+$A$ alternate in sign and fall by a factor $r$
+per cell. Multiplying the site equations by these
+weights leaves only the last $B$ amplitude.}
+
+Let $v=\pm h$ with $r^N\le h\le1$. For a mode
+on the opposite side of zero to the potential,
+$ev\le0$, we have $|e-v|\ge\max(|e|,r^N)$.
+Dividing Eq.~\eqref{voledgeid} gives
+\lean{mode_bound}
+\[
+                        |A_0|\le r|B_N|+\sum_{j=1}^N r^j|A_j| .
+\]
+We take the Euclidean norm over any subset of such
+modes. At a fixed site the vector of amplitudes
+over all modes is a row of a unitary matrix,
+so its norm on a subset is at most one. By
+the triangle inequality the total weight of
+our modes on $A_0$ is at most\lean{edge_weight}
+\[
+                         b^2,\qquad b=r+\frac{r}{1-r}.
+\]
+For positive $v$ we use the occupied modes, $e<0$,
+and for negative $v$ the unoccupied modes,
+$e\ge0$. If $n_\pm$ are the respective occupations
+of $A_0$, the result is\lean{volContrast}
+\[
+                          n_+\le b^2,\qquad 1-n_-\le b^2.
+\]
+
+\worked{A field that disappears}
+Take $r=1/8$ and $h=(1/8)^N$. Find a lower bound on
+the change of the occupation when we reverse the field.
+
+\answer The difference satisfies
+\[
+                n_--n_+\ge1-2(1/7+1/8)^2>3/4 .
+\]
+This holds for every $N$ although $h\to0$.
+\lean{weak_field} We kept the chemical potential
+fixed. The estimate concerns an end orbital,
+while the periodic comparison controls the
+interior. Both conclusions can hold in the
+same sequence of samples.
+\leaf{volprobe}{Cooling a finite metal}
+Place a spinless band in contact with a reservoir at
+chemical potential zero, and suppose the highest occupied
+and lowest empty levels lie at $-a$ and $a$. A small
+constant potential raises both levels equally, and at zero
+temperature the occupations stay fixed until a level
+crosses zero. A potential with wavelength equal to
+the circumference of the ring has another way to
+change the density, since it can mix these two orbitals.
+
+\topic{Slopes and secants}
+We measure each energy from the chemical potential.
+At inverse temperature $\beta>0$ the occupation
+and the size of its slope are\lean{fermi_derivative}
+\[
+ f(e)=\frac{1}{1+\ee^{\beta e}},\qquad
+ g(e)=-f'(e)=\frac{\beta}{4\cosh^2(\beta e/2)} .
+\]
+The graph of $g$ narrows as we cool the system,
+and its height at the origin grows as $\beta/4$,
+while its integral stays equal to one, the total drop
+of $f$ from left to right.
+
+We compare $g(a)$ with the average slope between the
+two levels, written as
+\[
+ D(a,b)=\begin{cases}
+ (f(a)-f(b))/(b-a)&a\ne b,\\
+ g(a)&a=b .
+ \end{cases}
+\]
+For $a>0$, $D(-a,a)=(1-2f(a))/(2a)$.
+At fixed $a$ the slope $g(a)$ goes to zero upon
+cooling, while the secant $D(-a,a)$ tends to $1/(2a)$
+and detects the whole step between the levels.
+
+\fig{volsecantplot}{Two levels at $e=\pm a$ with
+$\beta a=4$. The tangent on the right measures a
+change in occupation, while the secant through the two
+points gives the weight for mixing the orbitals.
+We use the absolute values of both slopes.}
+
+To see why these two numbers enter, let $H$ have
+eigenvalues $e_i$ and put $P=f(H)$. We differentiate
+$P=(I+\ee^{\beta H})^{-1}$ in a Hermitian
+direction $V$. The derivative of the exponential
+has matrix elements
+\[
+  V_{ij}\int_0^\beta
+     \ee^{(\beta-u)e_i}\ee^{u e_j}\,\dd u .
+\]
+Differentiating the inverse supplies a minus sign
+and factors $f(e_i)$ and $f(e_j)$.
+Evaluating the integral gives the divided
+difference above.\lean{volInsertion} In the
+unperturbed energy basis\lean{volDerivative}
+\begin{equation}\label{volresponse}
+             (\delta P)_{ij}=-D(e_i,e_j)V_{ij}.
+\end{equation}
+This derivation remains valid at a degeneracy, since within
+a degenerate block the integrand is constant in $u$.
+For the general matrix calculus see \citetext{highammat}.
+
+We measure the induced density against the same
+potential. For $L$ sites the positive response per
+site is\lean{volTrace}
+\[
+ S(V)=-\frac1L\operatorname{Tr}(V^\dagger\delta P)
+      =\frac1L\sum_{ij}|V_{ij}|^2 D(e_i,e_j).
+\]
+Here and below we extend the derivative complex
+linearly. For $V_x=\ee^{\ii qx}$ the answer adds
+the responses to its cosine and sine parts, as
+one sees by pairing $ij$ with $ji$. In a single
+band of plane waves the operator sends $k$ to $k+q$,
+with just one nonzero entry per column, of
+modulus one.\lean{shift_response} This gives the
+finite sum
+\[
+                  S(q)=\frac1L\sum_k D(e_k,e_{k+q}).
+\]
+At $q=0$ we obtain the derivative of the particle
+density with respect to the chemical potential,
+which we call $\kappa$ below, omitting the density
+factors in the thermodynamic compressibility
+\citetext{giuliani}. At fixed particle number the
+constant potential would have no effect.
+
+\leaf{volmetal}{The longest wave on the ring}
+Take $L=4m$ sites with unit hopping magnitude,
+$e_k=-2\cos k$, and impose the antiperiodic condition
+$\psi_{x+L}=-\psi_x$. The allowed momenta
+are halfway between the periodic ones, so no allowed
+momentum falls exactly at either Fermi point
+$\pm\pi/2$, while differences of two allowed momenta
+are still multiples of $2\pi/L$. The longest
+nonconstant density wave has
+\[
+                q=\frac{\pi}{2m},\qquad s=\frac q2 .
+\]
+We write $\chi=S(q)$ for this wave. Both $\chi$
+and $\kappa$ refer to the same ring at the same
+temperature. In fact its mean occupation is
+exactly one half at all temperatures by the
+pairing $f(e)+f(-e)=1$.
+
+Starting one half step to the right of $\pi/2$,
+the first quarter of the band has energies
+\[
+             E_j=2\sin((j+1/2)q),\qquad 0\le j<m .
+\]
+The next quarter repeats this list in reverse,
+and the second half repeats both lists with the
+opposite sign. Since $g$ is even we obtain
+\lean{uniform_sum}
+\[
+                   \kappa=\frac1m\sum_{j=0}^{m-1}g(E_j).
+\]
+
+\fig{volfold}{A ring with $m=4$. The one-step
+probe joins consecutive points, including the last
+and first. Two links cross the Fermi energy and
+two join equal energies at a band extremum, while the
+remaining links occur in four equivalent groups.}
+
+For the shifted sum we define $D_j=D(E_j,E_{j+1})$
+and $D_*=D(-E_0,E_0)$. There are four copies
+of each interior link, two crossings and two
+links joining equal energies. Dividing by $4m$
+gives\lean{wave_sum}
+\begin{equation}\label{volfolded}
+        \chi=\frac{D_*+2\sum_{j=0}^{m-2}D_j+g(E_{m-1})}{2m}.
+\end{equation}
+At fixed $m$ and very low temperature only the
+first term remains, and its limiting contribution
+is $1/(8m\sin s)$. Since $4m\sin s\to\pi$,
+this already suggests the bulk value $1/(2\pi)$.
+
+\topic{Cooling more slowly}
+Now many levels can lie inside the thermal width,
+and the first link loses part of its weight. To follow
+that weight we multiply Eq.~\eqref{volfolded} by
+$4m\sin s$. The first term becomes\lean{central_drop}
+\[
+                  2\sin s\,D_*=\tfrac12-f(E_0).
+\]
+For an interior link the level spacing is
+$4\sin s\cos((j+1)q)$. Hence\lean{pair_drop}
+\[
+       4\sin s\cos((j+1)q)D_j=f(E_j)-f(E_{j+1}) .
+\]
+Adding these equations cancels the intermediate
+occupations, leaving $\tfrac12-f(E_{m-1})$.
+\lean{volSum} The weight missing from the
+crossing reappears in neighbouring links.
+
+We inserted a cosine to get this cancellation, and
+removing it adds a positive error. This error is small
+because the cosine is close to one near the
+crossing and the occupations hardly vary far
+from it. Quantitatively,
+$1-\cos((j+1)q)\le E_j^2$ and $D_j\le g(E_j)$.
+The thermal estimate\lean{volMoment}
+\[
+                    e^2g(e)\le4/\beta
+\]
+follows by bounding $x^2/\cosh^2 x$ with
+$x=\beta e/2$. For the last link we use
+$E_{m-1}=2\cos s\ge1$. With $4m\sin s\le\pi$
+we obtain\lean{wave_bounds}
+\[
+ \tfrac12-\frac1\beta\le4m\sin s\,\chi
+                         \le\tfrac12+\frac{4\pi}{\beta}.
+\]
+The bounds on the two sides are independent of
+the size of the ring. In every joint limit
+$\beta,m\to\infty$ we therefore have\lean{wave_limit}
+\begin{equation}\label{volchi}
+                         \chi\longrightarrow\frac1{2\pi}.
+\end{equation}
+
+\leaf{volratio}{When a constant shift gives a different answer}
+We compare the size of the thermal window $1/\beta$
+with the spacing of the levels near zero, of
+order $1/m$. If the window contains many levels,
+a slope and a short secant probe much the same
+part of the Fermi function. On the positive axis
+$g$ decreases, so\lean{volSecant}
+\[
+                g(E_{j+1})\le D_j\le g(E_j).
+\]
+The sum of the differences between the upper and
+lower bounds reduces to the difference of the
+end values. Bounding the two exceptional links
+by $\beta/4$ gives\lean{uniform_wave}
+\[
+                         |\kappa-\chi|\le\beta/m .
+\]
+Thus $\beta/m\to0$ on cooling a growing ring gives
+$\kappa\to1/(2\pi)$.\lean{warm_limit}
+
+In the opposite regime the peak of $g$ fits
+between the allowed levels. The elementary
+chord bound on the sine gives\lean{level_lower}
+$E_j\ge(2j+1)/m$. Using the same estimate on
+$e^2g(e)$ as before, we find\lean{volCold}
+\[
+   0<\kappa\le\frac{4m}{\beta}
+         \sum_{j=0}^{m-1}\frac{1}{(2j+1)^2}\le\frac{8m}{\beta}.
+\]
+For $m/\beta\to0$ this response vanishes.
+\lean{cold_limit} The density, the dispersion
+and the longest-wave limit have all stayed the
+same.
+
+\topic{Resolving the crossover}
+We keep a finite ratio $\beta/m\to c>0$. At each
+fixed distance $j$ from the crossing, the sine
+can be linearized.\lean{linear_limit} Thus
+\[
+ m E_j\longrightarrow (2j+1)\pi/2,\qquad
+ x_j=(2j+1)\pi c/2 .
+\]
+The contribution $g(E_j)/m$ tends to
+$c\,\ee^{x_j}/(1+\ee^{x_j})^2$.\lean{term_limit}
+There are more and more such terms, and we extend the
+list by zeros beyond its last index. Once
+$\beta/m\ge c/2$, the preceding bound dominates
+every term by $8/[c(2j+1)^2]$.\lean{term_bound}
+This makes the tail uniformly small and lets us
+take the limit inside the sum.\lean{volCrossover}
+We obtain the convergent series\lean{profile_sum}
+\begin{equation}\label{volprofile}
+              K(c)=c\sum_{j=0}^\infty
+                        \frac{\ee^{-x_j}}{(1+\ee^{-x_j})^2}.
+\end{equation}
+
+\fig{volprofileplot}{Uniform response as the thermal
+width falls below the level spacing. The points
+use $4m$ sites and $\beta=cm$, and the red curve sums
+Eq.~\eqref{volprofile}. The longest-wave limit
+stays at $1/(2\pi)$ throughout.}
+
+Taking $\beta=cm$ in the two finite estimates
+also gives\lean{profile_bounds}
+\[
+               |K(c)-1/(2\pi)|\le c,\qquad 0\le K(c)\le8/c .
+\]
+These bounds establish both endpoints in the figure.
+\lean{volEndpoints} The detailed profile depends
+on how the mesh lies relative to the Fermi points.
+A level exactly at zero would contribute
+$\beta/(4L)$ by itself to $\kappa$, which is why
+we specified the boundary condition before
+taking any limits.
+\leaf{volinsulator}{The inverse in an insulator}
+We might suspect that all difficulties with the
+inverse disappear once we remove the constant
+potential. We return to the longest wave, but this time
+put two sites in each cell, a hopping $-1$ inside
+each dimer and zero hopping between dimers. The
+two orbitals have energies $-1,1$, with a gap
+of two, independent of the number of cells.
+
+The two sites of a cell receive the phases
+$\ee^{-\ii q/2},\ee^{\ii q/2}$ after we take out
+the common phase at the centre of the cell. In
+the bonding and antibonding basis the wave
+therefore acts as\lean{volLocal}
+\[
+            \begin{pmatrix}
+              \cos(q/2)&-\ii\sin(q/2)\\
+              -\ii\sin(q/2)&\cos(q/2)
+            \end{pmatrix}.
+\]
+It changes both orbital energies through their
+common shift and mixes the orbitals through the
+difference between the sites. The trace formula
+gives, per site,\lean{volStatic}
+\begin{equation}\label{voldimer}
+ S(\beta,q)=g(1)\cos^2(q/2)
+       +\tfrac12(1-2f(1))\sin^2(q/2).
+\end{equation}
+
+\fig{voldimerplot}{A slowly varying potential
+sampled by disconnected dimers. Each cell experiences
+a common potential, shown by the horizontal
+segment, and two opposite deviations. Only the
+deviations polarize a cell with one electron
+at zero temperature.}
+
+We divide the first term by $\beta\ee^{-\beta}$.
+Its coefficient $\cos^2(q/2)/(1+\ee^{-\beta})^2$
+tends to one. In the second term we take out $q^2/8$,
+and the remaining coefficient is
+$(1-2f(1))[\sin(q/2)/(q/2)]^2$, also tending
+to one. The ratio of the two sums lies between
+these coefficients. This proves the joint
+asymptotic formula\lean{volRelative}
+\[
+             S(\beta,q)\sim\beta\ee^{-\beta}+q^2/8,
+             \qquad \beta\to\infty,\quad q\to0 .
+\]
+The two contributions describe different physics,
+since the reservoir can change the number in a cell by
+thermal activation, while even with this channel closed
+the electron can move within a dimer. A smooth
+wave produces only a small potential difference
+there, and probing the induced dipole with the same
+wave introduces a second factor of $q$.
+
+The reciprocal of this scalar response diverges.
+\lean{volInverse} For $L$ dimers the first
+nonconstant wave has $q=\pi/L$, so the divergence
+persists on removing the constant mode.
+\lean{first_wave} There is a qualification about
+the word inverse here. The lattice has a two-site
+cell, and the induced density may contain a second
+component within the cell, while we calculated the
+response measured against the applied wave.
+Its reciprocal converts that measured component
+back to the amplitude of this particular probe.
+Reconstructing an unrestricted potential from
+the entire density would involve a matrix.
+
+\worked{The term we would measure}
+For $L$ dimers cool to $\beta=2\log L$ in the
+energy units used above. Determine whether we can
+neglect the thermal term at the first wave.
+
+\answer The two terms are $2\log L/L^2$ and
+$\pi^2/(8L^2)$, so the thermal term eventually
+dominates and cannot be neglected. Even an exponentially small correction
+in inverse temperature can be the larger effect
+in an experiment whose wavelength grows with
+sample size.
+
+\leaf{volorder}{What a bulk density leaves undetermined}
+Our three examples are now consistent with each other. On the
+metallic ring the mean density stays at one half.
+At fixed temperature the uniform response samples
+a peak near the Fermi points, and the cooling schedule
+determines how many momenta remain under this
+peak. In the dimer array the mean density is
+also one half, but the two levels lie a
+fixed distance from the chemical potential.
+Cooling always suppresses the response to the
+longest wave as its wavelength grows.
+
+Recall also the symmetric paired sector of
+Chapter~18, where we kept the temperature fixed
+and removed a field $h$ that selected the phase.
+Whenever $h_L\downarrow0$ and $Lh_L\to\infty$,
+Eq.~\eqref{etaselect} gives
+\[
+           M_L\to\tfrac12,\qquad
+           M_L'\sim(2\beta Lh_L^2)^{-1}.
+\]
+Choosing $h_L$ proportional to $L^{-1/2}$ leaves
+a finite susceptibility whose value depends on
+the proportionality constant. For the same
+limiting order we can get a vanishing slope by
+using $L^{-1/3}$ or a divergent one by using
+$L^{-2/3}$.
+
+When we state a bulk response we should therefore
+specify the perturbation, the measured component
+and the order of the limits. Even a very accurate
+density may tell us little about the field that
+produced it. In the final chapter we will see
+this problem already for one electron in a ring
+of fixed circumference, where adding sites
+resolves shorter and shorter wavelengths.

@@ -1,0 +1,31 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.9,.76)},x=2.53cm,y=7.65cm]
+    \draw[axis] (0,0)--(2.2,0) node[above] {$\lambda$};
+    \draw[axis] (0,0)--(0,.6) node[right] {$r_\beta$};
+    \draw[guide] (0,.5) node[left] {$1/2$}--(2,.5);
+    \draw[guide] (0,.25) node[left] {$1/4$}--(1,.25)--(1,0);
+    \draw[lower] plot coordinates \stepCold;
+    \draw[level] plot coordinates \stepMid;
+    \draw[upper] plot coordinates \stepWarm;
+    \node[even] at (.47,.171) {$\beta=2$};
+    \node[odd] at (.82,.33) {$20$};
+    \node at (1.55,.405) {$5$};
+    \foreach \x in {0,1,2} \draw[tick] (\x,0)--(\x,-.01) node[below] {$\x$};
+  \end{scope}
+  \begin{scope}[shift={(7.53,.76)},x=9.6cm,y=2.35cm]
+    \draw[axis] (0,0)--(.573,0) node[above] {$1/\beta$};
+    \draw[axis] (0,0)--(0,1.94) node[right] {$\lambda$};
+    \draw[lower] plot coordinates \fitLow;
+    \draw[level] plot coordinates \fitMiddle;
+    \draw[upper] plot coordinates \fitHigh;
+    \node[odd] at (.35,.28) {$r=0.1$};
+    \node at (.414,1.17) {$0.25$};
+    \node[even] at (.306,1.655) {$0.4$};
+    \node[left] at (0,1) {$1$};
+    \foreach \x in {0,0.25,0.5} \draw[tick] (\x,0)--(\x,-.03) node[below] {$\x$};
+    \fill (0,1) circle (1.7pt);
+  \end{scope}
+\end{plate}
+\end{document}

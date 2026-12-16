@@ -1,0 +1,35 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.79,.73)},x=1.61cm,y=1.29cm]
+    \fill[odd!9] (0,3)--(1,1)--(2,1)--(3,3)--cycle;
+    \draw[axis] (-.03,0)--(3.43,0) node[above] {$m$};
+    \draw[axis] (0,0)--(0,3.55) node[left] {$u$};
+    \draw[odd,line width=.55pt] (0,3)--(3,3);
+    \draw[lower] (0,3)--(1,1)--(2,1)--(3,3);
+    \foreach \x in {0,1,2,3}
+      \draw[tick] (\x,.03)--(\x,-.03) node[below,number] {$\x$};
+    \foreach \y in {1,2,3}
+      \draw[tick] (.027,\y)--(-.027,\y) node[left,number] {$\y$};
+    \draw[guide] (1,0)--(1,1)--(0,1);
+    \draw[upper] (0,2)--(2,0);
+    \draw[upper,dash pattern=on 3pt off 2pt,line width=.65pt] (0,1.4)--(1.4,0);
+    \draw[even,->] (.35,1.05)--(.59,1.41);
+    \node[odd] at (1.5,2.1) {$u\geq F(m)$};
+    \fill[even] (1,1) circle (2.1pt);
+  \end{scope}
+  \begin{scope}[shift={(10.05,.73)},x=.872cm,y=1.29cm]
+    \draw[axis] (-3.15,0)--(3.63,0) node[above] {$v$};
+    \draw[axis] (-3.15,0)--(-3.15,3.55) node[left] {$m$};
+    \foreach \x in {-2,0,2}
+      \draw[tick] (\x,.03)--(\x,-.03) node[below,number] {$\x$};
+    \foreach \y in {0,1,2,3}
+      \draw[tick] (-3.1,\y)--(-3.2,\y) node[left,number] {$\y$};
+    \draw[guide] (-2,0)--(-2,2)--(-3.15,2) (0,0)--(0,1)--(-3.15,1);
+    \draw[lower] (-3.15,3)--(-2,3) (-2,2)--(0,2) (0,1)--(2,1) (2,0)--(3.13,0);
+    \draw[upper] (-2,3)--(-2,2) (0,2)--(0,1) (2,1)--(2,0);
+    \foreach \x/\y in {-2/3,-2/2,0/2,0/1,2/1,2/0}
+      \fill[axisink] (\x,\y) circle (1.45pt);
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\lab in {3.15/L,9.78/R}{
+    \begin{scope}[shift={(\sx,2.7)}]
+      \draw[axis] (-2.47,0)--(2.64,0) node[above] {$\operatorname{Re}$};
+      \draw[axis] (0,-2.16)--(0,2.66) node[right] {$\operatorname{Im}$};
+      \draw[black!47] (0,0) circle(1.48);
+      \node at (-1.75,2) {$u_\lab$};
+      \ifdim\sx pt<4pt
+        \draw[guide] (1.48,-1.34)--(1.48,1.34);
+        \draw[lower,->] (1.48,0)--(.44,0);
+        \draw[upper,->] (1.48,0)--(2.52,0);
+        \node[below] at (1.48,-.26) {$1/\sqrt2$};
+        \fill (1.48,0) circle(1.7pt);
+      \else
+        \draw[guide] (-1.4,1.48)--(1.4,1.48);
+        \draw[lower,->] (0,1.48)--(0,2.48);
+        \draw[upper,->] (0,1.48)--(0,.44);
+        \node[right] at (.23,1.15) {$\mathrm i/\sqrt2$};
+        \fill (0,1.48) circle(1.7pt);
+      \fi
+    \end{scope}
+  }
+\end{plate}
+\end{document}

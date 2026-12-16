@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \tikzset{hole/.style={draw=odd,circle,minimum size=7.6mm,fill=white},site/.style={hole,fill=odd!10}}
+  \node at (2.8,4.92) {one neighbor};
+  \node at (9.5,4.92) {two neighbors};
+  \node[hole] (A) at (1.25,2.85) {$1$};
+  \node[hole] (B) at (4.35,2.85) {$2$};
+  \draw[level] (A)--(B);
+  \node[odd] at (1.25,1.88) {$d_1=0$};
+  \node[odd] at (4.35,1.88) {$d_2=0$};
+  \node at (2.8,.82) {$T_{12} b_2|\Psi\rangle=0$};
+  \node[hole] (a) at (7.5,4) {$1$};
+  \node[site] (b) at (10.84,4) {$2$};
+  \node[site] (c) at (10.84,1.87) {$3$};
+  \node[site] (d) at (7.5,1.87) {$4$};
+  \draw[level] (a)--(b) (b)--(c) (c)--(d) (d)--(a);
+  \draw[upper,->] (10.38,3.6)--(11.98,3.6);
+  \draw[upper,->] (7.96,2.27)--(6.36,2.27);
+  \node at (9.24,.82) {$b_2|\Psi\rangle=-b_4|\Psi\rangle$};
+\end{plate}
+\end{document}

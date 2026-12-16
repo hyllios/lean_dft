@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \offset/\scale/\maximum/\value/\field/\colour in
+    {3.71/.221/7.5/{7.5}/v/even,10.26/8.7/.13858/{0.139}/{v_{\rm s}}/odd}{
+    \begin{scope}[shift={(\offset,2.74)},x=21.5cm,y=\scale cm]
+      \pgfmathsetmacro{\high}{2.12/\scale}
+      \fill[\colour!8] (-.069124,-\high) rectangle (.069124,\high);
+      \draw[axis] (-.115,0)--(.128,0) node[above] {$x$};
+      \draw[axis] (0,-\high)--(0,{1.14*\high}) node[right] {$\field$};
+      \draw[guide] (-.069124,0)--(-.069124,\maximum)--(0,\maximum)
+        node[right] {$\value$};
+      \draw[guide] (.069124,0)--(.069124,-\maximum)--(0,-\maximum)
+        node[left] {$-\value$};
+      \node[below] at (-.069124,0) {$-d$};
+      \node[above] at (.069124,0) {$d$};
+      \ifdim\offset pt<5pt
+        \draw[upper] plot coordinates {\truebias};
+      \else
+        \draw[lower] plot coordinates {\freebias};
+      \fi
+      \fill[\colour] (.069124,-\maximum) circle (2pt) (-.069124,\maximum) circle (2pt);
+    \end{scope}
+  }
+\end{plate}
+\end{document}

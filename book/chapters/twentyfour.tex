@@ -1,0 +1,1029 @@
+\parttitle{24}{Geometric time-dependent DFT}{The smallest change of the motion}
+At time zero we have prepared the one-electron state
+\[
+          \psi=\frac{1}{\sqrt2}\binom{1}{\ii}
+\]
+on the dimer. We should like to keep half an electron
+on each site. With hopping $-T$ the left site is losing
+charge at a rate $T$, and in Chapter~23 we saw that even
+a very large voltage cannot stop this current
+instantaneously.
+
+For once let us allow ourselves to change the moduli
+of the two amplitudes directly. In the absence of a
+voltage we have
+\[
+ H=\begin{pmatrix}0&-T\\-T&0\end{pmatrix},\qquad
+ -\ii H\psi=\frac1{\sqrt2}\binom{-T}{\ii T}.
+\]
+We multiply the left amplitude by $1+T\,\dd\tau$ and
+the right one by $1-T\,\dd\tau$ after each short
+step of Schr\"odinger evolution. To first order in
+$\dd\tau$ the two changes cancel on each site, so in
+the limit of infinitesimal steps the state stands still.
+
+We have solved a different physical problem. If we
+write our equation in the form
+\[
+             \ii\dot\psi=(H+\ii W)\psi ,
+             \qquad W=\operatorname{diag}(T,-T),
+\]
+the additional potential is imaginary. It supplies
+charge on the left and removes it on the right, and a
+voltmeter across the dimer would be of little help
+in measuring this potential.
+
+There is a reason to do this in density functional
+theory. Imagine we already have the density of an
+interacting system. We would like to propagate a
+determinant with this density and have a prescription
+for its motion even when we run into trouble finding
+a Kohn--Sham voltage. We have considerable freedom
+in designing this prescription, and Canc\`es and his
+collaborators \citetext{cancesgeo} propose a particularly
+simple choice, namely to change at every instant the velocity
+of the wave function as little as possible subject
+to reproducing the prescribed density.
+
+\leaf{geodimer}{Two matrices for the same electron}
+On the dimer we can carry out both inversions side
+by side. Let $u_L,u_R$ be the amplitudes and put
+$\bar u_Lu_R=b-\ii f$ as in Eq.~\eqref{tdcomplex}.
+The occupations are $n_i=|u_i|^2$. A real potential
+$v_i$ changes $\dot u_i$ by $-\ii v_i u_i$, which
+is a displacement along the circle of radius $|u_i|$
+in the complex plane, while the change $w_i u_i$ we have
+just introduced is radial.
+
+\fig{georadial}{The two complex amplitudes at the start
+of our experiment. Blue arrows give their free velocities,
+and red arrows give the corrections which keep both occupations
+fixed. A real potential moves each point along the tangent
+shown in grey. The lengths of the arrows refer to the
+same short time step.}
+
+The real potential appears in the acceleration
+equation $\ddot n=q-Lv$ of Chapter~23, while the imaginary
+potential appears already in the velocity equation,
+\begin{equation}\label{geotwo}
+ \dot n=\binom{2Tf}{-2Tf}+2Sw,\qquad
+ S=\begin{pmatrix}n_L&0\\0&n_R\end{pmatrix},\quad
+ L=2Tb\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\end{equation}
+Indeed, $2\operatorname{Re}(\bar u_i w_i u_i)=2n_iw_i$.
+A single particle cannot occupy both sites at once,
+which explains the zeros off the diagonal of $S$.
+\lean{dimer_gram}
+
+For our initial state $b=0$, $f=-1/2$, so the entire
+matrix $L$ vanishes and $2S$ is the identity.
+\lean{dimer_separation} To obtain rates $(s,-s)$ we
+need $w=(s+T,-s-T)$. Setting $s=0$ gives precisely
+the change of velocity we guessed at the beginning
+of the chapter.
+
+\worked{An electron mostly on the right}
+Take a real state with $n_L=\epsilon$ and
+$n_R=1-\epsilon$. Find the change of velocity that produces
+$\dot n_L=s$ and its cost in squared wave
+function velocity.
+
+\answer The free current is zero, so we need
+$w_L=s/(2\epsilon)$ and $w_R=-s/[2(1-\epsilon)]$.
+The squared length of the correction is
+\[
+          \|W\psi\|^2
+       =\epsilon w_L^2+(1-\epsilon)w_R^2
+       =\frac{s^2}{4\epsilon(1-\epsilon)}.
+\]
+At small $\epsilon$ we have to make a considerable
+change even for a modest rate. At $\epsilon=0$ the
+derivative of $|u_L|^2$ vanishes for every finite
+$\dot u_L$, and there is then no solution for $s\ne0$.
+
+\leaf{geonormal}{The shortest change of velocity}
+For a many-electron state the same configuration may
+contribute to several site occupations, so adding one
+number to each site now couples the equations. Let
+$N_i$ count the particles on site $i$ and write
+$n_i=\av{\psi,N_i\psi}$. We will regard the complex
+state space as a real vector space with scalar product
+\[
+                    (x,y)=\operatorname{Re}\av{x,y}.
+\]
+For a trial velocity $v$, differentiation gives
+\[
+      \left.\frac{\dd}{\dd h} n_i(\psi+h v)\right|_{h=0}
+             =2(N_i\psi,v).
+\]
+At a fixed state we put $D_i v=(N_i\psi,v)$. The
+velocities compatible with the prescribed rates $s_i$
+therefore satisfy a system of real linear equations,
+$Dv=s/2$.
+
+Let $u=-\ii H\psi$ be the velocity we would have
+without the constraint. Any component of a correction
+along a direction in $\ker D$ would increase its
+length without helping to produce the rates, so
+we can look for the correction in the span
+of the normals $N_i\psi$,
+\[
+           p=u+B w,\qquad B w=\sum_i w_iN_i\psi .
+\]
+Indeed, $(B w,v)=w\cdot Dv$.\lean{normal_pair}
+The matrix $DB$ consists of all the scalar products
+of the normals.\lean{half_normal} We obtain the
+\emph{Gram matrix} and the equation for the multiplier,
+\begin{equation}\label{geos}
+        S_{ij}=(N_i\psi,N_j\psi),\qquad
+        2S w=s-2Du .
+\end{equation}
+For two distinct sites $S_{ij}$ is the expectation
+of $N_iN_j$, and we have met these numbers in the diagonal
+of the two-particle density matrix. We therefore need more than
+the instantaneous density to carry out the inversion.
+
+\fig{geoplane}{The compatible velocities form a plane
+in velocity space. The perpendicular from the free
+velocity $u$ meets it at $p$. Any alternative $v$
+on the plane adds the squared length of the blue
+segment to the cost. The origin of velocity space
+need not be on the plane.}
+
+Suppose we can solve Eq.~\eqref{geos}. Then $Dp=s/2$
+and for any other compatible velocity $v$,
+\[
+        (p-u,v-p)= w\cdot D(v-p)=0 .
+\]
+Expanding a square proves\lean{geoProjection}
+\begin{equation}\label{geopyth}
+           \|v-u\|^2=\|p-u\|^2+\|v-p\|^2.
+\end{equation}
+In particular the minimizing velocity is unique.
+\lean{geoClosest} If the normals are dependent we
+may have several expressions for the same perpendicular.
+When $S$ is invertible the multiplier itself is unique
+and equals $S^{-1}(s/2-Du)$.\lean{multiplier_iff}
+
+\topic{The fate of the normalization}
+In the sector of $N>0$ particles, $\sum_iN_i=NI$.
+If $\sum_i s_i=0$, summing the equations $2D_ip=s_i$
+gives $2N(\psi,p)=0$, which is precisely the condition
+for preserving the norm. In particular for Schr\"odinger
+motion the correction must satisfy
+\[
+                  0=(\psi,Bw)=\sum_i n_i w_i .
+\]
+We can add a constant to a real voltage and absorb
+the change in a phase. However, adding a constant $c$ to
+every $w_i$ would change $\dot\psi$ by $Nc\psi$,
+in the direction in which the norm changes fastest.
+
+\leaf{geolocal}{From one instant to a short time interval}
+Let $\rho(\tau)$ be the prescribed density, with
+$\sum_i\rho_i=N$. We start with the correct density
+and evaluate the following equation again at each
+new state,
+\begin{equation}\label{geoflow}
+ \dot\psi=u+B_\psi S_\psi^{-1}
+                  \bigl(\dot\rho/2-D_\psi u\bigr).
+\end{equation}
+The subscripts remind us of the dependence on the
+state. If $S$ is invertible initially, it remains
+invertible in a small neighborhood, and on this neighborhood
+its inverse is smooth in the real and imaginary parts
+of the amplitudes. We could even write the inverse
+using cofactors and the determinant.
+
+We need only a continuous first derivative of the
+density. The differential equation has a continuous
+right hand side which is locally Lipschitz in the
+state for a smooth free velocity with continuous time
+parameters,\lean{geoLocal} so the local existence and
+uniqueness theorem applies. Along its solution
+\[
+                 \frac{\dd}{\dd\tau}(n_i-\rho_i)=0 .
+\]
+The initial condition fixes all these differences to
+zero, which also fixes the normalization for the whole
+interval of existence.
+
+For a continuous finite Hamiltonian we may take
+$u=-\ii H(\tau)\psi$.\lean{local_tracking} Once the
+initial state is fixed, any other solution tracking
+the same density by a correction of the form $B_\psi w$
+must satisfy Eq.~\eqref{geos}, and hence it has the same
+state and multiplier locally. How long this interval
+lasts can depend quite sensitively on our choice of
+initial state.
+\leaf{geoinvisible}{A field which the state cannot see}
+We can test the invertibility of $S$ without computing
+a determinant. We label a configuration by $c$ and write
+$n_i(c)$ for its occupations. Then
+\begin{equation}\label{geosupport}
+        w^t S w=\|Bw\|^2
+       =\sum_c|\psi_c|^2\left(\sum_i w_i n_i(c)\right)^2 .
+\end{equation}
+All terms are nonnegative, so a field in the kernel
+must have zero configuration potential on every
+configuration with nonzero amplitude.\lean{geoKernel}
+Conversely any such field gives $Bw=0$. Thus $S$ is
+invertible precisely when these linear equations
+force every $w_i$ to vanish.\lean{geoRegular}
+
+We have already done a very similar calculation in
+Chapter~6. Suppose the same wave function is an
+eigenstate for two different external potentials $v$
+and $\tilde v$. On its support their configuration
+potentials differ by $E-\tilde E$, and subtracting the
+constant $(E-\tilde E)/N$ from each entry of the
+difference removes this energy shift.\lean{geoShift}
+Consequently
+\[
+           v-\tilde v-\frac{E-\tilde E}{N}\mathbf 1
+                   \ \in\ \ker S .
+\]
+This holds for a shared excited state as well.
+\lean{shared_eigenstate} In particular a genuine
+failure of potential uniqueness at a common ground
+state has consequences for our new dynamics.
+
+\leaf{geosquare}{Changing the state at fixed density and current}
+Take the square again, where two spinless fermions occupy
+the orbitals
+\[
+  \varphi=\frac1{\sqrt5}(1,2b,-2a,0)^t,\qquad
+  \chi=\frac1{\sqrt5}(0,2a,2b,1)^t ,
+  \qquad a^2+b^2=1 .
+\]
+Here $a,b$ label the orbitals. Their scalar product
+vanishes because the two middle entries give opposite
+contributions. Taking the two by two minors in the
+order $12,13,14,23,24,34$ gives the normalized
+determinant\lean{geoSlater}
+\begin{equation}\label{geodet}
+              \psi(a,b)=\tfrac15(2a,2b,1,4,2b,-2a)^t.
+\end{equation}
+At $a=0$, $b=1$ we recover Eq.~\eqref{squarewave} in
+the normalized convention. The occupations are the
+squared lengths of the four rows of the orbital
+matrix,
+\[
+                 n=\tfrac15(1,4,4,1)^t .
+\]
+All the amplitudes are real and so are the hoppings,
+so all bond currents vanish.\lean{geoDensity} Measuring
+the occupations and currents with arbitrary accuracy
+would tell us nothing about $a$.
+
+\topic{A measurement which would tell us}
+Consider the charge difference between the two halves
+of the square, which is the observable
+\[
+          M=N_1+N_2-N_3-N_4,\qquad w=(1,1,-1,-1)^t .
+\]
+Its mean is zero, but we can learn more by repeating the
+measurement on identical preparations. It has value $2$ on configuration
+$12$, value $-2$ on configuration $34$ and value zero
+on all the others. The probability of finding both
+particles in the same half is $8a^2/25$. Hence
+\[
+                 \av{M^2}=\frac{32a^2}{25}.
+\]
+It is the fluctuation of this charge difference which
+distinguishes our preparations.
+
+In the force equation the matrix of the square
+obeys $Lw=0$ throughout the family.\lean{geoForce}
+For the geometric equation each configuration $ij$
+contributes $|\psi_{ij}|^2(w_i+w_j)(e_i+e_j)$ to
+$Sw$, where $e_i$ denotes a unit site vector. The
+two configurations in our measurement give
+\begin{equation}\label{geolift}
+                         Sw=\frac{8a^2}{25}w .
+\end{equation}
+The factor of four between the eigenvalue and the
+fluctuation is $w^tw$.\lean{geoGram}
+
+\fig{geopairs}{The six possible outcomes of a joint
+position measurement, where each area is proportional to
+a probability. The rare red outcomes are precisely
+the ones on which the charge difference $M$ is
+nonzero. All three preparations have the same
+one-particle density.}
+
+For $ab\ne0$ all six pairs occur, and an invisible
+field would have to satisfy $u_i+u_j=0$ for every
+pair. The first three sites already give
+$u_1=-u_2=u_3=-u_1$, and the fourth then has to
+vanish too. Thus $S$ is invertible.\lean{geoSquare}
+We can take $a$ arbitrarily small and positive and
+$b=\sqrt{1-a^2}$. These regular initial states
+approach the exceptional determinant in norm.
+\lean{geoNearby}
+
+\leaf{georates}{The size of the multiplier}
+It would be easy to get a misleading impression from
+the small eigenvalue in Eq.~\eqref{geolift}. Suppose
+we reduce $a$ from $1/10$ to $1/100$. One might expect that
+we need a hundred times as much field to change the
+occupations. However, we have to specify which occupations
+we want to change together.
+
+In addition to $w$ we introduce
+\[
+    z=(1,-1,1,-1)^t,\qquad r=(1,-1,-1,1)^t .
+\]
+The three vectors are mutually orthogonal and each
+has squared length four. Every rate correction $s$
+with zero sum can be written uniquely as
+\[
+                  s=A w+B z+C r,\qquad A=w^ts/4
+\]
+with analogous expressions for $B,C$. We use $s$
+here for the requested rate minus the free rate,
+where the latter vanishes at our real determinants with
+the real Hamiltonian of the square. We denote the
+unknown multiplier by $u$ since we have used $w$
+for a direction.
+
+For $z$ only pairs $13$ and $24$ contribute and
+we obtain $2Sz=(16b^2/25)z$. The third direction
+requires more care, since the sites have unequal
+occupations and $n\cdot r\ne0$, so that a multiple of $r$
+as a field would change the norm. We subtract the
+density-weighted mean from $r$ and rescale to get
+\[
+        d=\frac{25}{16}\left(r+\frac35\mathbf1\right)
+                    =(5/2,-5/8,-5/8,5/2)^t .
+\]
+For example, the first component of $2Sd$ is
+\[
+ \frac2{25}\left[4(a^2+b^2)\frac{15}{8}+5\right]=1 .
+\]
+The second is $2[4(15/8)-16(5/4)]/25=-1$, and reflection
+gives the other two. Thus $2Sd=r$.\lean{geoAction}
+
+Putting the three calculations together gives the
+entire inverse on the rates of interest.\lean{geoSolve}
+For $ab\ne0$ the unique solution of $2Su=s$ is
+\begin{equation}\label{geoinv}
+       u=\frac{25A}{16a^2}w+\frac{25B}{16b^2}z+C d .
+\end{equation}
+As $a$ decreases towards zero at fixed rates, only
+a component along $w$ requires an increasingly large
+field. However, even a very small admixture of that component
+can dominate the answer.
+
+\fig{geogain}{For positive $a$ the coefficient of
+$w$ in the field is $25A/(16a^2)$. The requested
+rate on the left tends to zero in two of the three
+experiments, and only the quadratic decrease keeps the
+field on the right bounded. Each dot refers to a
+separate initial preparation.}
+
+\worked{An error in one pair of rates}
+We intend to impose the rate $z$ and inadvertently
+add $\epsilon$ on site 1 and subtract $\epsilon$
+on site 3. Take $a=1/100$ and $\epsilon=1/1000$
+in the same rate units. Find the spurious coefficient
+of $w$ in the field.
+
+\answer The error is $\epsilon(w+r)/2$, and the
+coefficient is $25\epsilon/(32a^2)=7.8125$. The
+coefficient of the intended field along $z$ is only
+about $1.56$, so the small error has changed the
+dominant spatial pattern.
+
+\topic{A criterion in both directions}
+For any family of regular preparations and requests,
+the multipliers are uniformly bounded precisely when
+\begin{equation}\label{geocriterion}
+                    A/a^2,\qquad B/b^2,\qquad C
+\end{equation}
+are all uniformly bounded.\lean{geoBounded} One
+direction follows from Eq.~\eqref{geoinv}. For the
+converse, we take the scalar products of $u$ with
+$w/4$ and $z/4$ to recover the first two coefficients,
+while the sum $u_1+u_4=5C$ recovers the third. Large
+coefficients therefore cannot cancel each other.
+
+In this calculation we prepare the state afresh for
+each experiment. In fact every member of the family
+has the very same density. Varying $a$ in
+Eq.~\eqref{geodet} with time gives a constant density
+and certainly cannot give a nonzero prescribed rate.
+To discuss a single movie we must follow the actual
+state as it evolves.
+
+\leaf{geofixed}{Starting exactly at the exceptional state}
+Let us now insist on the original state $\psi(0,1)$
+and try the movie in Eq.~\eqref{tdbad}. The required
+initial velocity of the density is zero, and the choice
+of zero multiplier works at the initial instant.
+Nevertheless the movie fails immediately.
+
+We write $h=\tau-\tau_0$. The charge difference is
+\[
+                w\cdot n(\tau)=2|\psi_{12}(\tau)|^2
+                              -2|\psi_{34}(\tau)|^2.
+\]
+At $\tau_0$ both amplitudes vanish, and so do their
+first derivatives. To see the latter, recall that
+the state is an eigenstate of the hopping plus a
+diagonal potential. Wherever the amplitude vanishes,
+both the eigenvalue times the amplitude and the
+diagonal contribution vanish, so the hopping
+contribution must vanish separately. Any finite
+diagonal field, real or imaginary, leaves these two
+derivatives zero.
+
+Differentiability gives $\psi_{12},\psi_{34}=o(h)$,
+hence\lean{imbalance_limit}
+\[
+                      w\cdot n(\tau_0+h)=o(h^2).
+\]
+The free motion itself obeys this estimate, so
+$w\cdot q=0$ for its acceleration $q$. Our requested
+movie has $w\cdot n(\tau_0+h)=-2h^2$, which contradicts
+the estimate.\lean{geoForbidden} No second derivative
+of the evolving wave function was needed.
+
+We can now be precise about what we gain by changing
+the initial determinant. For every sufficiently small
+nonzero $a$ with $b$ close to one, Eq.~\eqref{geoflow}
+produces this very movie locally, with the initial density
+and the currents unchanged. At $a=0$ we have just
+proved impossibility for a differentiable solution with
+finite initial field. Neither the length of the local
+interval nor a bound on the fields throughout that
+interval follows uniformly from the instantaneous
+calculation.
+\leaf{geofit}{Preparing a regular determinant on a larger lattice}
+The square might have been unusually favourable.
+We therefore ask whether we can always find a determinant at which the geometric
+equation can start. For $N$ spinless fermions on $m$
+sites we assume
+\[
+           0<N<m,\qquad 0<\rho_i<1,\qquad
+                          \sum_i\rho_i=N .
+\]
+We will construct a real determinant with exactly
+these occupations and a nonzero amplitude on every
+configuration. The construction uses the thermal
+inverse of Chapter~16 in a zero-temperature problem.
+
+\topic{A determinant with no missing configurations}
+We choose $m$ distinct real numbers $t_i$. For the row
+at site $i$ of an orbital matrix we take
+\[
+                        (1,t_i,t_i^2,\ldots,t_i^{N-1}).
+\]
+Each maximal minor $x_c$ is a Vandermonde determinant,
+a product of differences of distinct numbers. Thus
+$x_c\ne0$ for every set $c$ of $N$ sites.\lean{seed_ne}
+There is no reason for the occupations of this
+determinant to be the ones we want.
+
+\topic{Fitting the occupations}
+We give configuration $c$ the fictitious energy
+$-\log x_c^2$ and set the inverse temperature equal
+to one. The canonical thermal inverse gives a site
+potential $v$ for which the probabilities
+\[
+               p_c=Z^{-1}x_c^2\exp\left(-\sum_{i\in c}v_i\right)
+\]
+give exactly $\rho$.\lean{geoFit} If we now take
+square roots and restore the signs of the original
+minors, the new amplitudes are
+\[
+               y_c=x_c\prod_{i\in c}
+                          \left(Z^{-1/(2N)}\ee^{-v_i/2}\right).
+\]
+The factor in parentheses depends only on the site,
+so we multiply row $i$ of the orbital matrix by this factor.
+By multilinearity the new minors are exactly $y_c$.
+\lean{scale_slater} We have a single normalized
+determinant with the required occupations, and we used
+the thermal ensemble only to find the row multipliers.
+
+\topic{Testing for invisible fields}
+If the sum of a field over every $N$-site configuration
+vanishes, we compare two configurations which differ by
+one site. We can put any $N-1$ of the remaining $m-2$
+sites in both, so the two exchanged sites must have the
+same field. Thus the field is constant, and $N$ times
+this constant is zero.\lean{regular_of_full}
+Equation~\eqref{geosupport} proves regularity of the
+determinant we have constructed.\lean{regular_slater}
+
+This proves local geometric representability for
+every continuously differentiable density history
+of fixed mass starting in the interior, provided we
+are free to choose the initial state.\lean{interior_tracking}
+The choice is made once at the beginning. We can
+then propagate with a continuous Hamiltonian, even
+an interacting one, in which case the evolved state
+can of course cease to be a determinant.
+
+\leaf{geonear}{How much we must change a given determinant}
+Suppose instead that a calculation has already supplied
+a normalized determinant $x$ with the correct interior
+occupations, some of whose minors vanish. We can mix a
+little of the Vandermonde matrix into its orbital
+matrix. Along the straight line joining the two
+matrices, each minor is a polynomial which is nonzero
+at the far end. There are finitely many minors and
+only finitely many zeros of each, so we can
+make an arbitrarily small perturbation $q$ of the
+amplitudes with every minor nonzero.
+
+However, the perturbation changes the
+occupations. We know how to fit them again, but the
+row multipliers might be very large on rows which
+enter a tiny minor, and we must still show that the refitted
+state is close to the state we started from.
+
+We write the new amplitudes as $y_c=\ee^{d_c}q_c$.
+The exponent $d_c$ is a sum of site contributions.
+Consequently the equality of the occupations of $x$
+and $y$ gives
+\begin{equation}\label{geoequal}
+            \sum_c |x_c|^2d_c=\sum_c |y_c|^2d_c .
+\end{equation}
+We will use this equality to bound the overlap
+without needing an upper bound on any one multiplier.
+
+We choose $0<\eta<1$ and make the perturbation small enough
+that $\|q\|^2\le1+\eta$ and
+\[
+       \operatorname{Re}(\bar x_c q_c)\ge(1-\eta)|x_c|^2
+                       \quad\text{for every }c .
+\]
+For $x_c=0$ the condition is automatic. Since
+$\ee^{-2d_c}\ge1-2d_c$, we have
+\[
+       1+\eta\ge\sum_c |y_c|^2\ee^{-2d_c}
+                    \ge 1-2\sum_c |y_c|^2d_c .
+\]
+Either side of Eq.~\eqref{geoequal} is therefore at least
+$-\eta/2$. We apply the same exponential inequality
+in the other direction of the fitting procedure,
+\[
+ \begin{split}
+      \operatorname{Re}\av{x,y}
+        &\ge (1-\eta)\sum_c |x_c|^2\ee^{d_c}\\
+        &\ge (1-\eta)(1-\eta/2)\ge1-3\eta/2 .
+ \end{split}
+\]
+Both states are normalized, so $\|y-x\|^2\le3\eta$.
+\lean{geoCost} Thus an arbitrarily small change
+suffices, even with the occupations held exactly
+fixed.\lean{nearby_slater}
+
+The use of the real part in the overlap makes the
+argument work for complex orbitals too.\lean{complex_nearby}
+The entire vector of complex amplitudes is close to
+the initial one, and bond currents will be close by
+continuity. Exact preservation of the currents, as
+on our real square, is a separate requirement.
+
+\leaf{geoocc}{Propagating just the occupied orbitals}
+For independent particles we would prefer to work
+with an $m$ by $N$ matrix $\Phi$ of orthonormal
+occupied orbitals. We write $P=\Phi\Phi^*$, $h$ for
+the Hermitian one-body Hamiltonian and
+$W=\operatorname{diag}(w)$. Acting with $W$ on each
+orbital independently changes their overlaps. Indeed,
+if $\dot\Phi=W\Phi$, then
+\[
+                 \frac{\dd}{\dd\tau}\Phi^*\Phi
+                             =2\Phi^*W\Phi .
+\]
+Only the part of $W\Phi$ perpendicular to the
+occupied space is needed to move that space, so we remove
+the occupied part $PW\Phi$. We can put the resulting
+equation in the familiar form
+\begin{equation}\label{geoks}
+              \ii\dot\Phi=K\Phi,\qquad K=h+\ii[W,P].
+\end{equation}
+The commutator is skew-Hermitian, so $K$ is Hermitian.
+\lean{effective_hermitian} Multiplication by $\Phi$
+and use of $P\Phi=\Phi$ give\lean{geoHorizontal}
+\[
+                -\ii K\Phi=-\ii h\Phi+(1-P)W\Phi .
+\]
+Notice where the extra term appears. In the site basis
+its $ij$ entry in $K$ is $\ii(w_i-w_j)P_{ij}$, and
+the diagonal entries vanish. We have an effective
+Hamiltonian with modified hoppings.
+
+The evolution keeps $\Phi^*\Phi$ constant because the
+two terms in its derivative now cancel. Thus $P$
+remains an orthogonal projector.\lean{geoProjector}
+Differentiating its two factors yields\lean{geoEquation}
+\[
+                         \ii\dot P=[K,P].
+\]
+The formula also tells us how to run a film backwards.
+We take $\overline{\Phi(-\tau)}$ and $\overline{h(-\tau)}$.
+Conjugation changes the sign of the explicit $\ii$
+in $K$, so the new multiplier is $-w(-\tau)$.
+\lean{geoTime} The diagonal of the new projector is
+the old density in reverse time order.\lean{geoReverse}
+
+\leaf{geograph}{The sites that can exchange charge}
+Taking the diagonal of the projector equation gives
+the change in the occupation velocity due to the
+geometric term,\lean{geoCorrection}
+\begin{equation}\label{geographlap}
+         b_i=[[W,P],P]_{ii}
+                     =2\sum_j |P_{ij}|^2(w_i-w_j).
+\end{equation}
+This is a weighted graph Laplacian, where we join sites $i$
+and $j$ whenever the occupied projector has $P_{ij}\ne0$.
+This graph can depend on the preparation even when
+the hopping and all site occupations are fixed.
+
+\fig{geographplot}{Four sites on the same chain.
+Two occupied orbitals are bonding combinations on
+the indicated blue links, and every site has occupation
+$1/2$. The red signs indicate one proposed correction
+to the occupation rates, whose sum vanishes separately
+on each blue pair only in the first preparation.}
+
+\worked{The same four occupations}
+On a four-site chain take the two occupied orbitals
+$(e_1+e_2)/\sqrt2$ and $(e_3+e_4)/\sqrt2$. Determine whether we can
+add $(1,-1,0,0)^t$ to the free occupation velocity,
+and whether this is still possible if we exchange sites 2 and 3 in the preparation.
+
+\answer In the first state $|P_{12}|^2=|P_{34}|^2=1/4$
+and all other off-diagonal entries apart from
+their transposes vanish, so we can take $w=(1,-1,0,0)^t$.
+In the second state the pairs are $13$ and $24$.
+Equation~\eqref{geographlap} would require $b_1+b_3=0$,
+while the requested sum is one.
+
+\topic{The general test}
+We multiply Eq.~\eqref{geographlap} by $w_i$, sum over
+$i$ and interchange the two indices in half the terms.
+This gives\lean{geoForm}
+\[
+                w\cdot b=\sum_{ij}|P_{ij}|^2(w_i-w_j)^2 .
+\]
+The kernel consists of fields constant on each
+connected component of the projector graph.
+\lean{geoNull} Each such field commutes with $P$.
+Consequently two fields giving the same correction
+give exactly the same $K$.\lean{generator_unique}
+
+The range of a real symmetric matrix is the
+orthogonal complement of its kernel. Testing against
+the indicator of each component therefore gives a
+necessary and sufficient condition for a correction
+at this instant,\lean{geoSolvable}
+\[
+               \sum_{i\in C} b_i=0
+               \quad\text{for every component } C.
+\]
+If the graph is connected, conservation of the total
+number suffices.\lean{solvable_connected} In applying
+the test we subtract the free velocity first,
+\[
+                    b_i=\dot\rho_i+\ii[h,P]_{ii}.
+\]
+The free motion itself can exchange charge between
+different components. If we solve for the correction
+throughout an interval, the full occupation velocity
+is $\dot\rho$ there.\lean{geoVelocity} For each site we integrate the difference of the two
+rates from the preparation time to any later time
+in the interval. The two occupations agree at the
+start, so they agree throughout.\lean{geoTracks}
+
+\topic{Why the constant reappeared}
+In the many-body equation a constant multiplier
+changes the norm, while in Eq.~\eqref{geoks} we have
+explicitly taken out the occupied part of the
+correction. For $W=cI$ this removes all of it.
+We can see the relation directly for a determinant.
+For distinct spinless sites Wick's rule in
+Eq.~\eqref{wicktwo} gives
+$S_{ij}=n_i n_j-|P_{ij}|^2$, and $S_{ii}=n_i$.
+Since $\sum_j|P_{ij}|^2=n_i$, Eq.~\eqref{geographlap}
+is just
+\[
+                      b=2(S-nn^t)w .
+\]
+It is the covariance of the occupations which occurs
+in the normalized orbital problem. Imposing
+$n\cdot w=0$ recovers the action of $2S$ on that
+choice of field.
+\leaf{geosphere}{When a site empties}
+There is one interacting system for which we can
+answer the continuation question in considerable
+detail. We follow Canc\`es and Duez \citetext{cancespole}
+and consider two electrons in a singlet on a dimer.
+In the auxiliary determinant the electrons have
+opposite spins and share the same normalized spatial
+orbital $(u_L,u_R)^t$. Let
+\[
+  x+\ii y=2\bar u_Lu_R,\quad z=|u_L|^2-|u_R|^2,\quad
+  (n_L,n_R)=(1+z,1-z).
+\]
+The three real numbers obey $x^2+y^2+z^2=1$.
+The density gives the height $z$ of a point on a
+sphere, while the relative phase of the amplitudes gives
+its longitude. The radius of the circle of latitude
+is $r=\sqrt{1-z^2}$. At a pole the longitude loses
+its meaning because one of the amplitudes vanishes.
+
+\fig{geosphereplot}{A density measurement fixes a
+circle of possible states. Two different longitudes
+on the upper hemisphere meet at the pole. On the
+right we look down on a circle of latitude and
+divide both coordinates by its radius.}
+
+Take hopping $-T$, $T>0$, no real site bias and
+$W=\operatorname{diag}(-w,w)$. The sign choice
+makes a positive $w$ decrease the left occupation.
+The expectation of $W$ in the spatial orbital is
+$-wz$, and thus Eq.~\eqref{geoks} reads
+\[
+     \dot u_L=\ii T u_R+w(z-1)u_L,\qquad
+     \dot u_R=\ii T u_L+w(z+1)u_R .
+\]
+Differentiating the coherence and the occupation
+difference we find
+\begin{equation}\label{geobloch}
+  \dot x=2wzx,\quad
+  \dot y=2Tz+2wzy,\quad
+  \dot z=-2Ty-2wr^2 .
+\end{equation}
+For a prescribed $z$ the last equation gives $w$
+as long as $r>0$, but we still have to find $y$.
+
+\topic{A circle of solutions}
+On an open interval where both occupations are
+positive we set $U=x/r$ and $V=y/r$. In differentiating
+we use $r\dot r=-z\dot z$. In particular
+\[
+       \dot V=\frac{2Tz+2wzy}{r}
+                   +\frac{yz}{r^3}(-2Ty-2wr^2).
+\]
+The two terms containing $w$ cancel, and both equations
+now depend on the prescribed density alone through
+the coefficient $k$,
+\begin{equation}\label{geocircle}
+       \dot U=-kUV,\quad \dot V=k(1-V^2),\qquad
+                         k=\frac{2Tz}{r}.
+\end{equation}
+For $|V|<1$ we can integrate the second equation by
+writing $\dd V/(1-V^2)=\dd\operatorname{arctanh}V$.
+The two constant solutions $V=\pm1$ have to be
+included as well.
+
+We fix a time $s$ inside the interval and a direction
+$(u,v)$ on the unit circle at that time, and put
+\[
+       F(\tau)=\exp\left(\int_s^\tau k(t)\,\dd t\right),
+       \qquad D=(1+v)F^2+1-v .
+\]
+Expressing the hyperbolic functions as exponentials
+gives a formula which includes the constant solutions,
+\begin{equation}\label{geobranch}
+   x=r\,\frac{2u F}{D},\qquad
+   y=r\,\frac{(1+v)F^2-(1-v)}{D},\qquad
+   w=-\frac{\dot z+2Ty}{2r^2}.
+\end{equation}
+The denominator $D$ is positive even at $v=\pm1$.
+At $\tau=s$ it equals two and we recover $(ru,rv)$.
+Differentiation using $\dot F=kF$ verifies
+Eq.~\eqref{geobloch}.\lean{geoBranch} Conversely we
+can undo the transformation of $(U,V)$ by replacing
+$F$ by $1/F$. Applied to any solution this gives a
+constant direction, so the formula gives every
+branch on the interval.\lean{geoClassify}
+
+\leaf{geopoles}{Two departures from the same pole}
+At an endpoint where $r\to0$, we need no estimate on
+the integral in $F$. Both $|x|$ and $|y|$ are bounded
+by $r$, so the limiting state is the same for every
+choice of direction.\lean{pole_limit} In particular
+the incoming state alone cannot tell us which
+direction to choose at a later time.
+
+\worked{An empty right site at time zero}
+Take $z=\cos(2T\tau)$ for $0<2T\tau<\pi$.
+Calculate the fields for the two solutions $V=\pm1$.
+
+\answer We have $r=\sin(2T\tau)$ and $\dot z=-2Tr$,
+and both solutions have $x=0$. With $y=r$ the hopping gives just
+the requested rate and $w=0$. With $y=-r$ the
+hopping gives the opposite rate, and to have the same
+occupations we must take
+\[
+                   w=\frac{2T}{r}.
+\]
+It diverges as $1/\tau$ at the initial time. Yet
+both solutions start continuously at $(0,0,1)$ and
+both transverse velocities have finite limits, since
+the divergent field multiplies a vanishing transverse
+component in the velocity equation.
+
+\fig{geodepart}{The left and right occupations are
+identical for the two experiments, while the transverse
+components $y$ have opposite signs. The free branch
+is blue. For the other branch the field diverges at
+each end of the interval while $rw$ stays constant.}
+
+Suppose more generally that the prescribed height is
+continuous through an isolated pole and differentiable
+on both sides with
+\begin{equation}\label{geospeed}
+                            |\dot z|\le2Tr .
+\end{equation}
+The last equation in Eq.~\eqref{geobloch} gives
+$2|w|r^2\le|\dot z|+2T|y|\le4Tr$, and thus $|w|r\le2T$.
+Substitution gives\lean{geoBounds}
+\[
+               |\dot x|\le4T,\qquad
+               |\dot y|\le6T,\qquad |\dot z|\le2T .
+\]
+We can join any incoming branch to any branch specified
+at a time on the other side, using the pole value at
+the joining time. To estimate a change across the
+pole, we estimate each side separately and add the two
+bounds. The result is a continuous state with each
+component locally Lipschitz.\lean{continueAtPole}
+The differential equations are required away from
+the pole. If we were to demand a bounded field or
+a common derivative at the joining time we would
+be asking a different continuation question.
+
+\leaf{georeal}{The conditions for an interacting singlet}
+In the physical dimer we write $(A,B,C)$ for the
+amplitudes of the left doublon, the covalent singlet
+and the right doublon. The diagonal energies can be
+arbitrary real functions of time. The two couplings
+to the covalent singlet are $-\sqrt2 T$ and there
+is no direct coupling between the doublons. We have
+\[
+              n_L=2|A|^2+|B|^2,\qquad z=|A|^2-|C|^2 .
+\]
+As usual the diagonal terms disappear on taking
+derivatives of probabilities, and we find
+\[
+              |\dot z|\le2\sqrt2 T|B|(|A|+|C|).
+\]
+The simple algebraic identity
+\[
+  1-z^2=2|B|^2(|A|+|C|)^2+(|B|^2-2|A||C|)^2
+\]
+follows by substituting $1=|A|^2+|B|^2+|C|^2$
+before squaring. Dropping the last square gives
+just Eq.~\eqref{geospeed}.\lean{geoSpeed}
+
+We now show that the system cannot stay for some time
+at a pole. There $B=0$ and exactly one of $A,C$
+has modulus one. Hence
+\[
+                       \dot B=\ii\sqrt2 T(A+C)\ne0.
+\]
+At nearby times $B$ is nonzero and both occupations
+are positive, so each pole is isolated.\lean{geoIsolated}
+There can only be finitely many on a compact interval
+of evolution, since an accumulation point would
+itself be a pole by continuity.\lean{geoFinite}
+In each intervening interval the positive square
+root $r=\sqrt{1-z^2}$ is differentiable.
+\lean{geoRadius}
+
+We can now reconstruct the entire density of the
+interacting singlet on a bounded time interval.
+We choose one time in each open interval between poles,
+including the first and last pieces, and specify one
+point of the unit circle there. We use Eq.~\eqref{geobranch}
+on each piece and insert the pole values in between.
+\lean{geoAssemble} Fixing those choices makes the
+state unique and determines the field away from
+the poles.\lean{geoUnique} The resulting geometric
+trajectory reproduces both occupations, with each
+component of the sphere vector $6T$-Lipschitz.
+\lean{geoReconstruct} The reconstruction leaves the
+multiplier at the poles unspecified.
+
+\leaf{geotorussec}{The inverse with a plane-wave cutoff}
+On a lattice we had finitely many normals, while in a
+periodic box a field $W$ has arbitrarily many Fourier
+components. We can invert a succession of finite
+matrices and still have trouble if the smallest
+eigenvalue goes to zero. Let us examine a case where
+one estimate works at every cutoff. For the continuum
+formulation see Canc\`es and collaborators
+\citetext{geotorus}.
+
+On a torus of dimension at most three we define
+\[
+        T_\Psi W=\left(\sum_{j=1}^N W(x_j)\right)\Psi .
+\]
+We use the unweighted $L^2$ norm and allow complex
+test fields. The analogue of Eq.~\eqref{geosupport}
+is $\|T_\Psi W\|_2^2$. We restrict the Fourier
+components of the field, keeping the full product
+in the many-particle space.
+
+Let $\Psi_0$ be a nonzero finite Fourier sum with
+$N\ge1$, and suppose all momentum configurations $p$
+in its support have the same total momentum $P$.
+A determinant of plane waves is one example. We write
+\[
+             g=\min_{p:\widehat\Psi_0(p)\ne0}
+                               |\widehat\Psi_0(p)|^2>0 .
+\]
+Finiteness is important for this particular lower
+bound.\lean{geoPositive} We will find one output
+coefficient for every input coefficient $\widehat W(q)$
+where no destructive interference is possible.
+
+\fig{geotransfer}{Two particles in one dimension at
+total momentum zero. The initial momenta lie on the
+black diagonal, and a transfer of two units to either
+particle puts the result on the blue diagonal. At
+the circled point a transfer to the second particle
+would require the absent initial momentum $(4,-4)$.}
+
+\topic{One Fourier coefficient at a time}
+For nonzero transfer $q$ we choose a coordinate in
+which $q$ is nonzero. Suppose first that this
+component is positive. Among the supported configurations
+we choose one with the largest first-particle momentum
+in that coordinate and add $q$ to the first particle.
+No transfer to a different particle can produce the
+same result since the new first momentum already
+lies beyond the original support. If the component
+is negative we use the minimum instead.
+
+The total momentum of the output is $P+q$, which fixes
+$q$. Hence the selected amplitude is exactly
+$\widehat W(q)\widehat\Psi_0(p)$.\lean{geoWitness}
+For $q=0$ the $N$ contributions add with the same
+sign and give $N\widehat W(0)\widehat\Psi_0(p)$.
+Different transfers give distinct outputs, and summing
+only these squared amplitudes proves\lean{geoGap}
+\begin{equation}\label{geogap}
+                       \|T_{\Psi_0}W\|_2^2\ge g\|W\|_2^2 .
+\end{equation}
+
+The multiplication estimate on the torus gives
+$\|T_{\Psi-\Psi_0}W\|_2\le C\|\Psi-\Psi_0\|_{H^2}\|W\|_2$.
+\lean{geoMultiply} We choose a neighborhood in which
+$C\|\Psi-\Psi_0\|_{H^2}\le\sqrt g/2$. By the triangle
+inequality the lower bound in Eq.~\eqref{geogap}
+persists with $g/4$.\lean{geoStable} Nearby states
+can have infinitely many Fourier components.
+
+\topic{What we can conclude about the field}
+Given $b\in L^2$, we seek $W$ in a closed subspace
+$E$ of fields such that
+\[
+             \av{T_\Psi U,T_\Psi W}=\av{U,b}
+                          \quad\text{for all }U\in E .
+\]
+For $A=T_\Psi|_E$ we have $\|A^*A W\|\ge(g/4)\|W\|$.
+The range of $A^*A$ is closed, since convergence of
+the outputs forces the inputs to be Cauchy, and its
+orthogonal complement is the kernel, which is zero.
+Thus a unique solution exists and\lean{geoInverse}
+\[
+                          \|W\|_2\le(4/g)\|b\|_2 .
+\]
+This holds for the full space and for every finite
+set of plane waves with the same constant.
+
+Let $W_E$ be the solution with a cutoff and $W$ the
+full solution. We subtract the equations and test with
+$U\in E$, and obtain $\av{T_\Psi U,T_\Psi(W-W_E)}=0$.
+The right triangle of Eq.~\eqref{geopyth} has
+reappeared. For any $V\in E$,\lean{geoBest}
+\[
+       \|T_\Psi(W-V)\|^2=\|T_\Psi(W-W_E)\|^2
+                               +\|T_\Psi(W_E-V)\|^2 .
+\]
+We can approximate $W$ in $L^2$ by finite Fourier
+sums $V$. Boundedness of $T_\Psi$ makes the left
+side small, and the lower bound then forces $W_E$
+to converge to $W$ in $L^2$ as the cutoffs exhaust
+the modes.\lean{plane_wave_limit}
+
+Here we have kept $\Psi$ and $b$ fixed, while a continuum
+evolution would also require control of the state
+as it moves. Even on the square, knowing the
+instantaneous inverse told us very little about
+how long we could propagate.
+
+In the next chapter we return to a real voltage.
+We will use a weak oscillating field to look for
+an excitation whose energy we already know from an
+ensemble calculation. The first difficulty will be
+to make the density respond at all at that frequency.

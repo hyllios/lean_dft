@@ -1,0 +1,24 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\name in {2.01/chain,6.65/{occupied matrix},11.15/{propagator}}{
+    \node at (\x,5.08) {\name};}
+  \draw[level] (.46,2.77)--(3.64,2.77);
+  \foreach \x/\v in {.46/1,1.52/2,2.58/3,3.64/4}{
+    \fill[odd] (\x,2.77) circle(4.2pt);
+    \node[below] at (\x,2.51) {$\v$};}
+  \draw[guide] (.99,1.54)--(.99,4.07);
+  \draw[level] (5.49,2.77)--(7.7,2.77);
+  \fill[odd] (7.7,2.77) circle(4.2pt);
+  \node[below] at (7.7,2.51) {$w$};
+  \foreach \x in {.46,5.49,9.85}{
+    \fill[even] (\x,2.77) circle(4.3pt);}
+  \foreach \y/\e in {1.19/{-\Omega},2.77/0,4.35/{\Omega}}{
+    \draw[level] (9.85,2.77)--(11.57,\y);
+    \fill[odd] (11.57,\y) circle(4.2pt) node[right=5pt] {$\e$};}
+  \fill[even] (9.85,2.77) circle(4.3pt);
+  \node[even] at (2.03,.54) {first site};
+  \node[odd] at (6.65,.54) {one partner};
+  \node[odd] at (11.12,.54) {three levels};
+\end{plate}
+\end{document}

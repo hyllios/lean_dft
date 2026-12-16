@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \y/\k in {4.36/1,1.25/2}{
+    \node at (.57,\y) {$b_\k$};
+    \foreach \i/\x in {1/1.65,2/3.45,3/5.25}
+      \node[circle,draw=odd,fill=odd!5,minimum size=8.3mm] (s\k\i) at (\x,\y) {$\i$};
+    \draw[level] (s\k1)--(s\k2) (s\k2)--(s\k3);
+    \draw[axis] (5.9,\y)--(7.57,\y) node[midway,above] {$N_i$};
+    \node at (8.65,\y) {$\rho_i[b_\k]$};
+  }
+  \foreach \i/\x in {1/1.65,2/3.45,3/5.25}{
+    \draw[even,->] (\x,3.14)--(\x,3.8);
+    \draw[even,->] (\x,2.47)--(\x,1.8);
+    \node[even] at (\x,2.8) {$v_\i(\tau)$};}
+  \node[circle,draw=odd] (add) at (10.69,2.8) {$+$};
+  \draw[axis] (9.52,4.32)--(add);
+  \draw[axis] (9.52,1.27)--(add);
+  \draw[axis] (add)--(12.04,2.8) node[right] {$n_i$};
+\end{plate}
+\end{document}

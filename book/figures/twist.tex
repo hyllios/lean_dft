@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.95,.74)},x=4.82cm,y=3.68cm]
+    \draw[axis] (-.012,0) -- (2.22,0) node[above,number] {$\Phi/\pi$};
+    \draw[axis] (0,-.015) -- (0,1.22) node[right,number] {$E/t$};
+    \foreach \y/\n in {.15157/{-2\sqrt2},.48/{-5/2},.98/{-2}}
+      \draw[tick] (.012,\y) -- (-.012,\y) node[left,number] {$\n$};
+    \foreach \x/\n in {0/{-1},.5/{-1/2},1/0,1.5/{1/2},2/1}
+      \draw[tick] (\x,.014) -- (\x,-.014) node[below,number] {$\n$};
+    \draw[guide] (1,0) -- (1,.98);
+    \draw[guide] (0,.15157) -- (2,.15157);
+    \draw[lower] plot[domain=0:2,samples=121] (\x,{2.98-2*sqrt(2)*cos(45*(\x-1))});
+    \draw[upper,dash pattern=on 5pt off 2pt] plot[domain=0:1,samples=61] (\x,{2.98-2*sqrt(2)*cos(45*\x)});
+    \draw[upper,dash pattern=on 5pt off 2pt] plot[domain=1:2,samples=61] (\x,{2.98-2*sqrt(2)*cos(45*(\x-2))});
+    \node[odd] at (.51,.83) {Hard-core bosons};
+    \node[even] at (1.45,.71) {Fermions};
+    \fill[even] (1,.98) circle (1.6pt);
+    \fill[odd] (1,.15157) circle (1.6pt);
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \tikzset{site/.style={draw=axisink,line width=.6pt,circle,minimum size=7.6mm,
+                         fill=white,inner sep=0pt}}
+  \begin{scope}[shift={(2.55,2.85)}]
+    \foreach \a/\n in {90/4,210/2,330/3}{
+      \draw[level] (0,0) -- (\a:1.9);
+      \node[site] at (\a:1.9) {$\n$};
+    }
+    \node[site] at (0,0) {$1$};
+    \node at (0,-2.48) {Three arms};
+  \end{scope}
+  \begin{scope}[shift={(9.05,3)}]
+    \foreach \a/\s in {180/23,120/13,60/34,0/14,-60/24,-120/12}
+      \node[site] (p\s) at ({2.85*cos(\a)},{2.18*sin(\a)}) {$\s$};
+    \foreach \a/\b in {23/13,34/14,14/24,24/12,12/23,13/34}
+      \draw[level,->] (p\a) -- (p\b);
+    \foreach \a/\b/\side in {13/34/below,24/12/above,12/23/above right}
+      \path (p\a) -- node[midway,\side,even] {$-$} (p\b);
+    \foreach \a/\b/\side in {23/13/below right,34/14/below left,14/24/above left}
+      \path (p\a) -- node[midway,\side,odd] {$+$} (p\b);
+    \node at (0,-2.63) {One exchange};
+  \end{scope}
+\end{plate}
+\end{document}

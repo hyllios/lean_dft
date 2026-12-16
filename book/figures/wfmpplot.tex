@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.98,4.73)},x=.62cm,y=1cm]
+    \draw[axis] (-.15,0)--(8.7,0) node[below] {$U/t$};
+    \draw[axis] (0,-4.33)--(0,.57) node[right] {$\Delta E/t$};
+    \foreach \v in {-4,-3,-2,-1}{\draw[tick] (0,\v)--(-.12,\v) node[left] {$\v$};}
+    \foreach \v in {2,4,6,8}{\draw[tick] (\v,0)--(\v,.08) node[above] {$\v$};}
+    \draw[lower] plot coordinates {\wfCorr};
+    \draw[upper] plot coordinates {\wfSecond};
+    \node[odd] at (6.6,-1.23) {exact};
+    \node[even] at (4.65,-2.61) {MP2};
+  \end{scope}
+  \begin{scope}[shift={(7.78,4.73)},x=9.57cm,y=4cm]
+    \draw[axis] (-.013,0)--(.554,0) node[below] {$t/U$};
+    \draw[axis] (0,-1.09)--(0,.142) node[right] {$\Delta E/U$};
+    \foreach \v in {-1,-.5}{\draw[tick] (0,\v)--(-.008,\v) node[left] {$\v$};}
+    \foreach \v in {.2,.3,.4,.5}{\draw[tick] (\v,0)--(\v,.02) node[above] {$\v$};}
+    \draw[lower] plot coordinates {\wfFinite};
+    \node[odd] at (.29,-.105) {exact};
+    \node[even] at (.23,-.508) {MP2};
+    \clip (-.01,-1.04) rectangle (.515,.02);
+    \draw[upper] plot coordinates {\wfPole};
+  \end{scope}
+\end{plate}
+\end{document}

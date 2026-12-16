@@ -1,0 +1,24 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(6.59,2.75)},x=5.1cm,y=5.25cm]
+    \draw[axis] (-1.16,0)--(1.15,0) node[above] {$\Phi/\pi$};
+    \draw[axis] (0,-.46)--(0,.465) node[right] {$J/t$};
+    \draw[guide] (-1,.35355)--(0,.35355) node[right] {$J_*/t$}
+       (1,-.35355)--(0,-.35355) node[left] {$-J_*/t$};
+    \foreach \s in {-1,1}{
+      \draw[upper] (\s,-.35355)--(\s,.35355);
+      \fill[even] (\s,-.35355) circle (1.7pt);
+      \fill[even] (\s,.35355) circle (1.7pt);
+    }
+    \draw[lower] plot[domain=-1:1,samples=101] (\x,{-.5*sin(45*\x)});
+    \draw[tick] (-1.05,-.25)--(1.05,-.25);
+    \node[below right] at (-1,-.25) {$-1/4$};
+    \draw[guide] (.66667,-.25)--(.66667,0) node[above] {$2/3$};
+    \foreach \x in {-1,.66667,1} \filldraw[fill=white,draw=axisink,line width=.9pt] (\x,-.25) circle (2pt);
+    \node[above left] at (-1,0) {$-1$};
+    \node[above left] at (1,0) {$1$};
+    \node[below left] at (0,0) {$0$};
+  \end{scope}
+\end{plate}
+\end{document}

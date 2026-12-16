@@ -1,0 +1,1111 @@
+\parttitle{23}{Time-dependent DFT}{Prescribing the motion of the charge}
+Consider a single electron on two sites. A colleague
+would like the occupation of the left site to follow
+\begin{equation}\label{tdrequest}
+                n_L(\tau)=\frac12+\frac14\sin(\omega\tau).
+\end{equation}
+The right site takes the remaining charge, and the
+occupations never come close to zero or one. We could
+prepare any of these densities separately in the ground
+state of a suitable static potential.
+
+We have control of the voltage between the two sites
+and can change it as rapidly as we wish, while the hopping
+matrix element is fixed at $-T$, with $T>0$. We want to know whether we can
+produce the movie specified by Eq.~\eqref{tdrequest}.
+
+Let us try making $\omega$ very large. An electron that has
+just arrived on the left has to go back almost
+immediately. A large voltage can change the relative
+phase rapidly, but there is only one bond through
+which the charge can return. We will see that any
+$\omega>4T$ is impossible. There is also a difficulty
+at arbitrarily small nonzero frequency if our colleague
+has already prepared the initial wave function.
+
+These are two of the issues that arise in
+time-dependent density functional theory (TDDFT).
+Runge and Gross \citetext{rg} asked whether a density
+history determines the time-dependent potential for a
+specified initial state. A separate question is which
+histories any potential can produce, and Baer \citetext{baertd}
+and Li and Ullrich \citetext{liullrich} discussed the
+restrictions that appear on a lattice. We will begin
+by determining what the hopping permits in one instant.
+
+\leaf{tdphase}{What the initial density leaves out}
+We write the two amplitudes as $u_L,u_R$. The
+Schr\"odinger equation is
+\begin{equation}\label{tdtwo}
+ \ii\dot u_L=v_L u_L-T u_R,\qquad
+ \ii\dot u_R=v_R u_R-T u_L .
+\end{equation}
+The occupations are $n_L=|u_L|^2$ and $n_R=|u_R|^2$.
+\lean{tdens_dimer} Differentiating the first one,
+\[
+ \dot n_L=2\operatorname{Re}
+       [\bar u_L(-\ii v_Lu_L+\ii T u_R)]
+             =-2T\operatorname{Im}(\bar u_Lu_R).
+\]
+The term proportional to the real potential is purely
+imaginary. If we keep the state fixed and change the
+voltage at that instant we therefore have no effect on the
+current at that instant.
+
+It is convenient to split the complex coherence on
+the bond into two real numbers,
+\begin{equation}\label{tdcomplex}
+             \bar u_Lu_R=b-\ii f,\qquad
+             \dot n_L=2Tf,\qquad \dot n_R=-2Tf .
+\end{equation}
+We use $f>0$ for flow into the left site.\lean{tcur_dimer}
+The real part $b$ is the bond order, and the kinetic energy
+is $-2Tb$. The squared length of the complex number
+gives\lean{bond_sq_add_flow_sq}
+\[
+                      b^2+f^2=n_L n_R .
+\]
+Thus at given occupations the possible pairs $(b,f)$
+lie on a circle. Measuring the rate tells us the
+height on that circle, but in general we still have two
+choices for the horizontal coordinate.
+
+\fig{tdcircle}{At equal occupations the circle has
+radius $1/2$. For flow $f=1/4$ two states carry the
+same current but have opposite kinetic energies.
+On the right the same states are marked in a plot of
+current versus relative phase $\theta=\arg u_L-\arg u_R$.}
+
+\topic{The first obstruction}
+Dropping $b^2$ gives the speed limit
+\begin{equation}\label{tdspeed}
+                  \dot n_L^2\le4T^2n_L n_R .
+\end{equation}
+This holds in every state.\lean{tdSpeed}
+At equal occupations the maximum speed is $T$, while
+at an empty site the speed has to be zero. The
+hopping fixes the scale in both statements.
+
+At time zero our colleague asks for
+$\dot n_L(0)=\omega/4$, so already at this one instant
+we require $|\omega|\le4T$. We can also check
+Eq.~\eqref{tdspeed} for the whole requested movie,
+\[
+       \frac{\omega^2}{16}\cos^2(\omega\tau)
+       \le T^2\left(1-\frac14\sin^2(\omega\tau)\right).
+\]
+At $|\omega|=4T$ the right side exceeds the left by
+$(3T^2/4)\sin^2(\omega\tau)$, and for smaller frequencies
+the inequality is strict everywhere.
+
+\worked{Preparing the first frame}
+Let $\omega=2T$. Determine whether we can start with the bonding state
+$(1,1)^t/\sqrt2$ and, if we can choose a different state,
+which relative phases work at time zero.
+\answer The bonding state has the correct density but
+zero current, while our target requires $\dot n_L(0)=T/2$.
+We choose $u_L=1/\sqrt2$ and
+$u_R=\ee^{-\ii\theta}/\sqrt2$, so that
+$\dot n_L=T\sin\theta$. Either $\theta=\pi/6$ or
+$\theta=5\pi/6$ works, giving $b=\sqrt3/4$ and
+$b=-\sqrt3/4$, respectively. We will need this
+choice when we calculate the voltage.
+
+\leaf{tdvoltage}{How the voltage enters one derivative later}
+We differentiate the complex coherence using
+Eq.~\eqref{tdtwo}. With $\Delta v=v_L-v_R$ we find
+\[
+        \frac{\dd}{\dd\tau}(\bar u_Lu_R)
+        =\ii\Delta v\,\bar u_Lu_R+\ii T(n_L-n_R).
+\]
+Equating the real and imaginary parts gives
+\[
+        \dot b=\Delta v f,\qquad
+        \dot f=T(n_R-n_L)-\Delta v b .
+\]
+The hopping alone contributes $2T^2(n_R-n_L)$ to the
+left acceleration,\lean{qsrc_dimer} while the potential
+contributes a term proportional to the real coherence.
+On the two sites the matrix multiplying the potentials
+with an overall minus sign is\lean{kfb_dimer}
+\[
+               L=2Tb\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Putting both pieces together gives our first
+\emph{force-balance equation},\lean{ddens_dimer}
+\begin{equation}\label{tdforce}
+            \ddot n_L=2T^2(n_R-n_L)-2Tb\,\Delta v .
+\end{equation}
+A bias that resists the transfer in a state with
+$b>0$ helps it along in a state with $b<0$.
+
+\topic{Eliminating the state}
+We square Eq.~\eqref{tdforce} after moving the hopping
+term to the left. From Eq.~\eqref{tdcomplex} we can
+replace $4T^2b^2$ by $4T^2n_L n_R-\dot n_L^2$.
+The result is\lean{dimer_td_potential}
+\begin{equation}\label{tdinv2}
+  (\Delta v)^2(4T^2 n_L n_R-\dot n_L^2)
+           =[\ddot n_L+2T^2(n_L-n_R)]^2 .
+\end{equation}
+Squaring has lost the sign, and to recover it we use
+Eq.~\eqref{tdforce} itself. At $b\ne0$ we have
+\begin{equation}\label{tdinv}
+         \Delta v=\frac{2T^2(n_R-n_L)-\ddot n_L}{2Tb}.
+\end{equation}
+This is also what the general matrix inverse below
+gives for two sites.\lean{vfb_dimer}
+As long as the inequality in Eq.~\eqref{tdspeed}
+is strict, $b$ cannot change sign continuously, so
+the initial state selects the sign for the whole
+interval.
+
+\worked{A voltage we can calculate in our head}
+Use $\omega=2T$ in Eq.~\eqref{tdrequest} and either
+of the two states prepared above. Calculate the bias that is needed.
+\answer The acceleration is $-T^2\sin(2T\tau)$, and
+the hopping term $2T^2(n_R-n_L)$ is exactly the same.
+Thus $\Delta v=0$ on both branches, and their bond orders
+remain constant by the equation for $\dot b$.
+As a check, the free dimer has a level spacing $2T$,
+which is the frequency we requested.
+
+\topic{Increasing the frequency}
+For the general sinusoid, the numerator in
+Eq.~\eqref{tdinv} is
+$(\omega^2/4-T^2)\sin(\omega\tau)$.
+On the branch with $b>0$ the required bias is
+\begin{equation}\label{tdsinebias}
+ \Delta v=
+ \frac{(\omega^2/4-T^2)\sin(\omega\tau)}
+ {\sqrt{T^2(1-\tfrac14\sin^2(\omega\tau))
+             -(\omega^2/16)\cos^2(\omega\tau)}} .
+\end{equation}
+Choosing the other initial phase reverses the bias.
+This difference illustrates the initial-state dependence
+of the inverse, since the same density and the same initial
+rate do not fix the initial kinetic energy.
+
+\fig{tdwave}{The requested motion and the corresponding
+voltage for positive bond order. Time is measured by
+the phase of the drive, so one period has the same
+width for each frequency. The numbers labeling the voltage
+curves are $\omega/T$. The free oscillation at
+$\omega=2T$ needs no bias, while close to the speed limit
+the voltage varies rapidly near equal occupation.}
+
+For $|\omega|<4T$ we can check the solution directly.
+We use the known $n_L,n_R,f$ and the chosen sign of
+$b=\pm\sqrt{n_Ln_R-f^2}$. Differentiating $b^2+f^2=n_Ln_R$
+and using the equation for $\dot f$ gives
+$\dot b=\Delta v f$. We have recovered all entries of
+the one-particle density matrix and their equations
+of motion. Equivalently we can integrate the
+Schr\"odinger equation with the specified initial
+state and Eq.~\eqref{tdsinebias}, and uniqueness of the
+linear equation for the density matrix gives these
+same entries. At equality, however, the denominator can vanish
+and we need a different argument.
+
+\leaf{tdrabi}{A singular solution that is still physical}
+We call a dimer state \emph{regular} when the force
+equation determines the potential difference. For
+$T\ne0$ this is equivalent to strict inequality in the
+speed limit.\lean{speed_limit_eq_iff} Every nonzero
+real eigenvector of a finite static dimer with this
+hopping is regular, since an eigenvector with one amplitude
+zero would have the other zero by the equation on
+the empty site.\lean{dimer_eigen_mem_omega}
+
+We start instead with a particle entirely on the left
+and let it hop freely. Direct substitution in
+Eq.~\eqref{tdtwo} gives the Rabi oscillation
+\begin{equation}\label{tdrabisol}
+              u_L=\cos(T\tau),\qquad u_R=\ii\sin(T\tau).
+\end{equation}
+Both site potentials are zero.\lean{rabi_hasDerivAt}
+The occupation on the left is $\cos^2(T\tau)$, which
+runs all the way from one to zero and back.
+\lean{tdens_rabi} The real coherence vanishes at every
+time, so the trajectory lies on the speed limit throughout
+its motion.\lean{rabi_not_mem_omega}
+
+The two sides of Eq.~\eqref{tdinv2} now vanish. We
+have an exact solution of the direct problem, while
+the instantaneous inverse in Eq.~\eqref{tdinv} reads
+$0/0$. It would be premature to conclude that an
+arbitrary potential gives this same movie. For example
+$\dot b=\Delta v f$ still has to hold, and wherever $f$
+is nonzero, keeping $b$ identically zero forces
+$\Delta v=0$.
+
+\fig{tdrabiwalk}{The Rabi orbit in the plane of
+occupation and rate. At the two turning points the
+rate vanishes, while at balance the entire coherence is
+available for current. A slower motion of smaller
+amplitude, shown in blue, stays inside the same
+boundary.}
+
+\worked{A particle at rest on the left}
+Determine whether a finite voltage can hold $n_L=1$, $n_R=0$ for a
+time interval. Note that the rate vanishes and satisfies the
+speed limit.
+\answer At the occupied endpoint $b=0$ and the internal
+acceleration is $-2T^2$. No choice of $\Delta v$ changes
+this number in Eq.~\eqref{tdforce}. The Rabi trajectory
+has just this curvature at zero time, while a constant
+occupation would require zero curvature.
+\leaf{tdcut}{How fast charge can enter a region}
+Take an arbitrary finite configuration basis, which can
+describe a single particle, several fermions, or
+another finite occupation model. The occupation of
+site $i$ in configuration $c$ is $n_i(c)$, and
+$N_i$ denotes the diagonal matrix with these entries.
+From here on $\rho_i$ denotes the measured density
+$\av{N_i}$. We work with a real symmetric internal
+Hamiltonian $H_0$ and real scalar potentials,
+\begin{equation}\label{tdH}
+      H(\tau)=H_0+\sum_i v_i(\tau)N_i .
+\end{equation}
+This includes a fixed interaction. Since all the
+$N_i$ commute, differentiating gives
+\begin{equation}\label{tdcur}
+        \dot\rho_i=j_i,\qquad
+        j_i=\ii\av{[H_0,N_i]} .
+\end{equation}
+This is the continuity equation.\lean{tdens_hasDerivAt}
+Here $j_i$ is the total current \emph{into} site $i$.
+The current on a specified bond is a different
+quantity, and a circulating current on a ring can give
+$j_i=0$ on every site.
+
+\topic{A little book-keeping in configuration space}
+Let $S$ be a set of sites and write
+\[
+      d_c=\sum_{i\in S}n_i(c),\qquad p_c=|\psi_c|^2 .
+\]
+Our question concerns the rate of change of
+$\sum_{i\in S}\rho_i$. Expanding the commutator in
+Eq.~\eqref{tdcur} gives a sum with matrix elements
+$(H_0)_{cc'}(d_{c'}-d_c)$. We pair each term with the
+one having $c$ and $c'$ interchanged, so that the real parts
+of $\bar\psi_c\psi_{c'}$ cancel and the imaginary
+parts add. Keeping both orientations in the sum gives
+\begin{equation}\label{tdregional}
+  \sum_{i\in S}j_i=\sum_{c,c'}(d_c-d_{c'})(H_0)_{cc'}
+                         \operatorname{Im}(\bar\psi_c\psi_{c'}).
+\end{equation}
+Every transition preserving the count in $S$ has
+disappeared.\lean{regional_flow} In particular a
+particle can hop among the sites of $S$ as often as
+it likes without contributing to the change in
+their total population.
+
+The imaginary part of a complex number is bounded
+in magnitude by its modulus, which here gives
+$\sqrt{p_cp_{c'}}$.\lean{phase_bound} The triangle
+inequality therefore yields
+\begin{equation}\label{tdmanycut}
+ \left|\sum_{i\in S}j_i\right|\le
+       \sum_{c,c'}|d_c-d_{c'}|\,|(H_0)_{cc'}|\sqrt{p_cp_{c'}} .
+\end{equation}
+This form keeps track even of transitions that carry
+more than one particle at a time.\lean{regional_speed}
+For example, the pair hop in Chapter~21 changes the
+electronic count on one side of a cut by two. The
+right side requires configuration probabilities, which
+for many particles are generally unknown if
+we have only the site densities.
+
+\topic{A bound we can check from a one-electron movie}
+With one particle the configurations are the sites
+themselves, $p_i=\rho_i$, and $d_i$ is one inside $S$
+and zero outside. The two orientations of a crossing
+bond now contribute the same amount to the bound.
+\lean{site_speed}
+Writing $T_{ij}=-(H_0)_{ij}$ for $i\ne j$ and using
+the continuity equation we obtain\lean{site_rate}
+\begin{equation}\label{tdonespeed}
+ \boxed{\displaystyle
+   \left|\frac{\dd}{\dd\tau}\sum_{i\in S}\rho_i\right|
+    \le 2\sum_{i\in S,\,j\notin S}|T_{ij}|\sqrt{\rho_i\rho_j}.}
+\end{equation}
+We can test any proposed one-electron density history
+against this inequality without knowing the potential.
+With a single bond we recover Eq.~\eqref{tdspeed}.
+
+\fig{tdbridge}{The central weak link is the only way
+of changing the total occupation of the two sites on
+the left, while the two internal bonds permit considerably
+faster changes of the individual site occupations.
+The numbers above the bonds are hopping magnitudes.}
+
+\worked{Every individual site passes}
+Take the open chain of four sites in Fig.~\ref{tdbridge}
+with hoppings $1,1/10,1$. At an instant when each
+occupation is $1/4$ prescribe the rates
+$(1,1,-1,-1)/10$. Determine whether the movie is possible.
+\answer Each end site can change at a rate up to $1/2$
+by the single-site test, and the two interior sites have
+an even larger bound, $11/20$, so every individual rate
+passes. However, the left half would have to gain charge
+at a rate $1/5$, while its only connection to the right half
+can carry at most $2(1/10)\sqrt{(1/4)(1/4)}=1/20$.
+We are asking for four times the available current.
+
+\leaf{tdempty}{Sufficiency of the cuts on a tree}
+Removing a bond of a tree disconnects it, so the total
+rate on one of the resulting pieces fixes
+the current through that bond. With one particle of
+strictly positive density the cut bound on this piece
+is exactly the condition allowing a relative phase
+on the bond,
+\[
+   \sin(\theta_i-\theta_j)=
+        \frac{J_{j\to i}}{2T_{ij}\sqrt{\rho_i\rho_j}},
+        \qquad u_i=\sqrt{\rho_i}\,\ee^{\ii\theta_i}.
+\]
+At a single instant we can start at any root, assign
+its phase and choose each child's phase successively,
+since no cycle forces us to return to a site that already
+has a phase. This is Eq.~\eqref{phasecurrent} followed
+by the \hyperlink{lean.tree_gauge}{tree construction}
+of Chapter~15. We assign the angle given by the inverse
+sine in one direction and its negative in the other.
+The phases that remove these angles by a gauge change
+give the required differences, with sign chosen
+according to the direction of the current. This describes the freedom to prepare a
+state at one instant. However, a specified initial state has
+already used that freedom, and a history also has to
+satisfy the equation for the evolution of the phases.
+
+\topic{The equation we lose at an empty site}
+Take a site $i$ with zero occupation throughout an
+open time interval. Both real and imaginary parts
+of its amplitude vanish there, and so do their derivatives.
+The row of the Schr\"odinger equation for this site
+requires
+\begin{equation}\label{tdcancel}
+                    \sum_{j\ne i}T_{ij}u_j=0 .
+\end{equation}
+The local potential has been multiplied by zero.
+\lean{empty_balance} The speed bound at this site
+merely gives $0\le0$, while the complex equation gives
+much more.
+
+On a unit-hopping dimer an empty site has just one
+neighbor, and Eq.~\eqref{tdcancel} forces this neighbor
+to be empty too.\lean{empty_dimer} This recovers the
+impossibility of holding a normalized particle on a
+single atom. It is the smallest tree on which every
+cut bound can hold for a whole history while the
+history remains impossible.
+
+\topic{Two ways into the same empty site}
+Take the chain $1,2,3$ with equal unit hoppings.
+If site~2 stays empty the condition is
+\begin{equation}\label{tdthree}
+                      u_1+u_3=0 .
+\end{equation}
+The two end occupations must coincide and their
+amplitudes must be opposite.\lean{empty_middle}
+Consider the constant requested density
+$(3/4,0,1/4)$. Every regional rate is zero and every
+cut bound holds, but \emph{no choice of initial
+phases} makes it possible.
+
+\fig{tdnode}{The density of the middle site initially
+vanishes in both preparations. With opposite end
+amplitudes the two contributions cancel, while with equal
+phases they add. The initial density and all its first
+derivatives agree in the two cases.}
+
+Now we try $(1/2,0,1/2)$. The vector $(1,0,-1)^t/\sqrt2$
+is a zero-energy eigenvector at zero potential, so the
+constant movie works. Starting with $(1,0,1)^t/\sqrt2$
+gives the same occupations and the same zero initial
+currents. However, the middle row requires
+$\dot u_2(0)=\ii\sqrt2$, and its occupation starts as
+$2\tau^2+o(\tau^2)$. A scalar field cannot suppress
+this initial change. The relative phase of two sites
+with no direct bond has decided the answer.
+
+\leaf{tdaccel}{Force balance on an arbitrary graph}
+Let us derive the equation that plays the role of
+Eq.~\eqref{tdforce} for the general Hamiltonian
+\eqref{tdH}. The notation used in the proofs separates
+the real and imaginary parts, $\psi=x+\ii y$. For any
+real matrix $M$ we put
+\[
+       Q(M)=x^t Mx+y^t My,\qquad
+       W(M)=y^t Mx-x^t My .
+\]
+The real Schr\"odinger equations are $\dot x=Hy$ and
+$\dot y=-Hx$. Differentiating $Q$ by the product rule
+and collecting the terms gives\lean{Qf_hasDerivAt}
+\[
+                   \frac{\dd Q(M)}{\dd\tau}=W(HM-MH).
+\]
+For $W$ the same multiplication gives
+\[
+                   \frac{\dd W(M)}{\dd\tau}=Q(MH-HM).
+\]
+Here $M$ is fixed in time.\lean{Wf_hasDerivAt}
+Since $W(M^t)=-W(M)$, the first identity gives
+$j_i=2W(H_0N_i)$. A second application, this time
+of the identity for $W$, gives
+\begin{align}
+ \ddot\rho_i&=q_i-\sum_j L_{ij}v_j,\label{tdgeneral}\\
+ q_i&=2Q(H_0N_iH_0-H_0^2N_i),\nonumber\\
+ L_{ij}&=-2Q(H_0N_iN_j-N_jH_0N_i).\nonumber
+\end{align}
+This is the force equation in the convention of the
+Lean declaration \texttt{kfb}.\lean{tcur_hasDerivAt}
+Notice that we differentiated a current with no
+explicit potential in it, so there is no time derivative
+of the potential in Eq.~\eqref{tdgeneral}.
+
+\topic{A sign worth checking}
+In Chapter~22 we called the matrix multiplying the
+applied potential in the acceleration $K$, while here we
+have put a minus sign in front of $L$. For a real
+state $x$ the two quadratic forms satisfy
+\begin{equation}\label{tdsign}
+                   w^tL(x,0)w=-w^t K(x)w .
+\end{equation}
+This can also be checked by expanding the two terms
+of $L$ in the configuration basis.\lean{kfb_quad_real}
+For a complex state the definition of $Q$ separates
+the two contributions, $L(x,y)=L(x,0)+L(y,0)$.
+\lean{kfb_split}
+In a real ground state $L$ is positive semidefinite.
+One check is the bonding dimer, where $b=1/2$, so that raising
+the left potential gives a negative contribution
+to the left acceleration. A general time-dependent
+state need not have this sign property.
+
+\topic{The one-electron graph}
+Take a particle on a graph with hoppings $-T_{ij}$
+and write $b_{ij}=\operatorname{Re}(\bar u_i u_j)$. In
+this basis $N_iN_j=0$ for $i\ne j$, and the second
+term of $L_{ij}$ only samples the $ji$ matrix element.
+The result is
+\begin{equation}\label{tdlaplacian}
+          (Lv)_i=\sum_{j\ne i}2T_{ij}b_{ij}(v_i-v_j).
+\end{equation}
+We recognize a graph Laplacian with time-dependent
+weights, which can be positive, negative or zero. In
+particular, knowing that the original graph is
+connected tells us little about the graph that enters
+the inverse. At the empty middle site of
+Eq.~\eqref{tdthree} both weights are zero, irrespective
+of the phases at the two ends.
+\leaf{tdgauge}{A constant that can depend on time}
+We assume that every configuration in our problem
+has exactly $N$ particles. In operator form this
+means\lean{sum_Nmat}
+\[
+                         \sum_iN_i=N I .
+\]
+Adding $c(\tau)$ to every potential changes the
+Hamiltonian by $Nc(\tau)I$, which multiplies a solution
+by the common phase
+$\exp[-\ii N\int_{\tau_0}^{\tau} c(s)\,\dd s]$.
+No density experiment can see this change. We fix
+the gauge by requiring $\sum_i v_i(\tau)=0$ at every
+time.
+
+We now check how the force equation expresses this freedom.
+Let $\mathbf 1$ denote the vector with all entries
+one. Summing over the last index of $L_{ij}$ in
+Eq.~\eqref{tdgeneral} gives $L\mathbf 1=0$.
+\lean{kfb_sum_right} Summing instead over the first index makes the two
+terms identical, so the column sums vanish too.
+\lean{kfb_sum_left} Finally the two terms in the
+internal force cancel on summation, so
+$\sum_i q_i=0$.\lean{qsrc_sum} These last two identities
+guarantee conservation of the total acceleration.
+In particular, any proposed acceleration $s$ must
+satisfy $\sum_i s_i=0$.
+
+\topic{A convenient way to remove one zero eigenvalue}
+We want to solve $Lv=q-s$, and add the matrix
+$\mathbf 1\mathbf 1^t$ to $L$. This matrix has a
+one in every entry. It annihilates all vectors of
+zero sum and acts on the constant direction by
+multiplication by the number of sites. We put
+\begin{equation}\label{tdreg}
+       D(\psi)=\det(L(\psi)+\mathbf 1\mathbf 1^t),\qquad
+       \Omega=\{\psi:D(\psi)\ne0\}.
+\end{equation}
+For a state in $\Omega$ we define
+\begin{equation}\label{tdsolution}
+           v[\psi,s]=(L(\psi)+\mathbf 1\mathbf 1^t)^{-1}
+                                      (q(\psi)-s).
+\end{equation}
+Adding the rows of the equation gives the number of
+sites times $\sum_i v_i$ equal to zero, so our solution
+is in the chosen gauge. The added matrix
+now contributes zero, and we have therefore solved the original
+force equation as well.\lean{vfb_spec}
+Conversely any solution of the original equation in
+this gauge solves the enlarged one, and invertibility
+proves uniqueness.\lean{vfb_unique}
+
+\worked{The dimer determinant}
+Calculate $D$ using the two by two matrix following
+Eq.~\eqref{tdtwo}, and identify the part of the spectrum that is
+moved by the added matrix.
+\answer The constant direction $(1,1)^t$ has eigenvalue
+zero and the opposite direction $(1,-1)^t$ has
+eigenvalue $4Tb$. Adding the matrix of ones changes
+the former to 2 and leaves the latter untouched.
+Hence $D=8Tb$, and the set $\Omega$ agrees with the
+regular states we identified using the speed limit.
+
+\leaf{tdode}{From an instantaneous solution to a density history}
+We have so far obtained the potential if somebody
+supplies us with the instantaneous state. However, the
+state itself depends on the potential we want to
+calculate, and we need a way to get started.
+
+Let $n(\tau)$ denote the \emph{requested} density,
+while we continue to write $\rho(\tau)$ for the density of
+the state we actually propagate. We are given a
+normalized initial state $\psi_0$ at $\tau_0$ and a
+twice continuously differentiable $n$ of constant
+total particle number. We check three conditions,
+\begin{equation}\label{tdinitial}
+  \rho[\psi_0]=n(\tau_0),\qquad
+  j[\psi_0]=\dot n(\tau_0),\qquad
+  \psi_0\in\Omega .
+\end{equation}
+The first two are necessary by the definition of the
+density and the continuity equation. The third is a
+sufficient regularity assumption for the construction
+that follows, and we have already seen an exact Rabi
+trajectory for which it fails.
+
+\topic{An equation with a known right-hand side}
+We use $s=\ddot n(\tau)$ in Eq.~\eqref{tdsolution} and
+put the resulting potential into the Schr\"odinger
+equation,
+\begin{equation}\label{tdnlse}
+ \ii\dot\psi(\tau)=
+ \left(H_0+\sum_i v_i[\psi(\tau),\ddot n(\tau)]N_i\right)
+                    \psi(\tau),\qquad\psi(\tau_0)=\psi_0 .
+\end{equation}
+This is a nonlinear ordinary differential equation.
+To evaluate its right-hand side at a trial vector
+we need only matrix multiplication, the specified
+acceleration at the current time and a finite linear
+solve, so we do not have to guess the future wave
+function.
+
+The set $\Omega$ is open because its defining
+determinant is continuous.\lean{isOpen_omega}
+By Cramer's rule each fitted field is a ratio with
+denominator $D(\psi)$.\lean{vfb_cramer}
+The entries of $q$ and $L$ are quadratic in the real
+and imaginary amplitudes. As functions of the trial
+state and the proposed acceleration the right-hand
+sides of the real equations are smooth wherever the
+denominator is nonzero.\lean{contDiffAt_field}
+In particular the field is locally Lipschitz in the
+state, uniformly for time in a sufficiently short
+closed interval around $\tau_0$. Continuity of the
+acceleration suffices for the time dependence.
+
+The ordinary differential equation therefore has a
+unique local solution, and by shortening the interval if
+needed, we can keep it in $\Omega$.\lean{tdLocal}
+This is the finite-dimensional route to the lattice
+inverse developed by Farzanehpour and Tokatly
+\citetext{latticetd}. No power series in time is
+required.
+
+\topic{Checking that we obtained the requested density}
+So far we know that the constructed solution has the
+correct acceleration. We define the current mismatch
+$r(\tau)=j[\psi(\tau)]-\dot n(\tau)$. By
+Eqs.~\eqref{tdgeneral} and \eqref{tdsolution},
+\[
+                \dot r=q-Lv-\ddot n=0 .
+\]
+Its initial value is zero by Eq.~\eqref{tdinitial},
+and hence $r$ vanishes on the whole interval. Now we define
+the density mismatch $e(\tau)=\rho[\psi(\tau)]-n(\tau)$.
+The continuity equation gives $\dot e=r=0$, and its
+initial value also vanishes. We have reproduced the
+requested history.\lean{td_existence}
+
+This last check explains both initial conditions.
+If we were to start with a wrong current, exactly
+matching the acceleration would leave an error
+growing linearly with time, while a wrong initial density
+would persist as a constant offset.
+
+\fig{tdinitialplot}{Two integrations of the prescribed
+acceleration leave two constants to be fixed. The
+blue curve has the correct initial density and slope.
+Changing the initial density translates the curve,
+while changing the initial current produces a growing error.}
+
+\topic{Why the driving potential is unique}
+Suppose somebody provides a second evolution from the
+same state with the same density, which also starts in
+the open set $\Omega$ and stays there for a short
+time. Its potential in the zero-sum gauge must be
+Eq.~\eqref{tdsolution} because its density has exactly
+the prescribed acceleration.\lean{pot_eq_vfb}
+Thus the second state solves the same nonlinear
+initial-value problem, and local uniqueness gives equality
+of the states and then of the two potentials.
+\lean{td_uniqueness}
+We have proved existence and uniqueness on a time
+interval about $\tau_0$. However, the proof does not specify
+the length of that interval.
+
+\leaf{tdcontinue}{How long we can follow the movie}
+For an ordinary differential equation a trajectory
+could escape to infinity in finite time, but this cannot
+happen to our state. The instantaneous Hamiltonian
+in Eq.~\eqref{tdnlse} is Hermitian at every point
+where it is defined, so the derivative of $\|\psi\|^2$
+is zero even though the Hamiltonian depends on
+$\psi$.\lean{Qf_one_hasDerivAt}
+
+We fix a final time $\tau_f$. The prescribed acceleration
+is bounded on the closed interval. If we also know
+that $|D(\psi)|\ge\delta>0$, then all trial states
+along the solution belong to a compact subset of
+$\Omega$. Indeed the norm bound and this determinant
+condition define a closed bounded set in a
+finite-dimensional space.\lean{isCompact_detSet}
+We can choose a uniform local time step on this set,
+and successive steps agree wherever their solutions
+overlap by uniqueness.\lean{goodOn_unique}
+
+We have the following alternative. Either we reach
+$\tau_f$ in $\Omega$ with the required density, or
+we can come arbitrarily close to $D=0$ along the
+regular evolution up to that time.\lean{td_global}
+A very small determinant can signal trouble in a
+calculation. However, to identify which potential is becoming
+hard to reconstruct it is more informative to inspect
+the individual small eigenvalues and their directions,
+since a determinant is a product and also depends on the
+size of the lattice.
+
+\topic{What can fail at a singular state}
+Suppose $Lw=0$ with $w$ nonconstant. The force matrix
+is symmetric, as we see by interchanging $i$ and $j$
+in Eq.~\eqref{tdgeneral} and transposing the matrix
+inside $Q$. Any attainable acceleration must therefore satisfy
+\begin{equation}\label{tdcompatibility}
+                      w^t(q-\ddot n)=0 .
+\end{equation}
+If this condition fails there is no potential even
+at that instant. If it holds for every null vector
+there is an instantaneous solution, with undetermined
+components along those vectors, but whether we can
+continue it in time requires more information.
+The Rabi orbit was a particularly simple illustration,
+and we will now meet two singular cases with different
+answers.
+
+\leaf{tdsquare}{An impossible acceleration at a ground state}
+The initial state is the normalized real ground state
+$\psi=(0,2,1,4,2,0)^t/5$ of our square. From Chapter~6
+we know that it is shared by distinct potentials
+whose difference is proportional to
+\[
+                        w=(1,1,-1,-1)^t .
+\]
+A shared ground state is a warning sign for the
+time-dependent problem. If we subtract the two stationary
+Schr\"odinger equations, the potential difference
+acts by a constant on the support of the wave function,
+so its force matrix has this difference as
+a null vector.\lean{shared_ground_state_not_mem_omega}
+One can also see it by starting both static evolutions
+in that state. Both densities would stay constant
+under two different gauge-fixed potentials, and the
+uniqueness result would be contradicted if the
+state were regular.
+
+\topic{The particular direction we cannot accelerate}
+On the square the configuration values of $\sum_i w_iN_i$
+are $(2,0,0,0,0,-2)$. The only configurations on
+which this observable is nonzero have zero amplitude,
+and directly $Lw=0$.\lean{kfb_sq_w}
+The matrix is quadratic in the state so the same
+null vector remains after normalization.
+\lean{kfb_scaled_w}
+
+We evaluate $q$ in Eq.~\eqref{tdgeneral} at the initial
+state and ask for the short movie
+\begin{equation}\label{tdbad}
+            n(\tau)=\tfrac15(1,4,4,1)^t+
+                       \tfrac12(\tau-\tau_0)^2(q-w).
+\end{equation}
+The sum of the components is two, the initial density
+is exact and the initial velocity vanishes, just as
+it must for a real state. All four initial occupations
+are strictly between zero and one and stay so for a
+short interval. Nevertheless the force equation at
+$\tau_0$ requires $Lv=w$, and multiplying by $w^t$ gives
+$0=4$. No time-dependent scalar potential can
+produce this movie from the stated initial state.
+\lean{prop9_paper}
+
+Replacing $w$ by any $u$ with $\sum_i u_i=0$ and
+$w^t u\ne0$ gives the same contradiction.
+\lean{prop9_general} A change in the orthogonal
+direction $(1,-1,1,-1)^t$ can actually be produced
+at the initial instant. In the unnormalized convention
+of the linked calculation one can take
+$v=(1,0,1,0)^t/20$.\lean{orthogonal_u_in_range}
+For our normalized state we multiply this potential by
+25 and subtract its mean if desired. This solves
+only the instantaneous equation.
+
+\fig{tdsquareplot}{Two zero-sum directions on the
+square. The force matrix annihilates the one on the
+left, while the right-hand pattern is in its range. The
+two experiments start from exactly the same state
+with all four site occupations positive.}
+
+\topic{Why this does not contradict the local theorem}
+The square satisfies the two initial compatibility
+conditions of Eq.~\eqref{tdinitial}, but it fails the
+third, regularity. It is the stronger assertion that
+starting in a ground state on a connected lattice
+would automatically ensure regularity that fails
+here. This is the issue with Theorem~2 of
+Ref.~\citetext{latticetd}. The local construction
+under the explicit invertibility assumption remains
+valid.
+
+There is a useful result for almost all initial
+potentials \citetext{formalhk}. Recall the cyclicity
+condition in Chapter~6. If each configuration vector
+generates the entire space under powers of the static
+Hamiltonian, the ground state is simple and has no
+zero component. Vanishing of the first moment in
+Eq.~\eqref{specmoment} would then imply that the
+diagonal probe times the ground vector is proportional
+to the ground vector itself. Since every component
+is nonzero, the probe has to be constant on all
+configurations. For occupations that determine a
+site potential modulo a constant, this proves
+definiteness on the zero-sum space.\lean{kMat_definite_of_hstar}
+
+Take spinless fermions with $0<N<M$ on a connected
+graph of $M$ sites, real symmetric hopping with a
+common nonzero sign on the edges, and any fixed
+configuration-diagonal interaction. There is a closed,
+nowhere dense set of static site potentials of
+Lebesgue measure zero outside which every real ground
+state belongs to $\Omega$.\lean{generic_ground_mem_omega}
+Note that the exceptional set is a set of \emph{potentials}, so
+for a particular initial density one still has to
+check the state one proposes to use.
+\leaf{tdfrozen}{A density that ignores every bias}
+Take a Hubbard dimer with one up and one down
+electron, and prepare the triplet of zero spin projection.
+In the ordered basis in which we specify the site of
+the up electron first and that of the down electron
+second, its vector is
+\[
+           \ket{\mathcal T}=\frac1{\sqrt2}(0,1,-1,0)^t .
+\]
+The two electrons are never on the same site, so the
+Hubbard interaction gives zero. The hopping from the
+two configurations into either doubly occupied site
+cancels by the relative minus sign.\lean{hubD_triplet}
+
+Each remaining configuration has one electron on the
+left and one on the right. Thus
+$N_L\ket{\mathcal T}=N_R\ket{\mathcal T}=\ket{\mathcal T}$.
+\lean{triplet_occ} Whatever voltage we apply, the
+potential acts on this vector by multiplication by
+$v_L+v_R$. This state is singular.\lean{hubbard_triplet_not_mem_omega}
+In fact we can write down the evolution for any
+continuous spin-independent potential,
+\begin{equation}\label{tdtrip}
+ \psi(\tau)=\exp\left[-\ii\int_{\tau_0}^{\tau}
+              (v_L(s)+v_R(s))\,\dd s\right]\ket{\mathcal T}.
+\end{equation}
+For a specified potential this direct solution is
+unique, since the difference of any two solutions obeys
+the same linear Schr\"odinger equation, has constant
+norm and starts at zero.\lean{schr_unique_Ioo}
+
+The density is $(1,1)$ at all times. The linked proof
+uses the vector without the factor $1/\sqrt2$, so
+the two unnormalized expectations in its statement
+are both two.\lean{hubbard_triplet_frozen_unique}
+Even in the zero-sum gauge any voltage difference
+gives exactly the same state. Here the inverse has
+infinitely many solutions for the constant history.
+
+\topic{A comparison of three singular cases}
+The same algebraic problem, an extra zero mode of $L$,
+has arisen three times. On the Rabi orbit the coherence
+equation still constrains the bias during the motion.
+On the square the proposed acceleration has a component
+that no bias can produce, while in the triplet the voltage
+difference drops out of the entire evolution.
+Checking only the determinant would have missed all
+three distinctions.
+
+\leaf{tdtransfer}{The same movie with another interaction}
+We now turn to the question underlying the
+time-dependent Kohn--Sham construction. System I
+evolves under a known continuous potential from a
+known initial state. We want system II, possibly
+with a different interaction, to have exactly the
+same site occupations as functions of time. This
+is the density mapping studied by van Leeuwen
+\citetext{vltime}.
+
+We can obtain the target acceleration without taking
+numerical second derivatives of a density, by using the
+state and potential of system I in its force equation,
+\[
+                 \ddot n=q^{\rm I}-L^{\rm I}v^{\rm I}.
+\]
+It is continuous because the potential and the state
+are continuous and the two forms depend polynomially
+on the state.\lean{continuous_ddens}
+We can then use Eq.~\eqref{tdsolution} for system II,
+\begin{equation}\label{tdtransferV}
+ v^{\rm II}=(L^{\rm II}+\mathbf1\mathbf1^t)^{-1}
+                  (q^{\rm II}-q^{\rm I}+L^{\rm I}v^{\rm I}) .
+\end{equation}
+Each matrix and internal force is evaluated in the
+state of its own system. Note that equality of the site
+occupations does not imply equality of these matrices.
+
+Suppose we can choose $\varphi_0$ in the regular set
+of system II such that
+\begin{equation}\label{tdtransferdata}
+   \rho^{\rm II}[\varphi_0]=\rho^{\rm I}[\psi_0],\qquad
+   j^{\rm II}[\varphi_0]=j^{\rm I}[\psi_0].
+\end{equation}
+The local construction applies to the second system,
+with the density of the first as its target.
+\lean{van_leeuwen} Once $\varphi_0$ is fixed, the
+second potential is unique locally in time in the
+chosen gauge.\lean{van_leeuwen_unique} There is no
+requirement that the first force matrix be invertible,
+since we used it in a multiplication, whereas we had to
+invert the second one.
+
+\worked{The current that has to match}
+On a ring the interacting state has a persistent
+current of equal magnitude through every bond in
+the same direction, while our proposed reference has
+zero bond currents. Determine whether the current condition in
+Eq.~\eqref{tdtransferdata} fails.
+\answer The current entering each site from one
+neighbor is balanced by the current going out to the
+other. Thus $j_i=0$ in both systems, and the condition
+on the initial density derivative holds. We would
+need additional observables to require agreement of
+the circulating current as well.
+
+\topic{A noninteracting ground-state start}
+Take system II to be noninteracting. A common starting
+point is a real initial state of system I, whose current
+vanishes for real hopping.\lean{tcur_real}
+If a real noninteracting ground state gives the
+initial occupations, the current condition is then
+automatic, but we still have to check regularity. Under
+the connected spinless lattice assumptions above,
+outside the exceptional set of static reference
+potentials, such a matching noninteracting ground
+state gives a local time-dependent Kohn--Sham
+solution.\lean{td_kohn_sham}
+
+The static inversion and the dynamical inversion
+are separate steps. In Chapter~9 we often needed
+fractional occupations to reproduce a static
+density, and we now ask what becomes of those occupations when
+we start the clock.
+
+\leaf{tdensemble}{Propagating an ensemble with a common potential}
+Let our proposed initial state be a finite ensemble
+of normalized states $\varphi_k$ with probabilities
+$p_k$. We absorb $\sqrt{p_k}$ into each vector and call
+the result $b_k$, and attach a label $k$ to every
+configuration $c$ of the reference. On the enlarged
+space we put
+\[
+        \Phi(c,k)=b_k(c),\qquad
+        \widetilde H=H\otimes I,\qquad
+        \widetilde N_i=N_i\otimes I .
+\]
+The norm of $\Phi$ is one because $\sum_k p_k=1$.
+The Schr\"odinger equation for the long vector is
+precisely the set of equations for the individual
+members, \emph{all with the same potential}.
+\lean{schr_glue} The different labels have no
+matrix elements between them.
+
+\fig{tdcopies}{Two ensemble members evolve in separate
+copies of the same lattice. The voltage is common to
+the copies, and the density supplied to the inverse is
+their weighted total. The weights have already been
+absorbed into the vectors $b_1,b_2$.}
+
+The expectation of $\widetilde N_i$ is the sum of
+the expectations for the $b_k$.\lean{tdens_lift}
+The same addition works for the commutator giving
+the current.\lean{tcur_lift} Thus a mismatch of
+the densities of individual members is permissible,
+since we impose the two conditions of Eq.~\eqref{tdtransferdata}
+only on the totals.
+
+\topic{Mixing and singularities}
+For real members and a real trial potential $w$, the
+quadratic form of the enlarged force matrix is
+\[
+            w^t\widetilde L w=\sum_k w^t L(b_k,0)w .
+\]
+There are no cross terms in the label.
+\lean{form_lift} If all these forms are nonnegative
+and one is strictly positive on nonconstant directions,
+then the sum is strictly positive there as well.
+This is a convenient sufficient condition for the
+combined state to be regular.\lean{mem_omega_glue}
+More generally we should examine the combined matrix.
+The local theorem requires regularity of the enlarged
+state and agreement of the total occupations and
+rates.\lean{van_leeuwen_ens}
+
+\worked{An ensemble at balance}
+Mix the bonding and antibonding states of the free
+one-electron dimer with probabilities $p$ and $1-p$.
+Both states separately have the same site occupations
+and zero current. Determine whether the mixture is regular.
+\answer The two real coherences are $1/2$ and $-1/2$,
+and the weighted sum is $(2p-1)/2$. At $p=1/2$ the two
+force matrices cancel. The mixture is the identity
+divided by two and is unchanged by every unitary
+evolution. The nonnegative-form hypothesis in our
+sufficient condition was therefore important, since the antibonding
+state was an excited state.
+
+\topic{Starting from a ground ensemble}
+Suppose instead that the initial real density matrix
+$\Gamma$ is supported on the ground space of a
+noninteracting Hamiltonian, and factor it as $\Gamma=BB^t$.
+We can choose the columns of $B$ to be ground vectors
+multiplied by the square roots of their probabilities,
+and zero columns can be left in the list.\lean{ens_purify}
+Every nonzero member has a nonnegative force form by
+the ground-state sum rule.
+
+For spinless fermions with $0<N<M$ and the connected
+hopping assumptions above, there is a closed nowhere
+dense null set of reference potentials outside which
+a matching ground ensemble yields a local Kohn--Sham
+evolution for a real initial state of the first
+system.\lean{td_kohn_sham_ensemble} It is worth asking
+which part of this statement helps at a genuinely
+degenerate ground level. For generic potentials the
+ground level is already simple, so every ground
+ensemble there is pure.\lean{generic_Ens_pure}
+
+At a degeneracy we can still apply the general
+ensemble theorem if the combined force matrix passes
+the regularity test. However, the generic theorem alone gives
+no assurance at the particular potential selected by
+a static inversion. This is just where the distinction
+between a generic potential and a prescribed density
+becomes important again.
+
+\leaf{tdspins}{Two spin populations and two arbitrary constants}
+In spin-density functional theory we may prescribe
+the up and down occupations separately. If the
+Hamiltonian conserves both particle numbers we can
+add a spatially constant function of time to each
+of the two spin potentials, and the phase now involves
+$N_\uparrow c_\uparrow+N_\downarrow c_\downarrow$.
+The unreduced force matrix has at least two null
+directions, so adding just one matrix of ones would
+leave it singular.
+
+One way to use the previous construction on $M$
+sites is to omit the down occupation on the first
+site, which we know from $N_\downarrow$ and the other
+$M-1$ down occupations. For convenience we choose the
+remaining $2M-1$ observables as
+\[
+        O_i=N_{i\uparrow}-\frac1M\sum_{j=2}^M N_{j\downarrow},
+      \qquad O'_j=N_{j\downarrow}\quad(2\le j\le M).
+\]
+Their total is $N_\uparrow I$, so once again one
+constant direction is built into the equations.
+We can recover the individual up occupations by
+adding the subtracted average back.
+
+With conserved populations, continuous prescribed
+spin accelerations, compatible initial data and
+regularity for the reduced observables, a local
+spin potential exists.\lean{td_spin_existence}
+The reduced potential in the zero-sum gauge is
+unique, which in the full spin coordinates leaves
+one arbitrary spatial constant per spin.
+\lean{td_spin_uniqueness}
+If the Hamiltonian mixes the spins, the two particle
+numbers are no longer separately conserved and we
+have to reconsider this gauge argument.
+
+\worked{A spin current without a charge current}
+Put one up and one down electron on the dimer, where both
+orbitals initially have equal left and right populations.
+For the up electron choose $(1,-\ii)^t/\sqrt2$ and for
+the down electron choose $(1,\ii)^t/\sqrt2$. Determine whether
+we could start the same density history in a reference with
+both electrons in the real bonding orbital.
+\answer We have to specify the density we want to
+reproduce. For the up electron the initial rate on the
+left is $T$ and for the down electron it is $-T$. The
+total rate is zero, just as in the real reference,
+so the charge and its first derivative match. In the
+spin-resolved problem, however, both rates fail to match, and even
+a spin-dependent real potential cannot change those
+two rates at the initial instant.
+
+\topic{A practical order for the tests}
+Given a proposed movie and an initial state, we can
+often learn a great deal before integrating a single
+equation. We check particle number and initial occupation
+first. We then compute the current from the proposed initial
+wave function, including its phases, and compare it with
+the initial derivative of the movie. For one particle
+the boundary test in Eq.~\eqref{tdonespeed} can rule
+out later frames even if the first frame works.
+
+If those tests pass, we form the force matrix at the
+initial state and remove the constant directions.
+An invertible reduced matrix and a continuous target
+acceleration give the local solution. At an extra
+zero mode we first project $q-\ddot n$ onto that mode.
+A nonzero answer rules out the movie immediately,
+while a zero answer leaves us with a dynamical question.
+
+\topic{Changing the equations of motion}
+Let us go back to the first instant of the dimer movie.
+The state $(1,\ii)^t/\sqrt2$ has equal populations,
+and its left occupation is already decreasing at the
+maximum rate $T$. We can choose any real scalar
+potential and the first derivative will still be
+$-T$. We may then ask what would have to change if we insisted
+on keeping this state as the initial vector but
+asked for zero initial velocity. The next chapter
+examines a different evolution law that makes this
+question meaningful.

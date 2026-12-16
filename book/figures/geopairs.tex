@@ -1,0 +1,16 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\av/\lab in {2.86/0/0,6.85/.5/{1/2},10.84/.8660254/{\sqrt{3}/2}}{
+    \node at (\x,5.17) {$a=\lab$};
+    \foreach \j/\pair/\len/\col in {0/12/{2*\av}/even,1/13/{2*sqrt(1-\av*\av)}/odd,2/14/1/odd,3/23/4/odd,4/24/{2*sqrt(1-\av*\av)}/odd,5/34/{2*\av}/even}{
+      \pgfmathsetmacro{\yc}{4.44-.8*\j}
+      \ifdim \x pt < 3pt \node at (.52,\yc) {$\pair$}; \fi
+      \pgfmathsetmacro{\xx}{1.08*(\len)}
+      \ifdim \xx pt>0pt
+        \fill[\col] ({\x-.102*\len*\len},\yc-.23) rectangle ({\x+.102*\len*\len},\yc+.23);
+      \else \node[even] at (\x,\yc) {$0$};\fi
+    }
+  }
+\end{plate}
+\end{document}

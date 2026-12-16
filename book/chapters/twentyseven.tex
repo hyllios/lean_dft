@@ -1,0 +1,1229 @@
+\parttitle{27}{Reduced density-matrix functional theory}{Knowing the whole one-particle matrix}
+Suppose we have measured the occupation of each
+site on the ring of Chapter~26. To distinguish the
+two pumps we added a measurement of the occupation
+of a bonding orbital. We now ask how far we could get
+if we could measure the occupation of \emph{any} orbital.
+
+For two orthogonal orbitals $i,j$ let us measure the
+occupations of $(i+j)/\sqrt2$ and $(i-j)/\sqrt2$.
+Their difference is $2\operatorname{Re}G_{ij}$,
+where $G_{ij}=\av{c_j^\dagger c_i}$ as in
+Eq.~\eqref{oneRDM}. Replacing $j$ by $\ii j$
+in the orbitals gives the other component, with
+difference $-2\operatorname{Im}G_{ij}$. By repeating
+the experiment on identically prepared samples we
+can reconstruct the whole one-particle matrix.
+
+We now know the expectation of the kinetic energy
+for any choice of hopping, we can calculate every
+bond current for the specified hopping, and we can
+diagonalize $G$ to find the most highly occupied
+orbitals. It remains to see whether we can tell if two
+electrons ever visit the same site.
+
+We already know the answer. Recall the covalent
+singlet $\Sg$ of the Hubbard dimer and the even
+superposition $\Ip$ of the two doublons. In both
+cases $G=I_4/2$. In the first state we never find
+the electrons together, while in the second we always
+do. With repulsion $U$ we have an uncertainty of
+$U$ in the interaction energy even after all our
+one-particle measurements.
+
+In a ground-state calculation we have an extra
+piece of information. If two states give the same
+$G$ and different interaction energies, we can
+discard the one with higher energy. Following this
+observation leads to reduced density-matrix
+functional theory, usually abbreviated RDMFT.
+
+\leaf{rdmsearch}{What remains of the pair search}
+Keep the interaction $\hat W$ fixed and allow the
+entire Hermitian one-body matrix $h$ to vary
+\citetext{gilbert}. We include the hopping in $h$.
+The energy of any state with one-particle matrix
+$G$ is
+\[
+                E=\operatorname{Tr}(hG)+\av{\hat W}.
+\]
+In the real symmetric convention of the linked
+calculation the trace is just $\sum_{ij}h_{ij}G_{ij}$.
+\lean{rdmPairing} For complex matrices we must
+keep the order of the indices in Eq.~\eqref{onetrace}.
+The real and imaginary parts are ordinary expectation
+values, just as in our orbital measurements.
+\lean{rdmftScope_densPure}
+
+For a two-body interaction we can see
+which variables we have yet to minimize over.
+Take the set $\mathcal R_N$ of physical ensemble
+pair matrices of Chapter~4, with $N\ge2$. We group
+the trial matrices in Eq.~\eqref{pairvari} by their
+contractions. The interaction functional is
+\begin{equation}\label{rdmpairsearch}
+ {\cal W}_{\rm e}(G)=
+ \min_{\substack{P\in\mathcal R_N\\
+              \sum_k P_{ik,jk}=(N-1)G_{ij}}}
+            \frac12\sum_{ijk\ell} V_{ij,k\ell}P_{k\ell,ij}.
+\end{equation}
+The one-body term is the same throughout each
+group, so a second minimization gives
+\begin{equation}\label{rdmouter}
+       E_0(h)=\min_G\{\operatorname{Tr}(hG)+{\cal W}_{\rm e}(G)\}.
+\end{equation}
+We could group the matrices again by their site
+diagonals, keeping the hopping fixed, which would
+give the density functional of Chapter~8.
+
+\fig{rdmfibres}{Three successive choices of data.
+The arrows to the right discard information. To
+find the lowest energy we can minimize first at
+fixed one-particle matrix and then at fixed density.
+The two states on the left have identical images
+in both subsequent columns.}
+
+Replacing $\mathcal R_N$ by a larger set satisfying
+only some of the pair conditions of Chapter~4
+gives a lower bound in Eq.~\eqref{rdmpairsearch}
+at each physical $G$. A good description of the
+one-body domain alone gives no assurance that
+this bound is close. In particular, even if a
+trial pair matrix has the right contraction, it
+may fail one of the three-site tests we considered
+there.
+
+\topic{A particularly simple outer domain}
+The minimization in Eq.~\eqref{rdmouter} ranges
+over exactly the matrices
+\begin{equation}\label{rdmcoleman}
+                    0\le G\le I,\qquad
+                    \operatorname{Tr}G=N .
+\end{equation}
+The inequalities are matrix inequalities. In the
+eigenbasis of $G$ they mean that every occupation
+lies between zero and one. This is Coleman's
+ensemble theorem \citetext{coleman}.\lean{rdmftScope_Be}
+
+One way to see sufficiency is to draw the cube
+of possible occupation lists and cut it by the
+plane of fixed integer sum. A point with two
+fractional entries is a mixture of two others.
+We move a little weight from one fractional entry to
+the other until one reaches zero or one, and then repeat in
+the opposite direction. Our original list lies
+on the segment between the two stopping points.
+A single fractional entry is impossible because
+the sum is an integer. Repeating the operation
+therefore gives a mixture of lists of zeros and
+ones, each with $N$ ones. We use the corresponding
+determinants of the natural orbitals in that mixture.
+
+\worked{An ensemble with exactly two particles}
+Find a mixture of determinants giving occupations
+$(4/5,3/5,2/5,1/5)$ in four natural orbitals.
+
+\answer Use $12,13,24$ with probabilities
+$2/5,2/5,1/5$, respectively. For instance orbital
+2 occurs in the first and third determinants, so
+its occupation is $3/5$. Each determinant has a
+diagonal matrix in this basis, and their mixture
+therefore has the entire requested matrix.
+
+\topic{Filling the orbitals independently}
+One could instead toss an independent coin for
+each orbital with probability of occupation
+$\lambda_i$. This gives the same one-body matrix
+and the right mean particle number. It is an
+example of a gauge-invariant quasi-free state.
+Every matrix in Eq.~\eqref{rdmcoleman} can be
+obtained in this way.\lean{ensembleRepresentable_iff_quasiFree}
+The resulting particle number has variance
+\[
+                       \sum_i\lambda_i(1-\lambda_i).
+\]
+In our example this is $4/5$ while the three
+determinants in the mixture all have exactly two
+particles. A gauge-invariant quasi-free representative
+with sharp particle number exists precisely when
+$G^2=G$.\lean{exists_fixedNumber_quasiFree_iff}
+The constraint on the total number has introduced
+correlations between the occupations.
+
+\leaf{rdmsix}{Three fermions in six orbitals}
+For one particle we can immediately distinguish a
+pure state from a mixture by looking at $G$. A pure
+one-particle state gives a projector of rank one.
+With several particles a pure state can have many
+fractional occupations. We would like to know
+whether we can still rule out purity from the
+occupation list alone.
+
+Take three fermions in six spin orbitals. We will
+number the natural orbitals from one to six in
+order of decreasing occupation,
+\[
+                 1\ge\lambda_1\ge\cdots\ge\lambda_6\ge0 .
+\]
+Consider the list
+\begin{equation}\label{rdmfail}
+                    (.90,.85,.60,.40,.15,.10).
+\end{equation}
+It passes every test in Eq.~\eqref{rdmcoleman}.
+It even has the three complementary pairs
+\begin{equation}\label{rdmpairs}
+     \lambda_1+\lambda_6=\lambda_2+\lambda_5
+                         =\lambda_3+\lambda_4=1
+\end{equation}
+which occur in every pure state of this system.
+\lean{borlandDennis_pair_equalities} Nevertheless
+this list is impossible for a pure state. We will
+derive the inequality which excludes it.
+
+\topic{Looking for an empty orbital}
+We expand a pure state $\Psi$ in the natural
+determinants and separate out the part $\Phi$ which
+uses only orbitals 1 through 4. Every determinant
+left in $\Psi-\Phi$ contains orbital 5 or 6, or
+both. Counting those containing both twice can
+only increase the sum of their probabilities, so
+\[
+                       \|\Psi-\Phi\|^2\le\lambda_5+\lambda_6.
+\]
+There are only four possible determinants in $\Phi$.
+Each can be made by removing one particle from
+$\ket{1234}$. Consequently there is an annihilation
+operator $c(a)$, a linear combination of the first
+four annihilators, with $\Phi=c(a)\ket{1234}$.
+Since $c(a)^2=0$, this orbital is empty in $\Phi$.
+
+We normalize the orbital and call it $f$. If $\Phi=0$
+we can take any unit orbital in the first four.
+The occupation of $f$ in the full state is at
+least $\lambda_4$, since its expectation is a
+weighted average of the first four occupations.
+On the other hand
+\[
+     \lambda_4\le\|c(f)\Psi\|^2
+       =\|c(f)(\Psi-\Phi)\|^2
+       \le\|\Psi-\Phi\|^2\le\lambda_5+\lambda_6 .
+\]
+The second inequality is just the Pauli bound for
+a normalized orbital.\lean{borlandDennis_inequality}
+Our proposed fourth occupation is $.40$, whereas
+the last two sum to only $.25$.
+
+\topic{Why the occupations come in pairs}
+For the pairing argument it helps to pick out a
+single natural orbital of occupation $p$. With
+this orbital present we have a two-particle state
+on the remaining five orbitals. With it absent
+we have a three-particle state there, which we can
+equally well describe by two holes. The two
+parts have squared norms $p$ and $1-p$.
+
+We encode the two-particle amplitudes in an alternating
+five by five matrix $A$ and the two-hole amplitudes
+in $B$, taking the complex conjugate and the fermionic
+sign on passing to the complementary pair. On the
+other five orbitals the one-body matrix, in the
+creation-index-first convention, takes the form
+\[
+                         (1-p)I+A^*A-B^*B .
+\]
+The subtraction counts the missing particles in
+the hole description. If we can find a common null
+vector of $A$ and $B$, it carries occupation $1-p$.
+
+For an alternating matrix of odd order there is
+always a null vector. Here we need the \emph{same}
+one for both matrices, and this is where the use of
+natural orbitals matters. To see the algebra,
+write $q(A)$ for the five signed Pfaffians obtained
+by deleting one row and the corresponding column.
+For example, the first entry is
+\[
+              A_{23}A_{45}-A_{24}A_{35}+A_{25}A_{34}
+\]
+in the numbering of the five remaining orbitals.
+Expansion gives $Aq(A)=0$. The mixed terms of
+$q(A+B)$ are exactly the contractions which vanish
+because the selected orbital is a natural orbital.
+Hence $q(A+tB)=q(A)+t^2q(B)$.
+
+We insert this expression in $(A+tB)q(A+tB)=0$ and
+compare the coefficients of $t$ and $t^2$. We
+find $Bq(A)=Aq(B)=0$. Either nonzero Pfaffian
+vector gives the common null vector. If both
+vanish, the two ranks are at most two and two
+kernels of dimension at least three must intersect
+in five dimensions.
+
+This explains the occurrence of $1-p$ for every
+$p$. With six occupations, ordering and trace
+three give the pairings in Eq.~\eqref{rdmpairs}
+including repeated values. The linked proof keeps
+track of the multiplicities.\lean{borlandDennis_necessary}
+
+\leaf{rdmfour}{Building a pure state from the list}
+The complementary pairs and the one inequality
+\[
+                            \lambda_4\le\lambda_5+\lambda_6
+\]
+are the Borland--Dennis conditions \citetext{borland}.
+We can prove sufficiency with the explicit state
+of Ruskai \citetext{ruskai}. Write
+$u=\lambda_4$, $v=\lambda_5$, $w=\lambda_6$ and
+form a superposition of four determinants,
+\begin{equation}\label{rdmfourstates}
+       \sqrt a\ket{123}+\sqrt b\ket{145}
+                     +\sqrt c\ket{246}+\sqrt d\ket{356}.
+\end{equation}
+No two of these determinants differ by a single
+orbital replacement, so a one-body operator cannot
+connect them and all off-diagonal entries of $G$
+vanish. The last three occupations give
+\[
+                 b+c=u,\qquad b+d=v,\qquad c+d=w .
+\]
+Solving these equations and normalizing gives
+\[
+ \begin{aligned}
+        a&=1-(u+v+w)/2,\qquad & b&=(u+v-w)/2,\\
+        c&=(u+w-v)/2, &d&=(v+w-u)/2 .
+ \end{aligned}
+\]
+The ordering $1/2\ge u\ge v\ge w\ge0$ makes the
+first three coefficients nonnegative. The fourth
+one is nonnegative precisely by the Borland--Dennis
+inequality. This proves sufficiency even with equal
+occupations or vanishing coefficients.
+\lean{exists_rdm1_of_borlandDennis}
+
+\fig{rdmtriangle}{Fix $\lambda_6=1/10$ and impose
+the three complementary pairs. Ordering restricts
+$(\lambda_5,\lambda_4)$ to the large triangle.
+The extra inequality cuts away the red region.
+The dot is the ensemble list of Eq.~\eqref{rdmfail}.
+On the sloping upper edge of the blue region the
+last determinant of Eq.~\eqref{rdmfourstates} drops out.}
+
+This is one of the cases where we can compare a
+complete elementary solution with the general
+occupation inequalities of Altunbulak and Klyachko
+\citetext{klyachko}. Both give the same domain.
+\lean{pureFermionCriterion_three_six}
+
+\worked{A determinant disappears}
+Take $(.90,.80,.70,.30,.20,.10)$. Find one pure
+parent and determine whether the relative phases can
+be inferred from the one-body matrix.
+
+\answer Here $u=.30$, $v=.20$, $w=.10$. We get
+$a=.70$, $b=.20$, $c=.10$, $d=0$. The three
+remaining determinants are still pairwise
+disconnected by one-body operators, so any choice
+of their relative phases gives the same $G$.
+\leaf{rdmpin}{What near equality tells us about a wavefunction}
+Our construction found \emph{one} parent with only
+three determinants at equality. We now show that the same
+restriction applies to every pure parent. Suppose
+the occupations are strictly decreasing. A simple
+occupation picks out a unique orbital up to phase.
+The common null vector in the pairing argument for
+orbital 1 must therefore be orbital 6. The zero
+columns of both alternating matrices say that
+no determinant can contain both of these orbitals
+or neither. Apply this to all three complementary
+pairs.\lean{borlandDennis_paired_support} We are
+left with eight possible determinants, one choice
+from each pair.
+
+Let $D=\lambda_5+\lambda_6-\lambda_4$ be the
+distance from equality measured by the unused
+part of the inequality. We can calculate $D$ by
+averaging the diagonal observable $N_5+N_6-N_4$
+over those eight determinants,
+\[
+ \begin{array}{c|rrrrrrrr}
+       &123&124&135&145&236&246&356&456\\ \hline
+   N_5+N_6-N_4&0&-1&1&0&1&0&2&1 .
+ \end{array}
+\]
+There is a small difficulty, since the negative entry
+allows cancellation, and we must control the probability
+of $124$ before drawing a conclusion from a small $D$.
+
+\topic{Using an off-diagonal zero}
+Write $a,b$ for the probabilities of $123,124$
+in the unknown state and put $c=\lambda_3$,
+$d=\lambda_4$. The two vectors $c_3\Psi,c_4\Psi$
+obtained by removing a particle have squared norms
+$c,d$ and are orthogonal because we work in natural
+orbitals. Their components along $\ket{12}$ have
+squared moduli $a,b$. If we delete these components,
+the remaining scalar product must cancel the
+deleted contribution. Cauchy--Schwarz gives
+\[
+           ab\le(c-a)(d-b),\qquad da+cb\le cd .
+\]
+Each of the other six determinants contains orbital
+5 or 6. Hence $a+b\ge1-\lambda_5-\lambda_6=c-D$.
+Combining these estimates gives
+\[
+                       (c-d)b\le dD .
+\]
+We can now read the table. The total probability
+outside $123,145,246$ is at most $D+2b$. Since
+$c+d=1$, this proves the useful estimate of
+Schilling \citetext{quasipin},\lean{borlandDennis_quasipinning}
+\begin{equation}\label{rdmslack}
+           \sum_{I\notin\{123,145,246\}}|\Psi_I|^2
+                      \le\frac{D}{\lambda_3-\lambda_4}.
+\end{equation}
+At $D=0$ every pure parent contains only the three
+indicated determinants.\lean{borlandDennis_pinning}
+Saturation of an occupation constraint is called
+\emph{pinning}. The estimate quantifies what we
+can conclude from approximate saturation, often
+called quasipinning.
+
+\worked{The meaning of a small distance}
+Compare the information provided by $D=10^{-3}$
+for middle gaps $.4$ and $.002$.
+
+\answer The upper bounds on the discarded weight
+are $.0025$ and $.5$. In the first case we retain
+at least $99.75\%$ of the probability with three
+determinants. In the second the same small value
+of $D$ provides a very weak guarantee, while at exact
+degeneracy we cannot use Eq.~\eqref{rdmslack}.
+
+\leaf{rdmseven}{Adding just one orbital}
+The elegant pairing of six occupations might suggest
+a simple recipe for larger systems. Add a seventh
+orbital while keeping three particles. The extra
+conditions on the ordered list now take the form
+\begin{equation}\label{rdmsevenineq}
+ \begin{aligned}
+    \lambda_1+\lambda_2+\lambda_4+\lambda_7&\le2,\\
+    \lambda_1+\lambda_2+\lambda_5+\lambda_6&\le2,\\
+    \lambda_2+\lambda_3+\lambda_4+\lambda_5&\le2,\\
+    \lambda_1+\lambda_3+\lambda_4+\lambda_6&\le2 .
+ \end{aligned}
+\end{equation}
+These inequalities are necessary for a pure
+three-particle state.\lean{klyachko_seven_inequalities}
+Together with ordering, the ordinary bounds and
+trace three, they are also sufficient.
+\lean{exists_rdm1_of_klyachko_seven}
+
+We can check how the previous result is contained
+in this one. We set $\lambda_7=0$. The second
+inequality, by the trace, gives
+$\lambda_3+\lambda_4\ge1$. The last two give
+$\lambda_1+\lambda_6\ge1$ and
+$\lambda_2+\lambda_5\ge1$. These three sums add
+to exactly three, so each inequality is an
+equality. Inserting these equalities into the first
+line, we recover
+$\lambda_4\le\lambda_5+\lambda_6$.
+
+\worked{Repairing the list with an empty orbital}
+Append zero to Eq.~\eqref{rdmfail} and test the first
+inequality. Then move $.08$ from orbital 4 to orbital
+5 and test all four again.
+
+\answer The first sum is initially $2.15$. After
+the move it is $2.07$, which still fails. The second
+sum is now $2.08$, so that condition also fails.
+Moving population into 5 without compensating
+the change in its partner 2 has spoiled a pair
+equality. As long as orbital 7 remains empty we
+must satisfy every six-orbital restriction.
+
+The general theory gives a systematic construction
+of spectral inequalities \citetext{klyachko}. The
+linked formal proof checks the equivalence with
+pure-state representability for every positive
+filling through seven orbitals.
+\lean{pureFermionCriterion_of_le_seven} Already at
+seven the simplicity of the ensemble domain in
+Eq.~\eqref{rdmcoleman} is a considerable advantage.
+
+\leaf{rdmgilbert}{Whether the matrix determines the Hamiltonian}
+Let us assume the matrix is physically possible
+and has been measured in a ground state. It carries
+much more information than the density, and we
+ask whether it is now easier to recover the external
+field.
+
+The answer depends on what we allow to change.
+For this discussion take $N$ spinless fermions in
+$M$ orbitals, real wavefunctions and real symmetric
+one-body matrices. Write $\Gamma(h)$ for the sum
+of $h$ over particles. We compare
+\[
+                  H=\Gamma(h)+W,\qquad
+                  H'=\Gamma(h')+W .
+\]
+We keep the same interaction in both experiments.
+Let $\Psi,\Psi'$ be normalized ground states with
+the same $G$. On exchanging them as trial states,
+the one-body expectations cancel in each difference,
+\[
+  0\le\av{\Psi',H\Psi'}-\av{\Psi,H\Psi}
+                =\av{W}_{\Psi'}-\av{W}_{\Psi}.
+\]
+Testing with $H'$ gives the reverse inequality.
+Thus both states minimize both Hamiltonians.
+\lean{gilbert_weak} In particular a nondegenerate
+ground state is determined up to its overall sign.
+This is the variational part of Gilbert's argument
+\citetext{gilbert}.
+
+To determine the operator, we subtract the two
+eigenvalue equations on a common ground state
+and obtain
+\begin{equation}\label{rdmstab}
+               \Gamma(d)\Psi=c\Psi,\qquad
+                   d=h'-h,\qquad c=E'-E .
+\end{equation}
+The matrices $d$ for which this holds for some
+$c$ form the \emph{one-body stabilizer} of the
+state. It always includes scalar matrices because
+$\Gamma(I)=NI$. If it contains only scalar matrices
+we have uniqueness up to a constant.
+\lean{rdmDetermines_of_trivialStab}
+
+\topic{Changing the field without changing the state}
+Suppose $\Psi$ is a simple ground state with gap
+$g>0$ to its orthogonal complement. We have found
+a nonscalar $d$ satisfying Eq.~\eqref{rdmstab}.
+The state remains an eigenstate of
+$H+\epsilon\Gamma(d)$ with energy $E+\epsilon c$.
+Its orthogonal complement is invariant under both
+terms. For a normalized vector in that complement
+the energy is at least
+\[
+                     E+g-|\epsilon|\,\|\Gamma(d)\| .
+\]
+Thus a choice $0<|\epsilon|<g/(\|\Gamma(d)\|+|c|)$
+keeps the original state lowest.\lean{rdmPersist}
+We have constructed a different one-body operator
+with the same ground state and hence the same
+matrix.\lean{not_rdmDetermines_of_stab} For a related analysis using response functions
+see Giesbertz \citetext{rdmresponse}. The gap
+is important here. At a degeneracy even an
+arbitrarily small perturbation may favor another
+member of the ground space.
+
+\topic{A count before any diagonalization}
+The dimension of the real symmetric matrices is
+$M(M+1)/2$. For fixed $\Psi$ consider the linear map
+\[
+        d\longmapsto (I-\ket\Psi\bra\Psi)\Gamma(d)\Psi .
+\]
+The output is perpendicular to $\Psi$, in a space
+of dimension $\binom{M}{N}-1$, and the kernel is
+exactly the stabilizer. If
+\begin{equation}\label{rdmcount}
+                     \frac{M(M+1)}2\ge\binom MN+1 ,
+\end{equation}
+the kernel has dimension at least two, so there is
+room for a nonscalar $d$ whatever the state.
+\lean{exists_stab} Every simple gapped ground
+state in such a sector therefore fails to determine
+the operator up to a constant.
+\lean{not_rdmDetermines_of_card}
+
+\fig{rdmcountplot}{For three particles the number
+of real symmetric field parameters grows quadratically
+and the number of determinants grows cubically.
+At six orbitals the count still forces a nonscalar
+stabilizer. From seven onwards this argument alone
+does not decide uniqueness.}
+
+Equation~\eqref{rdmcount} holds for one or two
+particles and for one or two holes at partial
+filling.\lean{count_of_cases} It holds also in the
+Borland--Dennis example, where there are 21 field
+parameters and at most 19 independent equations
+for a state in a space of dimension 20. No choice
+of the interaction can remove this ambiguity at a
+simple gapped ground state.\lean{not_rdmDetermines_of_cases}
+
+For the density alone we would restrict $d$ to
+diagonal matrices. In the six-orbital example this
+cuts the number of parameters from 21 to six.
+Knowing more expectation values helps in determining
+the state, but at the same time we have asked for the
+reconstruction of a much larger class of fields.
+
+\leaf{rdmks}{Reproducing the matrix with independent particles}
+A determinant with occupied orthonormal orbitals
+$\phi_1,\ldots,\phi_N$ has the one-body matrix
+\[
+                      G=\sum_{i=1}^N\ket{\phi_i}\bra{\phi_i}.
+\]
+It acts as the identity on the occupied space and
+annihilates the remaining orbitals.
+\lean{rdm_slater_mulVec} Applying this map a second time simply
+retains the same occupied component of any vector.
+In particular $G^2=G$.
+\lean{rdm_slater_idem} Conversely a pure state
+with such a matrix must be a determinant, since in its
+natural orbital basis all occupations are zero or
+one, and no determinant in its expansion can occupy
+an orbital with zero occupation or leave empty an
+orbital with unit occupation. This leaves exactly
+one configuration.\lean{exists_slater_of_idem}
+
+A noninteracting Hamiltonian with a simple gapped
+ground state fills the lowest $N$ orbitals. Even
+if some of these are degenerate among themselves,
+the full occupied subspace is fixed and its matrix
+is a projector.\lean{rdm_idem_of_gap} A single
+fractional natural occupation thus excludes every
+such noninteracting representative of the whole
+matrix.\lean{not_ks_of_not_idem}
+
+This is a much stronger demand than the Kohn--Sham
+construction in Chapter~9. For instance the
+covalent singlet has the same site occupations as
+a doubly occupied bonding orbital. The two
+one-spin matrices are
+\[
+            \frac12\begin{pmatrix}1&0\\0&1\end{pmatrix},
+      \qquad\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+The first has two occupations of $1/2$, while the
+second has one occupation of one and one of zero.
+The very bond order which we gained by using
+the full matrix prevents that substitution.
+
+\topic{What degeneracy permits}
+If we set the one-body operator to zero, every determinant
+is a ground state. The mixtures used to prove
+Coleman's theorem are all ground ensembles. Even
+a correlated pure state, if available for the
+prescribed matrix, belongs to this degenerate
+ground space. This example explains the need for
+the simplicity assumption, although it gives no prescription
+for selecting the required mixture. Also, setting
+the entire operator to zero generally changes
+the physical hopping.
+
+\worked{A partially filled pair of levels}
+Take two spinless particles in four orbitals with
+one-body energies $(-1,0,0,1)$. Determine the diagonal
+one-body matrices that a ground ensemble can produce.
+
+\answer The first orbital must be occupied and the
+last empty. Mixing $12$ and $13$ produces every
+list $(1,p,1-p,0)$ with $0\le p\le1$. A pure
+superposition instead gives the determinant of
+orbital 1 and a single linear combination of
+2 and 3. It has a coherence between those two
+unless one coefficient vanishes. The intermediate
+diagonal matrices require mixing for this Hamiltonian.
+
+\topic{A connection with the uniqueness question}
+If $G^2=G$ we can use $G$ itself as a one-body
+perturbation. It counts particles in the occupied
+space, so $\Gamma(G)\Psi=N\Psi$.
+\lean{gamma_rdm_mulVec_of_idem} At $0<N<M$ this
+projector is nonscalar, so a trivial stabilizer forces a nonidempotent matrix.
+\lean{not_idem_of_trivialStab} Conversely if a
+simple gapped interacting ground state happens
+to be a determinant, we have just found a
+perturbation protecting it and the matrix cannot
+determine the full one-body operator.
+\lean{not_rdmDetermines_of_idem}
+
+\leaf{rdmpairhop}{A four-orbital calculation}
+It is worth seeing what remains of these
+observations when we turn on an interaction.
+Take two spinless particles in four orbitals.
+Let $W$ couple each pair to the complementary
+pair with matrix element $240$. Choose the
+one-body operator diagonal with entries
+\[
+                         \tfrac12(-469,329,-7,147).
+\]
+The numbers were chosen to make the eigenvectors
+simple fractions. In the pair bases $(12,34)$,
+$(13,24)$ and $(14,23)$ the Hamiltonian splits
+into three matrices
+\[
+                    \begin{pmatrix}-a&240\\240&a\end{pmatrix},
+                         \qquad a=70,\ 238,\ 161 .
+\]
+Their eigenvalues are respectively $\pm250$,
+$\pm338$ and $\pm289$.\lean{rdmWitness} The
+ground state is
+\[
+                    \Psi=\frac{12}{13}\ket{13}
+                                  -\frac5{13}\ket{24}.
+\]
+The two determinants differ by two replacements,
+so the one-body matrix is diagonal and its entries
+are $(144,25,144,25)/169$. It is far from a
+projector in the sense that all four orbitals
+have fractional occupations.
+
+\topic{More than a fortunate choice of numbers}
+For any determinant of two orbitals the six
+coefficients $c_{ij}$ are two by two minors.
+Expanding the minors gives the identity
+\[
+                  c_{12}c_{34}-c_{13}c_{24}+c_{14}c_{23}=0 .
+\]
+This is the Pfaffian which we met in the pairing
+argument.\lean{pf_slaterSub} Each of our six
+eigenvectors has exactly two nonzero complementary
+coefficients. In each case one product is nonzero,
+so none of the six is a determinant.
+\lean{pf_ev_ne_zero}
+
+The example also gives information about varying
+all ten entries of a real symmetric one-body
+operator at this fixed $W$. The eigenvalues are
+distinct and all eigenvectors have nonzero overlap
+with the vector of six ones. These facts allow
+the polynomial elimination argument of Chapter~6
+to be applied to the condition $G^2=G$. For
+unnormalized amplitudes we replace it by
+$G^2=\|\Psi\|^2G$ to make it homogeneous. A single
+choice of parameters at which every eigenvector
+fails the test ensures that the resulting polynomial
+condition on the parameters is nontrivial.
+
+Consequently the parameters with an idempotent
+simple gapped ground-state matrix lie in a closed
+set of zero volume and empty interior.
+\lean{generic_nonidem_W42} The conclusion concerns
+this particular interaction and variation over
+the full symmetric matrix space. Restricting a
+zero-volume set to a line of local potentials can
+give the entire line.
+\leaf{rdmdisk}{The interacting dimer as an inverse problem}
+We will now recover every supporting one-body field
+for the repulsive Hubbard dimer in the two-electron
+singlet sector. This gives us a chance to see in
+one picture how the pure search, the ensemble
+search and the restriction to local potentials fit
+together \citetext{cohen}, \citetext{liebert}.
+
+We use the coordinates of Chapter~3 and take a real
+one-spin matrix,
+\begin{equation}\label{rdmdiskdef}
+            \gamma=\frac12\begin{pmatrix}1+x&p\\p&1-x\end{pmatrix},
+                \qquad R=x^2+p^2\le1 .
+\end{equation}
+Thus $x=(n_L-n_R)/2$ is the charge imbalance and
+$p$ is twice the real coherence. We draw $p$
+horizontally and $x$ vertically, and in the linked
+Lean statements the horizontal and vertical
+coordinates are called $x$ and $z$, respectively.
+
+We take $U=1$ as the unit of energy. After removing
+an irrelevant scalar the spin-independent real
+one-body operator on each electron is
+\[
+           \frac12\begin{pmatrix}-k&-h\\-h&k\end{pmatrix}.
+\]
+It contributes $-hp-kx$ for the two electrons
+together. For the usual physical hopping $-t$
+and the site bias $v$ of Eq.~\eqref{totaldimer},
+we must set $h=2t$ and $k=-v$. We first let both
+$h$ and $k$ vary, and later we will insist on a given
+$t$ and see which matrices are left.
+
+\topic{Reconstructing the lower surface}
+For use below we abbreviate
+\[
+                   \alpha=\frac{1-\sqrt{1-R}}2 .
+\]
+This is the smaller root of $4\alpha(1-\alpha)=R$.
+It is useful to distinguish $\alpha$ from the
+smaller natural occupation $(1-\sqrt R)/2$.
+For instance on the rim $\alpha=1/2$ while that
+occupation vanishes.
+
+Recall the two pair amplitudes $A,B$ of
+Eq.~\eqref{pairphase} in the real natural orbitals.
+When $R>0$ we put $s=p/\sqrt R$ and $c=x/\sqrt R$.
+Returning to the site basis, the coefficients
+of the even doublon, covalent singlet and odd
+doublon are\lean{pair_coefficients}
+\[
+                u=\frac{A+B}{\sqrt2},\qquad
+                v=\frac{s(A-B)}{\sqrt2},\qquad
+                w=\frac{c(A-B)}{\sqrt2}.
+\]
+Here $v$ denotes an amplitude, while we will use $k$
+for the field. The doubly occupied probability
+is $D=1-|v|^2$. For the given moduli of $A,B$,
+opposite phases maximize $|A-B|$. This choice
+attains the pure minimum \citetext{shull}.
+\lean{phase_search} Then
+\[
+              |u|^2=\frac{1-2|A||B|}{2}=\alpha.
+\]
+At the center the occupations coincide and the
+orbitals themselves can rotate. The opposite-phase
+choice gives $D=c^2$ for a choice of axis $(s,c)$.
+\lean{degenerate_cost} Taking bonding and antibonding
+orbitals gives $c=0$ and zero interaction energy,
+while taking the site orbitals gives one. At degeneracy
+the instruction to choose opposite phases would
+be incomplete.
+
+For a general pure singlet with the specified real
+matrix, $p=2\operatorname{Re}(\bar u v)$ and
+$x=2\operatorname{Re}(\bar u w)$. Reality of
+the coherence implies $\operatorname{Im}(w\bar v)=0$,
+so $xv=pw$. This gives the identity
+\[
+                   R D=x^2+p^2|u|^2 .
+\]
+To check it we insert $D=|u|^2+|w|^2$ and use
+$x^2|v|^2=p^2|w|^2$.\lean{pure_identity} Also
+$R\le4|u|^2(1-|u|^2)$, so $|u|^2\ge\alpha$.
+This confirms directly that the opposite-phase
+state achieves the minimum even when complex
+singlets are allowed.\lean{pure_search} We obtain
+\begin{equation}\label{rdmpure}
+       F_{\rm p}(p,x)=\frac{x^2+p^2\alpha}{R}
+                \quad (R>0),\qquad F_{\rm p}(0,0)=0 .
+\end{equation}
+
+\topic{Where a mixture lowers the energy}
+Every singlet satisfies $D\ge|x|$, since the
+sum of the two doublon probabilities dominates
+their difference in absolute value. The inequality
+remains valid after averaging.\lean{rdmFace} At fixed $x$
+we reach this lower bound with pure states of
+coherences
+\[
+                       p=\pm\sqrt{2|x|(1-|x|)} .
+\]
+For $x>0$ we use just the left doublon and the
+covalent singlet, with probabilities $x,1-x$
+and the appropriate relative sign. For $x<0$
+we use the right doublon instead. Mixing the two
+signs gives every intermediate coherence.
+\lean{rdmTwo}
+
+Outside this interval the pure minimum is already
+optimal among ensembles, as we proved in Chapter~3.
+Thus Eq.~\eqref{ensemblebottom} reads\lean{rdmSearch}
+\begin{equation}\label{rdmplanes}
+       F_{\rm e}(p,x)=
+       \begin{cases}
+           |x|&p^2\le2|x|(1-|x|),\\
+           F_{\rm p}(p,x)&p^2>2|x|(1-|x|).
+       \end{cases}
+\end{equation}
+On the upper half of the disk the first inequality
+can be written $p^2+2(x-1/2)^2\le1/2$, which describes
+an ellipse. The second ellipse is its reflection
+below the horizontal axis.
+
+\fig{rdmdiskplot}{The two shaded ellipses give the
+flat pieces of the ensemble functional. Each admits
+a single supporting field throughout its interior.
+The center and the two poles have several supporting
+fields. Elsewhere on the outer circle a finite field
+cannot produce the matrix as a ground-state matrix.}
+
+\worked{A point in the upper ellipse}
+At $x=1/2$, $p=0$, find the two search values and
+determine whether the difference is due to using
+complex orbitals.
+
+\answer Equation~\eqref{rdmpure} gives one, while
+Eq.~\eqref{rdmplanes} gives $1/2$. Equal
+probabilities for the left doublon and the
+covalent singlet in an incoherent mixture achieve
+$1/2$. A coherent superposition of just these
+two with both amplitudes nonzero would have an
+off-diagonal matrix element. Changing their
+relative phase can rotate that element in the
+complex plane but cannot make it zero.
+
+\leaf{rdmsupport}{The planes that support the graph}
+For a specified point $(p,x)$ we want all pairs
+$h,k$ such that
+\[
+            F_{\rm e}(p',x')-hp'-kx'
+                     \ge F_{\rm e}(p,x)-hp-kx
+\]
+for every other point. These are precisely the
+fields for which some ground ensemble gives our
+matrix.\lean{rdmRepresented} Indeed a minimizing
+ensemble at the point has the required ground
+energy if the inequality holds. Conversely a
+ground ensemble must minimize the interaction
+at its own matrix, since the one-body contribution
+is fixed there.
+
+A pure ground state with the prescribed data exists
+for these fields exactly when the two lower
+surfaces agree.\lean{rdmPure} A strict gap between
+the two searches cannot be made up by changing
+$h$ or $k$. Either choice gives precisely the
+same one-body contribution to both searches.
+
+\topic{A three by three test}
+Write the ground energy as $-\ell$. If the point
+is supported we must have
+\[
+                     \ell=hp+kx-F_{\rm e}(p,x).
+\]
+The covalent state has energy zero, hence
+$\ell\ge0$.\lean{rdmShift} If we subtract the proposed
+ground energy from the Hamiltonian in the even,
+covalent and odd basis, we obtain
+\begin{equation}\label{rdmshift}
+       Q=\begin{pmatrix}
+          1+\ell&-h&-k\\
+          -h&\ell&0\\
+          -k&0&1+\ell
+          \end{pmatrix}.
+\end{equation}
+The test for support is simply $Q\ge0$, and if it
+holds no singlet lies below our minimizing
+ensemble. This argument works even at a point
+where differentiating the surface would be awkward.
+
+We still need a vector with which to test this matrix.
+On the curved piece the minimizing real singlet
+has amplitudes $(\sqrt\alpha,p/(2\sqrt\alpha),
+x/(2\sqrt\alpha))$. Multiplication by
+$2\sqrt\alpha$ removes the denominators. On the
+planar pieces the two states in the mixture have
+the same even doublon probability $|x|/2$.
+Accordingly set
+\[
+       P=\begin{cases}
+             |x|/2 & p^2\le2|x|(1-|x|),\\
+             \alpha &\text{otherwise}.
+          \end{cases}
+\]
+In either case $R\le4P(1-P)$ and
+$4P F_{\rm e}=4P^2+x^2$. Evaluating $Q$ on
+$y=(2P,p,x)^t$ gives
+\[
+                 y^t Q y=-\ell\,[4P(1-P)-R]\le0 .
+\]
+For a supporting field equality must hold. Moreover
+$Qy=0$. Otherwise a small change in one component
+of $y$ with the appropriate sign would lower the
+quadratic form below zero.\lean{rdmStationary}
+
+Reading off the three rows gives\lean{rdmEquations}
+\begin{equation}\label{rdmfield}
+    2Ph=\ell p,\qquad 2Pk=(1+\ell)x,\qquad
+                      hp+kx=2P(1+\ell).
+\end{equation}
+We multiply the first two equations by $p,x$,
+respectively, add them and use the third. We can
+replace $\ell R$ by $4\ell P(1-P)$ because of
+the equality in the quadratic form. This leaves
+one equation for the shift,\lean{rdmMultiplier}
+\begin{equation}\label{rdmshiftvalue}
+                     4P^2-x^2=4P(1-2P)\ell .
+\end{equation}
+We will use this equation on both pieces of the
+surface and on the rim.
+
+\leaf{rdminvert}{The complete inverse on the disk}
+At the center $P=0$ the test vector vanishes,
+so we have to go back to Eq.~\eqref{rdmshift},
+where $\ell=0$. A positive semidefinite matrix
+with a zero diagonal entry has the entire
+corresponding row zero, so $h=0$. The remaining
+block has eigenvalues $1\pm k$. Thus\lean{centre_iff}
+\[
+          \text{fields supporting the center}\quad
+              \Longleftrightarrow\quad h=0,\quad |k|\le1 .
+\]
+At
+$|k|=1$ they support other points as well.
+
+At $x=\pm1$ the only possible state has both
+electrons on one site. Since a nonzero $h$ connects it
+to the covalent state, we need $h=0$. Its
+energy $1-kx$ must be no greater than zero, which
+is also sufficient at zero hopping. Thus $kx\ge1$.
+\lean{rdmPole}
+
+Inside either closed ellipse with $0<|x|<1$ we
+have $2P=|x|$ and Eq.~\eqref{rdmshiftvalue} gives
+$\ell=0$. Equation~\eqref{rdmfield} then fixes
+$h=0$, $k=\operatorname{sgn}x$. Conversely
+$D\ge|x|$ proves that these fields do support every
+point of the corresponding ellipse.\lean{rdmFlat}
+At $k=1$ the left doublon and the covalent singlet
+are degenerate, and their real superpositions give
+the elliptical boundary and their mixtures fill
+the interior.
+
+\topic{The curved part}
+Outside the ellipses and inside the circle,
+$0<\alpha<1/2$ and $2\alpha>|x|$, so we can simply
+divide to obtain
+\begin{equation}\label{rdmexplicit}
+    \ell=\frac{4\alpha^2-x^2}{4\alpha(1-2\alpha)},\qquad
+    h=\frac{\ell p}{2\alpha},\qquad
+    k=\frac{(1+\ell)x}{2\alpha}.
+\end{equation}
+For sufficiency, we complete the squares in the
+shifted energy of an arbitrary singlet $(u,v,w)$,
+\[
+     \ell\left|v-\frac{p}{2\alpha}u\right|^2+
+         (1+\ell)\left|w-\frac{x}{2\alpha}u\right|^2 .
+\]
+The coefficient of $|u|^2$ comes out to $1+\ell$
+by Eq.~\eqref{rdmfield}. Both terms are nonnegative.
+\lean{lower_squares} We have proved existence as
+well as uniqueness of the fields on the curved
+interior.\lean{rdmInterior}
+
+\topic{The rim}
+On the remaining boundary $R=1$ and $p\ne0$.
+Here $P=1/2$, and the right side of Eq.~\eqref{rdmshiftvalue}
+vanishes for every finite $\ell$, whereas the left
+side is $1-x^2=p^2>0$, so there is no finite supporting
+field.\lean{rdmPinned} Each of these matrices has
+a perfectly good pure parent, the doubly occupied
+spatial orbital. The repulsive interaction prevents
+it from being a ground state for any finite
+spin-independent one-body operator of the real
+form considered so far.
+
+\fig{rdmfieldplot}{On the balanced diameter $x=0$
+the occupation difference of the natural orbitals
+is $|p|$. Approaching a doubly occupied bonding
+orbital requires an unbounded hopping field. The
+right panel gives the inverse relation in units
+of the repulsion.}
+
+\worked{A fixed hopping}
+Take $x=0$ and $p=4/5$. Recover the physical
+hopping $t$ and site bias $v$, and determine whether
+the same matrix can be obtained at $t=1$ by adjusting $v$.
+
+\answer For nonzero $p$ on this diameter,
+$\ell=\alpha/(1-2\alpha)$ and
+$h=p/(2\sqrt{1-p^2})$. We obtain $h=2/3$, $k=0$.
+Thus $t=1/3$ and $v=0$. Since the field is unique,
+no choice of bias at $t=1$ will work. In general
+holding $t$ fixed means intersecting the inverse
+with the line $h=2t$.
+
+\topic{A phase in the hopping}
+We restore the imaginary coordinate $q$ of
+Eq.~\eqref{dimerreduction} and allow a one-body
+energy $-hp-jq-kx$. We still ask for a real
+target, $q=0$. Real trial amplitudes first impose
+all the conditions we just derived on $h,k$.
+There remains a test involving imaginary variations.
+
+If at the real null vector $(2P,p,x)$ we replace the
+last two entries by $p+\ii t,x+\ii r$, the
+extra terms in the shifted energy are
+\[
+                   \ell t^2+(1+\ell)r^2-2j(rp-xt).
+\]
+Both signs of each variation must give nonnegative
+energy, and it follows that $jp=jx=0$.\lean{rdmVanish}
+At the center we repeat the test at $(0,1,0)$ and
+again obtain $j=0$. Thus the real inverse is the
+complete answer at real data even when arbitrary
+Hermitian spin-independent fields are allowed.
+\lean{rdmCurrent}
+\leaf{rdmroot}{Testing a square-root approximation}
+We have an exact functional throughout a disk,
+and we can use it to test an approximation before
+minimizing either one. In the spin-restricted
+version of the M\"uller functional
+\citetext{mullerorig}, \citetext{kamil}, the
+interaction energy for $U=1$ takes the form
+\begin{equation}\label{rdmmuller}
+       M(\gamma)=2\sum_{i=L,R}\gamma_{ii}^2
+                         -\sum_{i=L,R}[(\sqrt\gamma)_{ii}]^2 .
+\end{equation}
+The first term is the Hartree contribution in
+this convention. In the second term we first
+take the positive square root of the entire
+matrix and only then read off its diagonal.
+Taking the square roots of the two diagonal
+entries instead would discard the coherence.
+
+\worked{The same diagonal twice}
+Evaluate Eq.~\eqref{rdmmuller} on $\gamma=I/2$
+and on the doubly occupied bonding orbital.
+Both have $\gamma_{LL}=\gamma_{RR}=1/2$.
+
+\answer The Hartree contribution is one in either
+case. The square root of $I/2$ is $I/\sqrt2$,
+so the subtracted term is one and the result
+is zero. The bonding projector is its own positive
+square root, so the subtracted term is $1/2$
+and the result is $1/2$. These are exactly the
+two ensemble minima at these matrices. In the
+first case we have selected the covalent state
+among all states of that matrix.
+
+\topic{A square root without eigenvectors}
+We set $d=\sqrt{1-R}$, so that $\det\gamma=d^2/4$.
+Since $\operatorname{Tr}\gamma=1$, its characteristic
+equation is $\gamma^2-\gamma+(d^2/4)I=0$. Hence
+\[
+       (\gamma+dI/2)^2=(1+d)\gamma,\qquad
+       \sqrt\gamma=\frac{\gamma+dI/2}{\sqrt{1+d}} .
+\]
+The right side is positive semidefinite, including
+at the rim.\lean{root_spec} The two terms in
+Eq.~\eqref{rdmmuller} become $1+x^2$ and
+$[(1+d)^2+x^2]/[2(1+d)]$. Using
+$(1-d)(1+d)=p^2+x^2$ gives\lean{muller_formula}
+\begin{equation}\label{rdmmapprox}
+                 M(p,x)=x^2+\frac{p^2}{2(1+\sqrt{1-R})}.
+\end{equation}
+
+\topic{Comparing the three answers}
+If we subtract Eq.~\eqref{rdmmapprox} from the pure
+functional, the result simplifies considerably,
+\[
+                     R(F_{\rm p}-M)=x^2(1-R).
+\]
+This comparison is exact.\lean{pure_difference}
+Outside the ellipses the pure and ensemble answers
+coincide. Inside, we use $p^2\le2|x|(1-|x|)$ to get
+\[
+                    M\le x^2+p^2/2\le |x|=F_{\rm e}.
+\]
+The first inequality is strict for $R<1$ and
+$p\ne0$, while at $p=0$ we compare $x^2$ directly with
+$|x|$. Together the results give\lean{rdmComparison}
+\begin{equation}\label{rdmorder}
+       M\le F_{\rm e}\le F_{\rm p},\qquad
+       M=F_{\rm e}\ \Longleftrightarrow\
+                   x=0\ \text{or}\ R=1 .
+\end{equation}
+We have an approximation which is exact on the
+entire balanced diameter and on every determinant
+on the boundary, while it underestimates the ensemble
+minimum at every imbalanced interior point.
+
+\fig{rdmsections}{Two cuts through the disk.
+At balance the three curves coincide. At $x=1/2$
+the pure and ensemble answers separate over a
+whole interval of coherences. The approximate
+functional lies below both curves until the rim.
+All energies are in units of $U$.}
+
+\worked{An approximate energy without a pair matrix}
+Take $x=1/2$ and $p=0$ again. Determine whether a
+physical pair matrix contracting to this $\gamma$ can
+have the M\"uller interaction energy.
+
+\answer The approximation gives $1/4$, while the
+minimum over all physical singlet ensembles with
+this contraction is $1/2$. In fact the simple
+bound $D\ge|x|$ applies to every two-electron
+state of the two sites. A value $1/4$ would give
+the right doublon probability $(D-x)/2=-1/8$.
+We have identified a particular negative pair
+probability which the approximate energy would
+require.
+
+\leaf{rdmtransfer}{A charge that moves when it should stay in place}
+The difference between two functionals may look
+modest on a plot of their values. Consider what
+happens to the minimizing charge in the limit of
+two uncoupled sites, $t=0$. The exact energy
+at prescribed imbalance is minimized at $p=0$
+with value $|x|-kx$. For $|k|<1$,
+\[
+                    |x|-kx\ge(1-|k|)|x| .
+\]
+The unique minimizing imbalance is zero, and at that
+imbalance the only coherence with no energy cost is
+$p=0$, so the whole minimizing matrix stays
+fixed while we change the bias.\lean{rdmPlateau}
+
+In the approximation the coherence term of
+Eq.~\eqref{rdmmapprox} is nonnegative and vanishes
+only at $p=0$. We are left with
+\[
+                      x^2-kx=(x-k/2)^2-k^2/4 .
+\]
+The unique minimizing matrix now has $p=0$ and
+$x=k/2$ for the same range of biases.
+\lean{rdmFractional} Take $k=3/5$. The exact
+answer is one electron on each site, while the
+approximation gives occupations $1.3$ and $.7$.
+Both theories began at exactly the same energy
+and the same matrix at $k=0$.
+
+\fig{rdmcharge}{At zero hopping the exact minimum
+over coherence has a corner at balance. The
+quadratic approximation rounds it off. A bias
+of $3/5$ moves the approximate minimum by $.3$.
+The right panel follows both minimizing imbalances
+through the interval of the exact plateau.}
+
+We can make the reason for the error particularly
+clear here. A small imbalance requires some
+probability of double occupation. At zero hopping
+there is no kinetic energy to be gained from
+mixing the sites. The exact energy of that probability
+is linear in $|x|$, and the approximation has replaced
+it by a quadratic term. For any positive bias,
+however small, the linear gain $kx$ can now exceed
+the quadratic term for sufficiently small $x$.
+
+This example also suggests a useful way of testing
+a proposed functional. First we check whether its value
+at a fixed matrix is possible for any physical
+pair probabilities, and then we vary a field and check
+whether it moves the minimizing matrix by the
+right amount. The two tests required different
+pieces of information, and for this dimer we could
+do both by hand.
+
+\worked{One matrix, four tests}
+A measurement gives $x=3/5$, $p=0$. In the exact
+singlet problem, determine whether this matrix can come
+from a pure state, a pure ground state, a ground ensemble,
+or a noninteracting closed-shell determinant. Find the
+field that would support it in the M\"uller approximation
+at zero hopping.
+
+\answer The natural occupations of either spin are
+$4/5$ and $1/5$. A superposition of the left and
+right doublons with those probabilities gives the
+matrix. The pure search gives one, while the ensemble
+search gives only $3/5$, so no pure state with these data
+can be a ground state. A ground ensemble is possible
+at $h=0,k=1$, with weight $3/5$ on the left doublon
+and the rest on the covalent singlet. A closed
+shell is impossible since neither natural occupation
+is an integer. In the approximation the coherence
+still minimizes at zero. Completing the square
+gives $k=6/5$ for the requested value of $x$.
+At that same field the exact system would have
+both electrons on the left. The discrepancy now
+appears in the inverse experiment as well.
+
+In the next chapter we will change the variational
+calculation in another way. We will retain the
+exact energy of every trial state but first allow
+only determinants. We will see which errors can be
+removed by letting the two spin orbitals take different
+shapes, and which require superposing determinants.

@@ -1,0 +1,600 @@
+\parttitle{1}{One electron on a lattice}{One electron on a lattice}
+Suppose we prepare an electron in the ground state of two coupled
+quantum dots, measure its position and find it on the left.
+We repeat the preparation and the measurement many times, and in the
+end we find the electron on the left in four cases out of five.
+
+We would like to know by how much the potential energy on the left
+differs from that on the right. To answer this question we need
+one more piece of information, namely how easily the
+electron can move between the two dots.
+
+\topic{A first calculation}
+We describe each dot by one orbital and denote these two orthonormal
+orbitals by $\ket L$ and $\ket R$ and write
+\[
+ \ket\psi=a\ket L+b\ket R,\qquad |a|^2+|b|^2=1.
+\]
+We keep the spin fixed throughout this chapter. The two numbers
+$n_L=|a|^2$ and $n_R=|b|^2$ constitute the density. A single
+measurement gives either zero or one for the occupation of the
+left dot, and its mean is $n_L$.
+
+Let the diagonal matrix elements of the Hamiltonian be $v_L$ and
+$v_R$. We choose the relative phase of the orbitals so that the
+off-diagonal element is real and negative, and call its magnitude
+$t$ the hopping amplitude. The Schrödinger equation reads
+\begin{equation}\label{dots}
+ \begin{pmatrix}v_L&-t\\-t&v_R\end{pmatrix}
+ \begin{pmatrix}a\\b\end{pmatrix}
+ =E\begin{pmatrix}a\\b\end{pmatrix}.
+\end{equation}
+For fixed $|a|$ and $|b|$ the only term in the energy that depends
+on their phases is $-2t\,\operatorname{Re}(a^*b)$, which is smallest
+when the phases agree. We can therefore take $a$ and $b$ positive
+in our example. The measured probabilities give
+\[
+ a=\frac2{\sqrt5},\qquad b=\frac1{\sqrt5}.
+\]
+Dividing the first row of Eq.~\eqref{dots} by $a$ and the second
+by $b$, we obtain $v_L=E+t/2$ and $v_R=E+2t$, so the left dot lies
+lower by $3t/2$. Note that we have found the potential difference without
+knowing the ground-state energy.
+
+\leaf{forward}{From the potential to the density}
+We have just solved a small inverse problem. Let us now work in
+the usual direction and specify the potential first, where it is
+convenient to write
+\[
+ \bar v=\frac{v_L+v_R}{2},\qquad v=v_L-v_R,\qquad
+ H=\bar v I+\begin{pmatrix}v/2&-t\\-t&-v/2\end{pmatrix}.
+\]
+Adding a constant to the potential shifts both energies by the
+same amount and leaves the eigenvectors unchanged, so the density
+can tell us nothing about $\bar v$. Choosing $\bar v=0$
+fixes our zero of energy, and we will often call such a choice a gauge.
+
+The characteristic equation is $E^2-v^2/4-t^2=0$. Hence
+\begin{equation}\label{onelevels}
+ E_\pm(v)=\pm\frac{\Omega}{2},\qquad \Omega=\sqrt{v^2+4t^2}.
+\end{equation}
+At $v=0$ the lower state has $a=b$ and the upper one has $a=-b$.
+At any finite $v$ and $t>0$ neither component can vanish, since for
+$a=0$ the first row of Eq.~\eqref{dots} would give $tb=0$.
+
+For the lower state the first row gives $b/a=(\Omega+v)/(2t)$.
+Using $4t^2=(\Omega-v)(\Omega+v)$ we find
+\[
+ \frac{n_R}{n_L}=\frac{\Omega+v}{\Omega-v},\qquad
+ n_L=\frac12\left(1-\frac v\Omega\right),\quad n_R=1-n_L.
+\]
+A positive $v$ raises the energy on the left and reduces $n_L$,
+and this sign will be useful when checking more complicated examples.
+
+\worked{Recovering the measured probabilities}
+Put $v=-3t/2$ and $\bar v=0$. Find the two energies and the
+left occupation in each state.
+\answer We have $\Omega=5t/2$, so the energies are $-5t/4$
+and $5t/4$. The ground state has $n_L=4/5$, while the orthogonal
+state has components $(1,-2)/\sqrt5$ and $n_L=1/5$.
+Thus the same pair of site potentials can produce quite different
+densities if we change the preparation.
+
+\leaf{slope}{Reading a density from an energy curve}
+An occupation can also be measured by changing a potential.
+Differentiate $H(v)\ket{\psi(v)}=E(v)\ket{\psi(v)}$ and multiply
+from the left by $\bra{\psi(v)}$. For a normalized eigenstate
+we obtain
+\[
+ \langle\psi|H'|\psi\rangle+\langle\psi|H|\psi'\rangle
+ = E'+E\langle\psi|\psi'\rangle .
+\]
+The last terms on the two sides cancel because $H$ is Hermitian,
+which gives the Hellmann--Feynman theorem~\citetext{forces}.
+For the moment we assume that we can differentiate the eigenstate,
+which the gap $\Omega>0$ allows us to do here.
+
+In our gauge $H'=(\hat n_L-\hat n_R)/2$, where $\hat n_i$ projects
+onto site $i$. We will use the notation
+\begin{equation}\label{halfx}
+ \opD=\frac{\hat n_L-\hat n_R}{2},\qquad
+ x=\av{\opD}=\frac{n_L-n_R}{2}.
+\end{equation}
+The derivative is therefore
+\[
+ E_-'(v)=x=-\frac{v}{2\sqrt{v^2+4t^2}} .
+\]
+For one electron $n_L=1/2+x$, while when we put a second electron on
+the same two sites in Chapter~12, $n_L=1+x$. In both cases the
+potential energy in the chosen gauge is $vx$.
+
+\topic{The choice of the varied potential}
+Take $v_R=0$ and vary $v_L=v$ instead. The Hamiltonian has then acquired
+the extra term $(v/2)I$, and its ground energy is now $E_-(v)+v/2$,
+whose derivative is $x+1/2=n_L$. The two experiments give the
+same occupations, but the slopes differ because the two experiments
+vary different combinations of the site potentials.
+
+\worked{An energy measurement}
+In the symmetric gauge an experimentalist measures a slope of
+$0.30$ for the ground energy in units of the applied energy
+difference. Recover the occupations.
+\answer We obtain $n_L=0.80$ and $n_R=0.20$, which are the data
+with which we started.
+
+\leaf{functional}{The first density functional}
+Let us prescribe $x$ and minimize the energy over all normalized
+wavefunctions with this imbalance. This is the constrained search
+introduced by Levy~\citetext{levy}. We already know the two
+moduli, $|a|=\sqrt{1/2+x}$ and $|b|=\sqrt{1/2-x}$, so only the
+relative phase remains to be chosen. Aligning the phases gives
+\begin{equation}\label{oneF}
+ F_t(x)=-2t\sqrt{(1/2+x)(1/2-x)}
+       =-t\sqrt{1-4x^2},\qquad |x|\leq\tfrac12 .
+\end{equation}
+This functional contains no reference to $v$. However, it does depend on
+the hopping, which we have agreed to keep fixed, and this is the
+sense in which the functional is universal for this problem.
+
+We still have to minimize over the density,
+\[
+ E_-(v)=\min_{|x|\leq1/2}\{F_t(x)+vx\}.
+\]
+For $t>0$ the minimum lies in the interior, where
+$F_t''(x)=4t/(1-4x^2)^{3/2}>0$, and the derivative of $F_t$
+runs from $-\infty$ to $+\infty$. The equation
+$F_t'(x)+v=0$ therefore has exactly one solution, and read in
+the opposite direction it gives us the inverse potential,
+\begin{equation}\label{oneinv}
+ v=-\frac{4tx}{\sqrt{1-4x^2}}.
+\end{equation}
+
+\topic{A useful change of notation}
+Put two electrons of opposite spin in this orbital and let them
+move independently. Their mean imbalance is $d=2x$ and the total
+kinetic energy is $2F_t(x)$. Thus\lean{reference}
+\[
+ v=-\frac{2td}{\sqrt{1-d^2}},\qquad
+ T_{\s}(d)=-2t\sqrt{1-d^2}.
+\]
+This is the reference system we will need for the interacting
+problem. The same potential acts on both electrons, and their
+occupations add, as do their kinetic energies.
+
+\worked{A density at the endpoint}
+Find a wavefunction with $x=1/2$ and decide whether it can be a
+ground state for finite $v$ and $t>0$.
+\answer The state $\ket L$ has precisely this imbalance. The hopping
+produces a component $-t\ket R$ in $H\ket L$, so it cannot even
+be an eigenstate.
+
+\leaf{crossing}{Turning off the hopping}
+The two uncoupled levels $v/2$ and $-v/2$ cross at $v=0$,
+where a finite hopping opens a gap $2t$. Let us compare the
+ground energy and its slope as we reduce this gap.
+
+\fig{crossing}{The ground energy and its derivative for two hopping
+amplitudes in a fixed energy unit. The thin dotted lines give
+the limiting curves for $t=0$. At zero hopping the slope jumps
+from $1/2$ to $-1/2$.}
+
+For any positive hopping the derivative of the imbalance is
+\[
+ \frac{\dd x}{\dd v}
+ =-\frac{2t^2}{(v^2+4t^2)^{3/2}} .
+\]
+At $v=0$ this is $-1/(4t)$. Equivalently, the positive
+susceptibility $-\dd d/\dd v$ for the doubly occupied orbital is
+$1/(2t)$.\lean{free_response} The response becomes arbitrarily large
+at the crossing, while at any fixed nonzero bias it tends to zero.
+
+\worked{The width of the crossover}
+Determine the bias interval needed to change $n_L$ from $3/4$
+to $1/4$. Repeat the calculation when the hopping is halved.
+\answer We need $x=1/4$ and $x=-1/4$. Equation~\eqref{oneinv}
+gives $v=-2t/\sqrt3$ and $v=2t/\sqrt3$. Halving $t$ halves
+the width $4t/\sqrt3$, while the occupation change stays the same.
+
+\leaf{limits}{At the level crossing}
+With $t=0$ the electron can simply occupy the site with the lower
+potential. In the symmetric gauge the energy is
+\[
+ E(v)=-\frac{|v|}{2}.
+\]
+At $v=0$ every normalized wavefunction minimizes the energy,
+so we can realize any imbalance in $[-1/2,1/2]$. It would be
+unreasonable to ask for a single derivative to give us all these
+answers, and instead we have two one-sided derivatives,
+\[
+ E'_-(0)=\lim_{h\uparrow0}\frac{E(h)-E(0)}h=\frac12,
+ \qquad
+ E'_+(0)=\lim_{h\downarrow0}\frac{E(h)-E(0)}h=-\frac12 .
+\]
+Here the subscripts on the derivatives specify the side from which
+we approach the crossing. The left slope gives the largest
+minimizing imbalance, and the right slope the smallest.
+
+There is a useful way of obtaining the entire interval.
+Any ground state at zero bias is a trial state at bias $v$,
+and consequently its imbalance must satisfy
+\begin{equation}\label{support1}
+ E(v)\leq E(0)+vx\qquad\text{for all }v .
+\end{equation}
+Taking $v>0$ gives $x\geq-1/2$, and taking $v<0$ gives $x\leq1/2$.
+These are exactly the two restrictions we found by writing down
+the states. For examples of higher-dimensional regions of
+degeneracy see Ref.~\citetext{geometry}. We will return to supporting lines of this kind when
+we discuss convexity~\citetext{lieb}.
+
+\topic{Approaching the crossing along different paths}
+If we set $v=0$ before taking $t$ to zero, we find $x=0$,
+while if we keep $v>0$ until the hopping vanishes, we find $x=-1/2$.
+We can select any interior value by putting $v=\lambda t$ and
+then decreasing $t$. Indeed,
+\[
+ x=-\frac{\lambda}{2\sqrt{\lambda^2+4}}.
+\]
+For $\lambda=-3/2$ the electron is still on the left with
+probability $4/5$, however small the hopping. In fact, the limiting
+Hamiltonian alone does not specify which member of its ground
+space we prepared.
+\leaf{graph}{One electron on a graph}
+We can replace the two dots by any finite collection of sites
+and draw a line between two sites whenever the electron can hop
+directly from one to the other. The sites and these lines form
+a graph, and we write $i\sim j$ if $i$ and $j$ are neighbours. We
+assume for now that all hopping matrix elements are equal to
+$-t$, with $t>0$. The graph is connected if we can reach any site
+from any other by a succession of hops.
+
+The wavefunction assigns an amplitude $\psi_i$ to each site.
+With $n_i=|\psi_i|^2$ and $\sum_i n_i=1$ the energy is
+\begin{equation}\label{graphenergy}
+ {\cal E}[\psi]=\sum_i v_i n_i
+ -2t\sum_{\{i,j\}}\operatorname{Re}(\psi_i^*\psi_j).
+\end{equation}
+We count each bond once, so the factor two accounts for the two
+directions in which the electron can hop. This is a simple example
+of the lattice formulation of density functional
+theory~\citetext{chayes},~\citetext{lattice}.
+
+\topic{A variational argument}
+We will use the fact that a normalized state of minimum energy
+is an eigenstate.\lean{isGroundState_eigen} To see this, vary the
+Rayleigh quotient $\langle\psi|H|\psi\rangle/\langle\psi|\psi\rangle$
+at a minimum $\psi$ in the direction of an arbitrary vector $u$.
+The derivative at zero of the quotient for $\psi+\epsilon u$ is
+\[
+ 2\operatorname{Re}\langle u|(H-E)\psi\rangle=0 .
+\]
+Choosing $u=(H-E)\psi$ proves the assertion. Note that a minimum exists
+because the unit sphere is compact in finite dimension.
+
+For fixed occupations we can minimize Eq.~\eqref{graphenergy} by
+choosing the same phase at all sites. This minimizes every bond
+term separately, since
+$\operatorname{Re}(\psi_i^*\psi_j)\leq|\psi_i||\psi_j|$.
+The exact one-electron functional on this graph is consequently
+\begin{equation}\label{graphF}
+ F_t[n]=-2t\sum_{\{i,j\}}\sqrt{n_i n_j}.
+\end{equation}
+Taking the absolute value of a ground state again gives a ground
+state,\lean{abs_isGroundState} and this last observation will allow us
+to solve the inverse problem without guessing any phases.
+
+\leaf{positivity}{An empty site and the inverse problem}
+Suppose we measure the density on a connected graph and find an
+exactly empty site. We will show that this is incompatible with a
+ground state for the hopping we have chosen and any finite site
+potentials.
+
+Take the nonnegative ground state $u_i=\sqrt{n_i}$, whose
+Schrödinger equation at site $i$ reads
+\begin{equation}\label{siteeq}
+ (v_i-E)u_i=t\sum_{j\sim i}u_j.
+\end{equation}
+If $u_i=0$, the sum on the right vanishes. Since all its terms are
+nonnegative, \emph{each} neighbour has zero amplitude. We can
+apply the same argument to each of those sites in turn, and on a
+connected graph we eventually reach every site, which contradicts
+normalization. Therefore $u_i>0$ everywhere.\lean{pos_of_nonneg}
+
+\topic{Reconstructing the potential}
+We may now divide by $u_i$ at every site and obtain
+\begin{equation}\label{graphinverse}
+ v_i=E+t\sum_{j\sim i}\sqrt{\frac{n_j}{n_i}} .
+\end{equation}
+The unknown energy adds the same constant to all sites, so if two
+potentials have the same ground-state density, their difference
+is constant.\lean{hk_single_particle} This is our first example
+of the density-to-potential mapping of Hohenberg and
+Kohn~\citetext{hk}. On a lattice the assumptions on the hopping
+deserve particular attention~\citetext{graphs}.
+
+\worked{Disconnecting one site}
+Take a bond with hopping $-t$ and zero potential on both sites.
+Add a third site of energy $w$ with no bonds and determine the
+ground-state density as a function of $w$.
+\answer The bonding orbital has energy $-t$, so for $w>-t$ the
+density is $(1/2,1/2,0)$ and gives no information about the precise
+value of $w$. For $w<-t$ the electron occupies the isolated site.
+At $w=-t$ every superposition of the two ground orbitals is
+allowed, and the possible densities are
+$((1-p)/2,(1-p)/2,p)$ with $0\leq p\leq1$.
+
+\leaf{existence}{Existence of the reconstructed potential}
+We have established uniqueness, but existence requires a second
+argument. Given any strictly positive list $n_i$ that sums to
+one, set $u_i=\sqrt{n_i}$ and choose
+\[
+ v_i=t\sum_{j\sim i}\frac{u_j}{u_i}.
+\]
+This choice sets $E=0$ in Eq.~\eqref{graphinverse}, so that by construction
+$Hu=0$. However, we still have to exclude the possibility that another
+state has negative energy.
+
+Take an arbitrary trial vector $y$ and write $y_i=u_i f_i$.
+The contribution of a single bond $\{i,j\}$ to the potential
+energy is
+\[
+ t\frac{u_j}{u_i}|y_i|^2+
+ t\frac{u_i}{u_j}|y_j|^2
+ =t u_i u_j\big(|f_i|^2+|f_j|^2\big).
+\]
+The hopping along the same bond contributes
+$-2t u_i u_j\operatorname{Re}(f_i^* f_j)$. Adding the terms
+on all bonds gives the ground-state transformation
+\begin{equation}\label{edgeform}
+ \langle y|H|y\rangle=t\sum_{\{i,j\}}u_i u_j |f_i-f_j|^2 .
+\end{equation}
+Every term is nonnegative.\lean{edge_form} Equality requires
+$f_i=f_j$ across every bond, which on a connected graph makes
+$y$ proportional to $u$. This identity also has applications
+on infinite graphs~\citetext{transform}.
+
+\topic{The one-electron representability theorem}
+For fixed negative hopping on every bond of a finite connected
+graph, the ground-state densities of finite scalar potentials are
+precisely the strictly positive normalized densities, and each has
+a unique potential up to an additive constant and a unique ground
+state up to a common phase.\lean{graph_inverse}
+
+The distinction between two types of representability is already
+visible. Every nonnegative normalized list is the density of some
+one-electron state, which is $N$-representability for $N=1$.
+Requiring the state to minimize the energy for some allowed
+potential gives the more restrictive condition of ground-state
+$v$-representability.
+
+\leaf{uniform}{Keeping the density fixed while changing the lattice}
+Consider four sites occupied with equal probability, a density that we would like
+to realize on three different graphs. Since
+$\sqrt{n_j/n_i}=1$ for every bond, Eq.~\eqref{graphinverse} gives
+\[
+ v_i=E+t\,d_i,
+\]
+where $d_i$ is the number of neighbours of site $i$, also called
+its degree, and we can choose $E=0$ in all three calculations.
+
+\fig{networks}{Three lattices with $n_i=1/4$ at every site.
+The numbers inside the circles are $v_i/t$ in the gauge $E=0$.
+Each line represents a hopping matrix element $-t$.}
+
+A constant potential suffices on the square. On the open chain
+we have to raise the two central sites by $t$ relative to the
+ends, while on the star we have to raise the centre by $2t$ relative
+to the outer sites. In both cases the extra potential compensates for the
+additional bonds. Note that the uniqueness theorem fixes the graph as
+well as the hopping before comparing two potentials.
+
+\worked{Removing the potential from the star}
+Set all four potentials to zero and find the density on the central
+site without diagonalizing a four by four matrix.
+\answer The three outer sites have equal amplitudes by symmetry
+and uniqueness. Calling this amplitude $b$ and the central one $a$,
+we obtain the two equations
+\[
+ Ea=-3tb,\qquad Eb=-ta.
+\]
+We choose the negative root $E=-\sqrt3\,t$. Thus $a=\sqrt3\,b$,
+and $a^2+3b^2=1$ gives $n_{\rm centre}=1/2$, while each outer site
+has occupation $1/6$.
+
+\leaf{middle}{Depleting the middle of a chain}
+For a quantitative example consider an open chain with three sites.
+We prescribe the occupations
+\[
+ n_1=n_3=\frac{1-p}{2},\qquad n_2=p,\qquad 0<p<1 .
+\]
+Since an electron moving from one end to the other has to pass through
+the central site, let us calculate the barrier needed to keep the
+occupation of this site small.
+
+In the zero-energy gauge, Eq.~\eqref{graphinverse} gives
+\[
+ v_1=v_3=t\sqrt{\frac{2p}{1-p}},\qquad
+ v_2=t\sqrt{\frac{2(1-p)}p}.
+\]
+Subtracting the two potentials yields the required
+bias,\lean{chain_inverse}
+\begin{equation}\label{chainbias}
+ w=v_2-v_1=\sqrt2\,t\,\frac{1-2p}{\sqrt{p(1-p)}}.
+\end{equation}
+When the three potentials are equal, the central site has
+occupation $1/2$, and to make the density uniform we need $p=1/3$,
+which gives $w=t$ in agreement with the degree rule.
+
+\topic{The height of a high barrier}
+For small $p$ the product $\sqrt p\,w$ tends to $\sqrt2\,t$.
+Thus $p$ falls off as $2t^2/w^2$ when the barrier becomes
+large.\lean{empty_limit} At the other end the same calculation
+gives $\sqrt{1-p}\,w\to-\sqrt2\,t$.\lean{full_limit} We can therefore make
+the middle site almost empty or almost full, but neither endpoint
+occurs at finite bias.
+
+\worked{A one per cent occupation}
+Estimate the height of the barrier required for $p=0.01$ and
+compare with the exact result.
+\answer The leading term gives $w/t\simeq\sqrt{200}=14.14$.
+The exact value is $\sqrt2(0.98)/\sqrt{0.0099}\simeq13.93$.
+Note that a fourfold reduction in a small occupation requires approximately
+twice the barrier. A small absolute error in a very low density
+can therefore matter appreciably when we infer a potential.
+
+\leaf{frustration}{A triangle with an invisible potential}
+The proof of strict positivity used the common sign of the hopping,
+and to see what can go wrong let us change the off-diagonal elements
+to $+1$ on a triangle, in units of their magnitude. Put a potential
+$w>0$ on site 3 and zero on the other two, so that
+\[
+ H_w=\begin{pmatrix}0&1&1\\1&0&1\\1&1&w\end{pmatrix},
+ \qquad
+ \psi=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\\0\end{pmatrix}.
+\]
+The first two rows give $H_w\psi=-\psi$ on those sites,
+while at site 3 the two incoming amplitudes cancel. The third row is
+therefore satisfied for \emph{any} value of $w$.
+
+We can decide whether this eigenstate minimizes the energy by
+adding one to the diagonal. For every vector $y$,
+\begin{equation}\label{triangleform}
+ \langle y|(H_w+I)|y\rangle
+   =|y_1+y_2+y_3|^2+w|y_3|^2 .
+\end{equation}
+The energy is bounded below by $-1$ for normalized states,
+and for $w>0$ equality requires $y_3=0$ and $y_1=-y_2$.
+Thus the ground state is nondegenerate. In particular $w=1$
+and $w=2$ give exactly the same density $(1/2,1/2,0)$, yet
+the potentials differ on just one site.\lean{hk_fails_frustrated_nondeg}
+Ground-state degeneracy cannot explain the failure of uniqueness
+in this example, since we even know a common ground state. What prevents
+us from finding the potential is the node at site~3. For the role
+of nodes in many-electron systems see Refs.~\citetext{graphs}
+and~\citetext{nodes}.
+
+\topic{Why the loop matters}
+On an open chain we can change the sign of every hopping by
+multiplying the orbitals on alternate sites by $-1$. However, on a triangle
+this prescription fails. If the phases at sites 1 and 2 differ
+by $\pi$, and the phases at sites 2 and 3 also differ by $\pi$,
+then sites 1 and 3 have equal phases, and the third bond keeps its
+original sign. This incompatibility is called frustration.
+
+The example concerns one electron, while in the two-fermion triangle of
+Penz and van Leeuwen~\citetext{graphs} the vertices of the
+corresponding graph label \emph{configurations}. We will meet the
+additional signs due to fermion exchange in Chapter~2.
+\leaf{threaded}{Threading a ring with magnetic flux}
+Let us arrange $L\geq3$ sites on a ring and number them from $0$
+to $L-1$, so that the neighbours of site 0 are sites 1 and $L-1$.
+We set the site potentials to zero. A magnetic flux through the
+ring gives an electron a phase on going once around the
+loop~\citetext{ab}. We denote this dimensionless phase by $\Phi$
+and choose its sign by fixing the forward direction.
+
+We can distribute the phase equally among the bonds, so that a forward
+hop has matrix element $-t\ee^{\ii\Phi/L}$ and a backward
+hop has its complex conjugate. In the equation at site $j$ the
+forward hop comes \emph{from} $j-1$. Hence
+\[
+ (H\psi)_j=-t\big(\ee^{\ii\Phi/L}\psi_{j-1}
+                +\ee^{-\ii\Phi/L}\psi_{j+1}\big).
+\]
+Each index is understood modulo $L$. Starting from a constant
+amplitude, we can multiply it by the same phase factor at each
+step, and periodicity requires that its $L$th power be one. The
+resulting plane waves are
+\[
+ \psi^{(m)}_j=\frac1{\sqrt L}\ee^{2\pi\ii m j/L},\qquad
+ m=0,1,\ldots,L-1 .
+\]
+They form an orthonormal basis by the finite geometric sum.
+Substituting in the Schrödinger equation gives\lean{dispersion}
+\begin{equation}\label{ringdisp}
+ E_m(\Phi)=-2t\cos\left(\frac{\Phi-2\pi m}{L}\right).
+\end{equation}
+Every plane wave has occupation $1/L$ at every site.
+
+\topic{Choosing the ground state}
+We minimize the energy by choosing the integer $m$ nearest to
+$\Phi/(2\pi)$, reducing $m$ modulo $L$ if necessary.\lean{ground_eq}
+Indeed, this brings the argument of the cosine closest to zero
+modulo $2\pi$. For $-\pi<\Phi<\pi$ we obtain $m=0$, while at $\Phi=\pi$
+the states $m=0$ and $m=1$ have equal energy. Increasing $\Phi$
+by $2\pi$ merely relabels the levels, so the ground energy is
+periodic in the flux.
+
+\leaf{circulation}{A current without a change of density}
+Starting with $\ii\dot\psi=H\psi$ in units with $\hbar=1$,
+differentiate $n_j=\psi_j^*\psi_j$. The two terms in the
+Hamiltonian give a difference of currents,
+\[
+ \dot n_j=J_{j-1,j}-J_{j,j+1},\qquad
+ J_{j,j+1}=2t\,\operatorname{Im}
+    \left(\ee^{-\ii\Phi/L}\psi_j^*\psi_{j+1}\right).
+\]
+Here $J$ is a particle current, while for an electron the electric
+current also includes its negative charge. A stationary density
+requires the same current through each successive bond. On an
+open chain the current must therefore vanish at the ends, whereas on the ring it
+can circulate indefinitely~\citetext{persistent}.
+
+Inserting a plane wave we find
+\begin{equation}\label{ringcurrent}
+ J_m=-\frac{2t}{L}\sin\left(\frac{\Phi-2\pi m}{L}\right)
+     =-\frac{\dd E_m}{\dd\Phi}.
+\end{equation}
+We obtained the density by differentiating with respect to a site
+potential, and here the derivative with respect to a phase gives the
+current, with the sign fixed by our convention.\lean{derivative}
+
+\fig{flux}{The lowest two competing branches on a four-site ring.
+The solid curve follows the ground energy on the left and its
+negative slope on the right. At $\Phi=\pi$ the two open circles
+give the currents of the two plane waves.}
+
+At the crossing the two plane waves carry opposite currents of
+magnitude $(2t/L)\sin(\pi/L)$.\lean{currents} Both have the
+same density. However, a coherent superposition can have a nonuniform
+density because the two waves interfere.
+
+\leaf{oneproblems}{Three experiments with four sites}
+Let us put these results together. In each of the following experiments the electron
+is in a ground state and every site has occupation $1/4$. We set
+$t=1$ and denote by \emph{bias} a difference of site potentials.
+
+\worked{An open chain}
+Find the four potentials, taking the potential on the first site
+as zero. Then add a bond joining the two ends and decide whether the
+density can stay uniform if the potentials are left unchanged.
+\answer The degrees on the chain are $1,2,2,1$, so we obtain
+$(0,1,1,0)$. Closing the chain makes all four degrees equal, and
+for real hopping $-1$ on every bond the only potentials giving
+a uniform ground density are now constant. The density must therefore change.
+
+\worked{A ring in a magnetic field}
+Keep all four site potentials equal, set $\Phi=\pi/2$ and then
+reverse the field. Calculate the two ground energies and currents.
+\answer In both cases $m=0$ and the energy relative to the common
+potential is $-2\cos(\pi/8)$. The currents are
+$-\sin(\pi/8)/2$ and $+\sin(\pi/8)/2$, respectively.
+Changing the flux changes the hopping phases, so the uniqueness
+result for a fixed hopping operator makes no assertion about
+this experiment.
+
+\worked{At half a flux quantum}
+At $\Phi=\pi$ take $\psi=(\psi^{(0)}+\psi^{(1)})/\sqrt2$.
+Find the occupations and current, and compare with an equal statistical
+mixture of the same two states.
+\answer We have $n_j=(1+\cos(\pi j/2))/4$, or
+$(1/2,1/4,0,1/4)$. A bond incident on the empty site carries
+no current, and stationarity makes the current zero everywhere.
+The mixture also has zero current, but all four occupations are
+$1/4$. The relative phase of the amplitudes matters in the
+superposition.
+
+\topic{An investigation}
+Raise the potential on the empty site by a positive amount.
+Use the variational principle to decide whether the superposition
+remains a ground state and whether it is still degenerate.
+Compare your argument with Eq.~\eqref{triangleform}.

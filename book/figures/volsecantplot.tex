@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(6.65,.88)},x=3cm,y=4cm]
+ \draw[axis] (-2,0)--(2,0) node[below] {$e/a$};
+ \draw[axis] (0,0)--(0,1.12) node[left] {$f$};
+ \foreach \x in {-1,0,1} \node[below] at (\x,0) {$\x$};
+ \draw[guide] (-1,0)--(-1,.982);
+ \draw[level] plot[domain=-1.87:1.88,samples=121] (\x,{1/(1+exp(4*\x))});
+ \draw[upper] (-1.12,1.04)--(1.12,-.04);
+ \draw[lower] (-.45,.1204)--(1.83,-.04065);
+ \fill (-1,.982) circle (2pt) (1,.018) circle (2pt);
+ \node[even] at (.86,.68) {secant};
+ \draw[even,->] (.65,.64)--(.24,.41);
+ \draw[odd,->] (1.42,.33) node[above] {tangent}--(1.36,.018);
+\end{scope}
+\end{plate}
+\end{document}

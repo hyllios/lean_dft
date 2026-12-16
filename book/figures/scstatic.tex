@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.84,.76)},x=1.56cm,y=6.9cm]
+    \draw[axis] (0,0)--(3.55,0) node[above] {$\lambda$};
+    \draw[axis] (0,0)--(0,.665) node[right] {$r$};
+    \draw[lower] plot coordinates \pairStatic;
+    \draw[upper] (0,0)--(3.2,.64);
+    \node[even,rotate=41] at (.58,.204) {$\lambda/5$};
+    \node[odd] at (1.74,.56) {$r_\beta$};
+    \node[left] at (0,.5) {$1/2$};
+    \foreach \x in {0,.95,2.5} \fill (\x,{.2*\x}) circle (1.7pt);
+    \foreach \x in {0,1,2,3} \draw[tick] (\x,0)--(\x,-.012) node[below] {$\x$};
+  \end{scope}
+  \begin{scope}[shift={(7.92,3.04)},x=1.5cm,y=4.07cm]
+    \draw[axis] (0,0)--(3.56,0) node[above] {$\lambda$};
+    \draw[axis] (0,-.58)--(0,.55) node[right] {$\mathcal A_\beta$};
+    \draw[guide] (0,-.5) node[left] {$-1/2$}--(2.5,-.5)--(2.5,0) node[above] {$5/2$};
+    \draw[lower] plot coordinates \pairLandscape;
+    \fill[even] (0,0) circle (1.7pt);
+    \fill[even] (2.5,-.5) circle (1.7pt);
+    \node[below left] at (0,0) {$0$};
+    \node[above] at (.96,.28) {barrier};
+  \end{scope}
+\end{plate}
+\end{document}

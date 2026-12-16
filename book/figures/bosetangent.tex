@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.71,.76)},x=1.65cm,y=1.31cm]
+    \draw[axis] (0,0)--(3.43,0) node[above] {$x$};
+    \draw[axis] (0,0)--(0,3.54) node[right] {$P(x)+x$};
+    \draw[upper] (.08,1.94401)--(1.21,.377548);
+    \draw[upper] (.1,.754586)--(3.12,2.907191);
+    \draw[lower] plot coordinates \bosePrimitive;
+    \draw[guide] (.693,0) node[below] {$\log 2$}--(.693,1.3863);
+    \fill[odd] (.693,1.3863) circle (1.8pt);
+    \node[even] at (1.91,1.33) {tangents};
+    \node[odd] at (1.75,2.62) {$d=1$};
+  \end{scope}
+  \begin{scope}[shift={(7.67,.76)},x=1.64cm,y=1.47cm]
+    \draw[axis] (0,0)--(3.3,0) node[above] {$x$};
+    \draw[axis] (0,0)--(0,3.09) node[right] {occupation};
+    \draw[guide] (0,1.5) node[left] {$1+D$}--(.510826,1.5)--(.510826,0) node[below] {$\epsilon$};
+    \draw[guide] (0,.5) node[left] {$D$}--(1.09861,.5)--(1.09861,0) node[below] {$\log 3$};
+    \draw[lower] plot coordinates \boseThermal;
+    \draw[upper,dashed] (0,2.010826)--(.510826,1.5);
+    \fill[odd] (1.09861,.5) circle (1.7pt);
+    \draw[even,<-] (.24,1.785)--(1.25,2.15) node[right] {extension};
+    \node[odd] at (2.12,.73) {$f_1(x)$};
+  \end{scope}
+\end{plate}
+\end{document}

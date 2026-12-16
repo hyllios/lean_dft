@@ -1,0 +1,1063 @@
+\parttitle{29}{Green's functions and self-energies}{Where an extra electron can go}
+Suppose an orbital has occupation $0.9$. If we
+remove an electron from it, the state we
+obtain has norm squared $0.9$, while if we instead
+add an electron the norm squared is $0.1$.
+These numbers follow from the anticommutation
+relations, but they do not tell us how much energy
+either operation requires.
+
+It is tempting to associate an energy with the
+orbital, much as we did in the Kohn--Sham
+calculation. The difficulty is that the state
+left behind after we remove an electron need
+not be an eigenstate, so we can obtain several
+different energies in repeated measurements.
+The occupation tells us the sum of the weights
+of these outcomes, while we would like to know them
+separately.
+
+We already have an example. At $U=3t$ the
+ground state of the dimer in Chapter~28 was
+\[
+             \frac3{\sqrt{10}}\ket G-
+                     \frac1{\sqrt{10}}\ket B .
+\]
+If we remove the up electron from the bonding orbital,
+only the first term remains, and a down electron
+is left in the bonding orbital with energy
+$-t$. If we instead add an up electron to the bonding
+orbital of the original state, only the second
+term remains. We then have three electrons, two of
+them in the antibonding orbital. The kinetic
+energy is $+t$ and there must be exactly one
+doubly occupied site. The energy is $U+t=4t$.
+
+\fig{gfsectors}{Two experiments on the same initial
+state at $U=3t$. Removing a bonding electron
+leaves a one-electron state at the initial energy,
+while adding one gives a three-electron state higher
+by $5t$. The numbers on the arrows are squared
+transition amplitudes for a specified spin.}
+
+Since the initial energy was $-t$, the bonding
+orbital contributes a line at energy zero with
+weight $0.9$ and a second line at $5t$ with
+weight $0.1$. A single orbital has contributed
+to both sides of the spectrum, and in a larger
+system either side can have many lines. A
+Green's function gives us a convenient way
+of keeping their energies and weights together.
+
+\leaf{gfexperiment}{Two ways of returning to the initial state}
+Let $H$ conserve particle number and let $\Psi$
+be a normalized $N$-electron ground state of
+energy $E$. We use spin orbitals throughout and write
+$\ket{m,+}$ for an eigenstate in the $N+1$ sector
+and $\ket{n,-}$ for one in the $N-1$ sector.
+We denote their energies by $E_m^+$ and $E_n^-$.
+We plot both spectra on an electron energy axis,
+\begin{equation}\label{gfenergies}
+              p_m^+=E_m^+-E,\qquad p_n^-=E-E_n^- .
+\end{equation}
+The second sign deserves some attention, since we
+label a removal line by the energy we would
+need to put the electron \emph{back}. With this
+choice a free level of energy $\epsilon$ has
+a line at $\epsilon$ whether it is occupied
+or empty. To report the energy required for removal
+to a reservoir at chemical potential $\mu$ we
+would use $\mu-p_n^-$.
+
+\topic{A clock for the intermediate state}
+We add an electron in orbital $j$, let the system
+evolve for time $\tau>0$, and then remove an electron
+in orbital $i$. Comparing the final state with
+the initial one evolved for the same time,
+the amplitude is
+\[
+ \bra\Psi c_i(\tau)c_j^\dagger\ket\Psi
+   = \sum_m \ee^{-\ii p_m^+\tau}
+             \bra\Psi c_i\ket{m,+}\bra{m,+}c_j^\dagger\ket\Psi ,
+\]
+where $c_i(\tau)=\ee^{\ii H\tau}c_i\ee^{-\ii H\tau}$
+and we set $\hbar=1$. The phase of the initial
+state has removed $E$ from each energy. Reversing
+the order of the two operators gives
+\[
+ \bra\Psi c_j^\dagger c_i(\tau)\ket\Psi
+   = \sum_n \ee^{-\ii p_n^-\tau}
+             \bra\Psi c_j^\dagger\ket{n,-}\bra{n,-}c_i\ket\Psi .
+\]
+The two products of matrix elements define
+weight matrices $W_m^+$ and $W_n^-$ with indices
+$i,j$. We use $p_\alpha,W_\alpha$ for the
+combined list of transitions.
+
+The retarded Green's function is zero for
+negative times. At positive times it is $-\ii$
+times the sum of the two amplitudes,\lean{greenRet_eq_sum}
+\[
+                G^R(\tau)=-\ii\sum_\alpha
+                                W_\alpha\ee^{-\ii p_\alpha\tau}.
+\]
+It contains an anticommutator, while in Chapter~22
+the corresponding density response contained
+a commutator and all intermediate states had
+$N$ electrons.
+
+\topic{A pole for each energy}
+We multiply by $\ee^{\ii z\tau}$ and integrate
+from zero to infinity, where a positive imaginary
+part of $z$ damps the oscillations. Integrating
+one exponential at a time gives the Lehmann
+representation \citetext{lehmann},\lean{greenZ_eq_sum}
+\begin{equation}\label{gflehmann}
+         G(z)=\int_0^\infty \ee^{\ii z\tau}G^R(\tau)\,\dd\tau
+                       =\sum_\alpha\frac{W_\alpha}{z-p_\alpha}.
+\end{equation}
+When several transitions have the same energy
+we add their weights. A state that we cannot
+reach with a single creation or annihilation
+operator makes no contribution.
+
+Each $W_\alpha$ is a vector times its adjoint,
+and in particular it is positive semidefinite.
+\lean{lehmannWeight_posSemidef} To sum all the
+weights we put the intermediate states back
+together, and the two products then add to the
+expectation of $\{c_i,c_j^\dagger\}$. Thus
+\lean{sum_lehmannWeight}
+\begin{equation}\label{gfsum}
+                         \sum_\alpha W_\alpha=I.
+\end{equation}
+For an orbital $f$ of norm one the numbers
+$f^\dagger W_\alpha f$ are nonnegative and sum
+to one, which provides a simple way to read a
+spectrum in any orbital basis.
+
+\fig{gfwidth}{The spectrum $A(x)=-\operatorname{Im}G_{ii}(x+\ii\eta)/\pi$ viewed at two
+imaginary offsets. A pole of weight $w$ contributes
+a curve of area $w$, and reducing the offset raises
+the peaks and narrows them. Both plots use the
+same two weights and the same vertical scale.}
+
+\worked{Reading a broadened line}
+Set $z=x+\ii\eta$, $\eta>0$. Find the height,
+width at half maximum and area of one line in
+$-\operatorname{Im}G_{ii}(z)/\pi$.
+
+\answer A pole at $p$ of weight $w$ contributes
+\[
+                 \frac{w}{\pi}\frac{\eta}{(x-p)^2+\eta^2}.
+\]
+Its height is $w/(\pi\eta)$, and at $x=p\pm\eta$
+the height is halved, so the full width is
+$2\eta$. The antiderivative is
+$(w/\pi)\arctan((x-p)/\eta)$ and the area is $w$.
+Here the width comes entirely from the imaginary
+offset we chose when plotting the function.
+
+\leaf{gfinverse}{What the inverse measures}
+For a matrix $A$ write $\operatorname{Im}A=
+(A-A^\dagger)/(2\ii)$. For any nonzero vector
+$f$ and $z=x+\ii\eta$ we have
+\[
+       -f^\dagger(\operatorname{Im}G)f=
+       \sum_\alpha\frac{\eta\, f^\dagger W_\alpha f}
+                              {(x-p_\alpha)^2+\eta^2}>0 .
+\]
+At least one numerator is positive by
+Eq.~\eqref{gfsum}.\lean{posDef_neg_imPart_lehmann}
+Since a vector in the kernel of $G$ would give zero,
+we can invert $G$ anywhere in the
+open upper half-plane.\lean{isUnit_greenMat}
+We will soon see why this qualification on the
+frequency matters.
+
+Let $h$ contain the hopping and the external
+one-electron potential. The free inverse is
+$zI-h$. We define the self-energy $\Sigma$ by
+\begin{equation}\label{gfdyson}
+                  G(z)^{-1}=zI-h-\Sigma(z).
+\end{equation}
+This is Dyson's equation. A constant Hermitian
+$\Sigma$ could be included in the one-particle
+Hamiltonian, while a frequency-dependent one can
+generate extra poles even for one spatial
+orbital.
+
+There is a useful check on a proposed self-energy.
+For Hermitian $h$, $-\operatorname{Im}\Sigma$
+must be positive semidefinite.\lean{posSemidef_neg_imPart_selfEnergy}
+To see where the stronger estimate required
+here comes from, set $d_\alpha=(z-p_\alpha)^{-1}$.
+For any $f$, expand the sum of nonnegative terms
+\[
+             \sum_\alpha
+             \big\|W_\alpha^{1/2}(d_\alpha f-Gf)\big\|^2
+             =\sum_\alpha |d_\alpha|^2 f^\dagger W_\alpha f
+                        -\|Gf\|^2 .
+\]
+It follows that $-\operatorname{Im}G\ge\eta G^\dagger G$.
+Multiplying on the left by $(G^{-1})^\dagger$ and
+on the right by $G^{-1}$ gives
+$\operatorname{Im}G^{-1}\ge\eta I$. Substitution
+in Eq.~\eqref{gfdyson} proves the assertion.
+
+\leaf{gfoccupied}{Getting the density and energy back}
+Suppose we can place $\mu$ strictly above all
+removal lines and at or below all addition lines.
+For example we may put it inside a positive
+fundamental gap. We use a strict inequality
+$p_\alpha<\mu$ to select the occupied part.
+Summing only these residues closes the resolution
+of the identity in the $N-1$ sector,\lean{sum_lt_lehmannWeight}
+\begin{equation}\label{gfdensity}
+              \sum_{p_\alpha<\mu}(W_\alpha)_{ij}
+                   =\bra\Psi c_j^\dagger c_i\ket\Psi
+                   =\gamma_{ij}.
+\end{equation}
+We reserve $G$ for the propagator here. Our
+$\gamma$ has the annihilation index first, so
+it is the transpose of \texttt{rdm1} in the
+Lean statement. Its trace gives $N$, the site diagonal gives
+the density per spin orbital and the off-diagonal
+entries give the bond coherences.
+
+\topic{A way of counting pairs}
+Take $H=\hat h+\hat V$, where $\hat V$ is
+a two-body interaction. We weight each removal
+line by its energy before summing its trace.
+Inserting the energies between the annihilation
+and creation operators gives\lean{removal_energy_sum}
+\begin{align*}
+ \sum_{p_\alpha<\mu} p_\alpha\operatorname{tr}W_\alpha
+    &=\sum_i\bra\Psi c_i^\dagger(E-H)c_i\ket\Psi\\
+    &=\sum_i\bra\Psi c_i^\dagger[c_i,H]\ket\Psi\\
+    &=\av{\hat h}+2\av{\hat V}.
+\end{align*}
+The commutator selects a creation operator
+in each term of $H$, with one choice in
+the one-body term and two in the interaction.
+The factor two is just what we need. Adding
+$\operatorname{tr}(h\gamma)$ and dividing by two,
+we get the Galitskii--Migdal formula
+\citetext{gwcompendium},\lean{galitskii_migdal}
+\begin{equation}\label{gfenergy}
+      E=\frac12\sum_{p_\alpha<\mu}
+                     \operatorname{tr}\big[(p_\alpha I+h)W_\alpha\big].
+\end{equation}
+The frequencies in this expression are the
+absolute energies of Eq.~\eqref{gfenergies}.
+If we measured all line positions relative to
+$\mu$, we must first add $\mu$ back.
+
+\worked{A check with one electron}
+For an occupied eigenorbital of $h$ with energy
+$\epsilon$, calculate the contributions of the two
+terms in Eq.~\eqref{gfenergy}.
+
+\answer Removal leaves the vacuum of energy zero,
+so the only removal line has $p=\epsilon$ and
+unit trace, and its matrix is the projector onto
+the occupied orbital. The two terms contribute
+$\epsilon/2$ each, even if the addition spectrum
+is complicated by interactions.
+
+\leaf{gfpair}{Where to find the two-particle matrix}
+We have just obtained the expectation value
+of the whole interaction, while Chapter~4 gave us
+much more detailed information. There we could
+ask about a particular pair of orbitals, or
+about a transition from one pair to another.
+To keep this information while resolving the
+intermediate energies we use four operators,
+\[
+   G^{(2)}_{ij;kl}=-\av{\mathcal T\,c_i(t_1)c_j(t_2)
+                         c_l^\dagger(s_2)c_k^\dagger(s_1)} .
+\]
+Here $\mathcal T$ places later times to the
+left and includes the sign of the permutation.
+Swapping $i,t_1$ with $j,t_2$ changes the sign.
+\lean{greenTwoState_swap_ann} Interchanging the
+two incoming particle labels together with their
+times has the same effect.\lean{greenTwoState_swap_cre}
+
+Equal times require an ordering convention.
+We put creators to the left of annihilators
+at a tie and keep the relative order within
+each pair. In the index convention of the
+matrix $D$ of Chapter~4 this gives\lean{greenTwoState_zero}
+\[
+                G^{(2)}_{ij;kl}(0,0;0,0)
+                              =-D_{kl,ij} .
+\]
+The minus sign comes from the two factors of
+$-\ii$, and the exchange rules remain valid at
+a tie because two creators anticommute, as do
+two annihilators.
+
+\fig{gfhistories}{The operators are read in increasing
+time from the rightmost operator of the product.
+The upper history passes through a state with two
+extra electrons. In the lower one the central
+interval has the original number of electrons.
+At equal times all three intervals have vanished.}
+
+We insert complete sets between successive operators
+in any one ordering, which gives three independent
+intermediate sums.\lean{greenTwoState_eq_lehmann}
+If we add two electrons before removing either
+one, the sectors are $N+1,N+2,N+1$. If we first
+add an electron and then remove one, the central
+sector has $N$ particles and can carry a neutral
+excitation. At equal times all the propagation
+phases equal one, which explains how the pair
+matrix can retain very detailed spatial correlations
+while losing the individual frequencies.
+\leaf{gfchannels}{Four lines from two orbitals}
+We return to the symmetric Hubbard dimer with
+$t>0$, $U\ge0$, and keep the notation
+$C=\sqrt{U^2+16t^2}$ and $E_0=(U-C)/2$.
+In Chapter~2 we found the unique two-electron
+ground state. We will label its two orbital
+channels by
+\[
+             e=+t\quad\text{bonding},\qquad
+             e=-t\quad\text{antibonding}.
+\]
+Thus the bare orbital energy is $-e$. This choice
+of sign makes the positions of the two lines
+particularly simple.
+
+If we remove one electron in channel $e$, the only
+term in the ground state that contributes has
+both electrons in that channel. The remaining
+electron has energy $-e$.\lean{annOp_psi0}
+If we add an electron instead, we start from the term
+with both electrons in the other channel. The
+kinetic energy is then $2e-e=e$. With three
+electrons the interaction is the constant $U$.
+\lean{creOp_psi0} Consequently
+\begin{align*}
+                 p_e^-&=E_0+e=U/2+e-C/2,\\
+                 p_e^+&=U+e-E_0=U/2+e+C/2.
+\end{align*}
+We can calculate the weights from the coefficients
+of $G$ and $B$ in Eq.~\eqref{wfexact}. For instance
+the occupied bonding weight is
+\[
+                 \frac1{1+r^2}=\frac12+\frac{2t}{C}.
+\]
+The remaining weight is $1/2-2t/C$, and in the
+antibonding orbital they exchange roles.
+
+From now on in the dimer examples we measure
+frequency from the middle of the chemical gap
+and write $z=U/2+\zeta$. For either spin, in the
+bonding and antibonding basis the Green's function
+is diagonal with entries\lean{greenMat_hubbardDimer}
+\begin{equation}\label{gfchannelsum}
+        g_e(\zeta)=\frac{1/2+2e/C}{\zeta-e+C/2}
+                  +\frac{1/2-2e/C}{\zeta-e-C/2}.
+\end{equation}
+At $U=0$ the two outer lines have zero weight,
+which leaves just the free levels $-t$ and $t$.
+At strong repulsion each orbital has nearly half
+its weight in removal and half in addition.
+
+\fig{gflines}{The spectrum for one spin, where the line
+height gives the weight in the indicated orbital.
+At $U=3t$ the inner lines each carry nine tenths
+of the weight of their orbital. The two outer
+lines acquire weight at the expense of the inner
+ones as we increase $U$.}
+
+\worked{Recovering the ground energy from the spectrum}
+Use the four lines at $U=3t$ to check
+Eq.~\eqref{gfenergy}, including both spins.
+
+\answer The two removal energies in the original
+convention are $0$ and $-2t$, with weights
+per spin $0.9$ and $0.1$. Summing the
+energy-weighted removal lines gives $-0.4t$.
+The expectation of the one-body Hamiltonian
+is $2(-0.9+0.1)t=-1.6t$, and their half sum is
+$-t$. Using the shifted line positions without
+restoring $U/2$ would have changed the result
+by $-3t/2$.
+
+\leaf{gfzeros}{A pole of the self-energy}
+We combine the two fractions in Eq.~\eqref{gfchannelsum}.
+In the numerator the terms proportional to
+$C$ leave $-2e$, and the result is
+\begin{equation}\label{gfcombined}
+                g_e(\zeta)=\frac{\zeta-3e}{(\zeta-e)^2-C^2/4}.
+\end{equation}
+The denominator can also be written as
+$(\zeta+e)(\zeta-3e)-U^2/4$. We can now read
+the self-energy directly from the inverse,
+\lean{selfEnergy_hubbardDimer}
+\begin{equation}\label{gfsigma}
+          \Sigma_e(U/2+\zeta)=\frac U2+
+                                \frac{U^2/4}{\zeta-3e}.
+\end{equation}
+For $U>0$ no choice of constant shift can
+reproduce this function.\lean{selfEnergy_hubbardDimer_not_static}
+At large imaginary frequency only the constant
+$U/2$ remains.\lean{tendsto_selfEnergy_hubbardDimer}
+This is precisely the restricted Hartree--Fock
+shift used to construct the perturbation theory
+of Chapter~28.
+
+For nonzero interaction a zero of $g_e$ occurs
+at $\zeta=3e$. A zero is quite different from
+a line of small weight, since at the zero two
+nonzero terms in Eq.~\eqref{gfchannelsum}, whose
+denominators have opposite signs, cancel. The
+inverse diverges and the self-energy has a pole.
+Its residue is $U^2/4$ in each channel.\lean{gfResidues}
+
+\topic{Moving the chemical potential}
+We write $\mu=U/2+w$ and $d=C/2-t$. Any
+$-d<w<d$ leaves the dimer in the two-electron
+ground state.\lean{gfChemical} Indeed the
+highest removal energy is $U/2-d$ and the
+lowest addition energy is $U/2+d$, and the empty
+and full dimer do not lie below the two-electron
+state anywhere in this interval.
+
+If we approach the real axis at this $\mu$ from above,
+both channel functions have finite real limits
+given by Eq.~\eqref{gfcombined} at $\zeta=w$.
+\lean{gfBoundary} For either $e$ we have
+$|w-e|\le |w|+t<C/2$, so the denominator
+is negative and
+\[
+                 g_e(w)>0\quad\Longleftrightarrow\quad w<3e .
+\]
+The sign is fixed by the numerator alone.\lean{gfSign}
+This gives a useful test of a proposed recipe
+for counting electrons, namely counting the positive
+eigenvalues of $G(\mu)$, including spin. For
+independent electrons we would count precisely
+the occupied orbitals, since the eigenvalues
+are $1/(\mu-\epsilon_i)$.
+
+\fig{gfsigns}{We move the chemical potential inside
+the gap without changing the state. At weak
+coupling neither channel zero is accessible,
+while at strong coupling both are. The
+numbers count positive eigenvalues, including
+spin, on the open intervals between the zeros.}
+
+A channel zero lies strictly inside the gap
+only if $3t<d$, or equivalently $C>8t$ or
+$U^2>48t^2$.\lean{gfCross} Up to and including
+the threshold the count is two throughout the
+open gap.\lean{fixed_count} Above it, the two
+zeros at $-3t$ and $3t$ split the gap into
+three pieces.\lean{zero_locations} Every time we cross one of these zeros we lose
+two positive eigenvalues, one for each spin.
+The result is\lean{three_counts}
+\[
+  \begin{array}{c|ccc}
+     w &(-d,-3t)&(-3t,3t)&(3t,d)\\ \hline
+     \text{positive eigenvalues}&4&2&0\\
+     \text{electrons}&2&2&2
+  \end{array}
+\]
+The number from the occupied residues stays
+two, although we have varied $\mu$ freely inside the
+gap. A prescription that first fixes the mean
+particle number at positive temperature and
+then cools the system could select a particular
+$\mu$, but our experiment makes no such selection. See
+\citetext{roschgap} for a related question in a
+two-orbital insulator.
+
+\leaf{gflocalzero}{A zero that disappears on changing basis}
+We now look at a single site instead. Each orbital
+has squared amplitude $1/2$ there, so for
+either spin\lean{gfDiagonal}
+\[
+          G_{11}(U/2+w)=\tfrac12\big(g_t(w)+g_{-t}(w)\big).
+\]
+If we put the two terms over a common denominator,
+the numerator after including the factor
+$1/2$ is
+\[
+                        w(w^2-5t^2-C^2/4).
+\]
+The second factor is negative throughout the
+gap, so the only local zero is therefore at
+$w=0$.\lean{local_zero} At this point the
+bonding value is $3t/(C^2/4-t^2)$ and the
+antibonding value is its negative.\lean{gfMiddle}
+The matrix in the site basis has the form
+\[
+                     G(U/2)=\begin{pmatrix}
+                                    0&g_t(0)\\g_t(0)&0
+                                \end{pmatrix}.
+\]
+It is invertible. A zero of one diagonal entry
+depends on the orbital chosen for the measurement,
+while a zero eigenvalue cannot be removed by rotating
+the basis.
+
+\topic{The gap we measured}
+For $U>0$ the inner lines of the spectrum have
+a separation $C-2t$, which is the energy needed
+to move an electron from one dimer to another
+identical one at infinite separation. To leave
+the number on each molecule unchanged and excite
+a singlet on one of them we need a different
+energy, since the odd ionic state has energy $U$ and
+the upper even singlet has energy $(U+C)/2$.
+Subtracting the ground energy and comparing with
+the Kohn--Sham level spacing gives\lean{gap_order}
+\begin{equation}\label{gfthreegaps}
+          \underbrace{2t}_{\rm KS}
+           <\underbrace{C-2t}_{\rm charged}
+           <\underbrace{(U+C)/2}_{\rm odd\ singlet}
+           <\underbrace{C}_{\rm even\ singlet}.
+\end{equation}
+The inequalities follow from $4t<C<U+4t$
+and $U<C$. We restricted the neutral comparison
+to singlets. The triplet requires only $(C-U)/2$.
+
+\fig{gfgaps}{Different ways of exciting the same
+dimer. The Kohn--Sham spacing stays fixed, while the
+charged and neutral singlet gaps grow at large
+repulsion and the triplet moves in the opposite
+direction. At zero bias the density difference
+couples to the odd singlet.}
+
+\worked{Five energies at $U=3t$}
+A calculation reports lines at $t,2t,3t,4t,5t$.
+Assign each energy and check whether any two of
+the five gaps coincide.
+
+\answer They are all distinct, and in ascending order
+they are the triplet gap, the Kohn--Sham spacing,
+the fundamental gap and the two singlet gaps.
+A reported value of $3t$ is quite compatible
+with a first singlet peak at $4t$ in a density
+response calculation.
+
+\leaf{gfmoment}{The Hamiltonian behind the spectrum}
+We expand Eq.~\eqref{gflehmann} at large frequency,
+\[
+               G(z)=\frac{I}{z}+\frac{M_1}{z^2}+\cdots,
+               \qquad M_1=\sum_\alpha p_\alpha W_\alpha .
+\]
+All lines enter this sum, and inserting the intermediate
+energies gives the equal-time identity\lean{sum_lehmannPole_smul_weight}
+\begin{equation}\label{gfmoment}
+          (M_1)_{ij}=\av{\{[c_i,H],c_j^\dagger\}}
+                                  =h_{ij}+F^{\rm int}_{ij}[\gamma].
+\end{equation}
+The commutator with the two-body interaction
+leaves three operators, and the anticommutator with
+$c_j^\dagger$ contracts one of them and leaves
+a one-body expectation. This gives exactly the
+interaction part of the Fock matrix evaluated
+with the actual one-body matrix, with no
+determinant approximation in this identity.
+
+If we know the interaction and can separate
+the removal spectrum, Eq.~\eqref{gfdensity}
+gives $\gamma$. Subtracting $F^{\rm int}$ from
+$M_1$ then determines $h$. In comparing two
+ensembles at the same fixed $N$ their separating
+chemical potentials can even be different.
+The occupied sums are ordered by inclusion, and
+their difference is positive semidefinite and
+has trace zero, so the two matrices agree.
+This proves uniqueness under the gap hypotheses.
+\lean{eq_of_greenEns_eq_of_gap} In particular
+the full dimer spectrum determines its hopping
+among the gapped alternatives at the same
+interaction.\lean{hubbardDimer_green_determines_h}
+We are comparing spectra on a common absolute
+energy axis, and shifting that axis shifts the
+inferred one-body energies too.
+
+\topic{When a line cannot be assigned}
+Consider three spinless orbitals, interaction
+$\hat n_1\hat n_3$ and one particle, and compare
+the two choices\lean{selectedGround_not_injective}
+\[
+ \begin{array}{c|cc}
+     &h&\text{selected ground state}\\ \hline
+    A&\operatorname{diag}(0,0,1)&\ket1\\
+    B&\operatorname{diag}(0,0,2)&\ket2 .
+ \end{array}
+\]
+In both cases the one-particle ground energy
+is zero. In $A$ adding an electron to orbital
+three requires one in bare energy and one in
+interaction, while in $B$ it requires two in bare energy
+and nothing in interaction. Both Green's
+functions are
+\[
+                     \operatorname{diag}(1/z,1/z,1/(z-2)).
+\]
+The first two lines are at zero. In the first
+experiment the first orbital contributes a
+removal line and the second an addition line.
+In the second experiment the assignments
+interchange, and no cut in energy separates them.
+The spectral data have lost exactly the piece
+of information needed for the subtraction.
+
+\fig{gfambiguous}{Two selected ground states and
+the same one-electron spectrum. The occupied
+orbital, shown filled, changes places. The energy
+for adding to orbital three stays at two because
+the interaction energy changes by one.}
+
+\leaf{gfcorner}{What a local measurement can tell us}
+For a density interaction
+$\sum_{i<j}V_{ij}\hat n_i\hat n_j$ with symmetric
+$V$ and zero diagonal the diagonal of
+Eq.~\eqref{gfmoment} simplifies to\lean{fockMat_densityV_diag}
+\[
+                 (M_1)_{ii}=h_{ii}+\sum_j V_{ij}n_j .
+\]
+Adding a particle at $i$ probes the occupations
+of the other orbitals. Under the same gap
+hypotheses, knowing all the local spectra gives
+each $n_j$ by summing its occupied weights.
+At a fixed density interaction we can therefore
+recover all bare diagonal entries.\lean{diag_eq_of_greenEns_diag_eq_of_gap}
+We did not use any off-diagonal Green's functions.
+If the hopping is known this determines the
+whole one-body Hamiltonian.
+
+At a common inverse temperature $\beta$ and
+chemical potential $\mu$ in the grand canonical
+ensemble we have a different way of separating
+the weights. The two states of a transition
+differ by one electron and energy $p$, and their
+Gibbs weights have ratio $\exp[-\beta(p-\mu)]$.
+The fraction belonging to the state with the
+extra electron is $1/(1+\exp[\beta(p-\mu)])$.
+Weighting each local line by this fraction gives
+the occupation. The same moment subtraction
+again determines the diagonal.\lean{diag_eq_of_greenEns_diag_eq_of_gibbs}
+
+\topic{The field on the square that the density misses}
+We recall the square of Chapter~22, where the hopping
+is $-1$ and the first diagonal entry is
+$11/4+a$. In the free problem the two occupied
+orbitals keep the same density for $|a|<3/4$.
+One local resolvent value already distinguishes
+the fields. Solving Eq.~\eqref{specsample} for
+the field gives
+\[
+                         a=-\frac34-\frac1{G_{11}(2)} .
+\]
+For an interacting system we have no reason to
+keep this rational formula. What remains at
+fixed density interaction is the subtraction
+\[
+          (M_1^a)_{11}-(M_1^b)_{11}
+                =a-b+\sum_j V_{1j}(n_j^a-n_j^b).
+\]
+If we are given two states with identical site
+occupations the last term is zero, and measuring
+the first local moment at one corner then
+distinguishes the fields. We used the equality
+of the occupations as a hypothesis, and whether
+the interacting ground states satisfy it is
+a separate problem.
+\leaf{gfss}{From a self-energy to a local potential}
+Suppose we are given a frequency-dependent
+self-energy that we would like to use in a density
+calculation with a static local potential. We need
+the equation that the potential should satisfy.
+
+Take $V=\operatorname{diag}(v_i)$ and define
+$G_{\s}(z)=(zI-h-V)^{-1}$. Here $V$ includes
+the whole correction to $h$, including Hartree.
+We subtract the two inverses and multiply on the
+left by $G_{\s}$ and on the right by $G$, where the
+order of multiplication matters, to obtain
+\begin{equation}\label{gfssdiff}
+          G-G_{\s}=G_{\s}(\Sigma-V)G.
+\end{equation}
+There is no reason to expect the right side to
+vanish at every frequency, but we want its occupied
+weight to vanish on the site diagonal.
+
+For a real energy $p$ we write
+\[
+             \mathcal R_p F=\lim_{\eta\downarrow0}
+                           \ii\eta F(p+\ii\eta).
+\]
+On a finite sum of simple fractions this operation
+selects the combined residue at $p$, while a function
+regular at $p$ gives zero. By Eq.~\eqref{gfssdiff}
+the residue of the product on the right is just
+the difference of the residues on the left,
+even if the two propagators share a pole.
+\lean{tendsto_shamSchluter_residue} It is safer
+to take this limit on the complete expression, since
+individual factors may have singularities that
+cancel.
+
+Let $\mathcal O$ be the union of the two sets of
+pole positions below $\mu$, counting a common energy
+only once. We assume $\mu$ separates the active
+removal and addition lines and fill all static
+orbitals strictly below it. Then\lean{shamSchluter_density_error}
+\begin{equation}\label{gfsseq}
+        n_i-n_{\s,i}=\sum_{p\in\mathcal O}
+             \big[\mathcal R_p\{G_{\s}(\Sigma-V)G\}\big]_{ii}.
+\end{equation}
+Setting each right side equal to zero gives the
+Sham--Schl\"uter equation \citetext{shamschluter},
+\citetext{ssband}. Under the stated filling rule
+it is equivalent to equality of the densities.
+\lean{shamSchluter_iff_density_match} Deriving the
+equation leaves open the existence of a suitable
+local potential. In particular a partially occupied
+degenerate shell would require us to specify its
+occupations.
+
+\leaf{gfscreen}{Changing the spectrum at fixed density}
+We can solve this equation explicitly for a
+whole family of self-energies. In the symmetric
+dimer we keep the pole positions in Eq.~\eqref{gfsigma}
+fixed and vary the residue, which we denote
+by $s\ge0$, with units of energy squared,
+\[
+           \Sigma_e(U/2+\zeta)=\frac U2+\frac{s}{\zeta-3e},
+           \qquad R=\sqrt{4t^2+s}.
+\]
+This is a simple model for reducing the strength
+of a dynamical correction, while a calculation of the
+screened interaction itself will require another
+equation.
+
+The common shift cancels in Dyson's equation,
+and the inverse entry is $\zeta+e-s/(\zeta-3e)$.
+Inverting and resolving the result into simple
+fractions gives\lean{model_dyson}
+\begin{equation}\label{gfmodel}
+       g_e^{(s)}(\zeta)
+           =\frac{1/2+e/R}{\zeta-e+R}
+                   +\frac{1/2-e/R}{\zeta-e-R}.
+\end{equation}
+At $s=0$ we have $R=2t$, so one residue in each
+orbital vanishes and we recover the static
+Hartree--Fock propagator.\lean{model_static}
+At $s=U^2/4$ we have $R=C/2$ and recover the
+exact interacting result.\lean{model_exact}
+For calculations of screening on this same
+molecule see \citetext{dimerGW}.
+
+\topic{Three checks on the spectral weights}
+Since $R\ge2t$, each weight is nonnegative.
+We write $p_\pm=e\pm R$ and $w_\pm=1/2\mp e/R$.
+Direct multiplication gives\lean{gfRules}
+\[
+      \sum_\pm w_\pm=1,\quad
+      \sum_\pm w_\pm p_\pm=-e,\quad
+      \sum_\pm w_\pm p_\pm^2=t^2+s .
+\]
+The moments here are taken around the common
+origin $U/2$. For the first moment the $e$
+from the line centers is corrected by $-2e$
+from the unequal weights. The second moment
+is the first one in this list that can detect
+$s$.
+
+The separation of the two inner lines is
+$2(R-t)$. The occupied off-diagonal entry between
+sites for one spin is half the difference of the
+occupied weights, namely $t/R$, and as $s$ grows
+the gap widens and this bond element decreases.
+\lean{gfMotion} The sum of the two occupied
+weights remains one,\lean{gfOccupation}
+\[
+                    \left(\frac12+\frac tR\right)
+                    +\left(\frac12-\frac tR\right)=1 .
+\]
+Each orbital contributes half its weight to
+each site, so the occupied site residue sum is
+$1/2$ throughout.\lean{site_filling}
+
+\fig{gfstrength}{Changing the self-energy residue.
+The gap increases while the occupied bond element
+decreases, and the site occupation for one spin
+stays at one half. At the marked value
+$s/t^2=9/4$ the model reproduces the interacting
+dimer with $U=3t$.}
+
+\topic{Solving the static equation}
+We absorb $U/2$ into the energy origin of the trial
+problem as well and use potentials $(v,-v)$, where
+fixing their sum removes the additive freedom.
+In the site basis the trial inverse and its
+first diagonal resolvent entry are\lean{trial_green}
+\[
+   G_{\s}^{-1}=\begin{pmatrix}\zeta-v&t\\ t&\zeta+v\end{pmatrix},
+       \qquad (G_{\s})_{11}=\frac{\zeta+v}{\zeta^2-t^2-v^2}.
+\]
+With $L=\sqrt{t^2+v^2}$ the trial lines are
+at $-L,L$ and the occupied weight is\lean{trial_lines}
+\[
+               \lim_{\zeta\to-L}(\zeta+L)(G_{\s})_{11}
+                       =\frac12-\frac{v}{2L}.
+\]
+Subtracting from the model occupation gives
+the entire right side of Eq.~\eqref{gfsseq}
+at the first site,\lean{gfError}
+\[
+                       n_1-n_{\s,1}=\frac{v}{2\sqrt{t^2+v^2}} .
+\]
+The other site has the opposite error, and for
+every $s$ the unique matching bias is $v=0$.
+\lean{gfMatch} In this example a successful
+density comparison tells us nothing about the
+strength of the pole.
+
+\leaf{gfgrid}{What a pair of imaginary frequencies discards}
+In a numerical calculation we may have the
+propagator only at a finite list of imaginary
+frequencies. Let $\Delta(\zeta)$ denote the first
+site entry of $G-G_{\s}$ in the shifted convention.
+We consider what happens if we add the two samples at
+$\ii\omega$ and $-\ii\omega$.
+
+The two model channels satisfy
+$g_e^{(s)}(-\zeta)=-g_{-e}^{(s)}(\zeta)$, so their
+average is odd and therefore cancels in the
+sum, leaving only the even part of the static
+trial function,\lean{gfPaired}
+\[
+         \Delta(\ii\omega)+\Delta(-\ii\omega)
+                       =\frac{2v}{\omega^2+t^2+v^2}.
+\]
+Take any nonempty finite list of frequencies
+and any strictly positive weights $a_k$. Then
+\[
+       \sum_k a_k\big[\Delta(\ii\omega_k)+\Delta(-\ii\omega_k)\big]
+            =2v\sum_k\frac{a_k}{\omega_k^2+t^2+v^2}.
+\]
+The last sum is positive, so even one pair
+gives the correct root $v=0$.\lean{grid_matching}
+The value of the sum away from its root depends
+on our choice of grid and weights, and we have no
+general quadrature formula for the density from
+one pair of frequencies.
+
+\topic{Keeping just one of the two samples}
+At $\omega>0$ we set $A=\omega^2+3t^2+s$. Combining
+the two channels gives the model site value
+\lean{local_sample}
+\begin{equation}\label{gfimaginary}
+             G_{11}(U/2+\ii\omega)
+                     =-\ii\omega\,\frac{A+6t^2}{A^2+4t^2\omega^2}.
+\end{equation}
+Its imaginary part increases strictly with $s$.
+\lean{sample_order} Indeed, on comparing $A<B$
+and clearing denominators the required positive
+difference contains the factor
+\[
+           (B-A)\big[AB+6t^2(A+B)-4t^2\omega^2\big] .
+\]
+Already $6t^2 A$ exceeds $4t^2\omega^2$, so
+one complex sample determines the pole strength
+within this family. The information is entirely
+in the part we discarded by pairing.
+
+\fig{gfsample}{At $\omega=t$ the two imaginary
+samples move towards each other as the residue
+increases, while their sum stays zero. On the right
+three choices of a paired frequency give
+different density corrections and the same
+zero in the trial bias.}
+
+\worked{An imaginary-frequency measurement}
+Set $t=1$ and $\omega=1$, and suppose the imaginary part
+of the local propagator is $-11/29$. Find $s$.
+
+\answer We need $(A+6)/(A^2+4)=11/29$ with
+$A=4+s$. Inspection gives $A=5$ and hence $s=1$.
+Strict monotonicity excludes a second admissible
+answer. A measured sum of zero at the two
+opposite frequencies would have left every
+$s\ge0$ possible.
+
+\leaf{gffunctional}{The origin of a screened self-energy}
+So far we have specified the self-energy by
+hand or found it by inverting an exact propagator.
+We now consider how to generate it from a
+functional. We take a finite set of orbital and
+imaginary-time labels $a,b$ and use a single spin
+species, unit summation weights and a separate
+Hartree term. The kernels in this section are
+matrices on this combined set of labels. We
+will vary their entries independently except
+where a symmetry is specified.
+
+\topic{Exchange}
+Let $v$ be a fixed symmetric interaction kernel.
+Consider the polynomial
+\[
+             \Phi_{\rm x}(G)=-\tfrac12\sum_{ab}G_{ab}G_{ba}v_{ab}.
+\]
+If we vary $G$ by $X$, differentiating either factor
+gives the same answer after interchanging $a,b$,
+and the two equal terms cancel the factor $1/2$.
+Writing the result as a bilinear trace pairing
+gives\lean{fderiv_phiExchange}
+\[
+             D\Phi_{\rm x}(G)[X]=\operatorname{tr}(\Sigma^{\rm x}X),
+             \qquad \Sigma^{\rm x}_{ab}=-G_{ab}v_{ab}.
+\]
+This is an entrywise product, and the trace pairs
+entry $ab$ of one matrix with entry $ba$ of the
+other, without complex conjugation.
+
+\topic{Allowing the interaction to vary}
+We replace $v$ in the polynomial by a symmetric
+variable $W$ and write the result as $\Psi_{GW}(G,W)$.
+The variation of $W$ by a symmetric $Y$ contributes
+just one term,\lean{fderiv_psiGW}
+\begin{align*}
+          D\Psi_{GW}[X,Y]&=\operatorname{tr}(\Sigma X)
+                                -\tfrac12\operatorname{tr}(P Y),\\
+          \Sigma_{ab}&=-G_{ab}W_{ab},\qquad P_{ab}=G_{ab}G_{ba}.
+\end{align*}
+The polarization $P$ here has the sign used
+in $W^{-1}=v^{-1}-P$. These are imaginary-time
+conventions for the first screened diagram.
+After a Fourier transform the products in time
+become convolutions in frequency, and multiplying
+two values at the same frequency would give
+a different approximation.
+
+\leaf{gfstationary}{Why stationarity gives Dyson's equation}
+We write $K=G_0^{-1}$ for a specified free inverse.
+For an invertible matrix $C$ we use the logarithm
+\[
+                 \ell_C(A)=\log\frac{\det A}{\det C}
+\]
+near $A=C$, where the ratio is near one, and we need
+only this local choice of the logarithm. We hold
+$C$ fixed in the differentiation. The term
+linear in $u$ in $\det(I+u C^{-1}X)$ is
+$u\operatorname{tr}(C^{-1}X)$. Hence
+$D\ell_C(C)[X]=\operatorname{tr}(C^{-1}X)$.
+
+Suppose a functional $\Phi$ has derivative
+$\operatorname{tr}(\Sigma X)$ at an invertible
+$G$. We vary $A$ about $G$ in
+\[
+                   \Phi(A)+\ell_G(A)-\operatorname{tr}(KA).
+\]
+The derivative is
+$\operatorname{tr}[(\Sigma+G^{-1}-K)X]$.
+Testing all matrix units $X$ gives exactly
+$G^{-1}=K-\Sigma$.\lean{lw_stationary_iff_dyson}
+Here we asked for stationarity, and there was no
+inequality to select a minimum.
+
+We can also vary a trial self-energy $T$
+independently. At a proposed pair $(G,S)$
+with $K-S$ invertible we take the Luttinger--Ward
+expression \citetext{lwgan}
+\[
+                \Phi(A)-\operatorname{tr}(TA)-\ell_{K-S}(K-T).
+\]
+Varying $A$ gives $S=\Sigma$, while varying $T$
+gives $G=(K-S)^{-1}$.\lean{lw_selfEnergy_stationary_iff}
+The minus sign in the argument of the logarithm
+is needed for the latter equation.
+
+\topic{A second Dyson equation}
+To vary the screened interaction as well, we take
+invertible $G,W,v$ with $W,v$ symmetric. At
+$(G,W)$ we vary $A,B$ in the expression
+\[
+  \Psi(A,B)+\ell_G(A)-\operatorname{tr}(KA)
+              +\tfrac12\big[\operatorname{tr}(v^{-1}B)-\ell_W(B)\big].
+\]
+The $A$ variation works as before, while the coefficient
+of a symmetric variation $Y$ in $B$ is
+$\tfrac12\operatorname{tr}[(v^{-1}-W^{-1}-P)Y]$.
+For symmetric $P$ the matrix in brackets is
+symmetric. Testing individual diagonal entries
+and symmetric pairs suffices to set it to zero.
+We obtain the coupled equations \citetext{psigan}
+\lean{screened_stationary_iff_dyson}
+\[
+               G^{-1}=K-\Sigma,\qquad W^{-1}=v^{-1}-P .
+\]
+With the exchange polynomial we have only the
+first equation and the fixed bare interaction.
+\lean{exchange_stationary_iff_dyson} With the
+screened polynomial both equations have to be
+solved together. This gives the finite-grid
+$GW$ equations in the stated convention
+\citetext{hedinGW}.\lean{gw_stationary_iff_dyson}
+A physical calculation must still specify its
+grid, spin sums, Hartree treatment and convergence
+with respect to the discretization. In particular
+the residue $s$ in Eq.~\eqref{gfmodel} was a
+free parameter, and we have not identified that
+model with a self-consistent $GW$ solution.
+
+\leaf{gfbranch}{Whether the source can always be inverted}
+The stationarity argument assumed we had a
+differentiable functional at the point of interest.
+There is a subtlety in trying to \emph{construct}
+a functional by eliminating a source. We can see
+it without doing a frequency sum.
+
+Take four Grassmann generators and form the two
+even pairs $x=\bar\psi_\uparrow\psi_\uparrow$,
+$y=\bar\psi_\downarrow\psi_\downarrow$. They
+commute and satisfy $x^2=y^2=0$. We define integration
+to extract the coefficient of $xy$. For a real
+source $a$ and coupling $u<0$ we expand
+\[
+          \ee^{a(x+y)-uxy}=1+a(x+y)+(a^2-u)xy .
+\]
+The integral is $a^2-u$, and with an extra factor
+$x$ the integral is $a$, so the normalized
+propagator for this integral is\lean{propagator_formula}
+\[
+                            g(a)=\frac{a}{a^2-u}.
+\]
+There are no spatial or time variables in this
+example \citetext{rossi}. For $u=-1$ both
+$a=1/2$ and $a=2$ give $g=2/5$. More generally,
+cross multiplication gives\lean{propagator_eq_iff}
+\[
+               g(a)=g(b)\quad\Longleftrightarrow\quad
+                          a=b\quad\text{or}\quad ab=-u .
+\]
+
+\fig{gfbranches}{Two sources with the same
+propagator in the Grassmann integral at $u=-1$.
+The inverse has two positive branches for
+$0<g<1/2$. Specifying the branch is part of
+defining a derivative with respect to $g$.}
+
+In reconstructing a lattice Hamiltonian we used
+positive spectral weights, a known interaction
+and a cut selecting the occupied spectrum,
+while here integration extracts a coefficient, so we
+cannot transfer the uniqueness argument to
+this integral.
+
+One energy in the dimer still calls for an
+explanation, namely why so little energy is needed to
+excite a triplet when so much is needed to add
+an electron. We take up this question next.

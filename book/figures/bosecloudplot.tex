@@ -1,0 +1,33 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.1,.78)},x=7.46cm,y=24.6cm]
+    \draw[axis] (0,0)--(.73,0) node[above] {$e$};
+    \draw[axis] (0,0)--(0,.184) node[right] {depletion};
+    \draw[upper] plot coordinates \cubeSix;
+    \draw[level] plot coordinates \cubeTwelve;
+    \draw[lower] plot coordinates \cubeBulk;
+    \node[left] at (0,.067251) {$\rho_c$};
+    \fill[odd] (0,.067251) circle (1.65pt);
+    \draw[even,<-] (.052,.119)--(.21,.131) node[right] {$L=6$};
+    \draw[tick,<-] (.015,.09)--(.21,.092) node[right] {$12$};
+    \draw[odd,<-] (.115,.041)--(.33,.061) node[right] {bulk};
+    \foreach \x in {0,0.3,0.6} \draw[tick] (\x,0)--(\x,-.003) node[below] {$\x$};
+  \end{scope}
+  \begin{scope}[shift={(7.5,.9)},x=30cm,y=6.1cm]
+    \draw[axis] (0,0)--(.185,0) node[above] {$d$};
+    \draw[axis] (0,0)--(0,.72) node[right] {inverse gap};
+    \draw[upper] plot coordinates \cubeInvSix;
+    \draw[level] plot coordinates \cubeInvTwelve;
+    \draw[lower] plot coordinates \cubeReverse;
+    \draw[lower] (.067251,0)--(.168,0);
+    \fill[odd] (.067251,0) circle (1.65pt);
+    \node[below] at (.067251,0) {$\rho_c$};
+    \draw[even,<-] (.069,.139)--(.099,.45) node[right] {$L=6$};
+    \draw[tick,<-] (.083,.022)--(.117,.243) node[right] {$12$};
+    \draw[odd,<-] (.15,0)--(.15,.13) node[right] {bulk};
+    \node[left] at (0,0) {$0$};
+    \node[below] at (.15,0) {$0.15$};
+  \end{scope}
+\end{plate}
+\end{document}

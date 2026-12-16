@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\dir/\lab/\col in {3.53/1/a/odd,9.82/-1/b/even}{
+    \begin{scope}[shift={(\x,2.75)}]
+      \coordinate (v1) at (-2.45,0);
+      \coordinate (v2) at (0,2.14);
+      \coordinate (v3) at (0,-2.14);
+      \coordinate (v4) at (2.45,0);
+      \draw[level] (v1)--(v2)--(v3)--(v4);
+      \draw[guide] (v1)--(v3) (v2)--(v4);
+      \ifnum\dir=1
+        \draw[lower,->,shorten >=10pt] (v1)--(v3);
+        \draw[lower,->,shorten >=10pt] (v3)--(v2);
+        \draw[lower,->,shorten >=10pt] (v2)--(v1);
+      \else
+        \draw[upper,->,shorten >=10pt] (v4)--(v2);
+        \draw[upper,->,shorten >=10pt] (v2)--(v3);
+        \draw[upper,->,shorten >=10pt] (v3)--(v4);
+      \fi
+      \foreach \i in {1,2,3,4}{\node[draw,circle,fill=white,minimum size=6.7mm] at (v\i) {$\i$};}
+      \node[\col] at (-.93*\dir,0) {$\lab$};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

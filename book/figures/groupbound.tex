@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.5,.72)},x=3.36cm,y=1.30cm]
+    \fill[odd!9] (0,3)--(1,1)--(2,1)--(3,3)--cycle;
+    \draw[axis] (-.012,0)--(3.34,0) node[above] {$m$};
+    \draw[axis] (0,0)--(0,3.48) node[left] {$E$};
+    \foreach \x/\i in {0/0,1/1,1.5/{3/2},2/2,3/3}
+      \draw[tick] (\x,.03)--(\x,-.03) node[below,number] {$\i$};
+    \foreach \y/\i in {1/1,2/2,3/3}
+      \draw[tick] (.012,\y)--(-.012,\y) node[left,number] {$\i$};
+    \draw[guide] (0,1)--(1,1);
+    \draw[guide] (1.5,0)--(1.5,.75);
+    \draw[odd,line width=.6pt] (0,3)--(3,3);
+    \draw[lower] (0,3)--(1,1)--(2,1)--(3,3);
+    \draw[upper,dash pattern=on 4pt off 2pt]
+      (0,3) .. controls (1,0) and (2,0) .. (3,3);
+    \node[odd] at (1.5,2.18) {Physical ensembles};
+    \foreach \x/\y in {0/3,1/1,2/1,3/3}
+      \fill[odd] (\x,\y) circle (2.1pt);
+    \draw[even,fill=white,line width=1pt] (1.5,.75) circle (2.25pt);
+    \draw[even,thin] (1.54,.69)--(1.74,.44)--(1.88,.44);
+    \node[even,right] at (1.88,.44) {$E=3/4$};
+  \end{scope}
+\end{plate}
+\end{document}

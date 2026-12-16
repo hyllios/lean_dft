@@ -1,0 +1,15 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \y/\p/\q/\a/\b in {3.91/\uparrow/\downarrow/{down}/{up},1.42/\downarrow/\uparrow/{up}/{down}}{
+    \begin{scope}[shift={(0,\y)}]
+      \foreach \x/\s/\col in {1.94/+ /even,11.38/-/odd}{
+        \node[\col] at (\x,.73) {$K(\s u)$};
+        \draw[\col,line width=.9pt] (\x-1.11,0)--(\x+1.11,0);
+        \foreach \j in {-.96,.96}{\fill[\col] (\x+\j,0) circle(3pt);}
+        \node at (\x,-.55) {$G_{\p}$};}
+      \draw[->,level] (3.61,0)--(9.78,0) node[midway,above] {complement \a\ spins}
+          node[midway,below] {keep the \b\ probe};
+    \end{scope}}
+\end{plate}
+\end{document}

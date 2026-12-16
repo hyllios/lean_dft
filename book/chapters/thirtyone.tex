@@ -1,0 +1,879 @@
+\parttitle{31}{Embedding and fragment functionals}{The size of the bath we need}
+Put four sites in a row, let electrons hop
+between neighbors and fill the two lowest spatial
+orbitals with both spins. We are interested in
+the first site and in whether we can replace the
+other three sites by a single orbital.
+
+For the occupied one-body matrix this is possible,
+and we can even write down the combination
+of environment orbitals to keep. For the entire
+one-electron spectrum it is not possible, since if all
+three bonds are present we will need all three
+environment energies. Both answers are exact,
+and they refer to the same site, the same chain
+and the same ground state.
+
+\fig{bathquestion}{One site of a free chain.
+To retain the occupied correlations across the
+cut we will use a single combination of the
+other orbitals. To retain the end-site Green's
+function we will need three distinct bath levels.
+The drawings refer to one spin.}
+
+In an embedding calculation we select a
+\emph{fragment}, the part we want to describe
+in detail, and represent its surroundings by
+a potential or a smaller set of degrees of
+freedom, the \emph{bath}, and we must decide which
+properties we want to keep. Three natural choices
+from the preceding chapters are the fragment
+charges, the fragment one-body matrix and the
+local Green's function.
+
+First we will construct an exact bath for a
+determinant, and then we will see how much of a
+Hamiltonian we can infer by matching these
+three types of data. At the end we will put
+an interaction on a single site, where even a match
+at every imaginary frequency will leave
+an important question about that site unanswered.
+
+\leaf{bathcut}{Cutting an occupied projector}
+Let $P$ be the occupied one-particle projector
+of a Slater determinant in an orthonormal basis
+of spin orbitals. We use the convention
+$P_{ij}=\av{c_j^\dagger c_i}$ and split the space
+as a direct sum of fragment and environment,
+$\mathcal F\oplus\mathcal E$. With the fragment
+first, write
+\begin{equation}\label{bathcut}
+              P=\begin{pmatrix}A&L^\dagger\\L&C\end{pmatrix}.
+\end{equation}
+The two off-diagonal blocks are adjoints because
+$P$ is Hermitian.\lean{bathAdjoint} The first
+block $A$ is the fragment one-body matrix, and the
+column $L f$ gives all occupied correlations of
+a fragment orbital $f$ with the environment.
+It can have entries far from the cut even if
+the hopping connects only nearest neighbors.
+
+Multiplying the blocks in $P^2=P$, we get
+\begin{equation}\label{bathrelations}
+     L^\dagger L=A-A^2,\quad CL=L(I-A),\quad LL^\dagger=C-C^2 .
+\end{equation}
+The first identity is the key to the construction.
+If $A$ were a projector in its own right we
+would have $L^\dagger L=0$ and hence $L=0$.
+Instead the departure of $A$ from idempotency
+measures how strongly each mode is coupled to
+the environment in the occupied state.
+
+\topic{A single fragment orbital}
+Take $\mathcal F$ one dimensional, with occupation
+$n$. The first equation says
+\[
+                        \|L\|^2=n(1-n).
+\]
+At $n=1/2$ the column has length $1/2$, and
+multiplying it by two gives a normalized environment
+orbital $w$. Every other environment direction
+orthogonal to $w$ has zero occupied correlation
+with the fragment. In the fragment orbital and
+$w$ the projector has the block
+\[
+                           \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+This is the projector on the equal superposition.
+The rest of the environment may contain many
+electrons, but we did not have to include them in
+this two by two matrix.
+
+\fig{bathmode}{One normalized occupied orbital
+split across a cut. Its two projections have squared
+lengths $\lambda$ and $1-\lambda$, and their product
+sets the squared length of the coupling column.
+At either endpoint the coupling vanishes.}
+
+\leaf{bathmodes}{One partner for each fractional occupation}
+In a larger fragment we choose orthonormal eigenvectors
+$v_i$ of $A$ and put them in the columns of $V$,
+\lean{bathSpectral}
+\[
+                      A=V\operatorname{diag}(\lambda_i)V^\dagger .
+\]
+If we apply $L$ to each of them, the scalar products
+are known before we construct a single environment
+orbital. Indeed by Eq.~\eqref{bathrelations}
+\lean{bathGram}
+\begin{equation}\label{bathgram}
+        \av{Lv_i,Lv_j}=\av{v_i,(A-A^2)v_j}
+                          =\delta_{ij}\lambda_i(1-\lambda_i).
+\end{equation}
+The diagonal entries are squared norms, so
+$0\le\lambda_i\le1$.\lean{bathBounds} Set
+$d_i=\sqrt{\lambda_i(1-\lambda_i)}$. We can
+divide by $d_i$ precisely when the occupation
+is fractional.\lean{amplitude_ne}
+
+For each such $i$ we define $w_i=Lv_i/d_i$. For
+convenience in matrix multiplication we keep a
+zero column at the other positions.\lean{bathPinned}
+We write $W$ for the resulting rectangular matrix,
+whose nonzero columns are orthonormal,\lean{bath_gram}
+\[
+              W^\dagger W=\operatorname{diag}
+                                 (\mathbf 1_{0<\lambda_i<1}).
+\]
+The second equation of Eq.~\eqref{bathrelations}
+also gives\lean{bathComplement}
+\[
+                         Cw_i=(1-\lambda_i)w_i .
+\]
+The partner of a nearly full fragment mode is
+nearly empty, and the partner of a nearly empty one
+is nearly full.
+
+This complementary occupation sometimes causes
+confusion with the Schmidt decomposition of
+Chapter~3, where we partitioned a many-body
+Hilbert space into two tensor factors. The two
+reduced states in Eq.~\eqref{schmidtform} have
+the same nonzero eigenvalues, whereas here we have cut
+a \emph{one-particle} space into a direct sum.
+An occupied orbital with probability $\lambda$
+in the fragment has probability $1-\lambda$
+outside it. These two statements are consistent.
+
+\worked{The simplest Schmidt decomposition}
+Distribute one electron over two orbitals $f,w$
+on opposite sides of the cut with amplitudes
+$\sqrt\lambda,\sqrt{1-\lambda}$. Find the
+eigenvalues if we use the occupations as the
+two tensor factors.
+
+\answer In the occupation basis the state is
+\[
+      \sqrt\lambda\ket{1}_f\ket{0}_w+
+                 \sqrt{1-\lambda}\ket{0}_f\ket{1}_w .
+\]
+Both reduced density operators have the same
+two eigenvalues $\lambda,1-\lambda$. However,
+$\lambda$ belongs to the occupied state of $f$
+and to the empty state of $w$, so the one-particle
+occupations are complementary.
+
+\leaf{bathminimum}{Whether fewer orbitals suffice}
+We multiply the normalized columns back by their
+lengths. Since the omitted columns were already
+zero, we recover $LV$ exactly. Thus\lean{bathFactor}
+\begin{equation}\label{bathfactor}
+                  L=W\operatorname{diag}(d_i)V^\dagger .
+\end{equation}
+The nonzero $Lv_i$ are orthogonal, and their number
+is therefore the rank of the coupling block,
+\lean{bathCount}
+\[
+                   r=\operatorname{rank}L
+                                =\#\{i:0<\lambda_i<1\}.
+\]
+Suppose a different construction could express
+$L=XY$ through a bath of dimension $k$. The
+matrix $X$ would have only $k$ columns, and its
+range must contain the entire range of $L$,
+so $k\ge r$.\lean{bathMinimum} After deleting
+the zero columns of $W$ we have an isometry
+from an $r$-dimensional space into the environment.
+\lean{bathIsometry} If we delete the same rows of
+$\operatorname{diag}(d_i)V^\dagger$, their
+product still equals $L$.\lean{minimal_bath}
+
+This proves minimality for a specific task,
+namely to preserve the occupied coupling to the actual
+environment. The number of required orbitals
+is at most the fragment dimension, and it can be
+smaller, even zero. We have placed no restriction
+on how many sites each of these orbitals covers.
+
+\topic{An eigenvalue close to one}
+Suppose $\lambda=1-10^{-8}$, so that the length of
+the corresponding column is about $10^{-4}$.
+Normalizing it multiplies errors in the column
+by a large factor, and a practical calculation often
+declares sufficiently small columns inactive.
+The precise rank statement concerns zero columns, and
+using a numerical cutoff can change the number
+of bath orbitals before a physical bond is
+actually cut.
+
+\leaf{bathcore}{The rest of the electrons}
+We have identified the part of $C$ that lies
+on the bath, and we subtract it,
+\[
+                 C_0=C-W\operatorname{diag}(1-\lambda_i)W^\dagger.
+\]
+The subtracted term agrees with $C$ on every
+bath orbital, so $C_0W=0$.\lean{core_bath}
+By the factorization in Eq.~\eqref{bathfactor}
+this also gives $C_0L=0$.\lean{core_link}
+
+Consider an environment vector $y$ perpendicular
+to the bath. Since $L^\dagger y=0$,
+$C^2y=Cy$ by the last equation of
+Eq.~\eqref{bathrelations}. This orthogonal
+complement is invariant under $C$ since the
+bath is spanned by eigenvectors of the Hermitian
+matrix $C$. Hence $CC_0=C_0$.\lean{env_core}
+Since the subtracted part annihilates the range
+of $C_0$, we also have $C_0^2=C_0$. The residual
+$C_0$ is itself a Hermitian
+projector.\lean{core_projector} Its range is
+called the occupied core. These orbitals lie
+entirely in the environment and never enter
+the fragment block of the occupied projector.
+
+\fig{bathsplit}{A fragment with one full, two
+fractional and one empty mode. The two fractional
+modes need two partners, and the retained occupied
+space has three orbitals. Two further occupied
+orbitals lie entirely in the environment in
+this example.}
+
+\topic{Rebuilding the occupied orbitals}
+For each positive $\lambda_i$ we form the column
+\begin{equation}\label{bathcolumn}
+                   u_i=\binom{\sqrt{\lambda_i}\,v_i}
+                                   {\sqrt{1-\lambda_i}\,w_i}.
+\end{equation}
+A full fragment orbital contributes $(v_i,0)^t$.
+At zero occupation both components of the
+formula vanish and we omit the column.
+\lean{bathEndpoint} All retained columns have
+unit norm and are mutually orthogonal.
+\lean{orbital_gram} In particular the number
+of occupied columns we retain is the number
+of \emph{positive} occupations, while the number of
+bath orbitals was the number of fractional ones.
+
+We multiply each column by its adjoint and sum.
+The upper left block gives $A$, the lower left
+gives $L$, because the square roots multiply
+to $d_i$, and the lower right gives $C-C_0$.
+\lean{orbital_blocks} In full,
+\[
+  P_{\rm emb}=\sum_{\lambda_i>0}u_i u_i^\dagger
+        =\begin{pmatrix} A&L^\dagger\\ L&C-C_0\end{pmatrix},
+  \qquad
+  P_{\rm core}=\begin{pmatrix}0&0\\0&C_0\end{pmatrix}.
+\]
+The first matrix is an orthogonal projector by
+orthonormality of the columns.\lean{embedded_projector}
+The second extends the occupied core projector by
+zero on the fragment.\lean{frozen_projector}
+Their product is zero and their sum is the
+original matrix.\lean{bathSplit} We have thus
+reconstructed an arbitrary occupied projector
+from the two pieces.\lean{recover_projector}
+
+The meaning of a frozen core here is precise.
+For the given determinant we can omit these
+orbitals when computing fragment expectations,
+while in a calculation of the total energy their
+contributions must be included. If an interaction
+changes the state there is no guarantee that the
+same orbitals stay fully occupied.
+
+\leaf{bathchain}{The occupied matrix of a four-site chain}
+Let us carry out the construction without using
+a numerical eigensolver. We work with one spin
+and the real symmetric one-body matrix
+\lean{bathHermitian}
+\[
+         h=\begin{pmatrix}
+           0&-a&0&0\\-a&0&-b&0\\
+           0&-b&0&-c\\0&0&-c&0
+         \end{pmatrix},\qquad a,c>0,\quad b\ge0 .
+\]
+We occupy the negative levels, and to get their
+projector it is enough to find a matrix that
+is $-1$ on negative energies and $+1$ on positive
+ones, which we denote by $S$. We will then have
+$P=(I-S)/2$.
+
+We put $R=\sqrt{(a+c)^2+b^2}$, $d=(a+c)/R$ and
+$s=b/R$, so that $d^2+s^2=1$.\lean{bathCircle}
+We reorder the sites into the two sublattices
+$(1,3)$ and $(2,4)$. In that order the block
+of $h$ going from the second sublattice to the
+first is $-\left(\begin{smallmatrix}a&0\\b&c\end{smallmatrix}\right)$.
+The sign matrix should have an orthogonal block
+in its place, and we try a rotation with entries $d,s$.
+Returning to site order gives
+\[
+                 S=\begin{pmatrix}
+                 0&-d&0&s\\-d&0&-s&0\\
+                 0&-s&0&-d\\s&0&-d&0
+                 \end{pmatrix}.
+\]
+The rows are orthonormal and $S^2=I$.
+\lean{bathInvolution} To see how one could have
+found the rotation, we require $Sh$ to be symmetric.
+Its $(1,3)$ and $(3,1)$ entries are $bd-cs$
+and $as$, which gives $bd=(a+c)s$, exactly the
+ratio we used.
+
+The full multiplication gives a particularly
+convenient identity,\lean{bathPolynomial}
+\[
+                         RSh=h^2+acI .
+\]
+The right side is strictly positive, so $h$ has
+no zero eigenvalue. On an eigenvector of energy
+$E$ the matrix $S$ acts by $(E^2+ac)/(RE)$.
+This number squares to one and has the sign
+of $E$.\lean{negative_projector} To select the negative energies we subtract $S$ from
+the identity and divide by two, which gives the
+occupied projector,
+\lean{bathFilled}
+\begin{equation}\label{bathfour}
+              P=\frac12\begin{pmatrix}
+                 1&d&0&-s\\d&1&s&0\\
+                 0&s&1&d\\-s&0&d&1
+                 \end{pmatrix}.
+\end{equation}
+Its trace is two and every site has occupation
+$1/2$ for this spin.\lean{bathCharges} Adding
+the other spin gives exactly one electron on
+each site, independent of all three hoppings.
+
+\fig{bathchainplot}{Magnitudes and signs in
+the occupied matrix. Site one has no occupied
+coherence with site three, but it has a negative
+coherence with site four, even though no hopping
+joins the endpoints directly. The cut after site
+two crosses two independent entries of $P$.}
+
+\topic{Keeping just the first site}
+The first column below the diagonal
+is $(d,0,-s)^t/2$ and has norm $1/2$. Hence
+our single normalized bath orbital is
+\[
+                           w=d\ket2-s\ket4 .
+\]
+The part of the occupied projector coupled to
+site one comes from the orbital
+$(\ket1+w)/\sqrt2$. In particular the right end
+of the chain enters the bath with a relative
+minus sign, which keeping the nearest neighbor alone
+would have missed. At $b=0$ the two dimers
+separate and $w$ reduces to $\ket2$.
+
+\leaf{bathleft}{Keeping the first two sites}
+For the left half we read off the fragment
+and coupling blocks\lean{bathBlock}
+\[
+             A=\frac12\begin{pmatrix}1&d\\d&1\end{pmatrix},
+             \qquad
+             L=\frac12\begin{pmatrix}0&s\\-s&0\end{pmatrix}.
+\]
+The fragment eigenvectors are the bonding and
+antibonding combinations of the first two sites,
+with occupations $(1+d)/2$ and $(1-d)/2$.
+All the dependence on the bonds is through
+\lean{bathAngle}
+\[
+                           d=\frac1{\sqrt{1+[b/(a+c)]^2}} .
+\]
+With the assumed signs, two fragment matrices
+agree precisely when the ratios $b/(a+c)$
+agree.\lean{fragment_iff} Site charges alone
+had put no constraint on the three hoppings.
+
+\topic{The number of channels crossing a single bond}
+Only one hopping crosses this cut. Nevertheless
+the occupied coupling has\lean{coupling_gram}
+\[
+                              L^\dagger L=\frac{s^2}4 I .
+\]
+For $b>0$ the two singular values are equal
+and positive, so both environment orbitals are
+needed. At $b=0$ both singular values vanish
+and the bath is empty.\lean{bath_rank}
+As we switch off the middle bond the fragment
+occupations approach one and zero continuously,
+while the dimension of the exact bath changes at the
+endpoint.
+
+\fig{bathrankplot}{Turning off the middle bond.
+The two eigenvalues of the fragment matrix
+approach their endpoints, and both coupling singular
+values vanish together. Exactly at disconnection
+the occupied fragment orbital remains even
+though neither bath orbital does.}
+
+\worked{Three different chains with the same fragment}
+Compare the hopping triples $(1,1,1)$, $(2,2,2)$
+and $(1,2,3)$, and determine which of them the left
+fragment matrix distinguishes.
+
+\answer It distinguishes none of them, since in all three
+cases $b/(a+c)=1/2$.
+In fact the whole occupied projector in
+Eq.~\eqref{bathfour} is the same. The second
+chain illustrates the absence of an energy
+scale in this datum. The third shows that we
+can even change the relative strength of the
+two outside bonds.
+\leaf{bathend}{Measuring at the end of the chain}
+We return to the first site. In the free system
+the Green's function is $(zI-h)^{-1}$. To find
+its first diagonal entry we need only solve
+$(zI-h)u=\ket1$. Starting at the remote end, the
+last row reads $cu_3+zu_4=0$. Choosing the last
+two entries proportional to $abz,-abc$ satisfies
+this equation, and the preceding rows then determine
+the other two entries. Multiplication gives
+\lean{column_eq}
+\[
+      (zI-h)\begin{pmatrix}
+          z(z^2-b^2-c^2)\\-a(z^2-c^2)\\abz\\-abc
+      \end{pmatrix}
+           =\big[z^4-(a^2+b^2+c^2)z^2+a^2c^2\big]\ket1 .
+\]
+Dividing by the polynomial on the right gives
+the desired column. In particular for
+$\operatorname{Im}z>0$ we have\lean{end_identity}
+\begin{equation}\label{bathgreen}
+             G_{11}(z)=\frac{z(z^2-b^2-c^2)}
+                       {z^4-(a^2+b^2+c^2)z^2+a^2c^2}.
+\end{equation}
+At $b=0$ the factor $z^2-c^2$ cancels and
+$G_{11}(z)=z/(z^2-a^2)$.\lean{bathDisconnected}
+Even a measurement at every frequency would
+leave the remote bond $c$ completely undetermined.
+
+\topic{A different role for the bath}
+Consider a single site of energy $v$ coupled
+to $k$ independent bath orbitals of energies
+$\epsilon_j$ by amplitudes $V_j$. Inverting its
+one-electron problem again requires just the
+first column. With $u$ the site component
+and $y_j$ a bath component, the equations are
+\[
+           (z-v)u-\sum_j V_j y_j=1,\qquad
+                   (z-\epsilon_j)y_j=\overline{V_j}u .
+\]
+Eliminating $y_j$ gives
+\begin{equation}\label{bathdyson}
+          u(z)\left(z-v-\sum_j\frac{|V_j|^2}{z-\epsilon_j}\right)=1 .
+\end{equation}
+The sum is called the hybridization function, and
+it contains the effect of an excursion into
+the bath and back. If the bath Hamiltonian had
+couplings between its orbitals we could diagonalize
+it first and use the transformed $V_j$.
+
+We now determine how small $k$ can be if $u(z)$ must
+agree with Eq.~\eqref{bathgreen} throughout the upper
+half-plane. For this purpose we set
+$\Omega=\sqrt{b^2+c^2}$ and assume $a,b,c>0$.
+Let $Q(z)=z(z^2-\Omega^2)$ and let $D(z)$ be
+the denominator in Eq.~\eqref{bathgreen}. We
+need
+\[
+            Q(z)\left(z-v-\sum_j\frac{|V_j|^2}{z-\epsilon_j}\right)
+                     =D(z).
+\]
+The three zeros of $Q$ are $0,\Omega,-\Omega$.
+At those points $D$ takes the values
+$a^2c^2,-a^2b^2,-a^2b^2$, respectively, none
+of which vanishes.
+
+Suppose one of the three energies were absent
+from the bath. Approaching it from the upper
+half-plane, the bracket would have a finite
+limit, so the left side would tend to zero,
+which contradicts the value of $D$. Thus each
+of the three energies must occur.\lean{bath_levels}
+Even allowing signed real weights and an arbitrary
+static site energy we need at least three bath
+levels.\lean{bath_size}
+
+\fig{bathpoles}{An end site of the uniform chain
+with unit hopping. The four poles of its local
+propagator alternate with three zeros, which
+are the energies needed in the hybridization.
+The occupied projector at the same site required
+just one partner.}
+
+We can attain the bound. Taking $v=0$ and using
+the three energies just found, a partial fraction
+decomposition gives\lean{bath_three}
+\begin{align}
+       z-\frac{D(z)}{Q(z)}
+          &=\frac{a^2(z^2-c^2)}{z(z^2-\Omega^2)}\nonumber\\
+          &=\frac{a^2c^2}{\Omega^2}\frac1z+
+            \frac{a^2b^2}{2\Omega^2}
+                      \left(\frac1{z-\Omega}+\frac1{z+\Omega}\right).
+                       \label{bathhybrid}
+\end{align}
+All three residues are positive, their square
+roots give the coupling magnitudes and their
+sum is $a^2$. As the middle bond goes to zero
+the two outer residues vanish, and the one remaining
+bath level at energy zero then gives the
+resolvent of the isolated left dimer.
+
+We can now answer the opening question. For
+the occupied matrix we needed the direction
+of a single column. For dynamical propagation
+we had to keep all three frequencies present
+in the excursion into the environment, so the
+minimum bath sizes are one and three per spin
+for these two tasks.
+
+\leaf{bathsample}{Recovering three bonds from three numbers}
+We assumed an entire function when we counted
+bath levels. Suppose instead we know in advance
+that the system is a chain of the stated form.
+We want to infer $a,b,c$ from measurements
+at site one and to know how many samples suffice.
+
+We choose a unit of energy and put $z=\ii\omega$
+with $\omega>0$, divide the measured value by
+$-\ii\omega$ and set $x=\omega^2$. Equation
+\eqref{bathgreen} becomes\lean{bathAxis}
+\[
+        F(x)=\frac{G_{11}(\ii\omega)}{-\ii\omega}
+                =\frac{x+b^2+c^2}{x(x+b^2+c^2)+a^2(x+c^2)} .
+\]
+All terms in the denominator are positive.
+It is useful to form the reciprocal and remove
+the known $x$,
+\begin{equation}\label{bathfit}
+             Y(x)=\frac1{F(x)}-x
+                       =a^2\,\frac{x+c^2}{x+b^2+c^2}.
+\end{equation}
+We have converted the data to a ratio of two
+linear polynomials.
+
+If another triple $(a',b',c')$ of positive
+hoppings gives the same sample, cross
+multiplication gives\lean{bathSample}
+\[
+       a^2(x+c^2)(x+b'^2+c'^2)
+                    =a'^2(x+c'^2)(x+b^2+c^2).
+\]
+If we have agreement for $\omega=1,2,3$, the
+difference of these quadratics has three distinct
+roots, $1,4,9$, and it therefore vanishes identically.
+The leading coefficients give $a=a'$. Cancelling
+$a^2$ and comparing the linear coefficients gives
+$b^2=b'^2$, and the constant terms then give
+$b^2(c^2-c'^2)=0$. This last step is precisely
+where we need a nonzero middle bond. With the
+sign convention fixed we have determined the
+three hoppings uniquely.\lean{three_samples}
+
+\fig{bathprobes}{Three chains with identical
+occupied projectors. For each curve the marked
+values come from local measurements at imaginary
+frequencies $1,2,3$ in a common energy unit.
+The limiting height of $Y$ is the squared hopping
+at the first bond.}
+
+\worked{An explicit reconstruction}
+A measurement gives $Y(1)=2/3$, $Y(4)=5/6$
+and $Y(9)=10/11$. Find the chain.
+
+\answer We write $Y(x)=(A x+B)/(x+C)$ with
+$A=a^2$, $B=a^2c^2$ and $C=b^2+c^2$. Each
+sample gives a linear equation
+\[
+                       xA+B-Y(x)C=xY(x).
+\]
+Substitution shows that $A=1$, $B=1$ and
+$C=2$ solve them, and we obtain $a=b=c=1$.
+The uniqueness argument guarantees that no
+other positive triple gives these data. Near
+disconnection, however, the last step divides by a small
+$b^2$, and uniqueness with exact samples does not
+give us a uniform tolerance to measurement
+errors.
+
+\leaf{bathmethods}{What is matched in an embedding calculation}
+We can use our chain to distinguish three choices
+of matching data. In an actual calculation a
+method also specifies the trial Hamiltonians,
+the interaction retained in each fragment and
+the way the fragments are combined, while the examples
+below isolate the information in the data.
+
+\topic{Fragment densities}
+In partition density-functional theory
+\citetext{partitionDFT} one partitions the external
+potential, $v=\sum_\alpha v_\alpha$, and seeks
+fragment densities with $\sum_\alpha n_\alpha=n$.
+The densities may overlap in space, and one way to
+introduce the partition potential $v_{\rm p}$
+is to enforce the sum with a multiplier. At
+fixed target density the expression to vary is
+\[
+  \sum_\alpha\left(F_\alpha[n_\alpha]+v_\alpha\cdot n_\alpha\right)
+            +v_{\rm p}\cdot\left(\sum_\alpha n_\alpha-n\right).
+\]
+Each fragment then sees its own potential plus
+the common $v_{\rm p}$. With varying fragment
+numbers one must also account for their chemical
+potentials and the slope intervals of Chapter~11.
+This partition of the density is a different
+operation from cutting a matrix into two site
+blocks.
+
+Our chain illustrates a limitation of charges
+as fitting data when we allow the hoppings to
+vary. Every hopping triple gives the same
+charges, and even the nearest-neighbor bond order
+is undetermined by these data. This observation
+is consistent with the fixed-kinetic-energy hypothesis of
+the density-to-potential problem in Chapter~6.
+
+\topic{Fragment one-body matrices}
+In density-matrix embedding theory (DMET)
+\citetext{knizia}, \citetext{wouters} we can
+start from a determinant in an auxiliary one-body
+potential, whose occupied projector specifies a
+bath by Eq.~\eqref{bathfactor}. We solve an
+interacting problem in the fragment and bath
+and compare chosen one-body blocks of the two
+calculations. Adjusting the auxiliary potential
+changes both the starting projector and the
+orbitals of the embedded problem.
+
+For the free chain, including the fragment
+off-diagonal element fixed one ratio of hoppings,
+while even a match of the entire projector left the
+energy scale undetermined. Moreover the exact
+factorization at a given projector says nothing
+by itself about convergence of a self-consistency
+iteration. For an analysis near the noninteracting
+limit see \citetext{dmetmath}.
+
+\topic{Local propagation}
+In dynamical mean-field theory (DMFT)
+\citetext{dmft} one takes an interacting impurity
+and specifies its dynamical environment by a
+hybridization function. In a single-site version
+the impurity self-energy enters the lattice
+Dyson equation as a local self-energy, and the
+hybridization is adjusted until the impurity
+Green's function agrees with the local lattice
+Green's function. For a scalar site of energy
+$v$ the impurity Dyson equation in absolute
+frequencies reads
+\[
+        G_{\rm imp}^{-1}(z)=z-v-\Delta(z)-\Sigma_{\rm imp}(z).
+\]
+At self-consistency this gives the update target
+$\Delta(z)=z-v-\Sigma_{\rm imp}(z)-G_{\rm loc}(z)^{-1}$.
+With a finite free bath, $\Delta$ has exactly
+the form in Eq.~\eqref{bathdyson}. A finite fit
+to selected frequencies and a solution at every
+frequency are different requirements. For the
+mathematical analysis of one choice of impurity
+solver see \citetext{iptmath}.
+
+The three samples of our free chain were enough
+because we had specified the chain and the signs
+of its three parameters. The situation changes if
+the strength or even the sign of the interaction used
+in the impurity problem is also unknown.
+
+\leaf{bathsign}{An attraction disguised as a repulsion}
+Take the same connected chain, now with both
+spins, at inverse temperature $\beta>0$, pick
+the first site as the impurity and compare two
+grand Hamiltonians with the same hopping and
+local interactions of opposite signs. We will
+find the same answer for all three matching
+tests, even if we sample the full imaginary-time
+dependence.
+
+We start more generally with real symmetric hopping
+$T$ between opposite sublattices and write
+\[
+       B_x=(\hat n_{x\uparrow}-\tfrac12)
+                      (\hat n_{x\downarrow}-\tfrac12).
+\]
+Expanding gives\lean{centered_site}
+\begin{equation}\label{bathsubtract}
+             U_x B_x=U_x\hat n_{x\uparrow}\hat n_{x\downarrow}
+                           -\frac{U_x}2 N_x+\frac{U_x}4 .
+\end{equation}
+We use the centered grand Hamiltonian at zero
+additional chemical shift,\lean{centered_form}
+\[
+                         K(U)=T+\sum_x U_x B_x .
+\]
+For an impurity at $x$ we take $U_x=u$ and all
+other couplings zero. Changing $u$ to $-u$
+also changes the one-body term at the impurity
+from $-uN_x/2$ to $+uN_x/2$. This subtraction
+is essential, since we would be comparing a different
+pair of experiments if we simply reversed the
+quartic term.
+
+\topic{The first transformation fixes the charges}
+As in Chapter~30, we transform both spins by
+$c_{x\sigma}\mapsto\eta_x c_{x\sigma}^\dagger$
+with opposite signs on the two sublattices,
+so that each centered occupation reverses sign.
+\lean{reflect_center} Its product with the
+opposite-spin centered occupation is unchanged,
+as is the hopping, so the whole Hamiltonian is
+invariant.\lean{full_symmetry}
+
+For any unitary $V$ the exponential of $VKV^\dagger$
+is the conjugate of the exponential of $K$.
+Cyclicity of the trace then gives\lean{thermal_transport}
+\[
+                \av{X}_K=\av{VXV^\dagger}_{VKV^\dagger}.
+\]
+Applied to the occupation, this shows that its
+expectation equals its own complement. For either sign of
+the coupling we have\lean{half_per_spin}
+\[
+                       \av{\hat n_{x\sigma}}=\tfrac12 .
+\]
+
+\topic{A transformation that leaves the probe unchanged}
+We now transform only the down spins. The hopping
+is still invariant and each $B_x$ changes sign,
+so $K(U)$ goes to $K(-U)$. An up-spin creation
+or annihilation operator is unchanged by the
+transformation, which is the reason for choosing
+the spin opposite to the one we want to measure.
+
+For example, consider the up-spin propagator at
+$0<\tau<\beta$,
+\[
+       G_{ij,\uparrow}(\tau)=-\frac1Z
+         \operatorname{Tr}\left(\ee^{-(\beta-\tau)K}c_{i\uparrow}
+                          \ee^{-\tau K}c_{j\uparrow}^\dagger\right).
+\]
+We insert $V^\dagger V$ between successive factors.
+Conjugation changes both evolution operators to
+those of $K(-U)$ while leaving the two probes
+unchanged, and the partition functions are equal. The
+same trace argument works for the opposite
+time ordering.\lean{green_transport}
+
+To measure down spins we compose the partial
+transformation with the full one, which undoes
+the change of the down operators while still
+reversing the interactions.\lean{other_rotate}
+We conclude that both spin blocks agree in the
+one-body matrix and at every imaginary time.
+Integrating with the same frequency factor gives
+\lean{opposite_interactions}
+\begin{equation}\label{bathequal}
+       G^{U}_{ij,\sigma}(\ii\omega_n)=G^{-U}_{ij,\sigma}(\ii\omega_n)
+                         \quad\text{for all }i,j,\sigma,n .
+\end{equation}
+The equality holds on the whole lattice, so a
+larger fragment or a finer frequency grid
+cannot resolve this ambiguity.
+
+\fig{bathduality}{The upper comparison leaves an
+up-spin probe untouched and exchanges particles
+and holes of the opposite spin. The lower
+comparison does the converse. Both operations
+reverse the centered coupling, including its
+one-body subtraction.}
+
+\leaf{bathpair}{A measurement that distinguishes the two fits}
+We measure the double occupation
+$D_x(U)=\av{\hat n_{x\uparrow}\hat n_{x\downarrow}}_{K(U)}$.
+Unlike an up-spin propagator, this observable
+contains both spins, and transforming the down spins
+changes it into the up occupation minus the double
+occupation. Hence\lean{bathSum}
+\begin{equation}\label{bathsum}
+                        D_x(U)+D_x(-U)=\tfrac12 .
+\end{equation}
+The centered expectation takes the simple form
+\lean{centered_mean}
+\[
+                         \av{B_x}_{K(U)}=D_x(U)-\tfrac14 .
+\]
+We still need to exclude the possibility that
+both double occupations equal $1/4$.
+
+\topic{Why the inequalities are strict}
+We specialize to a single impurity of strength $u>0$
+and denote the two Hamiltonians by $K_+$ and $K_-$,
+which differ by $2uB_x$.\lean{local_difference}
+This is not a scalar operator, since the vacuum gives
+$u/2$ while a state with only one up electron
+on the impurity gives $-u/2$.\lean{bathNonscalar}
+At finite positive inverse temperature the two
+Gibbs states must therefore differ.
+
+We apply the free energy minimum principle of
+Chapter~16 to each state in the other Hamiltonian.
+The two inequalities are strict by uniqueness
+of the Gibbs states. Adding them cancels the
+entropies and gives
+\[
+              \av{K_+-K_-}_{K_+}<\av{K_+-K_-}_{K_-}.
+\]
+Dividing by $2u$ gives strict ordering of the
+centered expectations.\lean{response_strict}
+Together with Eq.~\eqref{bathsum} this proves
+\lean{opposite_sides}
+\begin{equation}\label{bathopposite}
+                         D_x(+u)<\tfrac14<D_x(-u).
+\end{equation}
+Even and odd sites provide the two sublattices
+on our four-site chain.\lean{chain_bipartite}
+We can keep every bond nonzero throughout this
+experiment.
+
+\fig{bathprob}{The four probabilities on the
+impurity. Half filling of each spin fixes the
+two outer probabilities to $D$ and the two
+middle ones to $1/2-D$, and reversing the coupling
+interchanges the two heights. The inequalities
+hold for every positive inverse temperature.}
+
+\worked{A measurement without a pair counter}
+Suppose the impurity is empty in $15\%$ of
+repeated measurements. Find the probability
+of single occupation, and the corresponding result in
+the fit with opposite interaction.
+
+\answer Each spin has mean occupation $1/2$.
+Writing $D$ for the probability of a doublon,
+we have $p_\uparrow=p_\downarrow=1/2-D$ and
+$p_0=D$. Hence $D=0.15$ and the probability
+of single occupation is $0.70$. The opposite
+fit gives $D=0.35$ and single occupation
+$0.30$. Under the single-impurity assumptions
+the first fit is the repulsive one.
+
+This example explains why we insisted on a
+known interaction in the reconstruction argument
+of Chapter~29, and it also suggests a practical
+check. After fitting all the one-particle data
+available to us, we can still learn something
+by testing a two-particle observable.
+
+Throughout the chapter the environment had a
+finite number of orbitals, and we saw a coupling
+singular value become arbitrarily small without
+changing the rank until the very last step.
+As we increase the number of sites we will meet
+a related difficulty, namely that an inverse may exist on
+every finite sample and yet require increasingly
+accurate data. The next chapter examines which
+estimates remain valid in the thermodynamic limit.

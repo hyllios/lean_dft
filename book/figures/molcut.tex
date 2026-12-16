@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(6.69,2.89)},x=8.15cm,y=8.15cm]
+ \foreach \pos/\n/\endpt in {-.5/A/-.25,.5/B/.25}{
+ \filldraw[odd,fill=odd!7,line width=.8pt] (\pos,0) circle (.25);
+ \draw[guide] (\pos,0)--(\pos,-.29);
+ \draw[odd,->] (\pos,0)--++(.151,.199) node[midway,left] {$R/4$};
+ \fill (\pos,0) circle (2pt) node[below=4pt] {$\n$};}
+ \draw[guide] (-.5,0)--(.5,0);
+ \draw[<->] (-.5,-.285)--(.5,-.285) node[midway,fill=white] {$R$};
+ \fill[even] (0,0) circle (2.2pt) node[below=4pt] {$\mathbf x_0$};
+ \node[even] at (0,.174) {zero density};
+ \draw[even,->] (0,.145)--(0,.033);
+\end{scope}
+\end{plate}
+\end{document}

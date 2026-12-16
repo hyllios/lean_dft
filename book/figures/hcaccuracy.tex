@@ -1,0 +1,25 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\lab in {.86/{J_p/V},7.74/{p_{\rm sep}}}{
+    \begin{scope}[shift={(\sx,.84)},x=14.1cm,y=16.8cm]
+      \draw[axis] (0,0)--(.39,0) node[above] {$t/V$};
+      \draw[axis] (0,0)--(0,.26) node[right] {$\lab$};
+      \foreach \t in {.1,.2,.3} \draw[tick] (\t,0)--(\t,-.004) node[below] {$\t$};
+      \foreach \t in {.1,.2} \draw[tick] (0,\t)--(-.005,\t) node[left] {$\t$};
+      \node[below left] at (0,0) {$0$};
+      \ifdim \sx pt < 2pt
+        \draw[upper] plot[domain=0:.344,samples=60] (\x,{2*\x*\x});
+        \draw[lower] plot[domain=0:.34,samples=60] (\x,{(sqrt(1+16*\x*\x)-1)/4});
+        \fill[odd] (.1,.0192582) circle(1.9pt);
+        \node[even] at (.18,.157) {$2t^2/V^2$};
+      \else
+        \draw[upper] plot[domain=0:.245,samples=60] (\x,{4*\x*\x});
+        \draw[lower] plot[domain=0:.34,samples=60] (\x,{.5-.5/sqrt(1+16*\x*\x)});
+        \fill[odd] (.1,.035762) circle(1.9pt);
+        \node[even] at (.122,.194) {$4t^2/V^2$};
+      \fi
+    \end{scope}
+  }
+\end{plate}
+\end{document}

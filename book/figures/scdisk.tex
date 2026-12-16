@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.65,2.77)},scale=4.64]
+    \fill[odd!5] (.5,0) circle (.5);
+    \draw[axis] (-.05,0)--(1.16,0) node[above] {$p$};
+    \draw[axis] (0,-.54)--(0,.54) node[right] {$k$};
+    \draw[lower] (.5,0) circle (.5);
+    \foreach \x/\y/\s in {.666667/.466667/A,.833333/.366667/B}{
+      \draw[guide] (.5,0)--(\x,\y);
+      \fill[even] (\x,\y) circle (.014);
+      \node[even,above right,inner sep=2pt] at (\x,\y) {$\s$};
+    }
+    \node[below right] at (0,0) {$0$};
+    \node[below] at (.5,0) {$1/2$};
+    \node[below right] at (1,0) {$1$};
+  \end{scope}
+  \foreach \x/\i/\a/\b in {8.14/A/200/196,11.38/B/125/121}{
+    \node at (\x,4.95) {site $\i$};
+    \draw[lower] (\x-.97,4)--(\x+.67,4) node[right,odd] {$\a$};
+    \draw[upper] (\x-.97,1.58)--(\x+.67,1.58) node[right,even] {$\b$};
+    \draw[tick,<->] (\x,1.65)--(\x,3.93) node[midway,fill=white] {$4$};
+  }
+  \node[odd] at (9.75,3.5) {$900p(1-p)$};
+  \node[even] at (9.75,.84) {$900|k|^2$};
+\end{plate}
+\end{document}

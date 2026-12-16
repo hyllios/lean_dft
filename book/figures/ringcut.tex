@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \h/\b/\a in {3.28/22.5/157.5,10/67.5/112.5}{
+    \begin{scope}[shift={(\h,2.68)},x=2.22cm,y=1.86cm]
+      \draw[level] (0,0) ellipse (1 and 1);
+      \draw[lower,line width=1.8pt] (\b:1) arc (\b:\a:1);
+      \foreach \x in {0,45,...,315}{
+        \ifdim\x pt>\b pt\ifdim\x pt<\a pt
+          \fill[odd] (\x:1) circle (3pt);
+        \else \filldraw[fill=white,draw=axisink] (\x:1) circle (2.6pt);\fi
+        \else \filldraw[fill=white,draw=axisink] (\x:1) circle (2.6pt);\fi
+      }
+      \draw[upper] (\b:.75)--(\b:1.24) node[right] {$p$};
+      \draw[upper] (\a:.75)--(\a:1.24) node[left] {$q$};
+      \node[odd] at (0,.58) {$z=1$};
+      \node at (0,-.58) {$z=0$};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

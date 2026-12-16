@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx in {1.03,7.88}{
+    \begin{scope}[shift={(\sx,2.16)},x=1.5cm]
+      \draw[black!60] (0,0)--(3,0);
+      \ifdim\sx pt<2pt
+        \draw[lower] (0,0) .. controls (0,1.9) and (1,1.9) .. (1,0);
+        \draw[lower] (2,0) .. controls (2,1.9) and (3,1.9) .. (3,0);
+        \node at (1.5,2.61) {$12\quad 34$};
+      \else
+        \draw[lower] (0,0) .. controls (0,2.4) and (2,2.4) .. (2,0);
+        \draw[lower,preaction={draw=white,line width=4pt}] (1,0) .. controls (1,2.4) and (3,2.4) .. (3,0);
+        \node at (1.5,2.61) {$13\quad 24$};
+      \fi
+      \foreach \i/\j/\b in {0/1/{+1},1/2/{-1},2/3/0,3/4/0}{
+        \node[fill=white,draw=axisink,circle,minimum size=7.6mm] at (\i,0) {$\j$};
+        \node[even] at (\i,-1.23) {$\b$};}
+    \end{scope}
+  }
+\end{plate}
+\end{document}

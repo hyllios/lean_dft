@@ -1,0 +1,26 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.9,2.6)},x=.62cm,y=.533cm]
+    \draw[axis] (-4.65,0)--(5.58,0) node[above] {$p_1$};
+    \draw[axis] (0,-4.77)--(0,5.08) node[right] {$p_2$};
+    \draw[black!60] (-4.3,4.3)--(4.44,-4.44);
+    \draw[odd!65] (-2.3,4.3)--(5,-3);
+    \foreach \x in {-2,-1,0,1,2}{
+       \fill (\x,-\x) circle(1.9pt);
+       \fill[odd] ({\x+2},-\x) circle(1.7pt);
+       \fill[odd] (\x,{2-\x}) circle(1.7pt);}
+    \draw[upper,->] (2,-2)--(3.95,-2);
+    \draw[even,line width=.85pt] (4,-2) circle(4.2pt);
+    \draw[guide,->] (4,-4)--(4,-2.36);
+    \draw[tick] (3.86,-4.15)--(4.14,-3.85) (3.86,-3.85)--(4.14,-4.15);
+    \node[left] at (-2,2) {$(-2,2)$};
+    \node[below left] at (2,-2) {$(2,-2)$};
+    \node[above right,even] at (4,-2) {$(4,-2)$};
+  \end{scope}
+  \foreach \y/\col/\lab in {4.36/axisink/{initial momenta},3.28/odd/{total momentum $2$},2.2/even/{unique contribution}}{
+    \fill[\col] (8.65,\y) circle(2.2pt);
+    \node[right] at (9.04,\y) {\lab};}
+  \node at (10.61,.91) {$\widehat W(2)\,\widehat\Psi_0(2,-2)$};
+\end{plate}
+\end{document}

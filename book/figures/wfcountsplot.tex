@@ -1,0 +1,12 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\k/\n/\lab/\col in {1.05/0/1/1/odd,3.73/1/4/16/black!42,6.67/2/6/36/odd,9.63/3/4/16/black!42,12.35/4/1/1/even}{
+    \node[\col] at (\x,4.96) {$\lab$};
+    \foreach \i in {1,...,\n}{\foreach \j in {1,...,\n}{
+      \fill[\col] ({\x+.405*(\i-.5-.5*\n)},{2.93+.405*(\j-.5-.5*\n)}) circle(2.42pt);}}
+    \node at (\x,.98) {$\k$};}
+  \foreach \i in {1,6}{\draw[axisink] ({6.67+.405*(\i-3.5)},{2.93+.405*(3.5-\i)}) circle(4.5pt);}
+  \node at (6.7,.32) {number of substitutions};
+\end{plate}
+\end{document}

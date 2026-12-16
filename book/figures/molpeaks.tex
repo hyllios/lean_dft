@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(6.65,.85)},x=4.34cm,y=1.69cm]
+ \draw[axis] (-1.25,0)--(1.43,0) node[above] {$x$};
+ \draw[axis] (-1.25,0)--(-1.25,2.72);
+ \foreach \y/\name in {.5/{1/2},2/2,2.5/{5/2}} \node[left] at (-1.25,\y) {$\name$};
+ \draw[guide] (0,0)--(0,2.62) (.115525,0)--(.115525,2.62);
+ \draw[lower] plot coordinates {\molBackground};
+ \draw[upper] plot coordinates {\molFull};
+ \draw[level,dashed] plot coordinates {\molExtra};
+ \fill (0,1.125) circle (2pt);
+ \fill[even] (.115525,2.5) circle (2pt);
+ \node[below] at (0,0) {$c$};
+ \node[even] at (-.65,2.35) {full potential};
+ \draw[even,->] (-.42,2.3)--(-.135,1.99);
+ \draw[odd,<-] (.65,1.92)--(.8,1.43) node[below] {background};
+ \draw[<-] (.14,.96)--(.55,.65) node[right] {barrier};
+\end{scope}
+\end{plate}
+\end{document}

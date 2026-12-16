@@ -1,0 +1,22 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  % p=3/10, q=1/10. The central interval ends at p-q=1/5.
+  \begin{scope}[shift={(6.9,.65)},x=5.32cm,y=4.12cm]
+    \draw[axis] (-1.045,0) -- (1.14,0) node[above left] {$x$};
+    \draw[axis] (-1.045,0) -- (-1.045,1.125);
+    \foreach \x/\v in {-1/-1,-.5/{-1/2},-.2/{-1/5},0/0,.2/{1/5},.5/{1/2},1/1}
+      \draw[tick] (\x,.014) -- (\x,-.014) node[below,number] {$\v$};
+    \foreach \y/\v in {.4/{2/5},.7/{7/10},1/1}
+      \draw[tick] (-1.035,\y) -- (-1.055,\y) node[left,number] {$\v$};
+    \draw[guide] (-1.035,.7) -- (-.5,.7) -- (-.5,.02)
+                 (-1.035,.4) -- (-.2,.4) -- (-.2,.02)
+                 (.2,.4) -- (.2,.02) (.5,.7) -- (.5,.02);
+    \draw[approx] (-1,1) -- (0,0) -- (1,1);
+    \draw[upper] (-.5,.7) -- (-.2,.4) -- (.2,.4) -- (.5,.7);
+    \foreach \x in {-.5,.5} \fill[even] (\x,.7) circle (2pt);
+    \node[even] at (0,.61) {$F^{p,q}(x)/U$};
+    \node[odd] at (.67,.93) {$F^{0,0}(x)/U$};
+  \end{scope}
+\end{plate}
+\end{document}

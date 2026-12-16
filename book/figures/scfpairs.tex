@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\k in {3.01/3,9.81/5}{
+    \begin{scope}[shift={(\x,2.77)},x=2.13cm,y=2.13cm]
+      \draw[axis] (-1.12,0)--(1.16,0) node[right] {$x_{2k}$};
+      \draw[axis] (0,-1.1)--(0,1.14) node[right] {$x_{2k+1}$};
+      \draw[guide] (-1,-1)--(1,1);
+      \node at (-.93,1.12) {$K=\k$};
+      \node[above] at (1,0) {$1$};
+      \node[below] at (-1,0) {$-1$};
+      \foreach \s in {1,-1}{
+        \begin{scope}[scale=\s]
+          \ifnum\k=3
+            \draw[lower,mark=*,mark size=1.32pt] plot coordinates {\scfPairsCritical};
+            \draw[odd,line width=.9pt,->] (.94,-.77)--(.64,-.637);
+            \fill[even] (0,0) circle (1.8pt);
+          \else
+            \draw[lower,mark=*,mark size=1.32pt] plot coordinates {\scfPairsSwing};
+            \draw[odd,line width=.9pt,->] (.416,-.434)--(.608,-.588);
+            \fill[even] (.8,-.8) circle (2pt);
+          \fi
+        \end{scope}
+      }
+    \end{scope}
+  }
+\end{plate}
+\end{document}

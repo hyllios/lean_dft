@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\foreach \x/\L/\col in {0/8/odd,6.65/16/even}{
+ \begin{scope}[xshift=\x cm]
+ \draw[axis] (.6,2.7)--(6.38,2.7) node[above left] {$k$};
+ \draw[axis] (3.3,.51)--(3.3,5.25) node[left] {$e/t$};
+ \draw[level] plot[domain=-180:180,samples=121] ({3.3+\x/69},{2.7-1.82*cos(\x)});
+ \foreach \j in {1,...,\L}{
+  \pgfmathsetmacro{\k}{360*\j/\L-180}
+  \filldraw[fill=\col,draw=white] ({3.3+\k/69},{2.7-1.82*cos(\k)}) circle (.088);}
+ \node at (1.38,.68) {$L=\L$};
+ \node[below] at (.7,2.7) {$-\pi$};\node[below] at (5.91,2.7) {$\pi$};
+ \node[left] at (3.3,4.52) {$2$};
+ \end{scope}}
+\end{plate}
+\end{document}

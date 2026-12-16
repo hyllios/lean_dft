@@ -1,0 +1,1030 @@
+\parttitle{13}{Self-consistency and convergence}{The energy has stopped changing}
+Suppose we run a self-consistent calculation for two
+electrons and obtain the following last three lines of output.
+\[
+\begin{array}{crrr}
+ \toprule
+ \text{iteration}& n_L & n_R & E\\ \midrule
+ 18 & 1.8 & 0.2 & 4.6\\
+ 19 & 0.2 & 1.8 & 4.6\\
+ 20 & 1.8 & 0.2 & 4.6\\ \bottomrule
+\end{array}
+\]
+The agreement in the last column is exact, and we could print
+twenty more digits of the energy and see no difference.
+Yet in a single step we have moved 1.6 electrons from
+one site to the other, while the minimum energy in this calculation
+is $-1$.
+
+We will reproduce these three lines by hand, and then
+change one number in the algorithm and calculate the range
+of values for which it converges from \emph{every} initial
+density. This includes the borderline case, where the
+linear approximation gives no answer.
+
+\leaf{scfbuild}{One trip through the self-consistent loop}
+In Chapter~9 we prescribed a density and looked for the
+potential producing it, while here the external potential is
+given. We know how to construct an effective potential
+from a density, and how to find the density of electrons
+in that potential, and we want the output of the second
+calculation to reproduce the input of the first. This
+is the self-consistent field (SCF) problem~\citetext{woodsscf}.
+
+We take two equivalent sites coupled by a hopping $-t$, with
+$t>0$, and put one up electron and one down electron in the
+same spatial orbital. We impose this restriction throughout
+the calculation, so the results will tell us about the
+iteration within this class of states, but they cannot establish
+stability against a change of the relative spin densities.
+
+Let $x=(n_L-n_R)/2$, so that $n_L=1+x$ and $n_R=1-x$.
+For either spin the probabilities of finding the electron
+on the two sites are
+\[
+                 P_L=\frac{1+x}{2},\qquad P_R=\frac{1-x}{2}.
+\]
+Thus $x$ is also the difference of the two probabilities
+for one spin, which accounts for a factor of two that
+can easily enter the iteration by mistake.
+
+\topic{From a density to a potential}
+We write the on-site repulsion as $U=2K$, with $K>0$.
+An up electron on the left sees a down electron there
+with probability $P_L$, and in the Hartree approximation
+we replace the fluctuating interaction by its mean,
+$2KP_L=K(1+x)$, while on the right it is $K(1-x)$. Subtracting
+the common constant $K$, the remaining diagonal entries
+are $h$ and $-h$, with\lean{hartree}
+\begin{equation}\label{hartreefield}
+                    h=Kx .
+\end{equation}
+The potential difference $v$ of Chapter~9 equals $2h$, and
+a positive input $x$ raises the energy of the left site.
+
+\topic{From a potential to a density}
+The down electron sees the same field, so we need solve only
+one two-dimensional eigenvalue problem,
+\begin{equation}\label{scfham}
+ H(h)=\begin{pmatrix}h&-t\\-t&-h\end{pmatrix},
+ \qquad R=\sqrt{t^2+h^2}.
+\end{equation}
+Since $H^2=R^2 I$ and the trace vanishes, the levels are
+$-R$ and $R$. The projector onto the lower level is\lean{levels}
+\[
+                   P_-=\frac12\left(I-\frac{H}{R}\right).
+\]
+Its diagonal entries sum to one, and subtracting the second
+from the first gives $-h/R$.\lean{diagonals}
+Substituting the input field from Eq.~\eqref{hartreefield},
+the output imbalance is
+\begin{equation}\label{rawupdate}
+              F(x)=-\frac{Kx}{\sqrt{t^2+K^2x^2}} .
+\end{equation}
+We have finished one iteration, and to start the next one we
+can simply set $x_{n+1}=F(x_n)$.
+
+\worked{Reproducing the output}
+Use $t=3$, $U=10$ and $x_0=4/5$, and calculate the field, the
+two levels and the next two densities.
+\answer We have $K=5$, $h=4$ and $R=5$, so the levels are
+$-5$ and $5$. The probability on the left drops from $9/10$
+to $(1-4/5)/2=1/10$ for each spin, and hence $x_1=-4/5$.
+The new field is $-4$, and the second calculation returns
+$x_2=4/5$. At each step the gap between the two levels is
+ten, so each diagonalization gives a unique occupied orbital,
+up to its phase.
+
+\leaf{scfenergy}{The energy of the input density}
+We still have to account for the last column of the output.
+The sum of the two occupied eigenvalues would count the
+interaction of the up electron with the down electron twice,
+and we have also subtracted a constant from the potential.
+It is therefore simplest to return to the original Hamiltonian.
+
+For one spin the hopping energy has its least value
+$-2t\sqrt{P_LP_R}$ when the two amplitudes have the same
+phase.\lean{kinetic_min} Since the electrons with opposite spins
+occupy the same spatial orbital, the probability of a pair
+on either site is $P_L^2+P_R^2=(1+x^2)/2$.\lean{onsiteSCF}
+The energy of the restricted trial state is therefore
+\begin{equation}\label{trialscf}
+              E(x)=-2t\sqrt{1-x^2}+K(1+x^2).
+\end{equation}
+The hopping and the repulsion both favour $x=0$, and the
+minimum is unique and equals $K-2t$.\lean{restricted_min}
+For the numerical example the hopping contributes $-3.6$
+and the repulsion $8.2$ at either end of the oscillation,
+and their sum gives the missing entry $4.6$. At balance these
+contributions are $-6$ and $5$.
+
+\fig{scftrace}{Successive solutions of the one-electron
+problem for $t=3$, $U=10$ and $x_0=0.1$. Each dot represents
+one iteration, and the energy on the right is evaluated at
+the density on the left. The horizontal line at $-1$ marks
+the variational minimum.}
+
+The energy is even in $x$,\lean{even_energy}
+so it cannot distinguish a state from the state obtained
+by exchanging the sites. The initial density in the
+table was chosen to give an exact repetition after two
+steps, while Figure~\ref{scftrace} shows what happens if we start
+much closer to the minimum. The energy initially goes
+\emph{up}, since solving for the lowest orbital at a frozen
+input field minimizes a different expression at each step,
+and there is no reason for this operation alone to lower
+Eq.~\eqref{trialscf}.
+
+\topic{An oscillation with four orbitals}
+The same difficulty occurs in Hartree--Fock calculations
+where the object updated is the occupied projector.
+The Roothaan iteration constructs the Fock matrix from
+this projector and fills its lowest levels~\citetext{roothaanosc}, and
+a small example shows why checking for a gap in that
+matrix is insufficient.
+
+We label four spin orbitals $0,1,2,3$, put two electrons
+in them and set the one-body Hamiltonian to zero. We assign
+one unit of energy to the occupation of both members of either
+pair $\{0,2\}$ or $\{1,3\}$. In occupation notation the
+interaction is $\hat n_0\hat n_2+\hat n_1\hat n_3$.
+For a diagonal input projector each orbital sees the
+occupation of its partner, while the exchange terms between
+distinct orbitals vanish. For the two projectors
+\[
+       P=\mathrm{diag}(1,0,1,0),\qquad
+       Q=\mathrm{diag}(0,1,0,1)
+\]
+we get Fock matrices $P$ and $Q$, respectively. Filling
+the two \emph{lowest} levels of $P$ gives $Q$, and filling
+those of $Q$ gives $P$.\lean{roothaan_two_cycle_at_gap}
+The occupied and empty spaces are separated by a gap of
+one at every step, and the degeneracy within the occupied
+space leaves its projector unambiguous.
+
+\leaf{scfmix}{Putting back a fraction of the output}
+We return to the two sites. The output in Eq.~\eqref{rawupdate}
+always has the opposite sign to the input unless both
+vanish, since a little excess charge on the left is enough to
+lower the energy of the right site. We can reduce the amount
+transferred by accepting only a fraction $a$ of the
+suggested change~\citetext{scflinear},
+\begin{equation}\label{dampedmap}
+   x_{n+1}=G_a(x_n),\qquad
+   G_a(x)=x+a\big[F(x)-x\big],\qquad 0<a\leq1 .
+\end{equation}
+We call this procedure linear mixing. Throughout this
+chapter $a$ is the fraction of the \emph{new} density,
+so the choice $a=1$ takes the whole output.\lean{update}
+
+For the alternating pair $4/5,-4/5$ the choice $a=1/2$
+gives zero in one step. With $x_0=0.1$ the first output
+is about $-0.1644$, and the same mixing gives $x_1=-0.0322$,
+while the next two values are $0.0107$ and $-0.00356$. We are
+still changing sides at each step, but the error is now
+about a third of its previous value.
+
+\topic{The slope at balance}
+For $x$ close to zero the denominator of $F(x)$ is close
+to $t$, so dividing $G_a(x)$ by $x$ and taking the limit
+gives\lean{mixDerivative}
+\begin{equation}\label{multiplier}
+                 G_a'(0)=1-a(1+K/t).
+\end{equation}
+There are two factors in the response. A density error
+creates a field error $Kx$, and the electrons respond to a
+small field with slope $-1/t$. Small hopping therefore makes a
+given error in the field produce a particularly large error
+in the charge.
+
+If the absolute value of the multiplier is less than one,
+sufficiently small errors shrink, while if it exceeds one, small
+nonzero errors grow. With no mixing of the old density
+the multiplier is $-K/t$, so the change of stability occurs
+at $U=2t$.\lean{undamped}
+For our example the multiplier is $-5/3$ at $a=1$ and
+$-1/3$ at $a=1/2$, in agreement with the calculation.
+At $a=3/4$ it is $-1$, and we will need the full map to decide
+what happens there.
+\leaf{scfthreshold}{The exact mixing threshold}
+Let $y=|x|$ and put
+\[
+ q(y)=\frac{K}{\sqrt{t^2+K^2y^2}},\qquad
+ G_a(x)=\big[1-a(1+q(y))\big]x .
+\]
+The ratio $q(y)$ of output to input \emph{magnitudes}
+decreases strictly with $y$, and its largest value is $K/t$.
+The magnitude of the output itself, $yq(y)$, increases
+with $y$, and $q(1)<1$.\lean{dimer_law}
+We will use both monotonicities, which refer to different
+quantities.
+
+The output lies between $-1$ and $1$, so a mixture with
+the input stays in the same interval.\lean{invariant}
+Moreover, a fixed point would require $a(1+q(y))x=0$.
+Since both factors multiplying $x$ are positive, zero
+is the only solution.\lean{fixedSCF}
+
+\topic{A proof that includes equality}
+Suppose $a(1+K/t)\leq2$. For \emph{every} $y>0$ the strict
+decrease of $q$ gives
+\[
+                  0<a(1+q(y))<2 .
+\]
+The magnitude of a nonzero error therefore decreases at
+each step, and it has a limit since it is bounded below by
+zero. By continuity this limit must reproduce itself
+under the magnitude update $y\mapsto |1-a(1+q(y))|y$, and
+since no positive number can do so, $x_n\to0$.\lean{stable}
+
+We could allow equality at the origin because there
+the multiplier may be $-1$, but at every point where
+we still have an error to remove its magnitude is strictly
+less than one.
+
+\topic{Finding a pair that repeats}
+Now suppose $a(1+K/t)>2$. At $y=1$ the corresponding
+quantity is strictly below two, since $q(1)<1$ and
+$a\leq1$. By continuity and strict decrease there is
+exactly one $r$ between zero and one such that\lean{radius}
+\begin{equation}\label{cyclescf}
+                     a(1+q(r))=2 .
+\end{equation}
+This means $G_a(r)=-r$ and $G_a(-r)=r$,\lean{cycle}
+so starting at $r$ gives a counterexample to convergence.
+The necessary and sufficient condition for convergence
+from every initial density is thus
+\begin{equation}\label{coldthreshold}
+               0<a\leq1,\qquad a\leq\frac{2t}{t+K}.
+\end{equation}
+Solving Eq.~\eqref{cyclescf} when the second bound is
+violated gives\lean{cold_cycle}
+\begin{equation}\label{scfswing}
+                r=\sqrt{\left(\frac{a}{2-a}\right)^2
+                              -\left(\frac{t}{K}\right)^2}.
+\end{equation}
+Putting $a=1$, $t=3$ and $K=5$ gives $r=4/5$, which is
+how we chose the first line of the output.
+
+\fig{scfmap}{On the left we plot the new imbalance against
+the old one at $t=3$, $K=5$. The falling straight line
+is $-x$, and its intersections with the update away from the
+origin give the alternating pair. On the right we follow
+the magnitude of that pair as we change the mixing fraction.}
+
+\topic{Starting away from the repeating pair}
+For the undamped iteration we can calculate the approach
+to the cycle particularly simply. We start from any nonzero
+$x_0$, square Eq.~\eqref{rawupdate} and take the reciprocal.
+With $s_n=1/x_n^2$ we obtain\lean{reciprocal}
+\begin{equation}\label{invscf}
+             s_{n+1}=1+\left(\frac{t}{K}\right)^2s_n .
+\end{equation}
+When $K>t$ each step multiplies the difference from
+$s_*=[1-(t/K)^2]^{-1}$ by $(t/K)^2<1$. Thus
+$|x_n|\to\sqrt{1-(t/K)^2}$ and the sign alternates.
+The result holds however close to zero we start, provided
+we do not start exactly there.
+
+At $K=t$ the reciprocal square increases by one at every
+step.\lean{critical_decay} In particular
+\begin{equation}\label{slowdecay}
+                     |x_n|=\frac1{\sqrt{x_0^{-2}+n}} .
+\end{equation}
+Starting from $x_0=1$, reaching $|x_n|\leq10^{-3}$
+requires 999999 steps, so although the iteration converges,
+a calculation stopped after a few hundred steps could
+easily suggest a persistent oscillation.
+
+\leaf{scfamplitude}{The fate of an arbitrary initial density}
+For $a<1$ we cannot use Eq.~\eqref{invscf} directly, since
+an input may jump from below the limiting magnitude to
+above it, or even land exactly on zero. We give the
+argument because we can use it again at finite temperature.
+
+Suppose a positive solution $r$ of Eq.~\eqref{cyclescf}
+exists. For a nonnegative input $y$ we write
+\[
+             H(y)=-G_a(y)=\big[a(1+q(y))-1\big]y .
+\]
+The next magnitude is $|H(y)|$, and we have $H(r)=r$.
+The combination
+\[
+                     H(y)+y=a\big[y+yq(y)\big]
+\]
+increases strictly because $yq(y)$ is nondecreasing, and
+we can now bound how far a step can carry us across $r$.
+
+If $0<y<r$, then $a(1+q(y))>2$, so $H(y)>y$, while
+on the other hand $H(y)+y<H(r)+r=2r$. We conclude that
+\[
+                        y<H(y)<2r-y .
+\]
+The two ends of this interval are equidistant from $r$.
+For $y>r$ both inequalities reverse and we find
+$2r-y<H(y)<y$, while taking the absolute value of a negative
+$H(y)$ can only bring it closer to the positive number
+$r$. In either case\lean{closer}
+\begin{equation}\label{closerscf}
+                  \big||H(y)|-r\big|<|y-r|,
+                  \qquad y\ne0,r .
+\end{equation}
+
+The distance from $r$ therefore has a limit. For any
+convergent subsequence of magnitudes, its limit and the
+image of that limit must have the same distance from $r$,
+by continuity, and Eq.~\eqref{closerscf} leaves only two
+possibilities, zero and $r$.
+
+Suppose zero were approached without ever being reached.
+At some step the magnitude would lie strictly between
+zero and $r$, and its distance from $r$ would then be less
+than $r$ and could never increase again. This rules out
+zero as a subsequential limit, and hence $|x_n|\to r$.\lean{amplitude}
+Since the multiplier tends to $-1$, the sign eventually
+changes at every step, and the even and odd iterates converge
+to opposite members of the pair.\lean{alternating}
+
+\leaf{scfcubic}{Choosing the mixing fraction}
+The largest allowed fraction need not give the fastest
+calculation. Equation~\eqref{multiplier} suggests a value
+half as large as the upper bound $2t/(t+K)$,
+\[
+                       a_*=\frac{t}{t+K}.
+\]
+This value cancels the entire term linear in the error. To see
+what remains, we put $R=\sqrt{t^2+K^2x^2}$ and substitute
+$a_*$ into Eq.~\eqref{dampedmap}, which gives
+\[
+                      G_{a_*}(x)=\frac{K}{t+K}\frac{R-t}{R}\,x .
+\]
+The sign is now preserved, and multiplying $R-t$ by $R+t$
+produces $K^2x^2$. Thus we have the exact identity\lean{cubic_step}
+\begin{equation}\label{cubicmix}
+                G_{a_*}(x)=\frac{K^3x^3}{(t+K)R(R+t)} .
+\end{equation}
+As $x$ tends to zero the coefficient of $x^3$ tends to
+$K^3/[2(t+K)t^2]$.\lean{cubic_limit}
+This is cubic convergence, since the symmetry between the two
+sites makes the map odd and a quadratic term would violate
+that symmetry.
+
+\worked{The same initial error in three calculations}
+Take $t=3$, $K=5$ and $x_0=0.1$, and compare two iterations
+at $a=1/2$, $3/4$ and $3/8$.
+\answer Using Eq.~\eqref{dampedmap} we get
+\[
+\begin{array}{crr}
+       \toprule a & x_1 & x_2\\ \midrule
+       1/2 & -0.03220 &  0.01069\\
+       3/4 & -0.09830 &  0.09668\\
+       3/8 &  0.0008504 & 5.34\times10^{-10}\\ \bottomrule
+\end{array}
+\]
+In the last row we use Eq.~\eqref{cubicmix} to avoid subtracting
+two almost equal numbers. All three calculations converge
+to the same density. However, the last choice uses the slope at
+the solution, and we have no reason to expect the same
+fraction to work this well for a different system.
+
+\topic{A test for stopping}
+A very small mixing fraction can make two successive
+densities look alike at any point in the calculation.
+The residual before mixing,
+\[
+                         D(x)=|F(x)-x|,
+\]
+is available as soon as we have solved the orbital problem.
+The actual step has magnitude $aD(x)$.\lean{step_difference}
+In the symmetric example we can relate the residual to
+the error without further iterations. Since
+$D(x)=(1+q(|x|))|x|$, monotonicity gives\lean{defect_bounds}
+\begin{equation}\label{scfdefect}
+           \frac{D(x)}{1+q(0)}\leq |x|\leq\frac{D(x)}{1+q(1)} .
+\end{equation}
+For instance, take $x=4/5$ in the calculation at the
+start of the chapter. With $a=10^{-6}$ the change is
+only $1.6\times10^{-6}$, while the residual is still $1.6$.
+
+We can also estimate the error in the energy. With
+$u=\sqrt{1-x^2}$, the kinetic energy excess is $2t(1-u)$.
+Using $1-u=x^2/(1+u)$ and $1\leq1+u\leq2$ gives\lean{energy_bounds}
+\begin{equation}\label{scfenergyerror}
+           (t+K)x^2\leq E(x)-E(0)\leq(2t+K)x^2 .
+\end{equation}
+Thus a residual of $10^{-4}$ in our example implies a
+density error below $10^{-4}$ in either occupation and
+an energy error below $1.1\times10^{-7}$ in our energy units.
+This estimate concerns the distance to the minimum, whereas
+the difference of two successive energies was exactly
+zero in the first calculation.
+\leaf{scfparity}{Why the even and odd iterates converge separately}
+Consider two more columns we could have printed in the
+first calculation,
+\[
+                     |x_{n+1}-x_n|,\qquad |x_{n+2}-x_n| .
+\]
+At the cycle the first column reads $1.6$ and the second
+reads zero, and starting close to balance, the first column
+tends to $1.6$ while the second tends to zero. If the
+program writes a density to disk only every second step,
+we will see an apparently converged calculation.
+
+There is a general result behind this observation. Let
+us leave the two sites and return to the undamped Roothaan
+iteration. With a uniform gap, each of the two sequences
+obtained by saving alternate steps has a limit, and this
+holds for any finite number of orbitals. We will first
+see why two steps occur naturally in the proof, and then
+why the existence of the two limits requires an extra
+argument~\citetext{roothaanosc},~\citetext{levittparity}.
+
+\topic{A graphical test}
+We keep the two readings together and plot a point whose
+horizontal coordinate is $x_{2k}$ and whose vertical
+coordinate is $x_{2k+1}$, while the next point uses the next
+two readings. A common limit must lie on the diagonal,
+while if the two limits differ, the points approach a position
+off the diagonal. Beginning the record one step later
+interchanges the two limiting coordinates.
+
+\fig{scfpairs}{Pairs of successive imbalances for the
+undamped dimer at $t=3$, where the arrows follow increasing
+iteration number. On the left we start at $x_0=\pm1$ and
+both runs approach the origin slowly. On the right we
+start at $x_0=\pm0.1$ and the two runs approach $(0.8,-0.8)$
+and $(-0.8,0.8)$, respectively. Red dots mark the limits and
+the dashed line is the diagonal.}
+
+For the occupied projectors the two coordinates are
+matrices, but we can still measure how far apart they are.
+Using the projector also removes a possible ambiguity
+in comparing orbitals, since rotating a basis within the
+occupied space can change every orbital without moving
+the point representing that space.
+
+\topic{The precise statement}
+We use an orthonormal basis of $M$ spin orbitals and
+$1\leq N<M$ particles. A Slater determinant gives a
+one-particle density matrix $D$ satisfying
+\[
+                D^\dagger=D,\qquad D^2=D,\qquad
+                \mathrm{Tr}\,D=N .
+\]
+We write the Hartree--Fock energy in the trace convention as
+\[
+    E_{\rm HF}(D)=\mathrm{Tr}(hD)
+                    +\tfrac12\mathrm{Tr}\big(W(D)D\big).
+\]
+Here $h$ is the Hermitian one-body Hamiltonian and $W(D)$
+is the direct potential minus exchange for a fixed repulsive
+two-body interaction. The map $W$ is linear, and exchanging
+the two density matrices in the interaction gives
+$\mathrm{Tr}(W(A)B)=\mathrm{Tr}(W(B)A)$. We use the
+Hilbert--Schmidt norm $\|A\|^2=\mathrm{Tr}(A^\dagger A)$.
+
+Let $\mathcal F(D)=h+W(D)$ be the Fock matrix, and denote by
+$T(D)$ the projector onto its lowest $N$ orbitals. We start
+from any rank-$N$ orthogonal projector $D_0$, take
+$D_{k+1}=T(D_k)$, and assume that a \emph{single} number
+$\gamma>0$ works at every step,
+\begin{equation}\label{roothaangap}
+  \lambda_{N+1}(\mathcal F(D_k))-
+  \lambda_N(\mathcal F(D_k))\geq\gamma .
+\end{equation}
+We order the eigenvalues from below, counting multiplicities.
+Note that checking that each individual gap is positive would still
+allow the gaps to tend to zero.
+
+Under this assumption the total distance travelled in
+steps of two is finite,\lean{roothaan_parity}
+\begin{equation}\label{paritylength}
+                 \sum_{k=0}^\infty\|D_{k+2}-D_k\|<\infty .
+\end{equation}
+In particular there are two projectors $P,Q$ such that
+\begin{equation}\label{projectorlimits}
+       D_{2k}\longrightarrow P,\qquad
+       D_{2k+1}\longrightarrow Q,\qquad
+       T(P)=Q,\qquad T(Q)=P .
+\end{equation}
+When $P=Q$ we have a self-consistent solution, while when
+$P\ne Q$ neither limit is self-consistent. The example
+with four orbitals realizes the second possibility.
+
+\topic{An energy with two arguments}
+We replace the two occurrences of the density matrix in the
+interaction by independent projectors and define
+\begin{equation}\label{pairscf}
+       B(A,C)=\mathrm{Tr}\big(h(A+C)\big)
+                          +\mathrm{Tr}\big(W(A)C\big).
+\end{equation}
+Two properties explain the construction. First,
+$B(A,C)=B(C,A)$ and $B(A,A)=2E_{\rm HF}(A)$. Second,
+at fixed $A$ the entire dependence on $C$ is in
+$\mathrm{Tr}(\mathcal F(A)C)$, and we know that the minimizer
+of this linear expression is $T(A)$.
+
+We write $e_k=B(D_k,D_{k+1})$. To compare two successive
+values, we put their common argument first,
+\begin{equation}\label{twostepcomparison}
+ \begin{aligned}
+ e_k     &=B(D_{k+1},D_k),\\
+ e_{k+1} &=B(D_{k+1},D_{k+2}).
+ \end{aligned}
+\end{equation}
+The second line minimizes over the second argument, and thus
+$e_{k+1}\leq e_k$. The two candidates for the same
+minimization are $D_k$ and $D_{k+2}$, and this is where the
+separation into even and odd steps enters.
+
+\topic{The energy gained in two steps}
+We work in the eigenbasis of $\mathcal F(D_{k+1})$ and let
+$Q_*=D_{k+2}$. For a competing rank-$N$ projector $A$
+the diagonal elements $a_i$ lie between zero and one and
+sum to $N$, and the amount outside the lowest $N$ levels is
+\[
+        m=\sum_{i>N}a_i=\sum_{i\leq N}(1-a_i)
+                          =N-\mathrm{Tr}(AQ_*) .
+\]
+Each unit placed above the gap instead of below it raises the energy
+by at least $\gamma$. More explicitly,\lean{roothaan_gap_bound}
+\[
+ \sum_{i>N}\lambda_i a_i-\sum_{i\leq N}\lambda_i(1-a_i)
+          \geq(\lambda_{N+1}-\lambda_N)m\geq\gamma m .
+\]
+Now we expand the square of the distance. Since $A$ and $Q_*$
+are projectors, $\|A-Q_*\|^2=2N-2\mathrm{Tr}(AQ_*)=2m$.
+With $A=D_k$ we obtain\lean{roothaan_descent}
+\begin{equation}\label{twostepdrop}
+               e_k-e_{k+1}\geq
+                      \frac{\gamma}{2}\|D_{k+2}-D_k\|^2 .
+\end{equation}
+
+The projectors form a compact set, and hence $B$ has a lower
+bound, and summing Eq.~\eqref{twostepdrop} gives\lean{roothaan_summable_sq}
+\[
+                    \sum_{k=0}^\infty\|D_{k+2}-D_k\|^2<\infty .
+\]
+In comparison with Eq.~\eqref{paritylength}, we
+still have a square on the distance. Steps of length
+$1/k$ have summable squares and infinite total length, and
+even on a circle we could take such steps in the same
+direction and keep going round indefinitely.
+
+\topic{From squared distance to distance}
+We give the main steps of a finite-dimensional proof.
+Levitt~\citetext{levittparity} uses a gradient inequality,
+while here we exploit the fact that the matrix equations
+involve finitely many polynomial equalities and inequalities.
+The useful idea is to compare all possible runs that
+reach a given value of the pair energy.
+
+At energy $e$ consider triples $A\to B_0\to C$ of two
+successive allowed updates, with the gaps in
+Eq.~\eqref{roothaangap} and $B(B_0,C)=e$. Among these
+we choose one with the smallest $\|A-C\|$. If several remain,
+we minimize their first real coordinate, then their second,
+and continue until every coordinate has been fixed, and denote
+the resulting triple by $z(e)$. The choices exist on every
+level visited after the first step, by compactness.\lean{roothaanLevelChoice_spec}
+The purpose of breaking ties this way is to get a function
+of one real variable, the energy.
+
+For $k\geq1$ let $z(e_k)=(U,X,Y)$ and
+$z(e_{k+1})=(A,B_0,C)$. We call the largest of the three
+distances between corresponding entries $v$, and put
+$d=\|D_k-D_{k+2}\|$. Our actual triple
+$(D_k,D_{k+1},D_{k+2})$ was a candidate at the lower
+level, and hence $\|A-C\|\leq d$ and $\|C-U\|\leq d+v$.
+
+We can bound the energy difference using just two
+minimizations. At input $X$ we could have chosen $C$
+instead of the minimizing $Y$, and at input $U$ we could
+have chosen $B_0$ instead of $X$. Consequently
+\[
+ \begin{aligned}
+ e_k-e_{k+1}
+ &\leq B(C,X)-B(C,B_0)+B(U,B_0)-B(U,X)\\
+ &=\mathrm{Tr}\big(W(C-U)(X-B_0)\big).
+ \end{aligned}
+\]
+All one-body terms have cancelled. We take $L$ such that
+$\|W(Z)\|\leq L\|Z\|$, a finite bound that exists for a
+linear map in finite dimension. By Cauchy--Schwarz and
+Eq.~\eqref{twostepdrop} we have\lean{roothaan_level_comparison}
+\[
+                   \frac{\gamma}{2}d^2\leq L(d+v)v .
+\]
+If $d>v$, we divide by $d$ and use $d+v<2d$, while if $d\leq v$
+we need no calculation. Together these give\lean{roothaan_displacement_le_level_dist}
+\[
+                        d\leq\max(1,4L/\gamma)v .
+\]
+We have reduced the problem to bounding the distance
+travelled by the chosen triples as the energy decreases.
+
+\topic{Why the chosen triples have finite length}
+The projector equations are polynomial in the real and
+imaginary parts of the matrix entries. For a spectral
+update we can introduce the eigenvalues, an orthonormal
+eigenbasis and a number separating the occupied and
+empty levels, and the eigenvalue equations and the gap
+conditions are again polynomial. To specify a minimum
+we exclude the existence of another admissible triple
+with a smaller value of the quantity being minimized.
+
+The Tarski--Seidenberg projection theorem~\citetext{realalg}
+allows us to
+eliminate the auxiliary variables in these tests.
+Consequently the graph of each real coordinate of $z(e)$
+is described by finitely many polynomial sign conditions,
+and such a function of one variable is called semialgebraic.
+Here we need only one consequence, namely that on a sufficiently
+short interval just above the limiting energy, each
+coordinate is monotone or constant.\lean{roothaan_parity_of_projection}
+If the energy reaches its limit in finitely many steps,
+Eq.~\eqref{twostepdrop} already gives $d=0$ thereafter.
+
+Each coordinate is bounded, so once monotone, its total
+variation is just the difference between its extreme
+values, and adding over the finitely many coordinates bounds
+the sum of the distances $v$.\lean{roothaan_length_of_level_variation}
+The preceding estimate now gives Eq.~\eqref{paritylength},
+so the even and odd sequences are separately Cauchy. Since
+the gap persists in the limit, both limiting
+updates in Eq.~\eqref{projectorlimits} follow.\lean{roothaan_steps_of_parity_limits}
+
+\topic{A condition for the limits to coincide}
+Suppose $\|\mathcal F(A)-\mathcal F(B_0)\|\leq L\|A-B_0\|$
+on the projectors, with $L<\gamma$. We apply the gap estimate
+at $P$ with competitor $P$ and minimizer $Q$, and at $Q$
+with competitor $Q$ and minimizer $P$. Adding gives
+\[
+  \gamma\|P-Q\|^2
+       \leq\mathrm{Tr}\big((\mathcal F(P)-\mathcal F(Q))(P-Q)\big)
+       \leq L\|P-Q\|^2 .
+\]
+Hence $P=Q$. The same comparison for two arbitrary inputs
+bounds the distance of their outputs by $L/\gamma$ times
+the input distance, so we have geometric convergence and
+an estimate using one more step,\lean{roothaan_converges_of_strict_fock_bound}
+\[
+           \|D_k-P\|\leq\frac{\gamma}{\gamma-L}\|D_k-D_{k+1}\|.
+\]
+The four-orbital example has $L=\gamma=1$, which shows that equality is
+enough to allow a cycle.
+
+The distinction matters in practice. For an undamped
+iteration we can record both the one-step and the two-step
+changes of the occupied projector, and if only the latter
+becomes small, we should inspect the two subsequences separately.
+The theorem uses the linear dependence of the Fock matrix
+on the projector, a property that a general density-dependent Kohn--Sham
+potential need not have.
+\leaf{scftemperature}{Changing the occupations}
+We return to the dimer. There are two ways of putting
+one electron on average in the levels $-R,R$ of a given
+spin, which give different updates at the same temperature.
+We use units in which $k_{\rm B}=1$ and write $\beta=1/T$.
+
+\topic{Exactly one electron of each spin}
+There are two possibilities for the up electron, which can
+occupy the lower level with probability proportional to
+$\exp(\beta R)$ or the upper one with probability
+proportional to $\exp(-\beta R)$. The upper projector
+$I-P_-$ has imbalance $h/R$, opposite to that of $P_-$.
+Consequently the canonical imbalance is\lean{canonical}
+\[
+       -\frac{h}{R}
+          \frac{\exp(\beta R)-\exp(-\beta R)}
+               {\exp(\beta R)+\exp(-\beta R)}
+       =-\frac{h}{R}\tanh(\beta R).
+\]
+Here we have imposed $N_\uparrow=N_\downarrow=1$ separately,
+while fixing only the total number at two would also allow
+two electrons with the same spin in different orbitals.
+
+\topic{One electron of each spin on average}
+In the grand canonical calculation we choose the chemical
+potential at the midpoint of the two levels, which in the
+centered Hamiltonian means $\mu=0$. The occupations
+are now
+\[
+           f_-=\frac1{1+\exp(-\beta R)},\qquad
+           f_+=\frac1{1+\exp(\beta R)} .
+\]
+They add to one. However, the two orbitals of a given
+spin may both be occupied or both empty in an individual
+preparation. Their difference is
+$f_--f_+=\tanh(\beta R/2)$, and thus the imbalance is\lean{grand}
+\[
+                     -\frac{h}{R}\tanh(\beta R/2).
+\]
+For example, for $\beta R=\log 3$ with a single electron,
+the lower level has nine times the statistical weight of
+the upper one, and the difference of their populations is
+$8/10$. With Fermi occupations we get $3/4$ and $1/4$,
+a difference of only $1/2$, so allowing number fluctuations
+reduces the charge response.
+
+\topic{The temperature required for convergence}
+We write $p(R)$ for the difference between lower and upper
+occupations, which is one in the ground state and
+$\tanh(bR)$ in either thermal calculation, where $b=\beta$
+for the canonical calculation and $b=\beta/2$ for the
+grand canonical one. The mixed update now uses
+\[
+                q(y)=K\,\frac{p(R)}R,\qquad
+                R=\sqrt{t^2+K^2y^2}.
+\]
+As $y$ increases, both $Ky/R$ and $p(R)$ increase, so
+$yq(y)$ increases, while the ratio $\tanh(bR)/R$ decreases.
+To check the last sign, we differentiate and multiply by the
+positive quantity $R^2\cosh^2(bR)$, which gives
+$bR-\tfrac12\sinh(2bR)<0$.\lean{thermal}
+Thus the entire argument with the magnitudes still applies,
+and for all starting densities to converge we need precisely\lean{all_converge}
+\begin{equation}\label{mixgeneral}
+                     a\left(1+\frac{Kp(t)}{t}\right)\leq2 .
+\end{equation}
+
+We put $c=2/a-1$. If $K\leq ct$, the zero-temperature update
+already converges, and otherwise the condition is
+$\tanh(bt)\leq ct/K$. Solving for $b$ gives\lean{heat_threshold}
+\begin{equation}\label{thermalscf}
+                b\leq\frac1{2t}\log\frac{K+ct}{K-ct}.
+\end{equation}
+For $t=3$, $K=5$ and full replacement of the input
+we have $c=1$, and the upper bound on $\beta$ is $(\log 2)/3$
+at fixed spin populations and twice as large with Fermi
+occupations. A temperature that stabilizes one calculation
+can leave the other oscillating.
+
+\leaf{scfregular}{Softening the Hartree term}
+Mixing changes how much of a proposed update we accept,
+while thermal occupations change the density produced by a
+given field. We can also change the field produced by
+a given density.
+
+The part of the interaction energy per spin which depends
+on $x$ is $Kx^2/2$, and its derivative gives the field $Kx$.
+We allow the argument to move to $y$, with a penalty for
+its distance from $x$. For $\varepsilon>0$ we define
+\begin{equation}\label{hartreeenv}
+  J_\varepsilon(x)=\min_y
+    \left\{\frac K2 y^2+\frac{(x-y)^2}{2\varepsilon}\right\}.
+\end{equation}
+This is the Moreau--Yosida regularization of the quadratic
+term. Completing the square gives\lean{envelope}
+\[
+ \frac{K}{2(1+\varepsilon K)}x^2+
+ \frac{1+\varepsilon K}{2\varepsilon}
+        \left(y-\frac{x}{1+\varepsilon K}\right)^2 .
+\]
+The optimal $y$ lies between zero and $x$, and the field
+at the original input becomes\lean{optimum}
+\[
+          J_\varepsilon'(x)=K_\varepsilon x,\qquad
+          K_\varepsilon=\frac K{1+\varepsilon K}.
+\]
+A larger $\varepsilon$ reduces the slope of the field.
+With ground-state occupations, we replace $K$ by
+$K_\varepsilon$ in Eq.~\eqref{mixgeneral} and obtain\lean{regular_threshold}
+\begin{equation}\label{scfsmooth}
+                  \varepsilon\geq\frac1{ct}-\frac1K .
+\end{equation}
+For the same example at $a=1$ the minimum regularization
+is $1/3-1/5=2/15$.
+
+In this symmetric problem all three procedures leave
+the self-consistent density at $x=0$ and the centered
+field at zero. In a biased system, however, a change of the
+occupations or a change of the functional can change
+the answer, so we should keep track of which equation we
+have actually solved.
+
+\topic{Cooling during the iteration}
+Suppose we start at high temperature with a strongly
+regularized field, so that the initial steps quickly reduce the
+error, and we would like to remove both modifications and
+recover the cold calculation. We consider one specific
+procedure, in which at each step we accept the full output and then
+change the parameters for the next step, without ever solving
+an intermediate problem to completion.
+
+Take any positive $b_n\to\infty$ and nonnegative
+$\varepsilon_n\to0$. Put
+\[
+   K_n=\frac{K}{1+\varepsilon_n K},\qquad h_n=K_nx_n,\qquad
+   p_n=\tanh\big(b_n\sqrt{t^2+h_n^2}\big).
+\]
+We start from $x_0\ne0$. All factors in the update apart from
+the minus sign and $x_n$ are positive, so $x_n$ never
+vanishes and changes sign at every step.\lean{changes}
+For $s_n=1/x_n^2$ we now have\lean{schedule_step}
+\begin{equation}\label{scfaffine}
+               s_{n+1}=\frac1{p_n^2}
+                      \left[1+\left(\frac{t}{K_n}\right)^2s_n\right].
+\end{equation}
+The level spacing is at least $2t$, so
+$\tanh(b_nt)\leq p_n\leq1$, which proves $p_n\to1$
+without any information on the density sequence.\lean{thermal_limit}
+
+If $K\leq t$, then $K_n\leq t$ and $s_{n+1}\geq1+s_n$.
+Thus $x_n\to0$ and $h_n\to0$.\lean{cool_stable}
+For $K>t$ the coefficient of $s_n$ tends to
+$\lambda=(t/K)^2<1$ and the constant term tends to one,
+so the limiting fixed point is $s_*=1/(1-\lambda)$.
+
+To justify taking this limit, we choose any number $q$ with
+$\lambda<q<1$ and subtract $s_*$ from Eq.~\eqref{scfaffine}.
+For any $\delta>0$ and all sufficiently large $n$ we have
+\[
+            |s_{n+1}-s_*|\leq q|s_n-s_*|+\delta .
+\]
+After $m$ further steps the original error is multiplied
+by at most $q^m$ and the added errors sum to at most
+$\delta/(1-q)$. Since $\delta$ was arbitrary, we have
+$s_n\to s_*$.\lean{affine_limit}
+It follows that the limiting magnitude of the imbalance
+is the same as in the cold calculation,\lean{cool_unstable}
+\[
+             |x_n|\longrightarrow\sqrt{1-(t/K)^2}.
+\]
+Multiplying by $K_n$ gives $|h_n|\to\sqrt{K^2-t^2}$.\lean{cool_field}
+The field and the imbalance both change sign at every step
+and their limiting magnitudes are strictly positive, so neither
+signed quantity converges.\lean{no_limit}
+
+\fig{scfcooling}{Cooling with $b_n=(n+1)/50$ and
+$\varepsilon_n=1/(n+1)$ at $t=3$, $K=5$ and $x_0=0.1$.
+The imbalance initially falls below $10^{-8}$, but continuing
+the same calculation brings back the alternating pair.
+The field shown on the right is the centered Hartree field.}
+
+\topic{The limiting energy}
+We evaluate the original zero-temperature energy of
+Eq.~\eqref{trialscf} at every input, a diagnostic that
+is different from the thermal free energy.
+For $K>t$ we have $\sqrt{1-x_n^2}\to t/K$, and substituting
+and subtracting the minimum $K-2t$ gives\lean{cool_energy}
+\begin{equation}\label{scfwrong}
+ \lim_{n\to\infty}\big[E(x_n)-E(0)\big]=
+ \begin{cases}
+ 0,& K\leq t,\\
+ (K-t)(K+3t)/K,& K>t .
+ \end{cases}
+\end{equation}
+At $t=3$, $K=5$ the excess is $5.6$, exactly the difference
+between $4.6$ and $-1$ on the first page of the chapter.
+
+We have imposed no relative rate on the two limits, and
+even a very long initial period of cooling cannot remove
+the final oscillation in exact arithmetic. In floating
+point arithmetic, storing the two occupations as exactly
+equal would set $x$ to zero, and from that step on we would
+stay at the fixed point.
+\leaf{scfmy}{A convergent Kohn--Sham iteration on a finite lattice}
+The calculation above softened only the Hartree term.
+We now consider a scheme in which we regularize both
+the interacting functional and its noninteracting
+reference, so that we can choose how far to go in the
+direction of the Kohn--Sham output by minimizing a
+parabola. The construction is due to Penz and
+coworkers~\citetext{myksoda}.
+
+\topic{A density and its displaced argument}
+We take a finite lattice with real symmetric Hamiltonians and
+write $F$ for the convex ensemble functional of Chapter~8
+and $T$ for the corresponding noninteracting functional
+on the same compact convex density domain $\mathcal D$.
+We use Euclidean coordinates and fix $\varepsilon>0$, and
+for any vector $z$ define
+\begin{equation}\label{generalenv}
+ F_\varepsilon(z)=\min_{\rho\in\mathcal D}
+       \left\{ F(\rho)+\frac{\|z-\rho\|^2}{2\varepsilon}\right\}.
+\end{equation}
+We use $z$ for the argument because its components need
+not even sum to the particle number, and it is often called
+a quasi-density. The minimizing $\rho$ is a physical
+density, unique by strict convexity of the penalty
+and convexity of $F$, which we denote by $\rho_F(z)$.
+
+The displacement gives the gradient,
+$g_F(z)=(z-\rho_F(z))/\varepsilon$. To see this, we compare
+the values at $z$ and $z+u$. Using the old minimizer at
+the new argument gives an upper bound, while for a lower bound
+we move from $\rho_F(z)$ a small distance towards any trial
+density $\eta$, where optimality and convexity give
+\[
+ F(\eta)\geq F(\rho_F(z))+g_F(z)\cdot(\eta-\rho_F(z)).
+\]
+We insert this supporting plane in Eq.~\eqref{generalenv}
+at $z+u$ and minimize the resulting quadratic over all
+vectors, and combining the two bounds gives\lean{isMYSmooth_myEnv}
+\begin{equation}\label{scfsandwich}
+ 0\leq F_\varepsilon(z+u)-F_\varepsilon(z)-g_F(z)\cdot u
+                       \leq\frac{\|u\|^2}{2\varepsilon}.
+\end{equation}
+The same construction defines $T_\varepsilon$ and $g_T$, and
+the bound holds even if the original functional had
+several different supporting potentials at one density.
+
+\topic{Choosing a direction}
+We want to minimize $G(z)=F_\varepsilon(z)+v\cdot z$, and
+at the current $z$ we form the gradient $g=g_F(z)+v$.
+The Kohn--Sham potential and a reference solution $z'$ obey
+\begin{equation}\label{scfref}
+        w=v+g_F(z)-g_T(z),\qquad g_T(z')=-w .
+\end{equation}
+Such a $z'$ exists, since we can minimize
+$T_\varepsilon(y)+w\cdot y$, given that the density domain is
+bounded and the quadratic penalty grows faster than a
+linear term at large $\|y\|$.\lean{lattice_myksoda_exists}
+We use $d=z'-z$ as the search direction.
+
+The useful cancellation in Eq.~\eqref{scfref} is
+$g_T(z')-g_T(z)=-g$. We will show that
+\begin{equation}\label{scfangle}
+                        g\cdot d\leq-\varepsilon\|g\|^2 .
+\end{equation}
+Indeed, for two arguments $x,y$ of the reference problem,
+the supporting planes at $\rho_T(x)$ and $\rho_T(y)$
+give, on addition,
+\[
+  \big(g_T(x)-g_T(y)\big)\cdot\big(\rho_T(x)-\rho_T(y)\big)\geq0 .
+\]
+Substituting $\rho_T(x)=x-\varepsilon g_T(x)$ and likewise
+at $y$ gives\lean{cocoercive}
+\[
+  \big(g_T(x)-g_T(y)\big)\cdot(x-y)
+            \geq\varepsilon\|g_T(x)-g_T(y)\|^2 .
+\]
+Taking $x=z'$ and $y=z$ proves Eq.~\eqref{scfangle}.
+Thus the direction lowers the energy for small positive
+steps whenever the gradient is nonzero.
+
+\topic{Choosing the distance}
+We apply Eq.~\eqref{scfsandwich} with $u=sd$ and include the
+external potential, which gives
+\[
+ G(z+sd)\leq G(z)+s\,g\cdot d+\frac{s^2\|d\|^2}{2\varepsilon}.
+\]
+We know every coefficient on the right before taking
+another step, and we choose the vertex of this parabola,
+\begin{equation}\label{scfvertexeq}
+      s=-\varepsilon\frac{g\cdot d}{\|d\|^2},\qquad
+      z_{\rm new}=z+sd .
+\end{equation}
+If $d=0$, Eq.~\eqref{scfangle} already gives $g=0$ and we
+can stop. Otherwise substitution gives\lean{step_descent}
+\begin{equation}\label{mydrop}
+       G(z)-G(z_{\rm new})\geq
+                  \frac{\|z_{\rm new}-z\|^2}{2\varepsilon}.
+\end{equation}
+
+\fig{scfvertex}{The choice of the next quasi-density. The
+quadratic upper bound touches the energy at the current
+point, and its minimum gives a step with a guaranteed decrease,
+while the minimum of the energy along this direction can lie
+farther away. Both curves are schematic.}
+
+\topic{What converges}
+The energies decrease and have a lower bound, so summing
+Eq.~\eqref{mydrop} shows that the steps tend to zero.
+As in the Roothaan argument we must be careful about
+what follows from a sum of squares, but here the choice of
+step gives additional information. Equations~\eqref{scfangle}
+and~\eqref{scfvertexeq} imply\lean{step_lower}
+\[
+                 \varepsilon^2\|g\|^2
+                      \leq\|z_{\rm new}-z\|\,\|d\| .
+\]
+The iterates and gradients stay bounded on the initial
+energy sublevel set, and since $z'=\rho_T(z')-\varepsilon w$,
+the directions are also bounded. Consequently the
+gradient of the interacting total energy tends to zero, so
+every convergent subsequence ends at a minimum, and the
+energies approach the minimum value.\lean{myksoda_converges}
+
+Let $z_*$ be such a limit. Since $g_F(z_*)=-v$, the
+interacting density is\lean{density_of_quasi}
+\[
+                       \rho=z_*+\varepsilon v .
+\]
+In fact the supporting plane of $F$ there has slope $-v$,
+so $\rho$ minimizes the original $F(\rho)+v\cdot\rho$.
+Along the same subsequence the potentials $w$ tend to
+$w_*=-g_T(z_*)$.\lean{lattice_myksoda}
+The corresponding reference density is
+$\rho_{\s}=z_*+\varepsilon w_*$, and both densities are
+realized by ground-state ensembles of their respective
+Hamiltonians.\lean{lattice_myksoda_ensemble}
+
+At fixed $\varepsilon$ the systems share $z_*$, while
+$\rho_{\s}-\rho=\varepsilon(w_*-v)$. If several quasi-densities
+minimize $G$, the result does not select one of them.
+
+In Chapter~14 we relax the spin restriction of the first
+example, so that the two sites can have equal charge even when
+their spin populations differ.

@@ -1,0 +1,17 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(1.53,.81)},x=1.78cm,y=24cm]
+ \draw[axis] (0,0)--(6.39,0) node[above] {$c$};
+ \draw[axis] (0,0)--(0,.19);
+ \foreach \x in {0,...,6}\node[below] at (\x,0) {$\x$};
+ \node[left] at (0,.15915) {$\frac1{2\pi}$};
+ \draw[guide] (0,.15915)--(6,.15915) node[below left] {longest wave};
+ \draw[upper] plot coordinates {\volK};
+ \draw[odd] plot[only marks,mark=*,mark options={fill=white,draw=odd},mark size=1.65pt] coordinates {\volFinite};
+ \draw[odd,<-] (3,.036)--(3.55,.085) node[right] {$m=8$};
+ \draw[even,<-] (1.81,.092)--(1.03,.047) node[left] {$K(c)$};
+\end{scope}
+\end{plate}
+\end{document}

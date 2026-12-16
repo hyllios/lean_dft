@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.48,2.78)}]
+    \fill[odd!8] (0,0)--(-32:2.06) arc(-32:58:2.06)--cycle;
+    \fill[odd!8] (0,0)--(148:2.06) arc(148:238:2.06)--cycle;
+    \draw[level] (0,0) circle (2.06);
+    \draw[guide] (-32:2.55)--(148:2.55) (58:2.55)--(238:2.55);
+    \draw[lower,->] (0,0)--(2.06,0) node[right] {$u$};
+    \draw[upper,->] (0,0)--(0,2.06) node[above] {$v$};
+    \draw[axisink,thick,->] (0,0)--(58:2.06) node[above right] {$u'$};
+    \draw[axisink,thick,->] (0,0)--(148:2.06) node[above left] {$v'$};
+    \draw[odd,->] (0:.85) arc (0:58:.85);
+    \draw[even,->] (90:.85) arc (90:148:.85);
+    \node[odd] at (-1.25,-.35) {$+$};
+    \node[even] at (.38,-1.25) {$-$};
+  \end{scope}
+  \begin{scope}[shift={(7.24,2.78)},x=3.35cm,y=1.57cm]
+    \draw[axis] (-.08,0)--(1.65,0) node[above] {$\theta$};
+    \draw[axis] (0,-1.38)--(0,1.39);
+    \draw[lower] plot[domain=0:1.5708,samples=55] (\x,{cos(2*deg(\x)-26)});
+    \draw[upper] plot[domain=0:1.5708,samples=55] (\x,{-cos(2*deg(\x)-26)});
+    \fill[axisink] (1.0123,0) circle (2pt);
+    \node[above] at (.31,1.03) [odd] {$B(u')$};
+    \node[below] at (.31,-1.03) [even] {$B(v')$};
+    \node[below] at (.09,0) {$0$};
+    \node[above left] at (1.57,0) {$\pi/2$};
+  \end{scope}
+\end{plate}
+\end{document}

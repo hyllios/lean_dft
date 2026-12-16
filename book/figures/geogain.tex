@@ -1,0 +1,38 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\title in {1.12/{A},7.85/{16\,u_w/25}}{
+    \begin{scope}[shift={(\sx,.68)},x=4.8cm,y=3.98cm]
+      \draw[axis] (0,0)--(1.11,0) node[above] {$a$};
+      \draw[axis] (0,0)--(0,1.18) node[right] {$\title$};
+      \node[below left] at (0,0) {$0$};
+      \foreach \k in {.25,.5,.75,1}{\draw[tick] (\k,.012)--(\k,-.012) node[below] {$\k$};}
+      \ifdim\sx pt<3pt
+        \node[left] at (0,1) {$1$};
+        \draw[upper] (0,1)--(1,1);
+        \draw[level] (0,0)--(1,1);
+        \draw[lower] plot[domain=0:1] (\x,{\x*\x});
+        \node[even,below] at (.26,1) {$1$};
+        \node[above left] at (.5,.5) {$a$};
+        \node[odd,below right] at (.62,.38) {$a^2$};
+        \foreach \x in {.25,.5,.75}{
+          \fill[even] (\x,1) circle(1.5pt);
+          \fill (\x,\x) circle(1.5pt);
+          \fill[odd] (\x,{\x*\x}) circle(1.5pt);}
+      \else
+        \foreach \k in {1,4,8,16}{\draw[tick] (.012,{\k/16})--(-.012,{\k/16}) node[left] {$\k$};}
+        \draw[upper] plot[domain=.245:1,samples=60] (\x,{1/(16*\x*\x)});
+        \draw[level] plot[domain=.064:1,samples=100] (\x,{1/(16*\x)});
+        \draw[lower] (.03,.0625)--(1,.0625);
+        \node[even,right] at (.33,.68) {$1/a^2$};
+        \node[right] at (.1,.7) {$1/a$};
+        \node[odd,above] at (.88,.07) {$1$};
+        \foreach \x in {.25,.5,.75}{
+          \fill[even] (\x,{1/(16*\x*\x)}) circle(1.5pt);
+          \fill (\x,{1/(16*\x)}) circle(1.5pt);
+          \fill[odd] (\x,.0625) circle(1.5pt);}
+      \fi
+    \end{scope}
+  }
+\end{plate}
+\end{document}

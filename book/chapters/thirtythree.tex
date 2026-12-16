@@ -1,0 +1,930 @@
+\parttitle{33}{From a lattice to a molecule}{The precision a density requires}
+Imagine that we have measured the density of one
+electron on a ring and found it constant to six
+decimal places, and that we also know the ground energy
+to high accuracy. The potential could nevertheless vary by
+thousands of energy units from one point to the
+next.
+
+We will construct such a ring. The potential
+alternates between neighbouring sites, so the
+electron would need a large kinetic energy
+to follow it closely. As we make the mesh finer,
+the density becomes more uniform even though the
+potential grows. The example will help us understand
+a second problem in which the size of the potential
+matters very much, namely the Kohn--Sham potential
+that keeps one electron on each atom when a hydrogen
+molecule dissociates, and what we can learn about the
+potential between the atoms by measuring the
+charge on each of them.
+
+\leaf{meshunits}{A shorter bond on the same ring}
+Take a ring of circumference one, put $m$ sites
+at $x_j=j/m$ and use cyclic indices. Doubling
+$m$ now halves the distance $h=1/m$ between
+neighbours. We use units in which the kinetic
+operator is $-\dd^2/\dd x^2$. We will restore
+the factor $1/2$ of Hartree atomic units when
+we reach the molecule.
+
+A continuum orbital $u$ has $\int_0^1|u|^2=1$.
+For its mesh counterpart we use
+\[
+              \frac1m\sum_j|u_j|^2=1 .
+\]
+The components in an orthonormal site basis
+are $u_j/\sqrt m$. A site represents a whole
+cell of length $1/m$, so its charge is
+$n_j=|u_j|^2/m$. The density per unit length
+in that cell is $\rho_j=m n_j$, and a uniform
+electron has density one on every mesh.
+
+\fig{meshcells}{The same ring cut open at the
+origin and divided into eight and sixteen cells.
+A site's charge is the area of its rectangle,
+and the dotted curve is a continuum density. Here
+the rectangle heights are cell averages, so the
+two meshes assign exactly the same total charge
+to each coarse cell.}
+
+A potential couples through
+$\sum_j V_j n_j=m^{-1}\sum_j V_j\rho_j$.
+Thus $V_j$ already has the units of the continuum
+potential, while the kinetic energy requires more care.
+We approximate the integral of $|u'|^2$ by
+\begin{equation}\label{meshkin}
+         T_m[u]=\frac1m\sum_j m^2|u_{j+1}-u_j|^2 .
+\end{equation}
+Expanding the square gives a hopping $-m^2$
+and a diagonal term $2m^2$, which both diverge as
+we refine the mesh. Their cancellation makes
+the energy of a constant orbital exactly zero.
+If we drop the diagonal term we must shift the
+reference energy by the same amount on each mesh.
+
+\worked{A wave of fixed physical wavelength}
+Determine how the energy of the wave
+$u_j=\exp(2\pi\ii j/m)$ changes if we double $m$.
+
+\answer The difference between neighbours has
+modulus $2\sin(\pi/m)$ for $m\ge2$.
+The energy $4m^2\sin^2(\pi/m)$ tends to $4\pi^2$,
+as it should for one full wave on a unit ring.
+Keeping the hopping magnitude at one as in
+Chapter~32 would give an energy tending to zero.
+
+\leaf{meshone}{The potential of a positive orbital}
+Suppose every site has positive charge, and take
+$u_j=\sqrt{m n_j}$ and define
+\[
+            \Delta_m u_j=m^2(u_{j+1}-2u_j+u_{j-1}).
+\]
+We can solve $-\Delta_m u_j+V_j u_j=Eu_j$
+for each $V_j$ separately, obtaining
+\begin{equation}\label{meshfield}
+                   V_j=E+\frac{\Delta_m u_j}{u_j}.
+\end{equation}
+Multiplying $u$ by a common normalization factor
+leaves this ratio unchanged.\lean{meshScale}
+The constant $E$ fixes the energy origin.
+Equivalently the local energy
+$V_j-\Delta_m u_j/u_j$ takes the value $E$
+at every site.\lean{meshLocal}
+
+We want a ground state. As in Chapter~1, we write
+an arbitrary complex orbital as $f_j=u_j z_j$.
+Expanding the differences in Eq.~\eqref{meshkin}
+and collecting the terms in $|z_j|^2$ gives
+\lean{grid_transform}
+\begin{align*}
+ T_m[f]+\frac1m\sum_j(V_j-E)|f_j|^2
+  &=\frac1m\sum_j \left(V_j-E-\frac{\Delta_m u_j}{u_j}\right)
+                                              |f_j|^2\\
+  &\quad +m\sum_j u_j u_{j+1}|z_{j+1}-z_j|^2 .
+\end{align*}
+For the field in Eq.~\eqref{meshfield} the
+first line vanishes and the second is nonnegative.
+The choice $z_j=1$ attains the lower bound.
+\lean{meshReal}
+
+Conversely, if $u$ minimizes at energy $E$,
+the left side is nonnegative for every $f$ by
+rescaling to unit mass, and it vanishes at $u$.
+If we set $f=u+t w$ with real $w$, the coefficient
+of $t$ must be zero.\lean{meshFirst} It is
+\[
+       \frac2m\sum_j w_j\big[-\Delta_m u_j+(V_j-E)u_j\big].
+\]
+Choosing $w$ supported on each site in turn
+recovers precisely Eq.~\eqref{meshfield}.
+\lean{meshIff}
+
+The original ground orbital may also be complex.
+Taking its modulus leaves the potential energy
+unchanged and can only reduce the kinetic energy
+by the reverse triangle inequality. Hence its
+modulus also minimizes and gives the same
+inverse.\lean{meshDensity} In fact each term in
+the last edge sum must vanish for the original
+orbital, so the ratios $z_j$ are constant around
+the ring, and normalization leaves only a common
+phase.\lean{meshPhase}
+
+\topic{A criterion for a reliable inverse}
+Take a strictly positive, period-one $C^2$ orbital
+$u(x)$ and use the gauge $E=0$. On exact samples
+the centered difference tends uniformly to $u''$.
+To see the uniformity, we write the difference as
+\[
+ \frac{u(x+h)-2u(x)+u(x-h)}{h^2}
+       =\int_{-1}^1(1-|t|)u''(x+ht)\,\dd t .
+\]
+The weight has integral one and $u''$ is uniformly
+continuous, and since $u$ has a positive minimum,
+the mesh potential converges uniformly to
+$g=u''/u$.\lean{meshConsistent}
+
+Now we replace the samples by positive numbers $w_j$
+with $\max_j|w_j-u(x_j)|\to0$, write $v_m(w)$
+for the zero-energy inverse and suppress the
+sample points. We have the identity
+\[
+ \Delta_m(w-u)=(v_m(w)-g)w-(v_m(u)-g)u+g(w-u).
+\]
+The last two terms go uniformly to zero, and eventually
+$w$ is bounded above and separated from zero.
+We therefore have an exact criterion in this
+gauge.\lean{meshStable}
+\begin{equation}\label{meshcriterion}
+ \|v_m(w)-g\|_\infty\to0
+    \quad\Longleftrightarrow\quad
+ \|\Delta_m(w-u)\|_\infty\to0 .
+\end{equation}
+Here the norms take maxima over the current mesh.
+An error in a slowly varying component can be
+quite harmless, while an error that changes sign at
+each step is multiplied by $4m^2$.
+
+\leaf{meshnoiseexample}{A density that looks flat}
+Take even $m$ and $\sigma_j=(-1)^j$, and add a
+small oscillation of relative size $0<d<1$
+to the constant orbital. Its square is
+\lean{altDensity}
+\[
+ u_j=\frac{1+d\sigma_j}{\sqrt{1+d^2}},\qquad
+ \rho_j=1+\frac{2d}{1+d^2}\sigma_j .
+\]
+There are as many plus signs as minus signs,
+so the orbital has unit mass.\lean{altNorm}
+Both neighbours carry the opposite sign, so we get
+\[
+ \frac{\Delta_m u_j}{u_j}
+ =\frac{-4m^2d\sigma_j}{1+d\sigma_j}
+ =Ad-A\sigma_j,\qquad A=\frac{4m^2d}{1-d^2}.
+\]
+To compare different gauges we choose the one
+with mean potential zero.\lean{altCenter}
+Subtracting $Ad$ gives the exact ground-state
+pair\lean{altGround}
+\begin{equation}\label{meshalt}
+                     V_j=-A\sigma_j,\qquad E=-Ad .
+\end{equation}
+A constant shift could change the reported
+energy, but it could never reduce the maximum of
+$|V_j|$ below $A$, since the two values differ
+by $2A$.\lean{altGauge}
+
+\fig{meshaltplot}{The density and potential on
+eight consecutive sites of a longer ring, where we
+plot deviations from the constant density. With
+$d=m^{-3/2}$ a fourfold refinement reduces
+the density oscillation by nearly eight while
+doubling the field, and the horizontal scales count
+sites on each mesh.}
+
+In the kinetic energy the first differences
+are squared, which gives\lean{altCost}
+\[
+          T_m=\frac{4m^2d^2}{1+d^2}.
+\]
+Even the scaled first difference of the density
+can be computed exactly.\lean{altFirst}
+\[
+              m|\rho_{j+1}-\rho_j|=\frac{4md}{1+d^2}.
+\]
+We want $md\to0$ for both quantities to vanish
+and $m^2d\to\infty$ for the potential to grow,
+so we take $d=m^{-3/2}$.\lean{altRate} The density
+converges uniformly to one and its first
+difference divided by the mesh spacing tends
+uniformly to zero. Both $T_m$ and $|E|$ are
+asymptotic to $4/m$, yet $A\ge4\sqrt m$.
+\lean{altLimit} Each of these densities comes
+from an exact ground state.
+
+\worked{Six decimal places}
+Use $m=10^6$ in this construction and describe the
+density and the potential.
+
+\answer The density differs from one by less
+than $2\times10^{-9}$, so both values round to
+$1.000000$. The potential alternates between
+approximately $-4000$ and $4000$, and the ground
+energy is about $-0.000004$. Solving the
+inverse problem for the rounded data would
+give a perfectly constant potential.
+
+\topic{What a smooth test detects}
+We multiply the potential by a test function
+$\varphi_j$, shift the sum by one site and use
+the sign change of $V$. Averaging the two
+expressions gives\lean{altWeak}
+\[
+ \left|\frac1m\sum_j V_j\varphi_j\right|
+   \le\frac A{2m}\sum_j|\varphi_{j+1}-\varphi_j| .
+\]
+For samples of a smooth periodic function the
+last sum is bounded by the integral of $|\varphi'|$.
+The coefficient $A/(2m)$ goes to zero, so the
+rapidly alternating potential becomes undetectable
+by every fixed smooth test even as its maximum
+grows. In numerical inversions it matters which
+spatial variations we allow the reconstructed
+potential to contain \citetext{jensen}.
+
+\leaf{meshinteract}{An interacting ring on finer meshes}
+We next keep a fixed number $N$ of electrons on
+the unit ring, where the interaction can couple all
+their positions. For now we take a continuous
+nonnegative function $W(x_1,\ldots,x_N)$ on
+the product of rings and use finitely many spin
+values and normalized antisymmetric spinors.
+We ask which part of the constrained search
+remains valid under the change of mesh.
+
+\topic{Putting all the meshes in one space}
+Take $m=2b+1$, where the odd size gives a symmetric
+choice of frequencies $-b,\ldots,b$ with no
+ambiguity at the upper end. A mesh wavefunction
+supplies a value for each spin configuration and
+each of $m^N$ position tuples. We extend these
+values constantly over products of cells, each
+of which has volume $m^{-N}$.\lean{gridAverage}
+The one-body density is the sum of the $N$
+one-coordinate marginals of the squared modulus,
+summed over spins, and its integral is $N$. This
+step function is directly comparable in $L^1$
+with a continuum density.
+
+For the kinetic energy it is convenient to have
+a smooth interpolant of the same array. The
+characters $\exp(2\pi\ii kx)$ for $|k|\le b$
+are orthogonal on the mesh. Indeed the sum
+of their relative phase around the ring is a
+geometric series with ratio different from
+one for two distinct frequencies.\lean{gridModes}
+Taking products in the $N$ coordinates, sampling
+a Fourier polynomial in this box preserves its
+squared norm.\lean{gridIsometry} There are
+$m^N$ characters for $m^N$ values, so every
+array has a unique interpolant.\lean{gridBijective}
+If exchanging two particles, including their
+spins, changes the sign on the sites, uniqueness
+extends that relation to all positions.
+\lean{gridComplete}
+
+\fig{meshfourier}{The step function and the
+trigonometric interpolant of the same nine
+samples. They agree at the left endpoint of
+every cell and have the same integrated square,
+but only the smooth interpolant has a square-integrable
+ordinary weak derivative.}
+
+The first difference in Eq.~\eqref{meshkin}
+multiplies a mode by $m(\ee^{2\pi\ii k/m}-1)$,
+whose squared modulus gives the kinetic symbol.
+For $N$ particles we add one such contribution
+per coordinate.\lean{gridDifferences}
+\[
+     T_m(k)=\sum_{i=1}^N4m^2\sin^2(\pi k_i/m),
+       \qquad T(k)=\sum_{i=1}^N(2\pi k_i)^2.
+\]
+At fixed $k$ the symbols converge, while at the edge
+of the box their ratio need not approach one.
+Nevertheless on the whole box\lean{gridBound}
+\[
+                       T_m(k)\le T(k)\le4T_m(k).
+\]
+The first inequality uses $|\sin x|\le |x|$,
+the second the chord bound up to $\pi/2$.
+A ceiling on the mesh energy therefore bounds
+the ordinary kinetic energy of the interpolant
+uniformly in $m$.
+
+\fig{meshsymbol}{One component of the kinetic
+energy in units of $m^2$. At fixed physical
+frequency we move towards the origin as we
+refine the mesh, while modes near the edge of the
+box retain a substantial relative error.}
+
+\topic{Why bounded energy gives a limit state}
+A uniform bound on the total kinetic energy
+makes the squared norm in frequencies above
+a large cutoff $K$ at most a constant times
+$K^{-2}$, and below this cutoff there are only
+finitely many coefficients. We can choose a
+subsequence on which these converge and then
+increase the cutoff. The small tail gives strong
+$L^2$ convergence, and the sampled step functions
+have the same limit. On each fixed mode this
+follows by continuity and on the tail we use
+the equality of norms.\lean{gridCompact}
+
+For normalized states $\psi,\phi$ we have
+\[
+ \big\||\psi|^2-|\phi|^2\big\|_1
+ \le(\|\psi\|_2+\|\phi\|_2)\|\psi-\phi\|_2.
+\]
+Taking marginals preserves convergence in $L^1$.
+The interaction evaluated at the left endpoints
+converges uniformly to $W$ by continuity on the
+compact configuration space. Hence its expectation
+converges too.\lean{gridInteraction} For the
+kinetic energy we first keep finitely many modes,
+where the symbols converge. Discarding the other
+nonnegative terms can only lower the energy,
+and then we let the cutoff increase. The continuum
+energy of the limit state is at most the limit
+of the energies along a subsequence on which
+they converge.\lean{gridLower}
+\topic{Two statements about the minimum}
+Let $F_b(\rho)$ be the infimum of kinetic plus
+interaction energy among pure mesh states giving
+$\rho$, with $m=2b+1$, and let $F(\rho)$ use normalized
+continuum spinors with square-integrable weak
+first derivatives. We give an empty search the
+value $+\infty$ in both cases.
+
+First let any sequence $\rho_b$ tend to $\rho$
+in $L^1$. If its lower limiting value is finite,
+we choose a subsequence realizing this lower limit
+and pick states with these densities and energies
+arbitrarily close to their respective infima,
+with errors tending to zero. The compactness
+argument gives a continuum state with density
+$\rho$, whose energy bounds the continuum search
+from above. Consequently\lean{gridLiminf}
+\begin{equation}\label{meshlower}
+                 F(\rho)\le\liminf_b F_b(\rho_b).
+\end{equation}
+
+For the reverse inequality we are free to choose
+the approximating densities. We start with one
+continuum trial and project it into the Fourier box,
+which preserves exchange symmetry since every
+coordinate has the same cutoff.\lean{gridExchange}
+The norm tends to one, so renormalization changes
+the energy arbitrarily little on fine meshes. The inequality
+$T_m(k)\le T(k)$ controls the tails and we recover
+the continuum energy and state.\lean{gridTrial}
+We start again with a better trial and wait until
+the mesh resolves it. Repeating this construction
+with decreasing tolerances gives a sequence
+called a \emph{recovery sequence},\lean{gridRecovery}
+\begin{equation}\label{meshupper}
+              \rho_b\to\rho,\qquad F_b(\rho_b)\to F(\rho).
+\end{equation}
+For an infinite target value Eq.~\eqref{meshlower}
+already suffices.
+
+Equations \eqref{meshlower} and \eqref{meshupper}
+express $\Gamma$-convergence for the strong $L^1$
+topology.\lean{gridLimit} The distinction between
+\emph{every} sequence in the first assertion and
+\emph{some} sequence in the second matters here.
+A smooth nonconstant density cannot even equal a
+cellwise constant density on a finite mesh,
+and we have also kept the physical volume, particle
+number and interaction fixed. Replacing the
+continuous repulsion by a singular one needs
+a separate limiting argument.
+
+\leaf{meshsupport}{The potentials that remain under refinement}
+Suppose a calculation gives both $\rho_b$ and a
+potential $v_b$. We want the analogue of the
+supporting lines of Chapter~5, allowing a small
+energy error $\varepsilon_b\ge0$ tending to zero.
+We assume that for every other density $\sigma$
+of finite mesh value,
+\begin{equation}\label{meshfit}
+ F_b(\rho_b)+\av{v_b,\rho_b-\sigma}
+                   \le F_b(\sigma)+\varepsilon_b .
+\end{equation}
+Here $\av{v,\rho}=\int v\rho$, and we extend the site
+potential constantly over each cell. The sign
+of $v_b$ in this equation is the sign of the
+external potential in the Hamiltonian, so the
+supporting slope is $-v_b$.
+
+\fig{meshsupportplot}{Testing an approximate
+minimum. A line of slope $-v_b$ through the
+computed point may lie slightly above another point.
+Lowering it by $\varepsilon_b$ gives a bound for
+every trial, and the trial used to estimate the value
+approaches the same limiting density.}
+
+Assume $\rho_b\to\rho$ strongly in $L^1$ with
+finite values on the grids and in the limit.
+We now need a bound independent of $b$,
+\[
+                     \|v_b\|_\infty\le C .
+\]
+This is the dual norm for $L^1$, and for any two
+densities $a,b'$ it gives
+$|\av{v_b,a-b'}|\le C\|a-b'\|_1$.
+It rules out the growing alternating fields of
+Eq.~\eqref{meshalt}.
+
+We choose a recovery sequence $\widetilde\rho_b$
+for $\rho$. Both $\rho_b$ and $\widetilde\rho_b$
+approach the same density. Putting the latter
+in Eq.~\eqref{meshfit} gives
+\[
+ F_b(\rho_b)\le F_b(\widetilde\rho_b)
+        +C\|\widetilde\rho_b-\rho_b\|_1+\varepsilon_b .
+\]
+Taking the upper limit and using the lower bound
+in Eq.~\eqref{meshlower} shows that the computed
+values converge to $F(\rho)$.\lean{gridCost}
+
+\topic{Convergence seen by density probes}
+Weak-star convergence of potentials means that
+$\av{v_b,f}$ converges to $\av{v,f}$ for every
+fixed $f\in L^1$. We take a weak-star cluster point
+$v$ and repeat the argument with a recovery
+sequence for an arbitrary other density $\sigma$
+of finite value. The norm bound lets us replace the
+two moving densities in the pairing by their
+limits. We obtain\lean{gridCluster}
+\[
+               F(\rho)+\av{v,\rho-\sigma}\le F(\sigma).
+\]
+Thus $v$ supports the continuum search at $\rho$.
+There is at least one such cluster point by
+weak-star compactness of the closed dual ball.
+\lean{gridSupport} These arguments apply to
+the interacting pure searches we just constructed.
+\lean{gridInteracting} They need no convexity of
+the pure search.
+
+We fix the constant by requiring that all potentials
+integrate to zero against the same reference
+density of nonzero mass. If there is a unique
+continuum support in this gauge, every cluster
+point is the same, and compactness then gives weak-star
+convergence of the whole sequence.\lean{gridWeak}
+Convergence in the maximum norm follows if we
+also have relative compactness in that norm.
+\lean{gridStrong} The uniqueness and compactness
+conditions are extra input in the ring result.
+\lean{gridUnique} For a complementary treatment
+of spatial resolution and representability see
+\citetext{lammertgrid}.
+
+\leaf{meshdouble}{Two electrons in one spatial orbital}
+We now turn to a spin singlet in ordinary space,
+where a noninteracting pair can occupy the same spatial
+orbital with opposite spins. Given a density
+$\rho$ of integral two, take the positive orbital
+$u=\sqrt{\rho/2}$. In Hartree atomic units
+\[
+      -\tfrac12\Delta u+v_{\s}u=E u,\qquad
+      v_{\s}=E+V[u],\qquad V[u]=\frac{\Delta u}{2u}.
+\]
+The factor $1/2$ now multiplies the kinetic
+operator, and dividing by $u$ has the same purpose
+as on the ring.
+
+\topic{Checking the ground state}
+For clarity first take a strictly positive
+normalized real $C^2$ orbital on $\mathbb R^d$.
+We assume each $\partial_i u$ is square integrable
+and $u\partial_i^2u$ is integrable, and write
+$b_i=\partial_i u/u$, $c_i=\partial_i^2u/u$.
+For real $C^1$ trials $f$ we require
+$f,\partial_i f,b_i f$ square integrable and
+$c_i f^2$ integrable. These conditions justify
+the integration by parts below. For another
+potential $w$ we also require $wf^2$ integrable.
+
+We expand $|\partial_i f-b_i f|^2$. The cross term
+$-b_i\partial_i(f^2)$ integrates to
+$(\partial_i b_i)f^2$ under the integral. Since
+$\partial_i b_i=c_i-b_i^2$, the two terms in
+$b_i^2$ cancel. Summing gives\lean{molTransform}
+\begin{equation}\label{moltransform}
+  \frac12\int|\nabla f|^2+\int V[u] f^2
+               =\frac12\int u^2|\nabla(f/u)|^2 .
+\end{equation}
+This is the continuum counterpart of the weighted
+edge sum, and the right side vanishes precisely when
+$f$ is proportional to $u$.\lean{molZero} We
+have a ground orbital at zero energy, and filling
+it twice gives the desired density.\lean{molInvert}
+
+Conversely suppose a continuous potential $w$
+has a ground orbital with this density and
+energy $E$, where we may take the orbital positive.
+We vary $u$ by $t f$ for smooth compactly supported
+$f$. The right side of Eq.~\eqref{moltransform}
+starts at order $t^2$. The remaining term in
+the shifted energy has linear coefficient
+\[
+                      2\int (w-V[u]-E)u f .
+\]
+This must vanish for every such $f$. Positivity
+and continuity give $w=V[u]+E$ everywhere.
+\lean{molUnique} Adding a constant to the potential
+shifts the energy of every normalized orbital
+by that constant, which gives all the representing
+potentials in this class.\lean{molRep} We will use the
+differential formula locally inside a bond.
+Coulomb cusps at the nuclei lie outside the
+smooth region of that calculation.
+
+\leaf{meshstep}{The step and the barrier}
+We first compress the two fragments to sites $A,B$.
+For hopping $-t$ and positive amplitudes $u,v$,
+dividing the two orbital equations by their
+respective amplitudes and subtracting gives
+\lean{molBias}
+\[
+                   V_A-V_B=t(v/u-u/v).
+\]
+If there is one electron on each fragment on average,
+then the doubly occupied orbital has $u=v$
+and the effective bias vanishes. The correction to
+the external potential cancels its entire
+bias.\lean{molCancel} With unequal fragments
+this cancellation requires different offsets
+on the two sides, and we would also like to see
+what happens \emph{between} them.
+
+Take two positive real fragment orbitals $u,v$
+in a common region, and model the total density by
+the sum of their squares, so the doubly occupied
+orbital $w$ and the fraction $p$ due to the
+first fragment satisfy\lean{molDensity}
+\[
+             w=\sqrt{(u^2+v^2)/2},\qquad
+             p=\frac{u^2}{u^2+v^2}.
+\]
+This sum is a choice of density, and we have yet
+to compare it with a molecular ground state.
+
+Differentiating $2w^2=u^2+v^2$ once and dividing
+by $2w^2$ gives
+\[
+        \nabla\log w=p\nabla\log u+(1-p)\nabla\log v.
+\]
+Differentiating the squared orbitals twice
+also brings in the mean of the squared gradients.
+Subtracting the square of the mean leaves a
+variance.\lean{molCurve}
+\begin{align}
+ V[w]&=pV[u]+(1-p)V[v]+B,\label{molmixture}\\
+ B&=\tfrac12 p(1-p)|\nabla\log u-\nabla\log v|^2 .
+ \label{molbarrier}
+\end{align}
+If the fragment fields are $v_A,v_B$ and their
+orbital energies $E_A,E_B$, then\lean{molSplit}
+\[
+ v_{\s}=p(v_A+E-E_A)+(1-p)(v_B+E-E_B)+B .
+\]
+The offsets align the two fragment energies, and as $p$ changes from nearly one to nearly zero,
+the alignment contributes a step. The extra
+term $B$ raises the potential above this weighted
+background.\lean{molPositive} Wherever both
+orbitals are positive it vanishes precisely when
+their logarithmic gradients agree.\lean{molFlat}
+Two tails decaying in opposite directions give
+a particularly large difference of gradients
+\citetext{helbigtails}, \citetext{tempelstep}.
+
+\fig{molbalance}{Two exponential tails with
+different decay rates, each contributing half the
+density at the crossing. A common reduction
+of both amplitudes lowers the entire left graph
+on its logarithmic scale and leaves the fraction
+on the right unchanged.}
+
+\topic{A model we can invert on paper}
+On the bond axis let $u=\exp(l-\alpha x)$ and
+$v=\exp(r+\beta x)$ with $\alpha,\beta>0$.
+Here $\beta$ is a decay rate, and we write
+\[
+ s=\alpha+\beta,\quad c=(l-r)/s,\quad
+ I_A=\alpha^2/2,\quad I_B=\beta^2/2 .
+\]
+The densities cross only at $x=c$.\lean{molCross}
+The local fraction is
+$p=[1+\exp(2s(x-c))]^{-1}$. The logarithmic
+derivatives are $-\alpha$ and $\beta$, and inserting
+them in Eq.~\eqref{molmixture} gives the
+zero-energy inverse\lean{molTails}
+\begin{equation}\label{molprofile}
+ V[w]=pI_A+(1-p)I_B+
+                    \frac{s^2}{8\cosh^2(s(x-c))}.
+\end{equation}
+Continuing these exponential tails to left
+and right gives plateaus $I_A$ and $I_B$.
+\lean{molPlateaus} Their difference in magnitude
+is $|I_A-I_B|$.\lean{molStep} These are limits
+of the continued tail model, and each exponential
+would have to be replaced near its own nucleus
+to describe a normalized atomic orbital.
+
+\fig{molpeaks}{For $\alpha=1$ and $\beta=2$
+the weighted background rises to the right,
+and the barrier above it has its maximum at the density
+crossing. The maximum of the full potential
+is displaced towards the higher plateau.
+The two vertical guides mark the two maxima.}
+
+The excess $B$ has its maximum at $c$, with height $s^2/8$.
+\lean{molWall} At half height the hyperbolic
+cosine equals $\sqrt2$, giving a full width
+\lean{molWidth}
+\[
+                   \frac{2\operatorname{arcosh}(\sqrt2)}s .
+\]
+To locate the maximum of the full potential
+we complete the square in $p$,
+\[
+             V[w]=I_A+I_B-\tfrac12(sp-\alpha)^2.
+\]
+It reaches $I_A+I_B$ at $p=\alpha/s$, or
+\lean{molPeak}
+\[
+                  x=c+\frac{\log(\beta/\alpha)}{2s}.
+\]
+Only for equal decay rates do the two maxima
+coincide.\lean{molAligned} For $\alpha=\beta$
+both plateaus are $\alpha^2/2$, so the step
+disappears and the barrier rises by another
+$\alpha^2/2$.\lean{molEqual}
+
+\worked{Whether the two charges bound the barrier}
+Take the symmetric model on $[-L,L]$, $L>0$,
+with $c=0$ and equal rates, and choose the overall
+scale to give two electrons. Determine what upper bound
+on the barrier follows from the charges in
+the two halves.
+
+\answer The density is proportional to
+$\cosh(2\alpha x)$. Its normalization is
+$2\alpha/\sinh(2\alpha L)$, so the integral on
+each half is one for every $\alpha$.\lean{molCharges}
+Since the common factor cancels in the inversion,
+we can increase $\alpha^2/2$ without bound
+while the two charges remain fixed, so no such bound
+exists.\lean{molUnbounded}
+The two-site problem correctly gives a vanishing
+bias, while a height in the intervening space requires
+more spatial information.
+
+\fig{molhalves}{Two electrons on $[-1,1]$.
+Each density integrates to one on each half, and
+increasing the decay rate moves charge towards
+the ends and gives a higher, narrower barrier at
+the centre. The right panel subtracts the common
+plateau separately for each rate.}
+\leaf{meshresolved}{The mesh needed to resolve the barrier}
+An orbital in the middle of a long bond can be
+exponentially small, and one might expect that the
+spacing $h$ must also be exponentially small to get
+the potential right. For exact samples of the two exponential
+tails there is a useful cancellation.
+
+We divide all three samples by the one at $x$.
+If $p$ is the local fraction at $x$, the ratio
+at offset $t$ is\lean{molRatio}
+\[
+ R(t)=\frac{w(x+t)}{w(x)}
+      =\sqrt{p\ee^{-2\alpha t}+(1-p)\ee^{2\beta t}} .
+\]
+Thus the inverse with kinetic operator
+$-\Delta_h/2$ at zero orbital energy is
+\begin{equation}\label{molstencil}
+                V_h=\frac{R(h)+R(-h)-2}{2h^2}.
+\end{equation}
+All dependence on the absolute size of the
+orbital has disappeared.
+
+\topic{A barrier already at finite spacing}
+We compare the root mean square $R(t)$ with the
+weighted mean $M(t)=p\ee^{-\alpha t}+(1-p)\ee^{\beta t}$.
+Their difference is
+\[
+ R(t)-M(t)=
+    \frac{p(1-p)(\ee^{-\alpha t}-\ee^{\beta t})^2}{R(t)+M(t)} .
+\]
+For $0<p<1$ and $t\ne0$ this is strictly positive.
+Consequently\lean{molStrict}
+\[
+ V_h>p I_h(\alpha)+(1-p)I_h(\beta),\qquad
+ I_h(a)=\frac{\cosh(ah)-1}{h^2}.
+\]
+The right side comes from using $M$ in place
+of $R$ in Eq.~\eqref{molstencil}. At $p=0,1$
+there is just one exponential and equality
+holds.\lean{molEnds} Comparing with the
+\emph{mesh} plateau matters, since even a single
+exponential has a discretization error in
+its inferred energy.
+
+\fig{molmeshplot}{The inferred potential at
+fixed decay rates $\alpha=1$, $\beta=2$, where
+each value of the horizontal coordinate is
+a possible local mixture of the tails. A finer
+mesh recovers the full curve, including both
+pure-tail limits.}
+
+To take the limit, we separate the plateau terms
+and write the excess as\lean{molStencil}
+\[
+ \frac{p(1-p)}2\sum_{t=\pm h}
+   \frac{1}{R(t)+M(t)}
+    \left(\frac{\ee^{-\alpha t}-\ee^{\beta t}}{t}\right)^2 .
+\]
+The quotient in parentheses tends to $-s$ and
+the denominator tends to two. These expressions
+extend continuously to $h=0$ jointly with
+$p\in[0,1]$, and compactness of this interval gives
+a uniform limit.\lean{molUniform}
+\[
+ \sup_{0\le p\le1}\left|
+ V_h-\left(pI_A+(1-p)I_B+\tfrac12 p(1-p)s^2\right)
+ \right|\longrightarrow0 .
+\]
+One spacing therefore works to a prescribed
+accuracy for every position and every displacement
+of the crossing at fixed rates.\lean{molPositions}
+This is an estimate for exact samples, and if the
+central value contains an absolute error of the
+order of the value itself, the two ratios that
+started the calculation can both be wrong by
+a factor of two.
+
+\leaf{meshrelative}{The error that matters in a dilute bond}
+Let $u$ now denote any positive reference orbital.
+We write the actual density as the reference density
+times a positive function $r$, so that its orbital is
+$u\sqrt r$.\lean{molCorrect} We assume local
+$C^2$ regularity and compare fields at the same
+orbital energy.
+
+In $\Delta(u\sqrt r)$ the term containing
+$\Delta u$ gives back $V[u]$. The cross term
+contains $\nabla\sqrt r=\nabla r/(2\sqrt r)$.
+Differentiating a second time gives
+\[
+       \frac{\Delta\sqrt r}{\sqrt r}
+           =\frac{\Delta r}{2r}-\frac{|\nabla r|^2}{4r^2}.
+\]
+The potential error is therefore exactly
+\lean{molRelative}
+\begin{equation}\label{molrelative}
+ V[u\sqrt r]-V[u]=\frac{\Delta r}{4r}
+            +\frac{\nabla\log u\cdot\nabla r}{2r}
+            -\frac{|\nabla r|^2}{8r^2}.
+\end{equation}
+For a spatially constant ratio all three terms
+vanish. A small modulation with short wavelength
+can have an appreciable second derivative, just
+as on the ring.
+
+Suppose $|r-1|\le1/2$ and for each coordinate
+\[
+ |\partial_i\log u|\le L,\qquad
+ |\partial_i r|\le B_1,\qquad |\partial_i^2 r|\le B_2 .
+\]
+Using $r\ge1/2$ in the denominators gives
+in dimension $d$\lean{molBound}
+\[
+       |V[u\sqrt r]-V[u]|
+                    \le d\,(B_2/2+L B_1+B_1^2/2).
+\]
+We need control of the derivatives of a ratio,
+but the bound contains no inverse power of the
+minimum reference density, which is especially
+useful in the region far from both nuclei.
+
+\leaf{meshh}{The midpoint of a hydrogen molecule}
+We put two protons a distance $R$ apart and add
+their isolated $1s$ densities,
+\[
+  \rho_0(\mathbf x)=\frac1\pi
+   \left(\ee^{-2|\mathbf x-\mathbf R_A|}
+                       +\ee^{-2|\mathbf x-\mathbf R_B|}\right).
+\]
+At the midpoint $\mathbf x_0$ this is
+$2\ee^{-R}/\pi$, and we let $u=\sqrt{\rho_0/2}$.
+To calculate $V[u]$ we must use the full
+three-dimensional Laplacian. Along the bond
+axis the two tails are simple exponentials,
+but there is also curvature perpendicular to
+the axis.
+
+For a single atom the orbital equation gives
+$V[1s]=1/2-1/|\mathbf x-\mathbf R_A|$, so
+at the midpoint both atoms give $1/2-2/R$.
+Their logarithmic gradients are opposite unit
+vectors. Since $p=1/2$, the extra term in
+Eq.~\eqref{molbarrier} is
+$\tfrac12\times\tfrac14\times 2^2=1/2$.
+The atomic sum thus predicts\lean{molMid}
+\begin{equation}\label{molmidpoint}
+             V[u](\mathbf x_0)=1-\frac2R,\qquad
+             v_{\s}(\mathbf x_0)=\frac12-\frac2R
+                         \quad(E=-\tfrac12).
+\end{equation}
+The second value uses the isolated atomic
+energy as a common reference, and a different
+choice of $E$ adds the corresponding constant.
+
+\fig{molhydrogen}{A cut through the sum of two
+hydrogen densities at separation eight bohr.
+The arrows at the midpoint are the two
+logarithmic gradients. The density there is
+exponentially small in the separation while
+the excess curvature contribution to the
+potential is half a hartree.}
+
+\topic{What remains to be proved}
+Let $r=\rho_{\rm exact}/\rho_0$ near the midpoint,
+assuming a positive smooth density there.
+By symmetry $\nabla u(\mathbf x_0)=0$. The
+correction in Eq.~\eqref{molrelative} reduces
+to $\Delta r/(4r)-|\nabla r|^2/(8r^2)$.
+\lean{molMidRatio} If the exact density is
+invariant under inversion about the midpoint,
+then $\nabla r(\mathbf x_0)=0$ too. In the
+same energy convention the entire remaining
+correction is\lean{molMidError}
+\begin{equation}\label{molopen}
+             \frac{\Delta r(\mathbf x_0)}{4r(\mathbf x_0)} .
+\end{equation}
+Symmetry fixes the first derivatives but leaves
+the Laplacian free. To justify the atomic
+prediction for the exact molecule in this gauge
+we still have to show that Eq.~\eqref{molopen}
+tends to zero, or determine the correction if
+it does not.
+
+\topic{Whether the total energy settles this question}
+Consider a correlated singlet trial built from
+atomic orbitals cut off at distance $R/4$ from
+their respective nuclei. In each of the two
+exchange terms, one electron is localized
+about each nucleus, and if the first coordinate
+is at least $R/4$ from both nuclei, both
+terms vanish for every position of the second
+electron. Integration over that electron gives
+zero density throughout this region.
+\lean{molEmpty}
+
+The trial can nevertheless approach the correct
+dissociation energy. For the localized trial in
+the linked calculation the energy difference
+from the exact molecule, including nuclear
+repulsion, tends to zero. At the midpoint the
+relative density error with respect to the
+atomic sum stays exactly one,\lean{molEnergy}
+and we cannot even divide by the trial orbital
+there. This example tests what follows from
+energy convergence alone, and it leaves the local
+behaviour of the exact ground state open.
+
+\fig{molcut}{Support of the localized trial in
+one electron coordinate, where each disk represents
+a section of a ball of radius $R/4$. The
+midpoint remains outside both supports as
+the energy approaches the dissociation limit.
+The drawing uses the internuclear distance as
+its unit of length.}
+
+We began with a pair of sites and a measured
+charge imbalance, and that single number was
+enough to recover the bias of a positive
+one-electron orbital at known hopping, whereas here
+the same two fragment charges leave the height
+of a barrier undetermined. Resolving the density
+inside the bond gives us the information we
+were missing, provided we can also resolve
+its curvature. The last unknown in
+Eq.~\eqref{molopen} is a local property of the
+interacting density in the part of the molecule
+where an electron is least likely to be found
+between the nuclei.

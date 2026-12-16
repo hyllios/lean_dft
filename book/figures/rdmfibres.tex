@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \node at (1.84,5.08) {pair matrix};
+  \node at (6.9,5.08) {one-particle matrix};
+  \node at (11.64,5.08) {site charges};
+  \foreach \x in {1.88,6.9,11.62}{\draw[guide] (\x,.43)--(\x,4.59);}
+  \draw[lower,->] (2,4.07)..controls (3.99,4.07) and (4.38,2.4)..(6.76,2.4);
+  \draw[upper,->] (2,.85)..controls (3.99,.85) and (4.38,2.4)..(6.76,2.4);
+  \draw[level,->] (7.02,2.4)--(11.48,2.4);
+  \node[above] at (9.21,2.4) {diagonal};
+  \node[above,fill=white] at (6.9,2.69) {$G=I_4/2$};
+  \node[above,fill=white] at (11.62,2.69) {$(1,1)$};
+  \fill[odd] (1.88,4.07) circle(2.2pt) node[left] {$\mathrm{S}$};
+  \fill[even] (1.88,.85) circle(2.2pt) node[left] {$\mathrm{I}_+$};
+  \fill (6.9,2.4) circle(2.2pt) (11.62,2.4) circle(2.2pt);
+  \node[odd] at (3.46,4.44) {$D=0$};
+  \node[even] at (3.46,.46) {$D=1$};
+  \node at (3.5,2.4) {contraction};
+\end{plate}
+\end{document}

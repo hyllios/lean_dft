@@ -1,0 +1,14 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\n in {.93/1,4.65/2,8.48/3,12.19/4}{
+    \fill[axisink] (\x,2.86) circle(4pt);
+    \node[above] at (\x,3.09) {$\n$};}
+  \foreach \x/\y/\n in {.93/4.65/d,4.65/8.48/s,8.48/12.19/d}{
+    \draw[lower] (\x+.19,2.86)--(\y-.19,2.86) node[midway,below,fill=white,inner sep=1pt] {$+\n/2$};}
+  \draw[upper] (.93,2.62) to[out=-42,in=-138,looseness=.78] node[midway,above] {$-s/2$} (12.19,2.62);
+  \draw[guide] (6.565,3.04)--(6.565,5.24);
+  \node at (2.79,4.64) {fragment};
+  \node at (10.32,4.64) {environment};
+\end{plate}
+\end{document}

@@ -1,0 +1,48 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.15,2.77)}]
+    \coordinate (C0) at (2.2116,0.1064);
+    \coordinate (C1) at (0.1970,-1.1942);
+    \coordinate (C2) at (-0.1970,1.1942);
+    \coordinate (C3) at (-2.2116,-0.1064);
+    \coordinate (C4) at (1.2043,0.7775);
+    \coordinate (C5) at (1.2043,-1.8654);
+    \coordinate (C6) at (-1.2043,1.8654);
+    \coordinate (C7) at (-1.2043,-0.7775);
+    \coordinate (C8) at (1.0073,1.9717);
+    \coordinate (C9) at (1.0073,-0.6711);
+    \coordinate (C10) at (-1.0073,0.6711);
+    \coordinate (C11) at (-1.0073,-1.9717);
+    \fill[odd!8] (C1)--(C4)--(C10)--cycle;
+    \draw[guide] (C0)--(C9) (C2)--(C6) (C2)--(C7) (C2)--(C8) (C2)--(C9) (C3)--(C7) (C5)--(C9) (C7)--(C9) (C7)--(C11);
+    \draw[level] (C0)--(C4) (C0)--(C5) (C0)--(C8) (C1)--(C4) (C1)--(C5) (C1)--(C10) (C1)--(C11) (C3)--(C6) (C3)--(C10) (C3)--(C11) (C4)--(C8) (C4)--(C10) (C5)--(C11) (C6)--(C8) (C6)--(C10);
+    \draw[lower] (C1)--(C4)--(C10)--cycle;
+    \filldraw[fill=white,draw=axisink] (C9) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C2) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C7) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C0) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C8) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C5) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C6) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C11) circle (2.55pt);
+    \filldraw[fill=white,draw=axisink] (C3) circle (2.55pt);
+    \filldraw[fill=odd,draw=odd] (C4) circle (2.55pt);
+    \filldraw[fill=odd,draw=odd] (C1) circle (2.55pt);
+    \filldraw[fill=odd,draw=odd] (C10) circle (2.55pt);
+    \node[odd,right] at (C4) {$(1,0,1)$};
+    \node at (0,-2.49) {Twelve sites, twenty-four bonds};
+  \end{scope}
+  \begin{scope}[shift={(9.8,2.77)}]
+    \draw[axis] (-2.32,0)--(2.42,0) node[above] {$x_1$};
+    \draw[axis] (0,-1.92)--(0,2.12) node[right] {$x_2$};
+    \draw[lower] (-1.35,-1.35)--(1.35,1.35);
+    \draw[upper] (-1.35,1.35)--(1.35,-1.35);
+    \foreach \x/\y/\s/\c in {1/1/+/odd,-1/-1/+/odd,1/-1/-/even,-1/1/-/even}{
+      \fill[\c] (1.35*\x,1.35*\y) circle (2.7pt);
+      \node[\c] at (2.02*\x,1.35*\y) {$m_{\s}$};
+    }
+    \node at (0,-2.49) {Four measurements at $x_3=0$};
+  \end{scope}
+\end{plate}
+\end{document}

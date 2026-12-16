@@ -1,0 +1,25 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\name/\ink in {3.55/A/odd,9.84/B/even}{
+    \begin{scope}[shift={(\x,2.4)}]
+      \fill[\ink!6] (0,1.4) -- (-1.84,-1.15) -- (1.84,-1.15) -- cycle;
+      \draw[\ink,line width=.75pt] (0,1.4) -- (-1.84,-1.15) -- (1.84,-1.15) -- cycle;
+      \node[\ink,font=\large] at (0,-.1) {$\name$};
+    \end{scope}
+  }
+  \tikzset{site/.style={circle,line width=.85pt,fill=white,minimum size=30pt,inner sep=0pt}}
+  \node[site,draw=odd,fill=odd,text=white] at (3.55,3.8) {$\bullet$};
+  \node at (3.55,4.82) {1 (occupied)};
+  \foreach \x/\i in {1.71/2,5.39/3}{
+    \node[site,draw=odd] at (\x,1.25) {$1/4$};
+    \node at (\x,.33) {\i};
+  }
+  \node[site,draw=even] at (9.84,3.8) {$1/2$};
+  \node at (9.84,4.82) {4};
+  \foreach \x/\i in {8/5,11.68/6}{
+    \node[site,draw=even] at (\x,1.25) {$1/2$};
+    \node at (\x,.33) {\i};
+  }
+\end{plate}
+\end{document}

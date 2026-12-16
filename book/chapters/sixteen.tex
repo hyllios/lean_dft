@@ -1,0 +1,1053 @@
+\parttitle{16}{Thermal DFT and cooling}{The state selected by cooling}
+We prepare a large number of identical dimers, each
+with one spinless electron, measure the mean occupation
+of the left site and find $0.18$. A colleague repeats
+the experiment with the same hopping, the same potential
+difference and the same temperature, and she finds $0.30$.
+
+We ask her to check the number of electrons. She measures
+the total charge of the sample, divides by the number of
+dimers and finds exactly one electron per dimer.
+
+Both measurements are correct, since our colleague has allowed
+the dimers to exchange particles with a reservoir. To see
+how much this matters, let us ask her to discard every
+empty dimer and every dimer containing two electrons. The mean occupation on the left in the
+remaining sample will be $0.18$. We give ensemble averages
+throughout and ignore statistical errors from finite samples.
+
+\leaf{thermalcounting}{One electron per dimer}
+We set the Boltzmann constant to one and write
+$\beta=1/T$. In the basis of the left and right sites the
+one-electron Hamiltonian is
+\begin{equation}\label{thermalham}
+ h=\begin{pmatrix}a+v&-t\\-t&a-v\end{pmatrix},
+ \qquad t>0,\qquad R=\sqrt{t^2+v^2}.
+\end{equation}
+The energies are $a-R$ and $a+R$. With a reservoir we
+measure both energies from its chemical potential $\mu$,
+so $a$ is the mean site energy less $\mu$.
+
+We choose $t=3$, $v=4$, $a=0$ and $\beta=(\log 3)/5$.
+The lower orbital has energy $-5$ and amplitudes
+$(1,3)/\sqrt{10}$, so an electron in this orbital
+has probability $1/10$ of being on the left, while the upper
+orbital has energy $5$ and the probability is $9/10$.
+
+For one electron the two Boltzmann weights are $3$ and
+$1/3$, which add to $10/3$, and normalizing gives probabilities
+$9/10$ and $1/10$. The mean occupation on the left is
+therefore
+\[
+       n_L=\frac9{10}\frac1{10}+\frac1{10}\frac9{10}
+           =\frac{18}{100}.
+\]
+This is the canonical calculation, and had we kept $a$ in
+the calculation, the common factor $\ee^{-\beta a}$
+would have cancelled.
+
+\topic{The dimers that we discarded}
+Our colleague has two more possibilities. An empty dimer
+has energy zero, while a doubly occupied dimer has one electron
+in each orbital and energy $-5+5=0$, since we have assumed that
+the electrons do not interact. Each new configuration has
+weight one, so the four weights now add to $16/3$.
+
+\fig{thermalcount}{The four possibilities for a dimer in
+contact with the reservoir, where red dots indicate occupied
+orbitals and each blue dot represents one sixteenth of the
+sample on average. Keeping the two middle columns gives
+nine electrons in the lower orbital for every one in the
+upper orbital.}
+
+The empty and doubly occupied dimers account for $3/16$
+of the sample each, and they balance exactly in the mean
+particle number. For the left occupation the doubly
+occupied dimers contribute one each, giving
+\[
+             n_L=\frac{10}{16}\frac{18}{100}
+                    +\frac3{16}=\frac{30}{100}.
+\]
+The remaining $10/16$ of the sample reproduces our first
+experiment, since conditioning a grand canonical
+distribution on any fixed $N$ removes the common factor
+$\ee^{\beta\mu N}$. This argument works with interactions
+as well, provided the Hamiltonian conserves particle number.
+
+\leaf{thermalfactor}{A factor of two in the temperature}
+For arbitrary $a$ and $v$, denote the measured charge and
+imbalance by
+\[
+        n=n_L+n_R,\qquad x=n_L-n_R .
+\]
+We use the full difference because the field energy in
+these variables is simply $an+vx$, and for a single spinless
+electron $x$ is also the imbalance per electron.
+
+Subtracting $aI$ from $h$ and squaring the result, we obtain
+$R^2 I$, and the projectors onto the lower and upper orbitals are
+\[
+      P_-=\tfrac12[I-(h-aI)/R],\qquad P_+=I-P_- .
+\]
+Subtracting the second diagonal entry from the first gives
+$-v/R$ for the lower orbital and $v/R$ for the upper one.
+The imbalance thus measures the difference between the
+orbital populations, multiplied by $-v/R$.
+
+\topic{With a reservoir}
+With $\epsilon_\pm=a\pm R$ the partition function factors,
+\[
+ Z=1+\ee^{-\beta\epsilon_-}+\ee^{-\beta\epsilon_+}
+       +\ee^{-\beta(\epsilon_-+\epsilon_+)}
+   =(1+\ee^{-\beta\epsilon_-})(1+\ee^{-\beta\epsilon_+}).
+\]
+In computing the probability that the lower orbital is
+occupied we sum over both possibilities for the upper
+orbital, so its factor cancels. We denote the two mean
+occupations by
+\[
+   p=f(a-R),\qquad q=f(a+R),\qquad
+   f(z)=\frac{1}{1+\ee^{\beta z}} .
+\]
+The one-body matrix is $pP_-+qP_+$, and reading its diagonal
+gives\lean{measurement}
+\begin{equation}\label{thermalforward}
+             n=p+q,\qquad x=-\frac vR(p-q).
+\end{equation}
+Since $f(-z)=1-f(z)$, we get $n=1$ at $a=0$.
+Raising $a$ lowers both occupations strictly, so this is
+the only solution.\lean{unit_iff} The difference of
+the populations is now $1-2f(R)$. Writing this difference
+as a hyperbolic tangent gives\lean{unit_moment}
+\begin{equation}\label{thermalgrand}
+       x_{\rm grand}=-\frac vR\tanh\frac{\beta R}{2}
+       \qquad(n=1).
+\end{equation}
+
+\topic{With one electron}
+Here occupying one orbital excludes the other, and the
+difference of the two probabilities is
+\[
+          \frac{\ee^{\beta R}-\ee^{-\beta R}}
+               {\ee^{\beta R}+\ee^{-\beta R}} .
+\]
+Consequently the canonical result is\lean{canonicalBias}
+\begin{equation}\label{thermalcanonical}
+             x_{\rm can}=-\frac vR\tanh(\beta R).
+\end{equation}
+For the same bias the reservoir must be twice as cold to
+give the same imbalance. At low temperature a canonical
+excitation costs $2R$, while with a reservoir at $a=0$ either
+removing the electron or adding a second costs only $R$, and
+these are the two excitations we missed in the first
+calculation.
+
+\worked{The temperature in an orbital calculation}
+Suppose we use Fermi occupations for a single spinless
+electron on two sites and adjust the chemical potential
+to obtain unit charge. Find how to reproduce the canonical
+one-body matrix at temperature $T$.
+\answer We enter $T/2$, which gives the correct difference
+of the two populations, and since their sum is one, each
+population is correct. The particle-number fluctuations
+are still different, and in particular the canonical probability
+of occupying both sites is zero. We have used the special
+two-level spectrum in obtaining this prescription.
+\leaf{thermalinverse}{Finding both site energies}
+Let us now run our colleague's experiment backwards. She
+gives us $n_L$ and $n_R$, and since we know $t$ and $T$ we would
+like to find $a$ and $v$. Each site occupation must lie
+strictly between zero and one, since, for instance, at any finite
+site energies both the empty dimer and the doubly occupied
+dimer have positive probability. With
+$n_L=(n+x)/2$ and $n_R=(n-x)/2$ the four inequalities read
+\begin{equation}\label{thermaldiamond}
+               |x|<\min(n,2-n).
+\end{equation}
+One might expect a further condition, since the hopping tends
+to equalize the two site populations.
+
+The unknown we need is the difference $d=p-q$ of the
+orbital occupations. Since the lower orbital is more
+populated and $|v|<R$, Eq.~\eqref{thermalforward} gives
+\[
+ |x|<d<\min(n,2-n),\qquad p=\frac{n+d}{2},\quad q=\frac{n-d}{2}.
+\]
+The upper bound follows from $p<1$ and $q>0$.
+For any trial $d$ in this interval we can calculate
+the two energies by inverting the Fermi function,
+\[
+             E(y)=T\log\frac{1-y}{y}.
+\]
+We have two ways to calculate the splitting. From
+the occupations it is $E(q)-E(p)$, while from the Hamiltonian
+it is $2R$. To eliminate the unknown bias, we observe that
+\[
+             \frac tR=\sqrt{1-\frac{v^2}{R^2}}
+                      =\sqrt{1-\frac{x^2}{d^2}} .
+\]
+Thus we only need to solve the scalar equation
+\begin{equation}\label{thermalroot16}
+            [E(q)-E(p)]\sqrt{1-x^2/d^2}=2t .
+\end{equation}
+
+\fig{thermalroot}{On the left, the reservoir can produce
+every point inside the diamond, while fixing the number of
+particles restricts us to the open red segment. The black
+dot gives the data in the example below. On the right
+we vary the difference of the orbital populations until
+the hopping agrees with its known value.}
+
+If we increase $d$ while keeping $n$ fixed, the lower orbital
+becomes more populated, so its energy goes down, while the
+upper orbital loses population and its energy goes up.
+The splitting therefore grows strictly, while the square root is positive
+and cannot decrease.
+
+At the lower end of the interval the square root tends
+to zero if $x\ne0$, while at $x=0$ it stays equal to one, but
+the splitting goes to zero. At the upper end either
+$q\to0$ or $p\to1$ and the splitting diverges, so we
+cross $2t$ exactly once.\lean{solveThermal}
+The fields follow from
+\[
+        a=\frac{E(q)+E(p)}2,\qquad
+        v=-\frac{x}{d}\frac{E(q)-E(p)}2 .
+\]
+Squaring Eq.~\eqref{thermalroot16} verifies $R^2=t^2+v^2$
+for this choice, and we have constructed the unique inverse
+for every point of the open diamond.\lean{grand_iff}
+
+In the canonical problem the charge is fixed, and we can
+use the same construction at $n=1$ and inverse temperature
+$2\beta$ to find the unique bias for any $|x|<1$, while
+the common shift remains arbitrary.\lean{bias_iff}
+
+\worked{An inversion away from unit charge}
+Take $t=3$, $\beta=3\log(3)/10$, $n_L=0.165$ and
+$n_R=0.685$. Try $d=0.65$.
+\answer We have $n=0.85$, $x=-0.52$, $p=3/4$ and $q=1/10$.
+The energies are $-10/3$ and $20/3$, so the splitting is
+ten, and $x/d=-4/5$. The left side of
+Eq.~\eqref{thermalroot16} is $10(3/5)=6$, and we obtain
+$a=5/3$ and $v=4$. The bias has the same value as in
+the first experiment although the charge and temperature
+have changed.
+
+\leaf{thermalerrors}{The accuracy of the recovered fields}
+Suppose the mean particle number is very close to one.
+We would like to decide whether to spend our experimental time measuring it more
+accurately or improving the measurement of the imbalance,
+and for this we need to know how much each measurement changes when
+we vary the fields.
+
+We define the susceptibility as minus the Jacobian of
+$(n,x)$ with respect to $(a,v)$, where the minus sign makes
+the response of the charge to the mean site energy
+positive. We put $k=v/R$ and denote the magnitudes of
+the Fermi slopes by\lean{slope_eq}
+\[
+      s_p=\beta p(1-p),\qquad s_q=\beta q(1-q).
+\]
+Raising $a$ shifts both levels equally, and the changes of
+$p$ and $q$ per unit shift are $-s_p$ and $-s_q$, which
+gives the first column of the matrix.\lean{scalar_column}
+
+Raising $v$ shifts the levels in opposite directions,
+since $\dd R/\dd v=k$, and it also changes the orbitals,
+where differentiating $k$ gives $t^2/R^3$. With
+$S=s_p+s_q$ and $D=s_p-s_q$ we find\lean{bias_column}
+\begin{equation}\label{thermalchi}
+  \chi=-\frac{\partial(n,x)}{\partial(a,v)}
+       =\begin{pmatrix}
+          S & -kD\\
+          -kD & k^2 S+t^2(p-q)/R^3
+        \end{pmatrix}.
+\end{equation}
+The last term would remain if we held both orbital
+occupations fixed, since even a completely occupied orbital
+can move charge between sites.
+
+The determinant simplifies because $S^2-D^2=4s_ps_q$,
+and we obtain\lean{determinant}
+\[
+           \det\chi=S\,\frac{t^2(p-q)}{R^3}+4k^2s_ps_q .
+\]
+The first term is strictly positive even at $v=0$, and
+hence the response is positive definite throughout
+the open diamond.\lean{positive}
+
+\topic{A charge that barely changes}
+At $a=0$ we have $p=1-q$, so the two slopes coincide
+and the off-diagonal entries vanish.\lean{decouple}
+Here a small error in $n$ affects $a$ alone to first
+order, and we can read the amplification of this error
+from the reciprocal of
+\[
+        \chi_{aa}=2\beta\frac{\ee^{-\beta R}}
+                                {(1+\ee^{-\beta R})^2}.
+\]
+As we cool at fixed $v$, this response falls as
+$2\beta\ee^{-\beta R}$,\lean{charge_rate} so to retain
+the same accuracy in $a$ we have to measure an
+exponentially small change in charge.
+
+\fig{thermalresponse}{Diagonal susceptibilities multiplied
+by $R$ at $a=0$ and $v/t=4/3$, where cooling takes us to the
+right. Both curves initially rise together, but the charge
+response eventually vanishes, while the bias response retains
+the contribution $t^2/R^2=0.36$ from the change of orbital.}
+
+The response to the bias has a finite limit,
+$\chi_{vv}\to t^2/R^3$.\lean{bias_limit}
+The reason is particularly easy to see at $T=0$. For
+every $-R<a<R$ the lower orbital is filled and the upper
+one empty, so we can move both levels together throughout
+this interval without changing either measurement, whereas moving
+the two site energies in opposite directions changes the
+shape of the occupied orbital immediately.
+
+\topic{Finite measurement errors}
+At unit charge both imbalance formulas have the form
+$x(v)=-(v/R)\tanh(bR)$ with $b=\beta$ or $\beta/2$.
+On $|v|\le V$ differentiation gives
+\[
+  -x'(v)=\frac{t^2}{R^3}\tanh(bR)
+             +\frac{b v^2}{R^2\cosh^2(bR)}
+  \ \ge\ \frac{t^2\tanh(bt)}{(t^2+V^2)^{3/2}} .
+\]
+Applying the mean value theorem between any two biases in
+this interval, we obtain\lean{thermalStability}
+\begin{equation}\label{biaserror}
+    |\Delta v|\le
+    \frac{(t^2+V^2)^{3/2}}{t^2\tanh(bt)}\,|\Delta x| .
+\end{equation}
+We need the bound on $v$, since for a very large bias the lower
+orbital already sits almost entirely on one site, and moving
+it any further is difficult.
+
+\topic{When both measurements have errors}
+In the reservoir problem away from $n=1$, however, we cannot
+simply divide each error by a diagonal entry. Suppose
+both levels of each candidate Hamiltonian lie in $[-B,B]$.
+In this window the magnitude of the Fermi slope has
+minimum
+\[
+           m=\frac{\beta}{4\cosh^2(\beta B/2)} .
+\]
+We use Eq.~\eqref{thermalchi} along the straight line joining
+the two candidates, and we stay in the window since
+$|a|+\sqrt{t^2+v^2}\le B$ is a convex constraint.
+The mean slope over the interval between the levels
+gives $p-q\ge 2Rm$, or equivalently $f(z)+mz$ decreases
+weakly throughout the window.\lean{remainder_anti}
+
+For a direction $(u,w)$ the quadratic form of the
+susceptibility is
+\[
+    s_p(u-kw)^2+s_q(u+kw)^2+\frac{t^2(p-q)}{R^3}w^2 .
+\]
+Replacing each slope by its lower bound gives at least
+$2m(u^2+w^2)$, since $k^2+t^2/R^2=1$. Taking the direction
+to be the full displacement $(\Delta a,\Delta v)$,
+integration along the line gives
+\[
+     -\Delta a\,\Delta n-\Delta v\,\Delta x
+     \ge 2m[(\Delta a)^2+(\Delta v)^2] .
+\]
+By Cauchy--Schwarz,\lean{joint}
+\[
+    \sqrt{(\Delta a)^2+(\Delta v)^2}
+       \le \frac{1}{2m}\sqrt{(\Delta n)^2+(\Delta x)^2}.
+\]
+This estimate allows the charge to vary, but its constant
+grows exponentially as we cool. For an experiment at
+exactly unit charge Eq.~\eqref{biaserror} gives much
+better information about the bias.
+\leaf{gibbsvariation}{Why the equilibrium state is unique}
+We now ask how much of this calculation remains valid with an interaction.
+The partition function will usually cease to factor, but
+the uniqueness argument requires very little
+knowledge of the spectrum. In 1965 Mermin extended density
+functional theory to the grand canonical ensemble at
+positive temperature~\citetext{mermin}. We will give
+the argument in a form that also applies to fixed
+particle number.
+
+Let $K$ be a Hermitian matrix acting on a space of
+dimension $D$. For fixed $N$ we take the Hamiltonian
+on that sector, while for a reservoir we take $K=H-\mu\hat N$
+on the whole Fock space. In both cases we write
+\begin{equation}\label{thermalgibbs}
+  Z=\operatorname{Tr}\ee^{-\beta K},\qquad
+  G=\frac{\ee^{-\beta K}}{Z},\qquad
+  A=-T\log Z .
+\end{equation}
+The thermodynamic potential $A$ is the Helmholtz free
+energy in the first case and the grand potential in the
+second. In an energy eigenbasis the eigenvalues of $G$
+are $g_j=\ee^{-\beta E_j}/Z$, and every one is positive.
+
+For any density matrix $\Gamma$ with eigenvalues $r_i$
+the von Neumann entropy is
+\[
+        S(\Gamma)=-\sum_i r_i\log r_i ,
+        \qquad 0\log 0=0 .
+\]
+A pure state has entropy zero, while an equal mixture of $k$
+orthogonal states has entropy $\log k$. To compare a trial
+state with equilibrium, we compute its excess free energy
+in units of $T$. Since $\log G=-\beta K-I\log Z$, we
+find\lean{qRelativeEnt_gibbsState}
+\begin{equation}\label{thermalrelative}
+ \frac{\operatorname{Tr}(\Gamma K)-TS(\Gamma)-A}{T}
+   =\operatorname{Tr}(\Gamma\log\Gamma-\Gamma\log G)
+   \equiv D(\Gamma\Vert G).
+\end{equation}
+The right side is the quantum relative entropy, and the
+first trace uses the same convention for zero eigenvalues
+as the entropy.
+
+\topic{Two different eigenbases}
+It is tempting to replace the right side by
+$\sum_i r_i\log(r_i/g_i)$. However, it is not clear which $g_i$ belongs
+with a given $r_i$, since the two matrices need not commute.
+Let $\ket{i}$ diagonalize $\Gamma$ and $\ket{j'}$
+diagonalize $G$, and set $W_{ij}=|\langle i|j'\rangle|^2$,
+whose every row and every column sums to one. Inserting the
+second basis in the trace gives
+\[
+ D(\Gamma\Vert G)
+   =\sum_{ij} W_{ij}
+        \left[r_i\log\frac{r_i}{g_j}-r_i+g_j\right].
+\]
+We have subtracted one and added one, a small change that
+makes the sign of each term apparent. We divide the bracket
+by $g_j$ and put $y=r_i/g_j$. The function
+$y\log y-y+1$ has minimum zero at $y=1$ and value one
+at zero. Hence\lean{freeEnergy_le}
+\begin{equation}\label{thermalmin}
+         A\le\operatorname{Tr}(\Gamma K)-TS(\Gamma).
+\end{equation}
+Equality requires $r_i=g_j$ whenever $W_{ij}>0$.
+If we expand $\ket{i}$ in the second basis, every term in
+the expansion has the same eigenvalue $r_i$ under $G$,
+so $G\ket{i}=r_i\ket{i}$ for every $i$. The unique
+minimizer is $G$, even at a degenerate energy level.\lean{freeEnergy_eq_iff}
+
+\leaf{thermalfields}{What we can infer from the measurements}
+We return to the general setup of Chapter~5,
+\[
+   K(v)=H_0+\sum_i v_i B_i,\qquad
+   \rho_i(v)=\operatorname{Tr}[G(v)B_i].
+\]
+The term $-\mu\hat N$, if present, can be included
+in $H_0$. We fix the matrices $B_i$ once and for all,
+and they may fail to commute with one another and with $H_0$.
+
+We use $G(v)$ as a trial state at $w$, where only the field
+energy changes. The resulting Peierls--Bogoliubov
+inequality is\lean{peierls_bogoliubov}
+\begin{equation}\label{thermaltrial}
+           A(w)\le A(v)+(w-v)\cdot\rho(v).
+\end{equation}
+If $\rho(v)=\rho(w)$, interchanging $v$ and $w$ gives
+the reverse inequality, so both trials are exact, and by
+uniqueness the Gibbs matrices coincide.\lean{gibbs_eq_of_thermal_eq}
+Taking their logarithms gives
+\begin{equation}\label{thermalscalar}
+             K(v)-K(w)=[A(v)-A(w)]I .
+\end{equation}
+Conversely a scalar shift cancels in the normalization of
+$G$, so we have found precisely the changes of field invisible
+to all our measurements.\lean{thermal_unique}
+
+At zero temperature the common ground state argument
+only fixed the action of the difference on the occupied
+ground space, while here every eigenvector has positive weight,
+and this is the step that rules out the interval of invisible
+fields we found on the square.
+
+\topic{The constant shift of the potential}
+Take $B_i=\hat n_i$ for $M$ spinless sites. In the
+sector with $0<N<M$, a potential difference $b$ acts as
+a scalar if the sum of its entries over any $N$ occupied
+sites is constant. If we choose $N-1$ sites and add either $i$
+or $j$ outside the chosen set, comparing the sums gives
+$b_i=b_j$. A constant shift is the only freedom and
+we remove it by imposing $\sum_i v_i=0$.
+
+In the full Fock space we evaluate the scalar on the vacuum,
+where it must be zero, and evaluating it on one electron at site
+$i$ then gives $b_i=0$ for every $i$. Raising all site
+energies at fixed chemical potential changes the charge,
+but if we raise $\mu$ by the same amount, the two changes
+cancel in $K$.
+
+\leaf{thermalrange}{The densities that occur at positive temperature}
+We have just proved uniqueness for data known to come
+from an equilibrium calculation. Suppose instead that
+someone hands us an arbitrary list $\rho$ of measurements.
+We recall the set $\mathcal B_e$ of all lists obtainable
+from density matrices, which in the dimer with a reservoir
+was the closed diamond and in the canonical experiment
+was a closed line segment.
+
+The thermal range at every $T>0$ is precisely
+the \emph{relative interior} of $\mathcal B_e$.\lean{thermal_range}
+We take the interior within the smallest affine space
+containing the set. This qualification retains the entire
+open segment in the canonical example, although in the plane the
+same segment has empty interior.
+
+\topic{Why the boundary is excluded}
+Suppose $\rho$ lies on a supporting plane with normal
+$b$ and choose the sign so that $b\cdot\rho$ is minimal.
+The operator $B=\sum_i b_i B_i$ then has lowest
+eigenvalue $b\cdot\rho$. If the plane cuts out a proper
+face, at least one eigenvalue is larger. A positive
+definite state has strictly positive diagonal entries in
+the eigenbasis of $B$, so its average must exceed the lowest
+eigenvalue. In particular no Gibbs state can produce
+these boundary data.
+
+\topic{Why every interior point occurs}
+Let $L$ be the space of differences parallel to the
+affine hull of $\mathcal B_e$. A vector normal to $L$
+gives a constant expectation in every state, hence a
+scalar operator, so we can do the entire search for the
+field within $L$. If $L$ has dimension zero there is
+only one possible measurement and we are done.
+
+We take a relative interior point $\rho$. A closed ball parallel to $L$
+of some radius $\delta>0$ around $\rho$ lies in
+$\mathcal B_e$. For any nonzero trial field $v\in L$
+we can therefore prepare a state with measurements
+\[
+                 \sigma=\rho-\delta\,v/\|v\| .
+\]
+We use that state in Eq.~\eqref{thermalmin}. Its internal
+energy is at most the highest eigenvalue $C$ of $H_0$, and
+its entropy is nonnegative. It follows that
+\[
+             A(v)-v\cdot\rho\le C-\delta\|v\|.
+\]
+We can now maximize the left side in a finite closed
+ball, since far enough away the value is below that
+at zero, and continuity guarantees a maximizer $v_*$.
+
+To see what we have achieved, we apply Eq.~\eqref{thermaltrial}
+in both directions with $w=v+h$ and find
+\[
+ h\cdot\rho(v+h)\le A(v+h)-A(v)\le h\cdot\rho(v).
+\]
+The matrix exponential is continuous, so the two bounds
+agree to first order, and the derivative of $A$ in any
+direction is the measured density paired with that
+direction. At the maximum $\rho(v_*)-\rho$ must be
+orthogonal to $L$, but it also belongs to $L$, and hence
+$\rho(v_*)=\rho$.
+
+The proof gives a practical alternative to constructing
+the entire convex set. To establish thermal representability
+it suffices to exhibit \emph{any} positive definite
+density matrix giving the data.\lean{thermal_iff_full_rank}
+The boundary argument puts its measurements in the
+relative interior, and the maximization then gives the
+required field.
+
+\topic{A thermal Kohn--Sham system}
+Consider spinless sites again. At fixed $0<N<M$ every
+finite field yields\lean{density_interior}
+\[
+               0<\rho_i<1,\qquad \sum_i\rho_i=N .
+\]
+Conversely these conditions suffice for a unique
+mean-zero field.\lean{existsUnique_potential} Indeed the
+closed polytope obtained by allowing equality in the
+site bounds is the convex hull of the occupation vectors.
+A vertex cannot have two fractional entries since we
+could transfer a small amount between them in either
+direction, and a single fractional entry is impossible
+because the sum is an integer.
+
+The polytope is independent of the interaction, so we
+can generate a density with an interacting Hamiltonian
+and fit it with a noninteracting one at the same
+temperature,\lean{thermal_of_gibbs} since we only need the
+same measurement operators on the same state space.
+This is the existence statement behind thermal
+Kohn--Sham inversion on a finite lattice. For an
+interacting Hubbard dimer calculation see
+Ref.~\citetext{thermaldimer}.
+
+If we measure the whole one-body matrix we must also
+allow fields conjugate to its off-diagonal entries, and
+the same reasoning applies to those measurements.
+For detailed treatments of the one-body matrix in the
+grand canonical and canonical ensembles see
+Refs.~\citetext{thermalrdm} and~\citetext{canonicalrdm}.
+The finite-dimensional assumption matters throughout,
+since for instance our uniform bound $C$ need no longer
+exist in an infinite basis.
+\leaf{thermalselection}{Cooling at fixed density}
+Consider two experiments on the same lattice. In the first
+we set the site potentials once and let the temperature
+fall, while in the second we measure the density after each
+temperature change and readjust the potentials to keep
+all the occupations fixed.
+
+In the first experiment we divide every Boltzmann weight
+by $\ee^{-\beta E_0}$, where $E_0$ is the ground energy, so that
+each ground state has relative weight one and all higher
+levels have weights tending to zero. If $P_0$ projects
+onto the ground space, then\lean{tendsto_gibbs_atTop}
+\[
+               G_\beta\longrightarrow
+               \frac{P_0}{\operatorname{Tr}P_0}.
+\]
+In the second experiment even the energy differences
+depend on $\beta$, and a splitting of order $T$ will leave a
+finite ratio between two probabilities, so we need another
+way to find the limit.
+
+\topic{A constrained search with entropy}
+We write $U(\Gamma)=\operatorname{Tr}(\Gamma H_0)$.
+The thermal analogue of the ensemble functional of
+Chapter~5 is
+\begin{equation}\label{thermalfunctional}
+    F_T(\rho)=\min_{\Gamma\mapsto\rho}
+                \{U(\Gamma)-TS(\Gamma)\}.
+\end{equation}
+Minimizing over the measurements as a second step gives
+\[
+           A(v)=\min_{\rho\in\mathcal B_e}
+                        [F_T(\rho)+v\cdot\rho].
+\]
+For an interior density we take a fitted field $v_\beta$
+and let $G_\beta$ be its equilibrium state. Every trial
+state in Eq.~\eqref{thermalfunctional} has the same field
+energy $v_\beta\cdot\rho$, and subtracting it in the Gibbs
+inequality proves that $G_\beta$ is the unique constrained
+minimizer.\lean{fixed_density_minimum} We can even read
+off the value $F_T(\rho)=A(v_\beta)-v_\beta\cdot\rho$.
+
+Let $X$ be any minimizer of $U$ at the prescribed density,
+so $U(X)=F_e(\rho)$. Trying $X$ in the thermal search and
+rearranging gives
+\begin{equation}\label{coolcomparison}
+ 0\le U(G_\beta)-U(X)
+    \le T[S(G_\beta)-S(X)]\le T\log D .
+\end{equation}
+The last bound follows by comparing any state with $I/D$
+in the relative entropy inequality. The middle
+inequality tells us two things. First, the energy error tends to zero.
+Second, the entropy of $G_\beta$ is at least as large as
+the entropy of \emph{every} constrained energy minimizer,
+even before we take the limit.
+
+Density matrices form a compact set, so any converging
+subsequence gives in the limit an energy
+minimizer of largest entropy, where we used continuity of
+$-y\log y$ down to zero.
+
+\topic{Two states cannot tie for largest entropy}
+Suppose $X$ and $Y$ tie. Their average $M=(X+Y)/2$ has
+the same density and energy. On the support of $M$,
+both $X$ and $Y$ are legitimate trial states and $M$ is
+positive definite, since a vector in the kernel of $M$
+must be in the kernel of both positive matrices. Expanding
+the relative entropies we find
+\[
+ S(M)-\frac{S(X)+S(Y)}2
+       =\frac{D(X\Vert M)+D(Y\Vert M)}2 .
+\]
+Unless $X=Y$ the right side is strictly positive, which
+contradicts maximality. All subsequential limits
+therefore coincide and the whole sequence converges.\lean{cooling_selection}
+
+This argument also works for general finite lists of
+observables, and for interior data the selected state is a
+ground ensemble at a supporting field, by the variational
+principle of Chapter~5.\lean{scopeCooling} We have proved
+convergence of the fitted \emph{states}, and to find the
+limit of the fitted \emph{potentials} we will solve a
+specific example.
+
+\leaf{thermalzero}{A field that disappears on cooling}
+We take two spinless particles on four sites and for the moment
+turn off all hopping and interactions, so that in the order
+$12,13,14,23,24,34$ the six energies are just $v_i+v_j$.
+At zero potential the probabilities are all $1/6$ at
+every temperature, and each site occurs in three configurations
+and has occupation $1/2$.\lean{uniform_cooling}
+
+At zero temperature the mixture of $12$ and $34$ with
+equal weights has the same occupations and energy,\lean{complementary_minimizer}
+but its entropy is $\log 2$. Cooling at fixed uniform density
+selects the state with entropy $\log 6$.
+
+Now we ask for the slightly different density
+\[
+                 \rho=\tfrac1{13}(8,8,5,5).
+\]
+We choose the field $(-a,-a,a,a)$ with $a=T\log(2)/2$.
+The energy of $12$ is $-2a$, that of $34$ is $2a$,
+and the other four energies are zero, so the Boltzmann
+weights are $2,1,1,1,1,1/2$. After normalization we
+obtain\lean{biased_cooling}
+\[
+ \begin{array}{c@{\qquad}rrrrrr}
+ \toprule
+ ij &12&13&14&23&24&34\\
+ \midrule
+ 13\,P(ij)&4&2&2&2&2&1\\
+ \bottomrule
+ \end{array}
+\]
+Adding the entries containing site 1 gives $8/13$,
+while those containing site 3 give $5/13$.
+
+The fitted field tends to zero,\lean{bias_tendsto}
+so both preparations end at the same Hamiltonian.
+However, the pair probabilities remain different all the way
+down to zero temperature. If we set the field equal to
+its limit before computing the weights, we lose the
+information in $a/T$.
+
+This construction works for any interior measurements
+when $H_0=0$.\lean{thermal_scaling} We find a field at
+temperature one and multiply it by $T$, so that the whole
+matrix $\beta K$ stays fixed. Once we switch on the
+hopping we have an energy scale that we cannot change
+by adjusting a site potential.
+
+\leaf{thermalsquare}{Returning to the square}
+We restore the hopping of Eq.~\eqref{squarematrix} and keep
+the two particles. We recall the density of $\Psi_A$ in
+Eq.~\eqref{squarewave},
+\[
+                 \rho_*=\tfrac15(1,4,4,1).
+\]
+In Chapter~6 we found a whole interval of mean-zero
+potentials for this density~\citetext{graphs}. In the
+coordinates of Eq.~\eqref{squareplane} the interval is
+\begin{equation}\label{thermalsegment}
+ v(s,r)=(s+r,-s+r,-s-r,s-r),\qquad
+ s=\tfrac34,\quad -\tfrac34\le r\le\tfrac34 .
+\end{equation}
+At any interior point of the interval the ground state
+is simple, while at either endpoint another level comes down
+to meet it. We would like to know which of these potentials we obtain by
+fitting $\rho_*$ at increasingly low temperatures.
+
+\topic{Reading two differences from four sites}
+Define
+\[
+      d_s=\rho_2-\rho_1,\qquad d_r=\rho_4-\rho_1 .
+\]
+For $\rho_*$ these numbers are $3/5$ and zero, and we will
+first calculate both for arbitrary $s$ and $r$ in the
+two-dimensional plane. The thermal occupations in this
+plane have the form\lean{formula}
+\begin{equation}\label{thermalprofile}
+ \rho=\tfrac12(1-d_s-d_r,\ 1+d_s-d_r,\
+                 1+d_s+d_r,\ 1-d_s+d_r).
+\end{equation}
+Indeed, in block $A$ of Eq.~\eqref{tripleblock} the
+basis vectors are $14,+,23$, whose occupations have
+$d_r=0$ and $d_s=-1,0,1$, respectively. The occupation
+operators are diagonal in the original configuration
+basis, and the three vectors have disjoint support,
+so the probabilities in this basis suffice. The
+roles of the differences are exchanged in block $B$.\lean{mode_charge}
+We can take all Gibbs eigenvectors within individual
+blocks even at a crossing.
+
+We put $R_z=\sqrt{1+z^2}$. After subtracting the common
+energy four, each block supplies levels $-2R_z,0,2R_z$
+with $z=s$ or $r$, and the partition function in this
+energy convention is
+\[
+              Z=2+2\cosh(2\beta R_s)+2\cosh(2\beta R_r).
+\]
+The two zero levels must both be counted. To obtain
+$d_s$ without computing the orbitals again, we differentiate
+$-T\log Z$ with respect to $s$. By the field derivative
+proved above the answer must be
+$\rho_1-\rho_2-\rho_3+\rho_4=-2d_s$. Hence\lean{hyperbolic}
+\begin{equation}\label{thermalcontrasts}
+            d_z=\frac{z}{R_z}\frac{2\sinh(2\beta R_z)}{Z},
+                  \qquad z=s,r .
+\end{equation}
+The first factor is the contrast in the lower state of
+the block, while the second is the difference of the thermal
+probabilities of its lower and upper states.
+
+\topic{Keeping both differences exact}
+At any positive temperature the second factor is strictly
+positive, so $d_r=0$ forces $r=0$ in our plane.
+At $s=3/4$ the first factor in $d_s$ equals $3/5$, while
+the second is strictly less than one, so the thermal density
+is too uniform and we must increase $s$ to compensate.
+
+As $s$ increases to infinity with $r=0$, the lower
+state of block $A$ takes all the weight and $s/R_s$
+tends to one. By continuity there is an $s_\beta>3/4$
+with $d_s=3/5$.\lean{fit_spec} This solves the problem
+in the plane. Since $\rho_*$ is interior, thermal
+uniqueness among \emph{all} mean-zero site potentials
+rules out any other solution, including fields outside
+our plane.\lean{fixed_density}
+\leaf{thermalfit}{The rate at which the potential approaches the midpoint}
+To estimate the correction, we measure all weights relative
+to the lower state of block $A$ and abbreviate $R=R_{s_\beta}$,
+$y=s_\beta/R$ and $w(b)=\ee^{-2\beta b}$. The six weights
+at $r=0$ are
+\[
+  \begin{array}{c@{\qquad}ccc}
+    \toprule
+        &\text{lower}&\text{middle}&\text{upper}\\
+    \midrule
+    A&1&w(R)&w(2R)\\
+    B&w(R-1)&w(R)&w(R+1)\\
+    \bottomrule
+  \end{array}
+\]
+Only the first and last entries of row $A$ contribute
+to the numerator of $d_s$. Multiplying $d_s=3/5$ by the
+sum of all six entries and isolating the excess contrast
+$\epsilon=y-3/5$, we get\lean{error_eq}
+\begin{equation}\label{thermalerror}
+ \epsilon=(y+\tfrac35)w(2R)
+       +\tfrac35[2w(R)+w(R-1)+w(R+1)] .
+\end{equation}
+Since $R>5/4$ and $y<1$, each weight on the right is
+at most $\ee^{-\beta/2}$. In particular\lean{error_bound}
+\[
+               0<\epsilon\le5\ee^{-\beta/2}.
+\]
+Thus $y\to3/5$, and solving $y=s/\sqrt{1+s^2}$ gives
+$s=y/\sqrt{1-y^2}$, so $s_\beta\to3/4$. The fitted
+field converges to the midpoint of the interval.\lean{field_limit}
+
+\fig{squarefit}{On the left we adjust $s$ at each
+temperature until the four occupations are exactly
+$(1,4,4,1)/5$. On the right we subtract the limiting
+value and multiply by the inverse Boltzmann factor
+for the first excitation, and the horizontal line gives
+the coefficient calculated below.}
+
+\topic{The first excitation fixes the coefficient}
+The smallest gap in the table is $2(R-1)$, which tends
+to $1/2$. We would like to replace $R$ by its limiting
+value in the exponent, but merely knowing that $R\to5/4$
+would leave open the possibility of a finite correction
+from the product $\beta(R-5/4)$.
+
+We can settle this point using the bound on $\epsilon$.
+The function $R=1/\sqrt{1-y^2}$ has bounded derivative
+near $y=3/5$, so $R-5/4=O(\ee^{-\beta/2})$ and
+$\beta(R-5/4)\to0$. Consequently\lean{first_weight}
+\[
+       \ee^{\beta/2}w(R-1)=\ee^{-2\beta(R-5/4)}\to1 .
+\]
+All the other terms in Eq.~\eqref{thermalerror} vanish
+after the same rescaling, and we obtain
+$\ee^{\beta/2}\epsilon\to3/5$.\lean{scaled_error}
+Finally $\dd s/\dd y=(1-y^2)^{-3/2}$ equals $125/64$
+at $3/5$, and multiplying the two factors gives\lean{leading}
+\begin{equation}\label{thermalfitlaw}
+       s_\beta=\frac34+\frac{75}{64}\ee^{-\beta/2}
+                      +o(\ee^{-\beta/2}).
+\end{equation}
+The gap tells us how often the system visits the
+competing state, while the derivative tells us how far we
+must move the field to undo the resulting loss of
+contrast.
+
+\leaf{thermalhidden}{A measurement that resolves the interval}
+Now we leave the fields alone, fix $s=3/4$ and choose
+$|r|<3/4$. The gap between the two lowest levels is
+\[
+                 \Delta(r)=2(5/4-R_r)>0.
+\]
+Relative to the lowest state of $A$ the lower state of
+$B$ has weight $\ee^{-\beta\Delta(r)}$, and in the numerator
+of $d_r$ this weight is multiplied by $r/R_r$. The upper
+state of $B$ enters with the opposite sign and an extra
+factor $\ee^{-4\beta R_r}$, while the denominator tends to one.
+Consequently\lean{fixed_interior}
+\begin{equation}\label{thermalhiddenlaw}
+ \rho_\beta\to\rho_*,
+ \qquad \ee^{\beta\Delta(r)}d_r\longrightarrow r/R_r .
+\end{equation}
+At $r=0$ the difference vanishes identically, while elsewhere
+in the interior it is exponentially small, but its sign
+still tells us which half of the interval we are in.
+
+\fig{squarehidden}{The difference $\rho_4-\rho_1$ at
+$s=3/4$ for three inverse temperatures. As we cool,
+an increasingly large range of fields gives a signal
+close to zero, while at $r=3/4$ the two lower levels have
+equal weights and the signal approaches $0.3$.}
+
+\worked{Two measured densities that are very close}
+Compare $r=0$ and $r=1/2$ and estimate how accurately we might need
+to measure the occupations at $\beta=100$.
+\answer The fields differ by $(1,1,-1,-1)/2$, of
+Euclidean length one.\lean{field_separation} The smaller
+of the two excitation gaps is $5/2-\sqrt5>0.2635$.
+For either field the total probability outside the
+ground state is at most $5\ee^{-0.2635\beta}$, so each
+site occupation differs from its ground value by at
+most this amount. Taking the difference of the two
+lists and summing four squared errors gives\lean{square_density_bound}
+\[
+   0<\|\rho_\beta(0)-\rho_\beta(1/2)\|
+           \le20\ee^{-0.2635\beta}.
+\]
+At $\beta=100$ even this upper bound is below
+$8\times10^{-11}$. Any Lipschitz constant for inversion
+on a set containing these two densities must be at least
+$\ee^{0.2635\beta}/20$.\lean{inverse_lower_bound}
+Thermal uniqueness by itself gives us very little
+guidance about the required numerical precision.
+
+\leaf{thermalcrossing}{Approaching the level crossing}
+At the right endpoint $r=3/4$ the gap vanishes, and the
+two lower levels have equal probabilities at every
+temperature and each probability tends to $1/2$.
+The limiting differences are $d_s=d_r=3/10$.\lean{fixed_endpoint}
+Substituting in Eq.~\eqref{thermalprofile} gives
+\[
+                \rho\to(1/5,1/2,4/5,1/2).
+\]
+Sites 1 and 3 have exactly the values we wanted, so
+measuring only those two sites would miss the transfer
+between 2 and 4.
+
+\topic{Moving the field by an amount of order $T$}
+We keep $s=3/4$ and let $r_\beta$ tend to either endpoint
+$r_0=\pm3/4$, and suppose
+\[
+                \beta(r_\beta-r_0)\longrightarrow c.
+\]
+For example, we can set $r_\beta=r_0+cT$. The ratio of the
+probabilities of the two lower states, $B$ divided by
+$A$, is
+\[
+           w_\beta=\exp[2\beta(R_{r_\beta}-R_{r_0})].
+\]
+The sign is important, since moving outwards at the right
+endpoint lowers the level of $B$ and increases this ratio.
+Multiplying the radius difference by the sum of the radii,
+we obtain
+\[
+  2\beta(R_{r_\beta}-R_{r_0})
+    =2\beta(r_\beta-r_0)
+       \frac{r_\beta+r_0}{R_{r_\beta}+R_{r_0}} .
+\]
+The first factor has a finite limit and the denominator
+stays positive, so we find\lean{crossing_weight}
+\[
+       w_\beta\to w=\exp(2c\,r_0/R_{r_0}).
+\]
+The four higher levels lose all their weight, and with
+probabilities $1/(1+w)$ and $w/(1+w)$ for the two
+remaining levels the limiting differences are\lean{crossover}
+\begin{equation}\label{thermalcrosslaw}
+       (d_s,d_r)\longrightarrow
+              \frac{1}{1+w}\left(\frac35,w\frac{r_0}{R_{r_0}}\right).
+\end{equation}
+
+\fig{squarecross}{The limiting probabilities at the right
+endpoint, where all preparations in the figure have the same
+limiting Hamiltonian. The horizontal coordinate measures
+the displacement of the second field in units of $T$.
+At $c_*$ the lower state of $A$ is three times as likely
+as the lower state of $B$.}
+
+\worked{Three to one at a degeneracy}
+At the right endpoint choose $c_*=-(5/6)\log 3$, and
+find the density that we measure in the limit.
+\answer Since $r_0/R_{r_0}=3/5$, the ratio is
+$w=\exp(6c_*/5)=1/3$, so $d_s\to9/20$ and
+$d_r\to3/20$, and substitution gives
+\[
+               \rho\to(0.20,0.65,0.80,0.35).
+\]
+Once again all the change occurs at sites 2 and 4, and
+by varying $c$ we can obtain any strictly positive
+ratio of the two populations.
+
+\topic{Reaching an endpoint while measuring the original density}
+This is possible if we approach the endpoint from inside more slowly. For $\beta\ge1$
+we choose
+\[
+            r_\beta=r_0(1-1/\sqrt\beta).
+\]
+The field displacement tends to zero, but in units of
+temperature its magnitude tends to infinity, and in fact
+\[
+   \frac54-R_{r_\beta}
+      =\frac{r_0^2(2/\sqrt\beta-1/\beta)}{5/4+R_{r_\beta}}
+      \ge \frac{9}{40\sqrt\beta}.
+\]
+The relative weight of $B$ now tends to zero, and hence the
+density tends to $\rho_*$ even though the limiting field
+lies at the endpoint.
+
+Each density on this path has a unique mean-zero thermal
+inverse, namely the field we used to produce it, while for
+interior points of the segment we can simply keep the
+field fixed, by Eq.~\eqref{thermalhiddenlaw}. We have
+therefore reached every field of Eq.~\eqref{thermalsegment}
+by inversions of densities converging to the same
+$\rho_*$.\lean{all_limits}
+
+This distinction matters in a calculation. If we insist
+on the four exact occupations at every temperature,
+Eq.~\eqref{thermalfitlaw} takes us to the midpoint, whereas a stopping
+rule that accepts any sequence of vanishing density errors
+also accepts both endpoints.
+
+\topic{Three ways of setting the same final potential}
+Imagine we kept a record of the four occupations but
+lost our notes on how we adjusted the field, so that we know
+only that $s=3/4$ and $r_\beta\to3/4$. The last three
+calculations give the following possible records in
+the cold limit.
+\[
+ \begin{array}{l@{\qquad}cccc}
+ \toprule
+ r_\beta & \rho_1 & \rho_2 & \rho_3 & \rho_4\\
+ \midrule
+ 3/4                         &0.20&0.50&0.80&0.50\\
+ 3/4-(5\log 3)T/6            &0.20&0.65&0.80&0.35\\
+ (3/4)(1-\sqrt{T})           &0.20&0.80&0.80&0.20\\
+ \bottomrule
+ \end{array}
+\]
+Here we still measure energies in units of the hopping.
+At the crossing, the two lowest modes have the same
+occupations at sites 1 and 3, while on site 2 the
+lower mode of $A$ has occupation $4/5$ and that of $B$
+has occupation $1/5$, so we can read the mixing probability
+directly from that site.
+
+\worked{Recovering a lost temperature correction}
+A fourth record gives $\rho_2\to0.35$. Suppose we had
+used $r_\beta=3/4+cT$. Determine whether we approached the crossing
+from inside or outside the interval.
+\answer Let $P$ be the limiting probability of the lower
+mode of $B$. The measured occupation gives
+\[
+             0.35=0.80(1-P)+0.20P .
+\]
+Thus $P=3/4$ and the odds $P/(1-P)$ are three to one
+in favour of $B$. By Eq.~\eqref{thermalcrosslaw},
+$\exp(6c/5)=3$, so $c=(5/6)\log 3$, and we came from
+outside. A measurement on a single site has recovered
+the sign and size of a correction that has disappeared
+from the final Hamiltonian.

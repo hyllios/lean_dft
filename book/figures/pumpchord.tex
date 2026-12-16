@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.32,.82)},x=3.63cm,y=3.63cm]
+    \draw[axis] (-.15,0)--(1.21,0) node[above] {$\operatorname{Re}$};
+    \draw[axis] (0,-.1)--(0,1.21) node[right] {$\operatorname{Im}$};
+    \draw[guide] (1,0) arc(0:90:1);
+    \draw[lower,->] (1,0)--(0,1);
+    \draw[upper,->] (0,0)--(.5,.5);
+    \foreach \a in {0,30,...,180}{\fill[odd] ({.5+.5*cos(\a)},{.5-.5*cos(\a)}) circle(1.65pt);}
+    \node[below] at (1,0) {$1$};
+    \node[left] at (0,1) {$\mathrm i$};
+    \node[above right] at (.5,.5) {$q(\pi/2)$};
+  \end{scope}
+  \begin{scope}[shift={(7.87,3.54)},x=4.75cm,y=2.84cm]
+    \draw[axis] (0,-1.05)--(0,.61) node[right] {$\gamma/(2\pi)$};
+    \draw[axis] (0,0)--(1.085,0) node[below] {$\theta$};
+    \foreach \y/\s in {-.5/{-1/2},-1/{-1},.5/{1/2}}{\draw[tick] (0,\y)--(-.015,\y) node[left] {$\s$};}
+    \draw[guide] (.5,-.5)--(.5,.5);
+    \draw[black!62,dashed] plot[domain=.5:1,samples=80] (\x,{1-atan2(1-cos(180*\x),1+cos(180*\x))/90});
+    \draw[lower] plot[domain=0:1,samples=100] (\x,{-atan2(1-cos(180*\x),1+cos(180*\x))/90});
+    \fill[odd] (.5,-.5) circle(1.7pt);
+    \node[above left] at (.5,0) {$\pi/2$};
+    \node[below] at (1,0) {$\pi$};
+  \end{scope}
+\end{plate}
+\end{document}

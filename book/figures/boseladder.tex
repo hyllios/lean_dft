@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\lab/\col in {.94/thermal/odd,7.6/squeezed/even}{
+    \begin{scope}[shift={(\x,.72)},x=.59cm,y=5.56cm]
+      \draw[axis] (-.25,0)--(9.1,0) node[above] {$m$};
+      \draw[axis] (-.25,0)--(-.25,.84) node[right] {\lab};
+      \draw[guide] (-.25,.5) node[left] {$1/2$}--(8,.5);
+      \foreach \i in {0,2,4,6,8} \node[below] at (\i,0) {$\i$};
+    \end{scope}
+  }
+  \begin{scope}[shift={(.94,.72)},x=.59cm,y=5.56cm]
+    \foreach \i in {0,...,8}{
+      \draw[lower] (\i,0)--(\i,{.5^(\i+1)});
+      \fill[odd] (\i,{.5^(\i+1)}) circle (1.7pt);
+    }
+    \node[odd] at (4,.346) {$2^{-m-1}$};
+  \end{scope}
+  \begin{scope}[shift={(7.6,.72)},x=.59cm,y=5.56cm]
+    \foreach \i/\p in {0/.707107,1/0,2/.176777,3/0,4/.066291,5/0,6/.027621,7/0,8/.012085}{
+      \draw[upper] (\i,0)--(\i,\p);
+      \fill[even] (\i,\p) circle (1.7pt);
+    }
+    \node[even] at (4.25,.34) {even $m$ only};
+    \node[even,right] at (.17,.7) {$1/\sqrt2$};
+  \end{scope}
+\end{plate}
+\end{document}

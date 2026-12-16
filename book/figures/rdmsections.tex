@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \sx/\lab in {3.76/0,10.31/{1/2}}{
+    \begin{scope}[shift={(\sx,.68)},x=2.53cm,y=4.02cm]
+      \draw[axis] (-1.02,0)--(1.13,0) node[above] {$p$};
+      \draw[axis] (-1.02,0)--(-1.02,1.15);
+      \foreach \y/\s in {.25/{1/4},.5/{1/2},.75/{3/4},1/1}{\draw[tick] (-.99,\y)--(-1.05,\y) node[left] {$\s$};}
+      \node[above] at (0,1.035) {$x=\lab$};
+      \node[below] at (0,0) {$0$};
+      \ifdim\sx pt<5pt
+        \draw[lower] plot coordinates {\rdmPureBalanced};
+        \node at (0,.61) {$F_{\rm p}=F_{\rm e}=M$};
+        \foreach \x in {-1,1}{\node[below] at (\x,0) {$\x$};}
+      \else
+        \draw[upper] plot coordinates {\rdmPureBiased};
+        \draw[lower,dashed] plot coordinates {\rdmEnsembleBiased};
+        \draw[level] plot coordinates {\rdmMullerBiased};
+        \node[odd,above] at (0,.51) {$F_{\rm e}$};
+        \node[even] at (.51,.84) {$F_{\rm p}$};
+        \node[below] at (0,.25) {$M$};
+        \foreach \x/\lab in {-.866/{-\sqrt3/2},.866/{\sqrt3/2}}{
+          \draw[guide] (\x,.624)--(\x,0) node[below] {$\lab$};}
+      \fi
+    \end{scope}
+  }
+\end{plate}
+\end{document}

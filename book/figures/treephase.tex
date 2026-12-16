@@ -1,0 +1,33 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \h/\k in {3.23/0,10.06/1}{
+    \begin{scope}[shift={(\h,2.77)}]
+      \coordinate (A) at (-1.94,-1.78);
+      \coordinate (B) at (1.94,-1.78);
+      \coordinate (C) at (1.94,1.78);
+      \coordinate (D) at (-1.94,1.78);
+      \ifnum\k=0
+        \draw[level,->,shorten >=3pt] (A)--(B) node[midway,below] {$a$};
+        \draw[level,->,shorten >=3pt] (B)--(C) node[midway,right] {$b$};
+        \draw[level,->,shorten >=3pt] (C)--(D) node[midway,above] {$c$};
+        \draw[level,->,shorten >=3pt] (D)--(A) node[midway,left] {$d$};
+        \draw[level,->,shorten >=3pt] (A)--(C) node[midway,above left] {$f$};
+      \else
+        \fill[even!5] (A)--(B)--(C)--cycle;
+        \fill[odd!5] (A)--(C)--(D)--cycle;
+        \draw[lower,->,shorten >=3pt] (A)--(B) node[midway,below,odd] {$0$};
+        \draw[lower,->,shorten >=3pt] (D)--(A) node[midway,left,odd] {$0$};
+        \draw[lower,->,shorten >=3pt] (A)--(C) node[midway,above left,odd] {$0$};
+        \draw[upper,->,shorten >=3pt] (B)--(C);
+        \draw[upper,->,shorten >=3pt] (C)--(D);
+        \node[even] at (.67,-.94) {$a+b-f$};
+        \node[even] at (-.67,.94) {$f+c+d$};
+      \fi
+      \foreach \s/\i/\pos in {A/0/below left,B/1/below right,C/2/above right,D/3/above left}
+        \fill[axisink] (\s) circle (1.75pt) node[\pos] {$\i$};
+    \end{scope}
+  }
+  \draw[axis] (5.99,2.77)--(7.32,2.77);
+\end{plate}
+\end{document}

@@ -1,0 +1,19 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\v/\w in {1.13/2/1,8.64/1/2}{
+    \begin{scope}[shift={(\x,2.52)},x=.98cm,y=.98cm]
+      \draw[axis] (-1.07,0)--(4.09,0) node[above left] {$\operatorname{Re}$};
+      \draw[axis] (0,-2.14)--(0,2.31) node[right] {$\operatorname{Im}$};
+      \draw[lower] (\v,0) circle(\w);
+      \draw[upper,->] (\v,0)--++(45:\w);
+      \foreach \a in {0,45,...,315}{
+        \fill[odd] (\v,0) ++(\a:\w) circle(1.7pt);}
+      \fill[axisink] (0,0) circle(1.4pt) node[below left] {$0$};
+      \node[below] at (\v,0) {$v$};
+      \node[even] at (\v+.35*\w,.36*\w+.31) {$w$};
+      \node at (1.65,-2.28) {$v=\v,\quad w=\w$};
+    \end{scope}
+  }
+\end{plate}
+\end{document}

@@ -1,0 +1,27 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.94,.76)},x=12.4cm,y=7.65cm]
+    \draw[axis] (0,0)--(.44,0) node[above] {$h$};
+    \draw[axis] (0,0)--(0,.596) node[right] {$M_L$};
+    \draw[guide] (0,.5) node[left] {$1/2$}--(.4,.5);
+    \draw[lower] plot coordinates \flatLarge;
+    \draw[upper] plot coordinates \flatMid;
+    \draw[level] plot coordinates \flatSmall;
+    \node[odd] at (.124,.39) {$64$};
+    \node[even] at (.221,.337) {$16$};
+    \node at (.3,.214) {$4$};
+    \foreach \x in {0,0.2,0.4} \draw[tick] (\x,0)--(\x,-.01) node[below] {$\x$};
+  \end{scope}
+  \begin{scope}[shift={(7.62,.76)},x=.624cm,y=7.65cm]
+    \draw[axis] (0,0)--(8.75,0) node[above] {$c$};
+    \draw[axis] (0,0)--(0,.596) node[right] {limiting amplitude};
+    \draw[guide] (0,.5) node[left] {$1/2$}--(8,.5);
+    \draw[lower] plot coordinates \fieldWindow;
+    \draw[guide] (1,0)--(1,.156518);
+    \fill[even] (1,.156518) circle (1.7pt);
+    \node[even,anchor=west] at (1.3,.15) {$0.157$};
+    \foreach \x in {0,1,4,8} \draw[tick] (\x,0)--(\x,-.01) node[below] {$\x$};
+  \end{scope}
+\end{plate}
+\end{document}

@@ -1,0 +1,16 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(.99,2.72)},x=11.46cm,y=2.13cm]
+ \draw[axis] (0,0)--(1.05,0) node[above] {$x$};
+ \draw[axis] (0,-1.07)--(0,1.21);
+ \draw[lower] plot coordinates {\meshSample};
+ \draw[upper] plot coordinates {\meshPolynomial};
+ \draw[odd] plot[only marks,mark=*,mark size=2pt] coordinates {\meshNodes};
+ \node[left] at (0,0) {$0$};\node[below] at (1,0) {$1$};
+ \draw[even,<-] (.806,.392)--(.843,-.478) node[right] {interpolant};
+ \draw[odd,<-] (.38,-.394)--(.26,-.77) node[left] {samples};
+\end{scope}
+\end{plate}
+\end{document}

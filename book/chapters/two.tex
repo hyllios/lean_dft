@@ -1,0 +1,852 @@
+\parttitle{2}{Many particles on a graph}{Many particles on a graph}
+We now put a second electron on the three-site chain of
+Chapter~1, and take first both spins up. Since the Pauli
+principle allows at most one electron in each of the three site
+orbitals, we can specify the positions of both electrons by
+giving the position of the \emph{empty} site.
+
+We number the sites from left to right and write the occupied
+sites in increasing order. This gives three configurations,
+\[
+ \begin{array}{c|ccc}
+          &\ket{12}&\ket{13}&\ket{23}\\ \hline
+ \text{occupation numbers}&110&101&011\\
+ \text{empty site}&3&2&1
+ \end{array}
+\]
+The two digits in $\ket{12}$ tell us which sites are occupied,
+but they do not assign an electron to each site. In fact,
+interchanging the two electrons leaves us with the same
+configuration.
+
+\topic{What a density measures}
+For a normalized state
+\[
+ \ket{\Psi}=a\ket{12}+b\ket{13}+c\ket{23}
+\]
+we find an electron on site 1 in the first two configurations,
+with probability $|a|^2+|b|^2$. The three occupations are
+\begin{equation}\label{threeocc}
+ n_1=1-|c|^2,\qquad n_2=1-|b|^2,\qquad n_3=1-|a|^2.
+\end{equation}
+For instance, a density $(3/4,1/2,3/4)$ tells us that the middle
+site is empty in half of the measurements, while in the other
+half we find the second electron equally often on the left and
+on the right. In this example we can recover \emph{all} the
+configuration probabilities from the density. However, we have
+learned nothing about the relative phases of $a,b,c$.
+
+We now check whether this simple relation between the
+probabilities and the density survives if we add a fourth site.
+
+\leaf{configurations}{One graph for the sites and another for the states}
+The four-site chain has six two-particle configurations. We
+draw a line between two configurations whenever a single electron
+can take us from one to the other by hopping to a neighbouring
+empty site. For example, from $13$ we can move the electron on
+site 1 to site 2, or the electron on site 3 to either site 2 or
+site 4, and arrive at $23$, $12$ or $14$.
+
+\fig{pairs}{Two electrons on an open chain. The blue bonds on the right
+give the three possible moves from $13$. The path $13,14,24,23,13$
+is closed, and each electron returns to its starting point.}
+
+A site potential $v_i$ now contributes to several diagonal
+elements of the Hamiltonian. For instance, raising $v_1$ by
+one unit raises the energies of $12$, $13$ and $14$ by one unit
+each, so we cannot adjust those three diagonal elements
+independently.
+
+\worked{Recovering the probabilities}
+Suppose every site has occupation $1/2$. Determine how often we
+find both particles on the left half of the chain.
+\answer In $(\ket{12}+\ket{34})/\sqrt2$ this happens half of the
+time, and in $(\ket{13}+\ket{24})/\sqrt2$ it never happens. Both
+states give the specified density. In fact, if $P_{12}$ is the
+probability in question, $0\leq P_{12}\leq n_1=1/2$. We obtain the
+whole interval by superposing these two normalized states with
+amplitudes $\cos\theta$ and $\sin\theta$. Since their sets of
+configurations are disjoint, $P_{12}=\cos^2\theta/2$.
+
+\leaf{determinants}{The sign of a hopping matrix element}
+We have drawn the bonds in Fig.~\ref{pairs}, but to write down a
+Hamiltonian we still need their matrix elements. We will derive
+them twice, starting with the wavefunction familiar from
+elementary quantum mechanics.
+
+Let $u_i(x)$ be an orthonormal set of one-electron orbitals,
+where the variable $x$ includes spin when necessary. We call each
+one-electron state a \emph{mode}. For $i<j$ the wavefunction
+of the configuration $ij$ is the Slater determinant~\citetext{slater}
+\begin{equation}\label{pairdet}
+ \Psi_{ij}(x_1,x_2)=
+ \frac{u_i(x_1)u_j(x_2)-u_j(x_1)u_i(x_2)}{\sqrt2}.
+\end{equation}
+The two products have norm one and are orthogonal, which explains
+the denominator. Exchanging the coordinates changes the sign, and
+so does exchanging the two orbitals. We use this second
+observation every time we put the orbitals back into increasing
+order.
+
+\topic{Two ways of reaching the same pair}
+Suppose $h$ can move an electron from 3 to 2 with matrix element
+$-t$. In $h(1)+h(2)$ one term moves $u_3$ in the first product
+of $\Psi_{13}$ and the other moves it in the second product.
+Together they give $-t\Psi_{12}$, since the orbital $u_1$ stays
+in first place.
+
+Now connect sites 3 and 1, again with matrix element $-t$, and
+consider the hop from 3 to 1 in $\Psi_{23}$. The resulting
+term is
+\[
+ -\frac{t}{\sqrt2}\big[u_2(x_1)u_1(x_2)-u_1(x_1)u_2(x_2)\big]
+ =+t\Psi_{12}.
+\]
+The two initial configurations are different, but the final
+configuration is the same. Their contributions to its amplitude
+can therefore cancel even though both one-electron hoppings
+equal $-t$.
+
+\leaf{fockspace}{The number of coefficients}
+With $M$ modes and $N$ fermions we choose $N$ distinct modes,
+which gives $\binom MN$ choices. Each choice gives a determinant
+with $N!$ mutually orthogonal terms and normalization factor
+$1/\sqrt{N!}$, so we can do the calculation with one coefficient
+per determinant. Let $s$ be the set of occupied modes. Then
+\[
+ \ket{\Psi}=\sum_{|s|=N} A_s\ket{s},\qquad
+ \sum_{|s|=N}|A_s|^2=1,\qquad n_i=\sum_{s\ni i}|A_s|^2 .
+\]
+Each configuration occurs in exactly $N$ of the last sums.\lean{sum_occF}
+Consequently $\sum_i n_i=N$. We obtain the charge on a site
+by summing over its spin modes. Note that we measure the density
+here in particles per site, and that we multiply by $-e$ to
+obtain the electric charge of the electrons.
+
+For ten spinless fermions on twenty sites we need $184\,756$
+coefficients, while the density has twenty entries, one of which
+we can calculate from the other nineteen. We can now appreciate
+why one would like to formulate the problem in terms of the
+density alone.
+
+\topic{Adding and removing an electron}
+Suppose we want to describe the removal of one electron. Our
+initial and final states then belong to spaces of different
+dimensions, and it is convenient to collect all the spaces in a
+direct sum, the fermionic Fock space~\citetext{fock},
+\[
+ \mathcal F=\mathcal H_0\oplus\mathcal H_1\oplus\cdots
+       \oplus\mathcal H_M,\qquad
+ \dim\mathcal F=\sum_{N=0}^M\binom MN=2^M .
+\]
+We have two choices per mode, empty or occupied.\lean{finrank_fock}
+The sector $\mathcal H_0$ contains the normalized vacuum
+$\ket{\varnothing}$, and it is important to distinguish this
+vector from the zero vector. Removing the only electron from
+$\ket{1}$ gives the vacuum, while trying to remove another
+electron gives zero.
+
+\leaf{operators}{Creation and annihilation}
+We denote the creation of a fermion in mode $i$ by $c_i^\dagger$
+and insert $i$ at the front of the list of occupied modes. To put
+the list back in order we must pass all the occupied modes with
+index less than $i$, whose number we denote by $p_i(s)$. Every
+interchange contributes a factor $-1$ to the determinant.\lean{cre_mulVec_single}
+Thus
+\[
+ c_i^\dagger\ket{s}=
+ \begin{cases}(-1)^{p_i(s)}\ket{s\cup\{i\}},&i\notin s,\\
+ 0,&i\in s.\end{cases}
+\]
+The adjoint removes a fermion with the same sign, since
+removing $i$ leaves the number of smaller indices unchanged.\lean{ann_mulVec_single}
+We obtain
+\[
+ c_i\ket{s}=
+ \begin{cases}(-1)^{p_i(s)}\ket{s\setminus\{i\}},&i\in s,\\
+ 0,&i\notin s.\end{cases}
+\]
+For example $c_3\ket{23}=-\ket{2}$, so
+$c_1^\dagger c_3\ket{23}=-\ket{12}$. Multiplying by $-t$
+reproduces the matrix element $+t$ on page~\pageref{sec:determinants}.
+
+\topic{Writing a determinant as a product}
+With $i_1<\cdots<i_N$ we have
+\begin{equation}\label{orderedcre}
+ \ket{i_1\ldots i_N}=
+ c_{i_1}^\dagger\cdots c_{i_N}^\dagger\ket{\varnothing}.
+\end{equation}
+Read this equation from right to left. We first create the
+fermion with the largest index, and each new index then belongs
+at the front of the list, so all signs are positive. Permuting
+the operators gives the sign of the permutation, and repeating an
+index gives zero. These are precisely the coefficients obtained
+by expanding the determinant of the occupied site orbitals.\lean{slaterVec_apply}
+
+\leaf{car}{Checking the operator algebra}
+Let us create particles in two distinct empty modes $i<j$.
+If we fill $i$ first, $p_j$ increases by one, while if we fill
+$j$ first, $p_i$ stays the same. The two orders therefore give
+opposite signs. If a target is already occupied both products
+vanish. This proves the first of the relations\lean{cre_mul_cre_add}
+\[
+ c_i^\dagger c_j^\dagger+c_j^\dagger c_i^\dagger=0,\qquad
+ c_i c_j+c_j c_i=0 .
+\]
+The second follows by taking adjoints. The same counting works
+for a creation and an annihilation in distinct modes. In the
+same mode one order returns the initial state and the other
+gives zero, and which order succeeds depends on the occupation.
+We obtain the mixed anticommutator\lean{ann_mul_cre_add}
+\[
+ c_i c_j^\dagger+c_j^\dagger c_i=\delta_{ij}\,\hat 1 .
+\]
+In particular $\hat n_i=c_i^\dagger c_i$ tests whether mode $i$
+is occupied, while $c_i c_i^\dagger=1-\hat n_i$ tests whether
+it is empty.
+
+\topic{From one electron to many}
+Let $h_{ij}=\bra{i}h\ket{j}$, so that the operator $h$ replaces
+$u_j$ by $\sum_i h_{ij}u_i$. Applying it to each electron in turn
+replaces each occupied orbital once in the determinant, and taking
+out $j$ and inserting $i$ gives exactly the signs derived above.
+Thus, on $\mathcal H_N$,\lean{oneBody_apply_conf}
+\begin{equation}\label{onebodypair}
+ \sum_{\alpha=1}^N h(\alpha)
+ \quad\longleftrightarrow\quad
+ \sum_{ij}h_{ij}c_i^\dagger c_j .
+\end{equation}
+We call the left description first quantization and the right
+one second quantization. We can add an interaction $W(s)$
+diagonal in the configurations on both sides, and each diagonal
+element then increases by the same prescribed $W(s)$ in the
+two descriptions.\lean{fockHam_apply_conf}
+\leaf{hardcore}{Two kinds of particles on an open chain}
+Suppose our particles are bosons, with a repulsion so strong
+that we exclude double occupation of a site. We call them
+\emph{hard-core bosons}. They have the same configurations as
+spinless fermions, and their creation and annihilation operators
+$b_i^\dagger,b_i$ obey the rules on page~\pageref{sec:operators}
+with every allowed matrix element equal to $+1$. Operators on
+different sites commute, while on the same site we have
+\[
+ b_i^2=(b_i^\dagger)^2=0,\qquad
+ b_i b_i^\dagger+b_i^\dagger b_i=1 .
+\]
+In the common configuration basis $b_i^\dagger b_i$ and
+$c_i^\dagger c_i$ are identical matrices.\lean{number}
+
+Consider an allowed hop $j\to i$ with $i\ne j$. After removing
+$j$ we have the intermediate configuration $r=s\setminus\{j\}$.
+The fermion sign is then $(-1)^{p_j(r)+p_i(r)}$.\lean{sign}
+Occupied sites below both indices occur twice in this exponent,
+while those above both indices never occur. Thus
+\begin{equation}\label{between}
+ c_i^\dagger c_j\ket{s}=
+ (-1)^{\#\{\text{occupied sites strictly between }i\text{ and }j\}}
+ b_i^\dagger b_j\ket{s}.
+\end{equation}
+For neighbouring sites in the ordering the exponent is zero.\lean{adjacent}
+
+\topic{A consequence of ordering the sites}
+On an open chain with nearest-neighbour hopping every bond
+joins consecutive sites. We can choose different hopping
+amplitudes on the bonds, add any site potentials and include
+any interaction diagonal in the configurations, and the two
+Hamiltonian matrices still coincide.\lean{chain_eq}
+This is the simplest application of the Jordan--Wigner
+transformation~\citetext{jordan}. In one dimension particles
+that cannot pass through one another keep their order, and
+Girardeau used the same observation for impenetrable particles
+moving on a continuous line~\citetext{girardeau}.
+
+\worked{The Jordan--Wigner string}
+Write $c_j$ in terms of the boson operators.
+\answer The operator $1-2\hat n_k$ gives $+1$ at an empty site
+and $-1$ at an occupied site. Thus
+\[
+ c_j=\left[\prod_{k<j}(1-2\hat n_k)\right]b_j .
+\]
+The product gives exactly the sign $(-1)^{p_j(s)}$, and it is
+this product that we call the string.
+
+\leaf{openpair}{The density functional on the chain}
+Let us return to the three sites of the first page. With zero
+potential and hopping $-t$ on both bonds, $t>0$, we obtain
+in the basis $12,13,23$
+\[
+ H=-t\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},
+ \qquad
+ A_0=\frac12\begin{pmatrix}1\\\sqrt2\\1\end{pmatrix},
+ \qquad E_0=-\sqrt2\,t .
+\]
+Indeed the two end equations give $Ea=Ec=-tb$, and substitution
+into the middle equation gives $E^2=2t^2$ for $E\ne0$.
+The remaining state has $b=0$, $a=-c$ and energy zero.
+Equation~\eqref{threeocc} now gives the density
+$(3/4,1/2,3/4)$ for either kind of particle.
+
+\topic{Prescribing the density}
+Let $T$ denote the hopping matrix and $W$ the interaction.
+For a given density $n$ we minimize the internal energy over
+all normalized states that give this density, which is the
+constrained search of Levy~\citetext{levy}. In our notation
+\begin{equation}\label{chainsearch}
+ F(n)=\min_A\left\{ A^\dagger(T+W)A\ \bigg|\
+ \sum_s|A_s|^2=1,\quad \sum_{s\ni i}|A_s|^2=n_i\ \text{for all }i
+ \right\}.
+\end{equation}
+We keep $N$ fixed in the sums. The admissible coefficients
+are identical for spinless fermions and hard-core bosons, and
+we have also proved that each admissible vector has the same
+energy in both problems. Hence the two functionals agree at
+\emph{every} admissible density on the open chain. Allowing
+mixtures gives the same conclusion for the two ensemble
+functionals, since we can use the same probabilities and the
+same vectors in the two searches.
+
+This argument says more than equality of the two minima at
+zero potential. It also suggests a test, namely to measure
+something other than the density in order to tell which
+particles we have.
+
+\leaf{endpoints}{A measurement involving the ends of the chain}
+Consider a device that collects a particle from the two ends
+of our three-site chain with equal amplitudes and equal phases.
+The annihilation operator of this combination is
+$d=(c_1+c_3)/\sqrt2$ for fermions, and for bosons we replace $c$
+by $b$. The intensity is proportional to
+\[
+ \av{d^\dagger d}=\frac{n_1+n_3}{2}
+                    +\operatorname{Re}\av{c_1^\dagger c_3}
+\]
+and to the corresponding expression for bosons. Only one
+configuration contributes to the last expectation value, the one
+in which site 3 is occupied and site 1 is empty. The remaining
+particle on site 2 lies between them. Consequently
+\[
+ c_1^\dagger c_3\ket{23}=-\ket{12},\qquad
+ b_1^\dagger b_3\ket{23}=+\ket{12}.
+\]
+The two configurations have amplitudes $1/2$ in $A_0$, and we get
+\begin{equation}\label{endcorrelation}
+ \av{c_1^\dagger c_3}=-\tfrac14,\qquad
+ \av{b_1^\dagger b_3}=+\tfrac14 .
+\end{equation}
+The intensities in the same units are therefore $1/2$ and $1$.
+This distinction also enters the momentum distribution, which
+involves pairs at all separations~\citetext{rigol}.
+
+\worked{An experiment with the hopping}
+Suppose we add a weak bond between the ends with real hopping
+$-\lambda$. Calculate the change of the ground energy to first
+order in $\lambda$.
+\answer The ground state at $\lambda=0$ is nondegenerate, so its
+energy derivative is the expectation value of the derivative
+of the Hamiltonian~\citetext{forces}. Both directions contribute,
+and the slope is $-2\operatorname{Re}\av{c_1^\dagger c_3}=+1/2$
+for fermions and $-1/2$ for bosons. Turning on this bond raises
+one energy and lowers the other. We can follow the change all
+the way to $\lambda=t$ by diagonalizing two small matrices.
+
+\leaf{pairtriangle}{Closing the three-site chain}
+For the last bond of the triangle we have just calculated
+the matrix element, and the two Hamiltonians at $\lambda=t$ are
+\begin{equation}\label{pairmatrices}
+ H_{\rm F}=t\begin{pmatrix}0&-1&1\\-1&0&-1\\1&-1&0\end{pmatrix},
+ \qquad
+ H_{\rm B}=t\begin{pmatrix}0&-1&-1\\-1&0&-1\\-1&-1&0\end{pmatrix}.
+\end{equation}
+The subscripts F and B designate spinless fermions and hard-core
+bosons. The plus signs in the corners of $H_{\rm F}$ follow
+from the ordinary one-electron hopping $-t$.\lean{H0F_triangle}
+Multiplying $\ket{13}$ by $-1$ makes all three off-diagonal
+pairs positive in $H_{\rm F}$, and we recognize the frustrated
+triangle of Chapter~1.
+
+A matrix with zeros on the diagonal and ones everywhere else
+sends $(1,1,1)$ to twice itself, and every vector whose entries
+sum to zero to its negative. Thus
+\[
+ \begin{array}{c|c|c}
+   &\text{energies}&\text{ground-state multiplicity}\\ \hline
+ \text{fermions}&-t,-t,2t&2\\
+ \text{hard-core bosons}&-2t,t,t&1
+ \end{array}
+\]
+For the free fermions we can check the answer by filling two
+distinct one-electron orbitals with energies drawn from
+$-2t,t,t$. Either choice for the second orbital gives $-t$.
+
+\topic{A change of basis cannot remove the sign}
+Multiply each configuration by a phase $\ee^{\ii\theta_s}$.
+Then $H_{rs}$ acquires a factor
+$\ee^{\ii(\theta_s-\theta_r)}$, and in the product of matrix
+elements around a closed path all phases cancel. Since the
+products around our triangle are $+t^3$ and $-t^3$, no choice of
+the three phases can make the matrices coincide.
+
+\leaf{pinnedpair}{A potential we cannot recover from the density}
+We can now understand a counterexample of Penz and van
+Leeuwen~\citetext{graphs}. Take the fermion triangle and lower
+the potential of site 2 by $w>0$. Configurations $12$ and $23$
+each gain $w$ in binding energy, while configuration $13$ is
+unaffected.\lean{occ3_eq_occF} Thus, in the original basis,
+\[
+ H(w)=H_{\rm F}-w\,\operatorname{diag}(1,0,1).
+\]
+For a normalized state with amplitudes $(a,b,c)$ we can collect
+the three hopping terms into a single square,
+\begin{equation}\label{pinnedtriangle}
+ \av{H(w)}+t+w=t|a-b+c|^2+w|b|^2 .
+\end{equation}
+The lowest possible energy is $-t-w$, and to attain it we need
+$b=0$ and $a=-c$. Both conditions hold for precisely one
+normalized state up to a phase,
+\[
+ \ket{\Psi_0}=\frac{\ket{12}-\ket{23}}{\sqrt2},\qquad
+ n=(1/2,1,1/2).
+\]
+At $w=t$ and $w=2t$ the potentials differ on just one site,
+but they have the same nondegenerate ground state.\lean{hk_fails_triangle_nondeg}
+In fact we can make the well arbitrarily deep without moving
+any charge.
+
+\topic{The position of the node}
+All three site occupations are positive, and the zero occurs in
+the amplitude of $\ket{13}$, where the hops from $12$ and $23$
+into $13$ cancel. The electron number on site 2 is therefore
+exactly one in every measurement. On the two configurations
+with nonzero weight, changing $w$ simply adds a constant to
+the energy. This is how a potential that varies in space can
+act as a constant on a many-electron ground state.
+
+Compare Eq.~\eqref{pinnedtriangle} with
+Eq.~\eqref{triangleform}. The missing configuration is the
+one in which the hole occupies site 2.
+
+\leaf{holesearch}{The exact density functional of the triangle}
+We can solve the constrained search on the triangle by drawing
+three arrows. Set $w=0$ and fix a density with $0\leq n_i\leq1$
+and $\sum_i n_i=2$. By Eq.~\eqref{threeocc} the lengths of
+$a,-b,c$ are the three numbers $r_i=\sqrt{1-n_i}$ in reverse
+order. We are free to choose the directions of these arrows in
+the complex plane, and by Eq.~\eqref{pinnedtriangle} the quantity
+to minimize is the length of their sum.
+
+Write $R=r_1+r_2+r_3$ and $m=\max_i r_i$. If $m\leq R-m$,
+the arrows can form a closed triangle. If $m>R-m$, the best
+we can do is to point both shorter arrows in the direction
+opposite to the longest. Thus the exact pure-state functional
+for complex amplitudes is
+\begin{equation}\label{trianglefunctional}
+ F_{\rm F}(n)=t\left(\big[\max(0,2m-R)\big]^2-1\right).
+\end{equation}
+For hard-core bosons Eq.~\eqref{pairmatrices} gives the energy
+$t(1-|a+b+c|^2)$, and we now want the \emph{largest} possible
+sum. Pointing all three arrows in the same direction gives
+$F_{\rm B}(n)=t(1-R^2)$.
+
+\topic{A flat part of the fermion functional}
+The three lengths enclose a triangle, possibly of zero area,
+when $2m\leq R$. To express this condition in the density,
+we multiply the four factors in Heron's formula for the area,
+\begin{align*}
+ R(R-2r_1)(R-2r_2)(R-2r_3)
+ &=\left(\sum_i r_i^2\right)^2-2\sum_i r_i^4\\
+ &=1-2\sum_i(1-n_i)^2 .
+\end{align*}
+If one length exceeds the sum of the others, exactly one
+factor is negative and the product is negative, while otherwise
+all four factors are nonnegative. Substituting
+$1-n_i=1/3-(n_i-2/3)$ and using $\sum_i(n_i-2/3)=0$ gives
+the condition $\sum_i(n_i-2/3)^2\leq1/6$. In the plane of
+densities this is a disk centred at $\bar n=(2/3,2/3,2/3)$.
+The energy is $-t$ everywhere on the disk, and its boundary
+passes through the density $(1/2,1,1/2)$ we just found.
+
+\leaf{realpair}{Real and complex wavefunctions}
+The Hamiltonian is real, so we can choose a real basis of
+ground states. However, this does not mean that we can choose a
+real ground state with a specified density. Take $\bar n$, for
+which each amplitude must have modulus $1/\sqrt3$. Three real
+numbers of this modulus can never sum to zero, but three complex
+numbers can. Put $\omega=\ee^{2\pi\ii/3}$ and take
+$(a,b,c)=(1,-\omega,\omega^2)/\sqrt3$.
+
+\fig{holes}{At the uniform density the arrows close to form an
+equilateral triangle. On the right each vertex represents a
+configuration. Real pure ground states at zero potential give
+the blue circle, while complex ones fill the disk.}
+
+For real amplitudes the arrows lie on a line, and closure
+requires $m=R-m$, precisely the circumference. An equal mixture
+of the three real ground states at the marked midpoints gives
+$\bar n$, since each midpoint is a permutation of $(1,1/2,1/2)$.
+Mixtures of pairs of points on the circle fill the entire disk.
+To see this, draw a diameter through the desired density. The
+two endpoints give the densities to mix, and their relative
+distances from the desired point fix the weights.
+
+No other site potential gives $\bar n$ as a real pure
+ground-state density either. A real vector at $\bar n$ has higher
+kinetic energy than our mixture, and adding a potential shifts
+both energies by the same $\sum_i v_i\bar n_i$, so the vector
+can never minimize the energy. The argument works throughout
+the open disk~\citetext{graphs},~\citetext{geometry}.
+The linked theorem states this result in a neighbourhood of
+$\bar n$ for real states.\lean{triangle_open}
+
+\leaf{ringboundary}{The bond across the cut}
+Let us order the sites of a ring as $1,\ldots,L$, with $L\geq3$,
+and cut the bond joining $L$ to 1. Along the resulting chain
+the two Hamiltonians agree. We now restore the bond by adding
+\[
+ z c_1^\dagger c_L+\bar z c_L^\dagger c_1
+ \quad\text{or}\quad
+ w b_1^\dagger b_L+\bar w b_L^\dagger b_1 .
+\]
+Here $z$ and $w$ include the hopping magnitude and its sign.
+We allow a phase on the bond and keep all other terms fixed.
+
+Suppose the hop $L\to1$ is allowed, so that site $L$ is occupied
+and site 1 is empty. The other $N-1$ particles must then all be
+between 1 and $L$, and Equation~\eqref{between} gives the sign
+$(-1)^{N-1}$.\lean{closing}
+The reverse hop has the same sign. Denoting restriction to the
+$N$-particle sector by a superscript, we find\lean{twist}
+\begin{equation}\label{twisted}
+ H_{\rm F}^{(N)}(z)=H_{\rm B}^{(N)}\big((-1)^{N-1}z\big),
+ \qquad 1\leq N\leq L .
+\end{equation}
+
+\topic{Exchange and magnetic flux}
+Take all internal hopping elements equal to $-t$ and put
+$z=-t\ee^{\ii\Phi}$. By rephasing the site orbitals we can
+spread $\Phi$ equally over all the bonds as in Chapter~1.
+For odd $N$ the bosons require the same flux, while for even $N$
+they require $\Phi+\pi$ modulo $2\pi$. This extra half flux
+quantum comes from taking one particle past the other $N-1$
+particles in our ordered list, and no magnetic field was needed
+to produce the exchange sign.
+
+The dependence of the boundary condition on parity also occurs
+when one solves a periodic spin chain by transforming the spins
+to fermions~\citetext{lsm}. We will need to keep track of the
+sector whenever we compare systems with different particle numbers.
+
+\leaf{matchboundary}{Uniqueness of the compensating phase}
+For $0<N<L$ we can occupy site $L$, leave site 1 empty and
+choose $N-1$ of the other $L-2$ sites. Call this configuration
+$s$, and let $r$ be the configuration after the hop $L\to1$. In
+row $r$ and column $s$ only the forward closing hop contributes.
+Consequently
+\[
+ \bra{r}H_{\rm F}\ket{s}=(-1)^{N-1}z,\qquad
+ \bra{r}H_{\rm B}\ket{s}=w .
+\]
+This one entry fixes $w$, and together with Eq.~\eqref{twisted}
+we have proved both implications\lean{matching}
+\begin{equation}\label{onlytwist}
+ H_{\rm F}^{(N)}(z)=H_{\rm B}^{(N)}(w)
+ \quad\Longleftrightarrow\quad w=(-1)^{N-1}z,\qquad 0<N<L .
+\end{equation}
+For $z\ne0$ this fixes the phase modulo $2\pi$. At $N=0$ there
+is no particle to move, and at $N=L$ there is no vacant site, so
+both blocks are independent of the closing coefficient.\lean{insensitive}
+
+\worked{One ring for two sectors}
+Decide whether one boson Hamiltonian can reproduce both the one-
+and two-fermion matrices when $z\ne0$.
+\answer We would need $w=z$ and $w=-z$ simultaneously.\lean{incompatible}
+For instance, on four sites the matrix element from $4$ to $1$
+fixes $w=z$, while the element from $24$ to $12$ fixes $w=-z$.
+
+\topic{What we have determined}
+We compared matrices in the specified configuration basis with
+the same interior bonds and diagonal terms. A measurement of
+the spectrum gives less information. For example, take real
+interior hoppings and replace $\Phi$ by $-\Phi$. The new matrix
+is the complex conjugate of the original one, and conjugating
+every eigenvector shows that all energies are unchanged. We could
+also have put the phase on a different bond by changing the
+phases of the site orbitals.
+\leaf{squareflux}{Two particles on a four-site ring}
+We can calculate the effect of this extra phase without
+diagonalizing a six-dimensional matrix. Take a uniform ring
+with no diagonal interaction and set $q=\Phi/4$. For
+$-\pi\leq\Phi\leq\pi$ the one-electron energies of
+Eq.~\eqref{ringdisp} are
+\[
+ -2t\cos q,\quad -2t\sin q,\quad 2t\cos q,\quad 2t\sin q .
+\]
+We fill the two lowest levels. The first is always among
+them, and the other has energy $-2t|\sin q|$. To obtain the
+boson result we evaluate the fermion energy at $\Phi+\pi$,
+using its $2\pi$ periodicity. We find
+\begin{align}
+ E_{\rm F}(\Phi)&=-2t\big(\cos q+|\sin q|\big),\label{twoF}\\
+ E_{\rm B}(\Phi)&=-2\sqrt2\,t\cos q .\label{twoB}
+\end{align}
+
+\fig{twist}{Two particles on the same square. At zero flux the
+fermion ground energy has a cusp, while for hard-core bosons the
+cusp occurs at the ends of the interval. The two ends are
+identified to complete one period.}
+
+At zero flux the bosons have the lower energy, while at
+$\Phi=\pi$ the order is reversed~\citetext{nie}. In both cases we
+can choose ground states with $n_i=1/2$ on every site, since each
+filled plane wave contributes $1/4$ and the transformation
+preserves occupations. At a degeneracy, however, a superposition
+of ground states can break this uniformity.
+
+\leaf{starloop}{Exchanging two particles on a tree}
+Consider the star of Chapter~1, where each arm ends after one
+bond. A single particle cannot go around a loop on this graph.
+To see what two particles can do, we put a red counter on
+site 2 and a blue one on site 3, and use the colours only to
+follow their paths.
+
+\fig{swap}{An exchange on a star. Each arrow represents one hop,
+and the sign beside it multiplies the one-particle matrix element
+$-t$ for fermions. For hard-core bosons all six signs are
+positive.}
+
+Move red from 2 through 1 to 4, then blue from 3 through 1 to 2,
+and finally red from 4 through 1 to 3. We are back at
+configuration $23$ with the two particles exchanged. The third
+arm made this possible~\citetext{graphstats}.
+
+\worked{The spectrum of the star}
+Use Fig.~\ref{swap} to calculate the ground energy for each
+kind of particle. Take all site potentials and diagonal
+interactions equal to zero.
+\answer The six configurations exhaust the possibilities, and
+each has two neighbours. For bosons we have a six-site ring with
+hopping $-t$ and lowest energy $-2t$. For fermions three of the
+six signs are negative. By successively choosing the phase of
+the next basis vector we can arrange for the first five hoppings
+to be $-t$, and the last is then $+t$. This amounts to $\Phi=\pi$
+on the configuration ring, and Eq.~\eqref{ringdisp} gives
+$-2t\cos(\pi/6)=-\sqrt3\,t$. Note that the flux here describes
+exchange in configuration space, since each physical bond was
+traversed once in each direction.
+
+\leaf{spinpairs}{Two electrons with spin}
+We now restore the spin of the electron. On two sites we have
+four modes, which we order once and for all as
+\[
+ 1=L\uparrow,\qquad 2=L\downarrow,\qquad
+ 3=R\uparrow,\qquad 4=R\downarrow .
+\]
+The two-electron sector has six configurations, just as on the
+four-site chain. However, two electrons can now occupy the same
+site if their spins are opposite. We call such a configuration a
+double occupation. In the Hubbard model it costs an energy
+$U$~\citetext{hubbard}, and we take $U\geq0$.
+
+As in Chapter~1, the site potentials are $v/2$ and $-v/2$.
+We write $\hat n_L=\hat n_1+\hat n_2$,
+$\hat n_R=\hat n_3+\hat n_4$ and
+$\opD=(\hat n_L-\hat n_R)/2$, so that the potential energy is
+$v\opD$. Let us name the states and list the diagonal entries,
+\[
+\begin{array}{c@{\qquad}c@{\quad}cc@{\quad}c@{\qquad}c}
+ \text{state}&\text{modes}& n_L& n_R&D&\text{energy}\\ \hline
+ \ket{D_L}&12&2&0& 1& U+v\\
+ \ket{A}&14&1&1&0&0\\
+ \ket{B}&23&1&1&0&0\\
+ \ket{D_R}&34&0&2&-1& U-v\\
+ \ket{T_+}&13&1&1&0&0\\
+ \ket{T_-}&24&1&1&0&0
+\end{array}
+\]
+The two $D$ subscripts specify the site of a double occupation.
+A hop preserves spin, so the up electron moves between modes 1
+and 3 and the down electron moves between 2 and 4. Both
+processes have one-electron matrix element $-t$.
+
+\worked{Parallel spins}
+Determine whether hopping can lower the energy of $\ket{T_+}$.
+\answer Each destination for an up electron is occupied, and no
+down electron is available to move. The hopping operator
+therefore annihilates $\ket{T_+}$, so it is an eigenstate of
+energy zero for every $v$ and $U$. The same holds for $\ket{T_-}$.
+
+\leaf{sixmatrix}{The six configurations in second quantization}
+Using Eq.~\eqref{onebodypair} we can write the Hubbard dimer
+Hamiltonian as
+\begin{align*}
+ \hat T &=-t(c_3^\dagger c_1+c_4^\dagger c_2+
+             c_1^\dagger c_3+c_2^\dagger c_4),\\
+ \opH &=\hat T+U(\hat n_1\hat n_2+\hat n_3\hat n_4)+v\opD .
+\end{align*}
+Take the first column of its matrix. The hop $2\to4$ in
+$\ket{12}$ passes an empty mode, while the hop $1\to3$ passes an
+occupied mode. Thus
+\[
+ c_4^\dagger c_2\ket{12}=\ket{14},\qquad
+ c_3^\dagger c_1\ket{12}=-\ket{23}.
+\]
+Starting from $\ket{34}$ we can move $3\to1$ past the empty
+mode 2 or $4\to2$ past the occupied mode 3. We again obtain
+$\ket{14}$ and $-\ket{23}$, respectively. All remaining
+nonzero hops are the reverses of these four. In the order of
+the table on page~\pageref{sec:spinpairs} we obtain
+\begin{equation}\label{fullpair}
+ H=\begin{pmatrix}
+ U+v&-t&t&0&0&0\\
+ -t&0&0&-t&0&0\\
+ t&0&0&t&0&0\\
+ 0&-t&t&U-v&0&0\\
+ 0&0&0&0&0&0\\
+ 0&0&0&0&0&0
+ \end{pmatrix}.
+\end{equation}
+The second and third columns are opposites. Hence
+$(\ket A+\ket B)/\sqrt2$ is a third eigenstate of energy
+zero, and the orthogonal combination $(\ket A-\ket B)/\sqrt2$
+couples to each double occupation with matrix element
+$-\sqrt2\,t$.
+
+The opposite signs are essential. If we simply dropped them
+from the hopping rules, we would predict that the wrong
+spin state can hop into a doubly occupied site. Let us check
+the spin explicitly in first quantization.
+
+\leaf{spinwave}{The same six states in first quantization}
+Write $LR$ for $L(1)R(2)$ and
+$\uparrow\downarrow$ for $\uparrow(1)\downarrow(2)$. Inserting
+the four spin orbitals in Eq.~\eqref{pairdet} gives
+\begin{align*}
+ A&=(LR\,{\uparrow\downarrow}-RL\,{\downarrow\uparrow})/\sqrt2,\\
+ B&=(LR\,{\downarrow\uparrow}-RL\,{\uparrow\downarrow})/\sqrt2 .
+\end{align*}
+Adding and subtracting these expressions separates space and
+spin,
+\begin{align*}
+ \frac{A-B}{\sqrt2}
+ &=\frac{LR+RL}{\sqrt2}\,
+   \frac{\uparrow\downarrow-\downarrow\uparrow}{\sqrt2},\\
+ \frac{A+B}{\sqrt2}
+ &=\frac{LR-RL}{\sqrt2}\,
+   \frac{\uparrow\downarrow+\downarrow\uparrow}{\sqrt2}.
+\end{align*}
+The first spin factor is the singlet, and the same factor
+multiplies $LL$ in $D_L$ and $RR$ in $D_R$. The second spin
+factor is the zero spin projection of the triplet. Its spatial
+factor also occurs in $T_+$ and $T_-$, with spins
+$\uparrow\uparrow$ and $\downarrow\downarrow$.
+
+\topic{Acting on the spatial functions}
+The hopping acts on each coordinate independently, and we get
+\begin{align*}
+ \hat T\,LL=\hat T\,RR&=-t(LR+RL),\\
+ \hat T\,LR=\hat T\,RL&=-t(LL+RR).
+\end{align*}
+The difference $LR-RL$ gives zero, while the sum divided by
+$\sqrt2$ gives $-\sqrt2\,t(LL+RR)$. Only $LL$ and $RR$ have the
+interaction energy $U$, and their potential energies are $v$ and
+$-v$. We have recovered all entries of Eq.~\eqref{fullpair} in
+the spin basis. In particular every triplet has one electron on
+each site and zero energy.
+
+\worked{One entry in the original basis}
+Recover $\bra B\hat T\ket{D_L}$ without using operators
+that create or remove an electron.
+\answer The hop from $LL$ gives $-\sqrt2\,t$ times the symmetric
+spatial combination with singlet spin. The coefficient of $B$
+in that normalized state is $-1/\sqrt2$, and multiplying gives
+$+t$, the element in row 3 and column 1 of Eq.~\eqref{fullpair}.
+
+\leaf{dimerexchange}{The singlet--triplet splitting}
+Suppress the common spin factor and write
+$\ket{\Sg}=(\ket{LR}+\ket{RL})/\sqrt2$. In the ordered singlet
+basis $LL,\Sg,RR$ we have found~\citetext{case}
+\begin{equation}\label{singletpair}
+ H_{\Sg}=\begin{pmatrix}
+ U+v&-\sqrt2\,t&0\\
+ -\sqrt2\,t&0&-\sqrt2\,t\\
+ 0&-\sqrt2\,t&U-v
+ \end{pmatrix}.
+\end{equation}
+At $v=0$ the difference $(LL-RR)/\sqrt2$ decouples and has
+energy $U$, while the sum $(LL+RR)/\sqrt2$ couples to $\Sg$ with
+matrix element $-2t$. For an eigenvector with coefficients
+$(a,b)$ in the latter two states the equations are\lean{dimerH_mulVec_singlet}
+\[
+ (U-E)a=2tb,\qquad -2ta=Eb .
+\]
+Hence $E(E-U)=4t^2$, and the lowest two-electron energy is\lean{isNGround_hubbardDimer}
+\[
+ E_-=\frac{U-\sqrt{U^2+16t^2}}2 .
+\]
+For $t>0$ this level lies strictly below all three triplets
+and the other two singlets. The ground state is unique up to
+a phase.\lean{ground_hubbardDimer_unique}
+
+\topic{Large repulsion}
+The energy needed to make a triplet is
+\begin{equation}\label{exchangegap}
+ J=0-E_-=\frac{8t^2}{\sqrt{U^2+16t^2}+U}
+       \simeq\frac{4t^2}{U}\qquad (U\gg t).
+\end{equation}
+The singlet lowers its energy by mixing in the doubly occupied
+configurations, which the triplet cannot do. In the singlet
+$a/b=J/(2t)$, so the probability of double occupation is only
+about $4t^2/U^2$ at large $U$. Nevertheless, this small admixture
+determines which spin state has the lower energy.
+
+\leaf{pairchecks}{Counting the states}
+When we speak of the first excitation we have to specify
+which spin sectors we allow. We therefore count the states in
+both sectors before we restrict ourselves to singlets.
+
+\worked{Six energies}
+Take $v=0$ and $U=3t$ with $t>0$. List all states in order
+of increasing energy and give the first excitation energy.
+\answer The square root is $5t$, and we obtain
+\[
+ \begin{array}{c|c|c|c}
+ E&\text{total spin}&\text{multiplicity}&E-E_-\\ \hline
+ -t&0&1&0\\
+ 0&1&3&t\\
+ 3t&0&1&4t\\
+ 4t&0&1&5t
+ \end{array}
+\]
+The first excitation costs $t$, but if we restrict the experiment
+to singlets it costs $4t$. Chapters~12 and~25 use this
+restriction. A perturbation proportional to $\opD$ acts as the
+identity on the spin factor, so its matrix element between a
+singlet and a triplet vanishes.
+
+\worked{Two different degeneracies}
+Describe how the table changes if we set $U=0$, and how it
+changes if we keep $U>0$ and switch off the hopping.
+\answer At $U=0$ the two roots are $\pm2t$, and the remaining
+singlet joins the triplets at zero. We can count the four
+states at zero by putting one electron in the bonding orbital
+and one in the antibonding orbital, with two spin choices for
+each. At $t=0$ and $U>0$ the four states with one electron
+on each site have energy zero, and both doubly occupied states
+have energy $U$. All six states coincide in energy if both
+parameters vanish.
+
+\topic{Two sites with different potentials}
+For $t>0$ the first row of Eq.~\eqref{singletpair} fixes the
+second component of an eigenvector once the first and the
+energy are known. The second row then fixes the third. The
+first component cannot vanish, so each singlet eigenvalue is
+simple. Expanding the determinant gives
+$\det H_{\Sg}=-4Ut^2$. Thus a singlet can coincide with the
+triplets at zero only for $U=0$, whatever the bias.
+
+\topic{An investigation}
+Compare $\ket{\Sg}$ with $(\ket{LL}+\ket{RR})/\sqrt2$,
+including the singlet spin factor in both states. Each site
+has mean occupation one. Calculate every matrix element
+$\av{c_i^\dagger c_j}$ in the two states, determine whether
+\emph{any} one-electron measurement can distinguish them, and
+compare the expectations of $\hat n_1\hat n_2+\hat n_3\hat n_4$.

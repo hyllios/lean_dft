@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(.73,.72)},x=.943cm,y=1.16cm]
+    \draw[axis] (-.1,0)--(10.73,0) node[above] {$x$};
+    \draw[axis] (0,-.12)--(0,3.98) node[right] {$Y(x)$};
+    \foreach \v in {1,4,9}{\draw[guide] (\v,0) node[below] {$\v$}--(\v,3.56);}
+    \foreach \v in {1,2,3}{\draw[tick] (0,\v)--(-.09,\v) node[left] {$\v$};}
+    \draw[lower] plot coordinates {\bathA};
+    \draw[upper] plot coordinates {\bathB};
+    \draw[level] plot coordinates {\bathC};
+    \foreach \x in {1,4,9}{
+      \fill[odd] (\x,{(\x+1)/(\x+2)}) circle(2pt);
+      \fill[even] (\x,{4*(\x+4)/(\x+8)}) circle(2pt);
+      \fill[axisink] (\x,{(\x+9)/(\x+13)}) circle(2pt);}
+    \draw[odd] (10,.9167)--(10.72,1.39) node[right] {$(1,1,1)$};
+    \draw[axisink] (10,.826)--(10.72,.657) node[right] {$(1,2,3)$};
+    \node[even,right] at (10.72,3.11) {$(2,2,2)$};
+  \end{scope}
+\end{plate}
+\end{document}

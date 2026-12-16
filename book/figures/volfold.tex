@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+
+\begin{scope}[shift={(.83,2.77)},x=.724cm,y=.96cm]
+ \draw[axis] (-.55,0)--(16.55,0) node[below] {$k$};
+ \foreach \j in {0,...,15}{
+ \draw[lower] (\j,{2*sin(22.5*(\j+.5))})--({\j+1},{2*sin(22.5*(\j+1.5))});}
+ \foreach \j in {7,15}
+ \draw[upper,line width=1.6pt] (\j,{2*sin(22.5*(\j+.5))})--({\j+1},{2*sin(22.5*(\j+1.5))});
+ \foreach \j in {0,...,15}
+ \fill[odd] (\j,{2*sin(22.5*(\j+.5))}) circle (2.1pt);
+ \draw[odd,fill=white] (16,.39) circle (2.1pt);
+ \node[above] at (3.5,2) {$g(E_3)$};\node[below] at (11.5,-2) {$g(E_3)$};
+ \node[even] at (6.72,-.51) {$D_*$};\node[even] at (14.63,.51) {$D_*$};
+ \node[below] at (0,-.16) {$\pi/2+s$};
+ \node[odd] at (1.25,1.99) {$D_0$};
+ \draw[odd,->] (1.02,1.73)--(.51,.91);
+\end{scope}
+\end{plate}
+\end{document}

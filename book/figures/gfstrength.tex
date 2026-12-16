@@ -1,0 +1,28 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\k in {.72/0,7.53/1}{
+    \begin{scope}[shift={(\x,.74)},x=.564cm,y=1cm]
+      \draw[axis] (-.15,0)--(9.92,0) node[above] {$s/t^2$};
+      \draw[axis] (0,-.1)--(0,4.52);
+      \foreach \v in {0,3,6,9}{\draw[tick] (\v,0)--(\v,-.08) node[below] {$\v$};}
+      \draw[guide] (2.25,0)--(2.25,3.54);
+      \ifnum\k=0
+        \begin{scope}[y=.77cm]
+          \foreach \v in {2,3,4,5}{\draw[tick] (0,\v)--(-.13,\v) node[left] {$\v$};}
+          \draw[upper] plot coordinates {\gfGap};
+          \fill[even] (2.25,3) circle(2.2pt);
+          \node[even] at (3.68,5.15) {gap in units of $t$};
+        \end{scope}
+      \else
+        \begin{scope}[y=7.6cm]
+          \foreach \v in {.2,.4,.5}{\draw[tick] (0,\v)--(-.13,\v) node[left] {$\v$};}
+          \draw[level] (0,.5)--(9,.5) node[midway,above] {site occupation};
+          \draw[lower] plot coordinates {\gfBond};
+          \fill[odd] (2.25,.4) circle(2.2pt);
+          \node[odd] at (4.6,.2) {bond element};
+        \end{scope}
+      \fi
+    \end{scope}}
+\end{plate}
+\end{document}

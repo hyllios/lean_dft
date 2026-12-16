@@ -1,0 +1,20 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\y/\a/\b/\v/\col in {2/1/G/G/1/odd,2/4.5/B/G/r/odd,10.6/1/G/B/r/odd,10.6/4.5/B/B/r^2/even}{
+    \begin{scope}[shift={(\x,\y)}]
+      \foreach \s/\l in {-.7/\a,.7/\b}{
+        \draw[guide] (\s-.46,-.36)--(\s+.46,-.36) (\s-.46,.36)--(\s+.46,.36);
+        \edef\test{\l}\def\ground{G}
+        \ifx\test\ground\def\h{-.36}\else\def\h{.36}\fi
+        \draw[\col,line width=.9pt] (\s-.46,\h)--(\s+.46,\h);
+        \draw[\col,->] (\s-.1,\h-.24)--(\s-.1,\h+.24);
+        \draw[\col,->] (\s+.1,\h+.24)--(\s+.1,\h-.24);}
+      \node[\col,right] at (1.33,0) {$\v$};
+    \end{scope}}
+  \foreach \y in {1,4.5}{\draw[level,->] (4.38,\y)--(9.03,\y) node[midway,above] {second pair};}
+  \foreach \x in {2,10.6}{\draw[level,->] (\x,1.94)--(\x,3.55);}
+  \node[right] at (2.18,2.77) {first pair};
+  \node[left] at (10.42,2.77) {first pair};
+\end{plate}
+\end{document}

@@ -1,0 +1,39 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.19,2.72)},x=23.8cm,y=10.4cm]
+    \draw[axis] (0,-.209)--(0,.229) node[right] {$F(x)-F(0)$};
+    \draw[axis] (0,0)--(.224,0) node[below] {$x$};
+    \foreach \x in {0.1,0.2}
+      \draw[tick] (\x,.003)--(\x,-.003) node[below] {$\x$};
+    \foreach \y in {-0.1,0.1}
+      \draw[tick] (.0015,\y)--(-.0015,\y) node[left] {$\y$};
+    \draw[lower] plot coordinates {\exactsmall};
+    \draw[upper] plot coordinates {\bondsmall};
+    \node[odd] at (.067,.104) {exact};
+    \draw[odd] (.077,.085)--(.092,.044);
+    \node[even] at (.133,-.177) {bond};
+    \draw[even] (.125,-.155)--(.105,-.113);
+    \fill[axisink] (0,0) circle (1.85pt);
+  \end{scope}
+  \begin{scope}[shift={(2.73,-.65)},x=18.45cm,y=4.62cm]
+    \draw[axis] (.27,.292)--(.27,1.27) node[right] {$F(x)-F(0)$};
+    \draw[axis] (.27,.292)--(.551,.292) node[above] {$x$};
+    \foreach \x in {0.3,0.4,0.5}
+      \draw[tick] (\x,.30)--(\x,.284) node[below] {$\x$};
+    \foreach \y in {0.5,0.8,1.1}
+      \draw[tick] (.272,\y)--(.268,\y) node[left] {$\y$};
+    \draw[lower] plot coordinates {\exacttrial};
+    \draw[upper] plot coordinates {\frozentest};
+    \draw[axisink,line width=.68pt,dash pattern=on 3pt off 2pt]
+      (.3,.45426)--(.5,1.08579);
+    \foreach \x/\y in {.3/.45426,.4/.81436,.5/1.08579}
+      \fill[even] (\x,\y) circle (1.85pt);
+    \draw[axisink,fill=white] (.4,.770025) circle (1.6pt);
+    \node[even] at (.348,1.016) {trial};
+    \draw[even] (.362,.969)--(.398,.83);
+    \node[odd] at (.469,.579) {exact};
+    \draw[odd] (.459,.628)--(.439,.757);
+  \end{scope}
+\end{plate}
+\end{document}

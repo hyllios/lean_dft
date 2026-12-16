@@ -1,0 +1,24 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.72,2.79)},x=2.28cm,y=2.28cm]
+    \draw[axis] (-1.24,0)--(1.33,0) node[above] {$p$};
+    \draw[axis] (0,-1.18)--(0,1.14) node[below right] {$x$};
+    \foreach \y/\col/\sgn in {.5/odd/{1},-.5/even/{-1}}{
+      \draw[draw=\col,fill=\col!10,line width=.9pt] (0,\y) ellipse (.707107 and .5);
+      \node[\col] at (0,\y) {$k=\sgn$};}
+    \draw[level] (0,0) circle(1);
+    \foreach \y in {-1,0,1}{\fill (0,\y) circle(1.7pt);}
+    \fill[white,draw=axisink] (1,0) circle(1.7pt);
+    \node[below right] at (1,0) {$1$};
+  \end{scope}
+  \foreach \y/\col/\txt in {4.7/odd/{left doublon and singlet},3.61/even/{right doublon and singlet}}{
+    \fill[\col] (7.12,\y) circle(2.1pt);
+    \node[right] at (7.54,\y) {\txt};}
+  \fill (7.12,2.52) circle(2.1pt);
+  \node[right] at (7.54,2.52) {more than one field};
+  \draw[level] (7.12,1.43) circle(2.1pt);
+  \node[right] at (7.54,1.43) {no finite field};
+  \node at (9.99,.51) {$p^2+2(|x|-1/2)^2=1/2$};
+\end{plate}
+\end{document}

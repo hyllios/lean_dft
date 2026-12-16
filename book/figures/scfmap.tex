@@ -1,0 +1,30 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(3.29,2.76)},x=2.25cm,y=2.25cm]
+    \draw[axis] (-1.12,0)--(1.19,0) node[above] {$x$};
+    \draw[axis] (0,-1.04)--(0,1.13) node[right] {$F(x)$};
+    \draw[guide] (-.8,0) node[below] {$-0.8$}--(-.8,.8)--(0,.8)
+      (0,-.8)--(.8,-.8)--(.8,0) node[above] {$0.8$};
+    \draw[axisink,line width=.66pt] (-1.02,1.02)--(1.02,-1.02) node[right] {$-x$};
+    \draw[lower] plot coordinates {\scfRaw};
+    \fill[even] (-.8,.8) circle (2pt) (.8,-.8) circle (2pt);
+    \fill[odd] (0,0) circle (1.55pt);
+    \node[below left] at (0,0) {$0$};
+  \end{scope}
+  \begin{scope}[shift={(7.58,.85)},x=4.88cm,y=4.48cm]
+    \fill[even!7] (.75,0) rectangle (1,.87);
+    \draw[axis] (0,0)--(1.104,0) node[above] {$a$};
+    \draw[axis] (0,0)--(0,.957) node[right] {$r$};
+    \draw[guide] (0,.8) node[left] {$0.8$}--(1,.8)--(1,0) (.75,0)--(.75,.87);
+    \draw[lower] (0,0)--(.75,0);
+    \draw[upper] plot coordinates {\scfRadius};
+    \fill[even] (1,.8) circle (2pt);
+    \fill[odd] (.75,0) circle (2pt);
+    \node[below] at (.75,0) {$3/4$};
+    \node[below] at (1,0) {$1$};
+    \node[below] at (0,0) {$0$};
+    \node[text=odd] at (.39,.32) {convergence};
+  \end{scope}
+\end{plate}
+\end{document}

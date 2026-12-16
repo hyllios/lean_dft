@@ -1,0 +1,18 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \foreach \x/\y/\a/\b/\c in {1.56/2.83/\uparrow/\downarrow/\uparrow,6.43/2.83/{\uparrow\downarrow}/0/\uparrow,11.38/4.61/\downarrow/\uparrow/\uparrow,11.38/2.83/\uparrow/\downarrow/\uparrow,11.38/1.05/{\uparrow\downarrow}/\uparrow/0}{
+    \begin{scope}[shift={(\x,\y)}]
+      \draw[guide] (-1.04,0)--(1.04,0);
+      \foreach \p/\z in {-1.04/\a,0/\b,1.04/\c}{
+        \node[circle,fill=white,draw=axisink,minimum size=7.6mm,inner sep=.1pt] at (\p,0) {$\z$};}
+    \end{scope}}
+  \foreach \x/\z in {.52/i,1.56/j,2.6/k}{\node at (\x,3.57) {$\z$};}
+  \draw[->,level] (3.17,2.83)--(4.81,2.83) node[midway,above] {$j\to i$};
+  \draw[->,lower] (8,3.18)--(9.73,4.56) node[midway,above,sloped] {exchange};
+  \draw[->,lower] (8,2.83)--(9.73,2.83) node[midway,above] {return};
+  \draw[->,upper] (8,2.48)--(9.73,1.11) node[midway,below,sloped] {$k\to j$};
+  \node[even] at (11.4,.33) {one doublon};
+  \node[odd] at (6.43,4.16) {cost $U$};
+\end{plate}
+\end{document}

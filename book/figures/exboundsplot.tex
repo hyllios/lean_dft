@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{plate}
+  \begin{scope}[shift={(1.5,.67)},x=1.09cm,y=2.01cm]
+    \begin{scope}[shift={(-3,2.5)}]
+      \draw[axis] (2.91,-2.5)--(12.63,-2.5) node[above] {$U/t$};
+      \draw[axis] (3,-2.57)--(3,-.24) node[right] {$EU/(4t^2)$};
+      \foreach \x in {3,4,6,8,10,12}{\draw[tick] (\x,-2.5)--(\x,-2.54) node[below] {$\x$};}
+      \foreach \y in {-2,-1.5,-1,-.5}{\draw[tick] (3,\y)--(2.93,\y) node[left] {$\y$};}
+      \draw[guide] (3,-1)--(12,-1);
+      \draw[upper] plot coordinates {\exLower};
+      \draw[approx] plot coordinates {\exUpper};
+      \draw[lower] plot coordinates {\exExact};
+      \node[even] at (6.51,-1.52) {lower bound};
+      \draw[odd] (5.4,-.879)--(5.89,-.493) node[right] {trial};
+      \draw[odd] (8,-.947)--(8.42,-.57) node[right] {exact};
+      \node at (10.84,-1.28) {spin};
+    \end{scope}
+  \end{scope}
+\end{plate}
+\end{document}
