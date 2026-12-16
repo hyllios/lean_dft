@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-1050 modules, 173802 lines.
+1084 modules, 176786 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2607,6 +2607,25 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Fractional.Surface` | 110 | The competing costs of transfer and double occupation |
 | `DFT.Lattice.Bridge.Fractional.Transfer` | 87 | Exact charge-transfer curve before optimizing the site charge |
 
+### `DFT/Lattice/Bridge/Magnetization/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Magnetization.Charges` | 76 | All four spin populations on and off the plateau |
+| `DFT.Lattice.Bridge.Magnetization.Circle` | 79 | Transverse spin of pure states at the upper crossing |
+| `DFT.Lattice.Bridge.Magnetization.Diamond` | 114 | The boundary of the attainable spin diamond |
+| `DFT.Lattice.Bridge.Magnetization.Disk` | 77 | Two opposite coherences fill the disk |
+| `DFT.Lattice.Bridge.Magnetization.Family` | 71 | The three rays competing for the ground energy |
+| `DFT.Lattice.Bridge.Magnetization.Minimum` | 78 | Exact crossing conditions for the Hubbard dimer |
+| `DFT.Lattice.Bridge.Magnetization.Mixtures` | 83 | Mixing cannot increase the attainable set of collinear data |
+| `DFT.Lattice.Bridge.Magnetization.Phase` | 67 | Realizing the whole circle by changing a relative phase |
+| `DFT.Lattice.Bridge.Magnetization.Radius` | 72 | An upper bound for the transverse moment of any ensemble |
+| `DFT.Lattice.Bridge.Magnetization.Range` | 95 | Exact range of spin data at a crossing |
+| `DFT.Lattice.Bridge.Magnetization.Response` | 91 | Every nonsaturated staggered spin has one finite field |
+| `DFT.Lattice.Bridge.Magnetization.Squares` | 81 | Resolving the two polarized levels in a magnetic field |
+| `DFT.Lattice.Bridge.Magnetization.Strict` | 73 | Strict response to the staggered field |
+| `DFT.Lattice.Bridge.Magnetization.Transverse` | 64 | The two local spin raising operators |
+
 ### `DFT/Lattice/Bridge/Memory/`
 
 | Module | Lines | Content |
@@ -2672,6 +2691,31 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Spectroscopy.Quench` | 91 | Time derivatives after switching on a local potential |
 | `DFT.Lattice.Bridge.Spectroscopy.Sign` | 85 | Sign ambiguity of all linear density responses on the square |
 | `DFT.Lattice.Bridge.Spectroscopy.Square` | 146 | The hidden field in the square's linear response |
+
+### `DFT/Lattice/Bridge/SpinBreaking/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.SpinBreaking.Bound` | 113 | Sharp relation between hopping and double occupation |
+| `DFT.Lattice.Bridge.SpinBreaking.Dissociation` | 106 | Dissociation of the restricted, unrestricted and exact dimer |
+| `DFT.Lattice.Bridge.SpinBreaking.Doubles` | 111 | Configuration interaction and coupled cluster on one fragment |
+| `DFT.Lattice.Bridge.SpinBreaking.FieldData` | 67 | Site charges, staggered spin and the zero-field triplet |
+| `DFT.Lattice.Bridge.SpinBreaking.FieldLimits` | 89 | Vanishing hopping and the staggered response |
+| `DFT.Lattice.Bridge.SpinBreaking.FieldRay` | 98 | The unique minimizing ray in the staggered dimer |
+| `DFT.Lattice.Bridge.SpinBreaking.FieldRoot` | 100 | The scalar equation for the dimer in a staggered field |
+| `DFT.Lattice.Bridge.SpinBreaking.FieldScale` | 90 | Taking the staggered field to zero on the exchange scale |
+| `DFT.Lattice.Bridge.SpinBreaking.FieldSquare` | 79 | Sum of squares for the staggered Hubbard dimer |
+| `DFT.Lattice.Bridge.SpinBreaking.Instability` | 58 | Loss of local stability of the bonding determinant |
+| `DFT.Lattice.Bridge.SpinBreaking.Minimum` | 125 | Global spin instability of the repulsive Hubbard dimer |
+| `DFT.Lattice.Bridge.SpinBreaking.Observables` | 83 | What the symmetric dimer density misses |
+| `DFT.Lattice.Bridge.SpinBreaking.Orbitals` | 96 | Opposite spin distortions of a bonding orbital |
+| `DFT.Lattice.Bridge.SpinBreaking.Perturbation` | 71 | Perturbation theory in the dimer pair block |
+| `DFT.Lattice.Bridge.SpinBreaking.Product` | 93 | Disconnected doubles in the exact product |
+| `DFT.Lattice.Bridge.SpinBreaking.ProjectedError` | 103 | Projection after variation |
+| `DFT.Lattice.Bridge.SpinBreaking.Projection` | 132 | Variation after spin projection |
+| `DFT.Lattice.Bridge.SpinBreaking.Sector` | 83 | Six amplitudes of the two-electron Hubbard dimer |
+| `DFT.Lattice.Bridge.SpinBreaking.SpinGap` | 90 | Singlet–triplet scale of the repulsive dimer |
+| `DFT.Lattice.Bridge.SpinBreaking.Susceptibility` | 76 | Exact static staggered susceptibility |
 
 ### `DFT/Lattice/Bridge/Spinor/`
 
@@ -2916,4 +2960,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 356053 lines of Lean.
+Total: 359037 lines of Lean.
