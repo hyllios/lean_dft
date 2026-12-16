@@ -77,6 +77,7 @@ import ForMathlib.Analysis.LocalCompact
 import ForMathlib.Analysis.Matrix.DiagonalInverse
 import ForMathlib.Analysis.Matrix.GramRoot
 import ForMathlib.Analysis.Matrix.HermitianCFC
+import ForMathlib.Analysis.Matrix.InverseResidue
 import ForMathlib.Analysis.Matrix.JointEigenbasis
 import ForMathlib.Analysis.Matrix.LogDet
 import ForMathlib.Analysis.Matrix.RealGram

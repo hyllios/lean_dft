@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-203 modules, 36042 lines.
+204 modules, 36216 lines.
 
 ### `ForMathlib/Algebra/BigOperators/`
 
@@ -155,6 +155,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `ForMathlib.Analysis.Matrix.DiagonalInverse` | 174 | Diagonal inversion for decreasing spectral functions |
 | `ForMathlib.Analysis.Matrix.GramRoot` | 140 | Hilbert–Schmidt continuity of square roots of Gram matrices |
 | `ForMathlib.Analysis.Matrix.HermitianCFC` | 231 | The functional calculus of a Hermitian matrix in an eigenbasis |
+| `ForMathlib.Analysis.Matrix.InverseResidue` | 174 | Inverting an analytic matrix function at a singular point |
 | `ForMathlib.Analysis.Matrix.JointEigenbasis` | 88 | Joint orthonormal eigenbases of commuting Hermitian matrices |
 | `ForMathlib.Analysis.Matrix.LogDet` | 53 | Local logarithm of the determinant |
 | `ForMathlib.Analysis.Matrix.RealGram` | 67 | The real Gram determinant of vectors in `𝕜ⁿ` |
@@ -2313,4 +2314,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 310681 lines of Lean.
+Total: 310855 lines of Lean.
