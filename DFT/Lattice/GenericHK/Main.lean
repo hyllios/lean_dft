@@ -11,7 +11,7 @@ import DFT.Lattice.PathSum.ResonantPoint
 
 `generic_hk_lattice_fermions`: for `N` spinless fermions (`0 < N < M`) on any connected graph with
 hopping `t ≠ 0` and any density–density interaction, the potentials at which a ground state is
-shared with a potential differing by more than a constant form a closed, nowhere dense,
+shared with a potential differing by more than a constant lie in a closed, nowhere dense,
 Lebesgue-null set. `generic_hk_lattice_fermions_w`: the same for edge-dependent hopping amplitudes
 of a common sign.
 -/

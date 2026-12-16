@@ -1410,7 +1410,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-883 modules, 157075 lines.
+885 modules, 157416 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2380,6 +2380,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Square` | 283 | Bridge: the hand-typed square is the general fermionic Hamiltonian on the 4-cycle |
 | `DFT.Lattice.Bridge.SquareHopping` | 265 | The square with edge-dependent hopping: zero patterns need a symmetry of the hopping |
 | `DFT.Lattice.Bridge.SquareResponse` | 83 | Invisible fields for the two-fermion square |
+| `DFT.Lattice.Bridge.SquareUniqueness` | 152 | Breaking the equalities between opposite bonds of the two-fermion square |
 | `DFT.Lattice.Bridge.ThermalSquare` | 432 | Cooling two fermions on four sites |
 | `DFT.Lattice.Bridge.Triangle` | 59 | Bridge: the hand-typed triangle is the general fermionic Hamiltonian |
 | `DFT.Lattice.Bridge.TwoElectron` | 134 | Bridge: one up and one down electron of `H0S` is one particle on `G □ G` |
@@ -2672,7 +2673,8 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.SpinChain` | 122 | Spin chains as a scope |
 | `DFT.Scope.Thermal` | 230 | Thermal representability in a finite complex scope |
 | `DFT.Scope.ThermalSelection` | 91 | Entropy selection at fixed expectations |
+| `DFT.Scope.WeightedHK` | 139 | Hohenberg–Kohn implications at prescribed ensemble weights |
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
-| `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
+| `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 338844 lines of Lean.
+Total: 339185 lines of Lean.

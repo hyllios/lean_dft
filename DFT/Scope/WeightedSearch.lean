@@ -92,6 +92,56 @@ private lemma in_basis (hν : ν ∈ densMats) (w : Weights n) (e : Fin n ≃ d)
   rw [he, hw, OrthonormalBasis.reindex_apply, Equiv.symm_symm]
   rfl
 
+/-- Fixed spectrum and fixed frame weights give exactly the same trial states. -/
+theorem fixedSpectrum_eq_range (hν : ν ∈ densMats) (w : Weights n) (e : Fin n ≃ d)
+    (hw : ∀ i, hν.1.isHermitian.eigenvalues (e i) = w.w i) :
+    fixedSpectrum ν = Set.range (state w : (ONB n) → _) := by
+  ext Γ
+  constructor
+  · intro h
+    obtain ⟨b,hb⟩ := in_basis hν w e hw h
+    exact ⟨b,hb.symm⟩
+  · rintro ⟨b,rfl⟩
+    exact state_mem hν w e hw b
+
+private lemma ofFn_reindex {k : ℕ} (h : k = n) (f : Fin k → ℝ) (g : Fin n → ℝ)
+    (he : List.ofFn f = List.ofFn g) : ∃ e : Fin n ≃ Fin k, ∀ i, f (e i) = g i := by
+  subst k
+  rw [List.ofFn_inj] at he
+  exact ⟨Equiv.refl _, fun i => congrFun he i⟩
+
+/-- A diagonal representative, with an explicit reindexing of the ordered weights. -/
+theorem weights_realization (w : Weights n) :
+    ∃ (ν : Matrix (Fin n) (Fin n) ℂ) (hν : ν ∈ densMats) (e : Fin n ≃ Fin n),
+      ∀ i, hν.1.isHermitian.eigenvalues (e i) = w.w i := by
+  let A := diagonal (fun i => (w.w i : ℂ))
+  have h : A ∈ densMats := by
+    refine ⟨PosSemidef.diagonal (fun i => ?_), ?_⟩
+    · change (0 : ℂ) ≤ (w.w i : ℂ)
+      exact_mod_cast w.nonneg i
+    · unfold A
+      rw [trace_diagonal, ← Complex.ofReal_sum, w.total, Complex.ofReal_one]
+  let H := h.1.isHermitian
+  have hr : A.charpoly.roots =
+      Multiset.map (fun i => (w.w i : ℂ)) Finset.univ.val := by
+    unfold A
+    rw [charpoly_diagonal, Polynomial.roots_prod]
+    · simp
+    · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+  have hs : List.ofFn H.eigenvalues₀ = List.ofFn w.w := by
+    rw [← H.sort_roots_charpoly_eq_eigenvalues₀, hr, Fin.univ_val_map,
+      Multiset.map_coe, List.map_ofFn]
+    change ((↑(List.ofFn (fun i => (w.w i : ℂ).re)) : Multiset ℝ).sort (· ≥ ·)) = _
+    simp only [Complex.ofReal_re, Multiset.coe_sort]
+    apply List.mergeSort_of_pairwise
+    simp_rw [decide_eq_true_eq, ← List.sortedGE_iff_pairwise]
+    exact w.ordered.sortedGE_ofFn
+  obtain ⟨e,he⟩ := ofFn_reindex (Fintype.card_fin n) _ _ hs
+  let f : Fin (Fintype.card (Fin n)) ≃ Fin n := Fintype.equivOfCardEq (Fintype.card_fin _)
+  refine ⟨A,h,e.trans f,fun i => ?_⟩
+  change H.eigenvalues₀ (f.symm (f (e i))) = _
+  rw [Equiv.symm_apply_apply, he]
+
 variable (S : Scope ℂ d m)
 
 /-- Constrained search over a specified trial set. -/

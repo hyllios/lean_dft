@@ -744,6 +744,7 @@ import DFT.Lattice.Bridge.PairingWidth
 import DFT.Lattice.Bridge.Square
 import DFT.Lattice.Bridge.SquareHopping
 import DFT.Lattice.Bridge.SquareResponse
+import DFT.Lattice.Bridge.SquareUniqueness
 import DFT.Lattice.Bridge.ThermalSquare
 import DFT.Lattice.Bridge.Triangle
 import DFT.Lattice.Bridge.TwoElectron
@@ -879,5 +880,6 @@ import DFT.Scope.Representability
 import DFT.Scope.SpinChain
 import DFT.Scope.Thermal
 import DFT.Scope.ThermalSelection
+import DFT.Scope.WeightedHK
 import DFT.Scope.WeightedPurification
 import DFT.Scope.WeightedSearch
