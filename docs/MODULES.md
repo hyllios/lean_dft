@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-1236 modules, 189493 lines.
+1261 modules, 191741 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2780,6 +2780,20 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Onsite.Unrestricted` | 75 | The complete two-site domain without spin constraints |
 | `DFT.Lattice.Bridge.Onsite.Weight` | 82 | Positive excitation weights for the onsite parent |
 
+### `DFT/Lattice/Bridge/Polariton/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Polariton.Gaps` | 71 | Parity splittings of the electron–oscillator dimer |
+| `DFT.Lattice.Bridge.Polariton.Ground` | 92 | The simple ground state at the first oscillator cutoff |
+| `DFT.Lattice.Bridge.Polariton.Kernel` | 80 | A memory pole from eliminating the oscillator |
+| `DFT.Lattice.Bridge.Polariton.Lines` | 85 | Reduction of the full Lehmann sum |
+| `DFT.Lattice.Bridge.Polariton.Model` | 82 | The first oscillator cutoff without a rotating-wave approximation |
+| `DFT.Lattice.Bridge.Polariton.Moments` | 96 | Oscillator and charge moments in the two parity sectors |
+| `DFT.Lattice.Bridge.Polariton.Response` | 87 | Mixed electronic and oscillator spectra |
+| `DFT.Lattice.Bridge.Polariton.Weight` | 88 | Transfer of oscillator strength |
+| `DFT.Lattice.Bridge.Polariton.Zeros` | 76 | Response zeros and the mixed determinant |
+
 ### `DFT/Lattice/Bridge/Propagator/`
 
 | Module | Lines | Content |
@@ -3134,7 +3148,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Geometry` | 114 | Affine identities and two-coordinate projections |
 | `DFT.Scope.HK` | 154 | Critical states and the Hohenberg–Kohn theorems for a scope |
 | `DFT.Scope.MomentMap` | 123 | The density of a Lie-algebra scope as a moment map |
-| `DFT.Scope.PhotonDimer` | 269 | Electron–photon dimer in the oscillator number basis |
+| `DFT.Scope.PhotonDimer` | 280 | Electron–photon dimer in the oscillator number basis |
 | `DFT.Scope.Purification` | 133 | Purification of the ensemble functional (stage 3) |
 | `DFT.Scope.Qubits` | 380 | Qubit examples (stage 3) |
 | `DFT.Scope.Ranges` | 72 | The pure and the ensemble ranges of a scope |
@@ -3147,4 +3161,25 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 371744 lines of Lean.
+### `DFT/Scope/Photon/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Scope.Photon.Compact` | 77 | Compactness in the oscillator basis |
+| `DFT.Scope.Photon.Cutoff` | 96 | Observable convergence of photon cutoff trials |
+| `DFT.Scope.Photon.Defect` | 87 | Energy lost to incomplete electronic coherence |
+| `DFT.Scope.Photon.Domain` | 74 | Displacement on the full photon form domain |
+| `DFT.Scope.Photon.Edge` | 93 | Uniqueness and divergence of the reduced electronic field |
+| `DFT.Scope.Photon.Functional` | 120 | Displacement dependence of the pure photon functional |
+| `DFT.Scope.Photon.Lower` | 108 | Lower semicontinuity of the coupled photon energy |
+| `DFT.Scope.Photon.Minimum` | 101 | Attainment with a closed constraint on electronic charge |
+| `DFT.Scope.Photon.Product` | 109 | Common coherent photon states as trials |
+| `DFT.Scope.Photon.Range` | 46 | Exact range of the two-field photon inverse |
+| `DFT.Scope.Photon.Rotation` | 112 | Mixing two trial vectors while preserving quadratic sums |
+| `DFT.Scope.Photon.Source` | 96 | Removing the linear oscillator source |
+| `DFT.Scope.Photon.Support` | 113 | Supporting an interior electronic constraint by one finite bias |
+| `DFT.Scope.Photon.Tail` | 77 | Compactness estimates for the photon form domain |
+| `DFT.Scope.Photon.Translate` | 79 | Translating the two-component Rayleigh quotient |
+| `DFT.Scope.Photon.Variation` | 92 | Varying the relative probabilities of the electronic sites |
+
+Total: 373992 lines of Lean.

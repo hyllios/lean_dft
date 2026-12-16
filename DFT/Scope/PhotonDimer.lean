@@ -92,7 +92,7 @@ def energy (t g v j : ℝ) (s : State) :=
 
 def rayleigh (t g v j : ℝ) (s : State) := energy t g v j s / mass s
 
-private lemma shift_sq (u w : Photon) (c : ℝ) :
+lemma shift_sq (u w : Photon) (c : ℝ) :
     ‖u + c • w‖ ^ 2 = ‖u‖ ^ 2 + 2 * c * ⟪u, w⟫_ℝ + c ^ 2 * ‖w‖ ^ 2 := by
   rw [norm_add_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
   ring
@@ -188,6 +188,17 @@ def cutoffEnergy (t g v j : ℝ) (K : ℕ) := sInf (values t g v j (Supported K)
 private lemma nonempty_values (t g v j : ℝ) {P : State → Prop} (hp : P (vacuum, vacuum)) :
     (values t g v j P).Nonempty := ⟨_, _, vacuum_pos, hp, rfl⟩
 
+lemma groundEnergy_le (t g v j : ℝ) {s : State} (h : 0 < mass s) :
+    groundEnergy t g v j ≤ rayleigh t g v j s :=
+  csInf_le (bounded ..) ⟨s,h,trivial,rfl⟩
+
+lemma le_groundEnergy {t g v j b : ℝ}
+    (h : ∀ s : State, 0 < mass s → b ≤ rayleigh t g v j s) :
+    b ≤ groundEnergy t g v j := by
+  apply le_csInf (nonempty_values _ _ _ _ (by trivial))
+  rintro _ ⟨s,hm,_,rfl⟩
+  exact h s hm
+
 /-- The nested photon Ritz energies decrease to the unrestricted form infimum. -/
 theorem cutoff_groundEnergy (t g v j : ℝ) :
     Antitone (cutoffEnergy t g v j) ∧
@@ -222,7 +233,7 @@ def Representable (P : State → Prop) (p : ℝ × ℝ) :=
 def functional (t g : ℝ) (P : State → Prop) (p : ℝ × ℝ) :=
   sInf (values t g 0 0 (fun s => P s ∧ densities s = p))
 
-private lemma affine (t g v j : ℝ) (s : State) :
+lemma affine (t g v j : ℝ) (s : State) :
     rayleigh t g v j s = rayleigh t g 0 0 s + v * (densities s).1 + j * (densities s).2 := by
   simp [rayleigh, energy, densities, div_eq_mul_inv]
   ring
