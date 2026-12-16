@@ -13,12 +13,15 @@ ForMathlib  ←  QM  ←  DFT
 
 | Library | Content | May import | Upstream target |
 |---|---|---|---|
-| `ForMathlib` | Pure mathematics with no physics. Paths mirror Mathlib areas. | Mathlib | Mathlib |
-| `QM` | Generic quantum mechanics and many-body theory, not specific to DFT. Basic QM (expectation values, variances, uncertainty, unbounded operators) comes from Physlib (`QM/Basic.lean`). | Mathlib, Physlib, ForMathlib | Physlib (via PhyslibAlpha) |
-| `DFT` | Density-functional theory: `DFT/Lattice`, `DFT/Scope`, `DFT/Continuum`. | all of the above | — |
+| `ForMathlib` | Pure mathematics with no physics. Paths mirror Mathlib areas. | `ForMathlib`, `Mathlib` | Mathlib |
+| `QM` | Generic quantum mechanics and many-body theory, not specific to DFT. Basic QM (expectation values, variances, uncertainty, unbounded operators) comes from Physlib (`QM/Basic.lean`). | `ForMathlib`, `QM`, `Mathlib`, `Physlib`, `QuantumInfo` (shipped in the `Physlib` package) | Physlib (via PhyslibAlpha) |
+| `DFT` | Density-functional theory: `DFT/Lattice`, `DFT/Scope`, `DFT/Continuum`. | all of the above (plus `DFT`) | — |
 
 `PhyslibAlpha` (unreviewed) must not be imported, except the modules Miguel approved, listed in
-`PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py` (`EssentialSpectrum.Defs` for HVZ and `Geometry.Sphere.Fourier` for momentum-shell overlap). The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
+`PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py`; those exceptions apply only to `QM` and `DFT`
+(never `ForMathlib`). `scripts/ci/check_layers.py` enforces the external-dependency allowlists (`ALLOWED_IMPORT_ROOTS`,
+`PHYSLIB_ALPHA_ALLOWED`), the library order, and the folder DAG across both ordinary and module-system (`public`, `meta`,
+`import all`) imports, including the library root files. The root files `ForMathlib.lean`, `QM.lean`, `DFT.lean` import every
 module of their library; they are maintained with `lake exe mk_all` and checked in CI.
 
 Code moved into `ForMathlib`/`QM` from `DFT` takes the namespace of the object it is about (Mathlib's where one
@@ -251,7 +254,7 @@ After adding a file: `lake exe mk_all`, then `python3 scripts/ci/gen_module_inde
 | Axiom audit + self-test | `scripts/ci/check_axioms.sh`, `scripts/ci/test_axiom_check.sh` |
 | Hygiene (forbidden constructs, duplicate names, heartbeat reasons, module docstrings, file and folder sizes) | `python3 scripts/ci/check_hygiene.py --strict` |
 | Generated files reproducible | `scripts/ci/check_generated.sh` |
-| Layering | `python3 scripts/ci/check_layers.py` |
+| Layering (library order, external-dependency allowlists, folder DAG) | `python3 scripts/ci/check_layers.py` |
 | Module index up to date | `python3 scripts/ci/gen_module_index.py --check` |
 | Main results exist and are in the blueprint | `python3 scripts/ci/check_main_results.py --strict --list f`, `lake exe checkdecls f` |
 | Blueprint references | `lake exe checkdecls blueprint/lean_decls` |
