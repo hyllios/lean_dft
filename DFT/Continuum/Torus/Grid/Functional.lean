@@ -81,17 +81,23 @@ private lemma diagonal {X : Type*} (x : X) (P : ℕ → ℕ → X → Prop)
   choose r hr using he
   exact ⟨k, ht, r, (h 0).mono hr⟩
 
-theorem recovery (ρ : CircleL1) :
-    ∃ r : ℕ → CircleL1, Tendsto r atTop (𝓝 ρ) ∧
-      Tendsto (fun b ↦ lattice W spin b (r b)) atTop (𝓝 (continuum W spin ρ)) := by
-  by_cases hρ : continuum W spin ρ = ∞
+/-- Turn arbitrarily accurate local upper bounds into a single recovery sequence. -/
+theorem recovery_of_near {X : Type*} [MetricSpace X] {F : X → ℝ≥0∞}
+    {A : ℕ → X → ℝ≥0∞} (ρ : X)
+    (hl : ∀ {r : ℕ → X}, Tendsto r atTop (𝓝 ρ) →
+      F ρ ≤ liminf (fun b ↦ A b (r b)) atTop)
+    (hn : F ρ ≠ ∞ → ∀ {ε : ℝ}, 0 < ε →
+      ∀ᶠ b in atTop, ∃ d : X, dist d ρ < ε ∧ A b d < ENNReal.ofReal ((F ρ).toReal + ε)) :
+    ∃ r : ℕ → X, Tendsto r atTop (𝓝 ρ) ∧
+      Tendsto (fun b ↦ A b (r b)) atTop (𝓝 (F ρ)) := by
+  by_cases hρ : F ρ = ∞
   · refine ⟨fun _ ↦ ρ, tendsto_const_nhds, tendsto_order.mpr ⟨fun a ha ↦ ?_, fun c hc ↦ ?_⟩⟩
-    · exact eventually_lt_of_lt_liminf (ha.trans_le (liminf_bound W spin tendsto_const_nhds))
+    · exact eventually_lt_of_lt_liminf (ha.trans_le (hl tendsto_const_nhds))
     exact (hc.not_ge (hρ ▸ le_top)).elim
   let ε := fun i : ℕ ↦ 1 / ((i : ℝ) + 1)
-  let A := (continuum W spin ρ).toReal
-  let P (i b : ℕ) (d : CircleL1) := dist d ρ < ε i ∧ lattice W spin b d < ENNReal.ofReal (A + ε i)
-  obtain ⟨k, hk, r, hr⟩ := diagonal ρ P (fun i ↦ near W spin ρ hρ
+  let cost := (F ρ).toReal
+  let P (i b : ℕ) (d : X) := dist d ρ < ε i ∧ A b d < ENNReal.ofReal (cost + ε i)
+  obtain ⟨k, hk, r, hr⟩ := diagonal ρ P (fun i ↦ hn hρ
     (show 0 < ε i by unfold ε; positivity))
   have he : Tendsto (fun b ↦ ε (k b)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat.comp hk
@@ -99,12 +105,17 @@ theorem recovery (ρ : CircleL1) :
     refine Metric.tendsto_nhds.mpr fun δ hδ ↦ ?_
     filter_upwards [hr, he.eventually (gt_mem_nhds hδ)] with b hb he'
     exact hb.1.trans he'
-  have hu : Tendsto (fun b ↦ ENNReal.ofReal (A + ε (k b))) atTop (𝓝 (continuum W spin ρ)) := by
-    simpa [A, ENNReal.ofReal_toReal hρ] using ENNReal.tendsto_ofReal (he.const_add A)
+  have hu : Tendsto (fun b ↦ ENNReal.ofReal (cost + ε (k b))) atTop (𝓝 (F ρ)) := by
+    simpa [cost, ENNReal.ofReal_toReal hρ] using ENNReal.tendsto_ofReal (he.const_add cost)
   refine ⟨r, hd, tendsto_order.mpr ⟨fun a ha ↦ ?_, fun c hc ↦ ?_⟩⟩
-  · exact eventually_lt_of_lt_liminf (ha.trans_le (liminf_bound W spin hd))
+  · exact eventually_lt_of_lt_liminf (ha.trans_le (hl hd))
   filter_upwards [hr, hu.eventually (gt_mem_nhds hc)] with b hb he'
   exact hb.2.trans he'
+
+theorem recovery (ρ : CircleL1) :
+    ∃ r : ℕ → CircleL1, Tendsto r atTop (𝓝 ρ) ∧
+      Tendsto (fun b ↦ lattice W spin b (r b)) atTop (𝓝 (continuum W spin ρ)) :=
+  recovery_of_near ρ (liminf_bound W spin) (fun hρ ↦ near W spin ρ hρ)
 
 /-- Γ-convergence in the strong L¹ topology, including empty density fibers. -/
 theorem ring_limit :

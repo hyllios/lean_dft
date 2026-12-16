@@ -1410,7 +1410,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-765 modules, 143252 lines.
+781 modules, 144573 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1796,14 +1796,40 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.Grid.Cells` | 137 | Cells of a uniform odd mesh on the configuration torus -/ |
 | `DFT.Continuum.Torus.Grid.Compactness` | 73 | Compactness and energy convergence on the fermionic mesh -/ |
 | `DFT.Continuum.Torus.Grid.Counting` | 72 | Exact counting measure normalization of the position grid -/ |
-| `DFT.Continuum.Torus.Grid.Functional` | 118 | The interacting pure constrained search on refining rings -/ |
+| `DFT.Continuum.Torus.Grid.Functional` | 129 | The interacting pure constrained search on refining rings -/ |
 | `DFT.Continuum.Torus.Grid.Interaction` | 167 | Interaction and one-body density of grid spinors -/ |
 | `DFT.Continuum.Torus.Grid.Kinetic` | 126 | Lower and upper kinetic estimates for interacting ring meshes -/ |
-| `DFT.Continuum.Torus.Grid.Orthogonal` | 120 | Exact orthogonality of sampled Fourier modes -/ |
+| `DFT.Continuum.Torus.Grid.Orthogonal` | 132 | Exact orthogonality of sampled Fourier modes -/ |
 | `DFT.Continuum.Torus.Grid.Projection` | 123 | Normalized Fourier-box projection preserving fermionic symmetry -/ |
 | `DFT.Continuum.Torus.Grid.Recovery` | 177 | The Fourier box parametrizes the entire site space -/ |
 | `DFT.Continuum.Torus.Grid.Sampling` | 97 | Strong convergence of piecewise constant grid samples -/ |
 | `DFT.Continuum.Torus.Grid.Symbol` | 96 | Exact difference symbol and uniform kinetic comparison -/ |
+
+### `DFT/Continuum/Torus/Grid/Inverse/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Grid.Inverse.Cluster` | 69 | Weak-star limits of representing potentials |
+| `DFT.Continuum.Torus.Grid.Inverse.Convergence` | 69 | Gauge fixing and convergence of the whole inverse sequence |
+| `DFT.Continuum.Torus.Grid.Inverse.Ring` | 59 | Inverse convergence for interacting fermions on a refining ring |
+| `DFT.Continuum.Torus.Grid.Inverse.Search` | 70 | Cost convergence at densities with bounded supporting fields |
+
+### `DFT/Continuum/Torus/Grid/Singular/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Grid.Singular.Domination` | 77 | Comparing sampled and continuum inverse separations |
+| `DFT.Continuum.Torus.Grid.Singular.Integral` | 108 | Identifying the extended interaction integral |
+| `DFT.Continuum.Torus.Grid.Singular.Limit` | 72 | Removing the cutoff and refining the mesh together |
+| `DFT.Continuum.Torus.Grid.Singular.Lower` | 81 | The singular search and its lower bound |
+| `DFT.Continuum.Torus.Grid.Singular.Pairs` | 79 | Many-particle inverse-separation repulsion |
+| `DFT.Continuum.Torus.Grid.Singular.Phase` | 104 | Phase errors within a grid cell |
+| `DFT.Continuum.Torus.Grid.Singular.Rate` | 74 | An explicit mesh condition for the inverse separation |
+| `DFT.Continuum.Torus.Grid.Singular.Sampling` | 97 | An energy bound on the error of step sampling |
+| `DFT.Continuum.Torus.Grid.Singular.Schedule` | 88 | A target-independent schedule of cutoffs |
+| `DFT.Continuum.Torus.Grid.Singular.Separation` | 77 | Inverse separation on the ring |
+| `DFT.Continuum.Torus.Grid.Singular.TrialBound` | 83 | Soft repulsion on normalized mesh trials |
+| `DFT.Continuum.Torus.Grid.Singular.Weighted` | 91 | Weighted sampling errors |
 
 ### `DFT/Continuum/Torus/GroundState/`
 
@@ -2517,4 +2543,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 325021 lines of Lean.
+Total: 326342 lines of Lean.

@@ -53,37 +53,49 @@ lemma eigen (b : ℕ) (k : Fin N → ℤ) (j : Fin N) :
   refine he.trans (ht.trans ?_)
   rw [hs, Pi.smul_apply, hm, snap_shift x _ (step_grid b j), character_add, smul_eq_mul, mul_comm]
 
-lemma mode_orthogonal {k l : Fin N → ℤ} (hk : k ∈ modes N b) (hl : l ∈ modes N b)
-    (hne : k ≠ l) : ⟪mode b k, mode b l⟫_ℂ = 0 := by
+lemma shift_orthogonal {k l : Fin N → ℤ} (hk : k ∈ modes N b) (hl : l ∈ modes N b)
+    (hne : k ≠ l) (u v : TorusL2 (Fin N))
+    (hu : ∀ j, shift b j u = mFourier k (step b j) • u)
+    (hv : ∀ j, shift b j v = mFourier l (step b j) • v) : ⟪u, v⟫_ℂ = 0 := by
   obtain ⟨j, hj⟩ := distinct hk hl hne
   let a := mFourier k (step b j)
   let c := mFourier l (step b j)
   have ha : a * conj a = 1 := by
     simp [a, Complex.mul_conj, Complex.normSq_eq_norm_sq, character_norm]
-  have h := (shift b j).inner_map_map (mode b k) (mode b l)
-  rw [eigen, eigen, inner_smul_left, inner_smul_right] at h
+  have h := (shift b j).inner_map_map u v
+  rw [hu, hv, inner_smul_left, inner_smul_right] at h
   by_contra hn
   apply hj
   apply mul_right_cancel₀ hn
   calc
-    _ = a * (conj a * (c * ⟪mode b k, mode b l⟫_ℂ)) := congrArg (a * ·) h.symm
+    _ = a * (conj a * (c * ⟪u, v⟫_ℂ)) := congrArg (a * ·) h.symm
     _ = _ := by rw [← mul_assoc, ha, one_mul]
 
+lemma mode_orthogonal {k l : Fin N → ℤ} (hk : k ∈ modes N b) (hl : l ∈ modes N b)
+    (hne : k ≠ l) : ⟪mode b k, mode b l⟫_ℂ = 0 := by
+  exact shift_orthogonal hk hl hne _ _ (eigen b k) (eigen b l)
+
+lemma orthogonal_sum (b : ℕ) (g : (Fin N → ℤ) → TorusL2 (Fin N))
+    (hg : ∀ k j, shift b j (g k) = mFourier k (step b j) • g k)
+    (c : (Fin N → ℤ) → ℂ) :
+    ‖∑ k ∈ modes N b, c k • g k‖ ^ 2 = ∑ k ∈ modes N b, ‖c k‖ ^ 2 * ‖g k‖ ^ 2 := by
+  apply Complex.ofReal_injective
+  rw [Complex.ofReal_pow, Complex.ofReal_sum]
+  change (RCLike.ofReal (K := ℂ) ‖∑ k ∈ modes N b, c k • g k‖) ^ 2 = _
+  rw [← inner_self_eq_norm_sq_to_K, sum_inner]
+  refine sum_congr rfl fun k hk ↦ ?_
+  rw [inner_sum, sum_eq_single_of_mem k hk]
+  · rw [inner_self_eq_norm_sq_to_K, norm_smul, ← mul_pow, Complex.ofReal_pow]
+    rfl
+  intro l hl hne
+  rw [inner_smul_left, inner_smul_right, shift_orthogonal hk hl (Ne.symm hne) _ _
+    (hg k) (hg l)]
+  simp
 
 /-- No aliasing within the centered frequency box. -/
 theorem parseval (b : ℕ) (c : (Fin N → ℤ) → ℂ) :
     ‖∑ k ∈ modes N b, c k • mode b k‖ ^ 2 = ∑ k ∈ modes N b, ‖c k‖ ^ 2 := by
-  apply Complex.ofReal_injective
-  rw [Complex.ofReal_pow, Complex.ofReal_sum]
-  change (RCLike.ofReal (K := ℂ) ‖∑ k ∈ modes N b, c k • mode b k‖) ^ 2 = _
-  rw [← inner_self_eq_norm_sq_to_K, sum_inner]
-  refine sum_congr rfl fun k hk ↦ ?_
-  rw [inner_sum, sum_eq_single_of_mem k hk]
-  · rw [inner_self_eq_norm_sq_to_K, norm_smul, mode_norm, mul_one, Complex.ofReal_pow]
-    rfl
-  intro l hl hne
-  rw [inner_smul_left, inner_smul_right, mode_orthogonal hk hl (Ne.symm hne)]
-  simp
+  simpa only [mode_norm, one_pow, mul_one] using orthogonal_sum b (mode b) (eigen b) c
 
 /-- Box projection followed by evaluation at mesh sites. -/
 def sample (b : ℕ) (u : TorusL2 (Fin N)) : TorusL2 (Fin N) :=

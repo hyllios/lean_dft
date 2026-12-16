@@ -56,7 +56,7 @@ lemma nonneg (x : UnitAddTorus (Fin N) → UnitAddTorus (Fin N)) (u : TorusL2 (F
   rw [expectation]
   exact integral_nonneg fun _ ↦ mul_nonneg (W.nn _) (sq_nonneg _)
 
-private lemma integrable (b : ℕ) (u : TorusL2 (Fin N)) :
+lemma integrable (b : ℕ) (u : TorusL2 (Fin N)) :
     Integrable (fun z ↦ W.value (snap b z) * probability u z) (torusMeasure _) :=
   (L1.integrable_coeFn (probability u)).bdd_mul (c := ‖W.value‖)
     (f := fun z ↦ W.value (snap b z))
