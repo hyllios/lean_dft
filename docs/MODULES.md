@@ -1410,7 +1410,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-861 modules, 153758 lines.
+883 modules, 157075 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2064,6 +2064,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.Torus.TimeDependent.Density.Direct.Perturbation` | 115 | Bounded perturbation in the shifted Hamiltonian coordinates |
 | `DFT.Continuum.Torus.TimeDependent.Density.Direct.Uniqueness` | 127 | Uniqueness in the Schrödinger initial value problem |
 
+### `DFT/Continuum/Torus/TimeDependent/Density/Geometric/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.TimeDependent.Density.Geometric.Gap` | 148 | A uniform geometric gap at fixed total momentum |
+| `DFT.Continuum.Torus.TimeDependent.Density.Geometric.Inverse` | 165 | The full geometric inverse and uniform plane-wave bounds |
+| `DFT.Continuum.Torus.TimeDependent.Density.Geometric.Limit` | 85 | Plane-wave approximation of the geometric inverse |
+
 ### `DFT/Continuum/Torus/TimeDependent/Density/Interaction/`
 
 | Module | Lines | Content |
@@ -2600,13 +2608,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Lattice.TDDFT.ChargeCut` | 191 | Speed of charge transfer across a cut |
 | `DFT.Lattice.TDDFT.Counterexample` | 186 | Counterexample to Theorem 2 of Farzanehpour–Tokatly |
 | `DFT.Lattice.TDDFT.Dimer` | 233 | A reality check: one particle on two sites |
 | `DFT.Lattice.TDDFT.Dynamics` | 297 | Lattice quantum dynamics: continuity and force balance |
 | `DFT.Lattice.TDDFT.Ensemble` | 373 | Ensembles in lattice TDDFT (purification) |
 | `DFT.Lattice.TDDFT.EnsemblePure` | 392 | Ground-state ensembles of a generic Hamiltonian are pure |
 | `DFT.Lattice.TDDFT.Excited` | 59 | Excited states outside the exceptional set |
-| `DFT.Lattice.TDDFT.Existence` | 415 | Existence and uniqueness of lattice TDDFT (Farzanehpour–Tokatly Theorem 1) |
+| `DFT.Lattice.TDDFT.Existence` | 432 | Existence and uniqueness of lattice TDDFT (Farzanehpour–Tokatly Theorem 1) |
 | `DFT.Lattice.TDDFT.ForceBalance` | 312 | The force-balance matrix of lattice TDDFT at a ground state |
 | `DFT.Lattice.TDDFT.Frozen` | 216 | Frozen densities: a total failure of TDDFT uniqueness |
 | `DFT.Lattice.TDDFT.FrozenPair` | 116 | Frozen densities for complex eigenstates |
@@ -2619,6 +2628,28 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.TDDFT.Spin` | 485 | Spin-resolved lattice TDDFT |
 | `DFT.Lattice.TDDFT.TwoElectron` | 73 | One up and one down electron: total-density HK for every potential |
 
+### `DFT/Lattice/TDDFT/Geometric/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.TDDFT.Geometric.Acceleration` | 93 | Forbidden acceleration for geometric propagation |
+| `DFT.Lattice.TDDFT.Geometric.Approximation` | 156 | Regular real Slater determinants are dense at fixed interior occupations |
+| `DFT.Lattice.TDDFT.Geometric.Branches` | 162 | Geometric branches of the spin-singlet Hubbard dimer |
+| `DFT.Lattice.TDDFT.Geometric.Circle` | 182 | The angular part of the geometric singlet dimer equation |
+| `DFT.Lattice.TDDFT.Geometric.ComplexSlater` | 179 | Complex determinants at fixed site occupations |
+| `DFT.Lattice.TDDFT.Geometric.Continuation` | 183 | Continuation of dimer trajectories through an empty site |
+| `DFT.Lattice.TDDFT.Geometric.Evolution` | 148 | Geometric lattice evolution |
+| `DFT.Lattice.TDDFT.Geometric.Global` | 200 | Global classification for densities of the interacting singlet |
+| `DFT.Lattice.TDDFT.Geometric.Interior` | 99 | Local geometric representability from any interior occupation vector |
+| `DFT.Lattice.TDDFT.Geometric.Kernel` | 94 | Geometric singularities and invisible potentials |
+| `DFT.Lattice.TDDFT.Geometric.Laplacian` | 192 | Occupation velocities in geometric Kohn–Sham dynamics |
+| `DFT.Lattice.TDDFT.Geometric.Orbitals` | 191 | Geometric Kohn–Sham evolution of occupied orbitals |
+| `DFT.Lattice.TDDFT.Geometric.Projection` | 158 | Geometric lattice TDDFT: projection of the free velocity |
+| `DFT.Lattice.TDDFT.Geometric.Scaling` | 170 | Preparing a geometrically regular determinant |
+| `DFT.Lattice.TDDFT.Geometric.Singlet` | 149 | Speed and empty sites in an interacting Hubbard singlet |
+| `DFT.Lattice.TDDFT.Geometric.Square` | 147 | Separating force balance and geometric inversion |
+| `DFT.Lattice.TDDFT.Geometric.SquareInverse` | 94 | Geometric multipliers on the square at fixed density |
+
 ### `DFT/Scope/`
 
 | Module | Lines | Content |
@@ -2629,6 +2660,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.Duality` | 118 | Lieb duality for a scope |
 | `DFT.Scope.Eigenstates` | 206 | Representability by eigenstates (stage 2) |
 | `DFT.Scope.Functionals` | 176 | The constrained-search functionals of a scope |
+| `DFT.Scope.Geometry` | 114 | Affine identities and two-coordinate projections |
 | `DFT.Scope.HK` | 154 | Critical states and the Hohenberg–Kohn theorems for a scope |
 | `DFT.Scope.MomentMap` | 123 | The density of a Lie-algebra scope as a moment map |
 | `DFT.Scope.PhotonDimer` | 269 | Electron–photon dimer in the oscillator number basis |
@@ -2643,4 +2675,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 335527 lines of Lean.
+Total: 338844 lines of Lean.

@@ -188,41 +188,47 @@ def omega : Set ((C → ℝ) × (C → ℝ)) := {ψ | (kJ H0 n ψ).det ≠ 0}
 
 lemma isOpen_omega : IsOpen (omega H0 n) := by
   have hc : Continuous (fun ψ : (C → ℝ) × (C → ℝ) => (kJ H0 n ψ).det) :=
-    (contDiff_det_of_entries (fun p : PS C V => kJ H0 n p.1) (contDiff_kJ_entry H0 n)).continuous.comp
+    (contDiff_det_of_entries (fun p : PS C V => kJ H0 n p.1)
+      (contDiff_kJ_entry H0 n)).continuous.comp
       (f := fun ψ : (C → ℝ) × (C → ℝ) => ((ψ, (0 : V → ℝ)) : PS C V))
       (continuous_id.prodMk (continuous_const (y := (0 : V → ℝ))))
   exact isOpen_ne_fun hc continuous_const
 
-/-- **Local solution of the NLSE** (Picard–Lindelöf), with a uniform Lipschitz constant on a ball
-inside `Ω`. -/
-theorem exists_local {ndd : ℝ → V → ℝ} (hcont : Continuous ndd) {t0 : ℝ}
-    {ψ0 : (C → ℝ) × (C → ℝ)} (hψ0 : ψ0 ∈ omega H0 n) :
-    ∃ ε > 0, ∃ a > 0, ∃ K : ℝ≥0, ∃ α : ℝ → (C → ℝ) × (C → ℝ), α t0 = ψ0 ∧
-      closedBall ψ0 a ⊆ omega H0 n ∧
-      (∀ t ∈ Ioo (t0 - ε) (t0 + ε), HasDerivAt α (nlse H0 n ndd t (α t)) t) ∧
-      (∀ t ∈ Ioo (t0 - ε) (t0 + ε), LipschitzOnWith K (nlse H0 n ndd t) (closedBall ψ0 a)) := by
-  set p0 : PS C V := (ψ0, ndd t0)
+/-- Local ODE with a smooth field and continuous input data. Both force balance
+and geometric projection use this estimate, with different regular sets. -/
+theorem local_with_parameters {X P : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {F : X × P → X} {data : ℝ → P} {domain : Set X} {ψ0 : X} {t0 : ℝ}
+    (hopen : IsOpen domain) (hψ0 : ψ0 ∈ domain) (hcont : Continuous data)
+    (hsmooth : ContDiffAt ℝ ⊤ F (ψ0, data t0)) :
+    ∃ ε > 0, ∃ a > 0, ∃ K : ℝ≥0, ∃ α : ℝ → X, α t0 = ψ0 ∧
+      closedBall ψ0 a ⊆ domain ∧
+      (∀ t ∈ Ioo (t0 - ε) (t0 + ε), HasDerivAt α (F (α t, data t)) t) ∧
+      (∀ t ∈ Ioo (t0 - ε) (t0 + ε),
+        LipschitzOnWith K (fun x => F (x, data t)) (closedBall ψ0 a)) := by
+  set p0 : X × P := (ψ0, data t0)
   obtain ⟨K, U, hU, hLip⟩ :=
-    ((contDiffAt_field H0 n (p0 := p0) hψ0).of_le le_top).exists_lipschitzOnWith
+    (hsmooth.of_le le_top).exists_lipschitzOnWith
   obtain ⟨ε1, hε1, hball1⟩ := Metric.mem_nhds_iff.mp hU
-  obtain ⟨ε2, hε2, hball2⟩ := Metric.isOpen_iff.mp (isOpen_omega H0 n) ψ0 hψ0
+  obtain ⟨ε2, hε2, hball2⟩ := Metric.isOpen_iff.mp hopen ψ0 hψ0
   set a : ℝ := min ε1 ε2 / 2
   have ha : 0 < a := by positivity
   have hm : 0 < min ε1 ε2 := lt_min hε1 hε2
   have ha_def : a = min ε1 ε2 / 2 := rfl
   have ha1 : a < ε1 := by have := min_le_left ε1 ε2; rw [ha_def]; linarith
   have ha2 : a < ε2 := by have := min_le_right ε1 ε2; rw [ha_def]; linarith
-  have hU' : ∀ p : PS C V, dist p p0 ≤ a → p ∈ U := fun p hp =>
+  have hU' : ∀ p : X × P, dist p p0 ≤ a → p ∈ U := fun p hp =>
     hball1 (mem_ball.mpr (lt_of_le_of_lt hp ha1))
-  have hΩ : closedBall ψ0 a ⊆ omega H0 n := fun ψ hψ =>
+  have hΩ : closedBall ψ0 a ⊆ domain := fun ψ hψ =>
     hball2 (mem_ball.mpr (lt_of_le_of_lt (mem_closedBall.mp hψ) ha2))
   obtain ⟨δ, hδ, hδc⟩ := Metric.continuous_iff.mp hcont t0 a ha
-  set L : ℝ := ‖field H0 n p0‖ + K * a
+  set L : ℝ := ‖F p0‖ + K * a
   have hL : 0 ≤ L := by positivity
-  have hbound : ∀ p : PS C V, dist p p0 ≤ a → ‖field H0 n p‖ ≤ L := by
+  have hbound : ∀ p : X × P, dist p p0 ≤ a → ‖F p‖ ≤ L := by
     intro p hp
     have h1 := hLip.dist_le_mul p (hU' p hp) p0 (hU' p0 (by simp [ha.le]))
-    calc ‖field H0 n p‖ ≤ ‖field H0 n p0‖ + dist (field H0 n p) (field H0 n p0) := by
+    calc ‖F p‖ ≤ ‖F p0‖ + dist (F p) (F p0) := by
           rw [dist_eq_norm]; exact norm_le_norm_add_norm_sub' _ _
       _ ≤ L := by
           simp only [L]; gcongr; exact h1.trans (by gcongr)
@@ -234,7 +240,7 @@ theorem exists_local {ndd : ℝ → V → ℝ} (hcont : Continuous ndd) {t0 : �
     calc L * ε ≤ L * (a / (L + 1)) := by gcongr
       _ ≤ a := by rw [mul_div_assoc', div_le_iff₀ (by positivity)]; nlinarith
   -- the time slices stay in `U`
-  have hslice : ∀ t ∈ Icc (t0 - ε) (t0 + ε), ∀ ψ ∈ closedBall ψ0 a, (ψ, ndd t) ∈ U := by
+  have hslice : ∀ t ∈ Icc (t0 - ε) (t0 + ε), ∀ ψ ∈ closedBall ψ0 a, (ψ, data t) ∈ U := by
     intro t ht ψ hψ
     apply hU'
     have hdt : dist t t0 < δ := by
@@ -242,18 +248,18 @@ theorem exists_local {ndd : ℝ → V → ℝ} (hcont : Continuous ndd) {t0 : �
     rw [Prod.dist_eq]
     exact max_le (mem_closedBall.mp hψ) (hδc t hdt).le
   have hlipt : ∀ t ∈ Icc (t0 - ε) (t0 + ε),
-      LipschitzOnWith K (nlse H0 n ndd t) (closedBall ψ0 a) := by
+      LipschitzOnWith K (fun x => F (x, data t)) (closedBall ψ0 a) := by
     intro t ht
-    have := hLip.comp (LipschitzWith.prodMk_right (ndd t)).lipschitzOnWith
+    have := hLip.comp (LipschitzWith.prodMk_right (data t)).lipschitzOnWith
       (fun ψ hψ => hslice t ht ψ hψ)
     rw [mul_one] at this
     exact this
-  have hPL : IsPicardLindelof (nlse H0 n ndd) (tmin := t0 - ε) (tmax := t0 + ε)
+  have hPL : IsPicardLindelof (fun t x => F (x, data t)) (tmin := t0 - ε) (tmax := t0 + ε)
       ⟨t0, by constructor <;> linarith⟩ ψ0 ⟨a, ha.le⟩ 0 ⟨L, hL⟩ K := {
     lipschitzOnWith := hlipt
     continuousOn := by
       intro ψ hψ
-      have hc : ContinuousOn (field H0 n) U := hLip.continuousOn
+      have hc : ContinuousOn F U := hLip.continuousOn
       refine hc.comp (continuous_const.prodMk hcont).continuousOn ?_
       intro t ht; exact hslice t ht ψ hψ
     norm_le := by
@@ -270,6 +276,17 @@ theorem exists_local {ndd : ℝ → V → ℝ} (hcont : Continuous ndd) {t0 : �
   obtain ⟨α, hα0, hα⟩ := hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   refine ⟨ε, hε, a, ha, K, α, hα0, hΩ, fun t ht => ?_, fun t ht => hlipt t (Ioo_subset_Icc_self ht)⟩
   exact (hα t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+
+/-- **Local solution of the NLSE** (Picard–Lindelöf), with a uniform Lipschitz constant on a ball
+inside `Ω`. -/
+theorem exists_local {ndd : ℝ → V → ℝ} (hcont : Continuous ndd) {t0 : ℝ}
+    {ψ0 : (C → ℝ) × (C → ℝ)} (hψ0 : ψ0 ∈ omega H0 n) :
+    ∃ ε > 0, ∃ a > 0, ∃ K : ℝ≥0, ∃ α : ℝ → (C → ℝ) × (C → ℝ), α t0 = ψ0 ∧
+      closedBall ψ0 a ⊆ omega H0 n ∧
+      (∀ t ∈ Ioo (t0 - ε) (t0 + ε), HasDerivAt α (nlse H0 n ndd t (α t)) t) ∧
+      (∀ t ∈ Ioo (t0 - ε) (t0 + ε), LipschitzOnWith K (nlse H0 n ndd t) (closedBall ψ0 a)) := by
+  exact local_with_parameters (F := field H0 n) (t0 := t0)
+    (isOpen_omega H0 n) hψ0 hcont (contDiffAt_field H0 n hψ0)
 
 end localSolution
 
