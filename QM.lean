@@ -723,6 +723,7 @@ import QM.Schrodinger.Kato.CoulombNull
 import QM.Schrodinger.Kato.Cusp
 import QM.Schrodinger.Kato.DensityCusp
 import QM.Schrodinger.Kato.DensityMarginal
+import QM.Schrodinger.Kato.DensityZero
 import QM.Schrodinger.Kato.Gauge
 import QM.Schrodinger.Kato.GaugeGradient
 import QM.Schrodinger.Kato.HydrogenCusp

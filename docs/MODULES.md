@@ -388,7 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-742 modules, 145462 lines.
+743 modules, 145553 lines.
 
 ### `QM/`
 
@@ -1383,6 +1383,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Schrodinger.Kato.Cusp` | 556 | Kato's cusp conditions for molecules |
 | `QM.Schrodinger.Kato.DensityCusp` | 787 | The one-electron density and its cusp (K6.1, core) |
 | `QM.Schrodinger.Kato.DensityMarginal` | 164 | The one-electron density is the marginal of `\|ψ̃\|²` |
+| `QM.Schrodinger.Kato.DensityZero` | 91 | Differentiability of a molecular density at its zeros |
 | `QM.Schrodinger.Kato.Gauge` | 782 | The weak gauge equation (K2.2) |
 | `QM.Schrodinger.Kato.GaugeGradient` | 555 | Weak gradient of the Jastrow-gauged eigenfunction |
 | `QM.Schrodinger.Kato.HydrogenCusp` | 309 | Kato's cusp condition for hydrogen-like atoms |
@@ -1409,7 +1410,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-741 modules, 140560 lines.
+765 modules, 143252 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1441,8 +1442,17 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Module | Lines | Content |
 |---|---|---|
+| `DFT.Continuum.Coulomb.Reconstruction.Analytic` | 68 | Analytic continuation of a difference of nuclear potentials |
+| `DFT.Continuum.Coulomb.Reconstruction.Charges` | 84 | Recovering the Coulomb pole at every point |
+| `DFT.Continuum.Coulomb.Reconstruction.Comparison` | 83 | Strict comparison between competing molecular fields |
 | `DFT.Continuum.Coulomb.Reconstruction.Dual` | 58 | The fermionic ground space at every maximizing nuclear field -/ |
+| `DFT.Continuum.Coulomb.Reconstruction.Ensemble` | 88 | Molecular identification from finite ground ensembles |
+| `DFT.Continuum.Coulomb.Reconstruction.Identification` | 68 | Identification of a fermionic molecule up to relabelling |
+| `DFT.Continuum.Coulomb.Reconstruction.Mixture` | 103 | Density pairings and variational bounds for finite mixtures |
+| `DFT.Continuum.Coulomb.Reconstruction.Patch` | 124 | A patch of constancy from one common molecular eigenvector |
+| `DFT.Continuum.Coulomb.Reconstruction.Recovery` | 104 | Variational reconstruction from an almost-everywhere density |
 | `DFT.Continuum.Coulomb.Reconstruction.Residual` | 72 | Cancelling the common kinetic energy and electron repulsion -/ |
+| `DFT.Continuum.Coulomb.Reconstruction.Visible` | 84 | Which nuclei can be detected by the first derivative? |
 
 ### `DFT/Continuum/General/`
 
@@ -1462,6 +1472,31 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.General.TransportRadial` | 162 | An exact two-electron transport benchmark |
 | `DFT.Continuum.General.VRep` | 86 | Pure and ensemble `v`-representability, abstractly |
 | `DFT.Continuum.General.Weizsaecker` | 83 | The Euclidean Hoffmann–Ostenhof inequality |
+
+### `DFT/Continuum/General/Inversion/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.General.Inversion.Asymptotic` | 102 | Asymptotic exchange-correlation potential of a neutral two-electron system |
+| `DFT.Continuum.General.Inversion.Cancellation` | 113 | Nuclear singularities of the two-electron inverse |
+| `DFT.Continuum.General.Inversion.Hartree` | 175 | The Hartree monopole at infinity |
+| `DFT.Continuum.General.Inversion.Transform` | 190 | Variational inversion away from finitely many centres |
+| `DFT.Continuum.General.Inversion.Variation` | 200 | Uniqueness of the molecular inverse potential |
+
+### `DFT/Continuum/General/Inversion/Dissociation/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.General.Inversion.Dissociation.Coarse` | 87 | What two fragment charges miss |
+| `DFT.Continuum.General.Inversion.Dissociation.Fragments` | 154 | The Kohn–Sham potential for a sum of fragment densities |
+| `DFT.Continuum.General.Inversion.Dissociation.Hydrogen` | 149 | Hydrogenic reference density at the bond midpoint |
+| `DFT.Continuum.General.Inversion.Dissociation.MeshLimit` | 109 | Uniform convergence through a moving crossover |
+| `DFT.Continuum.General.Inversion.Dissociation.MeshWall` | 82 | Exact excess over the two local plateaus |
+| `DFT.Continuum.General.Inversion.Dissociation.Peak` | 102 | Height, width and displacement of a Kohn–Sham barrier |
+| `DFT.Continuum.General.Inversion.Dissociation.Stability` | 124 | Stability of the inverse potential under relative density errors |
+| `DFT.Continuum.General.Inversion.Dissociation.Stencil` | 81 | Resolving the two-tail barrier on a mesh |
+| `DFT.Continuum.General.Inversion.Dissociation.Tails` | 139 | Exponential tails between two separated fragments |
+| `DFT.Continuum.General.Inversion.Dissociation.Trial` | 79 | Energy convergence can coexist with an empty bond |
 
 ### `DFT/Continuum/General/Recovery/`
 
@@ -2482,4 +2517,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 322238 lines of Lean.
+Total: 325021 lines of Lean.
