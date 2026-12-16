@@ -130,7 +130,7 @@ private lemma ann_mul_self_eq_zero {K : ℕ} (i : Fin K) : ann i * ann i = (0 : 
   have h := congrArg Matrix.conjTranspose (cre_mul_self i)
   simpa [ann, conjTranspose_mul] using h
 
-private lemma hop_commutator {K : ℕ} (a b c d : Fin K) :
+lemma hop_commutator {K : ℕ} (a b c d : Fin K) :
     (cre a * ann b) * (cre c * ann d) - (cre c * ann d) * (cre a * ann b) =
       (if b = c then cre a * ann d else 0) - (if a = d then cre c * ann b else 0) := by
   have h1 : (cre a * ann b) * (cre c * ann d) =

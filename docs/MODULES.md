@@ -388,7 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-669 modules, 138304 lines.
+698 modules, 140777 lines.
 
 ### `QM/`
 
@@ -609,6 +609,18 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Bands.Response.Warm` | 75 | Compressibility when many levels fit inside the thermal window |
 | `QM.Finite.Bands.Response.Wave` | 115 | A uniform long-wavelength limit in the metal |
 | `QM.Finite.Bands.Response.Weights` | 83 | Uniform estimates for the Fermi divided difference |
+
+### `QM/Finite/Embedding/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Embedding.Bath` | 101 | Canonical environment partners |
+| `QM.Finite.Embedding.Core` | 85 | Frozen occupied orbitals outside the bath |
+| `QM.Finite.Embedding.Count` | 86 | The number of bath orbitals |
+| `QM.Finite.Embedding.Cut` | 102 | Fragment and environment of a Slater projector |
+| `QM.Finite.Embedding.Minimal` | 71 | Removing pinned fragment indices from the embedding |
+| `QM.Finite.Embedding.Occupied` | 106 | Occupied orbitals of the embedded determinant |
+| `QM.Finite.Embedding.Split` | 82 | Orthogonal decomposition into the embedded and core projectors |
 
 ### `QM/Finite/Ensemble/`
 
@@ -922,6 +934,38 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Lattice.XXZLocal` | 893 | Local wall estimates in a larger pinned XXZ magnet |
 | `QM.ManyBody.Lattice.XXZThermal` | 995 | Thermal comparison for the pinned XXZ magnet |
 | `QM.ManyBody.Lattice.XXZTurns` | 568 | Counting contours by turns and repeated direction blocks |
+
+### `QM/ManyBody/Lattice/Boundary/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Lattice.Boundary.Coherence` | 70 | The maximum coherence of two distinct modes |
+| `QM.ManyBody.Lattice.Boundary.Variation` | 83 | Changing boundary bonds at fixed interaction |
+| `QM.ManyBody.Lattice.Boundary.Wrap` | 72 | Finite-range hopping around the end of the chain |
+
+### `QM/ManyBody/Lattice/Exchange/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Lattice.Exchange.Bond` | 73 | Spin algebra of a virtual doublon and hole |
+| `QM.ManyBody.Lattice.Exchange.Cost` | 94 | Energy of a single virtual transfer |
+| `QM.ManyBody.Lattice.Exchange.Elimination` | 101 | The effective Heisenberg quadratic form |
+| `QM.ManyBody.Lattice.Exchange.Energy` | 63 | Hubbard ground energy and the exchange approximation |
+| `QM.ManyBody.Lattice.Exchange.Error` | 68 | Fourth-order error of the antiferromagnetic spin approximation |
+| `QM.ManyBody.Lattice.Exchange.Filling` | 72 | Charge cost away from half filling |
+| `QM.ManyBody.Lattice.Exchange.Form` | 86 | Completing the square around the virtual hopping state |
+| `QM.ManyBody.Lattice.Exchange.Holes` | 117 | Simultaneous particle–hole transformation of both spin species |
+| `QM.ManyBody.Lattice.Exchange.Hopping` | 108 | Charge changes of a spin-independent hop |
+| `QM.ManyBody.Lattice.Exchange.Localized` | 83 | Localized trials in three adjacent number sectors |
+| `QM.ManyBody.Lattice.Exchange.Lower` | 87 | Variational lower bound on a finite bipartite cluster |
+| `QM.ManyBody.Lattice.Exchange.Maximum` | 87 | Optimizing the spin energy |
+| `QM.ManyBody.Lattice.Exchange.Mirror` | 81 | Mirrored half-filled vectors and site charges |
+| `QM.ManyBody.Lattice.Exchange.Plateau` | 62 | An interval of chemical potentials at half filling |
+| `QM.ManyBody.Lattice.Exchange.Projection` | 78 | Orthogonal decomposition by the presence of doublons |
+| `QM.ManyBody.Lattice.Exchange.Reflection` | 81 | Bipartite hopping and reflection of the Hubbard spectrum |
+| `QM.ManyBody.Lattice.Exchange.Sector` | 98 | Single occupation and the half-filled sector |
+| `QM.ManyBody.Lattice.Exchange.Selection` | 101 | Selection rules for virtual transfers |
+| `QM.ManyBody.Lattice.Exchange.Uniform` | 75 | Uniform exact density of a balanced repulsive cluster |
 
 ### `QM/ManyBody/Lattice/Order/`
 
@@ -2379,4 +2423,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 315080 lines of Lean.
+Total: 317553 lines of Lean.
