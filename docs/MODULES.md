@@ -5,7 +5,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `ForMathlib`: pure mathematics (Mathlib candidates)
 
-203 modules, 36042 lines.
+203 modules, 36116 lines.
 
 ### `ForMathlib/Algebra/BigOperators/`
 
@@ -135,7 +135,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `ForMathlib.Analysis.InnerProductSpace.Attainment` | 33 | Attainment of the form bound on the operator domain -/ |
-| `ForMathlib.Analysis.InnerProductSpace.BottomSpectrum` | 243 | The bottom of the form of a self-adjoint operator |
+| `ForMathlib.Analysis.InnerProductSpace.BottomSpectrum` | 317 | The bottom of the form of a self-adjoint operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactEigenbasis` | 148 | An eigenbasis for a compact symmetric injective operator |
 | `ForMathlib.Analysis.InnerProductSpace.CompactResolvent` | 207 | Eigenvectors and energy cutoffs for a compact positive inverse |
 | `ForMathlib.Analysis.InnerProductSpace.ComplexFormInverse` | 129 | Complex solution operator for a phase-invariant real form |
@@ -2313,4 +2313,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 310681 lines of Lean.
+Total: 310755 lines of Lean.

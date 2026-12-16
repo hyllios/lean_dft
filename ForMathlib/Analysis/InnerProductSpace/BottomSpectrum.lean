@@ -3,7 +3,8 @@ Copyright (c) 2026 Miguel A. L. Marques. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
-import Physlib.QuantumMechanics.Operators.SpectralTheory.SelfAdjoint
+import Mathlib.Analysis.InnerProductSpace.LinearPMap
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import ForMathlib.Analysis.InnerProductSpace.WeakHilbertLimit
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
@@ -52,25 +53,98 @@ lemma re_inner_self (v : H) : (⟪v, v⟫_ℂ).re = ‖v‖ ^ 2 := by
 theorem exists_sub_smul_eq (hA : IsSelfAdjoint A) {E : ℝ}
     (hE : ∀ x : A.domain, E * ‖(x : H)‖ ^ 2 ≤ (⟪(x : H), A x⟫_ℂ).re) {c : ℝ} (hc : c < E)
     (φ : H) : ∃ x : A.domain, A x - (c : ℂ) • (x : H) = φ := by
-  have hsym := LinearPMap.IsSelfAdjoint.isSymmetric hA
-  have hlow : E ∈ lowerBounds (LinearPMap.IsSymmetric.realNumericalRange A) := by
-    rintro r ⟨z, ⟨x, hx, rfl⟩, rfl⟩
-    have := hE x
-    simp only [Set.mem_ofPred_eq] at hx
-    rw [show ‖(x : H)‖ = 1 from hx] at this
-    simpa using this
-  have hreg : (c : ℂ) ∈ A.regularityDomain :=
-    hsym.Iio_subset_regularityDomain hlow ⟨c, hc, rfl⟩
-  rw [← LinearPMap.IsSelfAdjoint.resolventSet_eq_regularityDomain hA] at hreg
-  obtain ⟨y, hy⟩ := LinearMap.range_eq_top.mp (LinearPMap.mem_resolventSet_iff.mp hreg).2.1 φ
-  refine ⟨⟨y, (Submodule.mem_inf.mp y.2).1⟩, ?_⟩
-  rw [← hy]
-  simp [LinearPMap.sub_apply, LinearPMap.smul_apply]
+  let T : A.domain →ₗ[ℂ] H := A.toFun - (c : ℂ) • A.domain.subtype
+  have hgap : 0 < E - c := sub_pos.mpr hc
+  have hcoerc : ∀ x : A.domain, (E - c) * ‖(x : H)‖ ≤ ‖T x‖ := by
+    intro x
+    have hre : (E - c) * ‖(x : H)‖ ^ 2 ≤ (⟪(x : H), T x⟫_ℂ).re := by
+      have hx := hE x
+      simp only [T, LinearMap.sub_apply, LinearPMap.toFun_eq_coe, LinearMap.smul_apply,
+        Submodule.coe_subtype, inner_sub_right, inner_smul_right, sub_re, mul_re, ofReal_re,
+        ofReal_im, zero_mul, sub_zero, re_inner_self]
+      linarith
+    have hcs : (⟪(x : H), T x⟫_ℂ).re ≤ ‖(x : H)‖ * ‖T x‖ :=
+      (Complex.re_le_norm _).trans (norm_inner_le_norm _ _)
+    by_cases hx0 : ‖(x : H)‖ = 0
+    · rw [hx0, mul_zero]; exact norm_nonneg _
+    · have hxp : 0 < ‖(x : H)‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hx0)
+      nlinarith
+  have hrange_eq : (T.range : Set H) =
+      Set.range (fun p : A.graph => p.1.2 - (c : ℂ) • p.1.1) := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨⟨((x : H), A x), (LinearPMap.mem_graph_iff A).mpr ⟨x, rfl, rfl⟩⟩, rfl⟩
+    · rintro ⟨⟨⟨v, w⟩, hvw⟩, rfl⟩
+      obtain ⟨x, hxv, hxw⟩ := (LinearPMap.mem_graph_iff A).mp hvw
+      dsimp only at hxv hxw
+      exact ⟨x, by simp [T, hxv, hxw]⟩
+  have hclosed : IsClosed (T.range : Set H) := by
+    rw [hrange_eq]
+    have : CompleteSpace A.graph := hA.isClosed.completeSpace_coe
+    let f : A.graph → H := fun p => p.1.2 - (c : ℂ) • p.1.1
+    let K : NNReal := ⟨max (E - c)⁻¹ (1 + |c| * (E - c)⁻¹), by positivity⟩
+    have hal : AntilipschitzWith K f := AntilipschitzWith.of_le_mul_dist fun p q => by
+      obtain ⟨x, hxv, hxw⟩ := (LinearPMap.mem_graph_iff A).mp (p - q).2
+      have h1 : (x : H) = p.1.1 - q.1.1 := hxv
+      have h2 : A x = p.1.2 - q.1.2 := hxw
+      have hdiff : f p - f q = T x := by
+        simp only [f, T, LinearMap.sub_apply, LinearPMap.toFun_eq_coe, LinearMap.smul_apply,
+          Submodule.coe_subtype, h1, h2, smul_sub]
+        abel
+      have hx1 : ‖(x : H)‖ ≤ (E - c)⁻¹ * ‖T x‖ := by
+        rw [inv_mul_eq_div, le_div_iff₀' hgap]
+        exact hcoerc x
+      have hx2 : ‖A x‖ ≤ (1 + |c| * (E - c)⁻¹) * ‖T x‖ := by
+        have hAx : A x = T x + (c : ℂ) • (x : H) := by simp [T]
+        calc ‖A x‖ ≤ ‖T x‖ + ‖(c : ℂ) • (x : H)‖ := hAx ▸ norm_add_le _ _
+          _ = ‖T x‖ + |c| * ‖(x : H)‖ := by rw [norm_smul, Complex.norm_real, Real.norm_eq_abs]
+          _ ≤ ‖T x‖ + |c| * ((E - c)⁻¹ * ‖T x‖) := by gcongr
+          _ = (1 + |c| * (E - c)⁻¹) * ‖T x‖ := by ring
+      rw [Subtype.dist_eq, dist_eq_norm, dist_eq_norm, hdiff, Prod.norm_def]
+      change max ‖p.1.1 - q.1.1‖ ‖p.1.2 - q.1.2‖ ≤ (K : ℝ) * ‖T x‖
+      rw [← h1, ← h2]
+      exact max_le (hx1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)))
+        (hx2.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _)))
+    have huc : UniformContinuous f :=
+      (uniformContinuous_snd.sub
+        ((uniformContinuous_const_smul (c : ℂ)).comp uniformContinuous_fst)).comp
+        uniformContinuous_subtype_val
+    exact hal.isClosed_range huc
+  have horth : T.rangeᗮ = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro z hz
+    have hform : ∀ x : A.domain, ⟪(c : ℂ) • z, (x : H)⟫_ℂ = ⟪z, A x⟫_ℂ := by
+      intro x
+      have h0 : ⟪T x, z⟫_ℂ = 0 := hz (T x) ⟨x, rfl⟩
+      simp only [T, LinearMap.sub_apply, LinearPMap.toFun_eq_coe, LinearMap.smul_apply,
+        Submodule.coe_subtype, inner_sub_left, inner_smul_left, conj_ofReal, sub_eq_zero] at h0
+      have h0' := congrArg (starRingEnd ℂ) h0
+      rw [inner_conj_symm, map_mul, conj_ofReal, inner_conj_symm] at h0'
+      rw [inner_smul_left, conj_ofReal, ← h0']
+    have hadj : z ∈ A†.domain :=
+      LinearPMap.mem_adjoint_domain_of_exists z ⟨(c : ℂ) • z, hform⟩
+    have hzdom : z ∈ A.domain := by rwa [LinearPMap.isSelfAdjoint_def.mp hA] at hadj
+    have happ : A† ⟨z, hadj⟩ = (c : ℂ) • z :=
+      LinearPMap.adjoint_apply_eq hA.dense_domain ⟨z, hadj⟩ hform
+    have hzapp : A ⟨z, hzdom⟩ = (c : ℂ) • z :=
+      ((le_of_eq (LinearPMap.isSelfAdjoint_def.mp hA).symm).2 rfl).trans happ
+    have hzc := hE ⟨z, hzdom⟩
+    dsimp only at hzc
+    rw [hzapp, inner_smul_right, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
+      re_inner_self] at hzc
+    exact norm_eq_zero.mp (sq_eq_zero_iff.mp (by nlinarith [sq_nonneg ‖z‖]))
+  have htop : T.range = ⊤ := by
+    rw [← show T.range.topologicalClosure = T.range from SetLike.ext' hclosed.closure_eq,
+      Submodule.topologicalClosure_eq_top_iff, horth]
+  simpa [T] using LinearMap.range_eq_top.mp htop φ
 
 /-- A self-adjoint operator is symmetric on its domain: `⟪A x, y⟫ = ⟪x, A y⟫`. -/
 lemma inner_apply_symm (hA : IsSelfAdjoint A) (x y : A.domain) :
-    ⟪A x, (y : H)⟫_ℂ = ⟪(x : H), A y⟫_ℂ :=
-  (LinearPMap.IsSelfAdjoint.isSymmetric hA) x y
+    ⟪A x, (y : H)⟫_ℂ = ⟪(x : H), A y⟫_ℂ := by
+  have h := LinearPMap.adjoint_isFormalAdjoint hA.dense_domain
+  rw [LinearPMap.isSelfAdjoint_def.mp hA] at h
+  exact h x y
 
 /-- **The key estimate.** If `(A - E + 1) y = x` with `x, y` in the domain and the form of
 `A - E` nonnegative, then `2 ‖x - y‖² ≤ Re⟪x, (A - E) x⟫`. -/
