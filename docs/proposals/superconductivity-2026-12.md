@@ -1,6 +1,6 @@
 # Superconductivity, electron–phonon theory and Bose condensates (G1–G20)
 
-**G1–G17 have proofs for the models and hypotheses below.** G18 gives the [ground-state range](#bose-ground) with a linear source alone and with general pairing. For real hopping the uniform onsite inverse is proved in the positive-depletion interior. A four-site magnetic example has a sharp threshold at fixed onsite pairing. Nonuniform depletion with flux, boundary profiles and degeneracy remain partly open. G19 covers the ideal cubic gas and a model with repulsion in momentum space. Local repulsion and G20 remain open. New statements need approval before Lean work. See the [physics summary](../superconductivity.md).
+**G1–G17 have proofs for the models and hypotheses below.** G18 gives the [ground-state range](#bose-ground) with a linear source alone and with general pairing. For real hopping the uniform onsite inverse is proved in the positive-depletion interior. A four-site magnetic example has a sharp threshold at fixed onsite pairing. Nonuniform depletion with flux, boundary profiles and degeneracy remain partly open. G19 covers the ideal cubic gas and a model with repulsion in momentum space. Local repulsion is the last of the [four agreed Bose priorities](../ROADMAP.md#four-agreed-bose-questions-in-order). [G20](#bose-continuum) characterizes the thermal inverse and grid convergence on the ring. In two and three dimensions it gives a local inverse for both Griffin variables near any positive constant depletion. The [roadmap](../ROADMAP.md) records the scope of statement pre-approval. See the [physics summary](../superconductivity.md).
 
 ## Overview
 
@@ -27,7 +27,7 @@ For G1, antisymmetry of the equal-time pairing matrix and its vanishing in numbe
 | G17 ✅ | [Thermal Bose inverse](#bose-thermal) | Strictly positive site depletion is necessary and sufficient for a unique fit in displaced normal coordinates. |
 | G18 🟡 | [Bose ground states](#bose-ground) | Fixed uniform pairing fits the strictly positive interior at real hopping. Magnetic hopping can force degeneracy there. General pairing fits all nonnegative depletions. |
 | G19 ✅ | [Bulk Bose inverse](#bose-volume) | For a repulsive momentum model at fixed density, the ideal auxiliary source can survive physical source removal when volume goes first. |
-| G20 ⬜ | [Continuum Bose DFT](#bose-continuum) | Establish a local inverse or identify an obstruction for spatially varying data. |
+| G20 🟡 | [Continuum Bose DFT](#bose-continuum) | The ring inverse and mesh convergence are proved. In two and three dimensions the thermal inverse holds locally. Global representability and zero-temperature pairing remain open. |
 
 
 ## Milestones
@@ -434,12 +434,225 @@ As $h\downarrow0$, $\nu\to u$ and $x\to\sqrt{u/2}$. For $B(u)<\rho_c$ let $e>0$ 
 
 In the first order the site potential tends to $6+e$. In the second the limiting gap is the ideal one at total density $\rho$. For every $\beta>0$, the [density interval](../../DFT/Lattice/Bridge/BoseCubic/Repulsive/Densities.lean) where the positive auxiliary source is proved contains $\rho_c$ in its interior. Indeed, at the crossing $u/2+B(u)=\rho_c$ one already has $B(u)<\rho_c$, and the strict inequality persists nearby.
 
-**Open extension.** Replace the momentum constraint by local Bose–Hubbard repulsion and test the same criterion. The proof above uses independence of the momentum factors. The continuum inverse is the next original milestone.
+<a id="bose-local"></a>
+
+#### Local Bose–Hubbard repulsion at low temperature
+
+**In the cold regime the ideal auxiliary source vanishes.** Fix any onsite repulsion $U>0$ and filling $0<\rho<1$. Assume homogeneous stationary data with common real amplitude $z$. In hopping units let the physical source satisfy $|h|\le1$. The [local estimate](../../QM/ManyBody/Bose/Hubbard/Neighbourhood.lean) gives
+
+$$
+d=\rho-z^2\ \ge\ d_*(U,\rho)
+=\left(\min\left\{\frac{\rho(1-\rho)}{16},
+\frac{U[\rho(1-\rho)]^2}{8320}\right\}\right)^2>0.
+$$
+
+This lower bound is conservative. Its key feature is independence of the volume, chemical potential, temperature and local occupation cutoff $K\ge2$.
+
+**Why depletion cannot vanish.** Split one site off from the remaining lattice. Its annihilator is $a$, its number operator is $n$, and the six neighbouring annihilators enter through $F=h+\sum_{j=1}^6 a_j$. The [Hamiltonian](../../QM/ManyBody/Bose/Hubbard/Neighbourhood.lean) takes the form
+
+$$
+H=\tfrac U2 n(n-1)-\mu n + W - a^\dagger F - F^\dagger a ,
+$$
+
+where $W$ acts on the rest of the lattice. This uses the hopping convention with zero diagonal. The bath may contain all the other onsite and hopping terms. Its correlations are unrestricted.
+
+If $d$ is small, both $a$ and $F$ act almost like their means on the state. Let $p,b,c$ denote the real expectations of $P=|0\rangle\langle0|$, $Pa$ and $Pa^2$. Below unit filling, $p\ge1-\rho$. The [fluctuation bounds](../../QM/ManyBody/Bose/Hubbard/Transitions.lean) give $b\approx zp$ and $c\approx zb$ with errors at most $2\sqrt d$. Stationarity tested against $Pa$ and $Pa^2$ probes the energies $-\mu$ and $U-2\mu$. [Eliminating $\mu$](../../QM/ManyBody/Bose/Hubbard/Stationary.lean) gives $U|bc|\le520\sqrt d$. For small enough depletion both factors on the left are bounded away from zero. This proves the estimate, including for [Gibbs states](../../QM/ManyBody/Bose/Hubbard/Gibbs.lean) with the stated homogeneous data.
+
+**What the ideal gas sees.** Its [critical density tends to zero](../../DFT/Lattice/Bridge/BoseCubic/Local/Cold.lean) on cooling. Once $\rho_c(\beta)\le d_*$ the depletion reaches or exceeds the saturation density. The fitted gap and auxiliary source [vanish in the volume limit](../../DFT/Lattice/Bridge/BoseCubic/Local/Source.lean), uniformly over colder temperatures and the allowed data. This requires no convergence of $z$ and holds along joint paths with $h\to0$. The [cutoff-first theorem](../../DFT/Lattice/Bridge/BoseCubic/Local/Limits.lean) also covers limits of finite local data and fillings tending to an interior value.
+
+**Scope.** The proof takes homogeneous stationary data as input and uses the real part of each amplitude, with the physical amplitude assumed real. It does not construct an ordered thermodynamic phase or prove convergence of untruncated Gibbs states. The momentum model above has a density interval depending on temperature. The local result fixes the density as the temperature falls. Survival at intermediate temperature, at higher filling or with density tracking the critical density remains open.
+
 
 <a id="bose-continuum"></a>
 
 ### G20 · Spatially varying continuum densities
 
-Begin on a finite periodic box with fixed kinetic operator $-\nabla^2/(2m)$, local scalar potential and linear source. Specify regularity and integrability assumptions on $n(\mathbf r)$ and $\Phi(\mathbf r)$. Investigate whether positive depletion almost everywhere suffices at positive temperature. Seek bounds on the lattice inverses under mesh refinement that preserve the prescribed densities and control the spectral gap.
+**Thermal inverse on the unit ring.** Fix the kinetic operator $-\partial_x^2$, inverse temperature $\beta>0$ and a complex periodic $H^1$ amplitude $\Phi$. Allow a scalar potential $v$ including the chemical potential and a linear source $\eta$, both in periodic $H^{-1}$, with no pair field. In the [spectral and coherent formulation](../../DFT/Continuum/Torus/Bose/Source.lean), a unique stable pair of fields exists exactly when
 
-At zero temperature compare local pairing with a nonlocal pair kernel. Check stability, finite depletion and existence of a normalizable ground state as the short-distance cutoff is removed. Treat the infinite-volume limit separately so that a failure of locality can be distinguished from a vanishing gap.
+$$
+d=n-|\Phi|^2\quad\text{agrees almost everywhere with a periodic }H^1
+\text{ function with }\min d>0.
+$$
+
+There is no fixed mass constraint. The [spectral sum](../../DFT/Continuum/Torus/Bose/Positive.lean) uses two identical spin channels of the one-particle ring Hamiltonian and counts depletion per channel. Each Bose weight dominates the corresponding Boltzmann weight. The positive minimum of the heat diagonal gives a positive minimum of $d$.
+
+**Why the condition suffices.** Write $Z_v$ for the two-channel heat trace. Minimize
+
+$$
+2\langle v,d\rangle+\sum_{m=1}^\infty \frac{Z_v(m\beta)}{m\beta}.
+$$
+
+The [pressure series](../../DFT/Continuum/Torus/Bose/Pressure.lean) diverges if a single level reaches zero. [Bounded kinetic energy trials](../../DFT/Continuum/Torus/Bose/Compactness.lean) around $d/\int d$ give weak-star compact sublevels. For bounded potential variations the [quadratic errors](../../DFT/Continuum/Torus/Bose/Variation.lean) are summable. The [linear terms](../../DFT/Continuum/Torus/Bose/Slope.lean) sum to minus twice the spectral depletion tested against the variation. Hence the minimizer reproduces $d$. A [strict supporting inequality](../../DFT/Continuum/Torus/Bose/Order.lean) fixes $v$, including its constant part. The [scalar inverse](../../DFT/Continuum/Torus/Bose/Inverse.lean) is independent of the eigenbasis and every eigenvalue is at least $\beta^{-1}\log(1+1/(2\int d))$.
+
+The [positive one-body form](../../DFT/Continuum/Torus/Bose/Coherent.lean) fixes the weak source $\eta=(-\partial_x^2+v)\Phi$. The prescribed amplitude uniquely minimizes the coherent energy with source term $-2\operatorname{Re}\langle\eta,\Phi\rangle$. These results take the Bose spectral occupations and coherent energy as the definition of the continuum reference. Deriving these conditions from a continuum Fock-space Gibbs state remains separate.
+
+**A single node.** For $\Phi=1$ and $n=1+\sin^2(\pi x)$ the depletion is positive almost everywhere. Its continuous representative vanishes at one point of the ring. Even agreement almost everywhere is impossible.
+
+**What happens to the inverse on a mesh?** At the $M$ cell centers $x_i=(i+1/2)/M$ prescribe $\phi_i=1/\sqrt M$ and $n_i=n(x_i)/M$. For the periodic second difference scaled by $M^2$, the [fit](../../DFT/Lattice/Bridge/BoseLattice/Grid.lean) exists uniquely for every $M$. The [heat bound](../../DFT/Lattice/Bridge/BoseLattice/HeatBound.lean) gives $M d_i\ge e^{-\beta\max v}$ for any real graph Laplacian. At the first midpoint, $M d_0\le(\pi/(2M))^2$. Hence
+
+$$
+\max_i v_i\ge\frac{2}{\beta}\log\frac{2M}{\pi},\qquad
+\sqrt M\,\eta_i=v_i,\qquad
+E_{\min}\ge\frac{\log 2}{\beta}.
+$$
+
+The gap estimate uses $\sum_i d_i\le1$. The fields diverge in maximum norm at fixed volume. That estimate alone leaves weaker modes of convergence open.
+
+**Uniformly positive profiles.** Fix $d,\Phi\in H^1_{\rm per}$ with $0<2r\le d\le R$. Here we use $x_i=i/M$, $D_i=d(x_i)$, $\phi_i=\Phi(x_i)/\sqrt M$ and $n_i=(D_i+|\Phi(x_i)|^2)/M$. For every $M$ the [inverse](../../DFT/Lattice/Bridge/BoseLattice/DualBound.lean) exists uniquely and the gap is at least $\beta^{-1}\log(1+1/R)$.
+
+The key [trace estimate](../../DFT/Lattice/Bridge/BoseLattice/TraceBound.lean) is independent of the mesh,
+
+$$
+\frac1M\sum_i v_i D_i \le \frac1M\sum_i D_i + \frac{2}{\beta^2}.
+$$
+
+Apply a [pointwise bound](../../DFT/Lattice/Bridge/BoseLattice/Dirichlet.lean) to the columns of the square root of the occupation matrix. Summing cancels the kinetic contribution to the thermal energy. Testing positivity on $\sqrt{D\pm rf}$ for bounded test profiles with bounded discrete gradient then controls the potential against $f$.
+
+The [atomic potential](../../DFT/Continuum/Torus/Bose/Mesh.lean) and [rescaled source](../../DFT/Continuum/Torus/Bose/MeshSource.lean) are
+
+$$
+V_M=\frac1M\sum_i v_i\delta_{x_i},\qquad
+S_M=\frac1M\sum_i\sqrt M\,\eta_i\delta_{x_i}.
+$$
+
+They are uniformly bounded in periodic $H^{-1}$. On every refining sequence a [common subsequence](../../DFT/Continuum/Torus/Bose/MeshLimit.lean) converges against all periodic $H^1$ tests. Each limit $v$ of the scalar fields satisfies $Q_v(g,g)\ge\beta^{-1}\log(1+1/R)\|g\|_2^2$. The [sampled Dirichlet forms](../../DFT/Continuum/Torus/Bose/MeshGradient.lean) converge on fixed $H^1$ tests. Hence whenever $V_M$ converges weak-star to $v$, [the source converges](../../DFT/Continuum/Torus/Bose/MeshResponse.lean) weak-star to $(-\partial_x^2+v)\Phi$.
+
+**Strong compactness and the thermal tail.** Write $b_k=(e^{\beta E_k}-1)^{-1}$ for the mode occupations. If $K$ bounds the discrete Dirichlet energy of $D$, the [thermal energy estimate](../../DFT/Lattice/Bridge/BoseLattice/MeshEnergy.lean) gives
+
+$$
+\sum_k E_k b_k\le C=R+8/\beta^2+K/r,\qquad
+\sum_{E_k>L} b_k\le C/L .
+$$
+
+Thus arbitrarily high modes carry arbitrarily little total depletion, uniformly in the grid. The [local balance](../../DFT/Lattice/Bridge/BoseLattice/MeshBalance.lean) also gives
+
+$$
+\sum_i\left|\frac{v_i D_i}{M}+\frac M2(2D_i-D_{i+1}-D_{i-1})\right|
+\le 2C+K/r .
+$$
+
+The signed masses in this sum test against continuous functions with a uniform bound. Compactness of the periodic $H^1$ unit ball in the uniform topology after taking its closure gives [norm convergence of the balances](../../DFT/Continuum/Torus/Bose/MeshMeasure.lean) whenever $V_M$ converges weak-star. The [curvature term](../../DFT/Continuum/Torus/Bose/MeshKinetic.lean) converges in $H^{-1}$ independently. Subtract it and multiply by $1/d$ to obtain [strong subsequential convergence of both fitted fields](../../DFT/Continuum/Torus/Bose/MeshStrong.lean).
+
+**Low modes.** Each [piecewise affine lift](../../DFT/Continuum/Torus/Bose/MeshLift.lean) has exactly the grid kinetic energy. With $\mu_M=M^{-1}\sum_i\delta_{x_i}$ the lifted grid eigenvalue equation reads $Q_{V_M}(u,g)=E_M\mu_M(ug)$ for all periodic $H^1$ tests. Since $\mu_M$ converges in $H^{-1}$ to Lebesgue measure, a [compactness argument](../../DFT/Continuum/Torus/Bose/MeshCompact.lean) applies to $V_M-E_M\mu_M$. Along a subsequence where $V_M\to v$ in norm and $E_M\to E$ is finite, [normalized real grid modes](../../DFT/Continuum/Torus/Bose/MeshModes.lean) have a further subsequence converging strongly in $H^1$ to a normalized eigenfunction at $E$.
+
+**Recovery of all levels.** For a cutoff $L$ outside the continuum spectrum, the [number of grid energies below $L$](../../DFT/Continuum/Torus/Bose/MeshCount.lean) eventually equals the continuum count with multiplicities. The key is to view $Q_{V_M-L\mu_M}$ on periodic $H^1$. The lifted low modes give negative directions. Orthogonality to those modes at the nodes leaves a nonnegative form because affine interpolation minimizes the kinetic energy. [Stability of the negative index](../../DFT/Continuum/Torus/Bose/MeshIndex.lean) between two nearby continuum cutoffs proves the count. It follows that [every ordered level converges](../../DFT/Continuum/Torus/Bose/MeshLevels.lean).
+
+**Identification of the density.** The uniform tail bound lets the [limiting trace](../../DFT/Continuum/Torus/Bose/MeshTrace.lean) retain the full mass $\int d$. Along a common subsequence the lifted grid modes converge to a [complete orthonormal family](../../DFT/Continuum/Torus/Bose/MeshBasis.lean) of real scalar orbitals $u_k$ with energies $\lambda_k$. Every finite sum of their local occupation contributions lies below $d$. The first energy moment controls the sum in $H^1$. Since the integrals agree, the [scalar density formula](../../DFT/Continuum/Torus/Bose/MeshDensity.lean) holds in periodic $H^1$ and at every point,
+
+$$
+d(x)=\sum_{k\ge0}\frac{u_k(x)^2}{\exp(\beta\lambda_k)-1}.
+$$
+
+**Full convergence.** Compare two complete scalar representations of the same $d$. The [overlap inequality](../../DFT/Continuum/Torus/Bose/MeshOverlap.lean) in both directions and strict decrease of Bose occupations force orbitals at different energies to be orthogonal across the representations. A positive common ground orbital then [fixes the potential](../../DFT/Continuum/Torus/Bose/MeshUnique.lean), including its constant part. Thus for exact fits on every refining sequence the [whole sequence converges](../../DFT/Continuum/Torus/Bose/MeshConvergence.lean),
+
+$$
+V_M\longrightarrow v,\qquad S_M\longrightarrow(-\partial_x^2+v)\Phi
+\quad\text{in }H^{-1}_{\rm per}.
+$$
+
+The grid proof works directly with one scalar channel. The earlier continuum theorem uses a two-spin spectrum with the density divided by two. The formal equivalence of those two representations has not been proved here. The convergence theorem assumes a strictly positive minimum of $d$ and does not apply to the nodal example.
+
+#### Thermal response in two and three dimensions
+
+On the unit torus fix $c=1/(2m)>0$ and $\beta>0$. Write $E_p=g+c|2\pi p|^2$ and $b(x)=(e^{\beta x}-1)^{-1}$. Each prescribed **constant** depletion $d>0$ gives a [unique constant field](../../DFT/Continuum/Torus/Bose/BoxUniform.lean) $g>0$ through $\sum_p b(E_p)=d$. The zero mode drives the divergence as $g\downarrow0$ at fixed volume. The coherent amplitude may vary in space. The [source equation](../../DFT/Continuum/Torus/Bose/BoxInverse.lean) $\eta_p=E_p\Phi_p$ pairs arbitrary complex $H^1$ amplitudes with $H^{-1}$ sources. Thus a nonuniform total density is already possible when $n-|\Phi|^2$ is constant.
+
+**Can a weak local field produce any given density wave?** For depletion the answer is yes at first order. Differentiate the occupation matrix in a finite plane-wave basis and sum its $(p,p-q)$ entries. The [limit of these derivatives](../../DFT/Continuum/Torus/Bose/BoxCutoff.lean) is
+
+$$
+\delta d_q=-\chi_q V_q,\qquad
+\chi_q=\sum_p B(E_p,E_{p-q}),\qquad
+B(x,y)=\frac{b(x)-b(y)}{y-x},\quad B(x,x)=\beta b(x)(1+b(x)).
+$$
+
+The [equal-energy value](../../DFT/Continuum/Torus/Bose/BoxWeight.lean) includes distinct momenta on the same energy shell. The $p=0$ term alone supplies the lower bound. The total occupation and its first energy moment give the upper bound. With [positive constants independent of the wavevector](../../DFT/Continuum/Torus/Bose/BoxResponse.lean),
+
+$$
+a\le (1+|2\pi q|^2)\chi_q\le A .
+$$
+
+Short waves therefore cost a potential proportional to the squared wavevector at fixed depletion amplitude. For every $V\in H^s$ the [finite derivatives converge strongly](../../DFT/Continuum/Torus/Bose/BoxLimit.lean) in $H^{s+2}$. The [inverse](../../DFT/Continuum/Torus/Bose/BoxInverse.lean) preserves reality and gives the exact range for any real $s$, including $L^2\to H^2$ and $H^{-1}\to H^1$.
+
+#### Removing the cutoff in the nonlinear density
+
+For a small real $L^2$ perturbation $V$ of the uniform field $g$, let $d_S(V)$ be the thermal depletion computed in a finite set $S$ of plane waves. Include both momenta in each matrix element. For
+
+$$
+L=\sum_p(1+|2\pi p|^2)^{-2},\qquad \|V\|_2\le\frac{\min(c,g)}{4\sqrt L},
+$$
+
+the [compressed Hamiltonian](../../DFT/Continuum/Torus/Bose/Nonlinear/Graph.lean) has a gap of at least $g/2$. This sufficient radius need not be optimal. A [weighted trace estimate](../../DFT/Continuum/Torus/Bose/Nonlinear/Spectrum.lean) bounds the [complete density in $H^2$](../../DFT/Continuum/Torus/Bose/Nonlinear/Density.lean) independently of $S$.
+
+The useful comparison gas has Fourier coefficients $W_q=-|V_q|$. It costs the same $L^2$ norm. For nested cutoffs $S\subset T$, the [change at any wavevector](../../DFT/Continuum/Torus/Bose/Nonlinear/Exhaustion.lean) satisfies
+
+$$
+|d_T(V)_q-d_S(V)_q|\le \operatorname{Re}\big(d_T(W)_q-d_S(W)_q\big).
+$$
+
+The right side measures the contribution of paths through newly available plane waves. A common shift of the free diagonal makes the [heat kernel comparison](../../DFT/Continuum/Torus/Bose/Nonlinear/Heat.lean) termwise positive. The shift cancels before summing the [Bose series](../../DFT/Continuum/Torus/Bose/Nonlinear/Series.lean). This proves [strong convergence of the full density](../../DFT/Continuum/Torus/Bose/Nonlinear/Limit.lean) to a cutoff-independent $d(V)$ in $H^2$.
+
+The same comparison bounds the [finite remainder](../../DFT/Continuum/Torus/Bose/Nonlinear/Remainder.lean). In the limit it gives the [continuum expansion](../../DFT/Continuum/Torus/Bose/Nonlinear/Expansion.lean)
+
+$$
+d(V)=d(0)+R(V)+N(V),\qquad R(V)_q=-\chi_q V_q,\qquad
+\|N(V)\|_{H^2}\le K\|V\|_{L^2}^2.
+$$
+
+This identifies the linear term for the nonlinear limit itself. The continuum density here is defined by the plane-wave limit. An independent identification with an infinite-dimensional spectral construction is open.
+
+#### Local representability for both Griffin variables
+
+**Which data can we fit?** Choose any constant depletion $d_*>0$ and its uniform field $g$. Take any complex $H^1$ amplitude $\Phi$. In the periodic box in two or three dimensions, the [two-field inverse](../../DFT/Continuum/Torus/Bose/Nonlinear/Griffin.lean) works for
+
+$$
+n=|\Phi|^2+d_*+u,\qquad u\text{ real},\qquad \|u\|_{H^2}\le\delta .
+$$
+
+Here $\delta>0$ depends on the uniform gas and is independent of $\Phi$. For example, a strongly modulated amplitude can give a strongly modulated total density even at $u=0$. There is one [scalar field](../../DFT/Continuum/Torus/Bose/Nonlinear/LocalInverse.lean) $g+V$ inside the specified $L^2$ neighborhood and one complex [weak source](../../DFT/Continuum/Torus/Bose/Nonlinear/Coherent.lean) $\eta=(g-c\Delta)\Phi+V\Phi$ in $H^{-1}$. The fitted scalar field selects a unique amplitude for that source. The result uses the Fourier formulation and the full plane-wave limit at fixed volume.
+
+**Why the inverse exists.** The [two-potential estimate](../../DFT/Continuum/Torus/Bose/Nonlinear/Variation.lean) gives
+
+$$
+\|N(V)-N(U)\|_{H^2}\le Kr\|V-U\|_2,\qquad
+\max(\|V\|_2,\|U\|_2)\le r\le r_0 .
+$$
+
+The [joint comparison](../../DFT/Continuum/Torus/Bose/Nonlinear/JointDensity.lean) uses one auxiliary gas to control both perturbation series and their difference. Take $a>0$ with $\|R(V)\|_{H^2}\ge a\|V\|_2$. Choose $\rho\le r_0$ with $K\rho\le a/2$ and set $\delta=a\rho/2$. The [iteration](../../DFT/Continuum/Torus/Bose/Nonlinear/Estimate.lean)
+
+$$
+V_{j+1}=R^{-1}\big(u-N(V_j)\big)
+$$
+
+preserves the closed real $L^2$ ball of radius $\rho$ and contracts distances by a factor of at most $1/2$. The inverse is Lipschitz with constant $2/a$. The [weak product estimate](../../DFT/Continuum/Torus/Bose/Nonlinear/WeakProduct.lean) $\|V\Phi\|_{H^{-1}}\le\sqrt L\|V\|_2\|\Phi\|_{H^1}$ then controls the source.
+
+**Scope.** This is local in depletion and scalar potential. Representability for arbitrary positive nonuniform depletion and uniqueness outside the fitted neighborhood are open. Identification of the plane-wave construction with an independent spectral formulation is also open.
+
+<a id="bose-pairing-uv"></a>
+
+#### Zero-temperature pairing at fixed volume
+
+On the unit torus take a centered field and real standing waves, one cosine and one sine for each nonzero pair of opposite momenta. Put $E_p=g+c|2\pi p|^2$ with $c,g>0$. The pair term is $-\Delta_p(a_p^2+a_p^{\dagger 2})/2$. Suppose $0\le\Delta_p\le\kappa E_p$ with $\kappa<1$. The [frequency](../../DFT/Continuum/Torus/Bose/Pairing/Dispersion.lean) $\omega_p=\sqrt{E_p^2-\Delta_p^2}$ stays uniformly positive. The occupation and the bare energy minimum of one mode are
+
+$$
+d_p=\frac12\left(\frac{E_p}{\omega_p}-1\right),\qquad e_p=\frac{\omega_p-E_p}{2}.
+$$
+
+The [two criteria](../../DFT/Continuum/Torus/Bose/Pairing/Criterion.lean) answer different questions.
+
+| Question | Necessary and sufficient condition |
+|---|---|
+| Does the joint vacuum exist in Fock space with finite depletion? | $\sum_p\Delta_p^2/E_p^2<\infty$ |
+| Is the bare form bounded below with an attained minimum? | $\sum_p\Delta_p^2/E_p<\infty$ |
+
+The second condition also characterizes finite expectation of the free Hamiltonian. For constant contact pairing $\Delta_p=\delta$ with $0<\delta<g$, the two criteria give [sharp dimension thresholds](../../DFT/Continuum/Torus/Bose/Pairing/Examples.lean).
+
+| Dimension | Joint vacuum | Bare energy |
+|---|---|---|
+| 1 | Finite depletion | Finite minimum |
+| 2 or 3 | Finite depletion | Unbounded below |
+| 4 or higher | No normalized joint vacuum | Unbounded below |
+
+In two and three dimensions the [cutoff vectors converge in Fock norm](../../QM/ManyBody/Bose/VacuumLimit.lean) even as their energies tend to $-\infty$. Subtracting $e_p$ **before** summing gives a [nonnegative form](../../QM/ManyBody/Bose/Minimum.lean) with the limiting vacuum as its unique ground state up to phase. Keeping the original energy and changing the pair field to the nonlocal multiplier $\Delta_p=\delta g/E_p$ also gives a unique ground state, now with finite bare energy.
+
+**Prescribing depletion.** In dimensions one to three fix a shape $0\le w_p\le1$ with $w_0=1$. The [inverse](../../DFT/Continuum/Torus/Bose/Pairing/Inverse.lean) selects exactly one $0\le\delta<g$ for each finite $d=\sum_p d_p\ge0$ with $\Delta_p=\delta w_p$. The zero mode alone would reach $d$ at $\delta=g\sqrt{1-(2d+1)^{-2}}$, so this is an upper bound on the required strength. For the two even families above, the unit volume makes this total the uniform depletion. Uniqueness fixes the shape, $c$ and $g$. The proofs concern occupation sums and energy forms at fixed volume. General spatially varying kernels and the thermodynamic limit remain separate questions.
+
+**Status.** The [local Bose–Hubbard test](#bose-local) completes the agreed sequence of four investigations. Further Bose questions are parked.

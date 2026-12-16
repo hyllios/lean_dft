@@ -136,5 +136,10 @@ The search costs $+\infty$ when the prescribed density is unattainable.
 Every $L^1$-converging sequence of densities satisfies the lower bound.
 Each continuum density admits an $L^1$-converging sequence attaining
 the limiting cost. This allows the density to vary with the mesh.
-The result leaves singular interactions, the thermodynamic limit
-and convergence of inverse potentials open.
+The [inverse theorem](../formalization-log.md#mesh-inverse) gives weak-star
+convergence under a uniform dual bound and gauge-fixed uniqueness.
+For [singular repulsion](../formalization-log.md#singular-ring), monotone
+continuous truncations admit a common cutoff schedule. For a finite
+nonnegative sum of inverse distances it suffices to soften every
+distance by $1/(b+1)$ on $2b+1$ sites. The thermodynamic limit
+with interactions remains open.

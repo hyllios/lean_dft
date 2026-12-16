@@ -2236,3 +2236,1251 @@ interval spanning ideal saturation where volume first gives a
 after removal of the physical source. The [opposite order](../DFT/Lattice/Bridge/BoseCubic/Repulsive/Removal.lean)
 gives zero. The interaction is nonlocal in real space. Local
 Bose–Hubbard repulsion remains an open extension.
+
+## 2026-12-15 · G20 thermal Bose depletion on the unit ring
+
+The [one-particle spectral sum](../DFT/Continuum/Torus/Bose/Positive.lean)
+converges in periodic $H^1$ and has a strictly positive minimum for every
+stable scalar potential in the ring dual. Thus $n=1+\sin^2(\pi x)$
+and $\Phi=1$ fail the ideal thermal spectral condition even for
+agreement almost everywhere.
+
+Every [midpoint grid](../DFT/Lattice/Bridge/BoseLattice/Grid.lean) has a
+unique fit to these data. A [heat comparison](../DFT/Lattice/Bridge/BoseLattice/HeatBound.lean)
+forces $\max v\ge 2\log(2M/\pi)/\beta$ for $M$ sites. The rescaled source
+equals the potential and the gap stays at least $\log(2)/\beta$.
+
+The converse now follows by [minimizing the pressure plus the field pairing](../DFT/Continuum/Torus/Bose/Compactness.lean).
+A nonpositive mode would force harmonic divergence. The [summed variation](../DFT/Continuum/Torus/Bose/Variation.lean)
+identifies the minimizer's depletion, and the [strict inequality](../DFT/Continuum/Torus/Bose/Order.lean)
+fixes the full scalar potential. The [inverse](../DFT/Continuum/Torus/Bose/Inverse.lean)
+holds for every eigenbasis and any strictly positive periodic $H^1$ depletion.
+
+For a complex periodic $H^1$ amplitude the [two-field theorem](../DFT/Continuum/Torus/Bose/Source.lean)
+also gives the unique weak source from the coherent energy. The model
+assumes the Bose spectral occupation law. Grid convergence for uniformly
+positive targets and a full continuum Fock-space derivation remain open.
+
+## 2026-12-15 · G20 bounds and compactness of the fitted fields
+
+For strictly positive periodic $H^1$ depletion on the unit ring,
+the [square-root trace estimate](../DFT/Lattice/Bridge/BoseLattice/TraceBound.lean)
+and two positive trial profiles give a [uniform dual bound](../DFT/Lattice/Bridge/BoseLattice/DualBound.lean).
+The grid points are $i/M$ and the continuum source values carry the
+factor $\sqrt M$. The [scalar potential and both components of the source](../DFT/Continuum/Torus/Bose/MeshSource.lean)
+are bounded as atomic distributions in $H^{-1}$. Their [common subsequential limits](../DFT/Continuum/Torus/Bose/MeshResponse.lean)
+have the correct weak source for the limiting scalar form, which retains
+a positive lower bound. Identifying the thermal depletion of that form
+remains open.
+
+## 2026-12-15 · G20 strong compactness and spectral limits on the ring
+
+The [thermal energy bound](../DFT/Lattice/Bridge/BoseLattice/MeshEnergy.lean)
+controls the occupation above a cutoff uniformly in the mesh. The
+[local balance estimate](../DFT/Lattice/Bridge/BoseLattice/MeshBalance.lean)
+and the kinetic approximation upgrade convergence of both fitted
+fields to [subsequential norm convergence](../DFT/Continuum/Torus/Bose/MeshStrong.lean)
+in periodic $H^{-1}$. The [grid eigenvalue equation](../DFT/Continuum/Torus/Bose/MeshLift.lean)
+has an exact weak formulation using affine lifts and the quadrature measure.
+For convergent potentials and energies the [normalized real modes](../DFT/Continuum/Torus/Bose/MeshModes.lean)
+have strongly convergent subsequences in $H^1$. Recovery of all spectral
+multiplicities and identification of the thermal depletion remain open.
+
+## 2026-12-15 · G20 full convergence of the scalar thermal inverse on the ring
+
+The [counting function](../DFT/Continuum/Torus/Bose/MeshCount.lean) stabilizes
+at each cutoff outside the continuum spectrum. A common subsequence of
+ordered real modes gives a complete orthonormal family. The [thermal trace](../DFT/Continuum/Torus/Bose/MeshTrace.lean)
+and local upper bounds identify [the entire depletion](../DFT/Continuum/Torus/Bose/MeshDensity.lean)
+in periodic $H^1$. Strictly decreasing occupations and a positive ground
+orbital give [uniqueness](../DFT/Continuum/Torus/Bose/MeshUnique.lean).
+Consequently the [whole sequence of fitted fields](../DFT/Continuum/Torus/Bose/MeshConvergence.lean)
+converges in periodic $H^{-1}$. The proof uses real scalar orbitals and
+does not require the earlier two-spin pressure construction.
+
+## 2026-12-15 · G20 uniform inverse and static response in periodic boxes
+
+For dimensions up to three, the [uniform thermal inverse](../DFT/Continuum/Torus/Bose/BoxUniform.lean)
+fixes the positive scalar gap at each positive constant depletion. The
+[plane-wave derivative](../DFT/Continuum/Torus/Bose/BoxCutoff.lean) includes
+degenerate levels. Two-sided estimates on the susceptibility give
+[strong convergence](../DFT/Continuum/Torus/Bose/BoxLimit.lean) of these derivatives
+for each fixed perturbation and an [exact linear inverse](../DFT/Continuum/Torus/Bose/BoxInverse.lean)
+from $H^{s+2}$ depletion variations to $H^s$ potentials.
+The nonlinear inverse for spatially varying depletion remains open.
+
+## 2026-12-15 · G20 nonlinear thermal depletion near a uniform field
+
+On the fixed torus in dimensions up to three, small real $L^2$ potentials
+preserve a [common spectral gap and an $H^2$ density bound](../DFT/Continuum/Torus/Bose/Nonlinear/Density.lean)
+at all plane-wave cutoffs. The potential with Fourier coefficients $-|V_q|$
+controls both [cutoff differences](../DFT/Continuum/Torus/Bose/Nonlinear/Exhaustion.lean)
+and the [finite quadratic error](../DFT/Continuum/Torus/Bose/Nonlinear/Remainder.lean).
+The full depletion [converges strongly](../DFT/Continuum/Torus/Bose/Nonlinear/Limit.lean)
+in $H^2$ and has a [quadratic expansion](../DFT/Continuum/Torus/Bose/Nonlinear/Expansion.lean)
+with the previously computed susceptibility. The local inverse for prescribed
+nonconstant depletion remains open.
+
+## 2026-12-15 · G20 local thermal Griffin inverse in two and three dimensions
+
+The [two-potential estimate](../DFT/Continuum/Torus/Bose/Nonlinear/Variation.lean)
+makes the nonlinear correction a contraction after inversion of the response.
+Every positive constant depletion has an $H^2$ neighborhood with a
+[unique nearby real potential](../DFT/Continuum/Torus/Bose/Nonlinear/LocalInverse.lean)
+in $L^2$. The inverse is Lipschitz. For arbitrary complex $H^1$ amplitude,
+the [weak multiplication bound](../DFT/Continuum/Torus/Bose/Nonlinear/WeakProduct.lean)
+gives the $H^{-1}$ source and uniqueness of the amplitude at fixed fields.
+The [two-field theorem](../DFT/Continuum/Torus/Bose/Nonlinear/Griffin.lean)
+uses the plane-wave limit at fixed volume. Only the depletion must be close
+to a positive constant.
+
+## 2026-12-15 · G20 zero-temperature pairing at fixed volume
+
+The [joint-vacuum theorem](../QM/ManyBody/Bose/JointVacuum.lean)
+constructs a normalized squeezed product on finitely supported configurations
+exactly for square-summable squeeze parameters under uniform subcriticality.
+The cutoff vectors converge in Fock norm. For [contact pairing](../DFT/Continuum/Torus/Bose/Pairing/Examples.lean)
+in dimensions two and three the limiting state has finite depletion and minimizes
+the shifted form, while the bare energies tend to $-\infty$.
+For the multiplier $\delta g/E_p$, the [inverse](../DFT/Continuum/Torus/Bose/Pairing/Inverse.lean)
+gives a unique strength for each finite centered uniform depletion, with a
+finite attained bare minimum. The box and the normal dispersion are fixed.
+
+## 2026-12-15 · G19 local Bose–Hubbard repulsion
+
+For homogeneous stationary data at fixed $U>0$ and $0<\rho<1$, two
+[local transition equations](../QM/ManyBody/Bose/Hubbard/Neighbourhood.lean)
+force positive depletion uniformly in the chemical potential, bath size
+and local occupation cutoff $K\ge2$ at real physical source $|h|\le1$.
+At sufficiently low temperature the [ideal gap and auxiliary source](../DFT/Lattice/Bridge/BoseCubic/Local/Source.lean)
+therefore vanish in the volume limit. This also covers
+[limits of measured data](../DFT/Lattice/Bridge/BoseCubic/Local/Limits.lean).
+The proof assumes homogeneous density and real amplitude. It leaves the
+existence of an ordered phase and survival at intermediate temperature open.
+
+## 2026-12-15 · F4 fermionic molecular reconstruction
+
+For a normalized spinless fermionic molecular ground state,
+[variational reconstruction](../DFT/Continuum/Coulomb/Reconstruction/Recovery.lean)
+recovers the particle number and all nuclear charges from the density up
+to almost-everywhere equality. Two maximizing fields share a ground
+vector. Cancellation of the eigenvalue equations on a nonzero open patch
+and analytic continuation of the potential difference identify the
+Coulomb poles. [Strict comparison](../DFT/Continuum/Coulomb/Reconstruction/Comparison.lean)
+needs only finite nuclear trial fields. The proof includes
+[finite mixtures](../DFT/Continuum/Coulomb/Reconstruction/Ensemble.lean)
+of degenerate ground states.
+
+For the continuous representative, the [first derivative](../DFT/Continuum/Coulomb/Reconstruction/Visible.lean)
+detects precisely the nuclei with positive density. The density is
+differentiable with derivative zero at any zero. Positivity at all nuclei
+for fermionic ground states remains open.
+
+## 2026-12-15 · E9 two-electron molecular inversion
+
+The [ground-state transform](../DFT/Continuum/General/Inversion/Transform.lean)
+allows a finite set of exceptional points in three dimensions. Varying
+the positive normalized orbital by $u(1+sg)$ gives [uniqueness up to a
+constant almost everywhere](../DFT/Continuum/General/Inversion/Variation.lean)
+for a doubly occupied density on the stated trial domain.
+
+For the canonical inverse, [bounded corrected logarithmic derivatives](../DFT/Continuum/General/Inversion/Cancellation.lean)
+give bounded $v_s-v_{\rm ext}$ near a nucleus. At infinity the derivative
+conditions associated with $r^\beta e^{-\kappa r}$ give $rv_s\to-\kappa(1+\beta)$
+when $\varepsilon=-\kappa^2/2$. The [Hartree limit](../DFT/Continuum/General/Inversion/Hartree.lean)
+uses continuity, a finite first moment and $r\rho\to0$. For a neutral
+two-electron system and $\beta=1/\kappa-1$, [the scaled exchange-correlation
+potential tends to minus one](../DFT/Continuum/General/Inversion/Asymptotic.lean).
+The proof assumes the orbital derivative bounds and limits.
+
+## 2026-12-15 · F6 classical lower bounds and finite arrays
+
+[Replication](../QM/ManyBody/UniformGas/Replication.lean) gives the sharp bulk
+lower bound on a cube at every admissible mass. Filling a profile to a constant
+on an enclosing cube gives a [finite-scale comparison](../QM/ManyBody/UniformGas/Completion.lean)
+and an [asymptotic lower bound](../QM/ManyBody/UniformGas/Deficit.lean).
+For cap $c$, the [gap between the upper and lower bounds](../QM/ManyBody/UniformGas/Contrast.lean)
+is at most $\tfrac43|e_{\rm cl}|c^{1/3}\int\min(\rho,c-\rho)$.
+[Order comparison](../QM/ManyBody/UniformGas/Sandwich.lean) proves the exact
+limit for sequences between flat inner and outer profiles whose heights and
+volumes converge to common values.
+
+For bounded, compactly supported profiles of integer mass continuous almost
+everywhere, [rounding each cell supremum up](../QM/ManyBody/UniformGas/Rounded.lean)
+reduces the classical LDA limit to fixed finite arrays with integer mean
+cell populations. The [equivalent condition](../QM/ManyBody/UniformGas/Correlation.lean)
+is that the energy gain over independent cell searches divided by $N^{4/3}$
+vanish as the multiplier $N$ grows. This holds for equal populations.
+The joint search at unequal populations remains open.
+
+<a id="geometric-foundations"></a>
+
+## 2026-12-15 · GT1–GT3 geometric TDDFT
+
+For the [geometric prescription](https://arxiv.org/abs/2601.07719),
+[projection](../DFT/Lattice/TDDFT/Geometric/Projection.lean) is unique
+whenever the normal equations can be solved, even with nonunique
+multipliers. The [Gram kernel](../DFT/Lattice/TDDFT/Geometric/Kernel.lean)
+consists exactly of fields whose configuration potentials vanish on
+the support. This detects fields sharing an eigenstate after shifting by
+the energy difference per particle. At a regular initial state,
+[local evolution](../DFT/Lattice/TDDFT/Geometric/Evolution.lean) enforces
+the prescribed continuously differentiable density and preserves normalization
+for fixed nonzero particle number.
+
+## 2026-12-15 · GT4 the Penz–van Leeuwen square
+
+For $a^2+b^2=1$ the [Slater determinants](../DFT/Lattice/TDDFT/Geometric/Square.lean)
+$(2a,2b,1,4,2b,-2a)/5$ have density $(1,4,4,1)/5$ and zero site currents.
+With $w=(1,1,-1,-1)$ the force-balance matrix annihilates $w$ while
+$Sw=(8a^2/25)w$. Arbitrarily close to the original state there are
+geometrically regular determinants. At the original state
+$w\cdot n(t_0+h)=o(h^2)$ even with finite real and imaginary site fields
+at the initial time. This [excludes the same paths](../DFT/Lattice/TDDFT/Geometric/Acceleration.lean)
+as the conventional acceleration obstruction.
+
+## 2026-12-15 · GT5 regular determinants at fixed density
+
+For spinless fermions with $0<N<M$, every interior occupation vector
+of mass $N$ admits a [regular real determinant](../DFT/Lattice/TDDFT/Geometric/Scaling.lean).
+A diagonal Gibbs inverse rescales all maximal minors. Starting from any
+real determinant at that density, a perturbation followed by this fit
+gives [arbitrarily close full-support determinants](../DFT/Lattice/TDDFT/Geometric/Approximation.lean)
+with exactly the original occupations. The initial determinant can
+therefore be chosen for [local geometric tracking](../DFT/Lattice/TDDFT/Geometric/Interior.lean)
+of any continuously differentiable path of fixed mass starting in the
+interior. State and multiplier are locally unique once a regular initial
+state is fixed. Ordinary real local potential representability is a
+different inverse problem.
+
+The [complex-orbital extension](../DFT/Lattice/TDDFT/Geometric/ComplexSlater.lean)
+preserves every site occupation exactly. The error bound uses the real
+part of the overlap, so it controls the complex amplitudes even when
+the orbitals carry phases. It imposes no condition on bond currents.
+
+### 2026-12-16 · GT6 · Empty sites in the Hubbard dimer
+
+In the two-electron singlet model of [Cancès and Duez](https://arxiv.org/abs/2610.33837)
+with no extra real field, the [circle formula](../DFT/Lattice/TDDFT/Geometric/Branches.lean)
+classifies every differentiable geometric solution between empty-site events.
+The [interacting singlet](../DFT/Lattice/TDDFT/Geometric/Singlet.lean)
+satisfies the speed bound for arbitrary real diagonal terms and positive
+constant hopping. Its poles are isolated and finite on a compact interval.
+
+The [reconstruction theorem](../DFT/Lattice/TDDFT/Geometric/Global.lean)
+gives a Lipschitz state throughout the open interval. Choose a direction
+at one time in each regular component. At a pole all incoming directions
+give the same state, and [every outgoing choice is possible](../DFT/Lattice/TDDFT/Geometric/Continuation.lean).
+The field is determined off the poles and obeys $|w|r\le 2\tau$.
+This allows singular fields. Requiring a finite field and a classical
+equation at every pole would be a different continuation problem.
+
+### 2026-12-16 · GT7 · Geometric Kohn–Sham orbitals
+
+The [orbital equations](../DFT/Lattice/TDDFT/Geometric/Orbitals.lean)
+preserve column orthonormality and the occupied projector. Reversing time
+conjugates the one-body Hamiltonian and changes the multiplier sign.
+The [occupation correction](../DFT/Lattice/TDDFT/Geometric/Laplacian.lean)
+is twice the graph Laplacian with weights $|P_{ij}|^2$. A velocity
+correction is possible exactly when orthogonal to every field constant
+on the connected pieces. All solutions give the same generator, even
+for a disconnected graph. Tracking assumes a differentiable orbital
+solution and compatibility with the prescribed occupation derivative.
+
+### 2026-12-16 · GT8 · A uniform geometric inverse on the torus
+
+For the unweighted Gram form in [continuum geometric TDDFT](https://arxiv.org/abs/2611.21431),
+a nonzero finite Fourier sum of fixed total momentum has a
+[lower bound](../DFT/Continuum/Torus/TimeDependent/Density/Geometric/Gap.lean)
+given by its smallest nonzero squared Fourier amplitude $g$.
+For dimensions up to three, the [inverse bound](../DFT/Continuum/Torus/TimeDependent/Density/Geometric/Inverse.lean)
+is at most $4/g$ in a common $H^2$ neighborhood, both on the whole
+space and after compressing to any closed space of test fields.
+The [plane-wave fields](../DFT/Continuum/Torus/TimeDependent/Density/Geometric/Limit.lean)
+converge strongly in $L^2$. The full many-body product is used at every
+cutoff. Nonlinear evolution and simultaneous truncation of that product
+are outside this estimate.
+
+<a id="hk-spectroscopy"></a>
+
+### 2026-12-16 · HS1–HS3 · Spectroscopy of the hidden square field
+
+The [Kubo derivative formula](../QM/Finite/Spectroscopy/Moments.lean)
+uses the smooth continuation from positive times. In the normalized
+common eigenstate of the Penz–van Leeuwen square, the [site-zero moments](../DFT/Lattice/Bridge/Spectroscopy/Square.lean)
+are $2/5$, $49/10$ and $653/8+16a^2$. The fifth derivative detects
+the magnitude of the field. A [signed permutation](../DFT/Lattice/Bridge/Spectroscopy/Sign.lean)
+exchanges the two silent configurations and intertwines opposite
+fields. Every pair of diagonal probes has identical retarded response
+at all times. The statements refer to the prepared eigenstate for all
+real fields, with the ground-state interpretation only where applicable.
+
+### 2026-12-16 · HS4 · A local quench resolves the sign
+
+With a constant site-zero quench of strength $g$, the [occupation derivatives](../DFT/Lattice/Bridge/Spectroscopy/Difference.lean)
+at opposite fields agree through order five. At order six their
+difference is exactly $-48ag^2$. The quadratic dependence on the quench
+explains why this information disappears from linear response.
+
+### 2026-12-16 · HS5 · Which subspace does spectroscopy see?
+
+[All cross moments](../QM/Finite/Spectroscopy/Cyclic.lean) determine
+the Hamiltonian up to a unitary on the subspace generated by applying
+its powers to the excitations. On a common grid of $m$ distinct energies
+the first $m$ moments determine the matrix weights. For strictly positive
+frequencies the [commutator derivatives](../QM/Finite/Spectroscopy/Positive.lean)
+of orders zero through $2m-1$ recover the weights in both probe orders.
+A zero-frequency line needs separate treatment. On the square a
+[hopping probe from site 0 to site 2](../DFT/Lattice/Bridge/Spectroscopy/Hopping.lean)
+and its reverse detect the sign already in the first moment $17/10+6a/5$.
+
+<a id="ks-dissociation"></a>
+
+### 2026-12-16 · DS1 · Exact fragment inversion
+
+The [Cartesian inversion formula](../DFT/Continuum/General/Inversion/Dissociation/Fragments.lean)
+is local in any dimension. For a sum of two fragment densities the
+extra potential is half the weighted variance of the two logarithmic
+orbital gradients. It vanishes exactly when the gradients coincide.
+
+### 2026-12-16 · DS2–DS3 · Exponential tails in the bond
+
+For the [Helbig–Tokatly–Rubio model](https://arxiv.org/abs/0908.0710)
+the [continued profile](../DFT/Continuum/General/Inversion/Dissociation/Tails.lean)
+has asymptotic plateau difference $|I_A-I_B|$. The positive
+[barrier](../DFT/Continuum/General/Inversion/Dissociation/Peak.lean)
+is centered at the density crossover with full width at half maximum
+$2\operatorname{arcosh}(\sqrt 2)/(\alpha+\beta)$. The full potential
+peaks a signed distance $\log(\beta/\alpha)/(2(\alpha+\beta))$
+from there. This is a result for the continued tails. The peak lies
+in a physical finite bond only if its location is between the nuclei.
+
+### 2026-12-16 · DS4 · Stability in the dilute bond
+
+The [exact change](../DFT/Continuum/General/Inversion/Dissociation/Stability.lean)
+uses the density ratio $r$ and the reference logarithmic orbital gradient.
+When $|r-1|\le1/2$ and component bounds on that gradient, first derivatives
+of $r$ and diagonal second derivatives of $r$ are $L,B,C$, respectively,
+the error is at most $d(C/2+LB+B^2/2)$. This requires no uniform
+positive lower bound for the reference density.
+
+### 2026-12-16 · DS5 · Hydrogen midpoint and the limits of energy control
+
+For the sum of hydrogen densities the [midpoint potential](../DFT/Continuum/General/Inversion/Dissociation/Hydrogen.lean)
+at orbital energy $-1/2$ is $1/2-2/R$. A positive symmetric density ratio
+$r$ changes this by exactly $\Delta r/(4r)$. The [localized singlet trial](../DFT/Continuum/General/Inversion/Dissociation/Trial.lean)
+approaches the exact molecular energy in absolute error, yet its density
+vanishes throughout the central region. The curvature of the exact
+ground-state ratio is still open.
+
+<a id="charge-pumping"></a>
+
+### 2026-12-16 · TP1 · Gapped Rice–Mele loops
+
+The [two legs](../QM/Finite/Topology/Pump/Leg.lean) each switch on a
+single hopping, keeping the bands at $-1,1$. Exchanging the hoppings
+reflects the circle in the hopping difference and staggered potential.
+Retracing the first leg gives a continuous contraction with the same gap.
+
+### 2026-12-16 · TP2 · Berry phase, Wannier centres and Chern number
+
+For $L\ge3$ the [lifted Berry and Wannier phases](../QM/Finite/Topology/Pump/Winding.lean)
+wind by $+1,-1,0$ turns on the pump, exchanged pump and retraced path.
+The [four-slice mesh](../QM/Finite/Topology/Pump/Mesh.lean) has nonzero
+links. Its [lattice Chern number](../QM/Finite/Topology/Pump/Chern.lean)
+in momentum–time order equals the winding for each finite $L$.
+
+### 2026-12-16 · TP3–TP4 · Same density history, opposite slow transport
+
+For the [driven dimer](../QM/Finite/Topology/Pump/Drive.lean) with angular
+speed $2\epsilon$ the [first excited component](../QM/Finite/Topology/Pump/Mixing.lean)
+is $-\epsilon\sin t+O(\epsilon^2)$ uniformly on a leg. Using the
+[physical bond current](../QM/Finite/Topology/Pump/Current.lean) and
+[matching the state](../QM/Finite/Topology/Pump/Cycle.lean) at the turn
+gives [charges](../QM/Finite/Topology/Pump/Charge.lean) $(1-p)(1-2p)$,
+$-(1-p)$ and $0$, with $p$ the excited probability at the turn.
+The exchanged pumps have identical time-dependent site occupations.
+Their slow limits are opposite even at fixed finite size. The exact
+finite-speed charges can differ in magnitude. Hopping varies here.
+
+### 2026-12-16 · TP5 · Recovering circulation
+
+[Continuity on a ring](../QM/Finite/Topology/Pump/Ring.lean) leaves
+one spatial constant free. One bond transfer or the mean fixes it.
+If transport polarization records the mean transfer modulo one,
+a continuous history from zero suffices. Endpoint data retain an
+integer ambiguity. This is a statement about transport polarization,
+without assuming an instantaneous Berry phase law at finite speed.
+
+<a id="ensemble-inversion"></a>
+
+### 2026-12-16 · ED1 · When an excited population restores uniqueness
+
+[Equal densities at fixed weights](../DFT/Scope/WeightedHK.lean) transfer
+the variational equality criterion in both directions. A strict weight
+drop across a common spectral gap fixes the whole initial subspace.
+The potential difference preserves it. For the [square spectrum](../DFT/Lattice/Bridge/Ensemble/SquareSpectrum.lean)
+at $|a|<3/4$, every minimizing frame gives the [same imbalance](../DFT/Lattice/Bridge/Ensemble/SquareInverse.lean)
+$-2(w_1-w_4)a/\sqrt{1+a^2}$ (indices start at zero). It resolves the
+hidden field precisely when $w_1>w_4$. In particular any positive
+first-excited population in a two-state GOK ensemble suffices.
+
+### 2026-12-16 · ED2 · The three-weight singlet inverse
+
+For weights $(1-p-q,p,q)$ set $c=1-p-2q$. The [reference singlet](../DFT/Lattice/Bridge/Ensemble/Reference.lean)
+represents precisely $|x|<c$ at finite bias when $c>0$,
+with $x=(n_L-n_R)/2$. The [exact inverse and kinetic search](../DFT/Lattice/Bridge/Ensemble/Inverse.lean)
+give $v_s=-\sqrt{2}x/\sqrt{c^2-x^2}$ and $T_s=-\sqrt{2}\sqrt{c^2-x^2}$.
+The endpoints are limits. At equal weights only $x=0$ occurs and every bias works.
+
+### 2026-12-16 · ED3 · Fixed-density derivatives at the asymmetric dimer
+
+The [frame rotation](../DFT/Lattice/Bridge/Ensemble/Rotation.lean)
+[compensates](../DFT/Lattice/Bridge/Ensemble/Compensation.lean) the
+weight-induced density change with only a second-order energy cost.
+This proves [differentiability](../DFT/Lattice/Bridge/Ensemble/Differential.lean)
+of the [interacting search](../DFT/Lattice/Bridge/Ensemble/Search.lean)
+at the benchmark density $x=(3+4p-13q)/14$ held fixed.
+Together with the [kinetic search](../DFT/Lattice/Bridge/Ensemble/Kinetic.lean)
+this discharges D18's assumptions on the open triangle. The
+[corrections](../DFT/Lattice/Bridge/Ensemble/Correction.lean)
+are $2-g_s$ and $7/2-2g_s$. Right derivatives along admissible
+paths hold when $1-p-q>p$, including the ground corner.
+
+### 2026-12-16 · ED4 · Ghost terms and the separated ensemble
+
+[Population bounds](../DFT/Lattice/Bridge/Ensemble/Separated.lean) and
+[explicit rotations](../DFT/Lattice/Bridge/Ensemble/AtomicFrame.lean)
+give the [exact search](../DFT/Lattice/Bridge/Ensemble/AtomicSearch.lean)
+$U\max(p+q,|x|+2q)$ on the closed interval. At $p=q$, localized doublons
+and their equal superpositions give the same density matrix. Yet the
+[quadratic ghost term](../DFT/Lattice/Bridge/Ensemble/Ghost.lean)
+vanishes in the latter frame, where the memberwise ground functional
+misses the entire interaction. In the localized frame that functional
+is exact on each member.
+
+### 2026-12-16 · ED5 and DE1 · Equal density, three different gaps
+
+At one electron per site, the [charged sectors](../DFT/Lattice/Bridge/Ensemble/Sectors.lean)
+give fundamental gap $C-2t$ where $C=\sqrt{U^2+16t^2}$. The
+[neutral singlets](../DFT/Lattice/Bridge/Ensemble/Symmetric.lean)
+give $(U+C)/2$ and $C$. The [gap corrections](../DFT/Lattice/Bridge/Ensemble/Gaps.lean)
+for the charged and double excitations both equal $C-4t$, strictly
+below the single singlet correction for $U,t>0$. The upper singlet
+continues from the antibonding pair and remains [dark by parity](../DFT/Lattice/Bridge/Ensemble/Parity.lean)
+in the linear density response at zero bias.
+
+<a id="dark-line"></a>
+
+### 2026-12-16 · DE2–DE3 · Recovering a dark singlet
+
+For a bias $v(n_L-n_R)/2$, the upper [transition weight](../DFT/Lattice/Bridge/Ensemble/Intensity.lean)
+divided by $v^2$ tends to $U^2/(4t^2C^2)$. The [kernel pole](../DFT/Lattice/Bridge/Ensemble/Collision.lean)
+approaches the moving upper squared gap with a quadratic separation
+and a quadratically vanishing residue for $U>0$. At zero bias an
+[ideal phase kick](../DFT/Lattice/Bridge/Ensemble/Pulse.lean) of area
+$\pi/2$ produces a [double-occupancy signal](../DFT/Lattice/Bridge/Ensemble/Beat.lean)
+$a^2+2a^2b^4(1-\cos C\tau)$, where $a,b$ are the even doublon and
+covalent amplitudes of the ground state. The missing transition can
+therefore be observed in an even channel.
+
+### 2026-12-16 · DE4 · What can stationary weight derivatives miss?
+
+An [excited-state rotation](../DFT/Lattice/Bridge/Ensemble/Isospectral.lean)
+with a relative phase of $i$ preserves the dimer ground vector, all
+energies and each stationary density. At zero imbalance the entire
+[ensemble energy as a function of weights](../DFT/Lattice/Bridge/Ensemble/Redistribution.lean)
+is unchanged. The two intensities divide in any proportion. When
+both are visible, the inverse response pole uniquely determines
+that proportion. The example allows complex singlet Hamiltonians
+beyond the real Hubbard family and concerns data at one density.
+
+### 2026-12-16 · DE5 · A single and a double exchange intensity
+
+The [open trimer](../DFT/Lattice/Bridge/Crossing/Orbitals.lean)
+has equally spaced one-particle levels $0,1,2$. A two-body
+detuning $2x$ on $|11\rangle$ and pair scattering $g>0$ to
+$|02\rangle$ produce a [minimum splitting](../DFT/Lattice/Bridge/Crossing/Splitting.lean)
+of $2g$ at resonance for $g<2$. The [full singlet calculation](../DFT/Lattice/Bridge/Crossing/Singlets.lean)
+assumes $2+x>\sqrt{x^2+g^2}$ so the original ground state survives.
+The odd response is unchanged. The two even weights are
+$1\pm x/\sqrt{x^2+g^2}$. The [matrix kernel](../DFT/Lattice/Bridge/Crossing/Kernel.lean)
+has one pole at squared frequency $(4+4x-g^2)(1+x)$ with a
+positive rank-one residue. The interaction acts in orbital space.
+
+<a id="hard-core"></a>
+
+### 2026-12-16 · LB20A · When onsite pairs are hard-core bosons
+
+With all spin-up modes first, a configuration of $k$ pairs needs
+the sign $(-1)^{k(k-1)/2}$. The [isometry](../DFT/Lattice/Bridge/HardCore/Embedding.lean)
+identifies the purely paired fermion sector with hard-core occupations
+on any finite lattice. The [operator correspondence](../DFT/Lattice/Bridge/HardCore/Operators.lean)
+preserves onsite pair fields and doubles the charge. The
+[ensemble searches](../DFT/Lattice/Bridge/HardCore/Search.lean)
+have the same attainable energies for matching sources, pair hopping
+and density interactions. Allowing number coherence with no fixed
+number, the [exact domain](../DFT/Lattice/Bridge/HardCore/Domain.lean)
+is $0\le m_i\le1$ and $|\Phi_i|^2\le m_i(1-m_i)$ independently
+at each site. A product realizes every list. The [delocalized
+one-particle state](../DFT/Lattice/Bridge/HardCore/Entangled.lean)
+has strict local inequalities on both sites.
+
+### 2026-12-16 · LB20B · Virtual broken pairs
+
+In an attractive dimer with $U=-V<0$ a bare doublon can break.
+Rotating the two low singlets gives an [exact two-state Hamiltonian](../DFT/Lattice/Bridge/HardCore/Dressed.lean)
+with diagonal $-V-J$ and hopping $-J$ for
+$J=(\sqrt{V^2+16t^2}-V)/4$. The [strong-coupling bounds](../DFT/Lattice/Bridge/HardCore/StrongCoupling.lean)
+give $0<2t^2/V-J\le8t^4/V^3$ and broken-pair probability at most
+$4t^2/V^2$ for every normalized state in that subspace.
+
+### 2026-12-16 · LB20B · Finite-temperature hard-core inversion
+
+For any finite lattice and fixed Hermitian internal Hamiltonian the
+[thermal inverse](../DFT/Lattice/Bridge/HardCore/Thermal.lean)
+exists uniquely for exactly $|\Phi_i|^2<m_i(1-m_i)$ at every site.
+The fields couple to occupation and both quadratures of the amplitude.
+If the internal Hamiltonian vanishes, the fitted fields scale exactly
+as $1/\beta$ and the fitted state stays fixed.
+
+### 2026-12-16 · LB20B · Same one-site data, three thermal fits
+
+For strict hard-core data put $r=\sqrt{(1-2m)^2+4|\Phi|^2}$ and
+$G=\beta^{-1}\log[(1+r)/(1-r)]$. The [spinful site](../DFT/Lattice/Bridge/HardCore/Readout.lean)
+needs twice the even-sector splitting of the hard-core site. Its
+two odd states sit at excitation energy $G$, which is precisely
+the hard-core splitting. At $r=0$ both Hamiltonians vanish.
+The [ordinary Bose mode](../DFT/Lattice/Bridge/HardCore/Three.lean)
+with a linear source has gap $\beta^{-1}\log[1+(m-|\Phi|^2)^{-1}]$.
+All the fitted energy scales vanish at fixed data as temperature
+goes to zero. This last comparison treats independent sites.
+
+<a id="onsite-completion"></a>
+
+### 2026-12-16 · LB18A · Freeing intersite pairing changes the answer
+
+For spin-scalar onsite normal blocks $pI_2,qI_2$ and arbitrary complex
+down-up amplitudes $a,b$, the [exact vacuum test](../DFT/Lattice/Bridge/Onsite/Criterion.lean)
+is $p(1-p)-|a|^2=q(1-q)-|b|^2\ge0$. Both defects in the interacting
+two-site example are $1/225$. An [explicit vacuum](../DFT/Lattice/Bridge/Onsite/Recovery.lean)
+gives the correct charges and onsite pairing. Requiring all intersite
+anomalous entries to vanish restores the previous obstruction.
+The quadratic parent is unrestricted in space.
+
+### 2026-12-16 · LB18A · Exact charge-only criterion with spin free
+
+With measured charges $2p,2q$ and onsite amplitudes $a,b$, put
+$r_A=\sqrt{(p-1/2)^2+|a|^2}$ and similarly $r_B$. A
+[Bogoliubov vacuum](../DFT/Lattice/Bridge/Onsite/Unrestricted.lean)
+exists exactly if $r_A=r_B\le1/2$ or $r_A+r_B\le1/2$. The
+[two local fluctuation matrices](../DFT/Lattice/Bridge/Onsite/Necessity.lean)
+determine the same unordered pair of charge and spin radii.
+The second branch exchanges their roles and permits unequal radii.
+It uses [spin-polarized states](../DFT/Lattice/Bridge/Onsite/Polarized.lean)
+and independent onsite rotations. No restriction on hopping or
+intersite pairing is imposed.
+
+### 2026-12-16 · LB18A · Prescribed hopping without an intersite pair source
+
+For the original interacting example, the same completion is the
+[unique quadratic ground state](../DFT/Lattice/Bridge/Onsite/Parent.lean)
+at every hopping $-t$ with $t>0$. With $k=1/(15\sqrt{34})$, the
+potentials are $(-2895,-7230)kt/17$ and both onsite sources are
+$-7800kt/17$. The intersite anomalous expectation survives with
+zero intersite source. The [general construction](../QM/ManyBody/Pairing/WeightedParent.lean)
+varies positive excitation energies without changing the vacuum.
+
+### 2026-12-16 · LB18A · Every pure two-site state of definite parity
+
+The two branches of the criterion have a direct physical meaning.
+[Even parity](../DFT/Lattice/Bridge/Onsite/Parity.lean) gives equal
+charge radii, while odd parity gives the sum bound. Thus every
+[simple ground state](../DFT/Lattice/Bridge/Onsite/SimpleParity.lean)
+of a parity-preserving Hamiltonian has an unrestricted quadratic
+vacuum matching both charges and both complex onsite pairs. The
+reference can change the hopping, spin terms and intersite sources.
+
+<a id="staggered"></a>
+
+### 2026-12-16 · LB18A · Staggered pairing separates three reference problems
+
+With hopping $-1$, put $Z_i=n_i-1$ and
+$D=P_A+P_A^\dagger-P_B-P_B^\dagger$. For every $d>1$,
+$T+(d^2-1)Z_A Z_B-dD$ has a [simple ground state](../DFT/Lattice/Bridge/Staggered/Ground.lean)
+of energy $-1-d^2$ with charges $(1,1)$ and pairs $(r,-r)$,
+$r=d/(1+d^2)$. It realizes [every $0<r<1/2$](../DFT/Lattice/Bridge/Staggered/Family.lean).
+An unrestricted vacuum works throughout. With this hopping,
+spin-independent site potentials and complex onsite pair sources,
+[all ground fits force](../DFT/Lattice/Bridge/Staggered/Pinning.lean)
+the same Hamiltonian $T-D$ up to a constant. Mix its staggered
+product and bonding pair with probabilities $2r,1-2r$. The ground
+state cannot be simple. A [pure state of definite parity](../DFT/Lattice/Bridge/Staggered/Pure.lean)
+works only at $r=1/4$ and is odd there. In particular $d=2$,
+$r=2/5$ separates the unrestricted vacuum, local ground ensemble
+and local pure state of definite parity.
+
+### 2026-12-16 · LB18B · Cooling chooses four states
+
+At fixed hopping and staggered pairs $(r,-r)$, put $p=2r$.
+The [unique thermal fit](../DFT/Lattice/Bridge/Staggered/Unique.lean)
+is $T-\lambda D$, with
+[$\beta(\lambda-1)\to\log(p/(1-p))$](../DFT/Lattice/Bridge/Staggered/Source.lean).
+The [full limiting density matrix](../DFT/Lattice/Bridge/Staggered/Selection.lean)
+puts weights $p^2,(1-p)^2,p(1-p),p(1-p)$ on the staggered
+product, the bonding pair and the two odd-spin states. Thus
+cooling retains odd-sector weight even when an even ground
+ensemble suffices. At $r=1/4$ all four weights are equal.
+
+### 2026-12-16 · LB18B · What the linearized gap equation misses
+
+Impose the scalar static approximation $\lambda=g r_\beta(\lambda)$
+on the exact quadratic response. The normal slope is
+$g\beta e^\beta/(1+e^\beta)^2\to0$. For every $g>2$,
+[two positive roots](../DFT/Lattice/Bridge/Staggered/Branches.lean)
+nevertheless occur near $1$ and $g/2$ at low temperature.
+The [relative static free energy](../DFT/Lattice/Bridge/Staggered/Landscape.lean)
+tends to $2\lambda^2/g-2\max(0,|\lambda|-1)$.
+[Global minimizers](../DFT/Lattice/Bridge/Staggered/Transition.lean)
+switch from zero to $\pm g/2$ at $g=4$, with a three-way tie.
+For $g>4$, the normal state is [metastable](../DFT/Lattice/Bridge/Staggered/Metastability.lean)
+at sufficiently low positive temperature. This is a result for the
+specified static approximation, with no transition asserted for
+the exact isolated finite system or a frequency-dependent kernel.
+
+<a id="collective"></a>
+
+### 2026-12-16 · LB17 · Collective η pairing and source removal
+
+Restrict to the [η tower](../DFT/Lattice/Bridge/Collective/Tower.lean)
+with one vector per pair number and zero internal splitting.
+For $-hX$, with $X$ the staggered pair source, the normalized
+response $M=\langle X\rangle/(2L)$ has zero-field derivative
+$\beta(L+2)/6$. All anomalous entries vanish there, while the
+[staggered pair occupation](../DFT/Lattice/Bridge/Collective/Occupation.lean)
+is $(L+2)/6$. Removing the source first gives zero. At fixed
+positive field, [volume growth or cooling](../DFT/Lattice/Bridge/Collective/Limits.lean)
+first gives $1/2$. For $h=c/(\beta(L+1))$ the [limit](../DFT/Lattice/Bridge/Collective/Scale.lean)
+is $1/2-1/(2c)+1/(\exp(2c)-1)$.
+
+A [nonlocal penalty](../DFT/Lattice/Bridge/Collective/Pin.lean)
+of $L$ on all numbers except $m$ changes the answer. For
+$m/L\to\nu$ and fixed positive temperature the [same pair mode](../DFT/Lattice/Bridge/Collective/PinnedMode.lean)
+has occupation per site tending to $\nu(1-\nu)$. Yet
+$0\le M\le 2h+\log(L+1)/(2\beta hL)$ for positive field, and
+[every joint limit](../DFT/Lattice/Bridge/Collective/Joint.lean)
+with $h_L\ge0$ tending to zero and inverse temperature bounded
+below by a positive constant gives zero. Macroscopic occupation
+alone does not force a nonzero quasiaverage in this class.
+
+The [number rotations](../DFT/Lattice/Bridge/Collective/Charge.lean)
+give factors $z^2$ for the fermion pair and $z$ for the Bose
+field, with the same factors on their creation coefficients.
+A [Bose number condensate](../DFT/Lattice/Bridge/Collective/Condensate.lean)
+on the full ladder domain has one-particle matrix $Nuu^*$ and
+vanishing field on every site, including after rotating the modes
+and applying site phases.
+
+<a id="spin-breaking"></a>
+
+### 2026-12-16 · LB27 · Spin instability and dissociation
+
+For positive hopping $t$ and repulsion $U\ge0$, [all complex
+two-spinor determinants](../DFT/Lattice/Bridge/SpinBreaking/Bound.lean)
+satisfy $x^2\le 2D$ for kinetic energy $-2tx$ and total double
+occupation $D$. Opposite collinear distortions attain the
+[global minimum](../DFT/Lattice/Bridge/SpinBreaking/Minimum.lean).
+At $U\le 2t$ the bonding determinant wins. At $U>2t$ it
+[loses local stability](../DFT/Lattice/Bridge/SpinBreaking/Instability.lean).
+Then $x=2t/U$ and the minimum is $-2t^2/U$. Every minimizer has
+$D=x^2/2$ and $\langle S^2\rangle=1-x^2$, yet its charge
+density stays $(1,1)$.
+
+The [doubles amplitude](../DFT/Lattice/Bridge/SpinBreaking/Doubles.lean)
+is $-U/(\sqrt{U^2+16t^2}+4t)$ in both configuration interaction
+and coupled cluster. The [perturbative correction](../DFT/Lattice/Bridge/SpinBreaking/Perturbation.lean)
+$-U^2/(16t)$ diverges at fixed repulsion. At [dissociation](../DFT/Lattice/Bridge/SpinBreaking/Dissociation.lean)
+the exact energy behaves as $-4t^2/U$, twice the unrestricted
+energy to leading order. Both double occupations tend to zero.
+[Optimizing after spin projection](../DFT/Lattice/Bridge/SpinBreaking/Projection.lean)
+recovers the exact ground state for all $t>0$, $U\ge0$.
+[Projecting after optimization](../DFT/Lattice/Bridge/SpinBreaking/ProjectedError.lean)
+leaves an error asymptotic to $64t^6/U^5$ at fixed $U>0$.
+
+For [two disconnected fragments](../QM/ManyBody/Wavefunction/CIDCrossing.lean)
+the exact minimum in the full 37-determinant doubles truncation
+is $\min(0,U-2t-\sqrt{4t^2+U^2/2})$. The branches cross at
+$U=8t$. Opposite parallel-spin pairs on the dimers attain zero.
+The [exponential](../DFT/Lattice/Bridge/SpinBreaking/Product.lean)
+keeps the simultaneous double on each fragment and reaches the
+additive exact energy. Site charges can be identical in all three
+states.
+
+<a id="natural-dimer"></a>
+
+### 2026-12-16 · LB26 · The dimer one-body disk
+
+In the two-electron singlet use one-spin imbalance $z$ and
+twice the real coherence $x$ with zero current. Set the repulsion
+to one, $R=x^2+z^2\le1$ and $p=(1-\sqrt{1-R})/2$.
+The [pure search](../DFT/Lattice/Bridge/Natural/Pure.lean)
+gives $(z^2+x^2p)/R$ off the centre and zero at it.
+The [ensemble search](../DFT/Lattice/Bridge/Natural/Search.lean)
+replaces this by $|z|$ inside $x^2<2|z|(1-|z|)$.
+Two real singlets suffice, even allowing complex members.
+[Opposite phases](../DFT/Lattice/Bridge/Natural/Phase.lean)
+minimize the natural-orbital expansion. At degenerate occupations
+the orbital choice also matters.
+
+For one-body energy $-hx-kz$ the [flat regions](../DFT/Lattice/Bridge/Natural/Flat.lean)
+require $h=0$ and $k=\operatorname{sgn}z$ away from the centre
+and poles. Elsewhere in the open disk the [inverse](../DFT/Lattice/Bridge/Natural/Inverse.lean)
+is unique, so a prescribed hopping $t$ requires its $h$ to equal $2t$.
+No coherent rank-one point is supported by finite fields.
+An [imaginary hopping](../DFT/Lattice/Bridge/Natural/Current.lean)
+cannot help at real data.
+
+Use the spin-restricted square-root exchange convention of
+[Kamil et al., Eqs. 12, 18–19](https://arxiv.org/abs/1509.01985).
+The [Müller comparison](../DFT/Lattice/Bridge/Natural/Comparison.lean)
+is exact at $z=0$ or $R=1$ and strictly below the ensemble
+functional elsewhere. At [zero hopping](../DFT/Lattice/Bridge/Natural/Transfer.lean)
+the exact charge stays balanced for $|k|<1$, whereas the
+approximation gives $z=k/2$.
+
+<a id="propagator"></a>
+
+### 2026-12-16 · LB28 · Zeros and density matching
+
+- On the half-filled Hubbard dimer write $C=\sqrt{U^2+16t^2}$ and
+  $\mu=U/2+w$. The charged gap $C-2t$ lies between the KS and first
+  singlet gaps for $t,U>0$. The [two Green zeros](../DFT/Lattice/Bridge/Propagator/Signs.lean)
+  at $w=\pm3t$ enter the open chemical gap precisely for $U^2>48t^2$.
+  The number of positive channels including spin then runs through
+  four, two and zero with the same ground state as $\mu$ varies.
+  This calculation leaves the in-gap chemical potential free.
+  The [site zero](../DFT/Lattice/Bridge/Propagator/Cancellation.lean)
+  at $w=0$ comes from cancellation between nonzero channels.
+- The [square](../DFT/Lattice/Bridge/Propagator/Square.lean) gives
+  $G_{00}(2)=-1/(a+3/4)$ for $|a|<3/4$. One site determines the sign
+  missed by all linear density responses. At fixed density interaction
+  and equal occupations the [first diagonal moments](../DFT/Lattice/Bridge/Propagator/Moments.lean)
+  differ by the change in field.
+- In the [one-pole model](../DFT/Lattice/Bridge/Propagator/Dyson.lean)
+  the residue runs from static Hartree–Fock to the exact $U^2/4$.
+  Reduced residue is a model of screening. The gap increases and bond
+  coherence decreases. Spectral normalization and the first moment
+  are unchanged. The second moment identifies the residue.
+  [Matching](../DFT/Lattice/Bridge/Propagator/Match.lean) gives zero
+  bias from occupied residues or any positively weighted paired grid.
+  [One imaginary part](../DFT/Lattice/Bridge/Propagator/Imaginary.lean)
+  at any positive imaginary frequency still identifies the residue.
+
+<a id="exchange"></a>
+
+### 2026-12-16 · LB29 · Virtual hopping, charge and staggered spin
+
+- In the half-filled finite Hubbard model with real symmetric hopping
+  and zero diagonal, [two hops](../QM/ManyBody/Lattice/Exchange/Elimination.lean)
+  give $4t_{ij}^2(\mathbf S_i\cdot\mathbf S_j-1/4)/U$ per undirected
+  bond. A third hop cannot restore single occupancy on a bipartite graph.
+  For $K=\|T\|$ on Fock space and $U\ge2K$, $U>0$, the absolute
+  [ground-energy error](../QM/ManyBody/Lattice/Exchange/Error.lean)
+  is at most $2K^4/U^3$. The bound depends on cluster size.
+- The [charge gap](../QM/ManyBody/Lattice/Exchange/Plateau.lean)
+  lies within $2K$ of $U$. Every $\mu\in(K,U-K)$ favors half filling
+  against all other particle numbers. This argument works on any
+  graph. A [staggered particle–hole transformation](../QM/ManyBody/Lattice/Exchange/Mirror.lean)
+  on a bipartite graph gives uniform site charges in the equal mixture
+  of a ground vector and its image. With connected balanced hopping and
+  $U>0$, [Lieb's theorem](../QM/ManyBody/Lattice/Exchange/Uniform.lean)
+  gives the result for every normalized ground vector and fixes spin zero.
+  The one-hole infinite-repulsion and finite-temperature spin-order
+  questions have different hypotheses. See [Nagaoka](../QM/ManyBody/Lattice/Nagaoka.lean)
+  and [Mermin–Wagner](../QM/ManyBody/Lattice/MerminWagner.lean).
+- The dimer in a field $-h(S^z_L-S^z_R)$ has a [unique ground ray](../DFT/Lattice/Bridge/SpinBreaking/FieldRay.lean)
+  with one electron per site on average. At zero field its exact spin
+  stays zero through the determinant instability. The triplet gap
+  $J=(\sqrt{U^2+16t^2}-U)/2$ controls the [susceptibility](../DFT/Lattice/Bridge/SpinBreaking/Susceptibility.lean)
+  $2(U+J)/(J(U+2J))$. As $t\downarrow0$ at fixed $U>0$, the
+  [staggered moment at $h=cJ$](../DFT/Lattice/Bridge/SpinBreaking/FieldScale.lean)
+  tends to $2c/\sqrt{1+4c^2}$. Removing the field first gives zero.
+  Taking the hopping to zero first at positive field gives one.
+
+<a id="embedding"></a>
+
+### 2026-12-16 · LB30 · What does a fragment determine?
+
+- The [Slater bath](../QM/Finite/Embedding/Split.lean) needs one
+  environmental orbital per strictly fractional eigenvalue of
+  the fragment block. Full modes remain in the fragment. Empty
+  modes drop out. The occupied environmental core is a separate
+  projector. The [minimal dimension](../QM/Finite/Embedding/Minimal.lean)
+  is the rank of the coupling block of the occupied projector.
+- For a free half-filled open chain with hoppings $-a,-b,-c$
+  and $a,c>0$, $b\ge0$, site charges stay fixed. They miss even
+  the coherence on the left bond. The [left two-site matrix](../DFT/Lattice/Bridge/Embedding/Fragment.lean)
+  determines exactly $b/(a+c)$, leaving the energy scale free.
+  For $b>0$ the [end-site propagator](../DFT/Lattice/Bridge/Embedding/Samples.lean)
+  at $i,2i,3i$ determines all three hoppings. At disconnection
+  even its full frequency dependence misses the remote bond.
+- For real symmetric bipartite hopping the [spin-diagonal Green matrices](../DFT/Lattice/Bridge/Embedding/Duality.lean)
+  at positive temperature coincide for $U$ and $-U$ with
+  interaction $U_x(n_{x\uparrow}-1/2)(n_{x\downarrow}-1/2)$.
+  This changes the one-body subtraction with the interaction.
+  For one impurity [double occupation](../DFT/Lattice/Bridge/Embedding/Correlation.lean)
+  lies strictly below $1/4$ for repulsion and above it for attraction.
+  This comparison varies the interaction. It does not imply
+  nonuniqueness at fixed interaction. Fragment charge, matrix and
+  propagator matching illustrate the data used in partition DFT,
+  density-matrix embedding and dynamical mean-field theory respectively.
+
+<a id="boundary"></a>
+
+### 2026-12-16 · LB31A · Bulk and boundary
+
+- [Closing a finite-range spinful chain](../QM/ManyBody/Lattice/Boundary/Wrap.lean)
+  changes its ground energy per site by at most $2\sum_s s|t_s|/L$.
+  The subspace and interactions are held fixed. This proves agreement
+  of limits whenever one exists.
+- For free fermions a [gap on the reference side alone](../QM/Finite/Bands/Boundary/Locality.lean)
+  suffices for exponential insensitivity of the bulk density.
+  The changed system may have zero modes with arbitrary fillings.
+  Transfer the local spectral average of the polynomial error bound
+  along with the approximation itself.
+- On a connected SSH chain of $N+1$ cells with hoppings $1/8,1$,
+  reversing an [end potential of magnitude $8^{-N}$](../QM/Finite/Bands/Boundary/Edge.lean)
+  at fixed chemical potential zero changes the endpoint occupation by
+  more than $3/4$. The [interior estimate](../QM/Finite/Bands/Boundary/Bulk.lean)
+  still holds for both signs. The periodic gap alone gives no uniform
+  continuity of the endpoint density as the chain grows.
+
+<a id="bulk-response"></a>
+
+### 2026-12-16 · LB31B · Three bulk response limits
+
+- The [finite Fermi derivative](../QM/Finite/Bands/Response/Derivative.lean)
+  gives a divided difference for each transition and the thermal
+  slope at coincident energies. Responses use the positive sign
+  for a chemical shift and are normalized per spinless site.
+- For a half-filled nearest-neighbour band with antiperiodic
+  momenta on $4m$ sites the [longest wave](../QM/Finite/Bands/Response/Wave.lean)
+  tends to $1/(2\pi)$ for every joint increase of $\beta,m$.
+  The uniform grand-canonical susceptibility has the same limit
+  when $\beta/m\to0$, and [vanishes](../QM/Finite/Bands/Response/Cold.lean)
+  when $m/\beta\to0$. At fixed positive limiting ratio the
+  [crossover series](../QM/Finite/Bands/Response/Crossover.lean)
+  resolves the individual levels at the two Fermi points.
+- With independent dimers at energies $\pm1$ the [joint asymptotic](../QM/Finite/Bands/Response/Asymptotic.lean)
+  is $\beta e^{-\beta}+q^2/8$. The inverse diverges even
+  along the first nonconstant lattice harmonic.
+- In the symmetric paired sector at fixed $\beta>0$ the zero-source
+  slope grows with volume. Along positive sources tending to zero
+  with $Lh_L\to\infty$ the order tends to $1/2$ and the derivative
+  is asymptotic to $1/(2\beta Lh_L^2)$. Thus
+  [any prescribed positive slope](../DFT/Lattice/Bridge/Collective/Tuning.lean)
+  is compatible with the same limiting order. This calculation
+  concerns a collective sector and a staggered pair source.
+
+<a id="mesh-inverse"></a>
+
+### 2026-12-16 · LB32A and F2 · Inverse potentials on refining rings
+
+- At fixed circumference one, hopping $-m^2$ and site charge
+  $u_j^2/m$ give the [one-orbital inverse](../QM/ManyBody/Torus/Ring/Inverse/Necessity.lean)
+  $V_j=E+\Delta_m u_j/u_j$. The minimizer is unique up to phase.
+  Near a positive periodic $C^2$ orbital, uniform convergence of
+  the orbital gives convergence of the zero-energy inverse exactly
+  when the [scaled second differences of the error](../QM/ManyBody/Torus/Ring/Inverse/Stability.lean)
+  vanish uniformly.
+- On even meshes an [alternating orbital error](../QM/ManyBody/Torus/Ring/Inverse/Instability.lean)
+  of order $m^{-3/2}$ leaves vanishing kinetic and total energies,
+  with density and scaled first differences converging uniformly.
+  Yet even the best constant shift leaves field amplitude at least
+  $4\sqrt m$. Its pairing with bounded variation tests goes to zero.
+- For the [interacting constrained search](../DFT/Continuum/Torus/Grid/Inverse/Ring.lean),
+  assume strong $L^1$ density convergence to a finite-cost target
+  and uniformly bounded fields in the dual of $L^1$. Approximate
+  supports with vanishing error force convergence of the search
+  costs. Every weak-star cluster field supports the continuum
+  search. Gauge-fixed uniqueness gives weak-star convergence and
+  relative compactness in dual norm gives norm convergence. The
+  field bound and uniqueness are hypotheses.
+
+<a id="resolved-barrier"></a>
+
+### 2026-12-16 · LB32B · Which part of the barrier survives on two sites?
+
+- With positive amplitudes the two-site bias is $t(v/u-u/v)$.
+  Equal fragment charges force the correction to cancel the
+  external bias. On any symmetric interval a [normalized pair of
+  exponential tails](../DFT/Continuum/General/Inversion/Dissociation/Coarse.lean)
+  keeps one electron on each half while the excess midpoint
+  potential $\alpha^2/2$ can be arbitrarily large.
+- With a centered kinetic stencil the potential lies strictly above
+  the local mixture of the two mesh plateaus wherever both tails
+  contribute. Its [continuum limit](../DFT/Continuum/General/Inversion/Dissociation/MeshLimit.lean)
+  is uniform across the entire crossover for fixed rates, however
+  dilute the overlap. This uses exact two-tail samples. The exact
+  hydrogen ground-state density still needs separate estimates.
+
+<a id="singular-ring"></a>
+
+### 2026-12-16 · F2 · Removing a repulsion cutoff on a refining ring
+
+- On the fixed unit ring at fixed particle number and spin multiplicity,
+  increase continuous nonnegative configuration potentials to a
+  possibly infinite limit. The [extended integral](../DFT/Continuum/Torus/Grid/Singular/Integral.lean)
+  gives the limiting state cost. The supremum over cutoffs
+  [commutes with the pure constrained search](../DFT/Continuum/Torus/Grid/Singular/Limit.lean).
+- The strong $L^1$ lower bound holds for every diverging cutoff.
+  A single upper schedule, independent of the density, gives
+  recovery for every slower diverging sequence.
+- For a [weighted sum of inverse pair separations](../DFT/Continuum/Torus/Grid/Singular/Pairs.lean)
+  use $1/(d+1/(k+1))$ on $m=2b+1$ sites. Any $k\to\infty$
+  with $k+1<m$ eventually suffices, including $k=b$. A
+  [sampling estimate](../DFT/Continuum/Torus/Grid/Singular/Sampling.lean)
+  bounds the squared error by $2(N+1)T/(b+1)^2$. This gives
+  a sufficient rate. The limit is a multiplication interaction.
+  Contact terms, attractive singularities and growing rings
+  require separate arguments.
+
+<a id="double-occupation"></a>
+
+### 2026-12-16 · LB03B · The full range of double occupation
+
+For a singlet dimer with one-spin matrix
+$\gamma=\tfrac12\left(\begin{smallmatrix}1+z&x+iy\\x-iy&1-z\end{smallmatrix}\right)$,
+write $r^2=x^2+y^2$ and $R=r^2+z^2\le1$.
+
+- Pure and mixed singlets have the [same maximum](../DFT/Lattice/Bridge/Natural/FullRange.lean)
+  $1-r^2/(2+2\sqrt{1-R})$. Each fills the entire interval from
+  its own minimum. At $R>0$ the pure interval has width
+  $r^2\sqrt{1-R}/R$. At the centre even the pure interval is $[0,1]$.
+- Every mixed cost occurs with two equally weighted singlets.
+  In the gauge making the matrix real, take [complex conjugates](../DFT/Lattice/Bridge/Natural/Conjugates.lean).
+  Each has the required double occupation and imbalance, with
+  equal and opposite currents in this gauge.
+
+<a id="chain-twist"></a>
+
+### 2026-12-16 · LB02B · Statistics at a boundary
+
+Spinless fermion and hard-core boson nearest-neighbour hopping
+matrices [coincide on the open chain](../DFT/Lattice/Bridge/HardCore/Ring.lean).
+On a ring the fermion closing coefficient $z$ becomes
+$(-1)^{N-1}z$ in the hard-core description, with arbitrary
+interior hoppings and any common diagonal interaction. This
+[twist is unique](../DFT/Lattice/Bridge/HardCore/Flux.lean)
+for equality in the fixed basis if $0<N<L$. Nonzero hopping
+requires opposite twists for one and two particles. Empty
+and full sectors are insensitive to the closing bond.
+
+<a id="current-ring"></a>
+
+### 2026-12-16 · LB14B · Two fields, one orbital and the same circulating current
+
+- For one electron on a nearest-neighbour ring with known hopping
+  magnitudes, strictly positive charges and a simple ground state,
+  the measured charges and physical currents allow [at most two
+  gauge classes](../DFT/Lattice/Bridge/Current/Inverse.lean). Shift
+  the ground energy to zero. Write $K_{ij}=\bar u_i H_{ij}u_j$
+  and $a_i=-\Re K_{i,i+1}$. A segment test gives $a_i+a_j>0$
+  for all distinct bonds. Only the uniquely weakest absolute
+  weight can change sign. A tied minimum ensures uniqueness.
+- Starting with a simple solution having a positive weakest
+  weight $A$ on $pq$, solve $Kx=e_p-e_q$ with $x_p=0$.
+  A [second solution exists exactly when](../DFT/Lattice/Bridge/Current/Physical.lean)
+  $2A(x_p-x_q)<1$. Equality gives degeneracy. Both solutions
+  can use the same normalized orbital. The site potentials
+  at the endpoints change by $-2A/|u_i|^2$.
+- On the [triangle](../DFT/Lattice/Bridge/Current/Example.lean)
+  take the oriented entries of $K$ to be $-a-i,-3-i,-3-i$
+  for $a=\pm1$ and fix diagonals by zero row sums. The two
+  Hamiltonians $3K$ have uniform charge, current 2, the same
+  bare one-body matrix and different loop phases. Full complex
+  hopping-weighted products determine the fields up to gauge
+  and a common shift on any finite graph at full support.
+
+<a id="flux-ring"></a>
+
+### 2026-12-16 · LB14A · What the flux fixes
+
+- On a connected graph a [tree gauge](../QM/Finite/Flux/Tree.lean)
+  removes all spanning-tree angles. The remaining angles are
+  fundamental loop sums. Equality of [loop phases](../QM/Finite/Flux/Loops.lean)
+  characterizes equivalence of the link phases under site gauges.
+- On the uniform $L$-site ring with $L\ge3$ and forward hopping
+  $-t\exp(i\Phi/L)$, $t>0$, the [ground energy](../QM/Finite/Flux/Ground.lean)
+  is $-2t\cos((\Phi-2\pi m)/L)$ for the nearest winding $m$.
+  In the open interval this fixes a unique ray. At odd multiples
+  of $\pi$ the adjacent plane waves both have density $1/L$.
+  The [limiting currents](../QM/Finite/Flux/Crossing.lean) are
+  $-2t\sin(\pi/L)/L$ from the left and its opposite from the right.
+
+<a id="spinor-dimer"></a>
+
+### 2026-12-16 · LB13B · Which local spin directions can hopping connect?
+
+- For one electron and two nonzero local spin matrices $xx^\dagger$
+  and $yy^\dagger$, a simple ground state with hopping $-T$ exists
+  [exactly when](../DFT/Lattice/Bridge/Spinor/Data.lean) $x^\dagger Ty\ne0$.
+  Its phase fixes the whole ray. Shift the energy to zero. The [site
+  fields](../DFT/Lattice/Bridge/Spinor/Schur.lean) obey $A>0$, $Ax=Ty$,
+  and $B-T^\dagger A^{-1}T\ge0$ with kernel spanned by $y$.
+  For spin one half each field can vary only along the locally
+  unoccupied spin projector, subject to those inequalities.
+- [Ground ensembles](../DFT/Lattice/Bridge/Spinor/Ensemble.lean) add
+  exactly the case $T^\dagger x=Ty=0$. Thus at invertible hopping
+  even degeneracy cannot repair orthogonal transported spin directions.
+  A half-turn on the link swaps parallel and antiparallel examples.
+  In a transverse spin basis [all four diagonal charges](../DFT/Lattice/Bridge/Spinor/Rotation.lean)
+  can stay at $1/4$ across the change in representability.
+- P1 on a lattice bond allows [unitary spin transport](../DFT/Lattice/Bridge/Spinor/Transport.lean)
+  and independent rotations of the occupied columns. The factor two
+  for squared distances is [sharp for one column](../DFT/Lattice/Bridge/Spinor/Sharp.lean).
+
+<a id="magnetization"></a>
+
+### 2026-12-16 · LB13A · Magnetization plateaux and hidden transverse spin
+
+- In the half-filled repulsive dimer with uniform and staggered Zeeman
+  fields $g,h$ coupled to $S_L^z\pm S_R^z$, [all six amplitudes](../DFT/Lattice/Bridge/Magnetization/Minimum.lean)
+  give energy $-\max(x,|g|)$ with $x=4t^2/(U+x)+h^2/x>0$.
+  Each site retains one electron. At zero magnetization the staggered
+  spin fixes $h$ but permits $-x\le g\le x$. At complete polarization
+  $h$ is unrestricted once $g$ reaches the corresponding threshold.
+- [Attainable total and staggered spins](../DFT/Lattice/Bridge/Magnetization/Diamond.lean)
+  satisfy $|M|+|m|<1$ or $|M|=1,m=0$, equally for pure states and
+  ground ensembles. For $0<|M|<1$ the diagonal spin counts fix both
+  fields, with the ground energy at a crossing.
+- At $g=x$ the transverse entries are $-(1-h/x)w$ and $(1+h/x)w$.
+  Set $D=1+(2t/(U+x))^2+(h/x)^2$. Pure ground states give the
+  [circle](../DFT/Lattice/Bridge/Magnetization/Phase.lean)
+  $2D|w|^2=M(1-M)$. [Two pure states](../DFT/Lattice/Bridge/Magnetization/Disk.lean)
+  with the same diagonal data fill the disk by mixing. At fractional
+  positive $M$ the collinear center cannot come from a pure ground
+  state in this family of collinear fields.
+
+<a id="iteration"></a>
+
+### 2026-12-16 · LB01 and LB12 · When energy convergence hides charge oscillations
+
+- For one electron the [bias inverse](../DFT/Lattice/Bridge/Mixing/Inverse.lean)
+  is $v=-tx/\sqrt{1-x^2}$ in the centered gauge. [As hopping vanishes](../DFT/Lattice/Bridge/Mixing/Rounding.lean)
+  energy converges uniformly to $-|v|$ but bias $v=ct$ preserves
+  any chosen interior imbalance. The susceptibility scales as $1/t$.
+- Take two opposite spins, identical populations, Hubbard $U=2K>0$,
+  hopping $t>0$. For output fraction $0<a\le1$ [every iteration
+  converges](../DFT/Lattice/Bridge/Mixing/Threshold.lean) exactly when
+  $a(1+Kp(t)/t)\le2$. Ground filling has $p=1$. At temperature
+  $1/\beta$ [canonical and grand canonical](../DFT/Lattice/Bridge/Mixing/Filling.lean)
+  fillings give $\tanh(\beta t)$ and $\tanh(\beta t/2)$ respectively.
+  Above threshold every orbit avoiding zero approaches a two-cycle.
+  At the cold undamped threshold $U=2t$ the reciprocal squared
+  imbalance increases by one each step.
+- Quadratic [regularization of the Hartree term](../DFT/Lattice/Bridge/Mixing/Controls.lean)
+  changes $K$ to $K/(1+\varepsilon K)$. Cool and send $\varepsilon$
+  to zero on any schedules at full mixing. For nonzero initial input
+  and $K>t$ [density and field still oscillate](../DFT/Lattice/Bridge/Mixing/Cooling.lean).
+  Their limiting magnitudes are $\sqrt{1-(t/K)^2}$ and $\sqrt{K^2-t^2}$.
+  The [restricted energy excess](../DFT/Lattice/Bridge/Mixing/Excess.lean)
+  tends to $(K-t)(K+3t)/K$. For $K\le t$ all three quantities go to zero.
+
+<a id="square-cooling"></a>
+
+### 2026-12-16 · LB15B · Cooling the square
+
+- The mean-zero potentials supporting $(1,4,4,1)/5$ as a real
+  pure ground density are [exactly the segment](../DFT/Lattice/Bridge/SquareCooling/Segment.lean)
+  $(u+a,-u+a,-u-a,u-a)$ with $u=3/4$ and $|a|\le3/4$.
+- Fix that density at every temperature. The unique canonical
+  inverse has $a=0$, $u_\beta>3/4$ and
+  [$(u_\beta-3/4)e^{\beta/2}\to75/64$](../DFT/Lattice/Bridge/SquareCooling/Leading.lean).
+  The first competing level controls the correction.
+- With vanishing density errors [every point of the segment is possible](../DFT/Lattice/Bridge/SquareCooling/Paths.lean).
+  A fixed endpoint gives the equal mixture of two ground levels.
+  Approaching it from the interior at distance proportional to
+  $1/\sqrt\beta$ suppresses the competitor.
+
+<a id="thermal-dimer"></a>
+
+### 2026-12-16 · LB15A · Canonical and grand canonical inversion
+
+- For the spinless dimer with hopping $-t<0$ and site energies
+  $a\pm v$, [every interior pair of occupations has a unique grand
+  canonical inverse](../DFT/Lattice/Bridge/ThermalDimer/Range.lean).
+  Solve one increasing equation for the occupation difference of
+  the two orbitals. At unit filling $a=0$. Fixing one particle
+  leaves $a$ arbitrary and doubles the effective inverse temperature.
+- At $a=0$ and $R=\sqrt{t^2+v^2}$ the [charge response](../DFT/Lattice/Bridge/ThermalDimer/Freezing.lean)
+  decays as $2\beta e^{-\beta R}$ while the bias response tends
+  to $t^2/R^3$. The [bias inverse](../DFT/Lattice/Bridge/ThermalDimer/Conditioning.lean)
+  stays uniformly Lipschitz on bounded bias intervals during cooling.
+- At any filling, for both pairs of levels in $[-B,B]$, the
+  [joint inverse](../DFT/Lattice/Bridge/ThermalDimer/Joint.lean)
+  from total charge and imbalance to $(a,v)$ is Lipschitz with
+  constant $(1+e^{\beta B})^2/(2\beta e^{\beta B})$.
+
+<a id="fractional"></a>
+
+### 2026-12-16 · LB10 · Fractional charge, spin and the gap
+
+- Two sectors can [mix optimally](../DFT/Lattice/KohnSham/FractionalNumber.lean)
+  at one strict fraction exactly when a common supporting line touches both.
+  For the Hubbard dimer with $t>0$ the lower hull follows all neighbors
+  for $U\ge0$. For $U<0$ [no minimizer uses odd sectors](../DFT/Lattice/Bridge/Fractional/Parity.lean).
+  With $C=\sqrt{U^2+16t^2}$ the [half-filled slope jump](../DFT/Lattice/Bridge/Fractional/Jump.lean)
+  becomes $(U+C)/2$, equal to the singlet excitation gap and strictly
+  below both $2t$ and the single-particle threshold difference $C-2t$.
+- On one [atom](../DFT/Lattice/Bridge/Fractional/Atom.lean) the energy at
+  fixed charge is spin independent for repulsion and has a cusp at zero
+  spin for attraction. For two separated sites with energies $\pm\Delta$
+  and common repulsion $U$, the [full fractional surface](../DFT/Lattice/Bridge/Fractional/Minimizers.lean)
+  follows from minimizing the exact transfer curve. At $U=2\Delta$ a
+  whole interval of site charges minimizes.
+- At two electrons the [charge jump](../DFT/Lattice/Bridge/Fractional/Slopes.lean)
+  is $|U-2\Delta|$, equal to the neutral singlet splitting.
+  For $U>2\Delta$ spin excitation costs zero and the balanced density
+  requires zero [free level splitting](../DFT/Lattice/Bridge/Fractional/Reference.lean).
+  For $U<2\Delta$ any positive free splitting fits the ionic density.
+
+<a id="fragment-transfer"></a>
+
+### 2026-12-16 · LB07B · Charge transfer between disconnected fragments
+
+- At fixed mean fragment numbers the optimum is the sum of
+  the two convexified energies. Keeping only the total mean
+  leaves this split optimal [exactly when a chemical potential
+  supports both fragments](../DFT/Lattice/KohnSham/Transfer/Chemical.lean).
+- At interior integer contacts with both neighboring chords supported,
+  the slope for moving charge from B to A is the difference of the
+  corresponding addition and removal energies. The [same two slopes](../DFT/Lattice/KohnSham/Transfer/Slopes.lean)
+  hold at sharp total number by correlating the transfers. Their
+  jump is the sum of the gaps. A zero slope gives a flat interval.
+- Without the adjacent-sector assumption fixing the mean may be
+  cheaper. For [two attractive dimers](../DFT/Lattice/Bridge/Fractional/OddTotal.lean)
+  the exact one-electron minimum is $-t$, whereas a mean of one costs
+  $(U-\sqrt{U^2+16t^2})/4$.
+
+<a id="density-resolution"></a>
+
+### 2026-12-16 · LB08 · Density resolution on a stretched dimer
+
+- For $t>0$, $U\ge0$, let $x=(n_L-n_R)/2$ and $v=v_L-v_R$.
+  With $|r|<1$, $g=\sqrt{U^2+16t^2/(1-r^2)}$ the [unique inverse](../DFT/Lattice/Bridge/DimerLimit/Support.lean)
+  is parametrized by $x=r(g-U)/(g-Ur^2)$, $v=-r(U+g)/2$.
+  The ground state gives hopping and double occupation separately.
+  The [free state](../DFT/Lattice/Bridge/DimerLimit/Reference.lean)
+  factors into a doubly occupied spatial orbital.
+- At balance the [susceptibility](../DFT/Lattice/Bridge/DimerLimit/Response.lean)
+  is $32t^2/(C(C+U)^2)$, $C=\sqrt{U^2+16t^2}$. For fixed repulsion
+  $U>0$ the [selection law](../DFT/Lattice/Bridge/DimerLimit/Plateau.lean)
+  as $t\downarrow0$, $x\to0$, is $v\to-Ur$ exactly when
+  $x/t^2\to8r/(U^2(1-r^2)^2)$. Infinite scaled imbalance of either
+  sign selects the opposite endpoint of $[-U,U]$.
+- At [fixed positive imbalance](../DFT/Lattice/Bridge/DimerLimit/Outer.lean)
+  below one the double occupation tends to $x$ and
+  $(v+U)/t\to2(1-2x)/\sqrt{2x(1-x)}$.
+
+<a id="coupling"></a>
+
+### 2026-12-16 · LB09 · Pairs, response and an unstable approximation
+
+- The fixed-density Hubbard dimer has a simple ground state
+  throughout the repulsive coupling path. Total double
+  occupation $D$ decreases strictly from $(1+x^2)/2$ to $|x|$.
+  The [left-site response integral](../DFT/Lattice/Bridge/Coupling/Response.lean)
+  equals $-\pi(D-x^2)$. Integrating the change from the free
+  response gives the same correlation energy as the pair integral.
+  At [large repulsion](../DFT/Lattice/Bridge/Coupling/Strong.lean)
+  the energy after subtracting $U|x|$ tends to $-2t\sqrt{2|x|(1-|x|)}$.
+- [Onsite exchange](../DFT/Lattice/Bridge/Coupling/Onsite.lean) obeys
+  collinear spin scaling and cancels the Hartree term for a single
+  occupied spinor. Every constrained one-electron energy is unchanged.
+- At balance different hoppings give [different pair populations](../DFT/Lattice/Bridge/Coupling/Matched.lean)
+  at identical charges. A trial [bond correction](../DFT/Lattice/Bridge/Coupling/Bond.lean)
+  to the atomic functional matches balance, both zero limits and
+  the strong-coupling asymptote. It nevertheless [lowers the energy
+  at arbitrarily small charge imbalance](../DFT/Lattice/Bridge/Coupling/Instability.lean)
+  whenever $t,U>0$. This instability is specific to the proposed approximation.
+
+<a id="pinning"></a>
+
+### 2026-12-16 · LB06B · When can a finite field keep a site empty?
+
+- For a real symmetric configuration Hamiltonian with all remaining
+  fields fixed, a [finite penalty](../DFT/Lattice/KohnSham/Pinning/Ground.lean)
+  preserves the restricted minimum exactly when **every** minimizing
+  vector of the restriction already solves the full eigenvalue equation.
+  The penalty counts unwanted occupations and holes. Mixtures cannot
+  cancel positive penalties.
+- In the [three-site example](../DFT/Lattice/KohnSham/Pinning/Dark.lean)
+  with hoppings $-1$ to the middle site and $b$ between the endpoints,
+  the antisymmetric state is a ground state exactly for $b>0$ and
+  $V\ge1/b-b$. At $b=0$ it remains an eigenstate but loses to a
+  competitor for every finite $V$.
+- For one real orbital on a [connected graph](../DFT/Lattice/KohnSham/Pinning/Graph.lean)
+  with hopping $-t<0$ no site can be empty. On the symmetric open
+  chain the field relative to the endpoints is
+  $\sqrt2 t(1-2p)/\sqrt{p(1-p)}$ at middle occupation $p$.
+  The [two limiting coefficients](../DFT/Lattice/KohnSham/Pinning/Rates.lean)
+  are $\sqrt2 t$ and $-\sqrt2 t$.
+
+<a id="photon-range"></a>
+
+### 2026-12-16 · LB16A · Complete electron–photon dimer inverse
+
+- The oscillator has frequency one, its zero point subtracted, and
+  $q=\langle a+a^\dagger\rangle$. Keep the self-energy $g^2$.
+  [Translation on the whole form domain](../DFT/Scope/Photon/Domain.lean)
+  gives $E(v,j)=E(v-2gj,0)-j^2$ for the fields $vz+jq$.
+  A [trial of energy error](../DFT/Scope/Photon/Source.lean)
+  $\varepsilon$ satisfies $|j+gz+q/2|\le\sqrt{\varepsilon}$.
+  This error vanishes along minimizing cutoff trials. At differentiable
+  reduced bias [both densities converge](../DFT/Scope/Photon/Cutoff.lean).
+- At $t>0$ the untruncated [pure ground range](../DFT/Scope/Photon/Range.lean)
+  is exactly $-1<z<1$, $q$ arbitrary. Each such pair fixes both
+  fields uniquely. [Compactness](../DFT/Scope/Photon/Compact.lean)
+  gives a pure constrained minimizer. Rotating two trial vectors
+  establishes a [supporting bias](../DFT/Scope/Photon/Support.lean).
+  Ground states exist at all finite fields. Simplicity is not assumed.
+- Even at strong coupling the [bias correction](../DFT/Scope/Photon/Edge.lean)
+  obeys $|v-2gj+tz/\sqrt{1-z^2}|\le2g^2$. The isolated electronic
+  dimer gives the leading divergence at either edge.
+
+<a id="polariton"></a>
+
+### 2026-12-16 · LB16B · Two visible lines from an electron and one oscillator
+
+- Keep both electronic orbitals and oscillator numbers zero and one.
+  For electronic gap $d>0$, frequency one and coupling $gZQ$ with
+  $g>0$, the [photon self-energy](../DFT/Lattice/Bridge/Polariton/Model.lean)
+  adds the same $g^2$ to all vibrational levels. The mixed gaps have
+  product $d$ and split by at least $2g$. At resonance each has
+  [half of the electronic oscillator strength](../DFT/Lattice/Bridge/Polariton/Weight.lean).
+  The lower line carries more than half for $d<1$ and less for $d>1$.
+  The oscillator shares are complementary.
+- Both [diagonal response functions](../DFT/Lattice/Bridge/Polariton/Response.lean)
+  contain both lines. The joint inverse is affine in squared
+  frequency. Eliminating the oscillator introduces an electronic
+  [kernel pole](../DFT/Lattice/Bridge/Polariton/Kernel.lean)
+  at $1+4g^2/(d+1)$ in squared frequency. A scalar static correction
+  fails. This spectral calculation is restricted to the four-state model.
+
+<a id="memory-pulse"></a>
+
+### 2026-12-17 · LB24 · Dimer memory and matrix kernel poles
+
+- In the full site-imbalance convention, a [finite pulse](../DFT/Lattice/Bridge/Memory/Burst.lean)
+  of duration $4\pi$ leaves the charge response and its derivative zero.
+  The stored history gives acceleration $-88\pi\epsilon/49$ and a charge
+  response $-64\pi\epsilon/147$ a further $2\pi$ later. Chapter 25
+  uses half the imbalance for both the probe and the measurement, which
+  divides these coefficients by four. A [static fit](../DFT/Lattice/Bridge/Memory/Static.lean)
+  to the lower transition gives it excess weight and removes the upper line.
+- For any finite number of channels, the [inverse residue](../ForMathlib/Analysis/Matrix/InverseResidue.lean)
+  is determined by the nullspace and the derivative form on it. For analytic
+  responses symmetric at the test frequency with nondegenerate restricted derivatives,
+  the [kernel pole cancels](../DFT/Lattice/KohnSham/MatrixResponse.lean) exactly
+  when both data agree. This includes multiple zero eigenvalues.
