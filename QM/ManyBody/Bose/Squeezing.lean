@@ -45,7 +45,7 @@ private lemma solves (t : ℝ) : lower 0 (coeff t) = (t : ℂ) • raise 0 (coef
     exact recursion t n
 
 include ht in
-private lemma majorize (n : ℕ) : ‖coeff t n‖ ^ 2 ≤ t ^ n := by
+lemma majorize (n : ℕ) : ‖coeff t n‖ ^ 2 ≤ t ^ n := by
   induction n using Nat.twoStepInduction with
   | zero => simp [coeff]
   | one => simpa [coeff] using ht
@@ -86,6 +86,12 @@ private lemma raise_mem : Memℓp (raise 0 (coeff t)) 2 := by
     (by positivity : 0 ≤ (n : ℝ) + 1)
 
 include ht hl in
+/-- The unnormalized even solution and both ladder images lie in the common domain. -/
+theorem coeff_actions :
+    ∃ x z : Ladder, (∀ n, x n = coeff t n) ∧ Actions x ((t : ℂ) • z) z :=
+  ⟨⟨_, coeff_mem ht hl⟩, ⟨_, raise_mem ht hl⟩, fun _ ↦ rfl, solves t, rfl⟩
+
+include ht hl in
 theorem exists_vacuum :
     ∃ x z : Ladder, ‖x‖ = 1 ∧ Actions x ((t : ℂ) • z) z := by
   let x : Ladder := ⟨_, coeff_mem ht hl⟩
@@ -102,7 +108,7 @@ theorem exists_vacuum :
 
 variable {x y z w : Ladder}
 
-private lemma determine (h : Actions x ((t : ℂ) • z) z) (n : ℕ) :
+lemma determine (h : Actions x ((t : ℂ) • z) z) (n : ℕ) :
     x n = x 0 * coeff t n := by
   have hr (m : ℕ) := h.lower_entry m
   simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, h.raise_entry] at hr

@@ -388,7 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-707 modules, 141985 lines.
+722 modules, 143539 lines.
 
 ### `QM/`
 
@@ -841,13 +841,33 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Module | Lines | Content |
 |---|---|---|
 | `QM.ManyBody.Bose.Coherent` | 139 | The coherent vectors of one bosonic mode |
+| `QM.ManyBody.Bose.Cutoff` | 134 | Energy minima of diagonal bosonic pair forms |
 | `QM.ManyBody.Bose.Displacement` | 149 | Displaced number eigenvectors in the original coordinates |
 | `QM.ManyBody.Bose.Domain` | 135 | Unitary displacement on the ladder domains |
 | `QM.ManyBody.Bose.Fluctuations` | 239 | Phase fluctuations and depletion of the repulsive Bose mode |
+| `QM.ManyBody.Bose.InfiniteProduct` | 102 | Products of squeezed oscillator amplitudes |
+| `QM.ManyBody.Bose.JointVacuum` | 115 | Simultaneous squeezed vacua on the occupation basis |
 | `QM.ManyBody.Bose.MeanField` | 148 | The repulsive macroscopic Bose mode |
+| `QM.ManyBody.Bose.Minimum` | 81 | Equality in the diagonal boson energy bound |
+| `QM.ManyBody.Bose.Occupation` | 74 | Occupation expectations in a simultaneous squeezed vacuum |
 | `QM.ManyBody.Bose.Order` | 124 | Spontaneous order in a repulsive macroscopic Bose mode |
 | `QM.ManyBody.Bose.Packet` | 190 | Number packets for the interacting Bose mode |
-| `QM.ManyBody.Bose.Squeezing` | 156 | Single-mode squeezed vacuum |
+| `QM.ManyBody.Bose.PairedForm` | 75 | Normal-ordered pair forms on the Fock occupation basis |
+| `QM.ManyBody.Bose.Squeezing` | 162 | Single-mode squeezed vacuum |
+| `QM.ManyBody.Bose.VacuumLimit` | 100 | Fock norm convergence of finite-mode squeezed vacua |
+
+### `QM/ManyBody/Bose/Hubbard/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Bose.Hubbard.Depletion` | 88 | Uniform depletion bound from two stationary tests |
+| `QM.ManyBody.Bose.Hubbard.Embedding` | 102 | Splitting off one site in the Bose--Hubbard model |
+| `QM.ManyBody.Bose.Hubbard.Fluctuations` | 151 | State-dependent fluctuations of finite operators |
+| `QM.ManyBody.Bose.Hubbard.Gibbs` | 52 | Gibbs states of a site with six unit hopping terms |
+| `QM.ManyBody.Bose.Hubbard.Local` | 129 | One Bose--Hubbard site with occupation cutoff at least two |
+| `QM.ManyBody.Bose.Hubbard.Neighbourhood` | 112 | The six neighbouring fields of a cubic Bose--Hubbard site |
+| `QM.ManyBody.Bose.Hubbard.Stationary` | 110 | Eliminating the chemical potential between two local transitions |
+| `QM.ManyBody.Bose.Hubbard.Transitions` | 123 | Small depletion controls the local transition equations |
 
 ### `QM/ManyBody/Klyachko/`
 
@@ -2437,4 +2457,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 318761 lines of Lean.
+Total: 320315 lines of Lean.
