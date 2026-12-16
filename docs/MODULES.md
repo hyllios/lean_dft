@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-998 modules, 168923 lines.
+1050 modules, 173802 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2516,6 +2516,29 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Crossing.Singlets` | 110 | The trimer with a detuning and pair scattering |
 | `DFT.Lattice.Bridge.Crossing.Splitting` | 119 | Avoided crossing in an even singlet sector |
 
+### `DFT/Lattice/Bridge/Current/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Current.Bonds` | 95 | Physical current versus the full weighted bond |
+| `DFT.Lattice.Bridge.Current.Branches` | 109 | Counting the inverse branches |
+| `DFT.Lattice.Bridge.Current.Construct` | 83 | Realizing the alternative in the original orbital gauge |
+| `DFT.Lattice.Bridge.Current.Criterion` | 81 | The strict ground-state criterion |
+| `DFT.Lattice.Bridge.Current.Cut` | 142 | Testing the ground form on a segment of the ring |
+| `DFT.Lattice.Bridge.Current.Equal` | 100 | Two fluxes at equal hopping magnitude on all three bonds |
+| `DFT.Lattice.Bridge.Current.Example` | 107 | Equal nonzero currents and different fluxes |
+| `DFT.Lattice.Bridge.Current.Inverse` | 85 | Gauge classes at prescribed charges and currents on a ring |
+| `DFT.Lattice.Bridge.Current.Perturb` | 78 | Changing one real bond while preserving the zero mode |
+| `DFT.Lattice.Bridge.Current.Phase` | 47 | Changing a Peierls angle at fixed orbital |
+| `DFT.Lattice.Bridge.Current.Physical` | 61 | An exact current-density inverse test on the ring |
+| `DFT.Lattice.Bridge.Current.Reduction` | 128 | Congruence by a full-support one-electron orbital |
+| `DFT.Lattice.Bridge.Current.Response` | 126 | Response to a source and sink at two sites |
+| `DFT.Lattice.Bridge.Current.Reversal` | 103 | Reversing the sign on one bond of the ring |
+| `DFT.Lattice.Bridge.Current.Second` | 70 | The second solution as a single linear-response test |
+| `DFT.Lattice.Bridge.Current.Stability` | 74 | Sharp stability threshold for the real bond reversal |
+| `DFT.Lattice.Bridge.Current.Triangle` | 81 | Current conservation on a triangle |
+| `DFT.Lattice.Bridge.Current.Weakest` | 99 | Only the weakest real bond can change sign |
+
 ### `DFT/Lattice/Bridge/DimerLimit/`
 
 | Module | Lines | Content |
@@ -2596,6 +2619,33 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Memory.Static` | 75 | Intensity error of a static fit to the asymmetric dimer |
 | `DFT.Lattice.Bridge.Memory.Uniqueness` | 60 | Uniqueness and causality of a driven oscillator |
 
+### `DFT/Lattice/Bridge/Natural/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Natural.Ceiling` | 74 | The maximum double occupation at fixed one-body matrix |
+| `DFT.Lattice.Bridge.Natural.Comparison` | 106 | Comparing the square-root functional with both exact searches |
+| `DFT.Lattice.Bridge.Natural.Conjugates` | 85 | Compressing singlet mixtures into two conjugate states |
+| `DFT.Lattice.Bridge.Natural.Convex` | 112 | Where mixing lowers the singlet interaction |
+| `DFT.Lattice.Bridge.Natural.Current` | 93 | Complex hopping fields at prescribed real data |
+| `DFT.Lattice.Bridge.Natural.Flat` | 110 | Degenerate fields and the charge-transfer threshold |
+| `DFT.Lattice.Bridge.Natural.FullRange` | 90 | Double occupations at a complex one-body matrix |
+| `DFT.Lattice.Bridge.Natural.Gauge` | 99 | Changing the phase convention on the singlet dimer |
+| `DFT.Lattice.Bridge.Natural.Geometry` | 109 | Geometry of the singlet search |
+| `DFT.Lattice.Bridge.Natural.Interval` | 88 | Ensemble interval by adjoining a maximizing singlet |
+| `DFT.Lattice.Bridge.Natural.Inverse` | 111 | Inversion away from the flat regions |
+| `DFT.Lattice.Bridge.Natural.Mixture` | 107 | Ensemble bounds without restrictions on component phases |
+| `DFT.Lattice.Bridge.Natural.Orbitals` | 104 | Natural orbitals and the pair phase |
+| `DFT.Lattice.Bridge.Natural.Phase` | 87 | Choosing phases in the natural basis |
+| `DFT.Lattice.Bridge.Natural.Pure` | 96 | Sharp singlet interaction cost |
+| `DFT.Lattice.Bridge.Natural.Range` | 99 | The full pure-state interval |
+| `DFT.Lattice.Bridge.Natural.Root` | 98 | Matrix square root in the dimer functional |
+| `DFT.Lattice.Bridge.Natural.Search` | 107 | Attainment of the ensemble functional |
+| `DFT.Lattice.Bridge.Natural.Singlet` | 104 | Dimer singlets and the one-spin reduced density matrix |
+| `DFT.Lattice.Bridge.Natural.Stationary` | 115 | Stationarity of supporting fields |
+| `DFT.Lattice.Bridge.Natural.Support` | 113 | Support by a real one-body field |
+| `DFT.Lattice.Bridge.Natural.Transfer` | 82 | False fractional charge at zero hopping |
+
 ### `DFT/Lattice/Bridge/Propagator/`
 
 | Module | Lines | Content |
@@ -2622,6 +2672,22 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Spectroscopy.Quench` | 91 | Time derivatives after switching on a local potential |
 | `DFT.Lattice.Bridge.Spectroscopy.Sign` | 85 | Sign ambiguity of all linear density responses on the square |
 | `DFT.Lattice.Bridge.Spectroscopy.Square` | 146 | The hidden field in the square's linear response |
+
+### `DFT/Lattice/Bridge/Spinor/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Spinor.Complement` | 80 | The locally unoccupied spin space |
+| `DFT.Lattice.Bridge.Spinor.Data` | 121 | Two local spin matrices and one relative phase |
+| `DFT.Lattice.Bridge.Spinor.Ensemble` | 87 | Allowing a mixed ground state at fixed local spin matrices |
+| `DFT.Lattice.Bridge.Spinor.Freedom` | 82 | The invisible part of a local spin field |
+| `DFT.Lattice.Bridge.Spinor.Kernel` | 85 | Kernel criterion for a simple ground ray at zero energy |
+| `DFT.Lattice.Bridge.Spinor.Parent` | 78 | Constructing fields when the hopping overlap is positive |
+| `DFT.Lattice.Bridge.Spinor.Rotation` | 77 | An invertible spin rotation can reverse representability |
+| `DFT.Lattice.Bridge.Spinor.Schur` | 87 | All site fields for a fixed simple ground spinor |
+| `DFT.Lattice.Bridge.Spinor.Sharp` | 70 | Sharpness already on one bond with a single column |
+| `DFT.Lattice.Bridge.Spinor.Support` | 79 | Local spin support of a ground ensemble |
+| `DFT.Lattice.Bridge.Spinor.Transport` | 48 | Transport of local spin-density square roots |
 
 ### `DFT/Lattice/Degeneracy/`
 
@@ -2752,6 +2818,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.RDMFT.FockRDM` | 81 | The lattice one-body reduced density matrix is `⟨Ψ, c_i† c_j Ψ⟩` |
 | `DFT.Lattice.RDMFT.Generic` | 125 | Interacting ground states are generically not Slater determinants (conditional) |
 | `DFT.Lattice.RDMFT.KohnSham` | 474 | No Kohn–Sham scheme for RDMFT |
+| `DFT.Lattice.RDMFT.LocalSpin` | 127 | Local charge and magnetization of a fermion ensemble |
 | `DFT.Lattice.RDMFT.QuasiFree` | 59 | Quasi-free representability of fixed-number ensemble one-body matrices |
 | `DFT.Lattice.RDMFT.Scope` | 208 | RDMFT as a scope |
 | `DFT.Lattice.RDMFT.Stabilizer` | 153 | The one-body stabilizer decides the RDMFT Hohenberg–Kohn theorem |
@@ -2849,4 +2916,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 351174 lines of Lean.
+Total: 356053 lines of Lean.
