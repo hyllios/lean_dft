@@ -248,4 +248,50 @@ theorem numberEnsembleEnergy_isLeast_sectorHamiltonians {C : Fin (M + 1) → Typ
     rw [expv_eq_qf]
     exact gsEnergy_le (hH k) (mem_unitVecs_iff.mp (hu l))
 
+/-- Supporting lines characterize optimal two-sector mixtures at any strict fraction. -/
+theorem sectorChord_iff (E : Fin (M + 1) → ℝ) (i j : Fin (M + 1))
+    {θ : ℝ} (hθ : θ ∈ Set.Ioo 0 1) :
+    IsLeast (sectorMixtureEnergies E ((1 - θ) * i.val + θ * j.val))
+      ((1 - θ) * E i + θ * E j) ↔
+    ∃ c s : ℝ, (∀ k : Fin (M + 1), c + s * (k.val : ℝ) ≤ E k) ∧
+      E i = c + s * i.val ∧ E j = c + s * j.val := by
+  constructor
+  · intro hm
+    have hν := (convex_Icc (0 : ℝ) (M : ℝ)) (sector_mem_interval i)
+      (sector_mem_interval j) (sub_nonneg.mpr hθ.2.le) hθ.1.le (sub_add_cancel 1 θ)
+    obtain ⟨l,r,s,w,hw,he,hs,hr⟩ := exists_contact_mix E hν
+    have hh := chord_isLeast hs hr hw
+    simp only [smul_eq_mul] at he
+    rw [he] at hh
+    have eq := hm.unique hh
+    rw [hr] at eq
+    have ha := hs i
+    have hb := hs j
+    have hθ0 := hθ.1
+    have hw' : 0 < 1 - θ := sub_pos.mpr hθ.2
+    have hi : E i = E l + s * ((i.val : ℝ) - l.val) := by
+      apply le_antisymm _ ha
+      apply le_of_mul_le_mul_left _ hw'
+      linear_combination eq + s * he + θ * hb
+    have hj : E j = E l + s * ((j.val : ℝ) - l.val) := by
+      apply le_antisymm _ hb
+      apply le_of_mul_le_mul_left _ hθ.1
+      linear_combination eq + s * he + (1 - θ) * ha
+    refine ⟨E l - s * l.val,s,fun k => ?_,by linarith,by linarith⟩
+    linarith [hs k]
+  rintro ⟨c,s,hs,hi,hj⟩
+  apply chord_isLeast (s := s) _ _ ⟨hθ.1.le,hθ.2.le⟩
+  · intro k
+    linarith [hs k]
+  linarith
+
+/-- A supporting line gives the minimum even when the two sectors are nonadjacent. -/
+theorem sectorChord (E : Fin (M + 1) → ℝ) (i j : Fin (M + 1)) (s : ℝ)
+    (hs : ∀ k : Fin (M + 1), E i + s * ((k.val : ℝ) - i.val) ≤ E k)
+    (hj : E j = E i + s * ((j.val : ℝ) - i.val))
+    {θ : ℝ} (hθ : θ ∈ Set.Icc 0 1) :
+    IsLeast (sectorMixtureEnergies E ((1 - θ) * i.val + θ * j.val))
+      ((1 - θ) * E i + θ * E j) :=
+  chord_isLeast hs hj hθ
+
 end DFT.Lattice.KohnSham

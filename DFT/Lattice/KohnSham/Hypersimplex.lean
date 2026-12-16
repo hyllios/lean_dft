@@ -13,6 +13,7 @@ import DFT.Lattice.KohnSham.Existence
   fractional sites).
 * `interior_positive_mixture`: if moreover `0 < ρ_i < 1`, the mixture can be chosen with all weights
   positive.
+* `field_spread_bound`: an interior margin bounds the spread of a supporting potential.
 * `ks_potential_exists_interior`: every density with `0 < ρ_i < 1`, `Σ_i ρ_i = N` is the density of
   a ground-state ensemble of a (non-)interacting lattice Hamiltonian — the textbook form of
   Kohn–Sham existence.
@@ -259,5 +260,34 @@ theorem ks_potential_exists_interior [Nonempty (Conf M N)] (G : SimpleGraph (Fin
     {ρ : Fin M → ℝ} (hρ : ∀ i, 0 < ρ i ∧ ρ i < 1) (hsum : ∑ i, ρ i = N) :
     ∃ vs : Fin M → ℝ, ∃ Γ ∈ Ens (H0F G t (0 : Conf M N → ℝ)) occF vs, ensDens occF Γ = ρ :=
   v_representable_interior G t 0 hρ hsum
+
+/-- Moving a little charge from site i to site j bounds the dual objective.
+Choose the highest and lowest potentials to control the spread. -/
+theorem field_spread_bound [Nonempty (Conf M N)] {H0 : Matrix (Conf M N) (Conf M N) ℝ}
+    (hH : H0.IsSymm) {B δ : ℝ} (hB : ∀ c, H0 c c ≤ B) (hδ : 0 ≤ δ)
+    {ρ : Fin M → ℝ} (hρ : ∀ k, δ ≤ ρ k ∧ ρ k ≤ 1 - δ) (hs : ∑ k, ρ k = N)
+    (v : Fin M → ℝ) (i j : Fin M) :
+    Egs H0 occF v - v ⬝ᵥ ρ ≤ B - δ * (v i - v j) := by
+  let σ := ρ - Pi.single i δ + Pi.single j δ
+  have hb (k : Fin M) : 0 ≤ σ k ∧ σ k ≤ 1 := by
+    have := hρ k
+    simp only [σ, Pi.add_apply, Pi.sub_apply, Pi.single_apply]
+    split_ifs <;> constructor <;> linarith
+  have hn : ∑ k, σ k = N := by
+    simp [σ, Finset.sum_add_distrib, Finset.sum_sub_distrib, hs]
+  obtain ⟨μ,hp,hm,he⟩ := hypersimplex_mixture _ σ rfl hb hn
+  have hd : v ⬝ᵥ σ = ∑ c, μ c * ∑ k, v k * occF k c := by
+    rw [he]
+    simp only [dotProduct, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun k _ => mul_left_comm _ _ _
+  have bound : Egs H0 occF v - B ≤ v ⬝ᵥ σ := by
+    rw [hd, ← one_mul (Egs H0 occF v - B), ← hm, Finset.sum_mul]
+    apply Finset.sum_le_sum
+    intro c _
+    apply mul_le_mul_of_nonneg_left _ (hp c)
+    linarith only [Egs_le_config hH occF v c, hB c]
+  simp only [σ, dotProduct_add, dotProduct_sub, dotProduct_single] at bound
+  linarith
 
 end DFT.Lattice.KohnSham

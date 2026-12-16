@@ -752,6 +752,7 @@ import DFT.Lattice.Degeneracy.Cuboctahedron
 import DFT.Lattice.Degeneracy.CuboctahedronOrbitals
 import DFT.Lattice.Degeneracy.FourSites
 import DFT.Lattice.Degeneracy.Triangle
+import DFT.Lattice.Degeneracy.TriangleSearch
 import DFT.Lattice.Fermions.CauchyBinet
 import DFT.Lattice.Fermions.FirstQuantization
 import DFT.Lattice.Fermions.FockBridge
@@ -790,6 +791,14 @@ import DFT.Lattice.KohnSham.Janak
 import DFT.Lattice.KohnSham.KernelPoles
 import DFT.Lattice.KohnSham.LocalInverse
 import DFT.Lattice.KohnSham.MyksodaEnsemble
+import DFT.Lattice.KohnSham.Pinning.Chain
+import DFT.Lattice.KohnSham.Pinning.Criterion
+import DFT.Lattice.KohnSham.Pinning.Dark
+import DFT.Lattice.KohnSham.Pinning.Graph
+import DFT.Lattice.KohnSham.Pinning.Ground
+import DFT.Lattice.KohnSham.Pinning.Occupation
+import DFT.Lattice.KohnSham.Pinning.Penalty
+import DFT.Lattice.KohnSham.Pinning.Rates
 import DFT.Lattice.KohnSham.RegularizedKS
 import DFT.Lattice.KohnSham.Representability
 import DFT.Lattice.KohnSham.ShamSchluter
@@ -799,6 +808,12 @@ import DFT.Lattice.KohnSham.ThermalACFD
 import DFT.Lattice.KohnSham.ThermalInversion
 import DFT.Lattice.KohnSham.ThermalPath
 import DFT.Lattice.KohnSham.ThermalSelection
+import DFT.Lattice.KohnSham.Transfer.Adjacent
+import DFT.Lattice.KohnSham.Transfer.Chemical
+import DFT.Lattice.KohnSham.Transfer.Product
+import DFT.Lattice.KohnSham.Transfer.Sharp
+import DFT.Lattice.KohnSham.Transfer.Slopes
+import DFT.Lattice.KohnSham.Transfer.Support
 import DFT.Lattice.KohnSham.Uniqueness
 import DFT.Lattice.PathSum.Assignment
 import DFT.Lattice.PathSum.FreeFermions

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Miguel A. L. Marques
 -/
 import DFT.Scope.Degeneracy
+import DFT.Scope.Representability
 
 /-!
 # Four sites with complex hopping
@@ -14,6 +15,7 @@ give an invertible map from four ensemble weights to site densities.
 
 ## Main results
 
+* `fourSites_field_phase` gives field uniqueness and excludes real ensembles at the center.
 * `fourSites_open` gives a full-dimensional neighbourhood in the unit-sum hyperplane.
 -/
 
@@ -179,6 +181,57 @@ theorem fourSites_open :
   have hm := hb (Metric.mem_ball.mpr (by rw [dist_eq_norm]; exact (lt_min_iff.mp hr).2))
   obtain ⟨Γ, hg, hd, -⟩ := four_mix ρ hs (Set.mem_iInter.mp hm)
   exact ⟨⟨0, Γ, hg, hd⟩, hex ρ ⟨Γ, hg, hd⟩ (lt_min_iff.mp hr).1⟩
+
+/-- The measured density fixes the field even though no real ensemble can realize it. -/
+theorem fourSites_field_phase {v : Fin 4 → ℝ} {Γ : Matrix (Fin 4) (Fin 4) ℂ}
+    (hg : fourSites.IsEnsGS v Γ) (hd : fourSites.dens Γ = ![1/4,1/4,3/8,1/8]) :
+    (∃ k, ∀ i, v i = k) ∧ ∃ i j, (Γ i j).im ≠ 0 := by
+  obtain ⟨Δ,hΔ,hρ,hE⟩ := four_mix center (by norm_num [center, Fin.sum_univ_four])
+    (fun i => by fin_cases i <;> norm_num [weights, center])
+  have hg0 := (fourSites.weak_hk_ens hg hΔ (hd.trans hρ.symm)).1
+  have he := IsEnsGS.ham_mul fourSites hg0
+  change fourSites.ham 0 * Γ = (fourSites.E 0 : ℂ) • Γ at he
+  have diagΓ (i : Fin 4) : (Γ i i).re = center i :=
+    (site_dens Γ i).symm.trans (congrFun hd i)
+  constructor
+  · have hh := IsEnsGS.ham_mul fourSites hg
+    change fourSites.ham v * Γ = (fourSites.E v : ℂ) • Γ at hh
+    have hu : fourSites.ham v = fourSites.ham 0 + diagonal (fun i => (v i : ℂ)) := by
+      rw [Scope.ham, Scope.ham, show fourSites.pot 0 = 0 by simp [Scope.pot], add_zero]
+      congr 1
+      ext i j
+      simp [Scope.pot, fourSites, Matrix.sum_apply, diagonal_apply, Pi.single_apply]
+    rw [hu, Matrix.add_mul, he] at hh
+    refine ⟨fourSites.E v - fourSites.E 0, fun i => ?_⟩
+    have hi := congrArg Complex.re (congrFun (congrFun hh i) i)
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.diagonal_mul,
+      Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
+      sub_zero, diagΓ] at hi
+    have hp : center i ≠ 0 := by fin_cases i <;> norm_num [center]
+    apply mul_right_cancel₀ hp
+    linarith
+  · by_contra! hr
+    rw [ham_four, hE, Matrix.neg_mul] at he
+    have hk : K * Γ = (4:ℂ) • Γ := by
+      simpa only [Complex.ofReal_neg, Complex.ofReal_ofNat, neg_smul, neg_inj] using he
+    let C := (1/4 : ℂ) • (frameᴴ * Γ)
+    have hc : frame * C = Γ := by
+      dsimp only [C]
+      rw [Matrix.mul_smul, ← Matrix.mul_assoc, ← show K = frame * frameᴴ from rfl, hk, smul_smul]
+      norm_num
+    have hcst (j : Fin 4) : (Γ 0 j).re = (Γ 3 j).re := by
+      have h := hr 1 j
+      have h' := hr 3 j
+      rw [← hc] at h h' ⊢
+      norm_num [Matrix.mul_apply, Fin.sum_univ_two, frame, Complex.mul_re, Complex.mul_im] at h h' ⊢
+      linarith
+    have hsym := congrArg Complex.re (hg.1.1.isHermitian.apply 0 3)
+    change (star (Γ 3 0)).re = (Γ 0 3).re at hsym
+    simp at hsym
+    have ha := diagΓ 0
+    have hb := diagΓ 3
+    norm_num [center] at ha hb
+    linarith [hcst 0, hcst 3]
 
 end
 end DFT.Lattice.Degeneracy

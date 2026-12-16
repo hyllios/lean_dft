@@ -1410,7 +1410,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-885 modules, 157416 lines.
+900 modules, 159082 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2483,8 +2483,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `DFT.Lattice.Degeneracy.Cuboctahedron` | 213 | Two spinless fermions on the cuboctahedron |
 | `DFT.Lattice.Degeneracy.CuboctahedronOrbitals` | 118 | Single-particle spectrum of the cuboctahedral graph Laplacian |
-| `DFT.Lattice.Degeneracy.FourSites` | 184 | Four sites with complex hopping |
+| `DFT.Lattice.Degeneracy.FourSites` | 237 | Four sites with complex hopping |
 | `DFT.Lattice.Degeneracy.Triangle` | 116 | Ensemble-only densities on the two-fermion triangle |
+| `DFT.Lattice.Degeneracy.TriangleSearch` | 375 | The two constrained searches on a symmetry line of the fermion triangle |
 
 ### `DFT/Lattice/Fermions/`
 
@@ -2536,13 +2537,13 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.Aufbau` | 193 | The aufbau principle for non-interacting lattice fermions |
 | `DFT.Lattice.KohnSham.Duality` | 201 | Lieb's functional and convex duality |
 | `DFT.Lattice.KohnSham.Existence` | 43 | Existence of Kohn–Sham potentials for lattice fermions |
-| `DFT.Lattice.KohnSham.FractionalNumber` | 251 | Ensemble energy at fractional particle number |
+| `DFT.Lattice.KohnSham.FractionalNumber` | 297 | Ensemble energy at fractional particle number |
 | `DFT.Lattice.KohnSham.FrontierLevels` | 114 | Supporting slopes of the noninteracting sector energies |
 | `DFT.Lattice.KohnSham.FundamentalGap` | 225 | The fundamental gap and the lattice exchange–correlation discontinuity |
 | `DFT.Lattice.KohnSham.GapDifferential` | 157 | One-sided density derivatives in the lattice gap formula |
 | `DFT.Lattice.KohnSham.GrandEnsemble` | 190 | Lattice constrained search over all particle numbers |
 | `DFT.Lattice.KohnSham.Hartree` | 97 | Hartree subtraction for lattice density–density interactions |
-| `DFT.Lattice.KohnSham.Hypersimplex` | 263 | Interior densities are strictly positive mixtures of configurations |
+| `DFT.Lattice.KohnSham.Hypersimplex` | 293 | Interior densities are strictly positive mixtures of configurations |
 | `DFT.Lattice.KohnSham.InvisibleFields` | 342 | Invisible fields and the inverse of zero-temperature density response |
 | `DFT.Lattice.KohnSham.Janak` | 147 | Janak's theorem for fractional occupations on a lattice |
 | `DFT.Lattice.KohnSham.KernelPoles` | 306 | Interlacing and finite poles of scalar response kernels |
@@ -2558,6 +2559,30 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.KohnSham.ThermalPath` | 108 | Thermal Kohn–Sham path on the full spinless sector |
 | `DFT.Lattice.KohnSham.ThermalSelection` | 133 | Cooling at fixed density |
 | `DFT.Lattice.KohnSham.Uniqueness` | 47 | Generic uniqueness of the Kohn–Sham potential |
+
+### `DFT/Lattice/KohnSham/Pinning/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.KohnSham.Pinning.Chain` | 90 | Inversion on the symmetric three-site chain |
+| `DFT.Lattice.KohnSham.Pinning.Criterion` | 102 | An exact finite-field criterion |
+| `DFT.Lattice.KohnSham.Pinning.Dark` | 82 | An empty site by destructive interference |
+| `DFT.Lattice.KohnSham.Pinning.Graph` | 85 | Inverting a positive orbital on a finite graph |
+| `DFT.Lattice.KohnSham.Pinning.Ground` | 95 | Ground states with pinned occupations |
+| `DFT.Lattice.KohnSham.Pinning.Occupation` | 66 | Site fields implementing a pinning penalty |
+| `DFT.Lattice.KohnSham.Pinning.Penalty` | 95 | Finite penalties on a face of the occupation polytope |
+| `DFT.Lattice.KohnSham.Pinning.Rates` | 51 | Rates of divergence of the inverse field |
+
+### `DFT/Lattice/KohnSham/Transfer/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.KohnSham.Transfer.Adjacent` | 96 | Neighboring sector supports |
+| `DFT.Lattice.KohnSham.Transfer.Chemical` | 60 | Chemical equilibrium at fractional particle numbers |
+| `DFT.Lattice.KohnSham.Transfer.Product` | 86 | Disconnected fragments at fixed mean charges |
+| `DFT.Lattice.KohnSham.Transfer.Sharp` | 74 | Exact total number and correlated charge transfers |
+| `DFT.Lattice.KohnSham.Transfer.Slopes` | 76 | The cost of moving up to one electron |
+| `DFT.Lattice.KohnSham.Transfer.Support` | 104 | A supporting line for the lower hull of a finite point set |
 
 ### `DFT/Lattice/PathSum/`
 
@@ -2677,4 +2702,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 339185 lines of Lean.
+Total: 340851 lines of Lean.
