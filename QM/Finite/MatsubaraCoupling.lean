@@ -474,6 +474,12 @@ private lemma TaylorTwo.map {E F : Type*} [NormedAddCommGroup E] [NormedSpace �
   rw [df]
   exact (L.hasFDerivAt.comp_hasDerivAt _ hf.quadratic).congr_deriv (map_add L c c)
 
+/-- The first insertion differentiates the thermal exponential in the coupling. -/
+theorem hasDerivAt_thermalEvolution (H V : Matrix d d ℂ) (s : ℝ) :
+    HasDerivAt (fun z : ℂ ↦ NormedSpace.exp ((-(s : ℂ)) • (H + z • V)))
+      (-matsubaraInsertion H V 1 s) 0 :=
+  (evolution_taylorTwo H V s).linear
+
 private lemma TaylorTwo.coeffs {f : ℂ → ℂ} {a b c : ℂ} (hf : TaylorTwo f a b c) :
     couplingCoeff f 0 = a ∧ couplingCoeff f 1 = b ∧ couplingCoeff f 2 = c := by
   refine ⟨(coeff_zero f).trans hf.value, coeff_one hf.linear, ?_⟩

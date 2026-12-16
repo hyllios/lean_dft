@@ -388,7 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-624 modules, 134079 lines.
+669 modules, 138304 lines.
 
 ### `QM/`
 
@@ -553,7 +553,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Kramers` | 108 | Kramers degeneracy |
 | `QM.Finite.Kubo` | 268 | Kubo linear response to a continuous drive |
 | `QM.Finite.Matsubara` | 399 | Finite-dimensional Matsubara Green's functions |
-| `QM.Finite.MatsubaraCoupling` | 620 | Small-coupling expansion of the Matsubara Green's function |
+| `QM.Finite.MatsubaraCoupling` | 626 | Small-coupling expansion of the Matsubara Green's function |
 | `QM.Finite.Peierls` | 119 | Peierls phases on a finite lattice |
 | `QM.Finite.Perturbation` | 356 | Rayleigh--Schrödinger coefficients of a simple eigenbranch |
 | `QM.Finite.PerturbationExamples` | 106 | Finite examples of the thermal perturbation anomaly |
@@ -574,6 +574,42 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Bands.Bloch` | 301 | Bloch's theorem and k-point sampling |
 | `QM.Finite.Bands.Nearsightedness` | 440 | Nearsightedness of gapped density matrices |
 
+### `QM/Finite/Bands/Boundary/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Bands.Boundary.Bulk` | 98 | Uniform bulk control for the open SSH chain |
+| `QM.Finite.Bands.Boundary.Chain` | 86 | A dimerized chain with an adjustable end bond |
+| `QM.Finite.Bands.Boundary.Depth` | 93 | Comparing short walks with different boundary conditions |
+| `QM.Finite.Bands.Boundary.Edge` | 74 | Large density change from an exponentially small edge field |
+| `QM.Finite.Bands.Boundary.EdgeWeight` | 84 | Summing boundary intensities over a spectral subspace |
+| `QM.Finite.Bands.Boundary.EndMode` | 78 | A telescoping identity for the open chain |
+| `QM.Finite.Bands.Boundary.Layers` | 75 | Distance from a cut in the dimerized ring |
+| `QM.Finite.Bands.Boundary.Locality` | 71 | Changing the boundary without a second gap assumption |
+| `QM.Finite.Bands.Boundary.Moments` | 82 | A shared approximation and its local error bound |
+| `QM.Finite.Bands.Boundary.Opposite` | 74 | Modes with energy opposite in sign to the edge potential |
+| `QM.Finite.Bands.Boundary.SpectralWeight` | 90 | Local spectral weight of a boundary level |
+
+### `QM/Finite/Bands/Response/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Bands.Response.Asymptotic` | 100 | Competing small contributions to the insulating response |
+| `QM.Finite.Bands.Response.Cold` | 91 | Resolving the finite one-particle spacing at low temperature |
+| `QM.Finite.Bands.Response.Crossover` | 91 | The level-spacing crossover in the uniform response |
+| `QM.Finite.Bands.Response.Derivative` | 91 | Differentiating a thermal Fermi matrix |
+| `QM.Finite.Bands.Response.DimerBand` | 90 | Static response of a flat-band dimer insulator |
+| `QM.Finite.Bands.Response.Fermi` | 78 | Static response weights for a Fermi band |
+| `QM.Finite.Bands.Response.Inverse` | 63 | Absence of a uniform inverse for the dimer band |
+| `QM.Finite.Bands.Response.Mesh` | 104 | An antiperiodic metallic band on four quarters |
+| `QM.Finite.Bands.Response.Scaling` | 101 | Resolving the modes nearest the Fermi points |
+| `QM.Finite.Bands.Response.Shift` | 100 | The longest wave on the closed-shell mesh |
+| `QM.Finite.Bands.Response.Telescope` | 99 | Telescoping the longest-wave susceptibility |
+| `QM.Finite.Bands.Response.Trace` | 43 | Static trace pairing for a density modulation |
+| `QM.Finite.Bands.Response.Warm` | 75 | Compressibility when many levels fit inside the thermal window |
+| `QM.Finite.Bands.Response.Wave` | 115 | A uniform long-wavelength limit in the metal |
+| `QM.Finite.Bands.Response.Weights` | 83 | Uniform estimates for the Fermi divided difference |
+
 ### `QM/Finite/Ensemble/`
 
 | Module | Lines | Content |
@@ -583,6 +619,19 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Ensemble.SpectralCooling` | 150 | Resolving the low-energy spectrum by cooling |
 | `QM.Finite.Ensemble.TrialEnergy` | 54 | A trial vector bound on the Gibbs energy |
 | `QM.Finite.Ensemble.Variational` | 253 | Gross–Oliveira–Kohn variational principle |
+
+### `QM/Finite/Flux/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Flux.Crossing` | 114 | Opposite one-sided currents at half a flux quantum |
+| `QM.Finite.Flux.Current` | 90 | The branch derivative and the physical bond current |
+| `QM.Finite.Flux.Expansion` | 80 | Variational proof from the discrete Fourier expansion |
+| `QM.Finite.Flux.Ground` | 91 | The variational ground level as a function of flux |
+| `QM.Finite.Flux.Loops` | 61 | Loop phases classify link gauges |
+| `QM.Finite.Flux.Mode` | 96 | Plane waves in a threaded ring |
+| `QM.Finite.Flux.Order` | 98 | Choosing the lowest winding number |
+| `QM.Finite.Flux.Tree` | 70 | Fixing a gauge on a spanning tree |
 
 ### `QM/Finite/Galerkin/`
 
@@ -613,6 +662,22 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Topology.Chern.Quadrature` | 123 | Tiling the Brillouin torus by uniform plaquettes |
 | `QM.Finite.Topology.Chern.Segment` | 78 | Continuous divided differences of a rank-one band |
 | `QM.Finite.Topology.Chern.Triangle` | 110 | Gauge-free triangular overlaps |
+
+### `QM/Finite/Topology/Pump/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Topology.Pump.Charge` | 117 | Integrated particle current of the filled lower band |
+| `QM.Finite.Topology.Pump.Chern` | 105 | Quantized transport from the four time slices |
+| `QM.Finite.Topology.Pump.Current` | 111 | Schrödinger motion and physical current on a leg |
+| `QM.Finite.Topology.Pump.Cycle` | 102 | Reflection of the driven pump |
+| `QM.Finite.Topology.Pump.Drive` | 132 | Exact propagation on a flat-band leg |
+| `QM.Finite.Topology.Pump.Graph` | 181 | Site rates and circulation on a connected finite graph |
+| `QM.Finite.Topology.Pump.Leg` | 128 | Flat-band paths in the Rice–Mele model |
+| `QM.Finite.Topology.Pump.Mesh` | 92 | Overlaps on the momentum–time torus |
+| `QM.Finite.Topology.Pump.Mixing` | 85 | The rotating two-level system |
+| `QM.Finite.Topology.Pump.Ring` | 108 | What the continuity equation misses on a ring |
+| `QM.Finite.Topology.Pump.Winding` | 129 | Lifting the polarization on a finite ring |
 
 ### `QM/Green/`
 
@@ -2314,4 +2379,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 310855 lines of Lean.
+Total: 315080 lines of Lean.
