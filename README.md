@@ -336,7 +336,7 @@ Three Lean libraries, strictly layered (`ForMathlib ← QM ← DFT`, enforced in
 
 | Library | Content |
 |---|---|
-| `ForMathlib` | pure mathematics, candidates for Mathlib: convex analysis (Ekeland, Brøndsted–Rockafellar, Moreau–Yosida), Sturm–Liouville theory and Green operators on `[0, 1]`, eigenbases of compact operators and semibounded forms, weak derivatives and traces on the cube, measures on the unit cube, the direct method, zero sets of polynomials and their Hausdorff dimension, Cauchy–Binet |
+| `ForMathlib` | pure mathematics (imports only `ForMathlib` and `Mathlib`), candidates for Mathlib: convex analysis (Ekeland, Brøndsted–Rockafellar, Moreau–Yosida), Sturm–Liouville theory and Green operators on `[0, 1]`, eigenbases of compact operators and semibounded forms, weak derivatives and traces on the cube, measures on the unit cube, the direct method, zero sets of polynomials and their Hausdorff dimension, Cauchy–Binet |
 | `QM` | generic quantum mechanics and many-body theory, candidates for Physlib (`Finite`, `AngularMomentum`, `Spin`, `ManyBody`, `Green`); basic QM is imported from [Physlib](https://github.com/leanprover-community/physlib) |
 | `DFT` | density-functional theory: `DFT/Lattice/` (finite lattices, namespace `DFT`), `DFT/Scope/` (the unified framework, namespace `DFT.Scope`) and `DFT/Continuum/` (general configuration spaces, the box, `N` particles on a line; namespace `DFT.Continuum`) |
 
@@ -366,7 +366,7 @@ scripts/ci/test_axiom_check.sh     # the axiom audit must flag the exact planted
 scripts/ci/check_axioms.sh         # all project-owned decls (incl. private) use only standard axioms
 python3 scripts/ci/check_hygiene.py --strict  # forbids sorry, bare/modified axiom decls, unsafe, duplicates, ...
 scripts/ci/check_generated.sh      # generated Lean files are reproducible from their generators
-python3 scripts/ci/check_layers.py
+python3 scripts/ci/check_layers.py   # library order, external-dependency allowlists, and folder DAG
 python3 scripts/ci/gen_module_index.py --check
 python3 scripts/ci/check_main_results.py --strict --list main_results.txt && lake exe checkdecls main_results.txt
 lake exe checkdecls blueprint/lean_decls  # lean_decls is written by `leanblueprint web`

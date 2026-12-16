@@ -12,3 +12,4 @@ Auto-generated index of all `.lean` modules in `ForMathlib`, `QM`, and `DFT` wit
 
 ## Pitfalls
 - Any edit to a `.lean` file that adds or removes even a single line (including docstring-only edits) or changes a module docstring title invalidates `docs/MODULES.md` and fails `gen_module_index.py --check`.
+- Regenerated after updating `ForMathlib/Analysis/InnerProductSpace/BottomSpectrum.lean`'s Mathlib-only proof (line count updated; module path and title unchanged).

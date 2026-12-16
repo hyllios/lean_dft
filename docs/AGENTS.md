@@ -14,12 +14,14 @@ The architecture is described in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Library | Content | May import |
 |---|---|---|
-| `ForMathlib` | pure mathematics, no physics; mirrors Mathlib paths and namespaces | Mathlib |
-| `QM` | generic quantum mechanics and many-body theory (not specific to DFT) | Mathlib, Physlib, ForMathlib |
-| `DFT` | density-functional theory proper | all of the above |
+| `ForMathlib` | pure mathematics, no physics; mirrors Mathlib paths and namespaces | `ForMathlib`, `Mathlib` (no `Physlib`, `QuantumInfo`, `PhyslibAlpha`, or other external roots) |
+| `QM` | generic quantum mechanics and many-body theory (not specific to DFT) | `ForMathlib`, `QM`, `Mathlib`, `Physlib`, `QuantumInfo` (shipped in the `Physlib` package) |
+| `DFT` | density-functional theory proper | all of the above (plus `DFT`) |
 
 - `PhyslibAlpha` (unreviewed) must not be imported, except the modules Miguel approved, listed in
-  `PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py`.
+  `PHYSLIB_ALPHA_ALLOWED` in `scripts/ci/check_layers.py`. Those exceptions apply only to `QM` and `DFT`, never `ForMathlib`.
+  `scripts/ci/check_layers.py` parses Lean 4 module headers (ordinary, `public`, `meta`, and `import all` imports, plus
+  root `<lib>.lean` files) and rejects any import outside `ALLOWED_IMPORT_ROOTS` (including approved `PhyslibAlpha` in `ForMathlib`).
 - Folders inside a library must not import each other in a cycle. If you need something from a "later" folder, the
   thing you need is in the wrong place: move it down.
 - In `QM` and `DFT`, namespaces follow folders (`DFT.Lattice.HK`, `QM.ManyBody`, `QM.Schrodinger.HVZ`, ...); a
@@ -42,7 +44,7 @@ Status of the gates (update when a report-only gate becomes enforcing):
 | Forbidden constructs, duplicate declaration names | `scripts/ci/check_hygiene.py` | **enforcing** |
 | `maxHeartbeats` without a reason comment, module docstrings, ≤1,000 lines per Lean file and ≤40 direct Lean files per library folder | `scripts/ci/check_hygiene.py --strict` | **enforcing** |
 | Generated files reproducible from their generator | `scripts/ci/check_generated.sh` | **enforcing** |
-| Layering (library order, folder DAG) | `scripts/ci/check_layers.py` | **enforcing** |
+| Layering (library order, external dependencies, folder DAG) | `scripts/ci/check_layers.py` | **enforcing** |
 | Blueprint references exist | `lake exe checkdecls blueprint/lean_decls` | **enforcing** |
 | Main results exist (`docs/MAIN_RESULTS.md`) | `scripts/ci/check_main_results.py --list f` + `lake exe checkdecls f` | **enforcing** |
 | Main results are in the blueprint | `scripts/ci/check_main_results.py --strict` | **enforcing** |
