@@ -1410,7 +1410,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-781 modules, 144573 lines.
+861 modules, 153758 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -1788,6 +1788,90 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Continuum.ThomasFermi.Stationary` | 175 | Chemical potential and complementary slackness |
 | `DFT.Continuum.ThomasFermi.Teller` | 129 | Teller's theorem for two arbitrary groups of nuclei |
 | `DFT.Continuum.ThomasFermi.Variation` | 75 | Admissible variations and positivity of the Coulomb form |
+
+### `DFT/Continuum/Torus/Bose/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Bose.BoxCutoff` | 148 | Plane-wave cutoffs of the thermal Bose response |
+| `DFT.Continuum.Torus.Bose.BoxInverse` | 156 | Sobolev range of static thermal response on the torus |
+| `DFT.Continuum.Torus.Bose.BoxLimit` | 69 | Strong convergence of the static density response |
+| `DFT.Continuum.Torus.Bose.BoxResponse` | 144 | Static susceptibility of the uniform Bose gas |
+| `DFT.Continuum.Torus.Bose.BoxUniform` | 141 | Uniform thermal depletion on a fixed periodic box |
+| `DFT.Continuum.Torus.Bose.BoxWeight` | 98 | Bose divided differences |
+| `DFT.Continuum.Torus.Bose.Coherent` | 91 | Positivity of the scalar coherent energy |
+| `DFT.Continuum.Torus.Bose.Compactness` | 188 | Existence of a minimizing scalar field for Bose depletion |
+| `DFT.Continuum.Torus.Bose.Inverse` | 124 | The thermal scalar inverse for Bose depletion on the unit ring |
+| `DFT.Continuum.Torus.Bose.Mesh` | 140 | Sampling periodic Sobolev profiles and embedding the fitted potentials |
+| `DFT.Continuum.Torus.Bose.MeshBasis` | 113 | Completeness of the limiting orbital family |
+| `DFT.Continuum.Torus.Bose.MeshCompact` | 155 | Compactness of normalized null vectors for convergent forms |
+| `DFT.Continuum.Torus.Bose.MeshConvergence` | 87 | Full convergence of the two fitted fields on the ring |
+| `DFT.Continuum.Torus.Bose.MeshCount` | 122 | Convergence of the spectral counting function on a periodic ring |
+| `DFT.Continuum.Torus.Bose.MeshCutoff` | 108 | Counting grid levels by a form on periodic H¹ |
+| `DFT.Continuum.Torus.Bose.MeshDensity` | 114 | Identification of the scalar thermal density of a grid limit |
+| `DFT.Continuum.Torus.Bose.MeshFamily` | 104 | A common subsequence of ordered real grid modes |
+| `DFT.Continuum.Torus.Bose.MeshGradient` | 145 | Convergence of sampled Dirichlet forms on the ring |
+| `DFT.Continuum.Torus.Bose.MeshIndex` | 113 | Comparing numbers of levels by negative directions |
+| `DFT.Continuum.Torus.Bose.MeshKinetic` | 79 | Convergence of the discrete kinetic term in the dual norm |
+| `DFT.Continuum.Torus.Bose.MeshLevels` | 94 | Convergence at fixed spectral rank |
+| `DFT.Continuum.Torus.Bose.MeshLift` | 132 | Piecewise affine lifts on the periodic ring |
+| `DFT.Continuum.Torus.Bose.MeshLimit` | 125 | Compactness and stability under refinement |
+| `DFT.Continuum.Torus.Bose.MeshLocal` | 106 | Local control of the limiting occupation sum |
+| `DFT.Continuum.Torus.Bose.MeshMeasure` | 143 | Compactness of the local balance measures in periodic H⁻¹ |
+| `DFT.Continuum.Torus.Bose.MeshModes` | 76 | Convergent grid energies yield continuum eigenfunctions |
+| `DFT.Continuum.Torus.Bose.MeshOverlap` | 122 | Comparison of the energy of two scalar Bose representations |
+| `DFT.Continuum.Torus.Bose.MeshReal` | 98 | Real modes of the complex periodic Hamiltonian |
+| `DFT.Continuum.Torus.Bose.MeshResponse` | 78 | Identification of the weak source on refining grids |
+| `DFT.Continuum.Torus.Bose.MeshSeries` | 79 | Summability of the scalar orbital series in periodic H¹ |
+| `DFT.Continuum.Torus.Bose.MeshSource` | 129 | Uniform bounds on the source in continuum units |
+| `DFT.Continuum.Torus.Bose.MeshStrong` | 137 | Strong compactness of the thermal inverse on the unit ring |
+| `DFT.Continuum.Torus.Bose.MeshTrace` | 136 | The total depletion of the limiting scalar spectrum |
+| `DFT.Continuum.Torus.Bose.MeshUnique` | 114 | Uniqueness for scalar Bose representations on the ring |
+| `DFT.Continuum.Torus.Bose.Order` | 77 | Strict supporting inequality for the Bose pressure |
+| `DFT.Continuum.Torus.Bose.Positive` | 119 | Thermal Bose depletion on the unit ring |
+| `DFT.Continuum.Torus.Bose.Pressure` | 122 | Bose pressure from the one-particle heat trace |
+| `DFT.Continuum.Torus.Bose.Slope` | 76 | Summing the linear response of the heat traces |
+| `DFT.Continuum.Torus.Bose.Source` | 127 | The thermal inverse for the two Griffin variables on the unit ring |
+| `DFT.Continuum.Torus.Bose.Variation` | 143 | Stability and a quadratic bound under bounded perturbations |
+
+### `DFT/Continuum/Torus/Bose/Nonlinear/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Bose.Nonlinear.Coherent` | 101 | The weak coherent equation for an L² perturbation |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Comparison` | 170 | Majorants for thermal perturbation series |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Compression` | 87 | Comparing two compressions of a matrix exponential |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Contraction` | 76 | Contraction on real potentials |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Density` | 156 | Uniform H² bound on the nonlinear density |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Estimate` | 177 | The inverse multiplier as a preconditioner |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Exhaustion` | 110 | Positive control of cutoff differences |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Expansion` | 169 | Quadratic expansion of the continuum density |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Graph` | 163 | Cutoff-independent graph bound for a local potential |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Griffin` | 68 | Local thermal inverse for both Griffin variables |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Heat` | 106 | Comparison with an attractive Fourier potential |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Joint` | 148 | Simultaneous comparison of two thermal series |
+| `DFT.Continuum.Torus.Bose.Nonlinear.JointDensity` | 109 | Two-potential control through the thermal sum and cutoff limit |
+| `DFT.Continuum.Torus.Bose.Nonlinear.JointHeat` | 96 | Two perturbations of the same heat kernel |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Limit` | 121 | Strong nonlinear limit at small potentials |
+| `DFT.Continuum.Torus.Bose.Nonlinear.LocalInverse` | 91 | Local thermal representability of depletion in a periodic box |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Occupation` | 119 | Matrix elements of the full thermal occupation |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Reality` | 89 | Reality of the thermal density and its variation |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Remainder` | 100 | Quadratic remainder in the target Sobolev norm |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Series` | 82 | Summing the heat kernels for the Bose matrix |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Space` | 113 | Real Fourier fields in the periodic box |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Spectrum` | 112 | Weighted occupation trace at finite cutoff |
+| `DFT.Continuum.Torus.Bose.Nonlinear.Variation` | 159 | An auxiliary potential for two arbitrary Fourier directions |
+| `DFT.Continuum.Torus.Bose.Nonlinear.WeakProduct` | 109 | A weak multiplication bound in the box |
+
+### `DFT/Continuum/Torus/Bose/Pairing/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Continuum.Torus.Bose.Pairing.Contact` | 99 | Ultraviolet power counting on the integer lattice |
+| `DFT.Continuum.Torus.Bose.Pairing.Criterion` | 113 | Two ultraviolet criteria at zero temperature |
+| `DFT.Continuum.Torus.Bose.Pairing.Dispersion` | 150 | Stable diagonal bosonic pairing on a periodic box |
+| `DFT.Continuum.Torus.Bose.Pairing.Examples` | 124 | Contact and nonlocal pairing at fixed volume |
+| `DFT.Continuum.Torus.Bose.Pairing.Inverse` | 133 | Inverse pairing strength at prescribed uniform depletion |
 
 ### `DFT/Continuum/Torus/Grid/`
 
@@ -2307,6 +2391,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.BoseCubic.Source` | 71 | Spontaneous order on periodic cubic lattices |
 | `DFT.Lattice.Bridge.BoseCubic.Targets` | 82 | Inverting uniform data from a sequence of growing lattices |
 
+### `DFT/Lattice/Bridge/BoseCubic/Local/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.BoseCubic.Local.Cold` | 55 | Cooling the ideal critical density |
+| `DFT.Lattice.Bridge.BoseCubic.Local.Inverse` | 71 | A uniform estimate for the ideal cubic inverse |
+| `DFT.Lattice.Bridge.BoseCubic.Local.Limits` | 72 | Removing the occupation cutoff before the volume limit |
+| `DFT.Lattice.Bridge.BoseCubic.Local.Source` | 77 | The cold ideal inverse of stationary local Bose--Hubbard data |
+
 ### `DFT/Lattice/Bridge/BoseCubic/Repulsive/`
 
 | Module | Lines | Content |
@@ -2327,7 +2420,9 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 |---|---|---|
 | `DFT.Lattice.Bridge.BoseLattice.Coherent` | 181 | Totality and Gram kernel of lattice coherent vectors |
 | `DFT.Lattice.Bridge.BoseLattice.Cooling` | 83 | Cooling a stable Bose reference at fixed data |
+| `DFT.Lattice.Bridge.BoseLattice.Dirichlet` | 101 | Periodic grid quadratic form and point evaluation |
 | `DFT.Lattice.Bridge.BoseLattice.Domain` | 130 | Common form domain on the Bose occupation lattice |
+| `DFT.Lattice.Bridge.BoseLattice.DualBound` | 145 | Uniform dual bounds for nonuniform thermal Bose inverses |
 | `DFT.Lattice.Bridge.BoseLattice.Fields` | 122 | Normal ordering of the positive form |
 | `DFT.Lattice.Bridge.BoseLattice.Fluctuations` | 109 | Site data after a real mode rotation |
 | `DFT.Lattice.Bridge.BoseLattice.Flux` | 90 | Positive-depletion obstruction from magnetic hopping |
@@ -2336,10 +2431,14 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.BoseLattice.FluxLattice` | 101 | Four-site magnetic hopping and its critical pair Hamiltonian |
 | `DFT.Lattice.Bridge.BoseLattice.FluxRange` | 94 | Sharp uniform depletion threshold at fixed magnetic hopping |
 | `DFT.Lattice.Bridge.BoseLattice.FluxZero` | 92 | Degenerate squeezed ground states carrying magnetic flux |
+| `DFT.Lattice.Bridge.BoseLattice.Grid` | 123 | Sampling a nodal depletion on periodic grids |
 | `DFT.Lattice.Bridge.BoseLattice.Ground` | 112 | Positivity and observables of a joint vacuum |
+| `DFT.Lattice.Bridge.BoseLattice.HeatBound` | 136 | A mesh-independent heat bound for thermal Bose inverses |
 | `DFT.Lattice.Bridge.BoseLattice.Imaginary` | 81 | Adjustable uniform pairing for imaginary hopping |
 | `DFT.Lattice.Bridge.BoseLattice.Inverse` | 78 | Griffin data for a thermal ideal Bose lattice at fixed hopping |
 | `DFT.Lattice.Bridge.BoseLattice.Kernel` | 98 | Positive weight matrix at prescribed hopping |
+| `DFT.Lattice.Bridge.BoseLattice.MeshBalance` | 93 | A local balance bound for the thermal inverse on a periodic grid |
+| `DFT.Lattice.Bridge.BoseLattice.MeshEnergy` | 75 | Uniform thermal energy and suppression of the high-energy tail |
 | `DFT.Lattice.Bridge.BoseLattice.Modes` | 121 | Displaced thermal data summed over all mode occupations |
 | `DFT.Lattice.Bridge.BoseLattice.Neighbours` | 113 | An undepleted site constrains its neighbours |
 | `DFT.Lattice.Bridge.BoseLattice.Occupation` | 130 | Extending the Bose function below a positive energy |
@@ -2350,6 +2449,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.BoseLattice.RealModes` | 117 | Real orthogonal modes and their site weights |
 | `DFT.Lattice.Bridge.BoseLattice.Rephase` | 137 | Gauge covariance of the zero-temperature inverse |
 | `DFT.Lattice.Bridge.BoseLattice.Rotation` | 149 | Lifting an orthogonal matrix to the full occupation space |
+| `DFT.Lattice.Bridge.BoseLattice.TraceBound` | 115 | A mesh-independent bound on the scalar potential paired with the depletion |
 | `DFT.Lattice.Bridge.BoseLattice.Transport` | 118 | Transport of the quadratic form and its minimizers |
 | `DFT.Lattice.Bridge.BoseLattice.UniformPair` | 127 | Spectral equation for uniform onsite pairing |
 | `DFT.Lattice.Bridge.BoseLattice.Vacuum` | 163 | A joint displaced squeezed vacuum on any finite lattice |
@@ -2543,4 +2643,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 326342 lines of Lean.
+Total: 335527 lines of Lean.
