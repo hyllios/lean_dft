@@ -1419,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-957 modules, 164955 lines.
+998 modules, 168923 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2486,6 +2486,25 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Cooling.Sources` | 127 | Scalar site fields and the induced intersite pair source |
 | `DFT.Lattice.Bridge.Cooling.Spectrum` | 178 | Four surviving configurations of the paired dimer |
 
+### `DFT/Lattice/Bridge/Coupling/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Coupling.Bond` | 107 | A hopping-sensitive correction to the atomic functional |
+| `DFT.Lattice.Bridge.Coupling.Bounds` | 100 | Energy bounds at the smallest possible pair number |
+| `DFT.Lattice.Bridge.Coupling.Constraints` | 90 | Atomic and strong-coupling tests of the bond correction |
+| `DFT.Lattice.Bridge.Coupling.Decrease` | 103 | Strict suppression of double occupation at fixed density |
+| `DFT.Lattice.Bridge.Coupling.Frozen` | 177 | A variational test for a bond functional |
+| `DFT.Lattice.Bridge.Coupling.Instability` | 99 | An exact balanced value with spurious broken symmetry |
+| `DFT.Lattice.Bridge.Coupling.Integral` | 80 | The coupling integral of the double occupation |
+| `DFT.Lattice.Bridge.Coupling.Matched` | 58 | Matched densities with different correlation data |
+| `DFT.Lattice.Bridge.Coupling.Onsite` | 86 | Onsite exchange including a noncollinear spin density |
+| `DFT.Lattice.Bridge.Coupling.Path` | 76 | The exact fixed-density ground state at each coupling |
+| `DFT.Lattice.Bridge.Coupling.Response` | 81 | Comparing the pair and response integrals on the dimer |
+| `DFT.Lattice.Bridge.Coupling.Simple` | 99 | Simplicity throughout the dimer adiabatic connection |
+| `DFT.Lattice.Bridge.Coupling.Single` | 62 | Vanishing of pair repulsions for a single particle |
+| `DFT.Lattice.Bridge.Coupling.Strong` | 79 | Large repulsion at fixed asymmetric density |
+
 ### `DFT/Lattice/Bridge/Crossing/`
 
 | Module | Lines | Content |
@@ -2496,6 +2515,25 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Crossing.Response` | 77 | The trimer response in two independent density channels |
 | `DFT.Lattice.Bridge.Crossing.Singlets` | 110 | The trimer with a detuning and pair scattering |
 | `DFT.Lattice.Bridge.Crossing.Splitting` | 119 | Avoided crossing in an even singlet sector |
+
+### `DFT/Lattice/Bridge/DimerLimit/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.DimerLimit.Coordinates` | 93 | Analytic coordinates for the Hubbard dimer density curve |
+| `DFT.Lattice.Bridge.DimerLimit.Coverage` | 124 | Coverage of the open density interval and all finite fields |
+| `DFT.Lattice.Bridge.DimerLimit.Edge` | 121 | Approaching the two edges of the atomic plateau |
+| `DFT.Lattice.Bridge.DimerLimit.Ground` | 80 | The state and supporting field on the analytic curve |
+| `DFT.Lattice.Bridge.DimerLimit.Order` | 82 | Monotonicity of the two dimer coordinates |
+| `DFT.Lattice.Bridge.DimerLimit.Outer` | 75 | The field correction at fixed asymmetric charge |
+| `DFT.Lattice.Bridge.DimerLimit.Plateau` | 95 | Complete selection on the zero-hopping interval |
+| `DFT.Lattice.Bridge.DimerLimit.Reference` | 76 | Comparing with a doubly occupied reference orbital |
+| `DFT.Lattice.Bridge.DimerLimit.Resolution` | 93 | How density precision translates to the fitted field |
+| `DFT.Lattice.Bridge.DimerLimit.Response` | 110 | Static response of the half-filled Hubbard dimer |
+| `DFT.Lattice.Bridge.DimerLimit.Scale` | 89 | Density scale of the atomic plateau |
+| `DFT.Lattice.Bridge.DimerLimit.Selection` | 139 | Necessity of the density scaling law |
+| `DFT.Lattice.Bridge.DimerLimit.Separation` | 215 | Selection of the free bias on separating two sites |
+| `DFT.Lattice.Bridge.DimerLimit.Support` | 80 | Uniqueness of the field even for ensemble supports |
 
 ### `DFT/Lattice/Bridge/Ensemble/`
 
@@ -2527,6 +2565,24 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Ensemble.SquareInverse` | 121 | Inverting the square ensemble imbalance |
 | `DFT.Lattice.Bridge.Ensemble.SquareSpectrum` | 123 | Complete square spectrum on the family of hidden potentials |
 | `DFT.Lattice.Bridge.Ensemble.Symmetric` | 143 | Symmetric dimer in the singlet sector |
+
+### `DFT/Lattice/Bridge/Fractional/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Fractional.Atom` | 104 | Fractional spin and charge on one Hubbard atom |
+| `DFT.Lattice.Bridge.Fractional.Fragments` | 92 | Fragment marginals and the charge available to one site |
+| `DFT.Lattice.Bridge.Fractional.Hull` | 82 | Chords on the Hubbard dimer energy diagram |
+| `DFT.Lattice.Bridge.Fractional.Jump` | 88 | One-particle and pair thresholds |
+| `DFT.Lattice.Bridge.Fractional.Minimizers` | 78 | The complete fractional charge and spin surface of separated sites |
+| `DFT.Lattice.Bridge.Fractional.Neutral` | 77 | Neutral singlet levels and spin degeneracy at separation |
+| `DFT.Lattice.Bridge.Fractional.OddTotal` | 123 | A sharp and a mean total of one on two attractive dimers |
+| `DFT.Lattice.Bridge.Fractional.Parity` | 73 | Exclusion of odd sectors by attraction |
+| `DFT.Lattice.Bridge.Fractional.Reference` | 132 | Site charges and allowed free potentials at separation |
+| `DFT.Lattice.Bridge.Fractional.Sectors` | 64 | Hubbard dimer ground energies at every particle number |
+| `DFT.Lattice.Bridge.Fractional.Slopes` | 89 | Flat spin regions and the charge jump of separated atoms |
+| `DFT.Lattice.Bridge.Fractional.Surface` | 110 | The competing costs of transfer and double occupation |
+| `DFT.Lattice.Bridge.Fractional.Transfer` | 87 | Exact charge-transfer curve before optimizing the site charge |
 
 ### `DFT/Lattice/Bridge/Memory/`
 
@@ -2793,4 +2849,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 347206 lines of Lean.
+Total: 351174 lines of Lean.
