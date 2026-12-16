@@ -388,7 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-743 modules, 145553 lines.
+747 modules, 146035 lines.
 
 ### `QM/`
 
@@ -653,6 +653,15 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.Finite.Galerkin.Residual` | 88 | Residual bounds for Hermitian eigenvalues |
 | `QM.Finite.Galerkin.Ritz` | 134 | Monotonicity of Ritz values |
 | `QM.Finite.Galerkin.Spectral` | 132 | Spectral weights and orthogonal compression |
+
+### `QM/Finite/Spectroscopy/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.Finite.Spectroscopy.Cyclic` | 177 | Which part of a Hamiltonian do the excitation spectra determine? |
+| `QM.Finite.Spectroscopy.Intertwiner` | 78 | Intertwiners invisible to linear probes |
+| `QM.Finite.Spectroscopy.Moments` | 130 | Short-time derivatives of the Kubo response |
+| `QM.Finite.Spectroscopy.Positive` | 97 | Recovering strictly positive lines from the Kubo kernel |
 
 ### `QM/Finite/Topology/`
 
@@ -1410,7 +1419,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `DFT`: density-functional theory
 
-900 modules, 159082 lines.
+949 modules, 164217 lines.
 
 ### `DFT/Continuum/Coulomb/`
 
@@ -2477,6 +2486,75 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Lattice.Bridge.Cooling.Sources` | 127 | Scalar site fields and the induced intersite pair source |
 | `DFT.Lattice.Bridge.Cooling.Spectrum` | 178 | Four surviving configurations of the paired dimer |
 
+### `DFT/Lattice/Bridge/Crossing/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Crossing.Kernel` | 84 | A rank-one matrix kernel pole at the avoided crossing |
+| `DFT.Lattice.Bridge.Crossing.Lines` | 105 | Conservation of oscillator strength and a moving zero |
+| `DFT.Lattice.Bridge.Crossing.Orbitals` | 108 | A three-site singlet in its orbital basis |
+| `DFT.Lattice.Bridge.Crossing.Response` | 77 | The trimer response in two independent density channels |
+| `DFT.Lattice.Bridge.Crossing.Singlets` | 110 | The trimer with a detuning and pair scattering |
+| `DFT.Lattice.Bridge.Crossing.Splitting` | 119 | Avoided crossing in an even singlet sector |
+
+### `DFT/Lattice/Bridge/Ensemble/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Ensemble.AtomicFrame` | 90 | Realizing the separated ensemble search |
+| `DFT.Lattice.Bridge.Ensemble.AtomicSearch` | 111 | Exact piecewise-linear functional of the separated singlets |
+| `DFT.Lattice.Bridge.Ensemble.Beat` | 99 | Time-resolved double occupancy |
+| `DFT.Lattice.Bridge.Ensemble.Branches` | 141 | Local eigenbranches of the biased singlet dimer |
+| `DFT.Lattice.Bridge.Ensemble.Collision` | 99 | Disappearance of the kernel pole at site symmetry |
+| `DFT.Lattice.Bridge.Ensemble.Compensation` | 92 | Keeping the interacting ensemble density fixed |
+| `DFT.Lattice.Bridge.Ensemble.Correction` | 95 | Single and double excitations at fixed ensemble density |
+| `DFT.Lattice.Bridge.Ensemble.Differential` | 122 | Differentiating the interacting search along weight paths |
+| `DFT.Lattice.Bridge.Ensemble.Gaps` | 110 | Comparing neutral and charge gaps at the same density |
+| `DFT.Lattice.Bridge.Ensemble.Ghost` | 102 | Mixing the densities versus mixing the energies |
+| `DFT.Lattice.Bridge.Ensemble.Intensity` | 126 | Intensity borrowed by the dark singlet |
+| `DFT.Lattice.Bridge.Ensemble.Inverse` | 149 | Exact inverse for a weighted singlet dimer |
+| `DFT.Lattice.Bridge.Ensemble.Isospectral` | 105 | An isospectral family at fixed ensemble density |
+| `DFT.Lattice.Bridge.Ensemble.Kinetic` | 77 | Differentiable Kohn–Sham searches at fixed imbalance |
+| `DFT.Lattice.Bridge.Ensemble.Parity` | 111 | The invisible upper singlet |
+| `DFT.Lattice.Bridge.Ensemble.Pole` | 129 | Response zero and kernel residue for a pair of lines |
+| `DFT.Lattice.Bridge.Ensemble.Pulse` | 90 | An ideal density kick at zero bias |
+| `DFT.Lattice.Bridge.Ensemble.Redistribution` | 125 | Information missing from fixed-density excitation energies |
+| `DFT.Lattice.Bridge.Ensemble.Reference` | 140 | Kohn–Sham singlets for the three-weight dimer |
+| `DFT.Lattice.Bridge.Ensemble.Rotation` | 113 | A density-compensating rotation at the interacting benchmark |
+| `DFT.Lattice.Bridge.Ensemble.Search` | 128 | Real fixed-density searches and prescribed spectra |
+| `DFT.Lattice.Bridge.Ensemble.Sectors` | 112 | Charged ground sectors of the Hubbard dimer |
+| `DFT.Lattice.Bridge.Ensemble.Separated` | 90 | Separated singlet fragments |
+| `DFT.Lattice.Bridge.Ensemble.SquareInverse` | 121 | Inverting the square ensemble imbalance |
+| `DFT.Lattice.Bridge.Ensemble.SquareSpectrum` | 123 | Complete square spectrum on the family of hidden potentials |
+| `DFT.Lattice.Bridge.Ensemble.Symmetric` | 143 | Symmetric dimer in the singlet sector |
+
+### `DFT/Lattice/Bridge/Propagator/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Propagator.Boundary` | 94 | Boundary values from the upper half-plane |
+| `DFT.Lattice.Bridge.Propagator.Cancellation` | 82 | A site zero without a zero eigenchannel |
+| `DFT.Lattice.Bridge.Propagator.Dyson` | 81 | Dyson equation for the variable-residue propagator |
+| `DFT.Lattice.Bridge.Propagator.Imaginary` | 88 | One imaginary datum identifies the self-energy residue |
+| `DFT.Lattice.Bridge.Propagator.Match` | 97 | Static matching with and without a frequency grid |
+| `DFT.Lattice.Bridge.Propagator.Moments` | 64 | Local high-frequency information about a hidden field |
+| `DFT.Lattice.Bridge.Propagator.Occupied` | 90 | Occupied residues with coincident trial and interacting energies |
+| `DFT.Lattice.Bridge.Propagator.Screen` | 94 | A dimer model with variable self-energy residue |
+| `DFT.Lattice.Bridge.Propagator.Signs` | 85 | Changing a sign count inside a fixed chemical gap |
+| `DFT.Lattice.Bridge.Propagator.Square` | 84 | Resolvent of the square with a hidden field |
+| `DFT.Lattice.Bridge.Propagator.Static` | 91 | Biased static reference and local Dyson correction |
+| `DFT.Lattice.Bridge.Propagator.Window` | 107 | Real-frequency window of the interacting Hubbard dimer |
+
+### `DFT/Lattice/Bridge/Spectroscopy/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `DFT.Lattice.Bridge.Spectroscopy.Difference` | 150 | Opposite fields separated by a local quench |
+| `DFT.Lattice.Bridge.Spectroscopy.Hopping` | 60 | Resolving the hidden field with an additional hopping probe |
+| `DFT.Lattice.Bridge.Spectroscopy.Quench` | 91 | Time derivatives after switching on a local potential |
+| `DFT.Lattice.Bridge.Spectroscopy.Sign` | 85 | Sign ambiguity of all linear density responses on the square |
+| `DFT.Lattice.Bridge.Spectroscopy.Square` | 146 | The hidden field in the square's linear response |
+
 ### `DFT/Lattice/Degeneracy/`
 
 | Module | Lines | Content |
@@ -2702,4 +2780,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 362 | Density minimization at fixed ensemble weights |
 
-Total: 340851 lines of Lean.
+Total: 346468 lines of Lean.

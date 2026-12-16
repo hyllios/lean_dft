@@ -187,6 +187,10 @@ import QM.Finite.Propagator
 import QM.Finite.Qubit
 import QM.Finite.Riesz
 import QM.Finite.Schmidt
+import QM.Finite.Spectroscopy.Cyclic
+import QM.Finite.Spectroscopy.Intertwiner
+import QM.Finite.Spectroscopy.Moments
+import QM.Finite.Spectroscopy.Positive
 import QM.Finite.SpinDensity
 import QM.Finite.States
 import QM.Finite.ThermalGroundAgreement
