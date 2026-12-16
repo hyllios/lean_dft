@@ -388,7 +388,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## `QM`: generic quantum mechanics and many-body theory (Physlib candidates)
 
-732 modules, 144630 lines.
+742 modules, 145462 lines.
 
 ### `QM/`
 
@@ -1186,7 +1186,7 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.GaugeKinetic` | 129 | Weak spatial derivatives under a change of vector potential |
 | `QM.ManyBody.Torus.Ring.GaugeSobolev` | 194 | Spatial regularity under multiplication by one-particle ring fields |
 | `QM.ManyBody.Torus.Ring.GaugeTime` | 156 | Time differentiation of the periodic gauge phase |
-| `QM.ManyBody.Torus.Ring.GridComparison` | 162 | Comparison with a positive orbital on a finite ring |
+| `QM.ManyBody.Torus.Ring.GridComparison` | 163 | Comparison with a positive orbital on a finite ring |
 | `QM.ManyBody.Torus.Ring.GridConsistency` | 121 | Uniform consistency and quadrature for the unit ring |
 | `QM.ManyBody.Torus.Ring.GroundLimit` | 197 | Continuum limit of the one-particle ring ground state |
 | `QM.ManyBody.Torus.Ring.HeatTraceLimit` | 132 | Continuum limit of the free-ring partition function |
@@ -1195,6 +1195,21 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `QM.ManyBody.Torus.Ring.SlaterForm` | 132 | Position-space Slater trial states on the ring |
 | `QM.ManyBody.Torus.Ring.Thermal` | 68 | Free one-particle Gibbs ensemble on the unit ring |
 | `QM.ManyBody.Torus.Ring.Translation` | 143 | Simultaneous translation of an interacting ring |
+
+### `QM/ManyBody/Torus/Ring/Inverse/`
+
+| Module | Lines | Content |
+|---|---|---|
+| `QM.ManyBody.Torus.Ring.Inverse.Alternating` | 96 | The alternating mode on an even ring |
+| `QM.ManyBody.Torus.Ring.Inverse.AlternatingCost` | 62 | Kinetic cost and first differences of the alternating density |
+| `QM.ManyBody.Torus.Ring.Inverse.AlternatingGround` | 73 | An exact family of positive ground orbitals with alternating charge |
+| `QM.ManyBody.Torus.Ring.Inverse.Instability` | 91 | An unbounded inverse despite convergence of energies and gradients |
+| `QM.ManyBody.Torus.Ring.Inverse.Necessity` | 72 | Necessity of the centered second difference |
+| `QM.ManyBody.Torus.Ring.Inverse.Phase` | 85 | Uniqueness up to phase and additive potential shifts |
+| `QM.ManyBody.Torus.Ring.Inverse.Quadratic` | 71 | Removing the mesh normalization in the ground inequality |
+| `QM.ManyBody.Torus.Ring.Inverse.Reconstruct` | 89 | Potential reconstruction from a positive mesh orbital |
+| `QM.ManyBody.Torus.Ring.Inverse.Stability` | 111 | Exact criterion for convergence of the mesh potentials |
+| `QM.ManyBody.Torus.Ring.Inverse.Uniform` | 81 | Uniform convergence along all sites of a shrinking mesh |
 
 ### `QM/ManyBody/Torus/Square/`
 
@@ -2467,4 +2482,4 @@ Folder order and layering: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | `DFT.Scope.WeightedPurification` | 140 | Purification at fixed ensemble weights |
 | `DFT.Scope.WeightedSearch` | 312 | Density minimization at fixed ensemble weights |
 
-Total: 321406 lines of Lean.
+Total: 322238 lines of Lean.

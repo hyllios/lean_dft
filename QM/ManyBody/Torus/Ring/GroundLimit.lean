@@ -27,7 +27,7 @@ namespace QM.ManyBody.Torus.Ring
 
 variable {m : ℕ} {u V : ℝ → ℝ} {E : ℝ}
 
-private theorem site_mem (j : Fin m) : site j ∈ Icc (0 : ℝ) 1 := by
+theorem site_mem (j : Fin m) : site j ∈ Icc (0 : ℝ) 1 := by
   have hm := j.pos
   exact ⟨by unfold site; positivity, (div_le_one (by positivity : 0 < (m : ℝ))).mpr
     (by exact_mod_cast j.isLt.le)⟩
@@ -54,7 +54,7 @@ private theorem prev_site (hp : Periodic u 1) (j : Fin m) :
   simpa only [Equiv.apply_symm_apply, add_sub_cancel_right] using
     (next_site h ((finRotate m).symm j)).symm
 
-private theorem path_bound {n : ℕ} (z : Fin (n + 1) → ℂ) (i : Fin (n + 1)) :
+theorem grid_path_bound {n : ℕ} (z : Fin (n + 1) → ℂ) (i : Fin (n + 1)) :
     ‖z i - z 0‖ ≤ ∑ j, ‖z (finRotate _ j) - z j‖ := by
   let g (k : ℕ) := z (Fin.ofNat (n + 1) k)
   have hg : g i.val = z i := by
@@ -86,12 +86,12 @@ private theorem oscillation (z : Fin m → ℂ) {a η : ℝ} (ha : 0 < a) (hη :
       refine hc.trans ((mul_le_mul_iff_right₀ (sq_pos_of_pos ha)).mp ?_)
       linarith only [h]
     have hs : (∑ k, d k) ≤ η / 2 := by nlinarith
-    have hi : ‖z i - z 0‖ ≤ η / 2 := (path_bound z i).trans hs
-    have hj : ‖z j - z 0‖ ≤ η / 2 := (path_bound z j).trans hs
+    have hi : ‖z i - z 0‖ ≤ η / 2 := (grid_path_bound z i).trans hs
+    have hj : ‖z j - z 0‖ ≤ η / 2 := (grid_path_bound z j).trans hs
     linarith [(abs_le.mp ((abs_norm_sub_norm_le _ _).trans hi)).2,
       (abs_le.mp ((abs_norm_sub_norm_le _ _).trans hj)).1]
 
-private theorem local_consistency (hu : ContDiff ℝ 2 u) (hp : Periodic u 1)
+theorem local_consistency (hu : ContDiff ℝ 2 u) (hp : Periodic u 1)
     (he : ∀ x, -deriv (deriv u) x + V x * u x = E * u x)
     {a : ℝ} (ha : 0 < a) (hl : ∀ x ∈ Icc (0 : ℝ) 1, a ≤ u x)
     {ε : ℝ} (hε : 0 < ε) :

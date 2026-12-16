@@ -68,7 +68,8 @@ private theorem edge (a b : ℝ) (x y : ℂ) :
     Complex.re_ofReal_mul, Complex.im_ofReal_mul]
   ring
 
-private theorem transform (V : ℝ → ℝ) {u : Fin m → ℝ} (hu : ∀ i, 0 < u i) (z : Fin m → ℂ) :
+/-- Exact energy decomposition relative to a positive mesh orbital. -/
+theorem grid_transform (V : ℝ → ℝ) {u : Fin m → ℝ} (hu : ∀ i, 0 < u i) (z : Fin m → ℂ) :
     let f (i) := (u i : ℂ) * z i
     gridEnergy V f =
       ((∑ i, localEnergy V u i * ‖f i‖ ^ 2) +
@@ -111,7 +112,7 @@ private theorem trial_upper {u : Fin m → ℝ} (hu : ∀ i, 0 < u i)
     {b : ℝ} (hb : ∀ i, localEnergy V u i ≤ b) : gridEnergy V f ≤ b := by
   obtain ⟨c, _, hc⟩ := normalize_sample hu hm
   refine (hf.2 _ hc).trans ?_
-  have h := transform V hu (fun _ => (c : ℂ))
+  have h := grid_transform V hu (fun _ => (c : ℂ))
   dsimp only at h
   rw [h, div_le_iff₀ (by positivity : 0 < (m : ℝ))]
   simp only [sub_self, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
@@ -138,7 +139,7 @@ theorem grid_comparison {u : Fin m → ℝ} {a E ε : ℝ} (ha : 0 < a) (hu : �
   let B := ∑ i, ‖z (finRotate m i) - z i‖ ^ 2
   have hz (i) : (u i : ℂ) * z i = f i := by
     exact mul_div_cancel₀ _ (by exact_mod_cast (hp i).ne')
-  have eq := transform V hp z
+  have eq := grid_transform V hp z
   dsimp only at eq
   simp only [hz] at eq
   have low : E - ε + a ^ 2 * (m * B) ≤ gridEnergy V f := by

@@ -569,6 +569,16 @@ import QM.ManyBody.Torus.Ring.GridComparison
 import QM.ManyBody.Torus.Ring.GridConsistency
 import QM.ManyBody.Torus.Ring.GroundLimit
 import QM.ManyBody.Torus.Ring.HeatTraceLimit
+import QM.ManyBody.Torus.Ring.Inverse.Alternating
+import QM.ManyBody.Torus.Ring.Inverse.AlternatingCost
+import QM.ManyBody.Torus.Ring.Inverse.AlternatingGround
+import QM.ManyBody.Torus.Ring.Inverse.Instability
+import QM.ManyBody.Torus.Ring.Inverse.Necessity
+import QM.ManyBody.Torus.Ring.Inverse.Phase
+import QM.ManyBody.Torus.Ring.Inverse.Quadratic
+import QM.ManyBody.Torus.Ring.Inverse.Reconstruct
+import QM.ManyBody.Torus.Ring.Inverse.Stability
+import QM.ManyBody.Torus.Ring.Inverse.Uniform
 import QM.ManyBody.Torus.Ring.MagneticForm
 import QM.ManyBody.Torus.Ring.OrbitalProducts
 import QM.ManyBody.Torus.Ring.SlaterForm
